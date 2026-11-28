@@ -143,6 +143,13 @@ and the Domain slot the domain's ship material, which the game's lighting drew p
 - double sided, lit from the side you see.
 - the page writes its colour straight to the screen, and this project renders in linear space and encodes to sRGB,
   so the shader undoes that encoding at the end (`SRGBToLinear`); without it the near-blacks would come out grey.
+- nothing glows: the gameplay post profile blooms everything above 0.2 linear (intensity 2.5), which turned the
+  domain trim and the bright rims to neon in the first playtest (2026-11-28). Above `_GlowKnee` (0.12) the shader eases
+  each colour's brightness toward `_GlowCeiling` (0.19), keeping its hue, so the hull stays under the bloom.
+- it obeys the camera-to-vessel occlusion corridor the prisms obey (`PrismOcclusionCorridor.hlsl`, the globals
+  `PrismOcclusionCorridor.cs` publishes): where the hull stands between the chase camera and the pilot's vessel it
+  dissolves, in the forward and the depth pass alike. A pilot who turns round in the tube swings the camera outside its
+  wall; the wall in between now opens instead of hiding the vessel (Shombith, 2026-11-28).
 
 The model says what each face is in its vertex colour (`ArkKind`, a byte colour per corner written by `ark_round.py`):
 red is the kind / 4 (0 hull, shell and gold; 1 panel and truss; 2 steel; 3 dark; 4 trim and glow) and green the

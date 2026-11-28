@@ -393,8 +393,11 @@ namespace CosmicShore.ScriptableObjects
         float namedAnchorSeconds = 15f;
 
         [SerializeField, Range(10f, 200f), Tooltip("The fastest the Ark crawls through a cell, u/s, whatever the cell clock " +
-                                                   "asks: the escort keeps the Ark slower than the hulls guarding it.")]
-        float arkCrawlCeiling = 75f;
+                                                   "asks: the escort keeps the Ark slower than the hulls guarding it. " +
+                                                   "Open water between cells is this times the Arkway's cruise factor (4). " +
+                                                   "20 (Shombith 2026-11-28: 75 was \"way too fast\"; the fixed speed " +
+                                                   "before the cell clock was 18).")]
+        float arkCrawlCeiling = 20f;
 
         [Header("Voyage - Hold the Core (Docs/Voyages/MILESTONE_2.md section 6)")]
         [SerializeField, Tooltip("What holding a core asks at each difficulty, 1 first: the seconds the core must be yours, " +
