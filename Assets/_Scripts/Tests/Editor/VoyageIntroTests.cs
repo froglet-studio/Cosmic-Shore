@@ -89,6 +89,20 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void CrystalRunIntro_TitlesEveryVoyage_CrystalRunStillByItsOwnName()
+        {
+            // Every job voyage opens with this reel (Shombith, 2026-11-28): its title card names the voyage ({voyage}),
+            // and a voyage with no name of its own, Crystal Run, still reads as it did.
+            var intro = Resources.Load<VoyageIntroSO>(VoyageIntroSO.CrystalRunResourcePath);
+            Assert.IsNotNull(intro);
+            bool titled = false;
+            foreach (var shot in intro.Shots)
+                if (shot != null && shot.Title == "{voyage}") titled = true;
+            Assert.IsTrue(titled, "No shot names the voyage: Hold the Core would open titled CRYSTAL RUN.");
+            Assert.AreEqual("CRYSTAL RUN", intro.UnnamedVoyageTitle);
+        }
+
+        [Test]
         public void Orbit_AzimuthZero_IsAhead_Ninety_IsStarboard_AndLooksAtTheAim()
         {
             var frame = Quaternion.Euler(0f, 30f, 0f);

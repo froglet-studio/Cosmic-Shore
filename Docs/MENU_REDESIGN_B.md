@@ -9080,6 +9080,176 @@ Arena card changes at once and `--check` holds it; the Poster card goes into the
   board's side view. **The Arena card** (560 tall, eyebrow, tagline, domains, hull row) keeps its layout and gets the new
   picture; the Poster was drawn for the Arcade grid card.
 
+## 226. Rev 133 mockups: the Milestone 2 Voyages UI, three ways (2026-11-24; Shombith picked a mix: Board B, Seats A+B, Pause A, Vote B, Awards A)
+
+**Asked** (Shombith, 2026-11-24, after the Milestone 2 design https://claude.ai/artifact/41YTUVhkuX1wPDwJQhub3g): "For
+this we have to create a well engaging UI and the world and the 4 missions very interesting ... How do we start? First
+the app shell and in game UI". Then, on the Voyage Codex (https://claude.ai/artifact/S4aH7rcMZhd6xrSen9oZSD): "Bounty,
+salvage, piracy are voyage types they cannot be names", and "the in game UI and world everything should be very well
+defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 133 - Milestone 2 Voyages UI, three ways". Generator
+`Docs/MenuRedesignB/rounds/r133_voyages_m2.py`; copies `Docs/MenuRedesignB/board/R133*.dc.html`. Five screens per
+direction, each its own board (Board, Seats, Pause, Vote, Awards), plus Notes:
+- **A The Chart (recommended)**: jobs are giver pins on the HyperSea map, a pin slides open the giver's card (classes
+  wanted, squad fit, pay); seats are Rev 115 A's line-up with class, mood and rank; pause is the chart framed on the lane
+  with the Ark live in its cell, events next door with timers and the rival; the vote is a lit membrane plus a low centre
+  D-pad vote; the end board draws the run on the chart over one award card per seat. Recommended because pillar 1 (the
+  sea is real) is one picture from the board to the run.
+- **B The Quay**: the givers stand on the quay (pilot scenes) and ask, your pilots answer in their mood; seats are pilot
+  cards; pause is the lane as a column beside the paused world; the pilot who saw the event asks the vote.
+- **C The Ledger**: a sortable list with fit, pay and danger columns and a detail pane; seats as rows with a refusal
+  line; pause is a course strip; the vote rides in the HUD chip; the end board is a table with the pay itemised.
+Same content in all three: docked at Gullbone Landing; the Codex's four voyages by name (The Glassmere Shatter, The
+Tollmoor Crossing, Black Tide Rising, Ironmouth Holds) with the type only as a small label; givers Cass Morrow, Captain
+Theo Lark, Juno Rask, Marshal Edda Kroll (shown with their callsign's portrait); the default squad Sparrow, Squirrel,
+Dolphin fits 1 of 3 for Salvage (+10%). Marks: the seven class glyphs (outline), mood as three bars (Refuses a struck
+circle in the threat red), rank as one to three chevrons per verb, fit as three segments; no domain colour. In-game
+boards keep Rev 120 B (plate over the Ark, chip, feed) at the game's text sizes. `check_mockup.py` noise: A Board 128
+and A Seats 105 (the picked Rev 115 A line-up) are over the budget of 60; the in-game boards are within it.
+
+**Differs from the build**: none of it is built. The job board today is the Rev 113 sea page and crew popup (no giver,
+classes, fit or pay); seats show no class, mood or rank; pause has no map; there is no detour vote or role award.
+
+**Next**: after the pick, one round of every screen and state of the picked direction (locked jobs, a refusing pilot,
+solo and party votes, a tie, the Ark lost, joining at the next cell) and how the world reads in play (zones, cell
+crossings, the five events next door, rival arrivals).
+
+**Picked (Shombith, 2026-11-24)**: "For the board I like B / Seats can be mixture of A and B / Pause A / Vote B / Awards A
+/ I think we are missing more screens". The mix on every screen and state, with the missing screens, is Rev 134.
+
+## 227. Rev 134 mockups: the picked Milestone 2 Voyages UI on every screen and state, and how the world reads (2026-11-24, awaiting board approval)
+
+**Asked**: the Rev 133 pick (section 226), "I think we are missing more screens", and "the in game UI and world everything
+should be very well defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 134 - The picked Milestone 2 Voyages UI on every screen and state". Generator
+`Docs/MenuRedesignB/rounds/r134_voyages_m2_all.py` (builds on r133); copies `Docs/MenuRedesignB/board/R134*.dc.html`.
+22 boards in the order a run meets them, plus Notes:
+- Shell: Board (B, the quay), BoardRefuse (a pilot refuses Black Tide Rising, in the crew's reply and on the sail line),
+  Seats (A's hulls standing, B's pilots speaking under them, with mood and rank), SeatsRefuse (Set sail held until the
+  refusing pilot is swapped), Pilots (the picker: each pilot's mood for this job and rank in its verb, who refuses
+  dimmed, how the mood moves the AI's rung), Party (a friend still choosing, Set sail waits).
+- Run: Intro (the voyage's name, giver, squad), Crossing (a membrane names the cell), Event (lit next door + the feed),
+  Vote (B, party), VoteTie (one each, a friend did not press: the host wins), VoteSolo (one press; none presses on),
+  Detour, Rival (racing), Hostile (attacking the Ark, plate red), Joins (a friend takes the AI's seat at the next cell),
+  Pause (A), Dock (banking), Awards (A), Lost (moods drop).
+- World: WorldEvents (the five events next door as they read through a membrane; each shows in the world, the feed
+  and the pause chart; only a rival wears the threat red), WorldSea (the five zones with who you meet and the danger,
+  a lane as the chart draws it; danger is the sea's, never the clock).
+
+**Differs from the build**: none of it is built (see section 226).
+
+## 228. Rev 135 mockups: the full-screen HyperSea kept, and the vessel classes screen (2026-11-24; classes boards rejected, see 229)
+
+**Asked** (Shombith, on Rev 134): "We can build these. ... in the board in the first screen please make sure the fullscreen
+of hypersea feature stays, show me the screen which differentiates vessels as per their classes and what to choose and
+how effective they are in the missions. That screen show me before you start building".
+
+**On the canvas**: tab Voyages, "Rev 135 - Voyages: the full-screen HyperSea stays, and the vessel classes screen";
+copies `Docs/MenuRedesignB/board/R135*.dc.html`, generator `Docs/MenuRedesignB/rounds/r135_voyages_classes.py`.
+- **BoardFull**: Rev 134's quay board with the built Rev 111 Full screen control on its chart, and See every class (Y).
+- **FullScreen**: the HyperSea edge to edge as built (zoom row inside the map, + and -, Back from full screen, Hide),
+  now carrying the four givers on the right, their pins, your lane, the wreck, the bloom, The Rusted Grin, and the
+  picked voyage along the foot with Take the job.
+- **ClassesA**: the fleet by class, seven classes x four voyages (Best / Good / Poor), every vessel under its class.
+- **ClassesB (recommended)**: this voyage's shelf. Every vessel sorted Best / Good / Poor for the voyage you are on, what
+  each class does there, which vessels the AI can fly, your squad's fit and pay, and the one swap that lifts it
+  (Seat 3 Dolphin to Scarab: fit 1 to 2 of 3, pay 33 to 36). Recommended because it answers "what do I choose" for
+  the voyage in hand; A makes you find your column.
+- **ClassesPick**: the same shelf as the seat picker; in an AI seat the vessels with no voyage AI are dimmed ("Needs a person").
+- Effectiveness: Best = the giver asks for the class (adds to squad fit and the pay bonus), Good = does the work, no
+  bonus, Poor = little to do there. The table matches each giver's ask in the Voyage Codex (asserted in the generator).
+  A class is a label for voyages and never changes a kit.
+
+**Differs from the build**: the built Voyages tab has the full screen but no givers column or events on it, and no class
+screen at all; vessels have no voyage class in data yet (the class sort is the Milestone 2 design's, Brood Rush wins).
+
+**Rejected (Shombith, 2026-11-24)**: "I dont like any of them, there can be CTA try 2 more variations for the classes its too
+noisy and confusing", "Even the classes pick section", and "I already selected 134 for seats and pilots and
+classes/vessels should be another section following the same design principle no?" Rev 134's Seats and Pilots stand as
+picked; BoardFull and FullScreen stand.
+
+## 229. Rev 136 mockups: Vessels, a section of Your Ark in Rev 134's look (2026-11-24; Shombith picked E)
+
+**Asked**: the rejection above. **On the canvas**: tab Voyages, Rev 136; copies `Docs/MenuRedesignB/board/R136*.dc.html`,
+generator `Docs/MenuRedesignB/rounds/r136_voyages_vessels.py`. Rev 134's look kept: the voyage line on top, the hangar
+floor, hulls standing on it, one line under each, fit and pay along the foot, Lime only on the one CTA (Put Scarab in
+Seat 3 / Take the vessel).
+- **E One class on the floor** (EVessels, ESeat): a class's vessels stand on the floor; the seven classes run along the
+  foot, the giver's three brighter.
+- **F The wanted three on the floor** (FVessels, FSeat): the giver's three classes stand like three seats, each with its
+  other vessels as chips; the rest is one line and See all seven.
+- The Seat boards are the same section opened from Change vessel on a seat: what the AI cannot fly is dimmed.
+
+## 230. Rev 137 mockups: rival Arks and runaway crews, and how you beat them (2026-11-24; in game approved, built in its own thread)
+
+**Asked** (Shombith): "Lets make rival ark thats cooler and makes sense there can be runaway crews as well no problem both
+can be there and how do i defeat theses players?" **On the canvas**: tab Voyages, Rev 137; copies
+`Docs/MenuRedesignB/board/R137*.dc.html`, generator `Docs/MenuRedesignB/rounds/r137_voyages_rivals.py`.
+Chart (a rival Ark on its own lane, a runaway crew next door), ArkMeet (their Ark lit red in the world with its plate:
+hold, hull, escorts), ArkOpen (two escorts silenced, her hull open), ArkBreak (hull broken, the hold bursts as loose
+crystal, the crew turns back), Runaway (a runaway crew raids your drift), Rout (all three silenced at once: they drop
+their haul and run), Fall (the end board's rival lines, grudge, Rival Breaker). All AI crews in Milestone 2; PvP petals
+only. Rules for the build: a per-crew Ark / runaway flag; rout = all three silenced at the same moment; a rival Ark crew
+turns back when its Ark breaks. The voyage-build thread waits on this round for those rules.
+
+## 231. Rev 138 mockups: the final Voyages app shell, every screen and what you press (2026-11-24, awaiting board approval)
+
+**Asked** (Shombith): "I like E but why cant I see the vessels screenshots, so draw me a final round of the app shell and
+each screen and where would i click to get to the next screen or select vessels, pilots or anything else, I like in game
+you can start building on it on a separate thread"; "do not delete the old milestone 1 salvage mission we had keep it as
+well in the selection lot but do not update anything about it".
+
+**On the canvas**: tab Voyages, Rev 138; copies `Docs/MenuRedesignB/board/R138*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r138_voyages_shell_final.py`. Flow (every screen and every press between them), then each
+picked screen with numbered marks on what you press and what it opens: Board (five jobs: the four voyages and the
+Milestone 1 Crystal Run as it is today), Full (the HyperSea full screen), Seats, Vessels (E, from Seat 3, with the game's
+hangar previews from `Assets/_Graphics/Design Assests/Hangar`, uploaded to the canvas), Pilots, Party. Nothing picked was
+redrawn; the marks are the only addition. Tiger Moth has no hangar preview yet.
+
+**Differs from the build**: the built shell has no Vessels section, no class marks, no givers on the quay; the Crystal Run
+is unchanged. The in-game UI (Rev 134 run screens, Rev 137 rivals) was approved and is built in its own thread.
+
+**Picked (Shombith, 2026-11-24)**: "lets go build it".
+
+**Built, stage 1 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`)**: the voyage classes
+(`VoyageClass`, `VoyageClassesSO` in `Resources/Voyages/VoyageClasses.asset`, written by
+`Tools/Build/author_voyage_classes.py`, `--check`: the seven classes, their vessels, the three classes each M2 voyage kind
+wants; the Crystal Run wants none and stays as it was), the class glyphs (`VoyageGlyph` shapes 3-9), Vessels E
+(`VoyageVesselsPage`: the class's vessels standing on the hangar floor with their `PreviewImage`, the wanted line, the
+class row with LB / RB, the squad fit, Back and Take the vessel), and Your Ark's hooks (pressing a seat's hull opens
+Vessels; the class tag beside each vessel, muted when the voyage does not want it). Differs from the board: no "Pay 33 to
+36" (no pay bonus system exists yet); the previews are not faded at the edge; Change your seat (X) still opens the seat
+picker for pilot, element and artifact. Stage 2, the quay with givers and pilot mood and rank, waits on the givers and
+wanted classes per Codex voyage from the voyage-build thread.
+
+**Built, stage 2 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`, on the giver data of #2370)**: the
+quay (Rev 134 Board B as kept in Rev 138: `VoyageQuay`, laid out by `VoyageSeaPage` in the window): the jobs as 230 x 420
+cards along the top (the giver's portrait, the kind, the voyage's name, the classes it wants; the picked one with a cyan foot
+line), the map flat in the 620 x 420 chart with Full screen in its corner, the giver's ask with "Bring me" and See every
+class (Y, Vessels over the quay), Your crew says (each seat's face, line and mood mark), the squad fit, the pay and Take the
+job (A), which now opens Your Ark directly (Back from Your Ark returns to the quay; the briefing page stays reachable from
+the header only). Pilot mood (`PilotMood`, `VoyageMood.Of`: the voyage type's Keen / Reluctant / Refuse factions against
+the pilot's) shows on the quay and under each seat on Your Ark; a seat that refuses holds Set sail with "<pilot> refuses
+this voyage". Words in `VoyageQuaySO` (`Resources/Voyages/VoyageQuay.asset`). The Crystal Run card shows its own pilot and
+story, no classes, no mood, no fit. Differs from the board: no work-verb rank (no XP system yet), no "Docked at" line, no
+danger meter under the chart (the cell count only); the tilted table, zoom row and Open now column show in the full screen
+only.
+
+**Built, stage 3 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`; Shombith: "looks nothing like the frogma
+pages")**: the shell rebuilt to the Rev 138 boards and checked screen by screen in Amoebius beside the board renders. The
+full-screen HyperSea (`VoyageSeaFull`): the scale row, the jobs pinned at their places with giver, kind and classes (two at
+one place stand side by side), rival crews bound for the quay's places ("Also bound for ..."), wrecks and blooms from the
+living sea, the Work at column and the picked job's foot with Take the job; it opens framed on the jobs and the events.
+Your Ark (`VoyageArkPage`, `VoyageJobHeader`): the job header (giver, name, danger, sea, cells, for whom, WANTED), three
+seats each with its hull standing on the floor, vessel, class and element, the pilot's face, name and quote, mood and why,
+and the Set sail bar with squad fit, Ark domain and pay; pressing a pilot or Change wingmate opens Pilots. Vessels
+(`VoyageVesselsPage`, Vessels E): full page over the floor, the job header, the class's hulls standing in a row, the class
+tabs, Back and Take the vessel. Pilots (`VoyagePilotsPage`, new): the list with face, faction, why and mood, the picked
+pilot's scene with quote and mood, Take the seat and Back. Words in `VoyageQuaySO`. Differs from the board: no Saga /
+Episodes strip (Rev 138 draws none); no "Pay +10%" or zone names or stow ranks (no data); the pilot scene is the portrait.
+
 ## 235. Rev 142 mockups: the Toy Box with motion, open, switch, spawn and Navigate into the preview, four ways (2026-11-24, awaiting a pick)
 
 **Asked (Shombith, 2026-11-24):** "I want to redesign the toybox UI in a more innovative way, spawning or switching or
@@ -9301,3 +9471,66 @@ section, not a new Testing one. Differs from the board: no avatar circles (the n
 message's lines after the title, which a GitHub merge rarely has, so most cards are the title alone; "Try it" shows only
 when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
 `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 239. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
+
+**Asked** (Shombith, 2026-11-26, through the project coordinator): redesign the Voyages UI wherever roles touch it (the
+Vessels page, the seat picker, the class tags and the givers' recommendations), drawn on Frogma first. The roles board is
+final (https://claude.ai/artifact/Duwb9xJ7XdAykxMKAnMyFe; his JSON `/mnt/project-files/archetypes/board-2026-11-26.json`):
+Cultivator, Destroyer and Guardian are ROLES; Pumper, Builder, Burster / Sapper, Specialist, Nuke / Harraser, Zoner, Enhancer
+are ARCHETYPES; each vessel has a primary, a secondary and sometimes a tertiary archetype. They replace the seven Milestone 2
+classes.
+
+**On the canvas**: tab Voyages, "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways";
+copies `Docs/MenuRedesignB/board-v1/R146*.dc.html` (the picked A is also on Frogma v2, `board/R146A.dc.html`), generator `Docs/MenuRedesignB/rounds/r146_voyages_roles.py <root> 146`.
+The canvas held 508 of its 512 files, so each option is ONE tall board (1920 x 3240: the quay, Your Ark, Vessels from
+Seat 2, stacked); the compare and notes boards stay here (`--with-notes` writes them). The picked Rev 138 screens are kept;
+only what the classes did is redrawn, and difficulty is 1-9 (Rev 138's four-step sea bar is gone). The ask and fit rule
+come from the gameplay thread (2026-11-26): three seats, each one archetype (Salvage: Nuke, Sapper, Harraser; Escort:
+Enhancer, Harraser, Nuke; Bounty: Harraser, Specialist, Sapper; Hold the Core: Pumper, Burster, Sapper; the Crystal Run
+asks for no one); a vessel meets a seat fully on its primary, half on a secondary or tertiary; squad fit 0-3 in halves
+(Sparrow, Squirrel, Dolphin: 2.5). Only the three role glyphs (Rev 133's sprout, star and shield) are drawn; archetypes are
+words.
+- **A Seat asks (recommended)**: the giver asks for three archetypes, each with a reason, and your squad answers beside
+  each with a full or half ring; the job cards list the three archetypes; each seat on Your Ark wears "Fills <archetype>"
+  above the hull and the vessel's archetypes beside its name; Vessels opens on the seat's ask (vessels that lead with it on
+  the floor, those that have it second beside them, one line of counters, nine tabs under three roles).
+- **B Know the crew**: the giver names the rival crew's three vessels and their archetypes and asks for what counters each;
+  each seat names the rival it answers; Vessels picks by a counter wheel of the nine archetypes (arrows: what it counters,
+  what counters it).
+- **C Plain words**: the ask is one sentence ("Bring me a Nuke, a Sapper and a Harraser") with one line on the squad's fit;
+  seats say the ask they fill in words under the pilot; Vessels is a list of the nine under their roles with how many
+  vessels lead with each.
+- Recommended A: every screen answers the one question (which seat fills which ask, fully or half). B puts a rival crew on
+  every job, which only Bounty and the rival voyages have; C hides the half fit.
+- `check_mockup.py` noise fails on all three as it does on the picked R138 boards (the nav and sea chrome); kept equal.
+- Open: no vessel leads with Zoner; no starter (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish) leads with a
+  Guardian archetype; starters carry no mark; Tiger Moth has no hangar preview.
+
+**Differs from the build**: `VoyageClassesSO`, the class glyphs, the class tags on Your Ark, the class row in Vessels E and
+the quay's "Bring me" classes all give way to the archetypes; the data layer (`VesselRole`, `VesselArchetype`,
+`VoyageArchetypesSO`) is built by the gameplay thread "Redesign voyages around roles and archetypes", and this round's
+screens build on it after the pick.
+
+**Picked** (Shombith, 2026-11-26): "Lets go with A, also the hypersea map UI does not show up in the minimized board of the
+voyages."
+
+**Built** (2026-11-26, on the data layer of PR #2406):
+- Quay (`VoyageQuay`): each job card stacks its three asked archetypes (role glyph and name), the Crystal Run says "Asks
+  for no one"; under the giver's words, "Bring me" and one row per asked seat: the archetype, the giver's reason (the type's
+  `Reasons`; a named voyage's swapped seat says the crew it counters), and at the right under "Your squad" the vessel that
+  fills it with a met mark (`VoyageMetMark`: ring and dot whole, half or none) and ", half" when it is a second or third
+  archetype. Which vessel fills which seat is `VoyageSeatFill.Assign` (the best assignment `VesselArchetypes.Fit` totals,
+  ties in squad order). See every archetype (Y) moved under Your crew says, as the board stands it.
+- The chart's foot is "3 cells · Difficulty 4". The live map: `VoyageSeaPage` faded the window's table with the full-screen
+  ease (`alpha = e`), so the map was invisible while the quay stood; the table now stays drawn behind the chart (it takes
+  presses only once open) and the chart's panel turns clear over it (`VoyageQuay.LiveMap`), its drawn lane standing down.
+- Your Ark / Vessels header (`VoyageJobHeader`): a nine-segment difficulty meter and "Difficulty N" (1-9), "ASKS FOR" and
+  the asked archetypes with their role glyphs.
+- Your Ark (`VoyageArkPage`): a "Fills <archetype>" chip over each hull's top left ("half: its second" when partial; "Fills
+  no seat asked" when the vessel fills none), and the vessel's archetypes beside its name, the primary first.
+- Vessels (`VoyageVesselsPage`): opens on the archetype the seat fills (else the first unmet ask, else its primary); the
+  vessels that lead with it on the floor (archetypes and "Meets the seat fully." / "by half."), the ones with it second or
+  third as tiles at the right ("In this seat now" on the seat's vessel), the archetype's line with "Counters ..." and
+  "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
+  leads with), the fit change in the bar and "TAKE <VESSEL>".

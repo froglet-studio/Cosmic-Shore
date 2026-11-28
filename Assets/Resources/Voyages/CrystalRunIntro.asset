@@ -49,7 +49,7 @@ MonoBehaviour:
     FromDistance: 3.5
     ToDistance: 4.5
     LookAhead: 6
-    Title: "CRYSTAL RUN"
+    Title: "{voyage}"
     Line: "{objective}"
   - Subject: 4
     Seconds: 2.4
@@ -107,6 +107,7 @@ MonoBehaviour:
       Data4: 0
     Path: 
   goWord: GO
+  unnamedVoyageTitle: CRYSTAL RUN
   skipHint: Hold B to skip
   touchSkipHint: Hold here to skip
   skippableAfterFirstRun: 1
