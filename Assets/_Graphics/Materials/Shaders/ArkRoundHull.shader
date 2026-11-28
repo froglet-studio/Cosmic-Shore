@@ -38,6 +38,7 @@ Shader "CosmicShore/Ark Round Hull"
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
             half4 _HullFace, _HullRim, _PanelFace, _PanelRim, _PanelSheen;
@@ -113,7 +114,14 @@ Shader "CosmicShore/Ark Round Hull"
                     col = _DarkFace.rgb * (0.5 + 0.4 * lam);
                 else                 // domain trim
                     col = _TrimFace.rgb * (0.35 + 0.9 * lam + 0.25 * fil) * tone + _TrimRim.rgb * 0.9 * f4;
-                return half4(col * _Brightness, 1.0h);
+                col = max(col * _Brightness, 0.0);
+                // The page writes its colour straight to the screen (three.js, no output encoding). This project renders
+                // in linear space and encodes the output to sRGB, which would lift the page's near-blacks to grey, so
+                // undo that encoding here and the screen shows the page's numbers.
+            #if !defined(UNITY_COLORSPACE_GAMMA)
+                col = SRGBToLinear(col);
+            #endif
+                return half4(col, 1.0h);
             }
             ENDHLSL
         }

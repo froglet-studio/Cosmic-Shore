@@ -134,6 +134,8 @@ and the Domain slot the domain's ship material, which the game's lighting drew p
 - one line per material, from the page: hull, panel, steel, dark and the domain trim, with the page's colours
   (stored in the material as sRGB of the page's linear values);
 - double sided, lit from the side you see.
+- the page writes its colour straight to the screen, and this project renders in linear space and encodes to sRGB,
+  so the shader undoes that encoding at the end (`SRGBToLinear`); without it the near-blacks would come out grey.
 
 The model says what each face is in its vertex colour (`ArkKind`, a byte colour per corner written by `ark_round.py`):
 red is the kind / 4 (0 hull, shell and gold; 1 panel and truss; 2 steel; 3 dark; 4 trim and glow) and green the
