@@ -27183,7 +27183,17 @@ shader never compiled by Unity. Reference compile only.
 - [ ] The hull is black and reads like the concept page's game look (dark plates, grey rims and steel catching the light), not pale or white.
 - [ ] Change the domain through all six (Fire, Gold, Lime, Jade, Blue, Ruby): the body stays black, only the trim takes the domain colour.
 - [ ] `ArkRound.fbx` reimports with its `ArkKind` vertex colours (`ArkRoundModelTests.Model_CarriesWhatEachFaceIs_ForTheHullShader` passes).
-- [ ] The stern has one exit, at the top; the three launches leave it side by side without meeting, and nothing launches into a wall where the other two exits were.
+- [ ] ~~The stern has one exit, at the top~~ (superseded the same day by round 17, below).
+
+2026-11-28, round 17 (Shombith: "One exit should be the one big tube that we did in the older variations"): the big
+tube runs straight down the axis and out of the middle of the booster, ringed by eight equal bells; no hall, no side
+exit. `ArkRound.fbx` rebuilt by bpy; never imported. Reference compile only; the solid was checked outside Unity against
+every socket and the launch pads.
+
+- [ ] Look up the stern: the tube's mouth is in the middle of the eight bells, and you can see straight up the tube.
+- [ ] The three launches leave the tube's mouth side by side without meeting, and clear the bells.
+- [ ] Fly in at the gap and straight out of the stern with the Squirrel, Dolphin and Sparrow: nothing stops you, and the cameras follow.
+- [ ] The eight streams leave the eight bells and the bells vector with the turns (no centre bell any more).
 
 ## The Goby never flies: it only darts perch to perch (2026-11-24)
 

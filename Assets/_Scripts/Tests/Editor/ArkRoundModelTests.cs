@@ -205,33 +205,30 @@ namespace CosmicShore.Tests
         public void Solid_IsOpenWhereTheSquadFlies_AndClosedWhereTheHullIs()
         {
             Vector3 A(float x, float y, float z) => ArkRoundSolid.FromArtifact(new Vector3(x, y, z));
-            // Open: the tube, the hall, every exit along its length, the gap's water, the sea around.
+            // Open: the one big tube from its lip to its mouth in the booster, the gap's water, the sea around.
             foreach (var (name, p) in new[]
                      {
                          ("the tube at its lip", A(5f, 0f, 0f)), ("the tube mid-hull", A(-30f, 0f, 0f)),
-                         ("the junction hall", A(-77.5f, 0f, 0f)), ("the gap", A(15f, 12f, 0f)), ("the sea above", A(-30f, 60f, 0f)),
+                         ("the tube by the stern", A(-77.5f, 0f, 0f)), ("the gap", A(15f, 12f, 0f)), ("the sea above", A(-30f, 60f, 0f)),
                      })
                 Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"{name} is solid");
-            var hall = ArkRoundSolid.HallCentre;
-            Assert.AreEqual(1, ArkRoundSolid.ExitCount, "one exit tube (Shombith, 2026-11-28)");
-            for (int k = 0; k < ArkRoundSolid.ExitCount; k++)
+            // Round 17 (Shombith, 2026-11-28): "One exit should be the one big tube" - straight out of the booster.
+            var lip = ArkRoundSolid.TubeLip;
+            var mouth = ArkRoundSolid.TubeMouth;
+            for (float s = 0f; s <= 1f; s += 0.05f)
             {
-                var end = ArkRoundSolid.ExitEnd(k);
-                for (float s = 0f; s <= 1f; s += 0.1f)
-                {
-                    var p = ArkRoundSolid.FromArtifact(Vector3.Lerp(hall, end, s));
-                    Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"exit {k} is blocked at {s:0.0} of its length");
-                    Assert.IsTrue(ArkRoundSolid.InPassage(p), $"exit {k} at {s:0.0} is outside the passage");
-                }
+                var p = ArkRoundSolid.FromArtifact(Vector3.Lerp(lip, mouth, s) + new Vector3(0f, 3f, 0f));
+                Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"the tube is blocked at {s:0.00} of its length");
+                Assert.IsTrue(ArkRoundSolid.InPassage(p), $"the tube at {s:0.00} is outside the passage");
             }
-            for (float x = -70f; x <= 10f; x += 5f)
-                Assert.IsTrue(ArkRoundSolid.InPassage(A(x, 0f, 0f)), $"the tube is not passage at nose x {x}");
+            Assert.Greater(ArkRoundSolid.Distance(A(mouth.x - 6f, 0f, 0f)), 0f, "the water just aft of the tube's mouth is solid");
 
             // Closed: the omni crystal, a deck, the booster, the nose dome.
             foreach (var (name, p) in new[]
                      {
                          ("the omni crystal", A(21f, 0f, 0f)), ("a deck", A(-25f, 12f, 0f)),
                          ("the booster", A(-90f, 0f, 15f)), ("the nose dome", A(62.6f, 0f, 0f)),
+                         ("the waist round the tube", A(-78f, 12f, 0f)), ("a bell round the tube's mouth", A(-96f, 12.6f * Mathf.Cos(Mathf.PI / 8f), 12.6f * Mathf.Sin(Mathf.PI / 8f))),
                      })
                 Assert.Less(ArkRoundSolid.Distance(p), 0f, $"{name} is open water");
             Assert.IsFalse(ArkRoundSolid.InPassage(A(21f, 0f, 0f)), "the crystal is in the passage");
@@ -283,9 +280,9 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(byName.TryGetValue($"hangar.exit.{s}", out var exit), $"no hangar.exit.{s}");
                 var padLocal = root.InverseTransformPoint(pad.position);
                 var exitLocal = root.InverseTransformPoint(exit.position);
-                Assert.IsTrue(ArkRoundSolid.InPassage(padLocal), $"launch pad {s} at {padLocal} is not inside its exit");
+                Assert.IsTrue(ArkRoundSolid.InPassage(padLocal), $"launch pad {s} at {padLocal} is not inside the tube");
                 Assert.Greater(ArkRoundSolid.Distance(padLocal), 0f, $"launch pad {s} is inside the hull");
-                Assert.Less(exitLocal.z, padLocal.z, $"exit {s} is not aft of its pad: the squad would launch forward into the hall");
+                Assert.Less(exitLocal.z, padLocal.z, $"exit {s} is not aft of its pad: the squad would launch forward up the tube");
             }
         }
 

@@ -20,10 +20,10 @@ THE SHIP (the artifact's frame: x the nose axis, y up; the round Ark is radially
   the hull          the hull's head (the walkways land on it), five decks on the tube, each turning against the next
                     (deck.0..4, alternating), the tube showing between them; three long pods on cables orbiting outside
                     (pods); the stern cap, wider than the middle
-  the tube          hollow from its lip in the gap to the junction hall at the stern; ONE straight exit (the top one,
-                    round 16) runs out of the hall through the stern, the squad's launch tube (hangar.slot.0..2 wait in it
-                    one behind the other, hangar.exit.0..2 at its mouth)
-  the booster       a skirt, a big bell and seven round it (engine.0 the big one, engine.1..7), each vectoring a little
+  the tube          ONE big tube, hollow and straight from its lip in the gap down the axis and out of the middle of the
+                    booster (round 17: the older rounds' bore); its stern end is the squad's launch tube
+                    (hangar.slot.0..2 wait in it one behind the other, hangar.exit.0..2 just aft of its mouth)
+  the booster       a skirt and eight bells in a ring round the tube's mouth (engine.0..7), each vectoring a little
                     with the turn (the takes) and leaving its own stream in the domain's colour (Trail 3; the game draws
                     the streams from the rig table's `trails`)
 Every prism is the game's block prism. Super-shielded lead (the front of every deck run, the pods' leading ends, the
@@ -83,7 +83,11 @@ def build(ctx):
     g = geometry()
     K = g["consts"]
     XB, CX, STERN = K["XB"], K["CX"], K["STERN"]
-    BELL_BIG, BELL_RING, BELL_R, BELL_L, BIG_L = 6.6, 13.2, 4.0, 9.0, 12.0   # booster(): bell(c, rr, L, n)
+    # booster(): with the bore (round 17) eight bells bell(c, 4.2, 9, 24) round the tube at 12.6, no big one in the middle.
+    # BIG_L is the old big bell's length, kept only as the scale's reference so the model's size and origin (and so
+    # ArkRoundSolid.Scale / CentreX and every number tuned to them) did not move when the big bell went.
+    assert K["BORE"], "ark_round.py builds the bored booster (round 17)"
+    BELL_RING, BELL_R, BELL_L, BIG_L = 12.6, 4.2, 9.0, 12.0
     flat, mats = g["polys"], g["mats"]
     nose_x, i = -1e9, 0                              # the front gate's slabs; the jets end at the big bell's mouth
     while i < len(flat):
@@ -134,10 +138,10 @@ def build(ctx):
     for k, m in enumerate(decks):
         bone_of_motion[m] = "deck.%d" % k
 
-    bells = [("engine.0", [XB, 0.0, 0.0], BELL_BIG, BIG_L)]
-    for k in range(7):
-        t = (k + 0.5) * 2 * math.pi / 7
-        bells.append(("engine.%d" % (k + 1), [XB, BELL_RING * math.cos(t), BELL_RING * math.sin(t)], BELL_R, BELL_L))
+    bells = []
+    for k in range(8):
+        t = (k + 0.5) * 2 * math.pi / 8
+        bells.append(("engine.%d" % k, [XB, BELL_RING * math.cos(t), BELL_RING * math.sin(t)], BELL_R, BELL_L))
 
     def static_part(mt, pts):
         cx = sum(p[0] for p in pts) / len(pts)
@@ -214,20 +218,19 @@ def build(ctx):
     oc = P(om["c"])
     bones.append(B("omni.ring", tuple(oc), tuple(oc + ax * 8.0), parent="hull"))
     bones.append(B("omni", tuple(oc), tuple(oc + Vector((0, 0, 10.0))), parent="omni.ring"))
-    # the launch tube: round 16 (Shombith, 2026-11-28: "I want one exit tube instead of three") keeps the top exit.
-    # The three formation slots wait in it one behind the other, port deepest, and leave by its mouth a little apart
-    # (port and starboard to their own sides, top on the line), so nobody launches through a vessel still waiting.
-    assert len(K["BRANCH"]) == 1, K["BRANCH"]
-    b = K["BRANCH"][0]
-    JC = K["JC"]
-    d = D(b["D"])
+    # the launch tube: round 17 (Shombith, 2026-11-28: "One exit should be the one big tube that we did in the older
+    # variations"): the big tube's own stern end, straight out of the booster. The three formation slots wait in it one
+    # behind the other, port deepest, and leave by its mouth a little apart (port and starboard to their own sides, top
+    # on the line), so nobody launches through a vessel still waiting.
+    assert not K["BRANCH"], K["BRANCH"]
+    d = D([-1.0, 0.0, 0.0])                            # aft, along the axis
     side_axis = Vector((1.0, 0.0, 0.0))                 # Blender +X is the pilot's left: port
     lateral = {0: 1.0, 1: -1.0, 2: 0.0}
-    depth = {0: 0.40, 1: 0.55, 2: 0.70}
-    spread = 0.35 * K["RB"] * S
+    pad_x = {0: -64.0, 1: -70.0, 2: -76.0}            # artifact x: inside the tube, behind the last deck
+    spread = 0.35 * K["RT"] * S
     for s in (0, 1, 2):
-        pad = P([JC[k] + b["D"][k] * b["L"] * depth[s] for k in range(3)]) + side_axis * (lateral[s] * spread)
-        e = P(b["E"]) + side_axis * (lateral[s] * spread)
+        pad = P([pad_x[s], 0.0, 0.0]) + side_axis * (lateral[s] * spread)
+        e = P([XB - 3.0, 0.0, 0.0]) + side_axis * (lateral[s] * spread)
         bones.append(B("hangar.slot.%d" % s, tuple(pad), tuple(pad + d * 6.0), parent="hull"))
         bones.append(B("hangar.exit.%d" % s, tuple(e), tuple(e + d * 6.0), parent="hull"))
     arm = rig.build_armature(ARMATURE, bones)
@@ -239,7 +242,7 @@ def build(ctx):
     # up); +Z swings it toward -X, the pilot's right. Thrust pushes the stern opposite the exhaust, so the nose turns
     # toward where the nozzles point. For a roll the bells on the right tilt up and those on the left down.
     jets = [b[0] for b in bells]
-    lat = {nm: P(c).x / (BELL_RING * S) for nm, c, rr, ln in bells}   # +1 far left .. -1 far right, 0 the big one
+    lat = {nm: P(c).x / (BELL_RING * S) for nm, c, rr, ln in bells}   # +1 far left .. -1 far right
     poses = {
         "pitchup": {e: (PITCH, 0, 0) for e in jets},
         "pitchdown": {e: (-PITCH, 0, 0) for e in jets},
