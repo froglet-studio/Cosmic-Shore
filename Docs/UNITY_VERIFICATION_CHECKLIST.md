@@ -27559,3 +27559,14 @@ Refcompile: 0 errors in project code. No Unity editor ran; `MaelstromOneTeamFiel
 - [ ] Maelstrom card: put yourself and every AI on one domain. Start goes off with "Put a pilot on a second team to start."; move one pilot to another team and Start comes back. Any other card still starts with one team.
 - [ ] Two humans, Maelstrom: the host presses Start, then the guest moves so everyone is on one team before the launch. The hub logs the backstop warning and the last AI flies for another team.
 - [ ] Win a Maelstrom, press Main Menu on the summary (host): the loading splash covers the screen until the menu is up, and no arena objects are seen unloading. Same from the hub between rounds, and as a guest.
+
+## The tester What's New window and its greeting (2026-11-29, claude/project-thread-lrazl1)
+
+FrogletTools > QA > What's New (Frogma Rev 148 A, `Docs/MENU_REDESIGN_B.md` section 238). Not run in the Unity editor:
+the reference compile (editor config) has 0 errors in the new files, and `TesterWhatsNewFeedTests` (9 tests) passed
+under .NET 8 outside Unity, with the feed parser also run against the real bleeding-edge log.
+- [ ] Open FrogletTools > QA > What's New: the feed reads within a few seconds without freezing the editor (the fetch runs off the main thread), grouped by day, newest first, each card with time, who, title, Where and the PR number.
+- [ ] Essentials hides tool-only merges and folds each day's fixes into "Show N fixes from this day"; Everything shows them all; the PR number opens the pull request on GitHub.
+- [ ] Mark a card (it fades, the dot goes), unmark it; Remove a card (it moves to Removed), Restore it. Close and reopen Unity: the marks and removals are still there.
+- [ ] Close the window, then restart Unity after a new merge lands on bleeding-edge: the greeting shows once with "Show me" and "Later"; a restart with nothing new, or with only a tools merge, does not greet. Switch "Greet me when Unity opens" off in the footer: no greeting on the next start.
+- [ ] Light editor skin: the cards and text stay readable.

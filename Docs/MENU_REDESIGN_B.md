@@ -9219,7 +9219,7 @@ again, one section per round, oldest first, three boards to a row. Images were c
 boards point at the copies.
 
 
-## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29, awaiting a pick)
+## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29; Shombith picked A, built)
 
 **Asked (Shombith, 2026-11-28):** "I want to create a new tester whats new updated or added kind of a tool ... it should
 be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge. Pull up
@@ -9251,3 +9251,14 @@ template so entries can say where to go (no PR carries one today).
 
 **Differs from the build:** nothing is built. The picked option becomes an editor window under
 `FrogletTools > Testing > What's New` (`Docs/TOOLING.md`), Shombith's tooling area.
+
+**Picked (Shombith, 2026-11-28):** "Lets do A".
+
+**Built (2026-11-29, `claude/project-thread-lrazl1`):** `FrogletTools > QA > What's New` (`Assets/_Scripts/Editor/QA/`:
+`TesterWhatsNewWindow` draws the Feed, `TesterWhatsNewFeed` turns the bleeding-edge log into changes and holds the rules,
+`TesterWhatsNewSource` fetches and reads off the main thread, `TesterWhatsNewState` keeps the tester's marks, removals and
+last look in EditorPrefs, `TesterWhatsNewStartup` and `TesterWhatsNewGreeting` are the start-up greeting). Under the QA
+section, not a new Testing one. Differs from the board: no avatar circles (the name only); "What it changes" shows the merge
+message's lines after the title, which a GitHub merge rarely has, so most cards are the title alone; "Try it" shows only
+when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
