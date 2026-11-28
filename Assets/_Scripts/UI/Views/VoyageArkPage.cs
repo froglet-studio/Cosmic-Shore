@@ -257,7 +257,7 @@ namespace CosmicShore.UI
             view.ClassRest.overflowMode = TextOverflowModes.Overflow;
             view.ClassGlyph.gameObject.SetActive(false);
 
-            // Rev 146 A ("Seat asks", section 236): a chip over the hull's top left naming the asked archetype the vessel
+            // Rev 146 A ("Seat asks", section 239): a chip over the hull's top left naming the asked archetype the vessel
             // fills, its met mark first ("Fills Sapper"; "Fills Harraser  half: its second").
             view.Chip = At("Fills", 0f, FillsY - SeatY, 300f, 30f, c);
             _kit.Box(view.Chip, VoyageKit.Fade(_kit.Popup, 0.92f), VoyageKit.Fade(_kit.Outline, 0.9f));

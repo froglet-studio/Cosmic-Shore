@@ -10,7 +10,7 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// The job over Your Ark and Vessels (Frogma Rev 138 Seats and Vessels): the giver's picture (44 x 52), the voyage's
-    /// name (20), the difficulty meter (nine segments, one lit per level of 1-9; Rev 146 A, section 236), "Difficulty 4" and
+    /// name (20), the difficulty meter (nine segments, one lit per level of 1-9; Rev 146 A, section 239), "Difficulty 4" and
     /// "3 cells · for &lt;giver&gt;" (15, Sub) at the left; ASKS FOR and the archetypes the job asks for (role glyph 18,
     /// name 17) at the right. Laid out in the page's own units from its top left
     /// (<see cref="VoyageKit.At"/>); every word is an authored field (<see cref="VoyageQuaySO"/>, <see cref="VoyageArchetypesSO"/>).
