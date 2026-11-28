@@ -9199,7 +9199,13 @@ with a game-set choice added; all three are live (press a choice, an intensity, 
 drawn from it by the existing bag, and the lobby intensity still caps each round's own roll. All games includes the Party
 cards (Scurry, Scarab Scramble).
 
-**Differs from the build:** today the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
+**Picked (Shombith, 2026-11-28): "Build A".** Built the same day: `MaelstromGameSet`, `MaelstromGameSets` (the
+rules), `MaelstromDataSO.Deal` / `GameSetSizes` / `CuratedSquad`, `MaelstromGameSetChip`, the panel's Games row,
+intensity counts and Deal again, the pool as "This Maelstrom deals", and the footer's set chip, authored by
+`author_menu_configure.py` (Games section above Intensity, the format rows two by two to give it room). Awaiting
+in-editor approval.
+
+**Differs from the build:** before this, the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
 `maelstrom_tiers.py`, 2026-11-16); this replaces them with a random set of the chosen category, so the build goes into
 Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
 `author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
