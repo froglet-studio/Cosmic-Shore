@@ -102,8 +102,11 @@ namespace CosmicShore.ScriptableObjects
         string aiCanFly = "The AI can fly it.";
         [SerializeField, Tooltip("Under a vessel the AI cannot fly when Vessels opens from an AI seat.")]
         string needsPerson = "Needs a person in the seat.";
-        [SerializeField, Tooltip("On the floor when none of the role's vessels is in your hangar. Token {role}.")]
-        string noneOwned = "No {role} in your hangar yet.";
+        [SerializeField, Tooltip("On the floor when no vessel of the fleet leads with the archetype yet. Token {role} (the archetype's name).")]
+        string noneOwned = "No vessel leads with {role} yet.";
+        [SerializeField, Tooltip("Under a vessel the board gives the archetype that is not in your hangar yet (shown dimmed, " +
+                                 "not takeable).")]
+        string notOwned = "Not in your hangar yet.";
         [SerializeField, Tooltip("At the foot when the pick changes the squad's fit. Tokens {from} and {to}.")]
         string fitChange = "Squad fit {from} to {to} of 3";
         [SerializeField, Tooltip("At the foot when the pick leaves the squad's fit as it is. Token {fit}.")]
@@ -175,6 +178,7 @@ namespace CosmicShore.ScriptableObjects
         public string AiCanFly => aiCanFly;
         public string NeedsPerson => needsPerson;
         public string NoneOwned => noneOwned;
+        public string NotOwned => notOwned;
         public string FitChange => fitChange;
         public string FitSame => fitSame;
         public string CounterLine => counterLine;

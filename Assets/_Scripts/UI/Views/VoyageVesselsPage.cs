@@ -459,7 +459,7 @@ namespace CosmicShore.UI
         {
             _shown.Clear();
             _also.Clear();
-            _rules.Offer(VoyageSeats.Vessel, squad, _seat, _offered);
+            _rules.OfferEvery(squad, _seat, _offered);
             if (!_archetypes) return;
             var role = _archetypes.EntryOf(VesselArchetypes.RoleOf(_class));
             if (role != null)
@@ -483,7 +483,13 @@ namespace CosmicShore.UI
         /// <summary>Whether the seat can take <paramref name="vessel"/>: yours takes any; an AI seat only one the AI can
         /// fly (<see cref="ArkEscortRoles.HasRole"/>).</summary>
         bool CanTake(SavedSquad squad, VesselClassType vessel) =>
-            squad != null && (VoyageOpenCard.IsMySeat(squad, _seat) || ArkEscortRoles.HasRole(vessel));
+            squad != null && Owned(vessel) && (VoyageOpenCard.IsMySeat(squad, _seat) || ArkEscortRoles.HasRole(vessel));
+
+        /// <summary>Whether <paramref name="vessel"/> is in the player's hangar; the page shows the rest dimmed.</summary>
+        bool Owned(VesselClassType vessel) => _rules.VesselOf(vessel) is { } v && !v.IsLocked;
+
+        /// <summary>The line under a vessel that cannot be taken: not in the hangar, or the AI cannot fly it.</summary>
+        string WhyNot(VesselClassType vessel) => Owned(vessel) ? _archetypes.NeedsPerson : _archetypes.NotOwned;
 
         public void Refresh()
         {
@@ -521,7 +527,7 @@ namespace CosmicShore.UI
                 _rules.SetHull(view.Hull, VoyageSeats.HullOf(vessel));
                 VoyageKit.Set(view.Name, o.Name);
                 view.Rule.color = picked ? _kit.Cyan : VoyageKit.Fade(_kit.Outline, 0.6f);
-                VoyageKit.Set(view.Line, can ? Join2(ArchetypeList(o.Vessel), MeetsLine(o.Vessel)) : _archetypes.NeedsPerson);
+                VoyageKit.Set(view.Line, can ? Join2(ArchetypeList(o.Vessel), MeetsLine(o.Vessel)) : WhyNot(o.Vessel));
                 view.Group.alpha = can ? 1f : DimAlpha;
                 view.Button.interactable = can;
                 Press(view.Button, o.Vessel);
@@ -543,7 +549,7 @@ namespace CosmicShore.UI
                 _rules.SetHull(tile.Hull, VoyageSeats.HullOf(_rules.VesselOf(o.Vessel)));
                 VoyageKit.Set(tile.Name, o.Name);
                 tile.Met.Set(0.5f, _kit.Light);
-                VoyageKit.Set(tile.Note, here ? _archetypes.InSeat : null);
+                VoyageKit.Set(tile.Note, here ? _archetypes.InSeat : can ? null : WhyNot(o.Vessel));
                 tile.Edge.enabled = picked || here;
                 tile.Edge.Solid(picked ? _kit.Cyan : VoyageKit.Fade(_kit.Outline, 0.8f));
                 tile.Group.alpha = can ? 1f : DimAlpha;
