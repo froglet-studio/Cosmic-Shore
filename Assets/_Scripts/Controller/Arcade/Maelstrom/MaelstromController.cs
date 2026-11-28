@@ -540,9 +540,9 @@ namespace CosmicShore.Gameplay
             int ceiling = Mathf.Clamp(_tournament.IntensityCeiling <= 0 ? 1 : _tournament.IntensityCeiling, 1, 4);
 
             // The lobby's intensity does TWO things: it caps each game's own intensity, and it
-            // picks WHICH bucket of games is dealt (MaelstromDataSO.IntensityTiers: 1 Beginner,
-            // 2 Great, 3 Good, 4 Floor - exclusive, not a ladder). An un-authored or empty bucket
-            // returns the whole queue, so the mode can always draw.
+            // sets how many games of the host's game set are dealt (MaelstromDataSO.GameSetSizes:
+            // 6, 8, 9, all; Shombith 2026-11-28). The launch panel deals the set; a launch that
+            // never went through it is dealt here, so the mode can always draw.
             var drawable = _tournament.GamesForIntensity(ceiling);
             if (drawable.Count == 0) return false;
 
