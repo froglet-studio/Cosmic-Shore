@@ -111,6 +111,15 @@ namespace CosmicShore.Core
         // request while it runs is dropped (ReturnToMainMenu). Cleared when any scene arrives.
         float _menuReturnStartedAt = -1f;
 
+        /// <summary>
+        /// True from <see cref="ReturnToMainMenu"/> until Menu_Main has loaded. The splash lifts on
+        /// the next <c>OnClientReady</c>, and the scene being LEFT can still raise one (the Maelstrom
+        /// hub raises it on Start and again for each vessel its hub spawns), which lifted the veil
+        /// over an arena still tearing down (Shombith, 2026-11-28). While this is set, only a ready
+        /// in the menu itself lifts it.
+        /// </summary>
+        bool _menuReturnPending;
+
         [Header("Return to menu")]
         [Tooltip("While the host's return to the menu is loading, a second request for it is dropped for this many " +
                  "seconds (unscaled). Two at once start two scene loads: Netcode refuses the second, which then " +
@@ -197,6 +206,7 @@ namespace CosmicShore.Core
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
             if (scene.name == menuScene)
             {
+                _menuReturnPending = false;
                 _sceneTransitionManager?.SetFadeImmediate(1f);
 
                 // Game→menu return (host AND clients — both run sceneLoaded): hold the
@@ -262,6 +272,7 @@ namespace CosmicShore.Core
             // A game launch must never inherit a menu-return settle hold that was armed
             // but not yet consumed - game entries fade in on their own flow.
             _holdVeilForMenuSettle = false;
+            _menuReturnPending = false;   // nor a menu return that never arrived
 
             // Clear any saved modal return state so no stale modal reopens after the game.
             // The ScreenSwitcher in Menu_Main reads these keys on Start() and would
@@ -321,6 +332,9 @@ namespace CosmicShore.Core
         void FadeFromSplashOnReady()
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-8] [SceneLoader] FadeFromSplashOnReady - OnClientReady fired!");
+            // A ready raised by the scene being left: keep waiting for the menu's own.
+            if (_menuReturnPending) return;
+
             gameData.OnClientReady.OnRaised -= FadeFromSplashOnReady;
             FadeFromSplashWhenSettled().Forget();
         }
@@ -434,6 +448,7 @@ namespace CosmicShore.Core
             // idempotent helper arms the fade-back on the next OnClientReady (the menu autopilot vessel).
             // Done before the client-defer guard so clients fade too.
             _sceneTransitionManager?.SetFadeImmediate(1f);
+            _menuReturnPending = true;
             ArmSplashFadeOnNextClientReady();
 
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";

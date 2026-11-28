@@ -1117,6 +1117,10 @@ namespace CosmicShore.UI
 
             RefreshAIPreviewChips(total - humans);
             RefreshSeatLineup();
+
+            // Every roster change (a domain pick, an AI placed or kicked) lands here, and the
+            // Maelstrom's one-team rule reads the roster.
+            RefreshStartAvailability();
         }
 
         /// <summary>
@@ -2010,6 +2014,12 @@ namespace CosmicShore.UI
                 return;
             }
 
+            if (IsOneTeamMaelstrom())
+            {
+                _activePanel.SetStartAvailable(false, oneTeamStartReason);
+                return;
+            }
+
             if (SelectionHoldsStart(out var selectionReason))
             {
                 _activePanel.SetStartAvailable(false, TemplateText.Fill(selectionReason));
@@ -2674,6 +2684,7 @@ namespace CosmicShore.UI
                 SpawnChipForPlayer(p,
                     NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL,
                     PlayerDataService.Instance);
+                RefreshStartAvailability();
                 return;
             }
 
