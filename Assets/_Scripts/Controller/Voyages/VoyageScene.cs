@@ -183,7 +183,13 @@ namespace CosmicShore.Gameplay
             ShowFlightHud(true);
             float blend = cameraController ? cameraController.ActiveTransitionDuration : handOverSeconds;
             await UniTask.Delay((int)(blend * 1000f), DelayType.UnscaledDeltaTime, cancellationToken: ct);
-            if (!aiLocal) player.InputController?.SetPause(false);
+            if (!aiLocal)
+            {
+                // The spawner's autopilot lands after the first frame (its replication wait), on top of the one taken off
+                // above: take it off again with the stick (VoyageRun.HandStickToPilot is the voyage's own guard).
+                if (player.Vessel.IsAlive() && player.Vessel.VesselStatus.AutoPilotEnabled) player.Vessel.ToggleAIPilot(false);
+                player.InputController?.SetPause(false);
+            }
             _flying = true;
             _flightEvents?.OnGameStateTransitionEnd.Raise();
 

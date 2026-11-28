@@ -198,7 +198,7 @@ namespace CosmicShore.Gameplay
             SaveState();
 
             _active = true;
-            _underway = _fallen = _fallTaken = _docked = false;
+            _underway = _fallen = _fallTaken = _docked = _stickHanded = false;
             _seeded.Clear();
             _voyageRaid.Clear();
             EnsureSea();
@@ -631,6 +631,7 @@ namespace CosmicShore.Gameplay
                 }
             _holdKnown = hold ? hold.Artifacts.Count : 0;
             _underway = true;
+            HandStickToPilot();
             // Every seat beside the Ark, side by side with it (VoyageRun.Formation.cs); the intro may stow them in the
             // hangar next, to launch them there.
             FormUp();
@@ -1372,6 +1373,29 @@ namespace CosmicShore.Gameplay
             VoyageLobbyLink.ArkDomain;
 
         IVesselStatus LocalVessel() => Alive(_context?.GameData?.LocalPlayer?.Vessel);
+
+        bool _stickHanded;
+
+        /// <summary>
+        /// The voyage opens with the pilot's own seat in the pilot's hands. The scene's spawner parks every hull it spawns on
+        /// autopilot with the stick held (<c>MenuServerPlayerVesselInitializer.ActivateAutopilot</c>, after its replication
+        /// wait), which lands AFTER the voyage scene's hand-over has already taken the autopilot off - so the pilot's vessel
+        /// flew itself beside the Ark and no input reached it. Only the intro's hand-over (<see cref="EndIntro"/>) used to
+        /// drop it again, so a voyage with no intro (Hold the Core) was stuck on the AI for good (Shombith, 2026-11-28:
+        /// "the pilot loses all control"). Escort the Ark does the same in its <c>SeedSeats</c>. The intro, when there is one,
+        /// takes the stick next and hands it back as before.
+        /// </summary>
+        void HandStickToPilot()
+        {
+            // Once, as the voyage opens: later on the pilot may be in a crew seat whose hull the AI flies on purpose.
+            if (_stickHanded) return;
+            _stickHanded = true;
+            var local = LocalVessel();
+            if (local?.Vessel == null) return;
+            if (local.AutoPilotEnabled) local.Vessel.ToggleAIPilot(false);
+            var input = _context?.GameData?.LocalPlayer?.InputController;
+            if (input) input.SetPause(false);
+        }
 
         static IVesselStatus Alive(IVessel vessel)
         {
