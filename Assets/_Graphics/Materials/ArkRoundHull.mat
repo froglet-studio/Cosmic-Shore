@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ArkRoundHull
+  m_Shader: {fileID: 4800000, guid: 2d52b8acae9e4c5c91f31bd9a7e862d9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Brightness: 1
+    m_Colors:
+    - _DarkFace: {r: 0.0507, g: 0.0507, b: 0.0702, a: 1}
+    - _HullFace: {r: 0.0999, g: 0.0999, b: 0.1177, a: 1}
+    - _HullRim: {r: 0.3656, g: 0.3656, b: 0.3959, a: 1}
+    - _MetalEdge: {r: 0.9063, g: 0.9309, b: 1.0, a: 1}
+    - _MetalFace: {r: 0.2934, g: 0.2934, b: 0.3133, a: 1}
+    - _MetalRim: {r: 0.6012, g: 0.6012, b: 0.6343, a: 1}
+    - _MetalSheen: {r: 0.7674, g: 0.7977, b: 0.8543, a: 1}
+    - _PanelFace: {r: 0.1601, g: 0.1601, b: 0.1792, a: 1}
+    - _PanelRim: {r: 0.4492, g: 0.4492, b: 0.4731, a: 1}
+    - _PanelSheen: {r: 0.5564, g: 0.5648, b: 0.5838, a: 1}
+    - _TrimFace: {r: 0.0, g: 0.0, b: 0.0, a: 1}
+    - _TrimRim: {r: 0.0, g: 0.0, b: 0.0, a: 1}
+    - _FillDir: {r: -0.6, g: -0.3, b: -0.5, a: 0}
+    - _KeyDir: {r: 0.45, g: 0.8, b: 0.55, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

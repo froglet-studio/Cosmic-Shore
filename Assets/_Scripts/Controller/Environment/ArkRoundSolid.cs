@@ -5,8 +5,8 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The ROUND Ark's solid (<c>ArkRound.fbx</c>, <c>Tools/Build/vessel_model/specs/ark_round.py</c>), for
     /// <see cref="ArkHullSolid"/>: a signed distance over the hull's envelope, with the one passage carved out of it - the
-    /// tube from its lip in the gap, the junction hall at the stern and the three straight exits out of the hall (the
-    /// squad's launch tubes). The gap between the mouth and the hull is open water, crossed by the walkways and with the
+    /// one big tube, straight from its lip in the gap down the axis and out of the middle of the booster (its stern end
+    /// is the squad's launch tube). The gap between the mouth and the hull is open water, crossed by the walkways and with the
     /// omni crystal in the middle; the pods orbit outside, so their solid turns with them (<paramref name="pods"/>).
     ///
     /// The numbers are the artifact's (ark_round_geometry.js: x the nose axis, y up), carried into the model's Unity
@@ -20,12 +20,12 @@ namespace CosmicShore.Gameplay
 
         // ── the artifact's numbers ───────────────────────────────────────────
         const float RT = 8f, HULL_END = 0f, GAP_END = 33f, CX = 21f, STERN = -82.8f, XB = STERN - 9.5f;
-        const float WALK_R = 17.5f, JX0 = -71f, JX1 = STERN - 1.5f, JR = 15.5f, JCX = -77.5f, RB = 7.13f;
-        const float BRANCH_EX = -91.8f, BRANCH_ER = 30.5f, POD_X0 = -4f, POD_X1 = -78f, POD_R0 = 31.5f, POD_R1 = 35.5f;
+        const float WALK_R = 17.5f, JX0 = -71f, JX1 = STERN - 1.5f, JR = 15.5f;
+        const float POD_X0 = -4f, POD_X1 = -78f, POD_R0 = 31.5f, POD_R1 = 35.5f;
         /// <summary>How far the tube's turning rings and their prisms stand in from its wall (round 15: drums at RT - 1.25,
         /// prisms to about RT - 1.5). They turn about the tube's axis, so the solid needs no turn of its own.</summary>
         const float TubeLining = 1.5f;
-        const float POD_PR = 4.6f, PRISM_SKIN = 0.9f, BELL_RING = 13.2f;
+        const float POD_PR = 4.6f, PRISM_SKIN = 0.9f, BELL_RING = 12.6f, BELL_R = 4.2f, BELL_L = 9f;
         static readonly (float x0, float x1)[] Decks = { (-16.5f, -7f), (-30f, -20.5f), (-43.5f, -34f), (-57f, -47.5f), (-70.5f, -61f) };
         static readonly (float x0, float x1, float r)[] MouthStack = { (34.6f, 40f, 12.5f), (40f, 46f, 14f), (46f, 52f, 13f), (52f, 57.5f, 11.5f), (57.5f, 62.6f, 9.5f) };
 
@@ -33,7 +33,7 @@ namespace CosmicShore.Gameplay
         public const float Reach = 125f;
 
         /// <summary>Signed distance (model units) from a point in the model's space at scale 1: negative inside the hull,
-        /// positive outside, the tube, the hall and the exits open. <paramref name="pods"/> is how far the pods have turned
+        /// positive outside, the tube open from its lip to the booster's face. <paramref name="pods"/> is how far the pods have turned
         /// (<see cref="ArkModel.TryGetSpinDelta"/>; identity = as built).</summary>
         public static float Distance(Vector3 modelLocal, Quaternion pods)
         {
@@ -46,7 +46,7 @@ namespace CosmicShore.Gameplay
         /// <inheritdoc cref="Distance(Vector3, Quaternion)"/>
         public static float Distance(Vector3 modelLocal) => Distance(modelLocal, Quaternion.identity);
 
-        /// <summary>True when the point (model space, scale 1) is in the open passage: the tube, the hall or an exit.</summary>
+        /// <summary>True when the point (model space, scale 1) is in the open passage: the one big tube.</summary>
         public static bool InPassage(Vector3 modelLocal) => Passage(ToArtifact(modelLocal)) < 0f;
 
         /// <summary>A model-space point (scale 1) of the artifact point (x along the nose axis, y up, z).</summary>
@@ -54,12 +54,13 @@ namespace CosmicShore.Gameplay
 
         static Vector3 ToArtifact(Vector3 m) => new(m.z / Scale + CentreX, m.y / Scale, m.x / Scale);
 
-        /// <summary>The direction (artifact frame) of the stern exit <paramref name="k"/> (0 top, then every third of a
-        /// turn): from the hall's centre out through the stern.</summary>
-        public static Vector3 ExitEnd(int k) => Radial(BRANCH_EX, BRANCH_ER, 2f * Mathf.PI * k / 3f);
+        /// <summary>The tube's mouth at the stern, artifact frame (round 17, Shombith, 2026-11-28: "One exit should be the
+        /// one big tube that we did in the older variations"): the tube runs straight down the axis from its lip in the
+        /// gap and out of the middle of the booster, ringed by the eight bells. There is no hall and no side exit.</summary>
+        public static Vector3 TubeMouth => new(XB, 0f, 0f);
 
-        /// <summary>The hall's centre, artifact frame: the three exits run straight out of it.</summary>
-        public static Vector3 HallCentre => new(JCX, 0f, 0f);
+        /// <summary>The tube's lip in the gap, artifact frame: where the squad flies in.</summary>
+        public static Vector3 TubeLip => new(HULL_END + 8f, 0f, 0f);
 
         static Vector3 Radial(float x, float r, float t) => new(x, r * Mathf.Cos(t), r * Mathf.Sin(t));
 
@@ -118,11 +119,12 @@ namespace CosmicShore.Gameplay
             return d;
         }
 
-        /// <summary>The hull: the tube's wall from its lip to the hall, the hull's head, the five decks and the slots between
-        /// them, the hall's skin.</summary>
+        /// <summary>The hull: the tube's wall from its lip to the booster's face, the hull's head, the five decks and the
+        /// slots between them, the waist between the last deck and the stern (the old hall's skin, now closed round the
+        /// tube).</summary>
         static float Hull(Vector3 a)
         {
-            float d = Ring(a, JX0 - 0.5f, HULL_END + 8.6f, RT - TubeLining, RT + 1.2f);     // the tube's wall, its turning rings
+            float d = Ring(a, XB - 1.2f, HULL_END + 8.6f, RT - TubeLining, RT + 1.2f);     // the tube's wall, its turning rings
             d = Mathf.Min(d, Ring(a, HULL_END + 7f, HULL_END + 9.2f, RT, RT + 1.9f));         // its lip
             d = Mathf.Min(d, Ring(a, -5.6f, 0.3f, RT, WALK_R + 2.4f));                       // the hull's head
             for (int i = 0; i < Decks.Length; i++)
@@ -135,28 +137,26 @@ namespace CosmicShore.Gameplay
                 float foreR = i == 0 ? WALK_R + 2.4f : DeckRadius(i - 1);
                 d = Mathf.Min(d, Ring(a, x1, foreX0, RT, Mathf.Min(DeckRadius(i), foreR)));
             }
-            d = Mathf.Min(d, Ring(a, JX1, JX0, JR - 0.6f, JR + 0.6f));                        // the hall's skin
+            d = Mathf.Min(d, Ring(a, JX1, JX0, RT, JR + 0.6f));                              // the waist, round the tube
             return d;
         }
 
         /// <summary>A deck's outer radius, its prisms' skin included.</summary>
         static float DeckRadius(int i) => 15f - 0.03f * (Decks[i].x0 + Decks[i].x1) + PRISM_SKIN;
 
-        /// <summary>The stern: its cap, the booster's skirt and the eight bells, and the three exits' walls.</summary>
+        /// <summary>The stern: its cap, the booster's skirt and the eight bells round the tube's mouth, all open on the
+        /// axis where the tube runs through.</summary>
         static float Stern(Vector3 a)
         {
-            float d = Ring(a, JX1 - 0.6f, JX1 + 0.6f, 0f, 33.2f);                              // the stern cap
-            d = Mathf.Min(d, Ring(a, XB, JX1, 0f, 21f));                                       // the booster
-            d = Mathf.Min(d, Ring(a, JX1 - 5f, JX1, 0f, 30.6f));                               // its skirt
-            d = Mathf.Min(d, Ring(a, XB - 12f, XB, 0f, 6.6f));                                 // the big bell
-            for (int k = 0; k < 7; k++)
+            float d = Ring(a, JX1 - 0.6f, JX1 + 0.6f, RT, 33.2f);                              // the stern cap
+            d = Mathf.Min(d, Ring(a, XB, JX1, RT, 21f));                                       // the booster
+            d = Mathf.Min(d, Ring(a, JX1 - 5f, JX1, RT, 30.6f));                               // its skirt
+            for (int k = 0; k < 8; k++)
             {
-                float t = (k + 0.5f) * 2f * Mathf.PI / 7f;
+                float t = (k + 0.5f) * 2f * Mathf.PI / 8f;
                 var c = Radial(XB, BELL_RING, t);
-                d = Mathf.Min(d, Tube(a, c, c - new Vector3(9f, 0f, 0f), 0f, 4f));
+                d = Mathf.Min(d, Tube(a, c, c - new Vector3(BELL_L, 0f, 0f), 0f, BELL_R));
             }
-            for (int k = 0; k < 3; k++)
-                d = Mathf.Min(d, Tube(a, HallCentre, ExitEnd(k), RB - 0.6f, RB + 1.2f));
             return d;
         }
 
@@ -177,15 +177,8 @@ namespace CosmicShore.Gameplay
         // ── the passage ─────────────────────────────────────────────────────
         static float Passage(Vector3 a)
         {
-            float d = Ring(a, JX0 - 1f, HULL_END + 12f, 0f, RT - TubeLining - 0.2f);          // the tube, inside its rings
-            d = Mathf.Min(d, Ring(a, JX1 + 0.3f, JX0, 0f, JR - 0.9f));                        // the hall
-            for (int k = 0; k < 3; k++)
-            {
-                var end = ExitEnd(k);
-                var dir = (end - HallCentre).normalized;
-                d = Mathf.Min(d, Tube(a, HallCentre, end + dir * 4f, 0f, RB - 0.9f));
-            }
-            return d;
+            // the one big tube, inside its rings, from just past its lip to just past its mouth in the booster
+            return Ring(a, XB - 4f, HULL_END + 12f, 0f, RT - TubeLining - 0.2f);
         }
     }
 }

@@ -9,7 +9,8 @@
      the escort drawn for scale, and the rooms and people inside the decks (closed in the game; nobody sees them).
    Re-extract from the artifact (the block between "colours" and the round-13 callouts) when the concept changes,
    then re-apply the PC edits: expRows, expPod, plating, tubeLining and branchTube's plate spacing.
-   Round 15 (2026-11-26, version 16): the tube's radius 9.2 -> 8 and the exits' 8.2 -> 7.13, and the turning rings lining (B). */
+   Round 15 (2026-11-26, version 16): the tube's radius 9.2 -> 8 and the exits' 8.2 -> 7.13, and the turning rings lining (B).
+   Round 16 (2026-11-28): one exit. Round 17 (2026-11-28): that exit is the big tube itself, straight out of the booster (BORE). */
 let PC=1;
 /* ================= colours ================= */
 // Domain pigments: face = OutsideBlock, rim = InsideBlock of each shipped set; Fire = Danger.
@@ -168,7 +169,7 @@ function booster(M,opt){
   M.a=null;const x0=STERN,R0=rAt(STERN);
   M.latheX(fine([[x0-1.5,R0-1.2],[x0-2.6,R0-3],[x0-4.4,R0-3.8],[x0-5.6,23],[x0-6.2,21]],0.8),96,"panel",{tone:(i,j)=>j%8===0?0.75:1,skip:p=>inBranch(p)});
   M.latheX(fine([[x0-6.2,21],[x0-8.8,20],[XB,18.7]],0.8),96,"hull",{tone:(i,j)=>j%6===0?0.8:1,skip:p=>inBranch(p)});
-  M.latheX([[XB,18.7],[XB,0.01]],72,"dark");
+  M.latheX([[XB,18.7],[XB,opt.bore?RT+1.2:0.01]],72,"dark");   // a bore leaves the axis open for the tube
   M.a=opt.skirtSpin?SPIN(0.35):null; // the vanes round the skirt (they turn on the spiral-chute design)
   for(let k=0;k<12;k++){const t=(k+0.5)*2*Math.PI/12,Rd=radial(t),T=tangent(t);if(nearExit(t,0.3))continue;M.box(add([x0-4.6,0,0],mul(Rd,R0-2.9)),norm(add(X,mul(Rd,0.35))),Rd,T,1.8,0.6,1.6,"metal")}
   if(opt.skirtSpin)M.anchor("move",[add([x0-4.6,0,0],mul(radial(0.3),R0-2.4))]);
@@ -353,7 +354,11 @@ function cityInterior(M,x0,x1,R,spin,o={}){RNG=11;M.a=SPIN(spin);
 // One big coil-strip tube opens into the gap (the entry), runs down the middle of the hull to a junction near the stern,
 // and splits into three branch tubes that leave through the stern skirt at 120 degrees. Inside: a steel lining with
 // ribs and rows of normal prisms to skim on the way out.
-const XJ=STERN+12,RB=7.13,EXITS=[0,1,2].map(k=>TOP+2*Math.PI*k/3);
+const XJ=STERN+12,RB=7.13;
+// Round 17 (Shombith, 2026-11-28: "One exit should be the one big tube that we did in the older variations"): BORE runs
+// the big tube straight down the axis and out of the middle of the booster, ringed by its eight bells, as rounds 8 and 9
+// drew it. There is no hall and no side exit. Round 16 had kept one of round 13's three exits (EXITS=[TOP]).
+const BORE=true,EXITS=BORE?[]:[TOP];
 const angDist=(a,b)=>{const d=((a-b)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.min(d,2*Math.PI-d)};
 const nearExit=(t,w)=>EXITS.some(e=>angDist(t,e)<w);
 // Round 15 (Shombith, 2026-11-26: "I want the inside to be cooler and the radius can be a bit smaller"; he picked B):
@@ -397,6 +402,15 @@ function branchTube(M,b){const n=Math.ceil(b.L/1.2),path=[];for(let i=0;i<=n;i++
   M.sweep(ring(nn=>{const sv=(JX1-JC[0]-nn[0]*RB)/b.D[0];return add(add(JC,mul(b.D,sv)),mul(nn,RB+0.1))}),0.5,8,"metal");
   return {end:b.E,dir:T}}
 function tubes(M){M.a=null;M.g="static";const lip=HULL_END+8;
+  if(BORE){
+    // the one big tube: in at the gap, straight down the hull, out of the booster's face; the old hall's skin stays
+    // outside it as the waist between the last deck and the stern, closed round the tube
+    coilTube(M,XB,lip,RT,lip,true);M.anchor("entry",[[lip+0.7,RT+1.6,0],[lip+0.7,0,RT+1.6]]);
+    M.latheX(fine([[JX0-0.5,RT+0.3],[JX0-3,JR],[JX1,JR]],0.5),160,"panel",{tone:(i,j)=>j%8===0?0.75:1});
+    for(const x of [-75.5,-79.5])M.lathe([x,0,0],X,[0,1,0],[0,0,1],[[0,JR+0.1],[0,JR+0.9]],96,"metal");
+    M.torusX(XB,RT+0.6,1.15,56,"metal",10);
+    M.anchor("exit",[[XB-1.5,RT+1.8,0]]);escort(M,[XB-14,1.5,0.5],[-1,0,0],[0,1,0]);
+    escort(M,[lip+6,-6,7],norm([-1,0.35,-0.45]),[0,1,0]);return}
   coilTube(M,JX0-0.5,lip,RT,lip,true);M.anchor("entry",[[lip+0.7,RT+1.6,0],[lip+0.7,0,RT+1.6]]);
   // the hall: skin outside, a lit steel lining inside, ribs round it; the three exits open out of it
   const hall=[[JX0-0.5,RT+0.3],[JX0-3,JR],[JX1,JR],[JX1,0.01]];
@@ -484,7 +498,7 @@ function mouthLong(M){M.g="static";RNG=5;const x0=MX0+0.5,x1=MXF,Ro=MR,band=5.6,
   M.anchor("mouth",[face(x0+seg,Ro+1.4,2.6)]);M.anchor("through",[face(x1+1,(hubR+Ri)/2-1.5,2.4)])}
 
 function ark(M,v){
-  v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:false});tubes(M);
+  v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:BORE});tubes(M);
   if(v.hull==="ribs")ribbedHull(M);else ringHull(M,{spin:true});
   sternDanger(M);escort(M,[CX-6,13,6],norm([-0.6,0.4,0.2]),[0,1,0]);
 }
@@ -679,7 +693,7 @@ function mouthGY(M){M.g="static";RNG=72;const C=[49.5,0,0];coilTube(M,MX0-0.5,35
   for(let i=0;i<26;i++){const d=norm([rnd()-0.5,rnd()-0.5,rnd()-0.5]);cluster(M,add(C,mul(d,3)),d,2.4,3,[["super",0.4],["shield",0.4],["prism",0.2]])}
   M.anchor("core",[[49.5,6.5,0]]);M.anchor("mouth",[[49.5,-21,4]])}
 
-function ark11(M,v){v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:false});tubes(M);v.hullFn(M);sternDanger(M);escort(M,[CX-6,13,6],norm([-0.6,0.4,0.2]),[0,1,0])}
+function ark11(M,v){v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:BORE});tubes(M);v.hullFn(M);sternDanger(M);escort(M,[CX-6,13,6],norm([-0.6,0.4,0.2]),[0,1,0])}
 const COMMON11=[["pods","Fuel pods spin out on cables"],["habitat","Habitat ring turns"],["pdc","Prism turrets"],["gate","Ring gates of prism slabs turn"],["endurance","Endurance wheel: twelve modules turn"],
   ["ranger","Docked landers"],["reef","Prism clusters grown like a reef"],["lanes","Race lane left clear"],["geode","Geode: crystals inside, it turns"],["city","A city of prism blocks"],["terrace","Terraces turn"],
   ["helix","Double helix of prisms turns"],["gimbal","Rings turn on three axes"],["core","A core of prisms"]];
@@ -790,7 +804,7 @@ function walkways(M){M.g="static";M.a=null;const pts=[];
 // the hull's head: a collar on the tube where the walkways land and the lifts go down to the tube
 function hullHead(M){M.a=null;RNG=81;M.latheX([[0.3,RT+0.9],[0.3,WALK_R+1.6],[-0.6,WALK_R+2.4],[-5,WALK_R+2.4],[-5.6,RT+0.9]],64,"hull",{tone:(i,j)=>j%5===0?0.8:1});
   expRows(M,-5,-0.6,WALK_R+2.4,{lead:true});M.anchor("head",[face(-2.8,WALK_R+3.5,2.4)])}
-function sternCap(M){M.a=null;M.latheX(fine([[STERN-1.5,rAt(STERN)-1.2],[STERN-1.5,JR]],0.5),160,"hull",{tone:(i,j)=>j%6===0?0.8:1,skip:p=>inBranch(p)})}
+function sternCap(M){M.a=null;M.latheX(fine([[STERN-1.5,rAt(STERN)-1.2],[STERN-1.5,BORE?RT+1.2:JR]],0.5),160,"hull",{tone:(i,j)=>j%6===0?0.8:1,skip:p=>inBranch(p)})}
 // the Expanse's prism placement on a drum (x0..x1, radius r): long blocks of mixed lengths down every column, gaps
 // between, a few columns left clear
 function expRows(M,x0,x1,r,o={}){const n=Math.round(2*Math.PI*r/(2.2*PC));for(let k=0;k<n;k++){const t=2*Math.PI*(k+0.5)/n,Rd=radial(t),T=tangent(t);if(o.lanes&&o.lanes(t))continue;let x=x0+0.5;
@@ -873,7 +887,7 @@ D:{name:"The Ark · round 13 (from D)",pitch:"D with your six changes",hullFn:hu
 for(const k of ["R5","R6","H1","IN","RF","CT","GY"])delete VARS[k];
 NEW11.EX.mouth=M=>mouthEX2(M,"glass");NEW11.EX.brief[0]=NEW11.EX.brief[0].replace("between two ring gates","between two ring gates, its front a glass window,");
 for(const [k,v] of Object.entries(NEW12)){v.mouth=M=>mouthEX2(M,v.front);v.mouthLabel="Mouth: the Expanse deck stack and gates";
-  v.build=M=>{v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:false});tubes(M);v.hullFn(M);sternDanger(M);escort(M,[CX-6,13,6],norm([-0.6,0.4,0.2]),[0,1,0]);M.anchor("hangar",[face(XJ+6,RT-2.5,1.5*Math.PI)])};
+  v.build=M=>{v.mouth(M);gap(M,HULL_OPT);walkways(M);booster(M,{bore:BORE});tubes(M);v.hullFn(M);sternDanger(M);escort(M,[CX-6,13,6],norm([-0.6,0.4,0.2]),[0,1,0]);M.anchor("hangar",[face(XJ+6,RT-2.5,1.5*Math.PI)])};
   v.brief.push(v.hullFn===hullD?INSIDE_TXT.decks.replace("decks stacked along the thrust like the Rocinante, floors facing the bow: chart room up front, then the pilots' meeting area, the squad room (on the spinning deck), the artifact vault, the converter and the bunks.","the rooms sit on the decks' floors, facing the bow: chart room up front, then the pilots' meeting area, the squad room, the artifact vault, and the converter and bunks at the stern."):"<b>Inside (press Rooms, cut open):</b> the crew lives in the spinning pods, floors on the outside: the chart room, the pilots' meeting area, the squad room, the artifact vault, the converter and the bunks. Lifts run along the cables to the tube, which is the hangar, and the walkways cross the gap to the mouth.",
     WIN[v.front]+" Three glass walkways cross the gap from the hull's head to the mouth's back collar.",SPREAD);
   v.callouts=COMMON.concat(COMMON11.filter(c=>c[0]!=="pods"),COMMON12.map(c=>c[0]==="window"&&v.front==="open"?["window","Front: open, a bay into the nose"]:c),ROOM_LABELS,[["mouth",v.mouthLabel],["hull",v.hullLabel]]);VARS[k]=v}
@@ -918,14 +932,15 @@ if (typeof module !== "undefined" && require.main === module) {
   };
   const M = new Mesh();
   VARS.D.build(M);
-  const mats = [], matId = {}, flat = [];
+  const mats = [], matId = {}, flat = [], tones = [];
   const r6 = v => Math.round(v * 1e5) / 1e5;
   for (const o of M.p) {
     if (!(o.mat in matId)) { matId[o.mat] = mats.length; mats.push(o.mat) }
     flat.push(mid(o.a), matId[o.mat], o.pts.length);
+    tones.push(Math.round((o.tone ?? 1) * 1000) / 1000);
     for (const p of o.pts) flat.push(r6(p[0]), r6(p[1]), r6(p[2]));
   }
-  process.stdout.write(JSON.stringify({ pc: PC, mats, motions, polys: flat, prisms, omni, anchors: M.anchors, tally: M.cnt,
-    consts: { RT, HULL_END, GAP_END, CX, STERN, MOUTH_R, XB, XJ, RB, JX0, JX1, JR, JC, MX0, MXF, WALK_R, POD_R, EXITS,
+  process.stdout.write(JSON.stringify({ pc: PC, mats, motions, polys: flat, tones, prisms, omni, anchors: M.anchors, tally: M.cnt,
+    consts: { RT, HULL_END, GAP_END, CX, STERN, MOUTH_R, XB, XJ, RB, JX0, JX1, JR, JC, BORE, MX0, MXF, WALK_R, POD_R, EXITS,
               BRANCH: BRANCH.map(b => ({ t: b.t, E: b.E, D: b.D, L: b.L })) } }));
 }

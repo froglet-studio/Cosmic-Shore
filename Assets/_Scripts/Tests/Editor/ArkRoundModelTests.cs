@@ -23,7 +23,7 @@ namespace CosmicShore.Tests
         const string ModelPath = "Assets/_Models/Vessel Models/ArkRound.fbx";
         const string DefinitionPath = "Assets/_SO_Assets/Toys/ArkRoundModel.asset";
         const string ArkwaySettingsPath = "Assets/_SO_Assets/Toys/Wander_WithArk.asset";
-        const string DomainPlaceholderPath = "Assets/_Graphics/Materials/GreenAccentVesselMaterial.mat";
+        const string HullMaterialPath = "Assets/_Graphics/Materials/ArkRoundHull.mat";
         const string TrailMaterialPath = "Assets/_Graphics/Materials/ArkEngineTrail.mat";
 
         /// <summary>The table's build-only numbers (JsonUtility skips them on <see cref="ArkRigTable"/>).</summary>
@@ -152,8 +152,17 @@ namespace CosmicShore.Tests
             Assert.IsNotNull(definition, DefinitionPath);
             Assert.AreEqual(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath), definition.Model, "the definition draws ArkRound.fbx");
             Assert.AreEqual(AssetDatabase.LoadAssetAtPath<TextAsset>(RigTablePath), definition.RigTable, "the definition binds the model's own rig table");
-            Assert.Contains(AssetDatabase.LoadAssetAtPath<Material>(DomainPlaceholderPath), definition.DomainReplacesMaterials.ToList(),
-                "the domain must replace the Domain slot's placeholder, or the Ark's trim is green in every domain");
+            // Round 16 (Shombith, 2026-11-28: "why cant it look exactly like the artifact one with the black shader"): the
+            // hull and its trim wear the Ark's own shader, which ArkModel paints with the domain, so nothing is swapped.
+            Assert.IsEmpty(definition.DomainReplacesMaterials, "the round Ark's Domain slot wears the hull shader, not a placeholder to swap");
+            var hull = AssetDatabase.LoadAssetAtPath<Material>(HullMaterialPath);
+            Assert.IsNotNull(hull, HullMaterialPath);
+            Assert.AreEqual("CosmicShore/Ark Round Hull", hull.shader.name, "the hull material wears the artifact's look");
+            var meta = System.IO.File.ReadAllText(ModelPath + ".meta");
+            string guid = AssetDatabase.AssetPathToGUID(HullMaterialPath);
+            foreach (var slot in new[] { "Body", "Domain" })
+                StringAssert.Contains("name: " + slot + "\n    second: {fileID: 2100000, guid: " + guid, meta.Replace("\r\n", "\n"),
+                    $"ArkRound.fbx's {slot} slot must draw ArkRoundHull.mat");
             Assert.AreEqual(ArkHullShape.Round, definition.HullShape, "the round Ark's solid is ArkRoundSolid");
             Assert.IsNotNull(definition.ReactorCrystalMesh, "the omni crystal is the game's own crystal mesh");
             Assert.IsNotNull(definition.ReactorCrystalMaterial, "the omni crystal wears the game's crystal material (neutral, CTA-tinted)");
@@ -196,32 +205,30 @@ namespace CosmicShore.Tests
         public void Solid_IsOpenWhereTheSquadFlies_AndClosedWhereTheHullIs()
         {
             Vector3 A(float x, float y, float z) => ArkRoundSolid.FromArtifact(new Vector3(x, y, z));
-            // Open: the tube, the hall, every exit along its length, the gap's water, the sea around.
+            // Open: the one big tube from its lip to its mouth in the booster, the gap's water, the sea around.
             foreach (var (name, p) in new[]
                      {
                          ("the tube at its lip", A(5f, 0f, 0f)), ("the tube mid-hull", A(-30f, 0f, 0f)),
-                         ("the junction hall", A(-77.5f, 0f, 0f)), ("the gap", A(15f, 12f, 0f)), ("the sea above", A(-30f, 60f, 0f)),
+                         ("the tube by the stern", A(-77.5f, 0f, 0f)), ("the gap", A(15f, 12f, 0f)), ("the sea above", A(-30f, 60f, 0f)),
                      })
                 Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"{name} is solid");
-            var hall = ArkRoundSolid.HallCentre;
-            for (int k = 0; k < 3; k++)
+            // Round 17 (Shombith, 2026-11-28): "One exit should be the one big tube" - straight out of the booster.
+            var lip = ArkRoundSolid.TubeLip;
+            var mouth = ArkRoundSolid.TubeMouth;
+            for (float s = 0f; s <= 1f; s += 0.05f)
             {
-                var end = ArkRoundSolid.ExitEnd(k);
-                for (float s = 0f; s <= 1f; s += 0.1f)
-                {
-                    var p = ArkRoundSolid.FromArtifact(Vector3.Lerp(hall, end, s));
-                    Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"exit {k} is blocked at {s:0.0} of its length");
-                    Assert.IsTrue(ArkRoundSolid.InPassage(p), $"exit {k} at {s:0.0} is outside the passage");
-                }
+                var p = ArkRoundSolid.FromArtifact(Vector3.Lerp(lip, mouth, s) + new Vector3(0f, 3f, 0f));
+                Assert.Greater(ArkRoundSolid.Distance(p), 0f, $"the tube is blocked at {s:0.00} of its length");
+                Assert.IsTrue(ArkRoundSolid.InPassage(p), $"the tube at {s:0.00} is outside the passage");
             }
-            for (float x = -70f; x <= 10f; x += 5f)
-                Assert.IsTrue(ArkRoundSolid.InPassage(A(x, 0f, 0f)), $"the tube is not passage at nose x {x}");
+            Assert.Greater(ArkRoundSolid.Distance(A(mouth.x - 6f, 0f, 0f)), 0f, "the water just aft of the tube's mouth is solid");
 
             // Closed: the omni crystal, a deck, the booster, the nose dome.
             foreach (var (name, p) in new[]
                      {
                          ("the omni crystal", A(21f, 0f, 0f)), ("a deck", A(-25f, 12f, 0f)),
                          ("the booster", A(-90f, 0f, 15f)), ("the nose dome", A(62.6f, 0f, 0f)),
+                         ("the waist round the tube", A(-78f, 12f, 0f)), ("a bell round the tube's mouth", A(-96f, 12.6f * Mathf.Cos(Mathf.PI / 8f), 12.6f * Mathf.Sin(Mathf.PI / 8f))),
                      })
                 Assert.Less(ArkRoundSolid.Distance(p), 0f, $"{name} is open water");
             Assert.IsFalse(ArkRoundSolid.InPassage(A(21f, 0f, 0f)), "the crystal is in the passage");
@@ -248,7 +255,7 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Model_HasEveryBoneTheTableNames_AndTheLaunchPadsSitInTheExits()
+        public void Model_HasEveryBoneTheTableNames_AndTheLaunchPadsSitInTheExit()
         {
             var table = LoadTable();
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
@@ -273,9 +280,9 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(byName.TryGetValue($"hangar.exit.{s}", out var exit), $"no hangar.exit.{s}");
                 var padLocal = root.InverseTransformPoint(pad.position);
                 var exitLocal = root.InverseTransformPoint(exit.position);
-                Assert.IsTrue(ArkRoundSolid.InPassage(padLocal), $"launch pad {s} at {padLocal} is not inside its exit");
+                Assert.IsTrue(ArkRoundSolid.InPassage(padLocal), $"launch pad {s} at {padLocal} is not inside the tube");
                 Assert.Greater(ArkRoundSolid.Distance(padLocal), 0f, $"launch pad {s} is inside the hull");
-                Assert.Less(exitLocal.z, padLocal.z, $"exit {s} is not aft of its pad: the squad would launch forward into the hall");
+                Assert.Less(exitLocal.z, padLocal.z, $"exit {s} is not aft of its pad: the squad would launch forward up the tube");
             }
         }
 
@@ -369,6 +376,28 @@ namespace CosmicShore.Tests
             Assert.Less(ArkRoundSolid.Distance(ArkRoundSolid.FromArtifact(new Vector3(-30f, 6.9f, 0f))), 0f, "a ring is not solid");
             Assert.IsTrue(ArkRoundSolid.InPassage(ArkRoundSolid.FromArtifact(new Vector3(-30f, 5.5f, 0f))), "the tube's middle is closed");
             Assert.IsTrue(ArkRoundSolid.InPassage(ArkRoundSolid.FromArtifact(new Vector3(-30f, 0f, 0f))), "the tube's axis is closed");
+        }
+
+        [Test]
+        public void Model_CarriesWhatEachFaceIs_ForTheHullShader()
+        {
+            // CosmicShore/Ark Round Hull reads the kind from the vertex colour's red (kind / 4) and the page's tone from
+            // its green; without them every face draws as hull at tone 0 (black).
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
+            var skinned = model.GetComponentInChildren<SkinnedMeshRenderer>(true);
+            Assert.IsNotNull(skinned, "ArkRound.fbx has no skinned mesh");
+            var mesh = skinned.sharedMesh;
+            var colours = mesh.colors32;
+            Assert.AreEqual(mesh.vertexCount, colours.Length, "the model carries no vertex colours");
+            var kinds = new HashSet<int>();
+            float toneSum = 0f;
+            foreach (var c in colours)
+            {
+                kinds.Add(Mathf.RoundToInt(c.r / 255f * 4f));
+                toneSum += c.g / 255f;
+            }
+            CollectionAssert.AreEquivalent(new[] { 0, 1, 2, 3, 4 }, kinds, "hull, panel, steel, dark and trim");
+            Assert.Greater(toneSum / colours.Length, 0.5f, "the faces' tones are missing (green near 0 draws the hull black)");
         }
 
         [Test]
