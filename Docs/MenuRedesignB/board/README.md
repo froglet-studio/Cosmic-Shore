@@ -16,7 +16,7 @@ canvas's `project/` files (Artifact read) into this folder.
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-26 from canvas version `1795724523-65f0` of **Frogma**: Rev 41 to Rev 146, 460 boards on 18 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-28 from canvas version `1795908614-5acb` of **Frogma (archive)**: Rev 41 to Rev 148, 479 boards on 18 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -198,6 +198,14 @@ Copied on 2026-11-26 from canvas version `1795724523-65f0` of **Frogma**: Rev 41
 - [`R42Notes.dc.html`](R42Notes.dc.html) - Rev 42 - notes: what each look changes against the built page, and what stays
 
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
+
+#### Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad
+
+- `R147Compare.dc.html` (not copied yet) - Rev 147 - the three game pickers side by side, and how many games each choice deals at I1-I4
+- `R147A.dc.html` (not copied yet) - Rev 147 A - Games row above Intensity, the dealt set shown with Deal again (recommended) - interactive
+- `R147B.dc.html` (not copied yet) - Rev 147 B - Category tabs on the game pool, the dealt games lit in the full list - interactive
+- `R147C.dc.html` (not copied yet) - Rev 147 C - One Games selector turned with LB / RB, curated squad as a test switch - interactive
+- `R147Notes.dc.html` (not copied yet) - Rev 147 - notes: what was asked, the reading, the counts, and what Garrett decides
 
 #### Rev 127 - Avatar borders that sit on the domain halo: six animated rings
 
@@ -440,6 +448,23 @@ Copied on 2026-11-26 from canvas version `1795724523-65f0` of **Frogma**: Rev 41
 - `R61E.dc.html` (not copied yet) - Rev 61 E - The map wall - interactive
 
 ### Tab: Voyages  (`voyages`)
+
+#### Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new - four ways
+
+- [`R148Compare.dc.html`](R148Compare.dc.html) - Rev 148 - the focused vessel in each option, and what each screen does
+- [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what is broken today, the recommendation
+- [`R148AVessels.dc.html`](R148AVessels.dc.html) - Rev 148 AVessels - A Stage and strip: Vessels
+- [`R148APilots.dc.html`](R148APilots.dc.html) - Rev 148 APilots - A Stage and strip: Pilots
+- [`R148AArchetypes.dc.html`](R148AArchetypes.dc.html) - Rev 148 AArchetypes - A Stage and strip: Archetypes
+- [`R148BVessels.dc.html`](R148BVessels.dc.html) - Rev 148 BVessels - B Cards and detail (recommended): Vessels
+- [`R148BPilots.dc.html`](R148BPilots.dc.html) - Rev 148 BPilots - B Cards and detail (recommended): Pilots
+- [`R148BArchetypes.dc.html`](R148BArchetypes.dc.html) - Rev 148 BArchetypes - B Cards and detail (recommended): Archetypes
+- [`R148CVessels.dc.html`](R148CVessels.dc.html) - Rev 148 CVessels - C List and stage: Vessels
+- [`R148CPilots.dc.html`](R148CPilots.dc.html) - Rev 148 CPilots - C List and stage: Pilots
+- [`R148CArchetypes.dc.html`](R148CArchetypes.dc.html) - Rev 148 CArchetypes - C List and stage: Archetypes
+- [`R148DVessels.dc.html`](R148DVessels.dc.html) - Rev 148 DVessels - D Side by side: Vessels
+- [`R148DPilots.dc.html`](R148DPilots.dc.html) - Rev 148 DPilots - D Side by side: Pilots
+- [`R148DArchetypes.dc.html`](R148DArchetypes.dc.html) - Rev 148 DArchetypes - D Side by side: fleet chart
 
 #### Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways
 

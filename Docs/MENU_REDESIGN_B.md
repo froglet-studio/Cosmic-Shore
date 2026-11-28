@@ -9405,3 +9405,32 @@ voyages."
   third as tiles at the right ("In this seat now" on the seat's vessel), the archetype's line with "Counters ..." and
   "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
   leads with), the fit change in the bar and "TAKE <VESSEL>".
+
+## 237. Rev 148 mockups: choosing a seat's vessel, its pilot, and the archetypes, drawn new, four ways (2026-11-28, awaiting a pick)
+
+**Asked** (Shombith, 2026-11-28, through the project coordinator): "The UI screens for selecting the vessel or the pilot or
+watching archetypes completely bugged need completely new UI mockups with different variations for this one." Mockups
+first; nothing is built until one is picked.
+
+**On the canvas**: tab Voyages, "Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new -
+four ways"; copies `Docs/MenuRedesignB/board/R148*.dc.html`, generator `Docs/MenuRedesignB/rounds/r148_voyage_picks.py
+<root> 148`. One board per screen (the canvas had 46 free files): Compare and Notes on the first row, then one row per
+option in its group (Vessels, Pilots, Archetypes). The same content on every board: Seat 2 (Rook) on The Glassmere
+Shatter, asked for a Harraser; the Squirrel and Karenth Amberweaver in the seat now; focused Starling, Zeko Mirethorn and
+Harraser. The mockup's hangar is the six starters plus one Starling, so the locked state shows. Game text sizes, one
+layout for every device.
+- **A Stage and strip**: the focused vessel (1000 px wide), pilot scene or archetype big in the middle, the seat's
+  current pick on the right, every choice on one strip under it with LB/RB filters.
+- **B Cards and detail (recommended)**: a grid of cards on the left (twelve vessels owned first, all eighteen pilots with
+  their mood, the nine archetypes three by three under their roles with the vessels that lead with each), the focused
+  one in full on the right in the same place on all three screens.
+- **C List and stage**: a grouped list on the left (vessels by how they meet the ask, pilots by mood, archetypes by
+  role), the focused one large on the right; the archetype screen is a counter diagram.
+- **D Side by side**: the seat's current vessel or pilot beside the one you are trying, choices in a row under them; the
+  archetype screen is one fleet chart, every vessel against the nine archetypes.
+- Recommended B: every choice readable at once, nothing cut, the focused one always in one place, and it is the
+  Hangar's pattern. D's fleet chart could replace B's archetype screen in a mix.
+
+**Differs from the build**: the built Vessels page (Rev 146 A on Rev 138's Vessels E) draws hulls about 120 px wide on
+a dark two-band floor with names cut short and the archetype tabs at the foot of the page; the built pilot picker leaves
+half its panel empty. Every option replaces both pages and adds an archetypes screen of its own.
