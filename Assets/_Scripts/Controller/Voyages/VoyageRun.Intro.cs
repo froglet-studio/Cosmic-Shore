@@ -22,8 +22,9 @@ namespace CosmicShore.Gameplay
         ArkEscortPilot _introPilot;
         bool _introPending, _holdingForIntro;
 
-        /// <summary>Called as a job is taken: the intro plays when this leg gets under way.</summary>
-        void ArmIntro(VoyageJob job, bool firstLeg) => _introPending = firstLeg && job is { CountsUnderway: true };
+        /// <summary>Called as a job is taken: the intro plays when this leg gets under way. Every voyage opens with it
+        /// (Shombith, 2026-11-28: "All of the voyages should have intro"); only the way home sails without one.</summary>
+        void ArmIntro(VoyageJob job, bool firstLeg) => _introPending = firstLeg && job is { IsReturn: false };
 
         void BeginIntro()
         {
@@ -77,6 +78,8 @@ namespace CosmicShore.Gameplay
 
             cast.Tokens.AddRange(new[]
             {
+                // The voyage's own name on its title card (Hold the Core, a Bounty's name), else the script's.
+                "voyage", job.IsNamed && !string.IsNullOrEmpty(job.Title) ? job.Title.ToUpperInvariant() : script.UnnamedVoyageTitle,
                 "goal", Mathf.CeilToInt(job.Goal).ToString(),
                 "to", PlaceName(job.To) ?? string.Empty,
                 "breach", Mathf.RoundToInt(job.BreachHull * 100f).ToString(),
