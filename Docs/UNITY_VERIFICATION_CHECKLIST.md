@@ -27542,3 +27542,13 @@ compile has 0 errors in the changed files.
 - [ ] Warren, Cave-in, Salvo, Wildlife Liberation, Fulmen, Hijack at I1 and I4: the AI plays, nothing stalls.
 - [ ] Multiplayer host with an AI Sparrow in Brood Rush: a client sees its guns fire (AI presses replicate once #2322's
       AutopilotPressTravels lands).
+
+## The Sparrow's barrel roll spins continuously while held (2026-11-28)
+
+Shombith: "On roll, the sparrow completes one roll stops and then rolls again. I want this roll to be continuous." `BarrelRollController` is now one spin: it spins up, holds full speed while the right stick is pushed, and on release slows to land upright on the next whole turn. The slide builds over one roll and fades over one roll. Not run in the editor (refcompile: 0 errors in changed files; `SparrowBarrelRollStickTests` covers the spin maths).
+
+- [ ] Sparrow, Toybox: hold the right stick for 3 s. The hull spins without a pause between turns and slides steadily the way the stick points.
+- [ ] Let go mid-turn: it finishes the turn and stops upright, within about 0.7 s.
+- [ ] Flick the stick once: one brisk roll (about 0.8 s).
+- [ ] Hold in turret stance: it still spins and dodges sideways.
+- [ ] Honeyguide (same component): the same continuous roll.
