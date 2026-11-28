@@ -42,6 +42,21 @@ Shader "CosmicShore/Ark Round Hull"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+        // The camera-to-vessel occlusion corridor the prisms already obey (PrismOcclusionCorridor.cs publishes these
+        // once a frame): where the hull stands between the chase camera and the pilot's vessel it dissolves, so a pilot
+        // who turns round in the tube, with the camera swung outside its wall, still sees the vessel and the tube
+        // (Shombith, 2026-11-28: "the camera occlusion thing made it impossible for me to turn around and see inside
+        // the tube"). Both passes clip alike, so the depth prepass leaves the same hole.
+        #include "Assets/_Graphics/Materials/Graphs/PrismOcclusionCorridor.hlsl"
+        float4 _PrismOcclusionTarget;
+        float4 _PrismOcclusionParams;
+
+        void ClipToCorridor(float3 positionWS)
+        {
+            float alpha, clipThreshold;
+            PrismOcclusionFade_float(positionWS, _PrismOcclusionTarget.xyz, _PrismOcclusionParams.xyz, 1.0, alpha, clipThreshold);
+            clip(alpha - clipThreshold);
+        }
 
         CBUFFER_START(UnityPerMaterial)
             half4 _HullFace, _HullRim, _PanelFace, _PanelRim, _PanelSheen;
@@ -96,6 +111,7 @@ Shader "CosmicShore/Ark Round Hull"
 
             half4 frag(Varyings i) : SV_Target
             {
+                ClipToCorridor(i.positionWS);
                 float3 n = normalize(i.normalWS);
                 float3 v = normalize(GetWorldSpaceViewDir(i.positionWS));
                 if (dot(n, v) < 0.0) n = -n;                       // both faces, lit from the side you see
@@ -153,18 +169,19 @@ Shader "CosmicShore/Ark Round Hull"
             #pragma multi_compile_instancing
 
             struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct Varyings { float4 positionCS : SV_POSITION; UNITY_VERTEX_OUTPUT_STEREO };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
 
             Varyings vert(Attributes v)
             {
                 Varyings o;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
+                o.positionCS = TransformWorldToHClip(o.positionWS);
                 return o;
             }
 
-            half frag(Varyings i) : SV_Target { return 0; }
+            half frag(Varyings i) : SV_Target { ClipToCorridor(i.positionWS); return 0; }
             ENDHLSL
         }
     }

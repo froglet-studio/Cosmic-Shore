@@ -27273,6 +27273,7 @@ fixed speed before the cell clock was 18). Reference compile only; the shader is
 
 - [ ] Inside and around the tube nothing on the hull glows: the domain trim reads as a dark domain colour with a lit edge, no neon halo.
 - [ ] A named voyage's Ark sails at about the old pace (cruising between cells about 4 times its crawl), and the escort keeps up.
+- [ ] In the tube, turn round with the Squirrel, Dolphin and Sparrow: where the camera swings outside the tube's wall, the wall between it and the vessel dissolves (the prisms' dither) and you see the vessel and the tube; the hull is whole everywhere else.
 
 ## The Goby never flies: it only darts perch to perch (2026-11-24)
 
