@@ -588,13 +588,33 @@ namespace CosmicShore.UI
                 if (!has) continue;
                 var vessel = f.Vessel >= 0 ? _rules.VesselOf(squad.GetSlot(f.Vessel).Vessel) : null;
                 string name = vessel ? vessel.CardName : null;
-                VoyageKit.Set(row.Squad, f.Meets <= 0f || string.IsNullOrEmpty(name) ? _words.SquadNone
+                VoyageKit.Set(row.Squad, f.Meets <= 0f || string.IsNullOrEmpty(name) ? Leaders(wants[i])
                     : TemplateText.Fill(f.Meets >= 1f ? _words.SquadFull : _words.SquadHalf, "vessel", name));
                 row.Squad.color = f.Meets > 0f ? _kit.Light : _kit.Sub;
                 row.Met.Set(f.Meets, f.Meets > 0f ? _kit.Light : VoyageKit.Fade(_kit.Sub, 0.8f));
                 float w = Mathf.Ceil(row.Squad.GetPreferredValues(row.Squad.text).x);
                 VoyageKit.At(row.Met.rectTransform, AskWidth - w - 10f - 16f, 21f, 16f, 16f);
             }
+        }
+
+        readonly List<string> _leaderNames = new();
+
+        /// <summary>An empty seat names the vessels that would fill it (those leading with <paramref name="a"/>, the ones in
+        /// your hangar first), so "not in your squad" never reads as "not in the game" (Shombith, 2026-11-28).</summary>
+        string Leaders(VesselArchetype a)
+        {
+            _leaderNames.Clear();
+            int max = Mathf.Max(1, _words.SquadNoneMax);
+            for (int pass = 0; pass < 2 && _leaderNames.Count < max; pass++)
+                foreach (var v in _archetypes.Vessels)
+                {
+                    if (_leaderNames.Count >= max) break;
+                    if (_archetypes.PrimaryOf(v) != a || !(_rules.VesselOf(v) is { } so)) continue;
+                    if ((pass == 0) == so.IsLocked) continue;
+                    _leaderNames.Add(so.CardName);
+                }
+            return _leaderNames.Count == 0 ? _words.SquadNoneNobody
+                : TemplateText.Fill(_words.SquadNone, "vessels", string.Join(_words.SquadNoneJoin, _leaderNames));
         }
 
         void DrawCrew(VoyageBoard.Offer offer, SavedSquad squad)

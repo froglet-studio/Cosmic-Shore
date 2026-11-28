@@ -57,8 +57,15 @@ namespace CosmicShore.ScriptableObjects
         public string SquadFull = "{vessel}";
         [Tooltip("An asked seat your squad meets by half (a second or third archetype). Token {vessel}.")]
         public string SquadHalf = "{vessel}, half";
-        [Tooltip("An asked seat no vessel in your squad meets.")]
-        public string SquadNone = "No one yet";
+        [Tooltip("An asked seat no vessel in your squad meets: the vessels that lead with the archetype, the ones in your " +
+                 "hangar first. Token {vessels}.")]
+        public string SquadNone = "Not in your squad: {vessels}";
+        [Tooltip("An asked seat no vessel of the fleet leads with yet.")]
+        public string SquadNoneNobody = "No vessel leads with it yet";
+        [Tooltip("Between the vessel names in the empty seat's list.")]
+        public string SquadNoneJoin = ", ";
+        [Tooltip("How many vessel names the empty seat lists at most.")]
+        public int SquadNoneMax = 3;
         [Tooltip("On a job card that asks for no archetype (the Crystal Run).")]
         public string AsksNone = "Asks for no one";
 
