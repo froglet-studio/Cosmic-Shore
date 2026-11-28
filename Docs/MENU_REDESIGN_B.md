@@ -9218,3 +9218,36 @@ compare boards and rounds still waiting on a pick stayed on the archive.
 again, one section per round, oldest first, three boards to a row. Images were copied into v2's own asset store and the
 boards point at the copies.
 
+
+## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29, awaiting a pick)
+
+**Asked (Shombith, 2026-11-28):** "I want to create a new tester whats new updated or added kind of a tool ... it should
+be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge. Pull up
+frogma and show me the layouts of how you would represent it. The tester can mark unmark or remove a report as well.
+There is no version but time and pushed by whom and what this changes where this changes. Mainly should focus on
+essentials rather than small bug fixes."
+
+**On the canvas:** a new tab, Tester What's New, round "Rev 148". Copies in `Docs/MenuRedesignB/board/R148*.dc.html`,
+drawn by `Docs/MenuRedesignB/rounds/r148_tester_whats_new.py` from the real merges into bleeding-edge of 24-29 Nov. Each
+option is the window floating over the Unity editor, in the editor's dark skin and `FrogletEditorPalette`'s colours
+(not the game's UI kit: it never ships). All three are interactive (Essentials / Everything / Removed, Mark, Remove,
+Restore, Mark all new).
+- **Compare:** the greeting when Unity opens (shared by all three: once per editor start, only when an essential or a
+  fix landed since the tester last looked; Show me / Later), and one change drawn by each option as new, marked and removed.
+- **A, Feed (recommended):** one column by day; each card carries kind, time, who, what it changes, where, a Try it line
+  and the PR; the day's fixes fold into one line. Recommended because nothing needs a second click.
+- **B, Inbox:** the list on the left, the selected change in full on the right (what, where, try it, Open the pull request).
+- **C, By place:** grouped by where in the game it changes (Vessels, Games, Menu, Look, Tools), one line each, opened by a click.
+- **Notes:** the reading, where each field comes from, and the decisions below.
+
+**The reading:** one entry is one merge into bleeding-edge. Who is the merger named through `Docs/TEAM.json` (branches
+are authored by Claude sessions). Kind comes from the PR title's conventional type: feat and tune are Essentials (the
+default view), fix folds away, docs / chore / skills / tools scopes show only under Everything. Where is the swim lane
+the changed paths fall in (`lanes.json`). Mark means tried; Remove hides an entry for that tester only; both stay in
+EditorPrefs on the tester's machine.
+
+**Open:** who is greeted (every person who opens the project, or only those who switch it on); a "Try it" line in the PR
+template so entries can say where to go (no PR carries one today).
+
+**Differs from the build:** nothing is built. The picked option becomes an editor window under
+`FrogletTools > Testing > What's New` (`Docs/TOOLING.md`), Shombith's tooling area.
