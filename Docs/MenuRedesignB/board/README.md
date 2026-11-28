@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-28 from canvas version `1795903530-c159` of **Frogma v2**: Rev 51 to Rev 147, 200 boards on 12 tabs. The canvas opens on the tab `style-guide`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-28 from canvas version `1795904600-ebed` of **Frogma v2**: Rev 51 to Rev 148, 205 boards on 13 tabs. The canvas opens on the tab `tester-what-s-new`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -370,5 +370,15 @@ Copied on 2026-11-28 from canvas version `1795903530-c159` of **Frogma v2**: Rev
 #### Rev 144 - The Toy Box mix with Garrett's 2D toy glyphs: flat, and with depth
 
 - [`R144G.dc.html`](R144G.dc.html) - Rev 144 G - the same 2D glyphs baked with depth: extruded, bevelled, tilting on hover - interactive
+
+### Tab: Tester What's New  (`tester-what-s-new`)
+
+#### Rev 148 - Tester What's New: an editor window that greets a tester with what landed on bleeding-edge, three ways
+
+- [`R148Compare.dc.html`](R148Compare.dc.html) - Rev 148 - the greeting when Unity opens, and one entry drawn by each option: new, marked, removed
+- [`R148A.dc.html`](R148A.dc.html) - Rev 148 A - Feed: one column by day, everything on the card (recommended) - interactive
+- [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
+- [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
+- [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
 
 <!-- frogma.py readme: end -->

@@ -27579,3 +27579,14 @@ Shombith picked Rev 147 A: a Games row (All, Time, Mass-Space, Charge, Squad tes
 - [ ] Start a Time Maelstrom at intensity 2: every round is one of the 8 games listed before Start, none repeats before all 8 are played. Play Again keeps the same 8.
 - [ ] A guest in the party sees the chips greyed (host-only), and lists exactly the host's set and games: the host presses Charge, Deal again, then intensity 3, and the guest's chips, counts and "This Maelstrom deals" follow each press (protocol 42, the deal rides in `LobbySnapshot`). A guest who joins after the host dealt sees the same games at once. The new `Mask_RoundTrips_...` and `ApplyDeal_GivesAGuestExactlyTheHostsDeal` tests pass.
 - [ ] Portrait phone: the Games row sits above Intensity in the stacked column with nothing overlapping.
+
+## The tester What's New window and its greeting (2026-11-29, claude/project-thread-lrazl1)
+
+FrogletTools > QA > What's New (Frogma Rev 148 A, `Docs/MENU_REDESIGN_B.md` section 238). Not run in the Unity editor:
+the reference compile (editor config) has 0 errors in the new files, and `TesterWhatsNewFeedTests` (9 tests) passed
+under .NET 8 outside Unity, with the feed parser also run against the real bleeding-edge log.
+- [ ] Open FrogletTools > QA > What's New: the feed reads within a few seconds without freezing the editor (the fetch runs off the main thread), grouped by day, newest first, each card with time, who, title, Where and the PR number.
+- [ ] Essentials hides tool-only merges and folds each day's fixes into "Show N fixes from this day"; Everything shows them all; the PR number opens the pull request on GitHub.
+- [ ] Mark a card (it fades, the dot goes), unmark it; Remove a card (it moves to Removed), Restore it. Close and reopen Unity: the marks and removals are still there.
+- [ ] Close the window, then restart Unity after a new merge lands on bleeding-edge: the greeting shows once with "Show me" and "Later"; a restart with nothing new, or with only a tools merge, does not greet. Switch "Greet me when Unity opens" off in the footer: no greeting on the next start.
+- [ ] Light editor skin: the cards and text stay readable.
