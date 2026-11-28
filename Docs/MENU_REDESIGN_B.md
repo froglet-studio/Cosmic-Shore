@@ -9172,3 +9172,35 @@ The Toy Box grid is scaled to 0.84 under the taller Today card. Generator
 `KitCenteredGrid` (four over three, centred) and `KitDive` (Navigate grows the live preview to the full window before the
 hand-off). Differs: the lens and banner show the kit sea, not a world frame; Shuffle is a button beside Back with its
 line; the Today lens is the toy's glyph. Offline render beside the board: `Docs/Look/toybox-rev145h_2026-11-25.jpg`.
+
+## 236. Rev 147 mockups: the Maelstrom game set, Time / Mass-Space / Charge / all / curated squad, three ways (2026-11-28, awaiting a pick)
+
+**Asked** (Shombith, 2026-11-28): "there should be option to chose from time, mass-space or charge or all games which
+narrows down the number of matches in a maelstrom. So lets do this intensity 1 has 6 games, i2 8 games i3 9 games and i4
+all games of the selected category. The set should be random to select the games." and "add one more option for testing
+called curated squad maelstrom (Only squirrel, sparrow, thresher, swordfish, tiger moth and dolphin - their games can be
+played (all mass-space, time and charge games))". "Please get the UI approved before implementing."
+
+**On the canvas:** tab Menu Redesign A, "Rev 147 - Maelstrom: pick which games it deals". Copies in
+`Docs/MenuRedesignB/board/R147*.dc.html`. Every option is the shipped Maelstrom configure window (Rev 4 column, §27, §33)
+with a game-set choice added; all three are live (press a choice, an intensity, Deal again).
+- **R147A (recommended):** a Games section at the top of the settings column, four chips (All, Time, Mass-Space, Charge,
+  each with its count) and a full-width TEST chip for the curated squad; each intensity node says how many games it deals;
+  the pool under the clip becomes "This Maelstrom deals", the dealt set, with DEAL AGAIN. Recommended because the choice
+  comes before intensity, every number is on the control that changes it, and the player sees the set before START.
+- **R147B:** the column keeps Intensity first; the game pool panel takes category tabs (and a Squad TEST tab) and lists
+  the whole category, lighting the dealt games.
+- **R147C:** one Games selector turned with LB / RB, and the curated squad as a TEST switch that overrides it.
+- **R147Compare:** the three pickers side by side, and the counts each choice deals at I1-I4 (from the pool on
+  bleeding-edge: 83 cards, 23 Time, 36 Mass-Space, 22 Charge, 2 Party; the curated squad 21: 6 Time, 9 Mass-Space,
+  6 Charge). **R147Notes:** the reading and the open decisions.
+
+**The reading drawn:** the set is dealt at random from the choice when the Maelstrom starts (6 / 8 / 9 / all), rounds are
+drawn from it by the existing bag, and the lobby intensity still caps each round's own roll. All games includes the Party
+cards (Scurry, Scarab Scramble).
+
+**Differs from the build:** today the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
+`maelstrom_tiers.py`, 2026-11-16); this replaces them with a random set of the chosen category, so the build goes into
+Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
+`author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
+no Mass-Space game since Scurry became Party; Marionette and Gorge are not in the Maelstrom's `GameQueue`.

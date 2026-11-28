@@ -3821,6 +3821,73 @@
       "page": "toy-box",
       "title": "Rev 145 J - Pedestal and chips in Configure; Today as a live strip - interactive",
       "is_interactive": true
+    },
+    "R146A.dc.html": {
+      "x": 0,
+      "y": 66820,
+      "w": 1920,
+      "h": 3240,
+      "page": "voyages",
+      "title": "Rev 146 A - Seat asks: three archetypes with a reason each, each seat shows the ask it fills (recommended)"
+    },
+    "R146B.dc.html": {
+      "x": 2100,
+      "y": 66820,
+      "w": 1920,
+      "h": 3240,
+      "page": "voyages",
+      "title": "Rev 146 B - Know the crew: the rival crew's archetypes and their counters, a counter wheel in Vessels"
+    },
+    "R146C.dc.html": {
+      "x": 4200,
+      "y": 66820,
+      "w": 1920,
+      "h": 3240,
+      "page": "voyages",
+      "title": "Rev 146 C - Plain words: the ask as a sentence, archetypes as words, Vessels as a grouped list"
+    },
+    "R147Compare.dc.html": {
+      "x": 0,
+      "y": 54704,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 - the three game pickers side by side, and how many games each choice deals at I1-I4"
+    },
+    "R147A.dc.html": {
+      "x": 2100,
+      "y": 54704,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 A - Games row above Intensity, the dealt set shown with Deal again (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R147B.dc.html": {
+      "x": 4200,
+      "y": 54704,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 B - Category tabs on the game pool, the dealt games lit in the full list - interactive",
+      "is_interactive": true
+    },
+    "R147C.dc.html": {
+      "x": 0,
+      "y": 55964,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 C - One Games selector turned with LB / RB, curated squad as a test switch - interactive",
+      "is_interactive": true
+    },
+    "R147Notes.dc.html": {
+      "x": 0,
+      "y": 57224,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 - notes: what was asked, the reading, the counts, and what Garrett decides"
     }
   },
   "createdOnFiles": {
@@ -3829,7 +3896,7 @@
   },
   "designSystems": [],
   "launch": {
-    "page": "toy-box",
+    "page": "menu-redesign-c",
     "view": "canvas"
   },
   "noteOrder": [
@@ -3929,6 +3996,8 @@
     "sec-rev143",
     "sec-rev144",
     "sec-rev145",
+    "sec-rev146",
+    "sec-rev147",
     "grp-toasts-a-d",
     "grp-crew-recommends-a-d",
     "grp-objective-box-a-d",
@@ -4036,7 +4105,9 @@
     "rev142",
     "rev143",
     "rev144",
-    "rev145"
+    "rev145",
+    "rev146",
+    "rev147"
   ],
   "notes": {
     "hud_end": {
@@ -6566,6 +6637,54 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "toy-box"
+    },
+    "rev146": {
+      "kind": "title1",
+      "text": "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways",
+      "x": 0,
+      "y": 66420,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev146": {
+      "kind": "rect",
+      "x": -160,
+      "y": 66260,
+      "w": 6440,
+      "h": 3960,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev147": {
+      "kind": "title1",
+      "text": "Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad",
+      "x": 0,
+      "y": 54304,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev147": {
+      "kind": "rect",
+      "x": -160,
+      "y": 54144,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
     }
   },
   "order": [
@@ -7025,7 +7144,15 @@
     "R144G.dc.html",
     "R145H.dc.html",
     "R145I.dc.html",
-    "R145J.dc.html"
+    "R145J.dc.html",
+    "R146A.dc.html",
+    "R146B.dc.html",
+    "R146C.dc.html",
+    "R147Compare.dc.html",
+    "R147A.dc.html",
+    "R147B.dc.html",
+    "R147C.dc.html",
+    "R147Notes.dc.html"
   ],
   "pages": [
     {
