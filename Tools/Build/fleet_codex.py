@@ -1462,6 +1462,38 @@ def card_art(card_asset, art, pngs, name):
     return rel
 
 
+# A published artifact version holds at most 511 files besides its page (the Artifact publish contract; 2026-11-28 the
+# codex hit it with 511 and new vessels stopped reaching the page). The ability icons, their tint layers and the UI
+# glyphs are ~370 PNGs of 0.2-5 KB each, so they travel inside fleet.json as data: URIs (the page uses each path only as
+# an <img> src or a CSS mask url, both of which take a data URI). The hangar renders and card art stay files.
+INLINE_PREFIXES = ("img/ab/", "img/ui/")
+ARTIFACT_FILE_LIMIT = 511
+
+
+def inline_small_art(data, out_dir, art):
+    """Replaces every img/ab/ and img/ui/ path in `data` with its PNG as a data URI and deletes the file, so the
+    publish stays far under ARTIFACT_FILE_LIMIT. Runs before the content hash, so a changed icon still republishes."""
+    import base64
+    uris = {}
+    for rel, path in art.done.items():
+        if rel.startswith(INLINE_PREFIXES) and os.path.exists(path):
+            with open(path, "rb") as fh:
+                uris[rel] = "data:image/png;base64," + base64.b64encode(fh.read()).decode("ascii")
+
+    def walk(v):
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        return uris.get(v, v) if isinstance(v, str) else v
+
+    for k in ("ui", "vessels"):
+        data[k] = walk(data[k])
+    import shutil
+    for prefix in INLINE_PREFIXES:
+        shutil.rmtree(os.path.join(out_dir, prefix), ignore_errors=True)
+
+
 def build(out_dir, images=True, render_domains=False, branch_label=None, pending=()):
     import shutil
     if images and os.path.isdir(os.path.join(out_dir, "img")):
@@ -1585,6 +1617,7 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
         "themes": write_themes(out_dir),
         "vessels": vessels,
     }
+    inline_small_art(data, out_dir, art)
     # The content hash ignores the stamp, so a run that found nothing new says so.
     body = json.dumps({k: v for k, v in data.items() if k not in ("generated", "branch", "pending", "commit", "commitDate")},
                       sort_keys=True)
@@ -1628,6 +1661,11 @@ def main():
         files = sorted(os.path.relpath(os.path.join(d, n), out).replace(os.sep, "/")
                        for d, _, ns in os.walk(out) for n in ns)
         print("FILES " + json.dumps([{"path": f} for f in files]))
+        # +1 for the page itself; the publish fails (or silently stops adding files) past the limit
+        if len(files) > ARTIFACT_FILE_LIMIT:
+            sys.exit(f"fleet_codex: {len(files)} files, over the artifact's {ARTIFACT_FILE_LIMIT}-file limit: "
+                     "inline more art (INLINE_PREFIXES) before publishing")
+        print(f"fleet_codex: {len(files)} of {ARTIFACT_FILE_LIMIT} artifact files used", file=sys.stderr)
 
 
 if __name__ == "__main__":
