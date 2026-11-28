@@ -9216,6 +9216,7 @@ in-editor approval.
 Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
 `author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
 no Mass-Space game since Scurry became Party; Marionette and Gorge are not in the Maelstrom's `GameQueue`.
+
 ## 237. Frogma v2: the boards the game uses, on a canvas of their own (2026-11-28)
 
 **Asked** (Shombith): "frogma is reaching the 512 file limit, create frogma v2 board in the same skill and move what we
