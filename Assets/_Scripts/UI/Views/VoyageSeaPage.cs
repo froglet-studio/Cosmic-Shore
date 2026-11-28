@@ -52,8 +52,6 @@ namespace CosmicShore.UI
         static readonly int[] RowTiers = { 5, 4, 3, 2, 1, 0 };
         // Pins: names show from Sector inwards; past Region they stand down (only the picked one stays at Region).
         const int NamedFrom = 2, PinsTo = 3;
-        // The full screen's sea, dark under its givers and events (Rev 138 Full draws them on the plain ground).
-        const float FullSeaLight = 0.3f;
         // The map zooms down to the row's closest tier, Cell, on the table as in full screen (Shombith, 2026-11-20: "i want
         // the full zoom to work even if we are not in full screen"). The table held at Region while the closer tiers ran
         // at 2 fps there (2026-11-14); the cell foam has kept to its mesh budget since 2026-11-17.
@@ -403,7 +401,9 @@ namespace CosmicShore.UI
             map.Plain = true;
             map.Unnamed = true;
             map.Quiet = true;
-            map.SeaLight = FullSeaLight;
+            // The sea in its own colours, as before Rev 138 and on the web map (Shombith, 2026-11-28: "I need the old
+            // color of the map"): no dimming, and no dim layer over it in full screen.
+            map.SeaLight = 1f;
             map.NarrowestLy = FloorLy;
             // The table's rim, drawn over the map at the same tilt.
             var rim = VoyageKit.Node("Rim", map.transform);
@@ -880,7 +880,7 @@ namespace CosmicShore.UI
             // the full screen; it takes presses only in full screen, so the chart's Full screen button stays the way in.
             _tableGroup.alpha = 1f;
             _tableGroup.blocksRaycasts = e >= 0.5f;
-            _dimGroup.alpha = e;
+            _dimGroup.alpha = 0f;
 
             // Back to front: the table, its dim, the full screen's marks, then the rest.
             _table.SetAsFirstSibling();
