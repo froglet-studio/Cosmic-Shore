@@ -86,6 +86,10 @@ touched a vessel (`/ship` §5.6, all modes).
    published `img/dom/*` into `$SCRATCH/codex` (Artifact `read` with `paths`, `out_dir` the codex folder); their names
    carry a hash of the model, so an unchanged hull reuses its file and a changed one is dropped (then pass
    `--render-domains`).
+   **Stay under the artifact's file cap**: a published version holds at most 511 files besides the page (no Claude plan
+   raises it; 2026-11-28 the codex sat at exactly 511 and new vessels stopped appearing). The generator inlines the
+   ability icons and UI glyphs into `fleet.json` as data URIs (`INLINE_PREFIXES`), prints `N of 511 artifact files used`
+   on stderr and exits non-zero past the cap; when it nears it, inline another small-art folder rather than dropping art.
    **Publish in batches of at most 255 files, `fleet.json` in the LAST batch**, each batch with the page as `file_path`
    (2026-11-03: 387 files). Later batches add to what is there, and the data goes last so no published version points
    at art that has not arrived yet.

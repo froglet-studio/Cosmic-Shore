@@ -6,8 +6,9 @@ namespace CosmicShore.Tests
 {
     /// <summary>
     /// Pins the Sparrow's barrel roll to the RIGHT stick as a vessel dynamic (Shombith, 2026-11-24):
-    /// any direction rolls, holding repeats, no boost press arms it and no element scales it.
-    /// Source and asset reads, because the trigger lives in Update on a live vessel.
+    /// any direction rolls, holding keeps it spinning, no boost press arms it and no element scales it.
+    /// Source and asset reads for the trigger, because it lives in Update on a live vessel; the spin itself
+    /// is run frame by frame through BarrelRollController.StepSpin (Shombith, 2026-11-28: one continuous roll).
     /// <para>Lives under an Editor/ folder per CLAUDE.md.</para>
     /// </summary>
     public class SparrowBarrelRollStickTests
@@ -66,6 +67,55 @@ namespace CosmicShore.Tests
             string code = Code(Read(MouseStrategy));
             StringAssert.Contains("RightNormalizedJoystickPosition = rightKeys", code,
                 "P ; L ' are the one-thumb hull's right stick on the mouse scheme");
+        }
+
+        // One roll a 0.6 s, as the Sparrow prefab authors it, at 60 fps.
+        const float RollSeconds = 0.6f, Dt = 1f / 60f;
+        static float Cruise => 1f / RollSeconds;
+        static float Accel => Cruise / (RollSeconds * CosmicShore.Gameplay.BarrelRollController.SpinUpFraction);
+
+        /// <summary>Holds the stick for <paramref name="heldFrames"/> frames, then lets go; returns the frames until
+        /// it lands, the turns it landed on, and the slowest spin seen once it had spun up while held.</summary>
+        static (int frames, float turns, float slowestHeld) Run(int heldFrames)
+        {
+            float turns = 0f, spin = 0f, stopAt = float.NaN, slowest = float.MaxValue;
+            for (int f = 0; f < 5000; f++)
+            {
+                bool held = f < heldFrames;
+                bool landed = CosmicShore.Gameplay.BarrelRollController.StepSpin(
+                    ref turns, ref spin, ref stopAt, held, Cruise, Accel, Dt);
+                if (held && f * Dt > RollSeconds) slowest = System.Math.Min(slowest, spin);
+                if (landed) return (f + 1, turns, slowest);
+            }
+            Assert.Fail("the roll never landed");
+            return default;
+        }
+
+        [Test]
+        public void HoldingSpinsContinuously_NeverSlowingBetweenTurns()
+        {
+            // Three seconds held is five turns: the old roll came to rest at the end of every one.
+            var r = Run(180);
+            Assert.AreEqual(Cruise, r.slowestHeld, 1e-4f, "held, the spin stays at full speed through every turn");
+        }
+
+        [Test]
+        public void ReleasingLandsOnAWholeTurn()
+        {
+            foreach (int held in new[] { 40, 75, 110, 180 })
+            {
+                var r = Run(held);
+                Assert.AreEqual(System.Math.Round(r.turns), r.turns, 1e-5, $"held {held} frames: lands upright");
+                Assert.Less(r.frames - held, 2 * RollSeconds / Dt, $"held {held} frames: lands within two rolls' time");
+            }
+        }
+
+        [Test]
+        public void AFlickStillMakesOneBriskRoll()
+        {
+            var r = Run(2);
+            Assert.AreEqual(1f, r.turns, 1e-5f, "a flick rolls once");
+            Assert.Less(r.frames * Dt, 1.5f * RollSeconds, "and briskly, never a crawl");
         }
     }
 }
