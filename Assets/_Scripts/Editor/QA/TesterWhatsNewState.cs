@@ -20,7 +20,8 @@ namespace CosmicShore.Editor.QA
         [NonSerialized] HashSet<string> _marked;
         [NonSerialized] HashSet<string> _removed;
 
-        static string Key => "CosmicShore.TesterWhatsNew." + Application.dataPath.GetHashCode().ToString("x8");
+        // The project folder itself, not its GetHashCode: a string hash is not stable across runtimes.
+        static string Key => "CosmicShore.TesterWhatsNew." + Application.dataPath;
 
         public HashSet<string> Marked => _marked ??= new HashSet<string>(marked);
         public HashSet<string> Removed => _removed ??= new HashSet<string>(removed);

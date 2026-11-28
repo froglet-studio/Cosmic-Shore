@@ -53,10 +53,11 @@ namespace CosmicShore.Editor.QA
             if (TesterWhatsNewSource.Latest == null && !TesterWhatsNewSource.Busy) TesterWhatsNewSource.Refresh();
         }
 
-        void OnDisable()
+        void OnDisable() => TesterWhatsNewSource.Changed -= OnFeed;
+
+        void OnDestroy()
         {
-            TesterWhatsNewSource.Changed -= OnFeed;
-            // The dots stay while the window is open; closing it is the look.
+            // The dots stay while the window is open (a script reload disables it but keeps it open); closing it is the look.
             var feed = TesterWhatsNewSource.Latest?.Changes;
             if (feed != null && feed.Count > 0 && _state != null)
                 _state.LastSeen = Math.Max(_state.LastSeen, feed.Max(c => c.Time));
