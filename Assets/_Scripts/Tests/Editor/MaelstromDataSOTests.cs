@@ -668,6 +668,41 @@ namespace CosmicShore.Tests
             Assert.AreEqual(MaelstromGameSet.MassSpace, _data.GameSet, "Play Again plays the same set.");
             CollectionAssert.AreEqual(dealt, _data.DealtGames);
         }
+
+        [Test]
+        public void Mask_RoundTrips_AndSaysWhenAPositionDoesNotFit()
+        {
+            var positions = new List<int> { 0, 5, 63, 64, 82, 127 };
+            Assert.IsTrue(MaelstromGameSets.ToMask(positions, out ulong lo, out ulong hi));
+            CollectionAssert.AreEqual(positions, MaelstromGameSets.FromMask(lo, hi));
+
+            Assert.IsFalse(MaelstromGameSets.ToMask(new[] { 3, MaelstromGameSets.MaskCapacity }, out lo, out hi),
+                "A position past the mask is reported, not silently dropped.");
+            CollectionAssert.AreEqual(new[] { 3 }, MaelstromGameSets.FromMask(lo, hi));
+        }
+
+        [Test]
+        public void ApplyDeal_GivesAGuestExactlyTheHostsDeal()
+        {
+            var queue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>();
+            for (int i = 0; i < 70; i++) queue.Add(MakeGame("G" + i, i % 2 == 0 ? ArcadeCategory.Time : ArcadeCategory.Charge));
+            _data.GameQueue = queue;
+            _data.GameSetSizes = new List<int> { 6, 8, 9, 0 };
+            UseCategories();
+
+            var hostDeal = _data.Deal(MaelstromGameSet.Time, 3, new System.Random(11));
+            Assert.IsTrue(_data.DealtMask(out ulong lo, out ulong hi));
+
+            // The guest's copy of the asset: same queue, its own deal before the host's arrives.
+            _data.Deal(MaelstromGameSet.Charge, 1, new System.Random(99));
+            _data.MarkDrawn(queue[1]);
+            _data.ApplyDeal(MaelstromGameSet.Time, 3, lo, hi);
+
+            Assert.AreEqual(MaelstromGameSet.Time, _data.GameSet);
+            CollectionAssert.AreEqual(hostDeal, _data.DealtGames, "The guest lists the host's games, in queue order.");
+            Assert.IsTrue(_data.HasDealFor(MaelstromGameSet.Time, 3), "Nothing is dealt again on the guest.");
+            Assert.AreEqual(0, _data.DrawnGames.Count, "A new deal is a fresh bag.");
+        }
     }
 }
 #endif
