@@ -339,6 +339,14 @@ namespace CosmicShore.UI
             if (lockups) lockups.SetCoreAbilityPressed(ability, pressed);
         }
 
+        /// <summary>A core card held down calls <paramref name="hold"/> (true, then false on lift); see
+        /// <see cref="AbilityLockupView.SetCoreAbilityHold"/>.</summary>
+        public void SetCoreAbilityHold(CoreAbility ability, System.Action<bool> hold)
+        {
+            var lockups = ResolveAbilityLockups();
+            if (lockups) lockups.SetCoreAbilityHold(ability, hold);
+        }
+
         public void SetCoreAbilityControl(CoreAbility ability, InputEvents input)
         {
             var lockups = ResolveAbilityLockups();
