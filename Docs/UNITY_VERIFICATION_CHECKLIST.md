@@ -27881,3 +27881,14 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2422: the Vessels page lists every vessel of the archetype, the ones not owned dimmed.
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
+
+## The round Ark's collider: vessels no longer stick to it (2026-11-28, claude/project-thread-yp93u4)
+
+`ArkHullSolid`'s hold-out froze a vessel on most frames it touched the hull, and the groove under the front gate was a
+dead end (`Docs/VesselModels/ArkRound.md`, Solid). Not run in Unity: the reference compile (editor config) has 0
+errors in the changed files; the six solid and hold-out tests of `ArkRoundModelTests` passed under .NET 8 outside Unity
+against the real code (the two new ones fail on the old code), and a flight simulation measured the stalls.
+- [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
+- [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
+- [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
+
