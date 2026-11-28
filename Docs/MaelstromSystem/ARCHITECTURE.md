@@ -313,7 +313,7 @@ Time, Mass-Space and Charge games of Squirrel, Sparrow, Thresher, Swordfish, Tig
 picked or **Deal again** is pressed; the rounds are drawn from it by the bag (`DrawNextRound`), each still rolling its own
 intensity in [1..N]. The set and the deal survive Play Again. The draw no longer reads the tiers below; they stay as the
 measured verdict on each game (`GamesInTier`, the pool rows' tier line), and the change is in Garrett's `/approve` queue.
-Known limit: the deal is host-only, so a client's launch panel shows its own local set, not the host's.
+Only the host deals. Every deal (a set picked, Deal again, a new intensity) goes into the replicated lobby (`ArcadeConfigSyncManager.NotifyMaelstromDeal`; `LobbySnapshot.MaelstromGameSet`, `MaelstromDealIntensity` and `MaelstromDealtLo` / `MaelstromDealtHi`, a 128-bit mask over `GameQueue` positions, protocol 42), and a guest's panel takes the host's games with `MaelstromDataSO.ApplyDeal` instead of rolling, so every peer lists the same set (Shombith, 2026-11-28: "the sets should be synced across all clients"). The games travel rather than a seed, so nothing depends on two peers' random number generators agreeing. A queue past 128 entries would need a third word.
 
 ### 1.1 The intensity tiers — four buckets (the draw's pool until 2026-11-28)
 

@@ -546,6 +546,41 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
+        /// The dealt set as a mask over <see cref="GameQueue"/> positions, for the host to replicate
+        /// (<c>ArcadeConfigSyncManager.LobbySnapshot</c>). False when a dealt game is missing from the queue or sits past
+        /// <see cref="MaelstromGameSets.MaskCapacity"/>.
+        /// </summary>
+        public bool DealtMask(out ulong lo, out ulong hi)
+        {
+            var indices = new List<int>(DealtGames.Count);
+            bool all = true;
+            foreach (var game in DealtGames)
+            {
+                int index = GameQueue != null ? GameQueue.IndexOf(game) : -1;
+                if (index < 0) { all = false; continue; }
+                indices.Add(index);
+            }
+            return MaelstromGameSets.ToMask(indices, out lo, out hi) && all;
+        }
+
+        /// <summary>
+        /// A guest takes the host's deal: <paramref name="set"/> at <paramref name="intensity"/>, the games the mask
+        /// names (<see cref="DealtMask"/>). Nothing is rolled here, so every peer lists the same games; positions past the
+        /// queue are skipped. Empties the bag, as <see cref="Deal"/> does.
+        /// </summary>
+        public void ApplyDeal(MaelstromGameSet set, int intensity, ulong lo, ulong hi)
+        {
+            GameSet = set;
+            _dealtSet = set;
+            _dealtIntensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+            DealtGames = new List<SO_ArcadeGame>();
+            foreach (int index in MaelstromGameSets.FromMask(lo, hi))
+                if (GameQueue != null && index < GameQueue.Count && GameQueue[index] != null)
+                    DealtGames.Add(GameQueue[index]);
+            DrawnGames.Clear();
+        }
+
+        /// <summary>
         /// The modes the <see cref="IntensityTiers"/> bucket for <paramref name="intensity"/> lists (tiers are
         /// EXCLUSIVE: 1 Beginner, 2 Great, 3 Good, 4 Floor), in pool order, with anything not in
         /// <see cref="GameQueue"/> dropped. No longer the draw's pool (that is the game set, since 2026-11-28).

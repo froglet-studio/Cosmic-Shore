@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEngine;
@@ -23,6 +24,10 @@ namespace CosmicShore.UI
     /// <para>And one control of its own, the <b>Games</b> row (the Rev 147 A board, Shombith 2026-11-28): the host
     /// picks the set the run deals from (All, Time, Mass-Space, Charge, or the curated squad for testing), each
     /// intensity deals <see cref="MaelstromDataSO.GameSetSizes"/> of it at random, and Deal again rolls another.</para>
+    /// <para><b>One deal for the whole party.</b> Only the host rolls. Every deal it makes goes into the replicated lobby
+    /// (<see cref="ArcadeConfigSyncManager.NotifyMaelstromDeal"/>), and a guest's panel takes the host's games from it
+    /// (<see cref="MaelstromDataSO.ApplyDeal"/>) instead of dealing its own, so every peer lists, and the tournament
+    /// draws from, the same set.</para>
     /// </summary>
     public class MaelstromLaunchPanel : ArcadeLaunchPanel
     {
@@ -99,6 +104,10 @@ namespace CosmicShore.UI
         int _intensity = 1;
         bool _wired;
         bool _hostControls = true;
+        ArcadeConfigSyncManager _sync;
+
+        /// <summary>A guest in a party lobby: the host deals, this peer only shows the host's deal.</summary>
+        bool IsGuest => _sync && _sync.IsSpawned && !_sync.IsServer;
 
         public override void Bind(SO_ArcadeGame game, int intensity)
         {
@@ -108,11 +117,17 @@ namespace CosmicShore.UI
                 videoView.Show(game ? game.PreviewVideo : null);
 
             WireGameSet();
+            FollowSync();
             _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
-            if (tournamentData && !tournamentData.HasDealFor(tournamentData.GameSet, _intensity))
+            if (IsGuest)
+                ApplyHostDeal();
+            else if (tournamentData && !tournamentData.HasDealFor(tournamentData.GameSet, _intensity))
                 DealSet(tournamentData.GameSet);
             else
+            {
+                PublishDeal();
                 DrawGameSet();
+            }
 
             DrawFormat();
         }
@@ -147,8 +162,46 @@ namespace CosmicShore.UI
         void DealSet(MaelstromGameSet set)
         {
             if (!tournamentData) return;
+            if (IsGuest) { ApplyHostDeal(); return; }
             tournamentData.Deal(set, _intensity, new System.Random(Random.Range(int.MinValue, int.MaxValue)));
+            PublishDeal();
             DrawGameSet();
+        }
+
+        /// <summary>Subscribe to the party's lobby once it exists (it is spawned with the network, after the panel).</summary>
+        void FollowSync()
+        {
+            var sync = ArcadeConfigSyncManager.Instance;
+            if (sync == _sync) return;
+            if (_sync) _sync.OnMaelstromDealChangedOnClient -= ApplyHostDeal;
+            _sync = sync;
+            if (_sync) _sync.OnMaelstromDealChangedOnClient += ApplyHostDeal;
+        }
+
+        /// <summary>HOST: put the current deal into the lobby so every guest lists the same games.</summary>
+        void PublishDeal()
+        {
+            if (!tournamentData || !_sync || !_sync.IsSpawned || !_sync.IsServer) return;
+            if (!tournamentData.DealtMask(out ulong lo, out ulong hi))
+                CSDebug.LogWarning($"[MaelstromLaunchPanel] A dealt game is not on the first {MaelstromGameSets.MaskCapacity} " +
+                                   "places of MaelstromDataSO.GameQueue, so the guests' list leaves it out.");
+            _sync.NotifyMaelstromDeal((int)tournamentData.GameSet, _intensity, lo, hi);
+        }
+
+        /// <summary>GUEST: take the host's deal from the lobby and draw it. Waits (shows the last deal) until one arrives.</summary>
+        void ApplyHostDeal()
+        {
+            if (!tournamentData || !_sync) return;
+            var lobby = _sync.CurrentLobby;
+            if (lobby.IsOpen && lobby.HasMaelstromDeal)
+                tournamentData.ApplyDeal((MaelstromGameSet)lobby.MaelstromGameSet, lobby.MaelstromDealIntensity,
+                                         lobby.MaelstromDealtLo, lobby.MaelstromDealtHi);
+            DrawGameSet();
+        }
+
+        void OnDestroy()
+        {
+            if (_sync) _sync.OnMaelstromDealChangedOnClient -= ApplyHostDeal;
         }
 
         string SetName(MaelstromGameSet set)
@@ -201,7 +254,7 @@ namespace CosmicShore.UI
         {
             base.HandleIntensityChanged(intensity);
             _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
-            // Each intensity deals its own size of the set, so a new intensity is a new deal.
+            // Each intensity deals its own size of the set, so a new intensity is a new deal (the host's, on a guest).
             DealSet(tournamentData ? tournamentData.GameSet : MaelstromGameSet.All);
 
             CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,

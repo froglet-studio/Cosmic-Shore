@@ -68,5 +68,37 @@ namespace CosmicShore.Utility
             for (int i = 0; i < take; i++) picked.Add(pool[order[i]]);
             return picked;
         }
+
+        /// <summary>How many <c>GameQueue</c> entries a dealt set can name on the wire: two 64-bit words.</summary>
+        public const int MaskCapacity = 128;
+
+        /// <summary>
+        /// The queue positions in <paramref name="indices"/> as a 128-bit mask (<paramref name="lo"/> holds 0-63,
+        /// <paramref name="hi"/> 64-127), which is how a host's deal reaches every guest. Returns false when a position
+        /// does not fit (it is left out), so the caller can say so loudly.
+        /// </summary>
+        public static bool ToMask(IEnumerable<int> indices, out ulong lo, out ulong hi)
+        {
+            lo = 0UL;
+            hi = 0UL;
+            bool fits = true;
+            if (indices == null) return true;
+            foreach (int i in indices)
+            {
+                if (i < 0 || i >= MaskCapacity) { fits = false; continue; }
+                if (i < 64) lo |= 1UL << i;
+                else hi |= 1UL << (i - 64);
+            }
+            return fits;
+        }
+
+        /// <summary>The queue positions a mask names, ascending (queue order).</summary>
+        public static List<int> FromMask(ulong lo, ulong hi)
+        {
+            var result = new List<int>();
+            for (int i = 0; i < 64; i++) if ((lo & (1UL << i)) != 0) result.Add(i);
+            for (int i = 0; i < 64; i++) if ((hi & (1UL << i)) != 0) result.Add(64 + i);
+            return result;
+        }
     }
 }
