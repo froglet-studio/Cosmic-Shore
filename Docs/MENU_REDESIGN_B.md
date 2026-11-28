@@ -5,7 +5,12 @@ the Port mockup canvas (`https://claude.ai/artifact/KtM3MAtYnrwu9biej4uXuM`, fil
 `project/SquadFocus.dc.html`). **`Docs/STYLE_FOUNDATION.md` v0.3.3 is the authority.** Where the
 mockup and the spec disagree, the spec wins, and the disagreement is recorded in §5 of this document.
 
-**Mockups from item 1 on live on their own canvas, "Frogma"**
+**Since 2026-11-28 the board is "Frogma v2"** (`https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq`, section 237): the
+first canvas reached claude.ai's 511-file cap, so the boards the game uses today moved to v2 and the first canvas is the
+read-only archive of every round to Rev 147; its copy is `Docs/MenuRedesignB/board-v1/`, v2's is `Docs/MenuRedesignB/board/`.
+Sections below that name "the canvas" before section 237 mean the archive.
+
+**Mockups from item 1 on lived on their own canvas, "Frogma"**, now the archive
 (`https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2`; "Froglet Design Board" on 2026-11-02, section 112, and "Menu Redesign B"
 before; renamed Frogma 2026-11-03, section 120). Each round is a section on its tab and sets of boards can be groups.
 The canvas is in tabs: **Menu Redesign** (the master tab: every round from Rev 3 to Rev 40, each old page a titled
@@ -9172,3 +9177,44 @@ The Toy Box grid is scaled to 0.84 under the taller Today card. Generator
 `KitCenteredGrid` (four over three, centred) and `KitDive` (Navigate grows the live preview to the full window before the
 hand-off). Differs: the lens and banner show the kit sea, not a world frame; Shuffle is a button beside Back with its
 line; the Today lens is the toy's glyph. Offline render beside the board: `Docs/Look/toybox-rev145h_2026-11-25.jpg`.
+
+## 237. Frogma v2: the boards the game uses, on a canvas of their own (2026-11-28)
+
+**Asked** (Shombith): "frogma is reaching the 512 file limit, create frogma v2 board in the same skill and move what we
+use in the game today to the new board, Once done. put this board in archive and skill pulls up the new board."
+
+**Why**: a claude.ai artifact version holds at most 511 files plus its page. The first canvas held 511 (the Design type's
+own files, the index and 460 boards); Rev 146 was drawn as three tall boards to fit.
+
+**The canvases**
+- **Frogma v2**, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq: the board every Frogma skill opens from now on. It
+  launches on the Style Guide tab. Copy: `Docs/MenuRedesignB/board/`.
+- **Frogma (archive)**, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2: the first canvas, renamed and left as it was.
+  Every tab, round and option up to Rev 147 stays there. Nothing is published to it again. Copy:
+  `Docs/MenuRedesignB/board-v1/` (was `board/`).
+- Round numbers go on from the archive's: the next round is Rev 148 (`frogma.py next-rev` keeps a floor at 147), so a
+  section citing "Rev N" always names one board.
+
+**What moved (200 boards, 12 tabs)**: the picked or built option of each round, with its notes board; unpicked options,
+compare boards and rounds still waiting on a pick stayed on the archive.
+- Style Guide: all 11 boards. Menu Redesign: all 91 item 0-14 boards (built 2026-10-15), laid out as they were.
+- Menu Redesign A (colour sets): Rev 112 D and notes, Rev 51 Applied and Loading (the repaint), Rev 127 D and notes.
+- Portrait: Rev 63 B, Rev 72 (the storyboard of what is built), Rev 76 A (fade through, built), Rev 78 Glide, with notes.
+- Ark: Rev 67 Ark, Rev 99 C, Rev 104 B, Rev 105 B, Rev 109 B, Rev 110 B, with notes.
+- Voyages: Rev 138 (the shell, built in three stages), Rev 146 A, Rev 134's in-voyage screens and the world (approved
+  "in game" and built; Board, Seats, Pilots and Party are Rev 138's now), Rev 137 rivals.
+- Voyages playtest: Rev 115 A and all of Rev 120 (B on every in-game screen, built; it replaced Rev 116 A).
+- Loading Screens: Rev 91 F with the bar and notes, Rev 94 C. Quests: Rev 107 D. What's New: Rev 121 C and Settings.
+- Game Cards: Rev 128 E (the Poster) and Rev 129's row, with notes. Toy Box: Rev 144 G and Rev 145 H.
+- Menu Redesign C: Rev 147 (the Maelstrom game set: Time, Mass-Space, Charge, all, or the curated squad), drawn on the
+  first canvas the same day by another session while the move ran, waiting on a pick; all five boards moved, so the round
+  continues on v2.
+- Left on the archive only: the tool tabs (Compute Console, Froglet Analytics, Fleet Codex, Launch Console, Frogma Website,
+  Game Mode Codex), Ark Rev 139-141, Game Cards Rev 130-132 and Toy Box Rev 142-143 (no pick recorded), and every
+  superseded round (Rev 51 A, 54, 133, 135, 136, 116, ...). Bring one back by reading it from the archive and adding it to
+  v2 as a new round.
+
+**Layout**: the Style Guide and Menu Redesign tabs keep their old positions and sections; every other tab is laid out
+again, one section per round, oldest first, three boards to a row. Images were copied into v2's own asset store and the
+boards point at the copies.
+

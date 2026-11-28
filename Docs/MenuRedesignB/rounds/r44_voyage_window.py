@@ -32,7 +32,7 @@ from r43 import (CTA, INACT, LIGHT, LOCK, NEUT, NEUT_D, NEUT_L, PILOT_ART, QUEST
                  story_head, level_crumbs, route_glow, voyage_pager, with_glow, with_map)
 
 # The approved sea lines (R40E): the ground gradient, the glow and three slow layers of lines, masked top and bottom.
-_src = (HERE.parent / "board" / "R40E.dc.html").read_text(encoding="utf-8")
+_src = (HERE.parent / "board-v1" / "R40E.dc.html").read_text(encoding="utf-8")
 _i = _src.index('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,84,.95)')
 _j = _src.index('<div style="position:absolute;inset:0;-webkit-mask-image', _i)
 _depth, _k = 0, _j
