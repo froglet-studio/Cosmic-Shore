@@ -27173,6 +27173,18 @@ the rings; exits 16) and lined with sixteen drums of prisms, neighbours turning 
 - [ ] Fly the tube with the Squirrel, Dolphin and Sparrow cams: the rings turn against each other, their prisms turn with them, and no vessel scrapes a ring in the middle of the tube.
 - [ ] The three launches still leave cleanly out of the narrower exits.
 
+2026-11-28, round 16 (Shombith: "why cant it look exactly like the artifact one with the black shader", "I want one exit
+tube instead of three"): the hull wears `ArkRoundHull.mat` on the new shader `CosmicShore/Ark Round Hull` (the concept
+page's lighting, per part kind carried in the `ArkKind` vertex colour), the trim is painted from the colour set by
+`ArkModel.PaintHullTrim`, and the stern has one exit (the top). `ArkRound.fbx` rebuilt by bpy; never imported; the
+shader never compiled by Unity. Reference compile only.
+
+- [ ] The shader compiles: the Ark is not pink, in the editor and in a player build (URP forward and depth passes).
+- [ ] The hull is black and reads like the concept page's game look (dark plates, grey rims and steel catching the light), not pale or white.
+- [ ] Change the domain through all six (Fire, Gold, Lime, Jade, Blue, Ruby): the body stays black, only the trim takes the domain colour.
+- [ ] `ArkRound.fbx` reimports with its `ArkKind` vertex colours (`ArkRoundModelTests.Model_CarriesWhatEachFaceIs_ForTheHullShader` passes).
+- [ ] The stern has one exit, at the top; the three launches leave it side by side without meeting, and nothing launches into a wall where the other two exits were.
+
 ## The Goby never flies: it only darts perch to perch (2026-11-24)
 
 Garrett: "I want the goby's only movement to be stretches of different length between perches. it should never fly.

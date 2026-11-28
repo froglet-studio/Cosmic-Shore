@@ -13,7 +13,7 @@ concept D, round 13. Its features:
 - a solid back wall in the mouth, with the omni crystal centred in the open gap;
 - the pods moved out onto cables;
 - no turret shapes;
-- a junction hall at the stern, with three straight hollow exits running out of it;
+- a junction hall at the stern, with one straight hollow exit running out of the top of it (three until round 16);
 - the real omni crystal, neutral (the lime call to action, never a team colour);
 - the in-game look.
 
@@ -45,17 +45,17 @@ the artifact's proportion against its Squirrel for scale (2.42 long there, 6.451
 scale 1 it was 30 Squirrels, and Shombith's playtest (2026-11-26) found it too small and too short against the artifact.
 `Definition_DrawsTheArkAtTheArtifactsSize_AgainstASquirrel` holds it there. Everything the model carries scales with it:
 sockets, prisms, solid, streams, crystal and launch tubes. The tube's open radius is 17 world units (inside its turning rings), the hall's 39 and
-each exit's 16 (round 15 narrowed both, below). The voyage reads the Ark's half length from the model (`Ark.HalfLengthOr`), not from the spindle's
+the exit's 16 (round 15 narrowed both, below). The voyage reads the Ark's half length from the model (`Ark.HalfLengthOr`), not from the spindle's
 `arkHullLength`, for the intro's framing, the squad's slots and the crystals a raid sheds.
 
-**Prism budget.** `PRISM_CELL = 2.2` gives **637 hull prisms**:
+**Prism budget.** `PRISM_CELL = 2.2` gives **631 hull prisms**:
 
 | Tier | Count |
 |---|---|
-| Plain | 353 |
+| Plain | 341 |
 | SuperShielded | 129 |
 | Shielded | 115 |
-| Danger | 40 |
+| Danger | 46 |
 
 The artifact draws 1,985. Changing that one number changes the count: 2.0 gives 667 and 2.4 gives 556. Danger prisms
 sit only at the mouth's front lip and the stern.
@@ -79,13 +79,11 @@ sit only at the mouth's front lip and the stern.
 inside the turning `omni.ring` collar. A property block gives it the colour set's environment CTA (bright and dark),
 the same neutral as every other omni crystal.
 
-**Launch tubes.** `hangar.slot.0..2` (pads) and `hangar.exit.0..2` (mouths) sit in the three stern exits:
-
-- 0 is Port.
-- 1 is Starboard.
-- 2 is Top.
-
-`ArkFormation.Hangar` launches each seat out of its own exit.
+**Launch tube.** Since round 16 (Shombith, 2026-11-28: "I want one exit tube instead of three") the stern has one
+exit, the top one (`EXITS=[TOP]` in the geometry, `ArkRoundSolid.ExitCount` 1). The three seats still have their own
+pads and mouths, so `ArkFormation.Hangar` is unchanged: `hangar.slot.0..2` sit 40, 55 and 70 % of the way down the
+exit, and they and `hangar.exit.0..2` are set off sideways by 0.35 of the exit's radius (0 port, 1 starboard, 2 on the
+axis), so the three launches leave the one tube side by side without meeting.
 
 **The turning rings** (concept page round 15, 2026-11-26; Shombith: "I want the inside to be cooler and the radius can
 be a bit smaller", then "Let's do B"). The tube's wall radius went from 9.2 to 8 artifact units (24 to 21 in game) and the
@@ -97,7 +95,7 @@ their prisms solid, so a vessel flies the tube's middle. The page's other two in
 the deck rooms) were not built.
 
 **Solid.** `ArkRoundSolid` is a signed distance over the hull. It carves out the passage: the tube from the lip, the
-junction hall, and the three exits. The gap between the mouth and the hull is open water. The pods' solid turns with
+junction hall, and the exit. The gap between the mouth and the hull is open water. The pods' solid turns with
 them. `ArkHullSolid` dispatches to it when the definition's `hullShape` is `Round`.
 
 Since 2026-11-26 (Shombith: "I can literally go inside the ark's model while boosting"):
@@ -119,9 +117,34 @@ not good". The tube stays opaque; the bigger Ark (B) is what lets the camera fol
 
 ## Numbers
 
-- 175,280 triangles and 92,945 vertices, FBX 3.8 MB.
-- Polygons per slot: Domain 22,784, Body 64,058, Window 186, Engine 612.
-- The slots, and the `.meta`'s slot remap, are the same as ArkReverse's.
+- 168,396 triangles and 88,766 vertices, FBX 3.5 MB.
+- Polygons per slot: Domain 18,944, Body 64,456, Window 186, Engine 612.
+- The slots are the same as ArkReverse's; the `.meta` remaps Domain and Body to `ArkRoundHull.mat` (below).
+
+## The look
+
+Round 16 (Shombith, 2026-11-28: "why cant it look exactly like the artifact one with the black shader realistic one",
+then "change into a better material set, you can add more"). Until then the Body slot wore `BlueBaseVesselMaterial`
+and the Domain slot the domain's ship material, which the game's lighting drew pale and white. Now both slots wear
+`Assets/_Graphics/Materials/ArkRoundHull.mat` on the shader `CosmicShore/Ark Round Hull`
+(`Assets/_Graphics/Materials/Shaders/ArkRoundHull.shader`), which is the concept page's fragment shader, term for term:
+
+- a key light (0.45, 0.8, 0.55) and a fill (-0.6, -0.3, -0.5) from fixed world directions, a hemisphere ambient
+  (0.16 + 0.1 n.y), a rim (f^4) and a specular (power 36);
+- one line per material, from the page: hull, panel, steel, dark and the domain trim, with the page's colours
+  (stored in the material as sRGB of the page's linear values);
+- double sided, lit from the side you see.
+
+The model says what each face is in its vertex colour (`ArkKind`, a byte colour per corner written by `ark_round.py`):
+red is the kind / 4 (0 hull, shell and gold; 1 panel and truss; 2 steel; 3 dark; 4 trim and glow) and green the
+page's per-panel tone. The body stays black in every domain. Only the trim carries the domain: `ArkModel.PaintHullTrim`
+sets `_TrimFace` and `_TrimRim` from the worn colour set's plain prism tier (`GetPrismKindColors`, dark face and bright
+rim) through a property block, so the trim follows the set like the prisms do. `domainReplacesMaterials` is empty: the
+domain's ship material no longer replaces anything on the Ark.
+
+`colour_trace.py` does not see the material yet (its scanner does not follow the FBX `.meta`'s material remap, so it
+lists the material as unreachable). Its colours are the page's near-black greys, the same in every colour set; the
+trim, the only domain colour, comes from the set.
 
 ## Rebuild
 

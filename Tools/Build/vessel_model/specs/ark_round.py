@@ -20,8 +20,9 @@ THE SHIP (the artifact's frame: x the nose axis, y up; the round Ark is radially
   the hull          the hull's head (the walkways land on it), five decks on the tube, each turning against the next
                     (deck.0..4, alternating), the tube showing between them; three long pods on cables orbiting outside
                     (pods); the stern cap, wider than the middle
-  the tube          hollow from its lip in the gap to the junction hall at the stern; three straight exits run out of the
-                    hall through the stern (hangar.exit.0..2), the squad's launch tubes (hangar.slot.0..2 inside them)
+  the tube          hollow from its lip in the gap to the junction hall at the stern; ONE straight exit (the top one,
+                    round 16) runs out of the hall through the stern, the squad's launch tube (hangar.slot.0..2 wait in it
+                    one behind the other, hangar.exit.0..2 at its mouth)
   the booster       a skirt, a big bell and seven round it (engine.0 the big one, engine.1..7), each vectoring a little
                     with the turn (the takes) and leaving its own stream in the domain's colour (Trail 3; the game draws
                     the streams from the rig table's `trails`)
@@ -56,6 +57,8 @@ PITCH, YAW = 6.0, 6.0     # how far a bell vectors in a full take, degrees (6 ke
 
 # The artifact's surfaces -> the model's four slots. The page draws hull, panel, metal and dark as four shades of black
 # and the trim in the domain's colour; the game has one Body material and the domain's ship material.
+# The hull shader's kinds (vertex colour red = kind / 4): the page's hull, panel (truss), steel, dark, and the domain trim.
+SURFACE_KIND = {"hull": 0, "shell": 0, "gold": 0, "panel": 1, "truss": 1, "metal": 2, "dark": 3, "trim": 4, "glow": 4}
 SURFACE_SLOT = {"trim": 0, "glow": 0, "hull": 1, "panel": 1, "truss": 1, "metal": 1, "shell": 1, "dark": 1, "gold": 1,
                 "glass": 2, "engine": 3}
 TIER = {"prism": ("prism", "Plain"), "shield": ("shielded", "Shielded"), "super": ("supershielded", "SuperShielded"),
@@ -100,11 +103,14 @@ def build(ctx):
     # ---------------------------------------------------------------- which part (bone) each polygon belongs to
     motions = g["motions"]
     polys = []                                       # (motion, mat name, [artifact points])
+    tones = g["tones"]                               # the page's per-face tone, one per polygon in the same order
+    poly_tone = []
     i = 0
     while i < len(flat):
         m, mt, n = int(flat[i]), mats[int(flat[i + 1])], int(flat[i + 2])
         pts = [flat[i + 3 + 3 * k: i + 6 + 3 * k] for k in range(n)]
         polys.append((m, mt, pts))
+        poly_tone.append(float(tones[len(poly_tone)]))
         i += 3 + 3 * n
     # a turning part's name, from what it carries: the gates (+-0.14) by where they sit, the decks (+-0.1) bow to stern,
     # the pods (-0.12)
@@ -145,22 +151,23 @@ def build(ctx):
             return "omni.ring"                        # the crystal's collar (gap(): torusX(CX, 8.4, 0.7))
         return "hull"
 
-    parts = {}                                        # bone -> (verts, faces, slots)
+    parts = {}                                        # bone -> (verts, faces, slots, face colours)
     skipped = {}
-    for m, mt, pts in polys:
+    for (m, mt, pts), tone in zip(polys, poly_tone):
         if mt not in SURFACE_SLOT:
             skipped[mt] = skipped.get(mt, 0) + 1
             continue
         bone = bone_of_motion[m] if m >= 0 else static_part(mt, pts)
-        vs, fs, ss = parts.setdefault(bone, ([], [], []))
+        vs, fs, ss, cs = parts.setdefault(bone, ([], [], [], []))
         base = len(vs)
         vs.extend(tuple(P(p)) for p in pts)
         fs.append(tuple(range(base, base + len(pts))))
         ss.append(SURFACE_SLOT[mt])
+        cs.append((SURFACE_KIND.get(mt, 0) / 4.0, max(0.0, min(1.0, tone))))
     assert not skipped, "surfaces with no slot: %s" % skipped
 
     objs = []
-    for bone, (vs, fs, ss) in sorted(parts.items()):
+    for bone, (vs, fs, ss, cs) in sorted(parts.items()):
         me = bpy.data.meshes.new(bone)
         me.from_pydata(vs, [], fs)
         me.update()
@@ -168,6 +175,14 @@ def build(ctx):
         bpy.context.collection.objects.link(ob)
         f.ensure_slots(ob, SLOTS)
         me.polygons.foreach_set("material_index", ss)
+        # what each face is, for the hull shader (CosmicShore/Ark Round Hull): red = kind / 4, green = the page's tone.
+        # Written as sRGB bytes, which the FBX carries as they are and Unity hands the shader unconverted.
+        col = me.color_attributes.new("ArkKind", "BYTE_COLOR", "CORNER")
+        for poly, (k, t) in zip(me.polygons, cs):
+            for li in poly.loop_indices:
+                col.data[li].color_srgb = (k, t, 0.0, 1.0)
+        me.color_attributes.active_color = col
+        me.color_attributes.render_color_index = 0
         # the page's polygons each carry their own corners: weld them, keep every face flat (the page's faceted look)
         import bmesh
         bm = bmesh.new()
@@ -199,20 +214,20 @@ def build(ctx):
     oc = P(om["c"])
     bones.append(B("omni.ring", tuple(oc), tuple(oc + ax * 8.0), parent="hull"))
     bones.append(B("omni", tuple(oc), tuple(oc + Vector((0, 0, 10.0))), parent="omni.ring"))
-    # the launch tubes: the stern's three exits, one per formation slot (port and starboard low, top up)
-    exits = {}
-    for b in K["BRANCH"]:
-        e = P(b["E"])
-        side = 2 if e.z > 0 and abs(e.x) < 1e-3 * S else (1 if e.x < 0 else 0)   # Blender -X is the pilot's right
-        exits[side] = b
-    assert sorted(exits) == [0, 1, 2], exits
+    # the launch tube: round 16 (Shombith, 2026-11-28: "I want one exit tube instead of three") keeps the top exit.
+    # The three formation slots wait in it one behind the other, port deepest, and leave by its mouth a little apart
+    # (port and starboard to their own sides, top on the line), so nobody launches through a vessel still waiting.
+    assert len(K["BRANCH"]) == 1, K["BRANCH"]
+    b = K["BRANCH"][0]
     JC = K["JC"]
-    pads = {}
-    for s, b in sorted(exits.items()):
-        d = D(b["D"])
-        pad = P([JC[k] + b["D"][k] * b["L"] * 0.55 for k in range(3)])
-        e = P(b["E"])
-        pads[s] = (pad, e, d)
+    d = D(b["D"])
+    side_axis = Vector((1.0, 0.0, 0.0))                 # Blender +X is the pilot's left: port
+    lateral = {0: 1.0, 1: -1.0, 2: 0.0}
+    depth = {0: 0.40, 1: 0.55, 2: 0.70}
+    spread = 0.35 * K["RB"] * S
+    for s in (0, 1, 2):
+        pad = P([JC[k] + b["D"][k] * b["L"] * depth[s] for k in range(3)]) + side_axis * (lateral[s] * spread)
+        e = P(b["E"]) + side_axis * (lateral[s] * spread)
         bones.append(B("hangar.slot.%d" % s, tuple(pad), tuple(pad + d * 6.0), parent="hull"))
         bones.append(B("hangar.exit.%d" % s, tuple(e), tuple(e + d * 6.0), parent="hull"))
     arm = rig.build_armature(ARMATURE, bones)

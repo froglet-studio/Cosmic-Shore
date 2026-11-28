@@ -304,8 +304,41 @@ namespace CosmicShore.Gameplay
                 s_crystalBlock.SetColor(DullCrystalColorId, colours.EnvironmentColors.DarkCTA);
                 _crystal.SetPropertyBlock(s_crystalBlock);
             }
-            if (_trails && colours.TryGetColorSetByDomain(domain, out var set) && set != null)
-                _trails.ApplyColours(set.TrailCoreColor, set.TrailHighlightColor);
+            if (colours.TryGetColorSetByDomain(domain, out var set) && set != null)
+            {
+                if (_trails) _trails.ApplyColours(set.TrailCoreColor, set.TrailHighlightColor);
+                PaintHullTrim(colours, set);
+            }
+        }
+
+        static readonly int TrimFaceId = Shader.PropertyToID("_TrimFace");
+        static readonly int TrimRimId = Shader.PropertyToID("_TrimRim");
+        static MaterialPropertyBlock s_trimBlock;
+
+        /// <summary>The round Ark's hull shader (<c>CosmicShore/Ark Round Hull</c>) draws its trim in the domain's plain
+        /// prism colours, the way the concept artifact does: face = the outside block, rim = the inside block
+        /// (<see cref="SO_ColorSet.GetPrismKindColors"/>). Set as vectors, so the palette's linear values reach the shader
+        /// unconverted; the body stays black in every domain.</summary>
+        void PaintHullTrim(SO_ColorSet colours, DomainColorSet set)
+        {
+            if (!_root) return;
+            colours.GetPrismKindColors(set, PrismKind.Plain, out var bright, out var dark);
+            s_trimBlock ??= new MaterialPropertyBlock();
+            foreach (var renderer in _root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is TrailRenderer || renderer == _crystal || !WearsTrim(renderer)) continue;
+                renderer.GetPropertyBlock(s_trimBlock);
+                s_trimBlock.SetVector(TrimFaceId, (Vector4)dark);
+                s_trimBlock.SetVector(TrimRimId, (Vector4)bright);
+                renderer.SetPropertyBlock(s_trimBlock);
+            }
+        }
+
+        static bool WearsTrim(Renderer renderer)
+        {
+            foreach (var m in renderer.sharedMaterials)
+                if (m && m.HasProperty(TrimFaceId)) return true;
+            return false;
         }
 
         void IndexBones(Transform t)

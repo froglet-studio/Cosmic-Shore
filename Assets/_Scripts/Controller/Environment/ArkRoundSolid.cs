@@ -5,7 +5,7 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The ROUND Ark's solid (<c>ArkRound.fbx</c>, <c>Tools/Build/vessel_model/specs/ark_round.py</c>), for
     /// <see cref="ArkHullSolid"/>: a signed distance over the hull's envelope, with the one passage carved out of it - the
-    /// tube from its lip in the gap, the junction hall at the stern and the three straight exits out of the hall (the
+    /// tube from its lip in the gap, the junction hall at the stern and the one straight exit out of the hall (the
     /// squad's launch tubes). The gap between the mouth and the hull is open water, crossed by the walkways and with the
     /// omni crystal in the middle; the pods orbit outside, so their solid turns with them (<paramref name="pods"/>).
     ///
@@ -56,9 +56,13 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The direction (artifact frame) of the stern exit <paramref name="k"/> (0 top, then every third of a
         /// turn): from the hall's centre out through the stern.</summary>
+        /// <summary>How many exits the hall has: one since round 16 (Shombith, 2026-11-28: "I want one exit tube instead of
+        /// three"), the top one (k 0).</summary>
+        public const int ExitCount = 1;
+
         public static Vector3 ExitEnd(int k) => Radial(BRANCH_EX, BRANCH_ER, 2f * Mathf.PI * k / 3f);
 
-        /// <summary>The hall's centre, artifact frame: the three exits run straight out of it.</summary>
+        /// <summary>The hall's centre, artifact frame: the exit runs straight out of it.</summary>
         public static Vector3 HallCentre => new(JCX, 0f, 0f);
 
         static Vector3 Radial(float x, float r, float t) => new(x, r * Mathf.Cos(t), r * Mathf.Sin(t));
@@ -142,7 +146,7 @@ namespace CosmicShore.Gameplay
         /// <summary>A deck's outer radius, its prisms' skin included.</summary>
         static float DeckRadius(int i) => 15f - 0.03f * (Decks[i].x0 + Decks[i].x1) + PRISM_SKIN;
 
-        /// <summary>The stern: its cap, the booster's skirt and the eight bells, and the three exits' walls.</summary>
+        /// <summary>The stern: its cap, the booster's skirt and the eight bells, and the exit's walls.</summary>
         static float Stern(Vector3 a)
         {
             float d = Ring(a, JX1 - 0.6f, JX1 + 0.6f, 0f, 33.2f);                              // the stern cap
@@ -155,7 +159,7 @@ namespace CosmicShore.Gameplay
                 var c = Radial(XB, BELL_RING, t);
                 d = Mathf.Min(d, Tube(a, c, c - new Vector3(9f, 0f, 0f), 0f, 4f));
             }
-            for (int k = 0; k < 3; k++)
+            for (int k = 0; k < ExitCount; k++)
                 d = Mathf.Min(d, Tube(a, HallCentre, ExitEnd(k), RB - 0.6f, RB + 1.2f));
             return d;
         }
@@ -179,7 +183,7 @@ namespace CosmicShore.Gameplay
         {
             float d = Ring(a, JX0 - 1f, HULL_END + 12f, 0f, RT - TubeLining - 0.2f);          // the tube, inside its rings
             d = Mathf.Min(d, Ring(a, JX1 + 0.3f, JX0, 0f, JR - 0.9f));                        // the hall
-            for (int k = 0; k < 3; k++)
+            for (int k = 0; k < ExitCount; k++)
             {
                 var end = ExitEnd(k);
                 var dir = (end - HallCentre).normalized;

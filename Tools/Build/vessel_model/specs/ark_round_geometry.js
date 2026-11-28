@@ -353,7 +353,7 @@ function cityInterior(M,x0,x1,R,spin,o={}){RNG=11;M.a=SPIN(spin);
 // One big coil-strip tube opens into the gap (the entry), runs down the middle of the hull to a junction near the stern,
 // and splits into three branch tubes that leave through the stern skirt at 120 degrees. Inside: a steel lining with
 // ribs and rows of normal prisms to skim on the way out.
-const XJ=STERN+12,RB=7.13,EXITS=[0,1,2].map(k=>TOP+2*Math.PI*k/3);
+const XJ=STERN+12,RB=7.13,EXITS=[TOP];   // round 16 (Shombith, 2026-11-28): one exit tube, not three
 const angDist=(a,b)=>{const d=((a-b)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.min(d,2*Math.PI-d)};
 const nearExit=(t,w)=>EXITS.some(e=>angDist(t,e)<w);
 // Round 15 (Shombith, 2026-11-26: "I want the inside to be cooler and the radius can be a bit smaller"; he picked B):
@@ -918,14 +918,15 @@ if (typeof module !== "undefined" && require.main === module) {
   };
   const M = new Mesh();
   VARS.D.build(M);
-  const mats = [], matId = {}, flat = [];
+  const mats = [], matId = {}, flat = [], tones = [];
   const r6 = v => Math.round(v * 1e5) / 1e5;
   for (const o of M.p) {
     if (!(o.mat in matId)) { matId[o.mat] = mats.length; mats.push(o.mat) }
     flat.push(mid(o.a), matId[o.mat], o.pts.length);
+    tones.push(Math.round((o.tone ?? 1) * 1000) / 1000);
     for (const p of o.pts) flat.push(r6(p[0]), r6(p[1]), r6(p[2]));
   }
-  process.stdout.write(JSON.stringify({ pc: PC, mats, motions, polys: flat, prisms, omni, anchors: M.anchors, tally: M.cnt,
+  process.stdout.write(JSON.stringify({ pc: PC, mats, motions, polys: flat, tones, prisms, omni, anchors: M.anchors, tally: M.cnt,
     consts: { RT, HULL_END, GAP_END, CX, STERN, MOUTH_R, XB, XJ, RB, JX0, JX1, JR, JC, MX0, MXF, WALK_R, POD_R, EXITS,
               BRANCH: BRANCH.map(b => ({ t: b.t, E: b.E, D: b.D, L: b.L })) } }));
 }
