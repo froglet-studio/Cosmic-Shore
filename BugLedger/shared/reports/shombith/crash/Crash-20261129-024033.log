@@ -1,0 +1,647 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-11-29 02:40:33 (next editor launch after the abnormal exit)
+session:        20261126-200404804  (pid 3312, Unity 6000.3.17f1)
+started:        2026-11-26T20:04:04.804Z UTC
+last heartbeat: 2026-11-26T21:50:37.801Z UTC
+last state:     PlayMode
+main thread:    responsive at the last heartbeat — the process ended abruptly (hard crash or kill)
+hang dump:      C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261126-200404804.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261126-200404804
+started: 2026-11-26T20:04:04.804Z UTC
+unity:   6000.3.17f1
+pid:     3312
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[01:34:51.036] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261126-200404804.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[01:35:18.071] ---- main thread stalled ~73s and RECOVERED — slow, not hung ----
+[01:42:53.101] ---- entering play mode ----
+[01:43:06.277] ---- play mode running ----
+[01:43:09.002] [PlayMode] Error: NotFound
+(404) HTTP/1.1 404 Not Found
+Error
+Script could not be found
+
+        0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffa864f587f (Unity) DebugStringToFile
+        0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x00000152ccdd773d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x00000152ccdd75f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x00000152ccdd720b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:45:54.815] ---- leaving play mode ----
+[01:46:06.841] ---- edit mode restored ----
+[03:08:34.120] ---- domain reload begins (script compilation / play-mode transition) ----
+[03:08:46.417] ---- domain reload complete — session re-adopted ----
+[03:12:39.362] ---- entering play mode ----
+[03:12:45.476] ---- play mode running ----
+[03:12:46.782] [PlayMode] Error: NotFound
+(404) HTTP/1.1 404 Not Found
+Error
+Script could not be found
+
+        0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffa864f587f (Unity) DebugStringToFile
+        0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:17:31.069] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261126-200404804.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[03:18:03.626] [PlayMode] Exception: OutOfMemoryException: Out of memory
+        System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].AddWithResize (T item) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:245)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:264)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:275)
+        CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:95)
+        CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:69)
+        ...
+[03:18:04.554] [PlayMode] Exception: [ServicesCore]: Unity.Services.Wire.Internal.WebSocketInvalidStateException: WebSocket is already closed.
+  at Unity.Services.Wire.Internal.WebSocket.Close (Unity.Services.Wire.Internal.WebSocketCloseCode code, System.String reason) [0x00050] in .\Library\PackageCache\com.unity.services.wire@af86088a4eac\Runtime\WebSocket.cs:577 
+  at Unity.Services.Wire.Internal.Client.PingDeadline () [0x00012] in .\Library\PackageCache\com.unity.services.wire@af86088a4eac\Runtime\Centrifuge\Client.cs:410 
+  at Unity.Services.Core.Scheduler.Internal.ActionScheduler.ExecuteExpiredActions () [0x000cc] in .\Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Scheduler\ActionScheduler.cs:116 
+        0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffa864f587f (Unity) DebugStringToFile
+        0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:18:06.561] ---- main thread stalled ~83s and RECOVERED — slow, not hung ----
+[03:18:39.280] [PlayMode] Exception: OutOfMemoryException: Out of memory
+        System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].AddWithResize (T item) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:245)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:264)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:275)
+        CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:95)
+        CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:69)
+        ...
+[03:19:13.932] [PlayMode] Exception: OutOfMemoryException: Out of memory
+        System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].AddWithResize (T item) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:245)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:264)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:275)
+        CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:95)
+        CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:69)
+        ...
+[03:19:46.786] [PlayMode] Exception: OutOfMemoryException: Out of memory
+        System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].AddWithResize (T item) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:245)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:264)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:275)
+        CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:95)
+        CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:69)
+        ...
+[03:20:20.308] [PlayMode] Exception: OutOfMemoryException: Out of memory
+        System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.Collections.Generic.List`1[T].AddWithResize (T item) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:245)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:264)
+        UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs:275)
+        CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:95)
+        CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) (at Assets/_Scripts/UI/Views/VoyageChartLine.cs:69)
+        ...
+[03:20:22.283] ---- leaving play mode ----
+[03:20:33.796] ---- main thread stalled ~46s and RECOVERED — slow, not hung ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+CosmicShore.Utility.FilteringLogHandler:LogException(Exception, Object) (at Assets\_Scripts\Utility\BenignLobbyLogFilter.cs:46)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception, Object)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate() (at .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:219)
+UnityEngine.Canvas:SendWillRenderCanvases()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs Line: 245)
+
+[DiagnosticsHUD] capture Voyage-slow 15 → capture 'Voyage-slow': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:57)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:ExecuteCommand (string) (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs:1584)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:RunConsole (string) (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs:50)
+CosmicShore.Editor.PerfAutoCapture:TickSlow (string,double) (at Assets/_Scripts/Editor/Diagnostics/PerfAutoCapture.cs:174)
+CosmicShore.Editor.PerfAutoCapture:Tick () (at Assets/_Scripts/Editor/Diagnostics/PerfAutoCapture.cs:101)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs Line: 1584)
+
+[HostConnectionService] Party session gone server-side (SessionException): lobby not found - auto-recovering to solo session.
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x00000154a5bf3eb0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000154a5bf3d78 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000001577c78cb3b (Mono JIT Code) CosmicShore.Gameplay.HostConnectionService/<RefreshPartyMembersAsync>d__170:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:2552)
+0x000001577e83afdb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.HostConnectionService/<RefreshPartyMembersAsync>d__170>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x000001577113f1ca (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001577c7b48b6 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000157d9431083 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.PartySessionService/<RefreshAsync>d__41>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x000001577e836b85 (Mono JIT Code) CosmicShore.Gameplay.PartySessionService/<RefreshAsync>d__41:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/PartySessionService.cs:373)
+0x000001577e83aeeb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.PartySessionService/<RefreshAsync>d__41>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x000001577113f1ca (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001577c7b48b6 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x000001577c7b4923 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.LobbyReadPacer/<RefreshAsync>d__9>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x00000157764bd5c5 (Mono JIT Code) CosmicShore.Utility.LobbyReadPacer/<RefreshAsync>d__9:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/LobbyReadPacer.cs:68)
+0x00000157764c50eb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.LobbyReadPacer/<RefreshAsync>d__9>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x000001577113f1ca (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001577c7b48b6 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x000001577c7b4713 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x0000015771175c1d (Mono JIT Code) CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/ClassExtensions/UniTaskExtensions.cs:61)
+0x00000157740e378b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x000001557fcbd333 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x000001557fcbcaeb (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x000001568131fd6b (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x000001568132488b (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetException (System.Exception)
+0x0000015681324733 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)
+0x00000157764be513 (Mono JIT Code) Unity.Services.Multiplayer.LobbyHandler/<RefreshLobbyAsync>d__87:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Lobby/LobbyHandler.cs:436)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x000001557fcbd333 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x000001557fcbcaeb (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x000001568131fd6b (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x000001568131dacb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x00000157764bebe3 (Mono JIT Code) Unity.Services.Lobbies.Internal.WrappedLobbyService/<GetLobbyAsync>d__22:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/SDK/WrappedLobbyService.cs:178)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x000001557fcbd333 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x000001557fcbcaeb (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x000001568131fd6b (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x000001568131dacb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x0000015774190c03 (Mono JIT Code) Unity.Services.Lobbies.Internal.WrappedLobbyService/<TryCatchRequest>d__42`2<TRequest_REF, TReturn_REF>:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/SDK/WrappedLobbyService.cs:601)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x000001557fcbd333 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x000001557fcbcaeb (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x000001568131fd6b (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x000001568131dacb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x00000157763ec2cb (Mono JIT Code) Unity.Services.Lobbies.Apis.Lobby.LobbyApiClient/<GetLobbyAsync>d__13:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Apis/LobbyApi.cs:434)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x00000155f81966d3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001567ba59023 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000157741947a3 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<MakeRequestAsync>d__1:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:41)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x00000155f81966d3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001567ba59023 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x0000015774194e3b (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<CreateWebRequestAsync>d__3:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:56)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x00000155f81966d3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001567ba59023 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x0000015774195793 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<CreateHttpClientResponse>d__4:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:84)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x00000155f81966d3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001567ba59023 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000157751809b3 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<>c__DisplayClass4_0/<<CreateHttpClientResponse>b__0>d:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:81)
+0x00000156623b83e2 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000015572ada4de (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000015572ad9d9b (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x00000156623b829b (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x000001574e7a1b0a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x00000155fabaabb5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x00000155fabaa713 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x000001557fcbeda3 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x000001557fcbe5e3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x00000155f81966d3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001567ba6c833 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:TrySetResult (TResult_REF)
+0x000001575d9762b3 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:SetResult (TResult_REF)
+0x00000157751cb073 (Mono JIT Code) Unity.Services.Lobbies.Http.UnityWebRequestHelpers/<>c__DisplayClass0_0:<GetAwaiter>b__0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/UnityWebRequestHelpers.cs:35)
+0x000001574e79305b (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x00000155899949c8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86d82235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffa8625b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ffa86c42657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ffa886b0bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ffa886b0dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ffa86bc28ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ffa86c4b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ffa86c2abef (Unity) ExecutePlayerLoop
+0x00007ffa86c2ad65 (Unity) ExecutePlayerLoop
+0x00007ffa86c2fc0f (Unity) PlayerLoop
+0x00007ffa875a56da (Unity) EditorPlayerLoop::Execute
+0x00007ffa875bc7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffa875be78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ffa875b866d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[Net] What held that frozen frame: PlayerLoop 97573 ms; PostLateUpdate.PlayerUpdateCanvases 94202 ms; UGUI.Rendering.UpdateBatches 94202 ms
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x00000154a5bf3eb0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000154a5bf3d78 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x00000157710f71c3 (Mono JIT Code) CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:112)
+0x00000157710f6b2b (Mono JIT Code) CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:224)
+0x00000157717e3b0b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:105)
+0x000001574e8254ab (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:194)
+0x000001574e825a7b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:159)
+0x000001574e824e1b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:119)
+0x00000155899949c8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86c2ad44 (Unity) ExecutePlayerLoop
+0x00007ffa86c2ad65 (Unity) ExecutePlayerLoop
+0x00007ffa86c2fc0f (Unity) PlayerLoop
+0x00007ffa875a56da (Unity) EditorPlayerLoop::Execute
+0x00007ffa875bc7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffa875be78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ffa875b866d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[Net] The game froze for 32.4 s in Voyage while online. Unity Relay drops a connection after about 10 s without traffic, so this session may end with 'player timed out due to inactivity' (Docs/PartySystem/BUGS.md B36).
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x00000154a5bf3eb0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000154a5bf3d78 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x00000157710f7823 (Mono JIT Code) CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:151)
+0x00000157710f6b2b (Mono JIT Code) CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:224)
+0x00000157717e3b0b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:105)
+0x000001574e8254ab (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:194)
+0x000001574e825a7b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:159)
+0x000001574e824e1b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:119)
+0x00000155899949c8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86c2ad44 (Unity) ExecutePlayerLoop
+0x00007ffa86c2ad65 (Unity) ExecutePlayerLoop
+0x00007ffa86c2fc0f (Unity) PlayerLoop
+0x00007ffa875a56da (Unity) EditorPlayerLoop::Execute
+0x00007ffa875bc7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffa875be78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ffa875b866d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x000001574838ce11 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+0x00000157d9473aed (Mono JIT Code) UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+0x0000015771808f83 (Mono JIT Code) CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1086)
+0x0000015771805beb (Mono JIT Code) CosmicShore.Gameplay.CustomCameraController:UpdateCamera () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:664)
+0x00000157718059eb (Mono JIT Code) CosmicShore.Gameplay.CustomCameraController:LateUpdate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:655)
+0x000001574e185de8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86c91aa7 (Unity) MonoBehaviour::CallMethodIfAvailable
+0x00007ffa86c91bd2 (Unity) MonoBehaviour::CallUpdateMethod
+0x00007ffa868334cb (Unity) BaseBehaviourManager::CommonUpdate<LateBehaviourManager>
+0x00007ffa8683a21a (Unity) LateBehaviourManager::Update
+0x00007ffa86c4c5cf (Unity) `InitPlayerLoopCallbacks'::`2'::PreLateUpdateScriptRunBehaviourLateUpdateRegistrator::Forward
+0x00007ffa86c2abef (Unity) ExecutePlayerLoop
+0x00007ffa86c2ad65 (Unity) ExecutePlayerLoop
+0x00007ffa86c2fc0f (Unity) PlayerLoop
+0x00007ffa875a56da (Unity) EditorPlayerLoop::Execute
+0x00007ffa875bc7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffa875be78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ffa875b866d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+Uploading Crash Report
+OutOfMemoryException: Out of memory
+  at (wrapper managed-to-native) System.Object.__icall_wrapper_ves_icall_array_new_specific(intptr,int)
+  at System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) [0x00021] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) [0x00036] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].AddWithResize (T item) [0x00007] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+  at (wrapper managed-to-native) System.Object.__icall_wrapper_ves_icall_array_new_specific(intptr,int)
+  at System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) [0x00021] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) [0x00036] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].AddWithResize (T item) [0x00007] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+  at (wrapper managed-to-native) System.Object.__icall_wrapper_ves_icall_array_new_specific(intptr,int)
+  at System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) [0x00021] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) [0x00036] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].AddWithResize (T item) [0x00007] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+  at (wrapper managed-to-native) System.Object.__icall_wrapper_ves_icall_array_new_specific(intptr,int)
+  at System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) [0x00021] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) [0x00036] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].AddWithResize (T item) [0x00007] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+  at (wrapper managed-to-native) System.Object.__icall_wrapper_ves_icall_array_new_specific(intptr,int)
+  at System.Collections.Generic.List`1[T].set_Capacity (System.Int32 value) [0x00021] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].EnsureCapacity (System.Int32 min) [0x00036] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Collections.Generic.List`1[T].AddWithResize (T item) [0x00007] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector4 uv2, UnityEngine.Vector4 uv3, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x0001e] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:245 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0, UnityEngine.Vector4 uv1, UnityEngine.Vector3 normal, UnityEngine.Vector4 tangent) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:264 
+  at UnityEngine.UI.VertexHelper.AddVert (UnityEngine.Vector3 position, UnityEngine.Color32 color, UnityEngine.Vector4 uv0) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Utility\VertexHelper.cs:275 
+  at CosmicShore.UI.VoyageChartLine.Segment (UnityEngine.UI.VertexHelper vh, UnityEngine.Vector2 a, UnityEngine.Vector2 b, System.Single alphaA, System.Single alphaB) [0x00065] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:95 
+  at CosmicShore.UI.VoyageChartLine.OnPopulateMesh (UnityEngine.UI.VertexHelper vh) [0x00150] in C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\UI\Views\VoyageChartLine.cs:69 
+  at UnityEngine.UI.Graphic.OnPopulateMesh (UnityEngine.Mesh m) [0x00000] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:772 
+  at UnityEngine.UI.Graphic.DoLegacyMeshGeneration () [0x00042] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:724 
+  at UnityEngine.UI.Graphic.UpdateGeometry () [0x00008] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:692 
+  at UnityEngine.UI.Graphic.Rebuild (UnityEngine.UI.CanvasUpdate update) [0x00028] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\Graphic.cs:654 
+  at UnityEngine.UI.CanvasUpdateRegistry.PerformUpdate () [0x0011a] in .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:215 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+CosmicShore.Utility.FilteringLogHandler:LogException(Exception, Object) (at Assets\_Scripts\Utility\BenignLobbyLogFilter.cs:46)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception, Object)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate() (at .\Library\PackageCache\com.unity.ugui@05e8dec4ac02\Runtime\UGUI\UI\Core\CanvasUpdateRegistry.cs:219)
+UnityEngine.Canvas:SendWillRenderCanvases()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Utility/VertexHelper.cs Line: 245)
+
+[Net] What held that frozen frame: PlayerLoop 65654 ms; PostLateUpdate.PlayerUpdateCanvases 63755 ms; UGUI.Rendering.UpdateBatches 63755 ms
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x00000154a5bf3eb0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000154a5bf3d78 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x00000157710f71c3 (Mono JIT Code) CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:112)
+0x00000157710f6b2b (Mono JIT Code) CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:224)
+0x00000157717e3b0b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.Utility.FrameStallWatch/<WatchAsync>d__38>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:105)
+0x000001574e8254ab (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:194)
+0x000001574e825a7b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:159)
+0x000001574e824e1b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.ContinuationQueue:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/ContinuationQueue.cs:119)
+0x000001574e8249c3 (Mono JIT Code) Cysharp.Threading.Tasks.PlayerLoopHelper:ForceEditorPlayerLoopUpdate () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/PlayerLoopHelper.cs:352)
+0x000001574e7ae980 (Mono JIT Code) UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+0x0000015755175945 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86d82235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffa8736bcbb (Unity) Scripting::UnityEditor::EditorApplicationProxy::Internal_CallUpdateFunctions
+0x00007ffa879e9d27 (Unity) SceneTracker::Update
+0x00007ffa875b846d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[NetworkTransitionService] NetworkManager shutdown timed out after 5s - forcing.
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa863b1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x00000154a5bf462d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000154a5bf44f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x00000154a5bf412b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000015770c22705 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:58)
+0x00000154a5bf3eb0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000154a5bf3d78 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x0000015776499ecb (Mono JIT Code) CosmicShore.Gameplay.NetworkTransitionService/<ShutdownAsync>d__2:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/NetworkTransitionService.cs:115)
+0x0000015776f25ccb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2<CosmicShore.Gameplay.NetworkTransitionService/<ShutdownAsync>d__2, bool>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:314)
+0x000001577113f1ca (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001574e082c1e (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<TResult_REF>:TrySetCanceled (System.Threading.CancellationToken) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:186)
+0x000001577413909b (Mono JIT Code) Cysharp.Threading.Tasks.UniTask/WaitUntilPromise:MoveNext () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.WaitUntil.cs:143)
+0x000001574e82699b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:175)
+0x000001574e82773b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:145)
+0x000001574e82600b (Mono JIT Code) Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:105)
+0x000001574e824a2b (Mono JIT Code) Cysharp.Threading.Tasks.PlayerLoopHelper:ForceEditorPlayerLoopUpdate () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/PlayerLoopHelper.cs:360)
+0x000001574e7ae980 (Mono JIT Code) UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+0x0000015755175945 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffa970b6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa96ff8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa96ff8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa86d7fdd4 (Unity) scripting_method_invoke
+0x00007ffa86d86c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa86d82235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffa8736bcbb (Unity) Scripting::UnityEditor::EditorApplicationProxy::Internal_CallUpdateFunctions
+0x00007ffa879e9d27 (Unity) SceneTracker::Update
+0x00007ffa875b846d (Unity) Application::TickTimer
+0x00007ffa87399f7c (Unity) MainMessageLoop
+0x00007ffa873a1a12 (Unity) UnityMain
+0x00007ff7ed5e2f2a (Unity) __scrt_common_main_seh
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+IPCStream (Upm-3312): IPC stream failed to read (Not connected)
+Unexpected transport error from import worker 1 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker1.log
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa88d90ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffa88d9da2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffa88d60207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffa88d62aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffa88d590c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffa88d63f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffa88d70867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffa88d5ca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffa88d5dcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffa88d6d809 (Unity) IOService::Run
+0x00007ffa88d6e46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffa87d72b80 (Unity) Thread::RunThreadWrapper
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 1: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker1.log
+Unexpected transport error from import worker 2 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker2.log
+0x00007ffa86544e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa87d7f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa87d7fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa864f587f (Unity) DebugStringToFile
+0x00007ffa88d90ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffa88d9da2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffa88d60207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffa88d62aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffa88d590c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffa88d63f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffa88d70867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffa88d5ca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffa88d5dcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffa88d6d809 (Unity) IOService::Run
+0x00007ffa88d6e46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffa87d72b80 (Unity) Thread::RunThreadWrapper
+0x00007ffb3b41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb3cab9c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 2: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker2.log
+
