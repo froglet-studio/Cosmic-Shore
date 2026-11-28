@@ -27567,5 +27567,5 @@ Shombith picked Rev 147 A: a Games row (All, Time, Mass-Space, Charge, Squad tes
 - [ ] Press Time at intensity 1: "This Maelstrom deals" lists 6 Time games; Deal again lists another 6. At intensity 4 it lists all 23 and Deal again is hidden.
 - [ ] Squad: only games of Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth or Dolphin, none of them Scurry or Scarab Scramble.
 - [ ] Start a Time Maelstrom at intensity 2: every round is one of the 8 games listed before Start, none repeats before all 8 are played. Play Again keeps the same 8.
-- [ ] A guest in the party sees the chips greyed (host-only). Known limit: the guest's list shows its own local set, not the host's.
+- [ ] A guest in the party sees the chips greyed (host-only), and lists exactly the host's set and games: the host presses Charge, Deal again, then intensity 3, and the guest's chips, counts and "This Maelstrom deals" follow each press (protocol 42, the deal rides in `LobbySnapshot`). A guest who joins after the host dealt sees the same games at once. The new `Mask_RoundTrips_...` and `ApplyDeal_GivesAGuestExactlyTheHostsDeal` tests pass.
 - [ ] Portrait phone: the Games row sits above Intensity in the stacked column with nothing overlapping.
