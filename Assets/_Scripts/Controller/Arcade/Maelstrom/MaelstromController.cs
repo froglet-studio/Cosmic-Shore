@@ -411,6 +411,7 @@ namespace CosmicShore.Gameplay
 
             // Drawn for the seats still to fill, so a re-deal after a player leaves does not
             // re-roll the names already sitting.
+            int firstNew = seats.Count;
             var profiles = _tournament.AIProfileList != null
                 ? _tournament.AIProfileList.PickRandom(aiWanted - seats.Count)
                 : null;
@@ -429,9 +430,46 @@ namespace CosmicShore.Gameplay
                 seats.Add(new MaelstromAISeat { Name = name, Domain = domain });
             }
 
+            var humanDomains = new List<Domains>(humans.Count);
+            for (int i = 0; i < humans.Count; i++) humanDomains.Add(humans[i].NetDomain.Value);
+            if (SpreadOneTeamField(humanDomains, seats, firstNew))
+                CSDebug.LogWarning("[Maelstrom] Every pilot was on one team, which no versus round can " +
+                                   "score; the last AI dealt now flies for another team.");
+
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Maelstrom] Roster: {aiWanted} AI seat(s) - " +
                 string.Join(", ", seats.ConvertAll(s => $"{s.Name}/{s.Domain}")));
+        }
+
+        /// <summary>
+        /// The backstop for a one-team field. The launch panel keeps Start off while every pilot is
+        /// on one domain, but a guest can still change team after the host's Start, and a field
+        /// with no opponent can never clear a versus round (Corona scores only by hitting one), so
+        /// the tournament would never end (Shombith, 2026-11-28). When every human and AI is on one
+        /// domain, the LAST seat dealt in this deal (index at or past <paramref name="firstNew"/>)
+        /// moves to the first other playable domain. Seats dealt in an earlier deal are never
+        /// moved: a bot that changed team mid-tournament would turn an opponent into a team-mate.
+        /// Returns whether it moved one.
+        /// </summary>
+        public static bool SpreadOneTeamField(IReadOnlyList<Domains> humanDomains,
+                                              List<MaelstromAISeat> seats, int firstNew)
+        {
+            if (seats == null || seats.Count == 0 || firstNew >= seats.Count) return false;
+
+            var only = seats[0].Domain;
+            for (int i = 1; i < seats.Count; i++)
+                if (seats[i].Domain != only) return false;
+            if (humanDomains != null)
+                for (int i = 0; i < humanDomains.Count; i++)
+                    if (humanDomains[i] != only) return false;
+
+            foreach (var d in GameDataSO.ActiveDomains)
+            {
+                if (d == only) continue;
+                seats[seats.Count - 1].Domain = d;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
