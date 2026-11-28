@@ -30,6 +30,9 @@ Shader "CosmicShore/Ark Round Hull"
         _KeyDir ("Key light direction (world)", Vector) = (0.45, 0.8, 0.55, 0)
         _FillDir ("Fill light direction (world)", Vector) = (-0.6, -0.3, -0.5, 0)
         _Brightness ("Brightness", Range(0, 4)) = 1
+        [Header(No glow (the gameplay post bloom starts at 0.2 linear))]
+        _GlowKnee ("Soft knee (linear)", Range(0, 1)) = 0.12
+        _GlowCeiling ("Brightest the hull draws (linear), under the bloom threshold", Range(0.01, 4)) = 0.19
     }
 
     SubShader
@@ -45,7 +48,7 @@ Shader "CosmicShore/Ark Round Hull"
             half4 _MetalFace, _MetalRim, _MetalSheen, _MetalEdge, _DarkFace;
             half4 _TrimFace, _TrimRim;
             float4 _KeyDir, _FillDir;
-            half _Brightness;
+            half _Brightness, _GlowKnee, _GlowCeiling;
         CBUFFER_END
         ENDHLSL
 
@@ -121,6 +124,16 @@ Shader "CosmicShore/Ark Round Hull"
             #if !defined(UNITY_COLORSPACE_GAMMA)
                 col = SRGBToLinear(col);
             #endif
+                // Nothing on the Ark glows but its trails: the gameplay profile blooms from 0.2 linear (GamePlay PostProcessing
+                // Profile: threshold 0.2, intensity 2.5), which turned the page's bright rims and the domain trim to neon
+                // (Shombith, 2026-11-28, inside the tube). Above the knee, brightness eases toward the ceiling, the hue kept.
+                half peak = max(col.r, max(col.g, col.b));
+                if (peak > _GlowKnee)
+                {
+                    half span = max(_GlowCeiling - _GlowKnee, 1e-3h);
+                    half eased = _GlowKnee + span * (1.0h - exp(-(peak - _GlowKnee) / span));
+                    col *= eased / peak;
+                }
                 return half4(col, 1.0h);
             }
             ENDHLSL
