@@ -505,8 +505,11 @@ namespace CosmicShore.UI
             int n = _shown.Count;
             bool small = n > MaxInRow;
             int cols = small ? (n + 1) / 2 : Mathf.Max(1, n);
-            float room = FloorRight - FloorLeft, gap = small ? 40f : StandGap;
-            float w = Mathf.Clamp((room - (cols - 1) * gap) / cols, MinStandWidth, MaxStandWidth);
+            // The stands share the floor's width and never run past it (nine Sapper leaders made five a row): a wide row
+            // narrows its gap and its stands rather than overflow onto the tiles or off the plate.
+            float room = FloorRight - FloorLeft, gap = small ? 24f : StandGap;
+            float w = Mathf.Min(MaxStandWidth, (room - (cols - 1) * gap) / cols);
+            if (!small) w = Mathf.Max(w, MinStandWidth);
             for (int i = 0; i < n; i++)
             {
                 var o = _shown[i];
