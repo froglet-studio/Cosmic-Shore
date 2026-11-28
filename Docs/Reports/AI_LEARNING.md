@@ -1,46 +1,49 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-11-27 22:20 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-11-28 22:20 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**3 new flight(s)** since the last learn.
+**1 new flight(s)** since the last learn.
 
-## Switchback
+## SkimRace
 
-New flights: Dolphin 3.
+New flights: Squirrel 1.
 
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
+- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Dolphin | I1 | 33 | 10 | 58 s | 11 of 20 | 2026-11-20 19:54 |
-| Dolphin | I2 | 19 | 12 | 80 s | 7 of 9 | 2026-11-16 21:10 |
-| Dolphin | I3 | 3 | 0 | - | 0 of 2 | 2026-10-29 07:13 |
-| Dolphin | I4 | 20 | 4 | 106 s | 1 of 9 | 2026-11-04 15:41 |
+| Squirrel | I1 | 15 | 1 | 58 s | 1 of 7 | 2026-11-28 01:29 |
+| Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
+| Squirrel | I3 | 1 | 0 | - | 0 of 1 | 2026-10-26 06:31 |
+| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-dolphin      142     14    7.4    84       4%     3%   29/142  0: 134, 3: 38, 7: 32, 6: 31
+squirrel      68      0    0.0   180       2%     2%    0/68   0: 66
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Switchback.md`
+- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-11-27)
+## What the sweep judged (2026-11-28)
 
-3 new flights, all Switchback (Dolphin), all flown on 2026-11-20 15:50-15:51 at I1 (1 finished) and only now
-received. **No asset under `Assets/Resources/AIBoostPolicies` changed**; only `LEARNED_DRIVES_Switchback.md` was refreshed.
+1 new flight: Skim Race (Squirrel), I1, flown 2026-11-28 01:29 against Legendary rivals; the person finished 24/24
+in 57.6 s and won. **No asset under `Assets/Resources/AIBoostPolicies` changed**; only
+`LEARNED_FROM_FLIGHTS_SkimRace.md` was refreshed (Skim Race is report only: its policies are simulation-tuned by
+`author_skimrace_ai_config.py`).
 
-- **Switchback (Dolphin, 3 new):** the mode-wide variant keeps its written values (`alignDegrees` 30.23,
-  `engageRunwaySeconds` 1.30, `spendAtCharge01` 0.92, `stickBand` 0.23). I1 alone now has 3 finished races but too few
-  discharge moments in them (under 6), so nothing is written for I1. The rivals still stall at ring 0 (134 of 142
-  races, 29 finished): numbers will not fix that; the Waiting on item stands.
-- `promote_trained_drives.py --check` OK; `learn_drives_from_flights.py --check` OK.
+- The flight was recorded as pilot `mixed` with 0% skimming and 0 turns/s, and its build (`1293b86ae0`, local
+  `bleeding-edge`) is not on origin, so it cannot be tied to any AI change; it is a reference row, not a judgement of
+  the AI.
+- The rival report reads 0 rings and 0 of 68 finished for the Squirrel rivals, yet the person lost 6 of the 7 Skim
+  Race matches with a result, so the rivals do finish: the recorder does not log rival ring progress in Skim Race.
+  Added to the recorder item under Waiting on; nothing to fix in the AI from it.
+- Earlier sweeps' judgements stand as written in the previous version of this report (git history).
 
 ## Waiting on
 
@@ -63,6 +66,7 @@ received. **No asset under `Assets/Resources/AIBoostPolicies` changed**; only `L
   and neither hull binds that action. Their AIs race on their trained controllers (the Shrike won Thornline), so this
   is a missing piece, not a broken race; whoever owns those hulls in the elemental loop gives each its own policy
   (or none) before a learner can measure it.
+- **Skim Race rival ring progress is not recorded** (0 rings, 0 of 68 finished, while the rivals won 6 of 7, 2026-11-28): same recorder fix as below.
 - **Rival velocity is not recorded for the Jacks and the Shrike** (0 u/s in every sample, 2026-11-22), so the rival
   report calls a winning AI stuck; a recorder fix in a normal session.
 - **Headlong's Rhino AI (Garrett, the AI plan's promoted drive):** 4 of 40 rings in 146 s at Legendary I4 in the real
