@@ -27559,3 +27559,13 @@ Refcompile: 0 errors in project code. No Unity editor ran; `MaelstromOneTeamFiel
 - [ ] Maelstrom card: put yourself and every AI on one domain. Start goes off with "Put a pilot on a second team to start."; move one pilot to another team and Start comes back. Any other card still starts with one team.
 - [ ] Two humans, Maelstrom: the host presses Start, then the guest moves so everyone is on one team before the launch. The hub logs the backstop warning and the last AI flies for another team.
 - [ ] Win a Maelstrom, press Main Menu on the summary (host): the loading splash covers the screen until the menu is up, and no arena objects are seen unloading. Same from the hub between rounds, and as a guest.
+
+## The Sparrow rolls on a phone: press and hold the Barrel Roll card (2026-11-28)
+
+Shombith: a phone has no right stick, so the roll moves to the Barrel Roll (Afterimage) card, the Jewel Wasp's way (the card is the button). Holding the card rolls exactly as a held right stick; the steering thumb picks the direction (a centred thumb rolls right); the card lights while held. `AbilityCardPress.SetHoldTarget` is new, `BarrelRollController.SetCardHeld` / `RollStick` are new, `SparrowHUDController` binds them for the local pilot. Not run in the editor (refcompile: 0 errors in changed files; `SparrowBarrelRollStickTests` covers `RollStick`).
+
+- [ ] Sparrow on a phone (or Device Simulator): the Barrel Roll card sits in the button cluster round the right thumb, not the bottom strip.
+- [ ] Hold the card with the steering thumb centred: it rolls right, continuously, and lands upright on release.
+- [ ] Hold the card while steering left: it rolls and slides left; steer up: it slides up.
+- [ ] Steering alone (card not held) never rolls.
+- [ ] Pad and keyboard still roll on the right stick / P ; L ' exactly as before.

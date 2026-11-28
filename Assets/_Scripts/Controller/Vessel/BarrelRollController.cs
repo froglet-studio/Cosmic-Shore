@@ -17,7 +17,7 @@ namespace CosmicShore.Gameplay
     /// Sparrow steers on the LEFT stick only (SingleStickVesselTransformer), so the right stick collides with
     /// nothing - the Scarab's juke (ScarabJukeController) uses its own right stick the same way.
     /// Keyboard: P ; L ' (the right stick of every keyboard strategy, the one-thumb mouse strategy included).
-    /// Phone: the touch strategy publishes a right stick for a one-stick hull only from a held AIM button.
+    /// Phone: press and HOLD the Barrel Roll card (Shombith, 2026-11-28); the steering thumb aims it (SetCardHeld).
     ///
     /// It works IDENTICALLY in the stationary/turret stance. The stance stops travel —
     /// VesselTransformer skips throttle and course travel while IsTranslationRestricted — but
@@ -57,6 +57,9 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public class BarrelRollController : MonoBehaviour
     {
+        // The Barrel Roll card is held (the phone roll, SetCardHeld).
+        bool _cardHeld;
+
         [Header("Trigger")]
         [Tooltip("Right-stick radial magnitude that starts a roll, in any direction. Uses the " +
                  "normalized (radially clamped) stick vector, never the eased one - the per-axis " +
@@ -200,8 +203,33 @@ namespace CosmicShore.Gameplay
             // displacement is exempted from the restriction rather than dropped; see
             // ShipVelocityModifier.ignoresTranslationRestriction.
             var input = _status.InputStatus;
-            // RIGHT stick - the Sparrow steers on the left stick only.
-            return input != null ? input.RightNormalizedJoystickPosition : Vector2.zero;
+            if (input == null) return Vector2.zero;
+            // RIGHT stick - the Sparrow steers on the left stick only. A held Barrel Roll card (a phone has no
+            // right stick) stands in for it, aimed by the steering thumb.
+            return RollStick(input.RightNormalizedJoystickPosition, input.LeftNormalizedJoystickPosition,
+                             _cardHeld, engageThreshold);
+        }
+
+        /// <summary>
+        /// The PHONE roll (Shombith, 2026-11-28: a phone has no right stick). Press and HOLD the Barrel Roll card
+        /// and it rolls exactly as a held right stick does; the steering thumb picks the way it slides and spins
+        /// (a centred thumb rolls right). Raised by the card's <c>AbilityCardPress</c> hold target, which the
+        /// Sparrow's HUD controller points here; any device may press the card, a pad just never needs to.
+        /// </summary>
+        public void SetCardHeld(bool held) => _cardHeld = held;
+
+        /// <summary>Below this the steering thumb is centred and a held card rolls to the right.</summary>
+        public const float CardSteerDeadZone = 0.2f;
+
+        /// <summary>
+        /// The stick the roll reads: the right stick when it is pushed, else - while the card is held - the
+        /// steering (left) stick's direction at full length, or straight right when that thumb is centred.
+        /// Pure, so the edit-mode tests can drive it.
+        /// </summary>
+        public static Vector2 RollStick(Vector2 right, Vector2 left, bool cardHeld, float engage)
+        {
+            if (!cardHeld || right.magnitude >= engage) return right;
+            return left.magnitude >= CardSteerDeadZone ? left.normalized : Vector2.right;
         }
 
         void BeginRoll(Vector2 stick, VesselTransformer transformer)
@@ -324,6 +352,7 @@ namespace CosmicShore.Gameplay
                 _visual.localRotation = _visualRestRotation;
             _rolling = false;
             _spin = 0f;
+            _cardHeld = false;
         }
     }
 }
