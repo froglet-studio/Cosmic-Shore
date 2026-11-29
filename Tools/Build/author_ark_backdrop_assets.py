@@ -7,8 +7,16 @@ ElementalConverterView plays them through ArkBackdrop from ArkBackdropConfigSO.
 Writes (and with --check, compares; fails when a clip or a referenced script is missing):
     Assets/Resources/ArkBackdropConfig.asset (+ .meta)       the clips by room, run, colour set and domain
     Assets/_Graphics/Video/Ark/*.mp4.meta                     VideoClip importers, transcoding off (the clips play as encoded)
-    Assets/_Scripts/ScriptableObjects/Toys/ArkBackdropConfigSO.cs.meta, Assets/_Scripts/UI/Elements/Ark/ArkBackdrop.cs.meta,
-    Assets/_Scripts/UI/Elements/Ark/SquadVesselLayer.cs.meta (the squad's real vessels over the hangar clips, section 202)
+    Assets/_Scripts/ScriptableObjects/Toys/ArkBackdropConfigSO.cs.meta, Assets/_Scripts/UI/Elements/Ark/ArkBackdrop.cs.meta
+
+Since Round 2 (Shombith, 2026-11-29: "quick still backgrounds, one per tab"; Docs/MENU_REDESIGN_B.md section 247) a room
+may show a STILL instead of clips: Assets/_Graphics/Ark/Stills/ark_<tab>.jpg, from the drafts in the project files
+(ark-backgrounds/, scene source in source/scenes.js). CONVERTER's still stands behind the live combine (on a plane at
+the stage camera's far end, drawn with URP Unlit); SQUADS, ARTIFACTS and DECOR show theirs as the picture. PILOTS keeps
+its bench clips until its new design is picked.
+
+SQUADS had no clip since the quick Ark rework (Shombith, 2026-11-29; Docs/MENU_REDESIGN_B.md section 246): its hangar clips,
+the live vessels over them and the camera they needed are gone.
 
 The clips themselves are encoded by Docs/MenuRedesignB/rounds/r67_ark_backdrop_videos.py from the Frogma renders, and
 the PILOTS tab's bench clips by Docs/MenuRedesignB/rounds/r99_pilots_bench_videos.py (Rev 99 C, section 191).
@@ -27,43 +35,17 @@ NS = uuid.UUID("2b7e5a61-4d0c-4f3a-9c1e-a8b4c2d0e6f1")   # fixed: the guids must
 
 SO_CS = "Assets/_Scripts/ScriptableObjects/Toys/ArkBackdropConfigSO.cs"
 PLAYER_CS = "Assets/_Scripts/UI/Elements/Ark/ArkBackdrop.cs"
-LAYER_CS = "Assets/_Scripts/UI/Elements/Ark/SquadVesselLayer.cs"
-VESSEL_PREFABS = "05f8f1205bd90e14b8e59cf78da1a6f2"   # Assets/_SO_Assets/Vessel Prefab Container.asset
-OFFLINE_LIVERY = "bda6299e6e2046339d7a18b1a1ef8443"   # Assets/_Graphics/Materials/ClassLiveryVesselMaterial.mat (the Hangar's)
-# The squad's real vessels over the hangar clips (Docs/MENU_REDESIGN_B.md section 202): the clips' camera and pads from
-# r67_ark_tabs_render.py (CAM["squads"], SPOTS, Z0) with Blender's z up turned into Unity's y up, (x, z, y). Seat order:
-# the player's pad (the leader, in the middle), then seats two (left) and three (right). Rev 141 A (section 234): the
-# camera stands square to the tube at x 0 and the three pads are one row on the clip's hex plates (ARK_ROW=1).
-HANGAR = {
-    "enabled": 1,
-    "cameraPosition": (0.0, -15.6, -85.0),
-    "cameraAim": (0.0, -20.6, -62.0),
-    "verticalFov": 45.75,                  # 2 atan(18 / 24 * 9 / 16): the 24 mm lens on the 36 mm sensor at 16:9
-    "cameraSway": (0.18, 0.08),
-    "aimSway": 0.3,
-    "loopSeconds": 3.2,
-    "pads": [(0.0, -23.0, -64.0), (-9.0, -23.0, -64.0), (9.0, -23.0, -64.0)],
-    "hullLength": 7.0,                     # Rev 141 A: the stills (ROW_HULL); the row pads stand 9 m apart
-    "hullHeight": 3.4,                     # a round hull (the Urchin) is no taller than this: its pad is 7.5 m across
-    "clearance": 0.6,                      # Amoebius check 2026-11-14: 1.6 left the hulls floating off their pads
-    "hover": 0.12,
-    "rockDegrees": 1.7,
-    "phaseStep": 2.1,
-    "padLightIntensity": 4.0,
-    "padLightRange": 7.0,
-    "lampOffset": (-2.0, 6.0, -4.0),
-    "lampIntensity": 2.0,
-    "lampRange": 16.0,
-    "layerSize": (1920, 1080),
-    "renderRate": 30,
-}
 ASSET = "Assets/Resources/ArkBackdropConfig.asset"
 VIDEO_DIR = "Assets/_Graphics/Video/Ark"
 PASS_SHADER = "Assets/_Graphics/Materials/Shaders/UI/ArkPass.shader"   # the HyperSea pass (MENU_REDESIGN_B.md section 197)
 PASS_SECONDS = 0.5        # a pass from one room to another (Shombith, 2026-11-13: "the pass can be .50s")
 PASS_STYLES = (0, 1, 2)   # membrane, ripple, caustic veil, picked at random per change until one is final
 DISSOLVE_SECONDS = 0.3    # the pier's own runs: at rest, the conversion, the Omni made
-ROOM = {"Hangar": 1, "Pier": 2, "Artifacts": 3, "Bench": 4}
+ROOM = {"Hangar": 1, "Pier": 2, "Artifacts": 3, "Bench": 4, "Decor": 5}
+STILL_DIR = "Assets/_Graphics/Ark/Stills"
+STILLS = (("ark_converter.jpg", "Pier"), ("ark_squads.jpg", "Hangar"), ("ark_artifacts.jpg", "Artifacts"),
+          ("ark_decor.jpg", "Decor"))
+URP_UNLIT = "650dd9526735d5b46b79224bc6e94025"   # Universal Render Pipeline/Unlit (the package's fixed guid)
 RUN = {"loop": 0, "convert": 1, "done": 2, "pickup": 3, "held": 4, "putdown": 5}
 DOMAIN = {"Jade": 1, "Ruby": 2, "Gold": 4}
 SETS = ("Nocturne", "Photic", "DartFrog")
@@ -76,14 +58,8 @@ def guid(path):
 def clips():
     """(file, room, run, set, domain or None)"""
     out = []
-    # The hangar is Photic only since Rev 141 A (Shombith 2026-11-24: "Just do Photic"): every colour set plays the
-    # Photic clip of its squad's domain (ArkBackdropConfigSO.Find falls back by domain).
-    for s in ("Photic",):
-        for d in ("Jade", "Ruby", "Gold"):
-            out.append((f"squads_{s}_{d}_loop.mp4", "Hangar", "loop", s, d))
     for run in ("loop", "convert", "done"):
         out.append((f"converter_Nocturne_{run}.mp4", "Pier", run, "Nocturne", None))
-    out.append(("artifacts_Nocturne_loop.mp4", "Artifacts", "loop", "Nocturne", None))
     for run in ("loop", "pickup", "held", "putdown"):     # PILOTS: the crew PDA on the hangar's workbench (section 191)
         out.append((f"bench_Nocturne_{run}.mp4", "Bench", run, "Nocturne", None))
     return out
@@ -102,10 +78,6 @@ def yaml_value(key, v):
     return num(v)
 
 
-def hangar_text():
-    return "\n".join(f"    {k}:{'' if isinstance(v, list) else ' '}{yaml_value(k, v)}" for k, v in HANGAR.items())
-
-
 def asset_text():
     rows = []
     for f, room, run, s, d in clips():
@@ -115,6 +87,9 @@ def asset_text():
     domain: {DOMAIN.get(d, 1)}
     anyDomain: {0 if d else 1}
     clip: {{fileID: 32900000, guid: {guid(VIDEO_DIR + '/' + f)}, type: 3}}""")
+    stills = "".join(f"""  - room: {ROOM[room]}
+    texture: {{fileID: 2800000, guid: {guid(STILL_DIR + '/' + f)}, type: 3}}
+""" for f, room in STILLS)
     return f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
@@ -131,15 +106,129 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   clips:
 {chr(10).join(rows)}
+  stills:
+{stills}  stillShader: {{fileID: 4800000, guid: {URP_UNLIT}, type: 3}}
   textureSize: {{x: 1920, y: 1080}}
-  hangar:
-{hangar_text()}
-  vesselPrefabs: {{fileID: 11400000, guid: {VESSEL_PREFABS}, type: 2}}
-  offlineLivery: {{fileID: 2100000, guid: {OFFLINE_LIVERY}, type: 2}}
   passShader: {{fileID: 4800000, guid: {guid(PASS_SHADER)}, type: 3}}
   passSeconds: {PASS_SECONDS}
   passStyles:{"".join(chr(10) + "  - " + str(x) for x in PASS_STYLES) if PASS_STYLES else " []"}
   dissolveSeconds: {DISSOLVE_SECONDS}
+"""
+
+
+def still_meta(path):
+    """A room still: a plain 2D texture, no mipmaps (it is only ever drawn full screen), clamped, 2048 max."""
+    return f"""fileFormatVersion: 2
+guid: {guid(path)}
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {{}}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {{x: 0.5, y: 0.5}}
+  spritePixelsToUnits: 100
+  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 0
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable: {{}}
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
+
+
+def folder_meta(path):
+    return f"""fileFormatVersion: 2
+guid: {guid(path)}
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {{}}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
 """
 
 
@@ -218,11 +307,15 @@ NativeFormatImporter:
 def outputs():
     out = {ASSET: asset_text(), ASSET + ".meta": asset_meta(),
            SO_CS + ".meta": script_meta(SO_CS), PLAYER_CS + ".meta": script_meta(PLAYER_CS),
-           LAYER_CS + ".meta": script_meta(LAYER_CS),
            PASS_SHADER + ".meta": shader_meta()}
     for f, *_ in clips():
         p = VIDEO_DIR + "/" + f
         out[p + ".meta"] = video_meta(p)
+    out["Assets/_Graphics/Ark.meta"] = folder_meta("Assets/_Graphics/Ark")
+    out[STILL_DIR + ".meta"] = folder_meta(STILL_DIR)
+    for f, _ in STILLS:
+        p = STILL_DIR + "/" + f
+        out[p + ".meta"] = still_meta(p)
     return out
 
 
@@ -235,25 +328,27 @@ def validate():
         if os.path.isdir(os.path.join(REPO, VIDEO_DIR)) else []
     for f in stray:
         errors.append(f"{VIDEO_DIR}/{f} is not a backdrop this config names (ship it in the table or delete it)")
+    for f, _ in STILLS:
+        if not os.path.exists(os.path.join(REPO, STILL_DIR, f)):
+            errors.append(f"still {STILL_DIR}/{f} is missing (the room stills, project files ark-backgrounds/)")
+    if os.path.isdir(os.path.join(REPO, STILL_DIR)):
+        for f in sorted(set(os.listdir(os.path.join(REPO, STILL_DIR))) - {f for f, _ in STILLS} - {f + ".meta" for f, _ in STILLS}):
+            errors.append(f"{STILL_DIR}/{f} is not a still this config names (ship it in the table or delete it)")
     so = open(os.path.join(REPO, SO_CS)).read() if os.path.exists(os.path.join(REPO, SO_CS)) else ""
-    for member, value in (("Bench", ROOM["Bench"]), ("PickUp", RUN["pickup"]), ("Held", RUN["held"]), ("PutDown", RUN["putdown"])):
+    for member, value in (("Bench", ROOM["Bench"]), ("Decor", ROOM["Decor"]), ("PickUp", RUN["pickup"]), ("Held", RUN["held"]), ("PutDown", RUN["putdown"])):
         if not re.search(r"\b" + member + r"\s*=\s*" + str(value) + r"\s*,", so):
             errors.append(f"the asset writes {member} = {value}, which ArkBackdropConfigSO's enums do not declare")
     for field in ("clips", "textureSize", "room", "run", "colourSet", "domain", "anyDomain", "clip", "passShader",
-                  "passSeconds", "dissolveSeconds", "passStyles", "hangar", "vesselPrefabs", "offlineLivery", *HANGAR):
+                  "passSeconds", "dissolveSeconds", "passStyles", "stills", "texture", "stillShader"):
         if not re.search(r"\b" + field + r"\s*[;=]", so):
             errors.append(f"the asset writes '{field}', which ArkBackdropConfigSO does not declare")
     if not os.path.exists(os.path.join(REPO, PASS_SHADER)):
         errors.append(f"{PASS_SHADER} is missing (the HyperSea pass)")
     elif 'Shader "CosmicShore/UI/ArkPass"' not in open(os.path.join(REPO, PASS_SHADER)).read():
         errors.append(f"{PASS_SHADER} is not the CosmicShore/UI/ArkPass shader")
-    for cs in (PLAYER_CS, LAYER_CS):
+    for cs in (PLAYER_CS,):
         if not os.path.exists(os.path.join(REPO, cs)):
             errors.append(f"{cs} is missing")
-    for g, what in ((VESSEL_PREFABS, "the Vessel Prefab Container"), (OFFLINE_LIVERY, "the class livery material")):
-        metas = ("Assets/_SO_Assets/Vessel Prefab Container.asset.meta", "Assets/_Graphics/Materials/ClassLiveryVesselMaterial.mat.meta")
-        if not any(os.path.exists(os.path.join(REPO, m)) and f"guid: {g}" in open(os.path.join(REPO, m)).read() for m in metas):
-            errors.append(f"{what} ({g}) is not where the config points")
     return errors
 
 

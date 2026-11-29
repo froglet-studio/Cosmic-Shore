@@ -381,7 +381,7 @@ namespace CosmicShore.Editor
                 bool hit = tab switch
                 {
                     "CONVERTER" => converter && i == converter.ConverterTab,
-                    "SQUADS" => page is SquadsPage,
+                    "SQUADS" => page is ArkSquadsScreen,
                     "ARTIFACTS" => page is ArkArtifactsPage,
                     _ => false,
                 };

@@ -33,7 +33,10 @@ namespace CosmicShore.UI
             public VideoPlayer Player;
             public RenderTexture Texture;
             public VideoClip Clip;
+            /// <summary>A room's still shown in this slot instead of a clip (section 247).</summary>
+            public Texture Still;
             public bool Finished;
+            public Texture Picture => Still ? Still : Texture;
         }
 
         static readonly int MainTexId = Shader.PropertyToID("_MainTex");
@@ -72,7 +75,7 @@ namespace CosmicShore.UI
 
         /// <summary>The texture of the room shown (the room left, during a change); null while dark or before the first
         /// <see cref="Show"/>. The picture's RawImage shows this.</summary>
-        public Texture Texture => _frontDark ? null : Front.Texture;
+        public Texture Texture => _frontDark ? null : Front.Picture;
 
         /// <summary>The material the picture draws with (the pass shader), or null when there is no shader: the picture
         /// then changes at the end of the wait, as a cut.</summary>
@@ -85,7 +88,7 @@ namespace CosmicShore.UI
         public VideoClip Current => _pending || _passing ? (_toDark ? null : Back.Clip) : (_frontDark ? null : Front.Clip);
 
         /// <summary>How far through its loop the clip is, 0..1 (the render's own loop time: the hangar clips' camera breathes
-        /// on it, and SquadVesselLayer moves its camera with it); -1 while nothing plays.</summary>
+        /// on it); -1 while nothing plays.</summary>
         public float LoopPhase
         {
             get
@@ -164,6 +167,31 @@ namespace CosmicShore.UI
             // is still a cut, but at the next clip's first frame: never a black or frozen one.
             SettleChange();
             Play(Back, clip, loop);
+            Begin(kind, dir, toDark: false);
+        }
+
+        /// <summary>Shows a room's <paramref name="still"/> (Docs/MENU_REDESIGN_B.md section 247): at once the first time, then
+        /// by <paramref name="kind"/> like a clip. A still already shown stays.</summary>
+        public void ShowStill(Texture still, ArkPassKind kind = ArkPassKind.Pass, int dir = 1, Vector2? origin = null)
+        {
+            if (origin.HasValue) _origin = origin.Value;
+            if (!still || !Front.Player) return;
+            if (!_pending && !_passing && !_frontDark && Front.Still == still) return;
+            if ((_pending || _passing) && !_toDark && Back.Still == still) return;
+
+            if (!_hasShown || kind == ArkPassKind.Cut)
+            {
+                SettleChange();
+                Stop(Front);
+                Front.Still = still;
+                _frontDark = false;
+                _hasShown = true;
+                Apply();
+                return;
+            }
+            SettleChange();
+            Stop(Back);
+            Back.Still = still;
             Begin(kind, dir, toDark: false);
         }
 
@@ -248,8 +276,8 @@ namespace CosmicShore.UI
             if (_pending)
             {
                 _waited += dt;
-                // The next clip has a frame in its texture (or took too long): the pass can start.
-                bool ready = Back.Player.isPlaying && Back.Player.frame > 0;
+                // The next clip has a frame in its texture, or is a still (or took too long): the pass can start.
+                bool ready = Back.Still || (Back.Player.isPlaying && Back.Player.frame > 0);
                 if (ready || _waited >= PrepareTimeout)
                 {
                     _pending = false;
@@ -270,18 +298,19 @@ namespace CosmicShore.UI
         {
             if (!_material) return;
             bool changing = _passing;
-            var from = _frontDark ? null : Front.Texture;
+            var from = _frontDark ? null : Front.Picture;
+            var to = changing && !_toDark ? Back.Picture : null;
             _material.SetTexture(MainTexId, from);
-            _material.SetTexture(ToTexId, changing && !_toDark ? Back.Texture : null);
+            _material.SetTexture(ToTexId, to);
             _material.SetFloat(FromOnId, from ? 1f : 0f);
-            _material.SetFloat(ToOnId, changing && !_toDark && Back.Texture ? 1f : 0f);
+            _material.SetFloat(ToOnId, to ? 1f : 0f);
             _material.SetFloat(ModeId, changing ? (float)_kind : 0f);
             _material.SetFloat(PassId, changing ? Smootherstep(_progress) : 0f);
             _material.SetFloat(DirId, _dir);
             _material.SetFloat(StyleId, (float)_style);
             _material.SetVector(OriginId, new Vector4(_origin.x, _origin.y, 0f, 0f));
             _material.SetFloat(ClockId, _clock);
-            var t = Front.Texture ? Front.Texture : Back.Texture;
+            var t = Front.Picture ? Front.Picture : Back.Picture;
             _material.SetFloat(AspectId, t ? (float)t.width / Mathf.Max(1, t.height) : 16f / 9f);
         }
 
@@ -303,6 +332,7 @@ namespace CosmicShore.UI
 
         static void Play(Slot slot, VideoClip clip, bool loop)
         {
+            slot.Still = null;
             slot.Clip = clip;
             slot.Finished = false;
             slot.Player.isLooping = loop;
@@ -315,6 +345,7 @@ namespace CosmicShore.UI
         {
             if (slot.Player) slot.Player.Stop();
             slot.Clip = null;
+            slot.Still = null;
             slot.Finished = false;
         }
 

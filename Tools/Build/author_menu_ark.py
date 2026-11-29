@@ -8,17 +8,14 @@ boards, revision 2, on the "Menu Redesign B" canvas).
         ArkView.prefab   the Ark's five tabs (ArkTabsView: CONVERTER, SQUADS, DECOR - Shombith, 2026-10-27; ARTIFACTS -
                          Garrett, 2026-10-27; PILOTS - Garrett, 2026-11-12) and
                          their pages:
-                         CONVERTER, the overlay over the pier (Rev 104 B, section 196: no cards): the shade, and the
-                         holo dais at the pier's foot - the player's four elemental balances (ConverterBalance, fly-in
-                         order) round its arc, each with its beam to the omni wallet at its centre, the line over it,
-                         and CONVERT with the sweep under it;
-                         SQUADS (SquadsPage): the player's squads (up to four, made and joined), the selected
-                         squad's three squad mates with their vessel, element, pilot and artifact, NEW / JOIN /
-                         DELETE, PLAY into Arcade / Arena / Mission, and the join list of friends' open seats;
-                         PILOTS (ArkPilotsPage, sections 92.1 and 191): the crew PDA on the hangar's workbench (Rev
-                         99 C, the nautilus of Rev 109 B): lying down, the last pilot read and PICK UP; picked up, the
-                         crew on its glass, one portrait card a pilot, and a pilot's file, whose FULL PROFILE opens
-                         their profile page (author_menu_pilot_profile.py);
+                         CONVERTER, the overlay over Garrett's live combine (section 248): the Combine panel on the
+                         right - the player's four elemental balances (ConverterBalance, fly-in order), the Make
+                         amount with - and +, CONVERT with the sweep under it, the omni held and the line;
+                         SQUADS (ArkSquadsScreen, section 246): the window's ground; the screen is built at runtime
+                         (the squads, the active squad's three seats and the pick strip, the Voyage window's kit);
+                         PILOTS (ArkCrewScreen, section 248, Round 2 design A): the page's ground; the screen is
+                         built at runtime (the pilot's own scene full screen, their facts, the crew as cards along
+                         the foot, their lore, Give to a seat);
                          ARTIFACTS (ArkArtifactsPage, Rev 140 A, section 231): the room is the screen - an
                          ArtifactSpot over each artifact on its pedestal and each dark alcove; a pick lights it where
                          it stands, dims the room round it and stands its words beside it on a leader;
@@ -64,11 +61,10 @@ VIEW = "ArkView"
 S = dict(view=C.script("ElementalConverterView"), balance=C.script("ConverterBalance"),
          button=K.kit_script("KitButton"), kt=K.kit_script("KitText"), entrance=K.kit_script("KitEntrance"),
          ambient=K.kit_script("KitAmbient"), spark=K.kit_script("KitSpark"), tabs=C.script("ArkTabsView"),
-         squads=C.script("SquadsPage"), squad_row=C.script("SquadRowView"), plate=C.script("SquadSeatPlate"),
+         squads=C.script("ArkSquadsScreen"),
          availability=C.script("MenuAvailabilityView"), text_tab=K.kit_script("KitTextTab"),
-         chip=C.script("SquadPickChip"), artifacts=C.script("ArkArtifactsPage"),
-         pilots=C.script("ArkPilotsPage"), spot=C.script("ArtifactSpot"),
-         glass=C.script("PdaGlassImage"))
+         artifacts=C.script("ArkArtifactsPage"),
+         pilots=C.script("ArkCrewScreen"), spot=C.script("ArtifactSpot"), locked=C.script("ArkLockedRoom"))
 C.STUB_KIND.update({"balance": (114, S["balance"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
 
 ORDER = ("Space", "Charge", "Mass", "Time")       # OmniCombineCore.Order: the fly-in order
@@ -94,62 +90,69 @@ def title_band(root, key="Title", heading="Elemental converter",
     label(band.child(N(f"{key}/Line", "Line", TL(22, 84, 480, 20))), line, "BodySmall", "NeutralLightest")
 
 
-# The converter's overlay over Garrett's live combine (Shombith, 2026-11-24: "No no bring back garretts older design where
-# the crystals in the 3d view animates"; Docs/MENU_REDESIGN_B.md section 223.2). The picture is the combine itself, so
-# nothing is laid on it: one line at the screen's foot holds the player's four balances, CONVERT between them, and the
-# omni wallet past a hairline, with the recipe line over it. (Rev 139 C's pad was the pier clip's ring, gone with the
-# clip; Rev 104 B's dais before it.)
-FOOT_Y, FOOT_H, FOOT_ITEM_W, FOOT_GAP, FOOT_ART = 40, 60, 170, 56, 44
-FOOT_OMNI_W, CONVERT_MIN_W = 220, 300
-FOOT_LINE_Y, FOOT_LINE_W = FOOT_Y + FOOT_H + 16, 1000
-FOOT_W = 4 * FOOT_ITEM_W + CONVERT_MIN_W + 6 * FOOT_GAP + 1 + FOOT_OMNI_W
-FOOT_X0 = -FOOT_W // 2
-_x = FOOT_X0
-FOOT_X = {}
-for _i, _n in enumerate(ORDER):
-    FOOT_X[_n] = _x
-    _x += FOOT_ITEM_W + FOOT_GAP
-    if _i == 1:
-        FOOT_CONVERT_X = _x
-        _x += CONVERT_MIN_W + FOOT_GAP
-FOOT_RULE_X = _x
-FOOT_OMNI_X = FOOT_RULE_X + 1 + FOOT_GAP
-# The foot stays low: the live combine frames itself in the middle of the screen.
-FOOT_CEILING = 270
+# The converter's overlay over Garrett's live combine (Round 2, section 248; Shombith, 2026-11-29: "the bleeding edge
+# convert animation in the middle with the omni crystal and then the C - combine panel how it is used. None of the
+# crystals should clip in the UI"): the picture is the combine, framed by ElementalConverterView inside its clearArea
+# (x 0.06-0.70, y 0.06-0.82 of the screen), so nothing is laid over it. The Combine panel stands on the right, past
+# PANEL_LEFT_MAX: the four balances, the Make amount with - and +, CONVERT, the omni held and the line.
+PANEL_W, PANEL_H, PANEL_RIGHT, PANEL_PAD = 440, 620, 56, 28
+PANEL_INNER = PANEL_W - 2 * PANEL_PAD
+ROW_Y0, ROW_H, ROW_ART = 64, 60, 40
+RULE_Y = ROW_Y0 + 4 * ROW_H + 10
+MAKE_Y, STEP = RULE_Y + 22, 48
+CONVERT_Y = MAKE_Y + STEP + 24
+OMNI_Y = CONVERT_Y + 80
+LINE_Y = OMNI_Y + 62
+PANEL_LEFT_MAX = 0.70           # ElementalConverterView.clearArea's right edge: the combine stays left of it
+FOOT_CEILING = 270              # kept for the self-test's name; the panel is not at the foot any more
 
 
-def foot(x, y, w, h, pivot=(0, 0)):
-    """A rect anchored at the screen's foot-centre: (x, y) is its pivot, y up from the foot."""
-    return R((0.5, 0), None, (x, y), (w, h), pivot)
+def panel(x, y, w, h):
+    """A rect inside the Combine panel, from its top left."""
+    return TL(x, y, w, h)
 
 
-def foot_item(parent, k, name, x, w, art_guid, art_size):
-    item = parent.child(N(k, name, foot(x, FOOT_Y, w, FOOT_H)))
-    art_node(item, f"{k}/Art", "Art", TL(0, (FOOT_H - art_size) // 2, art_size, art_size), art_guid, preserve=True)
-    label(item.child(N(f"{k}/Count", "Count", TL(art_size + 12, 0, w - art_size - 12, 40))), "0", "Data", "TextLight")
-    label(item.child(N(f"{k}/Name", "Name", TL(art_size + 12, 42, w - art_size - 12, 18))), name, "Label",
-          "NeutralLightest")
+def panel_item(parent, k, name, y, art_guid, art_size, count_w=150):
+    item = parent.child(N(k, name, panel(PANEL_PAD, y, PANEL_INNER, ROW_H)))
+    art_node(item, f"{k}/Art", "Art", TL(0, (ROW_H - art_size) // 2, art_size, art_size), art_guid, preserve=True)
+    label(item.child(N(f"{k}/Name", "Name", TL(art_size + 14, (ROW_H - 24) // 2, PANEL_INNER - art_size - 14 - count_w, 24))),
+          name, "Body", "NeutralLightest")
+    label(item.child(N(f"{k}/Count", "Count", TL(PANEL_INNER - count_w, (ROW_H - 40) // 2, count_w, 40))), "0", "Data",
+          "TextLight", align="right")
     return item
 
 
 def converter_overlay(root):
-    f = root.child(N("Foot", "Foot", R((0, 0), (1, 1), (0, 0), (0, 0))))
+    f = root.child(N("Foot", "Panel", R((1, 0.5), None, (-PANEL_RIGHT, 0), (PANEL_W, PANEL_H), (1, 0.5))))
     f.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise"))
-    label(f.child(N("Foot/Line", "Line", foot(0, FOOT_LINE_Y, FOOT_LINE_W, 20, (0.5, 0)))),
-          "One of each makes one omni crystal", "Label", "NeutralLightest", align="center")
-    for name in ORDER:
+    glass(f, sliver=14)
+    C.section_label(f, "Foot/Caption", "Caption", "Combine", TL(PANEL_PAD, 26, PANEL_INNER, 18))
+    for i, name in enumerate(ORDER):
         k = f"Foot/{name}"
-        foot_item(f, k, name, FOOT_X[name], FOOT_ITEM_W, CRYSTAL[name], FOOT_ART)
+        panel_item(f, k, name, ROW_Y0 + i * ROW_H, CRYSTAL[name], ROW_ART)
         f.children[-1].add("balance", 114, lambda ctx, go, k=k: mono(go, S["balance"],
                            f"  art: {ref(ctx.c(f'{k}/Art', 'img'))}\n  countText: {ref(ctx.c(f'{k}/Count', 'kt'))}\n"
                            f"  nameText: {ref(ctx.c(f'{k}/Name', 'kt'))}\n  beam: {{fileID: 0}}\n"))
-    image_node(f, "Foot/Rule", "Rule", foot(FOOT_RULE_X, FOOT_Y + 2, 1, FOOT_H - 4), "NeutralLightest", alpha=0.45)
-    om = foot_item(f, "Foot/Omni", "Omni", FOOT_OMNI_X, FOOT_OMNI_W, OMNI, 48)
+    image_node(f, "Foot/Rule", "Rule", panel(PANEL_PAD, RULE_Y, PANEL_INNER, 1), "NeutralLightest", alpha=0.3)
+    make = f.child(N("Foot/Make", "Make", panel(PANEL_PAD, MAKE_Y, PANEL_INNER, STEP)))
+    art_node(make, "Foot/Make/Art", "Art", TL(0, (STEP - ROW_ART) // 2, ROW_ART, ROW_ART), OMNI, preserve=True)
+    label(make.child(N("Foot/Make/Word", "Word", TL(ROW_ART + 14, (STEP - 24) // 2, 140, 24))), "Make", "Body",
+          "NeutralLightest")
+    small_button(make, "Foot/Make/Minus", "Minus", "-", TL(PANEL_INNER - 3 * STEP - 8, 0, STEP, STEP))
+    label(make.child(N("Foot/Make/Amount", "Amount", TL(PANEL_INNER - 2 * STEP - 4, (STEP - 40) // 2, STEP, 40))), "1",
+          "Data", "TextLight", align="center")
+    small_button(make, "Foot/Make/Plus", "Plus", "+", TL(PANEL_INNER - STEP, 0, STEP, STEP))
+    om = f.child(N("Foot/Omni", "Omni", panel(PANEL_PAD, OMNI_Y, PANEL_INNER, ROW_H)))
+    art_node(om, "Foot/Omni/Art", "Art", TL(0, (ROW_H - 44) // 2, 44, 44), OMNI, preserve=True)
+    label(om.child(N("Foot/Omni/Name", "Name", TL(58, (ROW_H - 24) // 2, 200, 24))), "Omni held", "Body", "NeutralLightest")
+    label(om.child(N("Foot/Omni/Count", "Count", TL(PANEL_INNER - 150, (ROW_H - 40) // 2, 150, 40))), "0", "Data",
+          "TextLight", align="right")
     om.add("pop", 114, M.entrance("Pop", play_on_enable=False, duration=M.CEREMONY))
+    line = f.child(N("Foot/Line", "Line", panel(PANEL_PAD, LINE_Y, PANEL_INNER, 44)))
+    label(line, "1 of each element makes 1 Omni", "BodySmall", "NeutralLightest", align="center")
 
-    w, h = K.button_size("CONVERT")
-    w = max(w, CONVERT_MIN_W)
-    holder = root.child(N("Convert", "Convert", foot(FOOT_CONVERT_X, FOOT_Y + (FOOT_H - h) // 2, w, h)))
+    _, h = K.button_size("CONVERT")
+    holder = f.child(N("Convert", "Convert", panel(PANEL_PAD, CONVERT_Y, PANEL_INNER, h)))
     holder.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=1))
     holder.children.append(P.Inst("ConvertButton", "KitButton", "ConvertButton", STRETCH,
                                   K.button_mods("KitButton", "Purchase", True, "CONVERT"),
@@ -165,14 +168,16 @@ def converter_overlay(root):
 # PILOTS (Garrett, 2026-11-12: "use the full size art for each pilot's profile page in the ark"; section 92.1): the crew,
 # each pilot a door to their profile page. Between Squads and Artifacts, the order of a squad mate's cards.
 TABS = ("Converter", "Squads", "Pilots", "Artifacts", "Decor")
-LOCKED_TABS = {"Decor"}                       # MenuAvailability.Locked: refuses with the sting and "Not open yet."
+# No tab refuses its press any more: ARTIFACTS and DECOR open on their room, veiled, with one line and nothing to press
+# (Shombith, 2026-11-29, Round 2: "Artifacts and decors are cool"; section 247). A tab here would refuse again
+# (MenuAvailability.Locked: the sting and "Not open yet.").
+LOCKED_TABS = set()
+# The locked rooms: tab -> (ArkRoom value, the one line). Taking a tab out gives it its page back (ARTIFACTS: Rev 140 A).
+LOCKED_ROOMS = {"Artifacts": (3, "The vault opens later"), "Decor": (5, "The window room opens later")}
+LOCKED_ROOM_VEIL = 0.45   # the room behind a locked tab, dimmed (under VEIL_ALPHA: the room still reads)
 TAB_Y, TAB_H = 108, 52
-MAX_SQUADS, SEATS, JOIN_ROWS = 4, 3, 4        # SquadBook.MaxSquads, SavedSquad.SlotCount, the join list's rows
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
-CARD_ART = K.meta_guid("Assets/_SO_Assets/UI/HangarCardArt.asset")                  # the Hangar's hull renders
-COLOR_SET = K.meta_guid("Assets/_SO_Assets/Color Palettes/PhoticColorSetSO.asset")  # the domains' colours
-DOMAIN_ORDER = (("Jade", 1), ("Ruby", 2), ("Gold", 4))                                 # Domains values
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,()!?/-]*[A-Za-z0-9.!?)]$|^[A-Za-z0-9]$")
 
 
@@ -217,7 +222,10 @@ def page_backdrop(page, key):
     page.children.append(M.window_sea_node(f"{key}/Sea", "Sea", under_bar))
 
 
-VEILED = {"Decor"}   # the tabs with no room behind them (PILOTS has the bench since Rev 99 C, section 191): the veil and the sea lines (validate_tabs holds both ways)
+EDGE = 40   # the boards' margin, left and right
+# The tabs with no room behind them: the veil and the sea lines (validate_tabs holds both ways). None since the room
+# stills (section 247): SQUADS stands on the hangar still, DECOR on its window room, PILOTS on the bench (Rev 99 C).
+VEILED = set()
 # The boards' glass (R67Ark / R86ArtifactsAB `.glass`: rgba(0,4,31,.62), SurfaceVeryDark at 62 %): the room reads through.
 GLASS_ALPHA = 0.62
 BUTTON_GLASS_ALPHA = 0.55   # the boards' `.def` button: rgba(0,4,31,.55)
@@ -283,617 +291,92 @@ def off(body):
     return lambda ctx, go: body(ctx, go).replace("  m_Enabled: 1\n", "  m_Enabled: 0\n", 1)
 
 
-def kit_row_text(parent, key, name, r, h):
-    """A selectable row (the Hangar's kit_row): a name, a line, the squad's domain and the active mark down its left edge.
-    Under 88 tall it is the boards' compact glass chip (R67's squad chips, R86's artifact rows): the name over the line."""
-    row = H.kit_row(parent, key, name, r, h, content_keys=((f"{key}/Title", "tmp"),))
-    row.add("cg", 225, canvas_group(True))
-    if h < 88:
-        glass(row)
-        top = (h - 42) // 2
-        image_node(row, f"{key}/Mark", "Mark", TL(0, 8, 3, h - 16), "ControlActive")
-        H.ellipsize(label(row.child(N(f"{key}/Title", "Title", stretch_x(14, 70, top, 22))), "", "Body", "TextLight"))
-        label(row.child(N(f"{key}/Domain", "Domain", TR(10, top + 3, 56, 16))), "", "Label", "NeutralLightest", align="right")
-        H.ellipsize(label(row.child(N(f"{key}/Line", "Line", stretch_x(14, 10, top + 24, 18))), "", "BodySmall",
-                          "NeutralLightest"))
-    else:
-        image_node(row, f"{key}/Mark", "Mark", TL(0, 14, 3, h - 28), "ControlActive")
-        H.ellipsize(label(row.child(N(f"{key}/Title", "Title", stretch_x(20, 110, 14, 30))), "", "H3", "TextLight"))
-        label(row.child(N(f"{key}/Domain", "Domain", TR(16, 18, 90, 16))), "", "Label", "NeutralLightest", align="right")
-        H.ellipsize(label(row.child(N(f"{key}/Line", "Line", stretch_x(20, 20, 52, 22))), "", "BodySmall", "NeutralLightest"))
-    row.add("row", 114, lambda ctx, go: mono(go, S["squad_row"],
-            f"  button: {ref(ctx.c(key, 'button'))}\n  group: {ref(ctx.c(key, 'cg'))}\n"
-            f"  titleText: {ref(ctx.c(f'{key}/Title', 'tmp'))}\n  lineText: {ref(ctx.c(f'{key}/Line', 'tmp'))}\n"
-            f"  activeMark: {ref(ctx.c(f'{key}/Mark', 'img'))}\n  domainText: {ref(ctx.c(f'{key}/Domain', 'tmp'))}\n"))
-    return row
-
-
 def small_button(parent, key, name, caption, r, variant="Default"):
     b = H.text_button(parent, key, name, caption, r, None, None, None, None, variant=variant)
     # A transparent button is only the theme's 12 % tint: over the room it takes the boards' `.def` glass under it.
     return glass(b, alpha=BUTTON_GLASS_ALPHA) if variant in ("Default", "Cancel") else b
 
 
-def pick_chip(parent, key, name, r, h, caption="", picture=None, picture_rect=None, line_rect=None, label_rect=None,
-              label_role="ButtonSmall", align="center", line_align="left"):
-    """One SquadPickChip: a kit_row button, its word, an optional picture and second line, and the picked mark."""
-    chip = glass(H.kit_row(parent, key, name, r, h, content_keys=((f"{key}/Label", "tmp"),)))
-    chip.add("cg", 225, canvas_group(True))
-    chip.child(N(f"{key}/Picked", "Picked", R((0, 0), (1, 1), (0, 0), (2, 2)))).add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, off(K.image(tok("Selection"), K.kit_sprite("kit_sliver10_line2"), True)))
-    if picture_rect is not None:
-        pic = chip.child(N(f"{key}/Picture", "Picture", picture_rect))
-        pic.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, picture, preserve=True))
-    label(chip.child(N(f"{key}/Label", "Label", label_rect or STRETCH)), caption, label_role, "TextLight", align=align)
-    if line_rect is not None:
-        H.ellipsize(label(chip.child(N(f"{key}/Line", "Line", line_rect)), "", "Label", "NeutralLightest",
-                          align=line_align))
-
-    def body(ctx, go):
-        pic = ref(ctx.c(f"{key}/Picture", "img")) if picture_rect is not None else "{fileID: 0}"
-        line = ref(ctx.c(f"{key}/Line", "tmp")) if line_rect is not None else "{fileID: 0}"
-        return mono(go, S["chip"], f"  button: {ref(ctx.c(key, 'button'))}\n  group: {ref(ctx.c(key, 'cg'))}\n"
-                    f"  label: {ref(ctx.c(f'{key}/Label', 'tmp'))}\n  line: {line}\n  image: {pic}\n"
-                    f"  selectedMark: {ref(ctx.c(f'{key}/Picked', 'img'))}\n")
-    chip.add("chip", 114, body)
-    return chip
-
-
-# SQUADS as Rev 110 B draws it (the holo table; Shombith 2026-11-13: "B is good"; Docs/MENU_REDESIGN_B.md sections 194,
-# 200 and 203): the hangar is the screen, the squad's real vessels stand on its pads (SquadVesselLayer, section 202), and
-# in front of them a dome of light carried the three seats as plates (Rev 141 A, below, took the dome away). The picked seat's projection shows it (its four
-# picks and who flies it, each opening only that list in place); the brass rail along the foot carries the squad dial,
-# MAKE, JOIN, DELETE, the squad's light and Take into. Every number is the board's (R110B, 1920 x 1080), measured from
-# the screen's foot-centre.
-EDGE = 40                                      # the boards' margin, left and right
-RAIL_H = 96                                    # the brass rail (was R110B's 136: Shombith 2026-11-24, "the footer is too big")
-# Its controls' top, down from the rail's top edge. Its own name: the Artifacts section below defines a RAIL_Y of its own
-# (890), and while both were RAIL_Y every Squads rail control was written 850 px under the screen (section 232).
-SQUAD_RAIL_Y = (RAIL_H - 48) // 2
-RAIL_BTN_H = 48
-LAMP = (70, 90, 420, 300, 0.22)                # the bridge's two warm lamps in the foot's corners (R110B's radial glows)
-# Rev 141 A, the line abreast (Shombith picked it 2026-11-24, section 234): no dome and no beam. Each seat's plate is a
-# tag under its own pad, which the clips (r67_ark_tabs_render.py ARK_ROW=1) stand in one row at x -9, 0, +9 and the
-# camera sees at screen x 439, 960, 1481, the feet 380 up from the foot (validate() projects author_ark_backdrop_assets'
-# HANGAR to hold this). Over the plate a clear hit area covers the hull, so pressing the vessel picks the seat; the
-# picked seat's view walks up to its hull (SquadsPage.zoom*, ElementalConverterView) and the projection is docked right.
-PLATE_W, PLATE_H, PLATE_TOP = 300, 82, 356     # a seat's plate; its top 356 up from the foot, under the hull's feet
-PLATE_X = (0, -521, 521)                       # by seat: the leader in the middle, Rogue One left, Rogue Two right
-PLATE_RISE = 0                                 # the picked plate no longer rises: it walks up with the view
-HULL_W, HULL_H = 300, 240                      # the clear hit area over a plate: the hull on its pad (about 200 high)
-PROJ_W, PROJ_BOTTOM, PROJ_PAD = 420, RAIL_H + 24, 18   # the projection: docked right, standing on the rail
-PROJ_DOCK_X = 960 - EDGE - PROJ_W // 2         # its centre, 40 in from the screen's right edge
-ZOOM_SCALE, ZOOM_FOOT, ZOOM_SECONDS = 1.45, (-340, -220), 0.4   # the walk up: the picked hull's feet here (from centre)
-ZOOM_PLATE_GAP = 20                            # the picked plate's top, this far under the walked-up hull's feet
-EMPTY_BOTTOM = 420
-PROJ_HEAD, TILE_STEP, TILE_H = 46, 46, 44      # the first line's top, one line's step, a line's height
-TILES = ("Who flies it", "Vessel", "Element", "Pilot", "Artifact")
-CHOICE_COLS, CHOICE_ROWS, CHOICE_W, CHOICE_H = 2, 6, 186, 40
-PILOT_COLS, PILOT_ROWS, PILOT_CHIP_W, PILOT_CHIP_H, PILOT_STEP = 2, 4, 186, 52, 58
-CHOICES, PILOT_CHOICES = CHOICE_COLS * CHOICE_ROWS, PILOT_COLS * PILOT_ROWS
-JOIN_ROW_H, JOIN_STEP = 56, 62
-CHOICES_H = PROJ_HEAD + CHOICE_ROWS * TILE_STEP + 52          # the lists' panel heights (SquadsPage's layout fields)
-PILOT_CHOICES_H = PROJ_HEAD + PILOT_ROWS * PILOT_STEP + 52
-JOIN_H = PROJ_HEAD + JOIN_ROWS * JOIN_STEP + 36
-EMPTY_W, EMPTY_H = 560, 190
-
-
-def lit(parent, key, name, r, sprite, alpha, sliced=False):
-    """An Image SquadsPage lights in the squad's domain colour (SquadsPage.domainLit keeps its alpha): authored white."""
-    n = parent.child(N(key, name, r))
-    n.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, alpha), sprite, sliced))
-    return n
-
-
-def squad_table(page):
-    """The bridge: the two warm lamps (Rev 141 A retired the dome of light)."""
-    lx, ly, lw, lh, la = LAMP
-    image_node(page, "Squads/LampLeft", "LampLeft", R((0, 0), None, (lx, ly), (lw, lh), (0.5, 0.5)), "Purchase",
-               K.kit_sprite("kit_pool"), alpha=la)
-    image_node(page, "Squads/LampRight", "LampRight", R((1, 0), None, (-lx, ly), (lw, lh), (0.5, 0.5)), "Purchase",
-               K.kit_sprite("kit_pool"), alpha=la)
-
-
-def squad_rail(page):
-    """The brass rail (R110B): the squad dial, MAKE, JOIN and DELETE on the left; the squad's light in the middle; Take
-    into MISSION and ARENA on the right."""
-    rail = page.child(N("Squads/Rail", "Rail", R((0, 0), (1, 0), (0, 0), (0, RAIL_H), (0.5, 0))))
-    image_node(rail, "Squads/Rail/Ground", "Ground", STRETCH, "SurfaceBlack", alpha=0.92, raycast=True)
-    image_node(rail, "Squads/Rail/Brass", "Brass", R((0, 1), (1, 1), (0, 0), (0, 3), (0.5, 1)), "Purchase", alpha=0.55)
-    image_node(rail, "Squads/Rail/Sheen", "Sheen", R((0, 1), (1, 1), (0, 0), (0, 40), (0.5, 0)), "Purchase",
-               K.kit_sprite("kit_fade_v"), alpha=0.12)
-    small_button(rail, "Squads/Rail/Prev", "Prev", "<", TL(EDGE, SQUAD_RAIL_Y, 44, RAIL_BTN_H))
-    H.ellipsize(label(rail.child(N("Squads/Rail/Name", "Name", TL(EDGE + 54, SQUAD_RAIL_Y - 6, 196, 30))), "", "H3", "TextLight"))
-    H.ellipsize(label(rail.child(N("Squads/Rail/Whose", "Whose", TL(EDGE + 54, SQUAD_RAIL_Y + 28, 196, 18))), "", "Label",
-                      "NeutralLightest"))
-    small_button(rail, "Squads/Rail/Next", "Next", ">", TL(EDGE + 256, SQUAD_RAIL_Y, 44, RAIL_BTN_H))
-    image_node(rail, "Squads/Rail/Divider", "Divider", TL(EDGE + 312, SQUAD_RAIL_Y + 6, 1, 36), "Purchase", alpha=0.35)
-    small_button(rail, "Squads/Rail/Make", "Make", "Make", TL(EDGE + 326, SQUAD_RAIL_Y, 100, RAIL_BTN_H))
-    small_button(rail, "Squads/Rail/Join", "Join", "Join", TL(EDGE + 434, SQUAD_RAIL_Y, 100, RAIL_BTN_H))
-    sq = rail.child(N("Squads/Rail/Squad", "Squad", STRETCH))
-    sq.add("cg", 225, canvas_group(False))
-    small_button(sq, "Squads/Rail/Squad/Remove", "Remove", "Delete", TL(EDGE + 542, SQUAD_RAIL_Y, 110, RAIL_BTN_H), "Danger")
-    light_w = 3 * 118 + 2 * 8
-    lt = sq.child(N("Squads/Rail/Squad/Light", "Light", R((0.5, 1), None, (0, -SQUAD_RAIL_Y), (light_w, RAIL_BTN_H), (0.5, 1))))
-    for i, (name, _) in enumerate(DOMAIN_ORDER):
-        pick_chip(lt, f"Squads/Rail/Squad/Light/{name}", name, TL(i * 126, 0, 118, RAIL_BTN_H), RAIL_BTN_H, name,
-                  K.chrome_sprite("chrome_diamond"), TL(14, 17, 14, 14), label_rect=TL(34, 0, 80, RAIL_BTN_H))
-    mission = small_button(sq, "Squads/Rail/Squad/Mission", "Mission", "Mission", TR(EDGE + 188, SQUAD_RAIL_Y, 180, RAIL_BTN_H))
-    # The lock in the button, before its word (R67): Mission refuses as Home's entry does.
-    lock = mission.child(N("Squads/Rail/Squad/Mission/Lock", "Lock", TL(16, 14, 16, 20)))
-    lock.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_lock"), preserve=True))
-    small_button(sq, "Squads/Rail/Squad/Arena", "Arena", "Arena", TR(EDGE, SQUAD_RAIL_Y, 180, RAIL_BTN_H), "Play")
-
-
-def seat_plate(page, seat):
-    """One seat's plate under its pad (R110B's plate, Rev 141 A's place): the pilot's face (a plus on an open seat), who flies it, the vessel and
-    element, the presence diamond; lit in the squad's domain."""
-    k = f"Squads/Plate{seat}"
-    plate = H.kit_row(page, k, f"Plate{seat}", foot(PLATE_X[seat], PLATE_TOP, PLATE_W, PLATE_H), PLATE_H,
-                      content_keys=((f"{k}/Who", "tmp"),))
-    plate.add("cg", 225, canvas_group(True))
-    # Clear, over the plate: the hull on its pad. A press on the vessel bubbles up to the plate's button.
-    image_node(plate, f"{k}/Hull", "Hull", R((0.5, 1), None, (0, 0), (HULL_W, HULL_H), (0.5, 0)), "SurfaceBlack",
-               alpha=0.0, raycast=True)
-    lit(plate, f"{k}/Light", "Light", STRETCH, K.kit_sprite("kit_sliver10_fill"), 0.08, sliced=True)
-    lit(plate, f"{k}/Edge", "Edge", STRETCH, K.kit_sprite("kit_sliver10_line1"), 0.45, sliced=True)
-    face = plate.child(N(f"{k}/Face", "Face", TL(12, 13, 56, 56)))
-    face.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, None, preserve=True))
-    plus = plate.child(N(f"{k}/Plus", "Plus", TL(26, 27, 28, 28)))
-    plus.add("cr", 222, K.canvas_renderer()).add("img", 114, off(K.image(K.WHITE, K.chrome_sprite("chrome_plus"), preserve=True)))
-    H.ellipsize(label(plate.child(N(f"{k}/Who", "Who", TL(80, 14, PLATE_W - 110, 28))), "", "H3", "TextLight"))
-    H.ellipsize(label(plate.child(N(f"{k}/Line", "Line", TL(80, 46, PLATE_W - 96, 20))), "", "BodySmall", "NeutralLightest"))
-    dot = plate.child(N(f"{k}/Dot", "Dot", TR(12, 12, 9, 9)))
-    dot.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, K.chrome_sprite("chrome_diamond"), preserve=True))
-    plate.add("plate", 114, lambda ctx, go: mono(go, S["plate"],
-              f"  button: {ref(ctx.c(k, 'button'))}\n  group: {ref(ctx.c(k, 'cg'))}\n"
-              f"  fill: {ref(ctx.c(f'{k}/Light', 'img'))}\n  edge: {ref(ctx.c(f'{k}/Edge', 'img'))}\n"
-              f"  avatar: {ref(ctx.c(f'{k}/Face', 'img'))}\n  openMark: {ref(ctx.c(f'{k}/Plus', 'img'))}\n"
-              f"  whoText: {ref(ctx.c(f'{k}/Who', 'tmp'))}\n  lineText: {ref(ctx.c(f'{k}/Line', 'tmp'))}\n"
-              f"  dot: {ref(ctx.c(f'{k}/Dot', 'img'))}\n  pickedRise: {PLATE_RISE}\n  fillAlpha: 0.08\n"
-              "  pickedFillAlpha: 0.26\n  edgeAlpha: 0.45\n  offEdgeAlpha: 0.25\n  restAlpha: 0.72\n"
-              "  awayAlpha: 0.45\n"))
-
-
-def squad_projection(page):
-    """What the table projects over the picked plate (R110B): the seat's lines and its action, one list, or the friends'
-    squads. Grows up from its foot; SquadsPage moves it over the plate and sets its height."""
-    k = "Squads/Projection"
-    pj = page.child(N(k, "Projection", foot(PROJ_DOCK_X, PROJ_BOTTOM, PROJ_W, 300, (0.5, 0))))
-    pj.add("cg", 225, canvas_group(False))
-    image_node(pj, f"{k}/Ground", "Ground", STRETCH, "SurfaceBlack", K.kit_sprite("kit_sliver14_fill"), sliced=True,
-               alpha=0.6, raycast=True)
-    lit(pj, f"{k}/Glow", "Glow", R((0, 0), (1, 0), (0, 0), (0, 120), (0.5, 0)), K.kit_sprite("kit_fade_v"), 0.3)
-    lit(pj, f"{k}/Edge", "Edge", STRETCH, K.kit_sprite("kit_sliver14_line1"), 0.6, sliced=True)
-    H.ellipsize(label(pj.child(N(f"{k}/Title", "Title", TL(PROJ_PAD, 16, PROJ_W - 2 * PROJ_PAD - 140, 18))), "", "Label",
-                      "NeutralLightest"))
-    small_button(pj, f"{k}/Back", "Back", "Back", TR(12, 8, 84, 32))
-    small_button(pj, f"{k}/Prev", "Prev", "<", TR(146, 8, 36, 32))
-    small_button(pj, f"{k}/Next", "Next", ">", TR(104, 8, 36, 32))
-    for i, name in enumerate(TILES):
-        tk = f"{k}/Tile{i}"
-        tile = pick_chip(pj, tk, f"Tile{i}", stretch_x(12, 12, PROJ_HEAD + i * TILE_STEP, TILE_H), TILE_H, "",
-                         label_rect=TL(118, 0, PROJ_W - 24 - 118 - 34, TILE_H), label_role="Body", align="left",
-                         line_rect=TL(12, 15, 100, 16))
-        chev = tile.child(N(f"{tk}/Chevron", "Chevron", TR(12, 14, 16, 16)))
-        chev.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_chevron"), preserve=True))
-    small_button(pj, f"{k}/Action", "Action", "Change vessel", TL(PROJ_PAD, PROJ_HEAD, 220, 44))
-    label(pj.child(N(f"{k}/ReadOnly", "ReadOnly", TL(PROJ_PAD, PROJ_HEAD, PROJ_W - 2 * PROJ_PAD, 40))), "", "BodySmall",
-          "NeutralLightest", valign="top", wrap=True)
-    ch = pj.child(N(f"{k}/Choices", "Choices", STRETCH))
-    ch.add("cg", 225, canvas_group(False))
-    for i in range(CHOICES):
-        c, r = i % CHOICE_COLS, i // CHOICE_COLS
-        pick_chip(ch, f"{k}/Choices/Chip{i}", f"Chip{i}", TL(PROJ_PAD + c * (CHOICE_W + 12), PROJ_HEAD + r * TILE_STEP,
-                  CHOICE_W, CHOICE_H), CHOICE_H, "", label_role="BodySmall")
-    pc = pj.child(N(f"{k}/Pilots", "Pilots", STRETCH))
-    pc.add("cg", 225, canvas_group(False))
-    for i in range(PILOT_CHOICES):
-        c, r = i % PILOT_COLS, i // PILOT_COLS
-        pick_chip(pc, f"{k}/Pilots/Chip{i}", f"Chip{i}", TL(PROJ_PAD + c * (PILOT_CHIP_W + 12), PROJ_HEAD + r * PILOT_STEP,
-                  PILOT_CHIP_W, PILOT_CHIP_H), PILOT_CHIP_H, "", None, TL(4, 4, 44, 44),
-                  line_rect=TL(54, 30, PILOT_CHIP_W - 62, 16), label_rect=TL(54, 6, PILOT_CHIP_W - 62, 22),
-                  label_role="BodySmall", align="left")
-    label(pj.child(N(f"{k}/Hint", "Hint", R((0, 0), (1, 0), (0, 12), (-2 * PROJ_PAD, 36), (0.5, 0)))), "", "BodySmall",
-          "NeutralLightest", valign="top", wrap=True)
-    jn = pj.child(N(f"{k}/Join", "Join", STRETCH))
-    jn.add("cg", 225, canvas_group(False))
-    for i in range(JOIN_ROWS):
-        kit_row_text(jn, f"{k}/Join/Row{i}", f"Row{i}", stretch_x(12, 12, PROJ_HEAD + i * JOIN_STEP, JOIN_ROW_H), JOIN_ROW_H)
-    label(jn.child(N(f"{k}/Join/Status", "Status", stretch_x(PROJ_PAD, PROJ_PAD, PROJ_HEAD + JOIN_ROWS * JOIN_STEP, 20))),
-          "", "BodySmall", "NeutralLightest")
-
-
-def squad_empty(page):
-    """No squad yet: the words and MAKE over the empty row of pads."""
-    e = page.child(N("Squads/Empty", "Empty", foot(0, EMPTY_BOTTOM, EMPTY_W, EMPTY_H, (0.5, 0))))
-    e.add("cg", 225, canvas_group(True))
-    label(e.child(N("Squads/Empty/Heading", "Heading", TL(0, 0, EMPTY_W, 40))), "No squad yet", "H2", "TextLight",
-          align="center")
-    label(e.child(N("Squads/Empty/Line", "Line", TL(0, 48, EMPTY_W, 66))),
-          "A squad is you and two squad mates, friends or AI wingmates. Make one, then take it into a mission or the arena.",
-          "Body", "NeutralLightest", align="center", valign="top", wrap=True)
-    small_button(e, "Squads/Empty/Make", "Make", "Make squad", R((0.5, 1), None, (0, -124), (220, 52), (0.5, 1)), "Cta")
-
-
-SQUAD_WORDS = (
-    yfield("ownWhose", "Your squad") + yfield("joinedWhose", "{owner}'s squad - joined")
-    + yfield("giveHintToast", "Pick the seat that carries {artifact}.") + yfield("givenToast", "{seat} carries {artifact}.")
-    + yfield("seatOpenedToast", "{seat} is open: the pad stands empty until someone takes it.")
-    + yfield("seatedLine", "Only {owner} changes the squad.")
-    + yfield("pendingLine", "Joined. {owner} seats you when they next open the Ark.")
-    + yfield("seatLostLine", "{owner} gave your seat to someone else. Leave the squad, or ask them to open it again.")
-    + yfield("disbandedLine", "{owner} deleted this squad.")
-    + yfield("offlineLine", "Offline - showing the last copy of {owner}'s squad.")
-    + ylist("seatNames", ("Leader", "Rogue One", "Rogue Two"))
-    + yfield("youLine", "You") + yfield("aiLine", "AI wingmate") + yfield("openLine", "Open seat")
-    + yfield("unknownFriendLine", "A friend") + yfield("aiModeLabel", "AI wingmate") + yfield("openModeLabel", "Open for a friend")
-    + yfield("plateLine", "{vessel} - {element}") + yfield("openPlateLine", "Pick who flies it")
-    + yfield("openPlateJoinedLine", "Anyone in the squad can take it")
-    + yfield("seatTitle", "{who} - {state}") + yfield("onlineState", "Online") + yfield("offlineState", "Offline")
-    + yfield("openState", "Open") + yfield("pickTitle", "Pick - {list}")
-    + ylist("tileNames", TILES)
-    + ylist("choiceHints", ("An AI wingmate flies the seat now; a friend who joins takes it from them.",
-                            "The seat's pad in the hangar changes to the vessel you pick.",
-                            "The vessel's element: which of its four abilities it leads with.",
-                            "The pilot's callsign biases how an AI flies this seat.",
-                            "Carried into the match; None leaves the slot empty."))
-    + yfield("changeVesselWord", "Change vessel") + yfield("whoFliesWord", "Who flies it")
-    + yfield("openSeatWord", "Open the seat") + yfield("joinTitle", "Friends' squads with an open seat")
-    + ylist("elementNames", ("", "Charge", "Mass", "Space", "Time", "Omni"))
-    + ylist("domainNames", ("", "Jade", "Ruby", "Blue", "Gold"))
-    + yfield("basePilotLine", "No pilot") + yfield("pilotChipWord", "{name} - {callsign}") + yfield("pilotDetail", "{sight}")
-    + "  artifactChipChars: 16\n"
-    + yfield("noArtifactLine", "No artifact") + yfield("noArtifactChip", "None")
-    + yfield("deleteLabel", "Delete") + yfield("leaveLabel", "Leave") + yfield("confirmLabel", "Press again")
-    + yfield("newSquadName", "") + yfield("fullLine", "You are in 4 squads. Leave or delete one first.")
-    + yfield("createdToast", "{squad}: you, and two open seats.")
-    + yfield("notLeaderLine", "Only {owner} changes the squad.")
-    + yfield("joinLookingLine", "Looking at your friends' squads...")
-    + yfield("joinNoneLine", "No friend has a seat open right now.")
-    + yfield("joinOfflineLine", "Sign in to join a friend's squad.")
-    + yfield("joinRowTitle", "{owner}'s {squad}") + yfield("joinRowLine", "{seat} open")
-    + yfield("joinedToast", "Joined. {owner} seats you when they next open the Ark.")
-    + yfield("alreadyInLine", "You are already in that squad.") + yfield("seatGoneLine", "That seat was just taken."))
-
-DOMAIN_LIT = ["Squads/Projection/Glow", "Squads/Projection/Edge"]
-
-
 def refs_of(ctx, keys, comp):
     return "".join(f"  - {ref(ctx.c(k, comp))}\n" for k in keys)
+
+
+# SQUADS, the quick Ark rework (Shombith, 2026-11-29: "scrap the converter, squads and artifact screen ... the voyages
+# need the ark and the squad quick"; Docs/MENU_REDESIGN_B.md section 246): no clip and no prefab layout. The page is the
+# window's ground and ArkSquadsScreen builds its screen at runtime over it with the Voyage window's kit (VoyageKit) and its
+# seat rules (VoyageSeats). Since Round 2 (section 247) it stands on the hangar still in three levels: the squads, one
+# squad's domain and seats on the three pads, one seat's picker. It writes the squads the Voyages tab sails (SquadBook).
+SQUADS_SCREEN_WORDS = (
+    yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
+    + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
+    + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
+    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
+    + yfield("artifactLockedWord", "Artifact (locked)")
+    + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")
+    + yfield("emptyLine", "No squad yet. Make one, and the Voyages tab sails it.")
+    + yfield("fullLine", "You have 4 squads. Remove one first.") + yfield("readOnlyLine", "Only {owner} changes this seat.")
+    + yfield("domainReadOnlyLine", "Only {owner} changes this squad's domain.")
+    + yfield("youName", "You") + yfield("newSquadName", "Squad {n}"))
 
 
 def squads_page(root, veiled=VEILED):
     page = page_node(root, "Squads", False)
     page_ground(page, "Squads", veiled)
-    squad_table(page)
-    for seat in range(SEATS):
-        seat_plate(page, seat)
-    squad_empty(page)
-    squad_projection(page)
-    squad_rail(page)
 
     def body(ctx, go):
-        lists = lambda name, keys, comp: f"  {name}:\n" + refs_of(ctx, keys, comp)
-        P_ = "Squads/Projection"
         return mono(go, S["squads"],
-                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n  catalog: {K.ref(11400000, PILOT_CATALOG, 2)}\n"
-                    f"  colors: {K.ref(11400000, COLOR_SET, 2)}\n"
-                    f"  prevSquadButton: {ref(ctx.c('Squads/Rail/Prev', 'button'))}\n"
-                    f"  nextSquadButton: {ref(ctx.c('Squads/Rail/Next', 'button'))}\n"
-                    f"  squadNameText: {ref(ctx.c('Squads/Rail/Name', 'tmp'))}\n"
-                    f"  whoseText: {ref(ctx.c('Squads/Rail/Whose', 'tmp'))}\n"
-                    f"  newButton: {ref(ctx.c('Squads/Rail/Make', 'button'))}\n"
-                    f"  joinButton: {ref(ctx.c('Squads/Rail/Join', 'button'))}\n"
-                    f"  removeButton: {ref(ctx.c('Squads/Rail/Squad/Remove', 'button'))}\n"
-                    f"  removeLabel: {ref(ctx.c('Squads/Rail/Squad/Remove/Label', 'tmp'))}\n"
-                    + lists("domainChips", [f"Squads/Rail/Squad/Light/{n}" for n, _ in DOMAIN_ORDER], "chip")
-                    + "  domainOrder:\n" + "".join(f"  - {v}\n" for _, v in DOMAIN_ORDER)
-                    + f"  squadGroup: {ref(ctx.c('Squads/Rail/Squad', 'cg'))}\n"
-                    f"  missionButton: {ref(ctx.c('Squads/Rail/Squad/Mission', 'button'))}\n"
-                    f"  missionLock: {ref(ctx.c('Squads/Rail/Squad/Mission/Lock', 'img'))}\n"
-                    f"  arenaButton: {ref(ctx.c('Squads/Rail/Squad/Arena', 'button'))}\n"
-                    + lists("domainLit", DOMAIN_LIT, "img")
-                    + lists("plates", [f"Squads/Plate{i}" for i in range(SEATS)], "plate")
-                    + f"  emptyGroup: {ref(ctx.c('Squads/Empty', 'cg'))}\n"
-                    f"  emptyMakeButton: {ref(ctx.c('Squads/Empty/Make', 'button'))}\n"
-                    f"  projectionGroup: {ref(ctx.c(P_, 'cg'))}\n  projectionRoot: {ref(ctx.rt(P_))}\n"
-                    f"  projectionTitle: {ref(ctx.c(f'{P_}/Title', 'tmp'))}\n"
-                    f"  backButton: {ref(ctx.c(f'{P_}/Back', 'button'))}\n"
-                    + lists("tiles", [f"{P_}/Tile{i}" for i in range(len(TILES))], "chip")
-                    + lists("tileChevrons", [f"{P_}/Tile{i}/Chevron" for i in range(len(TILES))], "img")
-                    + f"  actionButton: {ref(ctx.c(f'{P_}/Action', 'button'))}\n"
-                    f"  actionLabel: {ref(ctx.c(f'{P_}/Action/Label', 'tmp'))}\n"
-                    f"  readOnlyText: {ref(ctx.c(f'{P_}/ReadOnly', 'tmp'))}\n"
-                    f"  choicesGroup: {ref(ctx.c(f'{P_}/Choices', 'cg'))}\n"
-                    + lists("choiceChips", [f"{P_}/Choices/Chip{i}" for i in range(CHOICES)], "chip")
-                    + f"  pilotChoicesGroup: {ref(ctx.c(f'{P_}/Pilots', 'cg'))}\n"
-                    + lists("pilotChips", [f"{P_}/Pilots/Chip{i}" for i in range(PILOT_CHOICES)], "chip")
-                    + f"  choicePrevButton: {ref(ctx.c(f'{P_}/Prev', 'button'))}\n"
-                    f"  choiceNextButton: {ref(ctx.c(f'{P_}/Next', 'button'))}\n"
-                    f"  choiceHintText: {ref(ctx.c(f'{P_}/Hint', 'tmp'))}\n"
-                    f"  joinGroup: {ref(ctx.c(f'{P_}/Join', 'cg'))}\n"
-                    + lists("joinRows", [f"{P_}/Join/Row{i}" for i in range(JOIN_ROWS)], "row")
-                    + f"  joinStatusText: {ref(ctx.c(f'{P_}/Join/Status', 'kt'))}\n"
-                    f"  projectionHead: {PROJ_HEAD}\n  tileStep: {TILE_STEP}\n  actionHeight: 44\n  readOnlyHeight: 44\n"
-                    f"  projectionPad: {PROJ_PAD}\n  choicesHeight: {CHOICES_H}\n  pilotChoicesHeight: {PILOT_CHOICES_H}\n"
-                    f"  joinHeight: {JOIN_H}\n  projectionDockX: {PROJ_DOCK_X}\n"
-                    f"  zoomScale: {ZOOM_SCALE}\n  zoomFoot: {{x: {ZOOM_FOOT[0]}, y: {ZOOM_FOOT[1]}}}\n"
-                    f"  zoomSeconds: {ZOOM_SECONDS}\n  zoomPlateGap: {ZOOM_PLATE_GAP}\n"
-                    "  refreshSeconds: 20\n  publishDelaySeconds: 2\n  confirmSeconds: 3\n  maxFriendsRead: 30\n"
-                    "  newSquadDomain: 4\n"
-                    + SQUAD_WORDS)
+                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
+                    f"  font: {ref(ctx.c('Tabs/Squads/Label', 'tmp'))}\n"
+                    "  publishDelaySeconds: 2\n  confirmSeconds: 3\n" + SQUADS_SCREEN_WORDS)
     page.add("logic", 114, body)
     return page
 
 
-# The PILOTS tab, built from Rev 99 C (Shombith picked it 2026-11-13; section 191): the crew PDA lying on the hangar's
-# workbench (the backdrop, ArkRoom.Bench). Lying down, its glass shows the last pilot read (PdaGlassImage over the
-# render's own glass corners) and PICK UP stands beside it; picked up, the backdrop holds the PDA square to the view and
-# a page of the crew or a pilot's file is laid on its glass. The crew is every painted pilot for now (fifty, callsigns
-# shared, Garrett 2026-11-16) and later grows one pilot at a time, so the glass shows PILOT_CELLS at a time and steps
-# through the pages with < and > on its foot row. The corners are the renders' (Docs/MenuRedesignB/rounds/r99_ark_pilots_render.py, pda_c
-# and pda_c PDA_HELD=1), measured at 2400 x 1350 and written here at the backdrop's 1920 x 1080.
-CALLSIGNS = len(re.findall(r"^\s+\w+ = [1-9]\d*,", open(os.path.join(
-    REPO, "Assets/_Scripts/Data/Enums/PilotVision.cs"), encoding="utf-8").read(), re.M))
-# TL TR BR BL of the display lying on the bench: the nautilus's standing sheet of light (Rev 109 B, picked 2026-11-13)
-PDA_REST_CORNERS = ((709.5, 682.9), (1186.6, 671.2), (1139.9, 870.4), (743.6, 885.2))
-PDA_GLASS_ASPECT = 0.325 / 0.236                     # the display's own width over height (r109_ark_pda_render.py SW / SD)
-GLASS_X, GLASS_Y, GLASS_W, GLASS_H = 403, 194, 1114, 809   # held up: the glass, square to the view
-LAST_X, LAST_Y, LAST_W, LAST_H = 1280, 812, 440, 176       # lying down: the last pilot read and PICK UP, right of the PDA
-SCREEN_PAD, SCREEN_HEAD = 28, 52                    # the glass's margin and its header strip
-SCREEN_GROUND_ALPHA = 0.9                           # the lit screen's ground over the render's pale glass
-# The ground is near-black, not the theme's navy (Shombith, 2026-11-13: "I don't like the blue background, it looks so
-# dull"): the crew's paintings carry the colour, as the pilot scenes inside the Ark do.
-SCREEN_GROUND = "SurfaceBlack"
-PILOT_CELLS = 18                                    # one page of the crew: six across, three down
-PILOT_COLS, PILOT_W, PILOT_H, PILOT_GAP = 6, 164, 212, 14
-PILOT_X = (GLASS_W - (PILOT_COLS * PILOT_W + (PILOT_COLS - 1) * PILOT_GAP)) // 2
-PILOT_Y = SCREEN_HEAD + 20                          # the grid's top left on the glass
-# A crew cell is a portrait card: the close-up fills it (square, cut to the card's width), a fade darkens its foot, and
-# the words stand on the fade, left-aligned: the callsign large, the name, and what the callsign sees.
-PILOT_FACE, PILOT_FACE_Y, PILOT_PAD = PILOT_H, 0, 10    # the close-up's side and top, and the words' inset
-PILOT_FADE_Y = 56                                   # where the foot's fade starts
-PILOT_LINE_Y, PILOT_LINE_H, PILOT_LINE_ROLE = 106, 28, "H3"     # the callsign
-PILOT_NAME_Y, PILOT_NAME_H = 134, 20                # the name under it
-# Under the name, the pilot's ability: what their sight shows, in two lines at most (Shombith, 2026-11-13).
-PILOT_SIGHT_Y, PILOT_SIGHT_LINES, PILOT_SIGHT_ROLE = 158, 2, "BodySmall"
-PILOT_SIGHT_H = PILOT_SIGHT_LINES * 20
-PILOT_NAME_ROLE = "BodySmall"
-FOOT_Y, FOOT_H = GLASS_H - 20 - 44, 44              # the glass's foot row: LAY DOWN, or CREW / PREV / NEXT / FULL PROFILE
-# The name must hold the widest name PilotGenerator's tables compose (measured 2026-11-12 over its given and family names,
-# in the UI font): on the PDA's glass at the kit's shrink-to-fit floor (KitText shrinks a label to 60 % before it clips).
-PILOT_NAME_PAD, WIDEST_NAME = PILOT_PAD, "Darthawen Lanternweaver"
-FILE_FACE = 320                                     # the file's close-up
-FILE_COL_X = SCREEN_PAD + FILE_FACE + SCREEN_PAD    # the file's words column
-FILE_COL_W = GLASS_W - FILE_COL_X - SCREEN_PAD
+# The PILOTS tab, Round 2 design A (Shombith picked it 2026-11-29; section 248): "the scene is the screen". The PDA is
+# gone ("For pilots I do not want this PDA thing anymore"); ArkCrewScreen builds the screen at runtime over the page with
+# the Voyage window's kit: the pilot's own scene full screen, their facts (heritage, faction and class, sight, squad, a
+# morale stub), the crew as cards along the foot, their lore, and Give to a seat through the seat rules (VoyageSeats).
 SCENE_CATALOG = K.meta_guid("Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset")     # author_pilot_scene_assets.py
-PILOT_LINES = (("nameTemplate", "{name}"), ("lineTemplate", "{callsign}"), ("sightTemplate", "Sees {brief}"),
-               ("countTemplate", "Pilots: {count}"), ("pageTemplate", "{page} / {pages}"),
-               ("lastCallsignTemplate", "{callsign}"), ("lastNameTemplate", "{name}"),
-               ("fileKickerTemplate", "{callsign}"), ("fileNameTemplate", "{name}"), ("fileSpeciesTemplate", "{species}"),
-               ("fileFactionTemplate", "{faction} - {homeworld}"), ("fileSightCaptionTemplate", "Sight"),
-               ("fileSightTemplate", "{sight}"), ("fileStoryCaptionTemplate", "Story"),
-               ("fileStoryTemplate", "{backstory}"), ("fileCountTemplate", "{index} / {count}"))
-FILE_TEMPLATES = [f for f, _ in PILOT_LINES if f.startswith(("last", "file"))]
-
-
-def pilot_tokens():
-    """The tokens ArkPilotsPage fills in each of its lines, read from its own code, so the lists cannot drift from the
-    page: a cell's two lines take the pilot's facts (its TemplateText.Fill call), the count takes {count} alone, and the
-    file's and the last read's lines take every token of its FileTokens."""
-    source = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/Ark/ArkPilotsPage.cs"), encoding="utf-8").read()
-    cell = re.search(r"TemplateText\.Fill\(template,(.*?)\);", source, re.S)
-    count = re.search(r"TemplateText\.Fill\(countTemplate,(.*?)\);", source, re.S)
-    page = re.search(r"TemplateText\.Fill\(pageTemplate,(.*?)\);", source, re.S)
-    filed = re.search(r"FileTokens\s*=\s*\{(.*?)\};", source, re.S)
-    assert cell and count and page and filed, \
-        "ArkPilotsPage.cs no longer fills its lines where author_menu_ark.py reads them"
-    cell, count, page, filed = (tuple(re.findall(r'"(\w+)"', m.group(1))) for m in (cell, count, page, filed))
-    assert cell and count and page and filed, "ArkPilotsPage's filled tokens read as empty"
-    return dict({"nameTemplate": cell, "lineTemplate": cell, "sightTemplate": cell, "countTemplate": count,
-                 "pageTemplate": page}, **{f: filed for f in FILE_TEMPLATES})
-
-
-PILOT_TOKENS = pilot_tokens()
+PILOT_LINES = (
+    ("nameTemplate", "{name}"), ("heritageCaption", "Heritage"), ("heritageTemplate", "{species}"),
+    ("factionCaption", "Faction"), ("factionTemplate", "{faction}"), ("classCaption", "Class"),
+    ("classTemplate", "{class}"), ("sightCaption", "Sight"), ("sightTemplate", "Sees {brief}"),
+    ("squadCaption", "Squad"), ("squadTemplate", "{squad} / {seat} / {vessel}"), ("noSquadLine", "Not in a squad"),
+    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"), ("readLoreWord", "Read lore"),
+    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("giveCaption", "Give to a seat in {squad}"),
+    ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"), ("cannotFlyNote", "Cannot fly the {vessel}"),
+    ("notYoursNote", "Only {owner} changes this seat"), ("noSquadToGive", "Make a squad on the Squads tab first."),
+    ("cancelWord", "Cancel"), ("backWord", "< Crew"), ("loreCaption", "Lore"),
+    ("noLoreLine", "Their story is not written yet."), ("pageTemplate", "{page} / {pages}"),
+    ("emptyLine", "No pilots yet."), ("ownerFallback", "the squad's owner"))
+# The tokens each line may name: what ArkCrewScreen fills there (its Fill helper, or the line's own TemplateText.Fill).
+PERSON_TOKENS = ("name", "given", "family", "species", "faction", "homeworld", "class", "brief", "sight")
+PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("nameTemplate", "heritageTemplate", "factionTemplate", "classTemplate",
+                                                 "sightTemplate")},
+                    squadTemplate=("squad", "seat", "vessel"), giveCaption=("squad",),
+                    giveSeatTemplate=("seat", "vessel", "pilot"), cannotFlyNote=("vessel",), notYoursNote=("owner",),
+                    pageTemplate=("page", "pages"))
 PILOT_WORDS = "".join(yfield(field, words) for field, words in PILOT_LINES)
 
 
-def callsign_briefs():
-    """Every callsign's brief, as CallsignSet.asset holds it (author_callsign_assets.py writes it)."""
-    path = os.path.join(REPO, "Assets/Resources/Pilots/CallsignSet.asset")
-    found = [v.strip().strip("'").replace("''", "'") for v in
-             re.findall(r"^    brief: (.*)$", open(path, encoding="utf-8").read(), re.M)]
-    assert len(found) == CALLSIGNS and all(found), "CallsignSet.asset does not hold a brief for every callsign"
-    return found
-
-
-def callsign_words():
-    """Every callsign's word, as CallsignSet.asset holds it."""
-    path = os.path.join(REPO, "Assets/Resources/Pilots/CallsignSet.asset")
-    found = [v.strip().strip("'") for v in re.findall(r"^    word: (.*)$", open(path, encoding="utf-8").read(), re.M)]
-    assert len(found) == CALLSIGNS and all(found), "CallsignSet.asset does not hold a word for every callsign"
-    return found
-
-
-def pilot_card(parent, i):
-    """Crew cell `i` (a SquadPickChip): the callsign's close-up filling the card, cut by a mask to its width, a fade up
-    from its foot, the callsign large, the name, the sight, and the picked mark over all of it."""
-    key = f"Pilots/Cell{i}"
-    x, y = pilot_cell_rect(i)
-    chip = glass(H.kit_row(parent, key, f"Cell{i}", TL(x, y, PILOT_W, PILOT_H), PILOT_H,
-                           content_keys=((f"{key}/Label", "tmp"),)), alpha=1.0)
-    chip.add("cg", 225, canvas_group(True))
-    clip = chip.child(N(f"{key}/Clip", "Clip", STRETCH))
-    clip.add("cr", 222, K.canvas_renderer()).add("rmask", 114, A.rect_mask())
-    clip.child(N(f"{key}/Picture", "Picture", TL((PILOT_W - PILOT_FACE) // 2, PILOT_FACE_Y, PILOT_FACE, PILOT_FACE))) \
-        .add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, None, preserve=True))
-    image_node(clip, f"{key}/Fade", "Fade", TL(0, PILOT_FADE_Y, PILOT_W, PILOT_H - PILOT_FADE_Y), "SurfaceBlack",
-               K.kit_sprite("kit_fade_v"))
-    words_w = PILOT_W - 2 * PILOT_PAD
-    H.ellipsize(label(chip.child(N(f"{key}/Line", "Line", TL(PILOT_PAD, PILOT_LINE_Y, words_w, PILOT_LINE_H))), "",
-                      PILOT_LINE_ROLE, "TextLight"))
-    label(chip.child(N(f"{key}/Label", "Label", TL(PILOT_NAME_PAD, PILOT_NAME_Y, PILOT_W - 2 * PILOT_NAME_PAD,
-                                                   PILOT_NAME_H))), "", PILOT_NAME_ROLE, "TextLight")
-    label(chip.child(N(f"{key}/Sight", "Sight", TL(PILOT_PAD, PILOT_SIGHT_Y, words_w, PILOT_SIGHT_H))),
-          "", PILOT_SIGHT_ROLE, "TextLight", valign="top", wrap=True)
-    chip.child(N(f"{key}/Picked", "Picked", R((0, 0), (1, 1), (0, 0), (2, 2)))).add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, off(K.image(tok("Selection"), K.kit_sprite("kit_sliver10_line2"), True)))
-
-    def body(ctx, go):
-        return mono(go, S["chip"], f"  button: {ref(ctx.c(key, 'button'))}\n  group: {ref(ctx.c(key, 'cg'))}\n"
-                    f"  label: {ref(ctx.c(f'{key}/Label', 'tmp'))}\n  line: {ref(ctx.c(f'{key}/Line', 'tmp'))}\n"
-                    f"  image: {ref(ctx.c(f'{key}/Picture', 'img'))}\n"
-                    f"  selectedMark: {ref(ctx.c(f'{key}/Picked', 'img'))}\n")
-    chip.add("chip", 114, body)
-    return chip
-
-
-def pilot_cell_rect(i):
-    """Cell `i` of the crew, left to right then down: (x, y) of its top left on the PDA's glass."""
-    return (PILOT_X + (i % PILOT_COLS) * (PILOT_W + PILOT_GAP), PILOT_Y + (i // PILOT_COLS) * (PILOT_H + PILOT_GAP))
-
-
-def frac(x, y):
-    """A point of the 1920 x 1080 backdrop as a fraction of the page, from its bottom left (an anchor)."""
-    return (round(x / 1920, 5), round(1 - y / 1080, 5))
-
-
-def glass_image(parent, key, name):
-    """The PDA's glass lying on the bench (PdaGlassImage): the last pilot's close-up drawn through the render's corners."""
-    n = parent.child(N(key, name, STRETCH))
-    corners = "".join(f"  - {{x: {round(x / 1920, 5)}, y: {round(y / 1080, 5)}}}\n" for x, y in PDA_REST_CORNERS)
-    n.add("cr", 222, K.canvas_renderer()).add("glass", 114, lambda ctx, go: mono(
-        go, S["glass"],
-        "  m_Material: {fileID: 0}\n  m_Color: {r: 1, g: 1, b: 1, a: 1}\n  m_RaycastTarget: 0\n"
-        "  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}\n  m_Maskable: 1\n"
-        "  m_OnCullStateChanged:\n    m_PersistentCalls:\n      m_Calls: []\n"
-        "  sprite: {fileID: 0}\n  corners:\n" + corners
-        + f"  glassAspect: {round(PDA_GLASS_ASPECT, 4)}\n  cutFromTop: 0.3\n  grid: 8\n"))
-    return n
-
-
-def pilots_rest(page):
-    """Lying down: the PDA's glass shows the last pilot read; their callsign and name and PICK UP stand right of it."""
-    rest = page.child(N("Pilots/Rest", "Rest", STRETCH))
-    rest.add("cg", 225, canvas_group(True))
-    glass_image(rest, "Pilots/Rest/Glass", "Glass")
-    pn = glass_panel(rest, "Pilots/Rest/Last", "Last", TL(LAST_X, LAST_Y, LAST_W, LAST_H))
-    C.section_label(pn, "Pilots/Rest/Last/Kicker", "Kicker", "Last read", TL(22, 18, LAST_W - 44, 16))
-    H.ellipsize(label(pn.child(N("Pilots/Rest/Last/Callsign", "Callsign", TL(22, 38, LAST_W - 44, 38))), "", "H2",
-                      "TextLight"))
-    H.ellipsize(label(pn.child(N("Pilots/Rest/Last/Name", "Name", TL(22, 78, LAST_W - 44, 24))), "", "Body",
-                      "NeutralLightest"))
-    small_button(pn, "Pilots/Rest/Last/PickUp", "PickUp", "Pick up", TL(22, 114, 200, 44), "Cta")
-
-
-def pilots_crew(screen):
-    """Picked up, the crew on the glass: one portrait card a pilot (pilot_card), the empty words, and LAY DOWN."""
-    crew = screen.child(N("Pilots/Held/Screen/Crew", "Crew", STRETCH))
-    crew.add("cg", 225, canvas_group(True))
-    e = crew.child(N("Pilots/Empty", "Empty", TL(0, 250, GLASS_W, 200)))
-    e.add("cg", 225, canvas_group(False))
-    label(e.child(N("Pilots/Empty/Heading", "Heading", stretch_x(0, 0, 40, 40))), "No pilots yet", "H2", "TextLight",
-          align="center")
-    label(e.child(N("Pilots/Empty/Line", "Line", stretch_x(200, 200, 90, 60))),
-          "Your crew appears here once your account has loaded.", "Body", "NeutralLightest", align="center", wrap=True)
-    for i in range(PILOT_CELLS):
-        pilot_card(crew, i)
-    label(crew.child(N("Pilots/Held/Screen/Crew/Hint", "Hint", TL(SCREEN_PAD, FOOT_Y + 13, 360, 18))),
-          "Tap a pilot to read their file.", "BodySmall", "NeutralLightest")
-    # The crew's pages, centred on the foot row (shown only while the crew fills more than one page).
-    mid = GLASS_W // 2
-    small_button(crew, "Pilots/Held/Screen/Crew/PagePrevious", "PagePrevious", "<",
-                 TL(mid - 60 - 8 - FOOT_H, FOOT_Y, FOOT_H, FOOT_H))
-    label(crew.child(N("Pilots/Held/Screen/Crew/Page", "Page", TL(mid - 60, FOOT_Y + 10, 120, 24))), "", "Body",
-          "TextLight", align="center")
-    small_button(crew, "Pilots/Held/Screen/Crew/PageNext", "PageNext", ">", TL(mid + 60 + 8, FOOT_Y, FOOT_H, FOOT_H))
-    small_button(crew, "Pilots/Held/Screen/Crew/PutDown", "PutDown", "Lay down", TR(SCREEN_PAD, FOOT_Y, 170, FOOT_H))
-
-
-def pilots_file(screen):
-    """A pilot's file on the glass: the close-up and the callsign's sight down the left; the callsign, name, animals,
-    faction and home, and the story to the right; CREW, PREV / NEXT with the count, and FULL PROFILE along the foot."""
-    f = screen.child(N("Pilots/Held/Screen/File", "File", STRETCH))
-    f.add("cg", 225, canvas_group(False))
-    k = "Pilots/Held/Screen/File"
-    art_node(f, f"{k}/Picture", "Picture", TL(SCREEN_PAD, PILOT_Y, FILE_FACE, FILE_FACE), None, preserve=True)
-    label(f.child(N(f"{k}/SightCaption", "SightCaption", TL(SCREEN_PAD, PILOT_Y + FILE_FACE + 16, FILE_FACE, 16))), "",
-          "Label", "NeutralLightest")
-    label(f.child(N(f"{k}/Sight", "Sight", TL(SCREEN_PAD, PILOT_Y + FILE_FACE + 38, FILE_FACE, FOOT_Y - PILOT_Y - FILE_FACE - 54))),
-          "", "BodySmall", "TextLight", valign="top", wrap=True)
-    x, w = FILE_COL_X, FILE_COL_W
-    H.ellipsize(label(f.child(N(f"{k}/Kicker", "Kicker", TL(x, PILOT_Y, w, 18))), "", "Label", "NeutralLightest"))
-    H.ellipsize(label(f.child(N(f"{k}/Name", "Name", TL(x, PILOT_Y + 22, w, 48))), "", "H1", "TextLight"))
-    H.ellipsize(label(f.child(N(f"{k}/Species", "Species", TL(x, PILOT_Y + 76, w, 24))), "", "Body", "NeutralLightest"))
-    H.ellipsize(label(f.child(N(f"{k}/Faction", "Faction", TL(x, PILOT_Y + 102, w, 24))), "", "Body", "NeutralLightest"))
-    image_node(f, f"{k}/Rule", "Rule", TL(x, PILOT_Y + 140, w, 2), "SurfaceDark")
-    label(f.child(N(f"{k}/StoryCaption", "StoryCaption", TL(x, PILOT_Y + 156, w, 16))), "", "Label", "NeutralLightest")
-    label(f.child(N(f"{k}/Story", "Story", TL(x, PILOT_Y + 180, w, FOOT_Y - PILOT_Y - 196))), "", "BodySmall", "TextLight",
-          valign="top", wrap=True)
-    small_button(f, f"{k}/Back", "Back", "Crew", TL(SCREEN_PAD, FOOT_Y, 140, FOOT_H))
-    mid = GLASS_W // 2
-    small_button(f, f"{k}/Previous", "Previous", "Prev", TL(mid - 60 - 8 - 120, FOOT_Y, 120, FOOT_H))
-    label(f.child(N(f"{k}/Count", "Count", TL(mid - 60, FOOT_Y + 10, 120, 24))), "", "Body", "TextLight", align="center")
-    small_button(f, f"{k}/Next", "Next", "Next", TL(mid + 60 + 8, FOOT_Y, 120, FOOT_H))
-    small_button(f, f"{k}/Profile", "Profile", "Full profile", TR(SCREEN_PAD, FOOT_Y, 200, FOOT_H))
-
-
-def pilots_held(page):
-    """Picked up: the glass square to the view (anchored to the render's corners, so it follows the stretched picture),
-    its header (the caption and the crew's count), and the crew or a pilot's file."""
-    held = page.child(N("Pilots/Held", "Held", STRETCH))
-    held.add("cg", 225, canvas_group(False))
-    screen = held.child(N("Pilots/Held/Screen", "Screen", R(frac(GLASS_X, GLASS_Y + GLASS_H), frac(GLASS_X + GLASS_W, GLASS_Y),
-                                                             (0, 0), (0, 0))))
-    # The screen lit: the render's glass is pale under the hangar's grade, so the words stand on the theme's dark ground.
-    image_node(screen, "Pilots/Held/Screen/Ground", "Ground", STRETCH, SCREEN_GROUND, alpha=SCREEN_GROUND_ALPHA)
-    image_node(screen, "Pilots/Held/Screen/Head", "Head", TL(0, 0, GLASS_W, SCREEN_HEAD), "SurfaceBlack", alpha=0.55)
-    C.section_label(screen, "Pilots/Caption", "Caption", "Your crew", TL(SCREEN_PAD, 17, 300, 18))
-    label(screen.child(N("Pilots/Count", "Count", TR(SCREEN_PAD, 17, 220, 18))), "", "Label", "NeutralLightest",
-          align="right")
-    pilots_crew(screen)
-    pilots_file(screen)
+def pilot_tokens_filled():
+    """The tokens ArkCrewScreen's code fills (every "token", value pair it passes), read from it, so PILOT_TOKENS cannot
+    name one it does not."""
+    source = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/Ark/ArkCrewScreen.cs"), encoding="utf-8").read()
+    return set(re.findall(r'"(\w+)",', source))
 
 
 def pilots_page(root, veiled=VEILED):
-    """PILOTS (Rev 99 C, section 191): the crew PDA on the hangar's workbench. ArkPilotsPage draws it; every word is on
-    that component or the text of a caption here."""
     page = page_node(root, "Pilots", False)
     page_ground(page, "Pilots", veiled)
-    pilots_rest(page)
-    pilots_held(page)
-    F = "Pilots/Held/Screen/File"
 
     def body(ctx, go):
-        def r(key, comp):
-            return ref(ctx.c(key, comp))
         return mono(go, S["pilots"],
                     f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
-                    "  cells:\n" + refs_of(ctx, [f"Pilots/Cell{i}" for i in range(PILOT_CELLS)], "chip")
-                    + "  sightLines:\n" + refs_of(ctx, [f"Pilots/Cell{i}/Sight" for i in range(PILOT_CELLS)], "tmp")
-                    + f"  emptyGroup: {r('Pilots/Empty', 'cg')}\n"
-                    f"  countText: {r('Pilots/Count', 'tmp')}\n"
-                    f"  crewPreviousButton: {r('Pilots/Held/Screen/Crew/PagePrevious', 'button')}\n"
-                    f"  crewNextButton: {r('Pilots/Held/Screen/Crew/PageNext', 'button')}\n"
-                    f"  crewPageText: {r('Pilots/Held/Screen/Crew/Page', 'tmp')}\n"
-                    "  screenSwitcher: {fileID: 0}\n"
-                    f"  restGroup: {r('Pilots/Rest', 'cg')}\n  pickUpButton: {r('Pilots/Rest/Last/PickUp', 'button')}\n"
-                    f"  glass: {r('Pilots/Rest/Glass', 'glass')}\n"
-                    f"  lastCallsignText: {r('Pilots/Rest/Last/Callsign', 'tmp')}\n"
-                    f"  lastNameText: {r('Pilots/Rest/Last/Name', 'tmp')}\n"
-                    f"  heldGroup: {r('Pilots/Held', 'cg')}\n  crewGroup: {r('Pilots/Held/Screen/Crew', 'cg')}\n"
-                    f"  putDownButton: {r('Pilots/Held/Screen/Crew/PutDown', 'button')}\n"
-                    "  settleSeconds: 0.4\n  fadeSeconds: 0.2\n"
-                    f"  fileGroup: {r(F, 'cg')}\n  filePicture: {r(F + '/Picture', 'img')}\n"
-                    f"  fileKickerText: {r(F + '/Kicker', 'tmp')}\n  fileNameText: {r(F + '/Name', 'tmp')}\n"
-                    f"  fileSpeciesText: {r(F + '/Species', 'tmp')}\n  fileFactionText: {r(F + '/Faction', 'tmp')}\n"
-                    f"  fileSightCaptionText: {r(F + '/SightCaption', 'tmp')}\n  fileSightText: {r(F + '/Sight', 'tmp')}\n"
-                    f"  fileStoryCaptionText: {r(F + '/StoryCaption', 'tmp')}\n  fileStoryText: {r(F + '/Story', 'tmp')}\n"
-                    f"  fileCountText: {r(F + '/Count', 'tmp')}\n  backButton: {r(F + '/Back', 'button')}\n"
-                    f"  previousButton: {r(F + '/Previous', 'button')}\n  nextButton: {r(F + '/Next', 'button')}\n"
-                    f"  profileButton: {r(F + '/Profile', 'button')}\n"
-                    + PILOT_WORDS)
+                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
+                    f"  font: {ref(ctx.c('Tabs/Pilots/Label', 'tmp'))}\n"
+                    "  screenSwitcher: {fileID: 0}\n  stubMorale: 0.6\n" + PILOT_WORDS)
     page.add("logic", 114, body)
     return page
 
@@ -932,10 +415,6 @@ FIXED_Y, FIXED_ROW = 556, 30
 BAND_Y, CRYSTAL_ICONS, CRYSTAL_ICON, CRYSTAL_STEP = 524, 10, 34, 40
 STATUS_Y = 776
 LEADER_W = 2
-# Nothing on the Artifacts page reads RAIL_Y any more. Rev 105 B's rail set it to 890 here, which overrode the Squads rail's
-# RAIL_Y (40, above), so the shipped Squads prefab was built with 890; it stays only to keep the Squads tab as it ships.
-# Delete this line once the Squads rail reads its own constant (SQUAD_RAIL_Y, PR #2365).
-RAIL_Y = 890
 assert WORDS_LEFT_X + COL_W < min(hx - w / 2 for _, hx, _, _, w, *_ in ART_SPOTS), "the left words run over the Javelin"
 assert WORDS_RIGHT_X > max(hx + w / 2 for _, hx, _, _, w, *_ in ART_SPOTS), "the right words run over the Aegis"
 assert FIXED_Y + 24 + 3 * FIXED_ROW <= STATUS_Y, "the fixed tracks run into the status line"
@@ -1144,10 +623,28 @@ def artifact_detail(page):
     return d
 
 
+def locked_room_page(root, key, veiled=VEILED):
+    """A locked room (section 247): the tab opens on its room of the Ark, dimmed, with "Locked" and one line in the middle
+    and nothing to press. ArkLockedRoom names the room the picture shows."""
+    room, line = LOCKED_ROOMS[key]
+    page = page_node(root, key, False)
+    page_ground(page, key, veiled)
+    image_node(page, f"{key}/Dim", "Dim", STRETCH, "SurfaceBlack", alpha=LOCKED_ROOM_VEIL)
+    words = page.child(N(f"{key}/Locked", "Locked", R((0.5, 0.5), None, (0, 0), (1000, 96))))
+    label(words.child(N(f"{key}/Locked/Eyebrow", "Eyebrow", TL(0, 0, 1000, 20))), "Locked", "Label", "Danger",
+          align="center")
+    label(words.child(N(f"{key}/Locked/Line", "Line", TL(0, 32, 1000, 52))), line, "H1", "TextLight", align="center")
+    page.add("logic", 114, lambda ctx, go: mono(go, S["locked"], f"  room: {room}\n"))
+    return page
+
+
 def artifacts_page(root, veiled=VEILED):
     """ARTIFACTS (Rev 140 A): the room is the screen - each artifact on its pedestal and each dark alcove a spot to touch;
     a pick lights it where it stands, dims the room round it and stands its words on the side with room, tied by a leader;
-    FEED IT goes one level deeper; BACK one level up. ArkArtifactsPage draws it; every word is on that component."""
+    FEED IT goes one level deeper; BACK one level up. ArkArtifactsPage draws it; every word is on that component.
+    Locked for now (LOCKED_ROOMS): the room, veiled, with one line."""
+    if "Artifacts" in LOCKED_ROOMS:
+        return locked_room_page(root, "Artifacts", veiled)
     page = page_node(root, "Artifacts", False)
     page_ground(page, "Artifacts", veiled)
     spotlight(page)
@@ -1229,7 +726,10 @@ def artifacts_page(root, veiled=VEILED):
 
 def decor_page(root, veiled=VEILED):
     """DECOR, locked (its tab refuses): the banner and the Ark's hull, outside and in. Drawn so that opening the tab is
-    the one change (MenuAvailability.Available on the tab); nothing behind it yet."""
+    the one change (MenuAvailability.Available on the tab); nothing behind it yet. Locked for now (LOCKED_ROOMS): the
+    window room, veiled, with one line."""
+    if "Decor" in LOCKED_ROOMS:
+        return locked_room_page(root, "Decor", veiled)
     page = page_node(root, "Decor", False)
     page_ground(page, "Decor", veiled)
     title_band(page, "Decor/Title", "Decor", "The Ark's banner and its hull, outside and in.")
@@ -1261,7 +761,7 @@ def build_view(veiled=VEILED):
     def body(ctx, go):
         entries = ""
         for t in TABS:
-            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") else "{fileID: 0}"
+            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") or t in LOCKED_ROOMS else "{fileID: 0}"
             gate = ref(ctx.c(f"Tabs/{t}", "gate")) if t in LOCKED_TABS else "{fileID: 0}"
             entries += (f"  - button: {ref(ctx.c(f'Tabs/{t}', 'tab'))}\n    page: {ref(ctx.c(t, 'cg'))}\n"
                         f"    pageLogic: {logic}\n    availability: {gate}\n")
@@ -1292,13 +792,17 @@ VIEW_REFS = {
     "convertLabel": ("ConvertButton|Label#tmp", "tmp"),
     "omniCountText": ("Foot/Omni/Count#kt", "kt"),
     "balanceLineText": ("Foot/Line#kt", "kt"),
+    "amountText": ("Foot/Make/Amount#kt", "kt"),
+    "minusButton": ("Foot/Make/Minus#button", "button"),
+    "plusButton": ("Foot/Make/Plus#button", "button"),
     "omniPop": ("Foot/Omni#pop", "entrance"),
     "arkTabs": ("root#tabs", "tabs"),
 }
 LISTS = {
     "balances": [(f"Foot/{n}#balance", "balance") for n in ORDER],
 }
-OVERLAY_ORDER = ("convertButton", "convertLabel", "balances", "omniCountText", "balanceLineText", "omniPop", "arkTabs")
+OVERLAY_ORDER = ("convertButton", "convertLabel", "balances", "omniCountText", "balanceLineText", "amountText",
+                 "minusButton", "plusButton", "omniPop", "arkTabs")
 # The overlay fields Rev 104 A retired (section 196) with the cards they pointed into: their scene stubs are removed too.
 RETIRED_REFS = (["Bar/Status#kt", "Bar/Clock#tmp", "Recipe/Merged#kt", "Recipe/Omni#cg", "Recipe/Omni#pop"]
                 + [f"Bar/Seg{n}#img" for n in ORDER] + [f"Bar/Seg{n}/SparkGroup#cg" for n in ORDER]
@@ -1442,14 +946,22 @@ def validate(files):
             C.wired(view, body, field, want, f"the {n} balance")
         assert f"guid: {CRYSTAL[n]}" in A.doc_of(view, V(f"Foot/{n}/Art#img"))[1], f"the {n} balance shows the wrong crystal"
     assert f"guid: {OMNI}" in A.doc_of(view, V("Foot/Omni/Art#img"))[1], "the omni wallet shows the wrong crystal"
-    assert FOOT_LINE_Y + 20 <= FOOT_CEILING, "the foot line reaches up into the pier's crystals"
-    assert FOOT_OMNI_X + FOOT_OMNI_W <= 960 and FOOT_X0 >= -960, "the foot line runs off a 1920 screen"
-    assert FOOT_OMNI_X + FOOT_OMNI_W - FOOT_X0 == FOOT_W, "the foot line's width does not add up"
-    # 223.2: CONVERT sits in the foot line between Charge and Mass; the dais and the pad stay gone.
+    # 248: the Combine panel stands on the right, clear of the combine's area, and CONVERT is in it.
+    _, prt = A.doc_of(view, V("Foot#rt"))
+    assert prt and "m_AnchorMin: {x: 1, y: 0.5}" in prt and "m_Pivot: {x: 1, y: 0.5}" in prt, \
+        "the Combine panel is not anchored to the screen's right"
+    assert (1920 - PANEL_RIGHT - PANEL_W) / 1920 >= PANEL_LEFT_MAX, "the Combine panel reaches into the combine's clear area"
+    assert PANEL_H <= 1080 - 2 * 170, "the Combine panel runs up under the tab row"
+    assert LINE_Y + 44 <= PANEL_H - 12, "the Combine panel's line runs off its foot"
     _, conv_rt = A.doc_of(view, V("Convert#rt"))
-    assert conv_rt and re.search(r"m_AnchorMin: \{x: 0\.5, y: 0\}", conv_rt), "CONVERT is not on the foot line"
-    cx = float(re.search(r"m_AnchoredPosition: \{x: (-?[\d.e-]+)", conv_rt).group(1))
-    assert FOOT_X["Charge"] + FOOT_ITEM_W < cx and cx + CONVERT_MIN_W <= FOOT_X["Mass"], "CONVERT is not between Charge and Mass"
+    assert conv_rt and f"m_Father: {{fileID: {V('Foot#rt')}}}" in conv_rt, "CONVERT is not in the Combine panel"
+    for key in ("Foot/Make/Minus#button", "Foot/Make/Plus#button", "Foot/Make/Amount#kt"):
+        assert A.doc_of(view, V(key))[1], f"the Combine panel lost {key.split('#')[0]}"
+    src = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/ElementalConverterView.cs"), encoding="utf-8").read()
+    area = re.search(r"Rect clearArea = new\(([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f\)", src)
+    assert area and float(area.group(1)) + float(area.group(3)) <= PANEL_LEFT_MAX + 1e-6, \
+        "ElementalConverterView.clearArea reaches under the Combine panel"
+    assert float(area.group(2)) + float(area.group(4)) <= 1 - 170 / 1080, "ElementalConverterView.clearArea reaches under the tab row"
     for retired in ("Dais", "Pad"):
         assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the retired {retired} is back (the converter is Garrett's live combine)"
     # Rev 104: no cards on the converter (Shombith 2026-11-13: "The UI cards on top of each screen. I do not like them
@@ -1482,15 +994,7 @@ def validate(files):
     assert re.search(r"^  converterTab: 0$", doc, re.M), "ElementalConverterView.converterTab is not the Converter tab"
 
 
-PLATE_FIELDS = dict(button=S["button"], group=225, fill=IMG, edge=IMG, avatar=IMG, openMark=IMG, whoText=TMP, lineText=TMP,
-                    dot=IMG)
-SQUADS_FIELDS = dict(prevSquadButton=S["button"], nextSquadButton=S["button"], squadNameText=TMP, whoseText=TMP,
-                     newButton=S["button"], joinButton=S["button"], removeButton=S["button"], removeLabel=TMP,
-                     squadGroup=225, missionButton=S["button"], missionLock=IMG, arenaButton=S["button"],
-                     emptyGroup=225, emptyMakeButton=S["button"], projectionGroup=225, projectionRoot=224,
-                     projectionTitle=TMP, backButton=S["button"], actionButton=S["button"], actionLabel=TMP,
-                     readOnlyText=TMP, choicesGroup=225, pilotChoicesGroup=225, choicePrevButton=S["button"],
-                     choiceNextButton=S["button"], choiceHintText=TMP, joinGroup=225, joinStatusText=S["kt"])
+SQUADS_FIELDS = dict(font=TMP)
 FLOWER = H.FLOWER_SCRIPT
 ART_FIELDS = dict(hintGroup=225, hintText=TMP, emptyGroup=225, trailText=TMP, spotlightGroup=225, spotlight=224,
                   detailGroup=225, detailRect=224, leaderGroup=225, leaderUp=224, leaderAcross=224, leaderDot=224,
@@ -1505,18 +1009,7 @@ FIXED_ROW_FIELDS = dict(flower=FLOWER, labelText=TMP, valueText=TMP)
 # The first cut's fields (a list of rows, the four tracks with RAISE each, the five crystal counts), gone with Rev 105 B;
 # Rev 105 B's rail, lens and kind looks, gone with Rev 140 A.
 RETIRED_ART_FIELDS = ("rows", "tracks", "crystalTexts", "raiseTemplate", "topWord", "medallions", "lens", "kinds")
-ROW_VIEW_FIELDS = dict(button=S["button"], group=225, titleText=TMP, lineText=TMP, activeMark=IMG, domainText=TMP)
 CHIP_FIELDS = dict(button=S["button"], group=225, label=TMP, selectedMark=IMG)
-NANOBOT_FIELDS = dict(hull=IMG, companion=IMG, botTemplate=IMG)
-# Rev 31: Take into is Mission and Arena only (Shombith, 2026-10-27: "Yes keep it out"); Rev 110 B (section 206) retired
-# the Rev 67 squads row, header, seat cards, picker and bars for the holo table.
-RETIRED_SQUAD_FIELDS = ("playArcadeButton", "playArenaButton", "playMissionButton", "detailGroup", "squadRows", "mateCards",
-                        "headerGroup", "deckRoot", "pickerGroup", "vesselTiles", "makeBarGroup", "viewBarGroup", "editButton",
-                        "createButton", "cardArt")
-SQUAD_LISTS = (("plates", SEATS, "plate", PLATE_FIELDS), ("joinRows", JOIN_ROWS, "squad_row", ROW_VIEW_FIELDS),
-               ("domainChips", len(DOMAIN_ORDER), "chip", CHIP_FIELDS), ("tiles", len(TILES), "chip", CHIP_FIELDS),
-               ("choiceChips", CHOICES, "chip", CHIP_FIELDS), ("pilotChips", PILOT_CHOICES, "chip", CHIP_FIELDS))
-
 
 def listed(body, field):
     m = re.search(r"^  " + field + r":\n((?:  - .*\n)*)", body, re.M)
@@ -1553,92 +1046,30 @@ def veil_of(view, rt):
     return name, ""
 
 
-PILOT_CELL_FIELDS = dict(CHIP_FIELDS, line=TMP, image=IMG)      # a crew cell needs its callsign line and its close-up
-PILOTS_FIELDS = dict(emptyGroup=225, countText=TMP, restGroup=225, pickUpButton=S["button"], glass=S["glass"],
-                     lastCallsignText=TMP, lastNameText=TMP, heldGroup=225, crewGroup=225, putDownButton=S["button"],
-                     fileGroup=225, filePicture=IMG, fileKickerText=TMP, fileNameText=TMP, fileSpeciesText=TMP,
-                     fileFactionText=TMP, fileSightCaptionText=TMP, fileSightText=TMP, fileStoryCaptionText=TMP,
-                     fileStoryText=TMP, fileCountText=TMP, backButton=S["button"], previousButton=S["button"],
-                     nextButton=S["button"], profileButton=S["button"], crewPreviousButton=S["button"],
-                     crewNextButton=S["button"], crewPageText=TMP)
-
-
 def rect_xy(view, fid, field):
     m = re.search(r"^  " + field + r": \{x: (-?[\d.e-]+), y: (-?[\d.e-]+)\}", A.doc_of(view, fid)[1], re.M)
     return float(m.group(1)), float(m.group(2))
 
 
 def validate_pilots(view, V):
-    """The PILOTS tab: one wired cell a callsign, laid out clear of the friends orb and inside the page, every word
-    authored and naming only tokens ArkPilotsPage fills."""
+    """The PILOTS tab: ArkCrewScreen reads the scene catalog and the fleet, takes the Ark's font, and every line is
+    authored and names only tokens the screen fills there."""
     _, page = A.doc_of(view, V("Pilots#logic"))
-    for field, want in PILOTS_FIELDS.items():
-        C.wired(view, page, field, want, "ArkPilotsPage")
-    assert f"guid: {SCENE_CATALOG}" in page, "ArkPilotsPage reads no pilot scene catalog"
-    cells = listed(page, "cells")
-    assert len(cells) == PILOT_CELLS and all(i != "0" and A.kind_of(view, i)[1] == S["chip"] for i in cells), \
-        f"ArkPilotsPage.cells is not {PILOT_CELLS} wired SquadPickChips (one page of the crew)"
-    assert len(set(cells)) == len(cells), "ArkPilotsPage.cells names a cell twice"
-    sights = listed(page, "sightLines")
-    assert sights == [str(V(f"Pilots/Cell{i}/Sight#tmp")) for i in range(PILOT_CELLS)], \
-        "ArkPilotsPage.sightLines is not each crew cell's own Sight line, in cell order"
-    for i in cells:
-        for field, want in PILOT_CELL_FIELDS.items():
-            C.wired(view, A.doc_of(view, i)[1], field, want, "a crew cell")
-    # Each line names only the tokens the page fills in THAT line. Read from what was written, not from PILOT_LINES,
-    # and before the next rule, so a planted token is caught by this one.
-    written = re.findall(r"^  (\w+Template): (.*)$", page, re.M)
-    assert {field for field, _ in written} == set(PILOT_TOKENS), \
-        "ArkPilotsPage's lines in the prefab are not the ones its code fills"
-    for field, value in written:
+    C.wired(view, page, "font", TMP, "ArkCrewScreen")
+    assert f"guid: {SCENE_CATALOG}" in page, "ArkCrewScreen reads no pilot scene catalog"
+    assert f"guid: {VESSEL_LIST}" in page, "ArkCrewScreen reads no vessel list"
+    for retired in ("Pilots/Rest", "Pilots/Held", "Pilots/Cell0"):
+        assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the PDA's {retired} is back (Round 2 dropped the PDA)"
+    filled = pilot_tokens_filled()
+    for field, tokens in PILOT_TOKENS.items():
+        missing = set(tokens) - filled
+        assert not missing, f"author_menu_ark.py says ArkCrewScreen fills {sorted(missing)} in {field}; its code does not"
+    for field, value in re.findall(r"^  (\w+(?:Template|Caption|Line|Note|Word|Mark|Fallback|ToGive)): (.*)$", page, re.M):
         for token in re.findall(r"\{(\w+)\}", value):
-            assert token in PILOT_TOKENS[field], \
-                f"ArkPilotsPage.{field} names {{{token}}}, which the page does not fill there"
+            assert token in PILOT_TOKENS.get(field, ()), \
+                f"ArkCrewScreen.{field} names {{{token}}}, which the screen does not fill there"
     for field, words in PILOT_LINES:
-        assert yfield(field, words) in page, f"ArkPilotsPage.{field} is not the authored line"
-    for i in range(PILOT_CELLS):
-        rt = V(f"Pilots/Cell{i}#rt")
-        assert rect_xy(view, rt, "m_AnchorMin") == (0, 1) and rect_xy(view, rt, "m_Pivot") == (0, 1), \
-            f"crew cell {i} is not laid out from the glass's top left"
-        (x, y), (w, h) = rect_xy(view, rt, "m_AnchoredPosition"), rect_xy(view, rt, "m_SizeDelta")
-        assert x >= 0 and x + w <= GLASS_W and -y >= SCREEN_HEAD and -y + h <= FOOT_Y, \
-            f"crew cell {i} runs off the PDA's glass (over its header or its foot)"
-        assert (x, -y) == pilot_cell_rect(i) and (w, h) == (PILOT_W, PILOT_H), f"crew cell {i} is off the grid"
-        name_w = rect_xy(view, V(f"Pilots/Cell{i}/Label#rt"), "m_SizeDelta")[0]
-        assert K.label_width(WIDEST_NAME, PILOT_NAME_ROLE) * K.FIT_MIN_SCALE <= name_w <= PILOT_W, \
-            f"crew cell {i}'s name row ({name_w:g}) does not hold the widest name a pilot can have"
-    assert PILOT_FADE_Y <= PILOT_LINE_Y and PILOT_LINE_Y + PILOT_LINE_H <= PILOT_NAME_Y \
-        and PILOT_NAME_Y + PILOT_NAME_H <= PILOT_SIGHT_Y and PILOT_SIGHT_Y + PILOT_SIGHT_H + PILOT_PAD // 2 <= PILOT_H, \
-        "a crew cell's callsign, name and sight overlap, leave the fade or run off the card"
-    for w in callsign_words():
-        assert K.label_width(w, PILOT_LINE_ROLE) <= PILOT_W - 2 * PILOT_PAD, f"the callsign {w} does not fit its card"
-    assert K.line_height(PILOT_SIGHT_ROLE) * PILOT_SIGHT_LINES <= PILOT_SIGHT_H, "a crew cell's sight rows are too short"
-    # Every callsign's sight, as the cell words it, wraps into the rows it has.
-    words_w = PILOT_W - 2 * PILOT_PAD
-    for brief in callsign_briefs():
-        said = dict(PILOT_LINES)["sightTemplate"].replace("{brief}", brief)
-        lines, cur = 1, ""
-        for word in said.split():
-            nxt = f"{cur} {word}".strip()
-            if cur and K.label_width(nxt, PILOT_SIGHT_ROLE) > words_w:
-                lines, cur = lines + 1, word
-            else:
-                cur = nxt
-        assert lines <= PILOT_SIGHT_LINES, f"a crew cell's sight needs more than {PILOT_SIGHT_LINES} lines: {said}"
-    assert K.line_height(PILOT_NAME_ROLE) <= PILOT_NAME_H and K.line_height(PILOT_LINE_ROLE) <= PILOT_LINE_H + 0.5, \
-        "a crew cell's rows are shorter than their text"
-    # The held glass is anchored to the held render's glass, so the words stay on it however the picture stretches.
-    srt = V("Pilots/Held/Screen#rt")
-    assert (rect_xy(view, srt, "m_AnchorMin"), rect_xy(view, srt, "m_AnchorMax")) == \
-        (frac(GLASS_X, GLASS_Y + GLASS_H), frac(GLASS_X + GLASS_W, GLASS_Y)) and \
-        rect_xy(view, srt, "m_SizeDelta") == (0, 0), "the PDA's screen is not anchored to the held render's glass"
-    # Lying down, the picture is drawn through the rest render's glass corners.
-    _, g = A.doc_of(view, V("Pilots/Rest/Glass#glass"))
-    corners = [tuple(float(v) for v in m) for m in re.findall(r"^  - \{x: ([\d.]+), y: ([\d.]+)\}", g, re.M)]
-    assert corners == [(round(x / 1920, 5), round(y / 1080, 5)) for x, y in PDA_REST_CORNERS], \
-        "the PDA's glass on the bench is not drawn through the rest render's corners"
-    last_x = LAST_X
-    assert last_x >= PDA_REST_CORNERS[2][0] + 40, "the last pilot read and PICK UP stand over the PDA lying on the bench"
+        assert yfield(field, words) in page, f"ArkCrewScreen.{field} is not the authored line"
 
 
 def validate_tabs(view, V):
@@ -1665,12 +1096,18 @@ def validate_tabs(view, V):
         assert A.kind_of(view, button)[1] == S["text_tab"], f"the {t} tab's button is not a KitTextTab"
         assert A.kind_of(view, page)[0] == 225, f"the {t} tab's page is not a CanvasGroup"
         if t == "Squads":
-            assert logic != "0" and A.kind_of(view, logic)[1] == S["squads"], "the Squads tab is not driven by its SquadsPage"
-        if t == "Artifacts":
+            assert logic != "0" and A.kind_of(view, logic)[1] == S["squads"], "the Squads tab is not driven by its ArkSquadsScreen"
+        if t in LOCKED_ROOMS:
+            assert logic != "0" and A.kind_of(view, logic)[1] == S["locked"], f"the {t} tab is not a locked room (ArkLockedRoom)"
+            _, lr = A.doc_of(view, logic)
+            assert f"  room: {LOCKED_ROOMS[t][0]}\n" in lr, f"the {t} locked room shows the wrong room of the Ark"
+            _, line = A.doc_of(view, V(f"{t}/Locked/Line#tmp"))
+            assert LOCKED_ROOMS[t][1] in line, f"the {t} locked room lost its line"
+        elif t == "Artifacts":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["artifacts"], "the Artifacts tab is not driven by its ArkArtifactsPage"
         if t == "Pilots":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["pilots"], \
-                "the Pilots tab is not driven by its ArkPilotsPage"
+                "the Pilots tab is not driven by its ArkCrewScreen"
         if t in LOCKED_TABS:
             assert gate != "0", f"the {t} tab has no MenuAvailabilityView: it would open"
             _, g = A.doc_of(view, gate)
@@ -1678,85 +1115,12 @@ def validate_tabs(view, V):
         else:
             assert gate == "0", f"the {t} tab is gated"
     validate_pilots(view, V)
-    validate_artifacts(view, V)
+    if "Artifacts" not in LOCKED_ROOMS:
+        validate_artifacts(view, V)
     _, page = A.doc_of(view, V("Squads#logic"))
     for field, want in SQUADS_FIELDS.items():
-        C.wired(view, page, field, want, "SquadsPage")
-    for field in RETIRED_SQUAD_FIELDS:
-        assert not re.search(r"^  " + field + ":", page, re.M), f"SquadsPage.{field} is back (retired: Take into is Mission and Arena; the holo table replaced the Rev 67 squad screen)"
-    for field, n, kind, fields in SQUAD_LISTS:
-        ids = listed(page, field)
-        assert len(ids) == n and all(i != "0" and A.kind_of(view, i)[1] == S[kind] for i in ids), f"SquadsPage.{field} is not {n} wired"
-        for i in ids:
-            _, body = A.doc_of(view, i)
-            for f, want in fields.items():
-                C.wired(view, body, f, want, field)
-    for field, n in (("domainLit", len(DOMAIN_LIT)), ("tileChevrons", len(TILES))):
-        ids = listed(page, field)
-        assert len(ids) == n and all(i != "0" and A.kind_of(view, i)[1] == IMG for i in ids), f"SquadsPage.{field} is not {n} wired Images"
-    # The holo table (R110B): the plates sit under their pads in the board's order (Rogue One left, the leader in the
-    # middle, Rogue Two right), clear of the rail.
-    plates = listed(page, "plates")
-    xs = []
-    for seat, fid in enumerate(plates):
-        _, plate = A.doc_of(view, fid)
-        go = re.search(r"^  m_GameObject: \{fileID: (-?\d+)\}", plate, re.M).group(1)
-        rt = V(f"Squads/Plate{seat}#rt")
-        assert A.doc_of(view, rt)[1] and f"m_GameObject: {{fileID: {go}}}" in A.doc_of(view, rt)[1], f"SquadsPage.plates[{seat}] is not Plate{seat}"
-        x, y = rect_xy(view, rt, "m_AnchoredPosition")
-        xs.append(x)
-        assert y - PLATE_H >= RAIL_H, f"seat {seat}'s plate runs into the rail"
-    # The rail's controls stand inside the rail (top-anchored: y 0 is its top edge, -RAIL_H its foot). A name clash once
-    # wrote them all 850 px under the screen (section 232), and nothing here said so.
-    for key in ("Prev", "Name", "Whose", "Next", "Make", "Join", "Squad/Remove", "Squad/Mission", "Squad/Arena"):
-        rt = V(f"Squads/Rail/{key}#rt")
-        _, y = rect_xy(view, rt, "m_AnchoredPosition")
-        _, h = rect_xy(view, rt, "m_SizeDelta")
-        assert -RAIL_H <= y - h and y <= 0, f"the rail's {key} stands outside the rail (y {y}, height {h}, rail {RAIL_H})"
-    assert xs[1] < xs[0] < xs[2], "the plates are not Rogue One left, the leader in the middle, Rogue Two right (their pads)"
-    # Rev 141 A: each plate stands under its pad as the hangar's camera sees it, and the docked projection keeps clear of
-    # the picked hull once the view has walked up to it.
-    import author_ark_backdrop_assets as BD
-    for seat, x in enumerate(xs):
-        px, py = pad_on_screen(BD.HANGAR, seat)
-        assert abs(x - px) <= 12, f"seat {seat}'s plate stands at x {x}, its pad at {px:.0f} (author_ark_backdrop_assets HANGAR)"
-        assert PLATE_TOP <= py <= PLATE_TOP + 40, f"seat {seat}'s plate is not under its hull's feet ({py:.0f} up)"
-    assert PROJ_BOTTOM >= RAIL_H, "the projection runs into the rail"
-    for seat in range(SEATS):
-        fx, fy = zoomed_foot(BD.HANGAR, seat)
-        top = 540 + fy - ZOOM_PLATE_GAP
-        assert PROJ_DOCK_X - PROJ_W / 2 >= fx + PLATE_W / 2, f"the docked projection covers seat {seat} walked up to ({fx:.0f})"
-        assert top - PLATE_H >= RAIL_H and abs(fx) + PLATE_W / 2 <= 960 - EDGE, f"seat {seat}'s plate leaves the screen walked up"
-    assert re.search(r"^  domainOrder:\n  - 1\n  - 2\n  - 4\n", page, re.M), "SquadsPage.domainOrder is not Jade, Ruby, Gold"
-    for guid, what in ((VESSEL_LIST, "the vessel list"), (PILOT_CATALOG, "the pilot catalog"),
-                       (COLOR_SET, "the domain colours")):
-        assert f"guid: {guid}" in page, f"SquadsPage reads no {what}"
-
-
-def pad_on_screen(hangar, seat):
-    """(x from the screen's centre, y up from its foot) of a seat's pad on the 1920 x 1080 screen, through the hangar's
-    unswayed camera (Unity coordinates, y up), as SquadVesselLayer.PadViewport finds it."""
-    cam, aim, pad = hangar["cameraPosition"], hangar["cameraAim"], hangar["pads"][seat]
-    sub = lambda a, b: [a[i] - b[i] for i in range(3)]
-    dot = lambda a, b: sum(a[i] * b[i] for i in range(3))
-    unit = lambda a: [v / math.sqrt(dot(a, a)) for v in a]
-    cross = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-    f = unit(sub(aim, cam))
-    r = unit(cross([0, 1, 0], f))
-    u = cross(f, r)
-    d = sub(pad, cam)
-    t = math.tan(math.radians(hangar["verticalFov"]) / 2)
-    return dot(d, r) / dot(d, f) / t * 540, 540 + dot(d, u) / dot(d, f) / t * 540
-
-
-def zoomed_foot(hangar, seat, w=1920, h=1080):
-    """Where the walk up leaves a seat's feet (x, y from the screen's centre), as SquadVesselLayer.ZoomOffset finds it."""
-    px, py = pad_on_screen(hangar, seat)
-    pad = (px, py - h / 2)
-    room = ((ZOOM_SCALE - 1) * w / 2, (ZOOM_SCALE - 1) * h / 2)
-    off = [max(-room[i], min(room[i], ZOOM_FOOT[i] - ZOOM_SCALE * pad[i])) for i in range(2)]
-    return off[0] + ZOOM_SCALE * pad[0], off[1] + ZOOM_SCALE * pad[1]
-
+        C.wired(view, page, field, want, "ArkSquadsScreen")
+    assert f"guid: {VESSEL_LIST}" in page, "ArkSquadsScreen reads no vessel list"
 
 def fill_of(view, fid):
     """(type, method, origin) of an Image."""
@@ -1909,36 +1273,34 @@ def self_test(files):
     cases = [
         ("a balance with no count", lambda f: f.__setitem__(view, re.sub(r"(  countText: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "the Space balance"),
         ("the recipe card back", lambda f: f.__setitem__(view, recipe_card_plant(f[view])), "card is back"),
-        ("CONVERT moved off the foot line", lambda f: f.__setitem__(view, in_doc(f[view], V("Convert#rt"), lambda d: re.sub(
-            r"(m_AnchoredPosition: \{x: )-?[\d.e-]+", r"\g<1>700", d, count=1))), "between Charge and Mass"),
+        ("CONVERT moved out of the Combine panel", lambda f: f.__setitem__(view, in_doc(f[view], V("Convert#rt"), lambda d: d.replace(
+            f"m_Father: {{fileID: {V('Foot#rt')}}}", f"m_Father: {{fileID: {V('root#rt')}}}"))), "not in the Combine panel"),
+        ("the Combine panel moved to the left", lambda f: f.__setitem__(view, in_doc(f[view], V("Foot#rt"), lambda d: d.replace(
+            "m_AnchorMin: {x: 1, y: 0.5}", "m_AnchorMin: {x: 0, y: 0.5}"))), "anchored to the screen's right"),
+        ("the Make + unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
+            f"  plusButton: {{fileID: {mount.stub_fid('Foot/Make/Plus#button')}}}", "  plusButton: {fileID: 0}")),
+         "does not point into the overlay"),
         ("CONVERT unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             f"  convertButton: {{fileID: {mount.stub_fid('ConvertButton|root#button')}}}", "  convertButton: {fileID: 0}"))),
         ("the converter grown up under the nav again", lambda f: f.__setitem__(SCENE, re.sub(
             r"(--- !u!224 &" + IDS["rt"] + r"\n(?:(?!--- ).*\n)*?  m_SizeDelta: )\{x: 0, y: 0\}", r"\1{x: 0, y: 170.4}",
             f[SCENE], count=1))),
         ("the wrong crystal on a balance", lambda f: f.__setitem__(view, f[view].replace(CRYSTAL["Mass"], CRYSTAL["Time"], 1)), "wrong crystal"),
-        ("the Decor tab without its sea lines", lambda f: f.__setitem__(view, f[view].replace(
-            f"guid: {M.SEA_WINDOW_MAT}", f"guid: {M.SEA_PANEL_MAT}", 1))),
-        ("the Decor tab without its veil", lambda f: f.__setitem__(view, view_text(set()))),
-        ("the veil and the sea back over the Squads room", lambda f: f.__setitem__(view, view_text(VEILED | {"Squads"}))),
+        ("the veil back over the Squads hangar", lambda f: f.__setitem__(view, view_text(VEILED | {"Squads"})),
+         "hides its room"),
+        ("the veil back over the Decor window room", lambda f: f.__setitem__(view, view_text(VEILED | {"Decor"})),
+         "hides its room"),
+        ("the Decor locked room showing the Artifacts room", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Decor#logic"), lambda d: d.replace("  room: 5\n", "  room: 3\n"))), "wrong room"),
+        ("the Artifacts locked room without its line", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Locked/Line#tmp"), lambda d: d.replace(LOCKED_ROOMS["Artifacts"][1], "Soon"))),
+         "lost its line"),
+        ("the Squads screen with no vessel list", lambda f: f.__setitem__(view, f[view].replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}", 1)), "vessel list"),
         ("the veil back over the Artifacts room", lambda f: f.__setitem__(view, view_text(VEILED | {"Artifacts"}))),
         ("an opaque full-page image over the Artifacts room, under another name",
          lambda f: f.__setitem__(view, veil_plant(f[view], "Artifacts/ShadeFoot"))),
-        ("Decor opened", lambda f: f.__setitem__(view, f[view].replace("  availability: 1\n", "  availability: 0\n", 1))),
-        ("a seat plate with no face", lambda f: f.__setitem__(view, re.sub(
-            r"(  avatar: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "avatar is not wired"),
-        ("Take into Arcade back", lambda f: f.__setitem__(view, f[view].replace(
-            "  missionButton: ", "  playArcadeButton: {fileID: 0}\n  missionButton: ", 1))),
-        ("the projection with no choices", lambda f: f.__setitem__(view, re.sub(
-            r"(  choiceChips:\n  - )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "choiceChips is not"),
-        ("the leader's plate moved to the left", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Squads/Plate0#rt"), lambda d: re.sub(r"(  m_AnchoredPosition: \{x: )0(,)", r"\g<1>-640\2", d))),
-         "the plates are not"),
-        ("the rail's MAKE under the screen", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Squads/Rail/Make#rt"), lambda d: re.sub(r"(  m_AnchoredPosition: \{x: [\d.]+, y: )-?[\d.]+", r"\g<1>-890", d))),
-         "stands outside the rail"),
-        ("the Rev 67 seat cards back", lambda f: f.__setitem__(view, f[view].replace(
-            "  domainLit:", "  mateCards: []\n  domainLit:", 1)), "is back"),
+    ]
+    artifact_cases = [
         ("FEED unwired", lambda f: f.__setitem__(view, re.sub(
             r"(  feedButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "feedButton is not wired"),
         ("a pedestal's light unwired", lambda f: f.__setitem__(view, in_doc(
@@ -1970,52 +1332,29 @@ def self_test(files):
         ("the first cut's track rows back", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Artifacts#logic"), lambda d: d.replace("  spots:\n", "  rows: []\n  spots:\n"))),
          "a retired cut"),
+    ]
+    if "Artifacts" not in LOCKED_ROOMS:
+        cases += artifact_cases
+    cases += [
         ("the Artifacts tab with no page logic", lambda f: f.__setitem__(view, unlogic_tab(f[view], TABS.index("Artifacts")))),
         ("the Ark's arkTabs unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             f"  arkTabs: {{fileID: {mount.stub_fid('root#tabs')}}}", "  arkTabs: {fileID: 0}"))),
         ("the Pilots tab with no page logic", lambda f: f.__setitem__(view, unlogic_tab(f[view], TABS.index("Pilots")))),
         ("the Pilots tab reading no scene catalog", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {SCENE_CATALOG}", f"guid: {PILOT_CATALOG}")))),
-        ("a page of the crew one cell short", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(f"  - {{fileID: {V('Pilots/Cell17#chip')}}}\n", "")))),
-        ("a crew cell with no sight line", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(f"  - {{fileID: {V('Pilots/Cell5/Sight#tmp')}}}\n", "")))),
-        ("a crew cell with no close-up", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell3#chip"), lambda d: re.sub(r"(  image: )\{fileID: -?\d+\}", r"\1{fileID: 0}", d)))),
-        ("a crew cell off the PDA's glass", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell17#rt"), lambda d: re.sub(
-                r"  m_AnchoredPosition: \{x: [\d.]+, y: ", f"  m_AnchoredPosition: {{x: {GLASS_W - 40}, y: ", d))),
-         "runs off the PDA's glass"),
-        ("a crew cell too narrow for the widest name", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell7/Label#rt"), lambda d: d.replace(
-                f"  m_SizeDelta: {{x: {PILOT_W - 2 * PILOT_NAME_PAD}, y: ", "  m_SizeDelta: {x: 100, y: "))),
-         "does not hold the widest name"),
-        ("the veil back over the Pilots bench", lambda f: f.__setitem__(view, view_text(VEILED | {"Pilots"})),
-         "hides its room"),
-        ("the PDA's screen off its glass", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Held/Screen#rt"), lambda d: re.sub(r"  m_AnchorMin: \{x: [\d.]+", "  m_AnchorMin: {x: 0", d))),
-         "not anchored to the held render's glass"),
-        ("the glass drawn off the bench's corners", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Rest/Glass#glass"), lambda d: d.replace(f"{{x: {round(PDA_REST_CORNERS[0][0] / 1920, 5)},", "{x: 0.1,"))),
-         "not drawn through the rest render's corners"),
-        ("PICK UP unwired", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: re.sub(r"(  pickUpButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", d)))),
-        ("a file template naming a token the page does not fill", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("fileStoryTemplate", "{backstory}"),
-                                                             yfield("fileStoryTemplate", "{relic}")))),
-         "which the page does not fill there"),
-        ("a crew line naming a token the page does not fill", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("lineTemplate", "{callsign}"),
-                                                             yfield("lineTemplate", "{homeworld}")))),
-         "which the page does not fill there"),
-        ("a crew line naming the count's token", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("nameTemplate", "{name}"),
-                                                             yfield("nameTemplate", "{count}")))),
-         "which the page does not fill there"),
-        ("a crew line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("lineTemplate", "{callsign}"),
-                                                             yfield("lineTemplate", "{given}")))),
+        ("a pilot line naming a token the screen does not fill", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad} / {seat} / {vessel}"),
+                                                             yfield("squadTemplate", "{squad} / {relic}")))),
+         "which the screen does not fill there"),
+        ("a pilot line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("readLoreWord", "Read lore"),
+                                                             yfield("readLoreWord", "Story")))),
          "is not the authored line"),
+        ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),
+         "ArkCrewScreen reads no vessel list"),
+        ("the veil back over the Pilots scene", lambda f: f.__setitem__(view, view_text(VEILED | {"Pilots"})),
+         "hides its room"),
     ]
     ok = all([expect(*case) for case in cases])
     print("OK: every negative control fires" if ok else "FAIL: a negative control did not fire")

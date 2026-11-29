@@ -10938,3 +10938,78 @@ per shot); B removes the intro reel and plays the lines through the in-game radi
 **Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
 which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
 `Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.
+
+## 246. The quick Ark rework: Squads rebuilt in the engine, Artifacts locked (2026-11-29, Shombith)
+
+**Asked.** "we gotta scrap the converted, squads and artifact screen. the arks model has changed and I do not no longer
+want to go to the path where you take hours to render an image. We need to do this quickly ... the voyages need the ark
+and the squad quick." Artifacts: "Lock it for now" (picked on the thread's card). No Frogma round: built straight in the
+engine.
+
+**Built** (branch `claude/project-thread-fz6xbi`, PR into `ark-rework`):
+- **SQUADS** is `ArkSquadsScreen` (`Assets/_Scripts/UI/Elements/Ark/`), built at runtime over the window's ground (the
+  veil and the sea lines, as DECOR) with the Voyage window's kit (`VoyageKit`) and seat rules (`VoyageSeats`): the saved
+  squads in a column (the one that sails next marked, New squad, Remove squad with a second press), the active squad's
+  three seats (role, who flies it, the hull, vessel, pilot, element, artifact), and the pick strip under them (Vessel,
+  Pilot, Element, Artifact). A pick saves into the `SquadBook` the Voyages tab sails and fills its AI seats from. A new
+  squad is you on your last hull and two AI wingmates (no open seats: Shombith, 2026-11-16).
+- **Gone:** `SquadsPage`, `SquadSeatPlate`, `SquadVesselLayer`, `SquadRowView`, `SquadHangarSeat`, `SquadMateCard`,
+  `SquadNanobotSwap`, the three Photic hangar clips (9 MB) and `ArkBackdropConfigSO`'s hangar camera, vessel prefabs and
+  offline livery. `ElementalConverterView` no longer zooms a hangar or stands vessels on pads. `ArkView.prefab` lost
+  about 44,000 lines. Joining a friend's squad from the Ark is gone with the old page (the data and `SquadMembership`
+  stay); the Voyages lobby is where friends join.
+- **ARTIFACTS** is Locked like DECOR (`LOCKED_TABS`); its page and code stay for later.
+- **CONVERTER** and **PILOTS** are unchanged (Garrett's live combine; the crew PDA).
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The quick Ark rework".
+
+## 247. Squads in levels, Artifacts and Decor as locked rooms, the room stills (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy): "I like the Levels idea of
+squads ... selecting elements or domain"; "Artifacts and decors are cool"; "Blue is not a domain"; quick still
+backgrounds, one per tab, not hour-long renders. Pilots and the Converter are another thread's.
+
+**Built** (branch `claude/project-thread-r7efhs`, stacked on section 246's PR, into `ark-rework`):
+- **SQUADS** (`ArkSquadsScreen`) stands on the hangar still in three levels. Level 1: one row per squad (name, domain,
+  the three hulls and their pilots), "Sails next" on the one that sails, + New squad. Level 2 (opening a squad makes it
+  the one that sails): the squad's domain, **Jade, Ruby or Gold only**, and its three seats on the still's three pads,
+  whose rings take the domain's colour; each seat shows hull, vessel, pilot and element; Remove squad (two presses).
+  Level 3 (a seat): the room veiled, the Vessel, Pilot and Element tabs (Artifact shown, locked), the tiles on the
+  left and the seat as picked so far on the right. B / Escape steps back a level. Every pick still goes through
+  `VoyageSeats`, so it saves into the `SquadBook` the Voyages tab sails.
+- **ARTIFACTS** and **DECOR** open (no more "Not open yet.") on their room, dimmed, with "Locked" and one line: "The vault
+  opens later", "The window room opens later". `ArkLockedRoom` names the room; `author_menu_ark.py` `LOCKED_ROOMS` holds
+  them, and taking a tab out of it gives ARTIFACTS its Rev 140 A page back. Nothing is VEILED any more.
+- **The room stills** (`Assets/_Graphics/Ark/Stills/`, from the project's `ark-backgrounds/` drafts):
+  `ArkBackdropConfigSO.stills` (room -> texture), `ArkBackdrop.ShowStill` (through the same HyperSea pass as a clip).
+  SQUADS (the hangar), ARTIFACTS and DECOR (new `ArkRoom.Decor = 5`) show theirs as the picture; the CONVERTER's still
+  is a plane at the live stage camera's far end (URP Unlit), so Garrett's combine plays in front of it. PILOTS keeps
+  its bench clips until its new design is picked. The artifacts clip is deleted.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Squads in levels".
+
+## 248. Pilots as the pilot's own scene, the Converter's Combine panel (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy). Pilots: "I do not want this PDA
+thing anymore, it should be something more interesting ... show the pilot's lore full screen option too, the squad he is
+in right now, his morale (just stubs right now) his class"; of three variations he picked **A**, "the scene is the
+screen". Converter: "the bleeding edge convert animation in the middle with the omni crystal and then the C - combine
+panel how it is used. None of the crystals should clip in the UI".
+
+**Built** (branch `claude/project-thread-fz6xbi`, into `ark-rework`):
+- **PILOTS** (`ArkCrewScreen`, new, built at runtime with `VoyageKit` and `VoyageSeats` like `ArkSquadsScreen`): the
+  pilot's callsign scene fills the screen (`PilotSceneImage`), shaded on the left and the foot. On the left: the callsign,
+  the name, Heritage, Faction (its domain's dot) and Class (the faction's type), Sight, Squad (the saved squad, seat and
+  vessel that fly them, or "Not in a squad") and Morale, a fixed bar marked "Not tracked yet". Under them Read lore (the
+  story over the same scene; B / Escape back), Give to a seat (the three seats of the squad that sails next; a hull the
+  callsign cannot fly, or a seat that is not yours, is shown and refused) and Full profile (Garrett's profile page,
+  section 92.1). The crew are cards along the foot, twelve a page with < and >. The PDA (`ArkPilotsPage`,
+  `PdaGlassImage`, `SquadPickChip`) is deleted, and the Pilots tab no longer plays the bench clips.
+- **CONVERTER**: Garrett's live combine is framed inside `ElementalConverterView.clearArea` (x 0.06-0.70, y 0.06-0.82 of
+  the picture): the camera centres it there and stands back until the whole sphere of `framing` x what is on stage fits,
+  so no crystal reaches the tab row or the panel. The foot line became the **Combine panel** on the right: the four
+  balances, Make with - and + (1 up to the shortest balance), CONVERT (purchase gold), Omni held and the line ("{count} of
+  each element makes {count} Omni"). CONVERT spends the Make amount of each element and adds as many Omni; the combine
+  plays once.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Pilots as the pilot's scene".
