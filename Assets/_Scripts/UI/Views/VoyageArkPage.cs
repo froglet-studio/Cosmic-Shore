@@ -68,6 +68,8 @@ namespace CosmicShore.UI
         VoyageSeatPicker _picker;
         VoyageVesselsPage _vessels;
         VoyagePilotsPage _pilots;
+        VoyageArchetypesPage _types;
+        int _vesselsSeat;
         readonly VoyageArchetypesSO _archetypes = VoyageArchetypesSO.Load();
         readonly VoyageQuaySO _quayWords = VoyageQuaySO.Load();
 
@@ -128,7 +130,7 @@ namespace CosmicShore.UI
 
         /// <summary>The seat picker or Vessels is open over the page (Back closes it first).</summary>
         public bool PickerOpen => (_picker != null && _picker.IsOpen) || (_vessels != null && _vessels.IsOpen) ||
-                                  (_pilots != null && _pilots.IsOpen);
+                                  (_pilots != null && _pilots.IsOpen) || (_types != null && _types.IsOpen);
 
         /// <summary>Removes the seat popup's and Vessels' canvases with the board.</summary>
         public void Dispose()
@@ -156,7 +158,17 @@ namespace CosmicShore.UI
             BuildBar();
             _picker = new VoyageSeatPicker(_board, _kit, _rules, Root);
             _vessels = new VoyageVesselsPage(_board, _kit, _rules, pages);
-            _pilots = new VoyagePilotsPage(_kit, _rules, pages);
+            _pilots = new VoyagePilotsPage(_board, _kit, _rules, pages);
+            // Rev 149: Every archetype opens from Vessels (Y, the asked tag) and from the quay; its See vessels opens
+            // Vessels over it, and a vessel taken there closes both.
+            _types = new VoyageArchetypesPage(_kit, _rules, pages);
+            _vessels.OpenArchetypes = a => _types.Open(_offer, _vesselsSeat, SeatKey, _difficulty, a);
+            _vessels.Taken = _types.Close;
+            _types.OpenVessels = (offer, seat, key, difficulty, a) =>
+            {
+                _vesselsSeat = seat;
+                _vessels.Open(offer, seat, key, difficulty, a);
+            };
             _rules.Changed += Refresh;
             _rules.VoyageChanged += SeatsChanged;
         }
@@ -635,6 +647,7 @@ namespace CosmicShore.UI
             if (_picker.IsOpen) _picker.Refresh();
             if (_vessels.IsOpen) _vessels.Refresh();
             if (_pilots.IsOpen) _pilots.Refresh();
+            if (_types.IsOpen) _types.Refresh();
         }
 
         void DrawVoyage() => _header.Draw(_offer, _difficulty, SeatKey);
@@ -1169,6 +1182,7 @@ namespace CosmicShore.UI
             if (Guest && seat != VoyageSeatRecord.MySeatOf(squad)) return;
             _picker.Close();
             _vessels.Close();
+            _types.Close();
             _pilots.Open(_offer, seat, SeatKey);
         }
 
@@ -1180,6 +1194,8 @@ namespace CosmicShore.UI
             if (Guest && seat != VoyageSeatRecord.MySeatOf(squad)) return;
             _picker.Close();
             _pilots.Close();
+            _types.Close();
+            _vesselsSeat = seat;
             _vessels.Open(_offer, seat, SeatKey, _difficulty);
         }
 
@@ -1192,16 +1208,40 @@ namespace CosmicShore.UI
             var squad = Seats();
             if (squad == null || string.IsNullOrEmpty(SeatKey)) return;
             _picker.Close();
-            _vessels.Open(offer, Mathf.Max(0, VoyageSeatRecord.MySeatOf(squad)), SeatKey, difficulty);
+            _vesselsSeat = Mathf.Max(0, VoyageSeatRecord.MySeatOf(squad));
+            _vessels.Open(offer, _vesselsSeat, SeatKey, difficulty);
         }
 
-        /// <summary>The overlays that can stand over another page (Vessels over the quay).</summary>
-        public void TickOverlays(float dt) => _vessels.Tick(dt);
+        /// <summary>Every archetype opened from the quay (See every archetype): for your seat of <paramref name="offer"/>'s
+        /// voyage.</summary>
+        public void BrowseArchetypes(VoyageBoard.Offer offer, int difficulty)
+        {
+            _offer = offer;
+            _difficulty = difficulty;
+            var squad = Seats();
+            if (squad == null || string.IsNullOrEmpty(SeatKey)) return;
+            _picker.Close();
+            _vesselsSeat = Mathf.Max(0, VoyageSeatRecord.MySeatOf(squad));
+            _types.Open(offer, _vesselsSeat, SeatKey, difficulty, VesselArchetype.None);
+        }
+
+        /// <summary>The overlays that can stand over another page (Vessels and Every archetype over the quay).</summary>
+        public void TickOverlays(float dt)
+        {
+            _vessels.Tick(dt);
+            _types.Tick(dt);
+        }
 
         public void ClosePicker()
         {
             _picker.Close();
-            _vessels.Close();
+            // Back closes the top page first: Vessels opened from Every archetype goes back to it.
+            if (_vessels.IsOpen)
+            {
+                _vessels.Close();
+                return;
+            }
+            _types.Close();
             _pilots.Close();
         }
 
@@ -1210,6 +1250,7 @@ namespace CosmicShore.UI
             _picker.Tick(dt);
             _vessels.Tick(dt);
             _pilots.Tick(dt);
+            _types.Tick(dt);
             // A friend joining, leaving or changing their hull redraws the seats.
             if ((_pollIn -= dt) <= 0f && _offer != null && Root.gameObject.activeInHierarchy)
             {

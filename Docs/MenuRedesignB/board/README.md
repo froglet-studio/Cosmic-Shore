@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795950293-2fe3` of **Frogma v2**: Rev 51 to Rev 151, 215 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 151, 215 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -263,10 +263,10 @@ Copied on 2026-11-29 from canvas version `1795950293-2fe3` of **Frogma v2**: Rev
 
 #### Rev 149 - Voyages: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary
 
-- `R149Vessels.dc.html` (not copied yet) - Rev 149 Vessels - Vessels: every vessel a card, the focused one in full
-- `R149Pilots.dc.html` (not copied yet) - Rev 149 Pilots - Pilots: every pilot a card with their mood for this job
-- `R149Archetypes.dc.html` (not copied yet) - Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card
-- `R149Notes.dc.html` (not copied yet) - Rev 149 - notes: B with primary, secondary and tertiary
+- [`R149Vessels.dc.html`](R149Vessels.dc.html) - Rev 149 Vessels - Vessels: every vessel a card, the focused one in full
+- [`R149Pilots.dc.html`](R149Pilots.dc.html) - Rev 149 Pilots - Pilots: every pilot a card with their mood for this job
+- [`R149Archetypes.dc.html`](R149Archetypes.dc.html) - Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card
+- [`R149Notes.dc.html`](R149Notes.dc.html) - Rev 149 - notes: B with primary, secondary and tertiary
 
 #### Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways
 
