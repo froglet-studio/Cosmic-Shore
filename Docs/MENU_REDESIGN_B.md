@@ -9534,3 +9534,27 @@ voyages."
   third as tiles at the right ("In this seat now" on the seat's vessel), the archetype's line with "Counters ..." and
   "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
   leads with), the fit change in the bar and "TAKE <VESSEL>".
+
+## 240. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, awaiting a pick)
+
+**Asked** (Shombith, 2026-11-29, on the vanilla squad redesign): "YOu can start swap per types screen UI mockup as
+well." The voyages were redesigned around the six vessels every player owns (Squirrel, Sparrow, Dolphin, Thresher,
+Tiger Moth, Swordfish; default line-up Sparrow, Squirrel, Dolphin), each type asking for three archetype seats
+(`Docs/Voyages/ARCHETYPES.md` §3, PR #2442 into `voyages`).
+
+**On the canvas** (Frogma v2, Voyages tab, "Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage
+type, for the vanilla six"; copies in `Docs/MenuRedesignB/board/R150*.dc.html`). Every option is Your Ark as built
+(Rev 146 A) on The Tollmoor Crossing (Escort: Nuke, Sapper, Enhancer), where the default line-up fits 2 and Tiger Moth
+for Squirrel makes it 2.5:
+- **Compare**: the swap on each type, drawn as A. Salvage (Glassmere) keeps the line-up at 2.5; Escort Tiger Moth for
+  Squirrel, 2 to 2.5; Bounty against The Rusted Grin, Tiger Moth for Dolphin (the Enhancer counter), 1.5 to 2; Hold at
+  Ironmouth, Swordfish for Dolphin (the Sparrow builds), 2 to 2.5.
+- **A, on the seat (recommended)**: the offer sits in the seat it changes, under its vessel, with Swap and Keep; after
+  either, one line with Undo. Read where it acts, and nothing new elsewhere on the screen.
+- **B, the pilot says it**: the seat's pilot speaks the swap in one line across the seats, with Swap and Keep.
+- **C, the fit meter**: the line-up's fit as a bar over the seats; the swap is a ghost card beside the seat, pressed
+  to swap, and the bar grows.
+- **Notes**: the rule (at most one swap, to the vessel in your hangar that raises the fit most, never a locked one).
+
+**Differs from the build**: Your Ark has no recommendation today. The asks and fits it would read already exist
+(`VoyageArchetypesSO.AskOf` / `Fit`), so the build is the offer on the seat and its words as authored fields.

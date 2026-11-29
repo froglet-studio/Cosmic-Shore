@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-28 from canvas version `1795904600-ebed` of **Frogma v2**: Rev 51 to Rev 148, 205 boards on 13 tabs. The canvas opens on the tab `tester-what-s-new`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from canvas version `1795942672-dc2b` of **Frogma v2**: Rev 51 to Rev 150, 214 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -248,6 +248,21 @@ Copied on 2026-11-28 from canvas version `1795904600-ebed` of **Frogma v2**: Rev
 - [`R67Ark.dc.html`](R67Ark.dc.html) - Rev 67 Ark - The Ark screen - Converter, Squads, Artifacts, Decor (live) - interactive
 
 ### Tab: Voyages  (`voyages`)
+
+#### Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six
+
+- [`R150Compare.dc.html`](R150Compare.dc.html) - Rev 150 - the swap on all four voyage types: Salvage keep, Escort Tiger Moth for Squirrel, Bounty against the Grin, Hold keep
+- [`R150A.dc.html`](R150A.dc.html) - Rev 150 A - On the seat: the crew's swap sits on the seat it changes, Swap or Keep (recommended) - interactive
+- [`R150B.dc.html`](R150B.dc.html) - Rev 150 B - The pilot says it: the seat's pilot speaks the swap in one line under the seats - interactive
+- [`R150C.dc.html`](R150C.dc.html) - Rev 150 C - Fit meter: the line-up's fit over the seats, the swap shown as a ghost card beside the seat - interactive
+- [`R150Notes.dc.html`](R150Notes.dc.html) - Rev 150 - notes: the asks, the fits, what the swap changes
+
+#### Rev 149 - Voyages: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary
+
+- `R149Vessels.dc.html` (not copied yet) - Rev 149 Vessels - Vessels: every vessel a card, the focused one in full
+- `R149Pilots.dc.html` (not copied yet) - Rev 149 Pilots - Pilots: every pilot a card with their mood for this job
+- `R149Archetypes.dc.html` (not copied yet) - Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card
+- `R149Notes.dc.html` (not copied yet) - Rev 149 - notes: B with primary, secondary and tertiary
 
 #### Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways
 
