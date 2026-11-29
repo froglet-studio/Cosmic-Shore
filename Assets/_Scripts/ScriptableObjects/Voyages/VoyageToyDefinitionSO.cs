@@ -113,6 +113,14 @@ namespace CosmicShore.ScriptableObjects
                                  "Locked, its card still shows in the crew's locked voyages but cannot be opened or sailed.")]
         bool lockEscort = true;
 
+        [SerializeField, Tooltip("Named voyages kept off the board for now, by Codex id (Shombith, 2026-11-29: \"For now ground " +
+                                 "tollmoor crossing and add leviathan\"). A grounded voyage shows nowhere and cannot set sail; " +
+                                 "take its id out to bring it back.")]
+        string[] groundedVoyages = { TollmoorCrossingId };
+
+        /// <summary>The Tollmoor Crossing, the named escort grounded on 2026-11-29.</summary>
+        public const string TollmoorCrossingId = "voyage.escort.tollmoor";
+
         [SerializeField, Tooltip("Offer \"Fill the AI seats from a saved squad\" on Your Ark (Shombith, 2026-11-21: removed " +
                                  "for now). Off = the button is hidden; each AI seat is still set on its own.")]
         bool offerFillFromSquad;
@@ -584,6 +592,22 @@ namespace CosmicShore.ScriptableObjects
             foreach (var id in openJobs)
                 if (!string.IsNullOrEmpty(id) && id == job.TemplateId) return true;
             return false;
+        }
+
+        /// <summary>True when the named voyage <paramref name="voyageId"/> is grounded (<see cref="groundedVoyages"/>).</summary>
+        public bool IsGrounded(string voyageId)
+        {
+            if (string.IsNullOrEmpty(voyageId) || groundedVoyages == null) return false;
+            foreach (var id in groundedVoyages)
+                if (id == voyageId) return true;
+            return false;
+        }
+
+        /// <summary><see cref="IsGrounded"/> on the shipped settings; with no settings asset nothing is grounded.</summary>
+        public static bool Grounded(string voyageId)
+        {
+            var settings = Load();
+            return settings && settings.IsGrounded(voyageId);
         }
 
         /// <summary>True when the Ark escort may set sail (<see cref="lockEscort"/> off).</summary>

@@ -374,23 +374,35 @@ namespace CosmicShore.UI
             if (offers == null) return;
             var types = Content?.VoyageTypes;
             if (types != null)
-                foreach (var info in types)
-                {
-                    if (into.Count >= MaxCards) break;
-                    // A type's card is its first job that sails, and a locked one only when none of its jobs sails: the
-                    // plain Ark escort is locked and comes before the named escorts, so taking the first escort hid The
-                    // Tollmoor Crossing behind a locked card once the Heist and the Leviathan filled the quay (2026-11-29).
-                    int pick = -1;
-                    for (int i = 0; i < offers.Count; i++)
+            {
+                // Each type's first job that sails, in the Codex's order; then, in the slots left, the types none of whose
+                // jobs sails (their Set sail waits). A locked type no longer takes a sailing type's slot: six types share
+                // five cards since the Heist and the Leviathan (Shombith, 2026-11-29: "ground tollmoor crossing and add
+                // leviathan" - the escort, locked with its named voyage grounded, steps aside for the Leviathan).
+                var placed = new HashSet<string>();
+                foreach (bool sailing in Passes)
+                    foreach (var info in types)
                     {
-                        if (offers[i] == null || into.Contains(i) || VoyageArchetypesSO.JobOf(offers[i].Key) != info?.Type) continue;
-                        if (!offers[i].Locked) { pick = i; break; }
-                        if (pick < 0) pick = i;
+                        if (into.Count >= MaxCards || info == null || placed.Contains(info.Type)) continue;
+                        int pick = FirstOfType(offers, info.Type, into, sailing);
+                        if (pick < 0) continue;
+                        into.Add(pick);
+                        placed.Add(info.Type);
                     }
-                    if (pick >= 0) into.Add(pick);
-                }
+            }
             for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
                 if (offers[i] != null && !offers[i].Locked && !into.Contains(i)) into.Add(i);
+        }
+
+        static readonly bool[] Passes = { true, false };
+
+        static int FirstOfType(IReadOnlyList<VoyageBoard.Offer> offers, string type, List<int> taken, bool sailing)
+        {
+            for (int i = 0; i < offers.Count; i++)
+                if (offers[i] != null && !taken.Contains(i) && VoyageArchetypesSO.JobOf(offers[i].Key) == type
+                    && (!sailing || !offers[i].Locked))
+                    return i;
+            return -1;
         }
 
         /// <summary>The kind a card shows: its voyage type's, else the job's own (the Crystal Run keeps its words).</summary>
