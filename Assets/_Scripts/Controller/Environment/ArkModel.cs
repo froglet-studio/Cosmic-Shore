@@ -122,6 +122,10 @@ namespace CosmicShore.Gameplay
         /// when the model has no reactor bone.</summary>
         public Transform ReactorPivot => _reactor ? _reactor : (_ark ? _ark.transform : transform);
 
+        /// <summary>The game's omni crystal this model draws in its reactor well (<see cref="AttachCrystal"/>), or null when
+        /// the model draws its own or none. A Heist lifts it out as the rival Ark's heart (VoyageRun.Heist).</summary>
+        public Transform ReactorCrystal => _crystal ? _crystal.transform : null;
+
         /// <summary>The action takes now, 0..1: the lance out, the hangar open.</summary>
         public float ReleaseAmount => _release;
         public float HangarAmount => _hangar;
