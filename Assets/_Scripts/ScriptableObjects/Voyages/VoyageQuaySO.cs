@@ -120,6 +120,11 @@ namespace CosmicShore.ScriptableObjects
         public string TakeJob = "TAKE THE JOB";
         [Tooltip("The keycap on Take the job.")]
         public string TakeJobKey = "A";
+        [Tooltip("Beside Take the job, in Ruby: sets sail at once with the Ark's active squad exactly as Your Ark built it, "
+            + "skipping the seat picking. Token {squad} (the squad's name). Blank hides the button.")]
+        public string FlyWithSquad = "FLY WITH {squad}";
+        [Tooltip("The keycap on Fly with squad.")]
+        public string FlyWithSquadKey = "X";
         [Tooltip("Opens Vessels to browse every archetype.")]
         public string SeeClasses = "SEE EVERY ARCHETYPE";
         [Tooltip("The keycap on See every archetype.")]
