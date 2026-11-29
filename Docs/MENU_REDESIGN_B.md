@@ -9660,7 +9660,7 @@ for Squirrel makes it 2.5:
 avatar and everything." Drawn as Rev 151 D (section 242).
 
 
-## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B liked, awaiting the build go)
+## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B picked and built)
 
 **Asked** (Shombith, 2026-11-29): "Card 2 'the voyage' tab, the hypersea map is blurry it should show the actual location
 where we are travelling and this is where we brief the player and show the details, can you show me some mockups for this
@@ -9697,6 +9697,29 @@ The cell foam on the boards is drawn to look like the game's; the build uses the
   width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
   are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
   Keep press does not fire there, as in section 242; the no-card state shows the even spread).
+
+### 244.2 Built: B, the briefing stop by stop on the live map (2026-11-29)
+
+Shombith: "Build the briefing screen". `VoyageBriefChart` (new) and `VoyageBriefPage`, at B's numbers (the pilot 440
+wide, the map 880 x 560 under the voyage's name, the difficulty column 440 at x 1400):
+- **The map is the live HyperSea map**, lent by the quay while the page is open (`VoyageSeaPage.Lend` / `Reclaim`, given
+  back on the view the quay had). It opens framed on the whole course while the route draws itself in
+  (`VoyageQuayRoute`, the quay's own drawing, with `Focus` lighting the stop the page is on), then flies to the first
+  stop at the cells' scale (`VoyageMapGraphic.FlyOn`, tier 4); Previous / Next stop (LB / RB, the hub leaves the
+  bumpers to the page there) fly stop to stop, a bar per stop between them. The map takes no press on this page, and a
+  board refresh that re-frames it is undone at once. The blurry `VoyageRoutePoster` is no longer used here.
+- **The pilot speaks at the map's foot**: their face, "pilot · place", the stop's own line, and the warning the
+  difficulty brings.
+- **The difficulty in three sections** (`VoyageQuaySO.Section`: Calm 1-3, Rough 4-6, Deadly 7-9), the picked one lit, and
+  "In the HyperSea at N · section" listing what the sea holds. Rough adds hunting packs (two pack glyphs and their name
+  on the map, at the stop before the destination; the pilot: "Packs hunt <place> at this depth. Keep the Ark moving.");
+  Deadly adds a rival crew's Ark (one of the content's crews that sail an Ark, the same one for the same voyage) coming
+  at the destination with its dotted course, and the pilot: "Beware: other businesses sail this sea. The <rival> wants
+  <place> too."
+- Every word is a `VoyageQuaySO` field (Brief*, Section*, Meet*, Warn*, Mark*). Colours: the HUD's traced Gold, Threat
+  and Breach.
+- The briefing only describes the sea; whether a run at Deadly really meets a rival Ark is the rival Ark work's to make
+  true.
 
 ## 245. Rev 153 mockups: the voyage intro, four ways - no camera in the tube, the pilots speak (2026-11-29, A, B and C built, played at random until one is picked)
 

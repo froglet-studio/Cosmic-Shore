@@ -44,6 +44,42 @@ namespace CosmicShore.ScriptableObjects
         public string DangerHostile = "Hostile";
         public string DangerDeadly = "Deadly";
 
+        [Header("The voyage briefing (Frogma Rev 152 B): its stops and what the sea holds at each difficulty")]
+        [Tooltip("Steps the map back a stop.")]
+        public string BriefPrevious = "PREVIOUS STOP";
+        [Tooltip("The pad key drawn before Previous stop.")]
+        public string BriefPreviousKey = "LB";
+        [Tooltip("Flies the map on to the next stop.")]
+        public string BriefNext = "NEXT STOP";
+        [Tooltip("The pad key drawn after Next stop.")]
+        public string BriefNextKey = "RB";
+        [Tooltip("Over the pilot's words at a stop. Tokens {pilot} and {place}.")]
+        public string BriefSays = "{pilot}  ·  {place}";
+        [Tooltip("The pilot's words at a stop (the place's own line). Token {say}.")]
+        public string BriefSay = "\u201c{say}\u201d";
+        [Tooltip("Under the difficulty's 1-3: its section.")]
+        public string SectionCalm = "CALM";
+        [Tooltip("Under the difficulty's 4-6: its section.")]
+        public string SectionRough = "ROUGH";
+        [Tooltip("Under the difficulty's 7-9: its section.")]
+        public string SectionDeadly = "DEADLY";
+        [Tooltip("Over what the sea holds at the picked difficulty. Tokens {difficulty} and {section}.")]
+        public string MeetsHead = "IN THE HYPERSEA AT {difficulty}  ·  {section}";
+        [Tooltip("What every difficulty meets. Blank: no line.")]
+        public string MeetCalm = "Calm water, herds grazing";
+        [Tooltip("What Rough and Deadly add: predator packs at a stop on the way. Token {place}.")]
+        public string MeetPacks = "Hunting packs in {place}";
+        [Tooltip("What Deadly adds: a rival crew's Ark bound for the same place. Tokens {rival} and {place}.")]
+        public string MeetRival = "A rival Ark, the {rival}, bound for {place} too";
+        [Tooltip("The pilot's warning at Rough, under their words at every stop. Token {place}. Blank: no warning.")]
+        public string WarnRough = "\u201cPacks hunt {place} at this depth. Keep the Ark moving.\u201d";
+        [Tooltip("The pilot's warning at Deadly. Tokens {rival} and {place}. Blank: no warning.")]
+        public string WarnDeadly = "\u201cBeware: other businesses sail this sea. The {rival} wants {place} too.\u201d";
+        [Tooltip("Beside the packs on the map.")]
+        public string MarkPacks = "HUNTING PACK";
+        [Tooltip("Beside the rival Ark on the map. Token {rival}.")]
+        public string MarkRival = "{rival}  ·  RIVAL ARK";
+
         [Header("The giver's ask")]
         [Tooltip("Over the giver's words. Tokens {kind}, {giver} and {faction}.")]
         public string AskLabel = "{giver}  ·  {faction}";
@@ -212,6 +248,13 @@ namespace CosmicShore.ScriptableObjects
             "job.defence.aid" => KindHold,
             _ => null,
         };
+
+        /// <summary>The briefing's section of <paramref name="difficulty"/> (1-9): 0 Calm (1-3), 1 Rough (4-6), 2 Deadly
+        /// (7-9). Rough brings hunting packs, Deadly a rival Ark as well (Shombith, 2026-11-29, Frogma Rev 152 B).</summary>
+        public static int Section(int difficulty) => (VoyageDifficulty.Clamp(difficulty) - 1) / 3;
+
+        /// <summary>The name of briefing section <paramref name="section"/> (<see cref="Section"/>).</summary>
+        public string SectionName(int section) => section <= 0 ? SectionCalm : section == 1 ? SectionRough : SectionDeadly;
 
         /// <summary>How dangerous the sea is at <paramref name="difficulty"/> (1-9), 1 (calm) to 4 (deadly).</summary>
         public static int DangerLevel(int difficulty) => difficulty <= 2 ? 1 : difficulty <= 4 ? 2 : difficulty <= 7 ? 3 : 4;
