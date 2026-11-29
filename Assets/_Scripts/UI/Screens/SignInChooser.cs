@@ -2,6 +2,7 @@ using System;
 using CosmicShore.Core;
 using TMPro;
 using CosmicShore.Gameplay;
+using CosmicShore.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -105,6 +106,9 @@ namespace CosmicShore.UI
         [SerializeField] string silentUnavailableLine = "{provider} is not running. Start {provider} to sign in with it, or pick a way below.";
         [Tooltip("Toast when a LOCKED provider button (not switched on in this build) is pressed. Empty shows nothing.")]
         [SerializeField] string lockedToast = "{provider} sign-in is not available yet. Play as a guest for now.";
+        [Tooltip("The TEMPORARY username and password button's label ({provider} is PasswordSignInConfig's name). The " +
+                 "button is a copy of Play as guest made at runtime, shown above the \"or\" rule while the option is on.")]
+        [SerializeField] string passwordButtonLabel = "Sign in with {provider}";
 
         [Header("Locked providers")]
         [Tooltip("Opacity of a provider button this build cannot use yet (SignInProvidersSO's locked buttons).")]
@@ -119,6 +123,7 @@ namespace CosmicShore.UI
         public event Action GuestRequested;
 
         IPlatformSignIn _service;
+        RectTransform _passwordRow;
         SignInProvider _shown;
         bool _primaryRetries;
 
@@ -178,8 +183,30 @@ namespace CosmicShore.UI
             SignInProvider.Steam => steamName,
             SignInProvider.Google => googleName,
             SignInProvider.Apple => appleName,
+            SignInProvider.UsernamePassword => PasswordSignInConfigSO.LoadOrDefault().ProviderName,
             _ => string.Empty,
         };
+
+        /// <summary>The TEMPORARY username and password button: a copy of Play as guest (same kit button, its "saved on
+        /// this device" line hidden), made the first time the option shows. Null without a guest row to copy.</summary>
+        RectTransform PasswordRow()
+        {
+            if (_passwordRow || !guestRow) return _passwordRow;
+            var go = Instantiate(guestRow.gameObject, guestRow.parent, false);
+            go.name = "UsernamePasswordButton";
+            _passwordRow = (RectTransform)go.transform;
+            var sub = _passwordRow.Find("Sub");
+            if (sub) sub.gameObject.SetActive(false);
+            var label = _passwordRow.Find("Label");
+            if (label && label.TryGetComponent(out TMP_Text text))
+                text.text = TemplateText.Fill(passwordButtonLabel, "provider", NameOf(SignInProvider.UsernamePassword));
+            if (go.TryGetComponent(out Button button))
+            {
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(() => OnProviderPressed(SignInProvider.UsernamePassword));
+            }
+            return _passwordRow;
+        }
 
         // ── CHOOSE ──────────────────────────────────────────────
 
@@ -221,6 +248,20 @@ namespace CosmicShore.UI
             foreach (var b in providerButtons)
                 if (b.button && (order == null || !providers.Shows(b.provider, _service)))
                     b.button.gameObject.SetActive(false);
+
+            // The temporary username and password sign-in, under the platform's providers, while it is switched on.
+            bool password = IsUsable(SignInProvider.UsernamePassword);
+            var passwordRow = password ? PasswordRow() : _passwordRow;
+            if (passwordRow)
+            {
+                passwordRow.gameObject.SetActive(password);
+                if (password)
+                {
+                    passwordRow.SetSiblingIndex(sibling++);
+                    y = Place(passwordRow, y);
+                    if (!first) first = passwordRow.gameObject;
+                }
+            }
 
             if (orRule)
             {

@@ -185,6 +185,17 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>Drops this device's counters without telling the cloud: they belong to another player
+        /// (<see cref="DeviceDataOwner"/>). The next <see cref="AttachCloud"/> takes the signed-in player's copy.</summary>
+        public static void ForgetDevice()
+        {
+            s_repo = null;
+            _data = new SaveData();
+            DataAccessor.Save(SaveFileName, _data);
+            UnityEngine.PlayerPrefs.DeleteKey(TicksKey);
+            UnityEngine.PlayerPrefs.Save();
+        }
+
         static void PushToCloud(long ticks)
         {
             if (s_repo == null) return;

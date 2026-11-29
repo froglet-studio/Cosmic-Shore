@@ -532,6 +532,12 @@ namespace CosmicShore.Core
                 return;
             }
 
+            // The username and password window is the game's own: closing it is a plain "back", not a failure.
+            if (provider == SignInProvider.UsernamePassword && outcome.Status == SignInStatus.Cancelled)
+            {
+                ShowAuthPanel();
+                return;
+            }
             CSDebug.LogWarning($"[AuthScene] {provider} sign-in ended {outcome.Status}: {outcome.Reason}");
             if (silent)
             {

@@ -220,6 +220,27 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
+        /// Before an online load: when this device's saved data belongs to ANOTHER player (signed in another way, e.g.
+        /// the temporary username sign-in), it is dropped first, so a key the new player has never saved does not fall
+        /// back to someone else's snapshot and the painting counters do not push someone else's up.
+        /// </summary>
+        void ClaimDeviceData()
+        {
+            string playerId;
+            try { playerId = Unity.Services.Authentication.AuthenticationService.Instance?.PlayerId ?? string.Empty; }
+            catch (Exception) { playerId = string.Empty; }
+            if (string.IsNullOrEmpty(playerId)) return;
+
+            if (DeviceDataOwner.IsForeign(DeviceDataOwner.Read(), playerId))
+            {
+                CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] This device's saved data belongs to another player - dropping it before loading.");
+                LocalCloudDataCache.DeleteAll();
+                PaintingProgressStore.ForgetDevice();
+            }
+            DeviceDataOwner.Write(playerId);
+        }
+
+        /// <summary>
         /// The device stores that roam through these repositories (Backend Codex step 11) settle against the copy
         /// just loaded: favourites and the colour pick (PLAYER_SETTINGS), the galaxy, the painting counters.
         /// </summary>
@@ -235,6 +256,7 @@ namespace CosmicShore.Core
             if (IsInitialized) return;
 
             CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] Loading all repositories from cloud...");
+            if (!_offlineInitialized) ClaimDeviceData();
 
             // Marshalled back to the MAIN THREAD. Without it this continuation runs on the
             // ThreadPool, SyncHangarToVessels() below touches SO_Vessel assets there, and
