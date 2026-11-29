@@ -27909,5 +27909,5 @@ negative control. Needs Username/Password turned on as an identity provider in t
 - [ ] On a second device, sign in with the same pair: the same pilot (name, crystals, vessels) loads. A wrong password shows "did not match".
 - [ ] Settings > Account as a guest: a Username row reads "Not saved to a username"; LINK opens the save window; after Save the row shows the username and the guest warning hides.
 - [ ] PC or editor: Sign out shows the guest warning for a guest and the username body otherwise; confirming flushes, signs out and closes the game (the editor leaves Play mode). Relaunch: the chooser shows.
-- [ ] Sign in on that PC as a DIFFERENT pilot than the one it held: none of the old pilot's crystals, unlocks or painting counters show (the local Cloud Save snapshots and the painting counters are dropped first).
+- [ ] Sign in on that PC as a DIFFERENT pilot than the one it held: none of the old pilot's crystals, unlocks, galaxy or painting counters show (the local Cloud Save snapshots, the galaxy and the painting counters are dropped first).
 - [ ] Phone build: Settings > Account has no Sign out for a guest (signing out closes the game, which a phone app does not do).

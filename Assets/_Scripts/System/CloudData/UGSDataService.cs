@@ -222,7 +222,7 @@ namespace CosmicShore.Core
         /// <summary>
         /// Before an online load: when this device's saved data belongs to ANOTHER player (signed in another way, e.g.
         /// the temporary username sign-in), it is dropped first, so a key the new player has never saved does not fall
-        /// back to someone else's snapshot and the painting counters do not push someone else's up.
+        /// back to someone else's snapshot and a device store does not push someone else's galaxy or paintings up.
         /// </summary>
         void ClaimDeviceData()
         {
@@ -235,6 +235,7 @@ namespace CosmicShore.Core
             {
                 CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] This device's saved data belongs to another player - dropping it before loading.");
                 LocalCloudDataCache.DeleteAll();
+                VoyageStore.ForgetDevice();
                 PaintingProgressStore.ForgetDevice();
             }
             DeviceDataOwner.Write(playerId);

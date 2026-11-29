@@ -52,6 +52,17 @@ namespace CosmicShore.Core
             }
         }
 
+        /// <summary>Drops this device's galaxy without telling the cloud: it belongs to another player
+        /// (<see cref="DeviceDataOwner"/>). The next <see cref="AttachCloud"/> takes the signed-in player's copy.</summary>
+        public static void ForgetDevice()
+        {
+            s_repo = null;
+            _state = null;
+            PlayerPrefs.DeleteKey(Key);
+            PlayerPrefs.DeleteKey(TicksKey);
+            PlayerPrefs.Save();
+        }
+
         static void PushToCloud(string json, long ticks)
         {
             if (s_repo == null) return;
