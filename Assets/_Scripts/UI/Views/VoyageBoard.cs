@@ -112,7 +112,9 @@ namespace CosmicShore.UI
         /// Rev 138 Board gives the quay the whole page (Docs/MENU_REDESIGN_B.md section 231).</summary>
         public bool ShowsStrip => false;
 
-        /// <summary>The difficulty picked for the open voyage (its pilot's recommendation until another is picked).</summary>
+        /// <summary>The difficulty the open voyage sails at: its pilot's recommendation, which nobody changes (Shombith,
+        /// 2026-11-29: "the recommended difficulty will only take effect, we cannot change it"). A friend holds the
+        /// host's (<see cref="Follow"/>).</summary>
         public int Difficulty => _difficulty;
 
         /// <summary>The voyage open now, or null.</summary>
@@ -318,7 +320,7 @@ namespace CosmicShore.UI
             _open = open >= 0 && open < _offers.Count ? open : -1;
             _pick = pick;
             var shown = Open;
-            // The difficulty is the pilot's until the crew picks another; a new voyage starts on its own.
+            // The difficulty is the pilot's recommendation; a friend following a host keeps the host's until another opens.
             string key = shown == null ? null : shown.Title + "|" + shown.Pilot;
             if (key != _difficultyFor)
             {
@@ -344,7 +346,7 @@ namespace CosmicShore.UI
             if (index < 0) return false;
             if (index != _open) Pick(index);
             if (_open != index) return false;
-            SetDifficulty(difficulty);
+            HoldDifficulty(difficulty);
             ShowPage(page);
             return true;
         }
@@ -367,15 +369,16 @@ namespace CosmicShore.UI
         /// <summary>Pick offer <paramref name="index"/> (a portrait, a crew card, a place on the map).</summary>
         public void Pick(int index) => _pick?.Invoke(index);
 
-        /// <summary>The crew picked another difficulty for the open voyage (1-9).</summary>
-        public void SetDifficulty(int difficulty)
+        /// <summary>Sail the open voyage at the host's difficulty (1-9): a friend's board follows the host's, which is the
+        /// host's recommendation. Nobody picks one.</summary>
+        void HoldDifficulty(int difficulty)
         {
             _difficulty = VoyageDifficulty.Clamp(difficulty);
             if (_page == Page.Voyage) _brief.Show(Open, _difficulty, replay: false);
             _sea.Redraw();
         }
 
-        /// <summary>Set sail with the open voyage at the picked difficulty.</summary>
+        /// <summary>Set sail with the open voyage at its recommended difficulty.</summary>
         public void SetSail()
         {
             var open = Open;

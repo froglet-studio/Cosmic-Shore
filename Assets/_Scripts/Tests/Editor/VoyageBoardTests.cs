@@ -191,14 +191,18 @@ namespace CosmicShore.Tests
                 CollectionAssert.Contains(texts, TemplateText.Fill(lines.BriefRecommended, "pilot", "Oriel Vance", "difficulty", "4"));
                 CollectionAssert.Contains(texts, TemplateText.Fill(lines.BriefCrystals, "pay", "40", "element", lines.ElementMass));
                 CollectionAssert.Contains(texts, lines.BriefReady);
-                board.SetDifficulty(8);
-                Assert.AreEqual(8, board.Difficulty);
-                string at8 = VoyageDifficulty.PayAt(40, 4, 8).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                CollectionAssert.Contains(Texts(host), TemplateText.Fill(lines.BriefCrystals, "pay", at8, "element", lines.ElementMass));
-                board.SetDifficulty(42);
-                Assert.AreEqual(VoyageDifficulty.Max, board.Difficulty, "the difficulty stays inside 1-9");
+                // The difficulty is the recommendation and nobody changes it (Shombith, 2026-11-29): its levels are a gauge.
+                Assert.AreEqual(4, board.Difficulty);
+                int levels = 0;
+                foreach (var t in host.GetComponentsInChildren<Transform>(true))
+                {
+                    if (t.name.Length != 6 || !t.name.StartsWith("Level", System.StringComparison.Ordinal) || !char.IsDigit(t.name[5])) continue;
+                    levels++;
+                    Assert.IsNull(t.GetComponent<UnityEngine.UI.Button>(), t.name + " is a gauge, not a button");
+                }
+                Assert.AreEqual(VoyageDifficulty.Max - VoyageDifficulty.Min + 1, levels, "the gauge shows every level 1-9");
 
-                // Your Ark: no squad book and no lobby, so the squad view; Set sail sails at the picked difficulty.
+                // Your Ark: no squad book and no lobby, so the squad view; Set sail sails at the recommended difficulty.
                 board.ShowPage(VoyageBoard.Page.Ark);
                 Assert.IsTrue(board.OnSquadScreen);
                 texts = Texts(host);
@@ -206,7 +210,7 @@ namespace CosmicShore.Tests
                 CollectionAssert.Contains(texts, lines.CardSetSail);
                 Assert.IsFalse(board.Ark.PickerOpen);
                 board.SetSail();
-                Assert.AreEqual(VoyageDifficulty.Max, sailedAt);
+                Assert.AreEqual(4, sailedAt, "a voyage sails at its recommended difficulty");
 
                 // Back from Your Ark is the quay (Rev 138 Flow); from the voyage page, one page back.
                 board.StepBack();

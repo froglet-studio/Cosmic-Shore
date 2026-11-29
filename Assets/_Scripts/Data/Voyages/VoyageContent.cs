@@ -480,7 +480,7 @@ namespace CosmicShore.Data
         public string From;
         /// <summary>Where it ends (a location id).</summary>
         public string To;
-        /// <summary>The difficulty it is offered at, 1-9 (the crew may pick another; the sea's danger follows it).</summary>
+        /// <summary>The difficulty it sails at, 1-9 (nobody picks another since 2026-11-29; the sea's danger follows it).</summary>
         public int Difficulty = 2;
         /// <summary>The cells the leg flies, 1-6.</summary>
         public int Cells = 1;
