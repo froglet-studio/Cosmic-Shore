@@ -20,6 +20,9 @@ namespace CosmicShore.Gameplay
         Bank = 1,
         /// <summary>Let the hull's own pilot hunt crystals.</summary>
         Seek = 2,
+        /// <summary>Fly to the run's goal for this seat (<see cref="ArkEscortPilot.GoalOf"/>): a Bounty's rival hull or
+        /// her open Ark, a core's nucleus or its retake crew (<c>VoyageRun.Duties</c>). The role still presses.</summary>
+        Goal = 3,
     }
 
     public sealed class ArkEscortPilot : MonoBehaviour
@@ -39,6 +42,9 @@ namespace CosmicShore.Gameplay
         /// hunt, <c>VoyageRun.Wingmates</c>), asked every frame; null, or <see cref="ArkEscortErrand.None"/>, leaves the
         /// role in charge. The role still ticks (presses its abilities) either way.</summary>
         public Func<ArkEscortPilot, ArkEscortErrand> Errand;
+
+        /// <summary>Where a <see cref="ArkEscortErrand.Goal"/> errand flies this seat, asked every frame it is on.</summary>
+        public Func<ArkEscortPilot, Vector3> GoalOf;
         CellRuntimeDataSO _homeCell;
         bool _retargeted;
 
@@ -130,6 +136,7 @@ namespace CosmicShore.Gameplay
             var ctx = _run != null ? _run.Context : null;
             if (ctx == null || !ctx.Ark || _role == null) return transform.position + transform.forward * 100f;
             if (_errand == ArkEscortErrand.Bank) return ctx.AvoidHull(transform.position, ctx.Ark.Position);
+            if (_errand == ArkEscortErrand.Goal && GoalOf != null) return ctx.AvoidHull(transform.position, GoalOf(this));
             return ctx.AvoidHull(transform.position, _role.Steer(ctx));
         }
 
@@ -147,6 +154,7 @@ namespace CosmicShore.Gameplay
             {
                 ArkEscortErrand.Bank => true,      // fly the crystals home to the Ark
                 ArkEscortErrand.Seek => false,     // the hull's own pilot hunts crystals
+                ArkEscortErrand.Goal => GoalOf != null,   // the voyage's duty: a rival hull, her open Ark, the nucleus
                 _ => _role.WantsSteering(ctx),
             });
         }

@@ -110,6 +110,13 @@ namespace CosmicShore.Tests
             var squad = new[] { VesselClassType.Sparrow, VesselClassType.Squirrel, VesselClassType.Dolphin };
             Assert.AreEqual(2.5f, so.Fit("job.salvage.drift", null, squad));
             Assert.AreEqual(0f, so.Fit("job.raid.crystals", null, squad));
+            // The vanilla asks (Shombith, 2026-11-29): Hold (Pumper, Sapper, Nuke) is a full fit, Bounty (Harraser,
+            // Sapper, Nuke) 2.5, Escort (Nuke, Sapper, Enhancer) 2 until a Tiger Moth takes the Enhancer seat.
+            Assert.AreEqual(3f, so.Fit("job.defence.aid", null, squad));
+            Assert.AreEqual(2.5f, so.Fit("job.bounty.crew", null, squad));
+            Assert.AreEqual(2f, so.Fit("escort", null, squad));
+            Assert.AreEqual(2.5f, so.Fit("escort", null,
+                new[] { VesselClassType.Sparrow, VesselClassType.TigerMoth, VesselClassType.Dolphin }));
             Assert.AreEqual(100, so.FitPay(100, 0f));
             Assert.Greater(so.FitPay(100, 3f), so.FitPay(100, 1f));
             Assert.AreEqual("2.5", VoyageArchetypesSO.FitText(2.5f));

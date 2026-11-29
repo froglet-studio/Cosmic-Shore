@@ -161,6 +161,36 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Left of Set sail: what the job pays. Token {pay}.")]
         public string ArkPay = "Pay {pay}";
 
+        [Header("Your Ark: the line-up fit and the crew's swap (Rev 151 D)")]
+        [Tooltip("The fit bar's label over the seats. Blank: no label.")]
+        public string LineUpFit = "LINE-UP FIT";
+        [Tooltip("The fit beside its label. Token {fit} (0 to 3, in halves).")]
+        public string LineUpFitValue = "{fit} / 3";
+        [Tooltip("What the fit adds to the pay, after the fit. Token {percent}. Blank: no line.")]
+        public string LineUpFitPay = "+{percent}% pay";
+        [Tooltip("At the fit bar's right: how a seat is met. Blank: no line.")]
+        public string LineUpFitHow = "A primary fills a seat, a secondary half";
+        [Tooltip("The label in a seat's pilot box. Tokens {pilot}, {seat}.")]
+        public string SeatSays = "{pilot}  ·  {seat}";
+        [Tooltip("{seat} in the pilot box of your own seat.")]
+        public string SeatYou = "You";
+        [Tooltip("{seat} in the pilot box of another seat. Token {n} (1 to 3).")]
+        public string SeatNumber = "Seat {n}";
+        [Tooltip("What the pilot of the seat the crew would change says. Tokens {old}, {vessel}, {archetype}.")]
+        public string SwapSay = "A {old} won't fill the {archetype} seat. Give me the {vessel} and I'll take it.";
+        [Tooltip("What that pilot says once the swap is made. Tokens {vessel}, {archetype}.")]
+        public string SwapTaken = "{vessel} it is. I'll hold the {archetype} seat.";
+        [Tooltip("What that pilot says when you keep their vessel. Token {vessel}.")]
+        public string SwapKept = "{vessel} it is, then. I'll do what I can.";
+        [Tooltip("On the ghost card under the vessel: the seat it fills and the fit it adds. Tokens {archetype}, {gain}.")]
+        public string SwapGain = "{archetype}  ·  +{gain}";
+        [Tooltip("On the ghost card: press it to swap.")]
+        public string SwapIn = "Swap in";
+        [Tooltip("Under the ghost card: keep the seat as it is.")]
+        public string SwapKeep = "KEEP";
+        [Tooltip("Where the ghost card stood, once swapped: put the seat back.")]
+        public string SwapUndo = "UNDO SWAP";
+
         [Header("Pilots")]
         [Tooltip("Over the pilots list. Tokens {seat}, {voyage}.")]
         public string PilotsKicker = "{seat}  ·  PILOT FOR {voyage}";

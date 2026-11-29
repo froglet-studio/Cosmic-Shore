@@ -9609,3 +9609,53 @@ right, Back and the Lime call to action), in the board's own units fitted to the
   words. Not seen in Amoebius: pressing a seat's hull or face on Your Ark (Amoebius did not take the press on the clear
   hit area; Change wingmate opened Pilots). Not yet opened in the Unity editor.
 
+## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, built: "Builld it")
+
+(Section 241 is Rev 149's, on its own branch.)
+
+**Asked**: Shombith's words above, on Rev 150.
+
+**On the canvas** (Frogma v2, Voyages tab, Rev 151; copy `Docs/MenuRedesignB/board/R151D.dc.html`): **D**, Your Ark on
+The Tollmoor Crossing. C's fit bar over the seats and C's ghost card beside seat 2 (Tiger Moth, Enhancer +0.5, press to
+swap, Keep under it). Each seat holds B's dialogue box inside it: the pilot's avatar, name and seat, and their line.
+Seat 2's pilot speaks the swap ("A Squirrel won't shore up her prisms..."); after Swap the seat becomes the Tiger Moth,
+the bar grows to 2.5 and the line becomes "Tiger Moth it is..."; Keep closes the ghost card and the pilot agrees.
+
+**Differs from the build**: Your Ark gains the fit bar, a pilot line per seat (authored words per pilot and per
+swap) and the ghost card, read from `VoyageArchetypesSO.Fit` and the best swap among the owned six.
+
+**Built** (2026-11-29, Shombith: "Builld it"; branch `claude/project-thread-qh5lme`): `VoyageArkPage` stands the fit bar
+at the page's 56 (words) and 84 (bar), the seats 440 wide at 80, 580 and 1320 from 114, a pilot box in each seat
+(portrait 64 x 76, "NAME  ·  SEAT", the line), and `VoyageSwapCard` at 1070, 154 with Keep 270 under it and Undo swap
+in its place once swapped. The advice is `VoyageSwapAdvice.Best` (only a swap that raises the fit; AI seats before
+yours; an AI seat only takes a vessel the voyage AI flies). Every word is a `VoyageQuaySO` field. Kept from the build
+and not on the board: the mood and its reason under the pilot box, and the element beside the vessel's name. Amoebius
+sheets in `/mnt/project-files/voyages-rev151/`.
+
+## 243. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, mixed: Rev 151 D)
+
+**Asked** (Shombith, 2026-11-29, on the vanilla squad redesign): "YOu can start swap per types screen UI mockup as
+well." The voyages were redesigned around the six vessels every player owns (Squirrel, Sparrow, Dolphin, Thresher,
+Tiger Moth, Swordfish; default line-up Sparrow, Squirrel, Dolphin), each type asking for three archetype seats
+(`Docs/Voyages/ARCHETYPES.md` §3, PR #2442 into `voyages`).
+
+**On the canvas** (Frogma v2, Voyages tab, "Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage
+type, for the vanilla six"; copies in `Docs/MenuRedesignB/board/R150*.dc.html`). Every option is Your Ark as built
+(Rev 146 A) on The Tollmoor Crossing (Escort: Nuke, Sapper, Enhancer), where the default line-up fits 2 and Tiger Moth
+for Squirrel makes it 2.5:
+- **Compare**: the swap on each type, drawn as A. Salvage (Glassmere) keeps the line-up at 2.5; Escort Tiger Moth for
+  Squirrel, 2 to 2.5; Bounty against The Rusted Grin, Tiger Moth for Dolphin (the Enhancer counter), 1.5 to 2; Hold at
+  Ironmouth, Swordfish for Dolphin (the Sparrow builds), 2 to 2.5.
+- **A, on the seat (recommended)**: the offer sits in the seat it changes, under its vessel, with Swap and Keep; after
+  either, one line with Undo. Read where it acts, and nothing new elsewhere on the screen.
+- **B, the pilot says it**: the seat's pilot speaks the swap in one line across the seats, with Swap and Keep.
+- **C, the fit meter**: the line-up's fit as a bar over the seats; the swap is a ghost card beside the seat, pressed
+  to swap, and the bar grows.
+- **Notes**: the rule (at most one swap, to the vessel in your hangar that raises the fit most, never a locked one).
+
+**Differs from the build**: Your Ark has no recommendation today. The asks and fits it would read already exist
+(`VoyageArchetypesSO.AskOf` / `Fit`), so the build is the offer on the seat and its words as authored fields.
+
+**Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
+avatar and everything." Drawn as Rev 151 D (section 242).
+
