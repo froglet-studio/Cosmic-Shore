@@ -8,16 +8,18 @@ boards, revision 2, on the "Menu Redesign B" canvas).
         ArkView.prefab   the Ark's five tabs (ArkTabsView: CONVERTER, SQUADS, DECOR - Shombith, 2026-10-27; ARTIFACTS -
                          Garrett, 2026-10-27; PILOTS - Garrett, 2026-11-12) and
                          their pages:
-                         CONVERTER, the overlay over the converter's 3D picture: the title band, the recipe panel
-                         (four ConverterRecipeRows in fly-in order, the Omni block), and the converter bar
-                         (the run's clock, four segments with their sparks, CONVERT with the sweep);
-                         SQUADS (SquadsPage): the player's squads (up to four, made and joined), the selected
-                         squad's three squad mates with their vessel, element, pilot and artifact, NEW / JOIN /
-                         DELETE, PLAY into Arcade / Arena / Mission, and the join list of friends' open seats;
-                         PILOTS (ArkPilotsPage, section 92.1): the crew, one cell a pilot with the close-up of their
-                         callsign's scene; a press opens that pilot's profile page (author_menu_pilot_profile.py);
-                         ARTIFACTS (ArkArtifactsPage): the player's artifacts, the picked one's four element tracks
-                         with RAISE (its own crystals) and OMNI, and the profile's five crystal balances;
+                         CONVERTER, the overlay over Garrett's live combine (section 248): the Combine panel on the
+                         right - the player's four elemental balances (ConverterBalance, fly-in order), the Make
+                         amount with - and +, CONVERT with the sweep under it, the omni held and the line;
+                         SQUADS (ArkSquadsScreen, section 246): the window's ground; the screen is built at runtime
+                         (the squads, the active squad's three seats and the pick strip, the Voyage window's kit);
+                         PILOTS (ArkCrewScreen, section 248, Round 2 design A): the page's ground; the screen is
+                         built at runtime (the pilot's own scene full screen, their facts, the crew as cards along
+                         the foot, their lore, Give to a seat);
+                         ARTIFACTS (ArkArtifactsPage, Rev 140 A, section 231): the room is the screen - an
+                         ArtifactSpot over each artifact on its pedestal and each dark alcove; a pick lights it where
+                         it stands, dims the room round it and stands its words beside it on a leader;
+                         FEED IT shows its level, crystals and FEED;
                          DECOR: the banner and hull skins, LOCKED (MenuAvailabilityView) - not open yet
 
     Menu_Main.unity, `ArkScreen/ElementalConverter` (author_elemental_converter.py made it):
@@ -37,6 +39,7 @@ The documents this script owns are re-emitted and validated on every run, --chec
 import argparse
 import importlib.util
 import json
+import math
 import os
 import re
 import sys
@@ -56,14 +59,14 @@ text, label, le, canvas_group = H.text, H.label, H.le, H.canvas_group
 image_node, art_node = A.image_node, A.art_node
 
 VIEW = "ArkView"
-S = dict(view=C.script("ElementalConverterView"), row=C.script("ConverterRecipeRow"),
+S = dict(view=C.script("ElementalConverterView"), balance=C.script("ConverterBalance"),
          button=K.kit_script("KitButton"), kt=K.kit_script("KitText"), entrance=K.kit_script("KitEntrance"),
          ambient=K.kit_script("KitAmbient"), spark=K.kit_script("KitSpark"), tabs=C.script("ArkTabsView"),
-         squads=C.script("SquadsPage"), squad_row=C.script("SquadRowView"), mate=C.script("SquadMateCard"),
+         squads=C.script("ArkSquadsScreen"),
          availability=C.script("MenuAvailabilityView"), text_tab=K.kit_script("KitTextTab"),
-         chip=C.script("SquadPickChip"), nanobots=C.script("SquadNanobotSwap"), artifacts=C.script("ArkArtifactsPage"),
-         pilots=C.script("ArkPilotsPage"), morale=C.script("CrewMoraleScreen"))
-C.STUB_KIND.update({"recipe": (114, S["row"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
+         artifacts=C.script("ArkArtifactsPage"),
+         pilots=C.script("ArkCrewScreen"), morale=C.script("CrewMoraleScreen"), spot=C.script("ArtifactSpot"), locked=C.script("ArkLockedRoom"))
+C.STUB_KIND.update({"balance": (114, S["balance"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
 
 ORDER = ("Space", "Charge", "Mass", "Time")       # OmniCombineCore.Order: the fly-in order
 CRYSTAL = {k: K.meta_guid(f"Assets/_Graphics/Codex/ethirion_{k.lower()}.png") for k in ORDER}
@@ -78,13 +81,6 @@ def c(node_key, comp):
     return lambda ctx: ctx.c(node_key, comp)
 
 
-def filled_image(color):
-    """An Image, Filled Horizontal from the left, empty."""
-    base = K.image(color)
-    return lambda ctx, go: base(ctx, go).replace("  m_Type: 0\n", "  m_Type: 3\n").replace(
-        "  m_FillMethod: 4\n", "  m_FillMethod: 0\n").replace("  m_FillAmount: 1\n", "  m_FillAmount: 0\n")
-
-
 def title_band(root, key="Title", heading="Elemental converter",
                line="Space, Charge, Mass and Time combine into one omni crystal."):
     band = root.child(N(key, "Title", TL(40, 108, 514, 116)))
@@ -95,88 +91,70 @@ def title_band(root, key="Title", heading="Elemental converter",
     label(band.child(N(f"{key}/Line", "Line", TL(22, 84, 480, 20))), line, "BodySmall", "NeutralLightest")
 
 
-def recipe_row(panel, i, name):
-    k = f"Recipe/{name}"
-    row = panel.child(N(k, name, TL(26, 58 + i * 104, 386, 92)))
-    fill = row.child(N(f"{k}/Fill", "Fill", STRETCH))
-    fill.add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceVeryDark"), K.kit_sprite("kit_sliver10_fill"), True))
-    bord = row.child(N(f"{k}/Border", "Border", STRETCH))
-    bord.add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceDark"), K.kit_sprite("kit_sliver10_line1"), True))
-    label(row.child(N(f"{k}/Numeral", "Numeral", TL(14, 22, 64, 48))), f"{i + 1:02d}", "H1", "NeutralLightest")
-    art = art_node(row, f"{k}/Art", "Art", TL(84, 18, 56, 56), CRYSTAL[name], preserve=True)
-    art.add("bob", 114, lambda ctx, go: M.ambient("Float", period=1.2, amplitude=4)(ctx, go).replace(
-        "  m_Enabled: 1\n", "  m_Enabled: 0\n", 1))
-    label(row.child(N(f"{k}/Name", "Name", TL(158, 18, 150, 30))), name, "H3", "TextLight")
-    st = row.child(N(f"{k}/State", "State", TR(14, 24, 110, 16)))
-    label(st, "Ready", "Label", "NeutralLightest", align="right")
-    image_node(row, f"{k}/Track", "Track", TL(158, 58, 214, 3), "SurfaceDark")
-    bar = row.child(N(f"{k}/Bar", "Bar", TL(158, 58, 214, 3)))
-    bar.add("cr", 222, K.canvas_renderer()).add("img", 114, filled_image(tok("ControlActive")))
-    row.add("row", 114, lambda ctx, go: mono(go, S["row"],
-            f"  theme: {K.ref(11400000, K.THEME, 2)}\n  stateText: {ref(ctx.c(f'{k}/State', 'kt'))}\n"
-            f"  fill: {ref(ctx.c(f'{k}/Bar', 'img'))}\n  border: {ref(ctx.c(f'{k}/Border', 'img'))}\n"
-            f"  art: {ref(ctx.c(f'{k}/Art', 'img'))}\n  bob: {ref(ctx.c(f'{k}/Art', 'bob'))}\n"))
+# The converter's overlay over Garrett's live combine (Round 2, section 248; Shombith, 2026-11-29: "the bleeding edge
+# convert animation in the middle with the omni crystal and then the C - combine panel how it is used. None of the
+# crystals should clip in the UI"): the picture is the combine, framed by ElementalConverterView inside its clearArea
+# (x 0.28-0.72, y 0.07-0.81 of the screen: centred, Shombith 2026-11-29 "on the middle of the screen"), so nothing is laid over it. The Combine panel stands on the right, past
+# PANEL_LEFT_MAX: the four balances, the Make amount with - and +, CONVERT, the omni held and the line.
+PANEL_W, PANEL_H, PANEL_RIGHT, PANEL_PAD = 440, 620, 56, 28
+PANEL_INNER = PANEL_W - 2 * PANEL_PAD
+ROW_Y0, ROW_H, ROW_ART = 64, 60, 40
+RULE_Y = ROW_Y0 + 4 * ROW_H + 10
+MAKE_Y, STEP = RULE_Y + 22, 48
+CONVERT_Y = MAKE_Y + STEP + 24
+OMNI_Y = CONVERT_Y + 80
+LINE_Y = OMNI_Y + 62
+PANEL_LEFT_MAX = 0.72           # ElementalConverterView.clearArea's right edge: the combine stays left of it
+FOOT_CEILING = 270              # kept for the self-test's name; the panel is not at the foot any more
 
 
-def recipe_panel(root):
-    pn = root.child(N("Recipe", "Recipe", TR(40, 108, 438, 760)))
-    pn.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=1))
-    C.frame(pn, "Recipe/Frame", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.92)
-    pn.child(M.panel_sea_node("Recipe/Grid"))
-    M.bracket_nodes(pn, "Recipe/Bracket")
-    C.section_label(pn, "Recipe/Caption", "Caption", "Recipe", TL(26, 26, 200, 18))
-    label(pn.child(N("Recipe/Merged", "Merged", TR(26, 26, 220, 18))), "0 of 4 merged", "Label", "NeutralLightest",
-          align="right")
+def panel(x, y, w, h):
+    """A rect inside the Combine panel, from its top left."""
+    return TL(x, y, w, h)
+
+
+def panel_item(parent, k, name, y, art_guid, art_size, count_w=150):
+    item = parent.child(N(k, name, panel(PANEL_PAD, y, PANEL_INNER, ROW_H)))
+    art_node(item, f"{k}/Art", "Art", TL(0, (ROW_H - art_size) // 2, art_size, art_size), art_guid, preserve=True)
+    label(item.child(N(f"{k}/Name", "Name", TL(art_size + 14, (ROW_H - 24) // 2, PANEL_INNER - art_size - 14 - count_w, 24))),
+          name, "Body", "NeutralLightest")
+    label(item.child(N(f"{k}/Count", "Count", TL(PANEL_INNER - count_w, (ROW_H - 40) // 2, count_w, 40))), "0", "Data",
+          "TextLight", align="right")
+    return item
+
+
+def converter_overlay(root):
+    f = root.child(N("Foot", "Panel", R((1, 0.5), None, (-PANEL_RIGHT, 0), (PANEL_W, PANEL_H), (1, 0.5))))
+    f.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise"))
+    glass(f, sliver=14)
+    C.section_label(f, "Foot/Caption", "Caption", "Combine", TL(PANEL_PAD, 26, PANEL_INNER, 18))
     for i, name in enumerate(ORDER):
-        recipe_row(pn, i, name)
-    image_node(pn, "Recipe/RuleLeft", "RuleLeft", TL(26, 486, 150, 1), "SurfaceDark")
-    image_node(pn, "Recipe/RuleRight", "RuleRight", TR(26, 486, 150, 1), "SurfaceDark")
-    label(pn.child(N("Recipe/Makes", "Makes", TL(176, 477, 86, 18))), "Makes", "Label", "NeutralLightest",
-          align="center")
-    om = pn.child(N("Recipe/Omni", "Omni", TL(26, 516, 386, 216)))
-    om.add("cg", 225, lambda ctx, go: canvas_group(True)(ctx, go).replace("  m_Alpha: 1\n", "  m_Alpha: 0.35\n"))
+        k = f"Foot/{name}"
+        panel_item(f, k, name, ROW_Y0 + i * ROW_H, CRYSTAL[name], ROW_ART)
+        f.children[-1].add("balance", 114, lambda ctx, go, k=k: mono(go, S["balance"],
+                           f"  art: {ref(ctx.c(f'{k}/Art', 'img'))}\n  countText: {ref(ctx.c(f'{k}/Count', 'kt'))}\n"
+                           f"  nameText: {ref(ctx.c(f'{k}/Name', 'kt'))}\n  beam: {{fileID: 0}}\n"))
+    image_node(f, "Foot/Rule", "Rule", panel(PANEL_PAD, RULE_Y, PANEL_INNER, 1), "NeutralLightest", alpha=0.3)
+    make = f.child(N("Foot/Make", "Make", panel(PANEL_PAD, MAKE_Y, PANEL_INNER, STEP)))
+    art_node(make, "Foot/Make/Art", "Art", TL(0, (STEP - ROW_ART) // 2, ROW_ART, ROW_ART), OMNI, preserve=True)
+    label(make.child(N("Foot/Make/Word", "Word", TL(ROW_ART + 14, (STEP - 24) // 2, 140, 24))), "Make", "Body",
+          "NeutralLightest")
+    small_button(make, "Foot/Make/Minus", "Minus", "-", TL(PANEL_INNER - 3 * STEP - 8, 0, STEP, STEP))
+    label(make.child(N("Foot/Make/Amount", "Amount", TL(PANEL_INNER - 2 * STEP - 4, (STEP - 40) // 2, STEP, 40))), "1",
+          "Data", "TextLight", align="center")
+    small_button(make, "Foot/Make/Plus", "Plus", "+", TL(PANEL_INNER - STEP, 0, STEP, STEP))
+    om = f.child(N("Foot/Omni", "Omni", panel(PANEL_PAD, OMNI_Y, PANEL_INNER, ROW_H)))
+    art_node(om, "Foot/Omni/Art", "Art", TL(0, (ROW_H - 44) // 2, 44, 44), OMNI, preserve=True)
+    label(om.child(N("Foot/Omni/Name", "Name", TL(58, (ROW_H - 24) // 2, 200, 24))), "Omni held", "Body", "NeutralLightest")
+    label(om.child(N("Foot/Omni/Count", "Count", TL(PANEL_INNER - 150, (ROW_H - 40) // 2, 150, 40))), "0", "Data",
+          "TextLight", align="right")
     om.add("pop", 114, M.entrance("Pop", play_on_enable=False, duration=M.CEREMONY))
-    fill = om.child(N("Recipe/Omni/Fill", "Fill", STRETCH))
-    fill.add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceVeryDark"), K.kit_sprite("kit_sliver10_fill"), True))
-    bord = om.child(N("Recipe/Omni/Border", "Border", STRETCH))
-    bord.add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceDark"), K.kit_sprite("kit_sliver10_line1"), True))
-    art = art_node(om, "Recipe/Omni/Art", "Art", TL(26, 58, 100, 100), OMNI, preserve=True)
-    label(om.child(N("Recipe/Omni/Name", "Name", TL(146, 66, 220, 30))), "Omni crystal", "H3", "TextLight")
-    label(om.child(N("Recipe/Omni/Line", "Line", TL(146, 100, 220, 48))), "Forms when all four elements have merged.",
-          "BodySmall", "NeutralLightest", valign="top", wrap=True)
+    line = f.child(N("Foot/Line", "Line", panel(PANEL_PAD, LINE_Y, PANEL_INNER, 44)))
+    label(line, "1 of each element makes 1 Omni", "BodySmall", "NeutralLightest", align="center")
 
-
-SEG_X, SEG_W, SEG_GAP = 248, 150, 6
-BAR_W, BAR_H = 1120, 112
-
-
-def converter_bar(root):
-    bar = root.child(N("Bar", "Bar", R((0.5, 0), None, (0, 68), (BAR_W, BAR_H), (0.5, 0))))
-    bar.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=2))
-    C.frame(bar, "Bar/Frame", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.92)
-    M.bracket_nodes(bar, "Bar/Bracket")
-    label(bar.child(N("Bar/Status", "Status", TL(28, 22, 200, 16))), "Ready", "Label", "NeutralLightest")
-    label(bar.child(N("Bar/Clock", "Clock", TL(28, 44, 210, 40))), "00:00 / --:--", "H2", "TextLight")
-    for i, name in enumerate(ORDER):
-        x = SEG_X + i * (SEG_W + SEG_GAP)
-        k = f"Bar/Seg{name}"
-        image_node(bar, f"{k}Track", f"Seg{name}Track", TL(x, 42, SEG_W, 4), "SurfaceDark")
-        seg = bar.child(N(k, f"Seg{name}", TL(x, 42, SEG_W, 4)))
-        seg.add("cr", 222, K.canvas_renderer()).add("img", 114, filled_image(tok("ControlActive"))) \
-            .add("mask", 114, A.rect_mask())
-        sg = seg.child(N(f"{k}/SparkGroup", "SparkGroup", STRETCH))
-        sg.add("cg", 225, canvas_group(False))
-        sp = sg.child(N(f"{k}/Spark", "Spark", R((0, 0), (0, 1), (-48, 0), (48, 0), (0, 0.5))))
-        sp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, K.kit_sprite("kit_spark"))) \
-            .add("sp", 114, M.spark_body(False, period=1.8, delay=0.3 * i))
-        label(bar.child(N(f"Bar/Label{name}", f"Label{name}", TL(x, 60, SEG_W, 16))), name, "Label", "NeutralLightest")
-    w, h = K.button_size("CONVERT")
-    w = max(w, 210)
-    holder = bar.child(N("Bar/Convert", "Convert", R((1, 0.5), None, (-28, 0), (w, h), (1, 0.5))))
+    _, h = K.button_size("CONVERT")
+    holder = f.child(N("Convert", "Convert", panel(PANEL_PAD, CONVERT_Y, PANEL_INNER, h)))
+    holder.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=1))
     holder.children.append(P.Inst("ConvertButton", "KitButton", "ConvertButton", STRETCH,
                                   K.button_mods("KitButton", "Purchase", True, "CONVERT"),
                                   added=[("mask", 114, A.rect_mask())], added_nodes=[C.sweep_node()]))
@@ -191,23 +169,20 @@ def converter_bar(root):
 # PILOTS (Garrett, 2026-11-12: "use the full size art for each pilot's profile page in the ark"; section 92.1): the crew,
 # each pilot a door to their profile page. Between Squads and Artifacts, the order of a squad mate's cards.
 TABS = ("Converter", "Squads", "Pilots", "Artifacts", "Decor")
-LOCKED_TABS = {"Decor"}                       # MenuAvailability.Locked: refuses with the sting and "Not open yet."
+# No tab refuses its press any more: ARTIFACTS and DECOR open on their room, veiled, with one line and nothing to press
+# (Shombith, 2026-11-29, Round 2: "Artifacts and decors are cool"; section 247). A tab here would refuse again
+# (MenuAvailability.Locked: the sting and "Not open yet.").
+LOCKED_TABS = set()
+# The locked rooms: tab -> (ArkRoom value, the one line). Taking a tab out gives it its page back (ARTIFACTS: Rev 140 A).
+LOCKED_ROOMS = {"Artifacts": (3, "The vault opens later"), "Decor": (5, "The window room opens later")}
+LOCKED_ROOM_VEIL = 0.45   # the room behind a locked tab, dimmed (under VEIL_ALPHA: the room still reads)
 TAB_Y, TAB_H = 108, 52
-MAX_SQUADS, SEATS, JOIN_ROWS = 4, 3, 6        # SquadBook.MaxSquads, SavedSquad.SlotCount, the join list's rows
-PICKS = ("Vessel", "Element", "Pilot", "Artifact")   # a card's four rows
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
+# The fleet's prefabs: the live hangar (Round 3 A) reads each hull's four ability icons from its own HUD.
+VESSEL_PREFABS = K.meta_guid("Assets/_SO_Assets/Vessel Prefab Container.asset")
+# The hulls' 2D flipbooks (author_ark_squad_flipbooks.py): wings beat, abilities play, the domain takes the set's colour.
+SQUAD_FLIPBOOKS = K.meta_guid("Assets/_SO_Assets/Ark/ArkSquadFlipbooks.asset")
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
-CARD_ART = K.meta_guid("Assets/_SO_Assets/UI/HangarCardArt.asset")                  # the Hangar's hull renders
-COLOR_SET = K.meta_guid("Assets/_SO_Assets/Color Palettes/PhoticColorSetSO.asset")  # the domains' colours
-DOMAIN_ORDER = (("Jade", 1), ("Ruby", 2), ("Gold", 4))                                 # Domains values
-# The deck (Rev 31): the list down the left, the cards in a fan to its right, the picker under them in Make squad.
-LIST_X, LIST_Y, LIST_W, LIST_H = 40, 176, 360, 864
-COL_X, COL_W = 430, 1450                       # the deck's column, right of the list
-DECK_Y, DECK_H, DECK_PIVOT_X = 270, 700, 1155  # the cards' parent; Make squad scales it about (1155, top)
-CARD_W, CARD_H = 350, 600
-CARDS = ((DECK_PIVOT_X, 12, 0), (DECK_PIVOT_X - 380, 30, 6), (DECK_PIVOT_X + 380, 30, -6))   # centre x, top, z degrees
-PICKER_Y, BAR_Y = 780, 996
-VESSEL_TILES, PILOT_CHIPS, ELEMENT_CHIPS, ARTIFACT_CHIPS = 7, 5, 4, 8
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,()!?/-]*[A-Za-z0-9.!?)]$|^[A-Za-z0-9]$")
 
 
@@ -246,13 +221,58 @@ TOP_BAR = 84
 def page_backdrop(page, key):
     """The veil and the sea behind a page that has no 3D picture of its own (Shombith 2026-10-27, of the Squads tab
     showing the game world straight through: "Ark no sea line"). First under the page, so its content draws over it;
-    the page's CanvasGroup hides it with the page. The converter keeps its picture and draws none."""
+    the page's CanvasGroup hides it with the page. Only DECOR draws it now: the converter, SQUADS and ARTIFACTS each
+    show their room of the Ark behind them (ElementalConverterView's picture), and a veil there hid it (Shombith,
+    2026-11-12: "why are the old UI images on top of our newly created Ark")."""
     under_bar = R((0, 0), (1, 1), (0, -TOP_BAR / 2), (0, -TOP_BAR))
     veil = page.child(N(f"{key}/Backdrop", "Backdrop", under_bar))
     veil.add("cr", 222, K.canvas_renderer()) \
         .add("img", 114, K.image(tok("SurfaceBlack", WINDOW_BACKDROP_ALPHA), raycast=True)) \
         .add("th", 114, H.themed("SurfaceBlack", WINDOW_BACKDROP_ALPHA))
     page.children.append(M.window_sea_node(f"{key}/Sea", "Sea", under_bar))
+
+
+EDGE = 40   # the boards' margin, left and right
+# The tabs with no room behind them: the veil and the sea lines (validate_tabs holds both ways). None since the room
+# stills (section 247): SQUADS stands on the hangar still, DECOR on its window room, PILOTS on the bench (Rev 99 C).
+VEILED = set()
+# The boards' glass (R67Ark / R86ArtifactsAB `.glass`: rgba(0,4,31,.62), SurfaceVeryDark at 62 %): the room reads through.
+GLASS_ALPHA = 0.62
+BUTTON_GLASS_ALPHA = 0.55   # the boards' `.def` button: rgba(0,4,31,.55)
+SHADE_TOP, SHADE_TOP_ALPHA = 238, 0.72         # the boards' gradient over the room: SurfaceBlack .72 at the top to 0 at 22 %,
+SHADE_FOOT, SHADE_FOOT_ALPHA = 324, 0.7        # and 0 at 70 % to .7 at the foot, so the words up there and down here read
+
+
+def glass(node, sliver=10, alpha=GLASS_ALPHA):
+    """The board's glass under `node`'s own drawing: SurfaceVeryDark at `alpha`, first child, so a kit row's or a
+    button's own fill (the theme's 12 % tint) and border draw over it."""
+    g = N(f"{node.key}/Glass", "Glass", STRETCH)
+    g.add("cr", 222, K.canvas_renderer()) \
+        .add("img", 114, K.image(tok("SurfaceVeryDark", alpha), K.kit_sprite(f"kit_sliver{sliver}_fill"), True)) \
+        .add("th", 114, H.themed("SurfaceVeryDark", alpha))
+    node.children.insert(0, g)
+    return node
+
+
+def glass_panel(parent, key, name, r):
+    """A glass panel (the boards' `.glass sl`): the 14 slivered fill at GLASS_ALPHA and its hairline."""
+    pn = parent.child(N(key, name, r))
+    H.framed(pn, f"{key}/Frame", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=GLASS_ALPHA)
+    return pn
+
+
+def page_ground(page, key, veiled):
+    """What a page stands on: the veil and the sea (a tab in `veiled`, no room behind it), or the shade over its room."""
+    (page_backdrop if key in veiled else page_shade)(page, key)
+
+
+def page_shade(page, key):
+    """The boards' shade over the room (no veil: the middle stays clear): darker at the top and the foot only."""
+    top = image_node(page, f"{key}/ShadeTop", "ShadeTop", R((0, 1), (1, 1), (0, 0), (0, SHADE_TOP), (0.5, 1)),
+                     "SurfaceBlack", K.kit_sprite("kit_fade_v"), alpha=SHADE_TOP_ALPHA)
+    top.rot = 180                               # kit_fade_v is clear at its top: turned, it is dark at the screen's top
+    image_node(page, f"{key}/ShadeFoot", "ShadeFoot", R((0, 0), (1, 0), (0, 0), (0, SHADE_FOOT), (0.5, 0)),
+               "SurfaceBlack", K.kit_sprite("kit_fade_v"), alpha=SHADE_FOOT_ALPHA)
 
 
 def stretch_x(left, right, top, h):
@@ -281,328 +301,81 @@ def off(body):
     return lambda ctx, go: body(ctx, go).replace("  m_Enabled: 1\n", "  m_Enabled: 0\n", 1)
 
 
-def kit_row_text(parent, key, name, r, h):
-    """A selectable row (the Hangar's kit_row): a name, a line, the squad's domain and the active mark down its left edge."""
-    row = H.kit_row(parent, key, name, r, h, content_keys=((f"{key}/Title", "tmp"),))
-    row.add("cg", 225, canvas_group(True))
-    image_node(row, f"{key}/Mark", "Mark", TL(0, 14, 3, h - 28), "ControlActive")
-    H.ellipsize(label(row.child(N(f"{key}/Title", "Title", stretch_x(20, 110, 14, 30))), "", "H3", "TextLight"))
-    label(row.child(N(f"{key}/Domain", "Domain", TR(16, 18, 90, 16))), "", "Label", "NeutralLightest", align="right")
-    H.ellipsize(label(row.child(N(f"{key}/Line", "Line", stretch_x(20, 20, 52, 22))), "", "BodySmall", "NeutralLightest"))
-    row.add("row", 114, lambda ctx, go: mono(go, S["squad_row"],
-            f"  button: {ref(ctx.c(key, 'button'))}\n  group: {ref(ctx.c(key, 'cg'))}\n"
-            f"  titleText: {ref(ctx.c(f'{key}/Title', 'tmp'))}\n  lineText: {ref(ctx.c(f'{key}/Line', 'tmp'))}\n"
-            f"  activeMark: {ref(ctx.c(f'{key}/Mark', 'img'))}\n  domainText: {ref(ctx.c(f'{key}/Domain', 'tmp'))}\n"))
-    return row
-
-
 def small_button(parent, key, name, caption, r, variant="Default"):
-    return H.text_button(parent, key, name, caption, r, None, None, None, None, variant=variant)
-
-
-def pick_chip(parent, key, name, r, h, caption="", picture=None, picture_rect=None, line_rect=None, label_rect=None,
-              label_role="ButtonSmall", align="center", line_align="left"):
-    """One SquadPickChip: a kit_row button, its word, an optional picture and second line, and the picked mark."""
-    chip = H.kit_row(parent, key, name, r, h, content_keys=((f"{key}/Label", "tmp"),))
-    chip.add("cg", 225, canvas_group(True))
-    chip.child(N(f"{key}/Picked", "Picked", R((0, 0), (1, 1), (0, 0), (2, 2)))).add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, off(K.image(tok("Selection"), K.kit_sprite("kit_sliver10_line2"), True)))
-    if picture_rect is not None:
-        pic = chip.child(N(f"{key}/Picture", "Picture", picture_rect))
-        pic.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, picture, preserve=True))
-    label(chip.child(N(f"{key}/Label", "Label", label_rect or STRETCH)), caption, label_role, "TextLight", align=align)
-    if line_rect is not None:
-        H.ellipsize(label(chip.child(N(f"{key}/Line", "Line", line_rect)), "", "Label", "NeutralLightest",
-                          align=line_align))
-
-    def body(ctx, go):
-        pic = ref(ctx.c(f"{key}/Picture", "img")) if picture_rect is not None else "{fileID: 0}"
-        line = ref(ctx.c(f"{key}/Line", "tmp")) if line_rect is not None else "{fileID: 0}"
-        return mono(go, S["chip"], f"  button: {ref(ctx.c(key, 'button'))}\n  group: {ref(ctx.c(key, 'cg'))}\n"
-                    f"  label: {ref(ctx.c(f'{key}/Label', 'tmp'))}\n  line: {line}\n  image: {pic}\n"
-                    f"  selectedMark: {ref(ctx.c(f'{key}/Picked', 'img'))}\n")
-    chip.add("chip", 114, body)
-    return chip
-
-
-def squad_list(page):
-    pn = page.child(N("Squads/List", "List", TL(LIST_X, LIST_Y, LIST_W, LIST_H)))
-    pn.add("cg", 225, canvas_group(True))
-    C.section_label(pn, "Squads/List/Caption", "Caption", "Your squads", TL(0, 0, 220, 18))
-    label(pn.child(N("Squads/List/Count", "Count", TR(0, 0, 120, 18))), "0 of 4", "Label", "NeutralLightest", align="right")
-    for i in range(MAX_SQUADS):
-        kit_row_text(pn, f"Squads/List/Row{i}", f"Row{i}", TL(0, 32 + i * 108, LIST_W, 96), 96)
-    small_button(pn, "Squads/List/New", "New", "Make squad", TL(0, LIST_H - 120, LIST_W, 52), "Cta")
-    small_button(pn, "Squads/List/Join", "Join", "Join a friend's squad", TL(0, LIST_H - 60, LIST_W, 52))
-
-
-def squad_header(page):
-    hd = page.child(N("Squads/Head", "Head", TL(COL_X, 176, COL_W, 84)))
-    hd.add("cg", 225, canvas_group(False))
-    label(hd.child(N("Squads/Head/Kicker", "Kicker", TL(0, 0, 800, 16))), "Your squad", "Label", "NeutralLightest")
-    H.ellipsize(label(hd.child(N("Squads/Head/Name", "Name", TL(0, 18, 800, 44))), "", "H1", "TextLight"))
-    H.ellipsize(label(hd.child(N("Squads/Head/Line", "Line", TL(0, 64, 800, 20))), "", "BodySmall", "NeutralLightest"))
-    label(hd.child(N("Squads/Head/DomainCaption", "DomainCaption", TR(3 * 118 + 8, 48, 80, 16))), "Domain", "Label",
-          "NeutralLightest", align="right")
-    for i, (name, _) in enumerate(DOMAIN_ORDER):
-        pick_chip(hd, f"Squads/Head/Domain{name}", f"Domain{name}", TR((2 - i) * 118, 36, 110, 40), 40, name,
-                  K.chrome_sprite("chrome_diamond"), TL(12, 13, 14, 14), label_rect=TL(32, 0, 74, 40))
-
-
-def mate_card(deck, i):
-    k = f"Squads/Deck/Card{i}"
-    cx, top, rot = CARDS[i]
-    card = H.kit_row(deck, k, f"Card{i}", TL(cx - CARD_W // 2, top, CARD_W, CARD_H), CARD_H,
-                     content_keys=((f"{k}/Who", "tmp"),))
-    card.rot = rot
-    card.child(N(f"{k}/Edit", "Edit", R((0, 0), (1, 1), (0, 0), (4, 4)))).add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, off(K.image(tok("Selection"), K.kit_sprite("kit_sliver14_line2"), True)))
-    label(card.child(N(f"{k}/Seat", "Seat", TL(18, 16, 200, 16))), ("Leader", "Rogue One", "Rogue Two")[i], "Label", "NeutralLightest")
-    label(card.child(N(f"{k}/Number", "Number", TR(18, 16, 100, 16))), f"0{i + 1} / 03", "Label", "NeutralLightest", align="right")
-    hull = card.child(N(f"{k}/Hull", "Hull", TL(40, 60, 290, 97)))
-    hull.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, None, preserve=True))
-    bot = hull.child(N(f"{k}/Hull/Bot", "Bot", R((0.5, 0.5), None, (0, 0), (6, 6)), active=False))
-    bot.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE))
-    hull.add("swap", 114, lambda ctx, go: mono(go, S["nanobots"],
-             f"  hull: {ref(ctx.c(f'{k}/Hull', 'img'))}\n  companion: {ref(ctx.c(f'{k}/Figure', 'img'))}\n"
-             f"  botTemplate: {ref(ctx.c(f'{k}/Hull/Bot', 'img'))}\n  botCount: 34\n  seconds: 1.1\n  scatter: 130\n"
-             "  sparkShare: 0.25\n  sparkColor: {r: 1, g: 1, b: 1, a: 1}\n  tintStrength: 0.45\n"))
-    H.ellipsize(label(card.child(N(f"{k}/Who", "Who", TL(18, 318, CARD_W - 36, 30))), "", "H3", "TextLight"))
-    for j, pick in enumerate(PICKS):
-        y = 360 + j * 52
-        image_node(card, f"{k}/{pick}Rule", f"{pick}Rule", TL(18, y, CARD_W - 36, 1), "SurfaceDark")
-        label(card.child(N(f"{k}/{pick}Kicker", f"{pick}Kicker", TL(18, y + 14, 110, 16))), pick, "Label", "NeutralLightest")
-        H.ellipsize(label(card.child(N(f"{k}/{pick}", pick, TR(18, y + 10, 200, 24))), "", "Body", "TextLight", align="right"))
-    # The pilot steps out of the card: over its left edge, above the frame.
-    pilot = card.child(N(f"{k}/Figure", "Figure", TL(-40, 70, 180, 290)))
-    pilot.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, None, preserve=True))
-    open_ = card.child(N(f"{k}/OpenSeat", "OpenSeat", TL(-10, 110, 120, 240)))
-    open_.add("cg", 225, canvas_group(False))
-    open_.child(N(f"{k}/OpenSeat/Line", "Line", STRETCH)).add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceLight", 0.6), K.kit_sprite("kit_sliver10_line1"), True))
-    label(open_.child(N(f"{k}/OpenSeat/Words", "Words", R((0, 0), (1, 1), (0, 0), (-16, 0)))), "A friend takes this seat",
-          "BodySmall", "NeutralLightest", align="center", wrap=True)
-
-    def body(ctx, go):
-        out = (f"  button: {ref(ctx.c(k, 'button'))}\n  editMark: {ref(ctx.c(f'{k}/Edit', 'img'))}\n"
-               f"  seatText: {ref(ctx.c(f'{k}/Seat', 'tmp'))}\n  numberText: {ref(ctx.c(f'{k}/Number', 'tmp'))}\n"
-               f"  whoText: {ref(ctx.c(f'{k}/Who', 'tmp'))}\n")
-        for pick in PICKS:
-            out += f"  {pick.lower()}Text: {ref(ctx.c(f'{k}/{pick}', 'tmp'))}\n"
-        out += (f"  hullImage: {ref(ctx.c(f'{k}/Hull', 'img'))}\n  pilotImage: {ref(ctx.c(f'{k}/Figure', 'img'))}\n"
-                f"  openSeatGroup: {ref(ctx.c(f'{k}/OpenSeat', 'cg'))}\n  nanobots: {ref(ctx.c(f'{k}/Hull', 'swap'))}\n"
-                "  artifactColor: {r: 0.902, g: 0.914, b: 1, a: 1}\n  noArtifactColor: {r: 0.361, g: 0.373, b: 0.439, a: 1}\n")
-        return mono(go, S["mate"], out)
-    card.add("mate", 114, body)
-
-
-def squad_deck(page):
-    deck = page.child(N("Squads/Deck", "Deck", R((0, 1), (1, 1), (0, -DECK_Y), (0, DECK_H), (DECK_PIVOT_X / 1920, 1))))
-    # The rogues first, so the leader's card draws over them.
-    for i in (1, 2, 0):
-        mate_card(deck, i)
-
-
-def squad_picker(page):
-    pk = page.child(N("Squads/Picker", "Picker", TL(COL_X, PICKER_Y, COL_W, 210)))
-    pk.add("cg", 225, canvas_group(False))
-    label(pk.child(N("Squads/Picker/VesselCaption", "VesselCaption", TL(0, 21, 78, 16))), "Vessel", "Label", "NeutralLightest")
-    small_button(pk, "Squads/Picker/Prev", "Prev", "<", TL(84, 4, 40, 50))
-    for i in range(VESSEL_TILES):
-        pick_chip(pk, f"Squads/Picker/Vessel{i}", f"Vessel{i}", TL(130 + i * 158, 0, 150, 58), 58, "",
-                  None, TL(6, 2, 138, 38), label_rect=R((0, 0), (1, 0), (0, 4), (0, 16), (0.5, 0)), label_role="Label")
-    small_button(pk, "Squads/Picker/Next", "Next", ">", TL(130 + VESSEL_TILES * 158, 4, 40, 50))
-    label(pk.child(N("Squads/Picker/PilotCaption", "PilotCaption", TL(0, 82, 78, 16))), "Pilot", "Label", "NeutralLightest")
-    # The chips page through the callsign pilots between < and > (one per callsign, any vessel: Garrett, 2026-10-27,
-    # Docs/Pilots/CALLSIGNS.md). There is no empty seat: every vessel needs a pilot.
-    def pilot_x(i):
-        return 132 + i * 198
-    for i in range(PILOT_CHIPS):
-        pick_chip(pk, f"Squads/Picker/Pilot{i}", f"Pilot{i}", TL(pilot_x(i), 66, 190, 50), 50, "",
-                  None, TL(4, 2, 34, 46), line_rect=TL(46, 28, 136, 16), label_rect=TL(46, 6, 136, 20), label_role="Body",
-                  align="left")
-    small_button(pk, "Squads/Picker/PilotPrev", "PilotPrev", "<", TL(84, 66, 40, 50))
-    small_button(pk, "Squads/Picker/PilotNext", "PilotNext", ">", TL(pilot_x(PILOT_CHIPS), 66, 40, 50))
-    label(pk.child(N("Squads/Picker/ElementCaption", "ElementCaption", TL(0, 134, 78, 16))), "Element", "Label", "NeutralLightest")
-    for i, name in enumerate(("Charge", "Mass", "Space", "Time")):
-        pick_chip(pk, f"Squads/Picker/Element{i}", f"Element{i}", TL(84 + i * 118, 124, 110, 36), 36, name)
-    seat = pk.child(N("Squads/Picker/SeatMode", "SeatMode", TL(600, 124, 600, 36)))
-    seat.add("cg", 225, canvas_group(False))
-    label(seat.child(N("Squads/Picker/SeatMode/Caption", "Caption", TL(0, 10, 110, 16))), "Who flies it", "Label", "NeutralLightest")
-    for i, name in enumerate(("AI wingmate", "Open for a friend")):
-        pick_chip(seat, f"Squads/Picker/SeatMode/Chip{i}", f"Chip{i}", TL(120 + i * 200, 0, 190, 36), 36, name)
-    label(pk.child(N("Squads/Picker/ArtifactCaption", "ArtifactCaption", TL(0, 178, 78, 16))), "Artifact", "Label", "NeutralLightest")
-    for i in range(ARTIFACT_CHIPS):
-        pick_chip(pk, f"Squads/Picker/Artifact{i}", f"Artifact{i}", TL(84 + i * 150, 168, 142, 36), 36, "None" if i == 0 else "")
-
-
-def squad_bars(page):
-    mk = page.child(N("Squads/MakeBar", "MakeBar", TL(COL_X, BAR_Y, COL_W, 52)))
-    mk.add("cg", 225, canvas_group(False))
-    small_button(mk, "Squads/MakeBar/Cancel", "Cancel", "Cancel", TL(0, 0, 160, 52))
-    label(mk.child(N("Squads/MakeBar/Hint", "Hint", TL(184, 16, 900, 20))),
-          "Pick a card, then its vessel, pilot, element and artifact. Take into appears once the squad is made.",
-          "BodySmall", "NeutralLightest")
-    small_button(mk, "Squads/MakeBar/Create", "Create", "Create squad", TR(0, 0, 240, 52), "Cta")
-    vw = page.child(N("Squads/ViewBar", "ViewBar", TL(COL_X, BAR_Y, COL_W, 52)))
-    vw.add("cg", 225, canvas_group(False))
-    small_button(vw, "Squads/ViewBar/Remove", "Remove", "Delete", TL(0, 6, 140, 40), "Danger")
-    small_button(vw, "Squads/ViewBar/Edit", "Edit", "Edit", TL(152, 6, 120, 40))
-    label(vw.child(N("Squads/ViewBar/Hint", "Hint", TL(292, 16, 520, 20))),
-          "Three mates, four cards each: a squad is a twelve-card deck.", "BodySmall", "NeutralLightest")
-    label(vw.child(N("Squads/ViewBar/Caption", "Caption", TR(470, 18, 220, 16))), "Take this squad into", "Label",
-          "NeutralLightest", align="right")
-    small_button(vw, "Squads/ViewBar/Mission", "Mission", "Mission", TR(236, 0, 220, 52))
-    lock = vw.child(N("Squads/ViewBar/Mission/Lock", "Lock", TL(16, 16, 16, 20)))
-    lock.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_lock"), preserve=True))
-    small_button(vw, "Squads/ViewBar/Arena", "Arena", "Arena", TR(0, 0, 220, 52), "Play")
-
-
-def squad_empty(page):
-    e = page.child(N("Squads/Empty", "Empty", TL(COL_X, 250, COL_W, 760)))
-    e.add("cg", 225, canvas_group(True))
-    for i, (x, rot) in enumerate(((550, 0), (170, 6), (930, -6))):
-        g = image_node(e, f"Squads/Empty/Ghost{i}", f"Ghost{i}", TL(x, 40, CARD_W, CARD_H), "SurfaceLight",
-                       K.kit_sprite("kit_sliver14_line1"), sliced=True, alpha=0.35)
-        g.rot = rot
-    label(e.child(N("Squads/Empty/Heading", "Heading", stretch_x(0, 0, 250, 40))), "No squad yet", "H2", "TextLight", align="center")
-    label(e.child(N("Squads/Empty/Line", "Line", stretch_x(400, 400, 300, 60))),
-          "A squad is you and two squad mates, friends or AI wingmates: three cards. Make one, then take it into a mission "
-          "or the arena.", "Body", "NeutralLightest", align="center", valign="top", wrap=True)
-    small_button(e, "Squads/Empty/Make", "Make", "Make squad", TL(COL_W // 2 - 110, 380, 220, 52), "Cta")
-
-
-def squad_join(page):
-    j = page.child(N("Squads/Joining", "Joining", TL(COL_X, 176, COL_W, 864)))
-    j.add("cg", 225, canvas_group(False))
-    C.frame(j, "Squads/Joining/Frame", 14, "SurfaceBlack", "SurfaceDark", fill_alpha=0.96)
-    label(j.child(N("Squads/Joining/Heading", "Heading", TL(28, 24, 600, 40))), "Join a friend's squad", "H2", "TextLight")
-    small_button(j, "Squads/Joining/Close", "Close", "Close", TR(28, 24, 140, 44))
-    label(j.child(N("Squads/Joining/Status", "Status", stretch_x(28, 28, 80, 22))), "", "BodySmall", "NeutralLightest")
-    for i in range(JOIN_ROWS):
-        kit_row_text(j, f"Squads/Joining/Row{i}", f"Row{i}", stretch_x(28, 28, 120 + i * 100, 88), 88)
-
-
-SQUAD_WORDS = (
-    yfield("countLine", "{count} of {max}") + yfield("madeLine", "Yours")
-    + yfield("madeOpenLine", "Yours - {open} seat open") + yfield("madeFullLine", "Yours - every seat filled")
-    + yfield("joinedLine", "{owner}'s squad - joined") + yfield("makingLine", "Making...")
-    + yfield("ownKicker", "Your squad - you lead") + yfield("joinedKicker", "{owner}'s squad - you fly {seat}")
-    + yfield("makeKicker", "Make squad") + yfield("editKicker", "Edit squad")
-    + yfield("ownOpenDetail", "{open} seat open for a friend.") + yfield("ownFullDetail", "Every seat is filled.")
-    + yfield("makeDetail", "Pick a card to edit it.")
-    + yfield("seatedLine", "Only {owner} changes the squad.")
-    + yfield("pendingLine", "Joined. {owner} seats you when they next open the Ark.")
-    + yfield("seatLostLine", "{owner} gave your seat to someone else. Leave the squad, or ask them to open it again.")
-    + yfield("disbandedLine", "{owner} deleted this squad.")
-    + yfield("offlineLine", "Offline - showing the last copy of {owner}'s squad.")
-    + ylist("seatNames", ("Leader", "Rogue One", "Rogue Two")) + yfield("numberLine", "0{n} / 03")
-    + yfield("youLine", "You") + yfield("aiLine", "AI wingmate") + yfield("openLine", "Open seat")
-    + yfield("unknownFriendLine", "A friend") + yfield("aiModeLabel", "AI wingmate") + yfield("openModeLabel", "Open for a friend")
-    + ylist("elementNames", ("", "Charge", "Mass", "Space", "Time", "Omni"))
-    + ylist("domainNames", ("", "Jade", "Ruby", "Blue", "Gold"))
-    + yfield("basePilotLine", "No pilot")
-    + yfield("pilotDetail", "{sight}") + yfield("noArtifactLine", "No artifact") + yfield("noArtifactChip", "None")
-    + yfield("createWord", "Create squad") + yfield("saveWord", "Save squad")
-    + yfield("deleteLabel", "Delete") + yfield("leaveLabel", "Leave") + yfield("confirmLabel", "Press again")
-    + yfield("newSquadName", "") + yfield("fullLine", "You are in 4 squads. Leave or delete one first.")
-    + yfield("createdToast", "{squad} made. Take it into a mission or the arena.")
-    + yfield("notLeaderLine", "Only {owner} changes the squad.")
-    + yfield("joinLookingLine", "Looking at your friends' squads...")
-    + yfield("joinNoneLine", "No friend has a seat open right now.")
-    + yfield("joinOfflineLine", "Sign in to join a friend's squad.")
-    + yfield("joinRowTitle", "{owner}'s {squad}") + yfield("joinRowLine", "{seat} open")
-    + yfield("joinedToast", "Joined. {owner} seats you when they next open the Ark.")
-    + yfield("alreadyInLine", "You are already in that squad.") + yfield("seatGoneLine", "That seat was just taken."))
+    b = H.text_button(parent, key, name, caption, r, None, None, None, None, variant=variant)
+    # A transparent button is only the theme's 12 % tint: over the room it takes the boards' `.def` glass under it.
+    return glass(b, alpha=BUTTON_GLASS_ALPHA) if variant in ("Default", "Cancel") else b
 
 
 def refs_of(ctx, keys, comp):
     return "".join(f"  - {ref(ctx.c(k, comp))}\n" for k in keys)
 
 
-def squads_page(root):
+# SQUADS, the quick Ark rework (Shombith, 2026-11-29: "scrap the converter, squads and artifact screen ... the voyages
+# need the ark and the squad quick"; Docs/MENU_REDESIGN_B.md section 246): no clip and no prefab layout. The page is the
+# window's ground and ArkSquadsScreen builds its screen at runtime over it with the Voyage window's kit (VoyageKit) and its
+# seat rules (VoyageSeats). Since Round 2 (section 247) it stands on the hangar still in three levels: the squads, one
+# squad's domain and seats on the three pads, one seat's picker. It writes the squads the Voyages tab sails (SquadBook).
+SQUADS_SCREEN_WORDS = (
+    yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
+    + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
+    + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
+    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
+    + yfield("artifactLockedWord", "Artifact (locked)")
+    + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")
+    + yfield("emptyLine", "No squad yet. Make one, and the Voyages tab sails it.")
+    + yfield("fullLine", "You have 4 squads. Remove one first.") + yfield("readOnlyLine", "Only {owner} changes this seat.")
+    + yfield("domainReadOnlyLine", "Only {owner} changes this squad's domain.")
+    + yfield("youName", "You") + yfield("newSquadName", "Squad {n}") + yfield("starterSquadName", "Strike Wing"))
+
+
+def squads_page(root, veiled=VEILED):
     page = page_node(root, "Squads", False)
-    page_backdrop(page, "Squads")
-    squad_list(page)
-    squad_header(page)
-    squad_empty(page)
-    squad_deck(page)
-    squad_picker(page)
-    squad_bars(page)
-    squad_join(page)
+    page_ground(page, "Squads", veiled)
 
     def body(ctx, go):
-        lists = lambda name, keys, comp: f"  {name}:\n" + refs_of(ctx, keys, comp)
         return mono(go, S["squads"],
-                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n  catalog: {K.ref(11400000, PILOT_CATALOG, 2)}\n"
-                    f"  cardArt: {K.ref(11400000, CARD_ART, 2)}\n  colors: {K.ref(11400000, COLOR_SET, 2)}\n"
-                    + lists("squadRows", [f"Squads/List/Row{i}" for i in range(MAX_SQUADS)], "row")
-                    + f"  countText: {ref(ctx.c('Squads/List/Count', 'kt'))}\n"
-                    f"  newButton: {ref(ctx.c('Squads/List/New', 'button'))}\n"
-                    f"  joinButton: {ref(ctx.c('Squads/List/Join', 'button'))}\n"
-                    f"  headerGroup: {ref(ctx.c('Squads/Head', 'cg'))}\n"
-                    f"  kickerText: {ref(ctx.c('Squads/Head/Kicker', 'tmp'))}\n"
-                    f"  squadNameText: {ref(ctx.c('Squads/Head/Name', 'tmp'))}\n"
-                    f"  squadLineText: {ref(ctx.c('Squads/Head/Line', 'tmp'))}\n"
-                    + lists("domainChips", [f"Squads/Head/Domain{n}" for n, _ in DOMAIN_ORDER], "chip")
-                    + "  domainOrder:\n" + "".join(f"  - {v}\n" for _, v in DOMAIN_ORDER)
-                    + f"  deckRoot: {ref(ctx.rt('Squads/Deck'))}\n  makeScale: 0.8\n"
-                    + lists("mateCards", [f"Squads/Deck/Card{i}" for i in range(SEATS)], "mate")
-                    + f"  emptyGroup: {ref(ctx.c('Squads/Empty', 'cg'))}\n"
-                    f"  emptyMakeButton: {ref(ctx.c('Squads/Empty/Make', 'button'))}\n  swapStagger: 0.14\n"
-                    f"  pickerGroup: {ref(ctx.c('Squads/Picker', 'cg'))}\n"
-                    + lists("vesselTiles", [f"Squads/Picker/Vessel{i}" for i in range(VESSEL_TILES)], "chip")
-                    + f"  vesselPrevButton: {ref(ctx.c('Squads/Picker/Prev', 'button'))}\n"
-                    f"  vesselNextButton: {ref(ctx.c('Squads/Picker/Next', 'button'))}\n"
-                    + lists("pilotChips", [f"Squads/Picker/Pilot{i}" for i in range(PILOT_CHIPS)], "chip")
-                    + f"  pilotPrevButton: {ref(ctx.c('Squads/Picker/PilotPrev', 'button'))}\n"
-                    f"  pilotNextButton: {ref(ctx.c('Squads/Picker/PilotNext', 'button'))}\n"
-                    + f"  seatModeGroup: {ref(ctx.c('Squads/Picker/SeatMode', 'cg'))}\n"
-                    + lists("seatModeChips", [f"Squads/Picker/SeatMode/Chip{i}" for i in range(2)], "chip")
-                    + lists("elementChips", [f"Squads/Picker/Element{i}" for i in range(ELEMENT_CHIPS)], "chip")
-                    + lists("artifactChips", [f"Squads/Picker/Artifact{i}" for i in range(ARTIFACT_CHIPS)], "chip")
-                    + f"  makeBarGroup: {ref(ctx.c('Squads/MakeBar', 'cg'))}\n"
-                    f"  cancelButton: {ref(ctx.c('Squads/MakeBar/Cancel', 'button'))}\n"
-                    f"  createButton: {ref(ctx.c('Squads/MakeBar/Create', 'button'))}\n"
-                    f"  createLabel: {ref(ctx.c('Squads/MakeBar/Create/Label', 'tmp'))}\n"
-                    f"  viewBarGroup: {ref(ctx.c('Squads/ViewBar', 'cg'))}\n"
-                    f"  removeButton: {ref(ctx.c('Squads/ViewBar/Remove', 'button'))}\n"
-                    f"  removeLabel: {ref(ctx.c('Squads/ViewBar/Remove/Label', 'tmp'))}\n"
-                    f"  editButton: {ref(ctx.c('Squads/ViewBar/Edit', 'button'))}\n"
-                    f"  missionButton: {ref(ctx.c('Squads/ViewBar/Mission', 'button'))}\n"
-                    f"  missionLock: {ref(ctx.c('Squads/ViewBar/Mission/Lock', 'img'))}\n"
-                    f"  arenaButton: {ref(ctx.c('Squads/ViewBar/Arena', 'button'))}\n"
-                    f"  joinGroup: {ref(ctx.c('Squads/Joining', 'cg'))}\n"
-                    + lists("joinRows", [f"Squads/Joining/Row{i}" for i in range(JOIN_ROWS)], "row")
-                    + f"  joinStatusText: {ref(ctx.c('Squads/Joining/Status', 'kt'))}\n"
-                    f"  joinCloseButton: {ref(ctx.c('Squads/Joining/Close', 'button'))}\n"
-                    "  refreshSeconds: 20\n  publishDelaySeconds: 2\n  confirmSeconds: 3\n  maxFriendsRead: 30\n"
-                    "  newSquadDomain: 4\n"
-                    + SQUAD_WORDS)
+                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
+                    f"  font: {ref(ctx.c('Tabs/Squads/Label', 'tmp'))}\n"
+                    f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n"
+                    f"  flipbooks: {K.ref(11400000, SQUAD_FLIPBOOKS, 2)}\n"
+                    "  publishDelaySeconds: 2\n  confirmSeconds: 3\n" + SQUADS_SCREEN_WORDS)
     page.add("logic", 114, body)
     return page
 
 
-# The PILOTS tab: one PAGE of the crew, six across and three down, right of the friends orb and inside the page's right
-# and bottom margins. The crew is every painted pilot for now (fifty, Garrett 2026-11-16) and later grows one pilot at
-# a time, so ArkPilotsPage steps through it a page at a time with PREVIOUS and NEXT on the caption row.
-PILOT_CELLS = 18
-PILOT_COLS, PILOT_W, PILOT_H, PILOT_GAP = 6, 260, 256, 32
-PILOT_X, PILOT_Y = A.ORB_CLEARANCE, LIST_Y + 32          # the grid's top left; the caption sits on LIST_Y
-PILOT_FACE, PILOT_FACE_Y, PILOT_PAD = 180, 12, 16        # the close-up's side and top, and the callsign's inset
-PILOT_NAME_Y, PILOT_NAME_H, PILOT_LINE_Y, PILOT_LINE_H = 200, 24, 226, 18   # the name and the callsign under it
-# The name runs nearer the cell's edges than the callsign: it must hold the widest name PilotGenerator's tables
-# compose (measured 2026-11-12 over its given and family names, in the UI font; 68 of 357,027 rolled names were wider
-# than the callsign's row).
-PILOT_NAME_PAD, WIDEST_NAME = 6, "Darthawen Lanternweaver"
+# The PILOTS tab, Round 2 design A (Shombith picked it 2026-11-29; section 248): "the scene is the screen". The PDA is
+# gone ("For pilots I do not want this PDA thing anymore"); ArkCrewScreen builds the screen at runtime over the page with
+# the Voyage window's kit: the pilot's own scene full screen, their facts (heritage, faction and class, sight, squad, a
+# morale stub), the crew as cards along the foot, their lore, and Give to a seat through the seat rules (VoyageSeats).
 SCENE_CATALOG = K.meta_guid("Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset")     # author_pilot_scene_assets.py
-PILOT_LINES = (("nameTemplate", "{name}"), ("lineTemplate", "{callsign}"), ("countTemplate", "Pilots: {count}"),
-               ("pageTemplate", "{page} / {pages}"), ("leavingTemplate", "{leaving} thinking of leaving"),
-               ("requestsTemplate", "{requests} asking for a bunk"))
-# Crew morale (Shombith 2026-11-29, section 247): the tab stays as built and gains one button on its caption row, with a
-# count beside it while someone is thinking of leaving and one while someone asks for a bunk. The button opens the Crew
-# morale page (CrewMoraleScreen, Frogma Rev 154 A) in the tab's own room. Every word of that page is a field below.
-MORALE_X, MORALE_W, MORALE_NOTE_W = 150, 190, 240
+PILOT_LINES = (
+    ("nameTemplate", "{name}"), ("heritageCaption", "Heritage"), ("heritageTemplate", "{species}"),
+    ("factionCaption", "Faction"), ("factionTemplate", "{faction}"), ("classCaption", "Class"),
+    ("classTemplate", "{class}"), ("sightCaption", "Sight"), ("sightTemplate", "Sees {brief}"),
+    ("squadCaption", "Squad"), ("squadTemplate", "{squad} / {seat} / {vessel}"), ("noSquadLine", "Not in a squad"),
+    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"),
+    ("moraleTemplate", "{band}  /  {morale} of 10"), ("leavingMark", "Thinking of leaving"), ("crewMoraleWord", "Crew morale"), ("readLoreWord", "Read lore"),
+    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("giveCaption", "Give to a seat in {squad}"),
+    ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"), ("cannotFlyNote", "Cannot fly the {vessel}"),
+    ("notYoursNote", "Only {owner} changes this seat"), ("noSquadToGive", "Make a squad on the Squads tab first."),
+    ("cancelWord", "Cancel"), ("backWord", "< Crew"), ("loreCaption", "Lore"),
+    ("noLoreLine", "Their story is not written yet."), ("pageTemplate", "{page} / {pages}"),
+    ("emptyLine", "No pilots yet."), ("ownerFallback", "the squad's owner"))
+# The tokens each line may name: what ArkCrewScreen fills there (its Fill helper, or the line's own TemplateText.Fill).
+PERSON_TOKENS = ("name", "given", "family", "species", "faction", "homeworld", "class", "brief", "sight")
+PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("nameTemplate", "heritageTemplate", "factionTemplate", "classTemplate",
+                                                 "sightTemplate")},
+                    squadTemplate=("squad", "seat", "vessel"), giveCaption=("squad",),
+                    giveSeatTemplate=("seat", "vessel", "pilot"), cannotFlyNote=("vessel",), notYoursNote=("owner",),
+                    pageTemplate=("page", "pages"), moraleTemplate=("band", "morale"))
+PILOT_WORDS = "".join(yfield(field, words) for field, words in PILOT_LINES)
+
+
+# Crew morale (Shombith 2026-11-29, sections 248 and 251): the Pilots tab shows each pilot's own morale and a Crew morale
+# button opens the morale page (CrewMoraleScreen, Frogma Rev 154 A) in the tab's room. Every word of that page is a field.
+MORALE_ROOM = (A.ORB_CLEARANCE, 168, 1720, 872)
 MORALE_WORDS = (
     ("kicker", "Pilots  ·  Bunks {crew} of {bunks}"), ("heading", "Crew morale"),
     ("tabCrew", "Crew  {count}"), ("tabRequests", "Requests  {count}"), ("tabFormer", "Former crew  {count}"),
@@ -639,186 +412,386 @@ MORALE_LISTS = (
     ("reasonWords", ("keen", "reluctant", "won", "failed", "the Ark fell", "got what they wanted", "rested on the bench",
                      "on the bench twice in a row", "too easy", "shaken", "came aboard")),
 )
-PAGER_W, PAGER_H, PAGE_LABEL_W = 48, 32, 96               # PREVIOUS, the page's number and NEXT, right of the count
 
 
-def pilot_tokens():
-    """The tokens ArkPilotsPage fills in each of its lines, read from its own TemplateText.Fill calls, so the lists
-    cannot drift from the page: a cell's two lines take the pilot's facts, the count {count}, the page {page} {pages}."""
-    source = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/Ark/ArkPilotsPage.cs"), encoding="utf-8").read()
-    cell = re.search(r"TemplateText\.Fill\(template,(.*?)\);", source, re.S)
-    count = re.search(r"TemplateText\.Fill\(countTemplate,(.*?)\);", source, re.S)
-    page = re.search(r"TemplateText\.Fill\(pageTemplate,(.*?)\);", source, re.S)
-    leaving = re.search(r"TemplateText\.Fill\(leavingTemplate,(.*?)\)", source, re.S)
-    requests = re.search(r"TemplateText\.Fill\(requestsTemplate,(.*?)\)", source, re.S)
-    assert cell and count and page and leaving and requests, \
-        "ArkPilotsPage.cs no longer fills its lines where author_menu_ark.py reads them"
-    cell, count, page, leaving, requests = (tuple(re.findall(r'"(\w+)"', m.group(1)))
-                                            for m in (cell, count, page, leaving, requests))
-    assert cell and count and page and leaving and requests, "ArkPilotsPage's filled tokens read as empty"
-    return {"nameTemplate": cell, "lineTemplate": cell, "countTemplate": count, "pageTemplate": page,
-            "leavingTemplate": leaving, "requestsTemplate": requests}
+def pilot_tokens_filled():
+    """The tokens ArkCrewScreen's code fills (every "token", value pair it passes), read from it, so PILOT_TOKENS cannot
+    name one it does not."""
+    source = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/Ark/ArkCrewScreen.cs"), encoding="utf-8").read()
+    return set(re.findall(r'"(\w+)",', source))
 
 
-PILOT_TOKENS = pilot_tokens()
-PILOT_WORDS = "".join(yfield(field, words) for field, words in PILOT_LINES)
-
-
-def pilot_cell_rect(i):
-    """Cell `i` of the crew, left to right then down: (x, y) of its top left on the page."""
-    return (PILOT_X + (i % PILOT_COLS) * (PILOT_W + PILOT_GAP), PILOT_Y + (i // PILOT_COLS) * (PILOT_H + PILOT_GAP))
-
-
-def pilots_page(root):
-    """PILOTS: the crew in join order, one cell a pilot (SquadPickChip: the close-up of their callsign's scene, their
-    name, their callsign). A press opens the pilot's profile page (ScreenSwitcher.OpenPilotProfile). ArkPilotsPage
-    draws it; every word is on that component or the text of a caption here."""
+def pilots_page(root, veiled=VEILED):
     page = page_node(root, "Pilots", False)
-    page_backdrop(page, "Pilots")
-    grid_w = PILOT_COLS * PILOT_W + (PILOT_COLS - 1) * PILOT_GAP
-    C.section_label(page, "Pilots/Caption", "Caption", "Your crew", TL(PILOT_X, LIST_Y, 220, 18))
-    right = PILOT_X + grid_w
-    pager_y = LIST_Y + 9 - PAGER_H // 2                   # centred on the caption's row
-    small_button(page, "Pilots/Next", "Next", ">", TL(right - PAGER_W, pager_y, PAGER_W, PAGER_H))
-    label(page.child(N("Pilots/Page", "Page", TL(right - PAGER_W - PAGE_LABEL_W, LIST_Y, PAGE_LABEL_W, 18))), "",
-          "Label", "TextLight", align="center")
-    small_button(page, "Pilots/Previous", "Previous", "<",
-                 TL(right - 2 * PAGER_W - PAGE_LABEL_W, pager_y, PAGER_W, PAGER_H))
-    label(page.child(N("Pilots/Count", "Count", TL(right - 2 * PAGER_W - PAGE_LABEL_W - 16 - 220, LIST_Y, 220, 18))),
-          "", "Label", "NeutralLightest", align="right")
-    small_button(page, "Pilots/Morale", "Morale", "Crew morale", TL(PILOT_X + MORALE_X, pager_y, MORALE_W, PAGER_H),
-                 variant="Cta")
-    note_x = PILOT_X + MORALE_X + MORALE_W + 16
-    label(page.child(N("Pilots/Leaving", "Leaving", TL(note_x, LIST_Y, MORALE_NOTE_W, 18))), "", "Label", "Danger")
-    label(page.child(N("Pilots/Requests", "Requests", TL(note_x + MORALE_NOTE_W + 12, LIST_Y, MORALE_NOTE_W, 18))), "",
-          "Label", "NeutralLightest")
-    # The Crew morale page's room: the caption row and the grid. It is empty until the button opens the page.
-    room = page.child(N("Pilots/CrewMorale", "CrewMorale",
-                        TL(PILOT_X, LIST_Y - 8, grid_w, PILOT_Y - LIST_Y + 8 + 3 * PILOT_H + 2 * PILOT_GAP)))
-    room.add("screen", 114, lambda ctx, go: mono(
-        go, S["morale"], f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
-        + "".join(yfield(f, w) for f, w in MORALE_WORDS) + "".join(ylist(f, w) for f, w in MORALE_LISTS)))
-    e = page.child(N("Pilots/Empty", "Empty", TL(PILOT_X, 250, grid_w, 200)))
-    e.add("cg", 225, canvas_group(False))
-    label(e.child(N("Pilots/Empty/Heading", "Heading", stretch_x(0, 0, 40, 40))), "No pilots yet", "H2", "TextLight",
-          align="center")
-    label(e.child(N("Pilots/Empty/Line", "Line", stretch_x(300, 300, 90, 60))),
-          "Your crew appears here once your account has loaded.", "Body", "NeutralLightest", align="center", wrap=True)
-    words_w = PILOT_W - 2 * PILOT_PAD
-    for i in range(PILOT_CELLS):
-        x, y = pilot_cell_rect(i)
-        pick_chip(page, f"Pilots/Cell{i}", f"Cell{i}", TL(x, y, PILOT_W, PILOT_H), PILOT_H, "", None,
-                  TL((PILOT_W - PILOT_FACE) // 2, PILOT_FACE_Y, PILOT_FACE, PILOT_FACE),
-                  line_rect=TL(PILOT_PAD, PILOT_LINE_Y, words_w, PILOT_LINE_H),
-                  label_rect=TL(PILOT_NAME_PAD, PILOT_NAME_Y, PILOT_W - 2 * PILOT_NAME_PAD, PILOT_NAME_H),
-                  label_role="Body", line_align="center")
+    page_ground(page, "Pilots", veiled)
 
     def body(ctx, go):
         return mono(go, S["pilots"],
                     f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
-                    "  cells:\n" + refs_of(ctx, [f"Pilots/Cell{i}" for i in range(PILOT_CELLS)], "chip")
-                    + f"  previousButton: {ref(ctx.c('Pilots/Previous', 'button'))}\n"
-                    f"  nextButton: {ref(ctx.c('Pilots/Next', 'button'))}\n"
-                    f"  pageText: {ref(ctx.c('Pilots/Page', 'tmp'))}\n"
-                    + f"  emptyGroup: {ref(ctx.c('Pilots/Empty', 'cg'))}\n"
-                    f"  countText: {ref(ctx.c('Pilots/Count', 'tmp'))}\n  screenSwitcher: {{fileID: 0}}\n"
-                    f"  moraleButton: {ref(ctx.c('Pilots/Morale', 'button'))}\n"
-                    f"  morale: {ref(ctx.c('Pilots/CrewMorale', 'screen'))}\n"
-                    f"  leavingText: {ref(ctx.c('Pilots/Leaving', 'tmp'))}\n"
-                    f"  requestsText: {ref(ctx.c('Pilots/Requests', 'tmp'))}\n"
-                    + PILOT_WORDS)
+                    f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
+                    f"  font: {ref(ctx.c('Tabs/Pilots/Label', 'tmp'))}\n"
+                    "  screenSwitcher: {fileID: 0}\n  stubMorale: 0.6\n"
+                    f"  morale: {ref(ctx.c('Pilots/CrewMorale', 'screen'))}\n" + PILOT_WORDS)
+    # The Crew morale page's room: empty until the button opens the page.
+    room = page.child(N("Pilots/CrewMorale", "CrewMorale", TL(*MORALE_ROOM)))
+    room.add("screen", 114, lambda ctx, go: mono(
+        go, S["morale"], f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
+        + "".join(yfield(f, w) for f, w in MORALE_WORDS) + "".join(ylist(f, w) for f, w in MORALE_LISTS)))
     page.add("logic", 114, body)
     return page
 
 
-ART_ROWS = 4                                   # Javelin and Aegis, and room for two more
-TRACK_ELEMENTS = ("Mass", "Space", "Time", "Charge")   # ArkArtifactsPage.TrackOrder
-TRACK_Y, TRACK_H, TRACK_STEP = 120, 156, 170
-ARTIFACT_WORDS = (
-    ylist("elementNames", ("", "Charge", "Mass", "Space", "Time", "Omni"))
-    + yfield("crystalTemplate", "{element} {count}")
-    + yfield("levelsTemplate", "Mass {mass}  Space {space}  Time {time}  Charge {charge}")
-    + yfield("levelTemplate", "{level} / {max}") + yfield("valueTemplate", "{now} -> {next}")
-    + yfield("valueTopTemplate", "{now}") + yfield("twistLockedTemplate", "At {at}: {twist}")
-    + yfield("twistOpenTemplate", "{twist}") + yfield("raiseTemplate", "Raise - {cost} {element}")
-    + yfield("omniTemplate", "{cost} Omni instead") + yfield("topWord", "At the top")
-    + yfield("notEnoughTemplate", "Not enough {element} crystals.")
-    + yfield("raisedTemplate", "{artifact}: {element} is now {level}.")
-    + yfield("twistedTemplate", "{artifact} twists: {twist}"))
+# ARTIFACTS as Rev 140 A draws it (Docs/MENU_REDESIGN_B.md sections 230 and 231; Shombith, 2026-11-24: "I cannot click
+# in the image itself that should be what I should be able to do", then "Lets build A"): the room's clip is the screen and
+# the four artifacts floating over their pedestals ARE the buttons (ArtifactSpot, one per kind, laid over its place in the
+# picture and anchored to it as a fraction of the picture, which the clip stretches over); the dark alcoves are the ones
+# still to find. Three levels, one press each (ArkArtifactsPage.Level): the hoard (the room, one hint line), one artifact
+# (lit where it stands: its pedestal and halo lit, the room dimmed round it, its words on the side with room tied to it by
+# a leader), and feeding it (the attuned track's level, its crystals, FEED). Rev 105 B's rail and lens are gone.
+TRACK_ELEMENTS = ("Mass", "Space", "Time", "Charge")   # ArkArtifactsPage.TrackOrder: the fixed rows take them in this order
+ELEMENT_VALUE = dict(Charge=1, Mass=2, Space=3, Time=4)       # Element
+CRYSTAL_BY_VALUE = (None, CRYSTAL["Charge"], CRYSTAL["Mass"], CRYSTAL["Space"], CRYSTAL["Time"], OMNI)
+# The room's clip (artifacts_Nocturne_loop.mp4, 1920 x 1080), measured on its first frame
+# (Docs/MenuRedesignB/rounds/r140_artifacts_in_room.py SPOTS): each kind's pedestal - the artifact's centre (hx, hy), the
+# hit area's top and width, the pedestal's top ring (px, py, rx, ry) - and whether its words stand left of the room.
+PICTURE_W, PICTURE_H = 1920, 1080
+ART_SPOTS = (("javelin", 530, 588, 482, 100, 530, 695, 58, 11, False),
+             ("hydra", 770, 562, 505, 210, 762, 672, 46, 10, False),
+             ("aftershock", 1030, 562, 482, 110, 1038, 675, 56, 10, True),
+             ("aegis", 1202, 578, 492, 200, 1205, 712, 66, 12, True))
+ALCOVES = ((345, 578), (620, 560), (1328, 555), (1448, 585))   # the dark prisms in the alcoves: still to find
+ALCOVE_W, ALCOVE_H = 70, 90
+HALO = 320                       # the halo round a lit artifact (kit_ring_glow)
+SPOTLIGHT = 4000                 # the dark field with a clear hole (ark_spotlight_hole: clear to 8 %, dark from 24 %)
+SPOTLIGHT_SPRITE = K.meta_guid("Assets/_Graphics/UI/Ark/ark_spotlight_hole.png")
+SPOTLIGHT_ALPHA = 0.62           # the board's rgba(0,1,10,.62) round the picked one
+HINT_Y = 860
+# The words, no box: 420 wide from (1340, 232) for the pedestals left of the column, from (50, 232) for the others (the
+# Javelin's hit area starts at 480); the feed's meter and buttons 400 wide.
+WORDS_RIGHT_X, WORDS_LEFT_X, COL_Y, COL_W, METER_W = 1340, 50, 232, 420, 400
+COL_X = 80                       # the Decor page's left edge (it shared the old words' column)
+ACTIONS_Y, BUTTON_H = 488, 44
+FIXED_Y, FIXED_ROW = 556, 30
+BAND_Y, CRYSTAL_ICONS, CRYSTAL_ICON, CRYSTAL_STEP = 524, 10, 34, 40
+STATUS_Y = 776
+LEADER_W = 2
+assert WORDS_LEFT_X + COL_W < min(hx - w / 2 for _, hx, _, _, w, *_ in ART_SPOTS), "the left words run over the Javelin"
+assert WORDS_RIGHT_X > max(hx + w / 2 for _, hx, _, _, w, *_ in ART_SPOTS), "the right words run over the Aegis"
+assert FIXED_Y + 24 + 3 * FIXED_ROW <= STATUS_Y, "the fixed tracks run into the status line"
 
 
-def artifacts_page(root):
-    """ARTIFACTS: the player's artifacts down the left (SquadRowView rows: the name, the four levels), and the picked
-    one's four element tracks to the right, each with RAISE (its own crystals) and OMNI (omni crystals instead), above
-    the profile's five crystal balances. ArkArtifactsPage draws it; every word is on that component."""
-    page = page_node(root, "Artifacts", False)
-    page_backdrop(page, "Artifacts")
-    pn = page.child(N("Artifacts/List", "List", TL(LIST_X, LIST_Y, LIST_W, LIST_H)))
-    pn.add("cg", 225, canvas_group(True))
-    C.section_label(pn, "Artifacts/List/Caption", "Caption", "Your artifacts", TL(0, 0, 220, 18))
-    for i in range(ART_ROWS):
-        kit_row_text(pn, f"Artifacts/List/Row{i}", f"Row{i}", TL(0, 32 + i * 108, LIST_W, 96), 96)
-    e = page.child(N("Artifacts/Empty", "Empty", TL(COL_X, 250, COL_W, 200)))
-    e.add("cg", 225, canvas_group(False))
-    label(e.child(N("Artifacts/Empty/Heading", "Heading", stretch_x(0, 0, 40, 40))), "No artifacts yet", "H2", "TextLight",
+def artifact_words():
+    """Every word ArkArtifactsPage shows, as (field, words). Templates name only the tokens ART_TOKENS lists."""
+    return (
+        ("hintWord", "Touch an artifact to see what it does."),
+        ("alcoveWord", "An empty alcove. It waits for an artifact you have still to find."),
+        ("notFoundTemplate", "No {kind} in your hoard yet. Find one on a voyage."),
+        ("fixedTemplate", "{element} - {aspect}"),
+        ("trailHoard", "Artifacts"), ("trailArtifact", "Artifacts  /  {kind}"),
+        ("trailFeed", "Artifacts  /  {kind}  /  Feed"), ("kickerTemplate", "{kind} - {serial}"),
+        ("attunedTemplate", "{element} - {aspect}  {value}"), ("heldTemplate", "Carried in {squad}, the {seat} seat"),
+        ("notHeldWord", "In your hoard - no seat carries it"), ("giveWord", "Give to a seat"),
+        ("giveAgainWord", "Give to another seat"), ("levelNowTemplate", "{level}"),
+        ("levelNextTemplate", "{level}  >  {next}"),
+        ("valueTemplate", "Next feed: {now} > {next} {aspect}. {fed} crystals fed so far."),
+        ("twistLockedTemplate", "At {at}: {twist}"), ("twistOpenTemplate", "{twist}"),
+        ("balanceTemplate", "{element} crystals {count} - Omni {omni} - a feed takes {batch}"),
+        ("feedTemplate", "Feed {count} {element}"), ("omniTemplate", "Feed {count} Omni"),
+        ("notEnoughTemplate", "Not enough {element} crystals. The Converter makes more."),
+        ("wrongElementTemplate", "{artifact} takes only {element}."),
+        ("goneWord", "That artifact is no longer in your hoard."),
+        ("fedTemplate", "{artifact}: {aspect} is now level {level} (+{gain})."),
+        ("twistedTemplate", "{artifact} twists: {twist}"))
+
+
+# The tokens ArkArtifactsPage fills in each line (its TemplateText.Fill calls).
+ART_TOKENS = dict(notFoundTemplate={"kind"}, fixedTemplate={"element", "aspect"}, trailHoard={"kind"}, trailArtifact={"kind"}, trailFeed={"kind"}, kickerTemplate={"kind", "serial"},
+                  attunedTemplate={"element", "aspect", "value"}, heldTemplate={"squad", "seat"},
+                  levelNowTemplate={"level"}, levelNextTemplate={"level", "next"},
+                  valueTemplate={"now", "next", "aspect", "fed"}, twistLockedTemplate={"twist", "at"},
+                  twistOpenTemplate={"twist"}, balanceTemplate={"element", "count", "omni", "batch"},
+                  feedTemplate={"count", "element"}, omniTemplate={"count"}, notEnoughTemplate={"element"},
+                  wrongElementTemplate={"artifact", "element"}, fedTemplate={"artifact", "aspect", "element", "level", "gain"},
+                  twistedTemplate={"artifact", "twist"})
+ARTIFACT_WORDS = (ylist("elementNames", ("", "Charge", "Mass", "Space", "Time", "Omni"))
+                  + ylist("seatNames", ("Leader", "Rogue One", "Rogue Two"))
+                  + "".join(yfield(f, w) for f, w in artifact_words()))
+
+
+def filled(parent, key, name, r, token, alpha=1.0, sprite=None, method=0, origin=0, amount=0.0):
+    """A themed Image, Filled: `method` 0 horizontal (from the left), 4 radial 360 (from `origin`, clockwise)."""
+    base = K.image(tok(token, alpha), sprite)
+    n = parent.child(N(key, name, r))
+    n.add("cr", 222, K.canvas_renderer()).add("img", 114, lambda ctx, go: base(ctx, go)
+        .replace("  m_Type: 0\n", "  m_Type: 3\n").replace("  m_FillMethod: 4\n", f"  m_FillMethod: {method}\n")
+        .replace("  m_FillAmount: 1\n", f"  m_FillAmount: {K.f32(amount)}\n")
+        .replace("  m_FillOrigin: 0\n", f"  m_FillOrigin: {origin}\n")).add("th", 114, H.themed(token, alpha))
+    return n
+
+
+def ring(parent, key, name, r, token, alpha=1.0, sprite="kit_ring_line", raycast=False, shown=True):
+    n = image_node(parent, key, name, r, token, K.kit_sprite(sprite), alpha=alpha, raycast=raycast)
+    if not shown:
+        n.comps = [(k, cid, off(b)) if k == "img" else (k, cid, b) for k, cid, b in n.comps]
+    return n
+
+
+def at_picture(x, y):
+    """Anchors at a point of the room's picture, as a fraction of it (the clip stretches over the page)."""
+    return (x / PICTURE_W, 1 - y / PICTURE_H)
+
+
+def spot_button(node, key):
+    """The spot's invisible hit area (its own Image) as a plain Button with no transition: nothing on screen changes but
+    the spot's light, which ArtifactSpot draws."""
+    node.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True))
+    node.add("audio", 114, A.menu_audio(11))
+    node.add("button", 114, lambda ctx, go: mono(go, A.BUTTON, A.selectable() + f"  m_TargetGraphic: {ref(ctx.c(key, 'img'))}\n"
+                                                 + A.calls([(ctx.c(key, "audio"), "CosmicShore.UI.MenuAudio", "PlayAudio")])))
+
+
+def spot_body(key, kind_id, words_left):
+    return lambda ctx, go: mono(go, S["spot"],
+                                f"  button: {ref(ctx.c(key, 'button'))}\n  kindId: {kind_id}\n"
+                                f"  wordsOnLeft: {1 if words_left else 0}\n"
+                                f"  lightGroup: {ref(ctx.c(f'{key}/Light', 'cg'))}\n"
+                                f"  tagGroup: {ref(ctx.c(f'{key}/Tag', 'cg'))}\n"
+                                f"  nameText: {ref(ctx.c(f'{key}/Tag', 'tmp'))}\n  hoverLight: 0.6\n  pickedLight: 1\n")
+
+
+def artifact_spot(room, i):
+    """One kind's pedestal (ArtifactSpot): the hit area over the artifact and its pedestal, its pivot on the artifact's
+    centre; the light (a halo round the artifact, a pool and a ring on the pedestal's top) and the name over it."""
+    kind, hx, hy, top, w, px, py, rx, ry, left = ART_SPOTS[i]
+    k = f"Artifacts/Room/Spot{i}"
+    bottom = py + ry + 24
+    h = bottom - top
+    pivot_y = (bottom - hy) / h
+    sp = room.child(N(k, f"Spot{kind.capitalize()}", R(at_picture(hx, hy), None, (0, 0), (w, h), (0.5, pivot_y))))
+    spot_button(sp, k)
+    at = lambda x, y, size: R((0.5, pivot_y), None, (x, y), size)
+    lg = sp.child(N(f"{k}/Light", "Light", STRETCH))
+    lg.add("cg", 225, canvas_group(False))
+    image_node(lg, f"{k}/Light/Halo", "Halo", at(0, 0, (HALO, HALO)), "ControlActive", K.kit_sprite("kit_ring_glow"), alpha=0.3)
+    image_node(lg, f"{k}/Light/Pool", "Pool", at(px - hx, hy - py, (2 * rx + 60, 2 * ry + 30)), "ControlActive",
+               K.kit_sprite("kit_pool"), alpha=0.55)
+    image_node(lg, f"{k}/Light/Ring", "Ring", at(px - hx, hy - py, (2 * rx, 2 * ry)), "ControlActive", K.kit_sprite("kit_ring_line"))
+    image_node(lg, f"{k}/Light/Outer", "Outer", at(px - hx, hy - py, (2 * rx + 28, 2 * ry + 10)), "ControlActive",
+               K.kit_sprite("kit_ring_line"), alpha=0.45)
+    tg = sp.child(N(f"{k}/Tag", "Tag", at(0, hy - top + 24, (280, 22))))
+    tg.add("cg", 225, canvas_group(False))
+    label(tg, "", "Label", "TextLight", align="center")
+    sp.add("spot", 114, spot_body(k, f"artifact.{kind}", left))
+    return sp
+
+
+def alcove(room, j):
+    """A dark alcove (ArtifactSpot with no kind): an artifact still to find. Pointed at, a ring and a ? light round it."""
+    x, y = ALCOVES[j]
+    k = f"Artifacts/Room/Alcove{j}"
+    a = room.child(N(k, f"Alcove{j}", R(at_picture(x, y), None, (0, 0), (ALCOVE_W, ALCOVE_H))))
+    spot_button(a, k)
+    lg = a.child(N(f"{k}/Light", "Light", STRETCH))
+    lg.add("cg", 225, canvas_group(False))
+    image_node(lg, f"{k}/Light/Ring", "Ring", STRETCH, "NeutralLightest", K.kit_sprite("kit_ring_line"), alpha=0.6)
+    label(lg.child(N(f"{k}/Light/Mark", "Mark", STRETCH)), "?", "H2", "NeutralLightest", align="center")
+    tg = a.child(N(f"{k}/Tag", "Tag", R((0.5, 1), None, (0, 24), (10, 10))))
+    tg.add("cg", 225, canvas_group(False))
+    label(tg, "", "Label", "TextLight", align="center")
+    a.add("spot", 114, spot_body(k, "", False))
+    return a
+
+
+def spotlight(page):
+    """The room dimmed round the picked artifact: a dark field with a clear hole, laid by the page on the picked spot."""
+    sl = page.child(N("Artifacts/Spotlight", "Spotlight", R((0.5, 0.5), None, (0, 0), (SPOTLIGHT, SPOTLIGHT))))
+    sl.add("cg", 225, canvas_group(False))
+    sl.add("cr", 222, K.canvas_renderer()) \
+        .add("img", 114, K.image(tok("SurfaceBlack", SPOTLIGHT_ALPHA), SPOTLIGHT_SPRITE)) \
+        .add("th", 114, H.themed("SurfaceBlack", SPOTLIGHT_ALPHA))
+    return sl
+
+
+def leader(page):
+    """The leader from the picked artifact to its words: straight up, then across, and a dot on the artifact."""
+    L = "Artifacts/Leader"
+    ld = page.child(N(L, "Leader", STRETCH))
+    ld.add("cg", 225, canvas_group(False))
+    mid = R((0.5, 0.5), None, (0, 0), (LEADER_W, LEADER_W))
+    image_node(ld, f"{L}/Up", "Up", mid, "ControlActive", alpha=0.75)
+    image_node(ld, f"{L}/Across", "Across", mid, "ControlActive", alpha=0.75)
+    image_node(ld, f"{L}/Dot", "Dot", R((0.5, 0.5), None, (0, 0), (9, 9)), "ControlActive", K.kit_sprite("kit_ring_fill"))
+    return ld
+
+
+def artifact_detail(page):
+    """The picked artifact's words, no box (levels 2 and 3), moved by the page to the side of the room with space; its two
+    actions and the three tracks it was rolled with (level 2) and the feed (level 3)."""
+    D = "Artifacts/Detail"
+    d = page.child(N(D, "Detail", TL(WORDS_RIGHT_X, COL_Y, COL_W, STATUS_Y + 50 - COL_Y)))
+    d.add("cg", 225, canvas_group(False))
+    y = lambda v: v - COL_Y
+    label(d.child(N(f"{D}/Kicker", "Kicker", TL(0, 0, COL_W, 16))), "", "Label", "NeutralLightest")
+    H.ellipsize(label(d.child(N(f"{D}/Name", "Name", TL(0, 22, COL_W, 44))), "", "H1", "TextLight"))
+    label(d.child(N(f"{D}/Description", "Description", TL(0, 74, COL_W, 84))), "", "Body", "NeutralLightest", valign="top",
+          wrap=True)
+    H.element_flower(d, f"{D}/Flower", "Flower", TL(0, 168, 30, 30), "Charge", 5)
+    H.ellipsize(label(d.child(N(f"{D}/Attuned", "Attuned", TL(42, 170, COL_W - 42, 26))), "", "Body", "TextLight"))
+    H.ellipsize(label(d.child(N(f"{D}/Held", "Held", TL(0, 210, COL_W, 20))), "", "BodySmall", "NeutralLightest"))
+    act = d.child(N(f"{D}/Actions", "Actions", TL(0, y(ACTIONS_Y), COL_W, BUTTON_H)))
+    act.add("cg", 225, canvas_group(True))
+    small_button(act, f"{D}/Actions/FeedIt", "FeedIt", "Feed it", TL(0, 0, 160, BUTTON_H))
+    small_button(act, f"{D}/Actions/Give", "Give", "Give to a seat", TL(172, 0, 240, BUTTON_H), "Cta")
+    fx = d.child(N(f"{D}/Fixed", "Fixed", TL(0, y(FIXED_Y), COL_W, 24 + 3 * FIXED_ROW)))
+    fx.add("cg", 225, canvas_group(True))
+    label(fx.child(N(f"{D}/Fixed/Caption", "Caption", TL(0, 0, COL_W, 16))), "Rolled with it, fixed", "Label", "NeutralLightest")
+    for i in range(3):
+        rk = f"{D}/Fixed/Row{i}"
+        row = fx.child(N(rk, f"Row{i}", TL(0, 24 + i * FIXED_ROW, COL_W, FIXED_ROW - 6)))
+        H.element_flower(row, f"{rk}/Flower", "Flower", TL(0, 2, 20, 20), TRACK_ELEMENTS[i], 5)
+        H.ellipsize(label(row.child(N(f"{rk}/Label", "Label", TL(30, 0, COL_W - 130, 24))), "", "BodySmall", "NeutralLightest"))
+        label(row.child(N(f"{rk}/Value", "Value", TL(COL_W - 100, 0, 100, 24))), "", "DataSmall", "NeutralLightest", align="right")
+    fg = d.child(N(f"{D}/Feed", "Feed", TL(0, y(ACTIONS_Y), COL_W, STATUS_Y + 50 - ACTIONS_Y)))
+    fg.add("cg", 225, canvas_group(False))
+    F = f"{D}/Feed"
+    fy = lambda v: v - ACTIONS_Y
+    label(fg.child(N(f"{F}/Caption", "Caption", TL(0, 8, 200, 16))), "Level", "Label", "NeutralLightest")
+    label(fg.child(N(f"{F}/Level", "Level", TL(METER_W - 300, 0, 300, 28))), "", "Data", "TextLight", align="right")
+    band = fg.child(N(f"{F}/Band", "Band", TL(0, fy(BAND_Y), METER_W, 6)))
+    image_node(band, f"{F}/Band/Track", "Track", STRETCH, "NeutralLightest", alpha=0.3)
+    filled(band, f"{F}/Band/Next", "Next", STRETCH, "Cta", 0.45, amount=0.5)
+    filled(band, f"{F}/Band/Now", "Now", STRETCH, "ControlActive", amount=0.4)
+    image_node(band, f"{F}/Band/TwistMark", "TwistMark", R((0.5, 0), (0.5, 1), (0, 0), (2, 12)), "TextLight", alpha=0.8)
+    image_node(band, f"{F}/Band/Ceiling", "Ceiling", R((1, 0), (1, 1), (0, 0), (1, 8)), "NeutralLightest")
+    tw = fg.child(N(f"{F}/Twist", "Twist", TL(0, fy(BAND_Y) + 20, METER_W, 44)))
+    tw.add("cg", 225, canvas_group(True))
+    label(tw.child(N(f"{F}/Twist/Words", "Words", STRETCH)), "", "BodySmall", "TextLight", valign="top", wrap=True)
+    H.ellipsize(label(fg.child(N(f"{F}/Value", "Value", TL(0, fy(BAND_Y) + 70, METER_W, 20))), "", "DataSmall",
+                      "NeutralLightest"))
+    icons_y = fy(BAND_Y) + 104
+    for i in range(CRYSTAL_ICONS):
+        fg.child(N(f"{F}/Crystal{i}", f"Crystal{i}", TL(i * CRYSTAL_STEP, icons_y, CRYSTAL_ICON, CRYSTAL_ICON))) \
+            .add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE, CRYSTAL["Charge"], preserve=True))
+    H.ellipsize(label(fg.child(N(f"{F}/Balance", "Balance", TL(0, icons_y + CRYSTAL_ICON + 8, METER_W, 20))), "", "DataSmall",
+                      "NeutralLightest"))
+    buttons_y = icons_y + CRYSTAL_ICON + 36
+    small_button(fg, f"{F}/FeedButton", "FeedButton", "Feed", TL(0, buttons_y, (METER_W - 12) // 2, BUTTON_H), "Cta")
+    small_button(fg, f"{F}/Omni", "Omni", "Feed Omni", TL((METER_W + 12) // 2, buttons_y, (METER_W - 12) // 2, BUTTON_H))
+    assert ACTIONS_Y + buttons_y + BUTTON_H + 8 <= STATUS_Y, "the feed's buttons run into its status line"
+    label(d.child(N(f"{D}/Status", "Status", TL(0, y(STATUS_Y), COL_W, 44))), "", "BodySmall", "TextLight", valign="top",
+          wrap=True)
+    return d
+
+
+def locked_room_page(root, key, veiled=VEILED):
+    """A locked room (section 247): the tab opens on its room of the Ark, dimmed, with "Locked" and one line in the middle
+    and nothing to press. ArkLockedRoom names the room the picture shows."""
+    room, line = LOCKED_ROOMS[key]
+    page = page_node(root, key, False)
+    page_ground(page, key, veiled)
+    image_node(page, f"{key}/Dim", "Dim", STRETCH, "SurfaceBlack", alpha=LOCKED_ROOM_VEIL)
+    words = page.child(N(f"{key}/Locked", "Locked", R((0.5, 0.5), None, (0, 0), (1000, 96))))
+    label(words.child(N(f"{key}/Locked/Eyebrow", "Eyebrow", TL(0, 0, 1000, 20))), "Locked", "Label", "Danger",
           align="center")
-    label(e.child(N("Artifacts/Empty/Line", "Line", stretch_x(300, 300, 90, 60))),
-          "Find them on voyages and bring them home to your Ark.", "Body", "NeutralLightest", align="center", wrap=True)
-    d = page.child(N("Artifacts/Detail", "Detail", TL(COL_X, LIST_Y, COL_W, LIST_H)))
-    d.add("cg", 225, canvas_group(True))
-    label(d.child(N("Artifacts/Detail/Kicker", "Kicker", TL(0, 0, 600, 16))), "Artifact", "Label", "NeutralLightest")
-    H.ellipsize(label(d.child(N("Artifacts/Detail/Name", "Name", TL(0, 18, 700, 44))), "", "H1", "TextLight"))
-    label(d.child(N("Artifacts/Detail/Description", "Description", TL(0, 64, 760, 44))), "", "BodySmall", "NeutralLightest",
-          valign="top", wrap=True)
-    label(d.child(N("Artifacts/Detail/CrystalCaption", "CrystalCaption", TR(0, 0, 640, 16))), "Crystals", "Label",
-          "NeutralLightest", align="right")
-    for i in range(5):
-        label(d.child(N(f"Artifacts/Detail/Crystal{i}", f"Crystal{i}", TR((4 - i) * 128, 24, 120, 24))), "", "Body",
-              "TextLight", align="right")
-    for i, name in enumerate(TRACK_ELEMENTS):
-        k = f"Artifacts/Detail/Track{name}"
-        t = d.child(N(k, f"Track{name}", TL(0, TRACK_Y + i * TRACK_STEP, COL_W, TRACK_H)))
-        H.framed(t, k, 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.9)
-        label(t.child(N(f"{k}/Element", "Element", TL(24, 18, 200, 16))), name, "Label", "NeutralLightest")
-        H.ellipsize(label(t.child(N(f"{k}/Label", "Label", TL(24, 38, 520, 30))), "", "H3", "TextLight"))
-        label(t.child(N(f"{k}/Level", "Level", TL(560, 38, 160, 30))), "", "H3", "TextLight")
-        label(t.child(N(f"{k}/Value", "Value", TL(740, 42, 300, 24))), "", "Body", "NeutralLightest")
-        tw = t.child(N(f"{k}/Twist", "Twist", TL(24, 84, 1000, 56)))
-        tw.add("cg", 225, canvas_group(True))
-        label(tw.child(N(f"{k}/Twist/Words", "Words", STRETCH)), "", "BodySmall", "TextLight", valign="top", wrap=True)
-        small_button(t, f"{k}/Raise", "Raise", "Raise", TR(24, 24, 260, 52), "Cta")
-        small_button(t, f"{k}/Omni", "Omni", "Omni", TR(24, 88, 260, 44))
-    label(d.child(N("Artifacts/Detail/Status", "Status", TL(0, TRACK_Y + 4 * TRACK_STEP, COL_W, 24))), "", "Body", "TextLight")
+    label(words.child(N(f"{key}/Locked/Line", "Line", TL(0, 32, 1000, 52))), line, "H1", "TextLight", align="center")
+    page.add("logic", 114, lambda ctx, go: mono(go, S["locked"], f"  room: {room}\n"))
+    return page
+
+
+def artifacts_page(root, veiled=VEILED):
+    """ARTIFACTS (Rev 140 A): the room is the screen - each artifact on its pedestal and each dark alcove a spot to touch;
+    a pick lights it where it stands, dims the room round it and stands its words on the side with room, tied by a leader;
+    FEED IT goes one level deeper; BACK one level up. ArkArtifactsPage draws it; every word is on that component.
+    Locked for now (LOCKED_ROOMS): the room, veiled, with one line."""
+    if "Artifacts" in LOCKED_ROOMS:
+        return locked_room_page(root, "Artifacts", veiled)
+    page = page_node(root, "Artifacts", False)
+    page_ground(page, "Artifacts", veiled)
+    spotlight(page)
+    room = page.child(N("Artifacts/Room", "Room", STRETCH))
+    for i in range(len(ART_SPOTS)):
+        artifact_spot(room, i)
+    for j in range(len(ALCOVES)):
+        alcove(room, j)
+    hint = page.child(N("Artifacts/Hint", "Hint", R((0.5, 1), None, (0, -HINT_Y), (1200, 28), (0.5, 1))))
+    hint.add("cg", 225, canvas_group(True))
+    label(hint.child(N("Artifacts/Hint/Words", "Words", STRETCH)), "Touch an artifact to see what it does.", "Body",
+          "TextLight", align="center")
+    # No artifacts: the words stand where the hint would.
+    e = page.child(N("Artifacts/Empty", "Empty", R((0.5, 1), None, (0, -HINT_Y + 10), (1200, 80), (0.5, 1))))
+    e.add("cg", 225, canvas_group(False))
+    label(e.child(N("Artifacts/Empty/Heading", "Heading", TL(0, 0, 1200, 36))), "No artifacts yet", "H2", "TextLight",
+          align="center")
+    label(e.child(N("Artifacts/Empty/Line", "Line", TL(0, 44, 1200, 28))),
+          "Find them on voyages and bring them home to your Ark.", "Body", "NeutralLightest", align="center")
+    label(page.child(N("Artifacts/Trail", "Trail", TR(EDGE, TAB_Y + 16, 460, 20))), "", "Label", "TextLight", align="right")
+    back = page.child(N("Artifacts/Back", "Back", TL(EDGE, TAB_Y + TAB_H + 4, 110, 38)))
+    back.add("cg", 225, canvas_group(False))
+    small_button(back, "Artifacts/Back/Button", "Button", "Back", STRETCH)
+    leader(page)
+    artifact_detail(page)
+    D, F = "Artifacts/Detail", "Artifacts/Detail/Feed"
+    spots = [f"Artifacts/Room/Spot{i}" for i in range(len(ART_SPOTS))] + [f"Artifacts/Room/Alcove{j}" for j in range(len(ALCOVES))]
 
     def body(ctx, go):
-        tracks = ""
-        for name in TRACK_ELEMENTS:
-            k = f"Artifacts/Detail/Track{name}"
-            tracks += (f"  - elementText: {ref(ctx.c(f'{k}/Element', 'tmp'))}\n    labelText: {ref(ctx.c(f'{k}/Label', 'tmp'))}\n"
-                       f"    levelText: {ref(ctx.c(f'{k}/Level', 'tmp'))}\n    valueText: {ref(ctx.c(f'{k}/Value', 'tmp'))}\n"
-                       f"    twistText: {ref(ctx.c(f'{k}/Twist/Words', 'tmp'))}\n    twistGroup: {ref(ctx.c(f'{k}/Twist', 'cg'))}\n"
-                       f"    raiseButton: {ref(ctx.c(f'{k}/Raise', 'button'))}\n    raiseLabel: {ref(ctx.c(f'{k}/Raise/Label', 'tmp'))}\n"
-                       f"    omniButton: {ref(ctx.c(f'{k}/Omni', 'button'))}\n    omniLabel: {ref(ctx.c(f'{k}/Omni/Label', 'tmp'))}\n")
+        fixed = "".join(f"  - flower: {ref(ctx.c(f'{D}/Fixed/Row{i}/Flower', 'flower'))}\n"
+                        f"    labelText: {ref(ctx.c(f'{D}/Fixed/Row{i}/Label', 'tmp'))}\n"
+                        f"    valueText: {ref(ctx.c(f'{D}/Fixed/Row{i}/Value', 'tmp'))}\n" for i in range(3))
+        sprites = "".join(f"  - {K.sprite_ref(g)}\n" for g in CRYSTAL_BY_VALUE)
         return mono(go, S["artifacts"],
                     f"  catalog: {K.ref(11400000, PILOT_CATALOG, 2)}\n"
-                    "  rows:\n" + refs_of(ctx, [f"Artifacts/List/Row{i}" for i in range(ART_ROWS)], "row")
-                    + f"  emptyGroup: {ref(ctx.c('Artifacts/Empty', 'cg'))}\n"
-                    f"  detailGroup: {ref(ctx.c('Artifacts/Detail', 'cg'))}\n"
-                    f"  nameText: {ref(ctx.c('Artifacts/Detail/Name', 'tmp'))}\n"
-                    f"  descriptionText: {ref(ctx.c('Artifacts/Detail/Description', 'tmp'))}\n"
-                    "  tracks:\n" + tracks
-                    + f"  statusText: {ref(ctx.c('Artifacts/Detail/Status', 'tmp'))}\n"
-                    "  crystalTexts:\n" + refs_of(ctx, [f"Artifacts/Detail/Crystal{i}" for i in range(5)], "tmp")
+                    + "  spots:\n" + refs_of(ctx, spots, "spot")
+                    + f"  hintGroup: {ref(ctx.c('Artifacts/Hint', 'cg'))}\n"
+                    f"  hintText: {ref(ctx.c('Artifacts/Hint/Words', 'tmp'))}\n"
+                    f"  emptyGroup: {ref(ctx.c('Artifacts/Empty', 'cg'))}\n"
+                    f"  trailText: {ref(ctx.c('Artifacts/Trail', 'tmp'))}\n"
+                    f"  spotlightGroup: {ref(ctx.c('Artifacts/Spotlight', 'cg'))}\n"
+                    f"  spotlight: {ref(ctx.rt('Artifacts/Spotlight'))}\n"
+                    f"  detailGroup: {ref(ctx.c(D, 'cg'))}\n  detailRect: {ref(ctx.rt(D))}\n"
+                    f"  wordsRightX: {WORDS_RIGHT_X}\n  wordsLeftX: {WORDS_LEFT_X}\n"
+                    f"  leaderGroup: {ref(ctx.c('Artifacts/Leader', 'cg'))}\n"
+                    f"  leaderUp: {ref(ctx.rt('Artifacts/Leader/Up'))}\n"
+                    f"  leaderAcross: {ref(ctx.rt('Artifacts/Leader/Across'))}\n"
+                    f"  leaderDot: {ref(ctx.rt('Artifacts/Leader/Dot'))}\n"
+                    f"  leaderWidth: {LEADER_W}\n  leaderMeetY: 8\n  leaderGap: 16\n"
+                    f"  kickerText: {ref(ctx.c(f'{D}/Kicker', 'tmp'))}\n"
+                    f"  nameText: {ref(ctx.c(f'{D}/Name', 'tmp'))}\n"
+                    f"  descriptionText: {ref(ctx.c(f'{D}/Description', 'tmp'))}\n"
+                    f"  attunedFlower: {ref(ctx.c(f'{D}/Flower', 'flower'))}\n"
+                    f"  attunedText: {ref(ctx.c(f'{D}/Attuned', 'tmp'))}\n  heldText: {ref(ctx.c(f'{D}/Held', 'tmp'))}\n"
+                    f"  actionsGroup: {ref(ctx.c(f'{D}/Actions', 'cg'))}\n"
+                    f"  feedItButton: {ref(ctx.c(f'{D}/Actions/FeedIt', 'button'))}\n"
+                    f"  giveButton: {ref(ctx.c(f'{D}/Actions/Give', 'button'))}\n"
+                    f"  giveLabel: {ref(ctx.c(f'{D}/Actions/Give/Label', 'tmp'))}\n"
+                    f"  fixedGroup: {ref(ctx.c(f'{D}/Fixed', 'cg'))}\n  fixedRows:\n" + fixed +
+                    f"  backGroup: {ref(ctx.c('Artifacts/Back', 'cg'))}\n"
+                    f"  backButton: {ref(ctx.c('Artifacts/Back/Button', 'button'))}\n"
+                    f"  feedGroup: {ref(ctx.c(F, 'cg'))}\n  levelText: {ref(ctx.c(f'{F}/Level', 'tmp'))}\n"
+                    f"  levelFill: {ref(ctx.c(f'{F}/Band/Now', 'img'))}\n  nextFill: {ref(ctx.c(f'{F}/Band/Next', 'img'))}\n"
+                    f"  ceilingMark: {ref(ctx.rt(f'{F}/Band/Ceiling'))}\n"
+                    f"  twistText: {ref(ctx.c(f'{F}/Twist/Words', 'tmp'))}\n  twistGroup: {ref(ctx.c(f'{F}/Twist', 'cg'))}\n"
+                    f"  valueText: {ref(ctx.c(f'{F}/Value', 'tmp'))}\n"
+                    "  crystalIcons:\n" + refs_of(ctx, [f"{F}/Crystal{i}" for i in range(CRYSTAL_ICONS)], "img")
+                    + "  crystalSprites:\n" + sprites
+                    + f"  balanceText: {ref(ctx.c(f'{F}/Balance', 'tmp'))}\n"
+                    f"  feedButton: {ref(ctx.c(f'{F}/FeedButton', 'button'))}\n"
+                    f"  feedLabel: {ref(ctx.c(f'{F}/FeedButton/Label', 'tmp'))}\n"
+                    f"  omniButton: {ref(ctx.c(f'{F}/Omni', 'button'))}\n"
+                    f"  omniLabel: {ref(ctx.c(f'{F}/Omni/Label', 'tmp'))}\n"
+                    f"  statusText: {ref(ctx.c(f'{D}/Status', 'tmp'))}\n  feedBatch: 5\n"
                     + ARTIFACT_WORDS)
     page.add("logic", 114, body)
     return page
 
 
-def decor_page(root):
+def decor_page(root, veiled=VEILED):
     """DECOR, locked (its tab refuses): the banner and the Ark's hull, outside and in. Drawn so that opening the tab is
-    the one change (MenuAvailability.Available on the tab); nothing behind it yet."""
+    the one change (MenuAvailability.Available on the tab); nothing behind it yet. Locked for now (LOCKED_ROOMS): the
+    window room, veiled, with one line."""
+    if "Decor" in LOCKED_ROOMS:
+        return locked_room_page(root, "Decor", veiled)
     page = page_node(root, "Decor", False)
-    page_backdrop(page, "Decor")
+    page_ground(page, "Decor", veiled)
     title_band(page, "Decor/Title", "Decor", "The Ark's banner and its hull, outside and in.")
     pn = page.child(N("Decor/Slots", "Slots", stretch_x(COL_X, 40, 180, 320)))
     C.frame(pn, "Decor/Slots/Frame", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.92)
@@ -833,23 +806,22 @@ def decor_page(root):
     return page
 
 
-def build_view():
+def build_view(veiled=VEILED):
     root = N("root", VIEW, STRETCH)
     # The converter's overlay keeps its node keys (and so every fileID the scene's stubs point at) under its page.
     conv = page_node(root, "Converter", True)
-    title_band(conv)
-    recipe_panel(conv)
-    converter_bar(conv)
-    squads_page(root)
-    pilots_page(root)
-    artifacts_page(root)
-    decor_page(root)
+    page_shade(conv, "Converter")
+    converter_overlay(conv)
+    squads_page(root, veiled)
+    pilots_page(root, veiled)
+    artifacts_page(root, veiled)
+    decor_page(root, veiled)
     tab_row(root)
 
     def body(ctx, go):
         entries = ""
         for t in TABS:
-            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") else "{fileID: 0}"
+            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") or t in LOCKED_ROOMS else "{fileID: 0}"
             gate = ref(ctx.c(f"Tabs/{t}", "gate")) if t in LOCKED_TABS else "{fileID: 0}"
             entries += (f"  - button: {ref(ctx.c(f'Tabs/{t}', 'tab'))}\n    page: {ref(ctx.c(t, 'cg'))}\n"
                         f"    pageLogic: {logic}\n    availability: {gate}\n")
@@ -858,9 +830,13 @@ def build_view():
     return root
 
 
+def view_text(veiled=VEILED):
+    return P.prefab_text(build_view(veiled), VIEW)
+
+
 def prefab_outputs():
     out = {}
-    out[f"{OUT_DIR}/{VIEW}.prefab"] = P.prefab_text(build_view(), VIEW)
+    out[f"{OUT_DIR}/{VIEW}.prefab"] = view_text()
     out[f"{OUT_DIR}/{VIEW}.prefab.meta"] = K.PREFAB_META.format(g=P.asset_guid(VIEW))
     out[OUT_DIR + ".meta"] = K.FOLDER_META.format(g=P.asset_guid("folder/Ark"))
     return out
@@ -874,20 +850,28 @@ IDS = dict(go="7700130000000000001", rt="7700130000000000002", view="77001300000
 VIEW_REFS = {
     "convertButton": ("ConvertButton|root#button", "button"),
     "convertLabel": ("ConvertButton|Label#tmp", "tmp"),
-    "statusText": ("Bar/Status#kt", "kt"),
-    "clockText": ("Bar/Clock#tmp", "tmp"),
-    "mergedText": ("Recipe/Merged#kt", "kt"),
-    "omniGroup": ("Recipe/Omni#cg", "cg"),
-    "omniPop": ("Recipe/Omni#pop", "entrance"),
+    "omniCountText": ("Foot/Omni/Count#kt", "kt"),
+    "balanceLineText": ("Foot/Line#kt", "kt"),
+    "amountText": ("Foot/Make/Amount#kt", "kt"),
+    "minusButton": ("Foot/Make/Minus#button", "button"),
+    "plusButton": ("Foot/Make/Plus#button", "button"),
+    "omniPop": ("Foot/Omni#pop", "entrance"),
     "arkTabs": ("root#tabs", "tabs"),
 }
 LISTS = {
-    "segments": [(f"Bar/Seg{n}#img", "img") for n in ORDER],
-    "segmentSparks": [(f"Bar/Seg{n}/SparkGroup#cg", "cg") for n in ORDER],
-    "recipeRows": [(f"Recipe/{n}#row", "recipe") for n in ORDER],
+    "balances": [(f"Foot/{n}#balance", "balance") for n in ORDER],
 }
-OVERLAY_ORDER = ("convertButton", "convertLabel", "statusText", "clockText", "segments", "segmentSparks",
-                 "recipeRows", "mergedText", "omniGroup", "omniPop", "arkTabs")
+OVERLAY_ORDER = ("convertButton", "convertLabel", "balances", "omniCountText", "balanceLineText", "amountText",
+                 "minusButton", "plusButton", "omniPop", "arkTabs")
+# The overlay fields Rev 104 A retired (section 196) with the cards they pointed into: their scene stubs are removed too.
+RETIRED_REFS = (["Bar/Status#kt", "Bar/Clock#tmp", "Recipe/Merged#kt", "Recipe/Omni#cg", "Recipe/Omni#pop"]
+                + [f"Bar/Seg{n}#img" for n in ORDER] + [f"Bar/Seg{n}/SparkGroup#cg" for n in ORDER]
+                + [f"Recipe/{n}#row" for n in ORDER]
+                # Rev 104 A's ledger, built first and replaced by B's dais (Shombith picked B, 2026-11-13)
+                + ["Ledger/Omni/Count#kt", "Ledger/Line#kt", "Ledger/Omni#pop"] + [f"Ledger/{n}#balance" for n in ORDER]
+                # Rev 104 B's holo dais (section 223), and Rev 139 C's pad, gone with the pier clip (section 223.2)
+                + ["Dais/Omni/Count#kt", "Dais/Line#kt", "Dais/Omni#pop"] + [f"Dais/{n}#balance" for n in ORDER]
+                + ["Pad#button", "Pad/Label#tmp", "Pad/Pulse#img"])
 
 
 class ArkMount(C.Mount):
@@ -917,7 +901,8 @@ class ArkMount(C.Mount):
         return [K.unity_empty_scalars(d) for d in out]
 
     def ids(self):
-        return {self.inst, self.stub} | {self.stub_fid(k) for k, _ in self.refs()}
+        return ({self.inst, self.stub} | {self.stub_fid(k) for k, _ in self.refs()}
+                | {self.stub_fid(k) for k in RETIRED_REFS})
 
 
 def rebuild_view_doc(doc, mount):
@@ -999,7 +984,7 @@ def check_sources(path, text_, files, memo):
 
 
 TMP, IMG = K.TMP_UGUI, K.IMAGE
-ROW_FIELDS = dict(stateText=S["kt"], fill=IMG, border=IMG, art=IMG, bob=S["ambient"])
+BALANCE_FIELDS = dict(art=IMG, countText=S["kt"], nameText=S["kt"])
 
 
 def validate(files):
@@ -1015,14 +1000,37 @@ def validate(files):
     view = files[f"{OUT_DIR}/{VIEW}.prefab"]
     V = K.FileIds(VIEW)
     for n in ORDER:
-        _, body = A.doc_of(view, V(f"Recipe/{n}#row"))
-        assert body and S["row"] in body, f"ArkView: the {n} row carries no ConverterRecipeRow"
-        for field, want in ROW_FIELDS.items():
-            C.wired(view, body, field, want, f"the {n} row")
-        assert f"guid: {CRYSTAL[n]}" in A.doc_of(view, V(f"Recipe/{n}/Art#img"))[1], f"the {n} row shows the wrong crystal"
-        _, seg = A.doc_of(view, V(f"Bar/Seg{n}#img"))
-        assert "  m_Type: 3\n" in seg and "  m_FillMethod: 0\n" in seg, f"the {n} segment is not a horizontal fill"
-    assert view.count("guid: " + S["spark"]) == len(ORDER) + 1, "ArkView needs a spark per segment and the CONVERT sweep"
+        _, body = A.doc_of(view, V(f"Foot/{n}#balance"))
+        assert body and S["balance"] in body, f"ArkView: the {n} balance carries no ConverterBalance"
+        for field, want in BALANCE_FIELDS.items():
+            C.wired(view, body, field, want, f"the {n} balance")
+        assert f"guid: {CRYSTAL[n]}" in A.doc_of(view, V(f"Foot/{n}/Art#img"))[1], f"the {n} balance shows the wrong crystal"
+    assert f"guid: {OMNI}" in A.doc_of(view, V("Foot/Omni/Art#img"))[1], "the omni wallet shows the wrong crystal"
+    # 248: the Combine panel stands on the right, clear of the combine's area, and CONVERT is in it.
+    _, prt = A.doc_of(view, V("Foot#rt"))
+    assert prt and "m_AnchorMin: {x: 1, y: 0.5}" in prt and "m_Pivot: {x: 1, y: 0.5}" in prt, \
+        "the Combine panel is not anchored to the screen's right"
+    assert (1920 - PANEL_RIGHT - PANEL_W) / 1920 >= PANEL_LEFT_MAX, "the Combine panel reaches into the combine's clear area"
+    assert PANEL_H <= 1080 - 2 * 170, "the Combine panel runs up under the tab row"
+    assert LINE_Y + 44 <= PANEL_H - 12, "the Combine panel's line runs off its foot"
+    _, conv_rt = A.doc_of(view, V("Convert#rt"))
+    assert conv_rt and f"m_Father: {{fileID: {V('Foot#rt')}}}" in conv_rt, "CONVERT is not in the Combine panel"
+    for key in ("Foot/Make/Minus#button", "Foot/Make/Plus#button", "Foot/Make/Amount#kt"):
+        assert A.doc_of(view, V(key))[1], f"the Combine panel lost {key.split('#')[0]}"
+    src = open(os.path.join(REPO, "Assets/_Scripts/UI/Elements/ElementalConverterView.cs"), encoding="utf-8").read()
+    area = re.search(r"Rect clearArea = new\(([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f\)", src)
+    assert area and float(area.group(1)) + float(area.group(3)) <= PANEL_LEFT_MAX + 1e-6, \
+        "ElementalConverterView.clearArea reaches under the Combine panel"
+    assert abs(float(area.group(1)) + float(area.group(3)) / 2 - 0.5) < 0.01, \
+        "ElementalConverterView.clearArea is not centred on the screen: the combine plays off the middle"
+    assert float(area.group(2)) + float(area.group(4)) <= 1 - 170 / 1080, "ElementalConverterView.clearArea reaches under the tab row"
+    for retired in ("Dais", "Pad"):
+        assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the retired {retired} is back (the converter is Garrett's live combine)"
+    # Rev 104: no cards on the converter (Shombith 2026-11-13: "The UI cards on top of each screen. I do not like them
+    # at all"). The retired title band, recipe panel and converter bar stay gone.
+    for retired in ("Title", "Recipe", "Bar"):
+        assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the converter's {retired} card is back (Rev 104 has none)"
+    assert view.count("guid: " + S["spark"]) == 1, "ArkView needs exactly the CONVERT sweep"
     validate_tabs(view, V)
 
     sc = T.Scene(files[SCENE])
@@ -1048,31 +1056,22 @@ def validate(files):
     assert re.search(r"^  converterTab: 0$", doc, re.M), "ElementalConverterView.converterTab is not the Converter tab"
 
 
-MATE_FIELDS = dict(button=S["button"], editMark=IMG, seatText=TMP, numberText=TMP, whoText=TMP, vesselText=TMP,
-                   elementText=TMP, pilotText=TMP, artifactText=TMP, hullImage=IMG, pilotImage=IMG, openSeatGroup=225,
-                   nanobots=S["nanobots"])
-SQUADS_FIELDS = dict(countText=S["kt"], newButton=S["button"], joinButton=S["button"], headerGroup=225, kickerText=TMP,
-                     squadNameText=TMP, squadLineText=TMP, deckRoot=224, emptyGroup=225, emptyMakeButton=S["button"],
-                     pickerGroup=225, vesselPrevButton=S["button"], vesselNextButton=S["button"], pilotPrevButton=S["button"],
-                     pilotNextButton=S["button"], seatModeGroup=225,
-                     makeBarGroup=225, cancelButton=S["button"], createButton=S["button"], createLabel=TMP,
-                     viewBarGroup=225, removeButton=S["button"], removeLabel=TMP, editButton=S["button"],
-                     missionButton=S["button"], missionLock=IMG, arenaButton=S["button"],
-                     joinGroup=225, joinStatusText=S["kt"], joinCloseButton=S["button"])
-ART_FIELDS = dict(emptyGroup=225, detailGroup=225, nameText=TMP, descriptionText=TMP, statusText=TMP)
-TRACK_FIELDS = dict(elementText=TMP, labelText=TMP, levelText=TMP, valueText=TMP, twistText=TMP, twistGroup=225,
-                    raiseButton=S["button"], raiseLabel=TMP, omniButton=S["button"], omniLabel=TMP)
-ROW_VIEW_FIELDS = dict(button=S["button"], group=225, titleText=TMP, lineText=TMP, activeMark=IMG, domainText=TMP)
+SQUADS_FIELDS = dict(font=TMP)
+FLOWER = H.FLOWER_SCRIPT
+ART_FIELDS = dict(hintGroup=225, hintText=TMP, emptyGroup=225, trailText=TMP, spotlightGroup=225, spotlight=224,
+                  detailGroup=225, detailRect=224, leaderGroup=225, leaderUp=224, leaderAcross=224, leaderDot=224,
+                  fixedGroup=225, kickerText=TMP,
+                  nameText=TMP, descriptionText=TMP, attunedFlower=FLOWER, attunedText=TMP, heldText=TMP, actionsGroup=225,
+                  feedItButton=S["button"], giveButton=S["button"], giveLabel=TMP, backGroup=225, backButton=S["button"],
+                  feedGroup=225, levelText=TMP, levelFill=IMG, nextFill=IMG, ceilingMark=224, twistText=TMP,
+                  twistGroup=225, valueText=TMP, balanceText=TMP, feedButton=S["button"], feedLabel=TMP,
+                  omniButton=S["button"], omniLabel=TMP, statusText=TMP)
+SPOT_FIELDS = dict(button=A.BUTTON, lightGroup=225, tagGroup=225, nameText=TMP)
+FIXED_ROW_FIELDS = dict(flower=FLOWER, labelText=TMP, valueText=TMP)
+# The first cut's fields (a list of rows, the four tracks with RAISE each, the five crystal counts), gone with Rev 105 B;
+# Rev 105 B's rail, lens and kind looks, gone with Rev 140 A.
+RETIRED_ART_FIELDS = ("rows", "tracks", "crystalTexts", "raiseTemplate", "topWord", "medallions", "lens", "kinds")
 CHIP_FIELDS = dict(button=S["button"], group=225, label=TMP, selectedMark=IMG)
-NANOBOT_FIELDS = dict(hull=IMG, companion=IMG, botTemplate=IMG)
-# Rev 31: Take into is Mission and Arena only (Shombith, 2026-10-27: "Yes keep it out"); the first cut's fields are gone.
-RETIRED_SQUAD_FIELDS = ("playArcadeButton", "playArenaButton", "playMissionButton", "detailGroup")
-SQUAD_LISTS = (("squadRows", MAX_SQUADS, "squad_row", ROW_VIEW_FIELDS), ("mateCards", SEATS, "mate", MATE_FIELDS),
-               ("joinRows", JOIN_ROWS, "squad_row", ROW_VIEW_FIELDS), ("domainChips", len(DOMAIN_ORDER), "chip", CHIP_FIELDS),
-               ("vesselTiles", VESSEL_TILES, "chip", CHIP_FIELDS), ("pilotChips", PILOT_CHIPS, "chip", CHIP_FIELDS),
-               ("seatModeChips", 2, "chip", CHIP_FIELDS), ("elementChips", ELEMENT_CHIPS, "chip", CHIP_FIELDS),
-               ("artifactChips", ARTIFACT_CHIPS, "chip", CHIP_FIELDS))
-
 
 def listed(body, field):
     m = re.search(r"^  " + field + r":\n((?:  - .*\n)*)", body, re.M)
@@ -1080,8 +1079,33 @@ def listed(body, field):
     return re.findall(r"\{fileID: (-?\d+)\}", m.group(1))
 
 
-PILOT_CELL_FIELDS = dict(CHIP_FIELDS, line=TMP, image=IMG)      # a crew cell needs its callsign line and its close-up
-PILOTS_FIELDS = dict(emptyGroup=225, countText=TMP, pageText=TMP, previousButton=S["button"], nextButton=S["button"])
+def page_children(view, V, t):
+    """The RectTransform fileIDs of the page `t`'s children, in draw order."""
+    return re.findall(r"fileID: (-?\d+)", re.search(r"^  m_Children:\n((?:  - .*\n)*)", A.doc_of(view, V(f"{t}#rt"))[1],
+                                                    re.M).group(1))
+
+
+VEIL_ALPHA = 0.5     # a full-page image at least this opaque hides the room
+
+
+def veil_of(view, rt):
+    """(name, reason) for a page child: the reason is set when the child covers the whole page with an Image at least
+    VEIL_ALPHA opaque, or draws the window's sea lines; empty otherwise."""
+    _, body = A.doc_of(view, rt)
+    go = re.search(r"^  m_GameObject: \{fileID: (-?\d+)\}", body, re.M).group(1)
+    _, gdoc = A.doc_of(view, go)
+    name = re.search(r"^  m_Name: (.*)$", gdoc, re.M).group(1)
+    full = "  m_AnchorMin: {x: 0, y: 0}\n" in body and "  m_AnchorMax: {x: 1, y: 1}\n" in body
+    for comp in re.findall(r"^  - component: \{fileID: (-?\d+)\}", gdoc, re.M):
+        _, cdoc = A.doc_of(view, comp)
+        if not cdoc or f"guid: {IMG}" not in cdoc:
+            continue
+        if f"guid: {M.SEA_WINDOW_MAT}" in cdoc:
+            return name, "sea"
+        a = re.search(r"^  m_Color: \{r: [^,]+, g: [^,]+, b: [^,]+, a: ([^}]+)\}", cdoc, re.M)
+        if full and a and float(a.group(1)) >= VEIL_ALPHA:
+            return name, "veil"
+    return name, ""
 
 
 def rect_xy(view, fid, field):
@@ -1090,46 +1114,24 @@ def rect_xy(view, fid, field):
 
 
 def validate_pilots(view, V):
-    """The PILOTS tab: one wired cell a callsign, laid out clear of the friends orb and inside the page, every word
-    authored and naming only tokens ArkPilotsPage fills."""
+    """The PILOTS tab: ArkCrewScreen reads the scene catalog and the fleet, takes the Ark's font, and every line is
+    authored and names only tokens the screen fills there."""
     _, page = A.doc_of(view, V("Pilots#logic"))
-    for field, want in PILOTS_FIELDS.items():
-        C.wired(view, page, field, want, "ArkPilotsPage")
-    assert f"guid: {SCENE_CATALOG}" in page, "ArkPilotsPage reads no pilot scene catalog"
-    cells = listed(page, "cells")
-    assert len(cells) == PILOT_CELLS and all(i != "0" and A.kind_of(view, i)[1] == S["chip"] for i in cells), \
-        f"ArkPilotsPage.cells is not {PILOT_CELLS} wired SquadPickChips (one page of the crew)"
-    assert len(set(cells)) == len(cells), "ArkPilotsPage.cells names a cell twice"
-    for i in cells:
-        for field, want in PILOT_CELL_FIELDS.items():
-            C.wired(view, A.doc_of(view, i)[1], field, want, "a crew cell")
-    # Each line names only the tokens the page fills in THAT line. Read from what was written, not from PILOT_LINES,
-    # and before the next rule, so a planted token is caught by this one.
-    written = re.findall(r"^  (\w+Template): (.*)$", page, re.M)
-    assert {field for field, _ in written} == set(PILOT_TOKENS), \
-        "ArkPilotsPage's lines in the prefab are not the ones its code fills"
-    for field, value in written:
+    C.wired(view, page, "font", TMP, "ArkCrewScreen")
+    assert f"guid: {SCENE_CATALOG}" in page, "ArkCrewScreen reads no pilot scene catalog"
+    assert f"guid: {VESSEL_LIST}" in page, "ArkCrewScreen reads no vessel list"
+    for retired in ("Pilots/Rest", "Pilots/Held", "Pilots/Cell0"):
+        assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the PDA's {retired} is back (Round 2 dropped the PDA)"
+    filled = pilot_tokens_filled()
+    for field, tokens in PILOT_TOKENS.items():
+        missing = set(tokens) - filled
+        assert not missing, f"author_menu_ark.py says ArkCrewScreen fills {sorted(missing)} in {field}; its code does not"
+    for field, value in re.findall(r"^  (\w+(?:Template|Caption|Line|Note|Word|Mark|Fallback|ToGive)): (.*)$", page, re.M):
         for token in re.findall(r"\{(\w+)\}", value):
-            assert token in PILOT_TOKENS[field], \
-                f"ArkPilotsPage.{field} names {{{token}}}, which the page does not fill there"
+            assert token in PILOT_TOKENS.get(field, ()), \
+                f"ArkCrewScreen.{field} names {{{token}}}, which the screen does not fill there"
     for field, words in PILOT_LINES:
-        assert yfield(field, words) in page, f"ArkPilotsPage.{field} is not the authored line"
-    for i in range(PILOT_CELLS):
-        rt = V(f"Pilots/Cell{i}#rt")
-        assert rect_xy(view, rt, "m_AnchorMin") == (0, 1) and rect_xy(view, rt, "m_Pivot") == (0, 1), \
-            f"crew cell {i} is not laid out from the page's top left"
-        (x, y), (w, h) = rect_xy(view, rt, "m_AnchoredPosition"), rect_xy(view, rt, "m_SizeDelta")
-        assert x >= A.ORB_CLEARANCE, f"crew cell {i} starts {x:g} from the left edge, under the friends orb"
-        assert x + w <= 1920 - LIST_X and -y + h <= LIST_Y + LIST_H, f"crew cell {i} runs outside the page's margins"
-        assert -y >= LIST_Y + 18, f"crew cell {i} runs over the caption"
-        assert (x, -y) == pilot_cell_rect(i) and (w, h) == (PILOT_W, PILOT_H), f"crew cell {i} is off the grid"
-        name_w = rect_xy(view, V(f"Pilots/Cell{i}/Label#rt"), "m_SizeDelta")[0]
-        assert K.label_width(WIDEST_NAME, "Body") <= name_w <= PILOT_W, \
-            f"crew cell {i}'s name row ({name_w:g}) does not hold the widest name a pilot can have"
-    assert PILOT_FACE_Y + PILOT_FACE <= PILOT_NAME_Y and PILOT_NAME_Y + PILOT_NAME_H <= PILOT_LINE_Y \
-        and PILOT_LINE_Y + PILOT_LINE_H + PILOT_FACE_Y <= PILOT_H, "a crew cell's close-up, name and callsign overlap"
-    assert K.line_height("Body") <= PILOT_NAME_H and K.line_height("Label") <= PILOT_LINE_H + 0.5, \
-        "a crew cell's rows are shorter than their text"
+        assert yfield(field, words) in page, f"ArkCrewScreen.{field} is not the authored line"
 
 
 def validate_tabs(view, V):
@@ -1140,22 +1142,34 @@ def validate_tabs(view, V):
     entries = re.findall(r"  - button: \{fileID: (-?\d+)\}\n    page: \{fileID: (-?\d+)\}\n"
                          r"    pageLogic: \{fileID: (-?\d+)\}\n    availability: \{fileID: (-?\d+)\}\n", tabs)
     assert len(entries) == len(TABS), f"the Ark has {len(entries)} tabs, not {len(TABS)} ({', '.join(TABS)})"
-    # The pages with no 3D picture draw the window backdrop: the veil, then the sea lines, under everything else.
-    for t in ("Squads", "Pilots", "Artifacts", "Decor"):
-        kids = re.findall(r"fileID: (-?\d+)", re.search(r"^  m_Children:\n((?:  - .*\n)*)", A.doc_of(view, V(f"{t}#rt"))[1], re.M).group(1))
-        assert kids[:2] == [str(V(f"{t}/Backdrop#rt")), str(V(f"{t}/Sea#rt"))], \
-            f"the {t} tab must open on the veil and the sea lines (\"Ark no sea line\")"
-        assert f"guid: {M.SEA_WINDOW_MAT}" in A.doc_of(view, V(f"{t}/Sea#img"))[1], f"the {t} tab's sea is not the window sea"
+    # The page with no room behind it (DECOR) draws the window backdrop: the veil, then the sea lines, under everything
+    # else. Every other page shows its room of the Ark (ElementalConverterView's picture) and must not hide it: no veil and
+    # no sea under any name (Shombith 2026-11-12: "why are the old UI images on top of our newly created Ark").
+    for t in TABS:
+        kids = page_children(view, V, t)
+        if t in VEILED:
+            assert kids[:2] == [str(V(f"{t}/Backdrop#rt")), str(V(f"{t}/Sea#rt"))], \
+                f"the {t} tab must open on the veil and the sea lines (\"Ark no sea line\")"
+            assert f"guid: {M.SEA_WINDOW_MAT}" in A.doc_of(view, V(f"{t}/Sea#img"))[1], f"the {t} tab's sea is not the window sea"
+            continue
+        hiding = [name for name, why in (veil_of(view, rt) for rt in kids) if why]
+        assert not hiding, f"the {t} tab hides its room of the Ark behind {', '.join(hiding)} (a veil or the sea lines)"
     for t, (button, page, logic, gate) in zip(TABS, entries):
         assert A.kind_of(view, button)[1] == S["text_tab"], f"the {t} tab's button is not a KitTextTab"
         assert A.kind_of(view, page)[0] == 225, f"the {t} tab's page is not a CanvasGroup"
         if t == "Squads":
-            assert logic != "0" and A.kind_of(view, logic)[1] == S["squads"], "the Squads tab is not driven by its SquadsPage"
-        if t == "Artifacts":
+            assert logic != "0" and A.kind_of(view, logic)[1] == S["squads"], "the Squads tab is not driven by its ArkSquadsScreen"
+        if t in LOCKED_ROOMS:
+            assert logic != "0" and A.kind_of(view, logic)[1] == S["locked"], f"the {t} tab is not a locked room (ArkLockedRoom)"
+            _, lr = A.doc_of(view, logic)
+            assert f"  room: {LOCKED_ROOMS[t][0]}\n" in lr, f"the {t} locked room shows the wrong room of the Ark"
+            _, line = A.doc_of(view, V(f"{t}/Locked/Line#tmp"))
+            assert LOCKED_ROOMS[t][1] in line, f"the {t} locked room lost its line"
+        elif t == "Artifacts":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["artifacts"], "the Artifacts tab is not driven by its ArkArtifactsPage"
         if t == "Pilots":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["pilots"], \
-                "the Pilots tab is not driven by its ArkPilotsPage"
+                "the Pilots tab is not driven by its ArkCrewScreen"
         if t in LOCKED_TABS:
             assert gate != "0", f"the {t} tab has no MenuAvailabilityView: it would open"
             _, g = A.doc_of(view, gate)
@@ -1163,53 +1177,127 @@ def validate_tabs(view, V):
         else:
             assert gate == "0", f"the {t} tab is gated"
     validate_pilots(view, V)
+    if "Artifacts" not in LOCKED_ROOMS:
+        validate_artifacts(view, V)
+    _, page = A.doc_of(view, V("Squads#logic"))
+    for field, want in SQUADS_FIELDS.items():
+        C.wired(view, page, field, want, "ArkSquadsScreen")
+    assert f"guid: {VESSEL_LIST}" in page, "ArkSquadsScreen reads no vessel list"
+    assert f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n" in page, \
+        "ArkSquadsScreen reads no vessel prefabs: the live hangar's hulls fire no abilities"
+    assert f"  flipbooks: {K.ref(11400000, SQUAD_FLIPBOOKS, 2)}\n" in page, \
+        "ArkSquadsScreen reads no flipbooks: the hulls on the pads are stills again"
+
+def fill_of(view, fid):
+    """(type, method, origin) of an Image."""
+    _, body = A.doc_of(view, fid)
+    return tuple(int(re.search(r"^  " + f + r": (\d+)$", body, re.M).group(1)) for f in ("m_Type", "m_FillMethod", "m_FillOrigin"))
+
+
+def validate_artifacts(view, V):
+    """The ARTIFACTS tab as Rev 140 A draws it: a spot over every kind's pedestal (anchored to its place in the picture)
+    and every alcove, every catalog kind on a pedestal, the spotlight, the leader, the words with their fixed tracks, the
+    feed, every field wired; every word authored and naming only tokens the page fills; and no card or panel behind the
+    words (the boards' whole point)."""
     _, art = A.doc_of(view, V("Artifacts#logic"))
     for field, want in ART_FIELDS.items():
         C.wired(view, art, field, want, "ArkArtifactsPage")
-    rows_ = listed(art, "rows")
-    assert len(rows_) == ART_ROWS and all(A.kind_of(view, i)[1] == S["squad_row"] for i in rows_), \
-        f"ArkArtifactsPage.rows is not {ART_ROWS} SquadRowViews"
-    assert len(listed(art, "crystalTexts")) == 5, "ArkArtifactsPage.crystalTexts is not the five crystals"
-    for field, want in TRACK_FIELDS.items():
-        found = re.findall(r"^  [- ] " + field + r": \{fileID: (-?\d+)\}", art, re.M)
-        assert len(found) == len(TRACK_ELEMENTS), f"ArkArtifactsPage has {len(found)} track {field}s, not {len(TRACK_ELEMENTS)}"
-        for fid in found:
-            assert fid != "0", f"an ArkArtifactsPage track's {field} is not wired"
-            cls, scr = A.kind_of(view, fid)
-            assert (cls == want if isinstance(want, int) else scr == want), f"an ArkArtifactsPage track's {field} is the wrong kind"
+    for field in RETIRED_ART_FIELDS:
+        assert not re.search(r"^  " + field + ":", art, re.M), f"ArkArtifactsPage.{field} is back (a retired cut)"
     assert f"guid: {PILOT_CATALOG}" in art, "ArkArtifactsPage reads no pilot catalog"
-    _, page = A.doc_of(view, V("Squads#logic"))
-    for field, want in SQUADS_FIELDS.items():
-        C.wired(view, page, field, want, "SquadsPage")
-    for field in RETIRED_SQUAD_FIELDS:
-        assert not re.search(r"^  " + field + ":", page, re.M), f"SquadsPage.{field} is back (Take into is Mission and Arena)"
-    for field, n, kind, fields in SQUAD_LISTS:
-        ids = listed(page, field)
-        assert len(ids) == n and all(i != "0" and A.kind_of(view, i)[1] == S[kind] for i in ids), f"SquadsPage.{field} is not {n} wired"
-        for i in ids:
-            _, body = A.doc_of(view, i)
-            for f, want in fields.items():
-                C.wired(view, body, f, want, field)
-            if field == "mateCards":
-                swap = re.search(r"^  nanobots: \{fileID: (-?\d+)\}", body, re.M).group(1)
-                for f, want in NANOBOT_FIELDS.items():
-                    C.wired(view, A.doc_of(view, swap)[1], f, want, "the card's nanobots")
-    assert re.search(r"^  domainOrder:\n  - 1\n  - 2\n  - 4\n", page, re.M), "SquadsPage.domainOrder is not Jade, Ruby, Gold"
-    for guid, what in ((VESSEL_LIST, "the vessel list"), (PILOT_CATALOG, "the pilot catalog"), (CARD_ART, "the hull renders"),
-                       (COLOR_SET, "the domain colours")):
-        assert f"guid: {guid}" in page, f"SquadsPage reads no {what}"
+    spots = listed(art, "spots")
+    want_spots = len(ART_SPOTS) + len(ALCOVES)
+    assert len(spots) == want_spots and all(i != "0" and A.kind_of(view, i)[1] == S["spot"] for i in spots), \
+        f"ArkArtifactsPage.spots is not {want_spots} wired ArtifactSpots"
+    kinds = []
+    for i, fid in enumerate(spots):
+        _, sd = A.doc_of(view, fid)
+        for field, want in SPOT_FIELDS.items():
+            C.wired(view, sd, field, want, "an artifact spot")
+        kinds.append(re.search(r"^  kindId: (.*)$", sd, re.M).group(1).strip())
+        rt = re.search(r"^  m_GameObject: \{fileID: (-?\d+)\}", sd, re.M).group(1)
+        rtd = next(A.doc_of(view, c)[1] for c in re.findall(r"^  - component: \{fileID: (-?\d+)\}", A.doc_of(view, rt)[1], re.M)
+                   if A.kind_of(view, c)[0] == 224)
+        x, y = (ART_SPOTS[i][1:3] if i < len(ART_SPOTS) else ALCOVES[i - len(ART_SPOTS)])
+        ax, ay = at_picture(x, y)
+        assert f"  m_AnchorMin: {{x: {K.f32(ax)}, y: {K.f32(ay)}}}\n" in rtd, \
+            f"spot {i} is not anchored on its place in the picture: it would not sit over its artifact"
+    assert kinds == [f"artifact.{k[0]}" for k in ART_SPOTS] + [""] * len(ALCOVES), \
+        "the pedestals are not Javelin, Hydra, Aftershock, Aegis then the alcoves, or a kind sits on two pedestals"
+    catalog_kinds = set()
+    for name in os.listdir(os.path.join(REPO, "Assets/_SO_Assets/Pilots/Artifacts")):
+        if name.endswith(".asset"):
+            m = re.search(r"^  id: (artifact\.\w+)$", open(os.path.join(REPO, "Assets/_SO_Assets/Pilots/Artifacts", name),
+                                                         encoding="utf-8").read(), re.M)
+            if m:
+                catalog_kinds.add(m.group(1))
+    assert catalog_kinds == {k for k in kinds if k}, \
+        f"every artifact kind needs its pedestal in the room (catalog {sorted(catalog_kinds)}, pedestals {sorted(k for k in kinds if k)})"
+    _, sl = A.doc_of(view, V("Artifacts/Spotlight#img"))
+    assert f"guid: {SPOTLIGHT_SPRITE}" in sl, "the spotlight is not the dark field with a clear hole"
+    rows = re.findall(r"^  - flower: \{fileID: (-?\d+)\}\n    labelText: \{fileID: (-?\d+)\}\n    valueText: \{fileID: (-?\d+)\}\n",
+                      art, re.M)
+    assert len(rows) == 3, f"ArkArtifactsPage.fixedRows has {len(rows)} rows, not the three tracks it was rolled with"
+    for ids in rows:
+        for (field, want), fid in zip(FIXED_ROW_FIELDS.items(), ids):
+            assert fid != "0" and A.kind_of(view, fid)[1] == want, f"a fixed row's {field} is not wired"
+    icons = listed(art, "crystalIcons")
+    assert len(icons) == CRYSTAL_ICONS and all(i != "0" and A.kind_of(view, i)[0] == 114 and A.kind_of(view, i)[1] == IMG
+                                               for i in icons), f"ArkArtifactsPage.crystalIcons is not {CRYSTAL_ICONS} Images"
+    m = re.search(r"^  crystalSprites:\n((?:  - .*\n)*)", art, re.M)
+    assert m and m.group(1) == "".join(f"  - {K.sprite_ref(g)}\n" for g in CRYSTAL_BY_VALUE), \
+        "ArkArtifactsPage.crystalSprites is not None, Charge, Mass, Space, Time, Omni"
+    for key in ("Artifacts/Detail/Feed/Band/Now", "Artifacts/Detail/Feed/Band/Next"):
+        assert fill_of(view, V(f"{key}#img"))[:2] == (3, 0), f"{key} is not a horizontal fill"
+    # Every word: authored, and naming only the tokens the page fills there.
+    written = dict(re.findall(r"^  (\w+(?:Template|Word)|trail(?:Hoard|Artifact|Feed)): (.*)$", art, re.M))
+    assert set(written) == {f for f, _ in artifact_words()}, "ArkArtifactsPage's words in the prefab are not the authored set"
+    for field, value in written.items():
+        assert value.strip(), f"ArkArtifactsPage.{field} is blank: the line would show nothing"
+        for token in re.findall(r"\{(\w+)\}", value):
+            assert token in ART_TOKENS.get(field, ()), f"ArkArtifactsPage.{field} names {{{token}}}, which the page does not fill there"
+    # No card or panel behind the words (the cards Shombith turned down): nothing on the page wears a panel's sliver.
+    panel = {K.kit_sprite(f"kit_sliver14_{p}") for p in ("fill", "line1", "line2")}
+    for name, cdoc in page_images(view, V("Artifacts#rt")):
+        assert not any(f"guid: {g}" in cdoc for g in panel), f"the Artifacts tab draws a card again ({name})"
 
+
+def page_images(view, rt):
+    """(GameObject name, Image document) for every Image under the RectTransform `rt`, depth first."""
+    _, body = A.doc_of(view, rt)
+    go = re.search(r"^  m_GameObject: \{fileID: (-?\d+)\}", body, re.M).group(1)
+    _, gdoc = A.doc_of(view, go)
+    name = re.search(r"^  m_Name: (.*)$", gdoc, re.M).group(1)
+    for comp in re.findall(r"^  - component: \{fileID: (-?\d+)\}", gdoc, re.M):
+        _, cdoc = A.doc_of(view, comp)
+        if cdoc and f"guid: {IMG}" in cdoc:
+            yield name, cdoc
+    kids = re.search(r"^  m_Children:\n((?:  - .*\n)*)", body, re.M)
+    for kid in re.findall(r"fileID: (-?\d+)", kids.group(1) if kids else ""):
+        yield from page_images(view, kid)
 
 def drift(files):
     return [p for p, t in files.items()
             if not os.path.exists(os.path.join(REPO, p)) or open(os.path.join(REPO, p), encoding="utf-8").read() != t]
 
 
-def plain_segment(view):
-    """The Space segment's Image turned back into a Simple image (the self-test's plant)."""
-    fid = str(K.FileIds(VIEW)("Bar/SegSpace#img"))
-    m = re.search(r"^--- !u!114 &" + fid + r"\n.*?(?=^--- )", view, re.M | re.S)
-    return view[:m.start()] + m.group(0).replace("  m_Type: 3\n", "  m_Type: 0\n") + view[m.end():]
+def recipe_card_plant(view):
+    """The view with a RectTransform document under the retired Recipe card's fileID (the self-test's plant)."""
+    fid = str(K.FileIds(VIEW)("Recipe#rt"))
+    return view + f"--- !u!224 &{fid}\nRectTransform:\n  m_ObjectHideFlags: 0\n"
+
+
+def veil_plant(view, key):
+    """The view with node `key` (a shade) stretched over its whole page at 95 % (a veil by another name: a plant)."""
+    V = K.FileIds(VIEW)
+
+    def patch(text_, fid, old, new):
+        m = re.search(r"^--- !u!\d+ &" + str(fid) + r"\n.*?(?=^--- )", text_, re.M | re.S)
+        assert old in m.group(0), f"veil_plant: {old!r} not in {key}"
+        return text_[:m.start()] + m.group(0).replace(old, new, 1) + text_[m.end():]
+    view = patch(view, V(f"{key}#rt"), "  m_AnchorMax: {x: 1, y: 0}\n", "  m_AnchorMax: {x: 1, y: 1}\n")
+    return re.sub(r"(--- !u!114 &" + str(V(f"{key}#img")) + r"\n(?:(?!--- ).*\n)*?  m_Color: \{r: [^,]+, g: [^,]+, b: [^,]+, a: )[^}]+",
+                  r"\g<1>0.95", view, count=1)
 
 
 def unlogic_tab(view, index):
@@ -1249,53 +1337,96 @@ def self_test(files):
     mount = ArkMount()
     V = K.FileIds(VIEW)
     cases = [
-        ("a recipe row with no bar", lambda f: f.__setitem__(view, re.sub(r"(  fill: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1))),
-        ("a segment that is a plain image", lambda f: f.__setitem__(view, plain_segment(f[view]))),
+        ("a balance with no count", lambda f: f.__setitem__(view, re.sub(r"(  countText: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "the Space balance"),
+        ("the recipe card back", lambda f: f.__setitem__(view, recipe_card_plant(f[view])), "card is back"),
+        ("CONVERT moved out of the Combine panel", lambda f: f.__setitem__(view, in_doc(f[view], V("Convert#rt"), lambda d: d.replace(
+            f"m_Father: {{fileID: {V('Foot#rt')}}}", f"m_Father: {{fileID: {V('root#rt')}}}"))), "not in the Combine panel"),
+        ("the Combine panel moved to the left", lambda f: f.__setitem__(view, in_doc(f[view], V("Foot#rt"), lambda d: d.replace(
+            "m_AnchorMin: {x: 1, y: 0.5}", "m_AnchorMin: {x: 0, y: 0.5}"))), "anchored to the screen's right"),
+        ("the Make + unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
+            f"  plusButton: {{fileID: {mount.stub_fid('Foot/Make/Plus#button')}}}", "  plusButton: {fileID: 0}")),
+         "does not point into the overlay"),
         ("CONVERT unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             f"  convertButton: {{fileID: {mount.stub_fid('ConvertButton|root#button')}}}", "  convertButton: {fileID: 0}"))),
         ("the converter grown up under the nav again", lambda f: f.__setitem__(SCENE, re.sub(
             r"(--- !u!224 &" + IDS["rt"] + r"\n(?:(?!--- ).*\n)*?  m_SizeDelta: )\{x: 0, y: 0\}", r"\1{x: 0, y: 170.4}",
             f[SCENE], count=1))),
-        ("the wrong crystal on a row", lambda f: f.__setitem__(view, f[view].replace(CRYSTAL["Mass"], CRYSTAL["Time"], 1))),
-        ("the Squads tab without its sea lines", lambda f: f.__setitem__(view, f[view].replace(
-            f"guid: {M.SEA_WINDOW_MAT}", f"guid: {M.SEA_PANEL_MAT}", 1))),
-        ("Decor opened", lambda f: f.__setitem__(view, f[view].replace("  availability: 1\n", "  availability: 0\n", 1))),
-        ("a card with no hull", lambda f: f.__setitem__(view, re.sub(
-            r"(  hullImage: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1))),
-        ("Take into Arcade back", lambda f: f.__setitem__(view, f[view].replace(
-            "  missionButton: ", "  playArcadeButton: {fileID: 0}\n  missionButton: ", 1))),
-        ("the nanobots with no bot", lambda f: f.__setitem__(view, re.sub(
-            r"(  botTemplate: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1))),
-        ("an artifact track's RAISE unwired", lambda f: f.__setitem__(view, re.sub(
-            r"(    raiseButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1))),
+        ("the wrong crystal on a balance", lambda f: f.__setitem__(view, f[view].replace(CRYSTAL["Mass"], CRYSTAL["Time"], 1)), "wrong crystal"),
+        ("the veil back over the Squads hangar", lambda f: f.__setitem__(view, view_text(VEILED | {"Squads"})),
+         "hides its room"),
+        ("the veil back over the Decor window room", lambda f: f.__setitem__(view, view_text(VEILED | {"Decor"})),
+         "hides its room"),
+        ("the Decor locked room showing the Artifacts room", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Decor#logic"), lambda d: d.replace("  room: 5\n", "  room: 3\n"))), "wrong room"),
+        ("the Artifacts locked room without its line", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Locked/Line#tmp"), lambda d: d.replace(LOCKED_ROOMS["Artifacts"][1], "Soon"))),
+         "lost its line"),
+        ("the Squads screen with no vessel list", lambda f: f.__setitem__(view, f[view].replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}", 1)), "vessel list"),
+        ("the veil back over the Artifacts room", lambda f: f.__setitem__(view, view_text(VEILED | {"Artifacts"}))),
+        ("an opaque full-page image over the Artifacts room, under another name",
+         lambda f: f.__setitem__(view, veil_plant(f[view], "Artifacts/ShadeFoot"))),
+    ]
+    artifact_cases = [
+        ("FEED unwired", lambda f: f.__setitem__(view, re.sub(
+            r"(  feedButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "feedButton is not wired"),
+        ("a pedestal's light unwired", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Room/Spot1#spot"), lambda d: re.sub(r"(  lightGroup: )\{fileID: -?\d+\}", r"\1{fileID: 0}", d))),
+         "lightGroup is not wired"),
+        ("the Hydra's pedestal moved off the Hydra", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Room/Spot1#rt"), lambda d: re.sub(r"(  m_AnchorMin: \{x: )[-0-9.e]+", r"\g<1>0.9", d))),
+         "not anchored on its place"),
+        ("the Aegis's pedestal holding the Hydra", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Room/Spot3#spot"), lambda d: d.replace("  kindId: artifact.aegis\n", "  kindId: artifact.hydra\n"))),
+         "a kind sits on two pedestals"),
+        ("the spotlight a plain dark sheet", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Spotlight#img"), lambda d: d.replace(SPOTLIGHT_SPRITE, K.kit_sprite("kit_ring_fill")))),
+         "clear hole"),
+        ("a glass card behind the artifact's words", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Leader/Up#img"), lambda d: re.sub(r"(  m_Sprite: )\{fileID: 0\}",
+                                                                    r"\1{fileID: 21300000, guid: " + K.kit_sprite("kit_sliver14_fill") + ", type: 3}", d))),
+         "draws a card again"),
+        ("the medallion rail back", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts#logic"), lambda d: d.replace("  spots:\n", "  medallions: []\n  spots:\n"))),
+         "a retired cut"),
+        ("an artifact line naming a token the page does not fill", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts#logic"), lambda d: d.replace(yfield("omniTemplate", "Feed {count} Omni"),
+                                                                yfield("omniTemplate", "Feed {count} {element}")))),
+         "which the page does not fill there"),
+        ("an artifact line blanked", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts#logic"), lambda d: d.replace(yfield("goneWord", "That artifact is no longer in your hoard."),
+                                                                "  goneWord: \n"))), "is blank"),
+        ("the first cut's track rows back", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts#logic"), lambda d: d.replace("  spots:\n", "  rows: []\n  spots:\n"))),
+         "a retired cut"),
+    ]
+    if "Artifacts" not in LOCKED_ROOMS:
+        cases += artifact_cases
+    cases += [
         ("the Artifacts tab with no page logic", lambda f: f.__setitem__(view, unlogic_tab(f[view], TABS.index("Artifacts")))),
         ("the Ark's arkTabs unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             f"  arkTabs: {{fileID: {mount.stub_fid('root#tabs')}}}", "  arkTabs: {fileID: 0}"))),
         ("the Pilots tab with no page logic", lambda f: f.__setitem__(view, unlogic_tab(f[view], TABS.index("Pilots")))),
         ("the Pilots tab reading no scene catalog", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {SCENE_CATALOG}", f"guid: {PILOT_CATALOG}")))),
-        ("a page of the crew one cell short", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(f"  - {{fileID: {V('Pilots/Cell17#chip')}}}\n", "")))),
-        ("a crew cell with no close-up", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell3#chip"), lambda d: re.sub(r"(  image: )\{fileID: -?\d+\}", r"\1{fileID: 0}", d)))),
-        ("a crew cell under the friends orb", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell12#rt"), lambda d: d.replace(
-                f"  m_AnchoredPosition: {{x: {PILOT_X}, y: ", f"  m_AnchoredPosition: {{x: {LIST_X}, y: ")))),
-        ("a crew cell too narrow for the widest name", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots/Cell7/Label#rt"), lambda d: d.replace(
-                f"  m_SizeDelta: {{x: {PILOT_W - 2 * PILOT_NAME_PAD}, y: ", "  m_SizeDelta: {x: 228, y: ")))),
-        ("a crew line naming a token the page does not fill", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("lineTemplate", "{callsign}"),
-                                                             yfield("lineTemplate", "{sight}")))),
-         "which the page does not fill there"),
-        ("a crew line naming the count's token", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("nameTemplate", "{name}"),
-                                                             yfield("nameTemplate", "{count}")))),
-         "which the page does not fill there"),
-        ("a crew line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("lineTemplate", "{callsign}"),
-                                                             yfield("lineTemplate", "{given}")))),
+        ("a pilot line naming a token the screen does not fill", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad} / {seat} / {vessel}"),
+                                                             yfield("squadTemplate", "{squad} / {relic}")))),
+         "which the screen does not fill there"),
+        ("a pilot line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("readLoreWord", "Read lore"),
+                                                             yfield("readLoreWord", "Story")))),
          "is not the authored line"),
+        ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),
+         "ArkCrewScreen reads no vessel list"),
+        ("the live hangar with no flipbooks", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Squads#logic"), lambda d: d.replace(f"guid: {SQUAD_FLIPBOOKS}", f"guid: {PILOT_CATALOG}"))),
+         "the hulls on the pads are stills again"),
+        ("the live hangar with no vessel prefabs", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Squads#logic"), lambda d: d.replace(f"guid: {VESSEL_PREFABS}", f"guid: {PILOT_CATALOG}"))),
+         "fire no abilities"),
+        ("the veil back over the Pilots scene", lambda f: f.__setitem__(view, view_text(VEILED | {"Pilots"})),
+         "hides its room"),
     ]
     ok = all([expect(*case) for case in cases])
     print("OK: every negative control fires" if ok else "FAIL: a negative control did not fire")

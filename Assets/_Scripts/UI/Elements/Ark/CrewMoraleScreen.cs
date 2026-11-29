@@ -192,9 +192,16 @@ namespace CosmicShore.UI
             Refresh();
         }
 
+        /// <summary>The frame the page last closed on, so the tab under it does not also take that frame's Back.</summary>
+        public int ClosedFrame { get; private set; } = -1;
+
+        /// <summary>A morale band's authored name.</summary>
+        public string BandName(MoraleBand band) => Word(bandNames, (int)band);
+
         public void Close()
         {
             if (!IsOpen) return;
+            ClosedFrame = Time.frameCount;
             CrewMoraleStore.Changed -= Refresh;
             AccountInventoryStore.Changed -= Refresh;
             _screen.Close();

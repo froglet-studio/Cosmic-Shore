@@ -4,7 +4,7 @@
 `voyages` until he says, not run in Unity.** Built: the rules (`CrewMorale`, drive x temper, bands, the dock settle,
 `CrewMoraleTests`), the saved state (`CrewMoraleStore`, PlayerPrefs `voyage.crew.morale.v1`), the dock hook
 (`CrewMoraleDock`, on `VoyageScoreboard.Changed`), real leaving and joining (`PilotLoadoutStore.Discharge` / `Enlist`),
-and the UI of Rev 155 (`ArkPilotsPage` Crew morale button, `CrewMoraleScreen`). Defaults built in: the captain never
+and the UI of Rev 155 (`ArkCrewScreen` Crew morale button and real morale bar, `CrewMoraleScreen`). Defaults built in: the captain never
 leaves, a crew of three never shrinks, a request waits three voyages, bunks = the larger of 8 and crew + 2, morale moves
 only at the dock. Not built yet: mood shifted by drive or by a restless pilot, the forecast on the seat picker, crew
 lines on the end board, rival-crew rosters (a defector is a pool pilot named after the beaten rival), a former pilot

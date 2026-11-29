@@ -23,7 +23,7 @@ namespace CosmicShore.UI
     /// all the words stand on the plain ground (<see cref="PilotSceneCatalogSO.TryGetFor"/>).</para>
     ///
     /// <para><b>Opened with a pilot.</b> <see cref="ScreenSwitcher.OpenPilotProfile"/> hands the page a pilot id and
-    /// opens it; the Ark's Pilots tab calls that (<see cref="ArkPilotsPage"/>). A window type alone does not say
+    /// opens it; the Ark's Pilots tab used to call that. A window type alone does not say
     /// which pilot, so the switcher never reopens this page after a match (it is left out of the return-to-window
     /// list), and a page opened with no pilot shows the crew's first.</para>
     ///
