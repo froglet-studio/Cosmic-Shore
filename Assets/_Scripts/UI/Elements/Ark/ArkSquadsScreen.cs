@@ -22,7 +22,9 @@ namespace CosmicShore.UI
     /// and New squad. Opening a squad makes it the one that sails next.</item>
     /// <item><b>Level 2, the seats</b>: the squad's domain (Jade, Ruby or Gold; Blue is not a domain) and its three seats
     /// standing on the hangar's three pads, whose rings take the domain's colour; each seat shows its hull, pilot and
-    /// element. Remove squad lives here.</item>
+    /// element. Remove squad lives here. Round 3 A (Shombith 2026-11-29, "A is good build A") makes it a live hangar
+    /// (<see cref="ArkHangarMotion"/>): the hulls hover and take turns firing their own abilities, the squad chips on the
+    /// left launch this squad off and drop the next one in, and a pressed hull lifts before its picker opens.</item>
     /// <item><b>Level 3, one seat's picker</b>: the room veiled, the Vessel, Pilot and Element tabs (Artifact stays locked
     /// for now), the choices as tiles on the left and the seat as picked so far on the right.</item>
     /// </list>
@@ -58,6 +60,12 @@ namespace CosmicShore.UI
         [SerializeField] private SO_VesselList vessels;
         [Tooltip("Any text in the Ark whose face the screen's words take (the tab row's label).")]
         [SerializeField] private TMP_Text font;
+
+        [Header("Live hangar")]
+        [Tooltip("The fleet's prefabs: each hull's four ability icons come from its own HUD (as the Hangar's Abilities tab reads them).")]
+        [SerializeField] private VesselPrefabContainer prefabs;
+        [Tooltip("How the squad's hulls hover, fire their abilities, drop onto the pads and launch (Round 3 A).")]
+        [SerializeField] private ArkHangarMotion.Tuning motion = new();
 
         [Header("Timing")]
         [Tooltip("Seconds after a squad is made, removed or changes domain before the public squad record is published (friends read it).")]
@@ -129,6 +137,9 @@ namespace CosmicShore.UI
         TMP_Text _squadName, _sailsMark, _seatsLevelLine, _removeLabel;
         readonly List<DomainChip> _chips = new();
         readonly SeatView[] _seats = new SeatView[SavedSquad.SlotCount];
+        readonly List<SquadChip> _squadChips = new();
+        readonly VesselClassType[] _onPads = new VesselClassType[SavedSquad.SlotCount];
+        ArkHangarMotion _motion;
         Button _removeButton;
 
         // Level 3.
@@ -165,6 +176,14 @@ namespace CosmicShore.UI
             public Image Edge;
             public VoyageRing Dot;
             public TMP_Text Words;
+        }
+
+        sealed class SquadChip
+        {
+            public RectTransform Root;
+            public Image Edge;
+            public VoyageRing Dot;
+            public TMP_Text Name;
         }
 
         sealed class SeatView
@@ -269,6 +288,7 @@ namespace CosmicShore.UI
             }
             // The menu is paused on every screen but Home: unscaled time.
             float now = Time.unscaledTime;
+            if (_shown && _level == SeatsLevel) _motion?.Tick(now);
             if (_publishAt >= 0f && now >= _publishAt)
             {
                 _publishAt = -1f;
@@ -308,6 +328,7 @@ namespace CosmicShore.UI
             _listLevel = Level("Squads");
             _seatsLevel = Level("Seats");
             _pickLevel = Level("Seat");
+            _motion = new ArkHangarMotion(motion, prefabs, SavedSquad.SlotCount);
             BuildList();
             BuildSeats();
             BuildPicker();
@@ -432,7 +453,8 @@ namespace CosmicShore.UI
                 v.Ring = ring.gameObject.AddComponent<VoyageRing>();
                 v.Ring.raycastTarget = false;
                 v.Ring.Width = 5f;
-                v.Hull = VoyageSeats.HullBox(At("Hull", 30f, 40f, SeatW - 60f, 210f, root));
+                var hull = At("Hull", 30f, 40f, SeatW - 60f, 210f, root);
+                v.Hull = VoyageSeats.HullBox(hull);
                 float y = SeatAbovePad + pad.w / 2f + 8f;
                 v.Vessel = TextAt(root, 0f, y, SeatW, 34f, 26, _kit.Light, TextAlignmentOptions.Center);
                 v.Face = VoyageKit.Picture(At("Face", 40f, y + 40f, 40f, 40f, root));
@@ -442,6 +464,24 @@ namespace CosmicShore.UI
                 v.Who = _kit.Label(root, 12, _kit.Sub, TextAlignmentOptions.Center);
                 VoyageKit.At(v.Who.rectTransform, 0f, y + 124f, SeatW, 18f);
                 _seats[seat] = v;
+                _motion.AddSeat(seat, hull, _kit);
+            }
+
+            // The squads, to switch between them without going back: the hulls on the pads launch and the next three drop in.
+            for (int i = 0; i < SquadBook.MaxSquads; i++)
+            {
+                int index = i;
+                var root = At($"Squad{i}", Left, Top + 190f + i * 54f, 300f, 44f, _seatsLevel);
+                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.78f), true, out _, out var edge);
+                b.onClick.AddListener(() => SwitchSquad(index));
+                var chip = new SquadChip { Root = root, Edge = edge };
+                var dot = At("Dot", 18f, 16f, 12f, 12f, root);
+                chip.Dot = dot.gameObject.AddComponent<VoyageRing>();
+                chip.Dot.raycastTarget = false;
+                chip.Dot.Width = 2f;
+                chip.Name = _kit.Label(root, 14, _kit.Light);
+                VoyageKit.At(chip.Name.rectTransform, 40f, 11f, 250f, 22f);
+                _squadChips.Add(chip);
             }
 
             _removeButton = _kit.Quiet(At("Remove", Left, Design.y - 100f, 300f, 52f, _seatsLevel), null, removeWord,
@@ -535,6 +575,7 @@ namespace CosmicShore.UI
 
         void GoTo(int level)
         {
+            if (level == SeatsLevel && _level == ListLevel) _motion?.Enter(Time.unscaledTime);
             _level = level;
             if (level != PickLevel) _kind = VoyageSeats.Vessel;
             if (level == ListLevel) _seat = -1;
@@ -625,6 +666,25 @@ namespace CosmicShore.UI
                 VoyageKit.Set(chip.Words, DomainName(chip.Domain));
             }
             var padColor = DomainColor(domain);
+            var book = Book;
+            int count = book?.Squads?.Count ?? 0;
+            for (int i = 0; i < _squadChips.Count; i++)
+            {
+                var chip = _squadChips[i];
+                bool has = i < count;
+                chip.Root.gameObject.SetActive(has);
+                if (!has) continue;
+                var other = book.Squads[i];
+                bool on = i == book.ActiveIndex;
+                var color = DomainColor(SquadDomain(other));
+                chip.Dot.Set(color, on ? color : VoyageKit.Fade(color, 0f));
+                if (chip.Edge) chip.Edge.color = on ? _kit.Cyan : _kit.Outline;
+                chip.Name.color = on ? _kit.Light : _kit.Sub;
+                VoyageKit.Set(chip.Name, _rules.SquadName(other));
+            }
+            for (int seat = 0; seat < _seats.Length; seat++)
+                _onPads[seat] = squad.GetSlot(seat).Vessel;
+            _motion.SetSquad(_onPads, padColor);
             for (int seat = 0; seat < _seats.Length; seat++)
             {
                 var v = _seats[seat];
@@ -733,9 +793,29 @@ namespace CosmicShore.UI
                 Refuse(TemplateText.Fill(readOnlyLine, "owner", string.IsNullOrEmpty(squad.OwnerName) ? MyName : squad.OwnerName));
                 return;
             }
-            _seat = seat;
-            _kind = VoyageSeats.Vessel;
-            GoTo(PickLevel);
+            if (_motion == null || _motion.Busy) return;
+            _motion.Lift(seat, Time.unscaledTime, () =>
+            {
+                if (_level != SeatsLevel) return;
+                _seat = seat;
+                _kind = VoyageSeats.Vessel;
+                GoTo(PickLevel);
+            });
+        }
+
+        /// <summary>A squad chip on the seats: the squad on the pads launches, and the one pressed (now the one that sails
+        /// next) drops in.</summary>
+        void SwitchSquad(int index)
+        {
+            var book = Book;
+            if (book == null || index == book.ActiveIndex || index >= (book.Squads?.Count ?? 0)) return;
+            if (_motion == null || _motion.Busy) return;
+            _confirmUntil = -1f;
+            _motion.Launch(Time.unscaledTime, () =>
+            {
+                _rules.PickSquad(index);
+                Draw();
+            });
         }
 
         void PickKind(int kind)

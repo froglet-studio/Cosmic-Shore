@@ -177,6 +177,8 @@ LOCKED_ROOMS = {"Artifacts": (3, "The vault opens later"), "Decor": (5, "The win
 LOCKED_ROOM_VEIL = 0.45   # the room behind a locked tab, dimmed (under VEIL_ALPHA: the room still reads)
 TAB_Y, TAB_H = 108, 52
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
+# The fleet's prefabs: the live hangar (Round 3 A) reads each hull's four ability icons from its own HUD.
+VESSEL_PREFABS = K.meta_guid("Assets/_SO_Assets/Vessel Prefab Container.asset")
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,()!?/-]*[A-Za-z0-9.!?)]$|^[A-Za-z0-9]$")
 
@@ -328,6 +330,7 @@ def squads_page(root, veiled=VEILED):
         return mono(go, S["squads"],
                     f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
                     f"  font: {ref(ctx.c('Tabs/Squads/Label', 'tmp'))}\n"
+                    f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n"
                     "  publishDelaySeconds: 2\n  confirmSeconds: 3\n" + SQUADS_SCREEN_WORDS)
     page.add("logic", 114, body)
     return page
@@ -1123,6 +1126,8 @@ def validate_tabs(view, V):
     for field, want in SQUADS_FIELDS.items():
         C.wired(view, page, field, want, "ArkSquadsScreen")
     assert f"guid: {VESSEL_LIST}" in page, "ArkSquadsScreen reads no vessel list"
+    assert f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n" in page, \
+        "ArkSquadsScreen reads no vessel prefabs: the live hangar's hulls fire no abilities"
 
 def fill_of(view, fid):
     """(type, method, origin) of an Image."""
@@ -1355,6 +1360,9 @@ def self_test(files):
         ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),
          "ArkCrewScreen reads no vessel list"),
+        ("the live hangar with no vessel prefabs", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Squads#logic"), lambda d: d.replace(f"guid: {VESSEL_PREFABS}", f"guid: {PILOT_CATALOG}"))),
+         "fire no abilities"),
         ("the veil back over the Pilots scene", lambda f: f.__setitem__(view, view_text(VEILED | {"Pilots"})),
          "hides its room"),
     ]
