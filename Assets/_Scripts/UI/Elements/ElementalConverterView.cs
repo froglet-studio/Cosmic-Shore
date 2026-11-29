@@ -203,6 +203,8 @@ namespace CosmicShore.UI
         int _landedShown;
         float _pulse = -1f;
         bool _fadingOut;   // the picture is passing into a tab with no room; hidden once it is dark
+        Transform _pierStill;          // the CONVERTER's still behind the live combine (section 247)
+        Material _pierStillMaterial;
 
         void Awake()
         {
@@ -282,6 +284,14 @@ namespace CosmicShore.UI
             }
             EnsureBackdrop();
             if (_surface && _backdrop.Material && _surface.material != _backdrop.Material) _surface.material = _backdrop.Material;
+            // A room with a still shows it (Round 2, Docs/MENU_REDESIGN_B.md section 247): no clip, nothing to decode.
+            var still = _backdropConfig.FindStill(_room);
+            if (still)
+            {
+                _backdrop.ShowStill(still, kind, dir, origin);
+                if (_surface) _surface.texture = _backdrop.Texture;
+                return;
+            }
             var run = _room switch
             {
                 ArkRoom.Pier => _pierRun,
@@ -340,6 +350,8 @@ namespace CosmicShore.UI
             {
                 ArkArtifactsPage => ArkRoom.Artifacts,
                 ArkPilotsPage => ArkRoom.Bench,
+                ArkSquadsScreen => ArkRoom.Hangar,
+                ArkLockedRoom locked => locked.Room,
                 _ => ArkRoom.None,
             };
         }
@@ -496,6 +508,7 @@ namespace CosmicShore.UI
         {
             EnsureTarget();
             if (_target && _target.height > 0) _camera.aspect = (float)_target.width / _target.height;
+            PlacePierStill();
             _camera.Render();
             DrawOverlay();
         }
@@ -674,7 +687,46 @@ namespace CosmicShore.UI
                 data.antialiasingQuality = AntialiasingQuality.High;
             }
             EnsureTarget();
+            BuildPierStill();
             return true;
+        }
+
+        /// <summary>The CONVERTER's still (Round 2, section 247) behind the live combine: a plane parented to the stage
+        /// camera just inside its far plane, sized to fill the frame, so the combine orbits and the room never moves.</summary>
+        void BuildPierStill()
+        {
+            var still = _backdropConfig ? _backdropConfig.FindStill(ArkRoom.Pier) : null;
+            var shader = _backdropConfig ? _backdropConfig.StillShader : null;
+            if (!still || !shader || !shader.isSupported || !_camera) return;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            go.name = "PierStill";
+            go.hideFlags = HideFlags.DontSave;
+            if (go.TryGetComponent<Collider>(out var collider)) Destroy(collider);
+            go.transform.SetParent(_camera.transform, false);
+            _pierStillMaterial = new Material(shader) { name = "Ark pier still (runtime)", mainTexture = still };
+            var r = go.GetComponent<MeshRenderer>();
+            r.sharedMaterial = _pierStillMaterial;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            _pierStill = go.transform;
+        }
+
+        /// <summary>Fits the pier still to the camera's frame at its far end (called before each render).</summary>
+        void PlacePierStill()
+        {
+            if (!_pierStill) return;
+            float d = Mathf.Lerp(_camera.nearClipPlane, _camera.farClipPlane, 0.98f);
+            float h = 2f * d * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            _pierStill.localPosition = new Vector3(0f, 0f, d);
+            _pierStill.localRotation = Quaternion.identity;
+            // Cover the frame at the still's own 16:9: wider screens crop its top and foot, narrower its sides.
+            float aspect = _pierStillMaterial && _pierStillMaterial.mainTexture
+                ? (float)_pierStillMaterial.mainTexture.width / Mathf.Max(1, _pierStillMaterial.mainTexture.height)
+                : 16f / 9f;
+            float w = h * _camera.aspect;
+            if (w / h > aspect) h = w / aspect;
+            else w = h * aspect;
+            _pierStill.localScale = new Vector3(w, h, 1f);
         }
 
         /// <summary>
@@ -722,7 +774,10 @@ namespace CosmicShore.UI
         void ReleaseStage()
         {
             ReleaseTarget();
-            if (_stage) Destroy(_stage.gameObject);   // the player and the camera are its children
+            if (_stage) Destroy(_stage.gameObject);   // the player, the camera and the pier still are its children
+            if (_pierStillMaterial) Destroy(_pierStillMaterial);
+            _pierStillMaterial = null;
+            _pierStill = null;
             _stage = null;
             _player = null;
             _camera = null;

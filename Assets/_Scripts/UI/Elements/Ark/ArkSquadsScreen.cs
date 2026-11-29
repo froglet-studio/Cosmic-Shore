@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CosmicShore.Core;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
@@ -12,29 +13,45 @@ using UnityEngine.UI;
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// The Ark's SQUADS tab after the quick rework (Shombith, 2026-11-29: "scrap the converter, squads and artifact screen
-    /// ... the voyages need the ark and the squad quick"; Docs/MENU_REDESIGN_B.md section 246). No clip and no authored
-    /// layout: the page is the window's ground, and this builds its screen at runtime with the Voyage window's kit
-    /// (<see cref="VoyageKit"/>) and seat rules (<see cref="VoyageSeats"/>), so the Ark and the Voyages tab change a seat
-    /// the same way.
+    /// The Ark's SQUADS tab, in three levels over the hangar still (Shombith, 2026-11-29, Round 2: "I like the Levels idea
+    /// of squads ... selecting elements or domain"; Docs/MENU_REDESIGN_B.md section 247). Built at runtime with the Voyage
+    /// window's kit (<see cref="VoyageKit"/>) and seat rules (<see cref="VoyageSeats"/>), so the Ark and the Voyages tab
+    /// change a seat the same way and every pick saves into the <see cref="SquadBook"/> Voyages sails.
     /// <list type="bullet">
-    /// <item><b>The squads</b>, a column on the left: each saved squad (up to <see cref="SquadBook.MaxSquads"/>), the one
-    /// that sails next marked; New squad and Remove squad under them.</item>
-    /// <item><b>The three seats</b> of the squad that sails: role, who flies it, the hull, its vessel, pilot, element and
-    /// artifact. Pressing a seat you may change opens the pick strip.</item>
-    /// <item><b>The pick strip</b> under the seats: Vessel, Pilot, Element and Artifact, the seat's choices as tiles. One
-    /// press saves the pick into the squad (<see cref="VoyageSeats.Pick"/>), which is what the Voyages tab sails and fills
-    /// its AI seats from.</item>
+    /// <item><b>Level 1, the squads</b>: one row per saved squad (its name, its domain, its three hulls and their pilots),
+    /// and New squad. Opening a squad makes it the one that sails next.</item>
+    /// <item><b>Level 2, the seats</b>: the squad's domain (Jade, Ruby or Gold; Blue is not a domain) and its three seats
+    /// standing on the hangar's three pads, whose rings take the domain's colour; each seat shows its hull, pilot and
+    /// element. Remove squad lives here.</item>
+    /// <item><b>Level 3, one seat's picker</b>: the room veiled, the Vessel, Pilot and Element tabs (Artifact stays locked
+    /// for now), the choices as tiles on the left and the seat as picked so far on the right.</item>
     /// </list>
-    /// Every word is a field here or a line of <see cref="VoyageLines"/>; an empty one shows nothing.
+    /// B on a pad, or Escape, steps one level back (<see cref="IArkTabBack"/>). Every word is a field here or a line of
+    /// <see cref="VoyageLines"/>; an empty one shows nothing.
     /// </summary>
     public sealed class ArkSquadsScreen : MonoBehaviour, IArkTabPage, IArkTabBack
     {
-        // The screen in the board's 1920 x 1080 units, under the Ark's tab row (its foot is y 160).
+        const int ListLevel = 1, SeatsLevel = 2, PickLevel = 3;
+
+        // The screen in the board's 1920 x 1080 units, the room still's own frame; the Ark's tab row ends at y 160.
         static readonly Vector2 Design = new(1920f, 1080f);
-        const float Top = 196f, ListX = 40f, ListW = 380f, RowH = 64f, RowStep = 74f;
-        const float SeatsX = 460f, SeatW = 440f, SeatStep = 470f, SeatH = 470f, HullY = 64f, HullH = 220f;
-        const float StripY = 700f, StripH = 340f, TabW = 180f, CellW = 160f, CellH = 136f, CellGap = 14f;
+        const float Left = 58f, Top = 196f;
+        // Level 1: the squad rows, centred.
+        const float RowX = 420f, RowW = 1080f, RowH = 150f, RowStep = 166f, RowTop = 250f;
+        // Level 2: the hangar still's three pad rings (centre x, centre y, width, height), left, middle, right.
+        static readonly Vector4[] Pads =
+        {
+            new(630f, 580f, 238f, 104f),
+            new(954f, 699f, 261f, 108f),
+            new(1290f, 591f, 238f, 104f),
+        };
+        const float SeatW = 340f, SeatAbovePad = 300f, SeatBelowPad = 200f;
+        // Level 3: the tabs, the choices and the preview.
+        const float TabY = 300f, TabW = 200f, TabGap = 24f;
+        const float GridY = 364f, GridW = 880f, GridH = 660f, CellW = 205f, CellH = 170f, CellGap = 13f;
+        const float PreviewX = 1000f, PreviewY = 230f, PreviewW = 860f;
+
+        static readonly Domains[] SquadDomains = { Domains.Jade, Domains.Ruby, Domains.Gold };
 
         [Header("Data")]
         [Tooltip("The fleet the seats pick from (the Hangar's roster).")]
@@ -43,26 +60,41 @@ namespace CosmicShore.UI
         [SerializeField] private TMP_Text font;
 
         [Header("Timing")]
-        [Tooltip("Seconds after a squad is made or removed before the public squad record is published (friends read it).")]
+        [Tooltip("Seconds after a squad is made, removed or changes domain before the public squad record is published (friends read it).")]
         [SerializeField, Min(0f)] private float publishDelaySeconds = 2f;
         [Tooltip("Seconds the second press of Remove squad has to land in.")]
         [SerializeField, Min(0.5f)] private float confirmSeconds = 3f;
 
         [Header("Words")]
         [SerializeField] private string titleWord = "Squads";
-        [SerializeField] private string newSquadWord = "New squad";
+        [Tooltip("Under the title on each level ({level} of {levels}).")]
+        [SerializeField] private string levelLine = "Level {level} of {levels}";
+        [Tooltip("Level 3's line under the seat ({level}, {levels}, {squad}).")]
+        [SerializeField] private string pickLevelLine = "Level {level} of {levels} / {squad}";
+        [Tooltip("Back from the seats to the squads.")]
+        [SerializeField] private string backToSquadsWord = "< Squads";
+        [Tooltip("Back from a seat's picker to the seats.")]
+        [SerializeField] private string backToSeatsWord = "< Seats";
+        [SerializeField] private string newSquadWord = "+ New squad";
         [SerializeField] private string removeWord = "Remove squad";
         [SerializeField] private string removeConfirmWord = "Press again to remove";
-        [Tooltip("Under the squad that sails next.")]
+        [Tooltip("On the squad that sails next.")]
         [SerializeField] private string sailsWord = "Sails next";
+        [SerializeField] private string jadeWord = "Jade";
+        [SerializeField] private string rubyWord = "Ruby";
+        [SerializeField] private string goldWord = "Gold";
+        [Tooltip("The Artifact tab while artifacts are locked.")]
+        [SerializeField] private string artifactLockedWord = "Artifact (locked)";
+        [Tooltip("Under the seat as picked so far, on the picker.")]
+        [SerializeField] private string elementNote = "The element picks the seat's AI: one per vessel per element.";
         [Tooltip("Shown while there is no squad.")]
         [SerializeField] private string emptyLine = "No squad yet. Make one, and the Voyages tab sails it.";
         [Tooltip("Refused New squad: the book is full.")]
         [SerializeField] private string fullLine = "You have 4 squads. Remove one first.";
         [Tooltip("A seat that is not yours to change ({owner}).")]
         [SerializeField] private string readOnlyLine = "Only {owner} changes this seat.";
-        [Tooltip("Over a seat you may change.")]
-        [SerializeField] private string changeWord = "Change";
+        [Tooltip("Refused domain change on a squad you joined ({owner}).")]
+        [SerializeField] private string domainReadOnlyLine = "Only {owner} changes this squad's domain.";
         [Tooltip("Your name on your own seat while the game does not know it yet.")]
         [SerializeField] private string youName = "You";
         [Tooltip("A new squad's name ({n}: its number). Empty takes the book's default.")]
@@ -77,36 +109,63 @@ namespace CosmicShore.UI
         RectTransform _frame;
         Vector2 _fitFor = new(-1f, -1f);
 
+        // Level 1.
+        RectTransform _listLevel;
+        TMP_Text _listLevelLine, _status;
         readonly List<RowView> _rows = new();
+        RectTransform _newRoot;
+        Button _newButton;
+
+        // Level 2.
+        RectTransform _seatsLevel;
+        TMP_Text _squadName, _sailsMark, _seatsLevelLine, _removeLabel;
+        readonly List<DomainChip> _chips = new();
         readonly SeatView[] _seats = new SeatView[SavedSquad.SlotCount];
-        readonly (TMP_Text text, Image bar)[] _tabs = new (TMP_Text, Image)[4];
+        Button _removeButton;
+
+        // Level 3.
+        RectTransform _pickLevel;
+        TMP_Text _seatTitle, _pickLevelLine, _previewVessel, _previewPilot, _previewElement, _previewNote;
+        readonly (TMP_Text text, Image bar, Button button)[] _tabs = new (TMP_Text, Image, Button)[4];
+        RectTransform _grid, _previewFlower;
+        VoyageSeats.HullView _previewHull;
+        Image _previewFace;
+        Element _previewFlowerFor = Element.None;
         readonly List<CellView> _cells = new();
         readonly List<VoyageSeats.Option> _options = new();
+
         readonly List<PilotRecord> _crew = new();
         readonly List<string> _ids = new();
-        Button _newButton, _removeButton;
-        TMP_Text _removeLabel, _status, _stripNote;
-        RectTransform _strip, _grid;
 
         bool _shown;
-        int _seat = -1, _kind = VoyageSeats.Vessel;
+        int _level = ListLevel, _seat = -1, _kind = VoyageSeats.Vessel;
         float _confirmUntil = -1f, _publishAt = -1f;
 
         sealed class RowView
         {
             public RectTransform Root;
-            public Button Button;
-            public TMP_Text Name, Sails;
-            public Image Mark;
+            public Image Edge;
+            public TMP_Text Name, Sails, DomainName;
+            public VoyageRing Dot;
+            public readonly VoyageSeats.HullView[] Hulls = new VoyageSeats.HullView[SavedSquad.SlotCount];
+            public readonly Image[] Faces = new Image[SavedSquad.SlotCount];
+        }
+
+        sealed class DomainChip
+        {
+            public Domains Domain;
+            public Image Edge;
+            public VoyageRing Dot;
+            public TMP_Text Words;
         }
 
         sealed class SeatView
         {
             public RectTransform Root;
-            public Button Button;
-            public TMP_Text Role, Who, Vessel, Pilot, ElementName, Artifact, Change;
+            public VoyageRing Ring;
+            public TMP_Text Vessel, Pilot, ElementName, Who;
             public VoyageSeats.HullView Hull;
-            public Image Face, Line;
+            public Image Face;
             public RectTransform Flower;
             public Element FlowerFor = Element.None;
         }
@@ -117,7 +176,7 @@ namespace CosmicShore.UI
             public Button Button;
             public Image Picture, Edge;
             public RectTransform Flower;
-            public TMP_Text Name;
+            public TMP_Text Name, Note;
         }
 
         static SquadBook Book => VoyageSeats.Book;
@@ -132,7 +191,8 @@ namespace CosmicShore.UI
             _shown = shown;
             if (!shown)
             {
-                CloseStrip();
+                _level = ListLevel;
+                _seat = -1;
                 _confirmUntil = -1f;
                 return;
             }
@@ -142,9 +202,9 @@ namespace CosmicShore.UI
 
         public bool TryBack()
         {
-            if (_seat < 0) return false;
-            CloseStrip();
-            Draw();
+            if (_level == PickLevel) GoTo(SeatsLevel);
+            else if (_level == SeatsLevel) GoTo(ListLevel);
+            else return false;
             return true;
         }
 
@@ -193,13 +253,23 @@ namespace CosmicShore.UI
 
             _frame = VoyageKit.Node("SquadsScreen", transform);
             VoyageKit.Fit(_frame, Design);
+            _listLevel = Level("Squads");
+            _seatsLevel = Level("Seats");
+            _pickLevel = Level("Seat");
             BuildList();
-            for (int i = 0; i < _seats.Length; i++) _seats[i] = BuildSeat(i);
-            BuildStrip();
+            BuildSeats();
+            BuildPicker();
             return true;
         }
 
-        RectTransform At(string name, float x, float y, float w, float h, Transform parent)
+        RectTransform Level(string name)
+        {
+            var rt = VoyageKit.Node(name, _frame);
+            VoyageKit.Stretch(rt);
+            return rt;
+        }
+
+        static RectTransform At(string name, float x, float y, float w, float h, Transform parent)
         {
             var rt = VoyageKit.Node(name, parent);
             VoyageKit.At(rt, x, y, w, h);
@@ -214,79 +284,147 @@ namespace CosmicShore.UI
             return t;
         }
 
+        TMP_Text LabelAt(Transform parent, float x, float y, float w, float h, float size, Color color,
+            TextAlignmentOptions align = TextAlignmentOptions.Left)
+        {
+            var t = _kit.Label(parent, size, color, align);
+            VoyageKit.At(t.rectTransform, x, y, w, h);
+            return t;
+        }
+
+        /// <summary>A press with no plate: a clear hit area over <paramref name="rt"/>.</summary>
+        static Button Hit(RectTransform rt, UnityEngine.Events.UnityAction onClick)
+        {
+            var hit = VoyageKit.Block(rt, VoyageKit.Clear, hit: true);
+            var b = rt.gameObject.AddComponent<Button>();
+            b.targetGraphic = hit;
+            b.onClick.AddListener(onClick);
+            return b;
+        }
+
+        /// <summary>A level's back word (top left), a press of its own.</summary>
+        void BackWord(Transform parent, string words, int to)
+        {
+            var rt = At("Back", Left, Top - 40f, 260f, 32f, parent);
+            Hit(rt, () => GoTo(to));
+            var t = _kit.Label(rt, 14, _kit.Sub);
+            VoyageKit.Stretch(t.rectTransform);
+            t.text = words ?? string.Empty;
+        }
+
         void BuildList()
         {
-            var title = _kit.Label(_frame, 18, _kit.Sub);
-            VoyageKit.At(title.rectTransform, ListX, Top, ListW, 24f);
-            title.text = titleWord ?? string.Empty;
+            TextAt(_listLevel, Left, Top, 600f, 52f, 40, _kit.Light).text = titleWord ?? string.Empty;
+            _listLevelLine = LabelAt(_listLevel, Left, Top + 54f, 600f, 22f, 13, _kit.Sub);
             for (int i = 0; i < SquadBook.MaxSquads; i++)
             {
                 int index = i;
-                var root = At($"Squad{i}", ListX, Top + 40f + i * RowStep, ListW, RowH, _frame);
-                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.78f), true, out _, out _);
-                b.onClick.AddListener(() => PickSquad(index));
-                var row = new RowView { Root = root, Button = b };
-                row.Mark = VoyageKit.Block(At("Mark", 0f, 10f, 3f, RowH - 20f, root), _kit.Cyan);
-                row.Name = TextAt(root, 18f, 8f, ListW - 36f, 28f, 22, _kit.Light);
-                row.Sails = _kit.Label(root, 12, _kit.Cyan);
-                VoyageKit.At(row.Sails.rectTransform, 18f, 38f, ListW - 36f, 18f);
+                var root = At($"Squad{i}", RowX, RowTop + i * RowStep, RowW, RowH, _listLevel);
+                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.62f), true, out _, out var edge);
+                b.onClick.AddListener(() => OpenSquad(index));
+                var row = new RowView { Root = root, Edge = edge };
+                row.Name = TextAt(root, 32f, 30f, 330f, 36f, 28, _kit.Light);
+                row.Sails = _kit.Label(root, 12, _kit.Cyan, TextAlignmentOptions.Right);
+                VoyageKit.At(row.Sails.rectTransform, RowW - 232f, 12f, 210f, 18f);
+                var dot = At("Dot", 34f, 90f, 14f, 14f, root);
+                row.Dot = dot.gameObject.AddComponent<VoyageRing>();
+                row.Dot.raycastTarget = false;
+                row.Dot.Width = 2f;
+                row.DomainName = _kit.Label(root, 14, _kit.Sub);
+                VoyageKit.At(row.DomainName.rectTransform, 58f, 86f, 200f, 22f);
+                for (int s = 0; s < SavedSquad.SlotCount; s++)
+                {
+                    float x = 400f + s * 220f;
+                    row.Hulls[s] = VoyageSeats.HullBox(At($"Hull{s}", x, 22f, 140f, 106f, root));
+                    row.Faces[s] = VoyageKit.Picture(At($"Face{s}", x + 146f, 50f, 52f, 52f, root));
+                }
                 _rows.Add(row);
             }
-            float y = Top + 40f + SquadBook.MaxSquads * RowStep + 12f;
-            _newButton = _kit.Quiet(At("New", ListX, y, ListW, 52f, _frame), null, newSquadWord, MakeSquad);
-            _removeButton = _kit.Quiet(At("Remove", ListX, y + 64f, ListW, 52f, _frame), null, removeWord, RemoveSquad,
-                out _removeLabel);
-            _status = TextAt(_frame, ListX, y + 132f, ListW, 72f, 16, _kit.Sub);
-            _status.textWrappingMode = TextWrappingModes.Normal;
+            _newRoot = At("New", RowX, RowTop, RowW, 56f, _listLevel);
+            _newButton = _kit.Quiet(_newRoot, null, newSquadWord, MakeSquad);
+            _status = TextAt(_listLevel, RowX, RowTop, RowW, 40f, 18, _kit.Sub, TextAlignmentOptions.Center);
         }
 
-        SeatView BuildSeat(int seat)
+        void BuildSeats()
         {
-            var root = At($"Seat{seat}", SeatsX + seat * SeatStep, Top, SeatW, SeatH, _frame);
-            var v = new SeatView { Root = root };
-            // The whole seat is the press: a clear hit area, no card (Shombith: no noisy cards on top of a screen).
-            var hit = VoyageKit.Block(root, VoyageKit.Clear, hit: true);
-            v.Button = root.gameObject.AddComponent<Button>();
-            v.Button.targetGraphic = hit;
-            v.Button.onClick.AddListener(() => PressSeat(seat));
-            v.Role = _kit.Label(root, 14, _kit.Sub, TextAlignmentOptions.Center);
-            VoyageKit.At(v.Role.rectTransform, 0f, 0f, SeatW, 20f);
-            v.Who = TextAt(root, 0f, 24f, SeatW, 30f, 22, _kit.Light, TextAlignmentOptions.Center);
-            v.Hull = VoyageSeats.HullBox(At("Hull", 20f, HullY, SeatW - 40f, HullH, root));
-            v.Vessel = TextAt(root, 0f, HullY + HullH + 10f, SeatW, 34f, 26, _kit.Light, TextAlignmentOptions.Center);
-            v.Face = VoyageKit.Picture(At("Face", 60f, HullY + HullH + 54f, 48f, 48f, root));
-            v.Pilot = TextAt(root, 120f, HullY + HullH + 62f, SeatW - 140f, 30f, 18, _kit.Light);
-            v.Flower = At("FlowerAt", 72f, HullY + HullH + 112f, 24f, 24f, root);
-            v.ElementName = TextAt(root, 120f, HullY + HullH + 108f, SeatW - 140f, 28f, 18, _kit.Sub);
-            v.Artifact = TextAt(root, 120f, HullY + HullH + 140f, SeatW - 140f, 28f, 16, _kit.Sub);
-            v.Line = VoyageKit.Block(At("Line", 40f, SeatH - 4f, SeatW - 80f, 2f, root), _kit.Outline);
-            v.Change = _kit.Label(root, 12, _kit.Cyan, TextAlignmentOptions.Center);
-            VoyageKit.At(v.Change.rectTransform, 0f, SeatH - 30f, SeatW, 18f);
-            return v;
+            BackWord(_seatsLevel, backToSquadsWord, ListLevel);
+            _squadName = TextAt(_seatsLevel, Left, Top, 700f, 52f, 40, _kit.Light);
+            _seatsLevelLine = LabelAt(_seatsLevel, Left, Top + 54f, 600f, 22f, 13, _kit.Sub);
+            for (int i = 0; i < SquadDomains.Length; i++)
+            {
+                var domain = SquadDomains[i];
+                var root = At("Domain" + domain, Left + i * 162f, Top + 90f, 150f, 44f, _seatsLevel);
+                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.78f), true, out _, out var edge);
+                b.onClick.AddListener(() => PickDomain(domain));
+                var chip = new DomainChip { Domain = domain, Edge = edge };
+                var dot = At("Dot", 18f, 16f, 12f, 12f, root);
+                chip.Dot = dot.gameObject.AddComponent<VoyageRing>();
+                chip.Dot.raycastTarget = false;
+                chip.Dot.Width = 2f;
+                chip.Words = _kit.Label(root, 14, _kit.Light);
+                VoyageKit.At(chip.Words.rectTransform, 40f, 11f, 104f, 22f);
+                _chips.Add(chip);
+            }
+            _sailsMark = LabelAt(_seatsLevel, Left, Top + 148f, 400f, 20f, 12, _kit.Cyan);
+
+            for (int seat = 0; seat < _seats.Length; seat++)
+            {
+                int index = seat;
+                var pad = Pads[seat];
+                var root = At($"Seat{seat}", pad.x - SeatW / 2f, pad.y - SeatAbovePad, SeatW, SeatAbovePad + SeatBelowPad,
+                    _seatsLevel);
+                Hit(root, () => PressSeat(index));
+                var v = new SeatView { Root = root };
+                // The pad's ring in the squad's domain, laid over the still's own ring.
+                var ring = At("Ring", SeatW / 2f - pad.z / 2f, SeatAbovePad - pad.w / 2f, pad.z, pad.w, root);
+                v.Ring = ring.gameObject.AddComponent<VoyageRing>();
+                v.Ring.raycastTarget = false;
+                v.Ring.Width = 5f;
+                v.Hull = VoyageSeats.HullBox(At("Hull", 30f, 40f, SeatW - 60f, 210f, root));
+                float y = SeatAbovePad + pad.w / 2f + 8f;
+                v.Vessel = TextAt(root, 0f, y, SeatW, 34f, 26, _kit.Light, TextAlignmentOptions.Center);
+                v.Face = VoyageKit.Picture(At("Face", 40f, y + 40f, 40f, 40f, root));
+                v.Pilot = TextAt(root, 90f, y + 46f, SeatW - 100f, 28f, 18, _kit.Light);
+                v.Flower = At("FlowerAt", 48f, y + 90f, 24f, 24f, root);
+                v.ElementName = TextAt(root, 90f, y + 88f, SeatW - 100f, 28f, 18, _kit.Sub);
+                v.Who = _kit.Label(root, 12, _kit.Sub, TextAlignmentOptions.Center);
+                VoyageKit.At(v.Who.rectTransform, 0f, y + 124f, SeatW, 18f);
+                _seats[seat] = v;
+            }
+
+            _removeButton = _kit.Quiet(At("Remove", Left, Design.y - 100f, 300f, 52f, _seatsLevel), null, removeWord,
+                RemoveSquad, out _removeLabel);
         }
 
-        void BuildStrip()
+        void BuildPicker()
         {
-            _strip = At("Strip", SeatsX, StripY, SeatStep * 2f + SeatW, StripH, _frame);
-            VoyageKit.Block(At("Rule", 0f, 0f, SeatStep * 2f + SeatW, 1f, _strip), _kit.Outline);
-            string[] words = { _lines?.CardSettingVessel, _lines?.CardSettingPilot, _lines?.CardSettingElement, _lines?.CardSettingArtifact };
-            for (int i = 0; i < 4; i++)
+            // The room behind is veiled while a seat is picked, so the tiles read.
+            var veil = VoyageKit.Node("Veil", _pickLevel);
+            VoyageKit.Stretch(veil);
+            VoyageKit.Block(veil, VoyageKit.Fade(_kit.Popup, 0.62f), hit: true);
+            BackWord(_pickLevel, backToSeatsWord, SeatsLevel);
+            _seatTitle = TextAt(_pickLevel, Left, Top, 700f, 52f, 40, _kit.Light);
+            _pickLevelLine = LabelAt(_pickLevel, Left, Top + 54f, 800f, 22f, 13, _kit.Sub);
+
+            string[] words =
+            {
+                _lines?.CardSettingVessel, _lines?.CardSettingPilot, _lines?.CardSettingElement, artifactLockedWord,
+            };
+            for (int i = 0; i < _tabs.Length; i++)
             {
                 int kind = i;
-                var tab = At($"Tab{i}", i * (TabW + 12f), 14f, TabW, 40f, _strip);
-                var hit = VoyageKit.Block(tab, VoyageKit.Clear, hit: true);
-                var b = tab.gameObject.AddComponent<Button>();
-                b.targetGraphic = hit;
-                b.onClick.AddListener(() => PickKind(kind));
-                _tabs[i] = _kit.Underlined(tab, 18);
-                VoyageKit.Stretch((RectTransform)_tabs[i].text.transform.parent.parent);
-                _tabs[i].text.text = words[i] ?? string.Empty;
+                var tab = At($"Tab{i}", Left + i * (TabW + TabGap), TabY, TabW, 40f, _pickLevel);
+                var b = Hit(tab, () => PickKind(kind));
+                var (text, bar) = _kit.Underlined(tab, 18, TextAnchor.MiddleLeft);
+                VoyageKit.Stretch((RectTransform)text.transform.parent.parent);
+                text.text = words[i] ?? string.Empty;
+                // Artifacts are locked for now: the tab shows, dimmed, and takes no press.
+                b.interactable = i != VoyageSeats.Artifact;
+                _tabs[i] = (text, bar, b);
             }
-            _stripNote = TextAt(_strip, 4f * (TabW + 12f), 20f, SeatStep * 2f + SeatW - 4f * (TabW + 12f), 30f, 16, _kit.Sub,
-                TextAlignmentOptions.Right);
 
             // The seat's choices: a scrolling grid of tiles.
-            var view = At("Choices", 0f, 66f, SeatStep * 2f + SeatW, StripH - 70f, _strip);
+            var view = At("Choices", Left, GridY, GridW, GridH, _pickLevel);
             view.gameObject.AddComponent<RectMask2D>();
             VoyageKit.Block(view, VoyageKit.Clear, hit: true);
             var scroll = view.gameObject.AddComponent<ScrollRect>();
@@ -305,7 +443,17 @@ namespace CosmicShore.UI
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             scroll.viewport = view;
             scroll.content = _grid;
-            _strip.gameObject.SetActive(false);
+
+            // The seat as picked so far: a big hull, its name, the pilot and the element.
+            var preview = At("Preview", PreviewX, PreviewY, PreviewW, 800f, _pickLevel);
+            _previewHull = VoyageSeats.HullBox(At("Hull", 60f, 0f, PreviewW - 120f, 420f, preview));
+            _previewVessel = TextAt(preview, 0f, 436f, PreviewW, 52f, 40, _kit.Light, TextAlignmentOptions.Center);
+            _previewFace = VoyageKit.Picture(At("Face", 230f, 510f, 88f, 88f, preview));
+            _previewPilot = TextAt(preview, 340f, 534f, 420f, 36f, 26, _kit.Light);
+            _previewFlower = At("FlowerAt", 250f, 624f, 48f, 48f, preview);
+            _previewElement = TextAt(preview, 340f, 630f, 420f, 36f, 24, _kit.Sub);
+            _previewNote = TextAt(preview, 80f, 700f, PreviewW - 160f, 60f, 17, _kit.Sub, TextAlignmentOptions.Center);
+            _previewNote.textWrappingMode = TextWrappingModes.Normal;
         }
 
         CellView Cell(int i)
@@ -317,9 +465,10 @@ namespace CosmicShore.UI
                 var c = new CellView { Root = root };
                 c.Button = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.78f), true, out _, out c.Edge);
                 c.Button.onClick.AddListener(() => PickOption(index));
-                c.Picture = VoyageKit.Picture(At("Picture", 10f, 8f, CellW - 20f, CellH - 46f, root));
-                c.Flower = At("FlowerAt", (CellW - 48f) / 2f, 22f, 48f, 48f, root);
-                c.Name = TextAt(root, 6f, CellH - 34f, CellW - 12f, 28f, 15, _kit.Light, TextAlignmentOptions.Center);
+                c.Picture = VoyageKit.Picture(At("Picture", 12f, 10f, CellW - 24f, CellH - 64f, root));
+                c.Flower = At("FlowerAt", (CellW - 56f) / 2f, 26f, 56f, 56f, root);
+                c.Name = TextAt(root, 8f, CellH - 52f, CellW - 16f, 26f, 16, _kit.Light, TextAlignmentOptions.Center);
+                c.Note = TextAt(root, 8f, CellH - 26f, CellW - 16f, 20f, 12, _kit.Sub, TextAlignmentOptions.Center);
                 _cells.Add(c);
             }
             return _cells[i];
@@ -332,12 +481,50 @@ namespace CosmicShore.UI
             if (_shown) Draw();
         }
 
+        void GoTo(int level)
+        {
+            _level = level;
+            if (level != PickLevel) _kind = VoyageSeats.Vessel;
+            if (level == ListLevel) _seat = -1;
+            _confirmUntil = -1f;
+            Draw();
+        }
+
+        string LevelLine(int level, string squad = null) => TemplateText.Fill(squad == null ? levelLine : pickLevelLine,
+            "level", level.ToString(), "levels", PickLevel.ToString(), "squad", squad);
+
         void Draw()
         {
             if (_kit == null) return;
+            var active = Active;
+            if (_level != ListLevel && active == null) _level = ListLevel;
+            _listLevel.gameObject.SetActive(_level == ListLevel);
+            _seatsLevel.gameObject.SetActive(_level == SeatsLevel);
+            _pickLevel.gameObject.SetActive(_level == PickLevel);
+            if (_level == ListLevel) DrawList();
+            else if (_level == SeatsLevel) DrawSeats(active);
+            else DrawPicker(active);
+        }
+
+        Color DomainColor(Domains domain) =>
+            ToyFactory.DomainAccentColor(_gameData ? _gameData.ThemeManagerData : null, domain);
+
+        string DomainName(Domains domain) => domain switch
+        {
+            Domains.Ruby => rubyWord,
+            Domains.Gold => goldWord,
+            _ => jadeWord,
+        };
+
+        /// <summary>A squad's domain as this screen offers it: Jade, Ruby or Gold (an older squad on any other reads as Jade).</summary>
+        static Domains SquadDomain(SavedSquad squad) =>
+            squad != null && System.Array.IndexOf(SquadDomains, squad.Domain) >= 0 ? squad.Domain : Domains.Jade;
+
+        void DrawList()
+        {
+            VoyageKit.Set(_listLevelLine, LevelLine(ListLevel));
             var book = Book;
             int count = book?.Squads?.Count ?? 0;
-            var active = Active;
             for (int i = 0; i < _rows.Count; i++)
             {
                 var row = _rows[i];
@@ -348,72 +535,101 @@ namespace CosmicShore.UI
                 bool sails = i == book.ActiveIndex;
                 VoyageKit.Set(row.Name, _rules.SquadName(squad));
                 VoyageKit.Set(row.Sails, sails ? sailsWord : string.Empty);
-                row.Mark.enabled = sails;
-                row.Name.color = sails ? _kit.Light : _kit.Sub;
+                if (row.Edge) row.Edge.color = sails ? _kit.Cyan : _kit.Outline;
+                var domain = SquadDomain(squad);
+                var color = DomainColor(domain);
+                row.Dot.Set(color, color);
+                VoyageKit.Set(row.DomainName, DomainName(domain));
+                for (int s = 0; s < SavedSquad.SlotCount; s++)
+                {
+                    var slot = squad.GetSlot(s);
+                    var vessel = _rules.VesselOf(slot.Vessel);
+                    _rules.SetHull(row.Hulls[s], VoyageSeats.HullOf(vessel));
+                    var pilot = _rules.PilotOf(slot, vessel);
+                    VoyageKit.Show(row.Faces[s], pilot ? pilot.Portrait : null);
+                }
             }
+            float y = RowTop + count * RowStep;
+            _newRoot.anchoredPosition = new Vector2(RowX, -y);
+            _newRoot.gameObject.SetActive(book != null);
             _newButton.interactable = book != null && book.CanAdd();
-            bool removable = active != null;
-            _removeButton.gameObject.SetActive(removable);
+            VoyageKit.At(_status.rectTransform, RowX, y + 72f, RowW, 40f);
+            VoyageKit.Set(_status, count == 0 ? emptyLine : string.Empty);
+        }
+
+        void DrawSeats(SavedSquad squad)
+        {
+            VoyageKit.Set(_squadName, _rules.SquadName(squad));
+            VoyageKit.Set(_seatsLevelLine, LevelLine(SeatsLevel));
+            VoyageKit.Set(_sailsMark, sailsWord);
+            var domain = SquadDomain(squad);
+            foreach (var chip in _chips)
+            {
+                bool on = chip.Domain == domain;
+                var color = DomainColor(chip.Domain);
+                chip.Dot.Set(color, on ? color : VoyageKit.Fade(color, 0f));
+                if (chip.Edge) chip.Edge.color = on ? _kit.Cyan : _kit.Outline;
+                chip.Words.color = on ? _kit.Light : _kit.Sub;
+                VoyageKit.Set(chip.Words, DomainName(chip.Domain));
+            }
+            var padColor = DomainColor(domain);
+            for (int seat = 0; seat < _seats.Length; seat++)
+            {
+                var v = _seats[seat];
+                var slot = squad.GetSlot(seat);
+                var vessel = _rules.VesselOf(slot.Vessel);
+                var pilot = _rules.PilotOf(slot, vessel);
+                bool editable = VoyageSeats.CanEdit(squad, seat);
+                v.Ring.Set(padColor, VoyageKit.Fade(padColor, 0.12f));
+                _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
+                VoyageKit.Set(v.Vessel, vessel ? vessel.CardName : string.Empty);
+                VoyageKit.Show(v.Face, pilot ? pilot.Portrait : null);
+                VoyageKit.Set(v.Pilot, VoyageSeats.PilotName(slot, pilot, editable));
+                SetFlower(v.Flower, ref v.FlowerFor, slot.Element);
+                VoyageKit.Set(v.ElementName, _rules.ElementName(slot.Element));
+                VoyageKit.Set(v.Who, _rules.Who(squad, seat, slot));
+            }
             bool confirming = _confirmUntil >= 0f && Time.unscaledTime < _confirmUntil;
             if (_removeLabel) _removeLabel.text = confirming ? removeConfirmWord : removeWord;
-            VoyageKit.Set(_status, active == null ? emptyLine : string.Empty);
-
-            for (int seat = 0; seat < _seats.Length; seat++) DrawSeat(seat, active);
-            DrawStrip(active);
         }
 
-        void DrawSeat(int seat, SavedSquad squad)
+        void DrawPicker(SavedSquad squad)
         {
-            var v = _seats[seat];
-            v.Root.gameObject.SetActive(squad != null);
-            if (squad == null) return;
-            var slot = squad.GetSlot(seat);
-            var vessel = _rules.VesselOf(slot.Vessel);
-            var pilot = _rules.PilotOf(slot, vessel);
-            bool editable = VoyageSeats.CanEdit(squad, seat);
-            VoyageKit.Set(v.Role, _rules.Role(seat));
-            VoyageKit.Set(v.Who, _rules.Who(squad, seat, slot));
-            _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
-            VoyageKit.Set(v.Vessel, vessel ? vessel.CardName : string.Empty);
-            VoyageKit.Show(v.Face, pilot ? pilot.Portrait : null);
-            VoyageKit.Set(v.Pilot, VoyageSeats.PilotName(slot, pilot, editable));
-            if (v.FlowerFor != slot.Element)
+            if (_seat < 0)
             {
-                for (int i = v.Flower.childCount - 1; i >= 0; i--) Destroy(v.Flower.GetChild(i).gameObject);
-                VoyageKit.Stretch(VoyageKit.Flower(v.Flower, slot.Element, _kit.Light));
-                v.FlowerFor = slot.Element;
+                _level = SeatsLevel;
+                Draw();
+                return;
             }
-            VoyageKit.Set(v.ElementName, _rules.ElementName(slot.Element));
-            VoyageKit.Set(v.Artifact, _rules.ArtifactName(slot, vessel, editable));
-            bool picked = seat == _seat;
-            v.Line.color = picked ? _kit.Cyan : _kit.Outline;
-            v.Line.rectTransform.sizeDelta = new Vector2(v.Line.rectTransform.sizeDelta.x, picked ? 3f : 1f);
-            VoyageKit.Set(v.Change, editable && !picked ? changeWord : string.Empty);
-            v.Button.interactable = true;
-        }
-
-        void DrawStrip(SavedSquad squad)
-        {
-            bool open = squad != null && _seat >= 0;
-            _strip.gameObject.SetActive(open);
-            if (!open) return;
-            bool editable = VoyageSeats.CanEdit(squad, _seat);
+            VoyageKit.Set(_seatTitle, _rules.Role(_seat));
+            VoyageKit.Set(_pickLevelLine, LevelLine(PickLevel, _rules.SquadName(squad)));
             for (int i = 0; i < _tabs.Length; i++)
             {
-                _tabs[i].bar.enabled = i == _kind;
-                _tabs[i].text.color = i == _kind ? _kit.Light : _kit.Sub;
+                bool on = i == _kind;
+                _tabs[i].bar.enabled = on;
+                _tabs[i].text.color = on ? _kit.Light : i == VoyageSeats.Artifact ? _kit.Disabled : _kit.Sub;
             }
-            VoyageKit.Set(_stripNote, editable ? _rules.Role(_seat)
-                : TemplateText.Fill(readOnlyLine, "owner", string.IsNullOrEmpty(squad.OwnerName) ? MyName : squad.OwnerName));
-            if (editable) _rules.Offer(_kind, squad, _seat, _options);
-            else _options.Clear();
+
+            var slot = squad.GetSlot(_seat);
+            var vessel = _rules.VesselOf(slot.Vessel);
+            var pilot = _rules.PilotOf(slot, vessel);
+            _rules.SetHull(_previewHull, VoyageSeats.HullOf(vessel));
+            VoyageKit.Set(_previewVessel, vessel ? vessel.CardName : string.Empty);
+            VoyageKit.Show(_previewFace, pilot ? pilot.Portrait : null);
+            VoyageKit.Set(_previewPilot, VoyageSeats.PilotName(slot, pilot, true));
+            SetFlower(_previewFlower, ref _previewFlowerFor, slot.Element);
+            VoyageKit.Set(_previewElement, _rules.ElementName(slot.Element));
+            VoyageKit.Set(_previewNote, elementNote);
+
+            _rules.Offer(_kind, squad, _seat, _options);
+            bool element = _kind == VoyageSeats.ElementKind;
             for (int i = 0; i < _options.Count; i++)
             {
                 var o = _options[i];
                 var c = Cell(i);
                 c.Root.gameObject.SetActive(true);
                 VoyageKit.Set(c.Name, o.Name);
-                bool element = _kind == VoyageSeats.ElementKind;
+                VoyageKit.Set(c.Note, o.Note);
                 c.Picture.enabled = !element && o.Picture;
                 if (c.Picture.enabled) VoyageKit.Show(c.Picture, o.Picture);
                 for (int k = c.Flower.childCount - 1; k >= 0; k--) Destroy(c.Flower.GetChild(k).gameObject);
@@ -424,32 +640,55 @@ namespace CosmicShore.UI
             for (int i = _options.Count; i < _cells.Count; i++) _cells[i].Root.gameObject.SetActive(false);
         }
 
+        void SetFlower(RectTransform host, ref Element shown, Element element)
+        {
+            if (shown == element) return;
+            for (int i = host.childCount - 1; i >= 0; i--) Destroy(host.GetChild(i).gameObject);
+            VoyageKit.Stretch(VoyageKit.Flower(host, element, _kit.Light));
+            shown = element;
+        }
+
         // ── Presses ──────────────────────────────────────────────────────────
 
-        void PickSquad(int index)
+        /// <summary>Level 1 to 2: the squad opened becomes the one that sails next (the seat rules change only that one).</summary>
+        void OpenSquad(int index)
         {
-            CloseStrip();
             _confirmUntil = -1f;
-            if (!_rules.PickSquad(index)) Draw();   // PickSquad redraws through Changed when it changes the squad
+            _rules.PickSquad(index);
+            GoTo(SeatsLevel);
+        }
+
+        void PickDomain(Domains domain)
+        {
+            var squad = Active;
+            if (squad == null || squad.Domain == domain) return;
+            if (squad.IsJoined())
+            {
+                Refuse(TemplateText.Fill(domainReadOnlyLine, "owner", squad.OwnerName));
+                return;
+            }
+            squad.Domain = domain;
+            Saved();
+            Draw();
         }
 
         void PressSeat(int seat)
         {
-            if (Active == null) return;
-            if (_seat == seat)
+            var squad = Active;
+            if (squad == null) return;
+            if (!VoyageSeats.CanEdit(squad, seat))
             {
-                CloseStrip();
+                Refuse(TemplateText.Fill(readOnlyLine, "owner", string.IsNullOrEmpty(squad.OwnerName) ? MyName : squad.OwnerName));
+                return;
             }
-            else
-            {
-                _seat = seat;
-                _kind = VoyageSeats.Vessel;
-            }
-            Draw();
+            _seat = seat;
+            _kind = VoyageSeats.Vessel;
+            GoTo(PickLevel);
         }
 
         void PickKind(int kind)
         {
+            if (kind == VoyageSeats.Artifact) return;   // locked for now
             _kind = kind;
             Draw();
         }
@@ -462,14 +701,8 @@ namespace CosmicShore.UI
             if (!_rules.Pick(_seat, _kind, option)) Draw();
         }
 
-        void CloseStrip()
-        {
-            _seat = -1;
-            _kind = VoyageSeats.Vessel;
-        }
-
         /// <summary>New squad: you in the leader's seat on your last hull, and two AI wingmates on the next hulls of the
-        /// fleet; it becomes the squad that sails and the strip opens on Rogue One.</summary>
+        /// fleet; it becomes the squad that sails and opens on its seats.</summary>
         void MakeSquad()
         {
             var book = Book;
@@ -506,14 +739,11 @@ namespace CosmicShore.UI
             book.Add(squad);
             book.TrySetActive(book.Squads.Count - 1);
             Saved();
-            _confirmUntil = -1f;
-            _seat = 1;
-            _kind = VoyageSeats.Vessel;
-            Draw();
+            GoTo(SeatsLevel);
         }
 
-        /// <summary>Remove squad: the first press asks, a second within <see cref="confirmSeconds"/> removes the squad that
-        /// sails.</summary>
+        /// <summary>Remove squad: the first press asks, a second within <see cref="confirmSeconds"/> removes the squad
+        /// open (the one that sails) and goes back to the squads.</summary>
         void RemoveSquad()
         {
             var book = Book;
@@ -525,11 +755,9 @@ namespace CosmicShore.UI
                 Draw();
                 return;
             }
-            _confirmUntil = -1f;
             book.RemoveAt(book.ActiveIndex);
-            CloseStrip();
             Saved();
-            Draw();
+            GoTo(ListLevel);
         }
 
         void Saved()

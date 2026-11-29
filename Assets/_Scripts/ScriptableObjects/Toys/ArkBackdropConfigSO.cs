@@ -10,12 +10,15 @@ namespace CosmicShore.ScriptableObjects
     public enum ArkRoom
     {
         None = 0,
-        /// <summary>No clips since the quick rework (section 246); the value stays so serialized rooms keep their numbers.</summary>
+        /// <summary>The hangar's three pads under the SQUADS tab: a still since Round 2 (section 247; its clips went in
+        /// the quick rework, section 246).</summary>
         Hangar = 1,
         Pier = 2,
         Artifacts = 3,
         /// <summary>The hangar's workbench, where the crew PDA lies (PILOTS; Rev 99 C, section 191).</summary>
         Bench = 4,
+        /// <summary>The window room behind DECOR (a still, section 247).</summary>
+        Decor = 5,
     }
 
     /// <summary>Which of a room's clips: the room at rest, the conversion (played once), the room after it; for the
@@ -46,7 +49,8 @@ namespace CosmicShore.ScriptableObjects
     /// how you showed me on Frogma, no need to use the actual model, it can be a video or gif of this high quality";
     /// Docs/MENU_REDESIGN_B.md section 190). CONVERTER the pier out in the cell with Garrett's combine (at rest, the conversion, the Omni made),
     /// ARTIFACTS the room of Rev 86, PILOTS the hangar's workbench with the crew PDA lying on it (Rev 99 C: at rest, picked
-    /// up, held, laid down; section 191); SQUADS (since the quick rework, section 246) and DECOR have none. A clip is chosen by room, run, the worn colour set (matched against
+    /// up, held, laid down; section 191). Since Round 2 (section 247) a room may have a STILL instead: SQUADS the hangar's
+    /// pads, ARTIFACTS the vault, DECOR the window room, CONVERTER the drum (behind the live combine). A clip is chosen by room, run, the worn colour set (matched against
     /// the set asset's name) and the squad's domain, falling back to the first clip of the room and run.
     /// Written by <c>Tools/Build/author_ark_backdrop_assets.py</c>; the clips by
     /// <c>Docs/MenuRedesignB/rounds/r67_ark_backdrop_videos.py</c>.
@@ -70,8 +74,23 @@ namespace CosmicShore.ScriptableObjects
             public VideoClip clip;
         }
 
+        [Serializable]
+        public struct Still
+        {
+            [Tooltip("The room this still shows.")]
+            public ArkRoom room;
+            [Tooltip("The room's 1920 x 1080 still (Shombith, 2026-11-29: quick still backgrounds, one per tab, not renders " +
+                     "that take hours).")]
+            public Texture2D texture;
+        }
+
         [Tooltip("Every backdrop clip.")]
         [SerializeField] List<Clip> clips = new();
+        [Tooltip("The rooms' stills (Docs/MENU_REDESIGN_B.md section 247). A room with a still shows it instead of its clips.")]
+        [SerializeField] List<Still> stills = new();
+        [Tooltip("The shader the CONVERTER's still is drawn with behind the live combine, on a plane at the stage camera's " +
+                 "far end (URP Unlit). Empty: the live combine has no still behind it.")]
+        [SerializeField] Shader stillShader;
         [Tooltip("Pixel size of the texture the clips play into (they are 1920 x 1080).")]
         [SerializeField] Vector2Int textureSize = new(1920, 1080);
 
@@ -93,6 +112,15 @@ namespace CosmicShore.ScriptableObjects
         public float PassSeconds => passSeconds;
         public float DissolveSeconds => dissolveSeconds;
         public IReadOnlyList<ArkPassStyle> PassStyles => passStyles;
+        public Shader StillShader => stillShader;
+
+        /// <summary>The still for <paramref name="room"/>, or null when it has none (it plays its clips).</summary>
+        public Texture2D FindStill(ArkRoom room)
+        {
+            foreach (var s in stills)
+                if (s.room == room && s.texture) return s.texture;
+            return null;
+        }
 
         /// <summary>The clip for <paramref name="room"/> and <paramref name="run"/> in the worn set and the squad's domain;
         /// the room and run's clip in another set or domain when there is no exact one; null when the room has none.</summary>
@@ -113,9 +141,10 @@ namespace CosmicShore.ScriptableObjects
             return sameSet ? sameSet : sameDomain ? sameDomain : fallback;
         }
 
-        /// <summary>True when <paramref name="room"/> has any clip.</summary>
+        /// <summary>True when <paramref name="room"/> has a still or any clip.</summary>
         public bool Has(ArkRoom room)
         {
+            if (FindStill(room)) return true;
             foreach (var c in clips)
                 if (c.room == room && c.clip) return true;
             return false;

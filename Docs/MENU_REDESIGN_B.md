@@ -10962,3 +10962,28 @@ engine.
 - **CONVERTER** and **PILOTS** are unchanged (Garrett's live combine; the crew PDA).
 
 Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The quick Ark rework".
+
+## 247. Squads in levels, Artifacts and Decor as locked rooms, the room stills (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy): "I like the Levels idea of
+squads ... selecting elements or domain"; "Artifacts and decors are cool"; "Blue is not a domain"; quick still
+backgrounds, one per tab, not hour-long renders. Pilots and the Converter are another thread's.
+
+**Built** (branch `claude/project-thread-r7efhs`, stacked on section 246's PR, into `ark-rework`):
+- **SQUADS** (`ArkSquadsScreen`) stands on the hangar still in three levels. Level 1: one row per squad (name, domain,
+  the three hulls and their pilots), "Sails next" on the one that sails, + New squad. Level 2 (opening a squad makes it
+  the one that sails): the squad's domain, **Jade, Ruby or Gold only**, and its three seats on the still's three pads,
+  whose rings take the domain's colour; each seat shows hull, vessel, pilot and element; Remove squad (two presses).
+  Level 3 (a seat): the room veiled, the Vessel, Pilot and Element tabs (Artifact shown, locked), the tiles on the
+  left and the seat as picked so far on the right. B / Escape steps back a level. Every pick still goes through
+  `VoyageSeats`, so it saves into the `SquadBook` the Voyages tab sails.
+- **ARTIFACTS** and **DECOR** open (no more "Not open yet.") on their room, dimmed, with "Locked" and one line: "The vault
+  opens later", "The window room opens later". `ArkLockedRoom` names the room; `author_menu_ark.py` `LOCKED_ROOMS` holds
+  them, and taking a tab out of it gives ARTIFACTS its Rev 140 A page back. Nothing is VEILED any more.
+- **The room stills** (`Assets/_Graphics/Ark/Stills/`, from the project's `ark-backgrounds/` drafts):
+  `ArkBackdropConfigSO.stills` (room -> texture), `ArkBackdrop.ShowStill` (through the same HyperSea pass as a clip).
+  SQUADS (the hangar), ARTIFACTS and DECOR (new `ArkRoom.Decor = 5`) show theirs as the picture; the CONVERTER's still
+  is a plane at the live stage camera's far end (URP Unlit), so Garrett's combine plays in front of it. PILOTS keeps
+  its bench clips until its new design is picked. The artifacts clip is deleted.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Squads in levels".
