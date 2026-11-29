@@ -33,7 +33,7 @@ namespace CosmicShore.Gameplay
             if (HeistOn)
                 return VoyageWingmateDuties.Heist(pilot.Seat,
                     _heist.State == VoyageHeist.Phase.Carried && pilot.Status != null && pilot.Status.PlayerName == _heist.Carrier,
-                    _heist.CanGrab, LiveHeistHulls());
+                    _heist.State == VoyageHeist.Phase.Loose && _heart, LiveHeistHulls());
             if (_leviathan is { Decided: false } && LeviathanAlive)
                 return VoyageWingmateDuties.Leviathan(pilot.Seat, _leviathan.State == VoyageLeviathan.Phase.Cornered,
                     _assaultThreatsNear > 0, EscortGeneRegistry.DutyGuardSeat.On);

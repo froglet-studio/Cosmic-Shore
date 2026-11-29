@@ -34,6 +34,9 @@ namespace CosmicShore.Gameplay
         Domains _heistDomain;
         Vector3 _heistCentre;
         float _heistLeaveAt = -1f;
+        /// <summary>Her hull is laid (or there is none to lay): her clock starts only now, so the flight out and the lay
+        /// are not spent from it.</summary>
+        bool _heistReady;
         readonly List<VesselClassType> _heistHulls = new();
         readonly List<IVessel> _heistEscorts = new();
         readonly VoyageRivalFix _heistFix = new();
@@ -83,6 +86,7 @@ namespace CosmicShore.Gameplay
             }
 
             if (_heistCrew is { SailsArk: true }) LayHeistArk(ark).Forget();
+            else _heistReady = true;
             SendHeistCrew(ark);
             FillHeistFix();
             if (Lines != null)
@@ -116,7 +120,11 @@ namespace CosmicShore.Gameplay
         /// squad's model in the crew's domain, no reactor. Her heart is the model's own omni crystal.</summary>
         async UniTaskVoid LayHeistArk(Ark squad)
         {
-            if (_arkCfg == null || !_arkCfg.PrismPrefab) return;
+            if (_arkCfg == null || !_arkCfg.PrismPrefab)
+            {
+                _heistReady = true;
+                return;
+            }
             _rivalArkCts = new CancellationTokenSource();
             var ct = _rivalArkCts.Token;
             var heading = squad.Forward;
@@ -133,9 +141,15 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (!rival || _rivalArk != rival || !HeistOn) return;
+            _heistReady = true;
             rival.SetUnderway(false);
             var crystal = rival.Model ? rival.Model.ReactorCrystal : null;
-            if (!crystal) return;
+            if (!crystal)
+            {
+                CSDebug.LogWarning("[Voyage] The heist's rival Ark has no reactor crystal - there is no heart to steal, and " +
+                                   "the heist is lost when her clock runs out.");
+                return;
+            }
             _heart = crystal;
             _heartWell = crystal.parent;
             _heartLocalPosition = crystal.localPosition;
@@ -163,13 +177,14 @@ namespace CosmicShore.Gameplay
         /// <summary>Every squad seat now (you, the AI wingmates, the party's humans).</summary>
         readonly List<IVesselStatus> _heistSeats = new();
 
-        void SquadSeats(List<IVesselStatus> into)
+        void SquadSeats(List<IVesselStatus> into, bool humansOnly = false)
         {
             into.Clear();
             var local = LocalVessel();
             if (local != null) into.Add(local);
-            foreach (var w in _wingmates)
-                if (Alive(w) is { } s) into.Add(s);
+            if (!humansOnly)
+                foreach (var w in _wingmates)
+                    if (Alive(w) is { } s) into.Add(s);
             foreach (var (status, _) in OtherHumans())
                 if (status != null) into.Add(status);
         }
@@ -201,8 +216,13 @@ namespace CosmicShore.Gameplay
                 case VoyageHeist.Phase.Guarded:
                 case VoyageHeist.Phase.Loose:
                 {
-                    // The nearest seat in reach that is not silenced takes it.
-                    SquadSeats(_heistSeats);
+                    // Nothing to take until her hull is laid and her heart burns in her well (the async lay): taken
+                    // earlier, the heist was over before her crew even showed.
+                    if (!_heart) break;
+                    // The nearest seat in reach that is not silenced takes it: out of her well only a pilot (a human
+                    // seat), a loose heart anyone (VoyageWingmateDuties.MayTakeHeart).
+                    bool loose = _heist.State == VoyageHeist.Phase.Loose;
+                    SquadSeats(_heistSeats, humansOnly: !VoyageWingmateDuties.MayTakeHeart(loose, human: false));
                     IVesselStatus taker = null;
                     float best = _def.HeistGrabRadius * _def.HeistGrabRadius;
                     foreach (var s in _heistSeats)
@@ -234,7 +254,7 @@ namespace CosmicShore.Gameplay
                 }
             }
 
-            if (_heist.Tick(Time.deltaTime))
+            if (_heistReady && _heist.Tick(Time.deltaTime))
             {
                 if (_heist.Returned) Returned();
                 else
@@ -270,8 +290,21 @@ namespace CosmicShore.Gameplay
                 return;
             }
             _rivalArk.SetSpeedProfile(_def.HeistChaseSpeed, _def.HeistChaseSpeed, 0f);
-            _rivalArk.SetDestination(HeartPosition());
+            _rivalArk.SetDestination(ChaseTarget(HeartPosition()));
             if (!_rivalArk.IsUnderway) _rivalArk.SetUnderway(true);
+        }
+
+        /// <summary>Where she sails after her heart: at it, but never nearer the squad's Ark than she lay at anchor less
+        /// a third, so her hull never rams the squad's (a moving prism that hits another destroys both).</summary>
+        Vector3 ChaseTarget(Vector3 heart)
+        {
+            var ark = Ark;
+            if (!ark || !_def) return heart;
+            float keep = _def.BountyDistance * (2f / 3f);
+            Vector3 away = heart - ark.Position;
+            if (away.sqrMagnitude >= keep * keep) return heart;
+            if (away.sqrMagnitude < 1f) away = _rivalArk ? _rivalArk.Position - ark.Position : ark.transform.right;
+            return ark.Position + away.normalized * keep;
         }
 
         void Taken(IVesselStatus taker)
@@ -461,6 +494,7 @@ namespace CosmicShore.Gameplay
             _heist = null;
             _heistCrew = null;
             _heistLeaveAt = -1f;
+            _heistReady = false;
             _heistHulls.Clear();
             _heistEscorts.Clear();
             _heistSeats.Clear();

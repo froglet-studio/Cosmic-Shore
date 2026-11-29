@@ -65,16 +65,21 @@ namespace CosmicShore.Data
         }
 
         /// <summary>
-        /// A Heist: the carrier flies the heart home; while her heart is free (in her, or loose) the first two seats go for
-        /// it and the rest hunt her crew; while a seat carries it every other seat hunts the crew that chases it.
+        /// A Heist: the carrier flies the heart home. The heart is the pilot's to take out of her well (Shombith,
+        /// 2026-11-29: the AI took it the moment her crew showed and the heist was over before it began), so while it is
+        /// in her every AI seat hunts her crew. Once it is loose (a carrier was silenced) the first two seats go for it and
+        /// the rest hunt; while a seat carries it every other seat hunts the crew that chases it.
         /// </summary>
-        public static VoyageDuty Heist(int seat, bool carrier, bool heartFree, int rivalHulls)
+        public static VoyageDuty Heist(int seat, bool carrier, bool heartLoose, int rivalHulls)
         {
             if (carrier) return VoyageDuty.Carry;
-            if (heartFree && seat < 2) return VoyageDuty.Steal;
+            if (heartLoose && seat < 2) return VoyageDuty.Steal;
             if (rivalHulls > 0) return VoyageDuty.Hunt;
-            return heartFree ? VoyageDuty.Steal : VoyageDuty.Role;
+            return heartLoose ? VoyageDuty.Steal : VoyageDuty.Role;
         }
+
+        /// <summary>Who may take a Heist's heart: anyone when it is loose, only a pilot (a human seat) out of her well.</summary>
+        public static bool MayTakeHeart(bool heartLoose, bool human) => heartLoose || human;
 
         /// <summary>The Leviathan: every seat lures it off the Ark on the way, and hunts it once it is cornered (the first
         /// seat stays on the Ark while creatures threaten her, when <paramref name="guardSeat"/>).</summary>
