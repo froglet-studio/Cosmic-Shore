@@ -291,23 +291,18 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheArk_PagesThroughTheCrew()
+        public void TheArk_ShowsEachPilotsOwnScene()
         {
             var view = AssetDatabase.LoadAssetAtPath<GameObject>(ArkViewPath);
             Assert.IsNotNull(view, $"{ArkViewPath} is missing; run Tools/Build/author_menu_ark.py");
-            var page = view.GetComponentInChildren<ArkPilotsPage>(true);
-            Assert.IsNotNull(page, "the Ark has no Pilots page; run Tools/Build/author_menu_ark.py");
+            var page = view.GetComponentInChildren<ArkCrewScreen>(true);
+            Assert.IsNotNull(page, "the Ark has no Pilots screen; run Tools/Build/author_menu_ark.py");
 
+            // Round 2 design A (section 248): the scene is the screen, so the screen must read the scene catalog.
             var so = new SerializedObject(page);
-            var cells = so.FindProperty("cells");
-            // The crew outgrows one page (all fifty painted pilots, Garrett 2026-11-16): a page of cells and a pager.
-            Assert.Greater(cells.arraySize, 0, "the tab has no crew cell");
-            for (int i = 0; i < cells.arraySize; i++)
-                Assert.IsNotNull(cells.GetArrayElementAtIndex(i).objectReferenceValue, $"crew cell {i} is not wired");
-            foreach (var field in new[] { "crewPreviousButton", "crewNextButton", "crewPageText" })
-                Assert.IsNotNull(so.FindProperty(field).objectReferenceValue, $"the tab's {field} is not wired");
             Assert.AreSame(LoadCatalog(), so.FindProperty("scenes").objectReferenceValue,
                 "the tab reads the scene catalog");
+            Assert.IsNotNull(so.FindProperty("vessels").objectReferenceValue, "the tab reads no fleet for Give to a seat");
         }
 
         // ---------------------------------------------------------------------------------------------------------

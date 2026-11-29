@@ -10987,3 +10987,29 @@ backgrounds, one per tab, not hour-long renders. Pilots and the Converter are an
   its bench clips until its new design is picked. The artifacts clip is deleted.
 
 Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Squads in levels".
+
+## 248. Pilots as the pilot's own scene, the Converter's Combine panel (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy). Pilots: "I do not want this PDA
+thing anymore, it should be something more interesting ... show the pilot's lore full screen option too, the squad he is
+in right now, his morale (just stubs right now) his class"; of three variations he picked **A**, "the scene is the
+screen". Converter: "the bleeding edge convert animation in the middle with the omni crystal and then the C - combine
+panel how it is used. None of the crystals should clip in the UI".
+
+**Built** (branch `claude/project-thread-fz6xbi`, into `ark-rework`):
+- **PILOTS** (`ArkCrewScreen`, new, built at runtime with `VoyageKit` and `VoyageSeats` like `ArkSquadsScreen`): the
+  pilot's callsign scene fills the screen (`PilotSceneImage`), shaded on the left and the foot. On the left: the callsign,
+  the name, Heritage, Faction (its domain's dot) and Class (the faction's type), Sight, Squad (the saved squad, seat and
+  vessel that fly them, or "Not in a squad") and Morale, a fixed bar marked "Not tracked yet". Under them Read lore (the
+  story over the same scene; B / Escape back), Give to a seat (the three seats of the squad that sails next; a hull the
+  callsign cannot fly, or a seat that is not yours, is shown and refused) and Full profile (Garrett's profile page,
+  section 92.1). The crew are cards along the foot, twelve a page with < and >. The PDA (`ArkPilotsPage`,
+  `PdaGlassImage`, `SquadPickChip`) is deleted, and the Pilots tab no longer plays the bench clips.
+- **CONVERTER**: Garrett's live combine is framed inside `ElementalConverterView.clearArea` (x 0.06-0.70, y 0.06-0.82 of
+  the picture): the camera centres it there and stands back until the whole sphere of `framing` x what is on stage fits,
+  so no crystal reaches the tab row or the panel. The foot line became the **Combine panel** on the right: the four
+  balances, Make with - and + (1 up to the shortest balance), CONVERT (purchase gold), Omni held and the line ("{count} of
+  each element makes {count} Omni"). CONVERT spends the Make amount of each element and adds as many Omni; the combine
+  plays once.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Pilots as the pilot's scene".

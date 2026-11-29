@@ -81,6 +81,11 @@ namespace CosmicShore.UI
         [SerializeField, Range(0.5f, 3f)] float framing = 1.15f;
         [Tooltip("Seconds the camera takes to ease onto a new framing: the dolly in as each crystal lands.")]
         [SerializeField, Range(0.1f, 5f)] float framingEaseSeconds = 1.6f;
+        [Tooltip("The part of the picture the combine stays inside, as fractions of it from the bottom left: clear of the " +
+                 "tab row above and the Combine panel on the right (Round 2, Docs/MENU_REDESIGN_B.md section 248: \"None of " +
+                 "the crystals should clip in the UI\"). The camera centres the combine in it and stands back until all of " +
+                 "it fits.")]
+        [SerializeField] Rect clearArea = new(0.06f, 0.06f, 0.64f, 0.76f);
 
         [Header("Layout")]
         [Tooltip("Title shown above the picture.")]
@@ -113,14 +118,21 @@ namespace CosmicShore.UI
         [SerializeField] KitText omniCountText;
         [Tooltip("The line over the row: the recipe, or why CONVERT is off.")]
         [SerializeField] KitText balanceLineText;
+        [Tooltip("The Combine panel's Make amount: how many omni crystals one CONVERT makes (one of each element apiece).")]
+        [SerializeField] KitText amountText;
+        [Tooltip("Make one fewer.")]
+        [SerializeField] KitButton minusButton;
+        [Tooltip("Make one more, up to what the shortest balance allows.")]
+        [SerializeField] KitButton plusButton;
 
         [Header("Words (empty shows nothing)")]
-        [Tooltip("The line over the row when CONVERT can run.")]
-        [SerializeField] string recipeLine = "One of each makes one omni crystal";
+        [Tooltip("The line when CONVERT can run. {count} is the Make amount.")]
+        [SerializeField] string recipeLine = "{count} of each element makes {count} Omni";
         [Tooltip("The line while a conversion plays.")]
         [SerializeField] string convertingLine = "Converting";
-        [Tooltip("The line when one element is short. {element} is its name (Element names, below).")]
-        [SerializeField] string shortLine = "Short of {element}: one more converts";
+        [Tooltip("The line when one element is short of the Make amount. {element} is its name (Element names, below), " +
+                 "{count} the amount.")]
+        [SerializeField] string shortLine = "Short of {element} for {count}";
         [Tooltip("The line when the player holds no elemental crystal at all.")]
         [SerializeField] string emptyLine = "No elemental crystals yet. Matches earn them.";
         [Tooltip("The elements' names for {element}, in fly-in order: Space, Charge, Mass, Time.")]
@@ -181,6 +193,7 @@ namespace CosmicShore.UI
         bool _paidRun;
         int _omniShownCount = -1, _lineState = -1;
         bool _canShown;
+        int _amount = 1, _paidAmount, _amountShown = -1, _stepShown = -1;
 
         RawImage _surface;
         Button _button;
@@ -195,8 +208,6 @@ namespace CosmicShore.UI
         ArkBackdrop _backdrop;
         ArkRoom _room = ArkRoom.Pier;
         ArkBackdropRun _pierRun = ArkBackdropRun.Loop;
-        ArkBackdropRun _benchRun = ArkBackdropRun.Loop;
-        ArkPilotsPage _pilots;
         int _lastTab = -1;
         // Seconds since CONVERT on the clip's clock, while the picture is the backdrop clip; -1 with no run on screen.
         float _runClock = -1f;
@@ -211,9 +222,6 @@ namespace CosmicShore.UI
             // The tabs first: the picture BuildUi makes starts hidden when another tab is already up.
             if (!arkTabs) arkTabs = GetComponentInChildren<ArkTabsView>(true);
             _backdropConfig = backdrops ? backdrops : ArkBackdropConfigSO.LoadDefault();
-            // The bench's clip follows the crew PDA: lying, picked up, held, laid down (Rev 99 C).
-            _pilots = GetComponentInChildren<ArkPilotsPage>(true);
-            if (_pilots) _pilots.HeldChanged += HandlePdaHeld;
             if (arkTabs)
             {
                 arkTabs.Changed += HandleTabChanged;
@@ -234,7 +242,6 @@ namespace CosmicShore.UI
             _player.Begin(convert: false);
             _runClock = -1f;
             _pierRun = ArkBackdropRun.Loop;
-            SettleBench();
             ShowBackdrop(ArkPassKind.Cut);   // arriving: the screen switcher has its own transition
             _frame = 0f;   // snap to the first framing rather than easing in from the last visit's
             // No Select() here: the switcher's Refocus lands on CONVERT, the screen's first live control,
@@ -295,7 +302,6 @@ namespace CosmicShore.UI
             var run = _room switch
             {
                 ArkRoom.Pier => _pierRun,
-                ArkRoom.Bench => _benchRun,
                 _ => ArkBackdropRun.Loop,
             };
             var set = ColorTrace.Worn ? ColorTrace.Worn.name : string.Empty;
@@ -308,17 +314,6 @@ namespace CosmicShore.UI
 
         static bool PlaysOnce(ArkBackdropRun run) =>
             run is ArkBackdropRun.Convert or ArkBackdropRun.PickUp or ArkBackdropRun.PutDown;
-
-        // The crew PDA was picked up or laid down: its move plays once (the clip is the move, so a cut), then the bench
-        // holds where it ended.
-        void HandlePdaHeld(bool held)
-        {
-            _benchRun = held ? ArkBackdropRun.PickUp : ArkBackdropRun.PutDown;
-            ShowBackdrop(ArkPassKind.Cut);
-        }
-
-        // Arriving at the bench (or the screen) shows the PDA where the page has it, without its move.
-        void SettleBench() => _benchRun = _pilots && _pilots.Held ? ArkBackdropRun.Held : ArkBackdropRun.Loop;
 
         /// <summary>Where tab <paramref name="tab"/>'s word sits on the picture, 0-1 across it (the ripple starts there); null
         /// without the picture or the word.</summary>
@@ -349,7 +344,6 @@ namespace CosmicShore.UI
             return (arkTabs ? arkTabs.PageLogic(tab) : null) switch
             {
                 ArkArtifactsPage => ArkRoom.Artifacts,
-                ArkPilotsPage => ArkRoom.Bench,
                 ArkSquadsScreen => ArkRoom.Hangar,
                 ArkLockedRoom locked => locked.Room,
                 _ => ArkRoom.None,
@@ -371,7 +365,6 @@ namespace CosmicShore.UI
             bool wasLive = LivePicture;
             _room = UsesBackdrops ? RoomFor(tab) : ArkRoom.Pier;
             if (wasLive && !LivePicture) ReleaseTarget();   // the live stage's target is the bulk of this screen's memory
-            SettleBench();
             bool shown = PictureFor(tab);
             if (shown == _pageShown)
             {
@@ -381,7 +374,7 @@ namespace CosmicShore.UI
             _pageShown = shown;
             if (!shown)
             {
-                // Into the dark of a tab with no room (Pilots, Decor), then the picture hides (LateUpdate).
+                // Into the dark of a tab with no room (Pilots draws its pilot's own scene), then the picture hides (LateUpdate).
                 if (!wasLive && _backdrop && _backdrop.Material && _active && _surface && _surface.enabled)
                 {
                     _backdrop.ShowDark(ArkPassKind.Pass, dir, origin);
@@ -411,7 +404,6 @@ namespace CosmicShore.UI
         void OnDestroy()
         {
             if (arkTabs) arkTabs.Changed -= HandleTabChanged;
-            if (_pilots) _pilots.HeldChanged -= HandlePdaHeld;
             ReleaseStage();
         }
 
@@ -431,24 +423,37 @@ namespace CosmicShore.UI
             DrawOverlay();
         }
 
-        /// <summary>One crystal of each element out, one omni crystal in; nothing moves unless the player holds all four.</summary>
+        /// <summary>The Make amount of each element out, as many omni crystals in; nothing moves unless the player holds
+        /// that many of all four.</summary>
         bool TryPay()
         {
             var data = PlayerDataService.Instance;
-            if (!data || !CanPay(data)) return false;
+            int amount = Mathf.Max(1, _amount);
+            if (!data || Affordable(data) < amount) return false;
             foreach (var e in FlyIn)
-                if (!data.TrySpendElementalCrystals(e, 1, ConvertSource))
-                    return false;   // CanPay just said each holds one; nothing else spends between
-            data.AddCrystals(1, ConvertSource);
+                if (!data.TrySpendElementalCrystals(e, amount, ConvertSource))
+                    return false;   // Affordable just said each holds that many; nothing else spends between
+            data.AddCrystals(amount, ConvertSource);
             _paidRun = true;
+            _paidAmount = amount;
             return true;
         }
 
-        static bool CanPay(PlayerDataService data)
+        /// <summary>How many omni crystals the player's balances make: the shortest of the four.</summary>
+        static int Affordable(PlayerDataService data)
         {
-            foreach (var e in FlyIn)
-                if (data.GetElementalCrystalsHeld(e) < 1) return false;
-            return true;
+            int least = int.MaxValue;
+            foreach (var e in FlyIn) least = Mathf.Min(least, data.GetElementalCrystalsHeld(e));
+            return Mathf.Max(0, least);
+        }
+
+        /// <summary>The Combine panel's - and +: the Make amount, from 1 up to what the shortest balance allows.</summary>
+        void StepAmount(int by)
+        {
+            var data = PlayerDataService.Instance;
+            int most = data ? Mathf.Max(1, Affordable(data)) : 1;
+            _amount = Mathf.Clamp(_amount + by, 1, most);
+            DrawOverlay();
         }
 
         void LateUpdate()
@@ -476,11 +481,6 @@ namespace CosmicShore.UI
                     _pierRun = ArkBackdropRun.Done;
                     ShowBackdrop(ArkPassKind.Dissolve);
                 }
-                if (_room == ArkRoom.Bench && PlaysOnce(_benchRun) && _backdrop && _backdrop.Finished)
-                {
-                    _benchRun = _benchRun == ArkBackdropRun.PickUp ? ArkBackdropRun.Held : ArkBackdropRun.Loop;
-                    ShowBackdrop(ArkPassKind.Cut);   // the move ended on this very frame
-                }
                 if (_surface && _backdrop && _surface.texture != _backdrop.Texture) _surface.texture = _backdrop.Texture;
                 DrawOverlay();
                 return;
@@ -489,19 +489,41 @@ namespace CosmicShore.UI
             _player.Tick(dt, _camera.transform.position);
             _orbit += orbitDegreesPerSecond * dt;
             var centre = _stage.position;
-            float half = fieldOfView * 0.5f * Mathf.Deg2Rad;
             // Frame what is on stage NOW, eased: a slow dolly in as each crystal lands and the omni forms.
             float want = Mathf.Max(_player.StageRadius, 1e-3f);
             _frame = _frame <= 0f ? want : Mathf.Lerp(_frame, want, 1f - Mathf.Exp(-dt / framingEaseSeconds));
-            float distance = framing * _frame / Mathf.Sin(half);
             var dir = Quaternion.Euler(pitchDegrees, _orbit, 0f) * Vector3.back;
-            _camera.transform.SetPositionAndRotation(centre + dir * distance, Quaternion.LookRotation(-dir, Vector3.up));
+            var look = Quaternion.LookRotation(-dir, Vector3.up);
+            float distance = Frame(out var shift);
+            _camera.transform.SetPositionAndRotation(centre + dir * distance + look * shift, look);
             // Near hugs the stage (nothing on it comes closer than distance - FramingRadius): a far-out near plane is
             // what keeps the depth buffer's precision for the crystals themselves.
             _camera.nearClipPlane = Mathf.Max(0.5f, 0.5f * (distance - _player.FramingRadius));
             _camera.farClipPlane = distance + 2f * _player.FramingRadius;
             _camera.fieldOfView = fieldOfView;
             RenderPicture();
+        }
+
+        /// <summary>
+        /// The camera's distance from the combine and its sideways shift (camera space), so that a sphere of
+        /// <see cref="framing"/> times what is on stage stands whole inside <see cref="clearArea"/>, centred in it. The shift
+        /// moves the camera parallel to the picture, so the combine moves off the middle without turning the view.
+        /// </summary>
+        float Frame(out Vector3 shift)
+        {
+            float tan = Mathf.Tan(fieldOfView * 0.5f * Mathf.Deg2Rad);
+            var r = _target && _target.height > 0 ? new Vector2(_target.width, _target.height)
+                : _surface ? _surface.rectTransform.rect.size : new Vector2(16f, 9f);
+            float aspect = r.y > 0f ? r.x / r.y : 16f / 9f;
+            var area = clearArea;
+            // The half-size the sphere may take, in the picture's height: the tighter of the two sides.
+            float k = 2f * tan * Mathf.Max(0.05f, Mathf.Min(area.height * 0.5f, area.width * 0.5f * aspect));
+            float radius = framing * _frame;
+            // A sphere's outline is wider than its radius at its distance: r / sqrt(d^2 - r^2) <= k.
+            float distance = radius * Mathf.Sqrt(1f + 1f / (k * k));
+            var c = area.center;
+            shift = new Vector3((0.5f - c.x) * 2f * distance * tan * aspect, (0.5f - c.y) * 2f * distance * tan, 0f);
+            return distance;
         }
 
         void RenderPicture()
@@ -525,13 +547,15 @@ namespace CosmicShore.UI
             bool running = RunRunning;
             if (_paidRun && !running && !RunDone) _paidRun = false;   // the run was dropped (screen left, replayed)
 
+            int most = data ? Affordable(data) : 0;
+            if (!running && most >= 1 && _amount > most) _amount = most;   // a run (or a spend elsewhere) left fewer
             int shortest = -1, empty = 0;
             for (int k = 0; k < Elements; k++)
             {
                 int held = data ? data.GetElementalCrystalsHeld(FlyIn[k]) : 0;
                 float p = RunProgress(k);
-                if (_paidRun && running && p <= 0f) held += 1;   // still waiting on the pier
-                if (held < 1 && shortest < 0) shortest = k;
+                if (_paidRun && running && p <= 0f) held += _paidAmount;   // still waiting on the pier
+                if (held < _amount && shortest < 0) shortest = k;
                 if (held < 1) empty++;
                 if (k < balances.Length && balances[k]) balances[k].Draw(held, running && p > 0f && p < 1f, running && p > 0f);
             }
@@ -544,7 +568,7 @@ namespace CosmicShore.UI
             if (!running) landed = 0;
             _landedShown = landed;
             int omni = data ? data.GetCrystalBalance() : 0;
-            if (_paidRun && !formed) omni -= 1;
+            if (_paidRun && !formed) omni -= _paidAmount;
             if (omniCountText && omni != _omniShownCount)
             {
                 _omniShownCount = omni;
@@ -560,7 +584,7 @@ namespace CosmicShore.UI
 
             // 0 recipe, 1 converting, 2 short, 3 empty; the short element is part of the state.
             int line = running ? 1 : empty == Elements ? 3 : shortest >= 0 ? 2 : 0;
-            int lineState = line * 8 + Mathf.Max(0, shortest);
+            int lineState = (line * 8 + Mathf.Max(0, shortest)) * 100000 + _amount;
             if (balanceLineText && lineState != _lineState)
             {
                 _lineState = lineState;
@@ -568,9 +592,23 @@ namespace CosmicShore.UI
                 {
                     1 => convertingLine,
                     3 => emptyLine,
-                    2 => TemplateText.Fill(shortLine, "element", shortest < elementNames.Length ? elementNames[shortest] : string.Empty),
-                    _ => recipeLine,
+                    2 => TemplateText.Fill(shortLine, "element", shortest < elementNames.Length ? elementNames[shortest] : string.Empty,
+                        "count", _amount.ToString()),
+                    _ => TemplateText.Fill(recipeLine, "count", _amount.ToString()),
                 });
+            }
+
+            if (amountText && _amount != _amountShown)
+            {
+                _amountShown = _amount;
+                amountText.SetText(_amount.ToString());
+            }
+            int stepState = running ? -2 : most;
+            if (stepState != _stepShown || _amountShown != _amount)
+            {
+                _stepShown = stepState;
+                if (minusButton) minusButton.interactable = !running && _amount > 1;
+                if (plusButton) plusButton.interactable = !running && _amount < most;
             }
 
             bool can = !running && data && shortest < 0;
@@ -797,6 +835,8 @@ namespace CosmicShore.UI
             if (convertButton)
             {
                 convertButton.onClick.AddListener(Convert);
+                if (minusButton) minusButton.onClick.AddListener(() => StepAmount(-1));
+                if (plusButton) plusButton.onClick.AddListener(() => StepAmount(1));
                 return;
             }
 
