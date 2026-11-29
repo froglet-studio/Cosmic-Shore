@@ -65,7 +65,8 @@ S = dict(
 )
 # Rev 10 (section 56): the pilot record window's data.
 VESSEL_LIST = "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"   # the Hangar's roster (HangarScreen.ShipList)
-CAPTAIN_LIST = "Assets/_SO_Assets/Captains/Elemental/ElementalCaptains.asset"
+# The painted pilots' close-ups: the favourite pilot's portrait and the picker's tiles (the crew, 2026-11-29).
+PILOT_SCENES = "Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset"
 SOUNDTRACK_ASSET = "Assets/_SO_Assets/Audio/Soundtrack.asset"
 SOUNDTRACK_GUID = "6a1c3e5b7d9f4b2a8c0e1f3a5b7c9d10"
 # The nine tracks in event:/Music/Music today (the FMOD project's Music event, a random multi-sound).
@@ -1085,7 +1086,7 @@ def record_body(ctx):
     return (f"  group: {ref(ctx.c('Record', 'cg'))}\n"
             "  closeButton: {fileID: 0}\n"
             f"  picker: {ref(ctx.c('Record/Picker', 'picker'))}\n"
-            f"  vessels: {asset_ref(VESSEL_LIST)}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+            f"  vessels: {asset_ref(VESSEL_LIST)}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  vesselBarTint: {K.TOKEN_INDEX['ControlActive']}\n"
             "  nameText: {fileID: 0}\n  flightTimeText: {fileID: 0}\n  gamesText: {fileID: 0}\n  sessionsText: {fileID: 0}\n"
             f"  sinceText: {ref(ctx.c('Pilot/SinceValue', 'tmp'))}\n"
@@ -1131,9 +1132,9 @@ def picker_body(ctx):
         f"    nameText: {ref(ctx.c(f'{k0}/Tile{i}/Name', 'tmp'))}\n"
         f"    lineText: {ref(ctx.c(f'{k0}/Tile{i}/Line', 'tmp'))}\n"
         f"    favouriteMark: {ref(ctx.go(f'{k0}/Tile{i}/Favourite'))}\n" for i in range(PILOT_TILES))
-    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  record: {ref(ctx.c('Record', 'record'))}\n"
-            f"  vesselText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
+            f"  pageText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
             f"  previousButton: {ref(ctx.iref('PickerPrev', 'root#button'))}\n"
             f"  nextButton: {ref(ctx.iref('PickerNext', 'root#button'))}\n"
             "  tiles:\n" + tiles
@@ -1656,7 +1657,7 @@ def validate_rev10(files, sc):
     assert studio.count("    tile: {fileID: ") == len(TRACKS), f"the Audio Studio needs {len(TRACKS)} track rows"
     _, rec = A.doc_of(view, V("Record#record"))
     assert rec.count("    fill: {fileID: ") == VESSEL_ROWS, f"the pilot record needs {VESSEL_ROWS} vessel rows"
-    for path in (VESSEL_LIST, CAPTAIN_LIST):
+    for path in (VESSEL_LIST, PILOT_SCENES):
         assert f"guid: {K.meta_guid(path)}" in rec, f"ProfileRecordWindow does not read {path}"
     # Rev 13: the record is the profile's body; ProfileScreen opens it when the screen comes on.
     mount = ViewMount()

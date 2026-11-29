@@ -4439,6 +4439,8 @@ quest oo, also hate the UI now, create some new mockups".
   always lands the final step.
 - **Lexicon.** It now has Arcade, Quests, Voyages and Missions cards first, the ways to play, then Vessels, Pilots,
   Artifacts and Toys. The art is SkimRace's card, Tandava's card, the Duel for the Cell card and the star.
+  **2026-11-29 (Shombith): "missions are voyages, remove missions from the codex".** The Missions card is gone;
+  its one line of substance (a goal against the HyperSea) now sits in the Voyages card.
 - **Rev 30 boards** (canvas page `rev30`; R29 was taken by another session's Squads round; copies in
   `Docs/MenuRedesignB/board/`):
   - **A Vault** (interactive): a list on the left, the crystal alive on a stage in the middle (its flipbook and its
@@ -11031,6 +11033,18 @@ the three hulls drop onto the pads when a squad opens, hover and bank, and take 
 the ability map). Squad chips on the left switch squads in place: the hulls launch off to the right and the next squad
 drops in. A pressed hull lifts, then its picker (level 3) opens, where vessel, pilot and element change; the round-3
 page only showed a card, which is why nothing could be changed there.
+
+**248.3 (2026-11-29, Squads: 2D flipbooks).** Shombith: "for the squad screen I want some more engagement, like the
+vessels using their abilities the tiger moth starting to flap its wings also the vessels are not respective the domain or
+the color set change", then "I want it in 2D". Each hull's still on the pads is now a 2D FLIPBOOK rendered from its own
+model (`Tools/Build/ark_squad_flipbooks/flip.js`, three.js in software GL, about 3 s a hull; `fleet.json` names the model,
+the view and the takes): an idle loop of 12 frames (the Tiger Moth's and Thresher's authored wingbeat takes; the others
+breathe between rest and speedup) and one 8-frame clip per element (the hull's own element morph with a take; the Tiger
+Moth spreads for Mass and folds for Space, the Thresher flares for Charge and curls for Time). Each frame is two layers:
+the hull in greys with its domain parts cut out, and the domain parts alone in white, which `ArkHangarMotion` tints with
+the squad domain's colour from the worn colour set. When a hull fires an ability (ring, icon, name) it plays that
+element's clip. 21 hulls (`author_ark_squad_flipbooks.py`, `ArkSquadFlipbooksSO`); the Manta, Squirrel and Serpent models
+did not import cleanly and keep their stills. Preview: `/mnt/project-files/ark-squads/squads_flipbook_preview.mp4`.
 
 ## 249. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, awaiting a pick)
 
