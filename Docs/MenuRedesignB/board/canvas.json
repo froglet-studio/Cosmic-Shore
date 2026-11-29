@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "voyages-playtest"
+    "page": "ark"
   },
   "pages": [
     {
@@ -1916,6 +1916,121 @@
       "h": 900,
       "page": "voyages-playtest",
       "title": "Rev 153 - notes: why today's intro lags, and what each option changes"
+    },
+    "R154Compare.dc.html": {
+      "x": 0,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 - one restless pilot as each option draws them"
+    },
+    "R154A.dc.html": {
+      "x": 2100,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 A - Roster and file: every pilot a card, lowest morale first; the file on the right (recommended)"
+    },
+    "R154B.dc.html": {
+      "x": 4200,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 B - The muster: the crew in a line; the picked pilot slides open"
+    },
+    "R154C.dc.html": {
+      "x": 0,
+      "y": 16000,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 C - The mood deck: four columns by how they feel; requests always in view"
+    },
+    "R154D.dc.html": {
+      "x": 2100,
+      "y": 16000,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 D - Bunks and the log: a berth plan beside the ship's log"
+    },
+    "R154Notes.dc.html": {
+      "x": 0,
+      "y": 17260,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 154 - notes: what was asked, the defaults assumed, the recommendation"
+    },
+    "R155Tab.dc.html": {
+      "x": 0,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale"
+    },
+    "R155Crew.dc.html": {
+      "x": 2100,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)"
+    },
+    "R155Notes.dc.html": {
+      "x": 0,
+      "y": 20880,
+      "w": 1920,
+      "h": 700,
+      "page": "ark",
+      "title": "Rev 155 - notes: the Pilots tab kept, Crew morale behind a button"
+    },
+    "R156Compare.dc.html": {
+      "x": 0,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways"
+    },
+    "R156A.dc.html": {
+      "x": 2100,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive",
+      "is_interactive": true
+    },
+    "R156B.dc.html": {
+      "x": 4200,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive",
+      "is_interactive": true
+    },
+    "R156C.dc.html": {
+      "x": 0,
+      "y": 24300,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R156Notes.dc.html": {
+      "x": 0,
+      "y": 25560,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 156 - notes: what changes, and what stays"
     }
   },
   "order": [
@@ -2143,7 +2258,21 @@
     "R153B.dc.html",
     "R153C.dc.html",
     "R153D.dc.html",
-    "R153Notes.dc.html"
+    "R153Notes.dc.html",
+    "R154Compare.dc.html",
+    "R154A.dc.html",
+    "R154B.dc.html",
+    "R154C.dc.html",
+    "R154D.dc.html",
+    "R154Notes.dc.html",
+    "R155Tab.dc.html",
+    "R155Crew.dc.html",
+    "R155Notes.dc.html",
+    "R156Compare.dc.html",
+    "R156A.dc.html",
+    "R156B.dc.html",
+    "R156C.dc.html",
+    "R156Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3618,6 +3747,78 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "voyages-playtest"
+    },
+    "rev154": {
+      "kind": "title1",
+      "text": "Rev 154 - The Ark's Pilots tab with crew morale, four ways",
+      "x": 0,
+      "y": 14340,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev154": {
+      "kind": "rect",
+      "x": -160,
+      "y": 14180,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "rev155": {
+      "kind": "title1",
+      "text": "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button",
+      "x": 0,
+      "y": 19220,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev155": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19060,
+      "w": 6440,
+      "h": 2680,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "rev156": {
+      "kind": "title1",
+      "text": "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit",
+      "x": 0,
+      "y": 22640,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev156": {
+      "kind": "rect",
+      "x": -160,
+      "y": 22480,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
     }
   },
   "noteOrder": [
@@ -3686,6 +3887,9 @@
     "sec-rev151",
     "sec-rev152",
     "sec-rev153",
+    "sec-rev154",
+    "sec-rev155",
+    "sec-rev156",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3740,7 +3944,10 @@
     "rev150",
     "rev151",
     "rev152",
-    "rev153"
+    "rev153",
+    "rev154",
+    "rev155",
+    "rev156"
   ],
   "attachments": {},
   "designSystems": []

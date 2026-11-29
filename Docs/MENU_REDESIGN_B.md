@@ -11031,3 +11031,25 @@ the three hulls drop onto the pads when a squad opens, hover and bank, and take 
 the ability map). Squad chips on the left switch squads in place: the hulls launch off to the right and the next squad
 drops in. A pressed hull lifts, then its picker (level 3) opens, where vessel, pilot and element change; the round-3
 page only showed a card, which is why nothing could be changed there.
+
+## 249. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, awaiting a pick)
+
+**Asked** (Shombith): first, a "Set as active squad" button on each squad so the player picks which squad voyages sail
+with (the Voyages quay's FLY WITH {squad}, `VoyageBoard.FlyWithSquad`, and Your Ark's seats, `SquadBook.GetActive()`);
+then, "It doesnt need to be a set as active squad button rather clicking the tab can do it, the tab can have a different
+color bg show me mockups before implementing".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active
+tab lit"; copies `Docs/MenuRedesignB/board/R156*.dc.html`): the seats level over the hangar still with three squads
+(Squad 1 Jade, Strike Wing Ruby, Night Shift Gold); pressing a tab makes it active and swaps the hulls.
+- **A, cyan wash**: the active tab filled faintly in the active-squad cyan (`VoyageKit.Cyan`), its edge cyan.
+- **B, domain fill**: the active tab filled in its own squad's domain colour; the active look changes per squad.
+- **C, solid cyan (recommended)**: the active tab solid cyan with dark words (`CtaText`), the domain dot ringed dark so a
+  Jade squad's dot still shows. One unmistakable "this one sails" on every squad.
+- **Compare**: the three tab looks with a Ruby and a Jade squad active, and the squad list row in each look.
+- **Notes**: what changes and what stays.
+
+**Differs from the build**: only the active tab's (and list row's) background; today it is a cyan edge. Pressing a tab
+already makes that squad active (`ArkSquadsScreen.SwitchSquad` -> `PickSquad`), exactly one squad is always active, and
+removing the active squad hands it to a neighbour (`SquadBook.RemoveAt`). No new colour: every fill is a `VoyageKit` token
+or a domain colour from the colour set.
