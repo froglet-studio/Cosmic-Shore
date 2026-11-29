@@ -9757,3 +9757,33 @@ per shot); B removes the intro reel and plays the lines through the in-game radi
 **Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
 which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
 `Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.
+
+## 246. Rev 154 mockups: the Ark's Pilots tab with crew morale, four ways (2026-11-29, awaiting a pick)
+
+**Asked** (Shombith, 2026-11-29): "Now we need to recreate the arks pilot screen with this new morale and everything.
+Can you on that start creating vartiation with the UI for me to check and approve". Read as the Ark screen's PILOTS
+tab (section 92.1), not the voyage seat picker. The morale design is `Docs/Voyages/CREW_MORALE.md` (the Crew Morale
+page, https://claude.ai/artifact/GQunEpijVVGQZxpcYo6esJ); its decisions are unanswered, so the boards use its
+recommended defaults and the notes board lists them: 8 bunks, the captain never leaves, a join request waits three
+voyages, a pilot who left can be met again, morale does not change how a pilot flies.
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 154 - The Ark's Pilots tab with crew morale"; copies in
+`Docs/MenuRedesignB/board/R154*.dc.html`, generator `Docs/MenuRedesignB/rounds/r154_ark_pilots_morale.py`). Every
+option holds the same crew of eight in a full Ark (8 of 8 bunks): TALON at morale 2 and thinking of leaving, a new
+defector, a pilot resting, the captain at 9, two join requests and one former pilot. Morale is a ten-step meter with
+its band in words (Restless, Uneasy, Content, Devoted); red marks only trouble, Lime only the one call to action,
+"Let go" is the commit button.
+- **Compare**: the same restless pilot as each option draws them, and where the file, the requests and a bigger crew go.
+- **A, Roster and file (recommended)**: every pilot a card, lowest morale first, tabs for Crew, Requests and Former
+  crew; the focused pilot's file always on the right (drive, temper, morale, the leaving warning, the last voyages
+  with each change and why). Closest to the built tab, and it holds 18 pilots on a page.
+- **B, The muster**: the crew stands in a line of tall portraits; the picked pilot slides open into their file.
+- **C, The mood deck**: four columns by how they feel, trouble on the left, each row with its last change and why;
+  requests and former crew always in view on the right.
+- **D, Bunks and the log**: the eight bunks as a berth plan, the picked pilot under them, and the ship's log of every
+  voyage (each change, arrival and farewell) beside it.
+- **Notes**: the assumed defaults, the colour and wording rules, what each option costs to build.
+
+**Differs from the build**: the PILOTS tab today is a 6x3 face grid (`ArkPilotsPage`) opening the full-screen
+`PilotProfileModal`; nothing stores morale (mood is `VoyageMood.Of` per voyage only). Any option needs the morale
+state, the dock-time rules, the requests and the former-crew list first, on a branch off `voyages`.
