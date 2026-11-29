@@ -11045,3 +11045,23 @@ the hull in greys with its domain parts cut out, and the domain parts alone in w
 the squad domain's colour from the worn colour set. When a hull fires an ability (ring, icon, name) it plays that
 element's clip. 21 hulls (`author_ark_squad_flipbooks.py`, `ArkSquadFlipbooksSO`); the Manta, Squirrel and Serpent models
 did not import cleanly and keep their stills. Preview: `/mnt/project-files/ark-squads/squads_flipbook_preview.mp4`.
+
+## 249. Fix: Rev 112 D's preview drawn with the game's own prisms, vessels and Ark (2026-11-29, claude/project-thread-tt6sbn, NOT RUN IN EDITOR)
+
+**Asked (Shombith, 2026-11-29):** "In the color set preview place, put actual vessel ark and prisms including danger and
+other stuff important so the user can see exactly what changes not 2D icons".
+
+**Built:** `ColorSetPreviewStage` (`Assets/_Scripts/UI/Elements/`, on the tiles node) renders four pictures from small
+dioramas on a private stage parked far from every gameplay camera (the `HangarVesselStage` pattern; one disabled camera,
+20 renders a second only while the page shows and is on screen):
+- **The world** behind the page, over the domains' glow: the round Ark with its 625 socket prisms (every kind, combined
+  into one mesh per kind), three vessels laying prism trails on the board's lanes, 40 loose prisms of every kind and domain.
+- **Prisms** ("shields and danger"): a row per domain of plain, shielded, super-shielded and danger prisms, rocking.
+- **Vessels and trails**: the Squirrel, Sparrow, Dolphin and Manta hulls (`VesselModelBuilder.TryBuildLive`) at the head
+  of their trails.
+- **The Ark** ("its prism hull"), replacing the Crystals tile, whose Codex renders never changed with the set.
+
+Nothing is painted by hand: the prisms wear their domain's real prism material per kind and the hulls their domain's ship
+material, the very materials `ThemeManager.PreviewColorSet` repaints in place, so the pictures change with the set being
+browsed; the Ark's trim (a property block) is repainted through the new `ArkModel.PaintHullTrim(root, ...)`. The 2D
+world prisms and hull icons (sections 189, 190) are retired with their panel fields. The Menus tile is unchanged.
