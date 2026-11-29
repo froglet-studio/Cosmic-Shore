@@ -10,7 +10,8 @@ namespace CosmicShore.Gameplay
     /// dispatches to the hull's <b>role</b> (<see cref="IArkEscortRole"/>, chosen by vessel type in
     /// <see cref="ArkEscortRoles.Create"/>) for where to fly, what to press and how far to roam. The roles share one
     /// <see cref="ArkEscortContext"/> the run keeps: the threats ranked, seat claims, the lane-clear test.
-    /// A hull without a role of its own chases hearts as before (<see cref="HeartChaserRole"/>).
+    /// A hull without a role of its own flies the voyage beginner AI (<see cref="VoyageBeginnerRole"/>): its own arcade AI,
+    /// the mind picked for the voyage's work.
     /// </summary>
     /// <summary>What a run asks of an escort seat over its role (<see cref="ArkEscortPilot.Errand"/>).</summary>
     public enum ArkEscortErrand
@@ -45,6 +46,16 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Where a <see cref="ArkEscortErrand.Goal"/> errand flies this seat, asked every frame it is on.</summary>
         public Func<ArkEscortPilot, Vector3> GoalOf;
+        /// <summary>The voyage duty this seat is on, asked by a role that flies differently per task (the beginner AI's mind,
+        /// <see cref="VoyageWingmateDuties.Mind"/>); null reads as <see cref="VoyageDuty.Role"/>.</summary>
+        public Func<ArkEscortPilot, VoyageDuty> DutyOf;
+
+        /// <summary>The element the squad seats this hull in (its slot's), set before <see cref="Arm"/>.</summary>
+        public Element SeatElement { get; set; }
+
+        /// <summary>The run's errand for this seat this frame (<see cref="Errand"/>).</summary>
+        public ArkEscortErrand CurrentErrand => _errand;
+
         CellRuntimeDataSO _homeCell;
         bool _retargeted;
 

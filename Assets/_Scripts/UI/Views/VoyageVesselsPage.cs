@@ -219,10 +219,10 @@ namespace CosmicShore.UI
             return VesselArchetype.None;
         }
 
-        /// <summary>Whether the seat can take <paramref name="vessel"/>: yours takes any you own; an AI seat only one the
-        /// AI can fly (<see cref="ArkEscortRoles.HasRole"/>).</summary>
+        /// <summary>Whether the seat can take <paramref name="vessel"/>: any you own, yours or an AI's (every hull has a
+        /// voyage AI, <see cref="ArkEscortRoles.AiCanFly"/>: a tuned role or the beginner AI).</summary>
         bool CanTake(SavedSquad squad, VesselClassType vessel) =>
-            squad != null && Owned(vessel) && (VoyageOpenCard.IsMySeat(squad, _seat) || ArkEscortRoles.HasRole(vessel));
+            squad != null && Owned(vessel) && (VoyageOpenCard.IsMySeat(squad, _seat) || ArkEscortRoles.AiCanFly(vessel));
 
         bool Owned(VesselClassType vessel) => _rules.VesselOf(vessel) is { } v && !v.IsLocked;
 

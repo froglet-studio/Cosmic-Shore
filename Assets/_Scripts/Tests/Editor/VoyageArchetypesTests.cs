@@ -145,7 +145,7 @@ namespace CosmicShore.Tests
         public void HasRole_MatchesTheRolesTheAiFlies()
         {
             foreach (VesselClassType v in Enum.GetValues(typeof(VesselClassType)))
-                Assert.AreEqual(ArkEscortRoles.Create(v) is not HeartChaserRole, ArkEscortRoles.HasRole(v), v.ToString());
+                Assert.AreEqual(ArkEscortRoles.Create(v) is not VoyageBeginnerRole, ArkEscortRoles.HasRole(v), v.ToString());
         }
 
         [Test]

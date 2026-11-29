@@ -20,7 +20,7 @@ namespace CosmicShore.Tests
             foreach (var v in Vanilla)
             {
                 Assert.IsTrue(ArkEscortRoles.HasRole(v), v.ToString());
-                Assert.IsNotInstanceOf<HeartChaserRole>(ArkEscortRoles.Create(v), v.ToString());
+                Assert.IsNotInstanceOf<VoyageBeginnerRole>(ArkEscortRoles.Create(v), v.ToString());
             }
         }
 
@@ -54,6 +54,32 @@ namespace CosmicShore.Tests
             Assert.AreEqual(1, VoyageWingmateDuties.HuntIndex(1, 3));
             Assert.AreEqual(120f, VoyageWingmateDuties.FillAngle(1, 0f, 10f), 1e-3f);
             Assert.AreEqual(90f, VoyageWingmateDuties.FillAngle(0, 2.5f, 10f), 1e-3f);
+        }
+
+        [Test]
+        public void EveryRealHull_CanFlyAnAiSeat_TheUntunedOnesAsBeginners()
+        {
+            foreach (VesselClassType v in System.Enum.GetValues(typeof(VesselClassType)))
+            {
+                bool real = v != VesselClassType.Any && v != VesselClassType.Random;
+                Assert.AreEqual(real, ArkEscortRoles.AiCanFly(v), v.ToString());
+                if (real && !ArkEscortRoles.HasRole(v))
+                    Assert.IsInstanceOf<VoyageBeginnerRole>(ArkEscortRoles.Create(v), v.ToString());
+            }
+        }
+
+        [Test]
+        public void Mind_PumpingFliesMassSpace_SalvageAndHuntsFlyArcade_GuardFollowsTheElement()
+        {
+            Assert.AreEqual(VoyageMind.MassSpace, VoyageWingmateDuties.Mind(Element.Charge, VoyageDuty.Fill, false, true), "pumping lays mass");
+            Assert.AreEqual(VoyageMind.Arcade, VoyageWingmateDuties.Mind(Element.Mass, VoyageDuty.Hunt, false, true));
+            Assert.AreEqual(VoyageMind.Arcade, VoyageWingmateDuties.Mind(Element.Space, VoyageDuty.Breach, false, true));
+            Assert.AreEqual(VoyageMind.Arcade, VoyageWingmateDuties.Mind(Element.Mass, VoyageDuty.Role, true, true), "salvage hunts crystals");
+            Assert.AreEqual(VoyageMind.MassSpace, VoyageWingmateDuties.Mind(Element.Space, VoyageDuty.Role, false, true));
+            Assert.AreEqual(VoyageMind.MassSpace, VoyageWingmateDuties.Mind(Element.Mass, VoyageDuty.Role, false, true));
+            Assert.AreEqual(VoyageMind.Arcade, VoyageWingmateDuties.Mind(Element.Time, VoyageDuty.Role, false, true));
+            Assert.AreEqual(VoyageMind.Arcade, VoyageWingmateDuties.Mind(Element.Mass, VoyageDuty.Fill, false, false),
+                "no learned Mass-Space AI: the arcade mind");
         }
     }
 }
