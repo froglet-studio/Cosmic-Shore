@@ -8,7 +8,7 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// The Ark's Squads tab picks the squad that sails by pressing its tab (Rev 156 C, Docs/MENU_REDESIGN_B.md section 249).
+    /// The Ark's Squads tab picks the squad that sails by pressing its tab (Rev 156 C, Docs/MENU_REDESIGN_B.md section 252).
     /// Setting active moves <see cref="SquadBook.ActiveIndex"/>; everything the screen does to DRAW the squads (read the
     /// active one, look one up, read the rows) leaves it alone; there is no way to have none; and the active tab is the one
     /// solid cyan tab with dark words.

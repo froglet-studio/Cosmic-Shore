@@ -4,7 +4,7 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// How a squad's tab (the chips on the Squads seats) and its row (the squad list) look, active or not: Rev 156 C,
-    /// picked by Shombith 2026-11-29 (Docs/MENU_REDESIGN_B.md section 249). Pressing a squad's tab makes it the squad that
+    /// picked by Shombith 2026-11-29 (Docs/MENU_REDESIGN_B.md section 252). Pressing a squad's tab makes it the squad that
     /// sails; the active one is solid cyan (the kit's active-squad colour) with dark words, and its domain dot is ringed
     /// dark so a Jade squad's dot still shows on the cyan. Idle ones keep their dark plate, outline and soft words.
     /// Every colour comes in from <see cref="VoyageKit"/> (the worn colour set); none is authored here.
