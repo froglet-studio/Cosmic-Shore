@@ -1275,6 +1275,14 @@ namespace CosmicShore.ScriptableObjects
         public string ChartLegendEvent = "Event next door";
         [Tooltip("Pause chart legend: a rival's mark.")]
         public string ChartLegendRival = "Rival crew";
+        [Tooltip("Pause chart legend: the squad's dots round the Ark.")]
+        public string ChartLegendSquad = "Your squad";
+        [Tooltip("Pause chart: your seat in the squad list by the Ark. {pilot}.")]
+        public string ChartSquadYou = "{pilot} - you";
+        [Tooltip("Pause chart: a party friend's seat in the squad list by the Ark. {pilot}, {player}.")]
+        public string ChartSquadFriend = "{pilot} - {player}";
+        [Tooltip("Pause chart: an AI wingmate's seat in the squad list by the Ark. {pilot}.")]
+        public string ChartSquadWingmate = "{pilot}";
         [Tooltip("How dangerous the sea is: the voyage's difficulty, 1-9 (Docs/Voyages/MILESTONE_2.md section 3). {difficulty}.")]
         public string SeaDifficulty = "difficulty {difficulty}";
         [Tooltip("Which side of the lane: port (left).")]

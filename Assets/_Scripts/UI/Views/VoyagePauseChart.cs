@@ -18,6 +18,10 @@ namespace CosmicShore.UI
     /// line ahead dashed, the Ark live on it with the time to the next cell, the events next door with their timers, the
     /// rival crews in the threat red with their courses, the stop; and a legend. In a party the pilot looks while the
     /// others sail on (the window's own rule: time is frozen only alone), so it redraws twice a second.
+    /// <para>The chart stands on the live HyperSea map (Shombith, 2026-11-29: "This screen should show the hypersea map and
+    /// where we are and our squad is"): the same <see cref="VoyageMapGraphic"/> the quay shows, framed on the leg's real
+    /// course, with the cells, the Ark, the squad round it, the events and the rivals drawn over it at their places on that
+    /// course. A leg the chart cannot place (no charted course) keeps the plain lane.</para>
     /// <para>The shared <see cref="PauseMenu"/> opens it (<see cref="IPauseMenuStage"/>): its buttons call the menu's own
     /// Resume, Settings and Leave, so pausing and leaving behave exactly as they do everywhere else. Every word is
     /// <see cref="VoyageLines"/>' Pause* and Chart* lines.</para>
@@ -32,6 +36,9 @@ namespace CosmicShore.UI
         const float ChartX = 520f, ChartY = 200f, ChartW = 1300f, ChartH = 720f;
         const float CellR = 110f, HereR = 130f, NeighbourR = 100f, NeighbourOff = 245f, RivalOff = 330f, ArkR = 18f;
         const float PlaceMark = 18f, LegendY = 1008f;
+        // Over the live map the marks shrink to the map's scale: small cell rings on the course, events and rivals nearer it.
+        const float MapCellR = 9f, MapHereR = 15f, MapNeighbourOff = 120f, MapRivalOff = 175f;
+        const float SeatDot = 9f, SeatOrbit = 30f, SeatLine = 20f;
 
         VoyageKit _kit;
         VoyageLines _lines;
@@ -46,6 +53,10 @@ namespace CosmicShore.UI
         readonly List<VoyageNeighbourFix> _neighbours = new();
         readonly List<VoyageRivalFix> _rivals = new();
         readonly List<Vector2> _scratch = new();
+        readonly List<VoyageScreenSeat> _seats = new();
+        readonly List<Vector2> _course = new();
+        VoyageMapGraphic _map;
+        string _mapKey;
 
         public void Configure(VoyageHarbour harbour)
         {
@@ -130,6 +141,20 @@ namespace CosmicShore.UI
             _frame = VoyageKit.Node("Frame", safe);
             VoyageKit.Fit(_frame, new Vector2(1920f, 1080f));
 
+            // The live HyperSea map under the chart, framed on the leg (shown once a charted course is known).
+            var mapRt = VoyageKit.Node("Map", _frame);
+            VoyageKit.At(mapRt, ChartX, ChartY, ChartW, ChartH);
+            _map = mapRt.gameObject.AddComponent<VoyageMapGraphic>();
+            _map.Plain = true;
+            _map.Unnamed = true;
+            _map.raycastTarget = false;
+            var edge = VoyageKit.Node("Edge", mapRt);
+            VoyageKit.Stretch(edge);
+            var outline = edge.gameObject.AddComponent<VoyageOutline>();
+            outline.raycastTarget = false;
+            outline.Solid(VoyageKit.Fade(_kit.Light, 0.25f));
+            mapRt.gameObject.SetActive(false);
+
             _chart = VoyageKit.Node("Chart", _frame);
             VoyageKit.At(_chart, 0f, 0f, 1920f, 1080f);
 
@@ -195,6 +220,20 @@ namespace CosmicShore.UI
                 VoyageKit.Le(t).preferredWidth = t.GetPreferredValues(words).x + 18f;
             }
             Item(VoyageGlyph.Shape.Ark, VoyageHudColors.Second, _lines.ChartLegendArk);
+            if (!string.IsNullOrEmpty(_lines.ChartLegendSquad))
+            {
+                var dot = VoyageKit.Node("SquadDot", row);
+                var ring = dot.gameObject.AddComponent<VoyageRing>();
+                ring.Width = 1.5f;
+                ring.raycastTarget = false;
+                ring.Set(_kit.Light, VoyageKit.Fade(_kit.Light, 0.7f));
+                var le = VoyageKit.Le(dot);
+                le.minWidth = le.preferredWidth = le.minHeight = le.preferredHeight = 10f;
+                var t = _kit.Text(row, 15, VoyageHudColors.Second, TextAlignmentOptions.Left);
+                t.text = _lines.ChartLegendSquad;
+                t.margin = new Vector4(0f, 0f, 18f, 0f);
+                VoyageKit.Le(t).preferredWidth = t.GetPreferredValues(_lines.ChartLegendSquad).x + 18f;
+            }
             Item(VoyageGlyph.Shape.Flag, VoyageHudColors.Second, _lines.ChartLegendEvent);
             Item(VoyageGlyph.Shape.Warn, VoyageHudColors.Threat, _lines.ChartLegendRival);
         }
@@ -237,11 +276,17 @@ namespace CosmicShore.UI
             LinkButtons();
 
             for (int i = _chart.childCount - 1; i >= 0; i--) Destroy(_chart.GetChild(i).gameObject);
-            if (!haveFix) return;
+            if (!haveFix)
+            {
+                _map.gameObject.SetActive(false);
+                return;
+            }
             _neighbours.Clear();
             _rivals.Clear();
             source.GetNeighbours(_neighbours);
             source.GetRivals(_rivals);
+            source.GetSeats(_seats);
+            _seats.RemoveAll(s => string.IsNullOrEmpty(s.Pilot));
             DrawChart(fix, haveObjective ? o : default, source.CellSeconds);
         }
 
@@ -268,7 +313,8 @@ namespace CosmicShore.UI
             var content = VoyageContentSO.Load();
             var places = new List<VoyageChartLayout.Point>();
             var names = new List<string>();
-            if (fix.Route != null && content != null && content.Content != null)
+            bool mapped = MapLine(fix, content, places, names);
+            if (!mapped && fix.Route != null && content != null && content.Content != null)
                 foreach (var id in fix.Route)
                 {
                     var at = content.Content.Location(id);
@@ -277,7 +323,7 @@ namespace CosmicShore.UI
                     names.Add(at.Name);
                 }
             // A leg the chart cannot place (no route, one place) still reads as a lane: a straight line across.
-            if (places.Count < 2)
+            if (!mapped && places.Count < 2)
             {
                 places.Clear();
                 places.Add(new VoyageChartLayout.Point(0f, 0f));
@@ -286,8 +332,12 @@ namespace CosmicShore.UI
                 names.Add(o.To ?? string.Empty);
             }
             // Fit inside the chart, leaving room round the lane for the cells and their neighbours.
-            var line = VoyageChartLayout.Fit(places, ChartX + HereR + 40f, ChartY + NeighbourOff + 40f,
+            // On the live map the course is already where the map shows it; a plain lane is fitted inside the chart, leaving
+            // room round it for the cells and their neighbours.
+            var line = mapped ? places : VoyageChartLayout.Fit(places, ChartX + HereR + 40f, ChartY + NeighbourOff + 40f,
                 ChartW - 2f * (HereR + 40f), ChartH - 2f * (NeighbourOff + 40f));
+            float cellR = mapped ? MapCellR : CellR, hereR = mapped ? MapHereR : HereR;
+            float neighbourOff = mapped ? MapNeighbourOff : NeighbourOff, rivalOff = mapped ? MapRivalOff : RivalOff;
             int cells = Mathf.Max(1, fix.Cells);
             int here = Mathf.Clamp(fix.Cell, 1, cells);
 
@@ -296,7 +346,7 @@ namespace CosmicShore.UI
             {
                 var at = ToV(VoyageChartLayout.Along(line, VoyageChartLayout.CellShare(c, cells)));
                 bool lit = c == here;
-                float r = lit ? HereR : CellR;
+                float r = lit ? hereR : cellR;
                 if (lit)
                 {
                     var glow = VoyageKit.Node("Glow", _chart);
@@ -306,6 +356,8 @@ namespace CosmicShore.UI
                 var ring = Ring(_chart, at, r, lit ? _kit.Light : VoyageKit.Fade(_kit.Sub, c < here ? 0.35f : 0.6f),
                     VoyageKit.Fade(_kit.Light, lit ? 0.07f : c < here ? 0.05f : 0.03f), lit ? 3f : 1.5f);
                 ring.name = "Cell" + c;
+                // Over the map the cells sit close on the course: only the lit one is named.
+                if (mapped && !lit) continue;
                 string cellName = VoyageObjectiveText.StopName(_lines, o, c - 1);
                 Caption(at.x - 160f, at.y + r + 10f, 320f, cellName, c < here ? VoyageKit.Fade(_kit.Sub, 0.7f) : VoyageHudColors.Second,
                     TextAlignmentOptions.Center);
@@ -334,15 +386,35 @@ namespace CosmicShore.UI
                 float left = (boundary - progress) * fix.Cells * cellSeconds;
                 if (left > 0.5f) you = TemplateText.Fill(_lines.ChartYouNext, "time", VoyageHudColors.Clock(left));
             }
-            Caption(arkPos.x + 22f, arkPos.y + 18f, 340f, you, _kit.Light, TextAlignmentOptions.Left);
+            // The words stand right of the Ark, or left of it near the chart's right edge so they stay on the map.
+            bool leftSide = arkPos.x > ChartX + ChartW - 360f;
+            float wordsX = leftSide ? arkPos.x - 22f - 340f : arkPos.x + 22f;
+            var wordsAlign = leftSide ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+            Caption(wordsX, arkPos.y + 18f, 340f, you, _kit.Light, wordsAlign);
+
+            // The squad round the Ark: a dot per seat (yours lit), and their names under the Ark's line.
+            for (int i = 0; i < _seats.Count; i++)
+            {
+                var seat = _seats[i];
+                float a = (-90f + 360f * i / _seats.Count) * Mathf.Deg2Rad;
+                var dotAt = arkPos + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * SeatOrbit;
+                Ring(_chart, dotAt, SeatDot * 0.5f, _kit.Light, seat.You ? _kit.Light : VoyageKit.Fade(_kit.Light, 0.35f), 1.5f);
+                string who = seat.You
+                    ? TemplateText.Fill(_lines.ChartSquadYou, "pilot", seat.Pilot)
+                    : !string.IsNullOrEmpty(seat.Player)
+                        ? TemplateText.Fill(_lines.ChartSquadFriend, "pilot", seat.Pilot, "player", seat.Player)
+                        : TemplateText.Fill(_lines.ChartSquadWingmate, "pilot", seat.Pilot);
+                Caption(wordsX, arkPos.y + 18f + SeatLine * (i + 1), 340f, who, seat.You ? _kit.Light : VoyageHudColors.Second,
+                    wordsAlign, 14f);
+            }
 
             // The events next door, each in its own cell beside the lane, with its timer.
             foreach (var n in _neighbours)
             {
                 if (n.Kind == VoyageNeighbourKind.Rival) continue;
-                var p = VoyageChartLayout.Beside(line, VoyageChartLayout.CellShare(n.Cell, cells), n.Bearing, NeighbourOff);
+                var p = VoyageChartLayout.Beside(line, VoyageChartLayout.CellShare(n.Cell, cells), n.Bearing, neighbourOff);
                 var at = new Vector2(p.X, p.Y);
-                Ring(_chart, at, NeighbourR, VoyageKit.Fade(_kit.Sub, 0.55f), VoyageKit.Fade(_kit.Light, 0.03f), 1.5f);
+                if (!mapped) Ring(_chart, at, NeighbourR, VoyageKit.Fade(_kit.Sub, 0.55f), VoyageKit.Fade(_kit.Light, 0.03f), 1.5f);
                 Marked(at + new Vector2(-46f, -16f), ShapeOf(n.Kind), _kit.Light, string.IsNullOrEmpty(n.Title) ? KindName(n.Kind) : n.Title,
                     n.SecondsLeft > 0f
                         ? TemplateText.Fill(_lines.ChartTimer, "time", VoyageHudColors.Clock(n.SecondsLeft), "verb", VerbName(n.Verb))
@@ -352,7 +424,7 @@ namespace CosmicShore.UI
             // The rival crews, in the threat red, with the line of their course.
             foreach (var r in _rivals)
             {
-                var p = VoyageChartLayout.Beside(line, VoyageChartLayout.CellShare(Mathf.Clamp(r.Cell, 1, cells), cells), r.Bearing, RivalOff);
+                var p = VoyageChartLayout.Beside(line, VoyageChartLayout.CellShare(Mathf.Clamp(r.Cell, 1, cells), cells), r.Bearing, rivalOff);
                 var at = new Vector2(p.X, p.Y);
                 var toward = r.Act is VoyageRivalAct.Racing or VoyageRivalAct.Attacking ? arkPos : (Vector2?)null;
                 if (toward is { } aim) Path(new List<VoyageChartLayout.Point> { new(at.x, at.y), new(aim.x, aim.y) }, 0f, 0.55f,
@@ -367,6 +439,45 @@ namespace CosmicShore.UI
                     TemplateText.Fill(r.Kind == VoyageRivalKind.Ark ? _lines.ChartRivalArk : _lines.ChartRunaway, "name", r.Name),
                     RivalLine(r), VoyageHudColors.Threat);
             }
+        }
+
+        /// <summary>
+        /// The leg's real course on the live HyperSea map, in chart units, into <paramref name="line"/>, and the names of the
+        /// places it sails between into <paramref name="names"/>; false (and the map hidden) when the leg has no charted
+        /// course, so the chart keeps its plain lane. The map is shown and framed once per leg; the course is projected
+        /// through the map's view on every redraw.
+        /// </summary>
+        bool MapLine(in VoyageCourseFix fix, VoyageContentSO content, List<VoyageChartLayout.Point> line, List<string> names)
+        {
+            var c = content ? content.Content : null;
+            var style = VoyageToyDefinitionSO.Load();
+            var sea = c != null && style && fix.Route is { Count: >= 2 } ? VoyageChart.For(c)?.Along(fix.Route) : null;
+            bool on = sea != null && sea.Points.Count >= 2;
+            _map.gameObject.SetActive(on);
+            if (!on)
+            {
+                _mapKey = null;
+                return false;
+            }
+            string key = string.Join(">", fix.Route);
+            if (key != _mapKey)
+            {
+                _mapKey = key;
+                _map.Show(c, style, fix.Route[0], fix.Route, null, focus: true);
+                _map.raycastTarget = false;
+                _course.Clear();
+                foreach (var p in sea.Points) _course.Add(VoyageMapGraphic.MapPoint(p));
+                _map.FrameOn(_course, minWidth: VoyageSeaPage.CourseFrameLy);
+            }
+            var frame = _frame.rect;
+            foreach (var p in _course)
+            {
+                Vector2 local = _frame.InverseTransformPoint(_map.rectTransform.TransformPoint(_map.RectPointOf(p)));
+                line.Add(new VoyageChartLayout.Point(local.x - frame.xMin, frame.yMax - local.y));
+            }
+            names.Add(c.Location(fix.Route[0])?.Name ?? string.Empty);
+            names.Add(c.Location(fix.Route[^1])?.Name ?? string.Empty);
+            return true;
         }
 
         string RivalLine(VoyageRivalFix r) => r.Act switch
