@@ -11020,3 +11020,14 @@ The woken omni filled the screen because the player's measured reach leaves out 
 stops at `omniFrameRadii` (2.2) omni radii. Squads: "there should be two squads on default" - `ArkSquadsScreen` seeds,
 once per device, the first squad when there is none and the starter squad "Strike Wing" (Swordfish, Tiger Moth,
 Thresher; `starterVessels`), leaving the squad that sails as it was.
+
+**248.2 (2026-11-29, Squads Round 3 A, the live hangar).** Shombith on the Squads levels: "no animation kinda plain and
+dull, vessels should animate or use abilities". Four animated variations were drawn
+(https://claude.ai/artifact/Xi8VRz3z7S9EJKNM25BSxc: A live hangar, B formation fly-by, C spotlight, D squad banners); he
+picked **A** ("A is good build A") and kept the squad list as the start page ("I liked the old starting page with the
+squad tab and then we come to this screen"). Built on level 2 by `ArkHangarMotion` (tuning on `ArkSquadsScreen.motion`):
+the three hulls drop onto the pads when a squad opens, hover and bank, and take turns firing one of their four abilities
+(a flat ring in the squad's domain colour, the ability's icon from the hull's own HUD via `prefabs`, and its name from
+the ability map). Squad chips on the left switch squads in place: the hulls launch off to the right and the next squad
+drops in. A pressed hull lifts, then its picker (level 3) opens, where vessel, pilot and element change; the round-3
+page only showed a card, which is why nothing could be changed there.
