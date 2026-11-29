@@ -32,11 +32,13 @@ namespace CosmicShore.Core
     /// }
     /// </summary>
     [Serializable]
-    public class HangarCloudData
+    public class HangarCloudData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         /// <summary>Last vessel the player deliberately selected. PREFERENCE tier.</summary>
         public string SelectedVessel = "";

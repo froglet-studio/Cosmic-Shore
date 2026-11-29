@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
 
 namespace CosmicShore.UI
 {
@@ -15,13 +16,15 @@ namespace CosmicShore.UI
     /// Sole writer: <see cref="PlayerDataService"/>.
     /// </summary>
     [Serializable]
-    public class PlayerProfileData
+    public class PlayerProfileData : ISchemaVersionedRecord
     {
         // v2: the Progression group (player XP) was removed. Profiles saved at v1 still carry a
         // "Progression" key; it is ignored on load, which is the intended no-op migration.
         public const int CurrentSchemaVersion = 2;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         public ProfileIdentity Identity = new();
         public ProfileEconomy Economy = new();

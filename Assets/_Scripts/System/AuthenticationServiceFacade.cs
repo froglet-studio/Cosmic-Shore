@@ -466,16 +466,10 @@ namespace CosmicShore.Core
             Log("Reset for reconnect - OnSignedIn will re-raise on the next sign-in.");
         }
 
-        // Provider stubs for future platform sign-in
-        public Task SignInWithGoogleAsync(string idToken) => Task.CompletedTask;
-        public Task SignInWithAppleAsync(string identityToken) => Task.CompletedTask;
-        public Task SignInWithFacebookAsync(string accessToken) => Task.CompletedTask;
-        public Task SignInWithSteamAsync(string steamSessionTicket) => Task.CompletedTask;
-        public Task SignInWithUnityPlayerAccountAsync(string token) => Task.CompletedTask;
-        public Task LinkWithGoogleAsync(string idToken) => Task.CompletedTask;
-        public Task LinkWithAppleAsync(string identityToken) => Task.CompletedTask;
-        public Task LinkWithFacebookAsync(string accessToken) => Task.CompletedTask;
-        public Task LinkWithSteamAsync(string steamSessionTicket) => Task.CompletedTask;
+        // Platform sign-in does not live here. The nine provider stubs that did (Google, Apple, Facebook, Steam,
+        // Unity Player Account, sign-in and link) returned Task.CompletedTask and had no callers, so a call to one
+        // looked like a sign-in and did nothing. The real ones call AuthenticationService directly and are switched by
+        // their config assets: System/Steam/SteamSignIn.cs, System/PlatformSignIn/ (Game Center, Play Games).
 
         // ──────────────────────────────────────────────
         //  MPPM Profile Isolation
