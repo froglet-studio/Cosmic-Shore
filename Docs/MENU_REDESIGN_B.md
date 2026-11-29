@@ -9758,7 +9758,7 @@ per shot); B removes the intro reel and plays the lines through the in-game radi
 which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
 `Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.
 
-## 246. Rev 154 mockups: the Ark's Pilots tab with crew morale, four ways (2026-11-29, awaiting a pick)
+## 246. Rev 154 mockups: the Ark's Pilots tab with crew morale, four ways (2026-11-29, A picked, behind a button: section 247)
 
 **Asked** (Shombith, 2026-11-29): "Now we need to recreate the arks pilot screen with this new morale and everything.
 Can you on that start creating vartiation with the UI for me to check and approve". Read as the Ark screen's PILOTS
@@ -9787,3 +9787,22 @@ its band in words (Restless, Uneasy, Content, Devoted); red marks only trouble, 
 **Differs from the build**: the PILOTS tab today is a 6x3 face grid (`ArkPilotsPage`) opening the full-screen
 `PilotProfileModal`; nothing stores morale (mood is `VoyageMood.Of` per voyage only). Any option needs the morale
 state, the dock-time rules, the requests and the former-crew list first, on a branch off `voyages`.
+
+**Picked (Shombith, 2026-11-29):** "I like A tho", with the built tab kept: drawn as Rev 155 (section 247).
+
+## 247. Rev 155 mockups: the Pilots tab kept, Crew morale behind a button (2026-11-29, awaiting board approval)
+
+**Asked** (Shombith, 2026-11-29, on Rev 154): "Okay I want the old ark's pilot tab to remain where we could see each
+pilot this can be opened with a button from that screen showing your pilot morale or your crew something like that"
+and "I like A tho".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button"; copies in
+`Docs/MenuRedesignB/board/R155*.dc.html`, generator `Docs/MenuRedesignB/rounds/r155_ark_pilots_morale_button.py`):
+- **Tab**: the PILOTS tab as built (the crew's faces in the order they joined, a press opens the full-screen profile)
+  with one new button at the foot, Crew morale, and beside it a red count when someone is thinking of leaving and a
+  count of join requests.
+- **Crew**: what the button opens, Rev 154 A unchanged but titled Crew morale; Back returns to the Pilots tab.
+- **Notes**: the ask, what is new on the tab, the defaults still assumed (section 246).
+
+**Differs from the build**: the tab gains one button and two counts; the Crew morale page, the morale state and its
+rules are all new (section 246).

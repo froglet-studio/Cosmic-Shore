@@ -1964,6 +1964,30 @@
       "h": 900,
       "page": "ark",
       "title": "Rev 154 - notes: what was asked, the defaults assumed, the recommendation"
+    },
+    "R155Tab.dc.html": {
+      "x": 0,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale"
+    },
+    "R155Crew.dc.html": {
+      "x": 2100,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)"
+    },
+    "R155Notes.dc.html": {
+      "x": 0,
+      "y": 20880,
+      "w": 1920,
+      "h": 700,
+      "page": "ark",
+      "title": "Rev 155 - notes: the Pilots tab kept, Crew morale behind a button"
     }
   },
   "order": [
@@ -2197,7 +2221,10 @@
     "R154B.dc.html",
     "R154C.dc.html",
     "R154D.dc.html",
-    "R154Notes.dc.html"
+    "R154Notes.dc.html",
+    "R155Tab.dc.html",
+    "R155Crew.dc.html",
+    "R155Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3696,6 +3723,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark"
+    },
+    "rev155": {
+      "kind": "title1",
+      "text": "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button",
+      "x": 0,
+      "y": 19220,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev155": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19060,
+      "w": 6440,
+      "h": 2680,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
     }
   },
   "noteOrder": [
@@ -3765,6 +3816,7 @@
     "sec-rev152",
     "sec-rev153",
     "sec-rev154",
+    "sec-rev155",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3820,7 +3872,8 @@
     "rev151",
     "rev152",
     "rev153",
-    "rev154"
+    "rev154",
+    "rev155"
   ],
   "attachments": {},
   "designSystems": []

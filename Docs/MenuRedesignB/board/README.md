@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795986849-8c65` of **Frogma v2**: Rev 51 to Rev 154, 231 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from canvas version `1795987074-d94c` of **Frogma v2**: Rev 51 to Rev 155, 234 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -218,6 +218,12 @@ Copied on 2026-11-29 from canvas version `1795986849-8c65` of **Frogma v2**: Rev
 - [`R63Notes.dc.html`](R63Notes.dc.html) - Rev 63 - notes: what each costs to build and how big the words are
 
 ### Tab: Ark  (`ark`)
+
+#### Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button
+
+- [`R155Tab.dc.html`](R155Tab.dc.html) - Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale
+- [`R155Crew.dc.html`](R155Crew.dc.html) - Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)
+- [`R155Notes.dc.html`](R155Notes.dc.html) - Rev 155 - notes: the Pilots tab kept, Crew morale behind a button
 
 #### Rev 154 - The Ark's Pilots tab with crew morale, four ways
 
