@@ -27894,6 +27894,18 @@ changed files) and `author_voyage_archetypes.py --check` / `--self-test`; never 
 - [ ] Hold the Core: a Squirrel or Tiger Moth wingmate lays mass circling the nucleus; the others hunt the retake crew when it comes and guard the Ark through a wave.
 - [ ] Escort sim (FrogletTools > Voyages > Ark Escort Sim) on `5:Sparrow,Squirrel,Dolphin;5:Thresher,TigerMoth,Swordfish;9:Sparrow,TigerMoth,Dolphin`: every run reaches its end, and the report's Notes line names ThresherBall, TigerMothDust and SwordfishBlade.
 
+## Your Ark: the line-up fit bar, each pilot's line and the crew's swap (Rev 151 D, 2026-11-29, claude/project-thread-qh5lme)
+
+Frogma Rev 151 D (Docs/MENU_REDESIGN_B.md section 242) built on Your Ark: the fit bar over the seats, a pilot box in each
+seat, and the ghost card with Keep and Undo swap (`VoyageSwapAdvice`, `VoyageSwapCard`). Reference compile: 0 errors in
+the changed files; `VoyageSwapAdviceTests` (5) passed under .NET 8 outside Unity. In Amoebius the offer drew and a swap
+(forced from code) made the Tiger Moth seat 2 at fit 2.5; a mouse press on the ghost card and on Keep never reached
+their buttons there (as Rev 149 found for the seats' clear hit areas), so the presses and Keep are untested.
+- [ ] The Tollmoor Crossing with Sparrow / Squirrel / Dolphin: the bar reads "2 / 3", seat 2's pilot asks for the Tiger Moth, and the ghost card stands between seats 2 and 3 with Keep under it.
+- [ ] Press the ghost card: seat 2 becomes the Tiger Moth, the bar grows to 2.5, the pilot says "Tiger Moth it is..." and Undo swap puts the Squirrel back.
+- [ ] Press Keep instead: the card goes, the pilot says "Squirrel it is, then..." and the card stays gone until a seat changes.
+- [ ] On a friend's machine in a party: no card and no swap line; the guest line stands at the bar's right.
+
 ## The round Ark's collider: vessels no longer stick to it (2026-11-28, claude/project-thread-yp93u4)
 
 `ArkHullSolid`'s hold-out froze a vessel on most frames it touched the hull, and the groove under the front gate was a

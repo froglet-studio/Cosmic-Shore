@@ -37,12 +37,17 @@ namespace CosmicShore.UI
     {
         // Frogma Rev 138 Seats, in its own units: the page is x 40-1880, y 176-1046 of the 1920 x 1080 board (the bar's foot).
         static readonly Vector2 Design = new(1840f, 870f);
-        const float SeatX = 80f, SeatY = 82f, SeatWidth = 520f, SeatHeight = 640f, SeatStep = 580f;
-        const float HullY = 28f, HullHeight = 200f, NamesY = 364f, LineY = 424f, FaceY = 444f, MoodY = 566f, ReasonY = 597f,
-            FootY = 650f, FootHeight = 44f;
-        const float FloorY = 324f, FloorHeight = 546f, BarY = 814f, BarHeight = 56f, FitWidth = 180f;
-        // Rev 146 A: the Fills chip stands over the hull's top left (board y 284, the page's 124).
-        const float FillsY = 124f;
+        // Rev 151 D (section 242): three seats 440 wide, the second and third apart for the crew's ghost card between them,
+        // under the line-up fit bar; each seat's pilot speaks in a box under the vessel's line.
+        static readonly float[] SeatXs = { 80f, 580f, 1320f };
+        const float SeatY = 114f, SeatWidth = 440f, SeatHeight = 700f;
+        const float HullY = 50f, HullHeight = 220f, NamesY = 414f, LineY = 464f, FaceY = 484f, SaysHeight = 104f, MoodY = 600f,
+            ReasonY = 626f, FootY = 714f, FootHeight = 44f;
+        const float FloorY = 324f, FloorHeight = 546f, BarY = 814f, BarHeight = 56f;
+        // Rev 146 A: the Fills chip stands over the hull's top left (Rev 151 D: the seat's 34).
+        const float FillsY = 148f;
+        // Rev 151 D: the fit's words at 56, its bar (12 tall) at 84, across the seats; the ghost card at 1070, 154.
+        const float FitX = 80f, FitY = 56f, FitWidth = 1680f, FitBarY = 28f, FitBarHeight = 12f, SwapX = 1070f, SwapY = 154f;
         const float FillWidth = 560f, SailWidth = 300f, SailAsWidth = 640f, FillRow = 52f, PayWidth = 150f;
         const string LastKitKey = "Voyages.LastKit";
 
@@ -69,10 +74,25 @@ namespace CosmicShore.UI
         // The voyage, top left.
         VoyageJobHeader _header;
 
-        // The bar's squad fit: the meter and its words, bottom left.
-        RectTransform _fit;
-        readonly Image[] _fitSegments = new Image[3];
-        TMP_Text _fitWords;
+        // The line-up fit over the seats (Rev 151 D): its label, the fit, the pay it adds, how a seat is met, and the bar.
+        RectTransform _fit, _fitFill;
+        TMP_Text _fitLabel, _fitValue, _fitPay, _fitHow;
+
+        // The crew's recommended swap (Rev 151 D): the ghost card, and which seat's pilot speaks of it.
+        VoyageSwapCard _swapCard;
+        // The swap made from the card (Undo swap puts it back while the seat still holds it), and the advice kept (Keep):
+        // no card again for this voyage until its line-up changes.
+        string _swapKey, _keptKey;
+        int _swapSeat = -1, _keptSeat = -1, _keptSig;
+        VesselClassType _swapFrom, _swapTo, _keptVessel;
+        VesselArchetype _swapFills;
+        VoyageSwapAdvice.Swap _advice;
+        VesselClassType _adviceVessel;
+        bool _offering;
+        readonly List<VoyageSeats.Option> _owned = new();
+        readonly List<VesselClassType> _candidates = new();
+        readonly List<IReadOnlyList<VesselArchetype>> _candidateArchetypes = new();
+        readonly List<int> _seatOrder = new();
 
         // The bar: the fill button and its list of saved squads, and "You sail as".
         RectTransform _fillList, _sailAsFlower;
@@ -91,6 +111,7 @@ namespace CosmicShore.UI
         {
             public RectTransform Root, StateRoot, Flower, Change, AiButtons;
             public TMP_Text Role, State, Vessel, Pilot, Element, Line, Class, ClassRest, Mood, Quote, Reason, Fills, FillsHalf;
+            public bool Friend;
             public RectTransform Chip;
             public VoyageMetMark FillsMet;
             public VesselClassType Shown;
@@ -199,14 +220,14 @@ namespace CosmicShore.UI
             _header = new VoyageJobHeader(_kit, _frame, 0f, 0f, Design.x);
 
             // On a friend's machine only: who picks what (15, Sub), at the right, under WANTED.
-            _guestLine = _kit.Text(At("GuestLine", 1040f, 56f, 800f, 22f), 15, _kit.Sub, TextAlignmentOptions.TopRight);
+            _guestLine = _kit.Text(At("GuestLine", 960f, FitY, 800f, 22f), 15, _kit.Sub, TextAlignmentOptions.TopRight);
             VoyageKit.Stretch(_guestLine.rectTransform);
             _guestLine.textWrappingMode = TextWrappingModes.Normal;
         }
 
         SeatView BuildSeat(int seat)
         {
-            var view = new SeatView { Root = At("Seat" + seat, SeatX + seat * SeatStep, SeatY, SeatWidth, SeatHeight) };
+            var view = new SeatView { Root = At("Seat" + seat, SeatXs[seat], SeatY, SeatWidth, SeatHeight) };
             // The seat's rows below stand at page heights (Rev 138 Seats); the seat starts at SeatY.
             const float names = NamesY - SeatY, line = LineY - SeatY, faceY = FaceY - SeatY, moodY = MoodY - SeatY,
                 reasonY = ReasonY - SeatY, footY = FootY - SeatY;
@@ -228,7 +249,7 @@ namespace CosmicShore.UI
             view.State.overflowMode = TextOverflowModes.Overflow;
 
             // The hull (480 x 260) standing on a soft floor shadow, and one thin line under it.
-            VoyageKit.Glow(At("Shadow", 40f, FloorY - SeatY - 30f, w - 80f, 60f, c), VoyageKit.Fade(FloorLight, 0.1f));
+            VoyageKit.Glow(At("Shadow", 40f, HullY + HullHeight - 40f, w - 80f, 60f, c), VoyageKit.Fade(FloorLight, 0.1f));
             var hull = At("Hull", 20f, HullY, w - 40f, HullHeight, c);
             view.Hull = VoyageSeats.HullBox(hull);
             // Pressing the hull opens Vessels on this seat (Frogma Rev 138 Seats, mark 1).
@@ -274,20 +295,25 @@ namespace CosmicShore.UI
             view.Flower = VoyageKit.Flower(flowerBox, Element.Charge, _kit.Light);
             VoyageKit.Stretch(view.Flower);
 
-            // Under the line: the pilot's portrait (84 x 100), their name (19) and what they say of this voyage (17).
-            var face = At("Pilot", 0f, faceY, FaceBox.x, FaceBox.y, c);
+            // Under the line, the pilot speaks (Rev 151 D, B's dialogue box): a dark box with a light inset line at its left,
+            // the pilot's portrait (64 x 76), "NAME  ·  SEAT" (caps 14) and what they say (17): of this voyage, or of the
+            // crew's swap on the seat it would change.
+            var says = At("Says", 0f, faceY, w, SaysHeight, c);
+            VoyageKit.Block(says, VoyageKit.Fade(_kit.Popup, 0.86f));
+            VoyageKit.Block(At("Inset", 0f, 0f, 2f, SaysHeight, says), _kit.Light);
+            var face = At("Pilot", 16f, 14f, FaceBox.x, FaceBox.y, says);
             VoyageKit.Block(face, VoyageKit.Fade(_kit.Popup, 0.6f));
             view.Portrait = VoyageKit.CoverBox(face);
             // Pressing the pilot opens Pilots on this seat (Frogma Rev 138 Seats, mark 2).
-            var pilotHit = VoyageKit.Block(At("PilotHit", 0f, faceY, w, 100f, c), VoyageKit.Clear, hit: true);
+            var pilotHit = VoyageKit.Block(At("PilotHit", 0f, 0f, w, SaysHeight, says), VoyageKit.Clear, hit: true);
             view.PilotButton = pilotHit.gameObject.AddComponent<Button>();
             view.PilotButton.targetGraphic = pilotHit;
             view.PilotButton.transition = Selectable.Transition.None;
             view.PilotButton.onClick.AddListener(() => OpenPilots(seat));
-            view.Pilot = _kit.Text(At("PilotName", 100f, faceY + 2f, w - 100f, 26f, c), 19, _kit.Light, TextAlignmentOptions.Left);
+            view.Pilot = _kit.Label(At("PilotName", 96f, 14f, w - 112f, 20f, says), 14, _kit.Light);
             VoyageKit.Stretch(view.Pilot.rectTransform);
             view.Pilot.overflowMode = TextOverflowModes.Ellipsis;
-            view.Quote = _kit.Text(At("Quote", 100f, faceY + 34f, w - 100f, 60f, c), 17, _kit.Light, TextAlignmentOptions.TopLeft);
+            view.Quote = _kit.Text(At("Quote", 96f, 40f, w - 112f, 56f, says), 17, _kit.Light, TextAlignmentOptions.TopLeft);
             VoyageKit.Stretch(view.Quote.rectTransform);
             view.Quote.textWrappingMode = TextWrappingModes.Normal;
             // The pilot's press covers the face, the name and the words: over them, so no text takes it.
@@ -347,13 +373,9 @@ namespace CosmicShore.UI
             _kit.Box(_fillList, VoyageKit.Fade(_kit.Popup, 0.94f), _kit.Outline, hit: true);
             _fillList.gameObject.SetActive(false);
 
-            // The squad's fit (Rev 138 Seats): three segments (180 wide, 8 tall) and "Squad fit 1 of 3" (16), bottom left.
-            _fit = At("Fit", 0f, BarY, 520f, BarHeight);
-            float seg = (FitWidth - 8f) / 3f;
-            for (int i = 0; i < _fitSegments.Length; i++)
-                _fitSegments[i] = VoyageKit.Block(At("Segment" + i, i * (seg + 4f), 24f, seg, 8f, _fit), _kit.Light);
-            _fitWords = _kit.Text(At("Words", FitWidth + 14f, 0f, 320f, BarHeight, _fit), 16, _kit.Light, TextAlignmentOptions.Left);
-            VoyageKit.Stretch(_fitWords.rectTransform);
+            BuildFit();
+            _swapCard = new VoyageSwapCard(_kit, _frame, SwapX, SwapY, _quayWords ? _quayWords.SwapKeep : null,
+                _quayWords ? _quayWords.SwapUndo : null, TakeSwap, KeepSeat, UndoSwap);
 
             // "You sail as Manta - Space" and the element's flower (16; the hull and element in Light), 24 left of Set sail.
             float sailX = Design.x - SailWidth;
@@ -596,6 +618,7 @@ namespace CosmicShore.UI
                 else DrawSeat(_seatViews[seat], squad, seat, you: seat == mine, editable);
             }
             DrawFills();
+            DrawSwap(squad, mine, editable && !guest);
             DrawSailAs(squad);
             // A friend picks their seat; the host fills the AI seats and sets sail.
             // Fill from a saved squad is hidden for now (Shombith, 2026-11-21; VoyageToyDefinitionSO.offerFillFromSquad).
@@ -651,20 +674,190 @@ namespace CosmicShore.UI
             }
         }
 
-        // The squad's fit for the job, bottom left: a segment lit for each seat of the ask a vessel meets fully, half lit
-        // for one met on a secondary or tertiary archetype.
-        void DrawFit(SavedSquad squad)
+        // The line-up fit over the seats (Rev 151 D): "LINE-UP FIT  2 / 3  +20% pay", how a seat is met at the right, and
+        // the bar under them lit to the fit's share of 3. Read from the seats as they are shown (a friend's own hull
+        // included), the same vessels the Fills chips stand on.
+        void BuildFit()
+        {
+            _fit = At("LineUpFit", FitX, FitY, FitWidth, FitBarY + FitBarHeight);
+            var words = At("Words", 0f, 0f, FitWidth * 0.6f, 24f, _fit);
+            VoyageKit.Row(words, 14f).childForceExpandHeight = true;
+            _fitLabel = _kit.Label(words, 14, _kit.Sub);
+            _fitLabel.overflowMode = TextOverflowModes.Overflow;
+            _fitValue = _kit.Text(words, 18, _kit.Light, TextAlignmentOptions.Left);
+            _fitValue.overflowMode = TextOverflowModes.Overflow;
+            _fitPay = _kit.Text(words, 14, _kit.Sub, TextAlignmentOptions.Left);
+            _fitPay.overflowMode = TextOverflowModes.Overflow;
+            _fitHow = _kit.Text(At("How", FitWidth * 0.5f, 0f, FitWidth * 0.5f, 24f, _fit), 14, _kit.Sub, TextAlignmentOptions.Right);
+            VoyageKit.Stretch(_fitHow.rectTransform);
+            var bar = At("Bar", 0f, FitBarY, FitWidth, FitBarHeight, _fit);
+            VoyageKit.Block(bar, VoyageKit.Fade(_kit.Outline, 0.45f));
+            _fitFill = At("Fill", 0f, 0f, 0f, FitBarHeight, bar);
+            VoyageKit.Block(_fitFill, _kit.Light);
+        }
+
+        void DrawFit()
         {
             string job = VoyageArchetypesSO.JobOf(SeatKey);
-            bool shown = squad != null && _archetypes && _quayWords && _archetypes.AskOf(job, VoyageId).Count > 0;
+            var ask = _archetypes ? _archetypes.AskOf(job, VoyageId) : System.Array.Empty<VesselArchetype>();
+            bool shown = _archetypes && _quayWords && ask.Count > 0;
             _fit.gameObject.SetActive(shown);
             if (!shown) return;
-            var vessels = new List<VesselClassType>(SavedSquad.SlotCount);
-            for (int s = 0; s < SavedSquad.SlotCount; s++) vessels.Add(squad.GetSlot(s).Vessel);
-            float fit = _archetypes.Fit(job, VoyageId, vessels);
-            for (int i = 0; i < _fitSegments.Length; i++)
-                _fitSegments[i].color = VoyageKit.FitSegment(_kit, fit, i);
-            VoyageKit.Set(_fitWords, TemplateText.Fill(_quayWords.Fit, "fit", VoyageArchetypesSO.FitText(fit)));
+            float fit = VesselArchetypes.Fit(ask, _shownArchetypes);
+            VoyageKit.Set(_fitLabel, _quayWords.LineUpFit);
+            VoyageKit.Set(_fitValue, TemplateText.Fill(_quayWords.LineUpFitValue, "fit", VoyageArchetypesSO.FitText(fit)));
+            int percent = Mathf.RoundToInt(_archetypes.FitPayPerPoint * fit * 100f);
+            bool pays = _offer != null && _offer.Pays && percent > 0;
+            VoyageKit.Set(_fitPay, pays
+                ? TemplateText.Fill(_quayWords.LineUpFitPay, "percent", percent.ToString(CultureInfo.InvariantCulture))
+                : null);
+            // A friend's machine says who picks what at the right instead (the guest line).
+            VoyageKit.Set(_fitHow, Guest ? null : _quayWords.LineUpFitHow);
+            VoyageKit.At(_fitFill, 0f, 0f, FitWidth * Mathf.Clamp01(fit / ask.Count), FitBarHeight);
+        }
+
+        // ── The crew's swap (Rev 151 D) ──────────────────────────────────────
+
+        /// <summary>"NAME  ·  SEAT" in a seat's pilot box: "You" on your own seat, else "Seat 2".</summary>
+        string SaysLabel(string pilot, int seat, bool you)
+        {
+            if (string.IsNullOrEmpty(pilot) || !_quayWords) return pilot;
+            string where = you ? _quayWords.SeatYou
+                : TemplateText.Fill(_quayWords.SeatNumber, "n", (seat + 1).ToString(CultureInfo.InvariantCulture));
+            return string.IsNullOrEmpty(where) ? pilot : TemplateText.Fill(_quayWords.SeatSays, "pilot", pilot, "seat", where);
+        }
+
+        // The seats' vessels as shown, as one number: Keep holds until it changes.
+        int LineUpSignature()
+        {
+            int sig = 17;
+            foreach (var view in _seatViews) sig = sig * 31 + (int)view.Shown;
+            return sig;
+        }
+
+        /// <summary>
+        /// The crew's one recommended swap (<see cref="VoyageSwapAdvice"/>) among the vessels in your hangar not flown
+        /// already, for a seat yours to change (an AI seat only takes a vessel the voyage AI can fly,
+        /// <see cref="ArkEscortRoles.HasRole"/>), the AI seats tried before yours. The seat's pilot speaks it and the
+        /// ghost card offers it; once swapped they say so and Undo swap stands; once kept they agree, until the line-up
+        /// changes. Nothing on a friend's machine (the host fills the AI seats) or for a voyage that asks for nothing.
+        /// </summary>
+        void DrawSwap(SavedSquad squad, int mine, bool editable)
+        {
+            _offering = false;
+            string key = SeatKey;
+            string job = VoyageArchetypesSO.JobOf(key);
+            var ask = _archetypes ? _archetypes.AskOf(job, VoyageId) : System.Array.Empty<VesselArchetype>();
+            if (!editable || squad == null || ask.Count == 0 || !_quayWords)
+            {
+                _swapCard.Hide();
+                return;
+            }
+
+            // A swap made here, while its seat still holds it: the pilot takes it, and Undo swap stands.
+            if (_swapKey == key && _swapSeat >= 0 && _swapSeat < _seatViews.Count && _seatViews[_swapSeat].Shown == _swapTo)
+            {
+                _swapCard.Swapped();
+                Speak(_swapSeat, TemplateText.Fill(_quayWords.SwapTaken, "vessel", CardName(_swapTo), "archetype",
+                    _archetypes.NameOf(_swapFills)));
+                return;
+            }
+            _swapKey = null;
+            _swapSeat = -1;
+
+            // Kept: the pilot agrees, and no card until the line-up changes.
+            if (_keptKey == key && _keptSig == LineUpSignature())
+            {
+                _swapCard.Hide();
+                if (_keptSeat >= 0 && _seatViews[_keptSeat].Shown == _keptVessel)
+                    Speak(_keptSeat, TemplateText.Fill(_quayWords.SwapKept, "vessel", CardName(_keptVessel)));
+                return;
+            }
+            _keptKey = null;
+
+            _rules.Offer(VoyageSeats.Vessel, squad, Mathf.Max(0, mine), _owned);
+            _candidates.Clear();
+            _candidateArchetypes.Clear();
+            foreach (var o in _owned)
+            {
+                bool flown = false;
+                foreach (var view in _seatViews) flown |= view.Shown == o.Vessel;
+                if (flown) continue;
+                _candidates.Add(o.Vessel);
+                _candidateArchetypes.Add(_archetypes.ArchetypesOf(o.Vessel));
+            }
+            _seatOrder.Clear();
+            for (int s = 0; s < _seatViews.Count; s++) if (s != mine) _seatOrder.Add(s);
+            if (mine >= 0 && mine < _seatViews.Count) _seatOrder.Add(mine);
+            bool Allowed(int seat, int c) =>
+                !_seatViews[seat].Friend && VoyageSeats.CanEdit(squad, seat) && (seat == mine || ArkEscortRoles.HasRole(_candidates[c]));
+            if (!VoyageSwapAdvice.Best(ask, _shownArchetypes, _candidateArchetypes, Allowed, _seatOrder, out _advice))
+            {
+                _swapCard.Hide();
+                return;
+            }
+            _offering = true;
+            _adviceVessel = _candidates[_advice.Candidate];
+            var vessel = _rules.VesselOf(_adviceVessel);
+            string fills = _archetypes.NameOf(_advice.Fills);
+            _swapCard.Offer(_rules, VoyageSeats.HullOf(vessel), CardName(_adviceVessel),
+                TemplateText.Fill(_quayWords.SwapGain, "archetype", fills, "gain", VoyageArchetypesSO.FitText(_advice.Gain)),
+                _quayWords.SwapIn);
+            Speak(_advice.Seat, TemplateText.Fill(_quayWords.SwapSay, "old", CardName(_seatViews[_advice.Seat].Shown),
+                "vessel", CardName(_adviceVessel), "archetype", fills));
+        }
+
+        string CardName(VesselClassType cls) => _rules.VesselOf(cls) is { } v ? v.CardName : cls.ToString();
+
+        // The seat's pilot says it, in Light, in their box (over what they say of the voyage).
+        void Speak(int seat, string line)
+        {
+            if (seat < 0 || seat >= _seatViews.Count || string.IsNullOrEmpty(line)) return;
+            var view = _seatViews[seat];
+            view.Quote.gameObject.SetActive(true);
+            VoyageKit.Set(view.Quote, TemplateText.Fill(_quayWords.CrewQuote, "say", line));
+            view.Quote.color = _kit.Light;
+        }
+
+        /// <summary>The ghost card pressed: its vessel takes the seat the crew named.</summary>
+        void TakeSwap()
+        {
+            if (!_offering || Guest) return;
+            string key = SeatKey;
+            int seat = _advice.Seat;
+            _swapKey = key;
+            _swapSeat = seat;
+            _swapFrom = _seatViews[seat].Shown;
+            _swapTo = _adviceVessel;
+            _swapFills = _advice.Fills;
+            if (!_rules.PickVoyage(key, seat, VoyageSeats.Vessel, new VoyageSeats.Option { Vessel = _swapTo }))
+            {
+                _swapKey = null;
+                _swapSeat = -1;
+                Refresh();
+            }
+        }
+
+        /// <summary>Undo swap: the seat takes back the vessel it had.</summary>
+        void UndoSwap()
+        {
+            if (_swapKey != SeatKey || _swapSeat < 0 || Guest) return;
+            int seat = _swapSeat;
+            var from = _swapFrom;
+            _swapKey = null;
+            _swapSeat = -1;
+            if (!_rules.PickVoyage(SeatKey, seat, VoyageSeats.Vessel, new VoyageSeats.Option { Vessel = from })) Refresh();
+        }
+
+        /// <summary>Keep: the seat stays as it is; its pilot agrees and the card waits for another line-up.</summary>
+        void KeepSeat()
+        {
+            if (!_offering) return;
+            _keptKey = SeatKey;
+            _keptSig = LineUpSignature();
+            _keptSeat = _advice.Seat;
+            _keptVessel = _seatViews[_advice.Seat].Shown;
+            Refresh();
         }
 
         // "You sail as <vessel> - <element>": the hull the voyage spawns you in (VoyageLaunch.HullThatSails, the same
@@ -678,7 +871,7 @@ namespace CosmicShore.UI
             VoyageKit.Set(_sailAs, pays
                 ? TemplateText.Fill(_quayWords.ArkPay, "pay", VoyageBoard.PayAt(_offer, _difficulty).ToString(CultureInfo.InvariantCulture))
                 : null);
-            DrawFit(squad);
+            DrawFit();
         }
 
         /// <summary>A seat's state over its hull (Rev 115 A): you, a friend in your lobby, or the AI.</summary>
@@ -723,11 +916,12 @@ namespace CosmicShore.UI
         static void ShowFace(SeatView view, Sprite portrait) =>
             VoyageKit.ShowCover(view.Portrait, portrait, FaceBox, VoyageKit.FaceFocus);
 
-        static readonly Vector2 FaceBox = new(84f, 100f);
+        static readonly Vector2 FaceBox = new(64f, 76f);
 
         void DrawSeat(SeatView view, SavedSquad squad, int seat, bool you, bool editable)
         {
             view.Root.gameObject.SetActive(true);
+            view.Friend = false;
             var state = you ? SeatState.You : SeatState.Ai;
             VoyageKit.Set(view.Role, _rules.Role(seat));
             State(view, state);
@@ -757,8 +951,8 @@ namespace CosmicShore.UI
             view.Shown = vessel ? vessel.Class : default;
             DrawClass(view, vessel);
             DrawMood(view, VoyageQuay.MoodOf(_offer, slot, pilot), VoyageSeats.PilotName(slot, pilot, true));
-            // The pilot's name alone under the line (Rev 138 Seats); the artifact is chosen in Pilots.
-            VoyageKit.Set(view.Pilot, VoyageSeats.PilotName(slot, pilot, canEdit));
+            // The pilot's name and seat in their box (Rev 151 D); the artifact is chosen in Pilots.
+            VoyageKit.Set(view.Pilot, SaysLabel(VoyageSeats.PilotName(slot, pilot, canEdit), seat, you));
             view.Flower.parent.gameObject.SetActive(slot.Element != Element.None);
             VoyageSeatPicker.Petals(view.Flower, slot.Element);
             VoyageKit.Set(view.Element, _rules.ElementName(slot.Element));
@@ -775,6 +969,7 @@ namespace CosmicShore.UI
         void DrawFriend(SeatView view, int seat, string id, string name)
         {
             view.Root.gameObject.SetActive(true);
+            view.Friend = true;
             VoyageKit.Set(view.Role, _rules.Role(seat));
             State(view, SeatState.Friend);
             // The hull the friend picked on their own page (their replicated hull); their pilot, element and artifact as
@@ -798,7 +993,8 @@ namespace CosmicShore.UI
                 var slot = reported.Slot;
                 var pilot = _rules.PilotOf(slot, vessel);
                 ShowFace(view, pilot ? pilot.Portrait : null);
-                VoyageKit.Set(view.Pilot, !string.IsNullOrEmpty(reported.PilotName) ? reported.PilotName : VoyageSeats.PilotName(slot, pilot, false));
+                VoyageKit.Set(view.Pilot, SaysLabel(!string.IsNullOrEmpty(reported.PilotName) ? reported.PilotName
+                    : VoyageSeats.PilotName(slot, pilot, false), seat, false));
                 view.Flower.parent.gameObject.SetActive(slot.Element != Element.None);
                 VoyageSeatPicker.Petals(view.Flower, slot.Element);
                 VoyageKit.Set(view.Element, _rules.ElementName(slot.Element));
@@ -807,7 +1003,7 @@ namespace CosmicShore.UI
             else
             {
                 ShowFace(view, null);
-                VoyageKit.Set(view.Pilot, vessel ? name : null);
+                VoyageKit.Set(view.Pilot, vessel ? SaysLabel(name, seat, false) : null);
                 view.Flower.parent.gameObject.SetActive(false);
                 VoyageKit.Set(view.Element, null);
             }

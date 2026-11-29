@@ -9562,7 +9562,7 @@ for Squirrel makes it 2.5:
 **Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
 avatar and everything." Drawn as Rev 151 D (section 242).
 
-## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, awaiting board approval)
+## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, built: "Builld it")
 
 (Section 241 is Rev 149's, on its own branch.)
 
@@ -9576,4 +9576,12 @@ the bar grows to 2.5 and the line becomes "Tiger Moth it is..."; Keep closes the
 
 **Differs from the build**: Your Ark gains the fit bar, a pilot line per seat (authored words per pilot and per
 swap) and the ghost card, read from `VoyageArchetypesSO.Fit` and the best swap among the owned six.
+
+**Built** (2026-11-29, Shombith: "Builld it"; branch `claude/project-thread-qh5lme`): `VoyageArkPage` stands the fit bar
+at the page's 56 (words) and 84 (bar), the seats 440 wide at 80, 580 and 1320 from 114, a pilot box in each seat
+(portrait 64 x 76, "NAME  ·  SEAT", the line), and `VoyageSwapCard` at 1070, 154 with Keep 270 under it and Undo swap
+in its place once swapped. The advice is `VoyageSwapAdvice.Best` (only a swap that raises the fit; AI seats before
+yours; an AI seat only takes a vessel the voyage AI flies). Every word is a `VoyageQuaySO` field. Kept from the build
+and not on the board: the mood and its reason under the pilot box, and the element beside the vessel's name. Amoebius
+sheets in `/mnt/project-files/voyages-rev151/`.
 
