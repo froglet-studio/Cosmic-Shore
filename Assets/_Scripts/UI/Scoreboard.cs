@@ -83,6 +83,10 @@ namespace CosmicShore.UI
         [SerializeField] private PlayerScoreCard versusRowPrefab;
 
         [Header("Crystal Rewards")]
+        [Tooltip("Pay crystals at the end of an arcade or arena game. OFF while the currency system is being " +
+                 "designed (Shombith, 2026-11-29): a match ends with no wallet write, no reward strip and no " +
+                 "+N badge on the cards. The table below is kept so turning this back on restores the old pay.")]
+        [SerializeField] protected bool payPlacementCrystals;
         [Tooltip("Crystals by finishing place, best first: index 0 = 1st, index 1 = 2nd, and so on. " +
                  "Places past the end of the list earn 0, and LAST place always earns 0 regardless " +
                  "of the list. Applies to every mode, tournament included.")]
@@ -1021,7 +1025,7 @@ namespace CosmicShore.UI
 
             _crystalsAwardedThisGame = true;
             if (rewardStrip) rewardStrip.Hide();
-            if (amount <= 0) return;   // e.g. a last-place domain earns nothing this game
+            if (!payPlacementCrystals || amount <= 0) return;   // e.g. a last-place domain earns nothing this game
 
             // Wallet write is an external-service boundary: it runs mid-way through building the
             // end-game screen (before the panel activates), so a service hiccup must degrade to a
@@ -1093,6 +1097,7 @@ namespace CosmicShore.UI
         /// </summary>
         int CrystalsForPlacement(Domains domain)
         {
+            if (!payPlacementCrystals) return 0;
             if (placementCrystalRewards == null || placementCrystalRewards.Count == 0) return 0;
 
             var order = _shufflePlacement;
