@@ -9659,3 +9659,101 @@ for Squirrel makes it 2.5:
 **Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
 avatar and everything." Drawn as Rev 151 D (section 242).
 
+
+## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B picked and built)
+
+**Asked** (Shombith, 2026-11-29): "Card 2 'the voyage' tab, the hypersea map is blurry it should show the actual location
+where we are travelling and this is where we brief the player and show the details, can you show me some mockups for this
+screen we need to rework this". Then on B: "I like B but not this part see that is getting cut out" (the camera ran past
+the map's edge at stop 3; fixed), and "I want the sections of the difficulty to show what they would experience in the
+hypersea map as well so if they get a rival ark that shows up in the map and is informed by the pilot as well".
+
+**On the canvas** (Frogma v2, Voyages tab, section "Rev 152"; copies `Docs/MenuRedesignB/board/R152*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r152_voyage_brief.py`):
+- **A, Into the cells**: the map zooms from the HyperSea to the cells the route crosses, the route draws and the Ark sails
+  it; Whole route / Destination cell; the three stops under the map.
+- **B, Stop by stop** (liked): Previous / Next stop fly the map to each stop at cell scale (the camera held inside the
+  map) and Haradek says one line there. The difficulty is in three sections, Calm 1-3, Rough 4-6, Deadly 7-9, with
+  "In the HyperSea at N" listing what the sea holds; Rough puts hunting packs in Glimmer Reach on the map, Deadly a rival
+  Ark (the Black Tide) with its dotted course to the same wreck, and the pilot warns of it at every stop ("Beware: other
+  businesses sail this sea").
+- **C, Chart and close-up**: the route chart beside the destination cell's close-up and a "what you'll meet" row.
+- Notes board: why the build is blurry and what each changes.
+
+**Differs from the build**: the briefing paints its own water (`VoyageRoutePoster`, a 320-texel density wash) where the
+boards show the live map's cells at the course's scale; the difficulty row carries no dangers and the pilot no warning.
+The cell foam on the boards is drawn to look like the game's; the build uses the real map.
+
+### 244.1 Built with this round: the route on the quay's chart, and Your Ark after Keep (2026-11-29)
+
+- **The HyperSea's chart animates the picked job's route** (Shombith: "do not show the route details, it should animate
+  the route details"). The live map in the chart is quiet, so `VoyageQuayRoute` draws the real course over it: the whole
+  course faint and dashed, the route drawing itself over 1.6 s, each stop popping in as the line reaches it, the
+  destination ring breathing, the port's and the destination's names, then the Ark sailing it on a loop. A new job draws
+  in again. Seen in Amoebius: `/mnt/project-files/voyages-rev152/amoebius-quay-route.png`.
+- **Your Ark** (Shombith: "Once I select keep it the cards should automatically adjust the orientation and padding ...
+  the texts and the borders in this screen are also too hard"): the seats leave room for the ghost card only while it or
+  Undo stands, and ease to an even spread (80, 700, 1320) when it goes; the vessel's name row is laid from each word's
+  width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
+  are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
+  Keep press does not fire there, as in section 242; the no-card state shows the even spread).
+
+### 244.2 Built: B, the briefing stop by stop on the live map (2026-11-29)
+
+Shombith: "Build the briefing screen". `VoyageBriefChart` (new) and `VoyageBriefPage`, at B's numbers (the pilot 440
+wide, the map 880 x 560 under the voyage's name, the difficulty column 440 at x 1400):
+- **The map is the live HyperSea map**, lent by the quay while the page is open (`VoyageSeaPage.Lend` / `Reclaim`, given
+  back on the view the quay had). It opens framed on the whole course while the route draws itself in
+  (`VoyageQuayRoute`, the quay's own drawing, with `Focus` lighting the stop the page is on), then flies to the first
+  stop at the cells' scale (`VoyageMapGraphic.FlyOn`, tier 4); Previous / Next stop (LB / RB, the hub leaves the
+  bumpers to the page there) fly stop to stop, a bar per stop between them. The map takes no press on this page, and a
+  board refresh that re-frames it is undone at once. The blurry `VoyageRoutePoster` is no longer used here.
+- **The pilot speaks at the map's foot**: their face, "pilot · place", the stop's own line, and the warning the
+  difficulty brings.
+- **The difficulty in three sections** (`VoyageQuaySO.Section`: Calm 1-3, Rough 4-6, Deadly 7-9), the picked one lit, and
+  "In the HyperSea at N · section" listing what the sea holds. Rough adds hunting packs (two pack glyphs and their name
+  on the map, at the stop before the destination; the pilot: "Packs hunt <place> at this depth. Keep the Ark moving.");
+  Deadly adds a rival crew's Ark (one of the content's crews that sail an Ark, the same one for the same voyage) coming
+  at the destination with its dotted course, and the pilot: "Beware: other businesses sail this sea. The <rival> wants
+  <place> too."
+- Every word is a `VoyageQuaySO` field (Brief*, Section*, Meet*, Warn*, Mark*). Colours: the HUD's traced Gold, Threat
+  and Breach.
+- The briefing only describes the sea; whether a run at Deadly really meets a rival Ark is the rival Ark work's to make
+  true.
+
+## 245. Rev 153 mockups: the voyage intro, four ways - no camera in the tube, the pilots speak (2026-11-29, A, B and C built, played at random until one is picked)
+
+**Asked** (Shombith, 2026-11-29): "the intro screen is too laggy and bad we do not need to follow the vessel inside the
+tube as well ... can you create 3-5 mockups for the intro for voyages"; "The pilot dialogues should show up and etc".
+
+**On the canvas**: tab Voyages playtest, "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots
+speak"; copies `Docs/MenuRedesignB/board/R153*.dc.html`. Each option board steps through its shots (the stepper in
+the bottom letterbox is a board control, not game UI). The Ark is the built round Ark (black hull, one big tube),
+cut out of `/mnt/project-files/ark-round/ark-round17-one-big-tube.png`.
+- **A, Stern Watch (recommended)**: one camera, fixed off the Ark's stern, outside. The squad bursts out of the big
+  tube past it and turns into its slots; your pilot gives the brief, each wingmate calls in as they launch, your pilot
+  says go; then the title and the swing into the chase camera. 9 s. Recommended: it keeps the launch from the Ark
+  (asked 2026-11-17) with the fewest camera moves, so nothing to trail or stutter.
+- **B, Already Flying**: no cutscene. The squad starts in formation, the stick is yours from the first frame, the brief
+  is radio lines while you fly, then the objective box drops in. Cheapest, cannot lag; no launch, no title moment.
+- **C, Roll Call**: three hard cuts outside the Ark, each a frozen frame of one vessel with its pilot's portrait and
+  line, then the three side by side under the title.
+- **D, Comms Deck**: one slow orbit of the Ark with the squad out, the briefing building as a conversation in a comms
+  column on the right, the title lower left.
+- **Compare**: the pilot's line in each, who speaks, length, camera, what happens to the tube. **Notes**: the lag.
+
+**Why today's intro lags** (read from `VoyageIntro.cs`, `ArkSortie.cs` and `CrystalRunIntro.asset`; not measured in
+Unity): (1) each launch shot orbits its vessel at about three hull sizes and slerps its frame toward the hull's
+rotation (`FrameDamping` 3) while `ArkSortie` turns the hull out of the tube into its slot, so the camera trails and
+swings behind it; (2) the reel advances on uncapped `Time.unscaledDeltaTime` while the launch path runs on `Time.time`,
+so a hitch (the first frames after the load veil, first draws of the Ark's inside and the vessels) jumps the camera
+ahead of its subject; (3) three near-identical close launch shots plus the Ark and course shots, about 15 s before the
+stick returns.
+
+**Differs from the build**: every option removes the per-vessel launch shots (`Subject` You / Wingmates with
+`Launch`). A, C and D add a pilot radio card to `VoyageIntro` (portrait, name, vessel, one authored line with tokens
+per shot); B removes the intro reel and plays the lines through the in-game radio instead.
+
+**Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
+which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
+`Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.

@@ -65,6 +65,7 @@ namespace CosmicShore.UI
         readonly List<VoyageRing> _cellRings = new();
         VoyageRing _fromMark, _toMark;
         VoyageChartLine _lane;
+        VoyageQuayRoute _route;
         Button _take;
 
         sealed class CardView
@@ -127,6 +128,15 @@ namespace CosmicShore.UI
             set => _liveMap = value;
         }
 
+        /// <summary>The colour the live map draws a course in (its style's), for the route drawn over it.</summary>
+        public Color RouteColor { get; set; } = Color.white;
+
+        /// <summary>The picked job's route, drawn and animated over the live map (<see cref="VoyageQuayRoute"/>).</summary>
+        public VoyageQuayRoute Route => _route;
+
+        /// <summary>The chart's own rect, for the page to project the live map's points into it.</summary>
+        public RectTransform ChartTransform => _chart;
+
         // ── Building ─────────────────────────────────────────────────────────
 
         static RectTransform At(string name, RectTransform parent, float x, float y, float w, float h)
@@ -183,6 +193,7 @@ namespace CosmicShore.UI
             _from = Text(_chart, "FromName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _to = Text(_chart, "ToName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _chartFoot = Text(_chart, "Length", 20f, Chart.height - 38f, Chart.width - 40f, 22f, 15f, _kit.Light);
+            _route = new VoyageQuayRoute(_kit, _chart);
         }
 
         VoyageRing Diamond(string name, bool filled)
@@ -354,8 +365,8 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// The jobs the quay stands, in its order (Rev 138 Board): each voyage type's giver in the Codex's order, then the
-        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type's job shows even while its
-        /// Set sail waits; other locked work does not.
+        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type shows its first job that sails;
+        /// its locked job shows only when none sails (its Set sail waits); other locked work does not.
         /// </summary>
         public static void Order(IReadOnlyList<VoyageBoard.Offer> offers, List<int> into)
         {
@@ -363,15 +374,35 @@ namespace CosmicShore.UI
             if (offers == null) return;
             var types = Content?.VoyageTypes;
             if (types != null)
-                foreach (var info in types)
-                    for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
-                        if (offers[i] != null && VoyageArchetypesSO.JobOf(offers[i].Key) == info?.Type && !into.Contains(i))
-                        {
-                            into.Add(i);
-                            break;
-                        }
+            {
+                // Each type's first job that sails, in the Codex's order; then, in the slots left, the types none of whose
+                // jobs sails (their Set sail waits). A locked type no longer takes a sailing type's slot: six types share
+                // five cards since the Heist and the Leviathan (Shombith, 2026-11-29: "ground tollmoor crossing and add
+                // leviathan" - the escort, locked with its named voyage grounded, steps aside for the Leviathan).
+                var placed = new HashSet<string>();
+                foreach (bool sailing in Passes)
+                    foreach (var info in types)
+                    {
+                        if (into.Count >= MaxCards || info == null || placed.Contains(info.Type)) continue;
+                        int pick = FirstOfType(offers, info.Type, into, sailing);
+                        if (pick < 0) continue;
+                        into.Add(pick);
+                        placed.Add(info.Type);
+                    }
+            }
             for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
                 if (offers[i] != null && !offers[i].Locked && !into.Contains(i)) into.Add(i);
+        }
+
+        static readonly bool[] Passes = { true, false };
+
+        static int FirstOfType(IReadOnlyList<VoyageBoard.Offer> offers, string type, List<int> taken, bool sailing)
+        {
+            for (int i = 0; i < offers.Count; i++)
+                if (offers[i] != null && !taken.Contains(i) && VoyageArchetypesSO.JobOf(offers[i].Key) == type
+                    && (!sailing || !offers[i].Locked))
+                    return i;
+            return -1;
         }
 
         /// <summary>The kind a card shows: its voyage type's, else the job's own (the Crystal Run keeps its words).</summary>
@@ -459,6 +490,8 @@ namespace CosmicShore.UI
             // The live map draws the real course itself; the drawn lane stands in only when there is no map to show.
             _chartFill.color = _liveMap ? VoyageKit.Fade(_kit.Popup, ChartFillOverMap) : VoyageKit.Fade(_kit.Popup, 0.86f);
             bool shown = offer != null && !_liveMap;
+            if (_liveMap && offer != null) _route.Show(offer, string.IsNullOrEmpty(offer.From) ? _board.Here : offer.From, RouteColor);
+            else _route.Hide();
             var a = new Vector2(60f, 328f);
             var b = new Vector2(450f, 150f);
             _lane.Set(shown ? new[] { a, b } : null, 2f, 8f, 8f, 0f);

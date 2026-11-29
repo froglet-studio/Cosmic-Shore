@@ -50,6 +50,8 @@ namespace CosmicShore.UI
         public RectTransform Card => _card;
         public Button KeepButton => _keepButton;
         public Button UndoButton => _undoButton;
+        /// <summary>True while the card or its Undo stands between the seats (the seats leave room for it).</summary>
+        public bool Standing => _card.gameObject.activeSelf || _undo.gameObject.activeSelf;
 
         static RectTransform At(string name, RectTransform parent, float x, float y, float w, float h)
         {

@@ -180,5 +180,39 @@ namespace CosmicShore.Tests
                     Assert.IsFalse(string.IsNullOrEmpty(words.Say(m)), m.ToString());
                 }
         }
+
+        [Test]
+        public void Quay_ShowsATypesSailingJobBeforeItsLockedOne()
+        {
+            // The plain Ark escort is locked and comes before the named escorts: the quay must stand the named escort
+            // that sails (The Tollmoor Crossing, 2026-11-29), not the locked card, for the escort type.
+            var locked = new VoyageBoard.Offer { Key = VoyageSeatRecord.EscortKey, Title = "Ark escort" };
+            var sails = new VoyageBoard.Offer { Key = VoyageSeatRecord.EscortKey, Title = "The Tollmoor Crossing", SetSail = _ => { } };
+            var order = new List<int>();
+            VoyageQuay.Order(new List<VoyageBoard.Offer> { locked, sails }, order);
+            Assert.That(order, Has.Member(1), "the escort that sails is on the quay");
+            Assert.That(order, Has.No.Member(0), "the locked escort is not, while one of its type sails");
+
+            VoyageQuay.Order(new List<VoyageBoard.Offer> { locked }, order);
+            Assert.That(order, Has.Member(0), "a type with no job that sails still shows its locked one");
+        }
+
+        [Test]
+        public void Quay_ALockedTypeStepsAsideForOneThatSails()
+        {
+            // Six types share five cards (2026-11-29): with the escort locked and The Tollmoor Crossing grounded, the
+            // Leviathan takes the escort's card.
+            var settings = VoyageToyDefinitionSO.Load();
+            Assert.IsTrue(settings && settings.IsGrounded(VoyageToyDefinitionSO.TollmoorCrossingId), "Tollmoor is grounded");
+            string[] keys = { "job.salvage.drift", VoyageSeatRecord.EscortKey, "job.bounty.crew", "job.defence.aid",
+                VoyageToyDefinitionSO.HeistJobId, VoyageToyDefinitionSO.LeviathanJobId };
+            var offers = new List<VoyageBoard.Offer>();
+            foreach (var k in keys)
+                offers.Add(new VoyageBoard.Offer { Key = k, SetSail = k == VoyageSeatRecord.EscortKey ? null : _ => { } });
+            var order = new List<int>();
+            VoyageQuay.Order(offers, order);
+            Assert.That(order, Has.Member(5), "the Leviathan has a card");
+            Assert.That(order, Has.No.Member(1), "the locked escort gives up its card");
+        }
     }
 }

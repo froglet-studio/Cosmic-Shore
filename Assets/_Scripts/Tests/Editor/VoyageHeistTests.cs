@@ -125,12 +125,17 @@ namespace CosmicShore.Tests
         [Test]
         public void WingmateDuties_StealCarryHuntAndLure()
         {
-            Assert.AreEqual(VoyageDuty.Carry, VoyageWingmateDuties.Heist(2, carrier: true, heartFree: false, rivalHulls: 3));
-            Assert.AreEqual(VoyageDuty.Steal, VoyageWingmateDuties.Heist(0, false, heartFree: true, rivalHulls: 3));
-            Assert.AreEqual(VoyageDuty.Hunt, VoyageWingmateDuties.Heist(2, false, heartFree: true, rivalHulls: 3));
-            Assert.AreEqual(VoyageDuty.Steal, VoyageWingmateDuties.Heist(2, false, heartFree: true, rivalHulls: 0));
-            Assert.AreEqual(VoyageDuty.Hunt, VoyageWingmateDuties.Heist(0, false, heartFree: false, rivalHulls: 1),
-                "while a seat carries it, the rest hunt the crew that chases it");
+            Assert.AreEqual(VoyageDuty.Carry, VoyageWingmateDuties.Heist(2, carrier: true, heartLoose: false, rivalHulls: 3));
+            Assert.AreEqual(VoyageDuty.Steal, VoyageWingmateDuties.Heist(0, false, heartLoose: true, rivalHulls: 3));
+            Assert.AreEqual(VoyageDuty.Hunt, VoyageWingmateDuties.Heist(2, false, heartLoose: true, rivalHulls: 3));
+            Assert.AreEqual(VoyageDuty.Steal, VoyageWingmateDuties.Heist(2, false, heartLoose: true, rivalHulls: 0));
+            Assert.AreEqual(VoyageDuty.Hunt, VoyageWingmateDuties.Heist(0, false, heartLoose: false, rivalHulls: 1),
+                "while it is in her or carried, the AI seats hunt her crew");
+            Assert.AreEqual(VoyageDuty.Role, VoyageWingmateDuties.Heist(0, false, heartLoose: false, rivalHulls: 0),
+                "the AI never goes for the heart in her well: it is the pilot's to take");
+            Assert.IsFalse(VoyageWingmateDuties.MayTakeHeart(heartLoose: false, human: false), "an AI seat cannot lift it out of her");
+            Assert.IsTrue(VoyageWingmateDuties.MayTakeHeart(heartLoose: false, human: true));
+            Assert.IsTrue(VoyageWingmateDuties.MayTakeHeart(heartLoose: true, human: false), "a loose heart is anyone's");
             Assert.AreEqual(VoyageDuty.Lure, VoyageWingmateDuties.Leviathan(1, cornered: false, false, true));
             Assert.AreEqual(VoyageDuty.Hunt, VoyageWingmateDuties.Leviathan(1, cornered: true, false, true));
             Assert.AreEqual(VoyageDuty.Role, VoyageWingmateDuties.Leviathan(0, false, threatsNearArk: true, guardSeat: true));
@@ -165,6 +170,25 @@ namespace CosmicShore.Tests
             var leviathan = jobs.SingleOrDefault(j => j.TemplateId == LeviathanType && j.IsNamed);
             Assert.IsNotNull(leviathan, "one Leviathan a port, by its name");
             Assert.AreEqual(c.Voyage(leviathan.VoyageId).Name, leviathan.Title);
+        }
+
+        [Test]
+        public void AfterAHeistIsDecided_FinishSailsHome()
+        {
+            var c = VoyageDepthHarness.LoadShippedContent();
+            foreach (var outcome in new[] { JobOutcome.Failed, JobOutcome.Succeeded })
+            {
+                var s = VoyageRules.NewGalaxy(c, Domains.Jade);
+                var jobs = VoyageRules.Board(s, c, c.Crew.Select(p => p.PilotId).Take(3).ToArray());
+                var heist = jobs.Single(j => j.TemplateId == HeistType && j.IsNamed);
+                Assert.IsTrue(VoyageRules.Take(s, c, heist));
+                Assert.IsNotNull(VoyageRules.Arrive(s, c));
+                VoyageRules.Resolve(s, c, outcome);
+                Assert.IsFalse(s.AtSea, "decided at the stop");
+                var home = VoyageRules.ReturnJob(s, c);
+                Assert.IsNotNull(home, "there is a way home");
+                Assert.IsTrue(VoyageRules.Take(s, c, home), $"Finish sails home after a {outcome} heist (at {s.At}, current {s.Current?.Title})");
+            }
         }
     }
 }

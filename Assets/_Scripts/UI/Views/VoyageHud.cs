@@ -661,7 +661,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>The pad and the keyboard press the drawn keycaps: A or Enter for the call to action, B or Escape for
-        /// Finish.</summary>
+        /// Finish, X for Finish here.</summary>
         void Update()
         {
             var b = _shown;
@@ -669,7 +669,9 @@ namespace CosmicShore.UI
             var pad = Gamepad.current;
             var keys = Keyboard.current;
             bool a = pad != null && pad.buttonSouth.wasPressedThisFrame || keys != null && keys.enterKey.wasPressedThisFrame;
-            bool back = pad != null && pad.buttonEast.wasPressedThisFrame || keys != null && keys.escapeKey.wasPressedThisFrame;
+            // The drawn keycaps' letters work on a keyboard too (Shombith pressed B for Finish and nothing happened).
+            bool back = pad != null && pad.buttonEast.wasPressedThisFrame
+                        || keys != null && (keys.escapeKey.wasPressedThisFrame || keys.bKey.wasPressedThisFrame);
             bool x = pad != null && pad.buttonWest.wasPressedThisFrame || keys != null && keys.xKey.wasPressedThisFrame;
             var backTo = b.Finish ?? (b.TryAgain != null ? b.Close : null);
             if (a) VoyageScoreboard.Choose(b.Venture ?? b.TryAgain ?? b.Close ?? b.Finish);

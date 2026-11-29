@@ -528,6 +528,29 @@ namespace CosmicShore.UI
             }
         }
 
+        /// <summary>Fly to a view <paramref name="width"/> ly across centred on <paramref name="centre"/> (map units), as a
+        /// tier step or a dive flies; the view holds there across a resize until the player explores. The voyage page walks
+        /// its stops this way (Frogma Rev 152 B).</summary>
+        public void FlyOn(Vector2 centre, float width)
+        {
+            if (float.IsInfinity(_minX)) return;
+            _fixCentre = centre;
+            _fixWidth = width;
+            if (_chart != null) FlyTo(centre, width);
+            else ApplyFix();
+        }
+
+        /// <summary>Show a view <paramref name="width"/> ly across centred on <paramref name="centre"/> at once, held across
+        /// a resize as <see cref="FrameOn"/>'s is.</summary>
+        public void ViewAt(Vector2 centre, float width)
+        {
+            if (width <= 0f) return;
+            _fixCentre = centre;
+            _fixWidth = width;
+            _flying = false;
+            ApplyFix();
+        }
+
         /// <summary>Fly to tier <paramref name="tier"/>'s width about the view's centre (the Voyages page's zoom row), as the
         /// ladder does.</summary>
         public void ZoomToTier(int tier)

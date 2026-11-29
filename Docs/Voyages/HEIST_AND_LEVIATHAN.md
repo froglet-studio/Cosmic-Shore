@@ -16,17 +16,22 @@ A crew that sails its own Ark keeps her alive with one crystal: the omni heart i
 - The Ark sails the voyage's cells to where the rival Ark lies **at anchor**, full size (`heistArkScale` 1) so her mouth
   and tube fit every vessel. Her crew's three hulls are AI vessels in the crew's domain round her, released by the host
   as a Bounty's are.
-- **Take the heart**: a seat that is not silenced and flies within `heistGrabRadius` (45 u) of it takes it. The crystal
+- **Take the heart**: once her hull is laid, a pilot (a human seat) that is not silenced and flies within
+  `heistGrabRadius` (45 u) of it takes it. AI wingmates never lift it out of her well (2026-11-29: they took it the moment
+  her crew showed and banked it, and the heist was over before it began); they may take it once it is loose. The crystal
   (the model's own `ArkModel.ReactorCrystal`) leaves her well and rides above the carrier. It is drawn beside the
   carrier and never becomes part of the vessel.
 - **Drop it**: a carrier who is silenced (a scored petal hit) drops it where they are. It floats loose for any seat to
   take, and **flies home to her** after `ReturnSeconds`.
 - **Bank it**: the carrier within `heistBankRadius` (160 u) of the squad's own Ark banks it. The heist is done, her hold
   bursts as loose crystals (`Hold`) and she goes dark.
-- **Her clock** runs only while her heart is in her (she cannot run without it). While it is out of her, she hunts it at
-  `heistChaseSpeed`. When the clock runs out her crew sails her off and the heist is lost.
-- AI wingmates (`VoyageWingmateDuties.Heist`): the carrier flies the heart to the Ark; while it is free the first two
-  seats go for it and the rest hunt her crew; while a seat carries it the others hunt the crew chasing it.
+- **Her clock** starts once her hull is laid and runs only while her heart is in her (she cannot run without it). While it is out of her, she hunts it at
+  `heistChaseSpeed`, but never closer to the squad's Ark than two thirds of `bountyDistance`, so her hull never rams it. When the clock runs out her crew sails her off and the heist is lost.
+- AI wingmates (`VoyageWingmateDuties.Heist`): while the heart is in her they hunt her crew; the carrier flies it to the
+  Ark; while it is loose the first two seats go for it and the rest hunt; while a seat carries it the others hunt the
+  crew chasing it.
+- **The end board**: Finish (B, Escape, or the pad's B) sails the Ark home escorted, as on every voyage. The press that
+  chooses on the board no longer also opens the pause menu (`VoyageScoreboard.HoldsInput`).
 
 | Difficulty | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
