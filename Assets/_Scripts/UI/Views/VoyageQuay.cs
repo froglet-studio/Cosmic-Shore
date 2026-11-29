@@ -65,6 +65,7 @@ namespace CosmicShore.UI
         readonly List<VoyageRing> _cellRings = new();
         VoyageRing _fromMark, _toMark;
         VoyageChartLine _lane;
+        VoyageQuayRoute _route;
         Button _take;
 
         sealed class CardView
@@ -127,6 +128,15 @@ namespace CosmicShore.UI
             set => _liveMap = value;
         }
 
+        /// <summary>The colour the live map draws a course in (its style's), for the route drawn over it.</summary>
+        public Color RouteColor { get; set; } = Color.white;
+
+        /// <summary>The picked job's route, drawn and animated over the live map (<see cref="VoyageQuayRoute"/>).</summary>
+        public VoyageQuayRoute Route => _route;
+
+        /// <summary>The chart's own rect, for the page to project the live map's points into it.</summary>
+        public RectTransform ChartTransform => _chart;
+
         // ── Building ─────────────────────────────────────────────────────────
 
         static RectTransform At(string name, RectTransform parent, float x, float y, float w, float h)
@@ -183,6 +193,7 @@ namespace CosmicShore.UI
             _from = Text(_chart, "FromName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _to = Text(_chart, "ToName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _chartFoot = Text(_chart, "Length", 20f, Chart.height - 38f, Chart.width - 40f, 22f, 15f, _kit.Light);
+            _route = new VoyageQuayRoute(_kit, _chart);
         }
 
         VoyageRing Diamond(string name, bool filled)
@@ -459,6 +470,8 @@ namespace CosmicShore.UI
             // The live map draws the real course itself; the drawn lane stands in only when there is no map to show.
             _chartFill.color = _liveMap ? VoyageKit.Fade(_kit.Popup, ChartFillOverMap) : VoyageKit.Fade(_kit.Popup, 0.86f);
             bool shown = offer != null && !_liveMap;
+            if (_liveMap && offer != null) _route.Show(offer, string.IsNullOrEmpty(offer.From) ? _board.Here : offer.From, RouteColor);
+            else _route.Hide();
             var a = new Vector2(60f, 328f);
             var b = new Vector2(450f, 150f);
             _lane.Set(shown ? new[] { a, b } : null, 2f, 8f, 8f, 0f);

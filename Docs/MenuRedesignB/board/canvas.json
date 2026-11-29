@@ -1829,6 +1829,41 @@
       "page": "voyages",
       "title": "Rev 151 D - C's fit meter and ghost card, each seat's pilot speaks inside the seat (Shombith's mix) - interactive",
       "is_interactive": true
+    },
+    "R152A.dc.html": {
+      "x": 0,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 A - Into the cells: the map zooms from the HyperSea down to the cells the route crosses (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R152B.dc.html": {
+      "x": 2100,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 B - Stop by stop: the pilot walks you along the route, the map flying to each stop - interactive",
+      "is_interactive": true
+    },
+    "R152C.dc.html": {
+      "x": 4200,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 C - Chart and close-up: the route on the neighbourhood chart beside the destination's own cell - interactive",
+      "is_interactive": true
+    },
+    "R152Notes.dc.html": {
+      "x": 0,
+      "y": 35820,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 152 - notes: what each shows and what it changes in the build"
     }
   },
   "order": [
@@ -2046,7 +2081,11 @@
     "R150B.dc.html",
     "R150C.dc.html",
     "R150Notes.dc.html",
-    "R151D.dc.html"
+    "R151D.dc.html",
+    "R152A.dc.html",
+    "R152B.dc.html",
+    "R152C.dc.html",
+    "R152Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3473,6 +3512,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "voyages"
+    },
+    "rev152": {
+      "kind": "title1",
+      "text": "Rev 152 - Voyages: The Voyage briefing - the real place you sail through, three ways",
+      "x": 0,
+      "y": 34160,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev152": {
+      "kind": "rect",
+      "x": -160,
+      "y": 34000,
+      "w": 6440,
+      "h": 2880,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
     }
   },
   "noteOrder": [
@@ -3537,6 +3600,9 @@
     "sec-rev145",
     "sec-rev148",
     "sec-rev149",
+    "sec-rev150",
+    "sec-rev151",
+    "sec-rev152",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3588,10 +3654,9 @@
     "rev148",
     "f2u-r148a",
     "rev149",
-    "sec-rev150",
-    "sec-rev151",
     "rev150",
-    "rev151"
+    "rev151",
+    "rev152"
   ],
   "attachments": {},
   "designSystems": []

@@ -40,6 +40,14 @@ namespace CosmicShore.UI
         // Rev 151 D (section 242): three seats 440 wide, the second and third apart for the crew's ghost card between them,
         // under the line-up fit bar; each seat's pilot speaks in a box under the vessel's line.
         static readonly float[] SeatXs = { 80f, 580f, 1320f };
+        // With no ghost card between them (none offered, or Keep pressed) the seats stand evenly across the fit bar
+        // (Shombith, 2026-11-29: "Once I select keep it the cards should automatically adjust"), moving there in
+        // SettleSeconds.
+        static readonly float[] EvenSeatXs = { 80f, 700f, 1320f };
+        const float SettleSeconds = 0.35f;
+        // The seat's borders and words, softer than the kit's (Shombith, 2026-11-29: "the texts and the borders in this
+        // screen are also too hard"): the lines at these shares of the outline's light, the pilot's words of the light's.
+        const float RuleLight = 0.45f, ChipLine = 0.5f, InsetLight = 0.35f, SaysGround = 0.7f, QuoteLight = 0.86f;
         const float SeatY = 114f, SeatWidth = 440f, SeatHeight = 700f;
         const float HullY = 50f, HullHeight = 220f, NamesY = 414f, LineY = 464f, FaceY = 484f, SaysHeight = 104f, MoodY = 600f,
             ReasonY = 626f, FootY = 714f, FootHeight = 44f;
@@ -270,7 +278,7 @@ namespace CosmicShore.UI
             view.HullButton.targetGraphic = hullHit;
             view.HullButton.transition = Selectable.Transition.None;
             view.HullButton.onClick.AddListener(() => OpenVessels(seat));
-            view.Rule = VoyageKit.Block(At("Line", 0f, line, w, 1f, c), _kit.Outline);
+            view.Rule = VoyageKit.Block(At("Line", 0f, line, w, 1f, c), VoyageKit.Fade(_kit.Outline, RuleLight));
 
             // Over the line: the vessel (26) with its voyage class beside it, the class's glyph (18) and name (16), Light when
             // this voyage wants the class, muted when it does not; the element's flower (20) and name (16) at the right.
@@ -293,7 +301,7 @@ namespace CosmicShore.UI
             // Rev 146 A ("Seat asks", section 239): a chip over the hull's top left naming the asked archetype the vessel
             // fills, its met mark first ("Fills Sapper"; "Fills Harraser  half: its second").
             view.Chip = At("Fills", 0f, FillsY - SeatY, 300f, 30f, c);
-            _kit.Box(view.Chip, VoyageKit.Fade(_kit.Popup, 0.92f), VoyageKit.Fade(_kit.Outline, 0.9f));
+            _kit.Box(view.Chip, VoyageKit.Fade(_kit.Popup, 0.92f), VoyageKit.Fade(_kit.Outline, ChipLine));
             view.FillsMet = At("Met", 12f, 7f, 16f, 16f, view.Chip).gameObject.AddComponent<VoyageMetMark>();
             view.Fills = _kit.Text(At("Words", 38f, 0f, 200f, 30f, view.Chip), 16, _kit.Light, TextAlignmentOptions.Left);
             VoyageKit.Stretch(view.Fills.rectTransform);
@@ -311,8 +319,8 @@ namespace CosmicShore.UI
             // the pilot's portrait (64 x 76), "NAME  ·  SEAT" (caps 14) and what they say (17): of this voyage, or of the
             // crew's swap on the seat it would change.
             var says = At("Says", 0f, faceY, w, SaysHeight, c);
-            VoyageKit.Block(says, VoyageKit.Fade(_kit.Popup, 0.86f));
-            VoyageKit.Block(At("Inset", 0f, 0f, 2f, SaysHeight, says), _kit.Light);
+            VoyageKit.Block(says, VoyageKit.Fade(_kit.Popup, SaysGround));
+            VoyageKit.Block(At("Inset", 0f, 0f, 2f, SaysHeight, says), VoyageKit.Fade(_kit.Light, InsetLight));
             var face = At("Pilot", 16f, 14f, FaceBox.x, FaceBox.y, says);
             VoyageKit.Block(face, VoyageKit.Fade(_kit.Popup, 0.6f));
             view.Portrait = VoyageKit.CoverBox(face);
@@ -322,7 +330,7 @@ namespace CosmicShore.UI
             view.PilotButton.targetGraphic = pilotHit;
             view.PilotButton.transition = Selectable.Transition.None;
             view.PilotButton.onClick.AddListener(() => OpenPilots(seat));
-            view.Pilot = _kit.Label(At("PilotName", 96f, 14f, w - 112f, 20f, says), 14, _kit.Light);
+            view.Pilot = _kit.Label(At("PilotName", 96f, 14f, w - 112f, 20f, says), 14, _kit.Sub);
             VoyageKit.Stretch(view.Pilot.rectTransform);
             view.Pilot.overflowMode = TextOverflowModes.Ellipsis;
             view.Quote = _kit.Text(At("Quote", 96f, 40f, w - 112f, 56f, says), 17, _kit.Light, TextAlignmentOptions.TopLeft);
@@ -829,7 +837,7 @@ namespace CosmicShore.UI
             var view = _seatViews[seat];
             view.Quote.gameObject.SetActive(true);
             VoyageKit.Set(view.Quote, TemplateText.Fill(_quayWords.CrewQuote, "say", line));
-            view.Quote.color = _kit.Light;
+            view.Quote.color = VoyageKit.Fade(_kit.Light, QuoteLight);
         }
 
         /// <summary>The ghost card pressed: its vessel takes the seat the crew named.</summary>
@@ -945,6 +953,7 @@ namespace CosmicShore.UI
                 VoyageKit.Set(view.Vessel, null);
                 view.Shown = default;
                 DrawClass(view, null);
+                RebuildNameRow(view);
                 DrawMood(view, PilotMood.None, null);
                 view.HullButton.interactable = false;
                 VoyageKit.Set(view.Pilot, null);
@@ -963,6 +972,7 @@ namespace CosmicShore.UI
             VoyageKit.Set(view.Vessel, vessel ? vessel.CardName : null);
             view.Shown = vessel ? vessel.Class : default;
             DrawClass(view, vessel);
+            RebuildNameRow(view);
             DrawMood(view, VoyageQuay.MoodOf(_offer, slot, pilot), VoyageSeats.PilotName(slot, pilot, true));
             // The pilot's name and seat in their box (Rev 151 D); the artifact is chosen in Pilots.
             VoyageKit.Set(view.Pilot, SaysLabel(VoyageSeats.PilotName(slot, pilot, canEdit), seat, you));
@@ -996,6 +1006,7 @@ namespace CosmicShore.UI
             VoyageKit.Set(view.Vessel, vessel ? vessel.CardName : name);
             view.Shown = vessel ? vessel.Class : default;
             DrawClass(view, vessel);
+            RebuildNameRow(view);
             // A friend's mood is theirs to show on their own page.
             DrawMood(view, PilotMood.None, null);
             // A friend picks their own vessel on their own page.
@@ -1052,6 +1063,31 @@ namespace CosmicShore.UI
             VoyageKit.Set(view.ClassRest, rest.ToString());
         }
 
+        // The name row laid by hand from each word's own width, 14 apart, so the archetypes always stand after the name
+        // (the row's layout group kept an old width: "SparrowSapper", Shombith 2026-11-29).
+        const float NameGap = 14f;
+
+        static void RebuildNameRow(SeatView view)
+        {
+            if (!view.Vessel || view.Vessel.transform.parent is not RectTransform row) return;
+            if (row.TryGetComponent(out HorizontalLayoutGroup group)) group.enabled = false;
+            float x = 0f, h = row.rect.height;
+            for (int i = 0; i < row.childCount; i++)
+            {
+                var child = (RectTransform)row.GetChild(i);
+                if (!child.gameObject.activeSelf) continue;
+                float w = child.TryGetComponent(out TMP_Text text)
+                    ? Mathf.Ceil(text.GetPreferredValues(text.text ?? string.Empty).x)
+                    : child.TryGetComponent(out LayoutElement le) ? le.preferredWidth : child.rect.width;
+                if (w <= 0f) continue;
+                child.anchorMin = child.anchorMax = new Vector2(0f, 0.5f);
+                child.pivot = new Vector2(0f, 0.5f);
+                child.anchoredPosition = new Vector2(x, 0f);
+                child.sizeDelta = new Vector2(w, h);
+                x += w + NameGap;
+            }
+        }
+
         /// <summary>The seat pilot's mood for the open voyage: the mark, the mood and why; nothing for a voyage with no
         /// giver (the Crystal Run).</summary>
         void DrawMood(SeatView view, PilotMood mood, string pilotName)
@@ -1070,7 +1106,7 @@ namespace CosmicShore.UI
             view.Mood.color = said;
             VoyageKit.Set(view.Reason, _quayWords.Why(mood));
             VoyageKit.Set(view.Quote, TemplateText.Fill(_quayWords.CrewQuote, "say", _quayWords.Say(mood)));
-            view.Quote.color = said;
+            view.Quote.color = mood == PilotMood.Refuses ? refuse : VoyageKit.Fade(_kit.Light, QuoteLight);
         }
 
         /// <summary>The first seat whose pilot refuses the open voyage, or -1 (Set sail waits until it is changed).</summary>
@@ -1247,6 +1283,7 @@ namespace CosmicShore.UI
 
         public void Tick(float dt)
         {
+            SettleSeats(dt);
             _picker.Tick(dt);
             _vessels.Tick(dt);
             _pilots.Tick(dt);
@@ -1279,6 +1316,27 @@ namespace CosmicShore.UI
             _fitFor = room;
             VoyageKit.Fit(_frame, Design);
         }
+
+        // The seats leave room between the second and third for the ghost card while it (or Undo swap) stands, and close up
+        // evenly when it goes (Keep, or nothing to offer), easing there.
+        float _seatsOpen = 1f;
+
+        void SettleSeats(float dt)
+        {
+            float goal = _swapCard != null && _swapCard.Standing ? 1f : 0f;
+            if (Mathf.Approximately(_seatsOpen, goal) && _seatsLaid) return;
+            _seatsOpen = Mathf.MoveTowards(_seatsOpen, goal, dt / SettleSeconds);
+            _seatsLaid = true;
+            float e = _seatsOpen * _seatsOpen * (3f - 2f * _seatsOpen);
+            for (int i = 0; i < _seatViews.Count && i < SeatXs.Length; i++)
+            {
+                var rt = _seatViews[i].Root;
+                var at = rt.anchoredPosition;
+                rt.anchoredPosition = new Vector2(Mathf.Lerp(EvenSeatXs[i], SeatXs[i], e), at.y);
+            }
+        }
+
+        bool _seatsLaid;
 
         /// <summary>Remember the player's own seat as it sails, for the popup's Last flown kit.</summary>
         public void RememberSeat()

@@ -9659,3 +9659,41 @@ for Squirrel makes it 2.5:
 **Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
 avatar and everything." Drawn as Rev 151 D (section 242).
 
+
+## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B liked, awaiting the build go)
+
+**Asked** (Shombith, 2026-11-29): "Card 2 'the voyage' tab, the hypersea map is blurry it should show the actual location
+where we are travelling and this is where we brief the player and show the details, can you show me some mockups for this
+screen we need to rework this". Then on B: "I like B but not this part see that is getting cut out" (the camera ran past
+the map's edge at stop 3; fixed), and "I want the sections of the difficulty to show what they would experience in the
+hypersea map as well so if they get a rival ark that shows up in the map and is informed by the pilot as well".
+
+**On the canvas** (Frogma v2, Voyages tab, section "Rev 152"; copies `Docs/MenuRedesignB/board/R152*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r152_voyage_brief.py`):
+- **A, Into the cells**: the map zooms from the HyperSea to the cells the route crosses, the route draws and the Ark sails
+  it; Whole route / Destination cell; the three stops under the map.
+- **B, Stop by stop** (liked): Previous / Next stop fly the map to each stop at cell scale (the camera held inside the
+  map) and Haradek says one line there. The difficulty is in three sections, Calm 1-3, Rough 4-6, Deadly 7-9, with
+  "In the HyperSea at N" listing what the sea holds; Rough puts hunting packs in Glimmer Reach on the map, Deadly a rival
+  Ark (the Black Tide) with its dotted course to the same wreck, and the pilot warns of it at every stop ("Beware: other
+  businesses sail this sea").
+- **C, Chart and close-up**: the route chart beside the destination cell's close-up and a "what you'll meet" row.
+- Notes board: why the build is blurry and what each changes.
+
+**Differs from the build**: the briefing paints its own water (`VoyageRoutePoster`, a 320-texel density wash) where the
+boards show the live map's cells at the course's scale; the difficulty row carries no dangers and the pilot no warning.
+The cell foam on the boards is drawn to look like the game's; the build uses the real map.
+
+### 244.1 Built with this round: the route on the quay's chart, and Your Ark after Keep (2026-11-29)
+
+- **The HyperSea's chart animates the picked job's route** (Shombith: "do not show the route details, it should animate
+  the route details"). The live map in the chart is quiet, so `VoyageQuayRoute` draws the real course over it: the whole
+  course faint and dashed, the route drawing itself over 1.6 s, each stop popping in as the line reaches it, the
+  destination ring breathing, the port's and the destination's names, then the Ark sailing it on a loop. A new job draws
+  in again. Seen in Amoebius: `/mnt/project-files/voyages-rev152/amoebius-quay-route.png`.
+- **Your Ark** (Shombith: "Once I select keep it the cards should automatically adjust the orientation and padding ...
+  the texts and the borders in this screen are also too hard"): the seats leave room for the ghost card only while it or
+  Undo stands, and ease to an even spread (80, 700, 1320) when it goes; the vessel's name row is laid from each word's
+  width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
+  are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
+  Keep press does not fire there, as in section 242; the no-card state shows the even spread).
