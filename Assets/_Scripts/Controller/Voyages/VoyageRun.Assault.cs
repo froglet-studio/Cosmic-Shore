@@ -163,7 +163,9 @@ namespace CosmicShore.Gameplay
             bool homeward = job is { IsReturn: true };
             bool hostile = cell && _hostileCells.Contains(cell);
             bool inside = ArkEscortRun.ArkInsideWorld(cell, ark.Position);
-            Assaults.Tick(ark, _assaultLeg, inside, (hostile || homeward) && !_fallen && !_docked && _state is { AtSea: true });
+            // At a core under hold (Hold the Core) each wave's window lets the core's fauna assault the anchored Ark.
+            Assaults.Tick(ark, _assaultLeg, inside,
+                (hostile || homeward) && !_fallen && !_docked && _state is { AtSea: true } || CoreWaveOn);
 
             // The lure: every hostile cell of the leg at the tier's steady share, the Ark's own cell at the assault's. A
             // Crystal Run's calm cells, and every cell on the way home, go for the hull too ("make the cell's fauna attack
@@ -234,6 +236,9 @@ namespace CosmicShore.Gameplay
             var job = _state?.Current;
             // The way home, and (raidersOutbound) the way out of a Crystal Run too: "more attacks outside the cell".
             bool raiding = job is { IsReturn: true } || (job is { CountsUnderway: true } && _def && _def.RaidersOutbound);
+            // A named voyage's raiders come from its difficulty (the sea's danger): out from 5, home from 3.
+            if (job is { IsNamed: true } && _def) raiding = _def.SeaDanger(VoyageSea.DifficultyOf(job)).RaidersOut;
+            else if (job is { IsReturn: true } && _def && _voyageDifficultyHome > 0) raiding = _def.SeaDanger(_voyageDifficultyHome).RaidersHome;
             if (!_def || !raiding || _fallen || _docked || _state is not { AtSea: true })
             {
                 _nextRaiderWave = -1f;

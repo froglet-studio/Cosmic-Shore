@@ -1,3 +1,4 @@
+using System;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using UnityEngine;
@@ -44,6 +45,10 @@ namespace CosmicShore.UI
         bool _toggle;
         bool _blocked;
 
+        // A card whose ability no input event names (the Sparrow's barrel roll, a right-stick dynamic): a
+        // finger down calls it with true and lifting it with false, instead of raising an input.
+        Action<bool> _hold;
+
         public bool Pressable => _pressable;
 
         /// <summary>The card's input as last seeded, pressable or not.</summary>
@@ -74,7 +79,7 @@ namespace CosmicShore.UI
         /// </summary>
         public void RefreshPressable()
         {
-            bool pressable = _wantPressable && !_blocked && TryResolveInput(out _);
+            bool pressable = !_blocked && (_hold != null || (_wantPressable && TryResolveInput(out _)));
             if (_holding && !pressable) Release();
             _pressable = pressable;
             RefreshClaim();
@@ -106,6 +111,19 @@ namespace CosmicShore.UI
             RefreshPressable();
         }
 
+        /// <summary>
+        /// Makes the card a button for an ability no input event names: <paramref name="hold"/> is called with
+        /// true while a finger is down on the card and false when it lifts (or the card goes away). Null
+        /// returns the card to its input. The Sparrow's barrel roll on a phone (BarrelRollController.SetCardHeld).
+        /// </summary>
+        public void SetHoldTarget(Action<bool> hold)
+        {
+            if (_hold == hold) return;
+            if (_holding) Release();
+            _hold = hold;
+            RefreshPressable();
+        }
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (_toggle && _holding)
@@ -113,8 +131,17 @@ namespace CosmicShore.UI
                 Release();
                 return;
             }
-            if (_holding || !_pressable || _input == null || !isActiveAndEnabled) return;
-            if (!TryResolveInput(out var ie)) return;
+            if (_holding || !_pressable || !isActiveAndEnabled) return;
+
+            if (_hold != null)
+            {
+                _holding = true;
+                _pointerId = eventData.pointerId;
+                _hold(true);
+                return;
+            }
+
+            if (_input == null || !TryResolveInput(out var ie)) return;
 
             _holding = true;
             _pointerId = eventData.pointerId;
@@ -141,7 +168,8 @@ namespace CosmicShore.UI
         {
             if (!_holding) return;
             _holding = false;
-            _input?.OnButtonReleased.Raise(_held);
+            if (_hold != null) _hold(false);
+            else _input?.OnButtonReleased.Raise(_held);
         }
 
         void RefreshClaim()

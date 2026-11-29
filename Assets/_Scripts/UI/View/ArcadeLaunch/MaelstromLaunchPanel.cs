@@ -1,7 +1,10 @@
+using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CosmicShore.UI
 {
@@ -16,9 +19,15 @@ namespace CosmicShore.UI
     /// <item><b>No controls block</b> — the hull changes every round (four of the pool's modes are
     /// vessel-locked), so there is no one set of controls to teach here.</item>
     /// <item>A <b>pool list</b> in that space instead, because the question this card actually
-    /// raises is "what am I going to end up playing?" — and raising the intensity answers it
-    /// differently, adding modes to the draw as well as raising each game's own ceiling.</item>
+    /// raises is "what am I going to end up playing?" - it lists the games dealt for this run.</item>
     /// </list>
+    /// <para>And one control of its own, the <b>Games</b> row (the Rev 147 A board, Shombith 2026-11-28): the host
+    /// picks the set the run deals from (All, Time, Mass-Space, Charge, or the curated squad for testing), each
+    /// intensity deals <see cref="MaelstromDataSO.GameSetSizes"/> of it at random, and Deal again rolls another.</para>
+    /// <para><b>One deal for the whole party.</b> Only the host rolls. Every deal it makes goes into the replicated lobby
+    /// (<see cref="ArcadeConfigSyncManager.NotifyMaelstromDeal"/>), and a guest's panel takes the host's games from it
+    /// (<see cref="MaelstromDataSO.ApplyDeal"/>) instead of dealing its own, so every peer lists, and the tournament
+    /// draws from, the same set.</para>
     /// </summary>
     public class MaelstromLaunchPanel : ArcadeLaunchPanel
     {
@@ -58,8 +67,47 @@ namespace CosmicShore.UI
                                  "lobby built here, kept for every round.")]
         TMPro.TMP_Text seatsText;
 
+        [Header("Game set")]
+        [SerializeField, Tooltip("The Games row: one chip per set, in MaelstromGameSets.All order. The panel wires " +
+                                 "their clicks.")]
+        List<MaelstromGameSetChip> gameSetChips = new();
+
+        [SerializeField, Tooltip("The Games section's value: the picked set's name.")]
+        TMPro.TMP_Text gameSetValueText;
+
+        [SerializeField, Tooltip("Under each intensity node, how many games it deals of the picked set: " +
+                                 "intensity 1 first.")]
+        List<TMPro.TMP_Text> intensityGameTexts = new(4);
+
+        [SerializeField, Tooltip("An intensity's count while it deals part of the set. {games} is the count. " +
+                                 "Empty shows nothing.")]
+        string intensityGamesLine = "{games} games";
+
+        [SerializeField, Tooltip("An intensity's count while it deals the whole set. {games} is the count. " +
+                                 "Empty shows nothing.")]
+        string intensityAllLine = "All {games}";
+
+        [SerializeField, Tooltip("The summary chip beside START: \"Time - 6 games\". {set} and {games}. " +
+                                 "Empty shows nothing.")]
+        TMPro.TMP_Text gameSetChipText;
+
+        [SerializeField, Tooltip("The summary chip's line. {set} is the set's name, {games} the games dealt.")]
+        string gameSetChipLine = "{set} - {games} games";
+
+        [SerializeField, Tooltip("Deals the set again (a new random pick). Hidden while the intensity deals " +
+                                 "every game of the set.")]
+        Button dealAgainButton;
+
         public override bool Handles(SO_ArcadeGame game)
             => game != null && game.Mode == GameModes.Maelstrom;
+
+        int _intensity = 1;
+        bool _wired;
+        bool _hostControls = true;
+        ArcadeConfigSyncManager _sync;
+
+        /// <summary>A guest in a party lobby: the host deals, this peer only shows the host's deal.</summary>
+        bool IsGuest => _sync && _sync.IsSpawned && !_sync.IsServer;
 
         public override void Bind(SO_ArcadeGame game, int intensity)
         {
@@ -68,10 +116,126 @@ namespace CosmicShore.UI
             if (videoView)
                 videoView.Show(game ? game.PreviewVideo : null);
 
-            if (poolList)
-                poolList.Show(intensity);
+            WireGameSet();
+            FollowSync();
+            _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+            if (IsGuest)
+                ApplyHostDeal();
+            else if (tournamentData && !tournamentData.HasDealFor(tournamentData.GameSet, _intensity))
+                DealSet(tournamentData.GameSet);
+            else
+            {
+                PublishDeal();
+                DrawGameSet();
+            }
 
             DrawFormat();
+        }
+
+        void WireGameSet()
+        {
+            if (_wired) return;
+            _wired = true;
+            foreach (var chip in gameSetChips)
+            {
+                if (!chip || !chip.Button) continue;
+                var set = chip.Set;
+                chip.Button.onClick.AddListener(() => PickSet(set));
+            }
+            if (dealAgainButton) dealAgainButton.onClick.AddListener(DealAgain);
+        }
+
+        /// <summary>The host picked a game set: deal it at the current intensity.</summary>
+        public void PickSet(MaelstromGameSet set)
+        {
+            if (!_hostControls || !tournamentData) return;
+            DealSet(set);
+        }
+
+        /// <summary>Deal the picked set again (a new random pick of the same size).</summary>
+        public void DealAgain()
+        {
+            if (!_hostControls || !tournamentData) return;
+            DealSet(tournamentData.GameSet);
+        }
+
+        void DealSet(MaelstromGameSet set)
+        {
+            if (!tournamentData) return;
+            if (IsGuest) { ApplyHostDeal(); return; }
+            tournamentData.Deal(set, _intensity, new System.Random(Random.Range(int.MinValue, int.MaxValue)));
+            PublishDeal();
+            DrawGameSet();
+        }
+
+        /// <summary>Subscribe to the party's lobby once it exists (it is spawned with the network, after the panel).</summary>
+        void FollowSync()
+        {
+            var sync = ArcadeConfigSyncManager.Instance;
+            if (sync == _sync) return;
+            if (_sync) _sync.OnMaelstromDealChangedOnClient -= ApplyHostDeal;
+            _sync = sync;
+            if (_sync) _sync.OnMaelstromDealChangedOnClient += ApplyHostDeal;
+        }
+
+        /// <summary>HOST: put the current deal into the lobby so every guest lists the same games.</summary>
+        void PublishDeal()
+        {
+            if (!tournamentData || !_sync || !_sync.IsSpawned || !_sync.IsServer) return;
+            if (!tournamentData.DealtMask(out ulong lo, out ulong hi))
+                CSDebug.LogWarning($"[MaelstromLaunchPanel] A dealt game is not on the first {MaelstromGameSets.MaskCapacity} " +
+                                   "places of MaelstromDataSO.GameQueue, so the guests' list leaves it out.");
+            _sync.NotifyMaelstromDeal((int)tournamentData.GameSet, _intensity, lo, hi);
+        }
+
+        /// <summary>GUEST: take the host's deal from the lobby and draw it. Waits (shows the last deal) until one arrives.</summary>
+        void ApplyHostDeal()
+        {
+            if (!tournamentData || !_sync) return;
+            var lobby = _sync.CurrentLobby;
+            if (lobby.IsOpen && lobby.HasMaelstromDeal)
+                tournamentData.ApplyDeal((MaelstromGameSet)lobby.MaelstromGameSet, lobby.MaelstromDealIntensity,
+                                         lobby.MaelstromDealtLo, lobby.MaelstromDealtHi);
+            DrawGameSet();
+        }
+
+        void OnDestroy()
+        {
+            if (_sync) _sync.OnMaelstromDealChangedOnClient -= ApplyHostDeal;
+        }
+
+        string SetName(MaelstromGameSet set)
+        {
+            foreach (var chip in gameSetChips)
+                if (chip && chip.Set == set) return chip.DisplayName;
+            return string.Empty;
+        }
+
+        void DrawGameSet()
+        {
+            if (!tournamentData) return;
+            var set = tournamentData.GameSet;
+            int total = tournamentData.GamesInSet(set).Count;
+            string name = SetName(set);
+
+            foreach (var chip in gameSetChips)
+                if (chip) chip.Draw(tournamentData.GamesInSet(chip.Set).Count, chip.Set == set);
+
+            if (gameSetValueText) gameSetValueText.text = name;
+
+            for (int i = 0; i < intensityGameTexts.Count; i++)
+            {
+                if (!intensityGameTexts[i]) continue;
+                int games = tournamentData.SetSizeAt(set, i + 1);
+                intensityGameTexts[i].text = TemplateText.Fill(games >= total ? intensityAllLine : intensityGamesLine,
+                                                               "games", games.ToString());
+            }
+
+            var dealt = tournamentData.DealtGames;
+            if (poolList) poolList.Show(dealt, total, name);
+            if (gameSetChipText)
+                gameSetChipText.text = TemplateText.Fill(gameSetChipLine, "set", name, "games", dealt.Count.ToString());
+            if (dealAgainButton) dealAgainButton.gameObject.SetActive(dealt.Count < total);
         }
 
         void DrawFormat()
@@ -88,12 +252,24 @@ namespace CosmicShore.UI
 
         public override void HandleIntensityChanged(int intensity)
         {
-            // The whole point of the ladder: the list visibly fills in as the intensity rises.
-            if (poolList) poolList.Show(intensity);
+            base.HandleIntensityChanged(intensity);
+            _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+            // Each intensity deals its own size of the set, so a new intensity is a new deal (the host's, on a guest).
+            DealSet(tournamentData ? tournamentData.GameSet : MaelstromGameSet.All);
 
             CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                 $"[ArcadeLaunch] Maelstrom intensity {intensity} → " +
-                $"{(poolList ? poolList.UnlockedCount : 0)} modes in the pool.");
+                $"{(poolList ? poolList.UnlockedCount : 0)} games dealt.");
+        }
+
+        /// <summary>The Games row and Deal again are the host's, like the intensity.</summary>
+        public override void SetHostControlsInteractable(bool interactable)
+        {
+            base.SetHostControlsInteractable(interactable);
+            _hostControls = interactable;
+            foreach (var chip in gameSetChips)
+                if (chip && chip.Button) chip.Button.interactable = interactable;
+            if (dealAgainButton) dealAgainButton.interactable = interactable;
         }
 
         public override void Show()
