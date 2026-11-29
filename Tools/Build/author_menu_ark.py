@@ -320,7 +320,7 @@ SQUADS_SCREEN_WORDS = (
     yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
     + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
     + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
-    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next") + yfield("activeWord", "Active")
     + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
     + yfield("artifactLockedWord", "Artifact (locked)")
     + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")

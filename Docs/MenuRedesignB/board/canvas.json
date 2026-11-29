@@ -1988,6 +1988,49 @@
       "h": 700,
       "page": "ark",
       "title": "Rev 155 - notes: the Pilots tab kept, Crew morale behind a button"
+    },
+    "R156Compare.dc.html": {
+      "x": 0,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways"
+    },
+    "R156A.dc.html": {
+      "x": 2100,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive",
+      "is_interactive": true
+    },
+    "R156B.dc.html": {
+      "x": 4200,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive",
+      "is_interactive": true
+    },
+    "R156C.dc.html": {
+      "x": 0,
+      "y": 24300,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R156Notes.dc.html": {
+      "x": 0,
+      "y": 25560,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 156 - notes: what changes, and what stays"
     }
   },
   "order": [
@@ -2224,7 +2267,12 @@
     "R154Notes.dc.html",
     "R155Tab.dc.html",
     "R155Crew.dc.html",
-    "R155Notes.dc.html"
+    "R155Notes.dc.html",
+    "R156Compare.dc.html",
+    "R156A.dc.html",
+    "R156B.dc.html",
+    "R156C.dc.html",
+    "R156Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3747,6 +3795,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark"
+    },
+    "rev156": {
+      "kind": "title1",
+      "text": "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit",
+      "x": 0,
+      "y": 22640,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev156": {
+      "kind": "rect",
+      "x": -160,
+      "y": 22480,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
     }
   },
   "noteOrder": [
@@ -3817,6 +3889,7 @@
     "sec-rev153",
     "sec-rev154",
     "sec-rev155",
+    "sec-rev156",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3873,7 +3946,8 @@
     "rev152",
     "rev153",
     "rev154",
-    "rev155"
+    "rev155",
+    "rev156"
   ],
   "attachments": {},
   "designSystems": []

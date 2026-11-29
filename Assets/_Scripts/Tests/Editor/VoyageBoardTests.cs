@@ -132,6 +132,17 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void FlyWithSquad_NeedsAVoyageThatSails()
+        {
+            // Fly with squad (Milestone 3): nothing to sail without a picked voyage, a key, or Set sail (locked / under way).
+            Assert.IsNull(VoyageBoard.FlyWithSquadOf(null));
+            Assert.IsNull(VoyageBoard.FlyWithSquadOf(new VoyageBoard.Offer { Key = "job|pilot|to" }), "a locked voyage");
+            Assert.IsNull(VoyageBoard.FlyWithSquadOf(new VoyageBoard.Offer { SetSail = _ => { } }), "no seat key");
+            Assert.IsFalse(string.IsNullOrEmpty(ScriptableObjects.VoyageQuaySO.Load().FlyWithSquad), "the button has words");
+            StringAssert.Contains("{squad}", ScriptableObjects.VoyageQuaySO.Load().FlyWithSquad);
+        }
+
+        [Test]
         public void Board_ShowsTheThreePages_WithNoSquadBook()
         {
             var host = new GameObject("Page", typeof(RectTransform));

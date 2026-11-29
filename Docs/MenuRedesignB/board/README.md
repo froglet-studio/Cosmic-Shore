@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795987074-d94c` of **Frogma v2**: Rev 51 to Rev 155, 234 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 156, 239 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -218,6 +218,14 @@ Copied on 2026-11-29 from canvas version `1795987074-d94c` of **Frogma v2**: Rev
 - [`R63Notes.dc.html`](R63Notes.dc.html) - Rev 63 - notes: what each costs to build and how big the words are
 
 ### Tab: Ark  (`ark`)
+
+#### Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit
+
+- [`R156Compare.dc.html`](R156Compare.dc.html) - Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways
+- [`R156A.dc.html`](R156A.dc.html) - Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive
+- [`R156B.dc.html`](R156B.dc.html) - Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive
+- [`R156C.dc.html`](R156C.dc.html) - Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive
+- [`R156Notes.dc.html`](R156Notes.dc.html) - Rev 156 - notes: what changes, and what stays
 
 #### Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button
 

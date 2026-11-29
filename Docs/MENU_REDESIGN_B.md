@@ -11124,3 +11124,34 @@ the former crew beside the boards; not run in Unity.
 **Moved onto the new Pilots tab (2026-11-29, on the merge into bleeding-edge).** Section 248 replaced the face grid
 with the pilot's own scene (`ArkCrewScreen`) the same day, so the Crew morale button now sits beside that page's Morale
 bar, and the bar shows the pilot's real morale and band in place of the stub. `ArkPilotsPage` is gone.
+
+## 252. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, C picked and built)
+
+**Asked** (Shombith): first, a "Set as active squad" button on each squad so the player picks which squad voyages sail
+with (the Voyages quay's FLY WITH {squad}, `VoyageBoard.FlyWithSquad`, and Your Ark's seats, `SquadBook.GetActive()`);
+then, "It doesnt need to be a set as active squad button rather clicking the tab can do it, the tab can have a different
+color bg show me mockups before implementing".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active
+tab lit"; copies `Docs/MenuRedesignB/board/R156*.dc.html`): the seats level over the hangar still with three squads
+(Squad 1 Jade, Strike Wing Ruby, Night Shift Gold); pressing a tab makes it active and swaps the hulls.
+- **A, cyan wash**: the active tab filled faintly in the active-squad cyan (`VoyageKit.Cyan`), its edge cyan.
+- **B, domain fill**: the active tab filled in its own squad's domain colour; the active look changes per squad.
+- **C, solid cyan (recommended)**: the active tab solid cyan with dark words (`CtaText`), the domain dot ringed dark so a
+  Jade squad's dot still shows. One unmistakable "this one sails" on every squad.
+- **Compare**: the three tab looks with a Ruby and a Jade squad active, and the squad list row in each look.
+- **Notes**: what changes and what stays.
+
+**Differs from the build**: only the active tab's (and list row's) background; today it is a cyan edge. Pressing a tab
+already makes that squad active (`ArkSquadsScreen.SwitchSquad` -> `PickSquad`), exactly one squad is always active, and
+removing the active squad hands it to a neighbour (`SquadBook.RemoveAt`). No new colour: every fill is a `VoyageKit` token
+or a domain colour from the colour set.
+
+**Picked (Shombith, 2026-11-29): C, solid cyan.** **Built** (branch `claude/project-thread-degnxt`, PR into `voyages`):
+`ArkSquadTabLook` decides a squad tab's and row's colours from `VoyageKit` (active: `Cyan` plate and edge, `CtaText`
+words and dot ring, the domain colour inside the dot; idle: the plate, `Outline`, soft words). `ArkSquadsScreen` paints
+the seats' squad tabs and the list rows with it, and the active tab carries "Active" (`activeWord`, written by
+`author_menu_ark.py`). Pressing a tab still launches the hulls and makes that squad active through `PickSquad`; nothing
+changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
+solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
+Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
