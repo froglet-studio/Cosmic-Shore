@@ -27881,3 +27881,15 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2422: the Vessels page lists every vessel of the archetype, the ones not owned dimmed.
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
+
+## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
+
+Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the
+start, new archetype asks, an escort role for Thresher, Tiger Moth and Swordfish, and Bounty / Hold the Core duties for
+every AI wingmate (`VoyageRun.Duties.cs`, `VoyageWingmateDuties`). Checked by the reference compile only (0 errors in the
+changed files) and `author_voyage_archetypes.py --check` / `--self-test`; never run in the Unity editor.
+- [ ] A fresh save (FrogletTools > Toolbox > reset unlocks): the hangar shows Sparrow, Dolphin, Swordfish and Thresher owned; Your Ark takes Sparrow, Squirrel, Dolphin without "not in your hangar".
+- [ ] Thresher, Tiger Moth and Swordfish can sit in an AI seat (no "needs a person"). On an escort the Thresher drags its ball through attackers, the Tiger Moth flies above them in Dust mode and circles the Ark dusting when calm, the Swordfish cuts at them.
+- [ ] A Bounty with two AI wingmates: they fly at the crew's unsilenced hulls, all go for her hull when "open" toasts, and the first wingmate stays on the Ark while creatures attack her.
+- [ ] Hold the Core: a Squirrel or Tiger Moth wingmate lays mass circling the nucleus; the others hunt the retake crew when it comes and guard the Ark through a wave.
+- [ ] Escort sim (FrogletTools > Voyages > Ark Escort Sim) on `5:Sparrow,Squirrel,Dolphin;5:Thresher,TigerMoth,Swordfish;9:Sparrow,TigerMoth,Dolphin`: every run reaches its end, and the report's Notes line names ThresherBall, TigerMothDust and SwordfishBlade.

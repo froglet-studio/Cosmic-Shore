@@ -452,6 +452,7 @@ namespace CosmicShore.Gameplay
             if (!pilot) pilot = c.gameObject.AddComponent<ArkEscortPilot>();
             pilot.Arm(this, seat);
             pilot.Errand = WingmateErrand;
+            pilot.GoalOf = DutyGoal;
             if (!_pilots.Contains(pilot)) _pilots.Add(pilot);
         }
 
@@ -1272,6 +1273,7 @@ namespace CosmicShore.Gameplay
                 if (p)
                 {
                     p.Errand = null;
+                    p.GoalOf = null;
                     p.Disarm();
                 }
             _pilots.Clear();

@@ -189,13 +189,17 @@ namespace CosmicShore.Gameplay
             VesselClassType.Dolphin => new DolphinRole(),
             VesselClassType.Serpent => new SerpentWallRole(),
             VesselClassType.Scarab => new ScarabRingRole(),
+            VesselClassType.Thresher => new ThresherBallRole(),
+            VesselClassType.TigerMoth => new TigerMothDustRole(),
+            VesselClassType.Swordfish => new SwordfishBladeRole(),
             _ => new HeartChaserRole(),
         };
 
         /// <summary>Whether the AI has a role of its own for <paramref name="vessel"/> (the hulls above); any other hull
         /// only chases hearts, so Vessels marks it as needing a person in a wingmate seat (Frogma Rev 136 E).</summary>
         public static bool HasRole(VesselClassType vessel) => vessel is VesselClassType.Sparrow or VesselClassType.Squirrel
-            or VesselClassType.Dolphin or VesselClassType.Serpent or VesselClassType.Scarab;
+            or VesselClassType.Dolphin or VesselClassType.Serpent or VesselClassType.Scarab
+            or VesselClassType.Thresher or VesselClassType.TigerMoth or VesselClassType.Swordfish;
 
         /// <summary>
         /// The element an unmanned sim seat is levelled in. Picked for the level-5 safety each kit has (the toy seeds
@@ -209,6 +213,9 @@ namespace CosmicShore.Gameplay
             VesselClassType.Serpent => Element.Space,
             VesselClassType.Squirrel => Element.Charge,
             VesselClassType.Scarab => Element.Charge,
+            VesselClassType.Thresher => Element.Mass,      // the ball's weight: what it breaks on a pass
+            VesselClassType.TigerMoth => Element.Charge,   // the Scale Dust is its Charge weapon
+            VesselClassType.Swordfish => Element.Space,    // Space alone grows the blade's reach
             _ => Element.Charge,
         };
     }
