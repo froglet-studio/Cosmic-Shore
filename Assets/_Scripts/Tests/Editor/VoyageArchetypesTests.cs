@@ -190,11 +190,11 @@ namespace CosmicShore.Tests
             var sails = new VoyageBoard.Offer { Key = VoyageSeatRecord.EscortKey, Title = "The Tollmoor Crossing", SetSail = _ => { } };
             var order = new List<int>();
             VoyageQuay.Order(new List<VoyageBoard.Offer> { locked, sails }, order);
-            Assert.That(order, Does.Contain(1), "the escort that sails is on the quay");
-            Assert.That(order, Does.Not.Contain(0), "the locked escort is not, while one of its type sails");
+            Assert.That(order, Has.Member(1), "the escort that sails is on the quay");
+            Assert.That(order, Has.No.Member(0), "the locked escort is not, while one of its type sails");
 
             VoyageQuay.Order(new List<VoyageBoard.Offer> { locked }, order);
-            Assert.That(order, Does.Contain(0), "a type with no job that sails still shows its locked one");
+            Assert.That(order, Has.Member(0), "a type with no job that sails still shows its locked one");
         }
 
         [Test]
@@ -211,8 +211,8 @@ namespace CosmicShore.Tests
                 offers.Add(new VoyageBoard.Offer { Key = k, SetSail = k == VoyageSeatRecord.EscortKey ? null : _ => { } });
             var order = new List<int>();
             VoyageQuay.Order(offers, order);
-            Assert.That(order, Does.Contain(5), "the Leviathan has a card");
-            Assert.That(order, Does.Not.Contain(1), "the locked escort gives up its card");
+            Assert.That(order, Has.Member(5), "the Leviathan has a card");
+            Assert.That(order, Has.No.Member(1), "the locked escort gives up its card");
         }
     }
 }
