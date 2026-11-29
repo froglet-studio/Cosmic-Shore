@@ -27882,6 +27882,102 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
 
+## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
+
+Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the
+start, new archetype asks, an escort role for Thresher, Tiger Moth and Swordfish, and Bounty / Hold the Core duties for
+every AI wingmate (`VoyageRun.Duties.cs`, `VoyageWingmateDuties`). Checked by the reference compile only (0 errors in the
+changed files) and `author_voyage_archetypes.py --check` / `--self-test`; never run in the Unity editor.
+- [ ] A fresh save (FrogletTools > Toolbox > reset unlocks): the hangar shows Sparrow, Dolphin, Swordfish and Thresher owned; Your Ark takes Sparrow, Squirrel, Dolphin without "not in your hangar".
+- [ ] Thresher, Tiger Moth and Swordfish can sit in an AI seat (no "needs a person"). On an escort the Thresher drags its ball through attackers, the Tiger Moth flies above them in Dust mode and circles the Ark dusting when calm, the Swordfish cuts at them.
+- [ ] A Bounty with two AI wingmates: they fly at the crew's unsilenced hulls, all go for her hull when "open" toasts, and the first wingmate stays on the Ark while creatures attack her.
+- [ ] Hold the Core: a Squirrel or Tiger Moth wingmate lays mass circling the nucleus; the others hunt the retake crew when it comes and guard the Ark through a wave.
+- [ ] Escort sim (FrogletTools > Voyages > Ark Escort Sim) on `5:Sparrow,Squirrel,Dolphin;5:Thresher,TigerMoth,Swordfish;9:Sparrow,TigerMoth,Dolphin`: every run reaches its end, and the report's Notes line names ThresherBall, TigerMothDust and SwordfishBlade.
+
+## Your Ark: the line-up fit bar, each pilot's line and the crew's swap (Rev 151 D, 2026-11-29, claude/project-thread-qh5lme)
+
+Frogma Rev 151 D (Docs/MENU_REDESIGN_B.md section 242) built on Your Ark: the fit bar over the seats, a pilot box in each
+seat, and the ghost card with Keep and Undo swap (`VoyageSwapAdvice`, `VoyageSwapCard`). Reference compile: 0 errors in
+the changed files; `VoyageSwapAdviceTests` (5) passed under .NET 8 outside Unity. In Amoebius the offer drew and a swap
+(forced from code) made the Tiger Moth seat 2 at fit 2.5; a mouse press on the ghost card and on Keep never reached
+their buttons there (as Rev 149 found for the seats' clear hit areas), so the presses and Keep are untested.
+- [ ] The Tollmoor Crossing with Sparrow / Squirrel / Dolphin: the bar reads "2 / 3", seat 2's pilot asks for the Tiger Moth, and the ghost card stands between seats 2 and 3 with Keep under it.
+- [ ] Press the ghost card: seat 2 becomes the Tiger Moth, the bar grows to 2.5, the pilot says "Tiger Moth it is..." and Undo swap puts the Squirrel back.
+- [ ] Press Keep instead: the card goes, the pilot says "Squirrel it is, then..." and the card stays gone until a seat changes.
+- [ ] On a friend's machine in a party: no card and no swap line; the guest line stands at the bar's right.
+
+## The round Ark's collider: vessels no longer stick to it (2026-11-28, claude/project-thread-yp93u4)
+
+`ArkHullSolid`'s hold-out froze a vessel on most frames it touched the hull, and the groove under the front gate was a
+dead end (`Docs/VesselModels/ArkRound.md`, Solid). Not run in Unity: the reference compile (editor config) has 0
+errors in the changed files; the six solid and hold-out tests of `ArkRoundModelTests` passed under .NET 8 outside Unity
+against the real code (the two new ones fail on the old code), and a flight simulation measured the stalls.
+- [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
+- [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
+- [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
+
+
+## Voyages pick screens, Rev 149: Vessels, Pilots and Every archetype (2026-11-29, claude/project-thread-h7g5q8)
+
+`VoyageVesselsPage` and `VoyagePilotsPage` rebuilt and `VoyageArchetypesPage` added from Frogma v2 Rev 149
+(`Docs/MENU_REDESIGN_B.md` section 241). Not run in Unity: the reference compile has 0 errors in the changed files and
+Amoebius drew all three beside the boards; Amoebius did not take a press on Your Ark's seat hull or face.
+- [ ] Your Ark: press a seat's hull. Vessels opens on All with that seat's vessel focused and marked "In this seat"; LB / RB step the tabs; a card press focuses it; Take <vessel> puts it in the seat and closes.
+- [ ] Vessels: Y (or the "This seat is asked for" tag) opens Every archetype; Back returns to Vessels' page underneath.
+- [ ] Your Ark: press a seat's pilot. Pilots opens on All, keen first and who refuses last; Seat <name> seats them; a pilot from another seat swaps.
+- [ ] The quay: See every archetype opens Every archetype; See <archetype> vessels opens Vessels on that role; Take closes both.
+- [ ] Every archetype word reads primary, secondary or tertiary (Your Ark's chip: "half: its secondary").
+- [ ] A phone and a PC show the same layout at the same text sizes.
+- [ ] Voyages pick screens stand on the window's own ground (2026-11-29): open Vessels, Pilots and Every archetype from Your Ark and the quay; the ground behind them is the same as Your Ark's (no dark box, nothing clipped), and Back brings the page underneath back. Checked in Amoebius only (Amoebius draws the window ground pale); `check_voyage_grounds.py` now fails any voyage page that paints its own solid ground.
+
+## The Heist and Lure the Leviathan replace the Crystal Run (2026-11-29, claude/project-thread-4wi2ko)
+
+`Docs/Voyages/HEIST_AND_LEVIATHAN.md`. Not run in Unity: the reference compile (editor config) has 0 errors in the
+changed files, and the voyage rules harness (98 tests, `VoyageHeistTests` among them) passed under .NET 8 outside Unity.
+- [ ] The voyage board no longer offers the Crystal Run; one Heist and one Leviathan voyage are offered by their names (The Undertow Sleeps or Old Jaw's Burning Heart; The Gnawreach Shadow or What Follows to the Maw).
+- [ ] The Undertow Sleeps: at the destination a full-size Ruby Ark lies at anchor with three Black Tide hulls round her, and "UNDERTOW LIES AT ANCHOR" shows.
+- [ ] Fly into her mouth to her omni crystal: it lifts out of her well and rides above your vessel; "<you> HAS HER HEART" shows and the strip reads "You have her heart - fly it to the Ark!".
+- [ ] While you carry it she gets under way and comes after you; her strip clock stops.
+- [ ] Get silenced by her crew: the heart floats where you were; a wingmate or you can take it back; left alone it flies home into her well after its seconds and her clock runs again.
+- [ ] Carry it to your own Ark: "HEART BANKED", her hold bursts as loose crystals, the end board says "Undertow's heart is yours" with taken / dropped counts.
+- [ ] Let her clock run out with the heart in her: she sails off and the board says "Undertow got away".
+- [ ] AI wingmates: two dive for the heart, the carrier flies it to the Ark, the others chase her crew.
+- [ ] The Gnawreach Shadow: as the Ark sails, "THE LEVIATHAN WAKES" and a kaiju swims up behind her and goes for her hull.
+- [ ] Lay trail across its nose: it turns for the trail (strip: "It chases your trail") instead of the Ark; it grows on every new cell ("THE LEVIATHAN GROWS").
+- [ ] At Gnawreach it turns ("THE LEVIATHAN TURNS") and a clock runs; fell it: "THE LEVIATHAN IS FELLED" and the end board shows the lured share. Let the clock run out instead: it sinks into the deep and the voyage is lost.
+- [ ] A phone and a PC: the heart can be grabbed by touch flying alone (it is proximity, no button).
+
+### Fixes after Shombith's first play of Old Jaw's Burning Heart (2026-11-29)
+
+He saw the heist end the moment her crew came, and Finish did nothing. Not run in Unity: the reference compile (editor)
+has no errors in the changed files; the voyage rules harness (99 tests) passes.
+- [ ] At Old Jaw's mooring the AI wingmates go for her crew, not her heart; the heist does not end on its own while you fly out.
+- [ ] Her clock starts only once her hull is laid; fly into her and take the heart yourself.
+- [ ] While she chases her heart she stops short of your Ark (no hull-on-hull crash).
+- [ ] On the end board, Finish by B on the keyboard, Escape, the pad's B and a click: the Ark sails home and the pause menu does NOT open.
+
+## The voyage intro, Rev 153 A, B and C at random (2026-11-29, claude/project-thread-ekft4l)
+
+Not run in Unity (cloud session; the reference compile, player and editor, has no errors in the changed files).
+Each voyage plays one of three intros at random (`CrystalRunIntro.asset` > Variants). Sail a few voyages until each has shown:
+- [ ] **A, Stern Watch**: the camera sits still behind the Ark, outside; the squad shoots out of the big tube past it.
+  The camera never goes into the tube. A radio card lower left shows each pilot's face, name and line; title, then GO.
+- [ ] **B, Already Flying**: no letterbox, no camera take-over; you can steer at once and the HUD is up. Three radio calls
+  stack lower left (older ones dimmed) and fade.
+- [ ] **C, Roll Call**: a cut to each wingmate, then you, from the side, a big portrait with the pilot's line on the right;
+  then the title with the three portraits side by side, then GO.
+- [ ] Hold B still skips A and C. No stutter on the first frames after the loading veil.
+
+## The Voyage briefing stop by stop on the live map, Rev 152 B (2026-11-29, claude/project-thread-hvn3vf)
+
+`VoyageBriefChart` and `VoyageBriefPage` (`Docs/MENU_REDESIGN_B.md` section 244.2). Not run in Unity: the reference
+compile has 0 errors in the changed files and Amoebius drew the page beside board B.
+- [ ] Take a job: The Voyage opens with the live map framed on the whole course, the route drawing in, then the map flies to stop 1 and the pilot speaks at its foot.
+- [ ] Next stop / Previous stop (and RB / LB on a pad) fly the map stop to stop; the bumpers do not also slide the hub window.
+- [ ] Difficulty 1-3 shows Calm and herds only; 4-6 Rough adds the hunting packs on the map and the pilot's packs warning; 7-9 Deadly adds a rival Ark with its dotted course and "Beware: other businesses sail this sea".
+- [ ] Back to The HyperSea: the quay's chart has the map back, framed as it was, and dragging it still works.
+- [ ] The map on The Voyage takes no drag or press, and the page holds its view while the board refreshes.
+
 ## Home's quest card is locked until the quest system is redesigned (2026-11-29, claude/project-thread-c3zkf9)
 
 Reference compile only (0 errors in the changed files); not opened in the Unity editor. Open Menu_Main and play.

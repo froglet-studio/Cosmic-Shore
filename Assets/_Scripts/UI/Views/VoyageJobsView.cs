@@ -598,7 +598,9 @@ namespace CosmicShore.UI
             var list = new List<NamedVoyage>();
             if (content?.Voyages == null || string.IsNullOrEmpty(here)) return list;
             foreach (var v in content.Voyages)
-                if (v is { Type: NamedVoyage.EscortType } && v.From == here && content.Location(v.To) != null) list.Add(v);
+                if (v is { Type: NamedVoyage.EscortType } && v.From == here && content.Location(v.To) != null
+                    && !VoyageToyDefinitionSO.Grounded(v.Id))
+                    list.Add(v);
             return list;
         }
 
@@ -678,7 +680,8 @@ namespace CosmicShore.UI
             NamedVoyage first = null;
             foreach (var v in content.Voyages ?? new List<NamedVoyage>())
             {
-                if (v == null || v.Type != NamedVoyage.EscortType || string.IsNullOrEmpty(v.Name)) continue;
+                if (v == null || v.Type != NamedVoyage.EscortType || string.IsNullOrEmpty(v.Name)
+                    || VoyageToyDefinitionSO.Grounded(v.Id)) continue;
                 first ??= v;
                 if (course is { Count: >= 2 } && v.To == course[^1]) return v;
             }

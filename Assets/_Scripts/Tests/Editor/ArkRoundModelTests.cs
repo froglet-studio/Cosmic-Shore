@@ -359,6 +359,56 @@ namespace CosmicShore.Tests
             Assert.Greater(Vector3.Dot(slide, tangential), 0f, "the slide went back the way it came");
         }
 
+        [Test]
+        public void HoldOut_AMoveThatStartsAHairInsideTheMargin_StillSlidesAlongTheHull()
+        {
+            // Shombith's playtest, 2026-11-28: "the arks collider is completely messed up, vessels get stuck". The
+            // hold-out leaves a vessel it pushed out on the margin, and as often as not a float's width inside it; a move
+            // that started there was stopped at its start, so the vessel was frozen on every such frame. Along the tube's
+            // inside, a hair inside the margin, the whole move goes through.
+            const float margin = ArkHullSolid.RoundVesselMargin / 2.3f;   // the game's margin in model units (scale 2.3)
+            float y = 6.5f - margin / ArkRoundSolid.Scale;
+            var from = ArkRoundSolid.FromArtifact(new Vector3(-30f, y, 0f));
+            for (int i = 0; i < 20 && ArkRoundSolid.Distance(from) >= margin; i++) from += Vector3.up * 0.002f;
+            float d0 = ArkRoundSolid.Distance(from);
+            Assert.That(d0, Is.InRange(margin - 0.05f, margin), "the start is not a hair inside the margin");
+            var to = from + ArkRoundSolid.FromArtifact(new Vector3(-40f, 0f, 0f)) - ArkRoundSolid.FromArtifact(new Vector3(-30f, 0f, 0f));
+            Assert.Greater(ArkHullSolid.FirstContact(ArkHullShape.Round, Quaternion.identity, from, to, margin), 0.99f,
+                "a vessel resting on the tube's wall was frozen in place");
+
+            // A glancing move from there keeps what is clear of its slide, even when the first step of the trace already
+            // crosses the stop: before, it gave back nothing.
+            var slant = to + Vector3.up * 0.4f;
+            var normal = Gradient(from);
+            var slide = ArkHullSolid.Slide(ArkHullShape.Round, Quaternion.identity, slant - from, normal, from, margin);
+            Assert.Greater(slide.magnitude, (to - from).magnitude * 0.5f, "the vessel stuck to the tube's wall");
+            Assert.GreaterOrEqual(ArkRoundSolid.Distance(from + slide), d0 - ArkHullSolid.Skin - 1e-3f,
+                "the slide carried the vessel deeper into the margin");
+
+            // Into the wall it is still stopped.
+            var into = from + Vector3.up * 3f;
+            float reach = ArkHullSolid.FirstContact(ArkHullShape.Round, Quaternion.identity, from, into, margin);
+            Assert.Less(reach, 0.05f, "a move into the tube's wall went through");
+        }
+
+        [Test]
+        public void Solid_ClosesTheDeadEndUnderTheFrontGate()
+        {
+            // The groove between the mouth's deck stack and its front gate, closed by the back wall: a vessel that slid
+            // in had to back out. It is solid to the gate's far face; the water outside the gate is open.
+            foreach (var x in new[] { 35.5f, 37f, 39f })
+                for (int k = 0; k < 6; k++)
+                {
+                    float t = k * Mathf.PI / 3f + 0.4f;
+                    var p = ArkRoundSolid.FromArtifact(new Vector3(x, 16f * Mathf.Cos(t), 16f * Mathf.Sin(t)));
+                    Assert.Less(ArkRoundSolid.Distance(p), 0f, $"the groove under the gate is open at nose x {x}, {t:0.0} rad");
+                }
+            Assert.Greater(ArkRoundSolid.Distance(ArkRoundSolid.FromArtifact(new Vector3(37f, 28f, 0f))), 2f,
+                "the water outside the front gate is closed");
+            Assert.Greater(ArkRoundSolid.Distance(ArkRoundSolid.FromArtifact(new Vector3(50f, 17f, 0f))), 1f,
+                "the water between the gates is closed");
+        }
+
         static Vector3 Gradient(Vector3 p)
         {
             const float e = 0.05f;

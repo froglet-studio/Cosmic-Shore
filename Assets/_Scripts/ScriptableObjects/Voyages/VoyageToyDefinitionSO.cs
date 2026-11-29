@@ -113,17 +113,34 @@ namespace CosmicShore.ScriptableObjects
                                  "Locked, its card still shows in the crew's locked voyages but cannot be opened or sailed.")]
         bool lockEscort = true;
 
+        [SerializeField, Tooltip("Named voyages kept off the board for now, by Codex id (Shombith, 2026-11-29: \"For now ground " +
+                                 "tollmoor crossing and add leviathan\"). A grounded voyage shows nowhere and cannot set sail; " +
+                                 "take its id out to bring it back.")]
+        string[] groundedVoyages = { TollmoorCrossingId };
+
+        /// <summary>The Tollmoor Crossing, the named escort grounded on 2026-11-29.</summary>
+        public const string TollmoorCrossingId = "voyage.escort.tollmoor";
+
         [SerializeField, Tooltip("Offer \"Fill the AI seats from a saved squad\" on Your Ark (Shombith, 2026-11-21: removed " +
                                  "for now). Off = the button is hidden; each AI seat is still set on its own.")]
         bool offerFillFromSquad;
 
-        [SerializeField, Tooltip("The job templates that still sail while jobs are locked (VoyageJob.TemplateId). Milestone 1 " +
-                                 "keeps Sail home (job.return) and the crew's Crystal Run (job.raid.crystals, authored in " +
-                                 "voyage_slice.json); Milestone 2 adds the Salvage voyages (job.salvage.drift). Add a template id here to open that job.")]
-        string[] openJobs = { VoyageRules.ReturnJobId, CrystalRunJobId, SalvageJobId };
+        [SerializeField, Tooltip("The job templates that still sail while jobs are locked (VoyageJob.TemplateId). Sail home " +
+                                 "(job.return) and the Salvage voyages (job.salvage.drift). The Crystal Run (job.raid.crystals) " +
+                                 "was taken off the board on 2026-11-29 (Shombith: \"Remove the Crystal Ark mission\"); its " +
+                                 "named-voyage replacements, the Heist and the Leviathan, sail as named voyages. Add a template " +
+                                 "id here to open that job.")]
+        string[] openJobs = { VoyageRules.ReturnJobId, SalvageJobId };
 
-        /// <summary>The Milestone 1 crew voyage, Crystal Run (Shombith, 2026-11-16: steal elemental crystals on the way).</summary>
+        /// <summary>The Milestone 1 crew voyage, Crystal Run (Shombith, 2026-11-16: steal elemental crystals on the way).
+        /// Off the board since 2026-11-29 (Shombith: "Remove the Crystal Ark mission"); the id stays, saved records name it.</summary>
         public const string CrystalRunJobId = "job.raid.crystals";
+
+        /// <summary>The Heist voyages' type (Shombith, 2026-11-29: steal a rival Ark's heart, in place of the Crystal Run).</summary>
+        public const string HeistJobId = "job.heist.heart";
+
+        /// <summary>The Leviathan voyages' type: the Hunter's kaiju job, sailed as named voyages (Shombith, 2026-11-29).</summary>
+        public const string LeviathanJobId = "job.hunt.kaiju";
 
         /// <summary>The Milestone 2 Salvage voyages' type (Shombith, 2026-11-24: collect loose crystals), beside Crystal
         /// Run, which stays as it was.</summary>
@@ -454,6 +471,40 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0.2f, 1f), Tooltip("A rival Ark's hull length against the squad's Ark (she is a smaller ship).")]
         float rivalArkScale = 0.7f;
 
+        [Header("Voyage - Heist (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 1; Shombith 2026-11-29)")]
+        [SerializeField, Tooltip("What a Heist asks at each difficulty, 1 first: seconds her heart may stay in her before her " +
+                                 "crew sails her off (the clock stops while it is out of her), seconds a dropped heart floats " +
+                                 "before it flies home to her, and the crystals her hold spills when the heart is banked.")]
+        VoyageHeistPlan[] heist = VoyageHeistPlan.Defaults();
+
+        [SerializeField, Range(10f, 200f), Tooltip("How close a seat flies to her heart (the omni crystal in her reactor " +
+                                                   "well), or to a loose heart, to take it, u.")]
+        float heistGrabRadius = 45f;
+
+        [SerializeField, Range(20f, 400f), Tooltip("How close the carrier brings the heart to the squad's own Ark to bank " +
+                                                   "it, u (from her centre).")]
+        float heistBankRadius = 160f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("A Heist's rival Ark's hull length against the squad's Ark. Full size, so " +
+                                                    "her mouth and tube fit every vessel that flies in for her heart.")]
+        float heistArkScale = 1f;
+
+        [SerializeField, Range(0f, 200f), Tooltip("The speed she hunts the carrier at once her heart is out of her, u/s " +
+                                                  "(0 = she stays at anchor; her escorts hunt either way).")]
+        float heistChaseSpeed = 40f;
+
+        [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
+        [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
+                                 "the Ark into, and the seconds it stands at the destination before it escapes.")]
+        VoyageLeviathanPlan[] leviathan = VoyageLeviathanPlan.Defaults();
+
+        [SerializeField, Range(50f, 1500f), Tooltip("How far the Leviathan smells the squad's trails, u: it goes for the " +
+                                                    "nearest squad trail prism within this reach before the Ark's plates.")]
+        float leviathanLureRadius = 420f;
+
+        [SerializeField, Range(100f, 1500f), Tooltip("How far behind the Ark the Leviathan wakes when she sets sail, u.")]
+        float leviathanWakeDistance = 600f;
+
         [Header("Voyage - Salvage's loose crystals (Shombith 2026-11-24: \"collect loose crystals\")")]
         [SerializeField, Min(0), Tooltip("Loose elemental crystals that drift through each cell of a voyage whose type " +
                                          "gathers (Salvage), before the difficulty's life: about one and a half times the goal per " +
@@ -541,6 +592,22 @@ namespace CosmicShore.ScriptableObjects
             foreach (var id in openJobs)
                 if (!string.IsNullOrEmpty(id) && id == job.TemplateId) return true;
             return false;
+        }
+
+        /// <summary>True when the named voyage <paramref name="voyageId"/> is grounded (<see cref="groundedVoyages"/>).</summary>
+        public bool IsGrounded(string voyageId)
+        {
+            if (string.IsNullOrEmpty(voyageId) || groundedVoyages == null) return false;
+            foreach (var id in groundedVoyages)
+                if (id == voyageId) return true;
+            return false;
+        }
+
+        /// <summary><see cref="IsGrounded"/> on the shipped settings; with no settings asset nothing is grounded.</summary>
+        public static bool Grounded(string voyageId)
+        {
+            var settings = Load();
+            return settings && settings.IsGrounded(voyageId);
         }
 
         /// <summary>True when the Ark escort may set sail (<see cref="lockEscort"/> off).</summary>
@@ -662,6 +729,16 @@ namespace CosmicShore.ScriptableObjects
         public float BountySpread => bountySpread;
         public float BountyLeaveSeconds => bountyLeaveSeconds;
         public float RivalArkScale => rivalArkScale;
+        /// <summary>What a Heist asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageHeistPlan Heist(int difficulty) => VoyageHeistPlan.At(heist, difficulty);
+        public float HeistGrabRadius => heistGrabRadius;
+        public float HeistBankRadius => heistBankRadius;
+        public float HeistArkScale => heistArkScale;
+        public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>What a Leviathan voyage asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageLeviathanPlan Leviathan(int difficulty) => VoyageLeviathanPlan.At(leviathan, difficulty);
+        public float LeviathanLureRadius => leviathanLureRadius;
+        public float LeviathanWakeDistance => leviathanWakeDistance;
         public float ArkCrawlCeiling => arkCrawlCeiling;
         public int DriftCrystalsPerCell => driftCrystalsPerCell;
         public float DriftClusterShare => driftClusterShare;

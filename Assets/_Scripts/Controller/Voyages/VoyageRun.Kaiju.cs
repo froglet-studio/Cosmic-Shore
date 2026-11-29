@@ -182,6 +182,10 @@ namespace CosmicShore.Gameplay
 
             public Ark Ark;
 
+            /// <summary>A meal the leash orders before the Ark's plates, or null for none (the Leviathan's lure: the
+            /// squad's own trail within its reach, VoyageRun.Leviathan). Unset, the leash orders plates only.</summary>
+            public System.Func<Fauna, Prism> Bait;
+
             sealed class Order
             {
                 public Prism Meal;
@@ -224,7 +228,8 @@ namespace CosmicShore.Gameplay
                 bool stale = !order.Meal || order.Meal.destroyed || !order.Meal.gameObject.activeInHierarchy;
                 if (!stale && Time.time < order.Next) return order.Meal;
                 order.Next = Time.time + MealRefreshSeconds;
-                order.Meal = null;
+                order.Meal = Bait?.Invoke(creature);
+                if (order.Meal) return order.Meal;
                 Ark.GetLiveHullPrisms(creature.transform.position, _hull);
                 foreach (var plate in _hull)
                 {

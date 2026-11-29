@@ -235,6 +235,11 @@ namespace CosmicShore.UI
             bool changed = _page != page;
             _page = page;
             if (page != Page.Sea) _sea.ExitFull(instant: true);
+            // The voyage page borrows the live map (Frogma Rev 152 B); any other page gives it back to the table.
+            if (page != Page.Voyage) _sea.Reclaim();
+            // Its LB / RB step the stops, so the hub leaves the shoulders to it there.
+            if (page == Page.Voyage) HubShoulders.Claim(this);
+            else HubShoulders.Release(this);
             _sea.Root.gameObject.SetActive(page == Page.Sea);
             _brief.Root.gameObject.SetActive(page == Page.Voyage);
             _ark.Root.gameObject.SetActive(page == Page.Ark);
@@ -276,6 +281,13 @@ namespace CosmicShore.UI
         {
             if (Open == null) return;
             _ark.BrowseVessels(Open, _difficulty);
+        }
+
+        /// <summary>Open Every archetype over the quay (See every archetype) for your seat of the open voyage.</summary>
+        public void BrowseArchetypes()
+        {
+            if (Open == null) return;
+            _ark.BrowseArchetypes(Open, _difficulty);
         }
 
         /// <summary>The words the board's pages share.</summary>
@@ -439,12 +451,18 @@ namespace CosmicShore.UI
             _riseT = 1f;
         }
 
+        void OnEnable()
+        {
+            if (_page == Page.Voyage) HubShoulders.Claim(this);
+        }
+
         void OnDisable()
         {
             // The window closed: a full-screen map comes home at once, and a picker closes.
             if (_sea != null) _sea.ExitFull(instant: true);
             if (_ark != null && _ark.PickerOpen) _ark.ClosePicker();
             if (CrewOpen) _crew.Close();
+            HubShoulders.Release(this);
         }
 
         void OnDestroy()
