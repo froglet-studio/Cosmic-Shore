@@ -22,7 +22,7 @@ namespace CosmicShore.UI
     /// <item><b>On the chart</b> (620 x 420, right): the lane from the port to the voyage's end, a ring per cell between,
     /// the length and the difficulty under it, Full screen in its corner. While the live HyperSea map stands behind it
     /// (<see cref="LiveMap"/>) the map draws the course.</item>
-    /// <item><b>The ask</b> (Rev 146 A, "Seat asks", picked by Shombith 2026-11-26, section 236): the giver and their
+    /// <item><b>The ask</b> (Rev 146 A, "Seat asks", picked by Shombith 2026-11-26, section 239): the giver and their
     /// faction, the giver's words, then "Bring me" and one row per asked seat: the archetype, the giver's reason, and at
     /// the right the squad's vessel that fills it, met fully or by half (<see cref="VoyageSeatFill"/>).</item>
     /// <item><b>Your crew says</b>: each seat's pilot, their line and their mood (<see cref="VoyageMood"/>); See every
@@ -36,7 +36,7 @@ namespace CosmicShore.UI
         public const float CardY = 30f, CardWidth = 230f, CardHeight = 420f, CardStep = 240f;
         public const int MaxCards = 5;
         public static readonly Rect Chart = new(1220f, 30f, 620f, 420f);
-        // Rev 146 A ("Seat asks", picked by Shombith 2026-11-26, section 236): the giver's words in two lines, then a row
+        // Rev 146 A ("Seat asks", picked by Shombith 2026-11-26, section 239): the giver's words in two lines, then a row
         // per asked seat (58 tall): the archetype, the giver's reason, and the squad vessel that fills it at the right.
         const float AskY = 470f, AskWidth = 1180f, QuoteY = 494f, QuoteHeight = 84f, BringY = 580f, RowY = 602f,
             RowHeight = 58f, ReasonX = 200f, CrewX = 1220f, CrewY = 531f, CrewStep = 56f, FootY = 829f, FootHeight = 56f,

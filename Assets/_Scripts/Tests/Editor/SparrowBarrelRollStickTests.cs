@@ -117,6 +117,40 @@ namespace CosmicShore.Tests
             Assert.AreEqual(1f, r.turns, 1e-5f, "a flick rolls once");
             Assert.Less(r.frames * Dt, 1.5f * RollSeconds, "and briskly, never a crawl");
         }
+
+        // ---- The phone roll: a held Barrel Roll card stands in for the right stick (Shombith, 2026-11-28).
+
+        static UnityEngine.Vector2 Roll(UnityEngine.Vector2 right, UnityEngine.Vector2 left, bool card) =>
+            CosmicShore.Gameplay.BarrelRollController.RollStick(right, left, card, 0.6f);
+
+        [Test]
+        public void HeldCardWithACentredThumbRollsRight()
+        {
+            var s = Roll(UnityEngine.Vector2.zero, new UnityEngine.Vector2(0.05f, 0.1f), true);
+            Assert.AreEqual(UnityEngine.Vector2.right, s);
+        }
+
+        [Test]
+        public void HeldCardRollsTheWayTheSteeringThumbPoints()
+        {
+            var s = Roll(UnityEngine.Vector2.zero, new UnityEngine.Vector2(-0.4f, 0.3f), true);
+            Assert.Less(s.x, 0f, "a thumb pushed left rolls left");
+            Assert.AreEqual(1f, s.magnitude, 1e-4f, "at full length, so any steer engages the roll");
+        }
+
+        [Test]
+        public void WithoutTheCardTheSteeringThumbNeverRolls()
+        {
+            var s = Roll(UnityEngine.Vector2.zero, new UnityEngine.Vector2(1f, 0f), false);
+            Assert.AreEqual(UnityEngine.Vector2.zero, s);
+        }
+
+        [Test]
+        public void APushedRightStickWinsOverTheCard()
+        {
+            var right = new UnityEngine.Vector2(0f, -0.9f);
+            Assert.AreEqual(right, Roll(right, new UnityEngine.Vector2(1f, 0f), true));
+        }
     }
 }
 #endif

@@ -592,8 +592,6 @@ namespace CosmicShore.UI
             };
         }
 
-        /// <summary>The Ark escort as the board offers it: its title and line at the last picked difficulty, its course, and,
-        /// before it sails, Set sail at the difficulty picked on the voyage page (its own 1-9).</summary>
         /// <summary>The named escort voyages (Milestone 2) that set out from <paramref name="here"/>.</summary>
         static List<NamedVoyage> NamedEscortsFrom(VoyageContent content, string here)
         {
@@ -621,6 +619,8 @@ namespace CosmicShore.UI
             return offer;
         }
 
+        /// <summary>The Ark escort as the board offers it: its title and line at the last picked difficulty, its course, and,
+        /// before it sails, Set sail at the difficulty picked on the voyage page (its own 1-9).</summary>
         VoyageBoard.Offer EscortOffer(VoyageContent content, VoyageLines lines, ArkEscortSO escort, int difficulty,
             IReadOnlyList<string> course, bool sail, bool locked = false)
         {

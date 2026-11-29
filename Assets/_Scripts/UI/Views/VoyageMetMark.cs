@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// How well a vessel meets an asked seat (Frogma Rev 146 A, Docs/MENU_REDESIGN_B.md section 236): one thin ring in
+    /// How well a vessel meets an asked seat (Frogma Rev 146 A, Docs/MENU_REDESIGN_B.md section 239): one thin ring in
     /// <see cref="Graphic.color"/> with a dot inside it, whole when the seat is met fully (the vessel's primary), its left
     /// half when met by half (a second or third archetype), none when it is not met. Fills its rect; never takes a press.
     /// </summary>

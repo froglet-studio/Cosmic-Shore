@@ -5,7 +5,12 @@ the Port mockup canvas (`https://claude.ai/artifact/KtM3MAtYnrwu9biej4uXuM`, fil
 `project/SquadFocus.dc.html`). **`Docs/STYLE_FOUNDATION.md` v0.3.3 is the authority.** Where the
 mockup and the spec disagree, the spec wins, and the disagreement is recorded in §5 of this document.
 
-**Mockups from item 1 on live on their own canvas, "Frogma"**
+**Since 2026-11-28 the board is "Frogma v2"** (`https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq`, section 237): the
+first canvas reached claude.ai's 511-file cap, so the boards the game uses today moved to v2 and the first canvas is the
+read-only archive of every round to Rev 147; its copy is `Docs/MenuRedesignB/board-v1/`, v2's is `Docs/MenuRedesignB/board/`.
+Sections below that name "the canvas" before section 237 mean the archive.
+
+**Mockups from item 1 on lived on their own canvas, "Frogma"**, now the archive
 (`https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2`; "Froglet Design Board" on 2026-11-02, section 112, and "Menu Redesign B"
 before; renamed Frogma 2026-11-03, section 120). Each round is a section on its tab and sets of boards can be groups.
 The canvas is in tabs: **Menu Redesign** (the master tab: every round from Rev 3 to Rev 40, each old page a titled
@@ -9343,7 +9348,131 @@ The Toy Box grid is scaled to 0.84 under the taller Today card. Generator
 hand-off). Differs: the lens and banner show the kit sea, not a world frame; Shuffle is a button beside Back with its
 line; the Today lens is the toy's glyph. Offline render beside the board: `Docs/Look/toybox-rev145h_2026-11-25.jpg`.
 
-## 236. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
+## 236. Rev 147 mockups: the Maelstrom game set, Time / Mass-Space / Charge / all / curated squad, three ways (2026-11-28, picked A, built)
+
+**Asked** (Shombith, 2026-11-28): "there should be option to chose from time, mass-space or charge or all games which
+narrows down the number of matches in a maelstrom. So lets do this intensity 1 has 6 games, i2 8 games i3 9 games and i4
+all games of the selected category. The set should be random to select the games." and "add one more option for testing
+called curated squad maelstrom (Only squirrel, sparrow, thresher, swordfish, tiger moth and dolphin - their games can be
+played (all mass-space, time and charge games))". "Please get the UI approved before implementing."
+
+**On the canvas:** drawn on the first canvas (now Frogma (archive)), tab Menu Redesign A, "Rev 147 - Maelstrom: pick
+which games it deals"; all five boards moved to Frogma v2's Menu Redesign C tab (§237). Copies in
+`Docs/MenuRedesignB/board/R147*.dc.html` (v2) and `Docs/MenuRedesignB/board-v1/R147*.dc.html` (archive). Every option is the shipped Maelstrom configure window (Rev 4 column, §27, §33)
+with a game-set choice added; all three are live (press a choice, an intensity, Deal again).
+- **R147A (recommended):** a Games section at the top of the settings column, four chips (All, Time, Mass-Space, Charge,
+  each with its count) and a full-width TEST chip for the curated squad; each intensity node says how many games it deals;
+  the pool under the clip becomes "This Maelstrom deals", the dealt set, with DEAL AGAIN. Recommended because the choice
+  comes before intensity, every number is on the control that changes it, and the player sees the set before START.
+- **R147B:** the column keeps Intensity first; the game pool panel takes category tabs (and a Squad TEST tab) and lists
+  the whole category, lighting the dealt games.
+- **R147C:** one Games selector turned with LB / RB, and the curated squad as a TEST switch that overrides it.
+- **R147Compare:** the three pickers side by side, and the counts each choice deals at I1-I4 (from the pool on
+  bleeding-edge: 83 cards, 23 Time, 36 Mass-Space, 22 Charge, 2 Party; the curated squad 21: 6 Time, 9 Mass-Space,
+  6 Charge). **R147Notes:** the reading and the open decisions.
+
+**The reading drawn:** the set is dealt at random from the choice when the Maelstrom starts (6 / 8 / 9 / all), rounds are
+drawn from it by the existing bag, and the lobby intensity still caps each round's own roll. All games includes the Party
+cards (Scurry, Scarab Scramble).
+
+**Picked (Shombith, 2026-11-28): "Build A".** Built the same day: `MaelstromGameSet`, `MaelstromGameSets` (the
+rules), `MaelstromDataSO.Deal` / `GameSetSizes` / `CuratedSquad`, `MaelstromGameSetChip`, the panel's Games row,
+intensity counts and Deal again, the pool as "This Maelstrom deals", and the footer's set chip, authored by
+`author_menu_configure.py` (Games section above Intensity, the format rows two by two to give it room). Awaiting
+in-editor approval.
+
+**Differs from the build:** before this, the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
+`maelstrom_tiers.py`, 2026-11-16); this replaces them with a random set of the chosen category, so the build goes into
+Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
+`author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
+no Mass-Space game since Scurry became Party; Marionette and Gorge are not in the Maelstrom's `GameQueue`.
+
+## 237. Frogma v2: the boards the game uses, on a canvas of their own (2026-11-28)
+
+**Asked** (Shombith): "frogma is reaching the 512 file limit, create frogma v2 board in the same skill and move what we
+use in the game today to the new board, Once done. put this board in archive and skill pulls up the new board."
+
+**Why**: a claude.ai artifact version holds at most 511 files plus its page. The first canvas held 511 (the Design type's
+own files, the index and 460 boards); Rev 146 was drawn as three tall boards to fit.
+
+**The canvases**
+- **Frogma v2**, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq: the board every Frogma skill opens from now on. It
+  launches on the Style Guide tab. Copy: `Docs/MenuRedesignB/board/`.
+- **Frogma (archive)**, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2: the first canvas, renamed and left as it was.
+  Every tab, round and option up to Rev 147 stays there. Nothing is published to it again. Copy:
+  `Docs/MenuRedesignB/board-v1/` (was `board/`).
+- Round numbers go on from the archive's: the next round is Rev 148 (`frogma.py next-rev` keeps a floor at 147), so a
+  section citing "Rev N" always names one board.
+
+**What moved (200 boards, 12 tabs)**: the picked or built option of each round, with its notes board; unpicked options,
+compare boards and rounds still waiting on a pick stayed on the archive.
+- Style Guide: all 11 boards. Menu Redesign: all 91 item 0-14 boards (built 2026-10-15), laid out as they were.
+- Menu Redesign A (colour sets): Rev 112 D and notes, Rev 51 Applied and Loading (the repaint), Rev 127 D and notes.
+- Portrait: Rev 63 B, Rev 72 (the storyboard of what is built), Rev 76 A (fade through, built), Rev 78 Glide, with notes.
+- Ark: Rev 67 Ark, Rev 99 C, Rev 104 B, Rev 105 B, Rev 109 B, Rev 110 B, with notes.
+- Voyages: Rev 138 (the shell, built in three stages), Rev 146 A, Rev 134's in-voyage screens and the world (approved
+  "in game" and built; Board, Seats, Pilots and Party are Rev 138's now), Rev 137 rivals.
+- Voyages playtest: Rev 115 A and all of Rev 120 (B on every in-game screen, built; it replaced Rev 116 A).
+- Loading Screens: Rev 91 F with the bar and notes, Rev 94 C. Quests: Rev 107 D. What's New: Rev 121 C and Settings.
+- Game Cards: Rev 128 E (the Poster) and Rev 129's row, with notes. Toy Box: Rev 144 G and Rev 145 H.
+- Menu Redesign C: Rev 147 (the Maelstrom game set: Time, Mass-Space, Charge, all, or the curated squad), drawn on the
+  first canvas the same day by another session while the move ran, waiting on a pick; all five boards moved, so the round
+  continues on v2.
+- Left on the archive only: the tool tabs (Compute Console, Froglet Analytics, Fleet Codex, Launch Console, Frogma Website,
+  Game Mode Codex), Ark Rev 139-141, Game Cards Rev 130-132 and Toy Box Rev 142-143 (no pick recorded), and every
+  superseded round (Rev 51 A, 54, 133, 135, 136, 116, ...). Bring one back by reading it from the archive and adding it to
+  v2 as a new round.
+
+**Layout**: the Style Guide and Menu Redesign tabs keep their old positions and sections; every other tab is laid out
+again, one section per round, oldest first, three boards to a row. Images were copied into v2's own asset store and the
+boards point at the copies.
+
+
+## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29; Shombith picked A, built)
+
+**Asked (Shombith, 2026-11-28):** "I want to create a new tester whats new updated or added kind of a tool ... it should
+be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge. Pull up
+frogma and show me the layouts of how you would represent it. The tester can mark unmark or remove a report as well.
+There is no version but time and pushed by whom and what this changes where this changes. Mainly should focus on
+essentials rather than small bug fixes."
+
+**On the canvas:** a new tab, Tester What's New, round "Rev 148". Copies in `Docs/MenuRedesignB/board/R148*.dc.html`,
+drawn by `Docs/MenuRedesignB/rounds/r148_tester_whats_new.py` from the real merges into bleeding-edge of 24-29 Nov. Each
+option is the window floating over the Unity editor, in the editor's dark skin and `FrogletEditorPalette`'s colours
+(not the game's UI kit: it never ships). All three are interactive (Essentials / Everything / Removed, Mark, Remove,
+Restore, Mark all new).
+- **Compare:** the greeting when Unity opens (shared by all three: once per editor start, only when an essential or a
+  fix landed since the tester last looked; Show me / Later), and one change drawn by each option as new, marked and removed.
+- **A, Feed (recommended):** one column by day; each card carries kind, time, who, what it changes, where, a Try it line
+  and the PR; the day's fixes fold into one line. Recommended because nothing needs a second click.
+- **B, Inbox:** the list on the left, the selected change in full on the right (what, where, try it, Open the pull request).
+- **C, By place:** grouped by where in the game it changes (Vessels, Games, Menu, Look, Tools), one line each, opened by a click.
+- **Notes:** the reading, where each field comes from, and the decisions below.
+
+**The reading:** one entry is one merge into bleeding-edge. Who is the merger named through `Docs/TEAM.json` (branches
+are authored by Claude sessions). Kind comes from the PR title's conventional type: feat and tune are Essentials (the
+default view), fix folds away, docs / chore / skills / tools scopes show only under Everything. Where is the swim lane
+the changed paths fall in (`lanes.json`). Mark means tried; Remove hides an entry for that tester only; both stay in
+EditorPrefs on the tester's machine.
+
+**Open:** who is greeted (every person who opens the project, or only those who switch it on); a "Try it" line in the PR
+template so entries can say where to go (no PR carries one today).
+
+**Differs from the build:** nothing is built. The picked option becomes an editor window under
+`FrogletTools > Testing > What's New` (`Docs/TOOLING.md`), Shombith's tooling area.
+
+**Picked (Shombith, 2026-11-28):** "Lets do A".
+
+**Built (2026-11-29, `claude/project-thread-lrazl1`):** `FrogletTools > QA > What's New` (`Assets/_Scripts/Editor/QA/`:
+`TesterWhatsNewWindow` draws the Feed, `TesterWhatsNewFeed` turns the bleeding-edge log into changes and holds the rules,
+`TesterWhatsNewSource` fetches and reads off the main thread, `TesterWhatsNewState` keeps the tester's marks, removals and
+last look in EditorPrefs, `TesterWhatsNewStartup` and `TesterWhatsNewGreeting` are the start-up greeting). Under the QA
+section, not a new Testing one. Differs from the board: no avatar circles (the name only); "What it changes" shows the merge
+message's lines after the title, which a GitHub merge rarely has, so most cards are the title alone; "Try it" shows only
+when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 239. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
 
 **Asked** (Shombith, 2026-11-26, through the project coordinator): redesign the Voyages UI wherever roles touch it (the
 Vessels page, the seat picker, the class tags and the givers' recommendations), drawn on Frogma first. The roles board is
@@ -9353,7 +9482,7 @@ are ARCHETYPES; each vessel has a primary, a secondary and sometimes a tertiary 
 classes.
 
 **On the canvas**: tab Voyages, "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways";
-copies `Docs/MenuRedesignB/board/R146*.dc.html`, generator `Docs/MenuRedesignB/rounds/r146_voyages_roles.py <root> 146`.
+copies `Docs/MenuRedesignB/board-v1/R146*.dc.html` (the picked A is also on Frogma v2, `board/R146A.dc.html`), generator `Docs/MenuRedesignB/rounds/r146_voyages_roles.py <root> 146`.
 The canvas held 508 of its 512 files, so each option is ONE tall board (1920 x 3240: the quay, Your Ark, Vessels from
 Seat 2, stacked); the compare and notes boards stay here (`--with-notes` writes them). The picked Rev 138 screens are kept;
 only what the classes did is redrawn, and difficulty is 1-9 (Rev 138's four-step sea bar is gone). The ask and fit rule
@@ -9406,14 +9535,15 @@ voyages."
   "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
   leads with), the fit change in the bar and "TAKE <VESSEL>".
 
-## 237. Rev 148 mockups: choosing a seat's vessel, its pilot, and the archetypes, drawn new, four ways (2026-11-28, awaiting a pick)
+## 240. Rev 148 (archive canvas) mockups: choosing a seat's vessel, its pilot, and the archetypes, drawn new, four ways (2026-11-28; B picked, redrawn as Rev 149)
 
 **Asked** (Shombith, 2026-11-28, through the project coordinator): "The UI screens for selecting the vessel or the pilot or
 watching archetypes completely bugged need completely new UI mockups with different variations for this one." Mockups
 first; nothing is built until one is picked.
 
-**On the canvas**: tab Voyages, "Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new -
-four ways"; copies `Docs/MenuRedesignB/board/R148*.dc.html`, generator `Docs/MenuRedesignB/rounds/r148_voyage_picks.py
+**On the canvas**: the archive canvas (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), published minutes after Frogma v2
+opened, so its number collides with v2's Rev 148 (section 238); tab Voyages, "Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new -
+four ways"; copies `Docs/MenuRedesignB/board-v1/R148*.dc.html`, generator `Docs/MenuRedesignB/rounds/r148_voyage_picks.py
 <root> 148`. One board per screen (the canvas had 46 free files): Compare and Notes on the first row, then one row per
 option in its group (Vessels, Pilots, Archetypes). The same content on every board: Seat 2 (Rook) on The Glassmere
 Shatter, asked for a Harraser; the Squirrel and Karenth Amberweaver in the seat now; focused Starling, Zeko Mirethorn and
@@ -9434,3 +9564,26 @@ layout for every device.
 **Differs from the build**: the built Vessels page (Rev 146 A on Rev 138's Vessels E) draws hulls about 120 px wide on
 a dark two-band floor with names cut short and the archetype tabs at the foot of the page; the built pilot picker leaves
 half its panel empty. Every option replaces both pages and adds an archetypes screen of its own.
+
+**Picked (Shombith, 2026-11-29)**: "I like the 3 vessel line up UI that we have right now but after clicking that we can do B
+but do not use leads with this that use the word primary and secondary and tertiary. Use the new frogma v2 board." Redrawn
+on Frogma v2 as Rev 149 (section 241).
+
+## 241. Rev 149 mockups: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary (2026-11-29, awaiting board approval)
+
+**Asked** (Shombith, 2026-11-29): keep the three-vessel line-up of Your Ark as built; pressing a seat opens Rev 148 B
+(section 240); never "leads with": name archetypes as primary, secondary and tertiary; draw it on Frogma v2.
+
+**On the canvas**: Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), tab Voyages, "Rev 149 - Voyages: after
+the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary"; boards `R149Vessels`,
+`R149Pilots`, `R149Archetypes`, `R149Notes`, copies `Docs/MenuRedesignB/board/R149*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r149_voyage_picks_b.py <root> 149` (Rev 148 B with the words changed; `r149_blob_map.json`
+maps the archive's image ids to their Frogma v2 copies, 15 of them copied over for this round).
+- Vessels: the detail lists each archetype as primary, secondary or tertiary, and the fit line says "Harraser is its
+  primary: meets the ask" or "... its secondary: half the ask".
+- Archetypes: each card counts "N primary · M secondary or tertiary"; the detail lists Primary vessels and Secondary or
+  tertiary ones; Zoner says "No vessel has it as primary yet".
+- Pilots: unchanged from Rev 148 B.
+
+**Differs from the build**: the built Vessels page and pilot picker are replaced by these; Your Ark stays as built.
+
