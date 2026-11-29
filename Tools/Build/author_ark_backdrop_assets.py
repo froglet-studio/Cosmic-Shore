@@ -9,7 +9,13 @@ Writes (and with --check, compares; fails when a clip or a referenced script is 
     Assets/_Graphics/Video/Ark/*.mp4.meta                     VideoClip importers, transcoding off (the clips play as encoded)
     Assets/_Scripts/ScriptableObjects/Toys/ArkBackdropConfigSO.cs.meta, Assets/_Scripts/UI/Elements/Ark/ArkBackdrop.cs.meta
 
-SQUADS has no clip since the quick Ark rework (Shombith, 2026-11-29; Docs/MENU_REDESIGN_B.md section 246): its hangar clips,
+Since Round 2 (Shombith, 2026-11-29: "quick still backgrounds, one per tab"; Docs/MENU_REDESIGN_B.md section 247) a room
+may show a STILL instead of clips: Assets/_Graphics/Ark/Stills/ark_<tab>.jpg, from the drafts in the project files
+(ark-backgrounds/, scene source in source/scenes.js). CONVERTER's still stands behind the live combine (on a plane at
+the stage camera's far end, drawn with URP Unlit); SQUADS, ARTIFACTS and DECOR show theirs as the picture. PILOTS keeps
+its bench clips until its new design is picked.
+
+SQUADS had no clip since the quick Ark rework (Shombith, 2026-11-29; Docs/MENU_REDESIGN_B.md section 246): its hangar clips,
 the live vessels over them and the camera they needed are gone.
 
 The clips themselves are encoded by Docs/MenuRedesignB/rounds/r67_ark_backdrop_videos.py from the Frogma renders, and
@@ -35,7 +41,11 @@ PASS_SHADER = "Assets/_Graphics/Materials/Shaders/UI/ArkPass.shader"   # the Hyp
 PASS_SECONDS = 0.5        # a pass from one room to another (Shombith, 2026-11-13: "the pass can be .50s")
 PASS_STYLES = (0, 1, 2)   # membrane, ripple, caustic veil, picked at random per change until one is final
 DISSOLVE_SECONDS = 0.3    # the pier's own runs: at rest, the conversion, the Omni made
-ROOM = {"Hangar": 1, "Pier": 2, "Artifacts": 3, "Bench": 4}
+ROOM = {"Hangar": 1, "Pier": 2, "Artifacts": 3, "Bench": 4, "Decor": 5}
+STILL_DIR = "Assets/_Graphics/Ark/Stills"
+STILLS = (("ark_converter.jpg", "Pier"), ("ark_squads.jpg", "Hangar"), ("ark_artifacts.jpg", "Artifacts"),
+          ("ark_decor.jpg", "Decor"))
+URP_UNLIT = "650dd9526735d5b46b79224bc6e94025"   # Universal Render Pipeline/Unlit (the package's fixed guid)
 RUN = {"loop": 0, "convert": 1, "done": 2, "pickup": 3, "held": 4, "putdown": 5}
 DOMAIN = {"Jade": 1, "Ruby": 2, "Gold": 4}
 SETS = ("Nocturne", "Photic", "DartFrog")
@@ -50,7 +60,6 @@ def clips():
     out = []
     for run in ("loop", "convert", "done"):
         out.append((f"converter_Nocturne_{run}.mp4", "Pier", run, "Nocturne", None))
-    out.append(("artifacts_Nocturne_loop.mp4", "Artifacts", "loop", "Nocturne", None))
     for run in ("loop", "pickup", "held", "putdown"):     # PILOTS: the crew PDA on the hangar's workbench (section 191)
         out.append((f"bench_Nocturne_{run}.mp4", "Bench", run, "Nocturne", None))
     return out
@@ -78,6 +87,9 @@ def asset_text():
     domain: {DOMAIN.get(d, 1)}
     anyDomain: {0 if d else 1}
     clip: {{fileID: 32900000, guid: {guid(VIDEO_DIR + '/' + f)}, type: 3}}""")
+    stills = "".join(f"""  - room: {ROOM[room]}
+    texture: {{fileID: 2800000, guid: {guid(STILL_DIR + '/' + f)}, type: 3}}
+""" for f, room in STILLS)
     return f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
@@ -94,11 +106,129 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   clips:
 {chr(10).join(rows)}
+  stills:
+{stills}  stillShader: {{fileID: 4800000, guid: {URP_UNLIT}, type: 3}}
   textureSize: {{x: 1920, y: 1080}}
   passShader: {{fileID: 4800000, guid: {guid(PASS_SHADER)}, type: 3}}
   passSeconds: {PASS_SECONDS}
   passStyles:{"".join(chr(10) + "  - " + str(x) for x in PASS_STYLES) if PASS_STYLES else " []"}
   dissolveSeconds: {DISSOLVE_SECONDS}
+"""
+
+
+def still_meta(path):
+    """A room still: a plain 2D texture, no mipmaps (it is only ever drawn full screen), clamped, 2048 max."""
+    return f"""fileFormatVersion: 2
+guid: {guid(path)}
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {{}}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {{x: 0.5, y: 0.5}}
+  spritePixelsToUnits: 100
+  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 0
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable: {{}}
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
+
+
+def folder_meta(path):
+    return f"""fileFormatVersion: 2
+guid: {guid(path)}
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {{}}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
 """
 
 
@@ -181,6 +311,11 @@ def outputs():
     for f, *_ in clips():
         p = VIDEO_DIR + "/" + f
         out[p + ".meta"] = video_meta(p)
+    out["Assets/_Graphics/Ark.meta"] = folder_meta("Assets/_Graphics/Ark")
+    out[STILL_DIR + ".meta"] = folder_meta(STILL_DIR)
+    for f, _ in STILLS:
+        p = STILL_DIR + "/" + f
+        out[p + ".meta"] = still_meta(p)
     return out
 
 
@@ -193,12 +328,18 @@ def validate():
         if os.path.isdir(os.path.join(REPO, VIDEO_DIR)) else []
     for f in stray:
         errors.append(f"{VIDEO_DIR}/{f} is not a backdrop this config names (ship it in the table or delete it)")
+    for f, _ in STILLS:
+        if not os.path.exists(os.path.join(REPO, STILL_DIR, f)):
+            errors.append(f"still {STILL_DIR}/{f} is missing (the room stills, project files ark-backgrounds/)")
+    if os.path.isdir(os.path.join(REPO, STILL_DIR)):
+        for f in sorted(set(os.listdir(os.path.join(REPO, STILL_DIR))) - {f for f, _ in STILLS} - {f + ".meta" for f, _ in STILLS}):
+            errors.append(f"{STILL_DIR}/{f} is not a still this config names (ship it in the table or delete it)")
     so = open(os.path.join(REPO, SO_CS)).read() if os.path.exists(os.path.join(REPO, SO_CS)) else ""
-    for member, value in (("Bench", ROOM["Bench"]), ("PickUp", RUN["pickup"]), ("Held", RUN["held"]), ("PutDown", RUN["putdown"])):
+    for member, value in (("Bench", ROOM["Bench"]), ("Decor", ROOM["Decor"]), ("PickUp", RUN["pickup"]), ("Held", RUN["held"]), ("PutDown", RUN["putdown"])):
         if not re.search(r"\b" + member + r"\s*=\s*" + str(value) + r"\s*,", so):
             errors.append(f"the asset writes {member} = {value}, which ArkBackdropConfigSO's enums do not declare")
     for field in ("clips", "textureSize", "room", "run", "colourSet", "domain", "anyDomain", "clip", "passShader",
-                  "passSeconds", "dissolveSeconds", "passStyles"):
+                  "passSeconds", "dissolveSeconds", "passStyles", "stills", "texture", "stillShader"):
         if not re.search(r"\b" + field + r"\s*[;=]", so):
             errors.append(f"the asset writes '{field}', which ArkBackdropConfigSO does not declare")
     if not os.path.exists(os.path.join(REPO, PASS_SHADER)):
