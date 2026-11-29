@@ -1,0 +1,112 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"./package/build/three.module.js","three/addons/":"./package/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+
+// One vessel's flipbook: an idle loop and one clip per element, each frame in two layers
+// (hull without the domain parts; the domain parts alone in white, tinted in game).
+const W = 256, H = 192, COLS = 8;
+const ELEMENTS = ['Mass', 'Charge', 'Space', 'Time'];
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+function slotOf(name) {
+  const n = (name || '').toLowerCase();
+  if (n.startsWith('domain') || n.startsWith('accent')) return 'domain';
+  if (n.startsWith('window') || n.startsWith('windsheild') || n.startsWith('windshield')) return 'window';
+  if (n.startsWith('engine') || /^n(\.|$)/.test(n)) return 'engine';
+  return 'body';
+}
+// Greys only: every colour the game shows comes from the colour set, so the hull layer is shade, not paint.
+const GREY = {body: 0x5a5f66, window: 0xd8dde2, engine: 0xf2f2f2, domain: 0xffffff};
+
+function poseOf(root, mixer, clip) {
+  mixer.stopAllAction();
+  if (clip) { const a = mixer.clipAction(clip); a.reset().play(); mixer.setTime(0); }
+  const pose = new Map();
+  root.traverse(n => { if (n.isBone) pose.set(n.uuid, {q: n.quaternion.clone(), p: n.position.clone(), s: n.scale.clone()}); });
+  mixer.stopAllAction();
+  return pose;
+}
+function apply(root, a, b, w) {
+  root.traverse(n => {
+    if (!n.isBone) return;
+    const A = a.get(n.uuid), B = b.get(n.uuid);
+    if (!A || !B) return;
+    n.quaternion.copy(A.q).slerp(B.q, w);
+    n.position.copy(A.p).lerp(B.p, w);
+    n.scale.copy(A.s).lerp(B.s, w);
+  });
+}
+
+window.flip = async (url, opts) => {
+  const o = await new FBXLoader().loadAsync(url);
+  const mixer = new THREE.AnimationMixer(o);
+  const clips = o.animations;
+  const find = (...keys) => { for (const k of keys) { const c = clips.find(c => c.name.toLowerCase().split('|').pop().includes(k)); if (c) return c; } return null; };
+  const rest = poseOf(o, mixer, find('rest') || clips.find(c => c.duration < 0.1) || null);
+  const P = k => { const c = find(...k); return c ? poseOf(o, mixer, c) : rest; };
+
+  // Materials: one set per pass; the hidden slots still write depth so they hide what is behind them.
+  const meshes = [];
+  o.traverse(n => { if (n.isMesh) { n.frustumCulled = false; meshes.push(n); } });
+  const mats = {hull: {}, dom: {}};
+  for (const slot of ['body', 'window', 'engine', 'domain']) {
+    const lit = new THREE.MeshStandardMaterial({color: GREY[slot], roughness: slot === 'window' ? 0.15 : 0.55,
+      metalness: slot === 'body' ? 0.35 : 0.1, emissive: slot === 'engine' ? 0x606060 : 0x000000});
+    const hide = new THREE.MeshBasicMaterial({colorWrite: false});
+    mats.hull[slot] = slot === 'domain' ? hide : lit;
+    mats.dom[slot] = slot === 'domain' ? lit : hide;
+  }
+  for (const m of meshes) {
+    const src = Array.isArray(m.material) ? m.material : [m.material];
+    m.userData.slots = src.map(x => slotOf(x.name));
+    for (const mat of [...Object.values(mats.hull), ...Object.values(mats.dom)]) mat.skinning = true;
+  }
+  const dress = pass => { for (const m of meshes) { const arr = m.userData.slots.map(s => mats[pass][s]); m.material = arr.length === 1 ? arr[0] : arr; } };
+  const morph = (el, w) => { for (const m of meshes) { const d = m.morphTargetDictionary; if (!d) continue;
+    for (const k in d) m.morphTargetInfluences[d[k]] = k.toLowerCase() === (el || '').toLowerCase() ? w : 0; } };
+
+  // Frame the hull: centred, its longest side filling the frame from a three-quarter view.
+  const scene = new THREE.Scene();
+  const pivot = new THREE.Group(); scene.add(pivot); pivot.add(o);
+  o.rotation.x += (opts.rx || 0) * Math.PI / 180; o.rotation.z += (opts.rz || 0) * Math.PI / 180;
+  apply(o, rest, rest, 0); o.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const r = size.length() / 2;
+  o.position.sub(c);
+  pivot.rotation.set(0, (opts.yaw || 0) * Math.PI / 180, 0);
+  const cam = new THREE.PerspectiveCamera(28, W / H, r * 0.05, r * 20);
+  const pitch = (opts.pitch ?? 20) * Math.PI / 180, dist = r / Math.tan(14 * Math.PI / 180) * (opts.fill || 0.7);
+  cam.position.set(0, Math.sin(pitch) * dist, Math.cos(pitch) * dist); cam.lookAt(0, 0, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x303338, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-1, 2, 1.5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(1.5, 0.5, -2); scene.add(rim);
+
+  // Clips: the idle loop, then one per element.
+  const beat = (opts.beat && opts.beat.map(k => P([k]))) || null;
+  const idleA = beat ? beat[0] : rest, idleB = beat ? beat[1] : P(['speedup']);
+  const idleW = beat ? 1 : 0.35;
+  const frames = [];
+  const IDLE = 12, EL = 8;
+  for (let i = 0; i < IDLE; i++) frames.push({a: idleA, b: idleB, w: idleW * (0.5 + 0.5 * Math.sin(i / IDLE * 2 * Math.PI)), el: null, m: 0});
+  const elPose = opts.elPose || {};
+  const gen = {Mass: ['pitchup'], Charge: ['speedup', 'flare'], Space: ['rollright'], Time: ['yawleft', 'curl']};
+  for (const el of ELEMENTS) {
+    const target = P(elPose[el] ? [elPose[el]] : gen[el]);
+    for (let i = 0; i < EL; i++) { const bell = Math.sin((i + 0.5) / EL * Math.PI); frames.push({a: rest, b: target, w: bell, el, m: bell * (opts.morph ?? 0.7)}); }
+  }
+  const atlas = pass => { const cv = document.createElement('canvas'); cv.width = W * COLS; cv.height = H * Math.ceil(frames.length / COLS);
+    const g = cv.getContext('2d');
+    frames.forEach((f, i) => { apply(o, f.a, f.b, f.w); morph(f.el, f.m); dress(pass); o.updateMatrixWorld(true);
+      renderer.render(scene, cam); g.drawImage(renderer.domElement, (i % COLS) * W, Math.floor(i / COLS) * H); });
+    return cv.toDataURL('image/png'); };
+  return {hull: atlas('hull'), dom: atlas('dom'), frames: frames.length, idle: IDLE, clip: EL,
+          clips: clips.map(c => c.name), morphs: meshes.flatMap(m => Object.keys(m.morphTargetDictionary || {}))};
+};
+window.ready = true;
+</script></body></html>

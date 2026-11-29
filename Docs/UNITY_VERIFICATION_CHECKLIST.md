@@ -77,6 +77,14 @@ multiplayer packages the cloud session cannot fetch); never opened in Unity.
 - [ ] CONVERTER: the combine sits left of the Combine panel and below the tab row for the whole run, from four crystals to the Omni; nothing clips at any screen shape (16:9, 19.5:9, 4:3).
 - [ ] Make - / +: 1 up to the shortest balance; CONVERT with Make 3 takes 3 of each and Omni held goes up by 3 when the Omni forms.
 
+### 🔴 Squads 2D flipbooks (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 248.3. Compiled with `unity_refcompile` only (0 errors in changed files); never opened in Unity.
+- [ ] Ark > SQUADS > a squad: each hull on the pads is its rendered flipbook (not the old still); the Tiger Moth's wings beat, the others breathe.
+- [ ] Each ability burst plays that hull's element clip (its hull morph) with the ring and icon.
+- [ ] The domain parts take the squad's domain colour: change the domain chip (Jade, Ruby, Gold) and they change; wear another colour set and they follow it.
+- [ ] Manta, Squirrel and Serpent still show their stills; nothing is stretched (cells are 4:3).
+
 ### 🔴 Squads live hangar, Round 3 A (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248.2. Compiled with `unity_refcompile` only (0 errors in changed files); never opened in Unity.
