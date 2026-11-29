@@ -93,7 +93,7 @@ def title_band(root, key="Title", heading="Elemental converter",
 # The converter's overlay over Garrett's live combine (Round 2, section 248; Shombith, 2026-11-29: "the bleeding edge
 # convert animation in the middle with the omni crystal and then the C - combine panel how it is used. None of the
 # crystals should clip in the UI"): the picture is the combine, framed by ElementalConverterView inside its clearArea
-# (x 0.06-0.70, y 0.06-0.82 of the screen), so nothing is laid over it. The Combine panel stands on the right, past
+# (x 0.28-0.72, y 0.07-0.81 of the screen: centred, Shombith 2026-11-29 "on the middle of the screen"), so nothing is laid over it. The Combine panel stands on the right, past
 # PANEL_LEFT_MAX: the four balances, the Make amount with - and +, CONVERT, the omni held and the line.
 PANEL_W, PANEL_H, PANEL_RIGHT, PANEL_PAD = 440, 620, 56, 28
 PANEL_INNER = PANEL_W - 2 * PANEL_PAD
@@ -103,7 +103,7 @@ MAKE_Y, STEP = RULE_Y + 22, 48
 CONVERT_Y = MAKE_Y + STEP + 24
 OMNI_Y = CONVERT_Y + 80
 LINE_Y = OMNI_Y + 62
-PANEL_LEFT_MAX = 0.70           # ElementalConverterView.clearArea's right edge: the combine stays left of it
+PANEL_LEFT_MAX = 0.72           # ElementalConverterView.clearArea's right edge: the combine stays left of it
 FOOT_CEILING = 270              # kept for the self-test's name; the panel is not at the foot any more
 
 
@@ -317,7 +317,7 @@ SQUADS_SCREEN_WORDS = (
     + yfield("emptyLine", "No squad yet. Make one, and the Voyages tab sails it.")
     + yfield("fullLine", "You have 4 squads. Remove one first.") + yfield("readOnlyLine", "Only {owner} changes this seat.")
     + yfield("domainReadOnlyLine", "Only {owner} changes this squad's domain.")
-    + yfield("youName", "You") + yfield("newSquadName", "Squad {n}"))
+    + yfield("youName", "You") + yfield("newSquadName", "Squad {n}") + yfield("starterSquadName", "Strike Wing"))
 
 
 def squads_page(root, veiled=VEILED):
@@ -961,6 +961,8 @@ def validate(files):
     area = re.search(r"Rect clearArea = new\(([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f\)", src)
     assert area and float(area.group(1)) + float(area.group(3)) <= PANEL_LEFT_MAX + 1e-6, \
         "ElementalConverterView.clearArea reaches under the Combine panel"
+    assert abs(float(area.group(1)) + float(area.group(3)) / 2 - 0.5) < 0.01, \
+        "ElementalConverterView.clearArea is not centred on the screen: the combine plays off the middle"
     assert float(area.group(2)) + float(area.group(4)) <= 1 - 170 / 1080, "ElementalConverterView.clearArea reaches under the tab row"
     for retired in ("Dais", "Pad"):
         assert not A.doc_of(view, V(f"{retired}#rt"))[1], f"the retired {retired} is back (the converter is Garrett's live combine)"

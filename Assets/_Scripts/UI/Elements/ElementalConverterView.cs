@@ -84,8 +84,12 @@ namespace CosmicShore.UI
         [Tooltip("The part of the picture the combine stays inside, as fractions of it from the bottom left: clear of the " +
                  "tab row above and the Combine panel on the right (Round 2, Docs/MENU_REDESIGN_B.md section 248: \"None of " +
                  "the crystals should clip in the UI\"). The camera centres the combine in it and stands back until all of " +
-                 "it fits.")]
-        [SerializeField] Rect clearArea = new(0.06f, 0.06f, 0.64f, 0.76f);
+                 "it fits. Centred on the screen (Shombith, 2026-11-29: \"it should be happening on the middle of the screen\"), " +
+                 "so its right edge stops where the panel starts and its left edge mirrors it.")]
+        [SerializeField] Rect clearArea = new(0.28f, 0.07f, 0.44f, 0.74f);
+        [Tooltip("The least the camera frames, in omni radii: the woken omni's plates and effects reach past the radius " +
+                 "the player measures, so the dolly in stops here and the omni never fills the screen.")]
+        [SerializeField, Range(1f, 4f)] float omniFrameRadii = 2.2f;
 
         [Header("Layout")]
         [Tooltip("Title shown above the picture.")]
@@ -518,7 +522,7 @@ namespace CosmicShore.UI
             var area = clearArea;
             // The half-size the sphere may take, in the picture's height: the tighter of the two sides.
             float k = 2f * tan * Mathf.Max(0.05f, Mathf.Min(area.height * 0.5f, area.width * 0.5f * aspect));
-            float radius = framing * _frame;
+            float radius = framing * Mathf.Max(_frame, config ? config.OmniWorldRadius * omniFrameRadii : 0f);
             // A sphere's outline is wider than its radius at its distance: r / sqrt(d^2 - r^2) <= k.
             float distance = radius * Mathf.Sqrt(1f + 1f / (k * k));
             var c = area.center;

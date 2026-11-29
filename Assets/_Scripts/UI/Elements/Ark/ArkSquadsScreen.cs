@@ -100,6 +100,14 @@ namespace CosmicShore.UI
         [Tooltip("A new squad's name ({n}: its number). Empty takes the book's default.")]
         [SerializeField] private string newSquadName = "Squad {n}";
 
+        [Header("Starter squad")]
+        [Tooltip("A second squad every player gets once, beside the one they made (Shombith, 2026-11-29: \"there should be " +
+                 "two squads on default ... second with swordfish, tigermoth and thresher\"). Leader, Rogue One, Rogue Two.")]
+        [SerializeField] private VesselClassType[] starterVessels =
+            { VesselClassType.Swordfish, VesselClassType.TigerMoth, VesselClassType.Thresher };
+        [Tooltip("The starter squad's name. Empty takes the book's default.")]
+        [SerializeField] private string starterSquadName = "Strike Wing";
+
         [Inject] HostConnectionDataSO _host;
         [Inject] GameDataSO _gameData;
 
@@ -197,7 +205,51 @@ namespace CosmicShore.UI
                 return;
             }
             if (!Build()) return;
+            SeedStarters();
             Draw();
+        }
+
+        const string StarterSeededKey = "ark.squads.starter.v1";
+
+        /// <summary>
+        /// Once per player: with no squad, the first one (you and two wingmates, as New squad makes it); then the starter
+        /// squad on <see cref="starterVessels"/>, when the book has room. Seeded once, so a squad the player removes stays
+        /// removed.
+        /// </summary>
+        void SeedStarters()
+        {
+            var book = Book;
+            if (book == null) return;
+            bool changed = false;
+            if (book.Squads == null || book.Squads.Count == 0)
+            {
+                MakeSquad();
+                _level = ListLevel;
+                changed = true;
+            }
+            bool seeded = false;
+            try { seeded = PlayerPrefs.GetInt(StarterSeededKey, 0) == 1; } catch (System.Exception) { }
+            if (!seeded && book.CanAdd() && starterVessels is { Length: SavedSquad.SlotCount })
+            {
+                int active = book.ActiveIndex;
+                var slots = new SquadSlot[SavedSquad.SlotCount];
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    var v = _rules.VesselOf(starterVessels[i]);
+                    var slot = new SquadSlot(starterVessels[i], ElementOf(v, i == 0 ? Element.Charge : Element.Mass));
+                    slots[i] = i == 0 ? slot.WithMember(MyId, MyName) : slot.WithSeat(SquadSeat.Ai);
+                }
+                var squad = new SavedSquad(SquadBook.SanitizeName(starterSquadName, book.Squads.Count), slots[0], slots[1], slots[2]);
+                PilotLoadoutStore.GetCrew(_crew);
+                _ids.Clear();
+                foreach (var p in _crew) if (!string.IsNullOrEmpty(p.Id)) _ids.Add(p.Id);
+                squad.FillPilots(_ids);
+                book.Add(squad);
+                book.TrySetActive(active);   // the squad that sailed still sails
+                PlayerPrefs.SetInt(StarterSeededKey, 1);
+                changed = true;
+            }
+            if (changed) Saved();
         }
 
         public bool TryBack()
