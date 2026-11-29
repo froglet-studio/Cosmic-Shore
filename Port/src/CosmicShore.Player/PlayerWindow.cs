@@ -100,9 +100,13 @@ namespace CosmicShore.Player
             if (!StartHidden && !CheckShaders && StereoOutput.DesktopHasStereo(
                 StartPosition is { } origin ? (origin.x + _width / 2, origin.y + _height / 2) : null))
             {
-                StereoOutput.PreferX11();
-                _stereo = new StereoOutput { Enabled = StartStereo };
-                if (StartStereo) options = options with { IsVisible = false };
+                if (StereoOutput.TryPreferX11())
+                {
+                    _stereo = new StereoOutput { Enabled = StartStereo };
+                    if (StartStereo) options = options with { IsVisible = false };
+                }
+                else if (StartStereo)
+                    Console.Error.WriteLine("[stereo] Xwayland is unavailable. The picture stays 2D.");
             }
             RunOn(Window.Create(options));
         }

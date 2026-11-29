@@ -22,6 +22,8 @@ namespace CosmicShore.Player
         [DllImport(DeclareLib)] static extern int stereo_declare_x11(nint display, nuint window, int layout, int kind, uint subkind);
         [DllImport(DeclareLib)] static extern int stereo_remove_x11(nint display, nuint window);
         [DllImport(DeclareLib)] static extern int stereo_depth_x11_get_buffer_limits(nint display, nuint window, double bufferWidth, double shownWidth, out Limits limits);
+        [DllImport(X11Lib)] static extern nint XOpenDisplay(nint name);
+        [DllImport(X11Lib)] static extern int XCloseDisplay(nint display);
         [DllImport(X11Lib)] static extern int XFlush(nint display);
         [DllImport(X11Lib)] static extern int XGetGeometry(nint display, nuint drawable, out nuint root,
             out int x, out int y, out uint width, out uint height, out uint border, out uint depth);
@@ -91,8 +93,20 @@ namespace CosmicShore.Player
         static bool Flag(JsonElement output, string name) =>
             output.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
 
-        public static void PreferX11() =>
-            Silk.NET.GLFW.GlfwProvider.UninitializedGLFW.Value.InitHint((Silk.NET.GLFW.InitHint)0x00050003, 0x00060004);
+        public static bool TryPreferX11()
+        {
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"))) return false;
+            try
+            {
+                nint display = XOpenDisplay(0);
+                if (display == 0) return false;
+                XCloseDisplay(display);
+                Silk.NET.GLFW.GlfwProvider.UninitializedGLFW.Value.InitHint(
+                    (Silk.NET.GLFW.InitHint)0x00050003, 0x00060004);
+                return true;
+            }
+            catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return false; }
+        }
 
         public void SetEnabled(IView view, bool enabled)
         {
