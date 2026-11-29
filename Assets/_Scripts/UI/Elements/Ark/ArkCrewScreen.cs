@@ -122,7 +122,7 @@ namespace CosmicShore.UI
         Vector2 _fitFor = new(-1f, -1f);
         PilotSceneImage _scene;
 
-        RectTransform _facts, _actions, _give, _lore, _cards;
+        RectTransform _facts, _actions, _give, _lore, _cards, _moraleShade;
         TMP_Text _callsign, _name, _heritage, _faction, _class, _sight, _squad, _moraleMark, _empty, _page;
         TMP_Text _giveCaption, _giveNone, _loreCallsign, _loreName, _loreStory;
         VoyageRing _factionDot;
@@ -208,6 +208,8 @@ namespace CosmicShore.UI
 
         void Update()
         {
+            if (_moraleShade && _moraleShade.gameObject.activeSelf && !(morale && morale.IsOpen))
+                _moraleShade.gameObject.SetActive(false);
             if (_frame && transform is RectTransform room && room.rect.size != _fitFor)
             {
                 _fitFor = room.rect.size;
@@ -242,6 +244,12 @@ namespace CosmicShore.UI
             VoyageKit.Stretch(scene);
             scene.gameObject.AddComponent<RawImage>().raycastTarget = false;
             _scene = scene.gameObject.AddComponent<PilotSceneImage>();
+
+            // What the Crew morale page stands on while it is open: the pilot's scene, shaded.
+            _moraleShade = VoyageKit.Node("MoraleShade", transform);
+            VoyageKit.Stretch(_moraleShade);
+            VoyageKit.Block(_moraleShade, VoyageKit.Fade(_kit.Popup, 0.9f), hit: true);
+            _moraleShade.gameObject.SetActive(false);
 
             _frame = VoyageKit.Node("CrewScreen", transform);
             VoyageKit.Fit(_frame, Design);
@@ -610,7 +618,9 @@ namespace CosmicShore.UI
             if (!morale) return;
             _reading = _giving = false;
             if (!screenSwitcher) screenSwitcher = FindFirstObjectByType<ScreenSwitcher>(FindObjectsInactive.Include);
-            morale.Open(screenSwitcher);
+            if (_moraleShade) _moraleShade.gameObject.SetActive(true);
+            morale.transform.SetAsLastSibling();    // over the scene and its shade
+            morale.Open(screenSwitcher, _frame ? _frame.gameObject : null);
         }
 
         void OpenProfile()

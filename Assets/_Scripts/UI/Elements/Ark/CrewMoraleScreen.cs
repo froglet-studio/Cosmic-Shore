@@ -116,7 +116,6 @@ namespace CosmicShore.UI
         const int Columns = 4, TabCrew = 0, TabRequests = 1, TabFormer = 2, Steps = CrewMorale.Max;
         const float CardWidth = 287f, CardHeight = 334f, CardFace = 204f, StepX = 298f, StepY = 346f;
         const float SceneHeight = 230f, Pad = 28f, RestWidth = 330f, LetGoWidth = 300f;
-        const string BackdropName = "Backdrop";
 
         struct Item
         {
@@ -167,18 +166,18 @@ namespace CosmicShore.UI
         // ── Opening ──────────────────────────────────────────────────────────
 
         /// <summary>Open in the Pilots page's room: the page's own cells and caption are switched off until it closes.</summary>
-        public void Open(ScreenSwitcher switcher)
+        /// <summary>Opens the page in its room. <paramref name="under"/> is what the tab drew there (hidden until the
+        /// page closes); the tab's own ground stays, so the page stands on it.</summary>
+        public void Open(ScreenSwitcher switcher, params GameObject[] under)
         {
             _switcher = switcher;
             if (!Build()) return;
             if (!IsOpen)
             {
                 _hidden.Clear();
-                var page = transform.parent;
-                for (int i = 0; page && i < page.childCount; i++)
+                foreach (var child in under)
                 {
-                    var child = page.GetChild(i).gameObject;
-                    if (child == gameObject || !child.activeSelf || child.name == BackdropName) continue;
+                    if (!child || !child.activeSelf) continue;
                     child.SetActive(false);
                     _hidden.Add(child);
                 }
