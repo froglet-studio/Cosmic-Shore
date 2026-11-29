@@ -10938,3 +10938,27 @@ per shot); B removes the intro reel and plays the lines through the in-game radi
 **Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
 which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
 `Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.
+
+## 246. The quick Ark rework: Squads rebuilt in the engine, Artifacts locked (2026-11-29, Shombith)
+
+**Asked.** "we gotta scrap the converted, squads and artifact screen. the arks model has changed and I do not no longer
+want to go to the path where you take hours to render an image. We need to do this quickly ... the voyages need the ark
+and the squad quick." Artifacts: "Lock it for now" (picked on the thread's card). No Frogma round: built straight in the
+engine.
+
+**Built** (branch `claude/project-thread-fz6xbi`, PR into `ark-rework`):
+- **SQUADS** is `ArkSquadsScreen` (`Assets/_Scripts/UI/Elements/Ark/`), built at runtime over the window's ground (the
+  veil and the sea lines, as DECOR) with the Voyage window's kit (`VoyageKit`) and seat rules (`VoyageSeats`): the saved
+  squads in a column (the one that sails next marked, New squad, Remove squad with a second press), the active squad's
+  three seats (role, who flies it, the hull, vessel, pilot, element, artifact), and the pick strip under them (Vessel,
+  Pilot, Element, Artifact). A pick saves into the `SquadBook` the Voyages tab sails and fills its AI seats from. A new
+  squad is you on your last hull and two AI wingmates (no open seats: Shombith, 2026-11-16).
+- **Gone:** `SquadsPage`, `SquadSeatPlate`, `SquadVesselLayer`, `SquadRowView`, `SquadHangarSeat`, `SquadMateCard`,
+  `SquadNanobotSwap`, the three Photic hangar clips (9 MB) and `ArkBackdropConfigSO`'s hangar camera, vessel prefabs and
+  offline livery. `ElementalConverterView` no longer zooms a hangar or stands vessels on pads. `ArkView.prefab` lost
+  about 44,000 lines. Joining a friend's squad from the Ark is gone with the old page (the data and `SquadMembership`
+  stay); the Voyages lobby is where friends join.
+- **ARTIFACTS** is Locked like DECOR (`LOCKED_TABS`); its page and code stay for later.
+- **CONVERTER** and **PILOTS** are unchanged (Garrett's live combine; the crew PDA).
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The quick Ark rework".

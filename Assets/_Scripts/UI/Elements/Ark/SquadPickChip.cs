@@ -7,7 +7,7 @@ namespace CosmicShore.UI
     /// <summary>
     /// One choice in the Ark's Make squad picker (a vessel tile, a pilot, an element, an artifact, who flies a rogue seat) and
     /// one domain chip: a button with a word, an optional second line and picture, and a mark while it is the one picked.
-    /// <see cref="SquadsPage"/> fills a fixed pool of them and hides the ones it does not need.
+    /// ArkPilotsPage fills a fixed pool of them and hides the ones it does not need.
     /// </summary>
     public class SquadPickChip : MonoBehaviour
     {

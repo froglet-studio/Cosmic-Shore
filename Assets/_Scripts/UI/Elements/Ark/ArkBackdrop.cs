@@ -85,7 +85,7 @@ namespace CosmicShore.UI
         public VideoClip Current => _pending || _passing ? (_toDark ? null : Back.Clip) : (_frontDark ? null : Front.Clip);
 
         /// <summary>How far through its loop the clip is, 0..1 (the render's own loop time: the hangar clips' camera breathes
-        /// on it, and SquadVesselLayer moves its camera with it); -1 while nothing plays.</summary>
+        /// on it); -1 while nothing plays.</summary>
         public float LoopPhase
         {
             get

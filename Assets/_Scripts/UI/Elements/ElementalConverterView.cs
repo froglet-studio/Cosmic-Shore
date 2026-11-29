@@ -196,37 +196,22 @@ namespace CosmicShore.UI
         ArkRoom _room = ArkRoom.Pier;
         ArkBackdropRun _pierRun = ArkBackdropRun.Loop;
         ArkBackdropRun _benchRun = ArkBackdropRun.Loop;
-        SquadsPage _squads;
         ArkPilotsPage _pilots;
-        SquadVesselLayer _vessels;
-        ArkArtifactsPage _artifactsPage;
         int _lastTab = -1;
         // Seconds since CONVERT on the clip's clock, while the picture is the backdrop clip; -1 with no run on screen.
         float _runClock = -1f;
         int _landedShown;
         float _pulse = -1f;
         bool _fadingOut;   // the picture is passing into a tab with no room; hidden once it is dark
-        // The walk up to a picked seat's hull (Rev 141 A): the picture and its vessels scaled about the picture's centre and
-        // moved by this offset; both reset when the hangar is not the room.
-        float _zoomScale = 1f;
-        Vector2 _zoomOffset;
-        Vector2 _pictureBase;
-        bool _hasPictureBase;
 
         void Awake()
         {
             // The tabs first: the picture BuildUi makes starts hidden when another tab is already up.
             if (!arkTabs) arkTabs = GetComponentInChildren<ArkTabsView>(true);
             _backdropConfig = backdrops ? backdrops : ArkBackdropConfigSO.LoadDefault();
-            // The hangar's clip is the squad's domain.
-            _squads = GetComponentInChildren<SquadsPage>(true);
-            if (_squads) _squads.HangarChanged += ShowHangarBackdrop;
             // The bench's clip follows the crew PDA: lying, picked up, held, laid down (Rev 99 C).
             _pilots = GetComponentInChildren<ArkPilotsPage>(true);
             if (_pilots) _pilots.HeldChanged += HandlePdaHeld;
-            // GIVE TO A SEAT on the Artifacts tab carries on in the Squads tab: the next seat picked takes the artifact.
-            _artifactsPage = GetComponentInChildren<ArkArtifactsPage>(true);
-            if (_artifactsPage) _artifactsPage.GiveRequested += GiveToSeat;
             if (arkTabs)
             {
                 arkTabs.Changed += HandleTabChanged;
@@ -263,7 +248,6 @@ namespace CosmicShore.UI
             _active = false;
             if (arkTabs) arkTabs.OnScreenExit();
             if (_backdrop) _backdrop.Release();
-            if (_vessels) _vessels.Release();
             ReleaseTarget();
         }
 
@@ -275,18 +259,6 @@ namespace CosmicShore.UI
         bool PierLive => livePier || !UsesBackdrops;
         bool LivePicture => PierLive && _room == ArkRoom.Pier;
 
-        void GiveToSeat(string artifactId, string artifactName)
-        {
-            if (!arkTabs || !_squads) return;
-            for (int i = 0; i < 16; i++)
-            {
-                if (arkTabs.PageLogic(i) is not SquadsPage) continue;
-                arkTabs.Press(i);
-                if (arkTabs.IsShown(i)) _squads.BeginGive(artifactId, artifactName);
-                return;
-            }
-        }
-
         /// <summary>The tab's backdrop clip, in the worn colour set (and, for the hangar, the squad's domain), shown in the
         /// picture: by <paramref name="kind"/> from what is showing, in direction <paramref name="dir"/> along the tab row
         /// (the HyperSea pass, Docs/MENU_REDESIGN_B.md section 197). A no-op when there is no backdrop config or the Ark is
@@ -295,7 +267,6 @@ namespace CosmicShore.UI
         {
             if (!UsesBackdrops || !_active || !_pageShown || _room == ArkRoom.None)
             {
-                ShowVessels();   // hides them: another room, or no picture
                 return;
             }
             if (LivePicture)
@@ -307,7 +278,6 @@ namespace CosmicShore.UI
                     _surface.material = null;
                     _surface.texture = _target;
                 }
-                ShowVessels();
                 return;
             }
             EnsureBackdrop();
@@ -319,73 +289,11 @@ namespace CosmicShore.UI
                 _ => ArkBackdropRun.Loop,
             };
             var set = ColorTrace.Worn ? ColorTrace.Worn.name : string.Empty;
-            var domain = _squads && _squads.HasHangar ? _squads.HangarDomain : Domains.Jade;
+            var domain = Domains.Jade;
             var clip = _backdropConfig.Find(_room, run, set, domain);
-            if (!clip)
-            {
-                if (_vessels) _vessels.Hide();
-                return;
-            }
+            if (!clip) return;
             _backdrop.Show(clip, !PlaysOnce(run), _backdropConfig.TextureSize, kind, dir, origin);
             if (_surface) _surface.texture = _backdrop.Texture;
-            ShowVessels();
-        }
-
-        /// <summary>The squad's real vessels on the hangar's pads, over its clip (section 202): only while the hangar shows.</summary>
-        void ShowVessels()
-        {
-            bool hangar = UsesBackdrops && _active && _pageShown && _room == ArkRoom.Hangar && _squads && _squads.HasHangar;
-            if (!hangar)
-            {
-                if (_vessels) _vessels.Hide();
-                return;
-            }
-            if (!_vessels && _surface) _vessels = SquadVesselLayer.Create(_surface.rectTransform, _backdropConfig);
-            if (_vessels) _vessels.Show(_squads);
-        }
-
-        /// <summary>Walks the hangar's picture and its vessels up to the picked seat's hull (SquadsPage.ZoomSeat) and back,
-        /// easing over the page's zoomSeconds; any other room snaps them back to the whole picture.</summary>
-        void ZoomHangar(float dt)
-        {
-            if (!_surface) return;
-            var picture = _surface.rectTransform;
-            if (!_hasPictureBase)
-            {
-                _pictureBase = picture.anchoredPosition;
-                _hasPictureBase = true;
-            }
-            float scale = 1f, ease = 1f;
-            var offset = Vector2.zero;
-            if (_room == ArkRoom.Hangar && _squads)
-            {
-                ease = 1f - Mathf.Exp(-dt * 7f / Mathf.Max(0.01f, _squads.ZoomSeconds));
-                int seat = _squads.ZoomSeat;
-                if (seat >= 0 && _backdropConfig)
-                {
-                    scale = _squads.ZoomScale;
-                    var size = picture.rect.size;
-                    // ZoomOffset is about the picture's centre; the rect scales about its pivot.
-                    var centre = (new Vector2(0.5f, 0.5f) - picture.pivot) * size;
-                    offset = SquadVesselLayer.ZoomOffset(_backdropConfig.Hangar, seat, scale, _squads.ZoomFoot, size, out _)
-                             + centre - scale * centre;
-                }
-            }
-            _zoomScale = Mathf.Lerp(_zoomScale, scale, ease);
-            _zoomOffset = Vector2.Lerp(_zoomOffset, offset, ease);
-            if (Mathf.Abs(_zoomScale - scale) < 0.001f && (_zoomOffset - offset).sqrMagnitude < 0.25f)
-            {
-                _zoomScale = scale;
-                _zoomOffset = offset;
-            }
-            Place(picture);
-            if (_vessels) Place((RectTransform)_vessels.transform);   // made on the picture's rect (SquadVesselLayer.Create)
-        }
-
-        void Place(RectTransform rt)
-        {
-            rt.localScale = new Vector3(_zoomScale, _zoomScale, 1f);
-            rt.anchoredPosition = _pictureBase + _zoomOffset;
         }
 
         static bool PlaysOnce(ArkBackdropRun run) =>
@@ -401,9 +309,6 @@ namespace CosmicShore.UI
 
         // Arriving at the bench (or the screen) shows the PDA where the page has it, without its move.
         void SettleBench() => _benchRun = _pilots && _pilots.Held ? ArkBackdropRun.Held : ArkBackdropRun.Loop;
-
-        // The squad's domain changed: the same hangar in another colour, so a dissolve, not a pass.
-        void ShowHangarBackdrop() => ShowBackdrop(ArkPassKind.Dissolve);
 
         /// <summary>Where tab <paramref name="tab"/>'s word sits on the picture, 0-1 across it (the ripple starts there); null
         /// without the picture or the word.</summary>
@@ -433,7 +338,6 @@ namespace CosmicShore.UI
             if (tab == converterTab) return ArkRoom.Pier;
             return (arkTabs ? arkTabs.PageLogic(tab) : null) switch
             {
-                SquadsPage => ArkRoom.Hangar,
                 ArkArtifactsPage => ArkRoom.Artifacts,
                 ArkPilotsPage => ArkRoom.Bench,
                 _ => ArkRoom.None,
@@ -455,7 +359,6 @@ namespace CosmicShore.UI
             bool wasLive = LivePicture;
             _room = UsesBackdrops ? RoomFor(tab) : ArkRoom.Pier;
             if (wasLive && !LivePicture) ReleaseTarget();   // the live stage's target is the bulk of this screen's memory
-            ZoomHangar(0f);   // out of the hangar: the whole picture again, at once
             SettleBench();
             bool shown = PictureFor(tab);
             if (shown == _pageShown)
@@ -466,7 +369,6 @@ namespace CosmicShore.UI
             _pageShown = shown;
             if (!shown)
             {
-                if (_vessels) _vessels.Hide();
                 // Into the dark of a tab with no room (Pilots, Decor), then the picture hides (LateUpdate).
                 if (!wasLive && _backdrop && _backdrop.Material && _active && _surface && _surface.enabled)
                 {
@@ -491,16 +393,13 @@ namespace CosmicShore.UI
         void OnDisable()
         {
             _active = false;
-            if (_vessels) _vessels.Hide();
             ReleaseTarget();
         }
 
         void OnDestroy()
         {
             if (arkTabs) arkTabs.Changed -= HandleTabChanged;
-            if (_squads) _squads.HangarChanged -= ShowHangarBackdrop;
             if (_pilots) _pilots.HeldChanged -= HandlePdaHeld;
-            if (_artifactsPage) _artifactsPage.GiveRequested -= GiveToSeat;
             ReleaseStage();
         }
 
@@ -571,8 +470,6 @@ namespace CosmicShore.UI
                     ShowBackdrop(ArkPassKind.Cut);   // the move ended on this very frame
                 }
                 if (_surface && _backdrop && _surface.texture != _backdrop.Texture) _surface.texture = _backdrop.Texture;
-                if (_vessels && _room == ArkRoom.Hangar) _vessels.Tick(_backdrop ? _backdrop.LoopPhase : -1f);
-                ZoomHangar(dt);
                 DrawOverlay();
                 return;
             }
