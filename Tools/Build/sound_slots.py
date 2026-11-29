@@ -1982,7 +1982,8 @@ def main(argv: list[str] | None = None) -> int:
         doc = os.path.join(args.root, "Docs", "AudioSystem", "CHARLES_TASKS.md")
         action = write_charles(doc, charles_block(scan, _dt.date.today().isoformat()))
         print(f"sound_slots: {action} the generated block in {os.path.relpath(doc, args.root)} "
-              f"({counts(scan)['empty']} empty slots, {len(failures(scan))} failures)")
+              f"({counts(scan)['empty']} empty slots, {sum(c not in WARN_CLASSES for _, c, _ in failures(scan))} failures, "
+              f"{sum(c in WARN_CLASSES for _, c, _ in failures(scan))} warnings)")
         return 0
     if args.check:
         text, rc = render_check(scan)
