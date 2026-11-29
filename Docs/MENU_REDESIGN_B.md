@@ -11013,3 +11013,10 @@ panel how it is used. None of the crystals should clip in the UI".
   plays once.
 
 Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Pilots as the pilot's scene".
+
+**248.1 (2026-11-29, after Shombith's first look in Unity).** "why is it taking care of the crystals not in the middle of
+the screen but on the left": `clearArea` is centred (x 0.28-0.72, y 0.07-0.81) and the generator now fails when it is not.
+The woken omni filled the screen because the player's measured reach leaves out its plates and effects, so the dolly in
+stops at `omniFrameRadii` (2.2) omni radii. Squads: "there should be two squads on default" - `ArkSquadsScreen` seeds,
+once per device, the first squad when there is none and the starter squad "Strike Wing" (Swordfish, Tiger Moth,
+Thresher; `starterVessels`), leaving the squad that sails as it was.
