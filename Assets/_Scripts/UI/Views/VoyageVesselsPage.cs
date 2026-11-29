@@ -11,7 +11,7 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// Vessels, one archetype on the floor (Frogma Rev 146 A, "Seat asks", picked by Shombith 2026-11-26; Docs/MENU_REDESIGN_B.md
-    /// section 236; the hangar look of Rev 136 E / Rev 138 Vessels, sections 229 and 231). It opens over Your Ark when a seat's
+    /// section 239; the hangar look of Rev 136 E / Rev 138 Vessels, sections 229 and 231). It opens over Your Ark when a seat's
     /// hull is pressed, on the archetype that seat fills for the voyage:
     /// <list type="bullet">
     /// <item>the voyage on top with the archetypes it asks for at the right; the seat's line under it ("Seat 2 - flown by the

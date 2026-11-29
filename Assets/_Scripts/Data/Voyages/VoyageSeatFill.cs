@@ -4,7 +4,7 @@ namespace CosmicShore.Data
 {
     /// <summary>
     /// Which asked seat each squad vessel fills (Frogma Rev 146 A, "Seat asks", picked by Shombith 2026-11-26;
-    /// Docs/MENU_REDESIGN_B.md section 236): the same best assignment <see cref="VesselArchetypes.Fit"/> totals, kept per
+    /// Docs/MENU_REDESIGN_B.md section 239): the same best assignment <see cref="VesselArchetypes.Fit"/> totals, kept per
     /// seat so the quay can say "Squirrel, half" beside Harraser and Your Ark can stand "Fills Sapper" over a hull. Ties
     /// keep the squad's own order (seat 1 before seat 2), so the answer never flickers between equal assignments.
     /// </summary>
