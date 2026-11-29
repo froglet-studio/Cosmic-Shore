@@ -441,6 +441,7 @@ namespace CosmicShore.UI
         {
             var offer = _open >= 0 && _open < _offers.Count ? _offers[_open] : null;
             _quay.LiveMap = _map && _map.Chart != null;
+            if (_map && _map.Style) _quay.RouteColor = _map.Style.RouteColor;
             _quay.Draw(_offers, _open, _board.Difficulty);
             _fullLayer.Draw(_offers, _open, _board.Difficulty, _map);
             if (offer == null) return;
@@ -774,6 +775,21 @@ namespace CosmicShore.UI
             Layout();
             MarkTier();
             if (_map) _fullLayer.Follow(_map, Project);
+            // The quay's route rides the live map in the window and fades as the full screen opens.
+            if (_map) _quay.Route.Tick(ProjectChart, 1f - _fullT);
+        }
+
+        /// <summary>Where map point <paramref name="mapPoint"/> is seen in the quay's chart, its units from its top left.</summary>
+        bool ProjectChart(Vector2 mapPoint, out Vector2 at)
+        {
+            at = default;
+            var chart = _quay.ChartTransform;
+            if (!_map || !chart) return false;
+            var seen = _map.SeenAt(_map.RectPointOf(mapPoint), out _);
+            Vector2 local = chart.InverseTransformPoint(_map.rectTransform.TransformPoint(seen));
+            var r = chart.rect;
+            at = new Vector2(local.x - r.xMin, r.yMax - local.y);
+            return true;
         }
 
         /// <summary>Where flat map point <paramref name="flat"/> is seen, in the full-screen layer's units from its top left.</summary>
