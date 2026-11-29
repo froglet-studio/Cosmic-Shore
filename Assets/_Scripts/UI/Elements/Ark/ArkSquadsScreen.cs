@@ -66,6 +66,9 @@ namespace CosmicShore.UI
         [SerializeField] private VesselPrefabContainer prefabs;
         [Tooltip("How the squad's hulls hover, fire their abilities, drop onto the pads and launch (Round 3 A).")]
         [SerializeField] private ArkHangarMotion.Tuning motion = new();
+        [Tooltip("Each hull's 2D flipbook, rendered from its model: an idle loop (wings beat) and one clip per element " +
+                 "ability; its domain layer takes the squad's domain colour from the worn colour set (Shombith, 2026-11-29).")]
+        [SerializeField] private ArkSquadFlipbooksSO flipbooks;
 
         [Header("Timing")]
         [Tooltip("Seconds after a squad is made, removed or changes domain before the public squad record is published (friends read it).")]
@@ -328,7 +331,7 @@ namespace CosmicShore.UI
             _listLevel = Level("Squads");
             _seatsLevel = Level("Seats");
             _pickLevel = Level("Seat");
-            _motion = new ArkHangarMotion(motion, prefabs, SavedSquad.SlotCount);
+            _motion = new ArkHangarMotion(motion, prefabs, flipbooks, SavedSquad.SlotCount);
             BuildList();
             BuildSeats();
             BuildPicker();
@@ -693,7 +696,8 @@ namespace CosmicShore.UI
                 var pilot = _rules.PilotOf(slot, vessel);
                 bool editable = VoyageSeats.CanEdit(squad, seat);
                 v.Ring.Set(padColor, VoyageKit.Fade(padColor, 0.12f));
-                _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
+                if (!flipbooks || !flipbooks.TryGet(slot.Vessel, out _))   // a flipbook hull is drawn by the motion
+                    _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
                 VoyageKit.Set(v.Vessel, vessel ? vessel.CardName : string.Empty);
                 VoyageKit.Show(v.Face, pilot ? pilot.Portrait : null);
                 VoyageKit.Set(v.Pilot, VoyageSeats.PilotName(slot, pilot, editable));
