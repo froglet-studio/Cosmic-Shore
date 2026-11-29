@@ -809,6 +809,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.courier.dispatch
       Kind: 0
       Faction: 1
@@ -846,6 +847,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.convoy.contract
       Kind: 17
       Faction: 1
@@ -882,6 +884,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.hunt.sighting
       Kind: 1
       Faction: 2
@@ -919,6 +922,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.hunt.rumour
       Kind: 1
       Faction: 2
@@ -955,6 +959,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.hunt.lair
       Kind: 18
       Faction: 2
@@ -991,6 +996,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.hunt.kaiju
       Kind: 18
       Faction: 2
@@ -1025,6 +1031,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.defence.aid
       Kind: 3
       Faction: 3
@@ -1061,6 +1068,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.defence.patrol
       Kind: 3
       Faction: 3
@@ -1096,6 +1104,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.defence.retake
       Kind: 3
       Faction: 3
@@ -1130,6 +1139,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.salvage.wreck
       Kind: 2
       Faction: 4
@@ -1165,6 +1175,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.raid.hoard
       Kind: 14
       Faction: 4
@@ -1200,6 +1211,43 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
+    - Id: job.heist.heart
+      Kind: 14
+      Faction: 0
+      Needs: 0
+      Goes: 1
+      Title: '{pilot}: steal the heart of {rival}''s Ark at {to}'
+      Summary: '{rival} sleep at anchor at {to}, and the heart of their Ark burns in her reactor well. Fly in, take it, and carry it to your own Ark before her crew takes it back.'
+      SuccessLine: '{pilot} stole the heart out of {rival}''s Ark at {to}. She sits dark there now.'
+      FailLine: '{rival} sailed out of {to} with their Ark''s heart still in her.'
+      SuccessLines:
+      - '{pilot} stole the heart out of {rival}''s Ark at {to}. She sits dark there now.'
+      - '{rival} woke at {to} to a cold reactor and an empty well.'
+      FailLines:
+      - '{rival} sailed out of {to} with their Ark''s heart still in her.'
+      Reward: 16
+      RewardElement: 5
+      OnSuccess: 
+      OnFail: 
+      Verb: 8
+      Goal: 0
+      HullFloor: 0
+      NoKill: 0
+      Role: 2
+      Tier: 0
+      StandingDelta: 0
+      NotorietyDelta: 1
+      GoesUncharted: 0
+      AvoidsOwnDomain: 0
+      RivalsMayTake: 1
+      ChronicleLine: 'Stole the heart of {rival}''s Ark at {to}.'
+      Always: 1
+      CountsUnderway: 0
+      Cells: 0
+      VentureGoal: 0
+      VentureCells: 0
+      GoalPerCell: 0
     - Id: job.bounty.crew
       Kind: 11
       Faction: 5
@@ -1234,6 +1282,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.bounty.writ
       Kind: 11
       Faction: 5
@@ -1268,6 +1317,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.survey.uncharted
       Kind: 4
       Faction: 6
@@ -1303,6 +1353,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.survey.fragment
       Kind: 4
       Faction: 6
@@ -1337,6 +1388,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.survey.sound
       Kind: 4
       Faction: 6
@@ -1371,6 +1423,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.liberate.pen
       Kind: 8
       Faction: 7
@@ -1406,6 +1459,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.lift.dispatch
       Kind: 10
       Faction: 8
@@ -1440,6 +1494,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.harvest.bloom
       Kind: 5
       Faction: 9
@@ -1475,6 +1530,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.harvest.glean
       Kind: 5
       Faction: 9
@@ -1509,6 +1565,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.raid.crystals
       Kind: 2
       Faction: 0
@@ -1565,6 +1622,64 @@ MonoBehaviour:
       Cells: 4
       VentureGoal: 10
       VentureCells: 1
+      GoalPerCell: 0
+    - Id: job.salvage.drift
+      Kind: 2
+      Faction: 0
+      Needs: 0
+      Goes: 1
+      Title: 'The drift to {to}'
+      Summary: 'An Ark broke up near {to} and her crystal is adrift in the cells on the way. Gather the loose crystal between the three of you while the Ark sails; how rough the water is depends on the voyage. Bring it home and it is yours; lose the Ark and you lose it.'
+      SuccessLine: 'The squad gathered the drift on the way to {to}.'
+      FailLine: 'The drift before {to} kept most of its crystal.'
+      SuccessLines:
+      - 'The squad gathered the drift on the way to {to}.'
+      - 'The hold is heavy with salvage from the drift before {to}.'
+      FailLines:
+      - 'The drift before {to} kept most of its crystal.'
+      Reward: 10
+      RewardElement: 5
+      OnSuccess: 
+      OnFail: 
+      Verb: 3
+      Goal: 50
+      HullFloor: 0
+      NoKill: 0
+      Role: 3
+      Tier: 0
+      StandingDelta: 0
+      NotorietyDelta: 0
+      GoesUncharted: 0
+      AvoidsOwnDomain: 0
+      RivalsMayTake: 1
+      ChronicleLine: 'Salvaged the drift before {to}.'
+      HostileCells:
+      - 0
+      - 1
+      - 1
+      - 1
+      BreachHull: 0.1
+      CellWorlds:
+      - Caldera
+      - Orrery
+      - Garland
+      - Geode
+      CellAnchorSeconds:
+      - 20
+      - 30
+      - 30
+      - 40
+      CellLife:
+      - 0.8
+      - 1.3
+      - 0.9
+      - 1.4
+      Always: 1
+      CountsUnderway: 1
+      Cells: 4
+      VentureGoal: 10
+      VentureCells: 1
+      GoalPerCell: 12
     - Id: job.build.breach
       Kind: 9
       Faction: 10
@@ -1599,6 +1714,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.build.shore
       Kind: 9
       Faction: 10
@@ -1633,6 +1749,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.exhibition.run
       Kind: 16
       Faction: 11
@@ -1667,6 +1784,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.study.creature
       Kind: 6
       Faction: 12
@@ -1702,6 +1820,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.study.bloom
       Kind: 6
       Faction: 12
@@ -1736,6 +1855,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.tend.nursery
       Kind: 15
       Faction: 13
@@ -1770,6 +1890,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.rescue.derelict
       Kind: 7
       Faction: 14
@@ -1805,6 +1926,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.vigil.shrine
       Kind: 12
       Faction: 15
@@ -1840,6 +1962,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.parley.accord
       Kind: 13
       Faction: 16
@@ -1874,6 +1997,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     - Id: job.parley.envoy
       Kind: 13
       Faction: 16
@@ -1908,6 +2032,7 @@ MonoBehaviour:
       Cells: 0
       VentureGoal: 0
       VentureCells: 0
+      GoalPerCell: 0
     Events:
     - Id: ev.courier.delivered
       Writes:
@@ -2461,6 +2586,7 @@ MonoBehaviour:
       ArriveLine: BLACK TIDE ARE HERE
       FallLine: 'Black Tide went down at {about}.'
       WinLine: 'Black Tide cracked a shell at {to} before you reached it.'
+      ArkName: Undertow
     - Id: rival.rusted-grin
       Name: The Rusted Grin
       Faction: 4
@@ -2476,6 +2602,7 @@ MonoBehaviour:
       ArriveLine: THE RUSTED GRIN ARE HERE
       FallLine: 'The Rusted Grin went down at {about}. Gullbone will not believe it.'
       WinLine: 'The Rusted Grin opened a shell at {to} while you were still on the lane.'
+      ArkName: Old Jaw
     - Id: rival.longwake
       Name: Longwake Lodge
       Faction: 2
@@ -2491,6 +2618,7 @@ MonoBehaviour:
       ArriveLine: LONGWAKE LODGE ARE HERE
       FallLine: 'Longwake Lodge went down at {about}.'
       WinLine: 'Longwake Lodge opened a vault at {to} first.'
+      ArkName: 
     - Id: rival.quiet-spear
       Name: The Quiet Spear
       Faction: 2
@@ -2506,6 +2634,7 @@ MonoBehaviour:
       ArriveLine: THE QUIET SPEAR ARE HERE
       FallLine: 'The Quiet Spear went down at {about}, as everyone said they would.'
       WinLine: 'The Quiet Spear got to the shells at {to} ahead of you.'
+      ArkName: 
     - Id: rival.brass-lantern
       Name: Brass Lantern Company
       Faction: 1
@@ -2521,6 +2650,7 @@ MonoBehaviour:
       ArriveLine: BRASS LANTERN COMPANY ARE HERE
       FallLine: 'A Brass Lantern Ark went down at {about}. The schedule will be kept anyway.'
       WinLine: 'Brass Lantern Company took the find at {to} first.'
+      ArkName: 
     - Id: rival.writ-and-hook
       Name: Writ and Hook
       Faction: 5
@@ -2536,6 +2666,7 @@ MonoBehaviour:
       ArriveLine: WRIT AND HOOK ARE HERE
       FallLine: 'Writ and Hook went down at {about}. Someone collected on them for once.'
       WinLine: 'Writ and Hook took the find at {to} ahead of you.'
+      ArkName: 
     - Id: rival.house-verdance
       Name: House Verdance
       Faction: 3
@@ -2551,6 +2682,7 @@ MonoBehaviour:
       ArriveLine: HOUSE VERDANCE ARE HERE
       FallLine: 'A House Verdance Ark went down at {about}. The house will send another.'
       WinLine: 'House Verdance claimed the find at {to} before you.'
+      ArkName: 
     - Id: rival.far-shoal
       Name: Far Shoal Society
       Faction: 6
@@ -2566,6 +2698,7 @@ MonoBehaviour:
       ArriveLine: FAR SHOAL SOCIETY ARE HERE
       FallLine: 'Far Shoal Society went down at {about}, somewhere nobody had charted.'
       WinLine: 'Far Shoal Society reached the shells at {to} first.'
+      ArkName: 
     - Id: rival.driftnet
       Name: Driftnet Cooperative
       Faction: 9
@@ -2581,6 +2714,7 @@ MonoBehaviour:
       ArriveLine: DRIFTNET COOPERATIVE ARE HERE
       FallLine: 'A Driftnet Ark went down at {about}.'
       WinLine: 'Driftnet Cooperative skimmed the bloom at {to} before you.'
+      ArkName: 
     Sagas:
     - Id: saga.lantern
       Name: The Lantern Keeper
@@ -2792,6 +2926,83 @@ MonoBehaviour:
       SightedLine: 'The {kaiju} is sighted at {about}. Every port is talking about it, and no hunter is sailing alone.'
       MovedLine: 'The {kaiju} has moved its lair to {about}.'
       FelledLine: 'The {kaiju} broke at {about}. The next one will be worse: the sea remembers how it died.'
+    VoyageTypes:
+    - Type: job.salvage.drift
+      Giver: pilot.callsign.galleon
+      Say: The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.
+      Lore: When an Ark goes down, her hold bursts and her crystal drifts loose through the cells for days. Ours is nearly dry, and that drift is the only fuel nobody owns. Fly in, take every loose crystal you can reach, and bring it to the Ark before something with teeth takes it from you.
+      Keen:
+      - 4
+      - 9
+      - 8
+      Reluctant:
+      - 3
+      - 15
+      Refuse: []
+      OnBoard: 0
+    - Type: escort
+      Giver: pilot.callsign.wingman
+      Say: I don't need you to win anything out there. I need her hull green when we dock.
+      Lore: 'Some crossings are made by people who cannot fly them: settlers, wounded crews, a whole port moving house. The Ark carries them, and every creature between here and the next nucleus has noticed. Nothing aboard is worth anything if she arrives in pieces.'
+      Keen:
+      - 14
+      - 3
+      - 1
+      Reluctant:
+      - 6
+      - 8
+      Refuse: []
+      OnBoard: 0
+    - Type: job.bounty.crew
+      Giver: pilot.callsign.bandit
+      Say: BANDIT sees them through anything. You just have to be faster than their nerve.
+      Lore: Writ and Hook posts a price on any crew the ports are tired of. This one has been stripping wrecks that were not theirs and leaving the crews inside. They are two cells out and running for a port that will hide them. Serve the warrant at sea, and what they carry spills for whoever is close.
+      Keen:
+      - 5
+      - 2
+      Reluctant:
+      - 16
+      - 13
+      Refuse: []
+      OnBoard: 1
+    - Type: job.defence.aid
+      Giver: pilot.callsign.rampart
+      Say: Build first. Shoot second. A wall that stands is worth ten kills.
+      Lore: 'A core is a cell''s heart, and whoever''s mass holds it decides whose colour its waves wear. Ironmouth''s core is wavering: another domain is laying mass faster than the wardens can clear it, and their creatures are already at the walls. Anchor the Ark under the nucleus and do not let it turn.'
+      Keen:
+      - 3
+      - 14
+      - 10
+      Reluctant:
+      - 4
+      - 6
+      - 11
+      Refuse: []
+      OnBoard: 1
+    - Type: job.heist.heart
+      Giver: pilot.callsign.needle
+      Say: Every Ark has a heart, and every heart has a way in. Go in quiet. Come out fast. Don't stop for anything shiny.
+      Lore: 'A crew that sails its own Ark keeps her alive with one crystal: the omni heart in her reactor well. Take it and she cannot run, cannot heal and cannot hide. Her crew will wake the moment it leaves her, and they will chase it across the cell. Get it to your own Ark and her hold bursts open behind you.'
+      Keen:
+      - 8
+      - 4
+      Reluctant:
+      - 16
+      - 15
+      Refuse: []
+      OnBoard: 1
+    - Type: job.hunt.kaiju
+      Giver: pilot.callsign.talon
+      Say: It wants the Ark. Give it something it wants more. Lay trail across its nose and drag it where we choose.
+      Lore: 'The Leviathan follows Arks. It smells the crystal in their holds from a cell away, and it eats a hull plate by plate. It cannot be outrun, so the squad lures it: it goes for fresh trail before old plating. Draw it off her hull through every cell, and at the end of the line, where the water runs out, it turns to fight.'
+      Keen:
+      - 2
+      - 11
+      Reluctant:
+      - 13
+      - 12
+      Refuse: []
+      OnBoard: 1
     Words:
       RestockNews: 'The shells at {about} are lit again.'
       BountyOnYou: 'A price is on an Ark out of {home}: yours. Writs are posted at every port.'
@@ -2825,6 +3036,151 @@ MonoBehaviour:
       RelationCoOp: '{rival} fly your colour. Three more wingmen.'
       RelationRace: '{rival} are after the same finds. First to crack a shell keeps it.'
       RelationHostile: '{rival} came for your Ark.'
+    Voyages:
+    - Id: voyage.salvage.spindrift
+      Type: job.salvage.drift
+      Name: Spindrift's Last Glitter
+      From: 
+      To: loc.spindrift
+      Difficulty: 2
+      Cells: 2
+      Line: 'A salvage run at the far end of Aurum Banks: the shallows still shine where a merchant Ark broke up last season. Calm water, slow drift, the first run anyone should sail.'
+      Rival: 
+    - Id: voyage.salvage.glassmere
+      Type: job.salvage.drift
+      Name: The Glassmere Shatter
+      From: 
+      To: loc.glassmere
+      Difficulty: 4
+      Cells: 4
+      Line: An Ark burst at Glassmere and her crystal is spread across four cells. Black Tide heard about it at the same time you did.
+      Rival: 
+    - Id: voyage.salvage.cinder
+      Type: job.salvage.drift
+      Name: Embers of Cinder Shoal
+      From: 
+      To: loc.cinder.shoal
+      Difficulty: 6
+      Cells: 5
+      Line: The richest drift in Carmine Drift, burning in cells the Ruby crews hold. Kaiju wait between the cells.
+      Rival: 
+    - Id: voyage.escort.lanterns
+      Type: escort
+      Name: Lanterns Home
+      From: loc.lantern
+      To: loc.harbour.jade
+      Difficulty: 2
+      Cells: 3
+      Line: Carry the Lantern Reach keepers home through quiet water. The first escort, and a short one.
+      Rival: 
+    - Id: voyage.escort.tollmoor
+      Type: escort
+      Name: The Tollmoor Crossing
+      From: loc.harbour.jade
+      To: loc.tollmoor
+      Difficulty: 4
+      Cells: 4
+      Line: A whole port's worth of traders aboard, through the busiest lane in the sea.
+      Rival: 
+    - Id: voyage.escort.maw
+      Type: escort
+      Name: Through the Maw's Teeth
+      From: loc.gnawreach
+      To: loc.maw
+      Difficulty: 8
+      Cells: 6
+      Line: Six cells of the Deep with a wounded crew aboard. Every cell is held against you.
+      Rival: 
+    - Id: voyage.bounty.spear
+      Type: job.bounty.crew
+      Name: Hush the Quiet Spear
+      From: 
+      To: loc.magpie
+      Difficulty: 2
+      Cells: 2
+      Line: A young crew with more nerve than skill. Catch them before they learn better.
+      Rival: rival.quiet-spear
+    - Id: voyage.bounty.tide
+      Type: job.bounty.crew
+      Name: Black Tide Rising
+      From: 
+      To: loc.gullbone
+      Difficulty: 4
+      Cells: 3
+      Line: Black Tide strip wrecks they did not sink. Catch them between Gullbone and the port that hides them.
+      Rival: rival.black-tide
+    - Id: voyage.bounty.grin
+      Type: job.bounty.crew
+      Name: The Grin Runs Last
+      From: 
+      To: loc.ironmouth
+      Difficulty: 8
+      Cells: 4
+      Line: The Rusted Grin, strength 3 and greedy. They will come for your hold before you come for theirs.
+      Rival: rival.rusted-grin
+    - Id: voyage.hold.verdigris
+      Type: job.defence.aid
+      Name: The Verdigris Vigil
+      From: 
+      To: loc.verdigris
+      Difficulty: 1
+      Cells: 1
+      Line: A short hold under a calm core while the wardens rest. One wave, no rival.
+      Rival: 
+    - Id: voyage.hold.ironmouth
+      Type: job.defence.aid
+      Name: Ironmouth Holds
+      From: 
+      To: loc.ironmouth
+      Difficulty: 4
+      Cells: 2
+      Line: Another domain is laying mass at Ironmouth's core faster than the wardens can clear it.
+      Rival: 
+    - Id: voyage.hold.ninefold
+      Type: job.defence.aid
+      Name: The Ninefold Stand
+      From: 
+      To: loc.shrine.ninefold
+      Difficulty: 8
+      Cells: 3
+      Line: The oldest shrine in the sea, under the Leviathan's shadow. Three waves and a kaiju.
+      Rival: 
+    - Id: voyage.heist.undertow
+      Type: job.heist.heart
+      Name: The Undertow Sleeps
+      From: 
+      To: loc.pale.anchorage
+      Difficulty: 3
+      Cells: 2
+      Line: Black Tide moored the Undertow among the derelicts at Pale Anchorage and went to sleep on their winnings. Her heart is the brightest thing in the harbour.
+      Rival: rival.black-tide
+    - Id: voyage.heist.oldjaw
+      Type: job.heist.heart
+      Name: Old Jaw's Burning Heart
+      From: 
+      To: loc.gullbone
+      Difficulty: 7
+      Cells: 4
+      Line: The Rusted Grin keep Old Jaw at Gullbone Landing, in their own water, with their own guns. Nobody has ever taken anything from her. Be the first.
+      Rival: rival.rusted-grin
+    - Id: voyage.leviathan.gnawreach
+      Type: job.hunt.kaiju
+      Name: The Gnawreach Shadow
+      From: 
+      To: loc.gnawreach
+      Difficulty: 3
+      Cells: 3
+      Line: A young Leviathan has started following Arks out of Celadon. Draw it off the hull with your trails, all the way to Gnawreach, and fell it there.
+      Rival: 
+    - Id: voyage.leviathan.maw
+      Type: job.hunt.kaiju
+      Name: What Follows to the Maw
+      From: 
+      To: loc.maw
+      Difficulty: 7
+      Cells: 5
+      Line: The old one. It has eaten three Arks this season, and it grows in every cell it follows you through. Lure it into the Maw and finish it.
+      Rival: 
   cellPool: []
   lines:
     VoyageName: VOYAGE
@@ -2836,6 +3192,8 @@ MonoBehaviour:
     HoldProgress: 'HOLDING {to}: {seconds}'
     Done: JOB DONE
     Failed: JOB LEFT UNDONE
+    WaypointSaved: 'THE VOYAGE WAITS: PICK IT UP FROM THE HARBOUR'
+    WaypointResumed: 'VOYAGE RESUMED: ON TO {to}'
     Stowed: STOWED ABOARD
     Extracted: 'DOCKED AT {to}: {count} FOUND ARTIFACTS ARE YOURS'
     ArkLost: THE ARK IS LOST
@@ -3269,7 +3627,181 @@ MonoBehaviour:
     KindCull: Hunt
     KindHome: Home
     KindEscort: Ark escort
+    PauseKicker: Paused
+    PauseCount: '{done}'
+    PauseGoal: '/ {goal} aboard'
+    PauseWhere: 'Cell {cell} of {cells} - {sea}'
+    PauseWhereCalm: 'Cell {cell} of {cells}'
+    PauseResume: Resume
+    PauseResumeKey: B
+    PauseSettings: Settings
+    PauseLeave: Leave voyage
+    PauseLeaveParty: Leave party
+    PauseParty: The party keeps sailing while you look
+    ChartYou: You
+    ChartYouNext: 'You - {time} to the next cell'
+    ChartStop: '{place} dock'
+    ChartTimer: '{time} left - {verb}'
+    ChartWreck: Wreck surfacing
+    ChartBloom: Bloom
+    ChartDistress: Distress call
+    ChartPredators: Predator pack
+    ChartRivalCrew: Rival crew
+    ChartRivalArk: '{name} - rival Ark'
+    ChartRunaway: '{name} - runaway crew'
+    ChartRivalArkLine: 'Also bound for {place} - hold {hold}'
+    ChartRunawayLine: Loose in the next cell - no Ark
+    ChartRivalRacing: 'Racing you to {place}'
+    ChartRivalAttacking: Attacking your Ark
+    ChartRivalRouted: Routed - dropped their haul
+    ChartRivalBroken: Hold burst - turning back
+    ChartLegendArk: The Ark, live
+    ChartLegendEvent: Event next door
+    ChartLegendRival: Rival crew
+    ChartLegendSquad: Your squad
+    ChartSquadYou: '{pilot} - you'
+    ChartSquadFriend: '{pilot} - {player}'
+    ChartSquadWingmate: '{pilot}'
+    SeaDifficulty: 'difficulty {difficulty}'
+    ToastCoreAnchor: 'ANCHORED UNDER {to}'
+    ToastCoreAnchorSub: Lay mass in the nucleus. The clock runs while the core is yours.
+    ToastCoreYours: THE CORE IS YOURS
+    ToastCoreYoursSub: '{left} to hold.'
+    ToastCoreWave: 'WAVE {wave} OF {waves}'
+    ToastCoreWaveSub: Their fauna push in on the Ark.
+    ToastCoreRetake: A CREW COMES TO RETAKE IT
+    ToastCoreRetakeSub: '{count} hulls. Silence them before they outbuild you.'
+    ToastCoreTurning: THE CORE IS TURNING
+    ToastCoreTurningSub: '{seconds} s to take it back.'
+    ObjectiveCoreGoal: 'Keep the core of {to} yours for {goal}'
+    ObjectiveCoreFigure: '{held} / {goal}'
+    ObjectiveCoreReach: 'Reach the core of {to}'
+    ObjectiveCoreBuild: Build in the nucleus - the clock waits
+    ObjectiveCoreYours: 'Yours {share}% - wave {wave} of {waves}'
+    ObjectiveCoreTurning: 'Turning - {seconds} s to take it back'
+    ScoreCoreTitle: '{to} held'
+    ScoreCoreLostTitle: '{to} turned'
+    ScoreCoreStats: '{name} - held {held} of {goal} - wave {wave} of {waves} - {time}'
+    ScoreVentureCore: 'Sail on to the next core - {cells} cells'
+    ToastRivalEscaped: '{name} MADE PORT'
+    ToastRivalEscapedSub: The warrant goes unserved. They will be harder to find.
+    ToastRivalTurnBack: '{name} TURN BACK'
+    ToastRivalTurnBackSub: Warrant served. Take what spilled before the fauna do.
+    ObjectiveBountyGoal: 'Serve the warrant on {rival} at {to}'
+    ObjectiveBountyReach: '{rival} are at {to}. Get there before they leave.'
+    ObjectiveBountyRunaway: 'Silence all {total} at once - {count} down - they run in {time}'
+    ObjectiveBountyArk: 'Silence her escorts - {count} of {total} - {ark} leaves in {time}'
+    ObjectiveBountyOpen: '{ark} is open for {time}. Break her hull!'
+    ObjectiveBountyFigure: '{count} / {total} silenced'
+    ObjectiveBountyArkFigure: 'Her hull {hull}% - breaks at {breaks}%'
+    ScoreBountyTitle: 'Warrant served on {rival}'
+    ScoreBountyLostTitle: '{rival} got away'
+    ScoreBountyStats: '{name} - {rival} {how} - {time}'
+    ScoreBountyRouted: routed
+    ScoreBountyBroken: broken
+    ScoreBountyEscaped: made port
+    ScoreVentureBounty: 'Take the next warrant - {cells} cells'
+    SidePort: port
+    SideStarboard: starboard
+    VerbArrive: Arrive
+    VerbStow: Stow
+    VerbHold: Hold
+    VerbGather: Gather
+    VerbCull: Cull
+    VerbLay: Lay
+    VerbRaze: Raze
+    VerbObserve: Observe
+    VerbMeet: Meet
+    VoteAsker: '{pilot} - {whose}'
+    VoteAskerYours: your pilot
+    VoteAskerFriend: '{friend}''s pilot'
+    VoteAskerWingmate: wingmate
+    VoteQuoteWreck: '"Wreck coming up to port. We strip it, we sink nothing. Detour?"'
+    VoteQuoteBloom: '"There''s a bloom next door, thick with crystal. Detour?"'
+    VoteQuoteDistress: '"Someone''s calling for help next door. We go?"'
+    VoteQuotePredators: '"A pack is gathering next door. We hunt them first?"'
+    VoteQuoteRival: '"{event}, next door. We take them on?"'
+    VoteQuoteSolo: '"{event} next door. Your call, captain."'
+    VoteCost: 'Detour one cell: {time} on the clock, {gain}.'
+    VoteGainWreck: the wreck's crystals into the hold
+    VoteGainBloom: the bloom's crystals into the hold
+    VoteGainDistress: a crew that will remember you
+    VoteGainPredators: a quieter sea for the Ark
+    VoteGainRival: whatever they carry
+    VoteDetour: Detour
+    VotePressOn: Press on
+    VoteDetourWord: Detour
+    VotePressOnWord: Press on
+    VoteNoBallot: No vote
+    VoteBallotHost: '{choice} - host'
+    VoteRuleParty: A tie goes to the host. The AI votes with its pilot's mood.
+    VoteRuleSolo: 'Solo: one press decides. No press in 5 s: press on.'
+    VoteEndChosen: '{choice}.'
+    VoteEndTie: 'Tie: the host''s vote wins. {choice}.'
+    VoteEndNoPress: 'No press: press on.'
+    RivalTemper: '{faction} - {temper}'
+    TemperCareful: Careful
+    TemperBold: Bold
+    TemperGreedy: Greedy
+    RivalHold: Hold
+    RivalCarrying: Carrying
+    RivalHull: Hull
+    RivalHullValue: '{hull}%'
+    RivalGuarding: Guarding
+    RivalSilenced: Silenced
+    RivalSilencedFor: 'Silenced - {time}'
+    RivalRunning: Running
+    RivalTurningBack: Turning back
+    RivalNoteArk: Her escorts wall her hull. Silence them, then break her.
+    RivalNoteArkOpen: '{count} escorts silenced: her hull is open. Destroyers, now.'
+    RivalNoteBroken: Her hold is gone. The crew turns back to save her.
+    RivalNoteRunaway: Silence all three at once and they run.
+    RivalNoteRunawayPart: 'Silence all three at once and they run. {count} of {total} down.'
+    RivalNoteRouted: All three silenced at once. They drop their haul and run.
+    ToastCellNamed: '{place}'
+    ToastCellNamedSub: 'Cell {cell} of {cells} - {sea}'
+    ToastCellNamedSubCalm: 'Cell {cell} of {cells}'
+    ToastEventNext: '{event} to {side}'
+    ToastEventNextSub: 'Next door, {time} before it is gone. Your squad will vote.'
+    ToastDetour: 'Detour: {event}'
+    ToastDetourSub: '{verb} it before it is gone. The lane waits one cell over.'
+    ToastJoins: '{friend} joins at the next cell'
+    ToastJoinsSub: 'They take the AI''s seat as the Ark crosses into {place}.'
+    ToastRivalHere: '{name} are here'
+    ToastRivalHereSub: Same drift, same crystals. Whatever they stow is theirs.
+    ToastRivalAttack: '{name} want your hold'
+    ToastRivalAttackSub: They are breaking the Ark's mass. Protectors, hold them off.
+    ToastRivalArk: '{name} sail their own Ark'
+    ToastRivalArkSub: '{ark} carries {hold} crystals. Break her hull and the hold spills.'
+    ToastRivalOpen: '{ark} is unguarded'
+    ToastRivalOpenSub: '{count} escorts are silenced for {time}. Break her hull before they recover.'
+    ToastRivalBurst: '{ark}''s hold bursts'
+    ToastRivalBurstSub: '{count} crystals drift loose. Take what you can reach before the fauna do.'
+    ToastRunaway: '{name} are in your drift'
+    ToastRunawaySub: 'A runaway crew: no Ark, nothing to lose. They take from your hold.'
+    ToastRout: '{name} break and run'
+    ToastRoutSub: 'They dropped {count} crystals in the drift. Grudge raised: they will remember you.'
+    AwardsKicker: '{name} - {cells} cells - {time}'
+    AwardsTitleDone: Voyage complete
+    AwardsTitleMissed: Voyage short
+    AwardsYou: 'You - {vessel}'
+    AwardsSeat: '{name} - {vessel}'
+    AwardsPay: Pay
+    AwardTopSalvager: Top salvager
+    AwardTopSalvagerLine: '{count} crystals stowed'
+    AwardWall: Wall of the voyage
+    AwardWallLine: '{share}% of the Ark''s damage stopped'
+    AwardRivalBreaker: Rival breaker
+    AwardRivalBreakerLine: '{share}% of the rival hulls broken'
+    AwardHunter: Hunter
+    AwardHunterLine: '{count} felled'
+    AwardCrew: Steady hand
+    AwardCrewLine: Sailed with her all the way
+    AwardsLostKicker: The Ark is lost
+    AwardsLostTitle: '{name} ends at {place}'
+    AwardsLostLine: 'Cell {cell} of {cells} - {time} - {count} crystals went down with her'
     ObjectiveRaidKicker: CRYSTAL RUN
+    ObjectiveVoyageKicker: '{name}'
     ObjectiveRaidGoal: 'Steal {goal} crystals before the Ark reaches {to}'
     ObjectiveCrystals: CRYSTALS
     ObjectiveCount: '{done} / {goal}'
@@ -3294,8 +3826,10 @@ MonoBehaviour:
     ScoreKickerDocked: HOME
     ScoreRaidTitle: '{done} of {goal} crystals stolen'
     ScoreRaidStats: 'Crystal Run to {to} - {cells} cells - {time}'
+    ScoreVoyageStats: '{name} - {cells} cells - {time}'
     ScoreEscortTitle: 'The Ark reached {to}'
     ScoreEscortStats: 'Escort the Ark - difficulty {difficulty} - {worlds} of {legs} worlds - {time}'
+    ScoreEscortVoyageStats: '{name} - {worlds} of {legs} cells - {time}'
     ScoreLostTitle: Everything aboard went down with it
     ScoreDockedTitle: 'Docked at {to}'
     ScoreDockedStats: Everything aboard is yours now
@@ -3424,3 +3958,47 @@ MonoBehaviour:
     ScoreFinishHereKey: X
     ScoreSailHome: SAIL HOME
     ScoreSailHomeLine: 'Escort the Ark home for {scale}x the crystals'
+    ToastHeistArk: '{ark} LIES AT ANCHOR'
+    ToastHeistArkSub: Her heart burns in her reactor well. Fly in and take it.
+    ToastHeistTaken: '{name} HAS HER HEART'
+    ToastHeistTakenSub: Fly it to the Ark. Her whole crew is coming for you.
+    ToastHeistDropped: THE HEART IS LOOSE
+    ToastHeistDroppedSub: Take it back before it flies home to her.
+    ToastHeistReturned: THE HEART FLEW HOME
+    ToastHeistReturnedSub: '{ark} is whole again. Go back in for it.'
+    ToastHeistBanked: HEART BANKED
+    ToastHeistBankedSub: '{ark} goes dark and her hold bursts. Take what spills.'
+    ToastHeistEscaped: '{ark} SAILED OFF'
+    ToastHeistEscapedSub: Her crew woke before her heart was yours.
+    ObjectiveHeistGoal: 'Steal {ark}''s heart at {to}'
+    ObjectiveHeistReach: '{ark} lies at anchor at {to}. Get there before her crew wakes.'
+    ObjectiveHeistGuarded: 'Fly into {ark} and take her heart - she sails in {time}'
+    ObjectiveHeistCarried: '{name} has her heart - cover them to the Ark!'
+    ObjectiveHeistCarriedYou: 'You have her heart - fly it to the Ark!'
+    ObjectiveHeistLoose: 'Her heart is loose - take it before it flies home in {time}'
+    ObjectiveHeistFigure: 'Sails in {time}'
+    ObjectiveHeistFigureOut: Her heart is out
+    ScoreHeistTitle: '{ark}''s heart is yours'
+    ScoreHeistLostTitle: '{ark} got away'
+    ScoreHeistStats: '{name} - taken {grabs}x, dropped {drops}x - {time}'
+    ScoreVentureHeist: 'Steal the next heart - {cells} cells'
+    ToastLeviathanWakes: 'THE {kaiju} WAKES'
+    ToastLeviathanWakesSub: It follows the Ark. Lay trail across its path to draw it off her hull.
+    ToastLeviathanGrows: 'THE {kaiju} GROWS'
+    ToastLeviathanGrowsSub: It is bigger in every cell it follows you into.
+    ToastLeviathanCornered: 'THE {kaiju} TURNS'
+    ToastLeviathanCorneredSub: '{to} is the end of its water. Fell it before it sinks.'
+    ToastLeviathanFelled: 'THE {kaiju} IS FELLED'
+    ToastLeviathanFelledSub: Every port will hear of this.
+    ToastLeviathanEscaped: 'THE {kaiju} SANK INTO THE DEEP'
+    ToastLeviathanEscapedSub: It will be back, and bigger.
+    ObjectiveLeviathanGoal: 'Lure the {kaiju} to {to} and fell it'
+    ObjectiveLeviathanWaking: 'The {kaiju} is waking behind the Ark'
+    ObjectiveLeviathanLured: It chases your trail - keep it off her hull
+    ObjectiveLeviathanHull: 'It is on her hull - lay trail across its path!'
+    ObjectiveLeviathanCornered: 'Fell the {kaiju} - it sinks in {time}'
+    ObjectiveLeviathanFigure: '{share}% lured'
+    ScoreLeviathanTitle: 'The {kaiju} is felled'
+    ScoreLeviathanLostTitle: 'The {kaiju} got away'
+    ScoreLeviathanStats: '{name} - lured {share}% of the time - {time}'
+    ScoreVentureLeviathan: 'Hunt the next one - {cells} cells'

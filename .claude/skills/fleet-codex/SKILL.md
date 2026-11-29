@@ -23,7 +23,9 @@ Where each fact comes from (so a wrong fact is fixed at its source, never in the
 
 | On the page | Source |
 |---|---|
-| The Flight Certificate (solo vessels: five checks, 20 % each, shown as the percentage only - no stage names, Shombith 2026-11-10; Rev 84, section 155) | `fleet_codex.py` `certificate()`: the map (every ability), the L5 status (5 % per WIRED upgrade), the vessel's arcade cards by element (Time; Mass or Space; Charge). Never typed |
+| The Flight Certificate (solo vessels: seven equal checks, shown as the percentage only - no stage names, Shombith 2026-11-10; Rev 84, section 155; Party game and Audio and SFX added 2026-11-28) | `fleet_codex.py` `certificate()`: the map (every ability), the L5 status (a quarter of its check per WIRED upgrade), the vessel's arcade cards by element (Time; Mass or Space; Charge), a Party card (`ModeGenre.IsParty`, read by `mode_elements.build()['party']`; a Party card is never an element game), and its sounds: the share of the sounds `Docs/AudioSystem/sound_placeholders.json` lists under the vessel as `owner` whose slots no longer hold the recycled placeholder (`audio_owed()`, read through `sound_placeholders.Ledger`; a vessel the ledger lists nothing for owes nothing). Never typed |
+| Role and archetypes (under the name; on each fleet card) | `Assets/Resources/Vessels/VesselArchetypes.asset` (`VesselArchetypesSO`, written by `author_vessel_archetypes.py`; `archetypes()`): the archetypes primary first, the role from the primary's role |
+| Element games panel | arcade cards per element; then a Party row; then the arena cards (`ArenaGames` roster) as outlined chips with their elements, never in an element's row |
 | Each element's tier (S, A, B, C) | `Docs/FleetCodex/tiers.json`, the third hand table: a person's rating (Shombith's, gathered with Garrett on the Fleet Tier Sheet https://claude.ai/artifact/76HqmyoHRaWSM14zTcnPVt); `?` until rated, a dash where the vessel has no game of that element |
 | What an ability does, its trigger, the plain 'more Mass ...' line, what the omni crystal does | `Docs/FleetCodex/abilities.json`; an entry whose `ability` no longer equals the map's `AbilityLabel` is DROPPED with a stderr warning (re-read its `source` and fix the entry) |
 | Crew seats (a card per seat with its abilities inside) | `Docs/FleetCodex/seats.json`; a seat not in `CrewNames` or an element the map lacks STOPS the build |
@@ -86,6 +88,10 @@ touched a vessel (`/ship` §5.6, all modes).
    published `img/dom/*` into `$SCRATCH/codex` (Artifact `read` with `paths`, `out_dir` the codex folder); their names
    carry a hash of the model, so an unchanged hull reuses its file and a changed one is dropped (then pass
    `--render-domains`).
+   **Stay under the artifact's file cap**: a published version holds at most 511 files besides the page (no Claude plan
+   raises it; 2026-11-28 the codex sat at exactly 511 and new vessels stopped appearing). The generator inlines the
+   ability icons and UI glyphs into `fleet.json` as data URIs (`INLINE_PREFIXES`), prints `N of 511 artifact files used`
+   on stderr and exits non-zero past the cap; when it nears it, inline another small-art folder rather than dropping art.
    **Publish in batches of at most 255 files, `fleet.json` in the LAST batch**, each batch with the page as `file_path`
    (2026-11-03: 387 files). Later batches add to what is there, and the data goes last so no published version points
    at art that has not arrived yet.

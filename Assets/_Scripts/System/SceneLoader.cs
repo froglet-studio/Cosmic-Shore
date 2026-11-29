@@ -45,6 +45,12 @@ namespace CosmicShore.Core
                  "(Docs/PartySystem/BUGS.md B45). 0 turns the drain off.")]
         [SerializeField, Min(0f)] float sceneExitDrainMaxSeconds = 8f;
 
+        [Tooltip("Longest the host holds a scene load for the vessels' trail to go back to its pools, which started " +
+                 "when the exit began (12 ms a frame per pool). A short trail is back before the splash cover ends " +
+                 "and holds nothing. A menu vessel left flying for 20 minutes has laid about 50,000 prisms, and the " +
+                 "load's frame carried all of them (Docs/PartySystem/BUGS.md B45). 0 = do not wait.")]
+        [SerializeField, Min(0f)] float trailReleaseMaxSeconds = 4f;
+
         [Tooltip("The most prisms' worth of plants and creatures the drain destroys in one frame, a whole plant at " +
                  "a time. With a frame budget below, the slice starts at 1,000 and grows or shrinks to that budget, " +
                  "never past this.")]
@@ -101,6 +107,27 @@ namespace CosmicShore.Core
         // collect and keep their one; a return to the menu keeps both.
         bool _collectedBeforeLoad;
 
+        // Unscaled time the host's return to the menu began, or a negative value when none is under way. A second
+        // request while it runs is dropped (ReturnToMainMenu). Cleared when any scene arrives.
+        float _menuReturnStartedAt = -1f;
+
+        /// <summary>
+        /// True from <see cref="ReturnToMainMenu"/> until Menu_Main has loaded. The splash lifts on
+        /// the next <c>OnClientReady</c>, and the scene being LEFT can still raise one (the Maelstrom
+        /// hub raises it on Start and again for each vessel its hub spawns), which lifted the veil
+        /// over an arena still tearing down (Shombith, 2026-11-28). While this is set, only a ready
+        /// in the menu itself lifts it.
+        /// </summary>
+        bool _menuReturnPending;
+
+        [Header("Return to menu")]
+        [Tooltip("While the host's return to the menu is loading, a second request for it is dropped for this many " +
+                 "seconds (unscaled). Two at once start two scene loads: Netcode refuses the second, which then " +
+                 "loads the menu locally over Netcode's own load, and the menu comes up with no local Player and " +
+                 "its network objects unspawned (Bug Ledger E-908f18b36f, E-31b2135ed2). After this long a new " +
+                 "request goes through, so a load that never arrived cannot lock the way out. 0 turns it off.")]
+        [SerializeField, Min(0f)] float menuReturnInFlightSeconds = 30f;
+
         [Header("SOAP Events (wired in Bootstrap inspector)")]
         [SerializeField] ScriptableEventNoParam _onClickToMainMenuButton;
         [SerializeField] ScriptableEventNoParam _onActiveSessionEnd;
@@ -154,6 +181,7 @@ namespace CosmicShore.Core
         {
             LoadInsights.End(_sceneLoadSpan);
             _sceneLoadSpan = -1;
+            _menuReturnStartedAt = -1f;
 
             // A scene arrived, so any client scene-follow watchdog in flight has nothing left to
             // rescue. Bumping the generation retires it without needing a handle on it.
@@ -178,6 +206,7 @@ namespace CosmicShore.Core
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
             if (scene.name == menuScene)
             {
+                _menuReturnPending = false;
                 _sceneTransitionManager?.SetFadeImmediate(1f);
 
                 // Game→menu return (host AND clients — both run sceneLoaded): hold the
@@ -243,6 +272,7 @@ namespace CosmicShore.Core
             // A game launch must never inherit a menu-return settle hold that was armed
             // but not yet consumed - game entries fade in on their own flow.
             _holdVeilForMenuSettle = false;
+            _menuReturnPending = false;   // nor a menu return that never arrived
 
             // Clear any saved modal return state so no stale modal reopens after the game.
             // The ScreenSwitcher in Menu_Main reads these keys on Start() and would
@@ -302,6 +332,9 @@ namespace CosmicShore.Core
         void FadeFromSplashOnReady()
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-8] [SceneLoader] FadeFromSplashOnReady - OnClientReady fired!");
+            // A ready raised by the scene being left: keep waiting for the menu's own.
+            if (_menuReturnPending) return;
+
             gameData.OnClientReady.OnRaised -= FadeFromSplashOnReady;
             FadeFromSplashWhenSettled().Forget();
         }
@@ -415,6 +448,7 @@ namespace CosmicShore.Core
             // idempotent helper arms the fade-back on the next OnClientReady (the menu autopilot vessel).
             // Done before the client-defer guard so clients fade too.
             _sceneTransitionManager?.SetFadeImmediate(1f);
+            _menuReturnPending = true;
             ArmSplashFadeOnNextClientReady();
 
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
@@ -428,6 +462,17 @@ namespace CosmicShore.Core
                 ArmClientSceneFollowWatchdog(menuScene, "Return to menu");
                 return;
             }
+
+            // One return at a time: a second request while the first is loading (the button pressed twice, or the
+            // button and a session end together) would start a second scene load beside it.
+            if (_menuReturnStartedAt >= 0f && menuReturnInFlightSeconds > 0f
+                && Time.unscaledTime - _menuReturnStartedAt < menuReturnInFlightSeconds)
+            {
+                CSDebug.LogWarning($"[SceneLoader] Return to menu requested again " +
+                                   $"{Time.unscaledTime - _menuReturnStartedAt:0.0}s into the one already loading - ignored.");
+                return;
+            }
+            _menuReturnStartedAt = Time.unscaledTime;
 
             // Cover every connected client's screen BEFORE anything despawns. Clients
             // never run this method (the SOAP raise is host-local), so without this they
@@ -607,6 +652,12 @@ namespace CosmicShore.Core
                 await sceneExitDrain;
             }
 
+            using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay,
+                       "Trail release behind the splash", isWait: true))
+            {
+                await WaitForTrailReleaseAsync();
+            }
+
             _sceneLoadSpan = LoadInsights.Begin(LoadInsightCategory.SceneLoad,
                 $"Scene load → activation ({sceneName})");
 
@@ -637,6 +688,27 @@ namespace CosmicShore.Core
                 CSDebug.LogWarning("[SceneLoader] No active server - falling back to local scene load.");
                 SceneManager.LoadScene(sceneName);
             }
+        }
+
+        /// <summary>
+        /// Hold the load until the trail pools have handed their prisms back (they began at
+        /// <c>InvokeSceneTransition(false)</c>), or <see cref="trailReleaseMaxSeconds"/>. What is left then goes on
+        /// being released a slice a frame after the load, as it always did.
+        /// </summary>
+        async UniTask WaitForTrailReleaseAsync()
+        {
+            int pendingAtStart = InteractivePrismPoolManager.TotalPendingRelease;
+            if (trailReleaseMaxSeconds <= 0f || pendingAtStart == 0) return;
+
+            float startedAt = Time.unscaledTime;
+            float deadline = startedAt + trailReleaseMaxSeconds;
+            while (InteractivePrismPoolManager.TotalPendingRelease > 0 && Time.unscaledTime < deadline)
+                await UniTask.Yield(PlayerLoopTiming.Update);
+
+            int left = InteractivePrismPoolManager.TotalPendingRelease;
+            NetSessionRecorder.Mark("trailRelease",
+                left > 0 ? $"cut short at {trailReleaseMaxSeconds:0.0}s with {left} of {pendingAtStart} left"
+                         : $"{pendingAtStart} still out when the cover ended, back in {Time.unscaledTime - startedAt:0.0}s");
         }
 
         /// <summary>

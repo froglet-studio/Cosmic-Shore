@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 147 C - One Games selector turned with LB / RB, curated squad as a test switch - interactive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.slf{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.btn{appearance:none;border:0;padding:1px;cursor:pointer;background:var(--bc);font-family:'Chakra Petch',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn>span{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bf);color:var(--bt);padding:9px 16px;font-size:14px;white-space:nowrap;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.big>span{padding:14px 28px;font-size:18px}
+.btn:focus,.card:focus,.tile:focus{outline:none}
+.btn:disabled{cursor:default}
+.card,.tile{appearance:none;cursor:pointer;font:inherit;color:inherit;border:0;text-align:left;padding:0}
+.tab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#434C89 transparent}
+@keyframes csRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes csDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes csFade{from{opacity:0}to{opacity:1}}
+@keyframes csGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes csGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes csSparkX{from{left:-48px}to{left:100%}}
+@keyframes csSparkY{from{top:-36px}to{top:100%}}
+@keyframes csFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes csSweep{0%{left:-80px}55%,100%{left:110%}}
+@keyframes csPan{from{transform:scale(1.04) translate(-1%,0)}to{transform:scale(1.09) translate(1.2%,-1%)}}
+@keyframes csBlink{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes csPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes csGlow{0%,100%{box-shadow:0 0 18px rgba(153,255,128,.22)}50%{box-shadow:0 0 34px rgba(153,255,128,.5)}}
+@keyframes csShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes csSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes csSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes csDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes csCeremony{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tile,.card{transition:filter 120ms ease-out}
+.tile:hover,.card:hover{filter:brightness(1.18)}
+.grid{background-color:#00041F;background-image:linear-gradient(#0A0F33 1px,transparent 1px),linear-gradient(90deg,#0A0F33 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.slx{clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+@keyframes csCount{0%{opacity:0;transform:scale(1)}3%{opacity:1}18%{opacity:1;transform:scale(1.25)}25%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes csPunchA{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes csPunchB{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes csSlideIn{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes csBanner{0%{opacity:0;transform:scaleX(.3)}60%{opacity:1;transform:scaleX(1.03)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes csReveal{0%{opacity:0;transform:scale(.85)}45%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes csTextSweep{0%{left:-30%}100%{left:130%}}
+@keyframes csTick{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+.chip{appearance:none;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#747BAD;background:#0E1230;padding:0;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.chip small{font-family:Aldrich;font-size:12px;letter-spacing:.04em;text-transform:none;color:#434C89}
+.chip.on{color:#E6E9FF;background:#121a44}
+.chip.on small{color:#747BAD}
+.chip.on::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#00D4FF}
+.chip:focus-visible,.node:focus-visible,.tabp:focus-visible,.sw:focus-visible{outline:2px solid #00D4FF;outline-offset:2px}
+.node{appearance:none;border:0;cursor:pointer;background:#0E1230;color:#747BAD;font-family:'Chakra Petch',sans-serif;font-weight:600;padding:0;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.node b{font-size:24px;color:inherit}
+.node small{font-family:Aldrich;font-size:12px;color:#434C89}
+.node.on{color:#E6E9FF;background:#121a44}
+.node.on small{color:#747BAD}
+.node.on::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#00D4FF}
+.row{display:flex;align-items:center;height:34px;padding:0 12px;gap:12px;background:rgba(14,18,48,.6);font-size:15px}
+.row .h{margin-left:auto;font-family:'Chakra Petch';font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#747BAD}
+.row .e{width:96px;font-family:'Chakra Petch';font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#434C89}
+.row.off{opacity:.38}
+.row.lit{background:#121a44;box-shadow:inset 2px 0 0 #00D4FF}
+.tabp{appearance:none;border:0;background:none;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD;padding:6px 2px;position:relative}
+.tabp.on{color:#E6E9FF}
+.tabp.on::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#00D4FF}
+.glassp{position:absolute;background:rgba(0,4,31,.82);box-shadow:inset 0 0 0 1px #222645}
+.test{font-family:'Chakra Petch';font-weight:700;font-size:11px;letter-spacing:.14em;color:#00041F;background:#FFAE00;padding:1px 6px}
+.sw{appearance:none;border:0;cursor:pointer;width:56px;height:28px;background:#222645;position:relative;padding:0;border-radius:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.sw i{position:absolute;top:4px;left:4px;width:20px;height:20px;background:#747BAD;transition:left 120ms ease-out}
+.sw.on{background:#2a3570}
+.sw.on i{left:32px;background:#E6E9FF}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 5px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch';font-weight:600;font-size:12px;color:#747BAD}
+.pip{width:12px;height:12px;display:inline-block}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00010A; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;animation:csPan 18s ease-in-out infinite alternate"><div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(0,1,10,0.34400000000000003) 30%, rgba(0,1,10,1) 100%), rgba(0,1,10,0.516)"></div><div style="position:absolute;left:0;right:0;top:0;height:84px;background:rgba(0,1,10,.75);border-bottom:1px solid #222645;display:flex;align-items:center;justify-content:center;gap:48px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 0ms both"><span style="font-family:'Chakra Petch';font-size:12px;padding:3px 9px;border:1px solid #434C89;color:#747BAD">LT</span><div style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:17px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/9097a60863f2d5cb724ff3bc7a168100" alt="" style="width:26px;height:26px;object-fit:contain;opacity:.7">HANGAR</div><div style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:17px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/23bd3e41e5f80adc34a16c1f39b8231f" alt="" style="width:26px;height:26px;object-fit:contain;opacity:.7">ARK</div><div style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:17px;letter-spacing:.12em;color:#E6E9FF"><img src="/_blob/1399d156604867a223a179d6f40357cf" alt="" style="width:26px;height:26px;object-fit:contain;opacity:1">HOME<div style="position:absolute;left:0;right:0;bottom:-10px;height:2px;background:#00D4FF"></div></div><div style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:17px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/946fc8e4820a2207db68e701772f111b" alt="" style="width:26px;height:26px;object-fit:contain;opacity:.7">PORT</div><div style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:17px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/c17169657eb6f5fad398b0cd69b9e98f" alt="" style="width:26px;height:26px;object-fit:contain;opacity:.7">PROFILE</div><span style="font-family:'Chakra Petch';font-size:12px;padding:3px 9px;border:1px solid #434C89;color:#747BAD">RT</span></div><div style="position:absolute;left:70px;top:108px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 0ms both"><div class="lab">Arcade - Maelstrom</div><div style="display:flex;align-items:center;gap:14px;margin-top:4px"><div style="font-family:Aldrich;font-size:44px">Maelstrom</div><span style="color:#747BAD;font-size:22px">&#x2606;</span></div></div><div style="position:absolute;right:70px;top:118px"><button class="btn big" type="button" style="--bc: #747BAD; --bf: #0E1230; --bt: #E6E9FF;"><span><span style="font-size:12px;padding:2px 6px;border:1px solid currentColor;opacity:.75">B</span>BACK</span></button></div><div style="position:absolute;left:60px;top:196px;width:1100px;height:620px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 40ms both"><div class="sl" style="position:absolute;inset:0;background:#222645"></div><div class="sl" style="position:absolute;inset:1px;background:#00010A;overflow:hidden"><img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.9"></div><div style="position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(0,1,10,.85))"></div><div class="lab" style="position:absolute;left:24px;bottom:24px;color:#E6E9FF">The Maelstrom clip</div><div class="lab" style="position:absolute;right:24px;bottom:24px">Race to 6 points</div></div><div class="glassp sl" style="left:60px;top:830px;width:520px;height:218px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 80ms both"><div class="lab" style="position:absolute;left:18px;top:18px">Briefing</div><div style="position:absolute;left:18px;right:18px;top:48px;font-size:16px;line-height:1.55">A shuffle of arcade games. Each round is dealt from the set you choose, at a random intensity up to yours. First domain to 6 points takes the Maelstrom.</div></div><div class="glassp sl" style="left:600px;top:830px;width:560px;height:218px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 120ms both"><div class="lab" style="position:absolute;left:18px;top:18px">This Maelstrom deals</div><sc-if value="{{canDeal}}" hint-placeholder-val="{{ true }}"><button class="btn" type="button" onClick="{{deal}}" style="position:absolute;right:18px;top:12px;--bc: #747BAD; --bf: #0E1230; --bt: #E6E9FF;"><span><span class="kc" style="height:18px;min-width:22px">Y</span>DEAL AGAIN</span></button></sc-if><div class="lab num" style="position:absolute;left:18px;top:40px;color:#E6E9FF;text-transform:none;letter-spacing:.04em;font-family:Aldrich;font-size:13px">{{summary}}</div><div class="scroll" style="position:absolute;left:18px;right:18px;top:66px;bottom:12px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div class="row"><span>{{r.n}}</span><span class="h">{{r.h}}</span><span class="e" style="text-align:right">{{r.e}}</span></div></sc-for></div></div><div class="glassp sl" style="left:1180px;top:196px;width:680px;height:680px;animation: csRise 320ms cubic-bezier(.22,1,.36,1) 60ms both"><div style="position:absolute;left:18px;right:18px;top:18px"><div style="display:flex;justify-content:space-between"><span class="lab">Games</span><span class="lab num">{{catCount}} in the set</span></div><div style="display:flex;align-items:center;gap:12px;margin-top:10px;height:56px;background:#0E1230;padding:0 10px"><button class="btn" type="button" onClick="{{prevCat}}" style="--bc: #434C89; --bf: #0E1230; --bt: #E6E9FF;"><span><span class="kc" style="height:18px">LB</span>&#x2039;</span></button><sc-if value="{{squadOff}}" hint-placeholder-val="{{ true }}"><div style="flex:1;text-align:center;font-family:Chakra Petch;font-weight:600;font-size:20px;letter-spacing:.12em;text-transform:uppercase">{{catName}}</div></sc-if><sc-if value="{{squadOn}}" hint-placeholder-val="{{ false }}"><div style="flex:1;text-align:center;font-family:Chakra Petch;font-weight:600;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#434C89">Curated squad</div></sc-if><button class="btn" type="button" onClick="{{nextCat}}" style="--bc: #434C89; --bf: #0E1230; --bt: #E6E9FF;"><span>&#x203A;<span class="kc" style="height:18px">RB</span></span></button></div><div style="display:flex;align-items:center;gap:12px;margin-top:12px"><span class="test">TEST</span><span style="font-size:14px">Curated squad</span><span style="font-size:12px;color:#747BAD">Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth, Dolphin</span><button class="sw {{squad.cls}}" type="button" onClick="{{squad.toggle}}" aria-label="Curated squad" style="margin-left:auto"><i></i></button></div></div><div style="position:absolute;left:18px;right:18px;top:150px"><div style="display:flex;justify-content:space-between"><span class="lab">Intensity</span><span class="lab num" style="color:#E6E9FF">{{lvlNum}}</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px"><sc-for list="{{lvls}}" as="l" hint-placeholder-count="4"><button class="node {{l.cls}}" type="button" onClick="{{l.pick}}"><b>{{l.num}}</b><small>{{l.games}}</small></button></sc-for></div><div style="margin-top:8px;font-size:13px;color:#747BAD">Each round still rolls its own intensity from 1 up to this one.</div></div><div style="position:absolute;left:18px;right:18px;top:306px"><div style="display:flex;justify-content:space-between"><span class="lab">Pilots</span><span class="lab num" style="color:#E6E9FF">1 of 4</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px"><div style="display:flex;flex-direction:column;gap:6px"><div style="height:44px;background:#0E1230;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:inset 0 -2px 0 #00D4FF"><span class="pip" style="background:#00D4FF"></span><span class="lab" style="color:#E6E9FF">Jade</span></div><div style="height:34px;background:rgba(14,18,48,.6);display:flex;align-items:center;padding:0 12px;font-size:14px;color:#E6E9FF">You</div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="height:44px;background:#0E1230;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:inset 0 -2px 0 #A600FF"><span class="pip" style="background:#A600FF"></span><span class="lab" style="color:#E6E9FF">Ruby</span></div><div style="height:34px;background:rgba(14,18,48,.6);display:flex;align-items:center;padding:0 12px;font-size:14px;color:#747BAD">+ AI pilot</div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="height:44px;background:#0E1230;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:inset 0 -2px 0 #FFAE00"><span class="pip" style="background:#FFAE00"></span><span class="lab" style="color:#E6E9FF">Gold</span></div><div style="height:34px;background:rgba(14,18,48,.6);display:flex;align-items:center;padding:0 12px;font-size:14px;color:#747BAD">+ AI pilot</div></div></div><div style="margin-top:10px;display:flex;align-items:center;gap:10px;font-size:13px;color:#747BAD"><span class="lab">AI</span><span style="color:#E6E9FF">Medium</span></div></div><div style="position:absolute;left:18px;right:18px;top:520px"><span class="lab">Format</span><div style="margin-top:6px"><div style="display:flex;justify-content:space-between;height:26px;align-items:center;font-size:14px"><span style="color:#747BAD">Race target</span><span class="num">6 points</span></div><div style="display:flex;justify-content:space-between;height:26px;align-items:center;font-size:14px"><span style="color:#747BAD">Games</span><span class="num">up to 7</span></div><div style="display:flex;justify-content:space-between;height:26px;align-items:center;font-size:14px"><span style="color:#747BAD">Points by place</span><span class="num">2 / 1 / 0</span></div><div style="display:flex;justify-content:space-between;height:26px;align-items:center;font-size:14px"><span style="color:#747BAD">Seats</span><span class="num">4</span></div></div></div></div><div style="position:absolute;left:1180px;top:890px;width:680px;height:58px;display:flex;align-items:center;gap:12px"><span style="font-size:14px;color:#747BAD">Ready when you are</span><span style="margin-left:auto" class="lab"><span style="color:#E6E9FF">{{catName}}</span> &#183; I{{lvlNum}} &#183; {{chipGames}}</span><button class="btn big" type="button" style="--bc: #99FF80; --bf: #99FF80; --bt: #00041F;"><span>START</span></button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+
+const GAMES = [{"n":"Blastline","c":"M","h":"Wrasse","s":0},{"n":"Bloomrush","c":"M","h":"Manta","s":0},{"n":"Breach","c":"T","h":"Orca","s":0},{"n":"Breakwater","c":"T","h":"Sparrow","s":1},{"n":"Brittle Star Time","c":"T","h":"BrittleStar","s":0},{"n":"Bullrush","c":"C","h":"Rhino","s":0},{"n":"Burrow Run","c":"T","h":"JewelWasp","s":0},{"n":"Cave-in","c":"M","h":"Meerkat","s":0},{"n":"Chum","c":"M","h":"Angler","s":0},{"n":"Cleaner Ram","c":"C","h":"Wrasse","s":0},{"n":"Cleave","c":"M","h":"Swordfish","s":1},{"n":"Corona","c":"C","h":"Manta","s":0},{"n":"Decoy Run","c":"T","h":"Jacks","s":0},{"n":"Den Builder","c":"M","h":"Goby","s":0},{"n":"Depth Charge","c":"M","h":"Orca","s":0},{"n":"Dog Fight","c":"C","h":"Sparrow","s":1},{"n":"Dustup","c":"C","h":"Tiger Moth","s":1},{"n":"Flatline","c":"C","h":"BrittleStar","s":0},{"n":"Flitstrike","c":"C","h":"Honeyguide","s":0},{"n":"Fulmen","c":"M","h":"Stoat","s":0},{"n":"Glasshouse","c":"M","h":"Angler","s":0},{"n":"Grizzly Charge","c":"M","h":"Grizzly","s":0},{"n":"Grizzly Time","c":"T","h":"Grizzly","s":0},{"n":"Harvest","c":"M","h":"Thresher","s":1},{"n":"Haul","c":"M","h":"Thresher","s":1},{"n":"Headlong","c":"T","h":"Rhino","s":0},{"n":"Hedgerow","c":"M","h":"Serpent","s":0},{"n":"Hijack","c":"M","h":"Urchin","s":0},{"n":"Honeycomb","c":"M","h":"Honeyguide","s":0},{"n":"Hood","c":"C","h":"Serpent","s":0},{"n":"Ice Shelf","c":"M","h":"Orca","s":0},{"n":"Jackstraw","c":"C","h":"Thresher","s":1},{"n":"Joust","c":"C","h":"Squirrel","s":1},{"n":"Kelpwood","c":"C","h":"Angler","s":0},{"n":"Lancefall","c":"M","h":"Shrike","s":0},{"n":"Landslide","c":"M","h":"Rhino","s":0},{"n":"Lantern Run","c":"T","h":"Angler","s":0},{"n":"Larder","c":"C","h":"Shrike","s":0},{"n":"Longshot","c":"M","h":"Serpent","s":0},{"n":"Palisade","c":"M","h":"Swordfish","s":1},{"n":"Perch Run","c":"T","h":"Goby","s":0},{"n":"Pod Hunt","c":"C","h":"Orca","s":0},{"n":"Railrush","c":"C","h":"Urchin","s":0},{"n":"Rampage","c":"M","h":"Dolphin","s":1},{"n":"Redline","c":"T","h":"Manta","s":0},{"n":"Reefbuild","c":"M","h":"Wrasse","s":0},{"n":"Riposte","c":"C","h":"Swordfish","s":1},{"n":"Riptide","c":"M","h":"Goby","s":0},{"n":"Salvo","c":"M","h":"Sparrow","s":1},{"n":"Scarab Rally","c":"T","h":"Scarab","s":0},{"n":"Scarab Scramble","c":"P","h":"Scarab","s":0},{"n":"Scurry","c":"P","h":"Sparrow, Manta, Squirrel","s":0},{"n":"Sentry","c":"C","h":"Meerkat","s":0},{"n":"Serpentine","c":"T","h":"Serpent","s":0},{"n":"Shatterplane","c":"M","h":"BrittleStar","s":0},{"n":"Shockfront","c":"C","h":"Stoat","s":0},{"n":"Sirocco","c":"M","h":"Tiger Moth","s":1},{"n":"Skein","c":"T","h":"Urchin","s":0},{"n":"Skim Race","c":"T","h":"Squirrel","s":1},{"n":"Slingshot","c":"T","h":"Stoat","s":0},{"n":"Slip Line","c":"T","h":"Honeyguide","s":0},{"n":"Snap","c":"C","h":"Goby","s":0},{"n":"Spearline","c":"T","h":"Swordfish","s":1},{"n":"Standoff","c":"C","h":"Grizzly","s":0},{"n":"Starweave","c":"M","h":"BrittleStar","s":0},{"n":"Stingherd","c":"C","h":"Jacks","s":0},{"n":"Switchback","c":"T","h":"Dolphin","s":1},{"n":"Tapestry","c":"M","h":"Tiger Moth","s":1},{"n":"The Bends","c":"C","h":"Dolphin","s":1},{"n":"Thornbush","c":"M","h":"Shrike","s":0},{"n":"Thornline","c":"T","h":"Shrike","s":0},{"n":"Thresher Time","c":"T","h":"Thresher","s":1},{"n":"Tollway","c":"M","h":"Scarab","s":0},{"n":"Trawl","c":"M","h":"Jacks","s":0},{"n":"Undertow","c":"C","h":"Scarab","s":0},{"n":"Warpline","c":"T","h":"Meerkat","s":0},{"n":"Warren","c":"M","h":"Meerkat","s":0},{"n":"Waystation","c":"T","h":"Tiger Moth","s":1},{"n":"Wildlife Liberation","c":"M","h":"Sparrow","s":1},{"n":"Windrow","c":"M","h":"Rhino","s":0},{"n":"Woodpecker","c":"M","h":"Honeyguide","s":0},{"n":"Wrasse Run","c":"T","h":"Wrasse","s":0},{"n":"Wrecking Ball","c":"M","h":"Scarab","s":0}];
+const CATS = [
+  { key: 'A', name: 'All games', short: 'All' },
+  { key: 'T', name: 'Time', short: 'Time' },
+  { key: 'M', name: 'Mass-Space', short: 'Mass-Space' },
+  { key: 'C', name: 'Charge', short: 'Charge' },
+  { key: 'S', name: 'Curated squad', short: 'Curated squad', test: true }
+];
+const EL = { T: 'Time', M: 'Mass-Space', C: 'Charge', P: 'Party' };
+const SIZE = [6, 8, 9, 0];   // 0 = every game of the choice
+function inCat(g, k) { return k === 'A' ? true : k === 'S' ? g.s === 1 : g.c === k; }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 1, lvl: 0, seed: 7, squad: false }; }
+  key() { return this.state.squad ? 'S' : CATS[this.state.cat].key; }
+  pool(k) { return GAMES.filter((g) => inCat(g, k)); }
+  size(k, lvl) { const n = this.pool(k).length; return SIZE[lvl] === 0 ? n : Math.min(SIZE[lvl], n); }
+  dealt() {
+    const k = this.key(), p = this.pool(k).slice(), r = rng(this.state.seed * 31 + this.state.lvl * 7 + k.charCodeAt(0));
+    for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t; }
+    return p.slice(0, this.size(k, this.state.lvl)).sort((a, b) => (a.n < b.n ? -1 : 1));
+  }
+  renderVals() {
+    const st = this.state, k = this.key(), pool = this.pool(k), dealt = this.dealt(), names = dealt.map((g) => g.n);
+    const n = this.size(k, st.lvl), all = st.lvl === 3;
+    const cats = CATS.filter((c) => !c.test).map((c, i) => ({
+      name: c.short, count: this.pool(c.key).length + ' games',
+      cls: !st.squad && st.cat === i ? 'on' : '', pick: () => this.setState({ cat: i, squad: false })
+    }));
+    const sq = CATS[4];
+    const squad = { name: sq.short, count: this.pool('S').length + ' games', cls: st.squad ? 'on' : '',
+                    pick: () => this.setState({ squad: true }), toggle: () => this.setState({ squad: !st.squad }) };
+    const lvls = [0, 1, 2, 3].map((l) => ({
+      num: String(l + 1), games: SIZE[l] === 0 ? 'all ' + pool.length : this.size(k, l) + ' games',
+      cls: st.lvl === l ? 'on' : '', pick: () => this.setState({ lvl: l })
+    }));
+    const rows = dealt.map((g) => ({ n: g.n, h: g.h, e: EL[g.c] }));
+    const full = pool.map((g) => ({ n: g.n, h: g.h, e: EL[g.c], cls: names.indexOf(g.n) >= 0 ? 'lit' : 'off' }));
+    const label = st.squad ? 'Curated squad' : CATS[st.cat].name;
+    return {
+      cats, squad, lvls, rows, full, squadOn: st.squad, squadOff: !st.squad,
+      catName: label, catCount: pool.length,
+      summary: all ? 'All ' + pool.length + ' ' + label + ' games' : n + ' of ' + pool.length + ' ' + label + ' games, dealt at random',
+      chipGames: all ? 'All ' + pool.length : n + ' games', lvlNum: String(st.lvl + 1),
+      deal: () => this.setState({ seed: st.seed + 1 }),
+      prevCat: () => this.setState({ cat: (st.cat + 3) % 4, seed: st.seed + 1 }),
+      nextCat: () => this.setState({ cat: (st.cat + 1) % 4, seed: st.seed + 1 }),
+      canDeal: !all
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -37,6 +37,7 @@ STATIC = [
     ('validate_project', 'Tools/CI/validate_project.py', []),
     ('conditional_compilation', 'Tools/Build/check_conditional_compilation.py', ['--root', 'Assets']),
     ('console_logging', 'Tools/Build/check_console_logging.py', []),
+    ('voyage_grounds', 'Tools/Build/check_voyage_grounds.py', []),
     ('doc_summaries', 'Tools/Build/check_doc_summaries.py', []),
     ('doc_summaries_self_test', 'Tools/Build/check_doc_summaries.py', ['--self-test']),
     ('fairplay_paid_content', 'Tools/Build/check_fairplay_paid_content.py', []),
@@ -77,6 +78,11 @@ STATIC = [
     ('colour_trace_self_test', 'Tools/Build/colour_trace.py', ['--self-test']),
     ('colour_grade', 'Tools/Build/colour_grade.py', ['--check']),
     ('colour_grade_self_test', 'Tools/Build/colour_grade.py', ['--self-test']),
+    # Every element flower is one petal sprite turned five times about its centre, so the sprite carries the layout:
+    # the apex points INTO the centre, full size, matching ElementPetalGeometry's outline (Garrett, 2026-11-22, after
+    # mass_petal.png sat flipped and shrunk for four weeks).
+    ('element_petals', 'Tools/Build/check_element_petals.py', []),
+    ('element_petals_self_test', 'Tools/Build/check_element_petals.py', ['--self-test']),
 ]
 # Every asset generator's drift gate, plus the two generators whose names do not end in _assets.
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'

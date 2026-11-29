@@ -36,6 +36,12 @@ const RULES = {
     // Scoreboard placement crystals: 200 / 50 / 0 by default (Scoreboard.placementCrystalRewards).
     game_placement:       { maxPerCall: 250, minIntervalSeconds: 30, dailyCap: 6000 },
     tournament_placement: { maxPerCall: 250, minIntervalSeconds: 30, dailyCap: 6000 },
+    // A voyage's dock: RetentionTuning.crystalsPerVoyageJob (600) per job finished since the last dock, at most
+    // voyageDockCap (1800) a dock (P10, one currency). A Crystal Run takes about 11 minutes.
+    voyage_dock:          { maxPerCall: 1800, minIntervalSeconds: 120, dailyCap: 6000 },
+    // A finished Toybox painting (P16, making pays): RetentionTuning crystalsPerPainting (150) for the first
+    // paintingsPaidPerDay (2) each day. PaintingPay.PayFinished.
+    painting:             { maxPerCall: 150, minIntervalSeconds: 60, dailyCap: 300 },
     // Editor and test builds only (the Froglet Toolbox crystal field). Refused in production.
     debug:                { maxPerCall: 100000, minIntervalSeconds: 0, dailyCap: 1e9, nonProductionOnly: true },
   },
@@ -59,7 +65,7 @@ const CATALOG = {
   vessels: {
     "Angler": { cost: 100, starter: false },
     "Brittle Star": { cost: 100, starter: false },
-    "Dolphin": { cost: 4000, starter: false },
+    "Dolphin": { cost: 4000, starter: true },
     "Falcon": { cost: 4000, starter: false },
     "Goby": { cost: 0, starter: true },
     "Grizzly": { cost: 4000, starter: true },
@@ -73,13 +79,13 @@ const CATALOG = {
     "Scarab": { cost: 100, starter: false },
     "Serpent": { cost: 4000, starter: false },
     "Shrike": { cost: 100, starter: false },
-    "Sparrow": { cost: 4000, starter: false },
+    "Sparrow": { cost: 4000, starter: true },
     "Squirrel": { cost: 0, starter: true },
     "Starlings": { cost: 100, starter: false },
     "Stoat": { cost: 0, starter: true },
-    "Swordfish": { cost: 4000, starter: false },
+    "Swordfish": { cost: 4000, starter: true },
     "Termite": { cost: 4000, starter: false },
-    "Thresher": { cost: 100, starter: false },
+    "Thresher": { cost: 100, starter: true },
     "Tiger Moth": { cost: 100, starter: true },
     "Urchin": { cost: 4000, starter: false },
     "Wrasse": { cost: 4000, starter: true },
