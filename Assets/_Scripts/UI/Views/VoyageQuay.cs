@@ -365,8 +365,8 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// The jobs the quay stands, in its order (Rev 138 Board): each voyage type's giver in the Codex's order, then the
-        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type's job shows even while its
-        /// Set sail waits; other locked work does not.
+        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type shows its first job that sails;
+        /// its locked job shows only when none sails (its Set sail waits); other locked work does not.
         /// </summary>
         public static void Order(IReadOnlyList<VoyageBoard.Offer> offers, List<int> into)
         {
@@ -375,12 +375,20 @@ namespace CosmicShore.UI
             var types = Content?.VoyageTypes;
             if (types != null)
                 foreach (var info in types)
-                    for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
-                        if (offers[i] != null && VoyageArchetypesSO.JobOf(offers[i].Key) == info?.Type && !into.Contains(i))
-                        {
-                            into.Add(i);
-                            break;
-                        }
+                {
+                    if (into.Count >= MaxCards) break;
+                    // A type's card is its first job that sails, and a locked one only when none of its jobs sails: the
+                    // plain Ark escort is locked and comes before the named escorts, so taking the first escort hid The
+                    // Tollmoor Crossing behind a locked card once the Heist and the Leviathan filled the quay (2026-11-29).
+                    int pick = -1;
+                    for (int i = 0; i < offers.Count; i++)
+                    {
+                        if (offers[i] == null || into.Contains(i) || VoyageArchetypesSO.JobOf(offers[i].Key) != info?.Type) continue;
+                        if (!offers[i].Locked) { pick = i; break; }
+                        if (pick < 0) pick = i;
+                    }
+                    if (pick >= 0) into.Add(pick);
+                }
             for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
                 if (offers[i] != null && !offers[i].Locked && !into.Contains(i)) into.Add(i);
         }
