@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using System.Collections.Generic;
 using TMPro;
@@ -61,7 +62,7 @@ namespace CosmicShore.UI
             int shown = 0;
             if (game.Vessels != null)
             {
-                foreach (var vessel in game.Vessels)
+                foreach (var vessel in FleetOrderSO.Sort(game.Vessels, v => v ? v.Class : VesselClassType.Any))
                 {
                     if (!vessel) continue;
                     var sprite = vessel.IconActive ? vessel.IconActive : vessel.IconInactive;
