@@ -1660,7 +1660,8 @@ namespace CosmicShore.UI
 
             if (!game || game.Vessels == null) return;
 
-            _availableShips.AddRange(game.Vessels.Where(s => s != null));
+            // In fleet order (the Hangar's list), so the same vessels lead the carousel as lead the Hangar.
+            _availableShips.AddRange(FleetOrderSO.Sort(game.Vessels.Where(s => s != null), s => s.Class));
         }
 
         void InitializeDefaultShipFromAvailable()
