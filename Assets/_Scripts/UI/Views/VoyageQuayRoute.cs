@@ -48,6 +48,20 @@ namespace CosmicShore.UI
         Vector2 _seenSum = new(1e9f, 1e9f);
         Color _route;
 
+        /// <summary>False: the port's and the destination's names are left to the page (the voyage page names every stop
+        /// itself).</summary>
+        public bool Named = true;
+
+        /// <summary>The stop the page is on (an index into the offer's stops, the destination last), drawn larger and filled
+        /// in the route's colour; -1 for none.</summary>
+        public int Focus = -1;
+
+        /// <summary>The time (unscaled) the drawing started, for a page that times its own moves to it.</summary>
+        public float Started => _t0;
+
+        /// <summary>Seconds from <see cref="Started"/> until the route is fully drawn.</summary>
+        public static float DrawnBy => DrawDelay + DrawSeconds;
+
         public VoyageQuayRoute(VoyageKit kit, RectTransform chart)
         {
             _kit = kit;
@@ -159,7 +173,7 @@ namespace CosmicShore.UI
             // The port: the course's start, the Ark's diamond filled.
             Place(_port.rectTransform, _seen[0], PortMark, 1f);
             _port.Set(VoyageKit.Fade(_kit.Light, alpha), VoyageKit.Fade(_kit.Light, alpha));
-            Label(_from, _seen[0], alpha, 1f);
+            Label(_from, _seen[0], Named ? alpha : 0f, 1f);
 
             // Each stop on the way pops in as the line reaches it.
             for (int i = 0; i < _stopShare.Count; i++)
@@ -169,8 +183,10 @@ namespace CosmicShore.UI
                 var ring = _stops[i];
                 ring.gameObject.SetActive(pop > 0f);
                 if (pop <= 0f) continue;
-                Place(ring.rectTransform, At(_stopShare[i]), StopRing, Overshoot(pop));
-                ring.Set(VoyageKit.Fade(_kit.Light, alpha), VoyageKit.Fade(_kit.Popup, 0.75f * alpha));
+                bool focus = i == Focus;
+                Place(ring.rectTransform, At(_stopShare[i]), focus ? StopRing + 8f : StopRing, Overshoot(pop));
+                ring.Set(VoyageKit.Fade(_kit.Light, alpha),
+                    focus ? VoyageKit.Fade(_route, 0.55f * alpha) : VoyageKit.Fade(_kit.Popup, 0.75f * alpha));
             }
 
             // The destination: its ring once the line arrives, breathing, and its name.
@@ -179,10 +195,12 @@ namespace CosmicShore.UI
             if (arrive > 0f)
             {
                 float breathe = 0.5f - 0.5f * Mathf.Cos(t * (2f * Mathf.PI / BreatheSeconds));
-                Place(_end.rectTransform, _seen[^1], EndRing + 10f * breathe, Overshoot(arrive));
-                _end.Set(VoyageKit.Fade(_route, alpha), VoyageKit.Fade(_kit.Popup, 0.6f * alpha));
+                bool focus = Focus >= 0 && Focus >= _stopShare.Count;
+                Place(_end.rectTransform, _seen[^1], EndRing + (focus ? 8f : 0f) + 10f * breathe, Overshoot(arrive));
+                _end.Set(VoyageKit.Fade(focus ? _kit.Light : _route, alpha),
+                    VoyageKit.Fade(focus ? _route : _kit.Popup, (focus ? 0.55f : 0.6f) * alpha));
             }
-            Label(_to, _seen[^1], alpha * arrive, 1f);
+            Label(_to, _seen[^1], Named ? alpha * arrive : 0f, 1f);
 
             // The Ark sails it, over and over, once it is drawn.
             float sail = t - DrawDelay - DrawSeconds - PopSeconds;
