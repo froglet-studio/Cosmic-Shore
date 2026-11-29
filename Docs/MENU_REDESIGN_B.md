@@ -4439,6 +4439,8 @@ quest oo, also hate the UI now, create some new mockups".
   always lands the final step.
 - **Lexicon.** It now has Arcade, Quests, Voyages and Missions cards first, the ways to play, then Vessels, Pilots,
   Artifacts and Toys. The art is SkimRace's card, Tandava's card, the Duel for the Cell card and the star.
+  **2026-11-29 (Shombith): "missions are voyages, remove missions from the codex".** The Missions card is gone;
+  its one line of substance (a goal against the HyperSea) now sits in the Voyages card.
 - **Rev 30 boards** (canvas page `rev30`; R29 was taken by another session's Squads round; copies in
   `Docs/MenuRedesignB/board/`):
   - **A Vault** (interactive): a list on the left, the crystal alive on a stage in the middle (its flipbook and its
