@@ -11046,7 +11046,7 @@ the squad domain's colour from the worn colour set. When a hull fires an ability
 element's clip. 21 hulls (`author_ark_squad_flipbooks.py`, `ArkSquadFlipbooksSO`); the Manta, Squirrel and Serpent models
 did not import cleanly and keep their stills. Preview: `/mnt/project-files/ark-squads/squads_flipbook_preview.mp4`.
 
-## 249. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, awaiting a pick)
+## 249. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, C picked and built)
 
 **Asked** (Shombith): first, a "Set as active squad" button on each squad so the player picks which squad voyages sail
 with (the Voyages quay's FLY WITH {squad}, `VoyageBoard.FlyWithSquad`, and Your Ark's seats, `SquadBook.GetActive()`);
@@ -11067,3 +11067,12 @@ tab lit"; copies `Docs/MenuRedesignB/board/R156*.dc.html`): the seats level over
 already makes that squad active (`ArkSquadsScreen.SwitchSquad` -> `PickSquad`), exactly one squad is always active, and
 removing the active squad hands it to a neighbour (`SquadBook.RemoveAt`). No new colour: every fill is a `VoyageKit` token
 or a domain colour from the colour set.
+
+**Picked (Shombith, 2026-11-29): C, solid cyan.** **Built** (branch `claude/project-thread-degnxt`, PR into `voyages`):
+`ArkSquadTabLook` decides a squad tab's and row's colours from `VoyageKit` (active: `Cyan` plate and edge, `CtaText`
+words and dot ring, the domain colour inside the dot; idle: the plate, `Outline`, soft words). `ArkSquadsScreen` paints
+the seats' squad tabs and the list rows with it, and the active tab carries "Active" (`activeWord`, written by
+`author_menu_ark.py`). Pressing a tab still launches the hulls and makes that squad active through `PickSquad`; nothing
+changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
+solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
+Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
