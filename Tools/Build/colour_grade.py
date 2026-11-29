@@ -65,6 +65,8 @@ EXEMPT = {
 # The world textures the grade reaches, by the shader that draws them (every UI texture is graded: the default UI
 # material and the repo's UI shaders).
 WORLD_GRADED = {"Assets/_Graphics/Skyboxes/StaticHyperSeaSky.png": "CosmicShore/StaticSkyPanorama"}
+# Config assets whose textures a RawImage draws at runtime (the reference sits in the asset, not in a prefab or scene).
+UI_TEXTURE_SOURCES = {"Assets/Resources/ArkBackdropConfig.asset": "the Ark's room stills, shown on ArkBackdrop's RawImage"}
 
 
 # ----------------------------------------------------------------------------- the grade
@@ -250,6 +252,11 @@ def ui_textures():
                             p = gm.get(g)
                             if p:
                                 _UI_TEX.add(p)
+        for src in UI_TEXTURE_SOURCES:
+            for g in re.findall(r"\{fileID: 2800000, guid: ([0-9a-f]{32})", ct.read(os.path.join(REPO, src))):
+                p = gm.get(g)
+                if p:
+                    _UI_TEX.add(p)
     return _UI_TEX
 
 
