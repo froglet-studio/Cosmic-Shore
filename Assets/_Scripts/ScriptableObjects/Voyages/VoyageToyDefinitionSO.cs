@@ -119,11 +119,15 @@ namespace CosmicShore.ScriptableObjects
 
         [SerializeField, Tooltip("The job templates that still sail while jobs are locked (VoyageJob.TemplateId). Milestone 1 " +
                                  "keeps Sail home (job.return) and the crew's Crystal Run (job.raid.crystals, authored in " +
-                                 "voyage_slice.json). Add a template id here to open that job.")]
-        string[] openJobs = { VoyageRules.ReturnJobId, CrystalRunJobId };
+                                 "voyage_slice.json); Milestone 2 adds the Salvage voyages (job.salvage.drift). Add a template id here to open that job.")]
+        string[] openJobs = { VoyageRules.ReturnJobId, CrystalRunJobId, SalvageJobId };
 
         /// <summary>The Milestone 1 crew voyage, Crystal Run (Shombith, 2026-11-16: steal elemental crystals on the way).</summary>
         public const string CrystalRunJobId = "job.raid.crystals";
+
+        /// <summary>The Milestone 2 Salvage voyages' type (Shombith, 2026-11-24: collect loose crystals), beside Crystal
+        /// Run, which stays as it was.</summary>
+        public const string SalvageJobId = "job.salvage.drift";
 
         [Header("Voyage - arrivals")]
         [SerializeField, Min(80f), Tooltip("How far from the Ark a vault shell or a wreck stands.")]
@@ -372,6 +376,97 @@ namespace CosmicShore.ScriptableObjects
                                                 "home added about 6 more; at 2 it adds about 3. 1 keeps the outbound speed.")]
         float homewardArkSpeedFactor = 2f;
 
+        [Header("Voyage - the sea's danger and the cell clock (Milestone 2, Shombith 2026-11-24)")]
+        [SerializeField, Tooltip("How dangerous the sea is at each difficulty, 1 to 9 (the Voyage Codex's ladder): the share of a named " +
+                                 "voyage's cells held against the squad (the map's most dangerous first), each cell's life, " +
+                                 "the breach line, raiders out and home, and kaiju crossings (0 none, 1 the first, 2 every). " +
+                                 "Difficulty is how dangerous the water is, never a timer; nothing here touches a vessel.")]
+        VoyageSeaDanger[] seaDanger = VoyageSeaDanger.Defaults();
+
+        [SerializeField, Range(20f, 120f), Tooltip("Seconds a named voyage's cell takes, core to core with its anchor " +
+                                                   "(Shombith 2026-11-24: runs of 3-5 minutes over 1-6 cells, so about 50 s " +
+                                                   "a cell). The Ark's speed is set to cross in this less the anchor.")]
+        float cellSeconds = 50f;
+
+        [SerializeField, Range(0f, 60f), Tooltip("Seconds the Ark anchors in each cell of a named voyage (was 20-40 a cell " +
+                                                 "in the 4-cell Crystal Run, which took 8 minutes).")]
+        float namedAnchorSeconds = 15f;
+
+        [SerializeField, Range(10f, 200f), Tooltip("The fastest the Ark crawls through a cell, u/s, whatever the cell clock " +
+                                                   "asks: the escort keeps the Ark slower than the hulls guarding it. " +
+                                                   "Open water between cells is this times the Arkway's cruise factor (4). " +
+                                                   "20 (Shombith 2026-11-28: 75 was \"way too fast\"; the fixed speed " +
+                                                   "before the cell clock was 18).")]
+        float arkCrawlCeiling = 20f;
+
+        [Header("Voyage - Hold the Core (Docs/Voyages/MILESTONE_2.md section 6)")]
+        [SerializeField, Tooltip("What holding a core asks at each difficulty, 1 first: the seconds the core must be yours, " +
+                                 "the waves, the hulls of the other domain's crew that come to retake it in wave 2, and how " +
+                                 "long it may stay theirs before the hold is lost.")]
+        VoyageCoreHoldPlan[] coreHold = VoyageCoreHoldPlan.Defaults();
+
+        [SerializeField, Range(5f, 60f), Tooltip("Seconds each wave's fauna may assault the Ark at the core (the assault " +
+                                                 "clock's warnings and assaults run inside it).")]
+        float coreWaveSeconds = 25f;
+
+        [SerializeField, Tooltip("The hulls a retaking crew flies, first first (a crew of N takes the first N).")]
+        VesselClassType[] coreRetakeHulls = { VesselClassType.Sparrow, VesselClassType.Rhino, VesselClassType.Dolphin };
+
+        [SerializeField, Range(100f, 1200f), Tooltip("How far from the Ark a retaking crew appears, u.")]
+        float coreRetakeDistance = 420f;
+
+        [Header("Voyage - events next door and the detour vote (Frogma Rev 134 WorldEvents, Vote B)")]
+        [SerializeField, Range(0f, 1f), Tooltip("The chance each cell of a named voyage (but its last) has an event next " +
+                                                "door: a wreck or a bloom beside the lane.")]
+        float neighbourChance = 0.5f;
+
+        [SerializeField, Range(10f, 180f), Tooltip("Seconds an event next door lasts once the Ark is in its cell, give or " +
+                                                   "take a quarter (the vote and the detour must fit inside it).")]
+        float neighbourSeconds = 60f;
+
+        [SerializeField, Range(0f, 60f), Tooltip("Seconds a detour holds the Ark in the cell while the squad takes the event " +
+                                                 "(added to the cell's anchor, or to the anchor already dropped).")]
+        float detourSeconds = 20f;
+
+        [SerializeField, Range(0, 40), Tooltip("Loose crystals a wreck next door spilled (a detour brings them to the lane's side).")]
+        int wreckCrystals = 10;
+
+        [SerializeField, Range(0, 40), Tooltip("Loose crystals a bloom next door holds.")]
+        int bloomCrystals = 14;
+
+        [Header("Voyage - Bounty (Docs/Voyages/MILESTONE_2.md section 7; Frogma Rev 137)")]
+        [SerializeField, Tooltip("What a Bounty asks at each difficulty, 1 first: seconds before the hunted crew makes port, " +
+                                 "the crystals it carries (all spill when it is beaten), the rival Ark's hull share at which " +
+                                 "she breaks, and how many escorts must be silenced at once to open her hull.")]
+        VoyageBountyPlan[] bounty = VoyageBountyPlan.Defaults();
+
+        [SerializeField, Range(150f, 1500f), Tooltip("How far from the squad's Ark the hunted crew is met, u (a rival Ark " +
+                                                     "lies abeam at this range; a runaway crew circles there).")]
+        float bountyDistance = 520f;
+
+        [SerializeField, Range(60f, 400f), Tooltip("How far apart a hunted crew's escorts stand round their centre, u.")]
+        float bountySpread = 140f;
+
+        [SerializeField, Range(1f, 20f), Tooltip("Seconds a beaten or escaping crew stays in sight, turning back or " +
+                                                 "running, before its hulls leave.")]
+        float bountyLeaveSeconds = 6f;
+
+        [SerializeField, Range(0.2f, 1f), Tooltip("A rival Ark's hull length against the squad's Ark (she is a smaller ship).")]
+        float rivalArkScale = 0.7f;
+
+        [Header("Voyage - Salvage's loose crystals (Shombith 2026-11-24: \"collect loose crystals\")")]
+        [SerializeField, Min(0), Tooltip("Loose elemental crystals that drift through each cell of a voyage whose type " +
+                                         "gathers (Salvage), before the difficulty's life: about one and a half times the goal per " +
+                                         "cell, so there is more than the squad can take.")]
+        int driftCrystalsPerCell = 18;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Share of a cell's loose crystals bunched round one point (where an Ark's " +
+                                                "hold burst); the rest drift alone through the cell.")]
+        float driftClusterShare = 0.5f;
+
+        [SerializeField, Range(0f, 40f), Tooltip("How fast a loose crystal drifts, u/s.")]
+        float driftSpeed = 6f;
+
         [Header("Voyage - AI wingmates in a Crystal Run (a light nudge, Shombith 2026-11-17; his own AI plan comes later)")]
         [SerializeField, Min(0), Tooltip("An AI wingmate carrying this many crystals flies to the Ark to bank them before it " +
                                          "goes back to its escort role. 0 turns the bank run off.")]
@@ -432,13 +527,16 @@ namespace CosmicShore.ScriptableObjects
         public IReadOnlyList<VesselClassType> FirstLineUp => firstLineUp;
 
         /// <summary>
-        /// True when <paramref name="job"/> may set sail: jobs are not locked, or its template is one of
-        /// <see cref="openJobs"/>. False for no job.
+        /// True when <paramref name="job"/> may set sail: jobs are not locked, it is a named voyage (Milestone 2), or its
+        /// template is one of <see cref="openJobs"/>. False for no job.
         /// </summary>
         public bool IsJobOpen(VoyageJob job)
         {
             if (job == null) return false;
             if (!lockJobs) return true;
+            // A named voyage (Milestone 2) sails: only a built type's named voyages reach the board (Salvage, Hold the
+            // Core; VoyageTypeInfo.OnBoard), so the lock keeps the news-brought work of the same template closed.
+            if (job.IsNamed) return true;
             if (openJobs == null) return false;
             foreach (var id in openJobs)
                 if (!string.IsNullOrEmpty(id) && id == job.TemplateId) return true;
@@ -544,6 +642,30 @@ namespace CosmicShore.ScriptableObjects
         public int WingmateBankAt => wingmateBankAt;
         public float HomeEscortRewardScale => homeEscortRewardScale;
         public float ArkSpeedScale => arkSpeedScale;
+        /// <summary>How dangerous the sea is at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageSeaDanger SeaDanger(int difficulty) => VoyageSea.At(seaDanger, difficulty);
+        public float CellSeconds => cellSeconds;
+        public float NamedAnchorSeconds => namedAnchorSeconds;
+        /// <summary>What holding a core asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageCoreHoldPlan CoreHold(int difficulty) => VoyageCoreHoldPlan.At(coreHold, difficulty);
+        public float CoreWaveSeconds => coreWaveSeconds;
+        public IReadOnlyList<VesselClassType> CoreRetakeHulls => coreRetakeHulls;
+        public float CoreRetakeDistance => coreRetakeDistance;
+        public float NeighbourChance => neighbourChance;
+        public float NeighbourSeconds => neighbourSeconds;
+        public float DetourSeconds => detourSeconds;
+        public int WreckCrystals => wreckCrystals;
+        public int BloomCrystals => bloomCrystals;
+        /// <summary>What a Bounty asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageBountyPlan Bounty(int difficulty) => VoyageBountyPlan.At(bounty, difficulty);
+        public float BountyDistance => bountyDistance;
+        public float BountySpread => bountySpread;
+        public float BountyLeaveSeconds => bountyLeaveSeconds;
+        public float RivalArkScale => rivalArkScale;
+        public float ArkCrawlCeiling => arkCrawlCeiling;
+        public int DriftCrystalsPerCell => driftCrystalsPerCell;
+        public float DriftClusterShare => driftClusterShare;
+        public float DriftSpeed => driftSpeed;
         public float HomewardArkSpeedFactor => homewardArkSpeedFactor;
         public float WingmateSeekSeconds => wingmateSeekSeconds;
         public float WingmateSeekPeriod => wingmateSeekPeriod;

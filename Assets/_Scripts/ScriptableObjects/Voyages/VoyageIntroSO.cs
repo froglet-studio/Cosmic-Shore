@@ -113,6 +113,11 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The word over the hand-over, as the stick comes back. Empty shows nothing.")]
         string goWord = "GO";
 
+        [Header("Voyage name")]
+        [SerializeField, Tooltip("{voyage} in a shot's words for a job voyage with no name of its own (a named voyage " +
+                                 "shows its name). Empty shows nothing.")]
+        string unnamedVoyageTitle = string.Empty;
+
         [Header("Skip")]
         [SerializeField, Tooltip("Shown in the corner while the intro may be skipped. Empty shows nothing.")]
         string skipHint = "Hold B to skip";
@@ -159,6 +164,7 @@ namespace CosmicShore.ScriptableObjects
         public FMODUnity.EventReference OpeningSound => openingSound;
         public FMODUnity.EventReference GoSound => goSound;
         public string GoWord => goWord;
+        public string UnnamedVoyageTitle => unnamedVoyageTitle;
         public bool SkippableAfterFirstRun => skippableAfterFirstRun;
         public string WorldSeparator => worldSeparator;
         public string SkipHint => skipHint;
