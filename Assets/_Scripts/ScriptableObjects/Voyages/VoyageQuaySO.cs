@@ -55,13 +55,13 @@ namespace CosmicShore.ScriptableObjects
         public string YourSquad = "YOUR SQUAD";
         [Tooltip("An asked seat your squad meets fully: the vessel. Token {vessel}.")]
         public string SquadFull = "{vessel}";
-        [Tooltip("An asked seat your squad meets by half (a second or third archetype). Token {vessel}.")]
+        [Tooltip("An asked seat your squad meets by half (its secondary or tertiary archetype). Token {vessel}.")]
         public string SquadHalf = "{vessel}, half";
         [Tooltip("An asked seat no vessel in your squad meets: the vessels that lead with the archetype, the ones in your " +
                  "hangar first. Token {vessels}.")]
         public string SquadNone = "Not in your squad: {vessels}";
-        [Tooltip("An asked seat no vessel of the fleet leads with yet.")]
-        public string SquadNoneNobody = "No vessel leads with it yet";
+        [Tooltip("An asked seat no vessel of the fleet has as primary yet.")]
+        public string SquadNoneNobody = "No vessel has it as primary yet";
         [Tooltip("Between the vessel names in the empty seat's list.")]
         public string SquadNoneJoin = ", ";
         [Tooltip("How many vessel names the empty seat lists at most.")]
@@ -146,14 +146,14 @@ namespace CosmicShore.ScriptableObjects
         public string ArkDifficulty = "Difficulty {difficulty}";
         [Tooltip("The chip over a seat's hull: the asked archetype the vessel fills. Token {archetype}.")]
         public string Fills = "Fills {archetype}";
-        [Tooltip("After Fills when the vessel meets the seat by half. Token {rank} (Second or Third below).")]
+        [Tooltip("After Fills when the vessel meets the seat by half. Token {rank} (Second or Third below: secondary or tertiary).")]
         public string FillsHalf = "half: its {rank}";
         [Tooltip("The chip over a seat's hull when the vessel fills no asked seat. Blank: no chip.")]
         public string FillsNone = "Fills no seat asked";
-        [Tooltip("{rank} for a vessel's second archetype.")]
-        public string Second = "second";
-        [Tooltip("{rank} for a vessel's third archetype.")]
-        public string Third = "third";
+        [Tooltip("{rank} for a vessel's secondary archetype.")]
+        public string Second = "secondary";
+        [Tooltip("{rank} for a vessel's tertiary archetype.")]
+        public string Third = "tertiary";
         [Tooltip("Between a vessel's archetypes beside its name.")]
         public string ArchetypeJoin = "  ·  ";
         [Tooltip("After the sea under the job's name. Tokens {cells}, {giver}.")]

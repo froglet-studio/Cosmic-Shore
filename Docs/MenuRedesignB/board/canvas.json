@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "tester-what-s-new"
+    "page": "voyages"
   },
   "pages": [
     {
@@ -1745,6 +1745,38 @@
       "h": 900,
       "page": "tester-what-s-new",
       "title": "Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local"
+    },
+    "R149Vessels.dc.html": {
+      "x": 0,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Vessels - Vessels: every vessel a card, the focused one in full"
+    },
+    "R149Pilots.dc.html": {
+      "x": 2100,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Pilots - Pilots: every pilot a card with their mood for this job"
+    },
+    "R149Archetypes.dc.html": {
+      "x": 4200,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card"
+    },
+    "R149Notes.dc.html": {
+      "x": 0,
+      "y": 24780,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 149 - notes: B with primary, secondary and tertiary"
     }
   },
   "order": [
@@ -1952,7 +1984,11 @@
     "R148A.dc.html",
     "R148B.dc.html",
     "R148C.dc.html",
-    "R148Notes.dc.html"
+    "R148Notes.dc.html",
+    "R149Vessels.dc.html",
+    "R149Pilots.dc.html",
+    "R149Archetypes.dc.html",
+    "R149Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3307,6 +3343,30 @@
       "w": 240,
       "x": 2100,
       "y": 1120
+    },
+    "rev149": {
+      "kind": "title1",
+      "text": "Rev 149 - Voyages: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary",
+      "x": 0,
+      "y": 23120,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev149": {
+      "kind": "rect",
+      "x": -160,
+      "y": 22960,
+      "w": 6440,
+      "h": 2880,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
     }
   },
   "noteOrder": [
@@ -3370,6 +3430,7 @@
     "sec-rev144",
     "sec-rev145",
     "sec-rev148",
+    "sec-rev149",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3418,7 +3479,9 @@
     "rev145",
     "rev146",
     "rev147",
-    "rev148"
+    "rev148",
+    "f2u-r148a",
+    "rev149"
   ],
   "attachments": {},
   "designSystems": []
