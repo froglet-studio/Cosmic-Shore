@@ -228,7 +228,7 @@ already.
   sample rate, a smaller max-distance table) is wanted in FMOD Studio before the mobile launch; a memory budget for the
   banks on a low phone; whether the music ships in the bank at all on mobile (nine 132-199 s tracks); the FMOD licence
   tier and the sound-library files in the public tree (`READINESS.md` #10). This is D5's second half.
-- **Proposed 2026-11-29** (`CHARLES_TASKS.md` C10, for Charles and Shombith to agree): a Mobile platform with FADPCM for
+- **Proposed 2026-11-29** (a brief Shombith takes to Charles directly, for them to agree): a Mobile platform with FADPCM for
   short effects and Vorbis for loops and music, the music in its own streamed bank, and a 25 MB Mobile budget (10 MB
   effects, 15 MB music) in `bank_budget.json`. Unity already switches phones to `Build/Mobile` when it exists and
   falls back to Desktop until then (`FmodMobileBankRouting`); device tests: `Docs/QA/MOBILE_SOUND_DEVICE_TESTS.md`.
