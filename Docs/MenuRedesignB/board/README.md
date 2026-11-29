@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795966862-cb6d` of **Frogma v2**: Rev 51 to Rev 152, 219 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from canvas version `1795967022-8e34` of **Frogma v2**: Rev 51 to Rev 153, 225 boards on 13 tabs. The canvas opens on the tab `voyages-playtest`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -342,6 +342,15 @@ Copied on 2026-11-29 from canvas version `1795966862-cb6d` of **Frogma v2**: Rev
 - [`R107Notes.dc.html`](R107Notes.dc.html) - Rev 107 - notes: the two mixes, the proposed reward per quest, what changed from Rev 101
 
 ### Tab: Voyages playtest  (`voyages-playtest`)
+
+#### Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak
+
+- [`R153Compare.dc.html`](R153Compare.dc.html) - Rev 153 - the pilot's line in each: where it sits, who speaks, how long the camera holds
+- [`R153A.dc.html`](R153A.dc.html) - Rev 153 A - Stern Watch: one held shot at the tube mouth, the squad bursts out past it, each pilot calls in (recommended) - interactive
+- [`R153B.dc.html`](R153B.dc.html) - Rev 153 B - Already Flying: no cutscene camera, the brief is a radio talk while you fly in formation - interactive
+- [`R153C.dc.html`](R153C.dc.html) - Rev 153 C - Roll Call: three freeze-frames outside the Ark, each pilot's portrait and line, then the title - interactive
+- [`R153D.dc.html`](R153D.dc.html) - Rev 153 D - Comms Deck: one slow wide orbit of the Ark, the briefing as a crew conversation beside it - interactive
+- [`R153Notes.dc.html`](R153Notes.dc.html) - Rev 153 - notes: why today's intro lags, and what each option changes
 
 #### Rev 120 - B On the Ark on every in-game voyage screen
 

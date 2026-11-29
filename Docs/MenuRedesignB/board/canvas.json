@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "voyages"
+    "page": "voyages-playtest"
   },
   "pages": [
     {
@@ -1864,6 +1864,58 @@
       "h": 900,
       "page": "voyages",
       "title": "Rev 152 - notes: what each shows and what it changes in the build"
+    },
+    "R153Compare.dc.html": {
+      "x": 0,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 - the pilot's line in each: where it sits, who speaks, how long the camera holds"
+    },
+    "R153A.dc.html": {
+      "x": 2100,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 A - Stern Watch: one held shot at the tube mouth, the squad bursts out past it, each pilot calls in (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R153B.dc.html": {
+      "x": 4200,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 B - Already Flying: no cutscene camera, the brief is a radio talk while you fly in formation - interactive",
+      "is_interactive": true
+    },
+    "R153C.dc.html": {
+      "x": 0,
+      "y": 13980,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 C - Roll Call: three freeze-frames outside the Ark, each pilot's portrait and line, then the title - interactive",
+      "is_interactive": true
+    },
+    "R153D.dc.html": {
+      "x": 2100,
+      "y": 13980,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 D - Comms Deck: one slow wide orbit of the Ark, the briefing as a crew conversation beside it - interactive",
+      "is_interactive": true
+    },
+    "R153Notes.dc.html": {
+      "x": 0,
+      "y": 15240,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 153 - notes: why today's intro lags, and what each option changes"
     }
   },
   "order": [
@@ -2085,7 +2137,13 @@
     "R152A.dc.html",
     "R152B.dc.html",
     "R152C.dc.html",
-    "R152Notes.dc.html"
+    "R152Notes.dc.html",
+    "R153Compare.dc.html",
+    "R153A.dc.html",
+    "R153B.dc.html",
+    "R153C.dc.html",
+    "R153D.dc.html",
+    "R153Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3536,6 +3594,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "voyages"
+    },
+    "rev153": {
+      "kind": "title1",
+      "text": "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak",
+      "x": 0,
+      "y": 12320,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev153": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12160,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
     }
   },
   "noteOrder": [
@@ -3603,6 +3685,7 @@
     "sec-rev150",
     "sec-rev151",
     "sec-rev152",
+    "sec-rev153",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3656,7 +3739,8 @@
     "rev149",
     "rev150",
     "rev151",
-    "rev152"
+    "rev152",
+    "rev153"
   ],
   "attachments": {},
   "designSystems": []

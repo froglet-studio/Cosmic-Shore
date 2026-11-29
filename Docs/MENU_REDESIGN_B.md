@@ -9697,3 +9697,40 @@ The cell foam on the boards is drawn to look like the game's; the build uses the
   width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
   are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
   Keep press does not fire there, as in section 242; the no-card state shows the even spread).
+
+## 245. Rev 153 mockups: the voyage intro, four ways - no camera in the tube, the pilots speak (2026-11-29, A, B and C built, played at random until one is picked)
+
+**Asked** (Shombith, 2026-11-29): "the intro screen is too laggy and bad we do not need to follow the vessel inside the
+tube as well ... can you create 3-5 mockups for the intro for voyages"; "The pilot dialogues should show up and etc".
+
+**On the canvas**: tab Voyages playtest, "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots
+speak"; copies `Docs/MenuRedesignB/board/R153*.dc.html`. Each option board steps through its shots (the stepper in
+the bottom letterbox is a board control, not game UI). The Ark is the built round Ark (black hull, one big tube),
+cut out of `/mnt/project-files/ark-round/ark-round17-one-big-tube.png`.
+- **A, Stern Watch (recommended)**: one camera, fixed off the Ark's stern, outside. The squad bursts out of the big
+  tube past it and turns into its slots; your pilot gives the brief, each wingmate calls in as they launch, your pilot
+  says go; then the title and the swing into the chase camera. 9 s. Recommended: it keeps the launch from the Ark
+  (asked 2026-11-17) with the fewest camera moves, so nothing to trail or stutter.
+- **B, Already Flying**: no cutscene. The squad starts in formation, the stick is yours from the first frame, the brief
+  is radio lines while you fly, then the objective box drops in. Cheapest, cannot lag; no launch, no title moment.
+- **C, Roll Call**: three hard cuts outside the Ark, each a frozen frame of one vessel with its pilot's portrait and
+  line, then the three side by side under the title.
+- **D, Comms Deck**: one slow orbit of the Ark with the squad out, the briefing building as a conversation in a comms
+  column on the right, the title lower left.
+- **Compare**: the pilot's line in each, who speaks, length, camera, what happens to the tube. **Notes**: the lag.
+
+**Why today's intro lags** (read from `VoyageIntro.cs`, `ArkSortie.cs` and `CrystalRunIntro.asset`; not measured in
+Unity): (1) each launch shot orbits its vessel at about three hull sizes and slerps its frame toward the hull's
+rotation (`FrameDamping` 3) while `ArkSortie` turns the hull out of the tube into its slot, so the camera trails and
+swings behind it; (2) the reel advances on uncapped `Time.unscaledDeltaTime` while the launch path runs on `Time.time`,
+so a hitch (the first frames after the load veil, first draws of the Ark's inside and the vessels) jumps the camera
+ahead of its subject; (3) three near-identical close launch shots plus the Ark and course shots, about 15 s before the
+stick returns.
+
+**Differs from the build**: every option removes the per-vessel launch shots (`Subject` You / Wingmates with
+`Launch`). A, C and D add a pilot radio card to `VoyageIntro` (portrait, name, vessel, one authored line with tokens
+per shot); B removes the intro reel and plays the lines through the in-game radio instead.
+
+**Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
+which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
+`Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.

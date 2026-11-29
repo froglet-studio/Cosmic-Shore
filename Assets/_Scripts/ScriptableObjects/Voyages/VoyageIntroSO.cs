@@ -40,6 +40,40 @@ namespace CosmicShore.ScriptableObjects
             Wingmates = 4,
         }
 
+        /// <summary>What the camera frames during a shot (Rev 153, Shombith 2026-11-29: "we do not need to follow the vessel
+        /// inside the tube").</summary>
+        public enum ShotFrame
+        {
+            /// <summary>The shot's own subject: the Ark, or the vessel a Squad / You / Wingmates shot is about.</summary>
+            Subject = 0,
+            /// <summary>The Ark, always, even on a vessel's shot: the camera never follows a vessel, the vessel flies
+            /// through the frame (a launch seen from outside the Ark).</summary>
+            Ark = 1,
+        }
+
+        /// <summary>Who speaks over a shot (Rev 153: "The pilot dialogues should show up").</summary>
+        public enum ShotSpeaker
+        {
+            /// <summary>Nobody: no pilot line.</summary>
+            None = 0,
+            /// <summary>The pilot of the vessel the shot is about (on an Ark or Course shot, the player's own pilot).</summary>
+            Subject = 1,
+            /// <summary>The player's own pilot.</summary>
+            You = 2,
+        }
+
+        /// <summary>How a pilot's line shows.</summary>
+        public enum VoiceLook
+        {
+            /// <summary>A radio card lower left: the pilot's face, name and vessel, and the line.</summary>
+            Radio = 0,
+            /// <summary>A large portrait on the right half of the screen, the name and the line under it (Rev 153 C).</summary>
+            Panel = 1,
+            /// <summary>On a Course shot: every pilot of the squad side by side under the title (Rev 153 C's line-up).
+            /// Elsewhere it shows as Radio.</summary>
+            LineUp = 2,
+        }
+
         [Serializable]
         public sealed class Shot
         {
@@ -87,10 +121,47 @@ namespace CosmicShore.ScriptableObjects
 
             [TextArea, Tooltip("The line under the title (same tokens).")]
             public string Line;
+
+            [Tooltip("What the camera frames. Ark: the Ark even on a vessel's shot, so the camera never follows a vessel " +
+                     "(its distances are then in Ark sizes).")]
+            public ShotFrame Frame;
+
+            [Tooltip("Whose pilot speaks over this shot.")]
+            public ShotSpeaker Speaker;
+
+            [Tooltip("How the pilot's line shows.")]
+            public VoiceLook Look;
+
+            [TextArea, Tooltip("What the pilot says. On a shot played once per vessel the first line goes with the first " +
+                               "vessel, the second with the second, and so on (round again when there are fewer lines). " +
+                               "Tokens: the title's, plus {pilot} and {vessel} of the speaker. Empty says nothing.")]
+            public List<string> Says = new();
+
+            /// <summary>The line for the <paramref name="index"/>-th time this shot plays (one per vessel), or empty.</summary>
+            public string SayFor(int index)
+            {
+                if (Says == null || Says.Count == 0) return string.Empty;
+                return Says[((index % Says.Count) + Says.Count) % Says.Count] ?? string.Empty;
+            }
         }
 
         [Header("Shots (played in order)")]
         [SerializeField] List<Shot> shots = new();
+
+        [Header("Variants (Rev 153)")]
+        [SerializeField, Tooltip("When any are listed, a voyage plays one of these, picked at random each time, instead of " +
+                                 "this list's own shots (Shombith 2026-11-29: put A, B and C in the game at random until " +
+                                 "one is picked). Empty plays this one.")]
+        List<VoyageIntroSO> variants = new();
+
+        [SerializeField, Tooltip("Off: no cutscene. The camera and the stick stay the pilot's from the first frame, the squad " +
+                                 "starts in its slots, and only the pilots' lines play, as radio calls stacked lower left " +
+                                 "(Rev 153 B, Already Flying). Camera framing, launches, titles and the hand-over are " +
+                                 "ignored.")]
+        bool takesCamera = true;
+
+        [SerializeField, Tooltip("A pilot's name line over their words. Tokens: {pilot} {vessel}.")]
+        string voiceName = "{pilot} · {vessel}";
 
         [Header("Who is who")]
         [SerializeField, Tooltip("Where a Squad shot reads each vessel's name (SO_Vessel.CardName).")]
@@ -159,6 +230,26 @@ namespace CosmicShore.ScriptableObjects
         float chaseHeight = 1.2f;
 
         public IReadOnlyList<Shot> Shots => shots;
+        public IReadOnlyList<VoyageIntroSO> Variants => variants;
+        public bool TakesCamera => takesCamera;
+        public string VoiceName => voiceName;
+
+        /// <summary>The intro to play: one of <see cref="Variants"/> chosen by <paramref name="roll"/> (any int; a random
+        /// one in play), or this one when it lists none. Empty variant slots are skipped.</summary>
+        public VoyageIntroSO Pick(int roll)
+        {
+            int n = 0;
+            foreach (var v in variants)
+                if (v && v != this) n++;
+            if (n == 0) return this;
+            int k = ((roll % n) + n) % n;
+            foreach (var v in variants)
+            {
+                if (!v || v == this) continue;
+                if (k-- == 0) return v;
+            }
+            return this;
+        }
         public SO_VesselList Vessels => vessels;
         public string CardLine => cardLine;
         public FMODUnity.EventReference OpeningSound => openingSound;
