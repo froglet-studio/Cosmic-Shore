@@ -232,13 +232,6 @@ namespace CosmicShore.Player
                 ModelViewer.Tick(step);
             }
             if (StereoProbe.Enabled && _frameIndex == 1) StereoProbe.Build();
-            if (_stereo != null && CosmicShore.Engine.InputSystem.Keyboard.current is { } keyboard)
-            {
-                if (keyboard.f9Key.wasPressedThisFrame) _stereo.SetEnabled(_window, !_stereo.Enabled);
-                if (keyboard.f10Key.wasPressedThisFrame)
-                    try { System.Diagnostics.Process.Start("kcmshell6", "kcm_kscreen")?.Dispose(); }
-                    catch (System.ComponentModel.Win32Exception) { Console.Error.WriteLine("[stereo] Display Settings is unavailable."); }
-            }
             Control?.BeforeTick(_frameIndex);
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -253,6 +246,16 @@ namespace CosmicShore.Player
                 _reportedFrames = FrameTimingManager.CompletedFrames;
                 SessionReport.FrameTime(frame.cpuFrameTime);
                 SessionReport.SimTime(simMs);
+            }
+            if (_stereo != null && CosmicShore.Engine.InputSystem.Keyboard.current is { } keyboard
+                && keyboard.f10Key.wasPressedThisFrame)
+            {
+                if (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed)
+                {
+                    try { System.Diagnostics.Process.Start("kcmshell6", "kcm_kscreen")?.Dispose(); }
+                    catch (System.ComponentModel.Win32Exception) { Console.Error.WriteLine("[stereo] Display Settings is unavailable."); }
+                }
+                else _stereo.SetEnabled(_window, !_stereo.Enabled);
             }
             if (ModelViewer.Path == null) PlayerDiagnostics.Tick(_sceneRenderer.DrawCalls, _sceneRenderer.Instances);
             if (s_timing && _frameIndex % 30 == 0)

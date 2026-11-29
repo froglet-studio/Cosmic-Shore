@@ -65,6 +65,13 @@ On Windows, a clone made with git-lfs already has `fmodstudio.dll`; otherwise ru
 `python tools\fetch_native.py --platform win-x64`. Progress and remaining gaps:
 `docs/PROGRESS_2026-09-29.md`.
 
+### Stereo KWin
+
+On Linux, the player can present full side by side on an active Stereo KWin 3D output. F10
+toggles Enable 3D while the game is open. Ctrl+F10 opens the desktop's Display Settings. Start
+with `--no-stereo` to keep the player flat on a 3D output. The desktop's ordinary window size
+gives the resolution of each view.
+
 ## Edit content without Unity
 
 `cs-asset` writes the project's scenes, prefabs and assets: set any field, create and delete
