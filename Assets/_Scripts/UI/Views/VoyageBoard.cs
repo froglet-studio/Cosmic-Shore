@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using TMPro;
@@ -380,6 +381,31 @@ namespace CosmicShore.UI
             var open = Open;
             if (open?.SetSail == null) return;
             _ark.RememberSeat();
+            open.SetSail(_difficulty);
+        }
+
+        /// <summary>
+        /// The squad "Fly with squad" sails <paramref name="offer"/> with: the Ark's active squad (Your Ark builds it), or
+        /// null when it cannot: no voyage picked, the voyage cannot sail (locked or under way), no squad, or the player is a
+        /// friend in someone else's lobby (the host sails for them).
+        /// </summary>
+        public static SavedSquad FlyWithSquadOf(Offer offer)
+        {
+            if (offer?.SetSail == null || string.IsNullOrEmpty(offer.Key) || VoyageLaunch.IsPartyGuest) return null;
+            return VoyageSeats.Active;
+        }
+
+        /// <summary>
+        /// Fly with squad (Shombith, 2026-11-29, Milestone 3's first step: "voyages respect the Ark and its squads"): set
+        /// sail with the open voyage at once, its seats a copy of the Ark's active squad exactly as Your Ark built it. No
+        /// seat picking, and the line-up the voyage page remembers is left alone.
+        /// </summary>
+        public void FlyWithSquad()
+        {
+            var open = Open;
+            var squad = FlyWithSquadOf(open);
+            if (squad == null) return;
+            VoyageSeatRecord.Set(open.Key, SquadMembership.Copy(squad));
             open.SetSail(_difficulty);
         }
 

@@ -28241,3 +28241,13 @@ Reference compile only (editor config, 0 errors in the changed files); not opene
 - [ ] Make an Android development build: it succeeds, the console has one `[FMOD] Android build uses the 'Desktop' banks as the fallback` warning, and the build's StreamingAssets holds `Master.bank`, `Master.strings.bank` and `SFX.bank`.
 - [ ] Negative control: rename `Cosmic Shore/Build/Desktop` for a moment and start a Windows build: it stops with "FMOD BANKS MISSING". Rename it back.
 - [ ] Copy `Cosmic Shore/Build/Desktop` to `Cosmic Shore/Build/Mobile` (a stand-in, not to commit), run the menu item: it says "Updated", FMOD > Edit Settings shows Android and iOS with their own Bank directory "Mobile". Delete the copy, run it again: back to the inherited Desktop. Revert `FMODStudioSettings.asset`.
+
+## Voyages: Fly with squad on the quay (2026-11-29, claude/project-thread-1uqc2m)
+
+Reference compile (0 errors in the changed files) and Amoebius (the button shows and its press reaches `VoyageLaunch.Begin`; Amoebius cannot load the voyage scene). Not opened in the Unity editor, edit-mode tests not run. `VoyageBoard.FlyWithSquad`, `VoyageQuay.DrawFly`.
+- [ ] Voyage tab, 01 The HyperSea: a Ruby "FLY WITH <active squad>" button sits left of Take the job, the squad's name whole inside it.
+- [ ] Build a squad on the Ark (ARK > Squads), make it active, come back: the button names it.
+- [ ] Press it on an open job: the voyage sails at once at the job's recommended difficulty, and the three vessels, pilots and elements are exactly the Ark squad's (your seat flies yours, the AI the other two).
+- [ ] Take the job, then Your Ark, still opens on your last line-up (Fly with squad does not overwrite it), and Set sail sails that.
+- [ ] A locked job (greyed Set sail): Fly with squad is greyed and does nothing. As a friend in someone else's lobby the button is hidden.
+- [ ] Run the edit-mode test `VoyageBoardTests.FlyWithSquad_NeedsAVoyageThatSails`.
