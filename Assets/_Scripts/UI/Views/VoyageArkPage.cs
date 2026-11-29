@@ -750,8 +750,8 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// The crew's one recommended swap (<see cref="VoyageSwapAdvice"/>) among the vessels in your hangar not flown
-        /// already, for a seat yours to change (an AI seat only takes a vessel the voyage AI can fly,
-        /// <see cref="ArkEscortRoles.HasRole"/>), the AI seats tried before yours. The seat's pilot speaks it and the
+        /// already, for a seat yours to change (an AI seat takes any hull the voyage AI can fly,
+        /// <see cref="ArkEscortRoles.AiCanFly"/>), the AI seats tried before yours. The seat's pilot speaks it and the
         /// ghost card offers it; once swapped they say so and Undo swap stands; once kept they agree, until the line-up
         /// changes. Nothing on a friend's machine (the host fills the AI seats) or for a voyage that asks for nothing.
         /// </summary>
@@ -803,7 +803,7 @@ namespace CosmicShore.UI
             for (int s = 0; s < _seatViews.Count; s++) if (s != mine) _seatOrder.Add(s);
             if (mine >= 0 && mine < _seatViews.Count) _seatOrder.Add(mine);
             bool Allowed(int seat, int c) =>
-                !_seatViews[seat].Friend && VoyageSeats.CanEdit(squad, seat) && (seat == mine || ArkEscortRoles.HasRole(_candidates[c]));
+                !_seatViews[seat].Friend && VoyageSeats.CanEdit(squad, seat) && (seat == mine || ArkEscortRoles.AiCanFly(_candidates[c]));
             if (!VoyageSwapAdvice.Best(ask, _shownArchetypes, _candidateArchetypes, Allowed, _seatOrder, out _advice))
             {
                 _swapCard.Hide();

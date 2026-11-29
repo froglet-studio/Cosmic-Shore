@@ -14,6 +14,19 @@ namespace CosmicShore.Data
     }
 
     /// <summary>
+    /// Which of its hull's arcade AIs a voyage beginner AI flies with (<c>VoyageBeginnerRole</c>; Shombith, 2026-11-29:
+    /// "the same mind of the AI should be used here in voyages as well"). The hull already knows its kit from its own
+    /// arcade games; the voyage only picks which of those minds fits the work.
+    /// </summary>
+    public enum VoyageMind
+    {
+        /// <summary>The hull's own AIPilot ability cycle: the AI its Time and Charge games fly.</summary>
+        Arcade = 0,
+        /// <summary>The hull's learned Mass-Space AI (<c>AIMassSpacePlanSO</c>): the AI its Mass and Space games fly.</summary>
+        MassSpace = 1,
+    }
+
+    /// <summary>
     /// The voyage duties of an AI wingmate (Shombith, 2026-11-29: the vanilla six play and finish every voyage). The escort
     /// roles only knew how to guard the Ark, so in a Bounty no AI went after the crew and at a core none built. These are
     /// the rules, pure so they are tested headless; <c>VoyageRun.Duties</c> reads the fight and flies them. Every duty is
@@ -52,5 +65,20 @@ namespace CosmicShore.Data
         /// <paramref name="period"/>, the seats a third of a lap apart.</summary>
         public static float FillAngle(int seat, float time, float period) =>
             (period <= 0f ? 0f : time / period * 360f + seat * 120f) % 360f;
+
+        /// <summary>
+        /// The mind a beginner AI seat flies with: the voyage's task first, then the seat's element. Pumping (a core's
+        /// <see cref="VoyageDuty.Fill"/>) lays mass, so it flies the Mass-Space mind; a hunt, a breach or a salvage run
+        /// (<paramref name="salvaging"/>: its own pilot hunting crystals) flies the arcade mind; guarding the Ark follows
+        /// the seat's element (Mass or Space picks the Mass-Space mind). A hull with no learned Mass-Space AI
+        /// (<paramref name="hasMassSpace"/> false) always flies its arcade mind.
+        /// </summary>
+        public static VoyageMind Mind(Element seatElement, VoyageDuty duty, bool salvaging, bool hasMassSpace)
+        {
+            if (!hasMassSpace) return VoyageMind.Arcade;
+            if (duty == VoyageDuty.Fill) return VoyageMind.MassSpace;
+            if (duty != VoyageDuty.Role || salvaging) return VoyageMind.Arcade;
+            return seatElement is Element.Mass or Element.Space ? VoyageMind.MassSpace : VoyageMind.Arcade;
+        }
     }
 }

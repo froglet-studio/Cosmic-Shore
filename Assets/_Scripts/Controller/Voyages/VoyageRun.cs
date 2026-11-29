@@ -450,9 +450,11 @@ namespace CosmicShore.Gameplay
             if (vessel?.VesselStatus is not Component c || !c) return;
             var pilot = c.GetComponent<ArkEscortPilot>();
             if (!pilot) pilot = c.gameObject.AddComponent<ArkEscortPilot>();
+            pilot.SeatElement = _squad != null && seat >= 0 && seat < SavedSquad.SlotCount ? _squad.GetSlot(seat).Element : Element.None;
             pilot.Arm(this, seat);
             pilot.Errand = WingmateErrand;
             pilot.GoalOf = DutyGoal;
+            pilot.DutyOf = DutyOf;
             if (!_pilots.Contains(pilot)) _pilots.Add(pilot);
         }
 
@@ -1274,6 +1276,7 @@ namespace CosmicShore.Gameplay
                 {
                     p.Errand = null;
                     p.GoalOf = null;
+                    p.DutyOf = null;
                     p.Disarm();
                 }
             _pilots.Clear();

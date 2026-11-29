@@ -162,23 +162,6 @@ namespace CosmicShore.Gameplay
         }
     }
 
-    /// <summary>
-    /// The fallback for a hull without a role of its own (Manta, Rhino, Stoat...): fly at the claimed creature's heart
-    /// (a joust kills only on the hulls whose container withers lifeforms by crystal, but the hull's own cycled
-    /// abilities go off pointed at the creature), hold the station with nothing in reach.
-    /// </summary>
-    public sealed class HeartChaserRole : ArkEscortRoleBase
-    {
-        Fauna _target;
-        public override string Name => "HeartChaser";
-
-        public override Vector3 Steer(ArkEscortContext ctx)
-        {
-            _target = ctx.Claim(Seat, _target);
-            return _target ? ArkEscortContext.HeartOf(_target) : Station(ctx);
-        }
-    }
-
     /// <summary>Which role each hull flies, and the element the sim seats it in.</summary>
     public static class ArkEscortRoles
     {
@@ -192,14 +175,20 @@ namespace CosmicShore.Gameplay
             VesselClassType.Thresher => new ThresherBallRole(),
             VesselClassType.TigerMoth => new TigerMothDustRole(),
             VesselClassType.Swordfish => new SwordfishBladeRole(),
-            _ => new HeartChaserRole(),
+            _ => new VoyageBeginnerRole(),
         };
 
-        /// <summary>Whether the AI has a role of its own for <paramref name="vessel"/> (the hulls above); any other hull
-        /// only chases hearts, so Vessels marks it as needing a person in a wingmate seat (Frogma Rev 136 E).</summary>
+        /// <summary>Whether the AI has a tuned escort role of its own for <paramref name="vessel"/> (the hulls above); any
+        /// other hull flies the voyage beginner AI (<see cref="VoyageBeginnerRole"/>). Seat pickers ask
+        /// <see cref="AiCanFly"/>.</summary>
         public static bool HasRole(VesselClassType vessel) => vessel is VesselClassType.Sparrow or VesselClassType.Squirrel
             or VesselClassType.Dolphin or VesselClassType.Serpent or VesselClassType.Scarab
             or VesselClassType.Thresher or VesselClassType.TigerMoth or VesselClassType.Swordfish;
+
+        /// <summary>Whether an AI wingmate seat can take <paramref name="vessel"/>: every real hull (Shombith, 2026-11-29:
+        /// "Why cannot I select the other vessels for AI?"). A hull with a tuned role flies it; any other flies the
+        /// beginner AI. A hull with no vessel prefab on this build still sails empty (<c>VoyageRun</c> warns).</summary>
+        public static bool AiCanFly(VesselClassType vessel) => VesselRequirement.IsConcrete(vessel);
 
         /// <summary>
         /// The element an unmanned sim seat is levelled in. Picked for the level-5 safety each kit has (the toy seeds
