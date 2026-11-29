@@ -5411,6 +5411,7 @@ RectTransform:
   m_Children:
   - {fileID: 206698126331038257}
   - {fileID: 894710660024788619}
+  - {fileID: 147800090072603740}
   m_Father: {fileID: 316560766005946424}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5447,6 +5448,7 @@ MonoBehaviour:
   font: {fileID: 596846135559406478}
   screenSwitcher: {fileID: 0}
   stubMorale: 0.6
+  morale: {fileID: 773776509384248663}
   nameTemplate: '{name}'
   heritageCaption: Heritage
   heritageTemplate: '{species}'
@@ -5461,6 +5463,9 @@ MonoBehaviour:
   noSquadLine: Not in a squad
   moraleCaption: Morale
   moraleStubMark: Not tracked yet
+  moraleTemplate: '{band}  /  {morale} of 10'
+  leavingMark: Thinking of leaving
+  crewMoraleWord: Crew morale
   readLoreWord: Read lore
   giveWord: Give to a seat
   profileWord: Full profile
@@ -5658,6 +5663,149 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 0aef6398681c4ec98118cc9b9740060a, type: 2}
   token: 3
   alpha: 0.7
+--- !u!1 &14817861056714449
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 147800090072603740}
+  - component: {fileID: 773776509384248663}
+  m_Layer: 5
+  m_Name: CrewMorale
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &147800090072603740
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14817861056714449}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 130718665693626261}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 100, y: -168}
+  m_SizeDelta: {x: 1720, y: 872}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &773776509384248663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14817861056714449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aade6d39d5747a5bbf377f8788eeec8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scenes: {fileID: 11400000, guid: ef86515222f97a4c5450610c5eed79ac, type: 2}
+  kicker: "Pilots  \u00b7  Bunks {crew} of {bunks}"
+  heading: Crew morale
+  tabCrew: 'Crew  {count}'
+  tabRequests: 'Requests  {count}'
+  tabFormer: 'Former crew  {count}'
+  prevTabKey: LB
+  nextTabKey: RB
+  crewHint: "Lowest morale first  \u00b7  a new pilot needs a free bunk"
+  requestsEmpty: Nobody is asking for a bunk.
+  formerEmpty: Nobody has left the Ark.
+  backKey: B
+  back: Back
+  profileKey: A
+  profile: Full profile
+  restKey: X
+  rest: Rest next voyage
+  restCancel: 'Resting: cancel'
+  letGoKey: Y
+  letGo: Let go
+  letGoConfirm: Press again
+  welcome: Welcome aboard
+  turnAway: Turn away
+  tagLeaving: Thinking of leaving
+  tagNew: New
+  tagResting: Resting
+  tagCaptain: Captain
+  cardLine: "{callsign}  \u00b7  {drive}  \u00b7  {temper}"
+  moraleOf: '{morale} of 10'
+  pilotTag: "{callsign}  \u00b7  {house}"
+  driveLabel: "Drive  \u00b7  {drive}"
+  temperLabel: "Temper  \u00b7  {temper}"
+  leavingNote: '{name} is thinking of leaving. One more reluctant voyage and they go when you dock. A voyage on the bench or a keen job brings them back.'
+  historyLabel: Last voyages
+  historyLine: "{voyage}  \u00b7  {why}"
+  reasonJoin: ', '
+  requestImpressed: 'Impressed by {from}'
+  requestDefector: 'Left {from}'
+  requestStarts: 'Starts {band} {morale}'
+  requestWaits: 'Waits {count} more voyages'
+  noBunk: No free bunk
+  formerLeft: 'Left after {voyage}'
+  formerLetGo: 'Let go after {voyage}'
+  formerLeftAtDock: Left at the dock
+  formerLetGoAtDock: Let go at the dock
+  bandNames:
+  - 
+  - Restless
+  - Uneasy
+  - Content
+  - Devoted
+  driveNames:
+  - 
+  - Glory
+  - Plunder
+  - Duty
+  - Wanderlust
+  - Kinship
+  - Vendetta
+  driveLines:
+  - 
+  - Wants hard fights won. Glad of a win at difficulty 7 and up.
+  - Wants a haul. Glad of a won Salvage or Heist.
+  - Wants the Ark and its people safe. Glad of a won Escort or Hold.
+  - Wants somewhere new. Glad of a win where the last voyage did not go.
+  - Wants to fly with their people. Glad of a win beside their own faction.
+  - Wants a rival beaten. Glad of a won Bounty.
+  temperNames:
+  - 
+  - Steadfast
+  - Fickle
+  - Cautious
+  - Proud
+  - Hothead
+  - Easygoing
+  temperLines:
+  - 
+  - Every loss is halved.
+  - Every gain and loss is doubled.
+  - A voyage that is not won costs 1 more.
+  - Two voyages on the bench in a row cost 1.
+  - A voyage of difficulty 1 to 3 costs 1.
+  - Rests on the bench every voyage.
+  reasonWords:
+  - keen
+  - reluctant
+  - won
+  - failed
+  - the Ark fell
+  - got what they wanted
+  - rested on the bench
+  - on the bench twice in a row
+  - too easy
+  - shaken
+  - came aboard
 --- !u!1 &614249655809913492
 GameObject:
   m_ObjectHideFlags: 0

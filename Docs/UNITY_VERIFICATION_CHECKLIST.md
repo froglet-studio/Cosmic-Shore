@@ -28266,3 +28266,16 @@ Reference compile only; not opened in the Unity editor, so nobody has seen the r
 - [ ] Browse a few sets in the list: every 3D picture (prisms, hull accents, trails, the Ark's trim) changes with the set at once, the same way the cell behind does. Leave without applying: the pictures go back to the worn set.
 - [ ] Framing: nothing is cut off at a tile's edges and the world's Ark and lanes sit clear of the name and the tiles; tune the stage's numbers in the prefab's inspector (or `author_menu_profile.py` `stage_body`) if not.
 - [ ] Leave the page or the Profile: the Profiler shows no `ColorSetPreviewCamera` renders while another screen shows.
+
+## Crew morale, Rev 155 (2026-11-29, claude/project-thread-r13auh, not merged into voyages)
+
+Not run in Unity (cloud session): the reference compile, player and editor, has no errors in the changed files; Amoebius
+drew the Pilots tab and the Crew morale page (crew, requests, former crew) from a seeded save. `CrewMoraleTests` has not been run.
+- [ ] Run `CrewMoraleTests` (EditMode).
+- [ ] Ark > Pilots (the pilot's own scene): the Morale bar shows that pilot's real morale and band, red "Thinking of leaving" when Restless; the Crew morale button beside it opens the page, and Back or B returns to the same pilot without leaving the Ark.
+- [ ] Crew morale: 4 cards a row, lowest morale first, the list scrolls; the file on the right follows the focused card.
+- [ ] Rest next voyage toggles the Resting tag; Let go needs two presses, the pilot moves to Former crew and leaves the Pilots tab and every squad seat.
+- [ ] Sail a voyage and dock (win, fail, Ark lost): each seated pilot's morale moves once, the file shows the voyage and why; a benched pilot marked Rest goes to 6.
+- [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
+- [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
+- [ ] LB / RB and X / Y / B / A on a pad drive the page.

@@ -11065,3 +11065,62 @@ Nothing is painted by hand: the prisms wear their domain's real prism material p
 material, the very materials `ThemeManager.PreviewColorSet` repaints in place, so the pictures change with the set being
 browsed; the Ark's trim (a property block) is repainted through the new `ArkModel.PaintHullTrim(root, ...)`. The 2D
 world prisms and hull icons (sections 189, 190) are retired with their panel fields. The Menus tile is unchanged.
+
+## 250. Rev 154 mockups: the Ark's Pilots tab with crew morale, four ways (2026-11-29, A picked, behind a button: section 247)
+
+**Asked** (Shombith, 2026-11-29): "Now we need to recreate the arks pilot screen with this new morale and everything.
+Can you on that start creating vartiation with the UI for me to check and approve". Read as the Ark screen's PILOTS
+tab (section 92.1), not the voyage seat picker. The morale design is `Docs/Voyages/CREW_MORALE.md` (the Crew Morale
+page, https://claude.ai/artifact/GQunEpijVVGQZxpcYo6esJ); its decisions are unanswered, so the boards use its
+recommended defaults and the notes board lists them: 8 bunks, the captain never leaves, a join request waits three
+voyages, a pilot who left can be met again, morale does not change how a pilot flies.
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 154 - The Ark's Pilots tab with crew morale"; copies in
+`Docs/MenuRedesignB/board/R154*.dc.html`, generator `Docs/MenuRedesignB/rounds/r154_ark_pilots_morale.py`). Every
+option holds the same crew of eight in a full Ark (8 of 8 bunks): TALON at morale 2 and thinking of leaving, a new
+defector, a pilot resting, the captain at 9, two join requests and one former pilot. Morale is a ten-step meter with
+its band in words (Restless, Uneasy, Content, Devoted); red marks only trouble, Lime only the one call to action,
+"Let go" is the commit button.
+- **Compare**: the same restless pilot as each option draws them, and where the file, the requests and a bigger crew go.
+- **A, Roster and file (recommended)**: every pilot a card, lowest morale first, tabs for Crew, Requests and Former
+  crew; the focused pilot's file always on the right (drive, temper, morale, the leaving warning, the last voyages
+  with each change and why). Closest to the built tab, and it holds 18 pilots on a page.
+- **B, The muster**: the crew stands in a line of tall portraits; the picked pilot slides open into their file.
+- **C, The mood deck**: four columns by how they feel, trouble on the left, each row with its last change and why;
+  requests and former crew always in view on the right.
+- **D, Bunks and the log**: the eight bunks as a berth plan, the picked pilot under them, and the ship's log of every
+  voyage (each change, arrival and farewell) beside it.
+- **Notes**: the assumed defaults, the colour and wording rules, what each option costs to build.
+
+**Differs from the build**: the PILOTS tab today is a 6x3 face grid (`ArkPilotsPage`) opening the full-screen
+`PilotProfileModal`; nothing stores morale (mood is `VoyageMood.Of` per voyage only). Any option needs the morale
+state, the dock-time rules, the requests and the former-crew list first, on a branch off `voyages`.
+
+**Picked (Shombith, 2026-11-29):** "I like A tho", with the built tab kept: drawn as Rev 155 (section 247).
+
+## 251. Rev 155 mockups: the Pilots tab kept, Crew morale behind a button (2026-11-29, built on its branch)
+
+**Asked** (Shombith, 2026-11-29, on Rev 154): "Okay I want the old ark's pilot tab to remain where we could see each
+pilot this can be opened with a button from that screen showing your pilot morale or your crew something like that"
+and "I like A tho".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button"; copies in
+`Docs/MenuRedesignB/board/R155*.dc.html`, generator `Docs/MenuRedesignB/rounds/r155_ark_pilots_morale_button.py`):
+- **Tab**: the PILOTS tab as built (the crew's faces in the order they joined, a press opens the full-screen profile)
+  with one new button at the foot, Crew morale, and beside it a red count when someone is thinking of leaving and a
+  count of join requests.
+- **Crew**: what the button opens, Rev 154 A unchanged but titled Crew morale; Back returns to the Pilots tab.
+- **Notes**: the ask, what is new on the tab, the defaults still assumed (section 250).
+
+**Differs from the build**: the tab gains one button and two counts; the Crew morale page, the morale state and its
+rules are all new (section 250).
+
+**Picked and built (Shombith, 2026-11-29): "build it".** `ArkPilotsPage` gains the Crew morale button (on the caption
+row, beside Your crew, with the red leaving count and the request count); `CrewMoraleScreen` is the page it opens
+(`Pilots/CrewMorale` in `ArkView.prefab`, from `author_menu_ark.py`). Rules and state: `Docs/Voyages/CREW_MORALE.md`.
+Branch `claude/project-thread-r13auh`, not merged into `voyages`. Amoebius drew the tab, the crew, the requests and
+the former crew beside the boards; not run in Unity.
+
+**Moved onto the new Pilots tab (2026-11-29, on the merge into bleeding-edge).** Section 248 replaced the face grid
+with the pilot's own scene (`ArkCrewScreen`) the same day, so the Crew morale button now sits beside that page's Morale
+bar, and the bar shows the pilot's real morale and band in place of the stub. `ArkPilotsPage` is gone.
