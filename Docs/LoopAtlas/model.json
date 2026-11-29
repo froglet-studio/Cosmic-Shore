@@ -1087,11 +1087,18 @@
    ],
    "now": {
     "s": "built",
-    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c)."
+    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0)."
    },
    "plan": {
     "note": "Trains for nothing downstream, by decision."
    },
+   "holes": [
+    {
+     "on": "npx",
+     "q": "A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so it trains for that element's arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains for nothing, and its rounds count toward no vessel's ladder or flower.",
+     "fill": "Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would (the result names what it trained), and only the All and curated sets stay Party."
+    }
+   ],
    "src": [
     "Docs/ArcadeRestructure/PLAN.md rulings 4 and 5"
    ]
@@ -1929,6 +1936,11 @@
      "on": "npx",
      "q": "Only the winner is paid. In a group of friends who beat each other, the one who wins least owns nothing new after two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.",
      "fill": "Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet grows at the group's pace."
+    },
+    {
+     "on": "np",
+     "q": "Since 2026-11-28 a voyage's Vessels page lists every vessel of the archetype a seat asks for, and dims the ones not in the hangar (\"Not in your hangar yet.\", 0d1e0c988, Shombith's pick). It is the first place the game shows a vessel the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need leads nowhere.",
+     "fill": "The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the player cannot fill becomes the next vessel to buy."
     }
    ],
    "src": [

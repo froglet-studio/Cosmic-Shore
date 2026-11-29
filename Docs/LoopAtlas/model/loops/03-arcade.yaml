@@ -217,8 +217,17 @@
     s: built
     note: 'Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since
       2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament),
-      not always four (390cee00c).'
+      not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge
+      or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431,
+      #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0).'
   plan:
     note: Trains for nothing downstream, by decision.
+  holes:
+  - 'on': npx
+    q: 'A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element''s games across several hulls,
+      so it trains for that element''s arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains
+      for nothing, and its rounds count toward no vessel''s ladder or flower.'
+    fill: 'Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would
+      (the result names what it trained), and only the All and curated sets stay Party.'
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 4 and 5
