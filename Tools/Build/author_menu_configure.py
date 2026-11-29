@@ -93,7 +93,7 @@ S = dict(
     minigame=script("MinigameLaunchPanel"), aipicker=script("AIDifficultyPicker"), arena=script("ArenaLaunchPanel"), maelstrom=script("MaelstromLaunchPanel"),
     briefing=script("GameBriefingView"), objective=script("ObjectiveBoxView"), preview=script("ModePreviewWindow"),
     toast=script("PreviewMicroToast"), favorite=script("FavoriteIcon"), controls=script("VesselControlsPanel"),
-    row=script("VesselControlRow"), video=script("ModeVideoView"), pool=script("MaelstromPoolListView"),
+    row=script("VesselControlRow"), video=script("ModeVideoView"), pool=script("MaelstromPoolListView"), setchip=script("MaelstromGameSetChip"),
     pool_entry=script("MaelstromPoolEntry"), chip=script("DomainAvatarChip"),
     lbpanel=script("WeeklyChallengeLeaderboardPanel"), lbmodal=script("WeeklyChallengeLeaderboardModal"),
     podium=script("LeaderboardPodiumSlot"), band=script("LeaderboardRewardBand"), node=script("KitIntensityNode"),
@@ -112,7 +112,7 @@ PACKAGE = A.PACKAGE | {RAW_IMAGE, M.RECT_MASK_2D, GRID_LAYOUT}
 
 # --- data assets (read off the shipped wiring the rebuild replaces) ------------------------------
 INTENSITY_VAR = "490485287c38a2f4e9178566394efd69"       # the IntVariable every intensity button writes
-COLOR_SET = "116ff08ebc0c4e6db955bab003a86ce4"           # ThemeManagerDataContainer.ColorSet
+COLOR_SET = "8d1c1bdcb636a424d9c54fbd1afc952f"           # ThemeManagerDataContainer.ColorSet
 VESSEL_PREFABS = "05f8f1205bd90e14b8e59cf78da1a6f2"      # VesselControlsPanel.vesselPrefabs
 OMNI_ICON = K.meta_guid("Assets/_Graphics/ElementIcons/OmniCrystal_Active.png")   # VesselControlsPanel.omniIcon
 # VesselControlsPanel.elementShapes, Charge..Time: the element's SHAPE, the Codex's icon, never the HUD petal (Shombith,
@@ -960,12 +960,20 @@ def section(steps, key, top, h, caption, value, stagger, x=PAD, w=SET_W - 2 * PA
 
 
 FORMAT_ROW_H = 44
+FORMAT_COL_GAP = 28                  # the gap between the format's two columns
+# Rev 147 A (Docs/MENU_REDESIGN_B.md section 236): the four format rows sit two by two, which gives the Games row its
+# room in the column.
+FORMAT_H = SEC_HEAD + 2 * FORMAT_ROW_H
 
 
 def format_section(steps, top):
-    fb = section(steps, "Format", top, SEC_HEAD + 4 * FORMAT_ROW_H, "Format", None, 2)
+    fb = section(steps, "Format", top, FORMAT_H, "Format", None, 2)
     for i, (cap, key, value) in enumerate(FORMAT_ROWS):
-        row = fb.child(N(f"Format/{key}", key, R((0, 1), (1, 1), (0, -(SEC_HEAD + i * FORMAT_ROW_H)), (0, FORMAT_ROW_H - 4), (0.5, 1))))
+        col, line = i % 2, i // 2
+        row = fb.child(N(f"Format/{key}", key, R((col * 0.5, 1), (col * 0.5 + 0.5, 1),
+                                                 (FORMAT_COL_GAP / 2 * (1 if col else -1),
+                                                  -(SEC_HEAD + line * FORMAT_ROW_H)),
+                                                 (-FORMAT_COL_GAP / 2, FORMAT_ROW_H - 4), (0.5, 1))))
         label(row.child(N(f"Format/{key}/Caption", "Caption", STRETCH)), cap, "Body", "NeutralLightest")
         label(row.child(N(f"Format/{key}/Value", "Value", STRETCH)), value, "Data", "TextLight", align="right")
         image_node(row, f"Format/{key}/Rule", "Rule", R((0, 0), (1, 0), (0, 0), (0, 1), (0.5, 0)), "SurfaceDark")
@@ -1003,6 +1011,8 @@ def footer(chrome, kind):
     chip_node(chips, "Chips/Vessel", "Vessel", "Maelstrom" if kind == "maelstrom" else "Squirrel")
     chip_node(chips, "Chips/Intensity", "Intensity", "Intensity 1")
     chip_node(chips, "Chips/Pilots", "Pilots", "1 pilot")
+    if kind == "maelstrom":
+        chip_node(chips, "Chips/GameSet", "GameSet", "Time - 6 games")
     start = chrome.child(N("Start", "Start", TR(MARGIN, top, w, h)))
     start.add("in", 114, M.entrance("Rise", stagger=5)).add("cg", 225, canvas_group(True))
     start.children.append(Inst("StartButton", "KitButton", "StartButton", STRETCH,
@@ -1081,10 +1091,15 @@ def pool_panel(chrome):
     """The Maelstrom's game pool under the clip, beside the briefing."""
     x = MARGIN + 540
     pool = glass(chrome, "Pool", "Pool", TL(x, UNDER_TOP, PV_W - 540, BOTTOM - UNDER_TOP), 3)
-    section_label(pool, "Pool/Title", "Title", "Game pool", TL(PAD, PAD, 300, 18))
-    label(pool.child(N("Pool/Summary", "Summary", TR(PAD, PAD, 260, 18))), "10 of 16 games", "Label", "NeutralLightest",
-          align="right")
-    sc = pool.child(N("Pool/Scroll", "Scroll", R((0, 0), (1, 1), (0, -15), (-2 * PAD, -74))))
+    # Rev 147 A: "This Maelstrom deals" - the dealt set, its count line under the title, Deal again top right.
+    section_label(pool, "Pool/Title", "Title", "This Maelstrom deals", TL(PAD, PAD, 300, 18))
+    label_e(pool.child(N("Pool/Summary", "Summary", TL(PAD, PAD + 24, PV_W - 540 - 2 * PAD, 20))),
+            "6 of 23 Time games, dealt at random", "BodySmall", "NeutralLightest")
+    dw, dh = K.button_size("DEAL AGAIN", small=True)
+    deal = pool.child(N("Pool/Deal", "Deal", TR(PAD, PAD - 8, dw, dh)))
+    deal.children.append(Inst("DealAgainButton", "KitButtonSmall", "DealAgainButton", STRETCH,
+                              K.button_mods("KitButtonSmall", "Default", False, "DEAL AGAIN", small=True)))
+    sc = pool.child(N("Pool/Scroll", "Scroll", R((0, 0), (1, 1), (0, -22), (-2 * PAD, -88))))
     sc.add("scroll", 114, A.scroll_rect("Pool/Scroll/Viewport/Content", "Pool/Scroll/Viewport", 20))
     vp = sc.child(N("Pool/Scroll/Viewport", "Viewport", STRETCH))
     vp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True)) \
@@ -1096,10 +1111,50 @@ def pool_panel(chrome):
              f"  rowPrefab: {K.ref(K.FileIds('ConfigurePoolRow')('root#entry'), asset_guid('ConfigurePoolRow'))}\n"
              f"  tournamentData: {K.ref(11400000, TOURNAMENT, 2)}\n"
              f"  summaryText: {ref(ctx.c('Pool/Summary', 'tmp'))}\n"
-             "  summaryFormat: '{0} of {1} games'\n"))
+             "  summaryFormat: '{dealt} of {total} {set} games, dealt at random'\n"
+             "  allDealtFormat: 'All {total} {set} games'\n"))
 
 
 INTENSITY_SEC_H = SEC_HEAD + NODE_H + STUB_H
+
+# Rev 147 A (Shombith 2026-11-28, Docs/MENU_REDESIGN_B.md section 236): the Games row at the top of the Maelstrom's
+# column - the set a run deals from, each with its count; MaelstromGameSetChip, MaelstromLaunchPanel.gameSetChips.
+# (key, caption, the name the panel shows, MaelstromGameSet value, count line)
+GAME_SETS = (("All", "All", "All", 0, "{games} games"), ("Time", "Time", "Time", 1, "{games} games"),
+             ("MassSpace", "Mass-Space", "Mass-Space", 2, "{games} games"),
+             ("Charge", "Charge", "Charge", 3, "{games} games"),
+             ("Squad", "Squad", "Curated squad", 4, "{games} - test"))
+GSET_H, GSET_GAP = 56, 8
+GSET_W = (SET_W - 2 * PAD - (len(GAME_SETS) - 1) * GSET_GAP) // len(GAME_SETS)
+GAMES_SEC_H = SEC_HEAD + GSET_H
+INT_GAMES_Y, INT_GAMES_H = SEC_HEAD + NODE_H + 4, 20      # an intensity's game count, under its node beside the stub
+
+
+def game_set_section(steps, top, w=SET_W - 2 * PAD):
+    gs = section(steps, "GameSet", top, GAMES_SEC_H, "Games", "All", 1, w=w)
+    for i, (key, caption, _, _, _) in enumerate(GAME_SETS):
+        k = f"GameSet/{key}"
+        chip = gs.child(N(k, key, TL(i * (GSET_W + GSET_GAP), SEC_HEAD, GSET_W, GSET_H)))
+        frame_nodes(chip, f"{k}/Frame", 10, "SurfaceVeryDark", "SurfaceDark", raycast=True)
+        label(chip.child(N(f"{k}/Caption", "Caption", TL(0, 8, GSET_W, 20))), caption, "Label", "TextLight", align="center")
+        label(chip.child(N(f"{k}/Count", "Count", TL(0, 30, GSET_W, 20))), "", "BodySmall", "NeutralLightest",
+              align="center")
+        mark = image_node(chip, f"{k}/Mark", "Mark", R((0, 0), (1, 0), (0, 0), (-20, 2), (0.5, 0)), "ControlActive")
+        mark.add("cg", 225, canvas_group(key == "All"))
+        chip.add("button", 114, plain_button(c(f"{k}/Frame/Fill", "img")))
+    return gs
+
+
+def game_set_chip_body(ctx, go, key):
+    _, _, name, value, line = next(g for g in GAME_SETS if g[0] == key)
+    k = f"GameSet/{key}"
+    return mono(go, S["setchip"],
+                f"  set: {value}\n"
+                f"  button: {ref(ctx.c(k, 'button'))}\n"
+                f"  displayName: {name}\n"
+                f"  countText: {ref(ctx.c(f'{k}/Count', 'tmp'))}\n"
+                f"  countLine: '{line}'\n"
+                f"  selectedMark: {ref(ctx.c(f'{k}/Mark', 'cg'))}\n")
 PILOTS_BODY_H = TILE_H + 10 + 2 * (SEAT_H + 6)
 AI_ROW_H = 30 + AI_BTN_H
 
@@ -1116,7 +1171,7 @@ def column_height(kind):
     mode offers the difficulty, 2026-10-26)."""
     assert kind == "maelstrom", f"{kind}: the Rev 4 column is the Maelstrom's alone"
     ai = AI_ROW_GAP + ai_row_h(kind)
-    secs = [INTENSITY_SEC_H, SEC_HEAD + PILOTS_BODY_H + ai, SEC_HEAD + 4 * FORMAT_ROW_H]
+    secs = [GAMES_SEC_H, INTENSITY_SEC_H, SEC_HEAD + PILOTS_BODY_H + ai, FORMAT_H]
     h = 2 * PAD + sum(secs) + SEC_GAP * (len(secs) - 1)
     assert h <= SET_H, f"{kind}: the settings column overflows ({h} > {SET_H})"
     return h
@@ -1130,11 +1185,19 @@ def steps_row(chrome, kind):
     steps = glass(chrome, "Steps", "Steps", TL(SET_X, TOP, SET_W, column_height(kind)), 0)
     y = PAD
     keys = (None, "Step1", "Step2")
+    gs = game_set_section(steps, y)
+    for key, *_ in GAME_SETS:
+        find_node(gs, f"GameSet/{key}").add("setchip", 114, lambda ctx, go, key=key: game_set_chip_body(ctx, go, key))
+    y += GAMES_SEC_H + SEC_GAP
     ci = section(steps, keys[1], y, INTENSITY_SEC_H, "Intensity", "1", 2)
     for i in range(4):
         ci.children.append(Inst(f"Intensity{i + 1}", "ConfigureIntensityNode", f"Intensity{i + 1}",
                                 TL(i * (NODE_W + NODE_GAP), SEC_HEAD, NODE_W, NODE_H),
                                 [("root#in", "staggerIndex", i + 2, None)]))
+        # Left of the node's route stub (drawn down its centre while selected), so the two never touch.
+        label(ci.child(N(f"Step1/Games{i + 1}", f"Games{i + 1}",
+                         TL(i * (NODE_W + NODE_GAP), INT_GAMES_Y, NODE_W // 2 - 6, INT_GAMES_H))),
+              "", "Label", "NeutralLightest")
     y += INTENSITY_SEC_H + SEC_GAP
     ph = SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP + ai_row_h(kind)
     cp = section(steps, keys[2], y, ph, "Pilots", "1 of 4", 3)
@@ -1147,7 +1210,7 @@ def steps_row(chrome, kind):
     ai_row(cp, AIC_W, SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP, compact_x=0)
     y += ph + SEC_GAP
     format_section(steps, y)
-    y += SEC_HEAD + 4 * FORMAT_ROW_H + SEC_GAP
+    y += FORMAT_H + SEC_GAP
     assert y - SEC_GAP + PAD == column_height(kind), f"{kind}: the column's sections and its height disagree"
     steps.add("fit", 114, lambda ctx, go: pilots_fit_body(ctx, go, kind, keys))
     return steps
@@ -1672,10 +1735,16 @@ def pilots_fit(natural, room, most, rows, strip_gaps, column_gaps):
 
 
 MODAL_SCRIPT = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+MAELSTROM_DATA_SCRIPT = "Assets/_Scripts/Utility/DataContainers/Maelstrom/MaelstromDataSO.cs"
 
 
 def seat_ceiling(kind):
     """The modal's seat ceiling for a card of this window (MatchSeatCeiling's house cap), read from the code."""
+    if kind == "maelstrom":
+        # The Maelstrom keeps its own field (2026-11-18: "Fixed-spawn scenes and Maelstrom keep their caps"): every
+        # round seats MaelstromDataSO.SeatCount, clamped to at most this, whatever the house cap says.
+        with open(os.path.join(REPO, MAELSTROM_DATA_SCRIPT), encoding="utf-8") as fh:
+            return int(re.search(r"SeatCount => Mathf\.Clamp\(seatCount, 1, (\d+)\)", fh.read()).group(1))
     with open(os.path.join(REPO, MODAL_SCRIPT), encoding="utf-8") as fh:
         src = fh.read()
     name = "MaxArenaSeats" if kind == "arena" else "MaxMatchSeats"
@@ -1869,10 +1938,17 @@ def upright_mael_column(root):
     y = PAD
     nodes_w = 4 * NODE_W + 3 * NODE_GAP
     cols_w = 3 * COL_W + 2 * COL_GAP
+    chips_w = len(GAME_SETS) * GSET_W + (len(GAME_SETS) - 1) * GSET_GAP
+    pose(root, "GameSet", TL(PAD, y, UP_MAEL_INNER, GAMES_SEC_H))
+    gx = (UP_MAEL_INNER - chips_w) // 2
+    for i, (key, *_) in enumerate(GAME_SETS):
+        pose(root, f"GameSet/{key}", TL(gx + i * (GSET_W + GSET_GAP), SEC_HEAD, GSET_W, GSET_H))
+    y += GAMES_SEC_H + SEC_GAP
     pose(root, "Step1", TL(PAD, y, UP_MAEL_INNER, INTENSITY_SEC_H))
     nx = (UP_MAEL_INNER - nodes_w) // 2
     for i in range(4):
         pose(root, f"Intensity{i + 1}", TL(nx + i * (NODE_W + NODE_GAP), SEC_HEAD, NODE_W, NODE_H))
+        pose(root, f"Step1/Games{i + 1}", TL(nx + i * (NODE_W + NODE_GAP), INT_GAMES_Y, NODE_W // 2 - 6, INT_GAMES_H))
     y += INTENSITY_SEC_H + SEC_GAP
     ph = SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP + ai_row_h("maelstrom")
     pose(root, "Step2", TL(PAD, y, UP_MAEL_INNER, ph))
@@ -1881,7 +1957,7 @@ def upright_mael_column(root):
         pose(root, f"Domain{dname}", TL(cx + i * (COL_W + COL_GAP), SEC_HEAD, COL_W, TILE_H + 6 + SEAT_H))
     pose(root, "AIRow", TL(cx, SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP, AIC_W, G_ACT_H))
     y += ph + SEC_GAP
-    pose(root, "Format", TL(PAD, y, UP_MAEL_INNER, SEC_HEAD + 4 * FORMAT_ROW_H))
+    pose(root, "Format", TL(PAD, y, UP_MAEL_INNER, FORMAT_H))
 
 
 def upright(root, kind):
@@ -2054,7 +2130,14 @@ def panel_body(ctx, go, kind):
                    f"  winTargetText: {ref(ctx.c('Format/WinTarget/Value', 'tmp'))}\n"
                    f"  gameCapText: {ref(ctx.c('Format/GameCap/Value', 'tmp'))}\n"
                    f"  pointsByPlaceText: {ref(ctx.c('Format/Points/Value', 'tmp'))}\n"
-                   f"  seatsText: {ref(ctx.c('Format/Seats/Value', 'tmp'))}\n")
+                   f"  seatsText: {ref(ctx.c('Format/Seats/Value', 'tmp'))}\n"
+                   + refs("gameSetChips", [ctx.c(f"GameSet/{k}", "setchip") for k, *_ in GAME_SETS])
+                   + f"  gameSetValueText: {ref(ctx.c('GameSet/Value', 'tmp'))}\n"
+                   + refs("intensityGameTexts", [ctx.c(f"Step1/Games{i + 1}", "tmp") for i in range(4)])
+                   + "  intensityGamesLine: '{games} games'\n  intensityAllLine: 'All {games}'\n"
+                   f"  gameSetChipText: {ref(ctx.c('Chips/GameSet/Label', 'tmp'))}\n"
+                   "  gameSetChipLine: '{set} - {games} games'\n"
+                   f"  dealAgainButton: {ref(ctx.iref('DealAgainButton', 'root#button'))}\n")
     return mono(go, S[PANEL_CLASS[kind]], fields)
 
 

@@ -29,7 +29,7 @@ namespace CosmicShore.Gameplay
     /// Astro League goal replay and the spectator dolly use it), so the speed tunnel and the occlusion corridor are held
     /// while it flies and lifted by <see cref="CameraManager.RestoreGameplayCamera"/>.</para>
     /// </summary>
-    public sealed class VoyageIntro : MonoBehaviour
+    public sealed partial class VoyageIntro : MonoBehaviour
     {
         const int SortingOrder = 25000;      // above the voyage HUD's banner (20000), below the load veil (30000)
         const float FrameDamping = 3f;       // how quickly a shot's frame follows a turning subject
@@ -110,9 +110,9 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static VoyageIntro Play(VoyageIntroSO script, Cast cast, Transform parent, System.Action onDone)
         {
-            if (!script || script.Shots.Count == 0 || cast == null || !cast.Ark || !CameraManager.Instance)
+            if (!script || script.Shots.Count == 0 || cast == null || !cast.Ark || (script.TakesCamera && !CameraManager.Instance))
             {
-                if (script && cast?.Ark && !CameraManager.Instance)
+                if (script && cast?.Ark && script.TakesCamera && !CameraManager.Instance)
                     CSDebug.LogWarning("[VoyageIntro] No camera manager - the voyage opens without its intro.");
                 onDone?.Invoke();
                 return null;
@@ -164,6 +164,11 @@ namespace CosmicShore.Gameplay
         {
             try
             {
+                if (!_script.TakesCamera)
+                {
+                    await RadioOnlyAsync(ct);
+                    return;
+                }
                 var cam = CameraManager.Instance;
                 var close = cam.GetCloseCamera();
                 var start = close ? new Pose(close.position, close.rotation) : default;
@@ -232,19 +237,25 @@ namespace CosmicShore.Gameplay
             switch (shot.Subject)
             {
                 case VoyageIntroSO.Subject.Squad:
+                {
+                    int i = 0;
                     foreach (var m in SquadInShowOrder())
-                        if (!await PlayShotAsync(shot, m, ct)) return false;
+                        if (!await PlayShotAsync(shot, m, i++, ct)) return false;
                     return true;
+                }
                 case VoyageIntroSO.Subject.You:
                     foreach (var m in _cast.Squad)
-                        if (m.IsYou && m.Hull) return await PlayShotAsync(shot, m, ct);
+                        if (m.IsYou && m.Hull) return await PlayShotAsync(shot, m, 0, ct);
                     return true;
                 case VoyageIntroSO.Subject.Wingmates:
+                {
+                    int i = 0;
                     foreach (var m in _cast.Squad)
-                        if (!m.IsYou && m.Hull && !await PlayShotAsync(shot, m, ct)) return false;
+                        if (!m.IsYou && m.Hull && !await PlayShotAsync(shot, m, i++, ct)) return false;
                     return true;
+                }
                 default:
-                    return await PlayShotAsync(shot, null, ct);
+                    return await PlayShotAsync(shot, null, 0, ct);
             }
         }
 
@@ -260,11 +271,14 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>One shot. False when the intro was skipped (the reel goes straight to the hand-over).</summary>
-        async UniTask<bool> PlayShotAsync(VoyageIntroSO.Shot shot, Member? member, CancellationToken ct)
+        async UniTask<bool> PlayShotAsync(VoyageIntroSO.Shot shot, Member? member, int index, CancellationToken ct)
         {
-            Transform subject = member is { } m ? m.Hull : _cast.Ark ? _cast.Ark.transform : null;
+            // An Ark-framed shot keeps the camera on the Ark even while a vessel launches: it flies through the frame, the
+            // camera never follows it into or out of the tube (Rev 153).
+            bool onArk = member == null || shot.Frame == VoyageIntroSO.ShotFrame.Ark;
+            Transform subject = !onArk && member is { } m ? m.Hull : _cast.Ark ? _cast.Ark.transform : null;
             if (!subject) return !_skipped;
-            float size = member != null ? HullSize(subject) : Mathf.Max(MinSubjectSize, _cast.ArkSize);
+            float size = !onArk ? HullSize(subject) : Mathf.Max(MinSubjectSize, _cast.ArkSize);
 
             if (shot.Launch)
             {
@@ -273,6 +287,7 @@ namespace CosmicShore.Gameplay
             }
             VoyageToasts.PlayUi(shot.Sound);
             var words = ShowWords(shot, member);
+            var voice = Speak(shot, member, index);
             var from = new Pose(_rig.position, _rig.rotation);
             var frame = subject.rotation;
             float seconds = Mathf.Max(0.2f, shot.Seconds);
@@ -286,7 +301,7 @@ namespace CosmicShore.Gameplay
                 if (!subject) break;
                 if (ReadSkip()) return false;
 
-                float k = 1f - Mathf.Exp(-FrameDamping * Time.unscaledDeltaTime);
+                float k = 1f - Mathf.Exp(-FrameDamping * Step());
                 frame = Quaternion.Slerp(frame, subject.rotation, k);
                 var target = VoyageIntroFraming.Evaluate(shot, subject.position, frame, size, elapsed / seconds);
                 float w = cut <= 0.05f ? 1f : Mathf.SmoothStep(0f, 1f, elapsed / cut);
@@ -297,11 +312,13 @@ namespace CosmicShore.Gameplay
                     ? Mathf.Max(words.alpha, Mathf.Clamp01(elapsed / fade))
                     : Mathf.Min(Mathf.Clamp01(elapsed / fade), Mathf.Clamp01((seconds - elapsed) / fade));
                 if (course) DrawRoute(elapsed / (seconds * 0.7f));
+                if (voice) voice.alpha = Mathf.Min(Mathf.Clamp01(elapsed / fade), Mathf.Clamp01((seconds - elapsed) / fade));
 
                 await UniTask.Yield(PlayerLoopTiming.PostLateUpdate, ct);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += Step();
             }
             if (words && words != _cards) words.alpha = 0f;
+            if (voice) voice.alpha = 0f;
             return !_skipped;
         }
 
@@ -313,6 +330,7 @@ namespace CosmicShore.Gameplay
             if (_titleGroup) _titleGroup.alpha = 0f;
             if (_cards) _cards.alpha = 0f;
             if (_hint) _hint.alpha = 0f;
+            HideVoices();
             Transform you = null;
             foreach (var m in _cast.Squad)
                 if (m.IsYou && m.Hull) { you = m.Hull; break; }
@@ -347,7 +365,7 @@ namespace CosmicShore.Gameplay
                 else chase = VoyageIntroFraming.Chase(you.position, you.rotation, size, _script.ChaseDistance, _script.ChaseHeight);
                 PoseRig(VoyageIntroFraming.Blend(from, chase, Mathf.SmoothStep(0f, 1f, elapsed / seconds)));
                 await UniTask.Yield(PlayerLoopTiming.PostLateUpdate, ct);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += Step();
             }
         }
 
@@ -425,9 +443,11 @@ namespace CosmicShore.Gameplay
                     VoyageKit.Set(_line, line);
                     _titleGroup.alpha = 0f;
                     BuildRoute();
+                    if (shot.Look == VoyageIntroSO.VoiceLook.LineUp) BuildLineUp();
                     return _titleGroup;
                 default:
-                    if (member is { } who) AddCard(who, title, tokens);
+                    if (member is not { } who || string.IsNullOrEmpty(shot.Title)) return null;
+                    AddCard(who, title, tokens);
                     return _cards;
             }
         }

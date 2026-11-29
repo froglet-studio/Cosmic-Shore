@@ -5,7 +5,12 @@ the Port mockup canvas (`https://claude.ai/artifact/KtM3MAtYnrwu9biej4uXuM`, fil
 `project/SquadFocus.dc.html`). **`Docs/STYLE_FOUNDATION.md` v0.3.3 is the authority.** Where the
 mockup and the spec disagree, the spec wins, and the disagreement is recorded in §5 of this document.
 
-**Mockups from item 1 on live on their own canvas, "Frogma"**
+**Since 2026-11-28 the board is "Frogma v2"** (`https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq`, section 237): the
+first canvas reached claude.ai's 511-file cap, so the boards the game uses today moved to v2 and the first canvas is the
+read-only archive of every round to Rev 147; its copy is `Docs/MenuRedesignB/board-v1/`, v2's is `Docs/MenuRedesignB/board/`.
+Sections below that name "the canvas" before section 237 mean the archive.
+
+**Mockups from item 1 on lived on their own canvas, "Frogma"**, now the archive
 (`https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2`; "Froglet Design Board" on 2026-11-02, section 112, and "Menu Redesign B"
 before; renamed Frogma 2026-11-03, section 120). Each round is a section on its tab and sets of boards can be groups.
 The canvas is in tabs: **Menu Redesign** (the master tab: every round from Rev 3 to Rev 40, each old page a titled
@@ -4374,9 +4379,9 @@ cloud data and tell me what to do"; "in the controls tab the omni crystal abilit
   (0.50, 0.56, 0.70). It is set as `HangarVesselStage.liveryMaterial` in place of the prefab's placeholder.
 - **The Mass icon is upside down.**
   - `mass_triangle_label.png` is flipped in place.
-  - `mass_petal.png` is flipped and set at 60 %, so the five petals keep their gaps; the flower reads as a star of five
-    triangles.
-  - Every flower and the HUD pips draw it.
+  - `mass_petal.png` was flipped and set at 60 % here too, so the flower read as a star of five triangles. **Reverted
+    2026-11-22 (Garrett):** the Mass petals point into the centre again, as every element's petal does
+    (`ElementPetalGeometry`'s traced outline never changed). The flipped label icon stays.
 - **2D and 3D in one tab.** Each ABILITIES row shows the element's 2D flower and icon, and now its crystal in 3D: the
   Codex flipbook, still on its first frame. Playing a row turns the 2D flower one petal and swells it (rotate and
   scale, 0.6 s), and runs the crystal's loop once.
@@ -10256,3 +10261,680 @@ set plays the Photic clip of its squad's domain (`ArkBackdropConfigSO.Find` now 
 
 **Not done here:** the 72 px foot of the mockups and the seat's words beside the hull (the projection carries them).
 Plates and zoom assume a 16:9 screen. Not yet opened in Unity (checklist entry).
+## 226. Rev 133 mockups: the Milestone 2 Voyages UI, three ways (2026-11-24; Shombith picked a mix: Board B, Seats A+B, Pause A, Vote B, Awards A)
+
+**Asked** (Shombith, 2026-11-24, after the Milestone 2 design https://claude.ai/artifact/41YTUVhkuX1wPDwJQhub3g): "For
+this we have to create a well engaging UI and the world and the 4 missions very interesting ... How do we start? First
+the app shell and in game UI". Then, on the Voyage Codex (https://claude.ai/artifact/S4aH7rcMZhd6xrSen9oZSD): "Bounty,
+salvage, piracy are voyage types they cannot be names", and "the in game UI and world everything should be very well
+defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 133 - Milestone 2 Voyages UI, three ways". Generator
+`Docs/MenuRedesignB/rounds/r133_voyages_m2.py`; copies `Docs/MenuRedesignB/board/R133*.dc.html`. Five screens per
+direction, each its own board (Board, Seats, Pause, Vote, Awards), plus Notes:
+- **A The Chart (recommended)**: jobs are giver pins on the HyperSea map, a pin slides open the giver's card (classes
+  wanted, squad fit, pay); seats are Rev 115 A's line-up with class, mood and rank; pause is the chart framed on the lane
+  with the Ark live in its cell, events next door with timers and the rival; the vote is a lit membrane plus a low centre
+  D-pad vote; the end board draws the run on the chart over one award card per seat. Recommended because pillar 1 (the
+  sea is real) is one picture from the board to the run.
+- **B The Quay**: the givers stand on the quay (pilot scenes) and ask, your pilots answer in their mood; seats are pilot
+  cards; pause is the lane as a column beside the paused world; the pilot who saw the event asks the vote.
+- **C The Ledger**: a sortable list with fit, pay and danger columns and a detail pane; seats as rows with a refusal
+  line; pause is a course strip; the vote rides in the HUD chip; the end board is a table with the pay itemised.
+Same content in all three: docked at Gullbone Landing; the Codex's four voyages by name (The Glassmere Shatter, The
+Tollmoor Crossing, Black Tide Rising, Ironmouth Holds) with the type only as a small label; givers Cass Morrow, Captain
+Theo Lark, Juno Rask, Marshal Edda Kroll (shown with their callsign's portrait); the default squad Sparrow, Squirrel,
+Dolphin fits 1 of 3 for Salvage (+10%). Marks: the seven class glyphs (outline), mood as three bars (Refuses a struck
+circle in the threat red), rank as one to three chevrons per verb, fit as three segments; no domain colour. In-game
+boards keep Rev 120 B (plate over the Ark, chip, feed) at the game's text sizes. `check_mockup.py` noise: A Board 128
+and A Seats 105 (the picked Rev 115 A line-up) are over the budget of 60; the in-game boards are within it.
+
+**Differs from the build**: none of it is built. The job board today is the Rev 113 sea page and crew popup (no giver,
+classes, fit or pay); seats show no class, mood or rank; pause has no map; there is no detour vote or role award.
+
+**Next**: after the pick, one round of every screen and state of the picked direction (locked jobs, a refusing pilot,
+solo and party votes, a tie, the Ark lost, joining at the next cell) and how the world reads in play (zones, cell
+crossings, the five events next door, rival arrivals).
+
+**Picked (Shombith, 2026-11-24)**: "For the board I like B / Seats can be mixture of A and B / Pause A / Vote B / Awards A
+/ I think we are missing more screens". The mix on every screen and state, with the missing screens, is Rev 134.
+
+## 227. Rev 134 mockups: the picked Milestone 2 Voyages UI on every screen and state, and how the world reads (2026-11-24, awaiting board approval)
+
+**Asked**: the Rev 133 pick (section 226), "I think we are missing more screens", and "the in game UI and world everything
+should be very well defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 134 - The picked Milestone 2 Voyages UI on every screen and state". Generator
+`Docs/MenuRedesignB/rounds/r134_voyages_m2_all.py` (builds on r133); copies `Docs/MenuRedesignB/board/R134*.dc.html`.
+22 boards in the order a run meets them, plus Notes:
+- Shell: Board (B, the quay), BoardRefuse (a pilot refuses Black Tide Rising, in the crew's reply and on the sail line),
+  Seats (A's hulls standing, B's pilots speaking under them, with mood and rank), SeatsRefuse (Set sail held until the
+  refusing pilot is swapped), Pilots (the picker: each pilot's mood for this job and rank in its verb, who refuses
+  dimmed, how the mood moves the AI's rung), Party (a friend still choosing, Set sail waits).
+- Run: Intro (the voyage's name, giver, squad), Crossing (a membrane names the cell), Event (lit next door + the feed),
+  Vote (B, party), VoteTie (one each, a friend did not press: the host wins), VoteSolo (one press; none presses on),
+  Detour, Rival (racing), Hostile (attacking the Ark, plate red), Joins (a friend takes the AI's seat at the next cell),
+  Pause (A), Dock (banking), Awards (A), Lost (moods drop).
+- World: WorldEvents (the five events next door as they read through a membrane; each shows in the world, the feed
+  and the pause chart; only a rival wears the threat red), WorldSea (the five zones with who you meet and the danger,
+  a lane as the chart draws it; danger is the sea's, never the clock).
+
+**Differs from the build**: none of it is built (see section 226).
+
+## 228. Rev 135 mockups: the full-screen HyperSea kept, and the vessel classes screen (2026-11-24; classes boards rejected, see 229)
+
+**Asked** (Shombith, on Rev 134): "We can build these. ... in the board in the first screen please make sure the fullscreen
+of hypersea feature stays, show me the screen which differentiates vessels as per their classes and what to choose and
+how effective they are in the missions. That screen show me before you start building".
+
+**On the canvas**: tab Voyages, "Rev 135 - Voyages: the full-screen HyperSea stays, and the vessel classes screen";
+copies `Docs/MenuRedesignB/board/R135*.dc.html`, generator `Docs/MenuRedesignB/rounds/r135_voyages_classes.py`.
+- **BoardFull**: Rev 134's quay board with the built Rev 111 Full screen control on its chart, and See every class (Y).
+- **FullScreen**: the HyperSea edge to edge as built (zoom row inside the map, + and -, Back from full screen, Hide),
+  now carrying the four givers on the right, their pins, your lane, the wreck, the bloom, The Rusted Grin, and the
+  picked voyage along the foot with Take the job.
+- **ClassesA**: the fleet by class, seven classes x four voyages (Best / Good / Poor), every vessel under its class.
+- **ClassesB (recommended)**: this voyage's shelf. Every vessel sorted Best / Good / Poor for the voyage you are on, what
+  each class does there, which vessels the AI can fly, your squad's fit and pay, and the one swap that lifts it
+  (Seat 3 Dolphin to Scarab: fit 1 to 2 of 3, pay 33 to 36). Recommended because it answers "what do I choose" for
+  the voyage in hand; A makes you find your column.
+- **ClassesPick**: the same shelf as the seat picker; in an AI seat the vessels with no voyage AI are dimmed ("Needs a person").
+- Effectiveness: Best = the giver asks for the class (adds to squad fit and the pay bonus), Good = does the work, no
+  bonus, Poor = little to do there. The table matches each giver's ask in the Voyage Codex (asserted in the generator).
+  A class is a label for voyages and never changes a kit.
+
+**Differs from the build**: the built Voyages tab has the full screen but no givers column or events on it, and no class
+screen at all; vessels have no voyage class in data yet (the class sort is the Milestone 2 design's, Brood Rush wins).
+
+**Rejected (Shombith, 2026-11-24)**: "I dont like any of them, there can be CTA try 2 more variations for the classes its too
+noisy and confusing", "Even the classes pick section", and "I already selected 134 for seats and pilots and
+classes/vessels should be another section following the same design principle no?" Rev 134's Seats and Pilots stand as
+picked; BoardFull and FullScreen stand.
+
+## 229. Rev 136 mockups: Vessels, a section of Your Ark in Rev 134's look (2026-11-24; Shombith picked E)
+
+**Asked**: the rejection above. **On the canvas**: tab Voyages, Rev 136; copies `Docs/MenuRedesignB/board/R136*.dc.html`,
+generator `Docs/MenuRedesignB/rounds/r136_voyages_vessels.py`. Rev 134's look kept: the voyage line on top, the hangar
+floor, hulls standing on it, one line under each, fit and pay along the foot, Lime only on the one CTA (Put Scarab in
+Seat 3 / Take the vessel).
+- **E One class on the floor** (EVessels, ESeat): a class's vessels stand on the floor; the seven classes run along the
+  foot, the giver's three brighter.
+- **F The wanted three on the floor** (FVessels, FSeat): the giver's three classes stand like three seats, each with its
+  other vessels as chips; the rest is one line and See all seven.
+- The Seat boards are the same section opened from Change vessel on a seat: what the AI cannot fly is dimmed.
+
+## 230. Rev 137 mockups: rival Arks and runaway crews, and how you beat them (2026-11-24; in game approved, built in its own thread)
+
+**Asked** (Shombith): "Lets make rival ark thats cooler and makes sense there can be runaway crews as well no problem both
+can be there and how do i defeat theses players?" **On the canvas**: tab Voyages, Rev 137; copies
+`Docs/MenuRedesignB/board/R137*.dc.html`, generator `Docs/MenuRedesignB/rounds/r137_voyages_rivals.py`.
+Chart (a rival Ark on its own lane, a runaway crew next door), ArkMeet (their Ark lit red in the world with its plate:
+hold, hull, escorts), ArkOpen (two escorts silenced, her hull open), ArkBreak (hull broken, the hold bursts as loose
+crystal, the crew turns back), Runaway (a runaway crew raids your drift), Rout (all three silenced at once: they drop
+their haul and run), Fall (the end board's rival lines, grudge, Rival Breaker). All AI crews in Milestone 2; PvP petals
+only. Rules for the build: a per-crew Ark / runaway flag; rout = all three silenced at the same moment; a rival Ark crew
+turns back when its Ark breaks. The voyage-build thread waits on this round for those rules.
+
+## 231. Rev 138 mockups: the final Voyages app shell, every screen and what you press (2026-11-24, awaiting board approval)
+
+**Asked** (Shombith): "I like E but why cant I see the vessels screenshots, so draw me a final round of the app shell and
+each screen and where would i click to get to the next screen or select vessels, pilots or anything else, I like in game
+you can start building on it on a separate thread"; "do not delete the old milestone 1 salvage mission we had keep it as
+well in the selection lot but do not update anything about it".
+
+**On the canvas**: tab Voyages, Rev 138; copies `Docs/MenuRedesignB/board/R138*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r138_voyages_shell_final.py`. Flow (every screen and every press between them), then each
+picked screen with numbered marks on what you press and what it opens: Board (five jobs: the four voyages and the
+Milestone 1 Crystal Run as it is today), Full (the HyperSea full screen), Seats, Vessels (E, from Seat 3, with the game's
+hangar previews from `Assets/_Graphics/Design Assests/Hangar`, uploaded to the canvas), Pilots, Party. Nothing picked was
+redrawn; the marks are the only addition. Tiger Moth has no hangar preview yet.
+
+**Differs from the build**: the built shell has no Vessels section, no class marks, no givers on the quay; the Crystal Run
+is unchanged. The in-game UI (Rev 134 run screens, Rev 137 rivals) was approved and is built in its own thread.
+
+**Picked (Shombith, 2026-11-24)**: "lets go build it".
+
+**Built, stage 1 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`)**: the voyage classes
+(`VoyageClass`, `VoyageClassesSO` in `Resources/Voyages/VoyageClasses.asset`, written by
+`Tools/Build/author_voyage_classes.py`, `--check`: the seven classes, their vessels, the three classes each M2 voyage kind
+wants; the Crystal Run wants none and stays as it was), the class glyphs (`VoyageGlyph` shapes 3-9), Vessels E
+(`VoyageVesselsPage`: the class's vessels standing on the hangar floor with their `PreviewImage`, the wanted line, the
+class row with LB / RB, the squad fit, Back and Take the vessel), and Your Ark's hooks (pressing a seat's hull opens
+Vessels; the class tag beside each vessel, muted when the voyage does not want it). Differs from the board: no "Pay 33 to
+36" (no pay bonus system exists yet); the previews are not faded at the edge; Change your seat (X) still opens the seat
+picker for pilot, element and artifact. Stage 2, the quay with givers and pilot mood and rank, waits on the givers and
+wanted classes per Codex voyage from the voyage-build thread.
+
+**Built, stage 2 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`, on the giver data of #2370)**: the
+quay (Rev 134 Board B as kept in Rev 138: `VoyageQuay`, laid out by `VoyageSeaPage` in the window): the jobs as 230 x 420
+cards along the top (the giver's portrait, the kind, the voyage's name, the classes it wants; the picked one with a cyan foot
+line), the map flat in the 620 x 420 chart with Full screen in its corner, the giver's ask with "Bring me" and See every
+class (Y, Vessels over the quay), Your crew says (each seat's face, line and mood mark), the squad fit, the pay and Take the
+job (A), which now opens Your Ark directly (Back from Your Ark returns to the quay; the briefing page stays reachable from
+the header only). Pilot mood (`PilotMood`, `VoyageMood.Of`: the voyage type's Keen / Reluctant / Refuse factions against
+the pilot's) shows on the quay and under each seat on Your Ark; a seat that refuses holds Set sail with "<pilot> refuses
+this voyage". Words in `VoyageQuaySO` (`Resources/Voyages/VoyageQuay.asset`). The Crystal Run card shows its own pilot and
+story, no classes, no mood, no fit. Differs from the board: no work-verb rank (no XP system yet), no "Docked at" line, no
+danger meter under the chart (the cell count only); the tilted table, zoom row and Open now column show in the full screen
+only.
+
+**Built, stage 3 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`; Shombith: "looks nothing like the frogma
+pages")**: the shell rebuilt to the Rev 138 boards and checked screen by screen in Amoebius beside the board renders. The
+full-screen HyperSea (`VoyageSeaFull`): the scale row, the jobs pinned at their places with giver, kind and classes (two at
+one place stand side by side), rival crews bound for the quay's places ("Also bound for ..."), wrecks and blooms from the
+living sea, the Work at column and the picked job's foot with Take the job; it opens framed on the jobs and the events.
+Your Ark (`VoyageArkPage`, `VoyageJobHeader`): the job header (giver, name, danger, sea, cells, for whom, WANTED), three
+seats each with its hull standing on the floor, vessel, class and element, the pilot's face, name and quote, mood and why,
+and the Set sail bar with squad fit, Ark domain and pay; pressing a pilot or Change wingmate opens Pilots. Vessels
+(`VoyageVesselsPage`, Vessels E): full page over the floor, the job header, the class's hulls standing in a row, the class
+tabs, Back and Take the vessel. Pilots (`VoyagePilotsPage`, new): the list with face, faction, why and mood, the picked
+pilot's scene with quote and mood, Take the seat and Back. Words in `VoyageQuaySO`. Differs from the board: no Saga /
+Episodes strip (Rev 138 draws none); no "Pay +10%" or zone names or stow ranks (no data); the pilot scene is the portrait.
+
+## 235. Rev 142 mockups: the Toy Box with motion, open, switch, spawn and Navigate into the preview, four ways (2026-11-24, awaiting a pick)
+
+**Asked (Shombith, 2026-11-24):** "I want to redesign the toybox UI in a more innovative way, spawning or switching or
+navigating should have aniamtions and the whole cards (bg is good) orientation inside each main card and the preview
+screen with a navigate animation which takes you inside the preview screen and spawns you on a cool way. Create 4
+different UI variations for this".
+
+**On the canvas:** a new tab, **Toy Box** (`toy-box`), round "Rev 142 - The Toy Box with motion: open, switch, spawn,
+and Navigate into the preview, four ways". Copies in `Docs/MenuRedesignB/board/R142*.dc.html`; generator
+`Docs/MenuRedesignB/rounds/r142_toybox.py <root> 142`. Each option board is the whole flow and playable: the Toy Box
+window, open a toy, pick a variation (the switch animation), its verb (the spawn animation in the preview), NAVIGATE
+(the dive into the preview), and the world where your vessel arrives. "Board: start again" returns to the Toy Box.
+Kept in all four: the card background (navy, the sea lines, the codex portrait), the seven toys and their words,
+Toy configure's variations and its two actions.
+
+- **Compare**: the Spawn Matrix card four ways, at rest and pointed at, and a table of the five moments per option.
+- **A Portal**: tall cards dealt in a row; pointing lifts a card and slides its verb up; open grows the card into the
+  preview on the left; switch is a film strip with a light sweep; the verb is two rings and a pop; Navigate flies you
+  through the toy's ring and your vessel streaks in from the horizon.
+- **B Orbit**: the toys on a 3D ring around you, LT / RT turns it, only the facing card has words (the name up its
+  spine); open flips the card; switch turns the preview like a cube; the verb builds the thing from prisms; Navigate
+  is a warp and your vessel is built from prisms.
+- **C Slide open**: seven strips with their names up the spine, the pointed one slides open (Rev 117's "cards that
+  slide open"); open widens the strip into the window; a diagonal wipe; five petals bloom on the verb; the window
+  splits into slats as you leave and your vessel drops in on a trail.
+- **D Lens (recommended)**: each card is a round lens onto the cell with the toy inside; open irises the lens into a
+  big round preview with the variations on a dial; switching blinks the lens; the verb ripples; Navigate grows the
+  lens past the screen through a tunnel of rings and your vessel rises out of a point on a ripple. Recommended because
+  it is the one where "inside the preview" is literal (the same circle carries you from card to world) and its ripple
+  matches the avatar ring picked in Rev 127.
+- **Notes**: the ask, the four, and what each costs in Unity.
+
+**Differs from the build:** today the Toy Box (17.3, Rev 18 A in section 72) is a four-column grid of cards (portrait
+well over an opaque body) that pop in, and Toy configure (17.4) opens with its panels rising; switching a variation,
+the verb and NAVIGATE are cuts with a toast, and NAVIGATE closes the window and flies the vessel there. A pick changes
+`author_menu_toybox.py` (the card's layout and its hover), `author_menu_toyconfigure.py` (the preview's shape and the
+variation layout), and adds the open / switch / spawn tweens and the Navigate hand-over from `ToyPreviewCamera` to the
+gameplay camera with an arrival effect at the station. Not checked in the board: the gameplay camera blend and the
+vessel's arrival effect are faked with the in-game cell frame; only the Unity editor can judge them.
+
+### 235.1 Rev 143: the mix, D's Toy Box with A's Configure, on the gradient and sea lines (2026-11-24, awaiting board approval)
+
+**Asked (Shombith, on Rev 142):** "I think I like the main design of toy box. I mean the first UI ... when I click,
+let's say vessel changer, and then that UI comes, I don't like that. I think rather in that place you can put the A UI
+for the inside views ... it's too blue, bro. There is no gradient behind. There's no sea lines. There's nothing."
+
+Read as: keep D's Toy Box screen (the lens cards), replace D's round Configure with A's (preview on the left, the
+variations on the right, A's film-strip switch, ring spawn, and A's Navigate through the toy's ring). Rev 142 laid a
+flat 95 % navy window over the menu backdrop, hiding its gradient and sea lines; Rev 143 draws them over the window and
+makes the cards and variation tiles dark glass instead of solid navy.
+
+**On the canvas:** Toy Box tab, "Rev 143 - The Toy Box mix" (one interactive board, `R143E`). Generator
+`Docs/MenuRedesignB/rounds/r143_toybox_mix.py <root> 143` (reuses `r142_toybox.py`).
+
+### 235.2 Rev 144: the mix with the 2D toy glyphs, flat and with depth (2026-11-24, G picked)
+
+**Asked (Shombith, on Rev 143):** "I want the 2D icons they had which garrett added not these 3D icons", then "If you
+can make those 2D icons with a different variation to give them a 3D look you can try".
+
+The glyphs are the seven drawings of `Tools/Build/icon_kit/toy_portraits.py` (the white glyphs that teach what flying
+through the toy does, `Docs/CODEX.md` section 4, sheet `Docs/Icons/sheets/toybox.png`), rendered at 512 px for the
+board. Rev 142 / 143 used the older 3D ring emblems from Item 8's board.
+
+**On the canvas:** Toy Box tab, "Rev 144 - The Toy Box mix with Garrett's 2D toy glyphs". `R144F`: the glyphs flat,
+as drawn. `R144G`: the same glyphs baked with depth (an extrusion down and right in the slate shades, a bevel lit from
+the top left on the white face, a soft contact shadow) that tilt in perspective on hover. Everything else is Rev 143.
+Generator `Docs/MenuRedesignB/rounds/r144_toybox_glyphs.py <root> 144`. If G is picked, the depth bake becomes a second
+sprite per toy written by the icon kit beside the flat one; the flat glyph stays the codex's.
+
+Note: `toy_portraits.py` does not write today: its Spawn Matrix glyph fails the `gap` gate, and no `tool_wander.png`
+exists on disk (the Wander codex page still shows the old emblem). Found while rendering this round; not fixed here.
+
+### 235.3 Rev 145: the variation panel and Today's activity, three ways (2026-11-24, H picked and built)
+
+**Asked (Shombith, on Rev 144):** G picked, then on the Configure variation tiles "for this layout for the cards I want
+you to change that. Make this cool too", and on the Toy Box header "I liked the top place where the todays card use to
+show up big, can you do some variation here as well".
+
+**On the canvas:** Toy Box tab, Rev 145. Each board is G (depth glyphs) with one variation-panel style and one Today
+style; the two halves can be mixed.
+- `R145H`: Shelf, a 3-column grid of glass tiles, each render standing on a floor glow; Today as a wide banner (world
+  behind, a light sweep, the toy's creature in a lens, the lime Try it +10).
+- `R145I`: Slide-open, a list of slim rows where the chosen row opens and its render flies in; Today with a clock ring
+  for the day left and a turning crystal for the +10.
+- `R145J`: Pedestal, the chosen variation large on a pedestal above a row of round chips; Today as a live strip the
+  creature swims across.
+The Toy Box grid is scaled to 0.84 under the taller Today card. Generator
+`Docs/MenuRedesignB/rounds/r145_toy_variations.py <root> 145`.
+
+**Picked (Shombith, 2026-11-24):** "Let's go with H. Build it. H."
+
+**Built (2026-11-25):** spec `Docs/UI/specs/toybox-rev145h.md`, through `author_menu_toybox.py` (ToyCard, ToyboxView) and
+`author_menu_toyconfigure.py` (ToyVariantTile, ToyConfigureView, Menu_Main's `dive` field). New kit pieces:
+`KitGlyphDepth` (Rev 144 G's depth drawn at run time from the slate tokens, so the codex glyph stays the one sprite),
+`KitCenteredGrid` (four over three, centred) and `KitDive` (Navigate grows the live preview to the full window before the
+hand-off). Differs: the lens and banner show the kit sea, not a world frame; Shuffle is a button beside Back with its
+line; the Today lens is the toy's glyph. Offline render beside the board: `Docs/Look/toybox-rev145h_2026-11-25.jpg`.
+
+## 236. Rev 147 mockups: the Maelstrom game set, Time / Mass-Space / Charge / all / curated squad, three ways (2026-11-28, picked A, built)
+
+**Asked** (Shombith, 2026-11-28): "there should be option to chose from time, mass-space or charge or all games which
+narrows down the number of matches in a maelstrom. So lets do this intensity 1 has 6 games, i2 8 games i3 9 games and i4
+all games of the selected category. The set should be random to select the games." and "add one more option for testing
+called curated squad maelstrom (Only squirrel, sparrow, thresher, swordfish, tiger moth and dolphin - their games can be
+played (all mass-space, time and charge games))". "Please get the UI approved before implementing."
+
+**On the canvas:** drawn on the first canvas (now Frogma (archive)), tab Menu Redesign A, "Rev 147 - Maelstrom: pick
+which games it deals"; all five boards moved to Frogma v2's Menu Redesign C tab (§237). Copies in
+`Docs/MenuRedesignB/board/R147*.dc.html` (v2) and `Docs/MenuRedesignB/board-v1/R147*.dc.html` (archive). Every option is the shipped Maelstrom configure window (Rev 4 column, §27, §33)
+with a game-set choice added; all three are live (press a choice, an intensity, Deal again).
+- **R147A (recommended):** a Games section at the top of the settings column, four chips (All, Time, Mass-Space, Charge,
+  each with its count) and a full-width TEST chip for the curated squad; each intensity node says how many games it deals;
+  the pool under the clip becomes "This Maelstrom deals", the dealt set, with DEAL AGAIN. Recommended because the choice
+  comes before intensity, every number is on the control that changes it, and the player sees the set before START.
+- **R147B:** the column keeps Intensity first; the game pool panel takes category tabs (and a Squad TEST tab) and lists
+  the whole category, lighting the dealt games.
+- **R147C:** one Games selector turned with LB / RB, and the curated squad as a TEST switch that overrides it.
+- **R147Compare:** the three pickers side by side, and the counts each choice deals at I1-I4 (from the pool on
+  bleeding-edge: 83 cards, 23 Time, 36 Mass-Space, 22 Charge, 2 Party; the curated squad 21: 6 Time, 9 Mass-Space,
+  6 Charge). **R147Notes:** the reading and the open decisions.
+
+**The reading drawn:** the set is dealt at random from the choice when the Maelstrom starts (6 / 8 / 9 / all), rounds are
+drawn from it by the existing bag, and the lobby intensity still caps each round's own roll. All games includes the Party
+cards (Scurry, Scarab Scramble).
+
+**Picked (Shombith, 2026-11-28): "Build A".** Built the same day: `MaelstromGameSet`, `MaelstromGameSets` (the
+rules), `MaelstromDataSO.Deal` / `GameSetSizes` / `CuratedSquad`, `MaelstromGameSetChip`, the panel's Games row,
+intensity counts and Deal again, the pool as "This Maelstrom deals", and the footer's set chip, authored by
+`author_menu_configure.py` (Games section above Intensity, the format rows two by two to give it room). Awaiting
+in-editor approval.
+
+**Differs from the build:** before this, the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
+`maelstrom_tiers.py`, 2026-11-16); this replaces them with a random set of the chosen category, so the build goes into
+Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
+`author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
+no Mass-Space game since Scurry became Party; Marionette and Gorge are not in the Maelstrom's `GameQueue`.
+
+## 237. Frogma v2: the boards the game uses, on a canvas of their own (2026-11-28)
+
+**Asked** (Shombith): "frogma is reaching the 512 file limit, create frogma v2 board in the same skill and move what we
+use in the game today to the new board, Once done. put this board in archive and skill pulls up the new board."
+
+**Why**: a claude.ai artifact version holds at most 511 files plus its page. The first canvas held 511 (the Design type's
+own files, the index and 460 boards); Rev 146 was drawn as three tall boards to fit.
+
+**The canvases**
+- **Frogma v2**, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq: the board every Frogma skill opens from now on. It
+  launches on the Style Guide tab. Copy: `Docs/MenuRedesignB/board/`.
+- **Frogma (archive)**, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2: the first canvas, renamed and left as it was.
+  Every tab, round and option up to Rev 147 stays there. Nothing is published to it again. Copy:
+  `Docs/MenuRedesignB/board-v1/` (was `board/`).
+- Round numbers go on from the archive's: the next round is Rev 148 (`frogma.py next-rev` keeps a floor at 147), so a
+  section citing "Rev N" always names one board.
+
+**What moved (200 boards, 12 tabs)**: the picked or built option of each round, with its notes board; unpicked options,
+compare boards and rounds still waiting on a pick stayed on the archive.
+- Style Guide: all 11 boards. Menu Redesign: all 91 item 0-14 boards (built 2026-10-15), laid out as they were.
+- Menu Redesign A (colour sets): Rev 112 D and notes, Rev 51 Applied and Loading (the repaint), Rev 127 D and notes.
+- Portrait: Rev 63 B, Rev 72 (the storyboard of what is built), Rev 76 A (fade through, built), Rev 78 Glide, with notes.
+- Ark: Rev 67 Ark, Rev 99 C, Rev 104 B, Rev 105 B, Rev 109 B, Rev 110 B, with notes.
+- Voyages: Rev 138 (the shell, built in three stages), Rev 146 A, Rev 134's in-voyage screens and the world (approved
+  "in game" and built; Board, Seats, Pilots and Party are Rev 138's now), Rev 137 rivals.
+- Voyages playtest: Rev 115 A and all of Rev 120 (B on every in-game screen, built; it replaced Rev 116 A).
+- Loading Screens: Rev 91 F with the bar and notes, Rev 94 C. Quests: Rev 107 D. What's New: Rev 121 C and Settings.
+- Game Cards: Rev 128 E (the Poster) and Rev 129's row, with notes. Toy Box: Rev 144 G and Rev 145 H.
+- Menu Redesign C: Rev 147 (the Maelstrom game set: Time, Mass-Space, Charge, all, or the curated squad), drawn on the
+  first canvas the same day by another session while the move ran, waiting on a pick; all five boards moved, so the round
+  continues on v2.
+- Left on the archive only: the tool tabs (Compute Console, Froglet Analytics, Fleet Codex, Launch Console, Frogma Website,
+  Game Mode Codex), Ark Rev 139-141, Game Cards Rev 130-132 and Toy Box Rev 142-143 (no pick recorded), and every
+  superseded round (Rev 51 A, 54, 133, 135, 136, 116, ...). Bring one back by reading it from the archive and adding it to
+  v2 as a new round.
+
+**Layout**: the Style Guide and Menu Redesign tabs keep their old positions and sections; every other tab is laid out
+again, one section per round, oldest first, three boards to a row. Images were copied into v2's own asset store and the
+boards point at the copies.
+
+
+## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29; Shombith picked A, built)
+
+**Asked (Shombith, 2026-11-28):** "I want to create a new tester whats new updated or added kind of a tool ... it should
+be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge. Pull up
+frogma and show me the layouts of how you would represent it. The tester can mark unmark or remove a report as well.
+There is no version but time and pushed by whom and what this changes where this changes. Mainly should focus on
+essentials rather than small bug fixes."
+
+**On the canvas:** a new tab, Tester What's New, round "Rev 148". Copies in `Docs/MenuRedesignB/board/R148*.dc.html`,
+drawn by `Docs/MenuRedesignB/rounds/r148_tester_whats_new.py` from the real merges into bleeding-edge of 24-29 Nov. Each
+option is the window floating over the Unity editor, in the editor's dark skin and `FrogletEditorPalette`'s colours
+(not the game's UI kit: it never ships). All three are interactive (Essentials / Everything / Removed, Mark, Remove,
+Restore, Mark all new).
+- **Compare:** the greeting when Unity opens (shared by all three: once per editor start, only when an essential or a
+  fix landed since the tester last looked; Show me / Later), and one change drawn by each option as new, marked and removed.
+- **A, Feed (recommended):** one column by day; each card carries kind, time, who, what it changes, where, a Try it line
+  and the PR; the day's fixes fold into one line. Recommended because nothing needs a second click.
+- **B, Inbox:** the list on the left, the selected change in full on the right (what, where, try it, Open the pull request).
+- **C, By place:** grouped by where in the game it changes (Vessels, Games, Menu, Look, Tools), one line each, opened by a click.
+- **Notes:** the reading, where each field comes from, and the decisions below.
+
+**The reading:** one entry is one merge into bleeding-edge. Who is the merger named through `Docs/TEAM.json` (branches
+are authored by Claude sessions). Kind comes from the PR title's conventional type: feat and tune are Essentials (the
+default view), fix folds away, docs / chore / skills / tools scopes show only under Everything. Where is the swim lane
+the changed paths fall in (`lanes.json`). Mark means tried; Remove hides an entry for that tester only; both stay in
+EditorPrefs on the tester's machine.
+
+**Open:** who is greeted (every person who opens the project, or only those who switch it on); a "Try it" line in the PR
+template so entries can say where to go (no PR carries one today).
+
+**Differs from the build:** nothing is built. The picked option becomes an editor window under
+`FrogletTools > Testing > What's New` (`Docs/TOOLING.md`), Shombith's tooling area.
+
+**Picked (Shombith, 2026-11-28):** "Lets do A".
+
+**Built (2026-11-29, `claude/project-thread-lrazl1`):** `FrogletTools > QA > What's New` (`Assets/_Scripts/Editor/QA/`:
+`TesterWhatsNewWindow` draws the Feed, `TesterWhatsNewFeed` turns the bleeding-edge log into changes and holds the rules,
+`TesterWhatsNewSource` fetches and reads off the main thread, `TesterWhatsNewState` keeps the tester's marks, removals and
+last look in EditorPrefs, `TesterWhatsNewStartup` and `TesterWhatsNewGreeting` are the start-up greeting). Under the QA
+section, not a new Testing one. Differs from the board: no avatar circles (the name only); "What it changes" shows the merge
+message's lines after the title, which a GitHub merge rarely has, so most cards are the title alone; "Try it" shows only
+when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 239. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
+
+**Asked** (Shombith, 2026-11-26, through the project coordinator): redesign the Voyages UI wherever roles touch it (the
+Vessels page, the seat picker, the class tags and the givers' recommendations), drawn on Frogma first. The roles board is
+final (https://claude.ai/artifact/Duwb9xJ7XdAykxMKAnMyFe; his JSON `/mnt/project-files/archetypes/board-2026-11-26.json`):
+Cultivator, Destroyer and Guardian are ROLES; Pumper, Builder, Burster / Sapper, Specialist, Nuke / Harraser, Zoner, Enhancer
+are ARCHETYPES; each vessel has a primary, a secondary and sometimes a tertiary archetype. They replace the seven Milestone 2
+classes.
+
+**On the canvas**: tab Voyages, "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways";
+copies `Docs/MenuRedesignB/board-v1/R146*.dc.html` (the picked A is also on Frogma v2, `board/R146A.dc.html`), generator `Docs/MenuRedesignB/rounds/r146_voyages_roles.py <root> 146`.
+The canvas held 508 of its 512 files, so each option is ONE tall board (1920 x 3240: the quay, Your Ark, Vessels from
+Seat 2, stacked); the compare and notes boards stay here (`--with-notes` writes them). The picked Rev 138 screens are kept;
+only what the classes did is redrawn, and difficulty is 1-9 (Rev 138's four-step sea bar is gone). The ask and fit rule
+come from the gameplay thread (2026-11-26): three seats, each one archetype (Salvage: Nuke, Sapper, Harraser; Escort:
+Enhancer, Harraser, Nuke; Bounty: Harraser, Specialist, Sapper; Hold the Core: Pumper, Burster, Sapper; the Crystal Run
+asks for no one); a vessel meets a seat fully on its primary, half on a secondary or tertiary; squad fit 0-3 in halves
+(Sparrow, Squirrel, Dolphin: 2.5). Only the three role glyphs (Rev 133's sprout, star and shield) are drawn; archetypes are
+words.
+- **A Seat asks (recommended)**: the giver asks for three archetypes, each with a reason, and your squad answers beside
+  each with a full or half ring; the job cards list the three archetypes; each seat on Your Ark wears "Fills <archetype>"
+  above the hull and the vessel's archetypes beside its name; Vessels opens on the seat's ask (vessels that lead with it on
+  the floor, those that have it second beside them, one line of counters, nine tabs under three roles).
+- **B Know the crew**: the giver names the rival crew's three vessels and their archetypes and asks for what counters each;
+  each seat names the rival it answers; Vessels picks by a counter wheel of the nine archetypes (arrows: what it counters,
+  what counters it).
+- **C Plain words**: the ask is one sentence ("Bring me a Nuke, a Sapper and a Harraser") with one line on the squad's fit;
+  seats say the ask they fill in words under the pilot; Vessels is a list of the nine under their roles with how many
+  vessels lead with each.
+- Recommended A: every screen answers the one question (which seat fills which ask, fully or half). B puts a rival crew on
+  every job, which only Bounty and the rival voyages have; C hides the half fit.
+- `check_mockup.py` noise fails on all three as it does on the picked R138 boards (the nav and sea chrome); kept equal.
+- Open: no vessel leads with Zoner; no starter (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish) leads with a
+  Guardian archetype; starters carry no mark; Tiger Moth has no hangar preview.
+
+**Differs from the build**: `VoyageClassesSO`, the class glyphs, the class tags on Your Ark, the class row in Vessels E and
+the quay's "Bring me" classes all give way to the archetypes; the data layer (`VesselRole`, `VesselArchetype`,
+`VoyageArchetypesSO`) is built by the gameplay thread "Redesign voyages around roles and archetypes", and this round's
+screens build on it after the pick.
+
+**Picked** (Shombith, 2026-11-26): "Lets go with A, also the hypersea map UI does not show up in the minimized board of the
+voyages."
+
+**Built** (2026-11-26, on the data layer of PR #2406):
+- Quay (`VoyageQuay`): each job card stacks its three asked archetypes (role glyph and name), the Crystal Run says "Asks
+  for no one"; under the giver's words, "Bring me" and one row per asked seat: the archetype, the giver's reason (the type's
+  `Reasons`; a named voyage's swapped seat says the crew it counters), and at the right under "Your squad" the vessel that
+  fills it with a met mark (`VoyageMetMark`: ring and dot whole, half or none) and ", half" when it is a second or third
+  archetype. Which vessel fills which seat is `VoyageSeatFill.Assign` (the best assignment `VesselArchetypes.Fit` totals,
+  ties in squad order). See every archetype (Y) moved under Your crew says, as the board stands it.
+- The chart's foot is "3 cells · Difficulty 4". The live map: `VoyageSeaPage` faded the window's table with the full-screen
+  ease (`alpha = e`), so the map was invisible while the quay stood; the table now stays drawn behind the chart (it takes
+  presses only once open) and the chart's panel turns clear over it (`VoyageQuay.LiveMap`), its drawn lane standing down.
+- Your Ark / Vessels header (`VoyageJobHeader`): a nine-segment difficulty meter and "Difficulty N" (1-9), "ASKS FOR" and
+  the asked archetypes with their role glyphs.
+- Your Ark (`VoyageArkPage`): a "Fills <archetype>" chip over each hull's top left ("half: its second" when partial; "Fills
+  no seat asked" when the vessel fills none), and the vessel's archetypes beside its name, the primary first.
+- Vessels (`VoyageVesselsPage`): opens on the archetype the seat fills (else the first unmet ask, else its primary); the
+  vessels that lead with it on the floor (archetypes and "Meets the seat fully." / "by half."), the ones with it second or
+  third as tiles at the right ("In this seat now" on the seat's vessel), the archetype's line with "Counters ..." and
+  "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
+  leads with), the fit change in the bar and "TAKE <VESSEL>".
+
+## 240. Rev 148 (archive canvas) mockups: choosing a seat's vessel, its pilot, and the archetypes, drawn new, four ways (2026-11-28; B picked, redrawn as Rev 149)
+
+**Asked** (Shombith, 2026-11-28, through the project coordinator): "The UI screens for selecting the vessel or the pilot or
+watching archetypes completely bugged need completely new UI mockups with different variations for this one." Mockups
+first; nothing is built until one is picked.
+
+**On the canvas**: the archive canvas (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), published minutes after Frogma v2
+opened, so its number collides with v2's Rev 148 (section 238); tab Voyages, "Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new -
+four ways"; copies `Docs/MenuRedesignB/board-v1/R148*.dc.html`, generator `Docs/MenuRedesignB/rounds/r148_voyage_picks.py
+<root> 148`. One board per screen (the canvas had 46 free files): Compare and Notes on the first row, then one row per
+option in its group (Vessels, Pilots, Archetypes). The same content on every board: Seat 2 (Rook) on The Glassmere
+Shatter, asked for a Harraser; the Squirrel and Karenth Amberweaver in the seat now; focused Starling, Zeko Mirethorn and
+Harraser. The mockup's hangar is the six starters plus one Starling, so the locked state shows. Game text sizes, one
+layout for every device.
+- **A Stage and strip**: the focused vessel (1000 px wide), pilot scene or archetype big in the middle, the seat's
+  current pick on the right, every choice on one strip under it with LB/RB filters.
+- **B Cards and detail (recommended)**: a grid of cards on the left (twelve vessels owned first, all eighteen pilots with
+  their mood, the nine archetypes three by three under their roles with the vessels that lead with each), the focused
+  one in full on the right in the same place on all three screens.
+- **C List and stage**: a grouped list on the left (vessels by how they meet the ask, pilots by mood, archetypes by
+  role), the focused one large on the right; the archetype screen is a counter diagram.
+- **D Side by side**: the seat's current vessel or pilot beside the one you are trying, choices in a row under them; the
+  archetype screen is one fleet chart, every vessel against the nine archetypes.
+- Recommended B: every choice readable at once, nothing cut, the focused one always in one place, and it is the
+  Hangar's pattern. D's fleet chart could replace B's archetype screen in a mix.
+
+**Differs from the build**: the built Vessels page (Rev 146 A on Rev 138's Vessels E) draws hulls about 120 px wide on
+a dark two-band floor with names cut short and the archetype tabs at the foot of the page; the built pilot picker leaves
+half its panel empty. Every option replaces both pages and adds an archetypes screen of its own.
+
+**Picked (Shombith, 2026-11-29)**: "I like the 3 vessel line up UI that we have right now but after clicking that we can do B
+but do not use leads with this that use the word primary and secondary and tertiary. Use the new frogma v2 board." Redrawn
+on Frogma v2 as Rev 149 (section 241).
+
+## 241. Rev 149 mockups: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary (2026-11-29, approved, built)
+
+**Asked** (Shombith, 2026-11-29): keep the three-vessel line-up of Your Ark as built; pressing a seat opens Rev 148 B
+(section 240); never "leads with": name archetypes as primary, secondary and tertiary; draw it on Frogma v2.
+
+**On the canvas**: Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), tab Voyages, "Rev 149 - Voyages: after
+the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary"; boards `R149Vessels`,
+`R149Pilots`, `R149Archetypes`, `R149Notes`, copies `Docs/MenuRedesignB/board/R149*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r149_voyage_picks_b.py <root> 149` (Rev 148 B with the words changed; `r149_blob_map.json`
+maps the archive's image ids to their Frogma v2 copies, 15 of them copied over for this round).
+- Vessels: the detail lists each archetype as primary, secondary or tertiary, and the fit line says "Harraser is its
+  primary: meets the ask" or "... its secondary: half the ask".
+- Archetypes: each card counts "N primary · M secondary or tertiary"; the detail lists Primary vessels and Secondary or
+  tertiary ones; Zoner says "No vessel has it as primary yet".
+- Pilots: unchanged from Rev 148 B.
+
+**Differs from the build**: the built Vessels page and pilot picker are replaced by these; Your Ark stays as built.
+
+**Approved** (Shombith, 2026-11-29): "Build it now approved".
+
+**Built** (2026-11-29, into `voyages`): `VoyagePickScreen` is the frame the three share (seat and voyage over the heading,
+the top-right tag or line, tabs between LB and RB, a scrolling card grid, the focused one in a 618 x 730 panel at the
+right, Back and the Lime call to action), in the board's own units fitted to the page slot.
+- `VoyageVesselsPage` (rebuilt): tabs Meets the ask / All / Cultivator / Destroyer / Guardian, four cards a row, owned
+  first, then by how fully each meets the seat's ask; the met ring on each card; locked ones dimmed with the lock; the
+  focused vessel with its archetypes as primary, secondary, tertiary, the fit line, its primary's line and counters; the
+  fit meter and pay in the bar. Y or the asked tag opens Every archetype.
+- `VoyagePilotsPage` (rebuilt): tabs For this job (the keen) / All / Crystals / Prisms / Life / Vessels / Paths, six
+  cards a row, keen first and who refuses last; "In this seat" and "In &lt;seat&gt;"; the focused pilot's scene (the
+  callsign's painted scene, else the portrait), callsign and house, quote, mood and why, and what the callsign sees.
+  The rank in a house ("Stow Seasoned") is not drawn: the game keeps no such rank yet.
+- `VoyageArchetypesPage` (new): the three roles by their three archetype cards, the focused one's counters, primary
+  vessels and secondary or tertiary ones; See &lt;archetype&gt; vessels opens Vessels on that role with its primary
+  focused. The quay's See every archetype now opens it (it opened Vessels).
+- Words: `VoyageArchetypesSO.Pick` (`PickWords`); `VoyageQuaySO.Second`/`Third` now read "secondary"/"tertiary", so
+  Your Ark's chip says "half: its secondary".
+- Checked in Amoebius beside the boards (`/mnt/project-files/voyages-rev149/`): all three match the boards' layout and
+  words. Not seen in Amoebius: pressing a seat's hull or face on Your Ark (Amoebius did not take the press on the clear
+  hit area; Change wingmate opened Pilots). Not yet opened in the Unity editor.
+
+## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, built: "Builld it")
+
+(Section 241 is Rev 149's, on its own branch.)
+
+**Asked**: Shombith's words above, on Rev 150.
+
+**On the canvas** (Frogma v2, Voyages tab, Rev 151; copy `Docs/MenuRedesignB/board/R151D.dc.html`): **D**, Your Ark on
+The Tollmoor Crossing. C's fit bar over the seats and C's ghost card beside seat 2 (Tiger Moth, Enhancer +0.5, press to
+swap, Keep under it). Each seat holds B's dialogue box inside it: the pilot's avatar, name and seat, and their line.
+Seat 2's pilot speaks the swap ("A Squirrel won't shore up her prisms..."); after Swap the seat becomes the Tiger Moth,
+the bar grows to 2.5 and the line becomes "Tiger Moth it is..."; Keep closes the ghost card and the pilot agrees.
+
+**Differs from the build**: Your Ark gains the fit bar, a pilot line per seat (authored words per pilot and per
+swap) and the ghost card, read from `VoyageArchetypesSO.Fit` and the best swap among the owned six.
+
+**Built** (2026-11-29, Shombith: "Builld it"; branch `claude/project-thread-qh5lme`): `VoyageArkPage` stands the fit bar
+at the page's 56 (words) and 84 (bar), the seats 440 wide at 80, 580 and 1320 from 114, a pilot box in each seat
+(portrait 64 x 76, "NAME  ·  SEAT", the line), and `VoyageSwapCard` at 1070, 154 with Keep 270 under it and Undo swap
+in its place once swapped. The advice is `VoyageSwapAdvice.Best` (only a swap that raises the fit; AI seats before
+yours; an AI seat only takes a vessel the voyage AI flies). Every word is a `VoyageQuaySO` field. Kept from the build
+and not on the board: the mood and its reason under the pilot box, and the element beside the vessel's name. Amoebius
+sheets in `/mnt/project-files/voyages-rev151/`.
+
+## 243. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, mixed: Rev 151 D)
+
+**Asked** (Shombith, 2026-11-29, on the vanilla squad redesign): "YOu can start swap per types screen UI mockup as
+well." The voyages were redesigned around the six vessels every player owns (Squirrel, Sparrow, Dolphin, Thresher,
+Tiger Moth, Swordfish; default line-up Sparrow, Squirrel, Dolphin), each type asking for three archetype seats
+(`Docs/Voyages/ARCHETYPES.md` §3, PR #2442 into `voyages`).
+
+**On the canvas** (Frogma v2, Voyages tab, "Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage
+type, for the vanilla six"; copies in `Docs/MenuRedesignB/board/R150*.dc.html`). Every option is Your Ark as built
+(Rev 146 A) on The Tollmoor Crossing (Escort: Nuke, Sapper, Enhancer), where the default line-up fits 2 and Tiger Moth
+for Squirrel makes it 2.5:
+- **Compare**: the swap on each type, drawn as A. Salvage (Glassmere) keeps the line-up at 2.5; Escort Tiger Moth for
+  Squirrel, 2 to 2.5; Bounty against The Rusted Grin, Tiger Moth for Dolphin (the Enhancer counter), 1.5 to 2; Hold at
+  Ironmouth, Swordfish for Dolphin (the Sparrow builds), 2 to 2.5.
+- **A, on the seat (recommended)**: the offer sits in the seat it changes, under its vessel, with Swap and Keep; after
+  either, one line with Undo. Read where it acts, and nothing new elsewhere on the screen.
+- **B, the pilot says it**: the seat's pilot speaks the swap in one line across the seats, with Swap and Keep.
+- **C, the fit meter**: the line-up's fit as a bar over the seats; the swap is a ghost card beside the seat, pressed
+  to swap, and the bar grows.
+- **Notes**: the rule (at most one swap, to the vessel in your hangar that raises the fit most, never a locked one).
+
+**Differs from the build**: Your Ark has no recommendation today. The asks and fits it would read already exist
+(`VoyageArchetypesSO.AskOf` / `Fit`), so the build is the offer on the seat and its words as authored fields.
+
+**Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
+avatar and everything." Drawn as Rev 151 D (section 242).
+
+
+## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B picked and built)
+
+**Asked** (Shombith, 2026-11-29): "Card 2 'the voyage' tab, the hypersea map is blurry it should show the actual location
+where we are travelling and this is where we brief the player and show the details, can you show me some mockups for this
+screen we need to rework this". Then on B: "I like B but not this part see that is getting cut out" (the camera ran past
+the map's edge at stop 3; fixed), and "I want the sections of the difficulty to show what they would experience in the
+hypersea map as well so if they get a rival ark that shows up in the map and is informed by the pilot as well".
+
+**On the canvas** (Frogma v2, Voyages tab, section "Rev 152"; copies `Docs/MenuRedesignB/board/R152*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r152_voyage_brief.py`):
+- **A, Into the cells**: the map zooms from the HyperSea to the cells the route crosses, the route draws and the Ark sails
+  it; Whole route / Destination cell; the three stops under the map.
+- **B, Stop by stop** (liked): Previous / Next stop fly the map to each stop at cell scale (the camera held inside the
+  map) and Haradek says one line there. The difficulty is in three sections, Calm 1-3, Rough 4-6, Deadly 7-9, with
+  "In the HyperSea at N" listing what the sea holds; Rough puts hunting packs in Glimmer Reach on the map, Deadly a rival
+  Ark (the Black Tide) with its dotted course to the same wreck, and the pilot warns of it at every stop ("Beware: other
+  businesses sail this sea").
+- **C, Chart and close-up**: the route chart beside the destination cell's close-up and a "what you'll meet" row.
+- Notes board: why the build is blurry and what each changes.
+
+**Differs from the build**: the briefing paints its own water (`VoyageRoutePoster`, a 320-texel density wash) where the
+boards show the live map's cells at the course's scale; the difficulty row carries no dangers and the pilot no warning.
+The cell foam on the boards is drawn to look like the game's; the build uses the real map.
+
+### 244.1 Built with this round: the route on the quay's chart, and Your Ark after Keep (2026-11-29)
+
+- **The HyperSea's chart animates the picked job's route** (Shombith: "do not show the route details, it should animate
+  the route details"). The live map in the chart is quiet, so `VoyageQuayRoute` draws the real course over it: the whole
+  course faint and dashed, the route drawing itself over 1.6 s, each stop popping in as the line reaches it, the
+  destination ring breathing, the port's and the destination's names, then the Ark sailing it on a loop. A new job draws
+  in again. Seen in Amoebius: `/mnt/project-files/voyages-rev152/amoebius-quay-route.png`.
+- **Your Ark** (Shombith: "Once I select keep it the cards should automatically adjust the orientation and padding ...
+  the texts and the borders in this screen are also too hard"): the seats leave room for the ghost card only while it or
+  Undo stands, and ease to an even spread (80, 700, 1320) when it goes; the vessel's name row is laid from each word's
+  width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
+  are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
+  Keep press does not fire there, as in section 242; the no-card state shows the even spread).
+
+### 244.2 Built: B, the briefing stop by stop on the live map (2026-11-29)
+
+Shombith: "Build the briefing screen". `VoyageBriefChart` (new) and `VoyageBriefPage`, at B's numbers (the pilot 440
+wide, the map 880 x 560 under the voyage's name, the difficulty column 440 at x 1400):
+- **The map is the live HyperSea map**, lent by the quay while the page is open (`VoyageSeaPage.Lend` / `Reclaim`, given
+  back on the view the quay had). It opens framed on the whole course while the route draws itself in
+  (`VoyageQuayRoute`, the quay's own drawing, with `Focus` lighting the stop the page is on), then flies to the first
+  stop at the cells' scale (`VoyageMapGraphic.FlyOn`, tier 4); Previous / Next stop (LB / RB, the hub leaves the
+  bumpers to the page there) fly stop to stop, a bar per stop between them. The map takes no press on this page, and a
+  board refresh that re-frames it is undone at once. The blurry `VoyageRoutePoster` is no longer used here.
+- **The pilot speaks at the map's foot**: their face, "pilot · place", the stop's own line, and the warning the
+  difficulty brings.
+- **The difficulty in three sections** (`VoyageQuaySO.Section`: Calm 1-3, Rough 4-6, Deadly 7-9), the picked one lit, and
+  "In the HyperSea at N · section" listing what the sea holds. Rough adds hunting packs (two pack glyphs and their name
+  on the map, at the stop before the destination; the pilot: "Packs hunt <place> at this depth. Keep the Ark moving.");
+  Deadly adds a rival crew's Ark (one of the content's crews that sail an Ark, the same one for the same voyage) coming
+  at the destination with its dotted course, and the pilot: "Beware: other businesses sail this sea. The <rival> wants
+  <place> too."
+- Every word is a `VoyageQuaySO` field (Brief*, Section*, Meet*, Warn*, Mark*). Colours: the HUD's traced Gold, Threat
+  and Breach.
+- The briefing only describes the sea; whether a run at Deadly really meets a rival Ark is the rival Ark work's to make
+  true.
+
+## 245. Rev 153 mockups: the voyage intro, four ways - no camera in the tube, the pilots speak (2026-11-29, A, B and C built, played at random until one is picked)
+
+**Asked** (Shombith, 2026-11-29): "the intro screen is too laggy and bad we do not need to follow the vessel inside the
+tube as well ... can you create 3-5 mockups for the intro for voyages"; "The pilot dialogues should show up and etc".
+
+**On the canvas**: tab Voyages playtest, "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots
+speak"; copies `Docs/MenuRedesignB/board/R153*.dc.html`. Each option board steps through its shots (the stepper in
+the bottom letterbox is a board control, not game UI). The Ark is the built round Ark (black hull, one big tube),
+cut out of `/mnt/project-files/ark-round/ark-round17-one-big-tube.png`.
+- **A, Stern Watch (recommended)**: one camera, fixed off the Ark's stern, outside. The squad bursts out of the big
+  tube past it and turns into its slots; your pilot gives the brief, each wingmate calls in as they launch, your pilot
+  says go; then the title and the swing into the chase camera. 9 s. Recommended: it keeps the launch from the Ark
+  (asked 2026-11-17) with the fewest camera moves, so nothing to trail or stutter.
+- **B, Already Flying**: no cutscene. The squad starts in formation, the stick is yours from the first frame, the brief
+  is radio lines while you fly, then the objective box drops in. Cheapest, cannot lag; no launch, no title moment.
+- **C, Roll Call**: three hard cuts outside the Ark, each a frozen frame of one vessel with its pilot's portrait and
+  line, then the three side by side under the title.
+- **D, Comms Deck**: one slow orbit of the Ark with the squad out, the briefing building as a conversation in a comms
+  column on the right, the title lower left.
+- **Compare**: the pilot's line in each, who speaks, length, camera, what happens to the tube. **Notes**: the lag.
+
+**Why today's intro lags** (read from `VoyageIntro.cs`, `ArkSortie.cs` and `CrystalRunIntro.asset`; not measured in
+Unity): (1) each launch shot orbits its vessel at about three hull sizes and slerps its frame toward the hull's
+rotation (`FrameDamping` 3) while `ArkSortie` turns the hull out of the tube into its slot, so the camera trails and
+swings behind it; (2) the reel advances on uncapped `Time.unscaledDeltaTime` while the launch path runs on `Time.time`,
+so a hitch (the first frames after the load veil, first draws of the Ark's inside and the vessels) jumps the camera
+ahead of its subject; (3) three near-identical close launch shots plus the Ark and course shots, about 15 s before the
+stick returns.
+
+**Differs from the build**: every option removes the per-vessel launch shots (`Subject` You / Wingmates with
+`Launch`). A, C and D add a pilot radio card to `VoyageIntro` (portrait, name, vessel, one authored line with tokens
+per shot); B removes the intro reel and plays the lines through the in-game radio instead.
+
+**Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
+which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
+`Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.

@@ -85,6 +85,50 @@ def class_enum():
     return out
 
 
+ARCHETYPES_ASSET = "Assets/Resources/Vessels/VesselArchetypes.asset"
+RANKS = ["Primary", "Secondary", "Tertiary"]
+
+
+def archetypes():
+    """{VesselClassType value: {"role": {name, line}, "archetypes": [{name, line, rank}]}} from the shipped
+    VesselArchetypesSO (Resources/Vessels/VesselArchetypes, written by author_vessel_archetypes.py; Docs/Vessels/ARCHETYPES.md).
+    The role is its primary archetype's role (VesselArchetypes.RoleOf: the three of a role are consecutive values)."""
+    path = os.path.join(REPO, ARCHETYPES_ASSET)
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding="utf-8").read()
+
+    def block(name, nxt):
+        m = re.search(r"^  %s:\n(.*?)(?=^  %s:)" % (name, nxt), text, re.S | re.M) if nxt else re.search(
+            r"^  %s:\n(.*)" % name, text, re.S | re.M)
+        return m.group(1) if m else ""
+
+    def words(body, key):
+        out = {}
+        for item in re.split(r"^  - ", body, flags=re.M)[1:]:
+            k = re.search(r"%s: (\d+)" % key, item)
+            if k:
+                flat = "  " + item.replace("\n    ", "\n  ")   # the list item's fields at the top level yaml_scalar reads
+                out[int(k.group(1))] = {"name": yaml_scalar(flat, "Name"), "line": yaml_scalar(flat, "Line")}
+        return out
+
+    roles = words(block("roles", "archetypes"), "Role")
+    kinds = words(block("archetypes", "vessels"), "Archetype")
+    out = {}
+    for item in re.split(r"^  - ", block("vessels", "counters"), flags=re.M)[1:]:
+        v = re.search(r"Vessel: (-?\d+)", item)
+        ids = [int(x) for x in re.findall(r"^    - (\d+)", item, re.M)]
+        if not v or not ids:
+            continue
+        role = roles.get((ids[0] - 1) // 3 + 1, {}) if ids[0] > 0 else {}
+        out[int(v.group(1))] = {
+            "role": {"name": role.get("name", ""), "line": role.get("line", "")},
+            "archetypes": [dict(kinds.get(a, {"name": str(a), "line": ""}), rank=RANKS[min(i, 2)]) for i, a in enumerate(ids)],
+            "source": ARCHETYPES_ASSET,
+        }
+    return out
+
+
 def toy_roster():
     m = re.search(r"Default\s*=\s*\{(.*?)\};", read("Assets/_Scripts/Controller/Toys/ToyVesselRoster.cs"), re.S)
     return set(re.findall(r"VesselClassType\.(\w+)", m.group(1))) if m else set()
@@ -151,7 +195,8 @@ def ability_rows():
     if r.returncode != 0:
         sys.exit(f"element_ability_table.py failed:\n{r.stderr}")
     out = {}
-    for row in json.loads(r.stdout):
+    data = json.loads(r.stdout)
+    for row in (data.get("rows", []) if isinstance(data, dict) else data):  # {"rows", "kits"} since 2026-11-25
         out.setdefault(row["vessel"], {})[row["element"]] = row
     return out
 
@@ -217,15 +262,19 @@ def card_facts():
     # What kind of game each mode is, as the game answers it (ModeGenre.TryElementsFor: the mode's own row, else its
     # scoring metric's element): Joust a Charge game, Scurry a Mass game, Skim Race a Time game. A mode the game has no
     # answer for carries no element and the page lists it under "other games".
-    genre = mode_elements.build()["modes"]
+    # A Party mode (ModeGenre.IsParty: Scurry, Scarab Scramble, Maelstrom; Garrett 2026-11-17) teaches no element: it
+    # keeps its genre for its ladder, but it is no vessel's element game, so it carries no element here.
+    me = mode_elements.build()
+    genre, party = me["modes"], set(me.get("party") or [])
     out = {}
     for c in vmc.cards():
         facts = extra.get(c["name"], {})
-        elements = [e for e in genre.get(c["mode"]) or [] if e in ELEMENTS]
+        is_party = c["mode"] in party
+        elements = [] if is_party else [e for e in genre.get(c["mode"]) or [] if e in ELEMENTS]
         for hull in c["hulls"]:
             out.setdefault(hull, []).append({
                 "name": c["name"], "mode": c["mode"], "rosters": c["lists"], "hullsOnCard": len(c["hulls"]),
-                "elements": elements, **facts})
+                "elements": elements, "party": is_party, **facts})
     return out
 
 
@@ -1217,7 +1266,7 @@ def ability_words(key, elements, omni):
         return
     table = json.load(open(ABILITIES, encoding="utf-8")).get(key, {})
     for el, words in table.items():
-        if el.startswith("_"):
+        if el.startswith("_") or el == "Dynamics":   # Dynamics: vessel_dynamics() reads it
             continue
         if el == "Omni":
             if omni is not None:
@@ -1233,8 +1282,28 @@ def ability_words(key, elements, omni):
             e["words"]["tint"] = words["tint"]
 
 
+def vessel_dynamics(key, art):
+    """The hull's VESSEL DYNAMICS: core flight moves no element changes (the Sparrow's right-stick barrel roll), from
+    abilities.json `Dynamics` - a list per vessel, each entry {ability, does, trigger, pad, pc, touch, icon, source}.
+    `icon` is the repo PNG the HUD's core card shows (the icon kit's Core/ card); it is published as img/ab/<Key>_<Name>.png.
+    The ability maps carry only the four elemental abilities, so this hand table is where a dynamic is recorded; the
+    page draws each as a tile after the omni crystal and a row of its own, with no element and no level 5."""
+    if not os.path.exists(ABILITIES):
+        return []
+    out = []
+    for d in json.load(open(ABILITIES, encoding="utf-8")).get(key, {}).get("Dynamics", []):
+        slug = re.sub(r"\W", "", d.get("ability", ""))
+        icon = d.get("icon")
+        if icon and not os.path.exists(os.path.join(REPO, icon)):
+            print(f"abilities.json: {key} dynamic '{d.get('ability')}' names a missing icon {icon}", file=sys.stderr)
+            icon = None
+        out.append({k: d.get(k, "") for k in ("ability", "does", "trigger", "pad", "pc", "touch", "source")} |
+                   {"icon": art.png(icon, f"ab/{key}_{slug}.png", 128) if icon else None})
+    return out
+
+
 TIERS = os.path.join(REPO, "Docs", "FleetCodex", "tiers.json")
-CERT_CHECKS = ["Abilities", "Level 5", "Time game", "Mass or Space game", "Charge game"]
+CERT_CHECKS = ["Abilities", "Level 5", "Time game", "Mass or Space game", "Charge game", "Party game", "Audio and SFX"]
 CERT_STAGES = ["Arena Ready", "Fleet Ready", "Launch Ready", "In the hangar"]
 
 
@@ -1249,27 +1318,70 @@ def element_games(cards):
     return out
 
 
+def party_games(cards):
+    """The vessel's Party games: arcade cards whose mode ModeGenre.IsParty names (they teach no element)."""
+    return [c["name"] for c in cards if c.get("party") and ("ArcadeGames" in (c.get("rosters") or []) or not c.get("rosters"))]
+
+
+@functools.lru_cache(maxsize=1)
+def audio_owed():
+    """{vessel key: (sounds still owed, sounds listed)} from the placeholder ledger (Docs/AudioSystem/sound_placeholders.json,
+    Tools/Build/sound_placeholders.py): a sound is owed while any of its slots still holds the recycled placeholder or
+    nothing, or its target is authored but silent. A vessel the ledger lists nothing for owes nothing. Read, never written."""
+    try:
+        import sound_placeholders as sp
+        lg = sp.Ledger(REPO)
+    except Exception as err:   # the ledger is a reader here: a broken ledger must not stop the codex
+        print(f"fleet_codex: audio ledger unreadable ({err}); the Audio and SFX check reads as not done", file=sys.stderr)
+        return None
+    out = {}
+    for e in lg.entries:
+        owner = e.get("owner") or ""
+        if owner.startswith("Mode ") or not owner:
+            continue
+        tgt = lg.event(e.get("target"))
+        silent = not (lg.banked(tgt) and lg.audible(tgt))
+        owed = False
+        for sel in e["slots"]:
+            targets, err = lg.resolve(sel)
+            owed |= bool(err)
+            for t in targets:   # "other" is a real event someone wired by hand: authored
+                st = lg.state(e, t)
+                owed |= st in ("placeholder", "empty") or (st == "target" and silent)
+        n_owed, n_all = out.get(owner, (0, 0))
+        out[owner] = (n_owed + owed, n_all + 1)
+    return out
+
+
 def certificate(v):
-    """The Flight Certificate of a SOLO vessel (Rev 84 A, picked by Shombith 2026-11-10, section 155): five checks, 20 %
-    each - every element's ability in the map; the level-5 upgrades, 5 % per wired one; a Time game; a Mass or a Space
-    game (either); a Charge game. Launch Ready = the first three with all four upgrades wired (the minimum viable pass),
-    Fleet Ready = and the fourth, Arena Ready = all five; below Launch Ready a vessel is In the hangar. Crews and vessels
-    without a map get none (None)."""
+    """The Flight Certificate of a SOLO vessel: seven checks, equal weight (Shombith 2026-11-28 added Party game and
+    Audio and SFX to Rev 84 A's five, section 155). Every element's ability in the map; the level-5 upgrades (a quarter
+    of the check per wired one); a Time game; a Mass or a Space game (either); a Charge game; a Party game; its sounds
+    authored (the share of its ledger sounds no longer on a placeholder). Party cards count only as the Party game, never
+    as an element game. Launch Ready = the first three with all four upgrades wired, Fleet Ready = and the fourth, Arena
+    Ready = the first five; below Launch Ready a vessel is In the hangar. Crews and vessels without a map get none."""
     if not v["status"]["hasMap"] or (v["crew"] or {}).get("seats", 1) > 1:
         return None
-    els, games = v["elements"], element_games(v["cards"])
-    abil = all(e in els and not els[e]["open"] for e in ELEMENTS)
+    els, games, party = v["elements"], element_games(v["cards"]), party_games(v["cards"])
+    n_abil = sum(1 for e in ELEMENTS if e in els and not els[e]["open"])
     wired = sum(1 for e in ELEMENTS if e in els and els[e]["upgrade"]["status"] == "wired")
-    has = {"time": bool(games["Time"]), "ms": bool(games["Mass"] or games["Space"]), "charge": bool(games["Charge"])}
-    done = [abil, wired == 4, has["time"], has["ms"], has["charge"]]
+    ledger = audio_owed()
+    owed, listed = (ledger or {}).get(v["key"], (0, 0)) if ledger is not None else (1, 1)
+    frac = [1.0 if n_abil == 4 else 0.0, wired / 4, float(bool(games["Time"])),
+            float(bool(games["Mass"] or games["Space"])), float(bool(games["Charge"])), float(bool(party)),
+            (listed - owed) / listed if listed else 1.0]
+    done = [f >= 1.0 for f in frac]
     launch = done[0] and done[1] and done[2]
     stage = ("Arena Ready" if launch and done[3] and done[4] else "Fleet Ready" if launch and done[3]
              else "Launch Ready" if launch else "In the hangar")
-    detail = ["All four" if abil else f"{sum(1 for e in ELEMENTS if e in els and not els[e]['open'])} of 4",
-              f"{wired} of 4 wired", ", ".join(games["Time"]) or "None yet",
-              ", ".join(games["Mass"] + games["Space"]) or "None yet", ", ".join(games["Charge"]) or "None yet"]
-    return {"pct": 20 * abil + 5 * wired + 20 * sum(has.values()), "stage": stage, "wired": wired,
-            "checks": [{"name": n, "done": d, "detail": t} for n, d, t in zip(CERT_CHECKS, done, detail)],
+    audio = ("Not read" if ledger is None else "All authored" if not owed and listed else "None owed" if not listed
+             else f"{listed - owed} of {listed} authored")
+    detail = ["All four" if n_abil == 4 else f"{n_abil} of 4", f"{wired} of 4 wired", ", ".join(games["Time"]) or "None yet",
+              ", ".join(games["Mass"] + games["Space"]) or "None yet", ", ".join(games["Charge"]) or "None yet",
+              ", ".join(party) or "None yet", audio]
+    return {"pct": int(round(100 * sum(frac) / len(frac))), "stage": stage, "wired": wired,
+            "checks": [{"name": n, "done": d, "frac": round(f, 3), "detail": t}
+                       for n, d, f, t in zip(CERT_CHECKS, done, frac, detail)],
             "next": next((n for n, d in zip(CERT_CHECKS, done) if not d), None)}
 
 
@@ -1441,6 +1553,38 @@ def card_art(card_asset, art, pngs, name):
     return rel
 
 
+# A published artifact version holds at most 511 files besides its page (the Artifact publish contract; 2026-11-28 the
+# codex hit it with 511 and new vessels stopped reaching the page). The ability icons, their tint layers and the UI
+# glyphs are ~370 PNGs of 0.2-5 KB each, so they travel inside fleet.json as data: URIs (the page uses each path only as
+# an <img> src or a CSS mask url, both of which take a data URI). The hangar renders and card art stay files.
+INLINE_PREFIXES = ("img/ab/", "img/ui/")
+ARTIFACT_FILE_LIMIT = 511
+
+
+def inline_small_art(data, out_dir, art):
+    """Replaces every img/ab/ and img/ui/ path in `data` with its PNG as a data URI and deletes the file, so the
+    publish stays far under ARTIFACT_FILE_LIMIT. Runs before the content hash, so a changed icon still republishes."""
+    import base64
+    uris = {}
+    for rel, path in art.done.items():
+        if rel.startswith(INLINE_PREFIXES) and os.path.exists(path):
+            with open(path, "rb") as fh:
+                uris[rel] = "data:image/png;base64," + base64.b64encode(fh.read()).decode("ascii")
+
+    def walk(v):
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        return uris.get(v, v) if isinstance(v, str) else v
+
+    for k in ("ui", "vessels"):
+        data[k] = walk(data[k])
+    import shutil
+    for prefix in INLINE_PREFIXES:
+        shutil.rmtree(os.path.join(out_dir, prefix), ignore_errors=True)
+
+
 def build(out_dir, images=True, render_domains=False, branch_label=None, pending=()):
     import shutil
     if images and os.path.isdir(os.path.join(out_dir, "img")):
@@ -1449,6 +1593,7 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
                 path = os.path.join(out_dir, "img", entry)
                 shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)
     enum, roster, cls, rows, cards = class_enum(), toy_roster(), classes(), ability_rows(), card_facts()
+    kinds = archetypes()
     previews = guid_paths(["Assets/_Graphics"], ".png") if images else {}
     asset_names = guid_paths(["Assets/_SO_Assets", "Assets/Resources"], ".asset")
     prefab_index = guid_paths(["Assets"], ".prefab")
@@ -1480,6 +1625,7 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
             e["upgrade"]["icon"] = icons.get(el + "@L5")
         omni = dict(omni_entry(key, asset_names), icon=icons.get("Omni"), mark=ui.get("omni")) if maps else None
         ability_words(key, elements, omni)
+        dyn = vessel_dynamics(key, art) if maps else []
         retired = "RETIRED" in note.upper()
         vessels.append({
             "key": key, "id": value, "name": name,
@@ -1496,6 +1642,7 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
             "controls": controls(key, elements, bool(one_stick), prefab_bindings(key, asset_names), atp,
                                  touch_rows.get(key)) if maps else None,
             "omni": omni,
+            "dynamics": dyn,
             "crew": crew_of(c, note),
             "seats": seats_of(key, c.get("crew", []), elements) if maps else None,
             "cards": sorted(cards.get(name, []) + (cards.get(key, []) if key != name else []), key=lambda x: x["name"]),
@@ -1503,9 +1650,13 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
             "changes": changes(key, c.get("asset"), cards.get(name, []) + (cards.get(key, []) if key != name else [])),
             "image": write_image(c.get("previewGuid"), previews, key, out_dir) if images else None,
             "classAsset": c.get("asset"),
+            "archetypes": kinds.get(value),
         })
     for v in vessels:
         if v["controls"]:
+            for d in v["dynamics"]:   # a vessel dynamic's own control (the barrel roll on the right stick)
+                v["controls"]["rows"].append({"action": d["ability"], "detail": "vessel dynamic", "pad": d["pad"] or "no button",
+                                              "pc": d["pc"] or "no button", "touch": d["touch"] or "no button"})
             icons = {el: e.get("icon") for el, e in v["elements"].items()}
             control_art(v["controls"]["rows"], v["elements"], icons, art)
             # the omni crystal's control: whatever the omni ability fires on, when the hull binds one (the Ring on LT)
@@ -1559,6 +1710,7 @@ def build(out_dir, images=True, render_domains=False, branch_label=None, pending
         "themes": write_themes(out_dir),
         "vessels": vessels,
     }
+    inline_small_art(data, out_dir, art)
     # The content hash ignores the stamp, so a run that found nothing new says so.
     body = json.dumps({k: v for k, v in data.items() if k not in ("generated", "branch", "pending", "commit", "commitDate")},
                       sort_keys=True)
@@ -1602,6 +1754,11 @@ def main():
         files = sorted(os.path.relpath(os.path.join(d, n), out).replace(os.sep, "/")
                        for d, _, ns in os.walk(out) for n in ns)
         print("FILES " + json.dumps([{"path": f} for f in files]))
+        # +1 for the page itself; the publish fails (or silently stops adding files) past the limit
+        if len(files) > ARTIFACT_FILE_LIMIT:
+            sys.exit(f"fleet_codex: {len(files)} files, over the artifact's {ARTIFACT_FILE_LIMIT}-file limit: "
+                     "inline more art (INLINE_PREFIXES) before publishing")
+        print(f"fleet_codex: {len(files)} of {ARTIFACT_FILE_LIMIT} artifact files used", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -33,6 +33,8 @@ namespace CosmicShore.UI
             public VesselClassType Vessel;
             public string Id;
             public Element Element;
+            /// <summary>A vessel not in the player's hangar yet (<see cref="OfferEvery"/> lists it; it cannot be taken).</summary>
+            public bool Locked;
         }
 
         /// <summary>The squad changed (another squad picked, a seat changed, a squad saved).</summary>
@@ -129,6 +131,21 @@ namespace CosmicShore.UI
         /// Fill <paramref name="offered"/> with what <paramref name="seat"/> of <paramref name="squad"/> may take for
         /// <paramref name="kind"/>, under the rules the Ark's picker keeps, in the order they are shown.
         /// </summary>
+        /// <summary>Every vessel of the fleet for <paramref name="seat"/>, the ones not in the hangar yet included and marked
+        /// <see cref="Option.Locked"/>: the Vessels page shows each archetype as the board lays it out (Shombith, 2026-11-28).</summary>
+        public void OfferEvery(SavedSquad squad, int seat, List<Option> offered)
+        {
+            offered.Clear();
+            if (squad == null || !_vessels || _vessels.VesselList == null) return;
+            var slot = squad.GetSlot(seat);
+            foreach (var v in _vessels.VesselList)
+                if (v)
+                    offered.Add(new Option
+                    {
+                        Name = v.CardName, Vessel = v.Class, Picture = HullOf(v), Picked = v.Class == slot.Vessel, Locked = v.IsLocked,
+                    });
+        }
+
         public void Offer(int kind, SavedSquad squad, int seat, List<Option> offered)
         {
             offered.Clear();

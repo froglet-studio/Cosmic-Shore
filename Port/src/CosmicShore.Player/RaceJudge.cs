@@ -44,7 +44,7 @@ namespace CosmicShore.Player
         /// a race at intensity 1-4 lays when its genome is not handed to RegattaCourseGenome.Override.</summary>
         const string CoursePoolPath = "Assets/_SO_Assets/Cell Configs/Regatta Cell/Regatta Course Pool.asset";
         const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
-        const double TickSeconds = 1.0 / 60.0;
+        static readonly double TickSeconds = JudgeDt.Dt;
         /// <summary>The sim time every judge launches its game at, whatever frame the boot reached the menu on, so a run
         /// repeats exactly (the menu came at 0.2-1.3 s in every measured boot).</summary>
         const double LaunchAtSeconds = 5.0;
@@ -73,8 +73,11 @@ namespace CosmicShore.Player
         /// <summary>Pod Hunt (the Orca's Charge game): scored like Broadside (CombatPoints, the shared combat-point turn
         /// monitor, the Boneyard), but the first domain to its blast target ends the turn, so "race_s" is the time to win.</summary>
         bool IsPodHunt => _mode == "PodHunt";
-        /// <summary>A combat-point game: Broadside or Pod Hunt.</summary>
-        bool IsCombat => IsBroadside || IsPodHunt;
+        /// <summary>A strike duel in the heap of sticks (Jackstraw, the Thresher's Charge game, and Riposte, the Swordfish's,
+        /// on the same controller): scored like Pod Hunt, the first domain to its strike target ends the turn.</summary>
+        bool IsStrikeDuel => _mode is "Jackstraw" or "Riposte";
+        /// <summary>A combat-point game: Broadside, Pod Hunt or a strike duel.</summary>
+        bool IsCombat => IsBroadside || IsPodHunt || IsStrikeDuel;
         /// <summary>Brood Rush (the Mass-Space arena game): no gates and no finish. <c>"teams": [["Rhino", "Manta"], ["Serpent",
         /// "Sparrow"]]</c> seats each team on its own domain (Jade, Ruby, Gold in order); the match runs to the mode's own end
         /// (first team to the brood target) or <c>limit_s</c>, and every seat reports its volume books (VolumeLedger: VC
@@ -127,7 +130,7 @@ namespace CosmicShore.Player
             }
             if (_hulls.Count == 0) throw new InvalidOperationException("the spec has no seats");
             _field = _spec["field"]?.GetValue<bool>() ?? _seatTeam.Count > 0;
-            if ((_spec["mode"]?.GetValue<string>() ?? "Regatta") is "Broadside" or "PodHunt") _field = true;
+            if ((_spec["mode"]?.GetValue<string>() ?? "Regatta") is "Broadside" or "PodHunt" or "Jackstraw" or "Riposte") _field = true;
             if (!_field && _hulls.Count != 1)
                 throw new InvalidOperationException("an alone race seats one hull per process; set \"field\": true or run one process per hull");
             foreach (var n in _spec["seeds"]?.AsArray() ?? new JsonArray { 1 }) _seeds.Add(n!.GetValue<int>());
@@ -510,6 +513,7 @@ namespace CosmicShore.Player
         /// </summary>
         void ApplyOverrides()
         {
+            _refRuntime = _runtime;
             foreach (var o in _spec["overrides"]?.AsArray() ?? new JsonArray())
             {
                 string path = o?["asset"]?.GetValue<string>() ?? throw new InvalidOperationException("an override without an asset");
@@ -609,6 +613,8 @@ namespace CosmicShore.Player
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<BroadsideController>()
                 : IsPodHunt
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<PodHuntController>()
+                : IsStrikeDuel
+                ? CosmicShore.Engine.Object.FindAnyObjectByType<JackstrawController>()
                 : CosmicShore.Engine.Object.FindAnyObjectByType<GateRaceController>();
 
         /// <summary>The course is laid: a gate race knows its gates; Skim Race has drawn its track seed.</summary>
@@ -618,6 +624,7 @@ namespace CosmicShore.Player
             SkimRaceController s => s.TrackSeed != 0,
             BroadsideController => true,
             PodHuntController => true,
+            JackstrawController => true,
             _ => false,
         };
 
@@ -675,8 +682,16 @@ namespace CosmicShore.Player
             return target;
         }
 
+        // The runtime an override's asset references load through ({"asset": "Assets/...asset"} as a value).
+        static ContentRuntime _refRuntime;
+
         static object ConvertJson(JsonNode value, Type type, string what) =>
             type.IsArray && value is JsonArray items ? BuildArray(items, type.GetElementType()!, what)
+            : value is JsonArray listItems && typeof(System.Collections.IList).IsAssignableFrom(type) && type.IsGenericType
+                ? BuildList(listItems, type, what)
+            : value is JsonObject refObj && refObj["asset"] is JsonNode refPath && typeof(CosmicShore.Engine.Object).IsAssignableFrom(type)
+                ? TrainingHost.LoadAsset(_refRuntime, refPath.GetValue<string>()) ?? throw new InvalidOperationException($"{what}: {refPath} not found")
+            : value is null && !type.IsValueType ? null
             : type == typeof(float) ? value!.GetValue<float>()
             : type == typeof(int) ? value!.GetValue<int>()
             : type == typeof(bool) ? value!.GetValue<bool>()
@@ -699,6 +714,25 @@ namespace CosmicShore.Player
                 else arr.SetValue(ConvertJson(items[i]!, elem, $"{what}[{i}]"), i);
             }
             return arr;
+        }
+
+        /// <summary>A whole List&lt;T&gt; from JSON, filled like <see cref="BuildArray"/> (classes as well as structs):
+        /// <c>"abilities": [{"Ability": {"asset": "Assets/.../X.asset"}, "Duration": 2, "Cooldown": 5}]</c>.</summary>
+        static System.Collections.IList BuildList(JsonArray items, Type listType, string what)
+        {
+            var elem = listType.GetGenericArguments()[0];
+            var list = (System.Collections.IList)Activator.CreateInstance(listType)!;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i] is JsonObject fields && !(fields["asset"] != null && typeof(CosmicShore.Engine.Object).IsAssignableFrom(elem)))
+                {
+                    object box = Activator.CreateInstance(elem)!;
+                    foreach (var (name, value) in fields) box = SetPath(box, new[] { name }, 0, value!, $"{what}[{i}]");
+                    list.Add(box);
+                }
+                else list.Add(ConvertJson(items[i]!, elem, $"{what}[{i}]"));
+            }
+            return list;
         }
 
         static FieldInfo FieldOf(object target, string name)

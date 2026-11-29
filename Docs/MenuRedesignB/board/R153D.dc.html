@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 153 D - Comms Deck: one slow wide orbit of the Ark, the briefing as a crew conversation beside it - interactive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.sls{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;text-decoration:none;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:44px;padding:0 18px;font-size:14px}
+.commit{background:#A600FF;color:#FFFFFF}
+.cta{background:#99FF80;color:#00041F}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.glass{background:rgba(0,4,31,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hull{mix-blend-mode:screen;object-fit:contain}
+.set::before{content:attr(data-l);display:block;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD;margin-bottom:4px}
+
+.soft-cta{clip-path:none;background:linear-gradient(90deg,rgba(153,255,128,0) 0,#99FF80 18%,#99FF80 82%,rgba(153,255,128,0) 100%);color:#00041F}
+.soft{clip-path:none;color:#E6E9FF;background:linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(230,233,255,.7) 20%,rgba(230,233,255,.7) 80%,rgba(230,233,255,0) 100%) top/100% 1px no-repeat,linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(230,233,255,.7) 20%,rgba(230,233,255,.7) 80%,rgba(230,233,255,0) 100%) bottom/100% 1px no-repeat,linear-gradient(90deg,rgba(0,4,31,0) 0,rgba(0,4,31,.86) 20%,rgba(0,4,31,.86) 80%,rgba(0,4,31,0) 100%)}
+.tier{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.pips{display:inline-block;width:124px;height:8px;background:repeating-linear-gradient(90deg,#434C89 0 12px,rgba(0,0,0,0) 12px 14px)}
+.pips>span{display:block;height:100%;background:repeating-linear-gradient(90deg,#E6E9FF 0 12px,rgba(0,0,0,0) 12px 14px);transition:width .4s ease}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s .3s cubic-bezier(.4,0,.2,1) forwards}
+.slide{transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease;overflow:hidden}
+.spin{animation:spin 240s linear infinite}
+.sailer{offset-rotate:auto;animation:sail 3.2s .4s cubic-bezier(.4,0,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sail{from{offset-distance:0%}to{offset-distance:100%}}
+
+.glass{position:relative;background:linear-gradient(170deg,rgba(67,76,137,.36),rgba(0,4,31,.88) 55%);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.glass::before{content:'';position:absolute;inset:0;padding:1px;pointer-events:none;background:linear-gradient(155deg,rgba(185,201,250,.75),rgba(67,76,137,.15) 38%,rgba(67,76,137,.15) 62%,rgba(0,212,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glass:hover{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(0,212,255,.9),0 18px 60px rgba(0,212,255,.22)}
+.glass .ship{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.glass:hover .ship{transform:translateY(-10px) scale(1.05)}
+.glass.on{box-shadow:0 0 0 1px #00D4FF,0 0 48px rgba(0,212,255,.28)}
+.chipq{transition:background .25s,color .25s,box-shadow .25s}
+.chipq:hover{box-shadow:inset 0 0 0 1px #00D4FF}
+.tile{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,opacity .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(0,212,255,.8),0 10px 30px rgba(0,212,255,.18)}
+.float{animation:float 9s ease-in-out infinite alternate}
+.drift{animation:drift 90s linear infinite}.drift2{animation:drift 150s linear infinite reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-1920px)}}
+.sheen::after{content:'';position:absolute;top:0;bottom:0;width:40%;pointer-events:none;background:linear-gradient(100deg,rgba(230,233,255,0),rgba(230,233,255,.10),rgba(230,233,255,0));animation:sheen 11s ease-in-out infinite}
+.breathe{animation:breathe 2.8s ease-in-out infinite}
+.modal{animation:modal .45s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade .35s ease both}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes sheen{0%{transform:translateX(-120%)}55%,100%{transform:translateX(160%)}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px rgba(0,212,255,.25)}50%{box-shadow:0 0 0 12px rgba(0,212,255,0)}}
+@keyframes modal{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.glass{background:url(/_blob/f40e1693f994e3bc4693a545811a54ec) 0 -40px/1100px 570px repeat-x,url(/_blob/5632c3c6031df3689bdb05101e7413af) 0 20px/1400px 726px repeat-x,linear-gradient(170deg,rgba(34,38,69,.96),rgba(0,4,31,.94) 55%,rgba(0,1,10,.97));animation:cardsea 40s linear infinite}
+.glass:not(.modal):hover{animation-duration:14s}
+.glass.modal{background-color:#00041F}
+@keyframes cardsea{from{background-position:0 -40px,0 20px,0 0}to{background-position:-1100px -40px,1400px 20px,0 0}}
+.toast{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 140px;white-space:nowrap}
+.toast b{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:28px;letter-spacing:.18em}
+.toast i{font-style:normal;font-size:18px;color:#E6E9FF}
+.t-event{background:linear-gradient(90deg,rgba(0,4,31,0),rgba(0,4,31,.9) 22%,rgba(0,4,31,.9) 78%,rgba(0,4,31,0))}
+.t-event b{color:#E6E9FF}
+.t-good{background:linear-gradient(90deg,rgba(0,4,31,0),rgba(0,4,31,.9) 22%,rgba(0,4,31,.9) 78%,rgba(0,4,31,0));box-shadow:inset 0 -2px 0 rgba(153,255,128,.0)}
+.t-good b{color:#99FF80}
+.obj{position:absolute;left:40px;top:40px;width:600px;padding:22px 26px;box-sizing:border-box;background:rgba(0,4,31,.84);box-shadow:inset 2px 0 0 #E6E9FF}
+.bar{position:relative;height:12px;background:rgba(67,76,137,.45)}
+.bar>span{position:absolute;left:0;top:0;bottom:0}
+.breach{position:absolute;top:-5px;bottom:-5px;width:2px;background:#FF4B3A}
+.tag{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.frame{position:absolute;overflow:hidden;background:#00010A}
+.frame>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap2{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.note{font-size:16px;line-height:1.55;color:#B8C0F0}
+.mini{background:rgba(0,4,31,.82);box-shadow:inset 2px 0 0 #E6E9FF}
+.row{display:flex;align-items:center}
+.scr{position:absolute;overflow:hidden;background:#00010A}
+.big{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hd{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.skew{clip-path:polygon(28px 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+.tin{animation:tin .5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes tin{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.slot{position:absolute;box-shadow:inset 0 0 0 1px rgba(0,212,255,.55);background:repeating-linear-gradient(135deg,rgba(0,212,255,.05) 0 10px,rgba(0,0,0,0) 10px 20px)}
+.slide-in{animation:slidein .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.vote-ring{transform:rotate(-90deg)}
+</style>
+<style>
+.fx{transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),left 1.2s cubic-bezier(.2,.7,.2,1),top 1.2s cubic-bezier(.2,.7,.2,1),width 1.2s cubic-bezier(.2,.7,.2,1)}
+.hullr{object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 45%,transparent 100%)}
+.arkimg{filter:drop-shadow(0 0 1px rgba(185,201,250,.55)) drop-shadow(0 0 22px rgba(0,212,255,.10))}
+.radio{position:absolute;display:flex;gap:18px;align-items:flex-start;box-sizing:border-box;padding:16px 22px 16px 16px;background:linear-gradient(90deg,rgba(0,4,31,.92),rgba(0,4,31,.78) 70%,rgba(0,4,31,0));box-shadow:inset 2px 0 0 #E6E9FF}
+.face{flex:none;width:84px;height:100px;object-fit:cover;object-position:50% 26%;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.who{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#B8C0F0}
+.say{font-size:22px;line-height:1.35;color:#E6E9FF}
+.wave{display:inline-flex;gap:3px;align-items:center;height:14px;margin-left:10px;vertical-align:middle}
+.wave i{display:block;width:3px;background:#E6E9FF;animation:wv .9s ease-in-out infinite alternate}
+.wave i:nth-child(1){height:6px}.wave i:nth-child(2){height:12px;animation-delay:.15s}.wave i:nth-child(3){height:8px;animation-delay:.3s}.wave i:nth-child(4){height:13px;animation-delay:.45s}
+@keyframes wv{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.barblk{position:absolute;left:0;right:0;height:118px;background:#000;transition:height .5s ease}
+.stepper{position:absolute;right:40px;bottom:30px;display:flex;align-items:center;gap:8px}
+.stp{height:44px;min-width:44px;padding:0 14px;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;background:rgba(116,123,173,.14);color:#B8C0F0;box-shadow:inset 0 0 0 1px #434C89}
+.stp.on{background:#E6E9FF;color:#00041F;box-shadow:none}
+.stp:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.boardlab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.streak{position:absolute;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(230,233,255,0),rgba(230,233,255,.7))}
+.ttl{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:48px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.skip{position:absolute;right:60px;display:flex;align-items:center;gap:10px;font-size:15px;color:#B8C0F0}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<img src="/_blob/a398647b99d19d8ac40ba629c27f3c56" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div class="abs" style="inset:0;background:rgba(0,1,10,.15)"></div>
+<img class="arkimg fx" src="/_blob/4bc54e7333144a4419defc4f26ca645b" alt="The Ark under sail, the camera circling it slowly" style="position:absolute;left:{{ark.x}};top:{{ark.y}};width:{{ark.w}};transform:{{ark.t}}">
+<img class="hullr fx" src="/_blob/c9620040199b9680b3edeb1dba3de203" alt="Sparrow" style="position:absolute;left:{{spr.x}};top:{{spr.y}};width:{{spr.w}};aspect-ratio:16/9;opacity:{{spr.o}}">
+<img class="hullr fx" src="/_blob/1e2d800cafa119e81563b39172cd33a4" alt="Squirrel" style="position:absolute;left:{{sqr.x}};top:{{sqr.y}};width:{{sqr.w}};aspect-ratio:16/9;opacity:{{sqr.o}}">
+<img class="hullr fx" src="/_blob/14a8841294b0a83b0aae2641c1127f53" alt="Dolphin" style="position:absolute;left:{{dol.x}};top:{{dol.y}};width:{{dol.w}};aspect-ratio:16/9;opacity:{{dol.o}}">
+<div class="abs" style="right:0;top:118px;bottom:118px;width:640px;background:linear-gradient(90deg,rgba(0,4,31,0),rgba(0,4,31,.88) 22%)"></div>
+<div class="abs" style="right:60px;top:170px;width:520px;display:flex;flex-direction:column;gap:22px">
+<span class="hd" style="font-size:15px;color:#B8C0F0">Squad comms</span>
+<div class="fx" style="display:flex;gap:14px;align-items:flex-start;opacity:{{m0}};transform:translateY({{m0y}})"><img src="/_blob/642bc120516a0e8bd9e3f59361c50846" alt="Wyvendo Waveline" style="flex:none;width:56px;height:66px;object-fit:cover;object-position:50% 24%;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)"><div style="display:flex;flex-direction:column;gap:6px"><span class="who" style="font-size:14px">Wyvendo Waveline  ·  Sparrow  ·  You</span><span style="font-size:20px;line-height:1.35">"Glassmere shattered overnight. Thirty crystals loose, and the Undertow smells them too. We bank them first."</span></div></div><div class="fx" style="display:flex;gap:14px;align-items:flex-start;opacity:{{m1}};transform:translateY({{m1y}})"><img src="/_blob/5d8782538322da05fcd250ee12f8d3c6" alt="Karenth Amberweaver" style="flex:none;width:56px;height:66px;object-fit:cover;object-position:50% 24%;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)"><div style="display:flex;flex-direction:column;gap:6px"><span class="who" style="font-size:14px">Karenth Amberweaver  ·  Squirrel</span><span style="font-size:20px;line-height:1.35">"Amberweaver, clear of the tube. I'll skim the port side."</span></div></div><div class="fx" style="display:flex;gap:14px;align-items:flex-start;opacity:{{m2}};transform:translateY({{m2y}})"><img src="/_blob/bf332739de0e7dfdc5a286745c142a51" alt="Quivera Pearlspark" style="flex:none;width:56px;height:66px;object-fit:cover;object-position:50% 24%;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)"><div style="display:flex;flex-direction:column;gap:6px"><span class="who" style="font-size:14px">Quivera Pearlspark  ·  Dolphin</span><span style="font-size:20px;line-height:1.35">"Pearlspark out. I'm on the Ark's tail - nothing touches her."</span></div></div><div class="fx" style="display:flex;gap:14px;align-items:flex-start;opacity:{{m3}};transform:translateY({{m3y}})"><img src="/_blob/642bc120516a0e8bd9e3f59361c50846" alt="Wyvendo Waveline" style="flex:none;width:56px;height:66px;object-fit:cover;object-position:50% 24%;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)"><div style="display:flex;flex-direction:column;gap:6px"><span class="who" style="font-size:14px">Wyvendo Waveline  ·  Sparrow  ·  You</span><span style="font-size:20px;line-height:1.35">"Stay with the Ark. Let's go."</span></div></div>
+</div>
+<div class="fx" style="position:absolute;left:80px;bottom:160px;display:flex;flex-direction:column;gap:10px;opacity:{{titleO}}"><span class="hd" style="font-size:18px;color:#B8C0F0">Salvage for Cass Morrow</span><span class="ttl" style="font-size:48px">The Glassmere Shatter</span><span style="font-size:20px">Gather 30 loose crystals and bank them in the Ark.</span><span style="font-size:15px;color:#B8C0F0">Gullbone Landing to Glassmere  ·  3 cells  ·  Difficulty 4</span></div>
+<div class="barblk" style="top:0;height:{{barH}}"></div><div class="barblk" style="bottom:0;height:{{barH}}"></div>
+<div class="skip fx" style="bottom:150px;opacity:{{skipO}}"><span class="kc">B</span>Hold to skip</div>
+<div class="stepper" style=""><span class="boardlab" style="margin-right:8px">Board: step the shots</span>
+<sc-for list="{{shots}}" as="s" hint-placeholder-count="4"><button type="button" class="{{s.cls}}" onClick="{{s.go}}" aria-label="{{s.aria}}">{{s.label}}</button></sc-for>
+<span class="boardlab num" style="margin-left:10px;color:#B8C0F0">{{when}}</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+const SHOTS = [
+ {
+  "label": "Wide",
+  "when": "0 - 2.5 s  ·  one slow orbit begins, Ark and squad in frame",
+  "v": {
+   "barH": "118px",
+   "titleO": "0",
+   "skipO": "1",
+   "m0": "1",
+   "m1": "0",
+   "m2": "0",
+   "m3": "0",
+   "m0y": "0px",
+   "m1y": "12px",
+   "m2y": "12px",
+   "m3y": "12px",
+   "ark": {
+    "x": "260px",
+    "y": "250px",
+    "w": "880px",
+    "t": "none"
+   },
+   "spr": {
+    "x": "1120px",
+    "y": "640px",
+    "w": "230px",
+    "o": "1"
+   },
+   "sqr": {
+    "x": "200px",
+    "y": "170px",
+    "w": "190px",
+    "o": "1"
+   },
+   "dol": {
+    "x": "760px",
+    "y": "140px",
+    "w": "170px",
+    "o": "1"
+   }
+  }
+ },
+ {
+  "label": "Answer",
+  "when": "2.5 - 5 s  ·  the orbit goes on; the wingmates answer",
+  "v": {
+   "barH": "118px",
+   "titleO": "0",
+   "skipO": "1",
+   "m0": ".6",
+   "m1": "1",
+   "m2": "0",
+   "m3": "0",
+   "m0y": "0px",
+   "m1y": "0px",
+   "m2y": "12px",
+   "m3y": "12px",
+   "ark": {
+    "x": "240px",
+    "y": "240px",
+    "w": "920px",
+    "t": "none"
+   },
+   "spr": {
+    "x": "1100px",
+    "y": "650px",
+    "w": "230px",
+    "o": "1"
+   },
+   "sqr": {
+    "x": "230px",
+    "y": "180px",
+    "w": "190px",
+    "o": "1"
+   },
+   "dol": {
+    "x": "780px",
+    "y": "146px",
+    "w": "170px",
+    "o": "1"
+   }
+  }
+ },
+ {
+  "label": "Answer",
+  "when": "5 - 7 s  ·  same shot, never a cut",
+  "v": {
+   "barH": "118px",
+   "titleO": "0",
+   "skipO": "1",
+   "m0": ".4",
+   "m1": ".6",
+   "m2": "1",
+   "m3": "0",
+   "m0y": "0px",
+   "m1y": "0px",
+   "m2y": "0px",
+   "m3y": "12px",
+   "ark": {
+    "x": "220px",
+    "y": "230px",
+    "w": "960px",
+    "t": "none"
+   },
+   "spr": {
+    "x": "1080px",
+    "y": "660px",
+    "w": "230px",
+    "o": "1"
+   },
+   "sqr": {
+    "x": "260px",
+    "y": "190px",
+    "w": "190px",
+    "o": "1"
+   },
+   "dol": {
+    "x": "800px",
+    "y": "152px",
+    "w": "170px",
+    "o": "1"
+   }
+  }
+ },
+ {
+  "label": "Title, GO",
+  "when": "7 - 9.5 s  ·  title builds lower left, then into the chase camera",
+  "v": {
+   "barH": "118px",
+   "titleO": "1",
+   "skipO": "1",
+   "m0": ".3",
+   "m1": ".4",
+   "m2": ".6",
+   "m3": "1",
+   "m0y": "0px",
+   "m1y": "0px",
+   "m2y": "0px",
+   "m3y": "0px",
+   "ark": {
+    "x": "200px",
+    "y": "190px",
+    "w": "1000px",
+    "t": "none"
+   },
+   "spr": {
+    "x": "1060px",
+    "y": "670px",
+    "w": "230px",
+    "o": "1"
+   },
+   "sqr": {
+    "x": "290px",
+    "y": "200px",
+    "w": "190px",
+    "o": "1"
+   },
+   "dol": {
+    "x": "820px",
+    "y": "158px",
+    "w": "170px",
+    "o": "1"
+   }
+  }
+ }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { s: 0 }; }
+  renderVals() {
+    const s = this.state.s;
+    const cur = SHOTS[s];
+    const shots = SHOTS.map((x, i) => ({
+      label: String(i + 1) + ' ' + x.label, aria: 'Shot ' + (i + 1) + ': ' + x.label,
+      cls: i === s ? 'stp on' : 'stp', go: () => this.setState({ s: i }) }));
+    return Object.assign({}, cur.v, { shots, when: cur.when });
+  }
+}
+</script>
+</body>
+</html>

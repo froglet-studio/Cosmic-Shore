@@ -170,7 +170,8 @@ TAB_Y, TAB_H = 108, 52
 MAX_SQUADS, SEATS, JOIN_ROWS = 4, 3, 4        # SquadBook.MaxSquads, SavedSquad.SlotCount, the join list's rows
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
-COLOR_SET = K.meta_guid("Assets/_SO_Assets/Color Palettes/NocturneColorSetSO.asset")  # the domains' colours
+CARD_ART = K.meta_guid("Assets/_SO_Assets/UI/HangarCardArt.asset")                  # the Hangar's hull renders
+COLOR_SET = K.meta_guid("Assets/_SO_Assets/Color Palettes/PhoticColorSetSO.asset")  # the domains' colours
 DOMAIN_ORDER = (("Jade", 1), ("Ruby", 2), ("Gold", 4))                                 # Domains values
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,()!?/-]*[A-Za-z0-9.!?)]$|^[A-Za-z0-9]$")
 

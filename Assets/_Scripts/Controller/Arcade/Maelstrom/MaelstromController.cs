@@ -279,9 +279,18 @@ namespace CosmicShore.Gameplay
             // random intensity in [1..X]. Set AFTER ResetRuntime so a fresh start re-captures the
             // player's current choice; skipped on Play Again so the original ceiling survives.
             if (captureCeiling)
+            {
                 _tournament.IntensityCeiling = _gameData.SelectedIntensity != null
                     ? Mathf.Max(1, _gameData.SelectedIntensity.Value)
                     : 1;
+
+                // The field the host built in the launch panel (humans + placed AI), captured here
+                // for the same reason as the ceiling: SelectedPlayerCount still holds the launch's
+                // value, and ApplyRoster overwrites it with the field from the first deal on.
+                _tournament.FieldSize = _gameData.SelectedPlayerCount != null
+                    ? _gameData.SelectedPlayerCount.Value
+                    : 0;
+            }
             _gameData.IsMaelstromMode = true;
             _stateMachine.ResetToIdle();
             _stateMachine.TransitionTo(MaelstromPhase.Lobby);
@@ -329,17 +338,19 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Fix the tournament's FIELD: <see cref="MaelstromDataSO.SeatCount"/> pilots every round,
-        /// the party's humans plus AI for the rest - and deal those AI once, here in the hub,
+        /// Fix the tournament's FIELD: <see cref="MaelstromDataSO.EffectiveSeatCount"/> pilots every
+        /// round, the party's humans plus AI for the rest - and deal those AI once, here in the hub,
         /// rather than lazily in the first round that happens to backfill.
         ///
-        /// <para><b>Why the seat count is not the launch modal's number.</b> The stepper on the
-        /// arcade card is a preference for ONE match. A tournament is scored across sixteen of
-        /// them, so a field that changed size between rounds would be scoring a different game
-        /// each time - a three-player round and a four-player round are not comparable, and the
-        /// placement table (<see cref="MaelstromDataSO.PointsByPlace"/>) is per DOMAIN, so the
-        /// shape of the teams is the shape of the scoring. Four is the card's own maximum, so a
-        /// full party of four brings no AI at all and a solo player brings three.</para>
+        /// <para><b>The field is the lobby the host built, captured once.</b> A tournament is scored
+        /// across many games, so a field that changed size between rounds would be scoring a
+        /// different game each time - the placement table (<see cref="MaelstromDataSO.PointsByPlace"/>)
+        /// is per DOMAIN, so the shape of the teams is the shape of the scoring. It used to be a
+        /// fixed four whatever the lobby said, and the padding re-balanced every team the host had
+        /// made (a 1v1 always came out Jade, Ruby, Gold, Ruby). The lobby's seat count is captured at
+        /// the fresh start (<see cref="MaelstromDataSO.FieldSize"/>), capped at
+        /// <see cref="MaelstromDataSO.SeatCount"/>; a player who leaves mid-tournament is still
+        /// replaced by an AI, because the field stays the same size.</para>
         ///
         /// <para><b>Why the roster is dealt HERE.</b> It used to be dealt by the first round's
         /// spawner, which made the intro hub honest about nothing: the party readied up against a
@@ -371,7 +382,7 @@ namespace CosmicShore.Gameplay
                     if (humans[i] is Player pl && pl.IsSpawned && !pl.NetIsAI.Value)
                         _rosterHumans.Add(pl);
 
-            int seats = _tournament.SeatCount;
+            int seats = _tournament.EffectiveSeatCount;
             _gameData.ConfigurePlayerCounts(seats, _rosterHumans.Count);
 
             DealAISeats(Mathf.Max(0, seats - _rosterHumans.Count), _rosterHumans);
@@ -400,6 +411,7 @@ namespace CosmicShore.Gameplay
 
             // Drawn for the seats still to fill, so a re-deal after a player leaves does not
             // re-roll the names already sitting.
+            int firstNew = seats.Count;
             var profiles = _tournament.AIProfileList != null
                 ? _tournament.AIProfileList.PickRandom(aiWanted - seats.Count)
                 : null;
@@ -418,9 +430,46 @@ namespace CosmicShore.Gameplay
                 seats.Add(new MaelstromAISeat { Name = name, Domain = domain });
             }
 
+            var humanDomains = new List<Domains>(humans.Count);
+            for (int i = 0; i < humans.Count; i++) humanDomains.Add(humans[i].NetDomain.Value);
+            if (SpreadOneTeamField(humanDomains, seats, firstNew))
+                CSDebug.LogWarning("[Maelstrom] Every pilot was on one team, which no versus round can " +
+                                   "score; the last AI dealt now flies for another team.");
+
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Maelstrom] Roster: {aiWanted} AI seat(s) - " +
                 string.Join(", ", seats.ConvertAll(s => $"{s.Name}/{s.Domain}")));
+        }
+
+        /// <summary>
+        /// The backstop for a one-team field. The launch panel keeps Start off while every pilot is
+        /// on one domain, but a guest can still change team after the host's Start, and a field
+        /// with no opponent can never clear a versus round (Corona scores only by hitting one), so
+        /// the tournament would never end (Shombith, 2026-11-28). When every human and AI is on one
+        /// domain, the LAST seat dealt in this deal (index at or past <paramref name="firstNew"/>)
+        /// moves to the first other playable domain. Seats dealt in an earlier deal are never
+        /// moved: a bot that changed team mid-tournament would turn an opponent into a team-mate.
+        /// Returns whether it moved one.
+        /// </summary>
+        public static bool SpreadOneTeamField(IReadOnlyList<Domains> humanDomains,
+                                              List<MaelstromAISeat> seats, int firstNew)
+        {
+            if (seats == null || seats.Count == 0 || firstNew >= seats.Count) return false;
+
+            var only = seats[0].Domain;
+            for (int i = 1; i < seats.Count; i++)
+                if (seats[i].Domain != only) return false;
+            if (humanDomains != null)
+                for (int i = 0; i < humanDomains.Count; i++)
+                    if (humanDomains[i] != only) return false;
+
+            foreach (var d in GameDataSO.ActiveDomains)
+            {
+                if (d == only) continue;
+                seats[seats.Count - 1].Domain = d;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -491,9 +540,9 @@ namespace CosmicShore.Gameplay
             int ceiling = Mathf.Clamp(_tournament.IntensityCeiling <= 0 ? 1 : _tournament.IntensityCeiling, 1, 4);
 
             // The lobby's intensity does TWO things: it caps each game's own intensity, and it
-            // picks WHICH bucket of games is dealt (MaelstromDataSO.IntensityTiers: 1 Beginner,
-            // 2 Great, 3 Good, 4 Floor - exclusive, not a ladder). An un-authored or empty bucket
-            // returns the whole queue, so the mode can always draw.
+            // sets how many games of the host's game set are dealt (MaelstromDataSO.GameSetSizes:
+            // 6, 8, 9, all; Shombith 2026-11-28). The launch panel deals the set; a launch that
+            // never went through it is dealt here, so the mode can always draw.
             var drawable = _tournament.GamesForIntensity(ceiling);
             if (drawable.Count == 0) return false;
 

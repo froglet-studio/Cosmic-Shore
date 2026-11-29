@@ -14,23 +14,24 @@ namespace CosmicShore.UI
     /// <list type="bullet">
     /// <item><b>The pilot</b> who brings it, 520 x 748 on the left: their picture filling it, darkening from a quarter of
     /// the way down, their house, name and story at its foot.</item>
-    /// <item><b>The voyage</b> in the middle: its kind and pilot, its name (36), its numbers; the route drawing itself in
-    /// light over the HyperSea's own water (<see cref="VoyageRoutePoster"/>, 780 x 476), each stop ringed and named; the
-    /// stop the line has reached under it.</item>
+    /// <item><b>The voyage</b> in the middle: its kind and pilot, its name (36), its numbers; under them the live HyperSea
+    /// map walked stop by stop (<see cref="VoyageBriefChart"/>, Frogma Rev 152 B, 880 x 560), Previous / Next stop under
+    /// it.</item>
     /// <item><b>The difficulty</b> 1-9 on the right (the picked level filled, the pilot's recommendation underlined in
-    /// cyan), the <b>rewards</b> arriving one by one under it, then Back and <b>Ready your Ark</b>.</item>
+    /// cyan) in three sections, Calm, Rough and Deadly, and what the HyperSea holds at the pick (Rev 152 B: the same
+    /// dangers stand on the map); the <b>rewards</b> arriving one by one under it, then Back and <b>Ready your Ark</b>.</item>
     /// </list>
     /// </summary>
     public sealed class VoyageBriefPage
     {
-        // Frogma P2A's timings: the route draws over 2.4s after .3s (cubic-bezier(.4,0,.2,1)); each reward rises (.7s,
-        // cubic-bezier(.2,.7,.2,1), 16 up) one after another.
-        const float DrawDelay = 0.3f, DrawSeconds = 2.4f, RewardDelay = 0.6f, RewardStep = 0.35f, RewardFade = 0.7f, RewardLift = 16f;
-        // Frogma Rev 100 P2A, in its own units: the page is x 40-1880, y 176-924 of the 1920 x 1080 board.
+        // Frogma's timings: each reward rises (.7s, cubic-bezier(.2,.7,.2,1), 16 up) one after another, from 1.2s.
+        const float RewardDelay = 1.2f, RewardStep = 0.35f, RewardFade = 0.7f, RewardLift = 16f;
+        // Frogma Rev 152 B, in its own units: the page is x 40-1880, y 176-924 of the 1920 x 1080 board.
         static readonly Vector2 Design = new(1840f, 748f);
-        const float MidX = 560f, MidWidth = 780f, RightX = 1380f, RightWidth = 460f;
-        const float FigureY = 140f, FigureHeight = 476f, StopY = 632f, StopHeight = 116f;
-        const float RewardsY = 140f, RewardRow = 64f, RewardGap = 16f, ButtonsY = 692f;
+        const float PilotWidth = 440f, MidX = 480f, MidWidth = VoyageBriefChart.Width, RightX = 1400f, RightWidth = 440f;
+        const float FigureY = 114f, StopButtonsY = 692f;
+        const float SectionsY = 86f, MeetsY = 114f, MeetsHeight = 140f;
+        const float RewardsY = 282f, RewardRow = 64f, RewardGap = 12f, ButtonsY = 684f;
 
         readonly VoyageBoard _board;
         readonly VoyageKit _kit;
@@ -43,14 +44,14 @@ namespace CosmicShore.UI
         // The pilot.
         Image _portrait;
         TMP_Text _faction, _pilot, _story;
-        // The voyage and its route.
-        TMP_Text _kicker, _title, _stats, _stopCount, _stopName, _stopLine;
-        VoyageRoutePoster _poster;
-        RectTransform _stopNames;
-        readonly List<TMP_Text> _stopLabels = new();
-        // The difficulty and the rewards.
-        TMP_Text _recommended;
+        // The voyage and its map.
+        TMP_Text _kicker, _title, _stats;
+        VoyageBriefChart _chart;
+        // The difficulty, its sections and what the sea holds, and the rewards.
+        TMP_Text _recommended, _meetsHead;
         readonly List<DifficultyView> _difficulty = new();
+        readonly List<(Image bar, TMP_Text name)> _sections = new();
+        readonly List<(RectTransform row, VoyageRing mark, TMP_Text text)> _meets = new();
         readonly List<RewardView> _rewards = new();
         RewardView _crystals, _standing, _role;
         Button _ready;
@@ -58,11 +59,6 @@ namespace CosmicShore.UI
         VoyageBoard.Offer _offer;
         string _offerKey;
         float _t;
-        int _stopShown = -2;
-        readonly List<float> _stopShares = new();
-        // When each stop's name came in, for its pop (scale .3 to 1, .45s cubic-bezier(.3,1.4,.5,1)).
-        readonly List<float> _stopReachedAt = new();
-        const float PopSeconds = 0.45f;
 
         sealed class DifficultyView
         {
@@ -105,7 +101,7 @@ namespace CosmicShore.UI
 
         void BuildPilot()
         {
-            var rt = At("Pilot", 0f, 0f, 520f, Design.y);
+            var rt = At("Pilot", 0f, 0f, PilotWidth, Design.y);
             VoyageKit.Block(rt, _kit.Popup);
             _portrait = VoyageKit.CoverBox(rt);
             // Clear to a quarter of the way down, near-black by 62%, black at the foot.
@@ -140,8 +136,8 @@ namespace CosmicShore.UI
 
         void BuildVoyage()
         {
-            var head = At("Head", MidX, 0f, MidWidth, 130f);
-            VoyageKit.Column(head, 12f, TextAnchor.UpperLeft);
+            var head = At("Head", MidX, 0f, MidWidth, 100f);
+            VoyageKit.Column(head, 8f, TextAnchor.UpperLeft);
             _kicker = _kit.Label(head, 14, _kit.Sub);
             _title = _kit.Text(head, 36, _kit.Light, TextAlignmentOptions.TopLeft);
             _title.enableAutoSizing = true;
@@ -150,29 +146,12 @@ namespace CosmicShore.UI
             VoyageKit.Le(_title).preferredHeight = 46f;
             _stats = _kit.Text(head, 15, _kit.Sub, TextAlignmentOptions.Left);
 
-            // The figure: the voyage's water, dimmed toward its rim, a 1 unit outline.
-            var figure = At("Course", MidX, FigureY, MidWidth, FigureHeight);
-            VoyageKit.Block(figure, _kit.Popup);
-            figure.gameObject.AddComponent<RectMask2D>();
-            var drawn = VoyageKit.Node("Drawn", figure);
-            VoyageKit.Stretch(drawn);
-            _poster = drawn.gameObject.AddComponent<VoyageRoutePoster>();
-            _poster.StopRadius = 12f;
-            _poster.StopFill = VoyageKit.Fade(_kit.Style.Popup, 0.75f);
-            _poster.StopAhead = _kit.Style.Sub;
-            _stopNames = VoyageKit.Node("StopNames", figure);
-            VoyageKit.Stretch(_stopNames);
-            var edge = VoyageKit.Node("Edge", figure);
-            VoyageKit.Stretch(edge);
-            edge.gameObject.AddComponent<VoyageOutline>().Solid(_kit.Outline);
-
-            var stop = At("Stop", MidX, StopY, MidWidth, StopHeight);
-            VoyageKit.Column(stop, 8f, TextAnchor.MiddleLeft);
-            _stopCount = _kit.Label(stop, 14, _kit.Sub);
-            _stopName = _kit.Text(stop, 20, _kit.Light, TextAlignmentOptions.Left);
-            _stopLine = _kit.Text(stop, 15, _kit.Sub, TextAlignmentOptions.TopLeft);
-            _stopLine.textWrappingMode = TextWrappingModes.Normal;
-            VoyageKit.Le(_stopLine).preferredHeight = 22f;
+            // The live map, walked stop by stop, a 1 unit outline round it; Previous / Next stop under it.
+            var figure = At("Course", MidX, FigureY, MidWidth, VoyageBriefChart.Height);
+            var buttons = At("StopButtons", MidX, StopButtonsY, MidWidth, 44f);
+            _chart = new VoyageBriefChart(_board, _kit, figure, buttons);
+            var edge = At("Edge", MidX, FigureY, MidWidth, VoyageBriefChart.Height);
+            edge.gameObject.AddComponent<VoyageOutline>().Solid(VoyageKit.Fade(_kit.Outline, 0.8f));
         }
 
         void BuildDifficulty()
@@ -208,6 +187,49 @@ namespace CosmicShore.UI
                 VoyageKit.Foot(mark, 0f, 2f);
                 view.Mark = VoyageKit.Block(mark, _kit.Cyan);
                 _difficulty.Add(view);
+            }
+
+            // Three sections under the levels (Rev 152 B), each over its three: a 2 unit bar and its name.
+            var words = VoyageQuaySO.Load();
+            float sw = 3f * w + 2f * Gap;
+            for (int i = 0; i < 3; i++)
+            {
+                var rt = At("Section" + i, RightX + i * (sw + Gap), SectionsY, sw, 22f);
+                var bar = VoyageKit.Node("Bar", rt);
+                VoyageKit.At(bar, 0f, 0f, sw, 2f);
+                var img = VoyageKit.Block(bar, _kit.Outline);
+                var name = _kit.Label(rt, 12, _kit.Outline);
+                VoyageKit.At(name.rectTransform, 0f, 6f, sw, 16f);
+                VoyageKit.Set(name, words ? words.SectionName(i) : null);
+                _sections.Add((img, name));
+            }
+
+            // What the HyperSea holds at the pick: a quiet box, its head and a line per danger, each with its diamond.
+            var box = At("Meets", RightX, MeetsY, RightWidth, MeetsHeight);
+            _kit.Box(box, VoyageKit.Fade(_kit.Popup, 0.62f), VoyageKit.Fade(_kit.Outline, 0.7f));
+            var col = VoyageKit.Node("Rows", box);
+            VoyageKit.Stretch(col);
+            var v = VoyageKit.Column(col, 8f, TextAnchor.UpperLeft);
+            v.padding = new RectOffset(14, 14, 12, 12);
+            _meetsHead = _kit.Label(col, 12, _kit.Sub);
+            for (int i = 0; i < 3; i++)
+            {
+                var row = VoyageKit.Node("Meet" + i, col);
+                VoyageKit.Row(row, 10f, TextAnchor.UpperLeft);
+                var markBox = VoyageKit.Node("Mark", row);
+                var le = VoyageKit.Le(markBox);
+                le.preferredWidth = le.minWidth = 10f;
+                le.preferredHeight = le.minHeight = 20f;
+                var dot = VoyageKit.Node("Diamond", markBox);
+                dot.anchorMin = dot.anchorMax = dot.pivot = new Vector2(0.5f, 0.5f);
+                dot.sizeDelta = new Vector2(10f, 10f);
+                var ring = dot.gameObject.AddComponent<VoyageRing>();
+                ring.Diamond = true;
+                ring.raycastTarget = false;
+                var t = _kit.Text(row, 15, _kit.Light, TextAlignmentOptions.TopLeft);
+                t.textWrappingMode = TextWrappingModes.Normal;
+                VoyageKit.Le(t).flexibleWidth = 1f;
+                _meets.Add((row, ring, t));
             }
         }
 
@@ -252,9 +274,9 @@ namespace CosmicShore.UI
 
         void BuildButtons()
         {
-            var back = At("Back", RightX, ButtonsY, 160f, 56f);
+            var back = At("Back", RightX, ButtonsY, 150f, 56f);
             _kit.Quiet(back, _lines?.PageBackKey, _lines?.PageBack, _board.StepBack);
-            var ready = At("ReadyYourArk", RightX + 160f + 20f, ButtonsY, 280f, 56f);
+            var ready = At("ReadyYourArk", RightX + 150f + 16f, ButtonsY, 274f, 56f);
             (_ready, _) = _kit.Commit(ready, _lines?.BoardSailKey, _lines?.BriefReady,
                 () => _board.ShowPage(VoyageBoard.Page.Ark));
         }
@@ -272,38 +294,32 @@ namespace CosmicShore.UI
             _offer = offer;
             if (offer == null) return;
 
-            VoyageKit.ShowCover(_portrait, offer.Portrait, new Vector2(520f, Design.y), new Vector2(0.5f, 0.2f));
-            VoyageKit.Set(_faction, offer.Faction);
-            VoyageKit.Set(_pilot, offer.Pilot);
+            // The same giver, kind and face the quay showed for this job (Shombith, 2026-11-26: the page named another
+            // pilot and an old kind): the voyage type's giver from the Codex, else the pilot who brings it.
+            var info = VoyageQuay.TypeOf(offer);
+            var catalog = PilotArtifactCatalogSO.Load();
+            string giver = VoyageQuay.GiverName(info, offer, catalog);
+            var words = VoyageQuaySO.Load();
+            string typeKind = words ? words.KindOf(VoyageArchetypesSO.JobOf(offer.Key)) : null;
+            string kind = string.IsNullOrEmpty(typeKind) ? offer.Kind : typeKind;
+            VoyageKit.ShowCover(_portrait, VoyageQuay.GiverFace(info, offer, catalog), new Vector2(PilotWidth, Design.y), new Vector2(0.5f, 0.2f));
+            VoyageKit.Set(_faction, VoyageQuay.GiverFaction(info, offer));
+            VoyageKit.Set(_pilot, giver);
             VoyageKit.Set(_story, offer.Story);
 
-            VoyageKit.Set(_kicker, string.IsNullOrEmpty(offer.Pilot) ? offer.Kind
-                : TemplateText.Fill(_lines?.BriefKicker, "kind", offer.Kind, "pilot", offer.Pilot));
+            VoyageKit.Set(_kicker, string.IsNullOrEmpty(giver) ? kind
+                : TemplateText.Fill(_lines?.BriefKicker, "kind", kind, "pilot", giver));
             VoyageKit.Set(_title, offer.Title);
             VoyageKit.Set(_stats, string.IsNullOrEmpty(offer.Ly) ? null
                 : TemplateText.Fill(_lines?.BriefStats, "ly", offer.Ly, "minutes", offer.Minutes,
                     "stops", offer.Stops.Count.ToString(CultureInfo.InvariantCulture)));
 
-            if (fresh)
-            {
-                // The route in light (the board's #E6E9FF line over a faint wide one), the Ark's start in amber; the water
-                // tinted down to the style's Sub, as the board's vignette (rgba(0,1,10,.2) to .7) dims its map.
-                _poster.Show(_board.Map, offer.Course, _kit.Style.Light, VoyageKit.ArkAuthored, _kit.Style.Sub);
-                var stops = new List<Vector2>(offer.Stops.Count);
-                foreach (var s in offer.Stops) stops.Add(s.At);
-                _poster.SetStops(stops);
-                _stopShares.Clear();
-                foreach (var s in offer.Stops) _stopShares.Add(_poster.ShareAt(s.At));
-                StopLabels(offer);
-                _t = 0f;
-                _stopShown = -2;
-                _stopReachedAt.Clear();
-                foreach (var _ in offer.Stops) _stopReachedAt.Add(-1f);
-                Animate();
-            }
+            if (fresh) _t = 0f;
+            _chart.Show(offer, giver, VoyageQuay.GiverFace(info, offer, catalog), difficulty, fresh);
+            if (fresh) Animate();
 
-            VoyageKit.Set(_recommended, string.IsNullOrEmpty(offer.Pilot) ? null
-                : TemplateText.Fill(_lines?.BriefRecommended, "pilot", offer.Pilot,
+            VoyageKit.Set(_recommended, string.IsNullOrEmpty(giver) ? null
+                : TemplateText.Fill(_lines?.BriefRecommended, "pilot", giver,
                     "difficulty", offer.Recommended.ToString(CultureInfo.InvariantCulture)));
             for (int i = 0; i < _difficulty.Count; i++)
             {
@@ -315,6 +331,7 @@ namespace CosmicShore.UI
                 view.Text.color = on ? _kit.Popup : level <= difficulty ? _kit.Light : _kit.Sub;
                 view.Mark.enabled = !on && level == offer.Recommended;
             }
+            ShowMeets(offer, difficulty, giver);
 
             _crystals.Root.gameObject.SetActive(offer.Pays);
             if (offer.Pays)
@@ -329,7 +346,8 @@ namespace CosmicShore.UI
             _standing.Root.gameObject.SetActive(!string.IsNullOrEmpty(offer.Faction));
             VoyageKit.Set(_standing.Main, TemplateText.Fill(_lines?.BriefStanding, "faction", offer.Faction));
             VoyageKit.Set(_standing.By, _lines?.BriefStandingBy);
-            _role.Root.gameObject.SetActive(!string.IsNullOrEmpty(offer.Role));
+            // A voyage that asks for archetypes says so on the quay and Your Ark; the old squad role stays off it.
+            _role.Root.gameObject.SetActive(info == null && !string.IsNullOrEmpty(offer.Role));
             VoyageKit.Set(_role.Main, TemplateText.Fill(_lines?.BriefRole, "role", offer.Role));
             VoyageKit.Set(_role.By, null);
             StackRewards();
@@ -349,56 +367,36 @@ namespace CosmicShore.UI
             }
         }
 
-        // A name beside each stop's ring (caps 14), lit for the stop the line has reached, Sub for the rest.
-        void StopLabels(VoyageBoard.Offer offer)
+        // The section the pick is in lit, and what the sea holds there (Rev 152 B): every section meets the herds, Rough
+        // the packs at the stop before the destination, Deadly a rival Ark as well.
+        void ShowMeets(VoyageBoard.Offer offer, int difficulty, string giver)
         {
-            while (_stopLabels.Count < offer.Stops.Count)
+            var words = VoyageQuaySO.Load();
+            int section = VoyageQuaySO.Section(difficulty);
+            for (int i = 0; i < _sections.Count; i++)
             {
-                var t = _kit.Label(_stopNames, 14, _kit.Sub);
-                var rt = t.rectTransform;
-                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
-                rt.pivot = new Vector2(0f, 0.5f);
-                rt.sizeDelta = new Vector2(300f, 20f);
-                t.characterSpacing = 10f;
-                t.overflowMode = TextOverflowModes.Overflow;
-                _stopLabels.Add(t);
+                var c = i == section ? _kit.Light : _kit.Outline;
+                _sections[i].bar.color = c;
+                _sections[i].name.color = i == section ? _kit.Light : _kit.Sub;
             }
-            for (int i = 0; i < _stopLabels.Count; i++)
-            {
-                bool on = i < offer.Stops.Count;
-                _stopLabels[i].gameObject.SetActive(on);
-                if (on) VoyageKit.Set(_stopLabels[i], offer.Stops[i].Name);
-            }
+            if (!words) return;
+            VoyageKit.Set(_meetsHead, TemplateText.Fill(words.MeetsHead,
+                "difficulty", difficulty.ToString(CultureInfo.InvariantCulture), "section", words.SectionName(section)));
+            string packs = offer.Stops.Count >= 2 ? offer.Stops[^2].Name : offer.Place;
+            string rival = _chart.Rival;
+            Meet(0, words.MeetCalm, VoyageHudColors.Second);
+            Meet(1, section >= 1 ? TemplateText.Fill(words.MeetPacks, "place", packs) : null, VoyageHudColors.Gold);
+            Meet(2, section >= 2 && !string.IsNullOrEmpty(rival)
+                ? TemplateText.Fill(words.MeetRival, "rival", rival, "place", offer.Place) : null, VoyageHudColors.Threat);
         }
 
-        void PlaceStopLabels()
+        void Meet(int i, string text, Color color)
         {
-            if (_offer == null) return;
-            var r = _stopNames.rect;
-            for (int i = 0; i < _offer.Stops.Count && i < _stopLabels.Count; i++)
-            {
-                var t = _stopLabels[i];
-                bool reached = i < _stopShares.Count && _stopShares[i] <= _poster.Drawn + 1e-3f;
-                if (!_poster.TryLocal(_offer.Stops[i].At, out var p) || !reached)
-                {
-                    t.gameObject.SetActive(false);
-                    continue;
-                }
-                t.gameObject.SetActive(true);
-                if (i < _stopReachedAt.Count)
-                {
-                    if (_stopReachedAt[i] < 0f) _stopReachedAt[i] = _t;
-                    float pop = 0.3f + 0.7f * VoyageKit.Pop((_t - _stopReachedAt[i]) / PopSeconds);
-                    t.rectTransform.localScale = new Vector3(pop, pop, 1f);
-                }
-                t.color = i == _stopShown ? _kit.Light : _kit.Sub;
-                // Beside the ring, on the side with room (the right, unless it would run off the figure).
-                bool left = p.x > r.xMax - 220f;
-                var rt = t.rectTransform;
-                rt.pivot = new Vector2(left ? 1f : 0f, 0.5f);
-                t.alignment = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
-                rt.anchoredPosition = p + new Vector2(left ? -22f : 22f, 0f);
-            }
+            var (row, ring, t) = _meets[i];
+            row.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            VoyageKit.Set(t, text);
+            t.color = color;
+            ring.Set(color, color);
         }
 
         public void Tick(float dt)
@@ -410,37 +408,22 @@ namespace CosmicShore.UI
                 VoyageKit.Fit(_frame, Design);
             }
             if (_offer == null) return;
-            float end = PopSeconds + DrawDelay + DrawSeconds + RewardDelay + RewardStep * _rewards.Count + RewardFade;
+            float end = RewardDelay + RewardStep * _rewards.Count + RewardFade;
             if (_t < end)
             {
                 _t += dt;
                 Animate();
             }
-            PlaceStopLabels();
+            _chart.Tick();
         }
 
-        // The route draws itself, the stop it reaches is named, and the rewards come in one by one after it.
+        // The rewards come in one by one.
         void Animate()
         {
-            _poster.Drawn = VoyageKit.Draw((_t - DrawDelay) / DrawSeconds);
-            int reached = -1;
-            for (int i = 0; i < _stopShares.Count; i++)
-                if (_stopShares[i] <= _poster.Drawn + 1e-3f) reached = i;
-            if (reached != _stopShown)
-            {
-                _stopShown = reached;
-                var stops = _offer.Stops;
-                bool any = reached >= 0 && reached < stops.Count;
-                VoyageKit.Set(_stopCount, any ? TemplateText.Fill(_lines?.BriefStop,
-                    "n", (reached + 1).ToString(CultureInfo.InvariantCulture),
-                    "count", stops.Count.ToString(CultureInfo.InvariantCulture)) : null);
-                VoyageKit.Set(_stopName, any ? stops[reached].Name : null);
-                VoyageKit.Set(_stopLine, any ? stops[reached].Line : null);
-            }
             for (int i = 0; i < _rewards.Count; i++)
             {
                 var view = _rewards[i];
-                float a = VoyageKit.Rise((_t - DrawDelay - DrawSeconds * 0.5f - RewardDelay - RewardStep * i) / RewardFade);
+                float a = VoyageKit.Rise((_t - RewardDelay - RewardStep * i) / RewardFade);
                 view.Group.alpha = a;
                 view.Root.anchoredPosition = view.Base + new Vector2(0f, -RewardLift * (1f - a));
             }

@@ -337,6 +337,25 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void EffectiveSeatCount_IsTheLobbyField_CappedAtSeatCount()
+        {
+            Assert.AreEqual(_data.SeatCount, _data.EffectiveSeatCount,
+                "Nothing captured: the tournament seats its maximum.");
+
+            _data.FieldSize = 2;
+            Assert.AreEqual(2, _data.EffectiveSeatCount,
+                "A 1v1 built in the lobby stays a 1v1 - it is not padded to four with balanced AI.");
+
+            _data.FieldSize = 9;
+            Assert.AreEqual(_data.SeatCount, _data.EffectiveSeatCount, "Capped at SeatCount.");
+
+            _data.FieldSize = 3;
+            _data.ResetRuntime();
+            Assert.AreEqual(3, _data.EffectiveSeatCount,
+                "The field persists through ResetRuntime, so Play Again keeps it.");
+        }
+
+        [Test]
         public void PointsForPlace_MapsTableAndZeroesOutOfRange()
         {
             Assert.AreEqual(2, _data.PointsForPlace(1));
@@ -470,7 +489,7 @@ namespace CosmicShore.Tests
             new MaelstromIntensityTier { Intensity = intensity, Games = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>(games) };
 
         [Test]
-        public void GamesForIntensity_DealsOnlyThatTier_NotTheLowerOnes()
+        public void GamesInTier_DealsOnlyThatTier_NotTheLowerOnes()
         {
             var beginner = MakeGame("Beginner");
             var great = MakeGame("Great");
@@ -478,29 +497,29 @@ namespace CosmicShore.Tests
             _data.GameQueue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame> { beginner, great, floor };
             _data.IntensityTiers = new List<MaelstromIntensityTier> { Tier(1, beginner), Tier(2, great), Tier(4, floor) };
 
-            CollectionAssert.AreEqual(new[] { beginner }, _data.GamesForIntensity(1));
-            CollectionAssert.AreEqual(new[] { great }, _data.GamesForIntensity(2),
+            CollectionAssert.AreEqual(new[] { beginner }, _data.GamesInTier(1));
+            CollectionAssert.AreEqual(new[] { great }, _data.GamesInTier(2),
                 "Intensity 2 deals the Great bucket only - not Beginner's games as well.");
-            CollectionAssert.AreEqual(new[] { floor }, _data.GamesForIntensity(4),
+            CollectionAssert.AreEqual(new[] { floor }, _data.GamesInTier(4),
                 "The Floor run deals the floor, never the polished tiers below it.");
         }
 
         [Test]
-        public void GamesForIntensity_EmptyOrMissingBucket_FallsBackToTheWholeQueue()
+        public void GamesInTier_EmptyOrMissingBucket_FallsBackToTheWholeQueue()
         {
             var a = MakeGame("A");
             var b = MakeGame("B");
             _data.GameQueue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame> { a, b };
             _data.IntensityTiers = new List<MaelstromIntensityTier> { Tier(1, a), Tier(3) };
 
-            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesForIntensity(3),
+            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesInTier(3),
                 "An empty bucket must not leave the mode unable to draw.");
-            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesForIntensity(2),
+            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesInTier(2),
                 "An intensity no tier names falls back the same way.");
         }
 
         [Test]
-        public void GamesForIntensity_DropsTierEntriesNotOnTheQueue_AndKeepsQueueOrder()
+        public void GamesInTier_DropsTierEntriesNotOnTheQueue_AndKeepsQueueOrder()
         {
             var a = MakeGame("A");
             var b = MakeGame("B");
@@ -508,7 +527,7 @@ namespace CosmicShore.Tests
             _data.GameQueue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame> { a, b };
             _data.IntensityTiers = new List<MaelstromIntensityTier> { Tier(4, b, stray, a) };
 
-            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesForIntensity(4));
+            CollectionAssert.AreEqual(new[] { a, b }, _data.GamesInTier(4));
         }
 
         [Test]
@@ -525,6 +544,164 @@ namespace CosmicShore.Tests
             Assert.AreEqual(0, _data.UnlockIntensityOf(none));
             Assert.IsTrue(_data.IsInTier(b, 3));
             Assert.IsFalse(_data.IsInTier(a, 1));
+        }
+
+        // ── Game sets (Shombith, 2026-11-28; the Rev 147 A board) ────────────────────────────
+        // The host picks All, Time, Mass-Space, Charge or the curated squad; intensity 1-3 deal 6, 8, 9 of it at
+        // random and intensity 4 deals every game of it. The rounds are drawn from the dealt set.
+
+        CosmicShore.ScriptableObjects.SO_ArcadeGame MakeGame(string name, ArcadeCategory category,
+                                                             params SO_Vessel[] hulls)
+        {
+            var g = MakeGame(name);
+            g.Vessels = new List<SO_Vessel>(hulls);
+            _categories[g] = category;
+            return g;
+        }
+
+        readonly Dictionary<CosmicShore.ScriptableObjects.SO_ArcadeGame, ArcadeCategory> _categories = new();
+
+        void UseCategories() => _data.CategoryResolver = g => _categories.TryGetValue(g, out var c) ? c : ArcadeCategory.Party;
+
+        [Test]
+        public void Takes_ElementSetsTakeTheirCategory_AllTakesEverything_SquadTakesNoParty()
+        {
+            Assert.IsTrue(MaelstromGameSets.Takes(MaelstromGameSet.Time, ArcadeCategory.Time, false));
+            Assert.IsFalse(MaelstromGameSets.Takes(MaelstromGameSet.Time, ArcadeCategory.Charge, false));
+            Assert.IsTrue(MaelstromGameSets.Takes(MaelstromGameSet.MassSpace, ArcadeCategory.MassSpace, false));
+            Assert.IsTrue(MaelstromGameSets.Takes(MaelstromGameSet.Charge, ArcadeCategory.Charge, false));
+            Assert.IsTrue(MaelstromGameSets.Takes(MaelstromGameSet.All, ArcadeCategory.Party, false),
+                "All is every card in the pool, Party games included.");
+            Assert.IsTrue(MaelstromGameSets.Takes(MaelstromGameSet.CuratedSquad, ArcadeCategory.Charge, true));
+            Assert.IsFalse(MaelstromGameSets.Takes(MaelstromGameSet.CuratedSquad, ArcadeCategory.Party, true),
+                "The squad deals its vessels' Time, Mass-Space and Charge games, never a Party game.");
+            Assert.IsFalse(MaelstromGameSets.Takes(MaelstromGameSet.CuratedSquad, ArcadeCategory.Time, false),
+                "A card no squad vessel flies is not the squad's.");
+        }
+
+        [Test]
+        public void SizeAt_IsSixEightNineAll_AndNeverMoreThanTheSetHolds()
+        {
+            var sizes = new List<int> { 6, 8, 9, 0 };
+            Assert.AreEqual(6, MaelstromGameSets.SizeAt(sizes, 1, 23));
+            Assert.AreEqual(8, MaelstromGameSets.SizeAt(sizes, 2, 23));
+            Assert.AreEqual(9, MaelstromGameSets.SizeAt(sizes, 3, 23));
+            Assert.AreEqual(23, MaelstromGameSets.SizeAt(sizes, 4, 23), "0 deals the whole set.");
+            Assert.AreEqual(5, MaelstromGameSets.SizeAt(sizes, 3, 5), "A set smaller than the size deals all of it.");
+            Assert.AreEqual(0, MaelstromGameSets.SizeAt(sizes, 1, 0));
+        }
+
+        [Test]
+        public void Deal_PicksDistinctGames_InPoolOrder_AndDiffersBySeed()
+        {
+            var pool = new List<int>();
+            for (int i = 0; i < 20; i++) pool.Add(i);
+
+            var a = MaelstromGameSets.Deal(pool, 6, new System.Random(1));
+            var b = MaelstromGameSets.Deal(pool, 6, new System.Random(2));
+
+            Assert.AreEqual(6, a.Count);
+            CollectionAssert.AllItemsAreUnique(a);
+            CollectionAssert.IsOrdered(a, "The dealt games keep the pool's order.");
+            CollectionAssert.AreNotEqual(a, b, "Another seed deals another set.");
+            CollectionAssert.AreEqual(pool, MaelstromGameSets.Deal(pool, 99, new System.Random(3)),
+                "Asking for more than the pool deals the whole pool.");
+        }
+
+        [Test]
+        public void GamesInSet_FiltersTheQueue_BySetAndSquad()
+        {
+            var squirrel = ScriptableObject.CreateInstance<SO_Vessel>();
+            var manta = ScriptableObject.CreateInstance<SO_Vessel>();
+            var skim = MakeGame("Skim", ArcadeCategory.Time, squirrel);
+            var joust = MakeGame("Joust", ArcadeCategory.Charge, squirrel);
+            var bloom = MakeGame("Bloom", ArcadeCategory.MassSpace, manta);
+            var scurry = MakeGame("Scurry", ArcadeCategory.Party, squirrel);
+            _data.GameQueue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame> { skim, joust, bloom, scurry };
+            _data.CuratedSquad = new List<SO_Vessel> { squirrel };
+            UseCategories();
+
+            CollectionAssert.AreEqual(new[] { skim }, _data.GamesInSet(MaelstromGameSet.Time));
+            CollectionAssert.AreEqual(new[] { bloom }, _data.GamesInSet(MaelstromGameSet.MassSpace));
+            CollectionAssert.AreEqual(new[] { skim, joust, bloom, scurry }, _data.GamesInSet(MaelstromGameSet.All));
+            CollectionAssert.AreEqual(new[] { skim, joust }, _data.GamesInSet(MaelstromGameSet.CuratedSquad));
+
+            Object.DestroyImmediate(squirrel);
+            Object.DestroyImmediate(manta);
+        }
+
+        [Test]
+        public void Deal_SetsTheGameSet_EmptiesTheBag_AndIsWhatTheRoundsDrawFrom()
+        {
+            var queue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>();
+            for (int i = 0; i < 12; i++) queue.Add(MakeGame("T" + i, ArcadeCategory.Time));
+            for (int i = 0; i < 3; i++) queue.Add(MakeGame("C" + i, ArcadeCategory.Charge));
+            _data.GameQueue = queue;
+            _data.GameSetSizes = new List<int> { 6, 8, 9, 0 };
+            UseCategories();
+            _data.MarkDrawn(queue[0]);
+
+            var dealt = _data.Deal(MaelstromGameSet.Time, 1, new System.Random(7));
+
+            Assert.AreEqual(MaelstromGameSet.Time, _data.GameSet);
+            Assert.AreEqual(6, dealt.Count);
+            Assert.AreEqual(0, _data.DrawnGames.Count, "A new deal is a fresh bag.");
+            foreach (var g in dealt) Assert.AreEqual(ArcadeCategory.Time, _categories[g]);
+            Assert.IsTrue(_data.HasDealFor(MaelstromGameSet.Time, 1));
+            Assert.IsFalse(_data.HasDealFor(MaelstromGameSet.Time, 2), "Another intensity deals another size.");
+            CollectionAssert.AreEqual(dealt, _data.GamesForIntensity(1), "The rounds draw from the dealt set.");
+            Assert.AreEqual(12, _data.GamesForIntensity(4).Count, "Intensity 4 deals every Time game.");
+            Assert.AreEqual(3, _data.SetSizeAt(MaelstromGameSet.Charge, 3), "Three Charge games deal three at I3.");
+        }
+
+        [Test]
+        public void Deal_KeepsItsSet_AcrossResetRuntime()
+        {
+            var queue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>();
+            for (int i = 0; i < 10; i++) queue.Add(MakeGame("M" + i, ArcadeCategory.MassSpace));
+            _data.GameQueue = queue;
+            UseCategories();
+
+            var dealt = _data.Deal(MaelstromGameSet.MassSpace, 2, new System.Random(3));
+            _data.ResetRuntime();
+
+            Assert.AreEqual(MaelstromGameSet.MassSpace, _data.GameSet, "Play Again plays the same set.");
+            CollectionAssert.AreEqual(dealt, _data.DealtGames);
+        }
+
+        [Test]
+        public void Mask_RoundTrips_AndSaysWhenAPositionDoesNotFit()
+        {
+            var positions = new List<int> { 0, 5, 63, 64, 82, 127 };
+            Assert.IsTrue(MaelstromGameSets.ToMask(positions, out ulong lo, out ulong hi));
+            CollectionAssert.AreEqual(positions, MaelstromGameSets.FromMask(lo, hi));
+
+            Assert.IsFalse(MaelstromGameSets.ToMask(new[] { 3, MaelstromGameSets.MaskCapacity }, out lo, out hi),
+                "A position past the mask is reported, not silently dropped.");
+            CollectionAssert.AreEqual(new[] { 3 }, MaelstromGameSets.FromMask(lo, hi));
+        }
+
+        [Test]
+        public void ApplyDeal_GivesAGuestExactlyTheHostsDeal()
+        {
+            var queue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>();
+            for (int i = 0; i < 70; i++) queue.Add(MakeGame("G" + i, i % 2 == 0 ? ArcadeCategory.Time : ArcadeCategory.Charge));
+            _data.GameQueue = queue;
+            _data.GameSetSizes = new List<int> { 6, 8, 9, 0 };
+            UseCategories();
+
+            var hostDeal = _data.Deal(MaelstromGameSet.Time, 3, new System.Random(11));
+            Assert.IsTrue(_data.DealtMask(out ulong lo, out ulong hi));
+
+            // The guest's copy of the asset: same queue, its own deal before the host's arrives.
+            _data.Deal(MaelstromGameSet.Charge, 1, new System.Random(99));
+            _data.MarkDrawn(queue[1]);
+            _data.ApplyDeal(MaelstromGameSet.Time, 3, lo, hi);
+
+            Assert.AreEqual(MaelstromGameSet.Time, _data.GameSet);
+            CollectionAssert.AreEqual(hostDeal, _data.DealtGames, "The guest lists the host's games, in queue order.");
+            Assert.IsTrue(_data.HasDealFor(MaelstromGameSet.Time, 3), "Nothing is dealt again on the guest.");
+            Assert.AreEqual(0, _data.DrawnGames.Count, "A new deal is a fresh bag.");
         }
     }
 }
