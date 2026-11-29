@@ -439,7 +439,7 @@ namespace CosmicShore.UI
             OnProfileChanged?.Invoke(CurrentProfile);
         }
 
-        /// <summary>Sets the favourite pilot (an SO_Captain asset name; empty clears it) and saves.</summary>
+        /// <summary>Sets the favourite pilot (a crew pilot's PilotRecord.Id; empty clears it) and saves.</summary>
         public void SetFavouritePilot(string pilotKey)
         {
             if (CurrentProfile == null)
