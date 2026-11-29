@@ -31,12 +31,6 @@ MonoBehaviour:
     domain: 1
     anyDomain: 1
     clip: {fileID: 32900000, guid: 1e79eac0756e5a209c9b02cc44c0782a, type: 3}
-  - room: 3
-    run: 0
-    colourSet: Nocturne
-    domain: 1
-    anyDomain: 1
-    clip: {fileID: 32900000, guid: 4cbd38fb6bd751b18daabdc2f59e30dc, type: 3}
   - room: 4
     run: 0
     colourSet: Nocturne
@@ -61,6 +55,16 @@ MonoBehaviour:
     domain: 1
     anyDomain: 1
     clip: {fileID: 32900000, guid: 3b2e9794215c523087f8026ea00e0db5, type: 3}
+  stills:
+  - room: 2
+    texture: {fileID: 2800000, guid: f571f728e213581b93925143bded2084, type: 3}
+  - room: 1
+    texture: {fileID: 2800000, guid: 308868d3e86e5ea6b60c3b1403af6459, type: 3}
+  - room: 3
+    texture: {fileID: 2800000, guid: 5f85b07233515819b69e7226086261aa, type: 3}
+  - room: 5
+    texture: {fileID: 2800000, guid: 2b02780fa4645d6ca3ec3f82f78d2260, type: 3}
+  stillShader: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
   textureSize: {x: 1920, y: 1080}
   passShader: {fileID: 4800000, guid: 6d5c7870a5e35568b99cba9ddb28b2e1, type: 3}
   passSeconds: 0.5

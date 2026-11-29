@@ -67,7 +67,7 @@ S = dict(view=C.script("ElementalConverterView"), balance=C.script("ConverterBal
          availability=C.script("MenuAvailabilityView"), text_tab=K.kit_script("KitTextTab"),
          chip=C.script("SquadPickChip"), artifacts=C.script("ArkArtifactsPage"),
          pilots=C.script("ArkPilotsPage"), spot=C.script("ArtifactSpot"),
-         glass=C.script("PdaGlassImage"))
+         glass=C.script("PdaGlassImage"), locked=C.script("ArkLockedRoom"))
 C.STUB_KIND.update({"balance": (114, S["balance"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
 
 ORDER = ("Space", "Charge", "Mass", "Time")       # OmniCombineCore.Order: the fly-in order
@@ -164,8 +164,13 @@ def converter_overlay(root):
 # PILOTS (Garrett, 2026-11-12: "use the full size art for each pilot's profile page in the ark"; section 92.1): the crew,
 # each pilot a door to their profile page. Between Squads and Artifacts, the order of a squad mate's cards.
 TABS = ("Converter", "Squads", "Pilots", "Artifacts", "Decor")
-# Artifacts locked too (Shombith, 2026-11-29: "Lock it for now", the quick Ark rework, section 246).
-LOCKED_TABS = {"Artifacts", "Decor"}          # MenuAvailability.Locked: refuses with the sting and "Not open yet."
+# No tab refuses its press any more: ARTIFACTS and DECOR open on their room, veiled, with one line and nothing to press
+# (Shombith, 2026-11-29, Round 2: "Artifacts and decors are cool"; section 247). A tab here would refuse again
+# (MenuAvailability.Locked: the sting and "Not open yet.").
+LOCKED_TABS = set()
+# The locked rooms: tab -> (ArkRoom value, the one line). Taking a tab out gives it its page back (ARTIFACTS: Rev 140 A).
+LOCKED_ROOMS = {"Artifacts": (3, "The vault opens later"), "Decor": (5, "The window room opens later")}
+LOCKED_ROOM_VEIL = 0.45   # the room behind a locked tab, dimmed (under VEIL_ALPHA: the room still reads)
 TAB_Y, TAB_H = 108, 52
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
@@ -214,7 +219,9 @@ def page_backdrop(page, key):
 
 
 EDGE = 40   # the boards' margin, left and right
-VEILED = {"Squads", "Decor"}   # the tabs with no room behind them (PILOTS has the bench since Rev 99 C, section 191; SQUADS lost its hangar clip in the quick rework, section 246): the veil and the sea lines (validate_tabs holds both ways)
+# The tabs with no room behind them: the veil and the sea lines (validate_tabs holds both ways). None since the room
+# stills (section 247): SQUADS stands on the hangar still, DECOR on its window room, PILOTS on the bench (Rev 99 C).
+VEILED = set()
 # The boards' glass (R67Ark / R86ArtifactsAB `.glass`: rgba(0,4,31,.62), SurfaceVeryDark at 62 %): the room reads through.
 GLASS_ALPHA = 0.62
 BUTTON_GLASS_ALPHA = 0.55   # the boards' `.def` button: rgba(0,4,31,.55)
@@ -317,15 +324,21 @@ def refs_of(ctx, keys, comp):
 
 # SQUADS, the quick Ark rework (Shombith, 2026-11-29: "scrap the converter, squads and artifact screen ... the voyages
 # need the ark and the squad quick"; Docs/MENU_REDESIGN_B.md section 246): no clip and no prefab layout. The page is the
-# window's ground (the veil and the sea lines) and ArkSquadsScreen builds its screen at runtime over it with the Voyage
-# window's kit (VoyageKit) and its seat rules (VoyageSeats): the squads in a column, the active squad's three seats, and
-# the pick strip under them. It writes the squads the Voyages tab sails (SquadBook).
+# window's ground and ArkSquadsScreen builds its screen at runtime over it with the Voyage window's kit (VoyageKit) and its
+# seat rules (VoyageSeats). Since Round 2 (section 247) it stands on the hangar still in three levels: the squads, one
+# squad's domain and seats on the three pads, one seat's picker. It writes the squads the Voyages tab sails (SquadBook).
 SQUADS_SCREEN_WORDS = (
-    yfield("titleWord", "Squads") + yfield("newSquadWord", "New squad") + yfield("removeWord", "Remove squad")
+    yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
+    + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
+    + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
     + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
+    + yfield("artifactLockedWord", "Artifact (locked)")
+    + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")
     + yfield("emptyLine", "No squad yet. Make one, and the Voyages tab sails it.")
     + yfield("fullLine", "You have 4 squads. Remove one first.") + yfield("readOnlyLine", "Only {owner} changes this seat.")
-    + yfield("changeWord", "Change") + yfield("youName", "You") + yfield("newSquadName", "Squad {n}"))
+    + yfield("domainReadOnlyLine", "Only {owner} changes this squad's domain.")
+    + yfield("youName", "You") + yfield("newSquadName", "Squad {n}"))
 
 
 def squads_page(root, veiled=VEILED):
@@ -854,10 +867,28 @@ def artifact_detail(page):
     return d
 
 
+def locked_room_page(root, key, veiled=VEILED):
+    """A locked room (section 247): the tab opens on its room of the Ark, dimmed, with "Locked" and one line in the middle
+    and nothing to press. ArkLockedRoom names the room the picture shows."""
+    room, line = LOCKED_ROOMS[key]
+    page = page_node(root, key, False)
+    page_ground(page, key, veiled)
+    image_node(page, f"{key}/Dim", "Dim", STRETCH, "SurfaceBlack", alpha=LOCKED_ROOM_VEIL)
+    words = page.child(N(f"{key}/Locked", "Locked", R((0.5, 0.5), None, (0, 0), (1000, 96))))
+    label(words.child(N(f"{key}/Locked/Eyebrow", "Eyebrow", TL(0, 0, 1000, 20))), "Locked", "Label", "Danger",
+          align="center")
+    label(words.child(N(f"{key}/Locked/Line", "Line", TL(0, 32, 1000, 52))), line, "H1", "TextLight", align="center")
+    page.add("logic", 114, lambda ctx, go: mono(go, S["locked"], f"  room: {room}\n"))
+    return page
+
+
 def artifacts_page(root, veiled=VEILED):
     """ARTIFACTS (Rev 140 A): the room is the screen - each artifact on its pedestal and each dark alcove a spot to touch;
     a pick lights it where it stands, dims the room round it and stands its words on the side with room, tied by a leader;
-    FEED IT goes one level deeper; BACK one level up. ArkArtifactsPage draws it; every word is on that component."""
+    FEED IT goes one level deeper; BACK one level up. ArkArtifactsPage draws it; every word is on that component.
+    Locked for now (LOCKED_ROOMS): the room, veiled, with one line."""
+    if "Artifacts" in LOCKED_ROOMS:
+        return locked_room_page(root, "Artifacts", veiled)
     page = page_node(root, "Artifacts", False)
     page_ground(page, "Artifacts", veiled)
     spotlight(page)
@@ -939,7 +970,10 @@ def artifacts_page(root, veiled=VEILED):
 
 def decor_page(root, veiled=VEILED):
     """DECOR, locked (its tab refuses): the banner and the Ark's hull, outside and in. Drawn so that opening the tab is
-    the one change (MenuAvailability.Available on the tab); nothing behind it yet."""
+    the one change (MenuAvailability.Available on the tab); nothing behind it yet. Locked for now (LOCKED_ROOMS): the
+    window room, veiled, with one line."""
+    if "Decor" in LOCKED_ROOMS:
+        return locked_room_page(root, "Decor", veiled)
     page = page_node(root, "Decor", False)
     page_ground(page, "Decor", veiled)
     title_band(page, "Decor/Title", "Decor", "The Ark's banner and its hull, outside and in.")
@@ -971,7 +1005,7 @@ def build_view(veiled=VEILED):
     def body(ctx, go):
         entries = ""
         for t in TABS:
-            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") else "{fileID: 0}"
+            logic = ref(ctx.c(t, "logic")) if t in ("Squads", "Pilots", "Artifacts") or t in LOCKED_ROOMS else "{fileID: 0}"
             gate = ref(ctx.c(f"Tabs/{t}", "gate")) if t in LOCKED_TABS else "{fileID: 0}"
             entries += (f"  - button: {ref(ctx.c(f'Tabs/{t}', 'tab'))}\n    page: {ref(ctx.c(t, 'cg'))}\n"
                         f"    pageLogic: {logic}\n    availability: {gate}\n")
@@ -1357,7 +1391,13 @@ def validate_tabs(view, V):
         assert A.kind_of(view, page)[0] == 225, f"the {t} tab's page is not a CanvasGroup"
         if t == "Squads":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["squads"], "the Squads tab is not driven by its ArkSquadsScreen"
-        if t == "Artifacts":
+        if t in LOCKED_ROOMS:
+            assert logic != "0" and A.kind_of(view, logic)[1] == S["locked"], f"the {t} tab is not a locked room (ArkLockedRoom)"
+            _, lr = A.doc_of(view, logic)
+            assert f"  room: {LOCKED_ROOMS[t][0]}\n" in lr, f"the {t} locked room shows the wrong room of the Ark"
+            _, line = A.doc_of(view, V(f"{t}/Locked/Line#tmp"))
+            assert LOCKED_ROOMS[t][1] in line, f"the {t} locked room lost its line"
+        elif t == "Artifacts":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["artifacts"], "the Artifacts tab is not driven by its ArkArtifactsPage"
         if t == "Pilots":
             assert logic != "0" and A.kind_of(view, logic)[1] == S["pilots"], \
@@ -1369,7 +1409,8 @@ def validate_tabs(view, V):
         else:
             assert gate == "0", f"the {t} tab is gated"
     validate_pilots(view, V)
-    validate_artifacts(view, V)
+    if "Artifacts" not in LOCKED_ROOMS:
+        validate_artifacts(view, V)
     _, page = A.doc_of(view, V("Squads#logic"))
     for field, want in SQUADS_FIELDS.items():
         C.wired(view, page, field, want, "ArkSquadsScreen")
@@ -1534,15 +1575,21 @@ def self_test(files):
             r"(--- !u!224 &" + IDS["rt"] + r"\n(?:(?!--- ).*\n)*?  m_SizeDelta: )\{x: 0, y: 0\}", r"\1{x: 0, y: 170.4}",
             f[SCENE], count=1))),
         ("the wrong crystal on a balance", lambda f: f.__setitem__(view, f[view].replace(CRYSTAL["Mass"], CRYSTAL["Time"], 1)), "wrong crystal"),
-        ("the Decor tab without its sea lines", lambda f: f.__setitem__(view, f[view].replace(
-            f"guid: {M.SEA_WINDOW_MAT}", f"guid: {M.SEA_PANEL_MAT}", 1))),
-        ("the Decor tab without its veil", lambda f: f.__setitem__(view, view_text(set()))),
-        ("the Squads tab without its veil", lambda f: f.__setitem__(view, view_text({"Decor"}))),
+        ("the veil back over the Squads hangar", lambda f: f.__setitem__(view, view_text(VEILED | {"Squads"})),
+         "hides its room"),
+        ("the veil back over the Decor window room", lambda f: f.__setitem__(view, view_text(VEILED | {"Decor"})),
+         "hides its room"),
+        ("the Decor locked room showing the Artifacts room", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Decor#logic"), lambda d: d.replace("  room: 5\n", "  room: 3\n"))), "wrong room"),
+        ("the Artifacts locked room without its line", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Artifacts/Locked/Line#tmp"), lambda d: d.replace(LOCKED_ROOMS["Artifacts"][1], "Soon"))),
+         "lost its line"),
         ("the Squads screen with no vessel list", lambda f: f.__setitem__(view, f[view].replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}", 1)), "vessel list"),
         ("the veil back over the Artifacts room", lambda f: f.__setitem__(view, view_text(VEILED | {"Artifacts"}))),
         ("an opaque full-page image over the Artifacts room, under another name",
          lambda f: f.__setitem__(view, veil_plant(f[view], "Artifacts/ShadeFoot"))),
-        ("Decor opened", lambda f: f.__setitem__(view, f[view].replace("  availability: 1\n", "  availability: 0\n", 1))),
+    ]
+    artifact_cases = [
         ("FEED unwired", lambda f: f.__setitem__(view, re.sub(
             r"(  feedButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), "feedButton is not wired"),
         ("a pedestal's light unwired", lambda f: f.__setitem__(view, in_doc(
@@ -1574,6 +1621,10 @@ def self_test(files):
         ("the first cut's track rows back", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Artifacts#logic"), lambda d: d.replace("  spots:\n", "  rows: []\n  spots:\n"))),
          "a retired cut"),
+    ]
+    if "Artifacts" not in LOCKED_ROOMS:
+        cases += artifact_cases
+    cases += [
         ("the Artifacts tab with no page logic", lambda f: f.__setitem__(view, unlogic_tab(f[view], TABS.index("Artifacts")))),
         ("the Ark's arkTabs unwired", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             f"  arkTabs: {{fileID: {mount.stub_fid('root#tabs')}}}", "  arkTabs: {fileID: 0}"))),
