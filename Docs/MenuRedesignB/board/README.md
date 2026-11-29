@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795967022-8e34` of **Frogma v2**: Rev 51 to Rev 153, 225 boards on 13 tabs. The canvas opens on the tab `voyages-playtest`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from canvas version `1795987922-ac7d` of **Frogma v2**: Rev 51 to Rev 156, 239 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -218,6 +218,29 @@ Copied on 2026-11-29 from canvas version `1795967022-8e34` of **Frogma v2**: Rev
 - [`R63Notes.dc.html`](R63Notes.dc.html) - Rev 63 - notes: what each costs to build and how big the words are
 
 ### Tab: Ark  (`ark`)
+
+#### Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit
+
+- [`R156Compare.dc.html`](R156Compare.dc.html) - Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways
+- [`R156A.dc.html`](R156A.dc.html) - Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive
+- [`R156B.dc.html`](R156B.dc.html) - Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive
+- [`R156C.dc.html`](R156C.dc.html) - Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive
+- [`R156Notes.dc.html`](R156Notes.dc.html) - Rev 156 - notes: what changes, and what stays
+
+#### Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button
+
+- `R155Tab.dc.html` (not copied yet) - Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale
+- `R155Crew.dc.html` (not copied yet) - Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)
+- `R155Notes.dc.html` (not copied yet) - Rev 155 - notes: the Pilots tab kept, Crew morale behind a button
+
+#### Rev 154 - The Ark's Pilots tab with crew morale, four ways
+
+- `R154Compare.dc.html` (not copied yet) - Rev 154 - one restless pilot as each option draws them
+- `R154A.dc.html` (not copied yet) - Rev 154 A - Roster and file: every pilot a card, lowest morale first; the file on the right (recommended)
+- `R154B.dc.html` (not copied yet) - Rev 154 B - The muster: the crew in a line; the picked pilot slides open
+- `R154C.dc.html` (not copied yet) - Rev 154 C - The mood deck: four columns by how they feel; requests always in view
+- `R154D.dc.html` (not copied yet) - Rev 154 D - Bunks and the log: a berth plan beside the ship's log
+- `R154Notes.dc.html` (not copied yet) - Rev 154 - notes: what was asked, the defaults assumed, the recommendation
 
 #### Rev 110 - The Squads tab, option B with every setting; the vessels in the hangar as real models
 

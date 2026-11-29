@@ -179,6 +179,8 @@ TAB_Y, TAB_H = 108, 52
 VESSEL_LIST = K.meta_guid("Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset")   # the Hangar's roster
 # The fleet's prefabs: the live hangar (Round 3 A) reads each hull's four ability icons from its own HUD.
 VESSEL_PREFABS = K.meta_guid("Assets/_SO_Assets/Vessel Prefab Container.asset")
+# The hulls' 2D flipbooks (author_ark_squad_flipbooks.py): wings beat, abilities play, the domain takes the set's colour.
+SQUAD_FLIPBOOKS = K.meta_guid("Assets/_SO_Assets/Ark/ArkSquadFlipbooks.asset")
 PILOT_CATALOG = K.meta_guid("Assets/Resources/Pilots/PilotArtifactCatalog.asset")
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,()!?/-]*[A-Za-z0-9.!?)]$|^[A-Za-z0-9]$")
 
@@ -312,7 +314,7 @@ SQUADS_SCREEN_WORDS = (
     yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
     + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
     + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
-    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next") + yfield("activeWord", "Active")
     + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
     + yfield("artifactLockedWord", "Artifact (locked)")
     + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")
@@ -331,6 +333,7 @@ def squads_page(root, veiled=VEILED):
                     f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
                     f"  font: {ref(ctx.c('Tabs/Squads/Label', 'tmp'))}\n"
                     f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n"
+                    f"  flipbooks: {K.ref(11400000, SQUAD_FLIPBOOKS, 2)}\n"
                     "  publishDelaySeconds: 2\n  confirmSeconds: 3\n" + SQUADS_SCREEN_WORDS)
     page.add("logic", 114, body)
     return page
@@ -1128,6 +1131,8 @@ def validate_tabs(view, V):
     assert f"guid: {VESSEL_LIST}" in page, "ArkSquadsScreen reads no vessel list"
     assert f"  prefabs: {K.ref(11400000, VESSEL_PREFABS, 2)}\n" in page, \
         "ArkSquadsScreen reads no vessel prefabs: the live hangar's hulls fire no abilities"
+    assert f"  flipbooks: {K.ref(11400000, SQUAD_FLIPBOOKS, 2)}\n" in page, \
+        "ArkSquadsScreen reads no flipbooks: the hulls on the pads are stills again"
 
 def fill_of(view, fid):
     """(type, method, origin) of an Image."""
@@ -1360,6 +1365,9 @@ def self_test(files):
         ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),
          "ArkCrewScreen reads no vessel list"),
+        ("the live hangar with no flipbooks", lambda f: f.__setitem__(view, in_doc(
+            f[view], V("Squads#logic"), lambda d: d.replace(f"guid: {SQUAD_FLIPBOOKS}", f"guid: {PILOT_CATALOG}"))),
+         "the hulls on the pads are stills again"),
         ("the live hangar with no vessel prefabs", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Squads#logic"), lambda d: d.replace(f"guid: {VESSEL_PREFABS}", f"guid: {PILOT_CATALOG}"))),
          "fire no abilities"),

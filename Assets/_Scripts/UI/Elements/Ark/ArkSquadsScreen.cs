@@ -19,12 +19,14 @@ namespace CosmicShore.UI
     /// change a seat the same way and every pick saves into the <see cref="SquadBook"/> Voyages sails.
     /// <list type="bullet">
     /// <item><b>Level 1, the squads</b>: one row per saved squad (its name, its domain, its three hulls and their pilots),
-    /// and New squad. Opening a squad makes it the one that sails next.</item>
+    /// and New squad. Opening a squad makes it the one that sails next; its row is solid cyan (Rev 156 C, section 249).</item>
     /// <item><b>Level 2, the seats</b>: the squad's domain (Jade, Ruby or Gold; Blue is not a domain) and its three seats
     /// standing on the hangar's three pads, whose rings take the domain's colour; each seat shows its hull, pilot and
     /// element. Remove squad lives here. Round 3 A (Shombith 2026-11-29, "A is good build A") makes it a live hangar
     /// (<see cref="ArkHangarMotion"/>): the hulls hover and take turns firing their own abilities, the squad chips on the
-    /// left launch this squad off and drop the next one in, and a pressed hull lifts before its picker opens.</item>
+    /// left launch this squad off and drop the next one in, and a pressed hull lifts before its picker opens. Pressing a
+    /// squad's tab is how the player picks the squad that sails: the active tab is solid cyan with "Active"
+    /// (<see cref="ArkSquadTabLook"/>), and there is always exactly one.</item>
     /// <item><b>Level 3, one seat's picker</b>: the room veiled, the Vessel, Pilot and Element tabs (Artifact stays locked
     /// for now), the choices as tiles on the left and the seat as picked so far on the right.</item>
     /// </list>
@@ -66,6 +68,9 @@ namespace CosmicShore.UI
         [SerializeField] private VesselPrefabContainer prefabs;
         [Tooltip("How the squad's hulls hover, fire their abilities, drop onto the pads and launch (Round 3 A).")]
         [SerializeField] private ArkHangarMotion.Tuning motion = new();
+        [Tooltip("Each hull's 2D flipbook, rendered from its model: an idle loop (wings beat) and one clip per element " +
+                 "ability; its domain layer takes the squad's domain colour from the worn colour set (Shombith, 2026-11-29).")]
+        [SerializeField] private ArkSquadFlipbooksSO flipbooks;
 
         [Header("Timing")]
         [Tooltip("Seconds after a squad is made, removed or changes domain before the public squad record is published (friends read it).")]
@@ -88,6 +93,8 @@ namespace CosmicShore.UI
         [SerializeField] private string removeConfirmWord = "Press again to remove";
         [Tooltip("On the squad that sails next.")]
         [SerializeField] private string sailsWord = "Sails next";
+        [Tooltip("On the active squad's tab, on the seats: pressing a squad's tab makes it the one that sails.")]
+        [SerializeField] private string activeWord = "Active";
         [SerializeField] private string jadeWord = "Jade";
         [SerializeField] private string rubyWord = "Ruby";
         [SerializeField] private string goldWord = "Gold";
@@ -163,7 +170,7 @@ namespace CosmicShore.UI
         sealed class RowView
         {
             public RectTransform Root;
-            public Image Edge;
+            public Image Plate, Edge;
             public TMP_Text Name, Sails, DomainName;
             public VoyageRing Dot;
             public readonly VoyageSeats.HullView[] Hulls = new VoyageSeats.HullView[SavedSquad.SlotCount];
@@ -181,9 +188,9 @@ namespace CosmicShore.UI
         sealed class SquadChip
         {
             public RectTransform Root;
-            public Image Edge;
+            public Image Plate, Edge;
             public VoyageRing Dot;
-            public TMP_Text Name;
+            public TMP_Text Name, Mark;
         }
 
         sealed class SeatView
@@ -208,6 +215,13 @@ namespace CosmicShore.UI
 
         static SquadBook Book => VoyageSeats.Book;
         static SavedSquad Active => Book?.GetActive();
+
+        Color RowPlate => VoyageKit.Fade(_kit.Popup, 0.62f);
+        Color ChipPlate => VoyageKit.Fade(_kit.Popup, 0.78f);
+
+        /// <summary>A squad's tab or row, active (solid cyan, Rev 156 C) or idle.</summary>
+        ArkSquadTabLook Look(bool active, Color idlePlate, Color idleWords, Color domain, bool idleDotFilled) =>
+            ArkSquadTabLook.For(active, idlePlate, idleWords, _kit.Cyan, _kit.CtaText, _kit.Outline, domain, idleDotFilled);
         string MyId => _host && !string.IsNullOrEmpty(_host.LocalPlayerId) ? _host.LocalPlayerId : SquadDirectory.LocalPlayerId;
         string MyName => _host && !string.IsNullOrEmpty(_host.LocalDisplayName) ? _host.LocalDisplayName : youName;
 
@@ -328,7 +342,7 @@ namespace CosmicShore.UI
             _listLevel = Level("Squads");
             _seatsLevel = Level("Seats");
             _pickLevel = Level("Seat");
-            _motion = new ArkHangarMotion(motion, prefabs, SavedSquad.SlotCount);
+            _motion = new ArkHangarMotion(motion, prefabs, flipbooks, SavedSquad.SlotCount);
             BuildList();
             BuildSeats();
             BuildPicker();
@@ -393,9 +407,9 @@ namespace CosmicShore.UI
             {
                 int index = i;
                 var root = At($"Squad{i}", RowX, RowTop + i * RowStep, RowW, RowH, _listLevel);
-                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.62f), true, out _, out var edge);
+                var b = _kit.Plated(root, RowPlate, true, out var plate, out var edge);
                 b.onClick.AddListener(() => OpenSquad(index));
-                var row = new RowView { Root = root, Edge = edge };
+                var row = new RowView { Root = root, Plate = plate, Edge = edge };
                 row.Name = TextAt(root, 32f, 30f, 330f, 36f, 28, _kit.Light);
                 row.Sails = _kit.Label(root, 12, _kit.Cyan, TextAlignmentOptions.Right);
                 VoyageKit.At(row.Sails.rectTransform, RowW - 232f, 12f, 210f, 18f);
@@ -472,15 +486,17 @@ namespace CosmicShore.UI
             {
                 int index = i;
                 var root = At($"Squad{i}", Left, Top + 190f + i * 54f, 300f, 44f, _seatsLevel);
-                var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.78f), true, out _, out var edge);
+                var b = _kit.Plated(root, ChipPlate, true, out var plate, out var edge);
                 b.onClick.AddListener(() => SwitchSquad(index));
-                var chip = new SquadChip { Root = root, Edge = edge };
+                var chip = new SquadChip { Root = root, Plate = plate, Edge = edge };
                 var dot = At("Dot", 18f, 16f, 12f, 12f, root);
                 chip.Dot = dot.gameObject.AddComponent<VoyageRing>();
                 chip.Dot.raycastTarget = false;
                 chip.Dot.Width = 2f;
                 chip.Name = _kit.Label(root, 14, _kit.Light);
-                VoyageKit.At(chip.Name.rectTransform, 40f, 11f, 250f, 22f);
+                VoyageKit.At(chip.Name.rectTransform, 40f, 11f, 170f, 22f);
+                chip.Mark = _kit.Label(root, 12, _kit.Cyan, TextAlignmentOptions.Right);
+                VoyageKit.At(chip.Mark.rectTransform, 200f, 12f, 86f, 20f);
                 _squadChips.Add(chip);
             }
 
@@ -628,10 +644,14 @@ namespace CosmicShore.UI
                 bool sails = i == book.ActiveIndex;
                 VoyageKit.Set(row.Name, _rules.SquadName(squad));
                 VoyageKit.Set(row.Sails, sails ? sailsWord : string.Empty);
-                if (row.Edge) row.Edge.color = sails ? _kit.Cyan : _kit.Outline;
                 var domain = SquadDomain(squad);
-                var color = DomainColor(domain);
-                row.Dot.Set(color, color);
+                var look = Look(sails, RowPlate, _kit.Light, DomainColor(domain), true);
+                row.Plate.color = look.Plate;
+                if (row.Edge) row.Edge.color = look.Edge;
+                row.Name.color = look.Words;
+                row.Sails.color = look.Mark;
+                row.DomainName.color = sails ? look.Words : _kit.Sub;
+                row.Dot.Set(look.DotLine, look.DotFill);
                 VoyageKit.Set(row.DomainName, DomainName(domain));
                 for (int s = 0; s < SavedSquad.SlotCount; s++)
                 {
@@ -676,11 +696,14 @@ namespace CosmicShore.UI
                 if (!has) continue;
                 var other = book.Squads[i];
                 bool on = i == book.ActiveIndex;
-                var color = DomainColor(SquadDomain(other));
-                chip.Dot.Set(color, on ? color : VoyageKit.Fade(color, 0f));
-                if (chip.Edge) chip.Edge.color = on ? _kit.Cyan : _kit.Outline;
-                chip.Name.color = on ? _kit.Light : _kit.Sub;
+                var look = Look(on, ChipPlate, _kit.Sub, DomainColor(SquadDomain(other)), false);
+                chip.Plate.color = look.Plate;
+                if (chip.Edge) chip.Edge.color = look.Edge;
+                chip.Name.color = look.Words;
+                chip.Mark.color = look.Mark;
+                chip.Dot.Set(look.DotLine, look.DotFill);
                 VoyageKit.Set(chip.Name, _rules.SquadName(other));
+                VoyageKit.Set(chip.Mark, on ? activeWord : string.Empty);
             }
             for (int seat = 0; seat < _seats.Length; seat++)
                 _onPads[seat] = squad.GetSlot(seat).Vessel;
@@ -693,7 +716,8 @@ namespace CosmicShore.UI
                 var pilot = _rules.PilotOf(slot, vessel);
                 bool editable = VoyageSeats.CanEdit(squad, seat);
                 v.Ring.Set(padColor, VoyageKit.Fade(padColor, 0.12f));
-                _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
+                if (!flipbooks || !flipbooks.TryGet(slot.Vessel, out _))   // a flipbook hull is drawn by the motion
+                    _rules.SetHull(v.Hull, VoyageSeats.HullOf(vessel));
                 VoyageKit.Set(v.Vessel, vessel ? vessel.CardName : string.Empty);
                 VoyageKit.Show(v.Face, pilot ? pilot.Portrait : null);
                 VoyageKit.Set(v.Pilot, VoyageSeats.PilotName(slot, pilot, editable));

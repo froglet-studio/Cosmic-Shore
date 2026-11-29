@@ -47,8 +47,8 @@ namespace CosmicShore.UI
         public int AvatarId;
 
         /// <summary>
-        /// The pilot the player picked as their favourite (Docs/MENU_REDESIGN_B.md §56): the SO_Captain asset's
-        /// name, which stays fixed while its display name may be re-authored. Empty: none picked.
+        /// The pilot the player picked as their favourite (Docs/MENU_REDESIGN_B.md §56): a person in their crew, by
+        /// <c>PilotRecord.Id</c>. Before 2026-11-29 this held an SO_Captain asset name, which now names nobody. Empty: none picked.
         /// </summary>
         public string FavouritePilot = "";
     }
