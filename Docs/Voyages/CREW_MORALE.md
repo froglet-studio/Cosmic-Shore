@@ -16,7 +16,7 @@ The design page: https://claude.ai/artifact/GQunEpijVVGQZxpcYo6esJ (copy: `Docs/
 - **Mood** (per job): today's faction lookup (`VoyageMood.Of`) stays the base; the drive and a Restless morale move it
   at most one step; Refuses still comes only from the faction lists. The "why" line becomes a list of reasons.
 - **Morale** (0-10, starts 6): Devoted 9-10, Content 6-8, Uneasy 4-5, Restless 1-3, leaves at 0. Moves only at the
-  dock: Keen +1, Reluctant -2, won +1, failed -1, Ark lost -2, drive met +1, bench rests toward 6; +2/-4 a voyage at most.
+  dock: Keen +1, Reluctant -2, won +1, failed -1, Ark lost -2, drive met +1, bench rests up to 6; +2/-4 a voyage at most.
 - **Leaving**: a Restless pilot sent Reluctant leaves at the dock; morale 0 leaves at the dock. Never mid-voyage, never
   while away, always a warning and a seat forecast first. A departed pilot can be met again.
 - **Recruiting**: defectors from beaten rival crews (rival crews get three named people from the painted pool), join
