@@ -49,6 +49,24 @@ MonoBehaviour:
     - The hold runs on your volume in the nucleus.
     - Clears their mass off the core.
     - Breaks each wave before it reaches the Ark.
+  - Job: job.heist.heart
+    Seats:
+    - 4
+    - 7
+    - 6
+    Reasons:
+    - Slips into her well and out again with the heart.
+    - Silences the crew that hunts the carrier.
+    - Clears her escorts off the carrier in one blow.
+  - Job: job.hunt.kaiju
+    Seats:
+    - 1
+    - 4
+    - 6
+    Reasons:
+    - Lays the long trail it chases off her hull.
+    - Wears its body down plate by plate.
+    - Breaks it when it turns to fight.
   voyageAsks:
   - Voyage: voyage.bounty.spear
     Seats:
@@ -110,6 +128,30 @@ MonoBehaviour:
     - 1
     Threat: 5
     Countered: 2
+  - Voyage: voyage.heist.undertow
+    Seats:
+    - 4
+    - 7
+    - 6
+    Crew: Black Tide
+    CrewHulls:
+    - 7
+    - 11
+    - 6
+    Threat: 2
+    Countered: 6
+  - Voyage: voyage.heist.oldjaw
+    Seats:
+    - 4
+    - 7
+    - 9
+    Crew: The Rusted Grin
+    CrewHulls:
+    - 2
+    - 7
+    - 3
+    Threat: 6
+    Countered: 9
   starters:
   - 6
   - 11

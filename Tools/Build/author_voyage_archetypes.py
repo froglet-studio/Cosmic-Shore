@@ -55,7 +55,8 @@ BOARD_VESSEL = {"Tiger Moth": "TigerMoth", "Brittle Star": "BrittleStar", "Goby 
 STARTERS = ["Squirrel", "Sparrow", "Dolphin", "Thresher", "TigerMoth", "Swordfish"]
 
 # What each voyage type asks for, and why each seat (Docs/Voyages/ARCHETYPES.md §3): the seats follow what decides the
-# voyage today. The Crystal Run (job.raid.crystals) is left out on purpose: it stays as Milestone 1 built it.
+# voyage today. The Crystal Run (job.raid.crystals) is left out on purpose: it stays as Milestone 1 built it, and is off the
+# board since 2026-11-29.
 ASKS = [
     ("job.salvage.drift", [("Nuke", "Cracks a wreck's mass open in one blow."),
                            ("Sapper", "Wears a wreck's mass down to its crystal."),
@@ -69,6 +70,13 @@ ASKS = [
     ("job.defence.aid", [("Pumper", "The hold runs on your volume in the nucleus."),
                          ("Sapper", "Clears their mass off the core."),
                          ("Nuke", "Breaks each wave before it reaches the Ark.")]),
+    # Shombith 2026-11-29: the Heist and the Leviathan replace the Crystal Run (Docs/Voyages/HEIST_AND_LEVIATHAN.md).
+    ("job.heist.heart", [("Sapper", "Slips into her well and out again with the heart."),
+                         ("Harraser", "Silences the crew that hunts the carrier."),
+                         ("Nuke", "Clears her escorts off the carrier in one blow.")]),
+    ("job.hunt.kaiju", [("Pumper", "Lays the long trail it chases off her hull."),
+                        ("Sapper", "Wears its body down plate by plate."),
+                        ("Nuke", "Breaks it when it turns to fight.")]),
 ]
 
 # The first line-up a player sails with (VoyageToyDefinitionSO.FirstLineUp; Shombith, 2026-11-29).

@@ -75,7 +75,9 @@ namespace CosmicShore.Tests
         public void EveryNamedVoyageOnTheBoardIsOfABuiltType()
         {
             // All four Milestone 2 types are built (the escort's named voyages sail from its own card, not the board).
-            var built = new[] { SalvageType, VoyageCoreHoldTests.HoldType, VoyageBountyTests.BountyType };
+            // The Heist and the Leviathan replaced the Crystal Run on the board (Shombith, 2026-11-29).
+            var built = new[] { SalvageType, VoyageCoreHoldTests.HoldType, VoyageBountyTests.BountyType,
+                VoyageHeistTests.HeistType, VoyageHeistTests.LeviathanType };
             var c = Shipped();
             var s = VoyageRules.NewGalaxy(c, Domains.Ruby);
             foreach (var pilot in c.Crew.Select(p => p.PilotId))

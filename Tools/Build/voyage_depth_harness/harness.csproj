@@ -39,6 +39,10 @@
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageSea.cs" />
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageCoreHold.cs" />
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageBounty.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageHeist.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageLeviathan.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageWingmateDuties.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/VesselArchetype.cs" />
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageNeighbours.cs" />
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/PilotMood.cs" />
     <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageCourseFix.cs" />
@@ -49,6 +53,7 @@
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageSeaTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageCoreHoldTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageBountyTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageHeistTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageNeighboursTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageScreensTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs" Condition="Exists('../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs')" />

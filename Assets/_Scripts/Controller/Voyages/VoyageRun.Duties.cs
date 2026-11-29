@@ -21,9 +21,21 @@ namespace CosmicShore.Gameplay
 
         VoyageDuty DutyOf(ArkEscortPilot pilot)
         {
-            if (!pilot || !_active || _fallen || _state.AtSea) return VoyageDuty.Role;
+            if (!pilot || !_active || _fallen) return VoyageDuty.Role;
+            // The Leviathan follows the Ark through every cell: it is lured at sea too.
+            if (_state.AtSea)
+                return _leviathan is { Decided: false } && LeviathanAlive
+                    ? VoyageWingmateDuties.Leviathan(pilot.Seat, false, _assaultThreatsNear > 0, EscortGeneRegistry.DutyGuardSeat.On)
+                    : VoyageDuty.Role;
             if (BountyOn)
                 return VoyageWingmateDuties.Bounty(pilot.Seat, _bounty.Open && _rivalArk, UnsilencedBountyHulls(),
+                    _assaultThreatsNear > 0, EscortGeneRegistry.DutyGuardSeat.On);
+            if (HeistOn)
+                return VoyageWingmateDuties.Heist(pilot.Seat,
+                    _heist.State == VoyageHeist.Phase.Carried && pilot.Status != null && pilot.Status.PlayerName == _heist.Carrier,
+                    _heist.CanGrab, LiveHeistHulls());
+            if (_leviathan is { Decided: false } && LeviathanAlive)
+                return VoyageWingmateDuties.Leviathan(pilot.Seat, _leviathan.State == VoyageLeviathan.Phase.Cornered,
                     _assaultThreatsNear > 0, EscortGeneRegistry.DutyGuardSeat.On);
             if (_core is { State: VoyageCoreHold.Outcome.Holding } && CurrentCell)
             {
@@ -43,6 +55,23 @@ namespace CosmicShore.Gameplay
             {
                 case VoyageDuty.Breach:
                     return _rivalArk ? _rivalArk.Position : here;
+                case VoyageDuty.Steal:
+                    return HeartPosition();
+                case VoyageDuty.Carry:
+                    return Ark ? Ark.Position : here;
+                case VoyageDuty.Lure:
+                {
+                    // Weave across its nose, a third of the way from it to the Ark: the trail laid there is nearer to it
+                    // than her plates.
+                    var ark = Ark;
+                    if (!LeviathanAlive || !ark) return here;
+                    Vector3 it = _leviathanBody.transform.position;
+                    Vector3 toArk = ark.Position - it;
+                    Vector3 side = Vector3.Cross(toArk.sqrMagnitude > 1f ? toArk.normalized : Vector3.forward, Vector3.up);
+                    if (side.sqrMagnitude < 1e-4f) side = Vector3.right;
+                    float sway = VoyageWingmateDuties.LureSide(pilot.Seat, Time.time, LureWeaveSeconds, LureWeaveWidth);
+                    return it + toArk * 0.35f + side.normalized * sway;
+                }
                 case VoyageDuty.Hunt:
                     return HuntPoint(pilot, here);
                 case VoyageDuty.Fill:
@@ -63,7 +92,21 @@ namespace CosmicShore.Gameplay
         Vector3 HuntPoint(ArkEscortPilot pilot, Vector3 here)
         {
             IVesselStatus target = null;
-            if (BountyOn)
+            // A cornered Leviathan is the quarry (a Leviathan voyage has no rival crew of its own).
+            if (_leviathan is { State: VoyageLeviathan.Phase.Cornered } && LeviathanAlive)
+                return _leviathanBody.transform.position;
+            if (HeistOn)
+            {
+                int live = LiveHeistHulls();
+                int pick = VoyageWingmateDuties.HuntIndex(pilot.Seat, live);
+                for (int i = 0, n = 0; i < _heistEscorts.Count && target == null; i++)
+                {
+                    var s = Alive(_heistEscorts[i]);
+                    if (s == null) continue;
+                    if (n++ == pick) target = s;
+                }
+            }
+            else if (BountyOn)
             {
                 int live = UnsilencedBountyHulls();
                 int pick = VoyageWingmateDuties.HuntIndex(pilot.Seat, live);
@@ -87,6 +130,10 @@ namespace CosmicShore.Gameplay
             if (target == null || !target.Transform) return here;
             return target.Transform.position + target.Course * (target.Speed * EscortGeneRegistry.DutyHuntLead);
         }
+
+        /// <summary>A luring seat's weave across the Leviathan's nose: one sway a period, this wide each way, u.</summary>
+        const float LureWeaveSeconds = 6f;
+        const float LureWeaveWidth = 160f;
 
         int UnsilencedBountyHulls()
         {
