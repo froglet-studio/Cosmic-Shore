@@ -27893,3 +27893,14 @@ changed files) and `author_voyage_archetypes.py --check` / `--self-test`; never 
 - [ ] A Bounty with two AI wingmates: they fly at the crew's unsilenced hulls, all go for her hull when "open" toasts, and the first wingmate stays on the Ark while creatures attack her.
 - [ ] Hold the Core: a Squirrel or Tiger Moth wingmate lays mass circling the nucleus; the others hunt the retake crew when it comes and guard the Ark through a wave.
 - [ ] Escort sim (FrogletTools > Voyages > Ark Escort Sim) on `5:Sparrow,Squirrel,Dolphin;5:Thresher,TigerMoth,Swordfish;9:Sparrow,TigerMoth,Dolphin`: every run reaches its end, and the report's Notes line names ThresherBall, TigerMothDust and SwordfishBlade.
+
+## The round Ark's collider: vessels no longer stick to it (2026-11-28, claude/project-thread-yp93u4)
+
+`ArkHullSolid`'s hold-out froze a vessel on most frames it touched the hull, and the groove under the front gate was a
+dead end (`Docs/VesselModels/ArkRound.md`, Solid). Not run in Unity: the reference compile (editor config) has 0
+errors in the changed files; the six solid and hold-out tests of `ArkRoundModelTests` passed under .NET 8 outside Unity
+against the real code (the two new ones fail on the old code), and a flight simulation measured the stalls.
+- [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
+- [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
+- [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
+
