@@ -27947,6 +27947,15 @@ changed files, and the voyage rules harness (98 tests, `VoyageHeistTests` among 
 - [ ] At Gnawreach it turns ("THE LEVIATHAN TURNS") and a clock runs; fell it: "THE LEVIATHAN IS FELLED" and the end board shows the lured share. Let the clock run out instead: it sinks into the deep and the voyage is lost.
 - [ ] A phone and a PC: the heart can be grabbed by touch flying alone (it is proximity, no button).
 
+### Fixes after Shombith's first play of Old Jaw's Burning Heart (2026-11-29)
+
+He saw the heist end the moment her crew came, and Finish did nothing. Not run in Unity: the reference compile (editor)
+has no errors in the changed files; the voyage rules harness (99 tests) passes.
+- [ ] At Old Jaw's mooring the AI wingmates go for her crew, not her heart; the heist does not end on its own while you fly out.
+- [ ] Her clock starts only once her hull is laid; fly into her and take the heart yourself.
+- [ ] While she chases her heart she stops short of your Ark (no hull-on-hull crash).
+- [ ] On the end board, Finish by B on the keyboard, Escape, the pad's B and a click: the Ark sails home and the pause menu does NOT open.
+
 ## The voyage intro, Rev 153 A, B and C at random (2026-11-29, claude/project-thread-ekft4l)
 
 Not run in Unity (cloud session; the reference compile, player and editor, has no errors in the changed files).

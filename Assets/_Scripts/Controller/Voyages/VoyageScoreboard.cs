@@ -132,11 +132,13 @@ namespace CosmicShore.Gameplay
         // ── The one open board ──────────────────────────────────────────────
 
         static VoyageScoreboard s_current;
+        static int s_closedFrame = -1;
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             s_current = null;
+            s_closedFrame = -1;
             Changed = null;
         }
 
@@ -145,6 +147,11 @@ namespace CosmicShore.Gameplay
 
         /// <summary>True while a board waits for the pilot's choice.</summary>
         public static bool IsOpen => s_current != null;
+
+        /// <summary>True while a board is up, and through the rest of the frame it closed in: the key that chose on it (B /
+        /// Escape is Finish) is still "pressed this frame" for every other reader, and the pause menu read it as a pause
+        /// (Shombith, 2026-11-29: "when I press finish nothing happens", the game paused on the same press).</summary>
+        public static bool HoldsInput => s_current != null || s_closedFrame == UnityEngine.Time.frameCount;
 
         /// <summary>A board was shown, or the open one closed (null).</summary>
         public static event System.Action<VoyageScoreboard> Changed;
@@ -168,6 +175,7 @@ namespace CosmicShore.Gameplay
         {
             if (s_current == null) return;
             s_current = null;
+            s_closedFrame = UnityEngine.Time.frameCount;
             Changed?.Invoke(null);
         }
 
