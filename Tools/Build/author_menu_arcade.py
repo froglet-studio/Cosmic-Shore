@@ -119,6 +119,7 @@ S = dict(
     grid_options=script("Assets/_Scripts/UI/Elements/ArcadeGridOptions.cs"),
     text_tab=K.kit_script("KitTextTab"),
     reveal=K.kit_script("KitPosterReveal"),
+    diorama=K.kit_script("KitDioramaAct"),
 )
 
 # Section 90 (Shombith, 2026-10-27: "Favorites to the top by default, A-Z under. Drop the sort controls, the
@@ -1053,6 +1054,11 @@ def body_sea(parent, key, body_h):
 POSTER_SHADE_H = 200                   # Rev 128 E: the navy fade up from the foot the name sits on
 POSTER_OPEN_H = 84                     # the reveal panel's open height (KitPosterReveal.openHeight)
 POSTER_TITLE_H = 84                    # two lines of H1 (36, Aldrich), one word a line for a two-word name
+# Rev 132 M3, the Diorama (section 222.5): the picture at the back, the prop in the middle, the hull in front, acting on
+# hover (KitDioramaAct, its acts in CardActLibrary.asset, Tools/Build/author_card_acts.py).
+CARD_ACTS = "Assets/_SO_Assets/Arcade Game Config/CardActLibrary.asset"
+ACT_HULL = 84                          # the board's .y3 .ves
+ACT_SHOTS, ACT_PIECES = 3, 10          # a volley of three; a hedge of ten panes
 
 
 def build_card(placeholder_art):
@@ -1073,6 +1079,23 @@ def build_card(placeholder_art):
     art_band(clip, "Clip/Band", CARD_W, CARD_H, placeholder_art, cover=True)
     image_node(clip, "Clip/Shade", "Shade", R((0, 0), (1, 0), (0, 0), (0, POSTER_SHADE_H), (0.5, 0)), "SurfaceBlack",
                K.kit_sprite("kit_fade_v"))
+    # The Diorama's middle and front planes (over the fade, under the panel): KitDioramaAct places every part.
+    act = clip.child(N("Clip/Act", "Act", STRETCH))
+    mid = act.child(N("Clip/Act/Mid", "Mid", STRETCH))
+    top_left = lambda size: R((0, 1), None, (0, 0), size, (0.5, 0.5))
+    image_node(mid, "Clip/Act/Mid/Target", "Target", top_left((40, 72)), "TextLight", None, preserve=True)
+    for i in range(ACT_SHOTS):
+        image_node(mid, f"Clip/Act/Mid/Shot{i}", f"Shot{i}", top_left((16, 16)), "TextLight", None, preserve=True)
+    for i in range(ACT_PIECES):
+        image_node(mid, f"Clip/Act/Mid/Piece{i}", f"Piece{i}", top_left((14, 10)), "TextLight", None, preserve=True)
+    image_node(mid, "Clip/Act/Mid/Bloom", "Bloom", top_left((90, 90)), "TextLight", K.kit_sprite("kit_ring_glow"))
+    front = act.child(N("Clip/Act/Front", "Front", STRETCH))
+    drift_art(front, "VesselIcon", "VesselIcon", top_left((ACT_HULL, ACT_HULL)), None, material=HULL_LIT_MAT,
+              preserve=True)
+    word = front.child(N("Clip/Act/Front/Word", "Word", top_left((120, 30))))
+    word.add("cr", 222, K.canvas_renderer()) \
+        .add("tmp", 114, text("+1", "H3", tok("TextLight"), align="center")) \
+        .add("kt", 114, K.kit_text("H3", "TextLight", driven=True))
     reveal = clip.child(N("Clip/Reveal", "Reveal", R((0, 0), (1, 0), (0, 0), (0, 0), (0.5, 0))))
     reveal.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack", 0.96))) \
         .add("th", 114, themed("SurfaceBlack", 0.96)).add("mask", 114, rect_mask())
@@ -1086,9 +1109,7 @@ def build_card(placeholder_art):
     bord = root.child(N("Border", "Border", STRETCH))
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"), K.kit_sprite("kit_sliver14_line1"), True))
 
-    # The foot: the name (bottom left, over the fade) and the hull (bottom right, faded while the panel is open).
-    hull_icon(root, "VesselChip", R((1, 0), None, (-12, 14), (HULL_ICON, HULL_ICON), (1, 0)), "VesselIcon", HULL_ICON) \
-        .add("cg", 225, canvas_group(True))
+    # The foot: the name (bottom left, over the fade). The hull is the Diorama's actor (Clip/Act/Front), not a chip.
     title_w = CARD_W - 20 - (12 + HULL_ICON + 8)
     title = root.child(N("Title", "Title", R((0, 0), None, (20, 20), (title_w, POSTER_TITLE_H), (0, 0))))
     title.add("cr", 222, K.canvas_renderer()) \
@@ -1137,7 +1158,8 @@ def build_card(placeholder_art):
         .add("kt", 114, K.kit_text("Label", "TextLight", driven=True))
 
     root.add("tile", 114, tile_body(c("FocusRing", "img"), c("Fill", "img"), c("Border", "img"), 14,
-                                    primary=[c("Title", "tmp")], art=[c("Clip/Band/Art", "img"), c("VesselIcon", "img")],
+                                    primary=[c("Title", "tmp")], art=[c("Clip/Band/Art", "img"), c("VesselIcon", "img"),
+                                                                      c("Clip/Act/Mid/Target", "img")],
                                     lock=c("Lock", "img"), lock_label=c("LockLabel", "tmp"), sel_border="Selection",
                                     on_click=[lambda ctx: (ctx.c("root", "audio"), "CosmicShore.UI.MenuAudio", "PlayAudio")]))
     root.add("card", 114, lambda ctx, go: mono(go, S["card"],
@@ -1166,10 +1188,23 @@ def build_card(placeholder_art):
              f"  starPaint: {ref(ctx.c('Star/Glyph', 'th'))}\n"
              f"  descriptionText: {ref(ctx.c('Clip/Reveal/Description', 'tmp'))}\n"
              f"  pilotsText: {ref(ctx.c('Clip/Reveal/Pilots', 'kt'))}\n"
-             "  pilotsLine: '{pilots} pilots'\n"))
+             "  pilotsLine: '{pilots} pilots'\n"
+             f"  act: {ref(ctx.c('root', 'diorama'))}\n"))
     root.add("reveal", 114, lambda ctx, go: mono(go, S["reveal"],
-             f"  panel: {ref(ctx.rt('Clip/Reveal'))}\n  title: {ref(ctx.rt('Title'))}\n  hull: {ref(ctx.c('VesselChip', 'cg'))}\n"
+             f"  panel: {ref(ctx.rt('Clip/Reveal'))}\n  title: {ref(ctx.rt('Title'))}\n  hull: {{fileID: 0}}\n"
+             f"  act: {ref(ctx.c('root', 'diorama'))}\n"
              f"  openHeight: {POSTER_OPEN_H}\n  duration: 0.2\n"))
+    root.add("diorama", 114, lambda ctx, go: mono(go, S["diorama"],
+             f"  library: {K.ref(11400000, K.meta_guid(CARD_ACTS), 2)}\n"
+             f"  back: {ref(ctx.rt('Clip/Band/Art'))}\n  mid: {ref(ctx.rt('Clip/Act/Mid'))}\n"
+             f"  front: {ref(ctx.rt('Clip/Act/Front'))}\n  hull: {ref(ctx.c('VesselIcon', 'img'))}\n"
+             f"  target: {ref(ctx.c('Clip/Act/Mid/Target', 'img'))}\n"
+             + refs("shots", [ctx.c(f"Clip/Act/Mid/Shot{i}", "img") for i in range(ACT_SHOTS)])
+             + refs("pieces", [ctx.c(f"Clip/Act/Mid/Piece{i}", "img") for i in range(ACT_PIECES)])
+             + f"  bloom: {ref(ctx.c('Clip/Act/Mid/Bloom', 'img'))}\n  word: {ref(ctx.c('Clip/Act/Front/Word', 'tmp'))}\n"
+             "  backShift: {x: 6, y: 3}\n  backScale: 1.03\n  midShift: {x: -4, y: -2}\n"
+             "  frontShift: {x: -12, y: -6}\n  frontScale: 1.06\n  hullWindow: {x: 0.08, y: 0.62}\n"
+             "  wordRise: 22\n  bloomLength: 0.3\n"))
     root.add("audio", 114, menu_audio(2)).add("scroll", 114, scroll_into()) \
         .add("le", 114, le(mw=0, fw=1, ph=CARD_H))
     return root
@@ -1842,9 +1877,17 @@ def check_poster(card):
     assert shade and K.kit_sprite("kit_fade_v") in shade, "ArcadeGameCard: no navy fade under the name"
     _, rv = doc_of(card, F("root#reveal"))
     assert rv, "ArcadeGameCard: no KitPosterReveal"
-    for field in ("panel", "title", "hull"):
+    for field in ("panel", "title", "act"):
         m = re.search(rf"^  {field}: \{{fileID: (-?\d+)\}}$", rv, re.M)
         assert m and m.group(1) != "0", f"ArcadeGameCard: KitPosterReveal.{field} is not wired"
+    # Rev 132 M3, the Diorama (section 222.5): the planes and the act, wired to the library of acts.
+    _, dio = doc_of(card, F("root#diorama"))
+    assert dio, "ArcadeGameCard: no KitDioramaAct - Rev 132 M3"
+    assert K.meta_guid(CARD_ACTS) in dio, "ArcadeGameCard: KitDioramaAct.library is not the card act library"
+    for field in ("back", "mid", "front", "hull", "target", "bloom", "word"):
+        m = re.search(rf"^  {field}: \{{fileID: (-?\d+)\}}$", dio, re.M)
+        assert m and m.group(1) != "0", f"ArcadeGameCard: KitDioramaAct.{field} is not wired"
+    assert f"  hull: {{fileID: {F('VesselIcon#img')}}}" in dio, "ArcadeGameCard: the Diorama's hull is not GameCard's VesselIcon"
 
 
 def validate_prefabs(files, guids):
@@ -2142,6 +2185,7 @@ def self_test(current, files, guids):
         "the Poster's name back in the small type": prefab_plant(card, lambda t: re.sub(
             r"(role: )" + str(K.ROLES["H1"][0]) + r"\n", r"\g<1>" + str(K.ROLES["H3"][0]) + "\n", t)),
         "the Poster's reveal unwired": prefab_plant(card, lambda t: re.sub(r"(  panel: \{fileID: )-?\d+", r"\g<1>0", t, count=1)),
+        "the Diorama's act unwired": prefab_plant(card, lambda t: re.sub(r"(  target: \{fileID: )-?\d+", r"\g<1>0", t, count=1)),
         "lists not embedded": prefab_plant(panel, lambda t: t.replace("  embedded: 1\n", "  embedded: 0\n", 1)),
         "slot field unwired": prefab_plant(panel, lambda t: t.replace(f"  - {{fileID: {slot1}}}\n", "  - {fileID: 0}\n", 1)),
         "Back closes by persistent call": prefab_plant(prefab_path("ArcadeView"), lambda t: in_one(

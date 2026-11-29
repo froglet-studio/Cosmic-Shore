@@ -39,6 +39,9 @@ Every shape the style-B menu redesign draws comes from here (Docs/MENU_REDESIGN_
     kit_open_tile_{fill,line1,line2}         the Hangar's vessel-list card (220 x 124): the same open angled border
                                              at a tile's size - its body, and its outline at the hairline and the
                                              selected stroke (KitTile swaps the two), with the corner mark
+    kit_hoop_line / kit_diamond_line /       the game card's Diorama props (Frogma Rev 132 M3, section 222.5): the
+    kit_box_line                             hoop a ball goes through (40 x 72), the crystal (28 x 36) and one
+                                             pane of a hedge (14 x 10), each a line drawn simple at its size
     kit_corner_tri                           the 22-unit right triangle in a panel's bottom-left corner (the old
                                              Hangar's corner mark)
 
@@ -112,6 +115,10 @@ CRADLE_RAMP = ((0.0, 0.0), (110.0, 0.72), (0.6 * CRADLE_H, 0.9), (float(CRADLE_H
 CARD_W, CARD_H = 680, 578
 CARD_LEAN, CARD_KNEE = 40, 0.46
 CARD_RAMP = ((0.0, 0.3), (90.0, 0.78), (0.6 * CARD_H, 0.9), (float(CARD_H), 0.95))
+# The game card's Diorama props (author_menu_arcade.CARD_ACTS), canvas units: (w, h, line).
+HOOP = (40, 72, 3.0)
+DIAMOND = (28, 36, 2.5)
+BOX = (14, 10, 1.5)
 CORNER_TRI = 22              # the corner mark's legs, canvas units
 # The Hangar's vessel-list card (author_menu_hangar.TILE_W / TILE_H): the open border at a tile's size. Drawn simple
 # (one size), two texels a unit, so the outline is crisp.
@@ -432,6 +439,32 @@ def build_open_tile_line(width):
     return on.reshape(th, n, tw, n).mean(axis=(1, 3)), 0
 
 
+def build_hoop_line():
+    """An upright ellipse's outline: the hoop a Diorama card's ball goes through."""
+    w, h, line = HOOP
+    xs, ys = grid(w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT)
+    band = (ellipse_r(xs, ys, w, h) <= 1.0) & (ellipse_r(xs, ys, w, h, line) > 1.0)
+    return downsample(band, w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT), 0
+
+
+def build_diamond_line():
+    """A crystal: a diamond's outline (the Time shape at a crystal's proportions)."""
+    w, h, line = DIAMOND
+    xs, ys = grid(w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT)
+    verts = [(w / 2, 0.0), (float(w), h / 2), (w / 2, float(h)), (0.0, h / 2)]
+    band = convex_mask(xs, ys, verts) & ~convex_mask(xs, ys, verts, line)
+    return downsample(band, w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT), 0
+
+
+def build_box_line():
+    """One pane of a hedge: a small rectangle's outline."""
+    w, h, line = BOX
+    xs, ys = grid(w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT)
+    box = (xs >= 0) & (xs <= w) & (ys >= 0) & (ys <= h)
+    inner = (xs > line) & (xs < w - line) & (ys > line) & (ys < h - line)
+    return downsample(box & ~inner, w * TEXELS_PER_UNIT, h * TEXELS_PER_UNIT), 0
+
+
 def build_corner_tri():
     """A right triangle filling the bottom-left half of its square: the legs along the bottom and the left edge."""
     t = CORNER_TRI * TEXELS_PER_UNIT
@@ -489,6 +522,10 @@ def sprite_set():
     out.append(("kit_cradle_fill", a, (0, 0, 0, 0), dict(cradle=HANGAR_CRADLE)))
     a, _ = build_cradle_fill(CARD_CRADLE)
     out.append(("kit_cradle_card", a, (0, 0, 0, 0), dict(cradle=CARD_CRADLE)))
+    for name, fn in (("kit_hoop_line", build_hoop_line), ("kit_diamond_line", build_diamond_line),
+                     ("kit_box_line", build_box_line)):
+        a, _ = fn()
+        out.append((name, a, (0, 0, 0, 0), dict(prop_line=True)))
     a, _ = build_corner_tri()
     out.append(("kit_corner_tri", a, (0, 0, 0, 0), dict(corner_tri=True)))
     a, _ = build_open_tile_fill()
@@ -635,6 +672,9 @@ def check_sprite(name, alpha, border, meta):
         floor = alpha[-2]
         lean = (w - 1 - np.nonzero(floor > 0.5)[0].max()) / texels
         assert abs(lean - lean_u) <= 4, f"{name}: the foot leans in {lean:.1f} units, expected {lean_u}"
+    elif meta.get("prop_line"):
+        assert alpha[h // 2, w // 2] == 0.0, f"{name}: a prop's outline is open inside"
+        assert alpha[h // 2, 1] > 0.5 and alpha[1, w // 2] > 0.5 or alpha[1, 1] > 0.5, f"{name}: the outline reaches its box"
     elif meta.get("corner_tri"):
         assert alpha[-1, 0] == 1.0 and alpha[0, -1] == 0.0, f"{name}: solid in the bottom-left, clear in the top-right"
         assert abs(alpha.mean() - 0.5) < 0.02, f"{name}: a right triangle covers half its square"

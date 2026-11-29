@@ -10106,7 +10106,7 @@ played only on the hovered or focused card; Y6's floor is one scrolling texture,
 **Gates:** `check_mockup.py` passes colours, type and contrast on all 5 boards and fails only the noise budget on the card
 sheets, as every card round has; `frogma.py check` OK.
 
-### 222.4 Rev 132: real frames with the vessel acting, four mixes (2026-11-24; awaiting a pick)
+### 222.4 Rev 132: real frames with the vessel acting, four mixes (2026-11-24; Shombith picked M3, built in 222.5)
 
 **Asked (Shombith, 2026-11-24):** "Create me some more variations mixing screenshots and the diagetic ideas, 4 more
 seperate".
@@ -10127,6 +10127,22 @@ frames are still S1's generic ones; a pick means one frame per mode, framed so t
 
 **Gates:** `check_mockup.py` passes colours, type and contrast on all 6 boards (noise budget fails on the card sheets, as
 every card round); `frogma.py check` OK.
+### 222.5 Built: M3, the Diorama card on the level's own picture (2026-11-29)
+
+**Picked (Shombith, 2026-11-29):** "Lets build m3 + dioroma the screenshots in the card should be the og one of that level
+or inspired from it".
+
+**Built** (spec `Docs/UI/specs/rev132-m3-diorama.md`): `ArcadeGameCard.prefab` is three planes inside the Poster. The
+back plane is the mode's own `CardBackground`, the `/cardart` render of that level's arena, so every card shows its own
+level; the middle holds the prop, the front the hull. On hover or pad focus (`KitPosterReveal`, never touch) the planes
+part and the hull acts out the mode on a 2.6 s loop (`KitDioramaAct`). Seven acts (`CardActKind`: None, Reach, Gate,
+Score, Shoot, Smash, Ram) are drawn once in `CardActLibrary.asset` (`Tools/Build/author_card_acts.py`), and every one of
+the 86 arcade cards names its act and word in `Tools/Build/card_acts.json`; 12 with no act (Maelstrom, the builders and
+painters) only drift. The hull chip at the bottom right is gone: the hull is in the picture. New kit sprites
+`kit_hoop_line`, `kit_diamond_line`, `kit_box_line`.
+
+**Not seen in Unity yet:** reference compile only; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## 223. Rev 139 mockups: the Elemental Converter redrawn, three ways, and why CONVERT seemed to do nothing (2026-11-24, C picked, built in 223.1; replaced by the live combine in 223.2)
 
 **Asked** (Shombith, 2026-11-24, of the built Rev 104 B dais): "Converter - No convert animation happening even the UI
