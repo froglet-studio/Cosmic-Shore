@@ -39,6 +39,10 @@ namespace CosmicShore.Core
         public const string QuestGraph            = "QUEST_GRAPH_PROGRESS";
         public const string DrillProgress         = "DRILL_PROGRESS";
         public const string ReplayIndex           = "REPLAY_INDEX";
+        /// <summary>A plain copy of the device's galaxy (VoyageStore), newer copy wins (Backend Codex step 11).</summary>
+        public const string VoyageState           = "VOYAGE_STATE";
+        /// <summary>Painting counters: strokes done and times finished (PaintingProgressStore); the prisms stay local.</summary>
+        public const string PaintingProgress      = "PAINTING_PROGRESS";
 
         // ── Analytics Events ──
         // Every event (and its parameters) must also be declared in the UGS

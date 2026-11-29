@@ -54,6 +54,8 @@ namespace CosmicShore.Core
         QuestProgressRepository _questGraph;
         DrillProgressRepository _drill;
         InventoryRepository _inventory;
+        VoyageRepository _voyage;
+        PaintingProgressRepository _paintings;
 
         ICloudSaveProvider _provider;
         List<ICloudDataWriter> _allRepos;
@@ -91,6 +93,8 @@ namespace CosmicShore.Core
         public QuestProgressRepository QuestGraphRepo => _questGraph;
         public DrillProgressRepository DrillRepo => _drill;
         public InventoryRepository InventoryRepo => _inventory;
+        public VoyageRepository VoyageRepo => _voyage;
+        public PaintingProgressRepository PaintingsRepo => _paintings;
 
         void Awake()
         {
@@ -154,12 +158,15 @@ namespace CosmicShore.Core
             _questGraph = new QuestProgressRepository(_provider);
             _drill = new DrillProgressRepository(_provider);
             _inventory = new InventoryRepository(_provider);
+            _voyage = new VoyageRepository(_provider);
+            _paintings = new PaintingProgressRepository(_provider);
 
             _allRepos = new List<ICloudDataWriter>
             {
                 _profile, _modeStats, _progression,
                 _hangar, _episodes, _settings,
-                _weeklyChallenge, _training, _squad, _loadout, _questGraph, _drill, _inventory
+                _weeklyChallenge, _training, _squad, _loadout, _questGraph, _drill, _inventory,
+                _voyage, _paintings
             };
         }
 
@@ -209,6 +216,18 @@ namespace CosmicShore.Core
             // be back on the main thread. Docs/THREADING.md.
             await Task.WhenAll(loads).AsMainThread();
             SyncHangarToVessels();
+            AttachDeviceStores();
+        }
+
+        /// <summary>
+        /// The device stores that roam through these repositories (Backend Codex step 11) settle against the copy
+        /// just loaded: favourites and the colour pick (PLAYER_SETTINGS), the galaxy, the painting counters.
+        /// </summary>
+        void AttachDeviceStores()
+        {
+            RoamingPreferences.Attach(_settings);
+            VoyageStore.AttachCloud(_voyage);
+            PaintingProgressStore.AttachCloud(_paintings);
         }
 
         public async Task InitializeAsync(CancellationToken ct = default)
@@ -235,11 +254,14 @@ namespace CosmicShore.Core
                 _loadout.LoadAsync(ct),
                 _questGraph.LoadAsync(ct),
                 _drill.LoadAsync(ct),
-                _inventory.LoadAsync(ct)
+                _inventory.LoadAsync(ct),
+                _voyage.LoadAsync(ct),
+                _paintings.LoadAsync(ct)
             ).AsMainThread();
 
             // Restore vessel unlock state from cloud → SO_Vessel assets
             SyncHangarToVessels();
+            AttachDeviceStores();
 
             IsInitialized = true;
             OnInitialized?.Invoke();
