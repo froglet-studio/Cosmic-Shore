@@ -10048,6 +10048,101 @@ Arena card changes at once and `--check` holds it; the Poster card goes into the
   board's side view. **The Arena card** (560 tall, eyebrow, tagline, domains, hull row) keeps its layout and gets the new
   picture; the Poster was drawn for the Arcade grid card.
 
+### 222.2 Rev 130: the card's short line, and its picture eight more ways (2026-11-23; S1 and Y3 kept, Y1, Y2, Y4 replaced in Rev 131)
+
+**Asked (Shombith, 2026-11-23):** "For the arcade game cards - the description is too big there should be a short
+description. For the arcade game cards bg - I need 8 more variations 4 of them with screenshots and the directions we are
+going with all the variations of hover, locked etc and 4 with symbolic approach where on hover the vessel does something
+for eg the scarab scores a goal".
+
+**Built (the short line):** `SO_Game.ShortDescription`, one line under 48 characters, written into all 86 arcade cards
+from `Tools/Build/card_short_lines.json` by `author_card_short_lines.py` (`--check`, `--self-test`, both in the ship
+gates). The Poster's reveal shows it instead of the long Description (`KitGameCard.DrawDetails`), and opens 84 tall
+instead of 112 (`author_menu_arcade.py` `POSTER_OPEN_H`, `KitPosterReveal.openHeight`). Every mode generator keeps the
+line (`arcade_mode_lib.card_short_line`, through `Generator.finish` and `drift()`, and the emit of the seven that write
+on their own), so re-running one no longer wipes it. Empty shows nothing.
+
+**On the canvas:** round "Rev 130" on the Game Cards tab; copies `Docs/MenuRedesignB/board/R130*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r130_card_pictures.py` (frames in `rounds/r130_assets/`). Four modes (Skim Race, Scarab
+Scramble, Dog Fight, Headlong), every board at rest, hovered, under pad focus and locked, all on the Poster with the short
+line.
+- **Screenshots:** S1 Frame (a real game frame full bleed under the Poster's shade), S2 Night grade (the frame graded to
+  the deep-sea palette so the title reads), S3 Reel (hover steps through three frames), S4 Window (the frame in a porthole
+  on the cell's wall).
+- **Symbolic (hover makes the vessel act):** Y1 Pictogram (a flat sign; the Scarab bats the ball through the ring, +1),
+  Y2 Playbook (a chalk play on a grid), Y3 Diorama (the vessel and its props in a small lit stage), Y4 Crest (an emblem;
+  hover plays the act inside it). Each mode has its act: goal, skim, shoot, plough.
+- **R130Compare:** Scarab Scramble in all nine (today's Poster and the eight); **R130Notes:** costs and what a pick changes.
+
+**Differs from the build:** the S frames are real game frames but not yet one per mode; a pick of S1-S4 means capturing a
+frame per mode (the look sheet, `Docs/LOOK_SHEET.md`). A pick of Y1-Y4 means an authored act per mode (a hull tween on a
+path and two or three props), played only on the hovered or focused card.
+
+**Gates:** `check_mockup.py` OK on all 10 boards; `frogma.py check` OK on 352 boards.
+
+**Feedback (Shombith, 2026-11-24):** "keep the S1 frames but for the Y1 I only like Y3, change Y1,2 and 4 to make them more
+interesting i dont like crest playbook pictogram at all not that interesting and does not give me the impression".
+Followed up in Rev 131 (section 222.3).
+
+### 222.3 Rev 131: three new symbolic card pictures beside the Frame and the Diorama (2026-11-24; awaiting a pick)
+
+**Asked:** the feedback above. S1 Frame and Y3 Diorama stay as drawn; Pictogram, Playbook and Crest are dropped. They were
+flat signs of the rules; the three new ones show the feel of the moment the vessel scores, each with the real hull.
+
+**On the canvas:** round "Rev 131 - Symbolic, three new ways" on the Game Cards tab; copies
+`Docs/MenuRedesignB/board/R131*.dc.html`, written by `Docs/MenuRedesignB/rounds/r131_card_acts.py` (which reuses
+r130's skeleton, S1 and Y3). Same four modes and states as Rev 130.
+- **Y5 Light trail:** a long exposure; at rest the play is written across the card in light with the hull at its end.
+  Hover erases it and flies it live, the target blooms and the word rises.
+- **Y6 Chase cam:** the view from behind the hull on a perspective floor, the target far ahead. Hover throttles up: the
+  floor rushes, streaks fly past, the target looms, the hull banks and scores.
+- **Y7 Hero shot:** the hull huge and cropped on speed rays, the target in its sights. Hover winds it up, lunges, and the
+  card shakes on a comic impact burst with the word (GOAL, FIRST, HIT, THROUGH).
+- **R131Compare:** Scarab Scramble as built, S1, Y3 and the three new ones; **R131Notes.**
+
+**Differs from the build:** each is a per-mode UI animation (a path or a scale, one hull sprite, one prop, a bloom),
+played only on the hovered or focused card; Y6's floor is one scrolling texture, Y7's rays one rotating image.
+
+**Gates:** `check_mockup.py` passes colours, type and contrast on all 5 boards and fails only the noise budget on the card
+sheets, as every card round has; `frogma.py check` OK.
+
+### 222.4 Rev 132: real frames with the vessel acting, four mixes (2026-11-24; Shombith picked M3, built in 222.5)
+
+**Asked (Shombith, 2026-11-24):** "Create me some more variations mixing screenshots and the diagetic ideas, 4 more
+seperate".
+
+**On the canvas:** round "Rev 132 - Real frames with the vessel acting" on the Game Cards tab; copies
+`Docs/MenuRedesignB/board/R132*.dc.html`, written by `Docs/MenuRedesignB/rounds/r132_card_mixes.py` (each mix is an
+acting card from r130/r131 with S1's frame laid at the back of its picture). At rest the card shows the place; on hover
+the vessel scores in it.
+- **M1 Frame + Light trail:** the frame dimmed, the play written over it in light; hover flies it and the frame pushes in.
+- **M2 Frame + Hero shot:** the frame blurred behind the huge hull and thinned rays; hover lunges, the frame zoom-blurs,
+  the impact burst.
+- **M3 Frame + Diorama:** the frame as the diorama's back plane; hover parts the planes while the vessel acts.
+- **M4 Frame + Chase cam:** the frame is the view ahead; hover rushes into it while the target looms and the hull scores.
+- **R132Compare:** S1, Y3 and Y7 above the four mixes (Scarab Scramble); **R132Notes.**
+
+**Differs from the build:** one frame image per mode under the acting layer; the frame moves by a transform only. The
+frames are still S1's generic ones; a pick means one frame per mode, framed so the act happens over its centre.
+
+**Gates:** `check_mockup.py` passes colours, type and contrast on all 6 boards (noise budget fails on the card sheets, as
+every card round); `frogma.py check` OK.
+### 222.5 Built: M3, the Diorama card on the level's own picture (2026-11-29)
+
+**Picked (Shombith, 2026-11-29):** "Lets build m3 + dioroma the screenshots in the card should be the og one of that level
+or inspired from it".
+
+**Built** (spec `Docs/UI/specs/rev132-m3-diorama.md`): `ArcadeGameCard.prefab` is three planes inside the Poster. The
+back plane is the mode's own `CardBackground`, the `/cardart` render of that level's arena, so every card shows its own
+level; the middle holds the prop, the front the hull. On hover or pad focus (`KitPosterReveal`, never touch) the planes
+part and the hull acts out the mode on a 2.6 s loop (`KitDioramaAct`). Seven acts (`CardActKind`: None, Reach, Gate,
+Score, Shoot, Smash, Ram) are drawn once in `CardActLibrary.asset` (`Tools/Build/author_card_acts.py`), and every one of
+the 86 arcade cards names its act and word in `Tools/Build/card_acts.json`; 12 with no act (Maelstrom, the builders and
+painters) only drift. The hull chip at the bottom right is gone: the hull is in the picture. New kit sprites
+`kit_hoop_line`, `kit_diamond_line`, `kit_box_line`.
+
+**Not seen in Unity yet:** reference compile only; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## 223. Rev 139 mockups: the Elemental Converter redrawn, three ways, and why CONVERT seemed to do nothing (2026-11-24, C picked, built in 223.1; replaced by the live combine in 223.2)
 
 **Asked** (Shombith, 2026-11-24, of the built Rev 104 B dais): "Converter - No convert animation happening even the UI
