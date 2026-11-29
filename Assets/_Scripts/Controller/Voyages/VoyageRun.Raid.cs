@@ -467,6 +467,16 @@ namespace CosmicShore.Gameplay
                 FillBountyObjective(job, ref objective);
                 return true;
             }
+            if (IsHeist(job))
+            {
+                FillHeistObjective(job, ref objective);
+                return true;
+            }
+            if (IsLeviathan(job))
+            {
+                FillLeviathanObjective(job, ref objective);
+                return true;
+            }
             if (job is { CountsUnderway: true })
             {
                 objective.Goal = VoyageObjective.Kind.CrystalRun;

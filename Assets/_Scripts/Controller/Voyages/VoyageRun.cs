@@ -668,6 +668,8 @@ namespace CosmicShore.Gameplay
             // Work decided by arriving (a courier, a convoy's hull floor) is decided now.
             else if (job.Verb == WorkVerb.Arrive) Resolve(VoyageRules.WorkDone(job, Tally()) ? JobOutcome.Succeeded : JobOutcome.Failed);
             else if (IsBounty(job)) BeginBounty(job);
+            else if (IsHeist(job)) BeginHeist(job);
+            else if (IsLeviathan(job)) CornerLeviathan(job);
             else if (job.Verb == WorkVerb.Meet) CheckWork();
             else if (IsCoreHold(job)) BeginCore(job);
             SaveState();
@@ -851,6 +853,8 @@ namespace CosmicShore.Gameplay
             _marks.Clear();
             ClearCore();
             ClearBounty();
+            ClearHeist();
+            ClearLeviathan();
             _arrival = null;
         }
 
@@ -875,6 +879,8 @@ namespace CosmicShore.Gameplay
             WatchHold();
             TickHold();
             TickBounty();
+            TickHeist();
+            TickLeviathan();
             TickNeighbours();
             TickObserve();
             if (Time.unscaledTime >= _nextWorkCheck)
@@ -1066,6 +1072,7 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (_arrival == null || job == null || _state.AtSea) return;
             if (job.Verb is WorkVerb.Arrive or WorkVerb.Hold or WorkVerb.Stow or WorkVerb.Meet) return;
+            if (IsLeviathan(job)) return;   // the Leviathan's own end decides it (VoyageRun.Leviathan.cs), not the kill count
             var tally = Tally();
             int bucket = Mathf.FloorToInt(VoyageRules.Progress(job, tally) * 10f);
             if (bucket != _progressBucket)
@@ -1127,6 +1134,7 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (job == null || _state.AtSea) return;
             if (IsBounty(job)) return;   // a Bounty is decided by its fight (VoyageRun.Bounty.cs), not by arriving
+            if (IsHeist(job) || IsLeviathan(job)) return;   // decided by the heart and by the Leviathan, not by arriving
             if (VoyageRules.WorkDone(job, Tally())) Resolve(JobOutcome.Succeeded);
         }
 

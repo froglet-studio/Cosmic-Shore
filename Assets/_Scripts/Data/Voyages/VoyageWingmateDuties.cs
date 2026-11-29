@@ -11,6 +11,12 @@ namespace CosmicShore.Data
         Breach = 2,
         /// <summary>Lay mass through the core's nucleus (Hold the Core).</summary>
         Fill = 3,
+        /// <summary>Fly at a rival Ark's heart, in her or loose (a Heist).</summary>
+        Steal = 4,
+        /// <summary>Fly the stolen heart to the squad's Ark (a Heist's carrier).</summary>
+        Carry = 5,
+        /// <summary>Fly across the Leviathan's nose, so it chases the trail and not the Ark.</summary>
+        Lure = 6,
     }
 
     /// <summary>
@@ -57,6 +63,31 @@ namespace CosmicShore.Data
             if (waveOn) return VoyageDuty.Role;
             return coreYours ? VoyageDuty.Role : VoyageDuty.Fill;
         }
+
+        /// <summary>
+        /// A Heist: the carrier flies the heart home; while her heart is free (in her, or loose) the first two seats go for
+        /// it and the rest hunt her crew; while a seat carries it every other seat hunts the crew that chases it.
+        /// </summary>
+        public static VoyageDuty Heist(int seat, bool carrier, bool heartFree, int rivalHulls)
+        {
+            if (carrier) return VoyageDuty.Carry;
+            if (heartFree && seat < 2) return VoyageDuty.Steal;
+            if (rivalHulls > 0) return VoyageDuty.Hunt;
+            return heartFree ? VoyageDuty.Steal : VoyageDuty.Role;
+        }
+
+        /// <summary>The Leviathan: every seat lures it off the Ark on the way, and hunts it once it is cornered (the first
+        /// seat stays on the Ark while creatures threaten her, when <paramref name="guardSeat"/>).</summary>
+        public static VoyageDuty Leviathan(int seat, bool cornered, bool threatsNearArk, bool guardSeat)
+        {
+            if (guardSeat && seat == 0 && threatsNearArk) return VoyageDuty.Role;
+            return cornered ? VoyageDuty.Hunt : VoyageDuty.Lure;
+        }
+
+        /// <summary>Where a luring seat flies (as a fraction of the way from the Leviathan to the Ark, and a sideways
+        /// offset in units): the seats weave across its nose, a third of a lap apart.</summary>
+        public static float LureSide(int seat, float time, float period, float width) =>
+            width * (float)System.Math.Sin(((period <= 0f ? 0f : time / period) + seat / 3f) * 2.0 * System.Math.PI);
 
         /// <summary>Which of <paramref name="count"/> rival hulls a seat hunts: the seats spread over them.</summary>
         public static int HuntIndex(int seat, int count) => count <= 0 ? -1 : ((seat % count) + count) % count;
