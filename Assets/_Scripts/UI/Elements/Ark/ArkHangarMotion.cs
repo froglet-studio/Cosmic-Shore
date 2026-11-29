@@ -55,6 +55,10 @@ namespace CosmicShore.UI
             public readonly Sprite[] Icons = new Sprite[Elements.Length];
             public readonly string[] Names = new string[Elements.Length];
             public VesselClassType For = VesselClassType.Any;
+            public RawImage Picture, Domain;
+            public ArkSquadFlipbooksSO.Entry Flip;
+            public int Clip = -1;          // the first frame of the element clip playing, or -1 for the idle loop
+            public float ClipAt;
             public int Next;
             public float BurstAt = -1f;
             public float Phase;
@@ -62,16 +66,18 @@ namespace CosmicShore.UI
 
         readonly Tuning _t;
         readonly VesselPrefabContainer _prefabs;
+        readonly ArkSquadFlipbooksSO _books;
         readonly Pad[] _pads;
         Color _color = Color.white;
         float _enterAt = -1f, _launchAt = -1f, _liftAt = -1f, _nextBurst;
         int _lift = -1, _burstSeat;
         System.Action _afterLaunch, _afterLift;
 
-        public ArkHangarMotion(Tuning tuning, VesselPrefabContainer prefabs, int seats)
+        public ArkHangarMotion(Tuning tuning, VesselPrefabContainer prefabs, ArkSquadFlipbooksSO books, int seats)
         {
             _t = tuning ?? new Tuning();
             _prefabs = prefabs;
+            _books = books;
             _pads = new Pad[seats];
         }
 
@@ -106,10 +112,21 @@ namespace CosmicShore.UI
             nameRt.pivot = new Vector2(0.5f, 1f);
             nameRt.sizeDelta = new Vector2(260f, 20f);
             nameRt.anchoredPosition = new Vector2(0f, -4f);
+            // The hull's picture, and over it the domain layer of its flipbook (tinted with the squad's domain colour).
+            var picture = hull.GetComponentInChildren<RawImage>(true);
+            RawImage domainLayer = null;
+            if (picture)
+            {
+                var domainRt = VoyageKit.Node("Domain", picture.transform);
+                VoyageKit.Stretch(domainRt);
+                domainLayer = domainRt.gameObject.AddComponent<RawImage>();
+                domainLayer.raycastTarget = false;
+                domainLayer.enabled = false;
+            }
             _pads[seat] = new Pad
             {
                 Hull = hull, Pictures = hull.GetComponentsInChildren<RawImage>(true), Home = hull.anchoredPosition, Burst = burst, Ring = ring, Icon = icon, Name = name,
-                Phase = seat * 1.7f,
+                Phase = seat * 1.7f, Picture = picture, Domain = domainLayer,
             };
             Quiet(_pads[seat]);
         }
@@ -123,7 +140,20 @@ namespace CosmicShore.UI
                 var pad = _pads[i];
                 if (pad == null) continue;
                 var cls = hulls != null && i < hulls.Length ? hulls[i] : VesselClassType.Any;
-                if (pad.For != cls) Abilities(pad, cls);
+                if (pad.For != cls)
+                {
+                    Abilities(pad, cls);
+                    pad.Flip = _books && _books.TryGet(cls, out var entry) ? entry : null;
+                    pad.Clip = -1;
+                }
+                if (pad.Domain)
+                {
+                    pad.Domain.enabled = pad.Flip != null && pad.Flip.domain;
+                    pad.Domain.texture = pad.Flip?.domain;
+                    var c = domain;
+                    c.a = pad.Domain.color.a;
+                    pad.Domain.color = c;
+                }
             }
         }
 
@@ -176,6 +206,7 @@ namespace CosmicShore.UI
                 var pad = _pads[i];
                 if (pad == null || !pad.Hull) continue;
                 Place(pad, i, now);
+                Animate(pad, now);
                 Burst(pad, now);
             }
             if (_launchAt < 0f && now >= _nextBurst && _pads.Length > 0)
@@ -243,8 +274,43 @@ namespace CosmicShore.UI
                 pad.BurstAt = now;
                 pad.Icon.sprite = pad.Icons[at];
                 pad.Name.text = pad.Names[at] ?? string.Empty;
+                PlayClip(pad, Elements[at], now);
                 return;
             }
+            // No icons on its HUD: the hull still shows the ability in its flipbook.
+            var element = Elements[pad.Next % Elements.Length];
+            pad.Next = (pad.Next + 1) % Elements.Length;
+            PlayClip(pad, element, now);
+        }
+
+        void PlayClip(Pad pad, Element element, float now)
+        {
+            if (pad.Flip == null || !_books) return;
+            pad.Clip = _books.ClipStart(element);
+            pad.ClipAt = now;
+        }
+
+        /// <summary>The flipbook's frame: the element clip playing, else the idle loop (the wings beat).</summary>
+        void Animate(Pad pad, float now)
+        {
+            if (pad.Flip == null || !_books || !pad.Picture) return;
+            float fps = _books.framesPerSecond;
+            int frame;
+            if (pad.Clip >= 0)
+            {
+                int f = Mathf.FloorToInt((now - pad.ClipAt) * fps);
+                if (f >= _books.clipFrames) pad.Clip = -1;
+                frame = pad.Clip >= 0 ? pad.Clip + f : 0;
+            }
+            else frame = 0;
+            if (pad.Clip < 0)
+                frame = Mathf.FloorToInt((now + pad.Phase) * fps) % _books.idleFrames;
+            pad.Picture.texture = pad.Flip.hull;
+            pad.Picture.uvRect = _books.Uv(pad.Flip.hull, frame);
+            pad.Picture.enabled = true;
+            if (pad.Picture.TryGetComponent<AspectRatioFitter>(out var fit))
+                fit.aspectRatio = (float)_books.cellWidth / _books.cellHeight;
+            if (pad.Domain && pad.Flip.domain) pad.Domain.uvRect = _books.Uv(pad.Flip.domain, frame);
         }
 
         void Burst(Pad pad, float now)
