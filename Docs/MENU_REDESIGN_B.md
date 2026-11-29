@@ -9535,7 +9535,7 @@ voyages."
   "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
   leads with), the fit change in the bar and "TAKE <VESSEL>".
 
-## 240. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, awaiting a pick)
+## 240. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, mixed: Rev 151 D)
 
 **Asked** (Shombith, 2026-11-29, on the vanilla squad redesign): "YOu can start swap per types screen UI mockup as
 well." The voyages were redesigned around the six vessels every player owns (Squirrel, Sparrow, Dolphin, Thresher,
@@ -9558,3 +9558,22 @@ for Squirrel makes it 2.5:
 
 **Differs from the build**: Your Ark has no recommendation today. The asks and fits it would read already exist
 (`VoyageArchetypesSO.AskOf` / `Fit`), so the build is the offer on the seat and its words as authored fields.
+
+**Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
+avatar and everything." Drawn as Rev 151 D (section 242).
+
+## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, awaiting board approval)
+
+(Section 241 is Rev 149's, on its own branch.)
+
+**Asked**: Shombith's words above, on Rev 150.
+
+**On the canvas** (Frogma v2, Voyages tab, Rev 151; copy `Docs/MenuRedesignB/board/R151D.dc.html`): **D**, Your Ark on
+The Tollmoor Crossing. C's fit bar over the seats and C's ghost card beside seat 2 (Tiger Moth, Enhancer +0.5, press to
+swap, Keep under it). Each seat holds B's dialogue box inside it: the pilot's avatar, name and seat, and their line.
+Seat 2's pilot speaks the swap ("A Squirrel won't shore up her prisms..."); after Swap the seat becomes the Tiger Moth,
+the bar grows to 2.5 and the line becomes "Tiger Moth it is..."; Keep closes the ghost card and the pilot agrees.
+
+**Differs from the build**: Your Ark gains the fit bar, a pilot line per seat (authored words per pilot and per
+swap) and the ghost card, read from `VoyageArchetypesSO.Fit` and the best swap among the owned six.
+

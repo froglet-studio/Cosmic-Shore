@@ -1820,6 +1820,15 @@
       "h": 900,
       "page": "voyages",
       "title": "Rev 150 - notes: the asks, the fits, what the swap changes"
+    },
+    "R151D.dc.html": {
+      "x": 0,
+      "y": 32020,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 151 D - C's fit meter and ghost card, each seat's pilot speaks inside the seat (Shombith's mix) - interactive",
+      "is_interactive": true
     }
   },
   "order": [
@@ -2036,7 +2045,8 @@
     "R150A.dc.html",
     "R150B.dc.html",
     "R150C.dc.html",
-    "R150Notes.dc.html"
+    "R150Notes.dc.html",
+    "R151D.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3439,6 +3449,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "voyages"
+    },
+    "rev151": {
+      "kind": "title1",
+      "text": "Rev 151 - Voyages: the swap, C and B mixed - the fit meter and ghost card, each seat's pilot speaking inside the seat",
+      "x": 0,
+      "y": 31620,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev151": {
+      "kind": "rect",
+      "x": -160,
+      "y": 31460,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
     }
   },
   "noteOrder": [
@@ -3504,6 +3538,7 @@
     "sec-rev148",
     "sec-rev149",
     "sec-rev150",
+    "sec-rev151",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3555,7 +3590,8 @@
     "rev148",
     "f2u-r148a",
     "rev149",
-    "rev150"
+    "rev150",
+    "rev151"
   ],
   "attachments": {},
   "designSystems": []

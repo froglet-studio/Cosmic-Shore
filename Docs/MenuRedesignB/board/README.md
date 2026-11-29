@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from canvas version `1795942672-dc2b` of **Frogma v2**: Rev 51 to Rev 150, 214 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-11-29 from canvas version `1795950293-2fe3` of **Frogma v2**: Rev 51 to Rev 151, 215 boards on 13 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -248,6 +248,10 @@ Copied on 2026-11-29 from canvas version `1795942672-dc2b` of **Frogma v2**: Rev
 - [`R67Ark.dc.html`](R67Ark.dc.html) - Rev 67 Ark - The Ark screen - Converter, Squads, Artifacts, Decor (live) - interactive
 
 ### Tab: Voyages  (`voyages`)
+
+#### Rev 151 - Voyages: the swap, C and B mixed - the fit meter and ghost card, each seat's pilot speaking inside the seat
+
+- [`R151D.dc.html`](R151D.dc.html) - Rev 151 D - C's fit meter and ghost card, each seat's pilot speaks inside the seat (Shombith's mix) - interactive
 
 #### Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six
 
