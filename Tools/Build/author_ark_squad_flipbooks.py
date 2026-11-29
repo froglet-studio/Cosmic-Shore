@@ -66,7 +66,10 @@ def present():
 def tex_meta(path):
     """A flipbook atlas: the room still's importer (no mipmaps, clamped, 2048 max), alpha as transparency."""
     text = backdrop.still_meta(path).replace(f"guid: {backdrop.guid(path)}", f"guid: {guid(path)}")
-    return text.replace("alphaIsTransparency: 0", "alphaIsTransparency: 1")
+    # alphaUsage 1 = the alpha FROM THE FILE. The still's importer says 0 (none: a jpg has no alpha), which made every
+    # frame an opaque rectangle and the white domain layer cover the hull (Shombith's screenshot, 2026-11-29).
+    assert "alphaUsage: 0" in text, "the still importer changed: check the flipbook's alpha by hand"
+    return text.replace("alphaIsTransparency: 0", "alphaIsTransparency: 1").replace("alphaUsage: 0", "alphaUsage: 1")
 
 
 def asset_text():
@@ -162,6 +165,11 @@ def validate():
                                                                       for l in LAYERS for e in ("", ".meta")}) \
         if os.path.isdir(os.path.join(REPO, TEX_DIR)) else []
     errors += [f"stray file {TEX_DIR}/{s}" for s in stray]
+    for n in have:
+        for l in LAYERS:
+            meta = open(os.path.join(REPO, tex(n, l) + ".meta")).read()
+            if "alphaUsage: 1" not in meta:
+                errors.append(f"{tex(n, l)} does not import its alpha (alphaUsage must be 1): the frame draws as an opaque box")
     rows = LAYOUT["idleFrames"] + 4 * LAYOUT["clipFrames"]
     if rows > LAYOUT["columns"] * 6:
         errors.append("the frames do not fit the 6 rows the renderer writes")
