@@ -1,0 +1,7 @@
+{
+  "_doc": "Bank size budgets in MB per Build/ folder, read by Tools/Build/sound_slots.py --check (a WARN when over, never a failure). null = no budget agreed yet. Proposed in Docs/AudioSystem/CHARLES_TASKS.md 'Mobile banks'; set by Shombith and Charles.",
+  "budget_mb": {
+    "Desktop": null,
+    "Mobile": null
+  }
+}
