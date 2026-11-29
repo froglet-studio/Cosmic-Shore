@@ -69,6 +69,8 @@ namespace CosmicShore.UI
         [SerializeField] string notReadyLine = "Not ready in this build";
         [SerializeField] string linkingLine = "Linking...";
         [SerializeField] string linkFailedLine = "Did not link. Try again.";
+        [Tooltip("Toast when Link is pressed on a provider this build cannot use yet. Empty shows nothing.")]
+        [SerializeField] string notReadyToast = "{provider} sign-in is not available yet.";
         [Tooltip("{provider} is the provider's name.")]
         [SerializeField] string conflictEyebrow = "Link {provider}";
         [SerializeField] string conflictTitle = "This {provider} account already has a pilot";
@@ -222,6 +224,8 @@ namespace CosmicShore.UI
             if (_signIn == null || !_signIn.IsAvailable(provider))
             {
                 Set(row.line, notReadyLine);
+                var toast = TemplateText.Fill(notReadyToast, "provider", NameOf(provider));
+                if (!string.IsNullOrEmpty(toast)) ToastNotificationAPI.Show(toast, ToastKind.Refusal);
                 return;
             }
             _busy = true;

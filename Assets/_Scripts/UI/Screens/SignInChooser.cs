@@ -103,6 +103,13 @@ namespace CosmicShore.UI
         [SerializeField] string autoSigningInLine = "Signing in with {provider}...";
         [Tooltip("The CHOOSE face's note when the silent provider could not sign you in.")]
         [SerializeField] string silentUnavailableLine = "{provider} is not running. Start {provider} to sign in with it, or pick a way below.";
+        [Tooltip("Toast when a LOCKED provider button (not switched on in this build) is pressed. Empty shows nothing.")]
+        [SerializeField] string lockedToast = "{provider} sign-in is not available yet. Play as a guest for now.";
+
+        [Header("Locked providers")]
+        [Tooltip("Opacity of a provider button this build cannot use yet (SignInProvidersSO's locked buttons).")]
+        [Range(0f, 1f)]
+        [SerializeField] float lockedAlpha = 0.45f;
 
         /// <summary>A provider button, Try again or Open again was pressed.</summary>
         public event Action<SignInProvider> ProviderChosen;
@@ -123,7 +130,7 @@ namespace CosmicShore.UI
             {
                 if (!p.button) continue;
                 var provider = p.provider;
-                p.button.onClick.AddListener(() => ProviderChosen?.Invoke(provider));
+                p.button.onClick.AddListener(() => OnProviderPressed(provider));
                 var face = providers ? providers.ButtonFor(provider) : null;
                 if (p.mark && face) p.mark.sprite = face;
                 ColorGrade.KeepAsAuthored(p.mark);   // the provider's own artwork: its brand fixes its colours
@@ -135,6 +142,26 @@ namespace CosmicShore.UI
         }
 
         public void Bind(IPlatformSignIn service) => _service = service;
+
+        bool IsUsable(SignInProvider provider) => _service != null && _service.IsAvailable(provider);
+
+        /// <summary>A usable provider starts its sign-in; a locked one only says it is not available yet.</summary>
+        void OnProviderPressed(SignInProvider provider)
+        {
+            if (IsUsable(provider))
+            {
+                ProviderChosen?.Invoke(provider);
+                return;
+            }
+            var line = TemplateText.Fill(lockedToast, "provider", NameOf(provider));
+            if (!string.IsNullOrEmpty(line)) ToastNotificationAPI.Show(line, ToastKind.Refusal);
+        }
+
+        void ShowLocked(Button button, bool locked)
+        {
+            if (!button.TryGetComponent(out CanvasGroup group)) group = button.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = locked ? lockedAlpha : 1f;
+        }
 
         /// <summary>The platform's silent provider when this build can use it, else None.</summary>
         public SignInProvider SilentProvider
@@ -185,6 +212,7 @@ namespace CosmicShore.UI
                     if (!b.button || !providers.Shows(provider, _service)) continue;
                     var rt = (RectTransform)b.button.transform;
                     b.button.gameObject.SetActive(true);
+                    ShowLocked(b.button, !IsUsable(provider));
                     rt.SetSiblingIndex(sibling++);
                     y = Place(rt, y);
                     if (!first) first = b.button.gameObject;

@@ -27881,3 +27881,19 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2422: the Vessels page lists every vessel of the archetype, the ones not owned dimmed.
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
+
+## Cloud Save write locks, newer-build guard and roaming device stores (2026-11-29, claude/project-thread-nj555p)
+
+Backend Codex steps 1, 2 and 11. Not run in the Unity editor: the reference compile has 0 errors in the changed files
+(Assembly-CSharp-Editor, where the tests live, is not reached because unfetchable packages fail Assembly-CSharp), and
+`CloudDataRepositoryWriteLockTests` (5) and `RoamingRuleTests` (9) passed under .NET 8 outside Unity, with a negative
+control. Needs a signed-in build; two devices (or two MPPM players on one account) for the roaming checks.
+- [ ] Boot signed in: no new warnings; Cloud Save keys load as before. Toggle a setting, then check the UGS dashboard: PLAYER_SETTINGS updated (with FavoriteModes, ColorSetId and their stamps).
+- [ ] Two devices on one account: save on A, then save a different change on B without reloading B. B's second save conflicts, merges and lands (CloudData verbose channel: "written elsewhere since it was read - merging before saving"); no "Failed to save data" toast.
+- [ ] Edit a record in the dashboard to `"SchemaVersion": 99`, relaunch: the "newer version of Cosmic Shore" toast shows once, and the record is never overwritten while playing.
+- [ ] Favourite two games on A, one different game on a fresh install B: after B signs in, B shows all three; unfavourite one on B, relaunch A: it is gone on A too.
+- [ ] Pick a colour set on A, launch B: B wears it at once (if B may wear it), or on the next launch.
+- [ ] Voyage on A, launch a fresh install B on the same account: B's Voyages quay shows A's galaxy. Paint some strokes on A: B shows the same stroke count.
+- [ ] Theater: record a replay on A, open the replay browser on B: it is listed under the other device; clear A's replay files and reopen A's browser: it is not listed as another device's.
+- [ ] Make a save fail on every retry (block the network after sign-in): the save-failed toast now comes from Resources/CloudSaveNoticeConfig and reads the same as before.
+- [ ] Release-like build (not development): the sign-in window still shows Google and Apple (and Steam's row in Settings > Account), dimmed; pressing one shows the "not available yet" toast and starts nothing; Play as guest works as before. Switching SignInProvidersSO's "Show Unavailable As Locked" off hides them again.
