@@ -37,9 +37,8 @@ StartAgeGate / StartConsent boards).
         order, the silent provider, the stand-in marks) is written here too.
     Rev 94 C (Docs/MENU_REDESIGN_B.md section 177.2; Docs/MenuRedesignB/rounds/r94_posters.py, board R94C): the
         still feature art, its dim and its bottom fade give way to a POSTER on both the splash and the sign-in scene:
-        a real frame of a cell far behind, pushing in, under the sea lines; three slanted domain bands (Jade, Ruby,
-        Gold) painted as prisms of the WORN colour set (PosterDomainPaint: face colour body, rim colour edges, read
-        at runtime, blended when the set changes - no colour is written here); five captains in slanted cards
+        a real frame of a cell far behind, pushing in, under the sea lines (the three slanted domain bands that stood
+        behind the captains were removed, Shombith 2026-11-29: RETIRED_BANDS); five captains in slanted cards
         (KitSlant); three hulls in silver, bobbing; Omni crystals, fauna, flora and two runs of prisms in the
         margins (PosterDrift); the flat logos; a dark foot with the Rev 91 bar (BootStepBar, a KitStepBar that
         draws BootLoadProgress, whose shares this script reads from the C# so the bar's steps cannot disagree with
@@ -245,7 +244,7 @@ ART_META_DONOR = "Assets/_Graphics/CardImages/Squirrel_large.png.meta"     # a s
 HULLS = (("Squirrel", 500, 20, 9), ("Dolphin", 830, -10, 7), ("Sparrow", 1190, 20, 8))    # name, x, y, bob seconds
 HULL_SIZE = 300
 DOMAIN_VALUE = {"Jade": 1, "Ruby": 2, "Gold": 4}           # CosmicShore.Data.Domains
-BANDS = ("Jade", "Ruby", "Gold")
+BANDS = ()      # the domain bands behind the captains were removed (Shombith, 2026-11-29); RETIRED_BANDS deletes them
 BAND_X0, BAND_PITCH, BAND_W, BAND_ALPHA, RIM_W = 360, 400, 400, 0.74, 3
 BAND_MID = 440                 # the board's bands (top -60, 1000 tall) are centred here; the lean pivots on it
 BAND_TOP, BAND_BOTTOM = -4000, 940     # drawn far past the board's top, so a tall screen never shows a band's end
@@ -453,6 +452,7 @@ def ground(p, img, go, raycast):
 
 
 RETIRED_BACKDROP = ("Dim", "Lattice", "BottomFade")       # section 26's dim and bottom fade, section 70's sea node
+RETIRED_BANDS = ("BandJade", "BandRuby", "BandGold")     # the slanted domain colour bands behind the captains (2026-11-29)
 RETIRED_CAPTAINS = ("Hornet", "Needle", "Sundial", "Galleon", "Krush", "Flume")       # the first five's cards no pick carries (2026-11-17)
 
 
@@ -461,7 +461,7 @@ def retire_backdrop(p, prefix):
     the old sea node, the bottom fade, and the 180 x 2 KitLoadBar on the readout's track."""
     for name in RETIRED_BACKDROP:
         remove_go(p, str(p.ctx.go(f"{prefix}/{name}")))
-    for name in RETIRED_CAPTAINS:
+    for name in RETIRED_CAPTAINS + RETIRED_BANDS:
         remove_go(p, str(p.ctx.go(f"{prefix}/Poster/Stage/{name}")))
     bar = str(p.ctx.c(f"{prefix}/Readout/Track", "bar"))
     if p.sc.has(bar):
@@ -1201,6 +1201,8 @@ def check_poster(path, sc, ctx, prefix, files):
         assert not sc.has(str(ctx.go(f"{prefix}/{name}"))), f"{path}: the still's {name} survives under the poster"
     for name in RETIRED_CAPTAINS:
         assert not sc.has(str(ctx.go(f"{prefix}/Poster/Stage/{name}"))), f"{path}: the retired captain {name} survives"
+    for name in RETIRED_BANDS:
+        assert not sc.has(str(ctx.go(f"{prefix}/Poster/Stage/{name}"))), f"{path}: the removed domain band {name} is back behind the captains"
     # The bar: wired, on the boot status channel, cut where the model's shares end.
     _, bar = step_bar(path, sc)
     for f in ("fill", "fillGraphic", "glint", "stepText", "percentText", "stepRow", "bootWords", "returnWords"):
@@ -1229,8 +1231,7 @@ def check_poster(path, sc, ctx, prefix, files):
             assert rgb and from_the_theme(rgb[:3]), f"{path}: a poster graphic carries a typed colour {rgb} (white, a theme token, or the worn set at runtime)"
     paints = [d for d in comps if f"guid: {S['paint']}" in d]
     bands = [d for d in paints if "  faces:\n" in d]
-    assert sorted(int(re.search(r"^  domain: (\d+)", d, re.M).group(1)) for d in bands) == sorted(DOMAIN_VALUE[b] for b in BANDS), \
-        f"{path}: the poster needs one band each for {', '.join(BANDS)}"
+    assert not bands, f"{path}: a domain band is painted behind the captains (removed 2026-11-29)"
     assert len(paints) == len(bands) + 2, f"{path}: the poster needs its two runs of prisms"
     for d in paints:
         shapes = re.findall(r"^  - \{fileID: (-?\d+)\}", d, re.M)
@@ -1347,8 +1348,8 @@ def self_test(files):
         ("Apple dropped from Android", lambda f: f.__setitem__(PROVIDERS_ASSET, f[PROVIDERS_ASSET].replace(
             "  androidOrder:\n  - 3\n  - 4\n", "  androidOrder:\n  - 3\n"))),
         ("Steam no longer silent", lambda f: f.__setitem__(PROVIDERS_ASSET, f[PROVIDERS_ASSET].replace("desktopSilentProvider: 2", "desktopSilentProvider: 0"))),
-        ("a band with a colour of its own", edit_doc(SPLASH, str(splash_ctx().c("Splash/Poster/Stage/BandJade/Face", "slant")),
-                                             lambda d: d.replace("a: 0}", "a: 0.74}", 1))),
+        ("a domain band painted behind the captains again", edit_doc(SPLASH, str(splash_ctx().c("Splash/Poster/Stage/RunJade", "paint")),
+                                                             lambda d: d.replace("  faceAlpha:", "  faces:\n  - {fileID: 0}\n  faceAlpha:", 1))),
         ("a typed colour on the poster", edit_doc(AUTH, str(auth_ctx().c("Auth/Poster/Foot", "img")),
                                           lambda d: re.sub(r"  m_Color: .*", "  m_Color: {r: 0.1, g: 0.2, b: 0.3, a: 1}", d, count=1))),
         ("the bar's steps disagree with the model", edit_doc(AUTH, str(auth_ctx().c("Auth/Readout", "stepbar")),
@@ -1362,8 +1363,6 @@ def self_test(files):
         ("the poster lost its exit", lambda f: f.__setitem__(SPLASH, f[SPLASH].replace(f"guid: {S['exit']}", "0" * 32))),
         ("the Froglet logo back at the top left", edit_doc(SPLASH, str(splash_ctx().rt("Splash/Poster/Froglet")),
                                                   lambda d: d.replace("  m_AnchorMin: {x: 1, y: 0}", "  m_AnchorMin: {x: 0, y: 1}", 1))),
-        ("a band lost a rim", edit_doc(AUTH, str(auth_ctx().c("Auth/Poster/Stage/BandGold", "paint")),
-                               lambda d: re.sub(r"(  rims:\n  - .*\n)  - .*\n", r"\1", d, count=1))),
         ("the rule ticks judge another field", lambda f: f.__setitem__(AUTH, re.sub(r"(  input: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[AUTH], count=1))),
     ]
     ok = all(expect(l, m) for l, m in cases)
