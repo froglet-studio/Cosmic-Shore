@@ -1,7 +1,14 @@
 # Crew morale and recruiting (Milestone 3 proposal, 2026-11-29)
 
-**Status: design only, awaiting Shombith's decisions. Nothing built.** Branch `claude/project-thread-r13auh`, off
-`voyages`; not merged into `voyages` until Shombith says.
+**Status: first build on branch `claude/project-thread-r13auh` (2026-11-29, Shombith: "build it"); not merged into
+`voyages` until he says, not run in Unity.** Built: the rules (`CrewMorale`, drive x temper, bands, the dock settle,
+`CrewMoraleTests`), the saved state (`CrewMoraleStore`, PlayerPrefs `voyage.crew.morale.v1`), the dock hook
+(`CrewMoraleDock`, on `VoyageScoreboard.Changed`), real leaving and joining (`PilotLoadoutStore.Discharge` / `Enlist`),
+and the UI of Rev 155 (`ArkPilotsPage` Crew morale button, `CrewMoraleScreen`). Defaults built in: the captain never
+leaves, a crew of three never shrinks, a request waits three voyages, bunks = the larger of 8 and crew + 2, morale moves
+only at the dock. Not built yet: mood shifted by drive or by a restless pilot, the forecast on the seat picker, crew
+lines on the end board, rival-crew rosters (a defector is a pool pilot named after the beaten rival), a former pilot
+coming back, the numbers as an SO (they are constants in `CrewMorale`), pay.
 
 Asked by Shombith (2026-11-29): fix the pilots' mood and morale with a proper UI in the Pilots tab; pilots leave if
 they are sent on voyages they are reluctant about; personalities; pilots join from rival Ark missions; an impressed

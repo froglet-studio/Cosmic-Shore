@@ -36,6 +36,7 @@ The documents this script owns are re-emitted and validated on every run, --chec
 
 import argparse
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -61,7 +62,7 @@ S = dict(view=C.script("ElementalConverterView"), row=C.script("ConverterRecipeR
          squads=C.script("SquadsPage"), squad_row=C.script("SquadRowView"), mate=C.script("SquadMateCard"),
          availability=C.script("MenuAvailabilityView"), text_tab=K.kit_script("KitTextTab"),
          chip=C.script("SquadPickChip"), nanobots=C.script("SquadNanobotSwap"), artifacts=C.script("ArkArtifactsPage"),
-         pilots=C.script("ArkPilotsPage"))
+         pilots=C.script("ArkPilotsPage"), morale=C.script("CrewMoraleScreen"))
 C.STUB_KIND.update({"recipe": (114, S["row"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
 
 ORDER = ("Space", "Charge", "Mass", "Time")       # OmniCombineCore.Order: the fly-in order
@@ -215,6 +216,11 @@ def ystr(v):
     if v == "":
         return ""
     return v if SAFE.match(v) else "'" + v.replace("'", "''") + "'"
+
+
+def ystr(v, _plain=ystr):
+    """ystr, and words outside ASCII (the middle dot) as Unity writes them: double-quoted, escaped."""
+    return _plain(v) if v.isascii() else json.dumps(v)
 
 
 def yfield(name, v):
@@ -591,7 +597,48 @@ PILOT_NAME_Y, PILOT_NAME_H, PILOT_LINE_Y, PILOT_LINE_H = 200, 24, 226, 18   # th
 PILOT_NAME_PAD, WIDEST_NAME = 6, "Darthawen Lanternweaver"
 SCENE_CATALOG = K.meta_guid("Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset")     # author_pilot_scene_assets.py
 PILOT_LINES = (("nameTemplate", "{name}"), ("lineTemplate", "{callsign}"), ("countTemplate", "Pilots: {count}"),
-               ("pageTemplate", "{page} / {pages}"))
+               ("pageTemplate", "{page} / {pages}"), ("leavingTemplate", "{leaving} thinking of leaving"),
+               ("requestsTemplate", "{requests} asking for a bunk"))
+# Crew morale (Shombith 2026-11-29, section 247): the tab stays as built and gains one button on its caption row, with a
+# count beside it while someone is thinking of leaving and one while someone asks for a bunk. The button opens the Crew
+# morale page (CrewMoraleScreen, Frogma Rev 154 A) in the tab's own room. Every word of that page is a field below.
+MORALE_X, MORALE_W, MORALE_NOTE_W = 150, 190, 240
+MORALE_WORDS = (
+    ("kicker", "Pilots  ·  Bunks {crew} of {bunks}"), ("heading", "Crew morale"),
+    ("tabCrew", "Crew  {count}"), ("tabRequests", "Requests  {count}"), ("tabFormer", "Former crew  {count}"),
+    ("prevTabKey", "LB"), ("nextTabKey", "RB"),
+    ("crewHint", "Lowest morale first  ·  a new pilot needs a free bunk"),
+    ("requestsEmpty", "Nobody is asking for a bunk."), ("formerEmpty", "Nobody has left the Ark."),
+    ("backKey", "B"), ("back", "Back"), ("profileKey", "A"), ("profile", "Full profile"),
+    ("restKey", "X"), ("rest", "Rest next voyage"), ("restCancel", "Resting: cancel"),
+    ("letGoKey", "Y"), ("letGo", "Let go"), ("letGoConfirm", "Press again"),
+    ("welcome", "Welcome aboard"), ("turnAway", "Turn away"),
+    ("tagLeaving", "Thinking of leaving"), ("tagNew", "New"), ("tagResting", "Resting"), ("tagCaptain", "Captain"),
+    ("cardLine", "{callsign}  ·  {drive}  ·  {temper}"), ("moraleOf", "{morale} of 10"),
+    ("pilotTag", "{callsign}  ·  {house}"), ("driveLabel", "Drive  ·  {drive}"), ("temperLabel", "Temper  ·  {temper}"),
+    ("leavingNote", "{name} is thinking of leaving. One more reluctant voyage and they go when you dock. "
+                    "A voyage on the bench or a keen job brings them back."),
+    ("historyLabel", "Last voyages"), ("historyLine", "{voyage}  ·  {why}"), ("reasonJoin", ", "),
+    ("requestImpressed", "Impressed by {from}"), ("requestDefector", "Left {from}"),
+    ("requestStarts", "Starts {band} {morale}"), ("requestWaits", "Waits {count} more voyages"),
+    ("noBunk", "No free bunk"), ("formerLeft", "Left after {voyage}"), ("formerLetGo", "Let go after {voyage}"),
+    ("formerLeftAtDock", "Left at the dock"), ("formerLetGoAtDock", "Let go at the dock"),
+)
+MORALE_LISTS = (
+    ("bandNames", ("", "Restless", "Uneasy", "Content", "Devoted")),
+    ("driveNames", ("", "Glory", "Plunder", "Duty", "Wanderlust", "Kinship", "Vendetta")),
+    ("driveLines", ("", "Wants hard fights won. Glad of a win at difficulty 7 and up.", "Wants a haul. Glad of a won Salvage or Heist.",
+                    "Wants the Ark and its people safe. Glad of a won Escort or Hold.",
+                    "Wants somewhere new. Glad of a win where the last voyage did not go.",
+                    "Wants to fly with their people. Glad of a win beside their own faction.",
+                    "Wants a rival beaten. Glad of a won Bounty.")),
+    ("temperNames", ("", "Steadfast", "Fickle", "Cautious", "Proud", "Hothead", "Easygoing")),
+    ("temperLines", ("", "Every loss is halved.", "Every gain and loss is doubled.", "A voyage that is not won costs 1 more.",
+                     "Two voyages on the bench in a row cost 1.", "A voyage of difficulty 1 to 3 costs 1.",
+                     "Rests on the bench every voyage.")),
+    ("reasonWords", ("keen", "reluctant", "won", "failed", "the Ark fell", "got what they wanted", "rested on the bench",
+                     "on the bench twice in a row", "too easy", "shaken", "came aboard")),
+)
 PAGER_W, PAGER_H, PAGE_LABEL_W = 48, 32, 96               # PREVIOUS, the page's number and NEXT, right of the count
 
 
@@ -602,10 +649,15 @@ def pilot_tokens():
     cell = re.search(r"TemplateText\.Fill\(template,(.*?)\);", source, re.S)
     count = re.search(r"TemplateText\.Fill\(countTemplate,(.*?)\);", source, re.S)
     page = re.search(r"TemplateText\.Fill\(pageTemplate,(.*?)\);", source, re.S)
-    assert cell and count and page, "ArkPilotsPage.cs no longer fills its lines where author_menu_ark.py reads them"
-    cell, count, page = (tuple(re.findall(r'"(\w+)"', m.group(1))) for m in (cell, count, page))
-    assert cell and count and page, "ArkPilotsPage's filled tokens read as empty"
-    return {"nameTemplate": cell, "lineTemplate": cell, "countTemplate": count, "pageTemplate": page}
+    leaving = re.search(r"TemplateText\.Fill\(leavingTemplate,(.*?)\)", source, re.S)
+    requests = re.search(r"TemplateText\.Fill\(requestsTemplate,(.*?)\)", source, re.S)
+    assert cell and count and page and leaving and requests, \
+        "ArkPilotsPage.cs no longer fills its lines where author_menu_ark.py reads them"
+    cell, count, page, leaving, requests = (tuple(re.findall(r'"(\w+)"', m.group(1)))
+                                            for m in (cell, count, page, leaving, requests))
+    assert cell and count and page and leaving and requests, "ArkPilotsPage's filled tokens read as empty"
+    return {"nameTemplate": cell, "lineTemplate": cell, "countTemplate": count, "pageTemplate": page,
+            "leavingTemplate": leaving, "requestsTemplate": requests}
 
 
 PILOT_TOKENS = pilot_tokens()
@@ -634,6 +686,18 @@ def pilots_page(root):
                  TL(right - 2 * PAGER_W - PAGE_LABEL_W, pager_y, PAGER_W, PAGER_H))
     label(page.child(N("Pilots/Count", "Count", TL(right - 2 * PAGER_W - PAGE_LABEL_W - 16 - 220, LIST_Y, 220, 18))),
           "", "Label", "NeutralLightest", align="right")
+    small_button(page, "Pilots/Morale", "Morale", "Crew morale", TL(PILOT_X + MORALE_X, pager_y, MORALE_W, PAGER_H),
+                 variant="Cta")
+    note_x = PILOT_X + MORALE_X + MORALE_W + 16
+    label(page.child(N("Pilots/Leaving", "Leaving", TL(note_x, LIST_Y, MORALE_NOTE_W, 18))), "", "Label", "Danger")
+    label(page.child(N("Pilots/Requests", "Requests", TL(note_x + MORALE_NOTE_W + 12, LIST_Y, MORALE_NOTE_W, 18))), "",
+          "Label", "NeutralLightest")
+    # The Crew morale page's room: the caption row and the grid. It is empty until the button opens the page.
+    room = page.child(N("Pilots/CrewMorale", "CrewMorale",
+                        TL(PILOT_X, LIST_Y - 8, grid_w, PILOT_Y - LIST_Y + 8 + 3 * PILOT_H + 2 * PILOT_GAP)))
+    room.add("screen", 114, lambda ctx, go: mono(
+        go, S["morale"], f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
+        + "".join(yfield(f, w) for f, w in MORALE_WORDS) + "".join(ylist(f, w) for f, w in MORALE_LISTS)))
     e = page.child(N("Pilots/Empty", "Empty", TL(PILOT_X, 250, grid_w, 200)))
     e.add("cg", 225, canvas_group(False))
     label(e.child(N("Pilots/Empty/Heading", "Heading", stretch_x(0, 0, 40, 40))), "No pilots yet", "H2", "TextLight",
@@ -658,6 +722,10 @@ def pilots_page(root):
                     f"  pageText: {ref(ctx.c('Pilots/Page', 'tmp'))}\n"
                     + f"  emptyGroup: {ref(ctx.c('Pilots/Empty', 'cg'))}\n"
                     f"  countText: {ref(ctx.c('Pilots/Count', 'tmp'))}\n  screenSwitcher: {{fileID: 0}}\n"
+                    f"  moraleButton: {ref(ctx.c('Pilots/Morale', 'button'))}\n"
+                    f"  morale: {ref(ctx.c('Pilots/CrewMorale', 'screen'))}\n"
+                    f"  leavingText: {ref(ctx.c('Pilots/Leaving', 'tmp'))}\n"
+                    f"  requestsText: {ref(ctx.c('Pilots/Requests', 'tmp'))}\n"
                     + PILOT_WORDS)
     page.add("logic", 114, body)
     return page

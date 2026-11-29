@@ -27977,3 +27977,16 @@ compile has 0 errors in the changed files and Amoebius drew the page beside boar
 - [ ] Difficulty 1-3 shows Calm and herds only; 4-6 Rough adds the hunting packs on the map and the pilot's packs warning; 7-9 Deadly adds a rival Ark with its dotted course and "Beware: other businesses sail this sea".
 - [ ] Back to The HyperSea: the quay's chart has the map back, framed as it was, and dragging it still works.
 - [ ] The map on The Voyage takes no drag or press, and the page holds its view while the board refreshes.
+
+## Crew morale, Rev 155 (2026-11-29, claude/project-thread-r13auh, not merged into voyages)
+
+Not run in Unity (cloud session): the reference compile, player and editor, has no errors in the changed files; Amoebius
+drew the Pilots tab and the Crew morale page (crew, requests, former crew) from a seeded save. `CrewMoraleTests` has not been run.
+- [ ] Run `CrewMoraleTests` (EditMode).
+- [ ] Ark > Pilots: the face grid is as before, with a Crew morale button beside Your crew; it opens the page and Back returns.
+- [ ] Crew morale: 4 cards a row, lowest morale first, the list scrolls; the file on the right follows the focused card.
+- [ ] Rest next voyage toggles the Resting tag; Let go needs two presses, the pilot moves to Former crew and leaves the Pilots tab and every squad seat.
+- [ ] Sail a voyage and dock (win, fail, Ark lost): each seated pilot's morale moves once, the file shows the voyage and why; a benched pilot marked Rest goes to 6.
+- [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
+- [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
+- [ ] LB / RB and X / Y / B / A on a pad drive the page.

@@ -40,6 +40,16 @@ namespace CosmicShore.UI
         [Tooltip("Leave empty to find the one in the scene.")]
         [SerializeField] private ScreenSwitcher screenSwitcher;
 
+        [Header("Crew morale (Docs/MENU_REDESIGN_B.md section 247)")]
+        [Tooltip("Opens the Crew morale page over this tab.")]
+        [SerializeField] private KitButton moraleButton;
+        [Tooltip("The page the button opens, in this tab's room.")]
+        [SerializeField] private CrewMoraleScreen morale;
+        [Tooltip("Beside the button, in the threat colour, only while someone is thinking of leaving.")]
+        [SerializeField] private TMP_Text leavingText;
+        [Tooltip("Beside the button, only while someone asks for a bunk.")]
+        [SerializeField] private TMP_Text requestsText;
+
         [Header("Words (empty shows nothing)")]
         [Tooltip("A cell's first line. {name}, {given}, {family}, {callsign}, {species} and {faction} are filled in.")]
         [SerializeField] private string nameTemplate;
@@ -49,6 +59,10 @@ namespace CosmicShore.UI
         [SerializeField] private string countTemplate;
         [Tooltip("Between PREVIOUS and NEXT: {page} of {pages}. Shown only while the crew fills more than one page.")]
         [SerializeField] private string pageTemplate;
+        [Tooltip("Beside Crew morale: {leaving} pilots are thinking of leaving. Shown only while one is.")]
+        [SerializeField] private string leavingTemplate;
+        [Tooltip("Beside Crew morale: {requests} pilots ask for a bunk. Shown only while one does.")]
+        [SerializeField] private string requestsTemplate;
 
         readonly List<PilotRecord> _crew = new();
         bool _shown;
@@ -63,6 +77,14 @@ namespace CosmicShore.UI
             }
             if (previousButton) previousButton.onClick.AddListener(() => Step(-1));
             if (nextButton) nextButton.onClick.AddListener(() => Step(1));
+            if (moraleButton) moraleButton.onClick.AddListener(OpenMorale);
+        }
+
+        void OpenMorale()
+        {
+            if (!morale) return;
+            if (!screenSwitcher) screenSwitcher = FindFirstObjectByType<ScreenSwitcher>(FindObjectsInactive.Include);
+            morale.Open(screenSwitcher);
         }
 
         int Pages => cells.Length == 0 ? 1 : Mathf.Max(1, (_crew.Count + cells.Length - 1) / cells.Length);
@@ -75,12 +97,22 @@ namespace CosmicShore.UI
             Refresh();
         }
 
-        void OnEnable() => AccountInventoryStore.Changed += Refresh;
-        void OnDisable() => AccountInventoryStore.Changed -= Refresh;
+        void OnEnable()
+        {
+            AccountInventoryStore.Changed += Refresh;
+            CrewMoraleStore.Changed += Refresh;
+        }
+
+        void OnDisable()
+        {
+            AccountInventoryStore.Changed -= Refresh;
+            CrewMoraleStore.Changed -= Refresh;
+        }
 
         public void SetPageShown(bool shown)
         {
             _shown = shown;
+            if (!shown && morale) morale.Close();      // another tab was picked: the page gives the room back
             if (shown) Refresh();
         }
 
@@ -118,11 +150,27 @@ namespace CosmicShore.UI
                         "pages", pages.ToString(CultureInfo.InvariantCulture))
                     : string.Empty;
 
+            DrawMorale();
             KitVisibility.SetShown(emptyGroup, _crew.Count == 0);
             if (countText)
                 countText.text = _crew.Count == 0
                     ? string.Empty
                     : TemplateText.Fill(countTemplate, "count", _crew.Count.ToString(CultureInfo.InvariantCulture));
+        }
+
+        // The two counts beside Crew morale: who is one reluctant voyage from leaving, and who asks for a bunk.
+        void DrawMorale()
+        {
+            int leaving = _crew.Count == 0 ? 0 : CrewMoraleStore.ThinkingOfLeaving;
+            int requests = _crew.Count == 0 ? 0 : CrewMoraleStore.State.Requests.Count;
+            if (leavingText)
+                leavingText.text = leaving > 0
+                    ? TemplateText.Fill(leavingTemplate, "leaving", leaving.ToString(CultureInfo.InvariantCulture))
+                    : string.Empty;
+            if (requestsText)
+                requestsText.text = requests > 0
+                    ? TemplateText.Fill(requestsTemplate, "requests", requests.ToString(CultureInfo.InvariantCulture))
+                    : string.Empty;
         }
 
         static string Fill(string template, PilotRecord person, CallsignSetSO.Callsign row) =>

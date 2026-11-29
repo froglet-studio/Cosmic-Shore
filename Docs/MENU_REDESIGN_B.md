@@ -9790,7 +9790,7 @@ state, the dock-time rules, the requests and the former-crew list first, on a br
 
 **Picked (Shombith, 2026-11-29):** "I like A tho", with the built tab kept: drawn as Rev 155 (section 247).
 
-## 247. Rev 155 mockups: the Pilots tab kept, Crew morale behind a button (2026-11-29, awaiting board approval)
+## 247. Rev 155 mockups: the Pilots tab kept, Crew morale behind a button (2026-11-29, built on its branch)
 
 **Asked** (Shombith, 2026-11-29, on Rev 154): "Okay I want the old ark's pilot tab to remain where we could see each
 pilot this can be opened with a button from that screen showing your pilot morale or your crew something like that"
@@ -9806,3 +9806,9 @@ and "I like A tho".
 
 **Differs from the build**: the tab gains one button and two counts; the Crew morale page, the morale state and its
 rules are all new (section 246).
+
+**Picked and built (Shombith, 2026-11-29): "build it".** `ArkPilotsPage` gains the Crew morale button (on the caption
+row, beside Your crew, with the red leaving count and the request count); `CrewMoraleScreen` is the page it opens
+(`Pilots/CrewMorale` in `ArkView.prefab`, from `author_menu_ark.py`). Rules and state: `Docs/Voyages/CREW_MORALE.md`.
+Branch `claude/project-thread-r13auh`, not merged into `voyages`. Amoebius drew the tab, the crew, the requests and
+the former crew beside the boards; not run in Unity.
