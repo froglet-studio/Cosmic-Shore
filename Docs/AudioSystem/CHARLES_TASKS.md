@@ -122,35 +122,148 @@ failed. Turn back off for release.
 - After C1 + `driveFmodVcas` on: `AudioSystem` writes the two VCAs and the per-instance path
   collapses to each emitter's trim — one knob, everything covered.
 
+## C10 — Mobile banks before the mobile launch (new, 29 Nov)
+
+**Why.** The FMOD project builds one platform, Desktop, and every Unity platform inherits it, so phones ship the
+Desktop banks: `SFX.bank` **35.6 MB**, Vorbis at quality 37 for everything (the project's only encoding setting),
+with the nine music tracks inside it. Phones would load a desktop-sized bank into memory on every launch. Unity is
+ready for your banks now: a phone build switches to `Build/Mobile` by itself the first time that folder holds
+`Master.bank` and `Master.strings.bank`, and falls back to `Build/Desktop` until then (`FmodMobileBankRouting`,
+FrogletTools > Audio > Route FMOD Mobile Banks). A build whose folder has no banks now fails instead of shipping silent.
+
+**First, a 2-minute fix: save the Thresher release events.** `morning Star Release` and `morning Star Release 2`
+play today (they are in the built banks), but on 6 Nov the project was committed before Studio saved them: their
+Event XML only went into `Cosmic Shore/.unsaved/`, which the repo now ignores. The next bank build from the repo
+drops both. Open the project, save (Ctrl+S), and commit the two files Studio writes:
+`Metadata/Event/{d8012851-4cbd-4943-af43-7fd7da1250a6}.xml` and `Metadata/Event/{7312f45c-8e2d-4539-b991-b25836fb5272}.xml`
+(if Studio no longer has them, the originals are in git: `git show 3eb039d54:"Cosmic Shore/.unsaved/Metadata/Event/{d8012851-4cbd-4943-af43-7fd7da1250a6}.xml"`).
+`python3 Tools/Build/sound_slots.py --check` stops warning `unsaved-event` once they are back.
+
+### 1. Add a Mobile platform in FMOD Studio
+
+In Studio's platform settings (the Build preferences in 2.02): add a platform named **Mobile**, sub-directory
+**Mobile**, speaker format **Stereo**. Both Android and iOS load it, so one platform covers both phones.
+
+Recommended encoding on Mobile:
+
+| What | Format | Quality / rate | Why |
+|---|---|---|---|
+| Short effects (one-shots under ~2 s: clicks, hits, skims, crystals, gun fire) | **FADPCM** | sample rate "optimise" or 32 kHz | Nearly free to decode on a phone CPU, and these fire many times a second with many voices at once. About 3.5:1 against PCM, so bigger than Vorbis, but the clips are short. |
+| Loops and beds (engines, boost, drift, element beds, creature loops) | **Vorbis** | quality ~40, 32-44.1 kHz | Long enough that FADPCM's size would add up; one decoder per playing bed is cheap. |
+| Music | **Vorbis**, **streamed** | quality ~35, 44.1 kHz | Stream from disk instead of loading whole tracks into memory. |
+
+FADPCM is the FMOD format made for this case (cheap decode, many voices). Vorbis is the smallest on disk and is what
+desktop already uses. Set it as a per-platform override on the Mobile platform so desktop stays as it is.
+
+### 2. Music on mobile: recommend its own streamed bank
+
+The nine tracks (132-199 s each, about 25 minutes of stereo) are most of `SFX.bank` today: at Vorbis q37 that is
+roughly 20-25 MB of the 35.6 MB (an estimate; `--check` prints the real sizes after your next build).
+
+| Option | Size on the phone | What players get | Risk |
+|---|---|---|---|
+| **A. Music in its own bank, streamed (recommended)** | the music bank on disk, a few MB of memory while playing | the same game as desktop | needs a `Music` bank in Studio and `Music` added to Unity's bank list; one more bank to load |
+| B. Exclude music from the first mobile launch | smallest install | no music on phones | a different-feeling game on phones; the menu is silent |
+| C. Leave music in SFX.bank, not streamed | biggest | same game | each track loads whole into memory while it plays (a few MB each), on top of the effects: the low-end Android risk |
+
+### 3. A size budget (proposed, for you and Shombith to agree)
+
+Google Play warns over a 150 MB base module and refuses over 200 MB (`Docs/ANDROID_BUILD.md`); the web Toybox already
+spends 37 MB of its 114 MiB load on the bank (`Docs/LAUNCH/READINESS.md`). Proposed starting budget:
+
+- **Mobile SFX bank: 10 MB** (effects and loops, no music).
+- **Mobile Music bank: 15 MB** (streamed, so it costs disk, not memory).
+- **Total Mobile banks: 25 MB**, against 35.6 MB today.
+
+Put the agreed numbers in `Docs/AudioSystem/bank_budget.json` (`budget_mb.Mobile`); `sound_slots.py --check` then
+warns when a build goes over.
+
+### 4. Build steps
+
+1. Studio: add the Mobile platform (step 1), set the encoding overrides, and move the music events to a `Music` bank
+   if you take option A.
+2. File > Build (all platforms). Studio writes `Cosmic Shore/Build/Desktop/` and `Cosmic Shore/Build/Mobile/`.
+3. Save the project and commit `Cosmic Shore/` (Metadata, Build/Desktop, Build/Mobile; never `.unsaved/` or `.cache/`).
+4. Tell a session, or run `python3 Tools/Build/sound_slots.py --check`: the `mobile-fallback` warnings go away and the
+   sizes print per folder. If you added a `Music` bank, a session adds it to `FMODStudioSettings` Banks.
+
+For CI later, the same build from the command line (FMOD Studio's command-line tool, on a machine with Studio
+installed):
+
+```
+fmodstudiocl -build -platforms Desktop,Mobile "Cosmic Shore/Cosmic Shore.fspro"
+```
+
+(`fmodstudio -build` on macOS, from inside the Studio app bundle; check `fmodstudiocl -help` for the installed
+version.) The banks land in `Cosmic Shore/Build/<platform>/`.
+
+### 5. The 20 sounds a player hears most that are still empty or a placeholder
+
+Ranked by how often they fire, from `PLACEHOLDERS.md` (its P1 and the start of P2). Each row there has the target
+event path to make.
+
+| # | Sound | How often |
+|---|---|---|
+| 1 | Proximity boost loop (Squirrel, Goby, Thresher) | every boost; the slot is **empty**, not a placeholder |
+| 2 | Gun fire (every gun) | every shot, every match with guns |
+| 3 | Engine beds for the six silent hulls (Manta, Scarab, Serpent, Urchin, Tiger Moth, Jewel Wasp) | the whole flight |
+| 4 | Gate threaded | every gate, 23 race modes |
+| 5 | Countdown beat | start of every match |
+| 6 | Course finished | end of every race |
+| 7 | Explosion (every blast) | every AOE blast |
+| 8 | Manta skim charge | every skim on a Manta |
+| 9 | Thresher ball and chain hits (smash, crush, bounce, slice, plant, yank) | every Morning Star contact |
+| 10 | Serpent sniper shot | every Serpent shot |
+| 11 | Brittle Star guns | every Brittle Star volley |
+| 12 | Scarab juke | every Scarab dash |
+| 13 | Drift release for Rhino, Jacks, Swordfish | every drift |
+| 14 | Manta bomb armed | each bomb's worth of energy |
+| 15 | Manta bomb planted | each bomb planted |
+| 16 | Manta cascade bloom | per bomb in a cascade |
+| 17 | Manta kabloom | each omni cash-in |
+| 18 | Urchin charge start | each spike charge |
+| 19 | Urchin charged release | each charged burst |
+| 20 | Urchin track deploy | each track projected |
+
+
 <!-- sound-slots:begin -->
-## Generated: the slot audit (2026-11-16, `python3 Tools/Build/sound_slots.py --charles`)
+## Generated: the slot audit (2026-11-29, `python3 Tools/Build/sound_slots.py --charles`)
 
 Written by the tool from the assets, the code and the FMOD project; edit nothing here by hand, rerun it. Every FMOD slot in the game, what the code expects of it (read from the call sites), what is in it, and what the Studio project says about that event. The hand-written sections above are the tasks; this is the queue.
 
-**Counts.** 498 slots: 93 empty, 405 filled (434 serialised blocks, 63 fields the code declares that no asset has saved yet, 48 scene overrides folded into the prefab slots they set). FMOD: 72 events authored (24 loop), 71 in the built banks (`Build/GUIDs.txt`), 59 distinct events in use. Bank folders built: Desktop.
+**Counts.** 509 slots: 137 empty, 372 filled (431 serialised blocks, 77 fields the code declares that no asset has saved yet, 48 scene overrides folded into the prefab slots they set). FMOD: 74 events authored (26 loop), 73 in the built banks (`Build/GUIDs.txt`), 59 distinct events in use. Bank folders built: Desktop.
 
 ### Mis-wired slots (what `--check` fails on)
 
-| Slot | Owner | Code expects | In the slot | Class | Why |
-|---|---|---|---|---|---|
-| `Thresher.prefab` ▸ `ThresherAudioController.rightTriggerEvent` | Thresher | loop | `SFX/Loops/Morning Star Right trigger (?)` | unknown-event | 'event:/SFX/Loops/Morning Star Right trigger' is not an event in the FMOD project (renamed or deleted in Studio; a stale reference) |
+None.
 
-### Bank gaps
+### Slots that play today but need the audio owner (`--check` warns)
 
-- no banks for Android (listed in ProjectSettings applicationIdentifier.Android; the FMOD project builds for: Desktop; bank folders built: Desktop. Add a Mobile platform in FMOD Studio and build; until then the Unity integration loads Build/Desktop on Android, because no BuildDirectory is set per platform)
-- no banks for iOS (listed in ProjectSettings applicationIdentifier.iPhone; the FMOD project builds for: Desktop; bank folders built: Desktop. Add a Mobile platform in FMOD Studio and build; until then the Unity integration loads Build/Desktop on iOS, because no BuildDirectory is set per platform)
+- `Thresher.prefab` ▸ `ThresherAudioController.leftTriggerReleaseEvent` (unsaved-event): 'event:/SFX/Oneshots/Gameplay sfx/morning Star Release' is in the built banks (it plays) but no event in the Studio project's Metadata carries its GUID: it was built and never saved in FMOD Studio, so the next bank build from the repo drops it (the audio owner saves the project and commits Metadata/Event/{d8012851-4cbd-4943-af43-7fd7da1250a6}.xml)
+- `Thresher.prefab` ▸ `ThresherAudioController.rightTriggerReleaseEvent` (unsaved-event): 'event:/SFX/Oneshots/Gameplay sfx/morning Star Release 2' is in the built banks (it plays) but no event in the Studio project's Metadata carries its GUID: it was built and never saved in FMOD Studio, so the next bank build from the repo drops it (the audio owner saves the project and commits Metadata/Event/{7312f45c-8e2d-4539-b991-b25836fb5272}.xml)
+
+### Bank gaps and sizes
+
+- no Mobile banks for Android yet (listed in ProjectSettings applicationIdentifier.Android; the FMOD project builds for: Desktop): Android builds load the Build/Desktop banks as the fallback, with desktop encoding and size. Add a Mobile platform in FMOD Studio and build it to Build/Mobile (mobile-fallback)
+- no Mobile banks for iOS yet (listed in ProjectSettings applicationIdentifier.iPhone; the FMOD project builds for: Desktop): iOS builds load the Build/Desktop banks as the fallback, with desktop encoding and size. Add a Mobile platform in FMOD Studio and build it to Build/Mobile (mobile-fallback)
+- Build/Desktop: 35.6 MB (no budget set)
 
 ### Empty slots by owner (the brief queue)
 
 | Owner | Empty | Slots (asset ▸ field; ◦ = declared in code, not saved in the asset yet) |
 |---|---|---|
 | Fauna | 44 | `BeeFauna.prefab` ▸ EventReference (emitter); `BeeFauna.prefab` ▸ pollinateSfx◦ (one-shot); `BeeFauna.prefab` ▸ stingSfx◦ (one-shot); `Arboretum Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Astro League Piranha Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Astro League Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Blob Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Blob Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Chum I1 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Chum I2 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Chum I3 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Chum I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Glasshouse I1 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Glasshouse I2 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Glasshouse I3 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Glasshouse I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Harvest I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Kelpwood I1 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Kelpwood I2 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Kelpwood I3 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Kelpwood I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Lattice Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Nucleus Rush Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Serpentine I1 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Serpentine I2 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Serpentine I3 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Serpentine I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Skim Race Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Thresher Time I1 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Thresher Time I2 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Thresher Time I3 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Thresher Time I4 Tadpole Fauna Config Data.asset` ▸ Variant.AudioLoopEvent (emitter); `Bee Fauna Charge.asset` ▸ Variant.AudioLoopEvent (emitter); `Bee Fauna Mass.asset` ▸ Variant.AudioLoopEvent (emitter); `Bee Fauna Space.asset` ▸ Variant.AudioLoopEvent (emitter); `Bee Fauna Time.asset` ▸ Variant.AudioLoopEvent (emitter); `Tadpole Fauna Charge.asset` ▸ Variant.AudioLoopEvent (emitter); `Tadpole Fauna Space.asset` ▸ Variant.AudioLoopEvent (emitter); `SwarmEvoFateFaunaConfig.asset` ▸ SwarmLoopEvent (emitter); `SwarmFaunaConfig.asset` ▸ SwarmLoopEvent (emitter); `SwarmGridFaunaConfig.asset` ▸ SwarmLoopEvent (emitter); `SwarmSortFaunaConfig.asset` ▸ SwarmLoopEvent (emitter); `TandavaSwarmFaunaConfig.asset` ▸ SwarmLoopEvent (emitter); `TandavaSeveringSwarmFaunaConfig.asset` ▸ SwarmLoopEvent (emitter) |
+| Voyages | 36 | `ArkEscortIntro.asset` ▸ goSound (one-shot); `ArkEscortIntro.asset` ▸ openingSound (one-shot); `ArkEscortIntro.asset` ▸ shots[0].Sound (one-shot); `ArkEscortIntro.asset` ▸ shots[1].Sound (one-shot); `ArkEscortIntro.asset` ▸ shots[2].Sound (one-shot); `ArkEscortIntro.asset` ▸ shots[3].Sound (one-shot); `CrystalRunIntro.asset` ▸ goSound (one-shot); `CrystalRunIntro.asset` ▸ openingSound (one-shot); `CrystalRunIntro.asset` ▸ shots[0].Sound (one-shot); `CrystalRunIntro.asset` ▸ shots[1].Sound (one-shot); `CrystalRunIntro.asset` ▸ shots[2].Sound (one-shot); `CrystalRunIntro.asset` ▸ shots[3].Sound (one-shot); `DockOutro.asset` ▸ goSound (one-shot); `DockOutro.asset` ▸ openingSound (one-shot); `DockOutro.asset` ▸ shots[0].Sound (one-shot); `Voyage.asset` ▸ arkHornSound◦ (one-shot); `Voyage.asset` ▸ scoreboardSound◦ (one-shot); `Voyage.asset` ▸ toastEventSound◦ (one-shot); `Voyage.asset` ▸ toastGoodSound◦ (one-shot); `Voyage.asset` ▸ toastThreatSound◦ (one-shot); `VoyageIntroAlreadyFlying.asset` ▸ goSound (one-shot); `VoyageIntroAlreadyFlying.asset` ▸ openingSound (one-shot); `VoyageIntroAlreadyFlying.asset` ▸ shots[0].Sound (one-shot); `VoyageIntroAlreadyFlying.asset` ▸ shots[1].Sound (one-shot); `VoyageIntroAlreadyFlying.asset` ▸ shots[2].Sound (one-shot); `VoyageIntroRollCall.asset` ▸ goSound (one-shot); `VoyageIntroRollCall.asset` ▸ openingSound (one-shot); `VoyageIntroRollCall.asset` ▸ shots[0].Sound (one-shot); `VoyageIntroRollCall.asset` ▸ shots[1].Sound (one-shot); `VoyageIntroRollCall.asset` ▸ shots[2].Sound (one-shot); `VoyageIntroSternWatch.asset` ▸ goSound (one-shot); `VoyageIntroSternWatch.asset` ▸ openingSound (one-shot); `VoyageIntroSternWatch.asset` ▸ shots[0].Sound (one-shot); `VoyageIntroSternWatch.asset` ▸ shots[1].Sound (one-shot); `VoyageIntroSternWatch.asset` ▸ shots[2].Sound (one-shot); `VoyageIntroSternWatch.asset` ▸ shots[3].Sound (one-shot) |
 | Pilots | 18 | `CallsignSet.asset` ▸ callsigns[0].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[10].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[11].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[12].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[13].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[14].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[15].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[16].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[17].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[1].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[2].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[3].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[4].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[5].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[6].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[7].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[8].openSound (one-shot); `CallsignSet.asset` ▸ callsigns[9].openSound (one-shot) |
 | UI | 12 | `ModalWindows.prefab` ▸ onTriggerEvent◦ (one-shot); `ModalWindows.prefab` ▸ onTriggerEvent◦ (one-shot); `ModalWindows.prefab` ▸ onTriggerEvent◦ (one-shot); `ModalWindows.prefab` ▸ onTriggerEvent◦ (one-shot); `ModalWindows.prefab` ▸ onTriggerEvent◦ (one-shot); `ModalWindows.prefab` ▸ targetReachedEvent◦ (one-shot); `ModalWindows.prefab` ▸ targetReachedEvent◦ (one-shot); `ModalWindows.prefab` ▸ targetReachedEvent◦ (one-shot); `ModalWindows.prefab` ▸ targetReachedEvent◦ (one-shot); `ModalWindows.prefab` ▸ targetReachedEvent◦ (one-shot); `Screens.prefab` ▸ onTriggerEvent◦ (one-shot); `Screens.prefab` ▸ targetReachedEvent◦ (one-shot) |
 | Music | 9 | `Soundtrack.asset` ▸ tracks[0].trackEvent (loop); `Soundtrack.asset` ▸ tracks[1].trackEvent (loop); `Soundtrack.asset` ▸ tracks[2].trackEvent (loop); `Soundtrack.asset` ▸ tracks[3].trackEvent (loop); `Soundtrack.asset` ▸ tracks[4].trackEvent (loop); `Soundtrack.asset` ▸ tracks[5].trackEvent (loop); `Soundtrack.asset` ▸ tracks[6].trackEvent (loop); `Soundtrack.asset` ▸ tracks[7].trackEvent (loop); `Soundtrack.asset` ▸ tracks[8].trackEvent (loop) |
-| Thresher | 5 | `MorningStar.prefab` ▸ EventReference (emitter); `Thresher.prefab` ▸ boostLoopEvent (loop); `Thresher.prefab` ▸ leftTriggerEvent (loop); `Thresher.prefab` ▸ leftTriggerReleaseEvent (one-shot); `Thresher.prefab` ▸ rightTriggerReleaseEvent (one-shot) |
+| Mode Breakwater | 8 | `MinigameBreakwater.unity` ▸ bestLapEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ cleanLapEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ doorPassEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ eyeThreadEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ hotEyeThreadEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ lapCompleteEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ missedPortEvent◦ (one-shot); `MinigameBreakwater.unity` ▸ streakCalledEvent◦ (one-shot) |
 | AudioSystem | 2 | `AudioSystem.prefab` ▸ driftEndEvent◦ (one-shot); `AudioSystem.prefab` ▸ driftStartEvent◦ (one-shot) |
+| Thresher | 2 | `MorningStar.prefab` ▸ EventReference (emitter); `Thresher.prefab` ▸ boostLoopEvent (loop) |
 | Goby | 1 | `Goby.prefab` ▸ boostLoopEvent (loop) |
+| Grizzly | 1 | `GrizzlyFlamethrowerAction.asset` ▸ sliceEvent (one-shot) |
+| Mode GrizzlyTime | 1 | `MinigameGrizzlyTime.unity` ▸ kegRammedEvent (one-shot) |
+| Orca | 1 | `OrcaCrewConfig.asset` ▸ chargeRamSound◦ (one-shot) |
 | Serpent | 1 | `Serpent.prefab` ▸ pelletIgniteEvent◦ (one-shot) |
 | Squirrel | 1 | `Squirrel.prefab` ▸ boostLoopEvent (loop) |
 <!-- sound-slots:end -->
