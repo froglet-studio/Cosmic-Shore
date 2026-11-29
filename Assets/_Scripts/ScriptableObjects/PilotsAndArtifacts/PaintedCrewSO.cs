@@ -345,7 +345,35 @@ namespace CosmicShore.ScriptableObjects
             return crew;
         }
 
-        static PilotRecord Mint(Person p, AccountInventory inventory, long nowMs)
+        /// <summary>
+        /// The painted pilot <paramref name="key"/> joins <paramref name="inventory"/>'s crew outside the dealt crew (a join
+        /// request answered, Docs/Voyages/CREW_MORALE.md): minted with <paramref name="origin"/>, which is not
+        /// <see cref="StarterOrigin"/>, so <see cref="Dismiss"/> leaves them, and painted at once. Null when there is no
+        /// such pilot or the crew already holds them.
+        /// </summary>
+        public PilotRecord Join(AccountInventory inventory, string key, long nowMs, string origin)
+        {
+            if (inventory == null || !TryGet(key, out var p) || p.callsign == PilotVision.None) return null;
+            if (inventory.PaintedPilot(key) != null) return null;
+            var pilot = Mint(p, inventory, nowMs, string.IsNullOrEmpty(origin) || origin == StarterOrigin ? "joined" : origin);
+            if (pilot != null) Paint(pilot);
+            return pilot;
+        }
+
+        /// <summary>The keys of every painted pilot <paramref name="inventory"/>'s crew does not hold, into
+        /// <paramref name="into"/> (cleared first), in the asset's order.</summary>
+        public void Outside(AccountInventory inventory, List<string> into)
+        {
+            into.Clear();
+            if (inventory == null || people == null) return;
+            foreach (var p in people)
+                if (p != null && !string.IsNullOrEmpty(p.key) && p.callsign != PilotVision.None && inventory.PaintedPilot(p.key) == null)
+                    into.Add(p.key);
+        }
+
+        static PilotRecord Mint(Person p, AccountInventory inventory, long nowMs) => Mint(p, inventory, nowMs, StarterOrigin);
+
+        static PilotRecord Mint(Person p, AccountInventory inventory, long nowMs, string origin)
         {
             string callsignId = Callsigns.IdOf(p.callsign);
             // The same id in every crew, from the painted pilot's key: a squad or a friend's card names the same person.
@@ -359,7 +387,7 @@ namespace CosmicShore.ScriptableObjects
                     CallsignId = callsignId,
                     GeneratorVersion = PilotGenerator.Version,
                     PaintedKey = p.key,
-                    Origin = StarterOrigin,
+                    Origin = origin,
                     MintedAtMs = nowMs,
                 };
                 if (inventory.Pilot(pilot.Id) != null) continue;

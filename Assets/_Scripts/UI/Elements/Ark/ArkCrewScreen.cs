@@ -53,6 +53,10 @@ namespace CosmicShore.UI
         [Tooltip("How full the morale bar stands for every pilot while morale is not tracked.")]
         [SerializeField, Range(0f, 1f)] private float stubMorale = 0.6f;
 
+        [Header("Crew morale (Docs/Voyages/CREW_MORALE.md)")]
+        [Tooltip("The Crew morale page the button opens over this tab. Empty hides the button.")]
+        [SerializeField] private CrewMoraleScreen morale;
+
         [Header("Words (empty shows nothing)")]
         [Tooltip("Under the callsign. {name}, {given}, {family}.")]
         [SerializeField] private string nameTemplate = "{name}";
@@ -76,6 +80,12 @@ namespace CosmicShore.UI
         [SerializeField] private string moraleCaption = "Morale";
         [Tooltip("Beside the morale caption while morale is a stub.")]
         [SerializeField] private string moraleStubMark = "Not tracked yet";
+        [Tooltip("Beside Morale for a crew pilot: {band} and {morale} (0 to 10).")]
+        [SerializeField] private string moraleTemplate = "{band}  /  {morale} of 10";
+        [Tooltip("Beside Morale for a pilot one reluctant voyage from leaving.")]
+        [SerializeField] private string leavingMark = "Thinking of leaving";
+        [Tooltip("The button that opens the Crew morale page.")]
+        [SerializeField] private string crewMoraleWord = "Crew morale";
         [SerializeField] private string readLoreWord = "Read lore";
         [SerializeField] private string giveWord = "Give to a seat";
         [Tooltip("Opens the pilot's full-screen profile page (Garrett's, section 92.1).")]
@@ -112,7 +122,7 @@ namespace CosmicShore.UI
         Vector2 _fitFor = new(-1f, -1f);
         PilotSceneImage _scene;
 
-        RectTransform _facts, _actions, _give, _lore, _cards;
+        RectTransform _facts, _actions, _give, _lore, _cards, _moraleShade;
         TMP_Text _callsign, _name, _heritage, _faction, _class, _sight, _squad, _moraleMark, _empty, _page;
         TMP_Text _giveCaption, _giveNone, _loreCallsign, _loreName, _loreStory;
         VoyageRing _factionDot;
@@ -154,6 +164,7 @@ namespace CosmicShore.UI
             _giving = false;
             if (!shown)
             {
+                if (morale) morale.Close();     // another tab was picked: the page gives the room back
                 if (_scene) _scene.Release();   // one widescreen picture: out of memory while the tab is not up
                 return;
             }
@@ -164,6 +175,13 @@ namespace CosmicShore.UI
         public bool TryBack()
         {
             if (!_shown) return false;
+            if (morale && morale.IsOpen)
+            {
+                morale.Close();
+                Draw();
+                return true;
+            }
+            if (morale && morale.ClosedFrame == Time.frameCount) return true;   // its own Back closed it this frame
             if (_reading) _reading = false;
             else if (_giving) _giving = false;
             else return false;
@@ -171,9 +189,17 @@ namespace CosmicShore.UI
             return true;
         }
 
-        void OnEnable() => AccountInventoryStore.Changed += Redraw;
+        void OnEnable()
+        {
+            AccountInventoryStore.Changed += Redraw;
+            CrewMoraleStore.Changed += Redraw;
+        }
 
-        void OnDisable() => AccountInventoryStore.Changed -= Redraw;
+        void OnDisable()
+        {
+            AccountInventoryStore.Changed -= Redraw;
+            CrewMoraleStore.Changed -= Redraw;
+        }
 
         void OnDestroy()
         {
@@ -182,6 +208,8 @@ namespace CosmicShore.UI
 
         void Update()
         {
+            if (_moraleShade && _moraleShade.gameObject.activeSelf && !(morale && morale.IsOpen))
+                _moraleShade.gameObject.SetActive(false);
             if (_frame && transform is RectTransform room && room.rect.size != _fitFor)
             {
                 _fitFor = room.rect.size;
@@ -216,6 +244,12 @@ namespace CosmicShore.UI
             VoyageKit.Stretch(scene);
             scene.gameObject.AddComponent<RawImage>().raycastTarget = false;
             _scene = scene.gameObject.AddComponent<PilotSceneImage>();
+
+            // What the Crew morale page stands on while it is open: the pilot's scene, shaded.
+            _moraleShade = VoyageKit.Node("MoraleShade", transform);
+            VoyageKit.Stretch(_moraleShade);
+            VoyageKit.Block(_moraleShade, VoyageKit.Fade(_kit.Popup, 0.9f), hit: true);
+            _moraleShade.gameObject.SetActive(false);
 
             _frame = VoyageKit.Node("CrewScreen", transform);
             VoyageKit.Fit(_frame, Design);
@@ -283,6 +317,8 @@ namespace CosmicShore.UI
             VoyageKit.Block(At("MoraleTrack", 0f, 412f, BarW, BarH, _facts), VoyageKit.Fade(_kit.Sub, 0.35f));
             var fill = At("MoraleFill", 0f, 412f, BarW, BarH, _facts);
             _moraleFill = VoyageKit.Block(fill, VoyageKit.Fade(_kit.Light, 0.85f));
+            if (morale && !string.IsNullOrEmpty(crewMoraleWord))
+                _kit.Quiet(At("CrewMorale", BarW + 20f, 388f, 180f, 40f, _facts), null, crewMoraleWord, OpenMorale);
 
             _actions = At("Actions", Left, Top + 460f, ColW, 52f, _frame);
             _kit.Quiet(At("ReadLore", 0f, 0f, 200f, 52f, _actions), null, readLoreWord, OpenLore);
@@ -425,9 +461,17 @@ namespace CosmicShore.UI
             VoyageKit.Set(_class, Fill(classTemplate, person, row));
             VoyageKit.Set(_sight, string.IsNullOrEmpty(row?.brief) ? string.Empty : Fill(sightTemplate, person, row));
             VoyageKit.Set(_squad, SquadLine(person.Id));
-            VoyageKit.Set(_moraleMark, moraleStubMark);
+            // Their own morale once the crew's is tracked; the stub for anyone the morale state does not hold.
+            var mood = CrewMoraleStore.State.Of(person.Id);
+            bool leaving = mood != null && CrewMorale.ThinkingOfLeaving(mood.Morale);
+            VoyageKit.Set(_moraleMark, mood == null ? moraleStubMark
+                : leaving ? leavingMark
+                : TemplateText.Fill(moraleTemplate, "band", morale ? morale.BandName(CrewMorale.Band(mood.Morale)) : null,
+                    "morale", mood.Morale.ToString(CultureInfo.InvariantCulture)));
+            _moraleMark.color = leaving ? ColorTrace.Retrace(ColorTrace.Ui, VoyageHudColors.ThreatAuthored) : _kit.Cyan;
             var fill = _moraleFill.rectTransform;
-            fill.sizeDelta = new Vector2(BarW * Mathf.Clamp01(stubMorale), fill.sizeDelta.y);
+            float full = mood == null ? Mathf.Clamp01(stubMorale) : mood.Morale / (float)CrewMorale.Max;
+            fill.sizeDelta = new Vector2(BarW * full, fill.sizeDelta.y);
         }
 
         static string IdOf(SquadSlot slot) => PilotLoadoutStore.TryGetPilot(slot.PilotId, out var p) ? p.Id : slot.PilotId;
@@ -567,6 +611,16 @@ namespace CosmicShore.UI
         {
             _reading = false;
             Draw();
+        }
+
+        void OpenMorale()
+        {
+            if (!morale) return;
+            _reading = _giving = false;
+            if (!screenSwitcher) screenSwitcher = FindFirstObjectByType<ScreenSwitcher>(FindObjectsInactive.Include);
+            if (_moraleShade) _moraleShade.gameObject.SetActive(true);
+            morale.transform.SetAsLastSibling();    // over the scene and its shade
+            morale.Open(screenSwitcher, _frame ? _frame.gameObject : null);
         }
 
         void OpenProfile()

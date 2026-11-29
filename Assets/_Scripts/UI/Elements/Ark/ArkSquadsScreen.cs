@@ -19,7 +19,7 @@ namespace CosmicShore.UI
     /// change a seat the same way and every pick saves into the <see cref="SquadBook"/> Voyages sails.
     /// <list type="bullet">
     /// <item><b>Level 1, the squads</b>: one row per saved squad (its name, its domain, its three hulls and their pilots),
-    /// and New squad. Opening a squad makes it the one that sails next; its row is solid cyan (Rev 156 C, section 249).</item>
+    /// and New squad. Opening a squad makes it the one that sails next; its row is solid cyan (Rev 156 C, section 252).</item>
     /// <item><b>Level 2, the seats</b>: the squad's domain (Jade, Ruby or Gold; Blue is not a domain) and its three seats
     /// standing on the hangar's three pads, whose rings take the domain's colour; each seat shows its hull, pilot and
     /// element. Remove squad lives here. Round 3 A (Shombith 2026-11-29, "A is good build A") makes it a live hangar
