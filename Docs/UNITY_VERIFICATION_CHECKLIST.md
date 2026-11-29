@@ -27881,3 +27881,11 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2422: the Vessels page lists every vessel of the archetype, the ones not owned dimmed.
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
+
+## Home's quest card is locked until the quest system is redesigned (2026-11-29, claude/project-thread-c3zkf9)
+
+Reference compile only (0 errors in the changed files); not opened in the Unity editor. Open Menu_Main and play.
+- [ ] Home's quest card shows dimmed, its strip reads "Locked · Coming soon", and hovering or pad focus does not open it.
+- [ ] Clicking it, tapping it or pressing A on it plays the denied sting, shakes nothing open and toasts "Quests are coming soon."; the Quests window never opens.
+- [ ] The Tide card beside it still opens and opens the weekly challenge as before.
+- [ ] Untick ScreenSwitcher's "Quests (locked)" switch in the inspector: the quest card is back to normal and opens the Quests window.
