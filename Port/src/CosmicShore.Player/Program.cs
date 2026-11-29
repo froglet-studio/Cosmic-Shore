@@ -88,6 +88,11 @@ namespace CosmicShore.Player
                     case "--screenshot" when i + 1 < args.Length: screenshot = args[++i]; break;
                     case "--frames" when i + 1 < args.Length: int.TryParse(args[++i], out frames); break;
                     case "--headless": headless = true; break;
+                    case "--no-stereo": PlayerWindow.StartStereo = false; break;
+                    case "--stereo-probe":
+                        StereoProbe.Enabled = true;
+                        if (i + 1 < args.Length && args[i + 1] == "panini") { StereoProbe.Panini = true; i++; }
+                        break;
                     case "--realtime": s_realtime = true; break;
                     case "--diag": PlayerDiagnostics.StartVisible = true; break;
                     case "--render-from" when i + 1 < args.Length: int.TryParse(args[++i], out PlayerWindow.RenderFrom); break;

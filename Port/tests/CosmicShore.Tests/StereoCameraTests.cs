@@ -140,3 +140,23 @@ public class StereoCameraTests : IDisposable
         Assert.False(MakeCamera(0.3f, 10f).stereoEnabled);
     }
 }
+
+public class StereoPostTests
+{
+    [Fact]
+    public void PaniniMagnifiesAHorizontalShift_AtLeastByItsCrop_AndNotAtAllWhenOff()
+    {
+        var off = new CosmicShore.Render.PostSettings { TanHalfFovX = 1.0264f, TanHalfFovY = 0.5774f };
+        Assert.Equal(1f, CosmicShore.Render.PostPass.PaniniParallaxScale(off));
+        float last = 1f;
+        foreach (float d in new[] { 0.1f, 0.4f, 0.8f, 1f })
+        {
+            var on = off;
+            on.Panini = true; on.PaniniDistance = d; on.PaniniCropToFit = 1f;
+            float scale = CosmicShore.Render.PostPass.PaniniParallaxScale(on);
+            Assert.True(scale >= 1f / CosmicShore.Render.PostPass.PaniniCropScale(on) - 1e-3f);   // at least the middle's magnification
+            Assert.True(scale >= last);                                                           // a stronger projection widens it more
+            last = scale;
+        }
+    }
+}

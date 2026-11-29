@@ -87,6 +87,8 @@
   <!-- The desktop player's core, shared verbatim: boot, the frame, the window passes, input, audio. -->
   <ItemGroup>
     <Compile Include="../CosmicShore.Player/PlayerWindow.cs" Link="Player/PlayerWindow.cs" />
+    <Compile Include="../CosmicShore.Player/StereoOutput.cs" Link="Player/StereoOutput.cs" />
+    <Compile Include="../CosmicShore.Player/StereoProbe.cs" Link="Player/StereoProbe.cs" />
     <Compile Include="../CosmicShore.Player/ShaderCheck.cs" Link="Player/ShaderCheck.cs" />
     <Compile Include="../CosmicShore.Player/ShaderGallery.cs" Link="Player/ShaderGallery.cs" />
     <Compile Include="../CosmicShore.Player/ModelViewer.cs" Link="Player/ModelViewer.cs" />
