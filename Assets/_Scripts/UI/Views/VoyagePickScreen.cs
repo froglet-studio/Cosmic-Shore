@@ -53,9 +53,10 @@ namespace CosmicShore.UI
             _kit = kit;
             Root = VoyageKit.Node(name, parent);
             VoyageKit.Stretch(Root);
-            // The page's slot on the page's flat ground, taking every press: Your Ark stays behind it.
-            var plate = kit.RowPicked;
-            VoyageKit.Block(Root, new Color(plate.r, plate.g, plate.b, 1f), hit: true);
+            // No plate of its own: the screen stands on the menu window's own ground, as Your Ark and the quay do, and the
+            // page it opened from is hidden while it is open (Show). An opaque plate here read as a different, boxed-in
+            // background (Shombith, 2026-11-29). A clear block still takes every press.
+            VoyageKit.Block(Root, VoyageKit.Clear, hit: true);
             Frame = VoyageKit.Node("Frame", Root);
             VoyageKit.Fit(Frame, Screen);
 
@@ -210,16 +211,38 @@ namespace CosmicShore.UI
             Cta.interactable = can;
         }
 
-        /// <summary>Open over the page it came from.</summary>
+        readonly List<GameObject> _hidden = new();
+
+        /// <summary>Open in place of the page it came from: the other pages in the slot are switched off (they keep their
+        /// state) until this one closes, so the screen stands on the window's own ground with nothing under it.</summary>
         public void Show()
         {
+            if (!IsOpen)
+            {
+                _hidden.Clear();
+                var parent = Root.parent;
+                for (int i = 0; i < parent.childCount; i++)
+                {
+                    var page = parent.GetChild(i).gameObject;
+                    if (page == Root.gameObject || !page.activeSelf) continue;
+                    page.SetActive(false);
+                    _hidden.Add(page);
+                }
+            }
             Root.gameObject.SetActive(true);
             Root.SetAsLastSibling();
             _fitFor = new Vector2(-1f, -1f);
             Scroll.verticalNormalizedPosition = 1f;
         }
 
-        public void Close() => Root.gameObject.SetActive(false);
+        public void Close()
+        {
+            if (!IsOpen) return;
+            Root.gameObject.SetActive(false);
+            foreach (var page in _hidden)
+                if (page) page.SetActive(true);
+            _hidden.Clear();
+        }
 
         float _viewHeight = GridHeight;
 

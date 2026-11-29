@@ -9569,7 +9569,7 @@ half its panel empty. Every option replaces both pages and adds an archetypes sc
 but do not use leads with this that use the word primary and secondary and tertiary. Use the new frogma v2 board." Redrawn
 on Frogma v2 as Rev 149 (section 241).
 
-## 241. Rev 149 mockups: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary (2026-11-29, awaiting board approval)
+## 241. Rev 149 mockups: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary (2026-11-29, approved, built)
 
 **Asked** (Shombith, 2026-11-29): keep the three-vessel line-up of Your Ark as built; pressing a seat opens Rev 148 B
 (section 240); never "leads with": name archetypes as primary, secondary and tertiary; draw it on Frogma v2.
@@ -9586,4 +9586,26 @@ maps the archive's image ids to their Frogma v2 copies, 15 of them copied over f
 - Pilots: unchanged from Rev 148 B.
 
 **Differs from the build**: the built Vessels page and pilot picker are replaced by these; Your Ark stays as built.
+
+**Approved** (Shombith, 2026-11-29): "Build it now approved".
+
+**Built** (2026-11-29, into `voyages`): `VoyagePickScreen` is the frame the three share (seat and voyage over the heading,
+the top-right tag or line, tabs between LB and RB, a scrolling card grid, the focused one in a 618 x 730 panel at the
+right, Back and the Lime call to action), in the board's own units fitted to the page slot.
+- `VoyageVesselsPage` (rebuilt): tabs Meets the ask / All / Cultivator / Destroyer / Guardian, four cards a row, owned
+  first, then by how fully each meets the seat's ask; the met ring on each card; locked ones dimmed with the lock; the
+  focused vessel with its archetypes as primary, secondary, tertiary, the fit line, its primary's line and counters; the
+  fit meter and pay in the bar. Y or the asked tag opens Every archetype.
+- `VoyagePilotsPage` (rebuilt): tabs For this job (the keen) / All / Crystals / Prisms / Life / Vessels / Paths, six
+  cards a row, keen first and who refuses last; "In this seat" and "In &lt;seat&gt;"; the focused pilot's scene (the
+  callsign's painted scene, else the portrait), callsign and house, quote, mood and why, and what the callsign sees.
+  The rank in a house ("Stow Seasoned") is not drawn: the game keeps no such rank yet.
+- `VoyageArchetypesPage` (new): the three roles by their three archetype cards, the focused one's counters, primary
+  vessels and secondary or tertiary ones; See &lt;archetype&gt; vessels opens Vessels on that role with its primary
+  focused. The quay's See every archetype now opens it (it opened Vessels).
+- Words: `VoyageArchetypesSO.Pick` (`PickWords`); `VoyageQuaySO.Second`/`Third` now read "secondary"/"tertiary", so
+  Your Ark's chip says "half: its secondary".
+- Checked in Amoebius beside the boards (`/mnt/project-files/voyages-rev149/`): all three match the boards' layout and
+  words. Not seen in Amoebius: pressing a seat's hull or face on Your Ark (Amoebius did not take the press on the clear
+  hit area; Change wingmate opened Pilots). Not yet opened in the Unity editor.
 

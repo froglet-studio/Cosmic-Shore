@@ -226,7 +226,7 @@ namespace CosmicShore.UI
                 _askRows.Add(row);
             }
             var see = At("SeeEveryArchetype", Root, SeeX, SeeY, SeeWidth, SeeHeight);
-            _kit.Quiet(see, _words ? _words.SeeClassesKey : null, _words ? _words.SeeClasses : null, _board.BrowseVessels,
+            _kit.Quiet(see, _words ? _words.SeeClassesKey : null, _words ? _words.SeeClasses : null, _board.BrowseArchetypes,
                 out var seeWords);
             if (seeWords) seeWords.fontSize = 15f;
         }

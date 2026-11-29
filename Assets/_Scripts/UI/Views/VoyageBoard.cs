@@ -278,6 +278,13 @@ namespace CosmicShore.UI
             _ark.BrowseVessels(Open, _difficulty);
         }
 
+        /// <summary>Open Every archetype over the quay (See every archetype) for your seat of the open voyage.</summary>
+        public void BrowseArchetypes()
+        {
+            if (Open == null) return;
+            _ark.BrowseArchetypes(Open, _difficulty);
+        }
+
         /// <summary>The words the board's pages share.</summary>
         internal VoyageLines Lines => _lines;
 
