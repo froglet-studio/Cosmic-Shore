@@ -7,8 +7,11 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The fauna attacking the Ark, marked in the world (Frogma Rev 113, Hud; Shombith, 2026-11-16: "red markers on fauna
     /// attacking the Ark - do it"). Each hostile creature inside the Ark's guard radius
-    /// (<see cref="IArkEscortHost.CountThreats"/>, <see cref="ArkEscortPilot.GuardRadius"/>) wears a lit, faceted red
-    /// diamond hovering over it, sized to the creature. When any of them is off screen, a lit red arrow at the screen's
+    /// (<see cref="IArkEscortHost.CountThreats"/>, <see cref="ArkEscortPilot.GuardRadius"/>) carries a red light that
+    /// falls on the Ark's plates it bites. It wears no mark of its own: the red diamond that hovered over each one read in
+    /// play as one of the creature's own prisms gone wrong, a flat salmon tile beside every attacker (Shombith,
+    /// 2026-11-29: "why does the prisms on the fauna look like this ... it's on all fauna"), so the creature shows its own
+    /// prisms and nothing else. When any of them is off screen, a lit red arrow at the screen's
     /// edge, in the world just in front of the camera, points at them, carrying one pip per attacker (up to
     /// <see cref="MaxPips"/>). Both are 3D volumes, never a flat ring or a label (Docs/claude/SHADERS_AND_PERFORMANCE.md,
     /// "In the world, not on the screen" and "Nothing in the world looks flat"). Escort the Ark and a job voyage each own
@@ -17,7 +20,6 @@ namespace CosmicShore.Gameplay
     public sealed class ArkAttackerMarks : MonoBehaviour
     {
         const float RefreshSeconds = 0.25f;
-        const int MaxMarks = 24;
         /// <summary>Red lights at the attackers nearest their marks' order (Rev 114 F1: "their light falls on the Ark's
         /// plates"). Few, because every point light costs each lit object a slot.</summary>
         const int MaxLights = 4;
@@ -34,7 +36,6 @@ namespace CosmicShore.Gameplay
         IArkEscortHost _host;
         System.Func<Ark> _ark;
         readonly List<Fauna> _attackers = new();
-        readonly List<Transform> _marks = new();
         Transform _arrow;
         readonly List<Transform> _pips = new();
         readonly List<Light> _lights = new();
@@ -102,7 +103,7 @@ namespace CosmicShore.Gameplay
                 }
                 else _attackers.Clear();
             }
-            PlaceMarks();
+            PlaceLights();
             PlaceArrow();
         }
 
@@ -117,26 +118,18 @@ namespace CosmicShore.Gameplay
                 if (l) l.color = c;
         }
 
-        /// <summary>A diamond over each live attacker, turning slowly, sized to the creature.</summary>
-        void PlaceMarks()
+        /// <summary>A red light on each of the first <see cref="MaxLights"/> live attackers. No mesh is drawn over the
+        /// creature: its own prisms are its look.</summary>
+        void PlaceLights()
         {
             int n = 0;
-            float spin = Time.time * 90f;
-            for (int i = 0; i < _attackers.Count && n < MaxMarks; i++)
+            for (int i = 0; i < _attackers.Count && n < MaxLights; i++)
             {
                 var f = _attackers[i];
                 if (!f || !f.IsAlivePrey) continue;
-                if (n >= _marks.Count) _marks.Add(Part("Mark", _diamond, transform));
-                var mark = _marks[n++];
-                float size = MarkSize(f);
-                mark.gameObject.SetActive(true);
-                mark.SetPositionAndRotation(f.transform.position + Vector3.up * size * 1.6f, Quaternion.Euler(0f, spin, 0f));
-                mark.localScale = Vector3.one * size;
-                if (n <= MaxLights) PlaceLight(n - 1, f.transform.position, size);
+                PlaceLight(n++, f.transform.position, CreatureSize(f));
             }
-            for (int i = n; i < _marks.Count; i++)
-                if (_marks[i].gameObject.activeSelf) _marks[i].gameObject.SetActive(false);
-            for (int i = Mathf.Min(n, MaxLights); i < _lights.Count; i++)
+            for (int i = n; i < _lights.Count; i++)
                 if (_lights[i] && _lights[i].enabled) _lights[i].enabled = false;
         }
 
@@ -165,7 +158,7 @@ namespace CosmicShore.Gameplay
         public static float LightRange(Vector3 attacker, Vector3 ark, float size) =>
             Mathf.Clamp(Mathf.Max(size * 4f, Vector3.Distance(attacker, ark) * 1.25f), 8f, LightRangeMax);
 
-        static float MarkSize(Fauna f)
+        static float CreatureSize(Fauna f)
         {
             float extent = 4f;
             if (f.TryGetComponent<Renderer>(out var r)) extent = r.bounds.extents.magnitude;

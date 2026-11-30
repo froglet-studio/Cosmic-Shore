@@ -38,21 +38,26 @@ tertiary. Each vessel fills at most one seat, assigned for the best total: squad
 
 ## 3 What each type asks for
 
+Redesigned around the vanilla six on 2026-11-29 (Shombith: "these vessels get their place"; proposal
+https://claude.ai/artifact/WCEwLmCX8kkRbqfPGWMWVp). The six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth,
+Swordfish) are owned from the start in the hangar, and voyages respect the hangar.
+
 | Type | Seats | Why |
 |---|---|---|
-| Salvage `job.salvage.drift` | Nuke, Sapper, Harraser | Hold bursts spill crystal inside wreck mass; rival skimmers |
-| Escort the Ark `escort` | Enhancer, Harraser, Nuke | Fauna and raiders assault the Ark's hull |
-| Bounty `job.bounty.crew` | Harraser, Specialist, Sapper | Silenced escorts cannot wall their Ark; her walled hull |
-| Hold the Core `job.defence.aid` | Pumper, Burster, Sapper | The hold runs on control volume in the nucleus |
+| Salvage `job.salvage.drift` | Nuke, Sapper, Harraser | Nuke cracks wreck mass, Sapper chips it, Harraser silences rival skimmers |
+| Escort the Ark `escort` | Nuke, Sapper, Enhancer | Nuke clears swarms on her hull, Sapper picks off attackers, Enhancer shores up her prisms |
+| Bounty `job.bounty.crew` | Harraser, Sapper, Nuke | Silenced escorts cannot wall her, Sapper wears the hull, Nuke breaks it while open |
+| Hold the Core `job.defence.aid` | Pumper, Sapper, Nuke | Pumper fills the nucleus, Sapper strips the retake crew, Nuke breaks the waves |
 
-Every starter (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish) is a full seat on at least one type (the
-generator fails otherwise). With starters only the best fit is 2.5 on Salvage and 2 elsewhere. No starter is a
-Guardian primary, and no vessel is a Zoner, so Zoner is in no ask.
+The generator fails when the best trio of the six fits a type under 2.5, when the default line-up (Sparrow, Squirrel,
+Dolphin) fits one under 2, or when a starter is a full seat nowhere. Fits: Salvage 2.5 (default 2.5), Escort 2.5
+(default 2, Tiger Moth makes 2.5), Bounty 2.5 (2.5), Hold 3 (3). Specialist and Burster are in no ask for now; Zoner
+still has no vessel.
 
 ## 4 Counters
 
 A named voyage that meets a crew swaps its third seat for a counter of the crew's lead hull (its first hull's primary):
-the counter most vessels hold as primary, a tie to the archetype order, one already asked for passing to the next.
+the counter most vessels hold as primary, a tie to the archetype order, one already asked for passing to the next, and only a counter one of the six holds (primary or lesser), so the vanilla squad can always meet it.
 Bounty crews are the rivals' hulls (`voyage_slice.json` `rivals[].hulls`). Hold the Core voyages now name their retake
 crew (`HOLD_CREWS` in the generator, `VoyageAsk.CrewHulls`), and `VoyageRun.Core.SendRetake` sends those hulls in that
 order instead of the toy's one list. The giver's line is `CounterReason(voyageId)` ("The Quiet Spear fly Sappers.

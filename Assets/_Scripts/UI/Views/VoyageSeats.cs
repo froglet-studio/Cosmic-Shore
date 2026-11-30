@@ -13,7 +13,7 @@ namespace CosmicShore.UI
     /// may take for its vessel, pilot, element and artifact, and the one way a seat changes. Shared by the squad screen
     /// (<see cref="VoyageSquadDeck"/>), the squads on the voyage screen (<see cref="VoyageBoard"/>) and the Saga tab's
     /// column (<see cref="VoyageSquadColumn"/>), so all three keep the same rules.
-    /// <para>The squads are the Ark's (<see cref="SquadBook"/>) under the Ark's rules (<c>SquadsPage</c>): your own seat,
+    /// <para>The squads are the Ark's (<see cref="SquadBook"/>) under the Ark's rules (<see cref="CanEdit"/>): your own seat,
     /// and the AI or open seats of a squad you made; a pilot flies one seat, so taking one who flies another seat swaps
     /// them (<see cref="SavedSquad.KeepCardsOwn"/>); every vessel keeps a pilot (<see cref="SavedSquad.FillPilots"/>).</para>
     /// </summary>

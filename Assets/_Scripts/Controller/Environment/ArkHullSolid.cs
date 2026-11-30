@@ -128,23 +128,58 @@ namespace CosmicShore.Gameplay
         /// comes within <paramref name="margin"/> of <paramref name="shape"/>'s surface: 1 when the whole move is clear, else
         /// the share of it (0..1) at the last clear point. Traced in steps no longer than the clearance itself, so a wall
         /// thinner than one frame's travel still stops the vessel.
+        ///
+        /// A move that STARTS inside the margin (a vessel resting on the hull, held there a hair short of it last frame, or
+        /// a pod turned into it) is stopped only where it goes deeper than it started, by more than <see cref="Skin"/>: it
+        /// may slide along the hull or leave it. Where a step does cross the stop, the point is found between the last clear
+        /// step and that one (<see cref="RefineSteps"/> halvings), so a glancing slide keeps the part of its move that is
+        /// clear instead of losing the whole of a <see cref="MinTraceStep"/>.
+        ///
+        /// Before 2026-11-28 a move that started inside the margin was stopped at its start, and a blocked step gave back
+        /// only the last whole step: a vessel that touched the hull was frozen where it was on most frames it touched (the
+        /// "vessels get stuck" of Shombith's playtest). A flight simulation over the round Ark (260 vessels, four speeds)
+        /// measured 98.5% of the frames a vessel glanced along the hull stalled, and 19.6% after, all at the steps where
+        /// it flies into a face.
         /// </summary>
         public static float FirstContact(ArkHullShape shape, Quaternion pods, Vector3 from, Vector3 to, float margin)
         {
             var move = to - from;
             float length = move.magnitude;
             if (length < 1e-5f) return 1f;
+            float d0 = DistanceOf(shape, from, pods);
+            float stop = Mathf.Min(margin, d0 - Skin);   // a start on (or a hair off) the margin may slide along it
             float s = 0f, clear = 0f;
             for (int i = 0; i < MaxTraceSteps && s < length; i++)
             {
-                float d = DistanceOf(shape, from + move * (s / length), pods);
-                if (d < margin) return s > 0f ? clear / length : 0f;
+                float d = i == 0 ? d0 : DistanceOf(shape, from + move * (s / length), pods);
+                if (d < stop) return s > 0f ? Refine(shape, pods, from, move, length, clear, s, stop) : 0f;
                 clear = s;
-                s += Mathf.Max(d - margin, MinTraceStep);
+                s += Mathf.Max(d - stop, MinTraceStep);
             }
-            if (DistanceOf(shape, to, pods) < margin) return clear / length;
+            if (DistanceOf(shape, to, pods) < stop) return Refine(shape, pods, from, move, length, clear, length, stop);
             return 1f;
         }
+
+        const int RefineSteps = 5;
+
+        /// <summary>The furthest point between <paramref name="clear"/> (clear) and <paramref name="blocked"/> (past the
+        /// stop) that is still clear, as a share of the move, by halving.</summary>
+        static float Refine(ArkHullShape shape, Quaternion pods, Vector3 from, Vector3 move, float length, float clear,
+            float blocked, float stop)
+        {
+            for (int k = 0; k < RefineSteps; k++)
+            {
+                float mid = 0.5f * (clear + blocked);
+                if (DistanceOf(shape, from + move * (mid / length), pods) >= stop) clear = mid;
+                else blocked = mid;
+            }
+            return clear / length;
+        }
+
+        /// <summary>Model units: how much deeper than its start a move that begins inside the margin may go before it is
+        /// stopped, and how far past the margin a vessel pushed out of the hull is set (twice this), so a hold-out never
+        /// leaves it a float's width inside the margin.</summary>
+        public const float Skin = 0.02f;
 
         /// <summary>This Ark's signed distance now (Ark local, scale 1): its model's shape, the round Ark's pods where
         /// they have turned to.</summary>
@@ -490,7 +525,7 @@ namespace CosmicShore.Gameplay
                 Remember(vessel, local, stationary);
                 return;
             }
-            float push = Mathf.Min(margin - d, MaxPushPerFrame / unit);
+            float push = Mathf.Min(margin - d + 2f * Skin, MaxPushPerFrame / unit);   // set clear of the margin, not on it
             var worldN = arkT.TransformDirection(n).normalized;
             t.position += worldN * (push * unit);
             Contacts++;

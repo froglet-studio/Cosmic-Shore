@@ -385,6 +385,52 @@ namespace CosmicShore.UI
             _laidFor = new Vector2(-1f, -1f);
         }
 
+        // The map while the voyage page has it (Frogma Rev 152 B), and the view the quay had, to give back.
+        RectTransform _lentTo;
+        int _lentIndex;
+        Vector2 _lentCentre;
+        float _lentLy;
+
+        /// <summary>
+        /// Lend the live map to <paramref name="host"/> (the voyage page's figure, Frogma Rev 152 B: "the actual location
+        /// where we are travelling"): the one map moves there, flat and without the table's rim, until
+        /// <see cref="Reclaim"/> brings it back to the table on the view it had. Null when there is no map yet.
+        /// </summary>
+        public VoyageMapGraphic Lend(RectTransform host)
+        {
+            if (!_map || !_mapHost || !host) return null;
+            if (_lentTo == host) return _map;
+            if (!_lentTo)
+            {
+                _lentIndex = _mapHost.GetSiblingIndex();
+                _lentCentre = _map.ViewCentre;
+                _lentLy = _map.ViewLy;
+            }
+            _lentTo = host;
+            _mapHost.SetParent(host, false);
+            VoyageKit.Stretch(_mapHost);
+            _mapHost.SetAsFirstSibling();
+            VoyageKit.Stretch(_map.rectTransform);
+            if (_tilt) _tilt.Angle = 0f;
+            if (_rim) _rim.enabled = false;
+            _map.Redraw();
+            return _map;
+        }
+
+        /// <summary>Bring the lent map back to the table, on the view it had when it was lent.</summary>
+        public void Reclaim()
+        {
+            if (!_lentTo) return;
+            _lentTo = null;
+            if (!_mapHost) return;
+            var parent = _column ? _column : _table;
+            _mapHost.SetParent(parent, false);
+            _mapHost.SetSiblingIndex(Mathf.Min(_lentIndex, parent.childCount - 1));
+            if (_rim) _rim.enabled = true;
+            _laidFor = new Vector2(-1f, -1f);
+            if (_map && _lentLy > 0f) _map.ViewAt(_lentCentre, _lentLy);
+        }
+
         // The table's front face is the side view alone (Rev 111 Full): no caption line across it.
         void Uncaption()
         {
@@ -441,6 +487,7 @@ namespace CosmicShore.UI
         {
             var offer = _open >= 0 && _open < _offers.Count ? _offers[_open] : null;
             _quay.LiveMap = _map && _map.Chart != null;
+            if (_map && _map.Style) _quay.RouteColor = _map.Style.RouteColor;
             _quay.Draw(_offers, _open, _board.Difficulty);
             _fullLayer.Draw(_offers, _open, _board.Difficulty, _map);
             if (offer == null) return;
@@ -774,6 +821,21 @@ namespace CosmicShore.UI
             Layout();
             MarkTier();
             if (_map) _fullLayer.Follow(_map, Project);
+            // The quay's route rides the live map in the window and fades as the full screen opens.
+            if (_map) _quay.Route.Tick(ProjectChart, 1f - _fullT);
+        }
+
+        /// <summary>Where map point <paramref name="mapPoint"/> is seen in the quay's chart, its units from its top left.</summary>
+        bool ProjectChart(Vector2 mapPoint, out Vector2 at)
+        {
+            at = default;
+            var chart = _quay.ChartTransform;
+            if (!_map || !chart) return false;
+            var seen = _map.SeenAt(_map.RectPointOf(mapPoint), out _);
+            Vector2 local = chart.InverseTransformPoint(_map.rectTransform.TransformPoint(seen));
+            var r = chart.rect;
+            at = new Vector2(local.x - r.xMin, r.yMax - local.y);
+            return true;
         }
 
         /// <summary>Where flat map point <paramref name="flat"/> is seen, in the full-screen layer's units from its top left.</summary>
@@ -915,7 +977,8 @@ namespace CosmicShore.UI
         /// which fades as the table opens to full screen.</summary>
         void LayoutTable(Vector2 size, float e)
         {
-            if (!_mapHost) return;
+            // The voyage page has the map (Lend): it lies in that page's figure until it comes back.
+            if (!_mapHost || _lentTo) return;
             // The quay's chart lies flat (Rev 134 Board B): no side view under it.
             float edge = 0f;
             float seen = Mathf.Max(1f, size.y - edge);

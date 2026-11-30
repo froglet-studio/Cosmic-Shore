@@ -260,12 +260,6 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The card's line (tokens {legs}, {difficulty}).")]
         [TextArea] string cardLine = "Take any three vessels and see the Ark through {legs} worlds of the HyperSea.";
 
-        [SerializeField, Tooltip("The card's button that lowers the difficulty.")]
-        string lowerLabel = "<";
-
-        [SerializeField, Tooltip("The card's button that raises the difficulty.")]
-        string raiseLabel = ">";
-
         [SerializeField, Tooltip("When the Ark sets sail (tokens {legs}, {difficulty}).")]
         [TextArea] string departLine = "ESCORT THE ARK THROUGH {legs} WORLDS";
 
@@ -337,8 +331,6 @@ namespace CosmicShore.ScriptableObjects
         public string VoyageName => voyageName;
         public string CardTitle => cardTitle;
         public string CardLine => cardLine;
-        public string LowerLabel => lowerLabel;
-        public string RaiseLabel => raiseLabel;
         public string DepartLine => departLine;
         public string SurvivedLine => survivedLine;
         public string FallenLine => fallenLine;

@@ -24,36 +24,54 @@ MonoBehaviour:
     - Keeps rival skimmers off the field.
   - Job: escort
     Seats:
-    - 9
-    - 7
     - 6
+    - 4
+    - 9
     Reasons:
+    - Clears an assault off her hull in one blow.
+    - Picks off what comes for her one by one.
     - Shores up the prisms round the Ark.
-    - Silences what comes for her hull.
-    - Clears an assault before it lands.
   - Job: job.bounty.crew
     Seats:
     - 7
-    - 5
     - 4
+    - 6
     Reasons:
     - Silenced escorts cannot wall their Ark.
-    - Breaks the walled hull.
-    - Strips the crew's mass as they run.
+    - Wears her walled hull down.
+    - Breaks her hull while she is open.
   - Job: job.defence.aid
     Seats:
     - 1
-    - 3
     - 4
+    - 6
     Reasons:
     - The hold runs on your volume in the nucleus.
-    - Takes the core back in one surge.
     - Clears their mass off the core.
+    - Breaks each wave before it reaches the Ark.
+  - Job: job.heist.heart
+    Seats:
+    - 4
+    - 7
+    - 6
+    Reasons:
+    - Slips into her well and out again with the heart.
+    - Silences the crew that hunts the carrier.
+    - Clears her escorts off the carrier in one blow.
+  - Job: job.hunt.kaiju
+    Seats:
+    - 1
+    - 4
+    - 6
+    Reasons:
+    - Lays the long trail it chases off her hull.
+    - Wears its body down plate by plate.
+    - Breaks it when it turns to fight.
   voyageAsks:
   - Voyage: voyage.bounty.spear
     Seats:
     - 7
-    - 5
+    - 4
     - 2
     Crew: The Quiet Spear
     CrewHulls:
@@ -65,7 +83,7 @@ MonoBehaviour:
   - Voyage: voyage.bounty.tide
     Seats:
     - 7
-    - 5
+    - 4
     - 6
     Crew: Black Tide
     CrewHulls:
@@ -77,19 +95,19 @@ MonoBehaviour:
   - Voyage: voyage.bounty.grin
     Seats:
     - 7
-    - 5
-    - 3
+    - 4
+    - 9
     Crew: The Rusted Grin
     CrewHulls:
     - 2
     - 7
     - 3
     Threat: 6
-    Countered: 3
+    Countered: 9
   - Voyage: voyage.hold.ironmouth
     Seats:
     - 1
-    - 3
+    - 4
     - 2
     Crew: the Ironmouth breakers
     CrewHulls:
@@ -101,7 +119,7 @@ MonoBehaviour:
   - Voyage: voyage.hold.ninefold
     Seats:
     - 1
-    - 3
+    - 4
     - 2
     Crew: the Ninefold host
     CrewHulls:
@@ -110,6 +128,30 @@ MonoBehaviour:
     - 1
     Threat: 5
     Countered: 2
+  - Voyage: voyage.heist.undertow
+    Seats:
+    - 4
+    - 7
+    - 6
+    Crew: Black Tide
+    CrewHulls:
+    - 7
+    - 11
+    - 6
+    Threat: 2
+    Countered: 6
+  - Voyage: voyage.heist.oldjaw
+    Seats:
+    - 4
+    - 7
+    - 9
+    Crew: The Rusted Grin
+    CrewHulls:
+    - 2
+    - 7
+    - 3
+    Threat: 6
+    Countered: 9
   starters:
   - 6
   - 11

@@ -119,6 +119,23 @@ Since 2026-11-26 (Shombith: "I can literally go inside the ark's model while boo
   (`Slide`, traced again so it cannot cross a corner). The nose turns along the hull only on a real contact or push,
   no longer every frame it flies near the plating.
 
+Since 2026-11-28 (Shombith: "the arks collider is completely messed up, vessels get stuck in etc."):
+
+- The slide never ran. A vessel the hold-out had pushed out was left on the margin, and as often as not a float's width
+  inside it; the next frame's sweep started inside the margin and stopped the move at its start, so the vessel was
+  frozen where it was. And a glancing slide whose first trace step (0.25) already crossed the margin gave back
+  nothing. Now a move that starts inside the margin is stopped only where it goes `Skin` (0.02) deeper than it started,
+  a blocked step is narrowed by halving to the furthest clear point (`Refine`), and a push sets the vessel `2 Skin` past
+  the margin.
+- The groove under the front gate (between the mouth's deck stack and the gate's slabs, closed by the back wall) is
+  solid to the gate's far face: a dead end two hulls deep and one wide.
+- Measured outside Unity in a flight simulation of the real `ArkRoundSolid` and the hold-out's trace (260 vessels at
+  four speeds, round the Ark and down the tube, the pods turning): of the frames a vessel met the hull at a glance,
+  98.5% stalled before and 19.6% after, all of them at the steps where it flies into a face (the hull's head over the
+  first deck, the deck steps). Frames stalled flying down the tube: 11,610 before, 160 after. No vessel ended a frame
+  inside the hull in either. There is no pocket of open water a vessel cannot leave (a flood fill of the solid at
+  0.6 artifact units).
+
 The see-through hull (option C on the concept page, PR #2410) was built and taken out the same day: Shombith, "C is
 not good". The tube stays opaque; the bigger Ark (B) is what lets the camera follow a vessel inside.
 

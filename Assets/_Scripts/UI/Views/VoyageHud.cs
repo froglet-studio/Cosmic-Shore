@@ -252,7 +252,8 @@ namespace CosmicShore.UI
             bool good = raid && o.Target > 0 && o.Done >= o.Target && !hot;
 
             // The crystals aboard against the goal, what you carry beside them (no count on an escort: its score is the hull).
-            bool count = o.Goal is not (VoyageObjective.Kind.Escort or VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty)
+            bool count = o.Goal is not (VoyageObjective.Kind.Escort or VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty
+                                        or VoyageObjective.Kind.Heist or VoyageObjective.Kind.Leviathan)
                          && o.Target > 0;
             _countGroup.gameObject.SetActive(count);
             var countInk = good ? Lime : _kit.Light;
@@ -368,7 +369,8 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Escort => string.IsNullOrEmpty(o.Name)
                 ? TemplateText.Fill(lines.ObjectiveEscortKicker, "difficulty", o.Difficulty.ToString())
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
-            VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty =>
+            VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
+                or VoyageObjective.Kind.Leviathan =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -383,6 +385,8 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.CoreHold => TemplateText.Fill(lines.ObjectiveCoreGoal, "to", o.To,
                 "goal", VoyageHudColors.Clock(o.HoldGoal)),
             VoyageObjective.Kind.Bounty => TemplateText.Fill(lines.ObjectiveBountyGoal, "rival", o.Rival, "to", o.To),
+            VoyageObjective.Kind.Heist => TemplateText.Fill(lines.ObjectiveHeistGoal, "ark", o.RivalArk, "to", o.To),
+            VoyageObjective.Kind.Leviathan => TemplateText.Fill(lines.ObjectiveLeviathanGoal, "kaiju", o.Kaiju, "to", o.To),
             _ => string.Empty,
         };
 
@@ -394,7 +398,8 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Escort => string.IsNullOrEmpty(o.Name)
                 ? lines.ObjectiveStripEscort
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
-            VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty =>
+            VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
+                or VoyageObjective.Kind.Leviathan =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -411,6 +416,11 @@ namespace CosmicShore.UI
                 TemplateText.Fill(lines.ObjectiveBountyFigure, "count", o.RivalSilenced.ToString(), "total", o.RivalEscorts.ToString()),
             VoyageObjective.Kind.Bounty when o.RivalMet => TemplateText.Fill(lines.ObjectiveBountyArkFigure,
                 "hull", Percent(o.RivalHull), "breaks", Percent(o.RivalBreakAt)),
+            VoyageObjective.Kind.Heist when o.RivalMet && o.Heart == VoyageHeist.Phase.Guarded =>
+                TemplateText.Fill(lines.ObjectiveHeistFigure, "time", VoyageHudColors.Clock(o.RivalLeft)),
+            VoyageObjective.Kind.Heist when o.RivalMet => lines.ObjectiveHeistFigureOut,
+            VoyageObjective.Kind.Leviathan when o.KaijuOut =>
+                TemplateText.Fill(lines.ObjectiveLeviathanFigure, "share", Percent(o.KaijuLuredShare)),
             _ => TemplateText.Fill(lines.ObjectiveStripHull, "hull", Percent(o.Hull)),
         };
 
@@ -464,6 +474,10 @@ namespace CosmicShore.UI
                 return CoreLine(lines, o);
             if (o.Goal == VoyageObjective.Kind.Bounty && o.Assault != ArkAssaultPhase.Active)
                 return BountyLine(lines, o);
+            if (o.Goal == VoyageObjective.Kind.Heist && o.Assault != ArkAssaultPhase.Active)
+                return HeistLine(lines, o);
+            if (o.Goal == VoyageObjective.Kind.Leviathan)
+                return LeviathanLine(lines, o);
             if (o.Goal == VoyageObjective.Kind.SailingHome && o.Assault != ArkAssaultPhase.Active)
             {
                 string leak = LeakLine(lines, o);
@@ -504,6 +518,33 @@ namespace CosmicShore.UI
                     "time", VoyageHudColors.Clock(Mathf.Ceil(o.RivalOpenSeconds))), false);
             return (TemplateText.Fill(lines.ObjectiveBountyArk, "ark", o.RivalArk, "count", o.RivalSilenced.ToString(),
                 "total", o.RivalEscorts.ToString(), "time", time), late);
+        }
+
+        /// <summary>The Heist's strip line: the rival Ark to reach; then her heart in her (her clock, red in its last
+        /// fifteen seconds), carried (by you, a call to fly; by another seat, cover them), or loose (a threat).</summary>
+        public static (string line, bool threat) HeistLine(VoyageLines lines, in VoyageObjective o)
+        {
+            if (!o.RivalMet) return (TemplateText.Fill(lines.ObjectiveHeistReach, "ark", o.RivalArk, "to", o.To), false);
+            return o.Heart switch
+            {
+                VoyageHeist.Phase.Carried when o.CarrierIsYou => (lines.ObjectiveHeistCarriedYou, false),
+                VoyageHeist.Phase.Carried => (TemplateText.Fill(lines.ObjectiveHeistCarried, "name", o.Carrier), false),
+                VoyageHeist.Phase.Loose => (TemplateText.Fill(lines.ObjectiveHeistLoose,
+                    "time", VoyageHudColors.Clock(Mathf.Ceil(o.HeartReturnLeft))), true),
+                _ => (TemplateText.Fill(lines.ObjectiveHeistGuarded, "ark", o.RivalArk,
+                    "time", VoyageHudColors.Clock(o.RivalLeft)), o.RivalLeft <= 15f),
+            };
+        }
+
+        /// <summary>The Leviathan's strip line: waking; luring (it chases your trail) or on her hull (a threat); cornered,
+        /// its clock (red in its last fifteen seconds).</summary>
+        public static (string line, bool threat) LeviathanLine(VoyageLines lines, in VoyageObjective o)
+        {
+            if (o.KaijuCornered)
+                return (TemplateText.Fill(lines.ObjectiveLeviathanCornered, "kaiju", o.Kaiju,
+                    "time", VoyageHudColors.Clock(o.KaijuLeft)), o.KaijuLeft <= 15f);
+            if (!o.KaijuOut) return (TemplateText.Fill(lines.ObjectiveLeviathanWaking, "kaiju", o.Kaiju), false);
+            return o.KaijuLured ? (lines.ObjectiveLeviathanLured, false) : (lines.ObjectiveLeviathanHull, true);
         }
 
         /// <summary>A stop's name on the route: its own name (an escort's worlds), the destination's for the last stop of
@@ -620,7 +661,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>The pad and the keyboard press the drawn keycaps: A or Enter for the call to action, B or Escape for
-        /// Finish.</summary>
+        /// Finish, X for Finish here.</summary>
         void Update()
         {
             var b = _shown;
@@ -628,7 +669,9 @@ namespace CosmicShore.UI
             var pad = Gamepad.current;
             var keys = Keyboard.current;
             bool a = pad != null && pad.buttonSouth.wasPressedThisFrame || keys != null && keys.enterKey.wasPressedThisFrame;
-            bool back = pad != null && pad.buttonEast.wasPressedThisFrame || keys != null && keys.escapeKey.wasPressedThisFrame;
+            // The drawn keycaps' letters work on a keyboard too (Shombith pressed B for Finish and nothing happened).
+            bool back = pad != null && pad.buttonEast.wasPressedThisFrame
+                        || keys != null && (keys.escapeKey.wasPressedThisFrame || keys.bKey.wasPressedThisFrame);
             bool x = pad != null && pad.buttonWest.wasPressedThisFrame || keys != null && keys.xKey.wasPressedThisFrame;
             var backTo = b.Finish ?? (b.TryAgain != null ? b.Close : null);
             if (a) VoyageScoreboard.Choose(b.Venture ?? b.TryAgain ?? b.Close ?? b.Finish);
@@ -691,6 +734,10 @@ namespace CosmicShore.UI
                     "to", b.To),
                 VoyageScoreboard.Kind.Bounty => TemplateText.Fill(b.Succeeded ? _lines.ScoreBountyTitle : _lines.ScoreBountyLostTitle,
                     "rival", b.Rival),
+                VoyageScoreboard.Kind.Heist => TemplateText.Fill(b.Succeeded ? _lines.ScoreHeistTitle : _lines.ScoreHeistLostTitle,
+                    "ark", b.RivalArk),
+                VoyageScoreboard.Kind.Leviathan => TemplateText.Fill(b.Succeeded ? _lines.ScoreLeviathanTitle
+                    : _lines.ScoreLeviathanLostTitle, "kaiju", b.Kaiju),
                 _ => _lines.ScoreLostTitle,
             };
             string stats = b.Board switch
@@ -714,6 +761,10 @@ namespace CosmicShore.UI
                         VoyageBountyFight.Outcome.Broken => _lines.ScoreBountyBroken,
                         _ => _lines.ScoreBountyEscaped,
                     }, "time", time),
+                VoyageScoreboard.Kind.Heist => TemplateText.Fill(_lines.ScoreHeistStats, "name", b.Name,
+                    "grabs", b.Grabs.ToString(), "drops", b.Drops.ToString(), "time", time),
+                VoyageScoreboard.Kind.Leviathan => TemplateText.Fill(_lines.ScoreLeviathanStats, "name", b.Name,
+                    "share", Mathf.RoundToInt(b.Lured * 100f).ToString(), "time", time),
                 _ => string.Empty,
             };
             _kit.Text(head, 60, _kit.Light, TextAlignmentOptions.Center).text = title;
@@ -809,7 +860,7 @@ namespace CosmicShore.UI
             VoyageHudColors.SetBreach(breach, b.Breach);
 
             if (b.Pay > 0 || b.Board is VoyageScoreboard.Kind.CrystalRun or VoyageScoreboard.Kind.Escort or VoyageScoreboard.Kind.CoreHold
-                    or VoyageScoreboard.Kind.Bounty)
+                    or VoyageScoreboard.Kind.Bounty or VoyageScoreboard.Kind.Heist or VoyageScoreboard.Kind.Leviathan)
                 Tile(tiles, b.Board == VoyageScoreboard.Kind.Escort
                         ? TemplateText.Fill(_lines.ScoreEscortPay, "difficulty", b.Difficulty.ToString())
                         : _lines.ScorePay,
@@ -902,6 +953,10 @@ namespace CosmicShore.UI
                     ? TemplateText.Fill(_lines.ScoreVentureCore, "cells", b.NextCells.ToString())
                     : b.Board == VoyageScoreboard.Kind.Bounty
                     ? TemplateText.Fill(_lines.ScoreVentureBounty, "cells", b.NextCells.ToString())
+                    : b.Board == VoyageScoreboard.Kind.Heist
+                    ? TemplateText.Fill(_lines.ScoreVentureHeist, "cells", b.NextCells.ToString())
+                    : b.Board == VoyageScoreboard.Kind.Leviathan
+                    ? TemplateText.Fill(_lines.ScoreVentureLeviathan, "cells", b.NextCells.ToString())
                     : TemplateText.Fill(_lines.ScoreVentureRaid, "goal", b.NextGoal.ToString(), "cells", b.NextCells.ToString());
                 Caption(frame, both ? x : 0f, captionY, both ? ButtonWidth + 60f : 1920f, line,
                     both ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);

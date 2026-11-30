@@ -1,0 +1,15 @@
+{
+  "id": "2026-11-29-the-converter-camera-now-frames-the-comb-006aaa",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-11-29T20:01:17+00:00",
+  "area": "the Ark converter's live combine and the pilot crew/profile page",
+  "summary": "The converter camera now frames the combine inside a clear area left of a new Combine panel (balances, Make amount with - and +, CONVERT spends the amount), and the Ark's Pilots tab is the pilot's full-screen scene (ArkCrewScreen); the PDA crew page is deleted, your profile page is still opened by its Full profile button.",
+  "why": "Shombith's Round 2 picks (MENU_REDESIGN_B section 248): no crystal may clip under the UI, and the PDA was dropped.",
+  "branch": "claude/project-thread-fz6xbi",
+  "commit": "d90b9698c",
+  "paths": [
+    "Assets/_Scripts/UI/Elements/Ark/ArkCrewScreen.cs",
+    "Assets/_Scripts/UI/Elements/ElementalConverterView.cs"
+  ]
+}

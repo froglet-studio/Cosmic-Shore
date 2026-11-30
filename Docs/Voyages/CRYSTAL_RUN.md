@@ -80,8 +80,10 @@ No XP, rank bar or pilot trust on the rewards (Shombith, 2026-11-16: not needed)
 
 ## 4.1 The fauna attacking the Ark
 
-Every hostile creature inside the Ark's guard radius (the escort's `CountThreats`, both voyages) wears a lit, faceted
-red diamond hovering over it, sized to the creature. When any is off screen, a lit red arrow stands at the screen's
+Every hostile creature inside the Ark's guard radius (the escort's `CountThreats`, both voyages) carries a red light
+that falls on the Ark's plates it bites (the nearest four). It wears no mark of its own: the red diamond that hovered
+over each attacker until 2026-11-29 read in play as a flat salmon tile, one of the creature's own prisms gone wrong
+(Shombith: "why does the prisms on the fauna look like this"), so it was taken out. When any is off screen, a lit red arrow stands at the screen's
 edge, in the world just in front of the camera, pointing at the nearest, with one pip per attacker off screen (up to
 six). Both are 3D volumes, never a flat ring or a label (`Docs/claude/SHADERS_AND_PERFORMANCE.md`, "In the world, not
 on the screen"). `ArkAttackerMarks`; the colour is Rev 113's breach red, traced.
