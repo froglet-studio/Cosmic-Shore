@@ -165,8 +165,12 @@ not worse than before.
 **Painting SHARE** downloads the viewer `.html` (`Plugins/WebGL/FrogletDownload.jslib`); a WebGL player has no share
 sheet, and its files live in IndexedDB.
 
-**Audio (FMOD).** The WebGL node inherits the Default settings, like every shipping platform, and Unity 6 links
-`html5/lib/3.1.39`. Banks load asynchronously from StreamingAssets, so the toybox waits on "Loading sound…" (up to
+**Audio (FMOD).** The WebGL node inherits the Default settings except its DSP buffer (4096 x 4, set 2026-11-30), and
+Unity 6 links `html5/lib/3.1.39`. Why the buffer: without cross-origin isolation FMOD's HTML5 output is an AudioWorklet holding only TWO buffers of one
+DSP block each, refilled by a message the main thread answers between frames. At FMOD's default block (1024 samples,
+21 ms at 48 kHz) any frame over 21 ms (under ~48 fps, normal for the browser build) let the worklet replay the stale
+buffer, which is the buzzing, broken sound 0.3.0-web2 shipped with. 4096 tolerates frames up to ~85 ms (about 12 fps)
+for ~85-170 ms of latency. If sound still breaks up, raise it; if SFX feel late on a fast machine, try 2048. Banks load asynchronously from StreamingAssets, so the toybox waits on "Loading sound…" (up to
 90 s) before the menu: an event created before its bank arrives fails once and stays silent. FMOD resumes the
 browser's audio only on click and touch; `WebAudioResume` + `FrogletAudioResume.jslib` add a key press. Open idea:
 FADPCM web banks, since Vorbis decodes on the main thread.
