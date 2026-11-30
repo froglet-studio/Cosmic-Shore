@@ -28432,3 +28432,19 @@ client were joined afterwards.
 
 - [ ] Editor as host, a build of the same commit as client: start a game the errors came from. The client spawns in; no "hash was not found" on either side.
 - [ ] Open one fixed scene (for example MinigameBends) in the editor and save: `git diff` shows no change to a `GlobalObjectIdHash` line.
+
+## Kit labels are not laid out again on every theme repaint (2026-12-01, Ys-bleeding-edge)
+
+`KitText.Apply` wrote the role's font size on every call. On a label auto-size had shrunk, TMP's setter saw a different
+number and marked the label changed, so it was laid out again from the top. The theme sweep calls Apply on every label
+of a canvas whenever that canvas gains or loses a child. Found with a probe in a built player: in the menu's first
+frames 538 auto-sized labels were regenerated with no change to their text, colour, size or font size. Apply now leaves
+the font size alone while auto-size is on and staying on (TMP's layout starts from the base size clamped to min and
+max, so the write changed nothing it draws). **Not compiled and not measured:** the editor was closed and the build
+worktree was in use when this was committed.
+
+- [ ] The project compiles (three lines in `Assets/_Scripts/UI/Kit/KitText.cs`).
+- [ ] Menu: every label looks as before on Home, Arcade, Arena, Ark and Settings, at 1920x1080 and at a narrow window
+      (labels that shrank before still shrink to the same size).
+- [ ] Change the colour set in Settings: every label takes the new colours.
+- [ ] Built Release player: the menu's second and third frames no longer spend 0.8-0.9 s in `TMP.GenerateText`.
