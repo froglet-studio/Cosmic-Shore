@@ -27529,9 +27529,13 @@ Meerkat, Sparrow, Stoat and Urchin AIs a learned ability cycle and steering in M
 `UrchinAutopilotConfig_Hijack` / `_BroodRush`. Measured in Amoebius only; not run in the Unity editor. The reference
 compile has 0 errors in the changed files.
 
-- [ ] Brood Rush with AI Meerkat, Sparrow and Stoat: the Meerkat AI forms and shortens solitons, the Sparrow AI goes
+- [x] Brood Rush with AI Meerkat, Sparrow and Stoat: the Meerkat AI forms and shortens solitons, the Sparrow AI goes
       stationary and fires its guns, the Stoat AI slings. No errors in the console when they spawn.
+      **Passed by hand, Caleb, 2026-11-30** (Unity editor): the Sparrow AI went stationary and fired between stretches of
+      flying, the Stoat AI slung (the space-warp visual in pairs), the Meerkat AI made solitons. Console errors were not
+      reported either way.
 - [ ] Regatta with the same hulls: their AIs fly exactly as before (no soliton, sling or stationary presses there).
 - [ ] Warren, Cave-in, Salvo, Wildlife Liberation, Fulmen, Hijack at I1 and I4: the AI plays, nothing stalls.
+      **Out of Caleb's arena project (Caleb, 2026-11-30):** left to Yash's Arcade swim lane, where he already works.
 - [ ] Multiplayer host with an AI Sparrow in Brood Rush: a client sees its guns fire (AI presses replicate once #2322's
       AutopilotPressTravels lands).

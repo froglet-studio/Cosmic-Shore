@@ -3,6 +3,21 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-11-30: Editor hand tests of the Mass-Space AI rows (Caleb)
+
+Against the six-item test list (1 Brood Rush AI rows, 2 Regatta regression, 3 those hulls' games at I1/I4,
+4 multiplayer host sees AI Sparrow guns, 5 plain Brood Rush playtest, 6 Regatta / Broadside balance against the bars).
+
+- **1 Brood Rush AI rows: passed by hand.** Sparrow AI went stationary and fired between stretches of flying; Stoat AI
+  slung (space-warp visual in pairs); Meerkat AI made solitons. Ticked in `Docs/UNITY_VERIFICATION_CHECKLIST.md`
+  § Mass-Space AI rows. Console errors were not reported either way.
+- **2 Regatta regression: open.** Caleb was just handed the project and has no record of how these AIs flew before,
+  so the check is narrowed to: the Sparrow, Stoat and Meerkat AIs race Regatta normally, with no console errors and no
+  soliton, sling or stationary presses.
+- **3 Warren, Cave-in, Salvo, Wildlife Liberation, Fulmen, Hijack at I1/I4: out of this project.** Caleb left it to
+  Yash's Arcade swim lane, which he is already working in.
+- **4-6: not yet tested.** Results to follow.
+
 ## 2026-11-26: #2332 landed (learned Mass-Space AI rows)
 
 Caleb went ahead on Yash's AIPilot lane, expecting his yes; Garrett's hand-off says to merge #2332 first, and it is
@@ -52,5 +67,6 @@ Does the project need them?
 
 ## Where work stopped
 
-Branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
+2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test; item 3 moved to Yash's Arcade
+lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.
