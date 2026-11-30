@@ -1,49 +1,84 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-11-28 22:20 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-11-30 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
 **1 new flight(s)** since the last learn.
 
-## SkimRace
+## Regatta
 
-New flights: Squirrel 1.
+New flights: Manta 1.
 
-- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
+**On hold, not written:** the AIs train in their own minigames; Regatta is rebuilt from those skills later (Yash, 2026-10-27).
+
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 15 | 1 | 58 s | 1 of 7 | 2026-11-28 01:29 |
-| Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
-| Squirrel | I3 | 1 | 0 | - | 0 of 1 | 2026-10-26 06:31 |
-| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
+| Dolphin | I1 | 3 | 0 | - | 0 of 1 | 2026-11-03 11:44 |
+| Dolphin | I2 | 13 | 1 | 49 s | 0 of 8 | 2026-11-23 23:25 |
+| Dolphin | I3 | 1 | 0 | - | 0 of 1 | 2026-10-30 20:08 |
+| Dolphin | I4 | 4 | 0 | - | 0 of 4 | 2026-11-06 15:10 |
+| Manta | I1 | 10 | 5 | 29 s | 0 of 1 | 2026-11-23 05:00 |
+| Manta | I2 | 7 | 1 | 55 s | 1 of 7 | 2026-11-23 09:52 |
+| Manta | I3 | 2 | 1 | 51 s | - | 2026-10-20 17:48 |
+| Manta | I4 | 5 | 3 | 75 s | - | 2026-10-20 17:45 |
+| Rhino | I1 | 1 | 1 | 36 s | - | 2026-10-20 17:54 |
+| Rhino | I2 | 4 | 0 | - | 0 of 4 | 2026-11-19 20:08 |
+| Rhino | I3 | 5 | 1 | 61 s | - | 2026-10-20 18:02 |
+| Scarab | I2 | 3 | 0 | - | - | 2026-10-25 21:56 |
+| Serpent | I3 | 2 | 1 | 164 s | - | 2026-10-17 04:54 |
+| Sparrow | I1 | 62 | 1 | 64 s | 0 of 32 | 2026-11-03 11:39 |
+| Sparrow | I3 | 1 | 0 | - | - | 2026-10-23 00:14 |
+| Sparrow | I4 | 2 | 0 | - | - | 2026-10-23 00:10 |
+| Squirrel | I1 | 58 | 2 | 104 s | 0 of 1 | 2026-11-23 05:09 |
+| Squirrel | I2 | 5 | 0 | - | 1 of 5 | 2026-11-23 23:25 |
+| Squirrel | I3 | 11 | 4 | 117 s | - | 2026-10-17 01:44 |
+| Squirrel | I4 | 4 | 1 | 152 s | 0 of 4 | 2026-11-06 15:44 |
+| Stoat | I1 | 2 | 0 | - | 0 of 1 | 2026-11-03 11:31 |
+| Stoat | I2 | 9 | 0 | - | 1 of 7 | 2026-11-06 05:37 |
+| Stoat | I3 | 1 | 0 | - | 1 of 1 | 2026-10-31 05:38 |
+| Stoat | I4 | 2 | 0 | - | 0 of 2 | 2026-11-06 05:19 |
+| Thresher | I2 | 2 | 0 | - | 0 of 1 | 2026-11-23 12:51 |
+| Unknown | I1 | 4 | 0 | - | - | 2026-10-16 17:39 |
+| Urchin | I1 | 2 | 2 | 55 s | - | 2026-10-17 03:18 |
+| Urchin | I3 | 5 | 2 | 76 s | 1 of 1 | 2026-10-30 17:08 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-squirrel      68      0    0.0   180       2%     2%    0/68   0: 66
+urchin        75     24   23.3   300       0%     3%   41/75   5: 6, 2: 5, 3: 5, 1: 4
+thresher      14     24   22.2   184       0%     3%    7/14   4: 2, 0: 2, 6: 2, 1: 1
+shrike         7     22   21.7     0       1%    66%    0/7    3: 3, 6: 3, 5: 2
+brittlestar     8     20   19.4   206       2%     7%    0/8    1: 3, 4: 2
+goby           9     19   19.2   101       2%    14%    0/9    5: 1
+swordfish      5     17   16.3   125       2%     0%    0/5    4: 2, 5: 2, 6: 2
+squirrel      80     17   14.1   152       0%     1%   15/80   2: 10, 4: 9, 3: 8, 1: 7
+scarab        14     23   12.9   322       1%     1%    6/14   1: 11, 7: 9, 6: 9, 0: 7
+stoat         26     19   11.9   138       1%     1%    8/26   7: 15, 6: 15, 3: 14, 4: 13
+sparrow       29     15   11.4   111       0%     4%    3/29   1: 14, 5: 13, 4: 11, 2: 11
+serpent       32     14   11.3   158       1%     0%    2/32   6: 11, 7: 8, 0: 8, 3: 6
+tigermoth     10      9   11.1    67       2%    11%    0/10   5: 4, 0: 2, 6: 2
+rhino         71     11   10.9   124       1%     1%    9/71   5: 37, 4: 33, 1: 31, 2: 29
+manta        103     13    9.3   238       0%     1%    7/103  3: 53, 1: 41, 4: 35, 2: 33
+dolphin       91     13    8.1    95       0%     8%    5/91   5: 63, 4: 49, 3: 46, 2: 37
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
+- none (no hull had three finished races yet, or nothing moved)
 
-## What the sweep judged (2026-11-28)
+## What the sweep judged (2026-11-30)
 
-1 new flight: Skim Race (Squirrel), I1, flown 2026-11-28 01:29 against Legendary rivals; the person finished 24/24
-in 57.6 s and won. **No asset under `Assets/Resources/AIBoostPolicies` changed**; only
-`LEARNED_FROM_FLIGHTS_SkimRace.md` was refreshed (Skim Race is report only: its policies are simulation-tuned by
-`author_skimrace_ai_config.py`).
+1 new flight: Regatta (Manta), I2, flown 2026-11-23 09:52 on Caleb's ledger (`bleeding-edge`, build `f4f6930898`)
+against Legendary rivals; the person threaded 13 of 24 gates in 52 s and placed 5th of 6, and a Legendary rival
+finished 24. **Nothing was learned or written**: Regatta is on hold (the AIs train in their own minigames; Yash,
+2026-10-27), so the flight is marked seen as `hold`. No asset under `Assets/Resources/AIBoostPolicies` changed, and
+`promote_trained_drives.py --check` is OK.
 
-- The flight was recorded as pilot `mixed` with 0% skimming and 0 turns/s, and its build (`1293b86ae0`, local
-  `bleeding-edge`) is not on origin, so it cannot be tied to any AI change; it is a reference row, not a judgement of
-  the AI.
-- The rival report reads 0 rings and 0 of 68 finished for the Squirrel rivals, yet the person lost 6 of the 7 Skim
-  Race matches with a result, so the rivals do finish: the recorder does not log rival ring progress in Skim Race.
-  Added to the recorder item under Waiting on; nothing to fix in the AI from it.
-- Earlier sweeps' judgements stand as written in the previous version of this report (git history).
+- No mode with a learner had a new race, so there is no AI to judge this run.
+- Earlier sweeps' judgements stand as written in the previous versions of this report (git history).
 
 ## Waiting on
 
