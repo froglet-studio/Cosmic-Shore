@@ -542,6 +542,8 @@ namespace CosmicShore.UI
                     if (place == null) continue;
                     offer.Stops.Add(new VoyageBoard.Stop { Name = place.Name, Line = place.Blurb, At = VoyageMapGraphic.PlacePoint(place) });
                 }
+            // The Ark Race is sailed from Tollmoor through its four cells, wherever the squad takes it from.
+            if (job.TemplateId == VoyageToyDefinitionSO.RaceJobId) VoyageRaceCourse.Fill(content, lines, offer, job.To);
             if (callsign)
             {
                 offer.SuggestedPilots.Add(callsign.Id);

@@ -79,6 +79,8 @@ namespace CosmicShore.Gameplay
             go.AddComponent<CosmicShore.UI.VoyagePauseChart>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageVotePanel>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageRivalPlate>().Configure(harbour);
+            // The Ark Race's standings, top right where a rival's plate stands (Shombith, 2026-11-30).
+            go.AddComponent<CosmicShore.UI.VoyageRacePlate>().Configure(harbour);
             ArkEscortRun.Finished += harbour.OnEscortFinished;
             s_current = harbour;
             RaiseChanged();

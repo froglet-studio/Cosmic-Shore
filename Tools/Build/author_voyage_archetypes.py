@@ -56,7 +56,8 @@ STARTERS = ["Squirrel", "Sparrow", "Dolphin", "Thresher", "TigerMoth", "Swordfis
 
 # What each voyage type asks for, and why each seat (Docs/Voyages/ARCHETYPES.md §3): the seats follow what decides the
 # voyage today. The Crystal Run (job.raid.crystals) is left out on purpose: it stays as Milestone 1 built it, and is off the
-# board since 2026-11-29.
+# board since 2026-11-29. The Ark Race (job.race.ark) asks for nothing either (Shombith, 2026-11-30: "it should not have a
+# archetype ... no need for to select any roles right? Anyone can play").
 ASKS = [
     ("job.salvage.drift", [("Nuke", "Cracks a wreck's mass open in one blow."),
                            ("Sapper", "Wears a wreck's mass down to its crystal."),
@@ -74,10 +75,6 @@ ASKS = [
     ("job.heist.heart", [("Sapper", "Slips into her well and out again with the heart."),
                          ("Harraser", "Silences the crew that hunts the carrier."),
                          ("Nuke", "Clears her escorts off the carrier in one blow.")]),
-    # Shombith 2026-11-30: the Ark Race replaces The Tollmoor Crossing (Docs/Voyages/ARK_RACE.md).
-    ("job.race.ark", [("Enhancer", "Keeps her hull up: the dust grows her plates back."),
-                      ("Nuke", "Breaks the predators and the kaiju off her hull."),
-                      ("Sapper", "Cuts the crystals out of the thicket.")]),
     ("job.hunt.kaiju", [("Pumper", "Lays the long trail it chases off her hull."),
                         ("Sapper", "Wears its body down plate by plate."),
                         ("Nuke", "Breaks it when it turns to fight.")]),
@@ -192,6 +189,8 @@ def validate(vessels, counters, values, spec, asks=ASKS):
                 errors.append(f"{job}: seat {a} has no reason")
         if job == "job.raid.crystals":
             errors.append("the Crystal Run must stay unchanged: it asks for nothing")
+        if job == "job.race.ark":
+            errors.append("the Ark Race asks for nothing: anyone can race")
     for s in STARTERS:
         if s not in values:
             errors.append(f"starter {s} is not a VesselClassType")

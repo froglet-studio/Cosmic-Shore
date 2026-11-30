@@ -21,7 +21,7 @@ namespace CosmicShore.Data
     [Serializable]
     public struct VoyageArkRacePlan
     {
-        /// <summary>Seconds the count runs once everyone is ready (5, 4, 3, 2, 1).</summary>
+        /// <summary>Seconds the count runs once everyone is ready (3, 2, 1, then GO, as the arcade games count).</summary>
         public float CountdownSeconds;
         /// <summary>Seconds each Ark stops over Gullfold's nucleus, safe, from its own arrival.</summary>
         public float StopSeconds;
@@ -33,18 +33,11 @@ namespace CosmicShore.Data
         /// follows the hull.</summary>
         public float PaceAtOutLine;
         public float PaceAtFull;
-        /// <summary>Seconds a leg takes at the course pace, by the route sailed (Shombith, 2026-11-30): the thicket 45 (the
-        /// Ark weaves round the flora walls), the predator badlands 40, the kaiju water 30. Every Ark sails each once, so
-        /// every Ark's legs add up to the same.</summary>
-        public float ThicketSeconds;
-        public float BadlandsSeconds;
-        public float KaijuSeconds;
 
         public static VoyageArkRacePlan Default() => new()
         {
-            CountdownSeconds = 5f, StopSeconds = 60f, BankSeconds = 60f, OutLine = 0.25f,
+            CountdownSeconds = 3f, StopSeconds = 60f, BankSeconds = 60f, OutLine = 0.25f,
             PaceAtOutLine = 0.85f, PaceAtFull = 1.15f,
-            ThicketSeconds = 45f, BadlandsSeconds = 40f, KaijuSeconds = 30f,
         };
 
         /// <summary>This plan with every number kept in its sensible range.</summary>
@@ -57,19 +50,8 @@ namespace CosmicShore.Data
             p.OutLine = Math.Clamp(p.OutLine, 0f, 0.95f);
             p.PaceAtOutLine = Math.Max(0.1f, p.PaceAtOutLine);
             p.PaceAtFull = Math.Max(p.PaceAtOutLine, p.PaceAtFull);
-            p.ThicketSeconds = Math.Max(5f, p.ThicketSeconds);
-            p.BadlandsSeconds = Math.Max(5f, p.BadlandsSeconds);
-            p.KaijuSeconds = Math.Max(5f, p.KaijuSeconds);
             return p;
         }
-
-        /// <summary>Seconds a leg on <paramref name="route"/> takes at the course pace.</summary>
-        public float SecondsOf(ArkRaceRoute route) => route switch
-        {
-            ArkRaceRoute.Thicket => ThicketSeconds,
-            ArkRaceRoute.Badlands => BadlandsSeconds,
-            _ => KaijuSeconds,
-        };
     }
 
     /// <summary>
@@ -83,6 +65,27 @@ namespace CosmicShore.Data
         public const int Arks = 3;
         public const int Legs = 3;
         public const int Routes = 3;
+
+        /// <summary>Hoops on every leg, the same for every route and every Ark (Shombith, 2026-11-30: "just 3 hoops or
+        /// same count of hoops for all domains of ark").</summary>
+        public const int HoopsPerLeg = 3;
+
+        /// <summary>Where hoop <paramref name="k"/> stands along its leg, as a share of the way from one cell's centre to
+        /// the next: evenly spread, a quarter, a half and three quarters of the way.</summary>
+        public static float HoopAlong(int k) => (k + 1f) / (HoopsPerLeg + 1f);
+
+        /// <summary>
+        /// How far hoop <paramref name="k"/> stands off its lane, as a share of the route's bend, and to which side (the
+        /// plan's map): the thicket zigzags (out, across, out), the predator badlands bend in one arc, kaiju water runs
+        /// straight. Every Ark sails the same shapes at the same speed, so the thicket is the longest way and kaiju water
+        /// the shortest.
+        /// </summary>
+        public static float HoopSide(ArkRaceRoute route, int k) => route switch
+        {
+            ArkRaceRoute.Thicket => k % 2 == 0 ? -1f : 1f,
+            ArkRaceRoute.Badlands => k == HoopsPerLeg / 2 ? 1f : 0.6f,
+            _ => 0f,
+        };
 
         /// <summary>The route each Ark starts on (a shuffle of 0, 1, 2) from <paramref name="seed"/>.</summary>
         public static int[] Offsets(int seed) => Shuffle(seed, "offsets");
