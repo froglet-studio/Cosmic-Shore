@@ -28409,3 +28409,14 @@ which `Spindle.OnDestroy` 1.9 s and `Spindle.OnDisable` 0.7 s in all. Compiled i
 - [ ] Play a second match after the return: plants grow, wither and die as before (limbs fade, crystals drop).
 - [ ] Arkway (Wanderway): a struck cell disappears with no death sounds and no leftover limbs.
 - [ ] Built Release player, Bloomrush return: the drain's frames are shorter than before (bench `Bloomrush:1:90`).
+
+## Projectiles: the round-end double release and chain fire after teardown (2026-12-01)
+
+`SkyBurstProjectile.prefab`'s round-end listener now listens only while the round is live (it was returning rounds
+that were already resting in the pool: "Projectile already released!"). `LoadedGun.FireGun` fires nothing when the
+pools its volley comes from are gone. The game assembly was compiled outside the editor with Unity's compiler (no
+errors in the changed files); the editor was closed, so nothing was played.
+
+- [ ] Sparrow, any multiplayer mode: fire SkyBursts, let a round end. No "Projectile already released!" in the Console.
+- [ ] Same match: a SkyBurst still flying when the round ends disappears at round end.
+- [ ] Urchin: fire spikes into mass and leave the match mid-cascade. No MissingReferenceException from ProjectileChainFirePrismEffect.

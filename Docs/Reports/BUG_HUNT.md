@@ -233,6 +233,14 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   issues of those kinds are marked against it, 62 of them Garrett's video files from 11-05. Ledger after it: 132
   open that were seen since 11-01, 92 being checked. Its 15 cases pass against the shipped file outside Unity;
   `BugLedgerNoiseTests` was not run in the Test Runner.
+- "Projectile already released! Should not call twice!" (E-fc9c4c779c, Andrew 11-30, at round end): the SkyBurst
+  round's round-end listener was bound until destroy, so every round RESTING in the pool heard the round end and
+  returned itself again. The prefab's listener now listens only while the round is live. Not played.
+- Chain fire on a destroyed pool (E-11a0f573e2, Andrew 11-02 and 11-14): an Urchin spike still flying after its
+  shooter's pools were destroyed threw from the chain-fire effect. `LoadedGun.FireGun` now asks
+  `ProjectileFactory.CanSupply` first and fires nothing. Not played. "Gun.FireSingle - Failed to spawn projectile"
+  (E-debe17fb43) has the same stack and dates but a live pool that handed back nothing; its cause is not known and
+  it stays open.
 
 ### 2026-11-29 (daily sweep)
 
