@@ -246,6 +246,12 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   errors are a DONOR scene's. 77 of the 98 scenes with in-scene network objects had never been saved by the
   Editor after being cloned and carried a donor's ids (154 objects). `check_network_prefab_hashes.py` now checks
   scenes and `--fix` wrote each scene's own values. Not played: no host and client were joined afterwards.
+- The 22 errors of 11-24 on Yash's machine (22:33 and 23:29 UTC, each seen once: NullReferenceExceptions in
+  PosterDrift, KitAmbient, InputController, BootStepBar, CrystalFlipWave and others, plus Unity Analytics, Netcode
+  and Animation Rigging in the same seconds) were one event: the scripts were recompiled while the game was
+  playing, which wipes every field Unity does not serialize. Not 22 bugs. `BugLedger` now files nothing from a
+  reload during Play until edit mode is back, and that run validates no fix. Who recompiled was not established
+  (a session committed at 22:39 UTC). Not exercised in the editor.
 
 ### 2026-11-29 (daily sweep)
 

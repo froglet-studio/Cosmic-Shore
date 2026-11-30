@@ -28448,3 +28448,12 @@ worktree was in use when this was committed.
       (labels that shrank before still shrink to the same size).
 - [ ] Change the colour set in Settings: every label takes the new colours.
 - [ ] Built Release player: the menu's second and third frames no longer spend 0.8-0.9 s in `TMP.GenerateText`.
+
+## The Bug Ledger after a recompile during Play (2026-12-01)
+
+`BugLedger` stops filing errors once the scripts are recompiled while the game is playing, until edit mode is
+back, and does not count that run as a clean session. The editor assembly was compiled outside the editor (no
+errors in the file); the editor was closed, so the behaviour was not exercised.
+
+- [ ] In Play, save a trivial C# edit so Unity recompiles. Stop Play. FrogletTools > Bug Ledger lists no new NullReferenceException from that run.
+- [ ] Play again without recompiling and raise a real error: it is listed.

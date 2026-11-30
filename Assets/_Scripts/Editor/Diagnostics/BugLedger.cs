@@ -55,6 +55,16 @@ namespace CosmicShore.Editor
         const string PlayStartKey = "BugLedger.PlayStartUtc";
         const string EditorStartKey = "BugLedger.EditorStartUtc";
         const string PlayRunOpenKey = "BugLedger.PlayRunOpen";
+        const string ReloadedInPlayKey = "BugLedger.ReloadedInPlay";
+
+        /// <summary>
+        /// The scripts were recompiled while the game was playing. The reload wipes every field Unity
+        /// does not serialize, in the game's code and in packages alike, so the rest of that run is a
+        /// cascade of NullReferenceExceptions that no game change fixes (22 issues in two minutes on
+        /// 2026-11-24, Unity Analytics, Netcode and Animation Rigging among them). Nothing is filed
+        /// from then until edit mode is back, and the run validates no fix.
+        /// </summary>
+        static volatile bool _reloadedInPlay;
 
         /// <summary>Cap on <c>local/validation.log</c>; past it the older half is dropped.</summary>
         const long MaxTrailBytes = 64 * 1024;
@@ -171,6 +181,7 @@ namespace CosmicShore.Editor
                 SessionState.SetString(EditorStartKey, Iso(DateTime.UtcNow));
 
             _inPlayMode = EditorApplication.isPlayingOrWillChangePlaymode;
+            _reloadedInPlay = SessionState.GetBool(ReloadedInPlayKey, false);
             if (_inPlayMode && TryParseIso(SessionState.GetString(PlayStartKey, ""), out var playStart))
                 _playStartUtc = playStart;
             else
@@ -247,6 +258,9 @@ namespace CosmicShore.Editor
 
         static void OnBeforeAssemblyReload()
         {
+            // isPlaying, not isPlayingOrWillChangePlaymode: a reload on the way INTO Play is the
+            // normal start of a run, and EnteredPlayMode clears the flag in any case.
+            if (EditorApplication.isPlaying) SessionState.SetBool(ReloadedInPlayKey, true);
             Unhook();
             StopWorker();
             CreditEditorSpanAtReload();
@@ -279,6 +293,7 @@ namespace CosmicShore.Editor
             // the tests' own expectations as bugs (E-14bef8c883, E-7a0e239d28: the AppManager and
             // GameObjectExtension tests asserting Destroy's edit-mode error).
             if (IsTestRunnerStack(stackTrace)) return;
+            if (_reloadedInPlay) return;   // the run was broken by a recompile, see the field
             // Errors that describe this computer, the editor's state or a tool a session was driving
             // (the unity CLI's bridge and eval among them) are not the game's: BugLedgerNoise.
             if (BugLedgerNoise.IsNoise(condition, stackTrace)) return;
@@ -432,6 +447,7 @@ namespace CosmicShore.Editor
                     _playStartUtc = DateTime.UtcNow;
                     SessionState.SetString(PlayStartKey, Iso(_playStartUtc));
                     SessionState.SetBool(PlayRunOpenKey, true);
+                    SetReloadedInPlay(false);
                     lock (SeenLock) SeenThisPlay.Clear();
                     break;
 
@@ -445,8 +461,18 @@ namespace CosmicShore.Editor
                     // run is still judged here; the trail says it was.
                     if (SessionState.GetBool(PlayRunOpenKey, false))
                         EndPlayRun("edit mode restored (the exiting-play-mode call never arrived)");
+                    // Cleared HERE, not at ExitingPlayMode: the objects a reload broke throw once
+                    // more from OnDestroy while Play mode is torn down.
+                    SetReloadedInPlay(false);
                     break;
             }
+        }
+
+        static void SetReloadedInPlay(bool value)
+        {
+            if (_reloadedInPlay == value) return;
+            _reloadedInPlay = value;
+            SessionState.SetBool(ReloadedInPlayKey, value);
         }
 
         /// <summary>The play run is over: remember what fired and credit every fix it did not disprove.</summary>
@@ -468,8 +494,11 @@ namespace CosmicShore.Editor
             }
             SessionState.SetString(PlayStartKey, "");
             LastPlaySeen = seen;
-            CreditCleanSessions("PlayMode", seen, qualifies: seconds >= _minPlaySeconds,
-                why: $"{Math.Max(1, (int)seconds)}s play run, {how}");
+            // A run the scripts were recompiled under filed nothing after the reload, so it cannot
+            // show that a fix held.
+            bool reloaded = _reloadedInPlay;
+            CreditCleanSessions("PlayMode", seen, qualifies: !reloaded && seconds >= _minPlaySeconds,
+                why: $"{Math.Max(1, (int)seconds)}s play run, {how}" + (reloaded ? ", scripts recompiled during it" : ""));
         }
 
         /// <summary>Error ids that fired during the play run that just ended — what
