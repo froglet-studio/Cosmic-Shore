@@ -279,11 +279,9 @@ namespace CosmicShore.Editor
             // the tests' own expectations as bugs (E-14bef8c883, E-7a0e239d28: the AppManager and
             // GameObjectExtension tests asserting Destroy's edit-mode error).
             if (IsTestRunnerStack(stackTrace)) return;
-            // Code a session runs through the unity CLI's eval is that session's own probe, and the
-            // eval hands the error straight back to it. Filing it reported a test invoked by
-            // reflection as a game bug (E-ba3a604f7b, E-6f8a396c25: OfflineSessionTests' expected
-            // "port in use"), 16 open issues by 2026-11-30.
-            if (IsSessionEvalStack(stackTrace)) return;
+            // Errors that describe this computer, the editor's state or a tool a session was driving
+            // (the unity CLI's bridge and eval among them) are not the game's: BugLedgerNoise.
+            if (BugLedgerNoise.IsNoise(condition, stackTrace)) return;
 
             try
             {
@@ -299,11 +297,6 @@ namespace CosmicShore.Editor
             (stack.Contains("NUnit.Framework.Internal") ||
              stack.Contains("UnityEngine.TestRunner") ||
              stack.Contains("UnityEditor.TestTools.TestRunner"));
-
-        static bool IsSessionEvalStack(string stack) =>
-            stack != null &&
-            (stack.Contains("PipelineEvaluation.PipelineEval_") ||
-             stack.Contains("Unity.Pipeline.Compilation.EvalCodeCompiler"));
 
         static void WorkerLoop()
         {

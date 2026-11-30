@@ -28370,3 +28370,13 @@ tests, `VoyageArkRaceTests` among them) passes. Spec: `Docs/Voyages/ARK_RACE.md`
 - [ ] Below a quarter hull an Ark stops dead and says it is out; your own going out ends the race with the board.
 - [ ] Gullbone: the first Ark in opens a minute's bank window for everyone; when it closes the board names the winner (most crystals, a tie to the first in) with the standings, and offers Finish or Race again. Race again sails the same race from the start without leaving the scene.
 - [ ] Leg times feel right (thicket about 45 s, badlands 40, kaiju water 30 at a whole hull); tune them and the hoops in Voyage.asset's Ark Race fields if not.
+
+## The Bug Ledger's noise filter (2026-12-01)
+
+`BugLedgerNoise` makes the ledger skip errors no game change can fix (a computer's video codec, Unity's "fix the
+compiler errors" notice, the Android device tool, a dead Rider folder, the unity CLI's bridge and eval). Compiled in
+the open editor (0 errors). Its 15 cases passed against the shipped file outside Unity; the NUnit copy
+(`BugLedgerNoiseTests`) was not run in the Test Runner, because the CLI's test command needs a newer pipeline package.
+
+- [ ] Test Runner, EditMode, `BugLedgerNoiseTests`: all pass.
+- [ ] After a play session with a real game error, FrogletTools > Bug Ledger still lists that error.
