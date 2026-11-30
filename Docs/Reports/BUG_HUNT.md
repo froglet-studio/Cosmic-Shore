@@ -133,9 +133,9 @@
   (harvest, tandava, tandava severing), `author_shatterplane_assets.py`'s f-string, and numpy missing on the sweep
   machine.
 - **Daily sweep, 2026-11-30 (206 branches): 415 open, 9 being checked after a fix** (424 issues, the same as
-  11-29). Two issues were seen since the 11-29 sweep, neither a fault in game code, so nothing was fixed. New: Vivox's
-  editor API client failing a DNS lookup, "Cannot resolve destination host" (E-16885c8baa, Shombith's and Yash's
-  machines, 2026-11-29 20:05 UTC; package code, no project frame, the machine's network). Seen again: the
+  11-29). Two issues were seen since the 11-29 sweep, neither a fault in game code, so nothing was fixed. Vivox's editor
+  API client failing a DNS lookup, "Cannot resolve destination host" (E-16885c8baa, on Yash's machine since 11-06,
+  now on Shombith's at 2026-11-29 20:05 UTC; package code, no project frame, the machine's network). Seen again: the
   `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last 23:11 UTC; Shombith's backend deploy).
   No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
 - **Ledger on 2026-11-21 (03:57 UTC sweep, 182 branches): 386 open, 35 being checked after a fix** (421 issues).
