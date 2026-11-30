@@ -565,6 +565,8 @@ namespace CosmicShore.UI
         {
             if (lines == null) return null;
             if (job.IsReturn) return lines.KindHome;
+            // The Ark Race is its own type, not the Exhibition its template is filed under (Docs/Voyages/ARK_RACE.md).
+            if (job.TemplateId == VoyageToyDefinitionSO.RaceJobId) return lines.KindRace;
             return job.Kind switch
             {
                 JobKind.Courier => lines.KindCourier,
