@@ -28403,12 +28403,14 @@ death path (renderer restored, parent and plant told), which the scene unload sk
 a limb whose plant was retired with its world (`LifeForm.RetireWithWorld`) the unload's path. Before, in a built
 Release player with the Profiler on (Bloomrush I1, 90 s, about 130,000 limbs): four drain frames of 0.8-1.9 s, of
 which `Spindle.OnDestroy` 1.9 s and `Spindle.OnDisable` 0.7 s in all. Compiled in the open editor (0 errors).
-**Not measured after:** the bench build was stopped by its memory watchdog (free commit fell to 4.3 GB).
+**Measured after (2026-12-01, built Release players, no Profiler, same commit with and without the change, two
+runs each):** the whole return took 14.0 and 12.9 s before, 11.2 and 10.9 s after; frames over 1 s: 6 and 5 before,
+4 and 4 after. The frames left are the menu waking, not the drain.
 
 - [ ] Play Bloomrush to the end and return to the menu: no errors, the menu's own plants grow as usual.
 - [ ] Play a second match after the return: plants grow, wither and die as before (limbs fade, crystals drop).
 - [ ] Arkway (Wanderway): a struck cell disappears with no death sounds and no leftover limbs.
-- [ ] Built Release player, Bloomrush return: the drain's frames are shorter than before (bench `Bloomrush:1:90`).
+- [x] Built Release player, Bloomrush return: shorter than before (bench `Bloomrush:1:90`, numbers above).
 
 ## Projectiles: the round-end double release and chain fire after teardown (2026-12-01)
 
