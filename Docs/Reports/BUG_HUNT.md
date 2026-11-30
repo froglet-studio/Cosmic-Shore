@@ -241,6 +241,11 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   `ProjectileFactory.CanSupply` first and fires nothing. Not played. "Gun.FireSingle - Failed to spawn projectile"
   (E-debe17fb43) has the same stack and dates but a live pool that handed back nothing; its cause is not known and
   it stays open.
+- Multiplayer spawn errors on Yash's host (E-00c68d60ca, E-7f1752921e, E-e301146740, 11-22 to 11-27: "NetworkPrefab
+  hash was not found! In-Scene placed NetworkObject soft synchronization failure!"): the Game and Cell ids in the
+  errors are a DONOR scene's. 77 of the 98 scenes with in-scene network objects had never been saved by the
+  Editor after being cloned and carried a donor's ids (154 objects). `check_network_prefab_hashes.py` now checks
+  scenes and `--fix` wrote each scene's own values. Not played: no host and client were joined afterwards.
 
 ### 2026-11-29 (daily sweep)
 
