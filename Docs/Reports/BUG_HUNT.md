@@ -1,4 +1,4 @@
-# Bug Hunt — where it stands (2026-11-26)
+# Bug Hunt — where it stands (2026-11-30)
 
 **Owner:** Yash. **Branch:** fixes land on `Ys-bleeding-edge` first and reach `bleeding-edge` with each merge.
 **Board:** [Team Bug Board](https://claude.ai/artifact/5zNw9wDjMrxvZVjGD7KBno). Mechanism: `Docs/DIAGNOSTICS.md` § "The Bug Ledger".
@@ -103,6 +103,41 @@
   E-742744315c, E-8e979cd5be), Vivox and the 403s (E-ca127debd0, E-33876f4909, E-ae8d2e4fa2), Claude's editor
   commands (E-8909c619e5, E-e5bc8c31c5, E-fa89fca07b), the profiler buffer assertion (E-ffb0263d28) and the Rider
   folder on Yash's machine (E-15034bdc73, 20:50 UTC). No new phone session; `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-27 03:58 UTC (204 branches): 414 open, 9 being checked after a fix** (423 issues, the same
+  as 11-26). Four issues were seen since the 11-26 sweep, none new and none a fault in game code, so nothing was
+  fixed: Vivox's empty server and its 403s on Garrett's, jtgjones's, Will's and Yash's machines (E-ca127debd0,
+  E-33876f4909, E-ae8d2e4fa2) and the `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines,
+  22:28 UTC; Shombith's backend deploy). No new phone session (the report still lists the 2026-11-02 one);
+  `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-28 (203 branches): 414 open, 9 being checked after a fix** (424 issues). One issue is new
+  and was already fixed, now marked (section 3): the offline boot calling `FindAnyObjectByType` off the main thread
+  after the 5 s data-init timeout (E-07a99d5bfe, Yash's machine, 2026-11-26 21:34 UTC, reached his branch after the
+  11-27 sweep; fixed in `23dd974a86` on `Ys-bleeding-edge`, not yet in `bleeding-edge`). One more was seen since the
+  11-27 sweep and it is not a fault in game code: the `launch-flags`
+  Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last on Caleb's at 18:29 UTC; Shombith's backend deploy).
+  One issue moved from being checked back to open: the Rider folder on Yash's machine (E-15034bdc73, a sighting at
+  01:07 UTC on 11-27 that reached his ledger branch after that day's sweep; Preferences > External Tools, not code).
+  No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-29 03:57 UTC (204 branches): 415 open, 9 being checked after a fix** (424 issues). Ten
+  issues were seen since the 11-28 sweep. Two were code and are fixed on `Ys-bleeding-edge` (section 3): an
+  "Out of memory" in the Voyage chart line's dash walk on Shombith's machine (E-3c78325323, `c503160f16`, marked),
+  and `Cell0_RetiringWorld` left behind when Play mode ends, on Shombith's Voyage runs at 21:20 UTC with a checkout
+  that already had `d391dc761d`, so that fix did not hold for leaving Play mode (E-c703a8f80b, `60a65a11e7`; left
+  open, its text is shared with other causes, section 2). To fix the chart line the sweep merged `bleeding-edge`
+  into `Ys-bleeding-edge` (132 commits, clean; `c0c1630da2`). New and not game code: the Wire websocket closed by
+  the remote host on Andrew's machine (E-d08bb54dff, services package). Seen again, unchanged: the Relay drop group
+  and DTLS handshake (E-e5ff2abb8c, E-e6054bc064, E-fda866d511, E-afa8c57ab8; multiplayer), the services core
+  cancel and closed socket (E-3e9077e16b, E-fdf6dcdfc7) and the `launch-flags` Cloud Code 404 (E-930ca435ca;
+  Shombith's backend). No new phone session; `check_gamelist_scenes.py` is clean. The `/ship` gates still fail on
+  files no fix touched: `doc_summaries` (`VoyageEdgeGr…`, from `bleeding-edge`), `maelstrom_tiers`, generator drift
+  (harvest, tandava, tandava severing), `author_shatterplane_assets.py`'s f-string, and numpy missing on the sweep
+  machine.
+- **Daily sweep, 2026-11-30 (206 branches): 415 open, 9 being checked after a fix** (424 issues, the same as
+  11-29). Two issues were seen since the 11-29 sweep, neither a fault in game code, so nothing was fixed. Vivox's editor
+  API client failing a DNS lookup, "Cannot resolve destination host" (E-16885c8baa, on Yash's machine since 11-06,
+  now on Shombith's at 2026-11-29 20:05 UTC; package code, no project frame, the machine's network). Seen again: the
+  `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last 23:11 UTC; Shombith's backend deploy).
+  No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
 - **Ledger on 2026-11-21 (03:57 UTC sweep, 182 branches): 386 open, 35 being checked after a fix** (421 issues).
   The routine's first run with the repository attached: its push to `Ys-bleeding-edge` worked. Eight issues were new
   or seen again since the 11-20 report. One was code and is fixed (`65ffb622dd`, section 3); the rest are not code or
@@ -177,6 +212,26 @@ games the daily challenge should offer is its owner's call.
    player: a machine condition, never a code fix.
 
 ## 3. Fixed
+
+### 2026-11-29 (daily sweep)
+
+- **E-3c78325323** "OutOfMemoryException: Out of memory" in `VertexHelper.AddVert` from
+  `VoyageChartLine.Segment` (Shombith, 11-26 and 11-28): the dashed line's step-by-step walk could stall on a float
+  remainder (or never end on an infinite segment) and add quads until memory ran out. It now walks whole periods by
+  index. `c503160f16`, marked on Shombith's branch; queued for his `/approve`.
+- **E-c703a8f80b** "Some objects were not cleaned up when closing the scene" listing four `Cell0_RetiringWorld`
+  (Shombith, 11-28 21:20 UTC): `CellConveyor.OnDestroy` skipped its strike only when the scene read as unloaded,
+  which leaving Play mode does not guarantee; it now also skips once `Application.quitting` fired. `60a65a11e7`,
+  not marked (shared text, section 2); queued for Shombith's `/approve`. A `Cell0_RetiringWorld` sighting from a
+  checkout with `60a65a11e7` means it did not hold.
+
+### 2026-11-28 (already fixed, marked; no new code)
+
+- **E-07a99d5bfe** "FindObjectsByType can only be called from the main thread" in
+  `OfflineModeService.EnterOfflineSessionAsync` (`OfflineModeService.cs:173`): the offline data-init timeout resumed
+  the boot on a .NET timer thread. Fixed by `23dd974a86` (2026-11-27, `AwaitWithTimeoutOnMainThread`, ends in
+  `.AsMainThread()`), after this sighting; marked on `bugledger/yskha`. Not run in the editor; its checklist entry
+  is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ### 2026-11-26 (already fixed, marked; no new code)
 
@@ -438,17 +493,27 @@ T-20261015-56dd, -3e0b, -3972, -1551, -7edd.
 This block is refreshed by `python3 Tools/Build/team_report.py area bug-hunt --write`.
 
 <!-- team_report:begin (generated by Tools/Build/team_report.py; do not edit) -->
-_Generated 2026-11-26 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
+_Generated 2026-11-30 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
 
 ### Recent changes (25+)
+- 2026-11-29 `e40bb51fd` bugledger: 132 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
+- 2026-11-29 `d37c13803` bugledger: 131 open error(s) from Shombith's play tests, 11 report file(s) — on another branch
+- 2026-11-29 `3daeaecf2` bugledger: E-3c78325323 fixed in c503160f16 — on another branch
+- 2026-11-28 `8bfef89ca` bugledger: 131 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
+- 2026-11-28 `499ce8c31` bugledger: 67 open error(s) from Owner's play tests, 12 report file(s) — on another branch
+- 2026-11-28 `1aa72c928` bugledger: E-07a99d5bfe fixed in 23dd974a86 — on another branch
+- 2026-11-27 `199aae783` bugledger: 30 open error(s) from belac's play tests, 12 report file(s) — on another branch
+- 2026-11-27 `38023c949` bugledger: 111 open error(s) from yskha's play tests, 12 report file(s) — on another branch
+- 2026-11-26 `8aaf5e9e4` bugledger: 128 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
+- 2026-11-26 `e644e057a` bugledger: 24 open error(s) from mrglo's play tests, 7 report file(s) — on another branch
+- 2026-11-26 `244f18cf0` bugledger: 24 open error(s) from mrglo's play tests, 6 report file(s) — on another branch
 - 2026-11-26 `5d4f8616a` bugledger: E-b616bf230d fixed in e56a9f1d5d — on another branch
 - 2026-11-26 `559f7c5f7` bugledger: E-73d2a1057f fixed in 2f8c9d7c55 — on another branch
 - 2026-11-26 `18393629e` bugledger: 66 open error(s) from Owner's play tests, 12 report file(s) — on another branch
 - 2026-11-26 `d94b63d24` bugledger: 110 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-11-26 `de2ea315c` bugledger: 109 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-11-25 `984b8bcb8` bugledger: 65 open error(s) from Owner's play tests, 12 report file(s) — on another branch
-- 2026-11-25 `bc4be6f71` bugledger: 128 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
-- 2026-11-25 `025d4c680` bugledger: 30 open error(s) from belac's play tests, 12 report file(s) — on another branch
+- 2026-11-25 `885255b85` docs(checklist): fix the data path of the 15-minute menu run — on Ys-bleeding-edge, bleeding-edge
 - 2026-11-25 `8036d1cbd` bugledger: 24 open error(s) from mrglo's play tests, 8 report file(s) — on another branch
 - 2026-11-25 `d9dd2c906` bugledger: 106 open error(s) from yskha's play tests — on another branch
 - 2026-11-25 `214d3a7da` bugledger: 202 open error(s) from gradi's play tests — on another branch
@@ -456,24 +521,14 @@ _Generated 2026-11-26 from git (last 14 days), who_works_where.py: `python3 Tool
 - 2026-11-25 `bbe7dd240` bugledger: E-111d87fec0 fixed in 3f7ec9c5a4 — on another branch
 - 2026-11-24 `9c0e92fb9` bugledger: 107 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-11-24 `1f08c761f` bugledger: 202 open error(s) from gradi's play tests, 12 report file(s) — on another branch
-- 2026-11-24 `5bfdc39e0` bugledger: 85 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-24 `b615780b2` bugledger: 84 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-24 `7a8c11305` bugledger: 128 open error(s) from Shombith's play tests — on another branch
-- 2026-11-24 `925c798b4` bugledger: 39 open error(s) from Will's play tests, 2 report file(s) — on another branch
-- 2026-11-24 `1e157cc93` bugledger: 39 open error(s) from Will's play tests, 1 report file(s) — on another branch
-- 2026-11-24 `a364a0c88` bugledger: 39 open error(s) from Will's play tests, 10 report file(s) — on another branch
-- 2026-11-24 `2654fea3a` bugledger: 39 open error(s) from Will's play tests, 3 report file(s) — on another branch
-- 2026-11-24 `e9e21a6ff` bugledger: 39 open error(s) from Will's play tests, 12 report file(s) — on another branch
-- 2026-11-24 `6ea011c53` bugledger: E-720d217e81 fixed in a5a7ef89c3 — on another branch
-- 2026-11-24 `aecd77cb2` bugledger: E-ca266cef07 fixed in c7f4c53311 — on another branch
 
 ### Also in flight on other branches
-- `bugledger/yskha` (Yash, 2026-11-26): bugledger: E-b616bf230d fixed in e56a9f1d5d
-- `bugledger/owner` (Andrew, Yash, 2026-11-26): bugledger: E-b616bf230d fixed in e56a9f1d5d
-- `bugledger/gradi` (Garrett, Yash, 2026-11-26): bugledger: E-b616bf230d fixed in e56a9f1d5d
-- `bugledger/shombith` (Shombith, Yash, 2026-11-26): bugledger: 128 open error(s) from Shombith's play tests, 12 report file(s)
-- `bugledger/belac` (Caleb, Yash, 2026-11-25): bugledger: 30 open error(s) from belac's play tests, 12 report file(s)
-- `bugledger/mrglo` (jtgjones, 2026-11-25): bugledger: 24 open error(s) from mrglo's play tests, 8 report file(s)
+- `bugledger/shombith` (Shombith, Yash, 2026-11-30): bugledger: 132 open error(s) from Shombith's play tests, 12 report file(s)
+- `bugledger/owner` (Andrew, Yash, 2026-11-28): bugledger: 67 open error(s) from Owner's play tests, 12 report file(s)
+- `bugledger/yskha` (Yash, 2026-11-28): bugledger: E-07a99d5bfe fixed in 23dd974a86
+- `bugledger/belac` (Caleb, Yash, 2026-11-27): bugledger: 30 open error(s) from belac's play tests, 12 report file(s)
+- `bugledger/mrglo` (jtgjones, 2026-11-26): bugledger: 24 open error(s) from mrglo's play tests, 7 report file(s)
+- `bugledger/gradi` (Yash, Garrett, 2026-11-26): bugledger: E-b616bf230d fixed in e56a9f1d5d
 - `bugledger/will` (Yash, ownerbynight, 2026-11-23): bugledger: 39 open error(s) from Will's play tests, 2 report file(s)
 - `claude/project-thread-jw78fe` (Garrett, 2026-11-18): test(proven-win): vessel hull off-screen skinning rejected (~3 us per hull)
 <!-- team_report:end -->
