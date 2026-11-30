@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B51: a party join that never answers gives up after 30 s (`Ys-bleeding-edge`, 2026-12-01, Yash) — COMPILED AND UNIT-TESTED IN THE EDITOR, NOT PLAYED
+
+`Docs/PartySystem/BUGS.md` B51. Compiled in the open editor (0 errors); `UgsRequestPolicyTests` 82 of 82 by
+reflection. No player build carries it, and the real hang cannot be made on demand.
+- [ ] Two players, ordinary Join and an invite accept: both still join in about 5 s, no "Couldn't join" toast.
+- [ ] Four built players pressing Join together (`mp_auto.py run --players 4 --extra "-csMpLaunch Bloomrush"`), several runs: every run either joins, or a joiner logs `[UgsRequestPolicy] party:join:<id>: no answer within 30 s` and is back on its own menu, in a solo party, with the toast.
+- [ ] After such a bounce the pilot can press Join again and get in (no "already a member").
+- [ ] Inspector: `HostConnectionDataSO` > Ugs Request Policy > Join Timeout Seconds shows 30; `PartyInviteController` > Join Failed Toast shows "Couldn't join - returned to your menu.".
+
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are

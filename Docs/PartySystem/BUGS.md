@@ -59,7 +59,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
-| B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Open (section below): cause not found; the join has no time limit | 🔴 |
+| B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
 | B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
@@ -2974,9 +2974,25 @@ The host logged one `Curl error 28: Operation timed out after 10000 milliseconds
 
 Not known: which step inside the SDK's join stayed pending (the Relay join or the Netcode client start), and whether
 the rate limiting a few seconds earlier matters. What is certain is the missing limit: a pilot in this state sees a
-join that never ends and never fails. The fix to make is a time limit on the direct join and on the invite accept
-that runs the ordinary join-failure recovery (back to a solo party), with a test. Not done yet.
-Logs: session scratchpad `mp/r1201/ys4_a` (not in the repo).
+join that never ends and never fails. Logs: session scratchpad `mp/r1201/ys4_a` (not in the repo).
+
+**Time limit added 2026-12-01.** `UgsRequestPolicy.WithDeadlineAsync` runs one call under a limit, and
+`PartySessionService.JoinByIdAsync` puts the SDK's join inside it (`UgsRequestPolicySettings.joinTimeoutSeconds`, 30 s
+by default, on `HostConnectionDataSO`; 0 switches it off). Every join goes through that method: the direct Join, the
+invite accept and a spectate. At the limit:
+- the join fails with `UgsCallTimedOutException`, classified Fatal so the policy does not retry it (a second join would
+  run beside the one still pending in the SDK);
+- `StaleLobbyMembership` removes the pilot from the lobby the SDK did join, as after any failed join;
+- `PartyInviteController` bounces to the solo menu with the authored `joinFailedToast` (the same sentence the
+  never-connected and never-ready bounces showed from five string literals, now one field);
+- if the SDK's join answers later after all, the session nobody holds is left (`LeaveLateJoin`).
+
+Proof so far: `UgsRequestPolicyTests` 82 of 82 in the open editor (8 new `Deadline_*` tests: answer at once, answer in
+time, no answer, late result, late failure, no limit, not retried, the default), and 185 of 186 across eleven party
+fixtures; the one failure, `PresencePushTests.Update_PollsOnlyOnTheSafetyTick_InAnyScene`, is in presence polling,
+which this change does not touch, and is not explained. **Not proven:** the limit firing in a real hung join. The
+hang came once in four runs and cannot be made on demand, and no player build carries the change yet. Why the SDK's
+join stays pending is still not known. Stays 🟡 until a built four-player run shows either no hang or the bounce.
 
 ## B52 - editor host + built guest: the guest never gets the scene's network objects (2026-11-22, open)
 
