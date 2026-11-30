@@ -31,6 +31,8 @@ namespace CosmicShore.Gameplay
         readonly List<Fauna> _kaiju = new();
         Cell _kaijuCell;
         int _kaijuThisCrossing;
+        /// <summary>Crossings begun on this leg (reset with the leg, <see cref="BeginSea"/>).</summary>
+        int _kaijuCrossing;
         ArkRaidLeash _raidLeash;
 
         ArkRaidLeash RaidLeash => _raidLeash ??= new ArkRaidLeash();
@@ -54,7 +56,10 @@ namespace CosmicShore.Gameplay
             {
                 _kaijuCell = bound;
                 _kaijuThisCrossing = 0;
+                _kaijuCrossing++;
             }
+            // A named voyage's kaiju come from its difficulty: none to 4, the first crossing at 5-7, every crossing from 8.
+            if (_state.Current.IsNamed && !VoyageSea.KaijuOn(_def.SeaDanger(VoyageSea.DifficultyOf(_state.Current)), _kaijuCrossing - 1)) return;
             if (_kaijuThisCrossing >= _def.KaijuPerCrossing || _kaiju.Count >= _def.KaijuMax) return;
             if (!CrossingOpen(ark, bound, out var behind)) return;
 
@@ -177,6 +182,10 @@ namespace CosmicShore.Gameplay
 
             public Ark Ark;
 
+            /// <summary>A meal the leash orders before the Ark's plates, or null for none (the Leviathan's lure: the
+            /// squad's own trail within its reach, VoyageRun.Leviathan). Unset, the leash orders plates only.</summary>
+            public System.Func<Fauna, Prism> Bait;
+
             sealed class Order
             {
                 public Prism Meal;
@@ -219,7 +228,8 @@ namespace CosmicShore.Gameplay
                 bool stale = !order.Meal || order.Meal.destroyed || !order.Meal.gameObject.activeInHierarchy;
                 if (!stale && Time.time < order.Next) return order.Meal;
                 order.Next = Time.time + MealRefreshSeconds;
-                order.Meal = null;
+                order.Meal = Bait?.Invoke(creature);
+                if (order.Meal) return order.Meal;
                 Ark.GetLiveHullPrisms(creature.transform.position, _hull);
                 foreach (var plate in _hull)
                 {

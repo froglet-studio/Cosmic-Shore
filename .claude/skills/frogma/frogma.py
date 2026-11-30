@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """frogma.py - the /frogma skill's helper for Frogma, the team's design board.
 
-Frogma is ONE claude.ai Design canvas, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2 (titled "Frogma" since
-2026-11-03; "Froglet Design Board" from 2026-11-02, "Menu Redesign B" before that). Its index is `project/canvas.json` and every board is a
+Frogma is ONE claude.ai Design canvas, Frogma v2, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq (since 2026-11-28:
+the first canvas reached claude.ai's 511-file cap, so the boards the game uses today moved here and the first canvas,
+https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2, is the read-only archive "Frogma (archive)" with every round up to
+Rev 147; its repo copy is `Docs/MenuRedesignB/board-v1/`). Its index is `project/canvas.json` and every board is a
 `project/<Name>.dc.html` file. The canvas's pages are TABS (at most 40): "Menu Redesign" (the master tab every menu,
 HUD and start-flow round lives in), "Compute Console", and one tab per new area (`new-tab`, the /frogma-new skill).
 A ROUND is a titled section on a tab: its boards `R<N><Key>.dc.html` under a title note `rev<N>` ("Rev N - ..."), so a
@@ -74,8 +76,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-BOARD_URL = "https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2"
-BOARD_TITLE = "Frogma"
+BOARD_URL = "https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq"
+BOARD_TITLE = "Frogma v2"
+# The first canvas, full at 511 files on 2026-11-28 and kept read-only. Its rounds run to Rev 147, so a round number
+# on v2 is never one the archive already used (Docs/MENU_REDESIGN_B.md cites rounds by number).
+ARCHIVE_URL = "https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2"
+ARCHIVE_LAST_REV = 147
 MAX_TABS = 40
 COPY_DIR = REPO / "Docs" / "MenuRedesignB" / "board"
 DOC = REPO / "Docs" / "MENU_REDESIGN_B.md"
@@ -134,6 +140,8 @@ def next_rev(index: dict) -> int:
     taken |= {rev_of_page(k) for k in index.get("notes", {})}
     taken |= {rev_of_board(b) for b in index.get("boards", {})}
     taken.discard(None)
+    if ARCHIVE_LAST_REV:
+        taken.add(ARCHIVE_LAST_REV)
     return (max(taken) + 1) if taken else 3
 
 
@@ -258,7 +266,7 @@ def cmd_status(args) -> int:
     repo_idx = load_index(COPY_DIR / "canvas.json") if (COPY_DIR / "canvas.json").exists() else {"boards": {}, "pages": []}
     live_idx = load_index(Path(args.live)) if args.live else None
     idx = live_idx or repo_idx
-    print(f"Frogma: {BOARD_URL}")
+    print(f"Frogma: {BOARD_URL}   (archive, read-only: {ARCHIVE_URL})")
     print(f"  title: {idx.get('title')}   launch tab: {idx.get('launch', {}).get('page', '(canvas)')}")
     print(f"  tabs: {len(idx.get('pages', []))} of {MAX_TABS}   boards: {len(idx.get('boards', {}))}   next free round: Rev {next_rev(idx)}")
     if args.version:
@@ -2081,12 +2089,17 @@ def good_board(w: int, h: int, logic: str = GOOD_LOGIC, markup: str = "") -> str
 
 
 def self_test() -> int:
+    global ARCHIVE_LAST_REV
     fails = []
 
     def expect(cond: bool, what: str) -> None:
         print(("  ok   " if cond else "  FAIL ") + what)
         if not cond:
             fails.append(what)
+
+    # v2 never reuses a round number the archive took; with the floor at 0 the tests below run on small fake indexes.
+    expect(next_rev({"boards": {"R12A.dc.html": {}}}) == ARCHIVE_LAST_REV + 1, "next-rev on v2 starts after the archive's last round")
+    ARCHIVE_LAST_REV = 0
 
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)

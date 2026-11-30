@@ -65,6 +65,111 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
+multiplayer packages the cloud session cannot fetch); never opened in Unity.
+- [ ] Ark > PILOTS: a pilot's scene fills the screen; the facts on the left read clearly over the shade (Heritage, Faction with its dot, Class, Sight, Squad, Morale "Not tracked yet").
+- [ ] The crew cards along the foot: a press changes the scene and the facts; < and > page through all fifty.
+- [ ] Read lore: the story over the same scene; B / Escape and "< Crew" go back.
+- [ ] Give to a seat: the active squad's three seats; a seat whose hull the callsign cannot fly is dim with its note; a pick puts the pilot there and the Squad line, the Squads tab and the Voyages tab agree.
+- [ ] Full profile opens the pilot's profile page.
+- [ ] CONVERTER: the combine sits left of the Combine panel and below the tab row for the whole run, from four crystals to the Omni; nothing clips at any screen shape (16:9, 19.5:9, 4:3).
+- [ ] Make - / +: 1 up to the shortest balance; CONVERT with Make 3 takes 3 of each and Omni held goes up by 3 when the Omni forms.
+
+### 🔴 Squads 2D flipbooks (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 248.3. Compiled with `unity_refcompile` only (0 errors in changed files); never opened in Unity.
+- [ ] Ark > SQUADS > a squad: each hull on the pads is its rendered flipbook (not the old still); the Tiger Moth's wings beat, the others breathe.
+- [ ] Each ability burst plays that hull's element clip (its hull morph) with the ring and icon.
+- [ ] The domain parts take the squad's domain colour: change the domain chip (Jade, Ruby, Gold) and they change; wear another colour set and they follow it.
+- [ ] Manta, Squirrel and Serpent still show their stills; nothing is stretched (cells are 4:3).
+
+### 🔴 Squads live hangar, Round 3 A (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 248.2. Compiled with `unity_refcompile` only (0 errors in changed files); never opened in Unity.
+- [ ] Ark > SQUADS: two squads listed by default (yours and Strike Wing); press one and its three hulls drop onto the pads.
+- [ ] The hulls hover and bank; every ~1.5 s one fires an ability: a domain-coloured ring on its pad, its HUD icon and the ability's name rising.
+- [ ] The squad chips on the left: pressing the other squad launches these hulls off to the right and drops the next three in; the chip and domain rings follow.
+- [ ] Press a hull: it lifts, then the picker opens; Vessel, Pilot and Element change the seat; back to the seats shows the change.
+- [ ] A hull with no HUD icons (a new hull) still hovers, it just fires nothing.
+
+### 🔴 Squads in levels, locked rooms, room stills (`claude/project-thread-r7efhs`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 247. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
+multiplayer packages the cloud session cannot fetch); never opened in Unity.
+- [ ] Ark > SQUADS: the hangar still behind; level 1 lists the squads (name, domain dot, three hulls with pilot faces).
+- [ ] Press a squad: level 2, its seats stand on the three pads (hulls above, words below the rings); the rings take the domain colour.
+- [ ] The domain chips are Jade, Ruby and Gold only; a pick recolours the rings and survives leaving the Ark.
+- [ ] Press a seat: level 3, the room veiled; Vessel, Pilot and Element change the seat at once; Artifact is dim and does nothing.
+- [ ] B / Escape: level 3 to 2 to 1, then leaves the Ark. New squad opens on its seats; Remove squad needs two presses.
+- [ ] Voyages tab > Your Ark: "Fill from a saved squad" offers the squads made here, with the seats picked here.
+- [ ] ARTIFACTS and DECOR open on their still, dimmed, with "Locked" and their one line; nothing to press.
+- [ ] CONVERTER: the drum still behind the live combine, still while the crystals orbit; no crystal under the still's edge.
+- [ ] Changing tabs passes between the stills through the HyperSea pass; PILOTS still plays its bench clips.
+
+### 🔴 The quick Ark rework: Squads in the engine, Artifacts locked (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 246. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
+multiplayer packages the cloud session cannot fetch); never opened in Unity.
+- [ ] Ark > SQUADS: the veil and sea lines, the squads column on the left, three seats in the middle; no clip, no rail.
+- [ ] With no squad: the empty line shows; New squad makes "Squad 1" with you as Leader and two AI wingmates.
+- [ ] Press Rogue One: the strip opens on Vessel; a tile changes the hull at once; Pilot, Element and Artifact tabs work.
+- [ ] Your own seat changes too; a joined squad's other seats say only the owner changes them.
+- [ ] Make a second squad, press the first: "Sails next" moves; Remove squad needs two presses within 3 s.
+- [ ] Voyages tab > Your Ark: "Fill from a saved squad" offers the squads made here, with the seats picked here.
+- [ ] B / Escape closes the strip first, then leaves the Ark.
+- [ ] Ark > ARTIFACTS refuses with "Not open yet." like DECOR; CONVERTER and PILOTS look as before.
+- [ ] Phone (portrait or a narrow window): the screen scales down whole and nothing overlaps the tab row.
+
+### 🔴 The Squads tab as Rev 141 A, the line abreast (`claude/project-thread-ffv5m4`, 2026-11-24, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 234. Compiled with `unity_refcompile` only; never opened in Unity.
+- [ ] Ark > SQUADS at 1920 x 1080: the clip shows the room square to the tube, three pads in one row; the three hulls
+      stand on them (Rogue One left, you in the middle, Rogue Two right), none over the prism heaps.
+- [ ] Each plate sits right under its hull; pressing the hull itself (not only the plate) picks the seat.
+- [ ] Picking walks the view up to that hull in about 0.4 s, video and hulls together, with no gap at a screen edge;
+      the other plates hide; the projection stands docked on the right and covers no hull.
+- [ ] Back / B walks back out; switching to another Ark tab while walked up shows that tab's picture whole.
+- [ ] Try each domain (Jade, Ruby, Gold) under Nocturne, Photic and Dart Frog: each plays the Photic clip of its domain
+      and loops without a jump.
+
+### 🔴 The Squads rail on screen, 96 high, Back at every level (`claude/project-thread-ffv5m4`, 2026-11-24, Shombith) — NOT EDITOR-VERIFIED
+
+Menu_Main > Ark > Squads at 1920 x 1080: the foot shows the rail (< squad name >, Make, Join, Delete, the Jade / Ruby /
+Gold light, Mission, Arena) inside a 96 px bar, not an empty dark bar. Press a plate: the projection shows Back; Back
+closes the seat. Open a list (Vessel): Back returns to the seat, a second Back closes it. `Docs/MENU_REDESIGN_B.md` 232.
+
+### 🔴 The Squads tab as the holo table, Rev 110 B (`claude/project-thread-sdvd40`, 2026-11-14, Shombith) — NOT EDITOR-VERIFIED
+
+Docs/MENU_REDESIGN_B.md section 206. Compiled with `unity_refcompile` (0 errors in changed files); never opened in Unity.
+- [ ] Ark > SQUADS with no squad: "No squad yet" and MAKE SQUAD over the dome; MAKE makes a squad (you and two open
+      seats), Rogue One's plate rises and its projection shows Who flies it.
+- [ ] The three plates sit on the dome under their pads (Rogue One left, you in the middle, Rogue Two right), clear of
+      the rail; faces, names and "vessel - element" read; the dome, the plates and the beam take the squad's light.
+- [ ] Press your plate > Vessel: the list opens in place; pick one: the pad's hull changes, the plate's line changes.
+      Element, Pilot (faces), Artifact the same. B / Escape steps back a level.
+- [ ] An open seat: WHO FLIES IT > AI wingmate fills the pad; an offline friend's seat: OPEN THE SEAT empties it.
+- [ ] The rail: < > step through your squads; Jade / Ruby / Gold relight the table and the hangar; DELETE asks
+      "Press again"; JOIN lists friends' squads in the middle; MISSION (locked) and ARENA take the squad in.
+- [ ] A joined squad: its seats are read-only with the join state under them; the light refuses.
+
+### 🔴 The squad's real vessels in the hangar, over empty-pad clips (`claude/project-thread-sdvd40`, 2026-11-14, Shombith) — NOT EDITOR-VERIFIED
+
+**What landed:** `Docs/MENU_REDESIGN_B.md` section 202. The nine Squads clips now show the hangar's pads empty;
+`SquadVesselLayer` stands each seat's real vessel on its pad from the clips' own camera, as a transparent layer over the
+picture (`ElementalConverterView`, `SquadsPage.GetHangarSeat`, `ArkBackdrop.LoopPhase`, `ArkBackdropConfigSO.Hangar`).
+Ran: `unity_refcompile` (0 errors in changed files), `author_ark_backdrop_assets.py --check`, `colour_trace.py --check`,
+the camera checked against Blender's projection (0.03 px). Not run: Unity.
+
+1. Main menu, Ark, SQUADS with a squad shown. **Pass:** three hulls stand on the three glowing pads (yours in the
+   middle), no empty pad shows a ghost of the old Dolphin, Sparrow or Serpent, and the hulls do not slide on the floor as
+   the camera breathes.
+2. Change vessel on your seat. **Pass:** the middle hull becomes the new vessel within a frame, in the squad's domain.
+3. Open the seat of an offline mate. **Pass:** that pad stands empty. A mate who is offline shows a dark, still hull.
+4. Switch the squad's domain chip and the colour set. **Pass:** the clip and the hulls' colour change together.
+5. Leave the Squads tab for Pilots, Artifacts and Decor. **Pass:** no hull shows over any other room.
+6. On a phone: the layer stays in step with the video, and the menu holds its frame rate.
 ### 🔴 The per-attacker petal ledger counts what each pilot takes from opponents (`claude/project-thread-6znms8`, 2026-11-23, Garrett) — NOT EDITOR-VERIFIED
 
 **What landed.** `PetalLedger` (SILENCE.md §6): every strip and steal is credited to its attacker, and every hostile
@@ -1180,6 +1285,115 @@ in Unity is step 6.
 for both colours words are drawn in, over a white picture; a thinner plate needs brighter quiet lines); the panel
 560 x 744, which holds the longest story a pilot can have (14 lines), so a ten-line story leaves empty plate above
 the caption; the face margin 0.03 of the view; the crew cell 260 x 256 with a 180 close-up.
+
+---
+
+### 🔴 The Ark's HyperSea pass: tab changes through the pearl membrane (`claude/project-thread-s689ho`, 2026-11-13, Shombith) — NOT EDITOR-VERIFIED
+
+**What landed** (Docs/MENU_REDESIGN_B.md section 197): `ArkBackdrop` prepares the next clip on a second player and
+carries the picture across with the `CosmicShore/UI/ArkPass` shader; `ArkTabsView` fades the page left and rises the page
+reached in step. Ran headless: `unity_refcompile` player and editor (no errors in the changed files),
+`author_ark_backdrop_assets.py --check`, `colour_trace.py --check`. `ArkPassTests` compiled, not run. No Unity editor ran.
+
+**Verify in editor:**
+1. Menu_Main, Play, open the Ark. CONVERTER to SQUADS: the hangar comes in from the right through a wobbling pearl
+   membrane, rainbow at its crest, the pier drifting left and pushing in; caustic light ripples over the hangar and
+   settles. No black frame, no frozen frame, no pink (a missing shader).
+2. SQUADS to CONVERTER: the same from the left. Press tabs quickly: each press starts from where the last one reached.
+3. SQUADS to PILOTS: the hangar passes into the dark, then the Pilots page shows on its veil. PILOTS to ARTIFACTS: the
+   room passes in from the dark.
+4. The page's words: the old page fades at once, the new one rises in once the membrane is past the middle. Buttons on
+   the old page do nothing after the press.
+5. CONVERT: the rest dissolves into the conversion (0.3 s), and the conversion into the Omni made. Change the squad's
+   domain on SQUADS: the hangar dissolves into the other domain's clip.
+5b. Each tab change picks A (membrane), B (ripple from the tab word pressed) or E (caustic veil) at random, 0.5 s each:
+   press tabs a dozen times and see all three; B's ring starts at the word you pressed.
+6. Tune the feel on `Assets/Resources/ArkBackdropConfig` (pass and dissolve seconds; written by
+   `author_ark_backdrop_assets.py`, so change the numbers there) and on the material's strengths (membrane width, lens,
+   sheen, split, push, drift, dip, caustics) in the shader's defaults.
+7. On a phone: no hitch when a pass starts (the second decode), and the Ark still frees both textures on leaving
+   (Memory Profiler: no "Ark backdrop A/B" textures after going Home).
+
+### 🔴 The Ark screen's backdrops: the Frogma renders as video behind Squads, Converter and Artifacts (`claude/dazzling-einstein-gnr5iw`, 2026-11-12, Shombith) — NOT EDITOR-VERIFIED
+
+**What landed** (Docs/MENU_REDESIGN_B.md section 190; it replaces sections 188-189's live Ark model, which Shombith
+rejected in the editor): `ElementalConverterView` plays `ArkBackdropConfig`'s clips through `ArkBackdrop` (VideoPlayer,
+unscaled time) behind each tab; Squads and Artifacts lost the opaque veil and follow the boards' layouts. Ran headless:
+`unity_refcompile` (no errors in project code), the `/ship` gates, `author_ark_backdrop_assets.py --check` (proven to fail
+on a missing clip and a drifted entry). No Unity editor ran.
+
+**Verify in editor:**
+1. Menu_Main, Play, open the Ark on CONVERTER: the pier video plays behind the recipe and the bar, the four crystals
+   turning over the deck. CONVERT: the conversion plays once, the recipe merges in step, then the Omni made loops.
+2. SQUADS: the hangar video with the squad lined up, no veil over it; change the domain chip: the clip changes domain.
+   The seat cards sit in the right column as on Frogma (R67).
+   Your card shows CHANGE VESSEL: it opens the squad's editor on your seat; pick another vessel, save: the card shows it.
+   A friend's card in your squad while they are offline shows OPEN THE SEAT (Lime): press it, the seat reads open and a
+   toast says the pad stands empty; online friends, AI seats and a joined squad's cards show neither button.
+   Each card's presence diamond: lit for you, an AI and an online friend, dim for an offline friend, none for an open seat.
+3. ARTIFACTS: the room (Rev 86) behind the list and the detail card, no veil.
+   GIVE TO A SEAT on the picked artifact's card: the Squads tab opens in the editor with a toast asking for a seat; press
+   a card: it carries the artifact (toast), save: the card's Artifact row shows it.
+4. DECOR: refused, as before.
+5. Settings: switch colour set to Photic and to Dart Frog: the hangar's clip follows.
+6. Leave the Ark and come back: the clips start again; no error about a missing clip in the console.
+7. Profiler on a phone build: the video decode cost on the Ark screen.
+
+### 🔴 B / Escape steps back on the Ark's Pilots and Artifacts tabs (`claude/project-thread-ia8lnf`, 2026-11-14, Shombith) — NOT EDITOR-VERIFIED
+
+**What landed** (Docs/MENU_REDESIGN_B.md section 205): `ArkTabsView` reads B on a pad and Escape while the Ark is the
+active screen and asks the shown page to step one level back (`IArkTabBack`). Pilots: a file goes back to the crew,
+the crew lays the PDA down. Artifacts: feeding goes back to the artifact, the artifact back to the hoard. At a page's
+top level, under a modal (the pilot's profile page) or on a guided path, nothing happens. Ran headless:
+`unity_refcompile` player and editor (0 errors in the changed files; the 30 it reports are package gaps outside them),
+`author_menu_ark.py --check`. `ArkTabBackTests` compiled, not run. No Unity editor ran.
+
+**Verify in editor:**
+1. Ark, PILOTS, PICK UP, open a pilot's file. Press B (pad) or Escape. **Pass:** back to the crew. Again: the PDA is
+   laid down (the put-down clip plays). Again: nothing happens.
+2. On a file, FULL PROFILE, then B. **Pass:** only the profile page closes; the PDA still shows the file.
+3. Ark, ARTIFACTS, pick a medallion, FEED IT. B, B. **Pass:** feeding, then the artifact, then the hoard; a third B does
+   nothing.
+
+### 🔴 The Ark's Pilots tab as the crew PDA on the hangar's workbench, Rev 99 C (`claude/project-thread-5ayjx3`, 2026-11-13, Shombith) — NOT EDITOR-VERIFIED
+
+**What landed** (Docs/MENU_REDESIGN_B.md section 192): PILOTS is no longer veiled. Its backdrop is the hangar's
+workbench with the crew PDA lying on it (`ArkRoom.Bench`, four clips: lying, picked up, held, laid down). Lying down, the
+PDA's glass shows the last pilot read (`PdaGlassImage`, drawn through the render's corners) with PICK UP beside it;
+picked up, the crew (one cell a callsign) and a pilot's file are laid on the glass, and FULL PROFILE opens Garrett's
+profile page. Ran headless: `unity_refcompile` (0 errors in the changed files; the 30 it reports are package gaps
+outside them), `author_menu_ark.py --check` and `--self-test` (every negative control fires),
+`author_ark_backdrop_assets.py --check`, the `/ship` gates. No Unity editor ran.
+
+**Verify in editor:**
+1. Menu_Main, Play, Ark, PILOTS. **Pass:** the bench clip with the PDA lying on it, no veil; the PDA's glass shows a
+   pilot's close-up lying flat in its frame (not floating, not bent along a diagonal); "Last read", the callsign, the
+   name and PICK UP stand right of the PDA, clear of it.
+2. PICK UP. **Pass:** the view closes in as the held PDA rises (half a second), then the crew fades in ON the glass,
+   inside its frame; the header (Your crew, Pilots: N) sits on the glass's top edge.
+3. Resize the Game view (16:9, 19.5:9, 4:3). **Pass:** the crew stays on the glass (it is anchored to the picture).
+4. Press a pilot. **Pass:** their file: close-up, sight, callsign, name, animals, faction - home, story; PREV / NEXT step
+   the crew with "n / N"; CREW goes back; FULL PROFILE opens the full-screen profile page.
+5. LAY DOWN. **Pass:** the view pulls back to the bench; the glass shows the pilot just read.
+6. Switch to another tab and back. **Pass:** the PDA lies on the bench again, no move played.
+7. Pad: the cells, PREV / NEXT and the buttons take focus. B does not lay the PDA down yet (not built).
+
+**First-pass choices (not settled):** the crew grid 6 x 3 of 164 x 212 cells with a 120 close-up (a long name shrinks to
+fit); the pick-up 0.5 s; the words appear 0.4 s after a press.
+
+### 🔴 Each pilot's ability on the Ark's Pilots tab (`claude/project-thread-60987t`, 2026-11-13, Shombith) — NOT EDITOR-VERIFIED
+
+Built on the crew PDA above (`Docs/MENU_REDESIGN_B.md` section 199). Pick up the PDA on the Pilots tab: every crew cell
+shows the close-up, the name, the callsign and under it "Sees ..." (e.g. "Sees Charge crystals") in at most two rows,
+nothing clipped or overlapping; empty cells show no line. Edit a `brief` on `Resources/Pilots/CallsignSet` and the cell
+follows; blank it and that line disappears.
+
+- [ ] Every cell's three lines read, none clipped (18 callsigns)
+- [ ] Crew cards (claude/project-thread-5ayjx3): each close-up fills its card, cut at the sides, not stretched; the fade
+      darkens the foot so the callsign, name and "Sees ..." read over every painting; the screen's ground is near-black,
+      not navy; the picked card's outline shows over its art
+- [ ] The nautilus (Rev 109 B): lying, the last pilot's close-up sits on the standing sheet of light; held, the crew
+      fills the sheet edge to edge with the shell and pearl below it
 
 ### 🔴 Settings > REGION: choose the Relay region your parties are hosted in (`claude/ecstatic-curie-fjt6ep`, 2026-11-12, Shombith) — NOT EDITOR-VERIFIED
 
@@ -25186,6 +25400,28 @@ reference assemblies; `author_ingame_hud.py --check` and `--self-test` clean.
 4. Replay the mode: the fields are back at full strength on the next loading screen.
 5. Profiler during the loading screen: no GC per frame from `PosterDrift`.
 
+## 🔴 The Ark converter's balances and the 10-of-each start (Rev 104 B, the holo dais) (2026-11-13, Shombith, `claude/project-thread-p16700`, NOT RUN IN EDITOR)
+
+Ran: `author_menu_ark.py --check` / `--self-test`, `author_elemental_converter.py --check`, `unity_refcompile`.
+Not run: the Unity editor, the EditMode tests (`PlayerProfileDataTests` grant tests).
+- [ ] A fresh profile (and an existing one) shows 10 under Space, Charge, Mass and Time on the Ark's CONVERTER tab.
+- [ ] CONVERT steps each count down as its crystal flies in, and the omni count (row and nav) up by one; the cards are gone.
+- [ ] Convert until an element is 0: CONVERT goes inactive, the line names the short element; the counts survive a restart.
+- [ ] The dais's rings, beams and balances sit clear of the pier's crystals and the nav on 16:9, 19.5:9 phone and 4:3;
+  each beam lights lime as its crystal flies and stays lit until the omni forms.
+- [ ] The pier's crystals (re-encoded clips) sit centred over the deck, never on the ceiling beam, in idle, convert and done.
+
+## 🔴 The Ark converter, live combine: Garrett's 3D crystals back, CONVERT on the foot line (2026-11-24, Shombith, `claude/project-thread-42b2am`, NOT RUN IN EDITOR)
+
+Ran: `author_menu_ark.py --check` / `--self-test`, `author_elemental_converter.py --check`, `unity_refcompile`.
+Not run: the Unity editor. Supersedes the dais lines of the Rev 104 B entry above (its balance and grant lines stand).
+- [ ] The CONVERTER tab shows the live 3D crystals (the bleeding-edge combine), not the pier video; Pilots, Squads and Artifacts still show their videos.
+- [ ] The balances are one line at the foot: Space, Charge, a gold CONVERT button, Mass, Time, a hairline, Omni. No dais, no pad ring.
+- [ ] Pressing CONVERT (mouse, touch, A on a pad) sets the 3D crystals combining at once, and each count steps down as its crystal lands in the picture.
+- [ ] When the omni forms, the omni count pops up one and the label reads "Convert again".
+- [ ] With any element at 0, CONVERT goes grey and inactive and the foot line names the short element.
+- [ ] Leaving the tab and coming back shows the crystals again (no black picture), and no warning about a released RenderTexture.
+
 ## 🔴 Goby: Vortex Steal (Charge 5) and the four level-5 card pictures (2026-11-13, Garrett's project thread, NOT RUN IN EDITOR)
 
 Branch `claude/goby-vortex-steal`. The changed files compile clean against the Unity reference assemblies
@@ -25275,6 +25511,25 @@ is kept, so no prefab or asset reference changes. Compiled against the Unity ref
 1. Open the project: no "missing script" or "class name does not match file name" warnings for any Swordfish* script.
 2. Fly the Swordfish in the Toybox: swipe, energize, afterimages, combos and the Surge ring all work as before.
 3. The Rhino and the Jacks fly as before (they share only `RhinoAnimation` and `RhinoAIBoostPolicy`, which keep their names).
+
+## 🔴 The Artifacts tab as Rev 140 A, lit where it stands (2026-11-24, Shombith, NOT RUN IN EDITOR)
+
+Branch `claude/project-thread-lgiktq`, into `ark-rework`. Record: `Docs/MENU_REDESIGN_B.md` section 231 (replaces the
+Rev 105 B lens, section 201, whose test is retired with it). Compiled against the Unity reference assemblies;
+`author_menu_ark.py --check` and `--self-test` clean.
+
+1. Ark > ARTIFACTS: the room only, no rail, no boxes. One hint line under the room: "Touch an artifact to see what it does."
+2. Point at each artifact in the room (Javelin, Hydra, Aftershock, Aegis): its pedestal ring and a halo light half way and
+   its name shows over it. The light sits ON the pedestal and the artifact (check at 16:9 and at a wider window).
+3. Click Hydra: its light goes full, the rest of the room dims round it, the words stand on the right tied to it by a line
+   (up from the artifact, across to the kicker). FEED IT, GIVE TO A SEAT and "Rolled with it, fixed" with three rows.
+   Trail "Artifacts / Hydra", BACK top-left.
+4. Click Aegis: the dim moves to it and the words move to the left; the line follows.
+5. Click a dark alcove: back to the room, the hint reads "An empty alcove...". With no Aftershock in the hoard, its
+   pedestal says "No Aftershock in your hoard yet...".
+6. D-pad moves between the artifacts and alcoves; A opens; B steps back (section 205).
+7. FEED IT: level band, crystals, FEED and OMNI work as before. BACK twice returns to the room.
+8. Switch the colour set: the rings, halo, dim and line recolour; nothing stays a fixed colour.
 
 ## 🔴 Voyages: the HyperSea's cells as an uneven wet Kelvin foam on the galaxy map (2026-11-13, Shombith's project thread, NOT RUN IN EDITOR)
 
@@ -26655,6 +26910,149 @@ packages this machine lacks). Seen in Amoebius on a Crystal Run, offline.
       long toast line widens the band instead of being cut off.
 - [ ] Escort the Ark: the plate shows the hull and the way home; Ruby and the other domains read correctly.
 
+## Voyages Milestone 2: named voyages, the sea's danger, the cell clock, Salvage's drift (2026-11-24)
+
+`Docs/Voyages/MILESTONE_2.md`. Not run in the Unity editor: none in this session. The reference compile has 0 errors in
+the changed files (30 in untouched files, from packages this machine lacks); the headless voyage rules harness passes
+52 of 52, the new `VoyageSeaTests` among them.
+
+- [ ] The board at a port offers one Salvage voyage by its Codex name (e.g. "Spindrift's Last Glitter"), never
+      "Salvage"; the objective box and the end board show that name.
+- [ ] Crystal Run is still on the board beside it, and sails, reads ("CRYSTAL RUN", "Crystal Run to ...") and paces
+      exactly as before.
+- [ ] Sail it: the run has the voyage's cells (2 for Spindrift), each takes about 50 s (about 35 s crossing, 15 s at the
+      core), so a 4-cell run lands near 3.5 minutes.
+- [ ] Salvage cells hold about 18 loose crystals drifting slowly, half bunched where a hold burst; flying through one
+      collects it and counts toward the goal; none leaves its cell.
+- [ ] Spindrift at difficulty 2 is calm: no held cells, no raiders, no kaiju. Cinder Shoal at difficulty 6 holds two in
+      three cells, raiders come on the way out and a kaiju waits on the first crossing only. Picking another difficulty
+      on the voyage page changes the sea the same way; no screen says I1-I4.
+- [ ] Unnamed work (every other job on the board) sails exactly as before.
+
+### Escort the Ark's named voyages (2026-11-24)
+
+Not run in the Unity editor. Reference compile: 0 errors in changed files; rules harness 68 of 68.
+
+- [ ] At a port an escort voyage sets out from (Lanterns Home's), the board shows it by name beside the plain escort, with
+      its own line, recommending its own difficulty (Lanterns Home 2, Tollmoor 4, the Maw 8).
+- [ ] Pick another difficulty and set sail: the escort sails at the pick, over the voyage's own number of cells.
+- [ ] The objective box and the end board name the voyage; the board's stats read "{name} - N of M cells - time".
+- [ ] Come through: Venture further sails the next named escort from where the Ark berthed, at its difficulty; fall: Try
+      again sails the same voyage at the same difficulty.
+- [ ] In a party, a friend sails the same named voyage (same name, same cells) as the host.
+- [ ] The plain escort card still sails and reads exactly as before.
+
+### Hold the Core (2026-11-24)
+
+Not run in the Unity editor. Reference compile: 0 errors in changed files; rules harness 73 of 73.
+
+- [ ] Every port's board offers one Hold the Core voyage by its name (e.g. "Ironmouth Holds"), beside Salvage and
+      Crystal Run; the defence jobs pilots bring from the news still appear as before.
+- [ ] Sail it: the objective box reads "Reach the core of ..."; at the core a toast says the Ark anchored and to lay mass
+      in the nucleus.
+- [ ] Lay mass in the nucleus: when your domain leads, "THE CORE IS YOURS" and the strip's clock runs ("0:12 / 1:00",
+      "Yours 61% - wave 1 of 2"); while it does not, the clock waits ("Build in the nucleus - the clock waits").
+- [ ] Let another domain lead after it was yours: "THE CORE IS TURNING", a 15 s countdown on the strip; take it back and
+      the countdown clears; let it run out and the end board says "{place} turned".
+- [ ] Waves: wave 1 at the anchor, wave 2 halfway (difficulty 4), each with a toast and fauna assaulting the anchored Ark.
+- [ ] Difficulty 3 and up: with wave 2 a toast says a crew comes to retake it, and AI hulls of another domain appear
+      and build in the nucleus; they go when the Ark sails on.
+- [ ] Hold the clock to the end: the end board says "{place} held", with the held time and the wave reached; Venture
+      further sails the next Hold the Core voyage, Finish sails home.
+
+### Bounty (2026-11-24)
+
+Not run in the Unity editor. Reference compile: 0 errors in changed files; rules harness 84 of 84.
+
+- [ ] Every port's board offers one Bounty voyage by its name (Hush the Quiet Spear, Black Tide Rising, The Grin Runs
+      Last); the objective box reads "Serve the warrant on {crew} at {place}".
+- [ ] Black Tide Rising: at the stop a smaller Ruby (or Gold) Ark appears abeam and sails off across the cell, three
+      hulls with her; toast "Black Tide sail their own Ark"; the rival plate shows her hold, hull and escorts.
+- [ ] Her hull shrugs off hits (super-shield wobble) while her escorts are free; silence two of them (one hit each)
+      and the toast "Undertow is unguarded" shows, the strip says she is open, and her plates break.
+- [ ] Break her to half: "Undertow's hold bursts", loose crystals drift where she was, "Black Tide turn back", she sails
+      away and the hulls leave a few seconds later; the end board says "Warrant served on Black Tide".
+- [ ] Hush the Quiet Spear: three hulls, no Ark ("The Quiet Spear are in your drift"); silencing two at once does
+      nothing; all three at once: "The Quiet Spear break and run", their haul drifts loose.
+- [ ] Let the clock run out: "{crew} MADE PORT", the end board says they got away, no pay.
+- [ ] The awards board's Rival Breaker goes to the seat that broke most of the rival hull.
+
+### Events next door and the detour vote (2026-11-24)
+
+Not run in the Unity editor. Reference compile: 0 errors in changed files; rules harness 87 of 87.
+
+- [ ] Sail a named voyage of 3 cells or more (e.g. a Salvage): pause, and the chart shows wrecks and blooms beside some
+      cells, each with its time.
+- [ ] Cross into a cell with one: the feed says "Wreck to port" (or a bloom), and the vote panel opens low left for
+      five seconds; press D-pad left (Detour) or right (Press on).
+- [ ] Detour: "Detour: Wreck"; the Ark anchors (or stays anchored) about 20 s longer, and loose crystals lie at the
+      lane's side the event was on.
+- [ ] Press on, or let the clock run out with no keen pilot aboard: the squad presses on and nothing spills.
+- [ ] With a keen pilot in a wingmate seat, no press: the vote ends on the detour.
+
+## Voyages Milestone 2 in-game screens: Pause A, Vote B, Awards A, run toasts, rival plate (2026-11-24)
+
+`Docs/UI/specs/voyages-m2-ingame.md` (Frogma Rev 134 and Rev 137). Not run in the Unity editor: none in this session.
+The reference compile has 0 errors in the changed files, player and editor configs (the rest are in UGS files whose
+packages this machine could not fetch); the headless voyage harness passes, `VoyageScreensTests` among its tests. The
+events next door, the rivals and the vote appear only once the gameplay fills them, so the last four checks wait for that.
+
+- [ ] Pause during a Salvage voyage (e.g. Spindrift's Last Glitter): the voyage's chart replaces the pause window. Left:
+      the voyage's name, crystals and goal, "Cell n of m - sea", then Resume (B), the game action, Settings, Leave. Right:
+      the lane through its cells, the cell the Ark is in lit and named, the Ark ring with "You - m:ss to the next cell".
+- [ ] Resume, B on the pad, Settings (its window opens over the chart and closes back to it) and Leave all work; in a
+      party the note under Leave says what leaving does and time is not frozen.
+- [ ] Pause in Crystal Run and in any other mode: the old pause window, exactly as before.
+- [ ] Each crossing into a cell of a named voyage toasts the cell's name over "Cell n of m - sea"; Crystal Run's toasts
+      are as before.
+- [ ] Dock a named voyage: the Awards board (name, the run line through its places, up to three award cards with the
+      hull and who flew it, the pay), then the board's usual buttons. Lose the Ark: "<name> ends at <place>" and the squad.
+      Crystal Run's end board is unchanged.
+- [ ] (Once the gameplay fills them) Events next door sit beside their cell on the pause chart with a timer; a rival is
+      drawn in red with its course.
+- [ ] (Once the gameplay opens a vote) The vote band low left: the pilot who spotted it asks, D-pad or arrows choose,
+      5 s clock; solo closes on the press, a party shows a ballot per seat and the host breaks a tie.
+- [ ] (Once a rival is in the cell) The rival plate top right: name, faction and temper, hold and hull, a row per escort,
+      silenced escorts dim; it hides during the intro and the end board.
+- [ ] Phone and iPad: the same layout inside the safe area; nothing clipped, text at today's sizes.
+
+## The Ark is sailed: way, weave, lean, swell, flinch (2026-11-24)
+
+`ArkHelm` (`Docs/Voyages/ARK_ESCORT.md` section 4.3). Not run in the Unity editor: none in this session. The reference
+compile (player and editor) has 0 errors in the changed files (30 in untouched files, from packages this machine lacks).
+
+- [ ] Start a voyage: after the intro the Ark gathers way slowly instead of jumping to speed, and comes in to a cell
+      slowing smoothly.
+- [ ] Between cells the Ark weaves gently and banks into each turn; it still lines up on and reaches every core.
+- [ ] At anchor (Salvage / Crystal Run) the Ark heaves and rolls slightly; the hangar wingmates, the HUD plate and the
+      formation slots ride with it without jitter.
+- [ ] Get the Ark hit: it rocks away from the struck side and jinks; a swarm gnawing many plates does not shake it nonstop.
+- [ ] Party of two: both screens show the Ark on the same course; the friend's Ark does not jitter or drift.
+- [ ] Phone: no visible frame cost from the Ark at anchor (its 108 hull prisms are re-filed every frame now).
+- [ ] Tune it in `ArkReverseModel.asset` > Helm if it is too much or too little.
+
+## Voyages M2 shell, stage 1: Vessels E and the class tags (2026-11-24)
+
+Not run in Unity (cloud session; the reference compile passed on the changed files). Open Voyages, pick a voyage, Your Ark:
+- [ ] Each seat shows its class beside the vessel (glyph and name); on a Salvage the Squirrel's Cultivator is bright, the Sparrow's and Dolphin's Destroyer muted; on the Crystal Run all are bright.
+- [ ] Pressing a seat's hull opens Vessels over the whole screen on that vessel's class; the hangar previews stand on the floor, the seat's vessel underlined in cyan.
+- [ ] On an AI seat, vessels the AI cannot fly are dimmed and do nothing when pressed; on your seat every one can be picked.
+- [ ] Pressing a class (or LB / RB on a pad) shows its vessels; "<Class>s are wanted on this voyage" shows only for wanted classes; the fit line reads "Squad fit 1 to 2 of 3" when the pick changes it.
+- [ ] Take the vessel (A) puts it in the seat and Your Ark shows it; Back (B) and the pad's B leave the seat unchanged.
+- [ ] Run the EditMode tests `VoyageClassesTests`.
+
+## Voyages M2 shell, stage 2: the quay and pilot mood (2026-11-24)
+
+Not run in Unity (the reference compile passed on the changed files). Open Voyages:
+- [ ] The first page is the quay: up to five job cards along the top with the givers' portraits (GALLEON on the Salvage, WINGMAN on the escort), the map flat in the chart at the top right, Full screen in its corner.
+- [ ] Pressing a card picks it: its ask (kind, giver, the giver's words, Bring me with three classes), Your crew says with one row per seat and a mood mark, the squad fit and the pay update.
+- [ ] The Crystal Run card shows its own pilot and story, and no classes, crew moods or fit.
+- [ ] Full screen still opens and closes (zoom row, Open now and the picked voyage's card in the full screen only); Take the job there opens Your Ark.
+- [ ] See every class (Y) opens Vessels over the quay; Back closes it; LB / RB step the classes.
+- [ ] Take the job (A) opens Your Ark; Back (B) returns to the quay.
+- [ ] On Your Ark each seat shows its mood and why under the pilot line. (No faction refuses yet; to test the hold, add a faction to a type's Refuse in voyage_content.json: Set sail greys out and the bar says "<pilot> refuses this voyage".)
+- [ ] Run the EditMode tests `VoyageClassesTests` and `VoyageBoardTests`.
+
 ## What's new window, Rev 121 C (2026-11-21)
 
 The What's new window from Frogma Rev 121 C (`Docs/MENU_REDESIGN_B.md` section 216, spec
@@ -27044,6 +27442,93 @@ editor: none in this session. The reference compile has 0 errors in the changed 
 - [x] ~~A person's Goby is never held at a perch~~: superseded the same day by "The Goby never flies" below.
 - [ ] Race Perch Run and Regatta with an AI Goby: it still darts through every ring, and the Regatta Goby's times are
       about the same as before (REGATTA.md 6.6: card 78.1 s, L5 62.6 s).
+
+## Voyages app shell rebuilt to Frogma Rev 138 (2026-11-24)
+
+The HyperSea quay and full screen, Your Ark, Vessels and the new Pilots page now follow the Rev 138 boards. Checked in
+Amoebius at 1600x900 (screenshots beside the boards); not run in the Unity editor. The reference compile has 0 errors in
+the changed files.
+
+- [ ] Voyage > The HyperSea: five job cards, the chart with Full screen; Full screen shows the jobs pinned at their places,
+      rival crews, wrecks and blooms, the Work at column and Take the job; Back from full screen returns.
+- [ ] Take the job opens Your Ark: header, three seats (hull, vessel, class, element, pilot face, quote, mood), Set sail bar.
+- [ ] Press a seat's hull: Vessels opens full page; LB / RB change class; Take the vessel puts it on the seat.
+- [ ] Press a seat's pilot or Change wingmate: Pilots opens; pick a pilot, Take the seat puts them on the seat.
+- [ ] The look in the editor: the sea dim, floor and plates (Amoebius draws them grey and plum).
+
+## The round Ark replaces ArkReverse in the voyages (2026-11-25)
+
+`ArkRound.fbx` (`Docs/VesselModels/ArkRound.md`) is now the Ark every voyage draws (`Wander_WithArk` -> `ArkRoundModel`).
+Built and verified offline: the model passed codec, assimp and a Blender re-import, and its renders match the concept
+artifact. The C# solid was probed numerically, and the reference compile (player and editor) has 0 errors in the
+changed files. None of it has run in the Unity editor.
+
+- [ ] The FBX imports: four slots (Domain, Body, Window, Engine) remap to the Ark's materials, with no pink.
+- [ ] Start any voyage: the round Ark is drawn, its 581 hull prisms laid in the Ark's domain, and nothing floats off the hull.
+- [ ] The decks turn, each against its neighbour; the two ring gates turn against each other; the pods orbit. Their prisms ride along.
+- [ ] Trail 3: eight streams, one per bell, in the domain's trail colours, straight behind the Ark; they stop when the hull is lost. Check every domain (Ruby especially).
+- [ ] The omni crystal in the gap is the neutral lime crystal in every domain, never the team colour; its collar turns.
+- [ ] Turning the Ark vectors the bells (pitch, yaw, roll); the streams follow the bells.
+- [ ] Fly into the tube from the lip, through the hall and out of an exit: no invisible walls. The hull, decks and crystal are solid.
+- [ ] Sortie: Port, Starboard and Top launch out of their own stern exits and clear the hull.
+- [ ] Perf: frame time in a voyage with 581 hull prisms plus eight trails, against ArkReverse's 108 (phone especially).
+
+2026-11-26, the size and the collision (Shombith's playtest): the Ark is drawn at scale 2.3 (about 451 long, the
+artifact's 70 Squirrels), the slots between the decks are closed, a vessel's centre is held 3 units off the hull, and
+every move is swept. Reference compile: 0 errors in the changed files. The edit-mode tests were not run.
+
+- [ ] The Ark reads as big as the concept page against your vessel; the intro frames the whole Ark; the squad's slots clear it.
+- [ ] Boost straight at the hull, the decks, the slots between them, the hall's skin and the exit walls: you slide along, never inside.
+- [ ] The tube at 22 units radius: Squirrel, Dolphin and Sparrow cameras can follow you down the tube and through the hall.
+- [ ] The sortie still launches out of the exits (a launch is not swept), and a released wingmate is not stopped at the hull.
+- [ ] A raid's shed crystals land outside the hull, not inside it.
+
+2026-11-26, the hull no longer holds a vessel on it (Shombith: "once the vessel sticks to the ark ... we get stuck"): a
+swept move slides along the hull instead of stopping where it meets it, and the nose turns only on a contact. The
+see-through hull (C) is taken out again. Reference compile only.
+
+- [ ] Fly the Sparrow, Squirrel and Dolphin into the round Ark's side at a slant, boosting and not: each glances off and keeps flying, none stays pinned to the plating.
+- [ ] Fly down the tube hugging its wall: the vessel slides along it and steers away freely.
+- [ ] `ArkRoundModelTests.HoldOut_SlidesAGlancingMoveAlongTheHull_SoAVesselNeverSticks` passes.
+
+2026-11-26, the tube's turning rings (concept round 15, B): the tube is narrower (wall radius 21 in game, open 17 inside
+the rings; exits 16) and lined with sixteen drums of prisms, neighbours turning opposite ways (bones ring.0, ring.1).
+`ArkRound.fbx` rebuilt by bpy; never imported.
+
+- [ ] `ArkRound.fbx` reimports with no missing bones or materials, and the Ark looks as before outside.
+- [ ] Fly the tube with the Squirrel, Dolphin and Sparrow cams: the rings turn against each other, their prisms turn with them, and no vessel scrapes a ring in the middle of the tube.
+- [ ] The three launches still leave cleanly out of the narrower exits.
+
+2026-11-28, round 16 (Shombith: "why cant it look exactly like the artifact one with the black shader", "I want one exit
+tube instead of three"): the hull wears `ArkRoundHull.mat` on the new shader `CosmicShore/Ark Round Hull` (the concept
+page's lighting, per part kind carried in the `ArkKind` vertex colour), the trim is painted from the colour set by
+`ArkModel.PaintHullTrim`, and the stern has one exit (the top). `ArkRound.fbx` rebuilt by bpy; never imported; the
+shader never compiled by Unity. Reference compile only.
+
+- [ ] The shader compiles: the Ark is not pink, in the editor and in a player build (URP forward and depth passes).
+- [ ] The hull is black and reads like the concept page's game look (dark plates, grey rims and steel catching the light), not pale or white.
+- [ ] Change the domain through all six (Fire, Gold, Lime, Jade, Blue, Ruby): the body stays black, only the trim takes the domain colour.
+- [ ] `ArkRound.fbx` reimports with its `ArkKind` vertex colours (`ArkRoundModelTests.Model_CarriesWhatEachFaceIs_ForTheHullShader` passes).
+- [ ] ~~The stern has one exit, at the top~~ (superseded the same day by round 17, below).
+
+2026-11-28, round 17 (Shombith: "One exit should be the one big tube that we did in the older variations"): the big
+tube runs straight down the axis and out of the middle of the booster, ringed by eight equal bells; no hall, no side
+exit. `ArkRound.fbx` rebuilt by bpy; never imported. Reference compile only; the solid was checked outside Unity against
+every socket and the launch pads.
+
+- [ ] Look up the stern: the tube's mouth is in the middle of the eight bells, and you can see straight up the tube.
+- [ ] The three launches leave the tube's mouth side by side without meeting, and clear the bells.
+- [ ] Fly in at the gap and straight out of the stern with the Squirrel, Dolphin and Sparrow: nothing stops you, and the cameras follow.
+- [ ] The eight streams leave the eight bells and the bells vector with the turns (no centre bell any more).
+
+2026-11-28, after the first playtest of round 16/17 (Shombith: "guess the shader is not working after all", the tube's
+domain trim drawn as purple neon; "the ark is moving way too fast"): the hull shader eases every colour under the
+gameplay bloom threshold (0.2 linear), and a named voyage's Ark crawls at most 20 u/s (`arkCrawlCeiling`, was 75; the
+fixed speed before the cell clock was 18). Reference compile only; the shader is still not compiled by Unity here.
+
+- [ ] Inside and around the tube nothing on the hull glows: the domain trim reads as a dark domain colour with a lit edge, no neon halo.
+- [ ] A named voyage's Ark sails at about the old pace (cruising between cells about 4 times its crawl), and the escort keeps up.
+- [ ] In the tube, turn round with the Squirrel, Dolphin and Sparrow: where the camera swings outside the tube's wall, the wall between it and the vessel dissolves (the prisms' dither) and you see the vessel and the tube; the hull is whole everywhere else.
 
 ## The Goby never flies: it only darts perch to perch (2026-11-24)
 
@@ -27476,6 +27961,16 @@ and one generated string constant. Checked by the generators' `--check` gates on
 - [ ] Sortie: Port, Starboard and Top launch out of their own stern exits and clear the hull.
 - [ ] Perf: frame time in a voyage with 581 hull prisms plus eight trails, against ArkReverse's 108 (phone especially).
 
+2026-11-26, the size and the collision (Shombith's playtest): the Ark is drawn at scale 2.3 (about 451 long, the
+artifact's 70 Squirrels), the slots between the decks are closed, a vessel's centre is held 3 units off the hull, and
+every move is swept. Reference compile: 0 errors in the changed files. The edit-mode tests were not run.
+
+- [ ] The Ark reads as big as the concept page against your vessel; the intro frames the whole Ark; the squad's slots clear it.
+- [ ] Boost straight at the hull, the decks, the slots between them, the hall's skin and the exit walls: you slide along, never inside.
+- [ ] The tube at 22 units radius: Squirrel, Dolphin and Sparrow cameras can follow you down the tube and through the hall.
+- [ ] The sortie still launches out of the exits (a launch is not swept), and a released wingmate is not stopped at the hull.
+- [ ] A raid's shed crystals land outside the hull, not inside it.
+
 ## A voyage left at sea no longer strands every later launch on the loading screen (2026-11-25)
 
 🔴 unverified. Shombith's report: play a voyage, leave it, launch again: the loading screen never lifts, and a restart
@@ -27501,6 +27996,19 @@ saved record at sea or away from home back home, so older saves are repaired. Th
 - [ ] Sail any voyage, leave it mid-leg: back in the menu the full board shows; Set sail starts a new voyage from home.
 - [ ] Finish a job at a stop and leave: the next Set sail starts from home, not the stop.
 
+## Voyages ask for roles and archetypes, not the seven classes (2026-11-26)
+
+🔴 unverified in Unity: refcompile found no errors in the changed files (its 30 errors are the sandbox's missing UGS
+packages, the same on clean bleeding-edge); `author_voyage_archetypes.py --self-test` and `--check` pass; the EditMode
+tests (`VoyageArchetypesTests`) were not run. `Docs/Voyages/ARCHETYPES.md`. The pages still use the old layout; the new
+screens are the voyage UI thread's.
+- [ ] Voyages tab: a Salvage card shows three role glyphs (Destroyer, Destroyer, Guardian); the Crystal Run shows none.
+- [ ] Your Ark on a Salvage with Sparrow, Squirrel, Dolphin: fit reads 2.5 of 3, two segments lit and one half lit;
+  each seat shows its vessel's primary archetype (Sapper, Pumper, Nuke).
+- [ ] Vessels page: three role tabs (Cultivator, Destroyer, Guardian); LB / RB step them; each vessel's line is its
+  primary archetype's.
+- [ ] Ironmouth Holds (difficulty 4): wave 2's retake crew is a Sparrow (its named crew's lead), not the toy's list.
+- [ ] Finish a Salvage with fit 2.5: the pay banked is 25% over the card's.
 ## Menu rotation follows the phone, Toy Box preview opens on a model (2026-11-25, claude/project-thread-qncdsq)
 
 Refcompile: 0 errors in the changed files (the run's 30 pre-existing errors are elsewhere). No Unity editor or phone build ran.
@@ -27514,6 +28022,32 @@ Refcompile: 0 errors in the changed files (the run's 29 pre-existing errors are 
 - [ ] Hangar: the line over each vessel's name reads its role, its archetypes primary first, then Owned / Locked (Squirrel: CULTIVATOR · PUMPER / HARRASER · OWNED). A vessel the board leaves out still reads VESSEL · OWNED.
 - [ ] Run the edit-mode tests `VesselArchetypesTests`.
 
+
+## Voyages UI, Rev 146 A "Seat asks", and the live map in the small chart (2026-11-26)
+
+🔴 unverified in Unity: built from code and checked in Amoebius with screenshots beside the Frogma boards
+(`Docs/MENU_REDESIGN_B.md` section 239); refcompile run; the EditMode tests (`VoyageSeatFillTests`) were not run.
+- [ ] Voyages tab: the small chart on the quay shows the live HyperSea map (cells, pins), not an empty panel; Full
+  screen still grows from it.
+- [ ] Each job card lists its three asked archetypes under its name; the Crystal Run says "Asks for no one".
+- [ ] Salvage with Sparrow, Squirrel, Dolphin: "Bring me" rows read Nuke / Sapper / Harraser with the giver's reasons,
+  and at the right Dolphin, Sparrow, "Squirrel, half"; fit 2.5 of 3.
+- [ ] Your Ark: "Fills Sapper" over Sparrow, "Fills Harraser  half: its second" over Squirrel, "Fills Nuke" over
+  Dolphin; the header shows nine difficulty segments with "Difficulty N" and ASKS FOR with three archetypes.
+- [ ] Press Squirrel's hull: Vessels opens on Harraser (Starling, Jacks on the floor), the "Harraser second or third"
+  tiles at the right with "In this seat now" on Squirrel, nine archetype tabs (Zoner "(none yet)"); LB / RB step them;
+  Take Starling puts it in the seat and the fit reads 3 of 3.
+
+## Voyages: Take the job opens The voyage; Vessels hulls stand on the floor (2026-11-26)
+
+Take the job on the quay now opens 02 The voyage (its Ready your Ark goes on to Your Ark; Back steps back one page). The
+voyage page names the same giver, face and kind as the quay, and drops the old "Your squad sails as" line for voyages that
+ask for archetypes. On Vessels, a leader's picture ends on the floor's edge, and the side tiles stand three to a row (the
+first row above the floor, the second on it). Checked in Amoebius; not run in the Unity editor.
+
+- [ ] Quay > Take the job: 02 The voyage opens with the quay's giver; Ready your Ark opens Your Ark; Back returns to 02.
+- [ ] Your Ark > press a hull: no hull or tile crosses the floor's edge; try Builder (two leaders) and Sapper (seven).
+
 ## The Maelstrom seats the lobby you built, not always four (2026-11-26, claude/optimistic-clarke-7bxd4m)
 
 Refcompile: 0 errors in project code. No Unity editor ran; `EffectiveSeatCount_IsTheLobbyField_CappedAtSeatCount` (MaelstromDataSOTests) is new and not yet run.
@@ -27525,8 +28059,9 @@ Refcompile: 0 errors in project code. No Unity editor ran; `EffectiveSeatCount_I
 ## The Toy Box trail never waits on PC; only the lava lamp does (2026-11-26, claude/stoic-ptolemy-kls5cc)
 
 Refcompile: 0 errors in project code. No Unity editor ran; `DesktopAndMobileHigh_LavaLampWaits_ToyBoxTrailNeverDoes` is new and `DesktopAndMobileHigh_ChangeNothingAboutContent` (red since 2026-11-21) should be green again; neither has run.
-- [ ] Desktop, Toy Box, Squirrel: idle the gamepad and drift far from the cell for several minutes (past 20,000 cell prisms, `diag`); the trail never stops. Swap to the Manta: it lays trail too.
-- [ ] Desktop, menu (lava lamp) idle 10+ minutes: its trail still stops at about 20,000 cell prisms, and the load out of the menu stays short (B45).
+- [x] Desktop, Toy Box: fly far from the cell until the `diag` overlay's **Trail > Cell prisms** row reads past 20,000; it says "(no budget)", **Trail held** stays "no", and the trail never stops. (Caleb, 2026-11-27, Editor on PC: trail kept on to 26,000 cell prisms.)
+- [x] Desktop, back to the menu (lava lamp) with the cell over 20,000: its trail stops, **Cell prisms** shows "/ 20,000 budget" and **Trail held** turns YES. (Caleb, 2026-11-27, Editor on PC.)
+- [ ] Not yet checked: a swap to another vessel (the Manta) past 20,000 still lays trail; the load out of the menu after a long idle stays short (B45); the two `DeviceTierTests` named above pass.
 
 ## Mass-Space AI rows (2026-11-21)
 
@@ -27541,3 +28076,231 @@ compile has 0 errors in the changed files.
 - [ ] Warren, Cave-in, Salvo, Wildlife Liberation, Fulmen, Hijack at I1 and I4: the AI plays, nothing stalls.
 - [ ] Multiplayer host with an AI Sparrow in Brood Rush: a client sees its guns fire (AI presses replicate once #2322's
       AutopilotPressTravels lands).
+
+## The Sparrow's barrel roll spins continuously while held (2026-11-28)
+
+Shombith: "On roll, the sparrow completes one roll stops and then rolls again. I want this roll to be continuous." `BarrelRollController` is now one spin: it spins up, holds full speed while the right stick is pushed, and on release slows to land upright on the next whole turn. The slide builds over one roll and fades over one roll. Not run in the editor (refcompile: 0 errors in changed files; `SparrowBarrelRollStickTests` covers the spin maths).
+
+- [ ] Sparrow, Toybox: hold the right stick for 3 s. The hull spins without a pause between turns and slides steadily the way the stick points.
+- [ ] Let go mid-turn: it finishes the turn and stops upright, within about 0.7 s.
+- [ ] Flick the stick once: one brisk roll (about 0.8 s).
+- [ ] Hold in turret stance: it still spins and dodges sideways.
+- [ ] Honeyguide (same component): the same continuous roll.
+
+## The Maelstrom refuses a one-team field; the return to the menu stays covered (2026-11-28, claude/optimistic-clarke-7bxd4m)
+
+Refcompile: 0 errors in project code. No Unity editor ran; `MaelstromOneTeamFieldTests` is new and not yet run.
+- [ ] Maelstrom card: put yourself and every AI on one domain. Start goes off with "Put a pilot on a second team to start."; move one pilot to another team and Start comes back. Any other card still starts with one team.
+- [ ] Two humans, Maelstrom: the host presses Start, then the guest moves so everyone is on one team before the launch. The hub logs the backstop warning and the last AI flies for another team.
+- [ ] Win a Maelstrom, press Main Menu on the summary (host): the loading splash covers the screen until the menu is up, and no arena objects are seen unloading. Same from the hub between rounds, and as a guest.
+
+## The Sparrow rolls on a phone: press and hold the Barrel Roll card (2026-11-28)
+
+Shombith: a phone has no right stick, so the roll moves to the Barrel Roll (Afterimage) card, the Jewel Wasp's way (the card is the button). Holding the card rolls exactly as a held right stick; the steering thumb picks the direction (a centred thumb rolls right); the card lights while held. `AbilityCardPress.SetHoldTarget` is new, `BarrelRollController.SetCardHeld` / `RollStick` are new, `SparrowHUDController` binds them for the local pilot. Not run in the editor (refcompile: 0 errors in changed files; `SparrowBarrelRollStickTests` covers `RollStick`).
+
+- [ ] Sparrow on a phone (or Device Simulator): the Barrel Roll card sits in the button cluster round the right thumb, not the bottom strip.
+- [ ] Hold the card with the steering thumb centred: it rolls right, continuously, and lands upright on release.
+- [ ] Hold the card while steering left: it rolls and slides left; steer up: it slides up.
+- [ ] Steering alone (card not held) never rolls.
+- [ ] Pad and keyboard still roll on the right stick / P ; L ' exactly as before.
+
+## The Maelstrom deals from a game set you pick (2026-11-28, claude/project-thread-qwdnzw)
+
+Shombith picked Rev 147 A: a Games row (All, Time, Mass-Space, Charge, Squad test) above Intensity; intensity 1-3 deal 6, 8, 9 games of the set at random, intensity 4 all of it. `ConfigureMaelstromView.prefab` regenerated by `author_menu_configure.py`. Refcompile: 0 errors in changed files. No Unity editor ran; the 7 new `MaelstromDataSOTests` are not yet run.
+- [ ] Open the Maelstrom card: the Games row shows five chips with counts (All 83, Time 23, Mass-Space 36, Charge 22, Squad 21), All marked; each intensity node says "6 games", "8 games", "9 games", "All N".
+- [ ] Press Time at intensity 1: "This Maelstrom deals" lists 6 Time games; Deal again lists another 6. At intensity 4 it lists all 23 and Deal again is hidden.
+- [ ] Squad: only games of Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth or Dolphin, none of them Scurry or Scarab Scramble.
+- [ ] Start a Time Maelstrom at intensity 2: every round is one of the 8 games listed before Start, none repeats before all 8 are played. Play Again keeps the same 8.
+- [ ] A guest in the party sees the chips greyed (host-only), and lists exactly the host's set and games: the host presses Charge, Deal again, then intensity 3, and the guest's chips, counts and "This Maelstrom deals" follow each press (protocol 42, the deal rides in `LobbySnapshot`). A guest who joins after the host dealt sees the same games at once. The new `Mask_RoundTrips_...` and `ApplyDeal_GivesAGuestExactlyTheHostsDeal` tests pass.
+- [ ] Portrait phone: the Games row sits above Intensity in the stacked column with nothing overlapping.
+
+## The tester What's New window and its greeting (2026-11-29, claude/project-thread-lrazl1)
+
+FrogletTools > QA > What's New (Frogma Rev 148 A, `Docs/MENU_REDESIGN_B.md` section 238). Not run in the Unity editor:
+the reference compile (editor config) has 0 errors in the new files, and `TesterWhatsNewFeedTests` (9 tests) passed
+under .NET 8 outside Unity, with the feed parser also run against the real bleeding-edge log.
+- [ ] Open FrogletTools > QA > What's New: the feed reads within a few seconds without freezing the editor (the fetch runs off the main thread), grouped by day, newest first, each card with time, who, title, Where and the PR number.
+- [ ] Essentials hides tool-only merges and folds each day's fixes into "Show N fixes from this day"; Everything shows them all; the PR number opens the pull request on GitHub.
+- [ ] Mark a card (it fades, the dot goes), unmark it; Remove a card (it moves to Removed), Restore it. Close and reopen Unity: the marks and removals are still there.
+- [ ] Close the window, then restart Unity after a new merge lands on bleeding-edge: the greeting shows once with "Show me" and "Later"; a restart with nothing new, or with only a tools merge, does not greet. Switch "Greet me when Unity opens" off in the footer: no greeting on the next start.
+- [ ] Light editor skin: the cards and text stay readable.
+
+## Voyages shipped to bleeding-edge: the late voyages changes never run in Unity (2026-11-28, PR #2439)
+
+The last voyages PRs before this ship were checked by the reference compile only (0 errors in their files); none was
+opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge.
+- [ ] #2423 / #2438: the round Ark's hull is the black shader of the concept page, its exit is the one big tube, and the Ark sails at its set speed.
+- [ ] #2434: the pilot has the stick from the first frame of a voyage (no autopilot left driving), with and without an intro.
+- [ ] #2436: every voyage type (Crystal Run, Salvage, Escort, Bounty, Hold the Core) opens with the intro.
+- [ ] #2421: the HyperSea full screen shows the map's own colours, undimmed.
+- [ ] #2422: the Vessels page lists every vessel of the archetype, the ones not owned dimmed.
+- [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
+- [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
+
+## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
+
+Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the
+start, new archetype asks, an escort role for Thresher, Tiger Moth and Swordfish, and Bounty / Hold the Core duties for
+every AI wingmate (`VoyageRun.Duties.cs`, `VoyageWingmateDuties`). Checked by the reference compile only (0 errors in the
+changed files) and `author_voyage_archetypes.py --check` / `--self-test`; never run in the Unity editor.
+- [ ] A fresh save (FrogletTools > Toolbox > reset unlocks): the hangar shows Sparrow, Dolphin, Swordfish and Thresher owned; Your Ark takes Sparrow, Squirrel, Dolphin without "not in your hangar".
+- [ ] Thresher, Tiger Moth and Swordfish can sit in an AI seat (no "needs a person"). On an escort the Thresher drags its ball through attackers, the Tiger Moth flies above them in Dust mode and circles the Ark dusting when calm, the Swordfish cuts at them.
+- [ ] A Bounty with two AI wingmates: they fly at the crew's unsilenced hulls, all go for her hull when "open" toasts, and the first wingmate stays on the Ark while creatures attack her.
+- [ ] Hold the Core: a Squirrel or Tiger Moth wingmate lays mass circling the nucleus; the others hunt the retake crew when it comes and guard the Ark through a wave.
+- [ ] Escort sim (FrogletTools > Voyages > Ark Escort Sim) on `5:Sparrow,Squirrel,Dolphin;5:Thresher,TigerMoth,Swordfish;9:Sparrow,TigerMoth,Dolphin`: every run reaches its end, and the report's Notes line names ThresherBall, TigerMothDust and SwordfishBlade.
+
+## Your Ark: the line-up fit bar, each pilot's line and the crew's swap (Rev 151 D, 2026-11-29, claude/project-thread-qh5lme)
+
+Frogma Rev 151 D (Docs/MENU_REDESIGN_B.md section 242) built on Your Ark: the fit bar over the seats, a pilot box in each
+seat, and the ghost card with Keep and Undo swap (`VoyageSwapAdvice`, `VoyageSwapCard`). Reference compile: 0 errors in
+the changed files; `VoyageSwapAdviceTests` (5) passed under .NET 8 outside Unity. In Amoebius the offer drew and a swap
+(forced from code) made the Tiger Moth seat 2 at fit 2.5; a mouse press on the ghost card and on Keep never reached
+their buttons there (as Rev 149 found for the seats' clear hit areas), so the presses and Keep are untested.
+- [ ] The Tollmoor Crossing with Sparrow / Squirrel / Dolphin: the bar reads "2 / 3", seat 2's pilot asks for the Tiger Moth, and the ghost card stands between seats 2 and 3 with Keep under it.
+- [ ] Press the ghost card: seat 2 becomes the Tiger Moth, the bar grows to 2.5, the pilot says "Tiger Moth it is..." and Undo swap puts the Squirrel back.
+- [ ] Press Keep instead: the card goes, the pilot says "Squirrel it is, then..." and the card stays gone until a seat changes.
+- [ ] On a friend's machine in a party: no card and no swap line; the guest line stands at the bar's right.
+
+## The round Ark's collider: vessels no longer stick to it (2026-11-28, claude/project-thread-yp93u4)
+
+`ArkHullSolid`'s hold-out froze a vessel on most frames it touched the hull, and the groove under the front gate was a
+dead end (`Docs/VesselModels/ArkRound.md`, Solid). Not run in Unity: the reference compile (editor config) has 0
+errors in the changed files; the six solid and hold-out tests of `ArkRoundModelTests` passed under .NET 8 outside Unity
+against the real code (the two new ones fail on the old code), and a flight simulation measured the stalls.
+- [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
+- [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
+- [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
+
+
+## Voyages pick screens, Rev 149: Vessels, Pilots and Every archetype (2026-11-29, claude/project-thread-h7g5q8)
+
+`VoyageVesselsPage` and `VoyagePilotsPage` rebuilt and `VoyageArchetypesPage` added from Frogma v2 Rev 149
+(`Docs/MENU_REDESIGN_B.md` section 241). Not run in Unity: the reference compile has 0 errors in the changed files and
+Amoebius drew all three beside the boards; Amoebius did not take a press on Your Ark's seat hull or face.
+- [ ] Your Ark: press a seat's hull. Vessels opens on All with that seat's vessel focused and marked "In this seat"; LB / RB step the tabs; a card press focuses it; Take <vessel> puts it in the seat and closes.
+- [ ] Vessels: Y (or the "This seat is asked for" tag) opens Every archetype; Back returns to Vessels' page underneath.
+- [ ] Your Ark: press a seat's pilot. Pilots opens on All, keen first and who refuses last; Seat <name> seats them; a pilot from another seat swaps.
+- [ ] The quay: See every archetype opens Every archetype; See <archetype> vessels opens Vessels on that role; Take closes both.
+- [ ] Every archetype word reads primary, secondary or tertiary (Your Ark's chip: "half: its secondary").
+- [ ] A phone and a PC show the same layout at the same text sizes.
+- [ ] Voyages pick screens stand on the window's own ground (2026-11-29): open Vessels, Pilots and Every archetype from Your Ark and the quay; the ground behind them is the same as Your Ark's (no dark box, nothing clipped), and Back brings the page underneath back. Checked in Amoebius only (Amoebius draws the window ground pale); `check_voyage_grounds.py` now fails any voyage page that paints its own solid ground.
+
+## The Heist and Lure the Leviathan replace the Crystal Run (2026-11-29, claude/project-thread-4wi2ko)
+
+`Docs/Voyages/HEIST_AND_LEVIATHAN.md`. Not run in Unity: the reference compile (editor config) has 0 errors in the
+changed files, and the voyage rules harness (98 tests, `VoyageHeistTests` among them) passed under .NET 8 outside Unity.
+- [ ] The voyage board no longer offers the Crystal Run; one Heist and one Leviathan voyage are offered by their names (The Undertow Sleeps or Old Jaw's Burning Heart; The Gnawreach Shadow or What Follows to the Maw).
+- [ ] The Undertow Sleeps: at the destination a full-size Ruby Ark lies at anchor with three Black Tide hulls round her, and "UNDERTOW LIES AT ANCHOR" shows.
+- [ ] Fly into her mouth to her omni crystal: it lifts out of her well and rides above your vessel; "<you> HAS HER HEART" shows and the strip reads "You have her heart - fly it to the Ark!".
+- [ ] While you carry it she gets under way and comes after you; her strip clock stops.
+- [ ] Get silenced by her crew: the heart floats where you were; a wingmate or you can take it back; left alone it flies home into her well after its seconds and her clock runs again.
+- [ ] Carry it to your own Ark: "HEART BANKED", her hold bursts as loose crystals, the end board says "Undertow's heart is yours" with taken / dropped counts.
+- [ ] Let her clock run out with the heart in her: she sails off and the board says "Undertow got away".
+- [ ] AI wingmates: two dive for the heart, the carrier flies it to the Ark, the others chase her crew.
+- [ ] The Gnawreach Shadow: as the Ark sails, "THE LEVIATHAN WAKES" and a kaiju swims up behind her and goes for her hull.
+- [ ] Lay trail across its nose: it turns for the trail (strip: "It chases your trail") instead of the Ark; it grows on every new cell ("THE LEVIATHAN GROWS").
+- [ ] At Gnawreach it turns ("THE LEVIATHAN TURNS") and a clock runs; fell it: "THE LEVIATHAN IS FELLED" and the end board shows the lured share. Let the clock run out instead: it sinks into the deep and the voyage is lost.
+- [ ] A phone and a PC: the heart can be grabbed by touch flying alone (it is proximity, no button).
+
+### Fixes after Shombith's first play of Old Jaw's Burning Heart (2026-11-29)
+
+He saw the heist end the moment her crew came, and Finish did nothing. Not run in Unity: the reference compile (editor)
+has no errors in the changed files; the voyage rules harness (99 tests) passes.
+- [ ] At Old Jaw's mooring the AI wingmates go for her crew, not her heart; the heist does not end on its own while you fly out.
+- [ ] Her clock starts only once her hull is laid; fly into her and take the heart yourself.
+- [ ] While she chases her heart she stops short of your Ark (no hull-on-hull crash).
+- [ ] On the end board, Finish by B on the keyboard, Escape, the pad's B and a click: the Ark sails home and the pause menu does NOT open.
+
+## The voyage intro, Rev 153 A, B and C at random (2026-11-29, claude/project-thread-ekft4l)
+
+Not run in Unity (cloud session; the reference compile, player and editor, has no errors in the changed files).
+Each voyage plays one of three intros at random (`CrystalRunIntro.asset` > Variants). Sail a few voyages until each has shown:
+- [ ] **A, Stern Watch**: the camera sits still behind the Ark, outside; the squad shoots out of the big tube past it.
+  The camera never goes into the tube. A radio card lower left shows each pilot's face, name and line; title, then GO.
+- [ ] **B, Already Flying**: no letterbox, no camera take-over; you can steer at once and the HUD is up. Three radio calls
+  stack lower left (older ones dimmed) and fade.
+- [ ] **C, Roll Call**: a cut to each wingmate, then you, from the side, a big portrait with the pilot's line on the right;
+  then the title with the three portraits side by side, then GO.
+- [ ] Hold B still skips A and C. No stutter on the first frames after the loading veil.
+
+## The Voyage briefing stop by stop on the live map, Rev 152 B (2026-11-29, claude/project-thread-hvn3vf)
+
+`VoyageBriefChart` and `VoyageBriefPage` (`Docs/MENU_REDESIGN_B.md` section 244.2). Not run in Unity: the reference
+compile has 0 errors in the changed files and Amoebius drew the page beside board B.
+- [ ] Take a job: The Voyage opens with the live map framed on the whole course, the route drawing in, then the map flies to stop 1 and the pilot speaks at its foot.
+- [ ] Next stop / Previous stop (and RB / LB on a pad) fly the map stop to stop; the bumpers do not also slide the hub window.
+- [ ] Difficulty 1-3 shows Calm and herds only; 4-6 Rough adds the hunting packs on the map and the pilot's packs warning; 7-9 Deadly adds a rival Ark with its dotted course and "Beware: other businesses sail this sea".
+- [ ] Back to The HyperSea: the quay's chart has the map back, framed as it was, and dragging it still works.
+- [ ] The map on The Voyage takes no drag or press, and the page holds its view while the board refreshes.
+
+## Home's quest card is locked until the quest system is redesigned (2026-11-29, claude/project-thread-c3zkf9)
+
+Reference compile only (0 errors in the changed files); not opened in the Unity editor. Open Menu_Main and play.
+- [ ] Home's quest card shows dimmed, its strip reads "Locked · Coming soon", and hovering or pad focus does not open it.
+- [ ] Clicking it, tapping it or pressing A on it plays the denied sting, shakes nothing open and toasts "Quests are coming soon."; the Quests window never opens.
+- [ ] The Tide card beside it still opens and opens the weekly challenge as before.
+- [ ] Untick ScreenSwitcher's "Quests (locked)" switch in the inspector: the quest card is back to normal and opens the Quests window.
+
+## FMOD phone banks: Mobile routing with the Desktop fallback, and the no-banks build guard (2026-11-29, claude/project-thread-1pqv6t-fmod-routing)
+
+Reference compile only (editor config, 0 errors in the changed files); not opened in the Unity editor, edit-mode tests not run. `FmodMobileBankRouting` (Assets/_Scripts/Editor/Build).
+- [ ] Run the edit-mode tests `FmodMobileBankRoutingTests`: both pass.
+- [ ] FrogletTools > Audio > Route FMOD Mobile Banks: the dialog says "No change" and Android and iOS load the 'Desktop' banks (no `Cosmic Shore/Build/Mobile` yet). `git status` shows `FMODStudioSettings.asset` unchanged.
+- [ ] Make an Android development build: it succeeds, the console has one `[FMOD] Android build uses the 'Desktop' banks as the fallback` warning, and the build's StreamingAssets holds `Master.bank`, `Master.strings.bank` and `SFX.bank`.
+- [ ] Negative control: rename `Cosmic Shore/Build/Desktop` for a moment and start a Windows build: it stops with "FMOD BANKS MISSING". Rename it back.
+- [ ] Copy `Cosmic Shore/Build/Desktop` to `Cosmic Shore/Build/Mobile` (a stand-in, not to commit), run the menu item: it says "Updated", FMOD > Edit Settings shows Android and iOS with their own Bank directory "Mobile". Delete the copy, run it again: back to the inherited Desktop. Revert `FMODStudioSettings.asset`.
+
+## Voyages: Fly with squad on the quay (2026-11-29, claude/project-thread-1uqc2m)
+
+Reference compile (0 errors in the changed files) and Amoebius (the button shows and its press reaches `VoyageLaunch.Begin`; Amoebius cannot load the voyage scene). Not opened in the Unity editor, edit-mode tests not run. `VoyageBoard.FlyWithSquad`, `VoyageQuay.DrawFly`.
+- [ ] Voyage tab, 01 The HyperSea: a Ruby "FLY WITH <active squad>" button sits left of Take the job, the squad's name whole inside it.
+- [ ] Build a squad on the Ark (ARK > Squads), make it active, come back: the button names it.
+- [ ] Press it on an open job: the voyage sails at once at the job's recommended difficulty, and the three vessels, pilots and elements are exactly the Ark squad's (your seat flies yours, the AI the other two).
+- [ ] Take the job, then Your Ark, still opens on your last line-up (Fly with squad does not overwrite it), and Set sail sails that.
+- [ ] A locked job (greyed Set sail): Fly with squad is greyed and does nothing. As a friend in someone else's lobby the button is hidden.
+- [ ] Run the edit-mode test `VoyageBoardTests.FlyWithSquad_NeedsAVoyageThatSails`.
+
+## The favourite pilot picker lists the crew, not the old captains (2026-11-29, claude/project-thread-4k5q1a)
+
+Reference compile only (0 errors in the changed files); not opened in the Unity editor. `FavouritePilotPicker`, `ProfileRecordWindow` (Assets/_Scripts/UI/Views), prefab regenerated by `Tools/Build/author_menu_profile.py`.
+- [ ] Profile > Record > CHANGE on the favourite pilot: the tiles are the crew from the Ark's Pilots tab (names and painted close-ups), four to a page; none of Tender, Damsel, Reaper or Astrofoil's old captain cards appear.
+- [ ] With more than four in the crew, "Crew 1 of N" sits above the tiles and LB / RB (and the arrows) page through; with four or fewer the arrows and the page line are hidden.
+- [ ] Pick a pilot and SET AS FAVOURITE: the record's favourite pilot card shows their name, "CALLSIGN - Faction" and their close-up; reopening the picker opens on their page with "Favourite" on their tile.
+- [ ] A profile that saved an old captain as favourite shows "None picked" until a crew pilot is chosen.
+
+## Ark Squads: the active squad's tab (2026-11-29, claude/project-thread-degnxt)
+
+Reference compile, editor config (0 errors in the changed files), and Amoebius (the list's active row and the seats'
+active tab show solid cyan, and pressing another tab moves it; screenshots in the project's `ark-squads/active-tab/`).
+Not opened in the Unity editor, edit-mode tests not run. `ArkSquadsScreen`, `ArkSquadTabLook` (Assets/_Scripts/UI/Elements/Ark),
+`ArkView.prefab` (`activeWord`). Board: Frogma v2, Ark tab, Rev 156 C (Docs/MENU_REDESIGN_B.md section 252).
+- [ ] ARK > Squads: the squad that sails next is the one solid cyan row, with "Sails next" and dark words; the others keep their dark plate.
+- [ ] Open a squad: on the seats, its tab on the left is solid cyan with "Active"; its domain dot shows inside a dark ring (also for a Jade squad).
+- [ ] Press another squad's tab: the hulls launch, the next squad drops in, and that tab is now the cyan one. Back on the list, its row is the cyan one.
+- [ ] Press the active tab again: nothing changes (there is always exactly one active squad).
+- [ ] Voyages quay: FLY WITH names the squad you made active. Your Ark seeds from it.
+- [ ] Remove the active squad: a neighbour becomes active and its tab and row turn cyan.
+- [ ] Change the colour set: the cyan and the domain dots follow it.
+- [ ] Run the edit-mode tests `ArkSquadActiveTabTests`.
+
+## Colour sets preview drawn with the real prisms, vessels and Ark (2026-11-29, claude/project-thread-tt6sbn)
+
+Reference compile only; not opened in the Unity editor, so nobody has seen the renders yet. `ColorSetPreviewStage` (Assets/_Scripts/UI/Elements), generated by `Tools/Build/author_menu_profile.py`.
+- [ ] Profile > Colour sets: the world behind the page shows the Ark with its prism hull, three vessels laying prism trails and loose prisms in depth, all 3D; no white boxes while it loads.
+- [ ] The foot tiles: Prisms shows a row per domain of plain, shielded, super-shielded and danger prisms rocking slowly; Vessels and trails shows four real hulls at the head of their trails; The Ark turns slowly; Menus is unchanged.
+- [ ] Browse a few sets in the list: every 3D picture (prisms, hull accents, trails, the Ark's trim) changes with the set at once, the same way the cell behind does. Leave without applying: the pictures go back to the worn set.
+- [ ] Framing: nothing is cut off at a tile's edges and the world's Ark and lanes sit clear of the name and the tiles; tune the stage's numbers in the prefab's inspector (or `author_menu_profile.py` `stage_body`) if not.
+- [ ] Leave the page or the Profile: the Profiler shows no `ColorSetPreviewCamera` renders while another screen shows.
+
+## Crew morale, Rev 155 (2026-11-29, claude/project-thread-r13auh, not merged into voyages)
+
+Not run in Unity (cloud session): the reference compile, player and editor, has no errors in the changed files; Amoebius
+drew the Pilots tab and the Crew morale page (crew, requests, former crew) from a seeded save. `CrewMoraleTests` has not been run.
+- [ ] Run `CrewMoraleTests` (EditMode).
+- [ ] Ark > Pilots (the pilot's own scene): the Morale bar shows that pilot's real morale and band, red "Thinking of leaving" when Restless; the Crew morale button beside it opens the page, and Back or B returns to the same pilot without leaving the Ark.
+- [ ] Crew morale: 4 cards a row, lowest morale first, the list scrolls; the file on the right follows the focused card.
+- [ ] Rest next voyage toggles the Resting tag; Let go needs two presses, the pilot moves to Former crew and leaves the Pilots tab and every squad seat.
+- [ ] Sail a voyage and dock (win, fail, Ark lost): each seated pilot's morale moves once, the file shows the voyage and why; a benched pilot marked Rest goes to 6.
+- [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
+- [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
+- [ ] LB / RB and X / Y / B / A on a pad drive the page.

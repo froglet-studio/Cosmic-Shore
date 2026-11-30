@@ -5,7 +5,12 @@ the Port mockup canvas (`https://claude.ai/artifact/KtM3MAtYnrwu9biej4uXuM`, fil
 `project/SquadFocus.dc.html`). **`Docs/STYLE_FOUNDATION.md` v0.3.3 is the authority.** Where the
 mockup and the spec disagree, the spec wins, and the disagreement is recorded in §5 of this document.
 
-**Mockups from item 1 on live on their own canvas, "Frogma"**
+**Since 2026-11-28 the board is "Frogma v2"** (`https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq`, section 237): the
+first canvas reached claude.ai's 511-file cap, so the boards the game uses today moved to v2 and the first canvas is the
+read-only archive of every round to Rev 147; its copy is `Docs/MenuRedesignB/board-v1/`, v2's is `Docs/MenuRedesignB/board/`.
+Sections below that name "the canvas" before section 237 mean the archive.
+
+**Mockups from item 1 on lived on their own canvas, "Frogma"**, now the archive
 (`https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2`; "Froglet Design Board" on 2026-11-02, section 112, and "Menu Redesign B"
 before; renamed Frogma 2026-11-03, section 120). Each round is a section on its tab and sets of boards can be groups.
 The canvas is in tabs: **Menu Redesign** (the master tab: every round from Rev 3 to Rev 40, each old page a titled
@@ -68,7 +73,7 @@ Legend: `Planned` ▸ `Mockup` ▸ `Mockup approved` ▸ `Built` ▸ `Approved i
 | 4 | Game configure: `ArcadeGameConfigureModal`, plus the Maelstrom and Arena configure windows and the weekly leaderboard | Built (2026-10-15, section 14) | `Configure.dc.html` (interactive), `ConfigureArena`, `ConfigureMaelstrom`, `ConfigureWeekly`, `ConfigureWeeklySpent`, `ConfigureGuest`, `ConfigureLocked`, `WeeklyLeaderboard` (interactive), `LeaderboardEmpty`, `ConfigureNotes` | |
 | 5 | Profile screen, Profile modal (avatar / display name), Episodes entry | Built (2026-10-15, section 15): Profile screen and profile window | `Profile.dc.html` (interactive), `ProfileFresh`, `ProfileModal` (interactive), `ProfileName`, `ProfileNameError`, `ProfileNameTaken`, `ProfileNotes` | |
 | 6 | Home screen: hub row, header, settings and freestyle buttons, invite popup | Built (2026-10-15, section 21): hub row, pilot chip, question bar, settings, freestyle hint, Up next cards, party invite | `Home.dc.html` (interactive), `HomeInvite`, `HomeFocus`, `HomeOffline`, `HomeNotes` | |
-| 7 | Ark screen (Elemental Converter; tabs CONVERTER / SQUADS / PILOTS / ARTIFACTS / DECOR) and a pilot's profile page | Built (2026-10-15, section 16); Squads and Decor tabs built 2026-10-27 (section 92); the Pilots tab and the pilot profile page built 2026-11-12, not run in the editor (section 92.1) | `Ark.dc.html` (interactive), `ArkConverting`, `ArkDone`, `ArkNotes` | |
+| 7 | Ark screen (Elemental Converter; tabs CONVERTER / SQUADS / PILOTS / ARTIFACTS / DECOR) and a pilot's profile page | Built (2026-10-15, section 16); Squads and Decor tabs built 2026-10-27 (section 92); the Pilots tab and the pilot profile page built 2026-11-12, not run in the editor (section 92.1); **Squads in the Ark's hangar: Rev 61 C and E liked (section 136); Rev 62, their style by the game's own light with portholes and no vessels (section 139), and the live animated scene (Rev 64, section 140); **Rev 61 C picked as the final; Rev 67, the whole Ark screen inside the Ark, a room per tab, animated, every colour set, on the new Ark tab (section 187); Rev 67's Converter now a pier out into the cell from inside the Ark, Decor locked (section 187); **Rev 85, the Artifacts room, three stills (section 166); Rev 86, A and B as one (section 167)**; **Rev 99, the Pilots tab as a crew PDA (section 191); C, the hangar bench, built 2026-11-13, not run in the editor (section 192)**; Rev 104, the converter without cards showing the real crystal balances, B (the holo dais) picked and built (sections 195-196) | `Ark.dc.html` (interactive), `ArkConverting`, `ArkDone`, `ArkNotes` | |
 | 8 | Arena, Toy Box and Mission modals, and Toy configure | Built (2026-10-15, section 17): Arena window, Toy Box, Toy configure and the Mission window | `ToyBox.dc.html` (interactive), `ToyBoxClaimed`, `ArenaWindow`, `MissionWindow`, `ToyConfigure` (interactive), `ToyConfigurePaint`, `ToyConfigureSpawn`, `ToyConfigureDomain`, `ModesNotes` | |
 | 9 | Settings modal and Credits | Built (2026-10-15, section 18): Settings window and Credits | `Settings.dc.html` (interactive), `SettingsDisplay`, `SettingsPerformance`, `SettingsOther`, `Credits`, `SystemNotes` | |
 | 10 | Closed surfaces: Port (locked), Store (no slot), Episodes panel, purchase confirmation | Built (2026-10-15, section 19): purchase confirmation drawn blind; locked states from items 1 and 5 | `ClosedSurfaces.dc.html`, `PurchaseConfirm` (blind), `SystemNotes` | |
@@ -4434,6 +4439,8 @@ quest oo, also hate the UI now, create some new mockups".
   always lands the final step.
 - **Lexicon.** It now has Arcade, Quests, Voyages and Missions cards first, the ways to play, then Vessels, Pilots,
   Artifacts and Toys. The art is SkimRace's card, Tandava's card, the Duel for the Cell card and the star.
+  **2026-11-29 (Shombith): "missions are voyages, remove missions from the codex".** The Missions card is gone;
+  its one line of substance (a goal against the HyperSea) now sits in the Voyages card.
 - **Rev 30 boards** (canvas page `rev30`; R29 was taken by another session's Squads round; copies in
   `Docs/MenuRedesignB/board/`):
   - **A Vault** (interactive): a list on the left, the crystal alive on a stage in the middle (its flipbook and its
@@ -6023,6 +6030,340 @@ Shombith, on 126 in the editor: "Missing background" and "Misaligned texts".
 - **Tabs.** Each tab's word was pinned to the top of its 44-unit row while the keycaps were centred; the words are now
   centred, and the underline sits at the row's foot.
 
+## 133. Rev 47 mockups: the Ark's Squads tab (2026-11-02; removed 2026-11-05)
+
+Six options for the Squads tab (the Ark in 3D, the nanobot swap or the Meerkat warp) were drawn on Menu Redesign C and removed from the canvas and this copy at Shombith's ask (2026-11-05: "None of it, Remove this completely"). The next round redraws the tab as the inside of the Ark (Rev 59, section 134). The colour bug it found in the build stays open as row 19 of the Design feedback queue (`Docs/UI_REDESIGN_TASKS.md`): `SquadNanobotSwap` tints the whole hull toward `TrailHighlightColor`.
+
+## 134. Rev 59 mockups: the Ark's lobby - the Squads tab in the Ark's own hangar (2026-11-06; read as a cartoon, D and C's map liked; redone filmed in section 136)
+
+**Asked (Shombith, 2026-11-05/06):** "None of it, Remove this completely. We want to inside of the ark in more of a 3d
+view with maybe a couch and prisms but no characters or vessels and cards can be on top of that. Create a new modernized
+AAA screen for this part ... saved to for later when a player comes." Then, on the drafts: "This is like a k pop studio
+wtf. see how our game looks make it detailed raw and scary use in game prisms environments etc", "It can be a noisy lobby
+with a lot of stuff", "Take real game screenshots ... Not the card ones", "fix amoebius and take the screenshots
+yourself", "The lobby can have a board showing the hypersea galaxy or sector location and has a window outside which we
+can see the cell", "make it detailed take your time", "Maybe a zoomed in more aesthetic view do not show a real couch",
+"Check the actual model of the ark in the game it should look like the inside so make sense of that". Rev 47 (section
+127) was removed first.
+
+**The game it is built from.** Amoebius could not compile the game since about Oct 29; this branch fills the 72 missing
+Unity members (`Port/`, commit `fix(amoebius): the live game compiles and runs again`), and the screenshots were taken in
+it: the menu's live cell (HUD hidden with `set UI_Refactored Canvas enabled false`), prisms up close, the whole cell, the
+Rampage arena (the Compare board). What they showed: a prism is a near-black block whose bevelled edges carry a bright
+fresnel rim in its domain colour; the cell is lattice tubes of gridded blocks, lattice-disc flora and block trails in blue
+haze; the live palette is Garrett's Nocturne.
+
+**The room is the real Ark** (`ArkReverse.fbx`, `Docs/VesselModels/ArkReverse.md`): its **hangar** in the prow, between
+the jaws, rendered from the model itself (`Docs/MenuRedesignB/rounds/r59_ark_hangar_render.py`, Blender 5, seeded):
+- the model's bay of arched frames, its three launch pads for the three escorts (`hangar.slot.0..2`, one per seat), the
+  floor lights, the glowing back wall and the tunnel that curves down through the keel, and the clam-jaw doors opened with
+  the model's own `hangaropen` take; the outside camera shows the prow, the jaws and the neon-framed mouth;
+- in the game's ship materials (`vessel_colors.py`: the gunmetal body, glass, the engine ember) with the domain slot in
+  the squad's domain (Nocturne's `ShipColor1` / `ShipColor2`), drawn with VesselGraph's read;
+- the hull's prisms in the model's own sockets (`socket.*` bones, 108), each socket's kind at its real size (gills and
+  danger blades 3.6 x 1.6 x 9, octahedra 4.8, stellations 6.6), in Nocturne's block colours.
+
+Dressed with the game's own pieces, raw and noisy: the squad's prisms hover over the pads (no couch; the third seat is
+KEPT for a friend, its prism a dark outline until they come aboard); the HyperSea board between the arches (the Voyage
+Board's own Sector chart, the Ark at Tumult and its route, rendered from `Docs/Voyages/VoyageBoard/voyage-board.html` at
+2x with its chrome hidden; the galaxy on the opposite wall); heaps of prism debris along the walls; danger thickets at the
+mouth; hanging block chains; junk in the haze; out of the open mouth, the cell (the game's own picture of it) with lattice
+tubes and a block trail. Three close cameras with depth of field (in the hangar, at the board, from the cell) x three
+domains, graded darker (`r59_ark_lobby_grade.py`).
+
+**On the canvas:** tab **Menu Redesign A** (id `menu-redesign-c`), round "Rev 59 - The Ark's lobby ...". Copies:
+`Docs/MenuRedesignB/board/R59*.dc.html`; the boards' generator `r59_ark_lobby_boards.py`, the uploaded ids
+`r59_blobs.json`, the prism kit the render shares `r59_prismkit.py`, the HyperSea board's pictures
+`r59_voyage_board_shot.cjs`. The cards are text only and follow the style guide: the squad's domain is a team thing in Nocturne
+(`#21C0BD` / `#BD1BC8` / `#FF8F11`), the selected seat wears the Jade ring `#00D4FF`, TAKE INTO ARENA is Ruby `#A600FF`
+(no way back), the kept seat's INVITE is Lime (a call to action), elements have no colour. Every board is interactive: the
+domain chips relight the hangar (a cross-fade between the renders), the seat cards select, the kept seat invites its
+friend or seats an AI until then, Breakers is Kestrel's so its chips refuse.
+
+- **A - Seat placards (recommended):** each card hangs over its pad's prism, a hairline down to it. Recommended because
+  the pads are the Ark's own seats for the squad and only here does each card visibly belong to its pad, so the kept seat
+  reads as the empty pad waiting for someone; the open mouth and the cell stay in view above the cards.
+- **B - Rail:** the hangar clear, the three seats in one glass rail along the bottom.
+- **C - The board wall:** turned to the HyperSea board between the arches, the seats stacked on the right.
+- **D - From the cell:** outside, before the prow: the real Ark with its mouth open on the lit hangar, the seats in a
+  column.
+- **E - Slate:** one glass slate on the right lists the squad; the hangar and its pads fill the left.
+- **F - One seat at a time:** the chosen seat large, the other two as tabs; LB / RB step between them.
+
+**Differs from the build:** today the Squads tab is the Rev 31 deck on the menu's sea (section 95). This puts the Ark's
+hangar behind it: either baked backdrops per domain (these renders, cheapest) or the `ArkReverse` hangar as a small scene
+with the game's real prisms (it would breathe; the doors, the pads and the domain trim would react). Seat data, Make,
+Join, Edit and Take into are unchanged; the kept seat (an invited friend's place, an AI until they come) is new. The build
+waits on a pick.
+
+Affects: Shombith's Ark tab (`author_menu_ark.py`, `SquadsPage`) once a pick is built; Garrett's Ark model (rendered
+only, its `hangaropen` take played), Voyage Board (rendered only) and Nocturne palette (read only).
+
+## 136. Rev 61 mockups: the Ark's lobby, filmed - the real Ark and the squad's real vessels, no cartoon (2026-11-06; C and E liked and kept, followed up in section 139)
+
+**Asked (Shombith, 2026-11-06, on Rev 59):** "I liked D and in C the map ... can you also show the vessels beside the ark
+and then another inside ... current one looks like they are from a cartoon please we need to fix that first. Cannot be
+looking like a cartoon."
+
+**Why Rev 59 read as a cartoon, and what changed.** Rev 59 (section 134) drew every surface self-lit under one strong blue
+fill light, and the Standard view transform clipped each glow to a flat colour, so the hull read as black with neon
+outlines and the debris as candy. Rev 61 films the same pieces (`Docs/MenuRedesignB/rounds/r61_ark_real_render.py`,
+Blender 5, Cycles, seeded):
+- AgX tone mapping (light rolls off instead of clipping); a near-black world whose only sky is the cell (the Amoebius
+  screenshot as the environment); every light motivated: the cell through the open mouth, strip lights in the arches,
+  the pads lit from below in the squad's domain, the back wall's ember, a cold sun and a rim outside;
+- the hull lit, not self-lit: rectangular panels with seams and sub-plates on a 3D grid, each panel its own shade,
+  grime, gloss that wanders, scratches (procedural, no textures); the domain slot as the hull's running lights in the
+  squad's domain (Nocturne `ShipColor2`), the jets and pads at rest, glass as glass;
+- the prisms as the game reads them, but lit (`r61_prismkit.py`): glossy black faces that reflect the room, the rim
+  colour caught on their bevelled edges, the fresnel kept faint; the spent prisms in the heaps mostly dead and dark;
+- haze in the hangar, depth of field; in the grade (`r61_ark_lobby_grade.py`) bloom, lateral chromatic fringing, a
+  vignette and film grain.
+
+**The vessels.** The squad's own models at their real sizes, in the squad's domain: the leader's Sparrow
+(`SparrowModel1.fbx`, 12.5 u) and Rogue One's Dolphin (`dolphin_shapekey_with_animations.fbx`, 5.3 u; its nose is at -y
+after import, so it is turned). Inside they stand on their launch pads (head on the pad, tail toward the door, as
+`ArkReverse.md` places `hangar.slot.0..2`); the third pad is kept for Mothwing, empty but for a dark prism outline.
+Outside they fly beside the Ark, banked to show their backs, each laying the game's block trail.
+
+**On the canvas:** tab **Menu Redesign A** (id `menu-redesign-c`), round "Rev 61 - The Ark's lobby, filmed ...". Copies:
+`Docs/MenuRedesignB/board/R61*.dc.html`; the boards' generator `r61_ark_lobby_boards.py`, the uploaded ids
+`r61_blobs.json`. Five cameras x three domains. The canvas is at its 512-file cap, so the round is the six option boards (no Compare or
+Notes board; the generator writes them with `--all`), and Rev 59's A, B, E, F, Compare and Notes were taken off the
+canvas to make room (not liked; their copies stay in `board/`); Rev 59's C and D stay up beside this round as the before. Cards, colours and interaction as Rev 59 (style guide: the domain in
+Nocturne, the Jade selection ring, Ruby TAKE INTO, Lime INVITE, elements without colour); the domain chips now relight
+the Ark, the vessels' trim and their trails.
+
+- **A - Beside the Ark (recommended):** Rev 59 D, filmed: outside before the prow, the Ark's mouth open on the lit hangar,
+  the Sparrow and the Dolphin flying beside it; the seats in a column on the left. Recommended because it is the view
+  that was liked, now with the squad in it: the squad is what the tab is about, and the open hangar says where they live.
+- **B - The leader, close:** on the Sparrow's wing, the Ark and the Dolphin beyond; the seats on the right.
+- **C - On the pads:** inside, from the door: the two vessels on their pads, the kept pad, the back wall's tunnel. The
+  inside to pair with A if the tab should open inside.
+- **D - Across the bay:** inside, from the starboard corner: the vessels before the HyperSea board.
+- **E - The map wall:** Rev 59 C's map, filmed; the seats stacked on the right.
+- **F - Beside the Ark, with the map:** A plus the Voyage Board's Sector chart as a glass panel (the Ark at Tumult).
+
+**Differs from the build:** today the Squads tab is the Rev 31 deck on the menu's sea (section 95). This puts the Ark and
+its escorts behind it: baked backdrops per domain (these renders) or a small live scene with `ArkReverse` and the seats'
+real hulls (the doors, the trails and the trim would react). The vessels shown would be the seats' own. Seat data, Make,
+Join, Edit and Take into are unchanged; the kept seat is new. The build waits on a pick.
+
+Affects: Shombith's Ark tab (`author_menu_ark.py`, `SquadsPage`) once a pick is built; Garrett's Ark model and the Sparrow and
+Dolphin models (rendered only), Voyage Board (rendered only) and Nocturne palette (read only).
+
+## 139. Rev 62 mockups: the Ark's lobby by the game's own light - C and E kept, portholes, no vessels (2026-11-06, awaiting a pick)
+
+**Asked (Shombith, 2026-11-06, on Rev 61):** "I like C and E. Keep both and follow that style design and create more
+mock-ups, do not show the 3D vessel models. Maybe it can have spaceship small windows where we see the outside. We will
+use no lightning just the natural game lightning as you know."
+
+**Kept:** Rev 61 C (On the pads) and E (The map wall) stay on the canvas as they are. Rev 61 A, B, D and F, and Rev 59 C
+and D (which Rev 61 replaced), were taken off the canvas to make room under its 512-file cap; their copies stay in
+`Docs/MenuRedesignB/board/`.
+
+**What changed** (`Docs/MenuRedesignB/rounds/r62_ark_ports_render.py`, from r61's, Blender 5, Cycles, seeded):
+- **No light rig.** Every lamp of Rev 61 is gone. The room is lit only by what the game has: the cell (its picture as
+  the sky) coming in through the open mouth and the portholes, and the game's own glow, which is the prisms' rims, the
+  hull's domain trim and the HyperSea board's screen. The same AgX view, lit hull panels and prism read as Rev 61.
+- **Portholes.** Twelve along both side walls at eye height over the heaps, and two in the back wall either side of the
+  tunnel; none behind the HyperSea board or the galaxy. Each is placed on the model's real wall (a ray cast from the
+  bay's axis onto `ArkReverse`). It is a heavy ring of the hull's metal with eight bolts, and its pane is a portal: it
+  shows the cell in the direction you look through it, so it has true parallax, and its light comes into the room.
+- **No vessel models, no seat markers.** The launch pads are bare; the cards on top say who sits where. (A first
+  render put a floating prism with a ring of shards over each taken pad and an outline over the kept one; Shombith:
+  "What are these, remove these." They were removed and every frame rendered again.)
+
+**On the canvas:** tab **Menu Redesign A** (id `menu-redesign-c`), round "Rev 62 - The Ark's lobby by the game's own
+light ...", beside Rev 61 C and E. Six option boards (the canvas is at its file cap; the generator
+`r62_ark_lobby_boards.py` writes Compare and Notes too with `--all`); the uploaded ids are in `r62_blobs.json`. Six
+views x three domains. Cards, colours and interaction as Rev 61 (style guide: the domain in Nocturne, the Jade
+selection ring, Ruby TAKE INTO, Lime INVITE, elements without colour).
+
+- **A - The pads (recommended):** Rev 61 C by the game's light: from the door down the bare pads, the
+  portholes and the back wall's tunnel; seats on the right. Recommended because it is the view picked, now by the
+  game's own light.
+- **B - The map wall:** Rev 61 E by the game's light: the HyperSea board between portholes; seats on the right.
+- **C - Down the bay:** from the back wall, high: the bay to the open mouth, portholes down both walls.
+- **D - The porthole row:** along the starboard wall, its portholes receding with the cell outside; seats on the left.
+- **E - Across the bay:** from the starboard corner, the pads before the board.
+- **F - At a porthole:** close at the glass, the cell outside, the room dark around it.
+
+**Is it animated? (Shombith asked.)** Not on the board: each view is a still render per domain, and the only motion is
+the cross-fade when a domain chip is pressed. Built as a live scene from `ArkReverse` and the game's prisms, these could
+move, all from things the game already does: the cell moving past the portholes and the open mouth (the menu
+already runs a live cell behind it), the prisms' rims pulsing, haze drifting through the porthole light, the clam
+doors opening and closing (the `hangaropen` take), and the domain trim relighting when the domain changes. A baked backdrop cannot do these; a short looping clip could fake some of
+them.
+
+**Differs from the build:** today the Squads tab is the Rev 31 deck on the menu's sea (section 95). This puts the Ark's
+hangar behind it by the game's own light: baked backdrops per domain (these renders) or the `ArkReverse` hangar as a
+small scene with the game's real prisms, lit only by the cell and the game's materials. Seat data, Make, Join, Edit and
+Take into are unchanged; the kept seat is new. The build waits on a pick.
+
+Affects: Shombith's Ark tab (`author_menu_ark.py`, `SquadsPage`) once a pick is built; Garrett's Ark model (rendered
+only), Voyage Board (rendered only) and Nocturne palette (read only).
+
+## 140. Rev 64 mockup: the Ark's lobby as a live, animated scene (2026-11-06, for review)
+
+**Asked (Shombith, 2026-11-06, on Rev 62):** "Is this bg animated, what are its features?" and then "make a separate
+mockup for live animated scene".
+
+**What it is.** One board (`R64Live`) whose backdrop is a seamless animated loop of Rev 62's "Down the bay" view
+(section 139): the real `ArkReverse` hangar lit only by the cell and the game's own glow, the portholes, the bare pads.
+It shows what the Squads tab would look like if the hangar were a live scene rather than a baked still. Everything
+that moves is something the game already does:
+- **the cell** outside drifts: the sky seen through the portholes and the open mouth turns slowly, and the lattice
+  outside sways past the mouth;
+- **the prisms' rims pulse**, each material on its own beat (the heaps, the hull's sockets, the danger blades);
+- **haze** rolls through the porthole light (4D noise moved round a circle, so the loop closes without a seam);
+- **the clam doors** shut and open again: the model's own `hangaropen` take, eased from open to rest and back, so
+  the mouth's light goes and returns;
+- **the camera** breathes a little.
+
+Rendered with `Docs/MenuRedesignB/rounds/r64_ark_live_render.py` (built on r62's scene; Blender 5, Cycles, seeded,
+60 frames at 1280x720, graded with r62's grade) and assembled into an animated WebP played at 10 fps (a
+6-second loop). The board (`r64_ark_live_board.py`) puts Rev 62's seat cards on top, with a panel listing what
+moves. The loop is rendered in Jade; the Ruby and Gold chips show Rev 62's stills of the same view (a loop per domain
+would triple the render). Uploaded ids: `r64_blobs.json`.
+
+**For the build:** this is the "live scene" path of section 139: `ArkReverse`'s hangar as a small scene with the game's
+real prisms and cell, lit only by them. Each moving part maps to existing game systems: the menu's live cell, the
+prism rim shader, a volume or particle haze, the Ark rig's `hangaropen` take (which `ArkModel` already plays), and a
+gentle camera sway. A pre-rendered loop (this file) is the cheaper fallback: a video backdrop per domain.
+
+Affects: Shombith's Ark tab (`author_menu_ark.py`, `SquadsPage`) once a path is picked; Garrett's Ark model (rendered
+only, its `hangaropen` take played).
+
+## 187. Rev 67 mockups: the Ark screen inside the Ark, every tab its own room, animated, in every colour set (2026-11-07, for review)
+
+**Asked (Shombith, 2026-11-06):** Rev 61 C is the Ark's final design ("Keep this 61 C style and lighting, this is
+great"), E liked too. "When we select Ark from the menu it's basically inside the Ark": the Converter "a big window
+from inside the Ark or a place inside where the conversion happens in 3D", the player's elements "in 3D lying around
+inside the converter view, and then when pressed convert they actually convert"; Artifacts "a 2D UI but also a 3D
+artifact cabinet"; Decor the same but locked; "everything should be animated"; mockups "for all colour sets like
+Photic, Dart Frog and Nocturne"; the Ark's mockups moved to a new tab, the old designs kept. On Rev 61 C (a comment
+and drawings on the board): "the 3 vessels should line up and everything 3D ... animate this, make ripples in the
+tunnel behind them, make the galaxy map vessel animated". Asked about the drawings: the two tall shapes are pilots
+walking around (later, once this is done: the captains you have selected walking the hangar). "There shouldn't be any
+reserved [seat]: all the squad mates should show up; if they are offline the vessel lighting can be off, but anyone
+can take their place in the squad, and at that time that place will be empty; upon changing vessels it should update."
+
+**On the canvas:** a new tab **Ark** (id `ark`), with Rev 61 C and E, Rev 62 and Rev 64 moved into it (kept as they
+were); round "Rev 67 - The Ark screen inside the Ark ...": ONE interactive board, `R67Ark`, the Ark screen itself - its tab row
+(LB / RB or a click) switches between the four rooms, each with its own backdrop (one board, because the canvas is at
+its 512-file cap and the old designs are kept). Each backdrop is a
+seamless animated loop (animated WebP, 10 fps) rendered from `ArkReverse` in Rev 61 C's style and lighting
+(`Docs/MenuRedesignB/rounds/r67_ark_tabs_render.py`, Blender 5, Cycles; `r67_assemble.py` grades with Rev 61 C's
+grade and encodes). A dashed **Mockup - colour set** switch (not part of the game's UI) swaps every backdrop between
+**Nocturne, Photic and Dart Frog**: the hull's domain trim, the pads' light and every prism (the hull's sockets, the
+heaps, the danger blades, the trails) take that set's colours, read from `Assets/_SO_Assets/Color Palettes/`.
+
+- **Squads tab:** the squad's three vessels lined up across the bay, facing you, in the left two-thirds of
+  the frame (the drawing's three loops): Halcyon's Dolphin, your Sparrow, Mothwing's Serpent. Mothwing is offline:
+  their Serpent is powered down (no domain trim, no engine, no pad light), still standing in the line. No reserved
+  seat: the offline seat's card offers **Open the seat** (Lime), which empties it ("the pad stands empty until someone
+  takes it"); your card's **Change vessel** updates your pad. Ripples run out of the back wall's tunnel through the
+  hull's domain trim; on the HyperSea map a vessel marker travels the route from the Ark at Tumult toward Tollmoor
+  and back, the Ark's ring breathing; the online vessels hover and their engines breathe; rims pulse; haze drifts.
+- **Every other tab is its own room** (Shombith, mid-round: "all screens have different rooms"; and of the first converter
+  render, where the crystals lay in piles on the hangar floor: "don't keep the crystals like this, only in the
+  converter screen" - a separate converter room). The rooms are built in the hangar's own plating, ribs, domain trim,
+  socket prisms, strip lights and haze; the hangar keeps no crystals.
+- **Converter tab: from inside the Ark, down the pier, Garrett's combine out in the cell** (Shombith, on the board,
+  2026-11-12: "I don't want a room, I want the old animation that Garrett had and the same setup ... an open part of
+  the Ark where this is happening outside in the cell"; then, of a first pass that showed the combine on its own:
+  "the camera should be inside the Ark and the crystals outside on an elongated platform, we should be able to see the
+  cell toybox for sure, and the conversion happens in the middle"). The camera stands at the back of the hangar and
+  looks out of the open mouth (the clam doors swung on past their open pose, `hangar.door.T` / `.B` at -150 / 150
+  degrees, so the mouth is a clear frame) down a pier that carries the hangar's floor 82 m out into the cell: the
+  hull's plating on girders, the domain's trim down both edges, posts with the squad's prisms for lamps, and a round
+  deck in its middle ringed in the domain. Beyond it the cell: the in-game cell picture and its lattice swaying
+  (`r67_ark_tabs_render.py`'s `pier` scene). Over the round deck Garrett's own animation plays, captured frame by
+  frame from his Omni Combine Lab (`Docs/Studios/OmniCombineLab.html`, the source `OmniCombinePlayer` is a line-for-line
+  port of) with its shipped settings, only its camera lowered (pitch 0.12) to match a view from inside the hangar:
+  at rest the four crystals (Space, Charge, Mass, Time) each do their effect; **Convert** plays his combine to the
+  Omni (the morph, 10.7 s), the recipe merges each element in turn over it, and the Omni stays over the deck. The
+  crystals light the deck lime and bloom into the cell (`r67_omni_capture.cjs` captures, `r67_comp_converter.py` lays
+  it over the pier loop). The converter's panels (the recipe, the progress bar, Convert again) are the board's own,
+  as someone reworked them on the canvas; only the backdrop changed, now per colour set. The reactor room is retired.
+- **Artifacts tab: open to the cell, not a closed room** (Shombith, 2026-11-12: "the artifact screen should not be
+  a closed Ark room"): its backdrop is the Converter's view from inside the hangar out of the open mouth, without the
+  crystals; the list and the selected artifact's card (its real description, who holds it, **Give to a seat**) sit on top.
+  The vault render is retired; the 3D cabinet is for the live scene in the game.
+- **Decor tab: locked completely** (Shombith, 2026-11-12: "there is no decor scene, we do it later"): no screen and no
+  backdrop; the tab shows its lock, a press says it opens later, and LB / RB cycle Converter, Squads and Artifacts only.
+- **No more renders for this round** (Shombith, 2026-11-12: "you do not need to render more, we can do it live on the
+  game"): the Converter and Artifacts backdrops are one still frame of the `pier` scene (Nocturne, shown for every colour
+  set) with Garrett's combine as the only motion; the live scene in the game is the target.
+
+**Not in this round:** the pilots walking the hangar (Shombith: later); the Breakers squad's own vessels (its
+backdrop stays Skim Wing's, lit in its own domain).
+After a conversion the converter returns to the four crystals at rest (the loop).
+
+**For the build:** this is the live-scene path: `ArkReverse`'s hangar for the Squads and a room for Artifacts and Decor, the squad's real hulls on the floor (powered down when offline), the Converter as
+`OmniCombinePlayer` itself (unchanged) placed over a pier that runs out of the hangar's mouth into the cell, the
+menu camera inside the hangar, the vault and the decor antechamber as set pieces, the map's marker on the
+Voyage Board's route, and the tunnel's ripples as a trim shader parameter. The renders are the reference for the look.
+
+Affects: Shombith's Ark screen (`author_menu_ark.py`, `ArkView`, `SquadsPage`, `ElementalConverterView`) once a
+build is picked; Garrett's Ark model, the Sparrow, Dolphin and Serpent models, the crystal models (rendered only); the
+colour sets and the artifacts (read only).
+
+**Domain (Shombith, on the board, 2026-11-07: "changing domain does not affect the environment"):** the Squads
+domain chips now relight the hangar itself - the hull's trim and the tunnel's ripples, the pads' light, the squad's
+prisms, the vessels' domain trim and the map's marker - from loops rendered in Jade, Ruby and Gold for every colour set
+(`ARK_DOMAIN`; `r67_map_frames.py ... <domain>`).
+
+**Status (2026-11-07):** complete on the board: all four rooms' loops in Nocturne, Photic and Dart Frog, and the
+Converter's conversion in all three, and the hangar in all three domains (21 animated WebPs, ids in `r67_blobs.json`). Rendered at 960 x 540, 10 samples,
+32-frame loops and a 40-frame conversion at 10 fps; `r67_map_frames.py` makes the HyperSea map's marker frames.
+
+## 166. Rev 85 mockups: the Artifacts room, three stills (2026-11-12, for review)
+
+**Asked (Shombith, 2026-11-12, on Rev 67's Artifacts tab, which then reused the Converter's open view):** "I do not like
+the artifacts screen, it should not reuse the same thing. It can be inside a room, let's say, but a cooler room of the
+Ark. You can give me a few still mockups separately." Earlier the same day: "the artifact screen should not be a closed
+Ark room" (Rev 67's vault) and "you do not need to render more, we can do it live on the game".
+
+**On the canvas:** tab **Ark**, round "Rev 85 - The Artifacts room, three still mockups", three boards. Each is the Ark
+screen opened on its Artifacts tab (the 2D list and the selected artifact's card on top, as Rev 67) over one still,
+rendered from `Docs/MenuRedesignB/rounds/r67_ark_tabs_render.py`'s `art_a` / `art_b` / `art_c` scenes in Rev 61 C's
+style and grade (Nocturne; the colour-set switch shows the same still). The four artifacts are the game's
+(`Assets/_SO_Assets/Pilots/Artifacts`: Javelin, Hydra, Aftershock, Aegis) shaped from the game's prisms, Hydra selected.
+
+- **A - The Reliquary (`R85ArtifactsA`):** a tall round chamber at the Ark's core. A column of cold light up its middle;
+  the four artifacts float over pedestals on the far side of it, each in its own spot, Hydra largest and brightest;
+  eight dark sockets up the wall wait for the artifacts still to be found; domain rings at floor, waist and crown.
+- **B - The Gallery (`R85ArtifactsB`):** a long hall of tall lit alcoves down both walls, the found four in the nearest
+  alcoves under spotlights, the rest dark with a dim prism each; floor trim runs to a round porthole onto the cell at
+  the far end.
+- **C - The Orrery (`R85ArtifactsC`):** a low chart room. Over a round table the artifacts ride gimbal rings round a small
+  super-shielded prism core; the selected one (Hydra) is drawn out of its ring toward you, a domain ring under it on
+  the table; dim shelves line the walls.
+
+**For the build:** live in the game, not renders (Shombith). Each room is a set piece of hull plating, domain-trim
+strips and prisms; the cost notes are in the round's reply (instanced prisms, baked or few realtime lights, no volume
+fog, the room only active while its tab is open).
+
+Affects: Shombith's Ark screen (`ArkView`, the Artifacts tab) once a room is picked; the artifacts (read only).
+
+## 167. Rev 86 mockup: the Artifacts room, A and B as one (2026-11-12, for review)
+
+**Asked (Shombith, 2026-11-12, on Rev 85, section 166):** "Combine A and B, A for the platform and B for the background."
+
+**On the canvas:** tab **Ark**, round "Rev 86 - The Artifacts room, A and B as one", one board, `R86ArtifactsAB`: the Ark
+screen opened on its Artifacts tab (the list and the selected artifact's card on top) over one still from
+`r67_ark_tabs_render.py`'s `art_ab` scene. The Reliquary's platform (A) stands in the middle of the Gallery's hall (B):
+a round dais ringed in the domain, the column of cold light up its middle, and the four found artifacts (Javelin,
+Hydra, Aftershock, Aegis) floating over their pedestals in an arc behind it. The hall around it is B's: tall alcoves
+down both walls, now holding the eight dark slots for the artifacts still to be found (a dim prism in each), and the
+round porthole onto the cell at the far end, beside the column. Nocturne; the colour-set switch shows the same still.
+
+**For the build:** live in the game (the cost notes in section 166 hold: instanced prisms, baked light with one or two
+realtime spots on the selected artifact, no volume fog, the room on only while its tab is open).
+
+Affects: Shombith's Ark screen (the Artifacts tab, once picked); the artifacts (read only).
 ### 126.2 Six colour sets for colour vision join the rail; Settings keeps a breadcrumb (2026-11-05, NOT RUN IN EDITOR)
 
 Garrett: "adding these to the profile is extending with new content, it is following a pattern, it is putting the
@@ -7240,6 +7581,125 @@ since the third pass. The hand test is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`
   is accepted in Unity, retire them; while it is not, they are the way back.
 - **The Quests tab** is the pre-redesign quest track. Draw it on Frogma before building it.
 
+## 188. Built: the Ark screen inside the Ark, phase 1 - the hangar, the pier, the artifacts room (2026-11-12, claude/dazzling-einstein-gnr5iw, not yet run in Unity)
+
+**Asked (Shombith, 2026-11-12):** "Let's build it inside Unity, let's go", of Rev 67 (section 187: the Converter on the
+pier) and Rev 86 (section 167: the Artifacts room, A and B as one); earlier: "you do not need to render more, we can do
+it live on the game".
+
+**What is built.** The converter's off-screen stage (`ElementalConverterView`, the picture behind every Ark tab) now
+holds the Ark itself, built in code by `ArkInteriorStage` (`Assets/_Scripts/UI/Elements/Ark/`) from
+`ArkInteriorConfigSO` (`Assets/Resources/ArkInteriorConfig.asset`, written by `Tools/Build/author_ark_interior_assets.py`,
+`--check` in the `/ship` gates). One camera; each tab looks at its own part, chosen by the page the tab holds (never its
+place in the row, so the Pilots tab in flight on `claude/signature-pilot-busts` slots in without a change):
+- **SQUADS: the hangar** from Rev 61 C's camera: `ArkReverse` dressed as the gameplay Ark dresses it (the domain's ship
+  material, every material double-sided and opaque at the definition's slot brightness), the clam doors swung clear
+  (`hangar.door.T` / `.B` at -150 / 150 degrees about the model's x, through `ArkRigTable.PoseLocal`), the 108 hull prisms
+  in the model's sockets as plain renderers in the theme's prism materials (a picture, not mass).
+- **CONVERTER: the pier.** From inside the hangar, out of the open mouth, down an 82 m pier (the hull's Body material,
+  girders, the domain's trim down both edges, lamp posts with a prism each) to its round deck, ringed in the domain,
+  where Garrett's `OmniCombinePlayer` plays unchanged, its whole spread shrunk to 9 m (`FitCombine`); the crystals light
+  the deck lime, breathing. CONVERT, the recipe and the bar are the overlay as before.
+- **ARTIFACTS: the room**, away from the hull: the Gallery's hall (ribs, beams, the domain's trim, a porthole at its end,
+  alcoves down both walls each with a dim shielded prism - the slots still to be found) and the Reliquary's platform in
+  its middle (a column of light, the four artifacts the game has - Javelin, Hydra, Aftershock, Aegis - built from the
+  game's prism meshes on pedestals, turning, a spotlight each, Hydra larger and brighter).
+- **DECOR:** no room (locked), so no picture and nothing rendered.
+
+**Cost, by construction** (not yet measured): rendered only while the Ark is the screen and its tab has a room; only that
+room is active (the hull for the hangar and the pier, the room alone for Artifacts); every set piece is a shared built-in
+mesh on the model's own material copies (no new material asset, no texture); no shadows, no probes, a handful of pixel
+point and spot lights per room, nothing per frame but the turning artifacts and one light's intensity. The menu cell's
+camera still renders (frozen) behind the screen, as it did behind the converter before.
+
+**Colours** are read through the colour trace (`ColorTrace.Retrace`, Docs/VesselModels/COLOR_TRACE.md): the cell's light,
+the crystals' light and the clear colour were added to the trace (`colour_trace.py --build`, the sets rewritten by
+`author_colour_set_assets.py`, Photic by `--write-photic`); the domain's materials come from the theme, so a colour set
+repaints them as it repaints the game.
+
+**Not in phase 1 (next):** the squad's vessels on the hangar's pads (online lit, offline dark) and the squad's domain
+relighting the hangar (the stage is dressed in Jade, `interiorDomain`); the selected artifact following the Artifacts
+list; the live menu cell seen through the mouth and the porthole (today the camera's skybox); the pilots walking the
+hangar (later, Shombith). Verification steps: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Ark screen inside the Ark".
+
+Affects: Shombith's Ark screen (`ElementalConverterView`, `ArkTabsView` gains a read-only `PageLogic`); Garrett's omni
+combine (placed and scaled, its code unchanged) and Ark model (read; its dressing duplicated in the stage, `ArkModel`
+untouched); the colour sets (three traced colours added by their writers).
+
+## 189. Built: the Ark screen inside the Ark, phase 2 - the squad on the pads, its domain, the picked artifact, the live cell (2026-11-12, claude/dazzling-einstein-gnr5iw, not yet run in Unity)
+
+**Asked (Shombith, 2026-11-12):** "do phase 2" (section 188's "Not in phase 1").
+
+- **The squad on the hangar's pads** (`SquadsPage.HangarChanged`, `HangarPad`): the shown squad's three seats stand
+  across the bay from Rev 61 C's camera (`padPositions`). You, an AI wingmate and an online friend: the vessel lit,
+  hovering, its pad glowing in the squad's domain colour. A friend who is offline: the vessel powered down (its
+  materials at `offlineBrightness`, no glow), resting low, no pad light. An open seat: the pad empty. A vessel is a
+  picture of its prefab's mesh renderers only (`Vessel Prefab Container`, asked as a question: a hull with no prefab is
+  simply not drawn), its Domain slot in the squad's domain, scaled to `vesselLength`, rebuilt only when the seat's class
+  changes; changing vessel on your card updates your pad.
+- **The squad's domain relights the Ark** (`ArkInteriorStage.SetDomain`): the hull's and every set piece's trim (one
+  material copy, re-dressed from the domain's ship material), every prism (the hull's sockets, the lamps, the artifacts,
+  the empty slots) and the vessels.
+- **The picked artifact** (`ArkArtifactsPage.RoomChanged`): the artifact picked in the list is drawn larger on its
+  pedestal, turns faster, its spot twice as bright; a kind the player does not hold leaves its pedestal empty.
+- **The live cell beyond the mouth** (`liveCell`): on each visit to the hangar or the pier, one camera at the menu
+  camera's place renders the menu's own cell once (the menu is paused behind every screen but Home, so it holds still)
+  onto a backdrop far beyond the pier's end. One render of the cell per visit; it needs URP's Unlit shader in the build
+  (a warning names it if it is not, and the camera's sky shows instead).
+
+**Look sheet:** the launcher opens the Ark on a tab (`ARK:CONVERTER`, `ARK:SQUADS`, `ARK:ARTIFACTS`). Its CI run (Actions >
+Look sheet, run 43272542494) was refused before a runner started (no steps, no log): the `unity-ci` environment either
+does not allow this branch or has no licence secrets. Run it on a machine with Unity:
+`python3 Tools/Build/unity_look/look.py menu ARK:CONVERTER,ARK:SQUADS,ARK:ARTIFACTS`.
+
+**Still to come:** the pilots walking the hangar (later, Shombith).
+
+Affects: Shombith's Ark screen (`SquadsPage`, `ArkArtifactsPage` publish what the 3D shows; `ElementalConverterView`
+applies it) and look sheet (`LookSheetLauncher`); the vessels' prefabs (read only, drawn as pictures).
+
+## 190. Built: the Ark's backdrops are the Frogma renders as video; the live Ark model is retired; the pages open onto them (2026-11-12, claude/dazzling-einstein-gnr5iw, not yet run in Unity)
+
+**Asked (Shombith, 2026-11-12, after running sections 188-189 in the editor):** "You are using the actual Ark model, no,
+don't do that, do exactly how you showed me on Frogma, no need to use the actual model, it can either be a video or gif
+of this high quality. Second, why are the old UI images on top of our newly created Ark."
+
+**What changed.** `ArkInteriorStage` and its config and generator (sections 188-189) are deleted. Behind the Ark's tabs
+`ElementalConverterView` now plays the Frogma renders through `ArkBackdrop` (a `VideoPlayer` on unscaled time into one
+1920 x 1080 texture, released on leaving the Ark), chosen from `ArkBackdropConfigSO`
+(`Assets/Resources/ArkBackdropConfig.asset`, `Tools/Build/author_ark_backdrop_assets.py`, `--check` in the `/ship` gates):
+- **SQUADS:** Rev 67's hangar (the squad lined up, ripples in the tunnel, the map's vessel moving), one clip per colour set
+  (Nocturne, Photic, Dart Frog, matched to the worn set's name) and squad domain (Jade, Ruby, Gold: `SquadsPage.HangarDomain`).
+- **CONVERTER:** Rev 67's pier from inside the hangar with Garrett's combine on the deck: the four at rest (loop), CONVERT
+  plays the conversion once, then the Omni made loops. The combine (`OmniCombinePlayer`) is still stepped, drawn by no
+  camera, because the recipe, the bar and CONVERT read its progress; the stage camera and its render target are not
+  built at all. Nocturne only (the pier was rendered in Nocturne).
+- **ARTIFACTS:** Rev 86's room (A's platform in B's gallery), one still as a two-second clip. Nocturne only.
+- **DECOR:** none (locked).
+The clips (`Assets/_Graphics/Video/Ark/`, 13 files, 36 MB, H.264, transcoding off) are encoded from the Frogma frames
+by `Docs/MenuRedesignB/rounds/r67_ark_backdrop_videos.py`: Rev 61 C's grade, its grain settled by a light temporal
+denoise (a fifth of the bytes), upscaled to 1920 x 1080 and blended from 10 to 30 fps. The pages' 95 % veil and sea lines
+(drawn for tabs with no picture) come off Squads and Artifacts, and their layouts follow the boards (R67's Squads, R86's
+Artifacts): `author_menu_ark.py`.
+
+**Cost:** one H.264 decode at 1080p while the Ark is open on a tab with a backdrop, one 8 MB texture; no 3D, no lights,
+no extra camera. 36 MB of build. Fewer bytes: drop the Photic and Dart Frog squad clips (the worn set falls back to
+Nocturne's) or encode at 1600 x 900.
+
+**The seat cards' actions** (Shombith: "add the change vessel and open seat buttons too"): beside who flies the seat,
+**Change vessel** on your own card in a squad you lead (opens the squad's editor on your seat, on your vessel's page of
+the picker) and **Open the seat** (Lime) on an offline friend's card in a squad you lead (the seat opens with its picks
+kept, its pad stands empty, the first friend who joins takes it; the toast is `SquadsPage.seatOpenedToast`). Only the one
+that applies shows (`SquadMateCard.SetActions`); a joined squad's cards show neither (the leader edits).
+
+**The presence dot and Give to a seat** (Shombith: "add the online dot and give to a seat too"): each seat card shows a
+small diamond before who flies it, in the theme's Selection colour while they are here (you, an AI wingmate, an online
+friend), dim for an offline friend, none for an open seat (`SquadMateCard.SetPresence`). The picked artifact's card has
+**Give to a seat**: it switches to the Squads tab, opens the selected squad's editor and asks for a seat
+(`SquadsPage.giveHintToast`); the seat picked carries the artifact (`givenToast`), and saving keeps it as any edit does
+(a joined squad refuses: only its leader changes it).
+
+Affects: Shombith's Ark screen (`ElementalConverterView`, `SquadsPage`, `author_menu_ark.py`); Garrett's omni combine
+(stepped, not drawn, behind the video).
 
 ## 168. Rev 87 mockups: the Voyages tab, drawn new around the HyperSea map and the edge view (2026-11-12; Shombith picked A's direction, taken forward in section 169)
 
@@ -8077,6 +8537,519 @@ Verified: `author_ingame_hud.py` run, `--check` and `--self-test` (two new negat
 gate's fade, the hull no longer bobbing); `unity_refcompile` player and editor; `gates.sh`. Hand test: "The loading
 screen's sea and motion" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
+
+## 194. Rev 106 mockups: the Squads tab in levels, lit like the captains' bridges (2026-11-13, B picked; taken forward in section 200)
+
+**Asked (Shombith, 2026-11-13):** "The UI cards on top of each screen. I do not like them at all ... the worst is the
+ark UI itself, selecting through so many and the text is noisy, it can be broken down in levels if we want." The
+hangar backdrops stay ("I like the backgrounds alright. That's fire for now"). The style for the whole Ark redesign:
+the pilot scenes that show captains inside the Ark ("take the lighting or animation or design ideas from there").
+
+**On the canvas:** tab **Ark**, round "Rev 106 - The Squads tab in levels: the hangar first, one seat at a time, lit like
+the captains' bridges" (canvas version `1794608651-4779`; Rev 104 and 105 on the same tab are the Converter's and the
+Artifacts' rounds from the sibling threads). Copies: `Docs/MenuRedesignB/board/R106*.dc.html`; generator:
+`Docs/MenuRedesignB/rounds/r106_ark_squads.py`, on Rev 67's hangar renders (per domain) and Rev 99's pilot close-ups.
+All five boards pass `frogma.py check`; each was rendered locally with the real backdrop and the flows pressed.
+The cues taken from Jugger's and Scales's scenes (`Docs/Pilots/art/scenes/`, shown on the notes board): the room is
+dark and lit by its display, so no board has a solid card, every panel is light in the squad's own domain colour over
+a faint lattice; the display has depth (a dome); warm lamps and a brass rail frame the cold light; the squad's
+domain is the light, so switching to Ruby turns the tags, the dome and the hangar Ruby.
+- **R106A, Levels (recommended):** level 1 is the hangar with a tag of light over each vessel (the pilot's face, the
+  name, here or not) and Arena; a tag opens that seat on the right (vessel, element, pilot, artifact; Change vessel or
+  Open the seat); a line opens only that list. The squads, Make, Join and the squad's light sit behind the squad's
+  name (Y). About 10 words at rest against about 80 in the build.
+- **R106B, The holo table:** a bridge console in front of the hangar; the three seats stand on a dome of light, the
+  picked one projects its loadout up; the squad dial, Make, Join and the light on the brass rail.
+- **R106C, Seat by seat:** no panel; one seat in large type over the dark side of the hangar, corner brackets round its
+  vessel, D-pad to the next seat, a value changes in place.
+- **R106Compare:** one seat at rest and opened, in the build and in A, B and C, and the presses to change a vessel.
+- **Why A:** the levels cut the text to the names and the light sits on the vessels it describes, so the render stays
+  the screen. B is the most like the bridges but covers the hangar floor with a console; its dome look could dress A's
+  seat panel. C is the calmest but shows one seat at a time.
+
+**Differs from the build:** `author_menu_ark.py`'s Squads page loses the squads row, the domain row, the header and the
+three seat cards (section 190) for the tags (positioned per pad from the render), one seat panel and the squad list;
+`SquadsPage` keeps its data and actions (Change vessel, Open the seat, the presence, a joined squad read-only, Mission
+locked, Arena). Colours from the worn set's domain colours. The Breakers hangar is still Skim Wing's vessels lit Ruby.
+
+Affects: Shombith's Ark screen (`author_menu_ark.py`, `SquadsPage`) once a pick is built; Garrett's pilot scenes (read
+as reference, two downscaled copies uploaded to the canvas).
+
+**Picked (Shombith, 2026-11-13):** "B is good." Every setting of B and the vessels in the hangar: section 200.
+
+## 200. Rev 110 mockups: the Squads tab's B with every setting, and the hangar's vessels as real models (2026-11-13; the vessels built in section 202)
+
+**Asked (Shombith, 2026-11-13, picking Rev 106 B):** "B is good. Can you show me all the settings and on changing the
+vessel will the model behind the image change since this is a video so should be put actual vessel models inside and
+check?"
+
+**On the canvas:** tab **Ark**, round "Rev 110 - The Squads tab, option B with every setting; the vessels in the hangar as
+real models" (canvas version `1794610288-7e60`; rounds 107-109 belong to the sibling Ark threads). Copies
+`Docs/MenuRedesignB/board/R110*.dc.html`, generator `Docs/MenuRedesignB/rounds/r110_ark_squads_b.py` (on Rev 106's kit).
+- **R110B:** B, interactive, with a dashed mockup row that jumps to every setting: at rest; your seat; the Vessel,
+  Element, Pilot (with the callsigns' faces) and Artifact lists, each projected over its plate with one line on what it
+  changes; an offline mate and Open the seat; an open seat and who flies it (AI wingmate, or open for a friend: the
+  build's SeatMode); a joined squad (read-only: its leader sets the seats); the squad's light on the rail; Make (a new
+  squad, you and two open seats); Join a friend (friends' squads with an open seat). All of it works by pressing too.
+- **R110Notes:** the vessel check below, with its four renders.
+
+**Does the model change with the vessel? Not today.** Each Squads clip (section 190, one per colour set and domain) has
+the Dolphin, the Sparrow and the Serpent rendered into it; changing a vessel changes the words only.
+
+**The fix, checked offline.** `r67_ark_tabs_render.py` gained `ARK_LINE` (the hulls on the three pads, or `none` for
+empty pads) and `ARK_PASS=vessels` (only the hulls, transparent, the room held out so it still occludes). One frame
+each (Nocturne, Jade, 960 x 540, 24 samples, Blender 5.3 as a Python module): the shipped line-up; the hangar with the
+pads empty; the live layer with a Rhino in your seat; and the Rhino rendered into the room in one pass. The empty
+hangar with the layer laid over it matches the one-pass render to 2.0 of 255 per pixel on average (6.7 inside the
+hulls, which cover 6 % of the frame). The wall boards and windows used stand-in pictures (the Voyage Board charts and
+the cell screenshot of the shipped renders are not in the repo), so these frames are a check, not the new clips.
+Hull sizes for hulls outside the shipped three are scaled to 0.6 of the Sparrow's largest extent (the Manta's rest
+pose, unrigged, splits into pieces in Blender; the game's prefab does not).
+
+**For the build (once approved):** re-render the nine Squads clips with `ARK_LINE=none`; in Unity a camera at the
+render's camera (`CAM["squads"]`: position, aim, 24 mm lens) draws each seat's vessel prefab on its pad into a
+transparent layer over the video, rebuilt only when a seat's vessel changes (the pad positions are `SPOTS` in the
+render script), offline hulls powered down and open pads empty. What only Unity can judge: the hulls' light matching
+the render (the room's lamps and the pad glow as real lights) and haze over them.
+
+Affects: Shombith's Ark screen (`ArkBackdrop`, `SquadsPage`, `author_menu_ark.py`) once built; the Rev 67 render script
+(two env switches added, the default render unchanged).
+
+## 202. Built: the squad's real vessels on the hangar's pads, over empty-pad clips (2026-11-14, claude/project-thread-sdvd40, not yet run in Unity)
+
+**Asked (Shombith, 2026-11-14, of section 200's vessel check):** "Yeah lets build that."
+
+**The clips.** The nine Squads clips (`Assets/_Graphics/Video/Ark/squads_<Set>_<Domain>_loop.mp4`) now play the hangar
+with its three pads empty and all three glowing (any seat may hold a live hull). The hangar was not re-rendered whole:
+the Voyage Board charts and the cell picture the first renders used are not in the repo. Only the box round the hulls
+(x 0-680, y 57-394 at 960 x 540) was re-rendered, with the clips' own settings (32-frame loop, 10 samples,
+`ARK_LINE=none`, `ARK_BORDER`), graded and blown up exactly as the clips were (`r67_ark_backdrop_videos.py`'s grade and
+filter chain), and laid into each shipped clip frame by frame through the hulls' mask (their union over the loop from
+an `ARK_PASS=vessels` render, widened 15 px and feathered 8 px). Where a hull stood in front of a wall board, the board
+is filled from the clip round it rather than from the stand-in picture. Script:
+`Docs/MenuRedesignB/rounds/r110_squads_empty_pads.py` (`render`, `comp`, `preview`).
+
+**The vessels (`SquadVesselLayer`).** The Squads page publishes its shown squad's line-up with its domain
+(`SquadsPage.GetHangarSeat`: each seat's vessel, whether the seat is held, whether its pilot is here; `HangarChanged`
+fires when any of it changes, so Change vessel, Open the seat, a friend coming online and Make's draft all reach the
+hangar). The converter view lays a transparent layer exactly over the picture while the hangar shows and steps it in
+`LateUpdate`:
+- a camera at the render's camera (`ArkBackdropConfigSO.Hangar`: position, aim, 45.75 degrees vertical = the 24 mm lens
+  on a 36 mm sensor at 16:9, Blender's z up turned into Unity's y up), breathing with the clip: `ArkBackdrop.LoopPhase`
+  drives the same sway the render used, so the hulls never slide on their pads. Checked against Blender's own
+  projection at three loop times: the pads land within 0.03 px at 960 x 540;
+- each held seat's hull, a display copy built by `VesselModelBuilder.TryBuildLive` from the Vessel Prefab Container,
+  fitted to 7.5 m (and no taller than 3.4 m, so a round hull like the Urchin does not tower over its pad) and stood
+  0.6 m over it (the player's pad in the middle, a step back; seats two and three left and
+  right, as the clips' line-up was). Live hulls wear the squad's domain ship material, float and rock, and get their pad's
+  glow in the domain colour; an offline mate's hull wears the class livery, holds still and is lit by the bay's white
+  lamp alone; an open seat's pad stays empty. Hulls are rebuilt only when the line-up, the domain or the worn colour set
+  changes;
+- no post-processing on the layer's camera (URP's post pass writes alpha 1), 4x MSAA on its 1920 x 1080 target, up to
+  30 renders a second.
+
+The numbers live on the config asset (`Assets/Resources/ArkBackdropConfig.asset`, written by
+`author_ark_backdrop_assets.py`, `--check` clean). What only Unity can judge: the hulls' light against the video (the
+pad glow, the lamp, the haze in front of them), their size on the pads, and whether the video and the layer stay in step
+on a phone. Hand test: the "squad's real vessels in the hangar" entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+Affects: Shombith's Ark screen (`ElementalConverterView`, `SquadsPage`, `ArkBackdrop`, the backdrop config and its
+generator).
+
+**Run in Amoebius (2026-11-14, Shombith: "run it on amoebius and take screenshots and check").** Amoebius could not play a
+video clip before this (no VideoClip import, no decode), so the port learned to: the MP4 header gives the clip's length,
+size and rate, and the desktop player decodes each clip once through the ffmpeg on the PATH into frames the
+RenderTexture shows; its post pass now keeps the scene's alpha on a camera with post-processing off, as URP does. With
+that, the Squads tab played its Gold clip with the hulls on their pads; changing the leader's vessel (Squirrel to
+Sparrow), seat three's (Urchin to Rhino) and opening seat two to an AI wingmate (the Dolphin appears on the left pad)
+each rebuilt the right hull. The first run showed the hulls too big and floating (the Urchin, fitted to 7.5 m, stood
+7.5 m tall and 1.6 m up), which the height cap and the 0.6 m clearance fixed. Still for Unity: the light, and that the
+player's hull sits partly behind the vessel picker row at 1600 x 900.
+
+## 206. Built: the Squads tab as Rev 110 B, the holo table (2026-11-14, claude/project-thread-sdvd40, not run in Unity)
+
+**Asked (Shombith, 2026-11-14):** "Why do I see this old UI and not the rev 110 UIs ... just fix it first and merge to
+ark-rework. I will open unity and check." Section 202 had built only the vessels on the pads; the panels over them were
+still Rev 67's (the squads row, the domain row, the three seat cards, the picker grid and the two bars).
+
+**Built (board R110B, its numbers, 1920 x 1080 from the screen's foot-centre; `author_menu_ark.py`'s Squads page):**
+- **The bridge:** two warm lamps in the foot's corners and a dome of light (1260 x 520) in the squad's domain colour.
+- **The plates** (`SquadSeatPlate`): one per seat on the dome, Rogue One left, the leader in the middle, Rogue Two right
+  (the pads' order), each 300 x 82: the pilot's face (a plus on an open seat), who flies it, "vessel - element" (an open
+  seat: "Pick who flies it"), the presence diamond; lit in the domain, dimmed while the pilot is away. Pressing one
+  raises it 26 and projects the seat; pressing it again (or B) puts it back.
+- **The projection** over the picked plate, a beam of light down to it: "who - state", then the seat's lines (Who flies
+  it on an AI or open rogue seat, Vessel, Element, Pilot, Artifact), each opening only its list in place (2 x 6 word
+  chips, or 2 x 4 pilots with faces; < > page a longer list) with one line on what the pick changes. A pick is kept at
+  once: there is no Make or Edit mode and no Save any more. Under the lines, the seat's one action: CHANGE VESSEL on
+  yours, WHO FLIES IT on an open seat, OPEN THE SEAT on an offline friend's. A joined squad's seat is read-only, with
+  its join state ("Only Kestrel changes the squad."). B or Escape steps back a level (`IArkTabBack`, section 205).
+- **The brass rail** along the foot (136 high): < the squad's name and whose it is >, MAKE, JOIN, DELETE (LEAVE on a
+  joined squad, "Press again" to confirm); the squad's light (Jade, Ruby, Gold) in the middle; Take into MISSION (the
+  padlock while Home's entry is locked) and ARENA on the right. MAKE makes the squad at once (you and two open seats)
+  and opens Rogue One; JOIN projects the friends' squads with an open seat in the middle of the table.
+- **No squad yet:** the words and MAKE SQUAD over the dome.
+- GIVE TO A SEAT (the Artifacts tab) now gives the artifact to the next plate pressed.
+
+`SquadsPage` keeps its data and rules (the squad book, joining, refresh and publish, Take into, the hangar line-up the
+vessel layer reads). Retired with Rev 67's screen: the seat cards' hull renders and nanobot swap (the real hulls stand
+on the pads), the squads row, the picker grid, the Make / Edit bars and their words. `--check` and `--self-test` hold
+the new wiring and the plates' order (three new negative controls). Not run in Unity: the hand test is the "holo table"
+entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+Affects: Shombith's Ark screen (`SquadsPage`, `author_menu_ark.py`, ArkView.prefab).
+
+## 195. Rev 104 mockups: the Elemental Converter without the cards, showing the player's real crystals (2026-11-13, B picked, built in section 196)
+
+**Asked** (Shombith, 2026-11-13): "The UI cards on top of each screen. I do not like them at all ... The elemental
+converter should show the actual elemental crystals balance the user has. the first should be 0 but for now lets give
+everyone 10 of each by default." Kept: the pier backdrops ("fire for now"). Style: the pilot scenes set inside the Ark
+(GALLEON's and Scales's holo tables, Flux's cockpit readouts), per the Ark style rule.
+
+**On the canvas:** the Ark tab, "Rev 104 - Elemental Converter without the cards: the player's real crystal balances,
+inside the Ark" (copies `Docs/MenuRedesignB/board/R104A-C.dc.html`; the pier stills are frames of the shipped
+`converter_Nocturne_*` clips). Every board is interactive: CONVERT takes one of each and adds one omni, counts step
+down as each crystal flies in, and a "Mockup - balances" switch shows 10 each, short of one element and none yet.
+No compare or notes board: the canvas had 16 files left of its 512.
+- **A - Ledger on the deck (recommended):** the four balances and the omni count in one row at the pier's foot, no
+  panel, the line over them, CONVERT under. Quietest and easiest to read on a phone; nothing covers the pier.
+- **B - Holo dais (PICKED, Shombith 2026-11-13: "I like B"):** a projection rises from the pier's edge, the four
+  round its arc and the omni at its centre.
+- **C - Wall gauges:** two balances mounted on each tiled wall, the omni count on the lintel.
+
+**Differs from the build:** the title band, the recipe panel and the converter bar (section 16) go; the balances are
+new. The boards draw CONVERT in lime; the build keeps it gold (Purchase), because gold is the one colour for a button
+that spends something (`Docs/UI_COLOR_RULES.md`).
+
+## 196. Built: Rev 104 B, the converter's holo dais, and 10 of each elemental crystal to start (2026-11-13, not seen in Unity)
+
+A (the ledger) was built first, ahead of the pick; Shombith picked B and the overlay was rebuilt as B. Everything below
+except the overlay's layout was the same for both.
+
+- **The crystals are the centre of the pier** (Shombith, of the first build: "The actual crystals are clipping and does
+  not seem to be the center of attraction"). The old clips pasted a 960 capture whose top crystal ran off its own frame
+  over the pier, so it was cut and sat on the ceiling beam. The three converter clips are recomposed
+  (`Docs/MenuRedesignB/rounds/r104_converter_recomp.py`): the combine re-captured at 1920 x 1080 with the lab's camera
+  pulled back (`r67_omni_capture.cjs`, `VD=10`), laid over the clean pier still (the Frogma blob `artifacts_open`)
+  centred on the deck. Over every frame of the three runs the crystals stay between y 362 and 809 of 1080; the beam's
+  foot is at 350. Same names, guids, run lengths (32 / 107 / 32 at 10 fps) and 30 fps encode.
+- **The dais** (`author_menu_ark.py` `dais()`, board R104B pressed down under the crystals, from the screen's foot):
+  three rings centred on the foot (`kit_ring_line` 1280 x 600 and 1000 x 440, `kit_pool_rim` 1300 x 70, TextLight at
+  0.35 / 0.18 / 0.26) over a `kit_pool` glow; Space and Time stand 172 over the foot at x -470 / +470, Charge and Mass
+  238 over it at -230 / +230; the omni (92 art, Data count, the ceremony pop) 212 over it at the centre; a 2-wide beam
+  from each crystal's centre to the omni's, turned to it; the line 266 over the foot; CONVERT 22 over it. Nothing rises
+  above `DAIS_CEILING` (270), where the pier's crystals begin. `ConverterBalance.beam` (a `KitThemedGraphic`) is
+  TextLight at 0.18 at rest and the CTA once its crystal starts to fly, until the run ends.
+  `validate` checks each beam starts at its crystal and ends at the omni, and the ceiling; the self-test turns a beam off.
+
+- **The starting grant.** `ProfileEconomy.GrantStartingElementalCrystals(amount)` gives every element with no entry yet
+  an entry holding `amount` (counted as earned); an element that has an entry, even at 0, is never refilled.
+  `PlayerDataService` runs it on the local default profile and again in `MergeCloudProfile`, so existing accounts get it
+  once too, from its new field `startingElementalCrystals` (10; set it to 0 when matches pay crystals out). Everything
+  that reads the balances sees it: the converter, the Hangar's upgrades line, the Artifacts tab (`PilotLoadoutStore`).
+- **CONVERT spends.** `ElementalConverterView.TryPay`: one of each element out (`TrySpendElementalCrystals`, source
+  `ark_convert`) and one omni crystal in (`AddCrystals`), booked on the press, so leaving mid-run loses nothing. With
+  any element at 0 CONVERT is Inactive and the line says which one is short. The server wallet (`ServerEconomyGate`) is
+  off; when it goes on, Cloud Code needs a convert route (step 3 of section 97).
+- **The overlay, as A had it** (replaced by the dais above): `ConverterBalance` per element in one row with the omni
+  wallet's column, a hairline between, the line over the row, CONVERT 36 over the foot, and the page shade top and foot. The row shows a paid crystal until it flies in and the new omni once it forms. The
+  title band, recipe panel, converter bar, `ConverterRecipeRow` and the view's clock / segment / merged fields are
+  retired with their scene stubs; `validate` fails if a card comes back.
+- **Words:** every line is a field on the view (`recipeLine`, `convertingLine`, `shortLine` with `{element}`,
+  `emptyLine`, `elementNames`).
+- **Gates:** `author_menu_ark.py --check` and `--self-test` (new controls: a balance with no count, a retired card
+  back, the wrong crystal on a balance), `author_elemental_converter.py --check`. `PlayerProfileDataTests` gains three
+  grant tests. Hand test: "The Ark converter's balances" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+## 197. Built: the HyperSea pass, how the Ark goes from one room to the next (2026-11-13, claude/project-thread-s689ho, not yet run in Unity)
+
+**Asked (Shombith, 2026-11-13, after the backdrops of section 190):** "I like the backgrounds alright. That's fire for now
+but the transition is not good. Make the transitions smoother and realistic as they belong in the HyperSea ... there are
+a few in the pilots images where they are showing inside the ark which is pretty cool, so you can take the lighting or
+animation or design ideas from there."
+
+**What was wrong.** A tab press swapped `ArkBackdrop`'s one `VideoPlayer` to the next clip in the same frame: the old
+room vanished, the texture held its last frame (or black) until the new clip decoded, then the new room popped in, and
+the page's words snapped with it. A tab with no room (Pilots, Decor) switched the picture off in one frame.
+
+**Cues from the pilot scenes inside the arks** (`Docs/Pilots/art/scenes/`): the pearl, iridescent HyperSea tunnels of
+Reaper and Astrofoil (a membrane you pass through, light split into a rainbow sheen); the holo tables on the Jugger,
+Scales and ZODIAC bridges (caustic, moving light thrown over a dark room); wet floors and haze (the light dips and comes
+back).
+
+**Prototype:** [Ark HyperSea Pass](https://claude.ai/artifact/R4jLUUM48M6EJu7ERx8AaW), the real clips with the build's cut
+beside the pass, a duration slider and slow motion. The shader below is its maths line for line.
+
+**What changed.**
+- **`ArkBackdrop` has two players.** The room shown keeps playing while the next clip prepares on the other; the change
+  starts when that clip has a frame in its texture (or after 0.6 s), so no change shows a black or frozen frame. Arriving
+  on the Ark is a cut (the screen switcher has its own transition); later changes go by `ArkPassKind`.
+- **The pass** (`CosmicShore/UI/ArkPass`, `Assets/_Graphics/Materials/Shaders/UI/ArkPass.shader`, on the picture's
+  RawImage): a bowed membrane, wobbling like water, crosses in the direction of travel (a tab to the right comes in from
+  the right). It bends both rooms like a lens and splits them into the pearl rainbow at its crest; the room left drifts
+  on and pushes in (7 %) while the room reached settles out of the same drift; caustic light washes over the arrived room
+  behind the front and fades; the light dips 22 % between rooms. 0.9 s, smootherstep. Nothing is tinted: every colour is
+  the rooms' own light, lifted or split (`colour_trace.py --check` passes). Its strengths are material properties.
+- **A dissolve** (0.3 s) for changes inside one room: the pier's rest, conversion and Omni made, and the hangar's domain.
+- **Into a tab with no room** (Pilots, Decor) the membrane passes into the dark, then the picture hides; back out, it
+  passes from the dark into the room.
+- **The page** (`ArkTabsView`): the page left takes no input from the press on and fades in 0.12 s; the page reached
+  rises 14 units and fades in over 0.32 s from 0.4 s, when the membrane is past the middle. A new press or leaving the
+  Ark lands any change where it was going.
+- `ArkBackdropConfigSO` carries the shader and both durations (`passShader`, `passSeconds`, `dissolveSeconds`), written by
+  `author_ark_backdrop_assets.py`, which now also owns the shader's guid.
+
+**Cost:** a second 1920 x 1080 texture while the Ark is open (16 MB in all, both let go on leaving), a second H.264
+decode during the 0.6 s a change waits and the 0.9 s it passes, and one full-screen pass of seven texture reads during the
+pass (one outside it).
+
+Verified: `unity_refcompile` player and editor (no errors in the changed files), `ArkPassTests` (compiled, not run),
+`author_ark_backdrop_assets.py --check` (fails when `passShader` is dropped from the asset), `colour_trace.py --check`.
+The look and the timing need the editor: "The Ark's HyperSea pass" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Round two (Shombith, 2026-11-13: "only 1 kind of transformation, can you show some more?").** The prototype grew four
+more passes: B Ripple (a ring from the tab pressed, like a drop landing in the sea), C Current (carried sideways, both
+rooms streaking), D Tunnel dive (the room left spirals into a pearl tunnel, the room reached opens from its mouth),
+E Caustic veil (the room reached found first along caustic light veins). **Picked:** "randomise between A B and E every
+time for now until we finalise one, and the pass can be .50s". The shader carries all three (`_Style`: 0 membrane,
+1 ripple, 2 caustic veil; `_Origin` is the tab pressed, from `ArkTabsView.ButtonRect`); `ArkBackdrop.PickStyle` picks one
+per change from `ArkBackdropConfig.passStyles`; `passSeconds` is 0.5 and the page rises in from 0.22 s. Leaving one style
+in `passStyles` (in `author_ark_backdrop_assets.py`, `PASS_STYLES`) makes it the only one once a pass is final. C and D
+are on the prototype only.
+
+## 193. Rev 105 mockups: the Artifacts tab without cards - three levels, the words on the room (2026-11-13; Shombith picked B, built in section 201)
+
+**Asked (Shombith, 2026-11-13):** "The UI cards on top of each screen. I do not like them at all. Start separate threads
+for each page's new UIs ... For the artifacts screen, lets see what you come up with." The backdrops stay ("fire for
+now"); the Ark takes its light, motion and design from the pilot scenes that show captains inside the Ark (Jugger,
+Scales, Trace: domes and glass cases in which the game itself plays).
+
+**On the canvas:** tab **Ark**, round "Rev 105 - The Artifacts tab without cards", four boards, written by
+`Docs/MenuRedesignB/rounds/r105_artifacts.py` (copies in `Docs/MenuRedesignB/board/R105*.dc.html`). Each option is the
+full Ark screen on its Artifacts tab over the built backdrop (Rev 86's room) with the same content and the same three
+levels, one press each and B back, shown as a trail in the tab row: **the hoard** (which artifacts you have), **one
+artifact** (its unique name and serial, what it does, its attuned element and value, who carries it, Give), **feeding
+it** (its element's crystals, 10 of each for now, a feed of 5 flying in, the level now and after on the diminishing
+curve, the twist at 5). No option draws a box behind its words. The hoard is four unique artifacts rolled on the shipped
+kinds (Docs/Pilots/INVENTORY.md section 2), values from the kinds' tracks.
+
+- **A - In the room (`R105A`):** each artifact's name and holder hang over its own pedestal on a leader line; the picked
+  one's words stand in the open air on the right, tied to it by a line; feeding lays the crystals along the floor.
+- **B - The lens (`R105B`, recommended):** the hoard as round medallions on a rail along the floor (empty ones for the
+  slots still to find); picking one opens a round hologram lens, like Jugger's and Scales' domes, in which the payload
+  plays out over prisms (Hydra's heads fan out and burst, as many as its level gives), its four tracks as arcs round the
+  rim; the words sit on the left.
+- **C - One at a time (`R105C`):** the picked artifact drawn large in the room's middle, its name and lore on the left,
+  what it does and its tracks on the right, a caption row of the hoard under it.
+
+**Recommended: B** - the only option that shows what an artifact does before you feed it, and the most HyperSea. A is
+the quietest but crowds past four artifacts; C reads best on a phone but hides the hoard.
+
+**Differs from the build:** Rev 86's two cards (the list box, the picked artifact's box) and the mockup colour-set switch
+go; the page gains the three levels and the feed step on screen (ArkArtifactsPage already holds FEED / OMNI and the four
+track rows); the crystals start at 10 each until the economy sets them. No new data.
+
+**Picked (Shombith, 2026-11-13):** "B is good." Built in section 201.
+
+Affects: Shombith's Ark screen (the Artifacts tab, `ArkArtifactsPage`, `author_menu_ark.py`) once picked; Garrett's
+artifact kinds and inventory (read only).
+
+## 201. Built: the Artifacts tab as Rev 105 B, the lens (2026-11-13, not seen in Unity)
+
+**Asked:** Shombith picked B in section 193 ("B is good"). Branch `claude/project-thread-yzd03y`, on the Ark rework.
+
+**Built** (`Tools/Build/author_menu_ark.py` writes `ArkView.prefab`'s Artifacts page; `--check` and `--self-test` clean):
+- **No cards.** Rev 86's list box and picked-artifact box are gone; the Reliquary shows whole behind the page, with only
+  the shade at the top and the foot. The validator fails if any panel sliver comes back on the page.
+- **Three levels, one press each** (`ArkArtifactsPage.Level`), BACK one level up, the trail in the tab row's right:
+  1. **The hoard:** a rail of seven medallions along the floor (`ArtifactMedallion`): each held artifact's mark in a
+     round glass with its kind's name, then empty "?" slots. One hint line: "Pick one to see what it does."
+  2. **One artifact:** the lens opens on the right (`ArtifactLens`, 640 across): its payload plays over a field of 40
+     prisms laid from the artifact's id (Hydra's heads fan out, Javelin throws one line, Aftershock cracks the same place
+     again, Aegis raises a shell), the count from its Charge track (Aegis: re-raises + 1); its four tracks as arcs round
+     the rim (Mass, Space, Time, Charge), each with its flower, value and label, the attuned one full and the fixed
+     three dimmed. On the left, no box: kind and serial, the unique name, what the kind does, the attuned element's flower
+     with its aspect and value, which seat carries it; FEED IT and GIVE TO A SEAT.
+  3. **Feeding it:** the same words, then the level now and after the next feed on one band (the twist marked at 5, the
+     ceiling marked), the twist line, the value now and next, one icon per crystal of its element held (up to 10), the
+     balance line, FEED and OMNI (5 a press), and the result line.
+- **The marks** are white stroked glyphs from the room's prism shapes (`Tools/Build/author_artifact_glyphs.py`,
+  `Assets/_Graphics/Icons/Artifacts/`): Javelin a long diamond, Hydra three diamonds in a fan, Aftershock two stacked,
+  Aegis a hexagon in a hexagon. White, so the theme tints them.
+- **Unchanged:** the feeding rule (`PilotLoadoutStore.TryFeed`, one element per artifact, the diminishing curve), GIVE
+  TO A SEAT (`GiveRequested`), the crystals the profile holds (the Converter thread's 10 of each default fills them).
+  Every word is a field on `ArkArtifactsPage` (authored by the generator, tokens checked against what the page fills);
+  every colour is a themed token.
+
+**Differs from the board:** the lens's hex grid behind the prisms is left out (a plain glass field); the release point is
+a small diamond. Motion is drawn on the canvas (pooled images), not a 3D scene; a render texture can replace the field
+later without touching the page.
+
+**Verified:** reference compile against the Unity assemblies (no errors in changed files; 30 errors elsewhere on the
+branch were there before), `author_menu_ark.py --check / --self-test`, `author_artifact_glyphs.py --check`,
+`colour_trace.py --check`, `colour_grade.py --check`, `check_console_logging.py`. Not run in the Unity editor: hand test
+in `Docs/UNITY_VERIFICATION_CHECKLIST.md` ("The Artifacts tab as Rev 105 B").
+
+Affects: Shombith's Ark screen (the Artifacts tab); Garrett's artifact kinds (read only, the marks are new).
+
+## 191. Rev 99 mockups: the Pilots tab as a crew PDA lying in the Ark (2026-11-13; Shombith picked C, built in section 192)
+
+**Asked (Shombith, 2026-11-13):** "we also do need to visualize the pilots tab too. In the pilots tab on the images there
+are images where the captains are inside the arks which shows a pretty cool view of the ark. I was thinking more like a
+PDA lying somewhere where you see the details and stories of each pilot." Garrett's Pilots tab (section 92.1) was built
+from his words without a board; this round draws it.
+
+**On the canvas:** tab **Ark**, round "Rev 99 - The Pilots tab as a crew PDA lying in the Ark", copies in
+`Docs/MenuRedesignB/board/R99*.dc.html`. Each option is the Ark screen on its PILOTS tab over a still of an Ark place
+with a crew PDA lying in it, rendered in Rev 61 C's style (`Docs/MenuRedesignB/rounds/r99_ark_pilots_render.py`, the
+Rev 67 room kit with three new scenes; Nocturne). The PDA's glass is drawn live on the board, mapped onto its rendered
+corners (`r99_pilots_boards.py`), so it reads as the device's own screen. Three states, the same in every option: lying
+down (the last pilot read, "Pick up"), picked up (a second still leaning over the PDA, cross-faded: the one
+transition; the crew, 18 cells), and a pilot's file (picture, sight, callsign, name, animals, faction, home, story,
+PREV / NEXT, "5 / 18"). The words are the starter crew's records (`PaintedCrew.asset`, `CallsignSet.asset`); the pictures
+are their scenes cut by the scene kit's close and 4:5 crops.
+- **A - The chart room (recommended):** the PDA on a chart table under the Ark's great window onto the HyperSea
+  (Zodiac's and Needle's rooms). Shows the most of the Ark while the PDA sits clear in front.
+- **B - The captain's cabin:** on the desk under a round porthole, one warm lamp; the quietest and most personal.
+- **C - The hangar bench:** on a workbench at the back of the hangar, the bay running out of the open mouth into the cell
+  (Galleon's view).
+- **Compare:** the three screens flat, and the three places side by side. **Notes:** the decisions and open questions.
+
+**Differs from the build (section 92.1):** the build lays the crew grid over the Ark backdrop and opens a full-screen
+profile page. The picked option would make the tab a place in the Ark (a live set piece, like the Rev 85/86 rooms)
+with a PDA whose screen carries `ArkPilotsPage`'s cells and `PilotProfileModal`'s words; nothing is built until a pick.
+
+**Picked (Shombith, 2026-11-13): "I like C"** - the hangar bench: the PDA on a workbench at the back of the hangar,
+the bay running out of the open mouth into the cell. Shombith: "Yes build it" (2026-11-13); built in section 192.
+
+Affects: Garrett's Pilots tab and pilot profile page.
+
+## 192. Built: the Pilots tab as the crew PDA on the hangar's workbench - Rev 99 C (2026-11-13, claude/project-thread-5ayjx3, not run in Unity)
+
+**Asked (Shombith, 2026-11-13):** "Yes build it", of Rev 99 C (section 191). Built on the Ark rework (PR #1960, sections
+187-190), so the tab joins the other rooms of the Ark as a backdrop.
+
+**What it is:**
+- **The bench is the tab's room.** `ArkRoom.Bench` (4) in `ArkBackdropConfigSO`, with the runs `PickUp` (3), `Held` (4)
+  and `PutDown` (5) beside the converter's. Four clips, `Assets/_Graphics/Video/Ark/bench_Nocturne_{loop,pickup,held,
+  putdown}.mp4` (`author_ark_backdrop_assets.py`), encoded by `Docs/MenuRedesignB/rounds/r99_pilots_bench_videos.py` from
+  two Blender stills: the board's `pda_c` (the PDA lying on the bench) and a new `PDA_HELD=1` render of
+  `r99_ark_pilots_render.py` (the PDA held up square to the view, so its glass is an upright rectangle the game lays the
+  crew on without warping it). The pick-up closes in on the lying PDA while the held still dissolves over it, 0.5 s; the
+  put-down plays it backwards. `ElementalConverterView` maps `ArkPilotsPage` to the bench and plays the move from its
+  `HeldChanged`; arriving on the tab always shows the PDA lying, with no move.
+- **Lying down** (`Pilots/Rest`): the PDA's glass shows the last pilot read, drawn by `PdaGlassImage` (a new UI graphic:
+  the sprite cut to the glass's proportion and drawn through the homography of the render's four glass corners, on an
+  8 x 8 grid). "Last read", the callsign, the name and PICK UP (Lime, the call to action) stand in a glass panel right of
+  the PDA.
+- **Picked up** (`Pilots/Held/Screen`, anchored to the held render's glass corners as fractions of the picture, so it
+  follows the stretched picture on any aspect): the header (Your crew, Pilots: N), a page of the crew 6 x 3 (the Squads
+  tab's `SquadPickChip`, the close-up, the name and the callsign; the last read is the picked cell), "Tap a pilot to read
+  their file.", "<", "1 / 3" and ">" (shown only while the crew fills more than one page) and LAY DOWN. Since
+  2026-11-16 the crew is all fifty painted pilots, callsigns shared, so the glass pages (`crewPreviousButton`,
+  `crewNextButton`, `pageTemplate`), each cell shows the person's own close-up, and CREW from a file returns to the page
+  holding the pilot last read. The words fade in 0.4 s after the press, once the move has played.
+- **A pilot's file** on the glass, as the board drew it: the close-up and the callsign's sight on the left; the callsign,
+  the name, the human and two animals, "faction - home", the story on the right; CREW, PREV / n of N / NEXT, and FULL
+  PROFILE, which opens Garrett's full-screen profile page (`ScreenSwitcher.OpenPilotProfile`, section 92.1), kept as it is.
+  Every word is an authored template on `ArkPilotsPage` (`file*Template`, `last*Template`); the generator checks each names
+  only the tokens the page fills (read from its `FileTokens`).
+
+**Differs from the board:** the board leaned over the lying PDA (a second still at an angle, the screen warped onto it);
+the game holds it up square to the view instead, so the crew is real UI on an upright glass. The board's lying screen
+carried the callsign and PICK UP on the glass; in the game they stand beside the PDA (text on a glass that small and
+that slanted does not read), and only the picture is on the glass. Recruits without art show no "Pictured:" line on the
+PDA (the full profile page still shows it).
+
+**Not built:** B on the pad does not lay the PDA down or leave a file (no page of the Ark handles cancel yet); the clips
+are Nocturne only (the other colour sets fall back to it, as the converter's do).
+
+**Ran:** `unity_refcompile` (0 errors in the changed files), `author_menu_ark.py --check` and `--self-test` (new controls:
+a crew cell off the glass, the veil back over the bench, the screen off the glass, the glass off the bench's corners,
+PICK UP unwired, a file template naming an unfilled token), `author_ark_backdrop_assets.py --check`. No Unity editor ran:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Ark's Pilots tab as the crew PDA".
+
+Affects: Garrett's Pilots tab (`ArkPilotsPage`, reworked; queued in `Docs/Approvals/Garrett/`); his profile page is
+unchanged and opened from the file's FULL PROFILE.
+
+## 198. Rev 109 mockups: the crew PDA itself, redesigned - three devices from the Ark (2026-11-13; Shombith picked B, built)
+
+**Asked** (Shombith, 2026-11-13, on the built Rev 99 C, section 192): "For the PDA mockups, I like C but the actual device
+it looks too earth like, it should be something completely different and modern and never seen before so work on this."
+And for the whole Ark: take the lighting, animation and design ideas from the pilot scenes set inside the Ark.
+
+**On the canvas** (Frogma, tab Ark, "Rev 109 - The crew PDA itself, redesigned"; copies in `Docs/MenuRedesignB/board/R109*`).
+The bench, camera, crew page, file and pad are Rev 99 C's, unchanged; only the device differs. Each option board lies
+the device on the bench and picks it up to the crew, held square to the view:
+- **R109A - the tidestone (recommended)**: a long hexagon of clear crystal, the crew glowing inside it, thin cyan seams
+  along the cuts, brass claws over both points, a lime seed crystal at one tip.
+- **R109B - the nautilus**: a dark lacquered chambered shell with brass septa; a pearl in its mouth throws the crew up
+  as a standing sheet of light.
+- **R109C - the light scroll**: two long triangular hull-metal prisms with cyan trim and brass caps, the crew a
+  membrane of light stretched between them.
+- **R109Compare**: the three lying and held, beside the built slab. **R109Notes**: the cues and the recommendation.
+
+A is recommended because it stays itself when held: crystal and claws frame the crew on every side, where B's shell and
+C's prisms leave the frame as the view closes in; it also matches the Converter's crystals. Renders:
+`rounds/r109_ark_pda_render.py` (PDA_KIND), boards `rounds/r109_pda_device_boards.py` (blobs `r109_blobs.json`).
+
+**Differs from the build**: no C#. The bench clips are re-rendered from the picked device
+(`r99_pilots_bench_videos.py`), and `author_menu_ark.py`'s `PDA_REST_CORNERS` and `GLASS_X/Y/W/H` take the picked
+device's screen corners (held, all three sit within 20 px of the built glass, 403,194 to 1517,1003).
+
+**Picked (Shombith, 2026-11-13): "109 B"**, the nautilus. **Built** on claude/project-thread-5ayjx3: the bench clips
+(`bench_Nocturne_{loop,pickup,held,putdown}.mp4`) re-made from `r109_ark_pda_render.py` with `PDA_KIND=nautilus`, the
+held still at `PDA_HELD_DIST=0.545` so the light sheet lands exactly on the built screen (403,194 to 1517,1003; the
+Rev 109 boards' held still was at 0.575, a little smaller). `author_menu_ark.py`'s `PDA_REST_CORNERS` are the lying
+sheet's corners, and `r99_pilots_bench_videos.py`'s `REST_GLASS` its centre. The page, its words and the C# did not
+change. The pick-up move is still the Rev 99 zoom and dissolve; the transitions thread owns how it moves.
+
+## 199. Built: each pilot's ability on the Pilots tab (2026-11-13, claude/project-thread-60987t on top of section 192, not run in Unity)
+
+**Asked (Shombith, 2026-11-13):** the Pilots screen "is alright but we should also mention each one's ability". Shown the
+abilities the game already has, he picked the callsign sight (Garrett's pilot concept, `Docs/Pilots/CALLSIGNS.md`): what
+holding LB lights. The retired kit-rewrite pilots stay retired.
+
+**Built:** every crew cell on the PDA's glass carries a third line under the callsign, "Sees {brief}" (Sees Charge
+crystals, Sees rivals through mass), two rows at most in BodySmall. `{brief}` is a new authored field on each
+`CallsignSetSO` row, the sight in a few words, written by `author_callsign_assets.py` (`BRIEFS`; validated, with a
+negative control for a missing one); the full line stays the file's Sight row. To make room the cell's close-up went from
+120 to 96. The cell lines also accept `{brief}` and `{sight}`. `ArkPilotsPage.sightLines` holds one line per cell; the
+generator checks it is wired in cell order, that every brief wraps into its two rows, and that the rows do not overlap.
+
+**Note:** RAMPART, HORNET and NEEDLE show their brief although their sights are not built in the match yet (CALLSIGNS.md).
+
+**Ran:** `unity_refcompile` (0 errors in the changed files), `author_menu_ark.py --check` and `--self-test`,
+`author_callsign_assets.py --check` and `--self-test`, `/ship` gates. No Unity editor ran.
+
+**Crew cards (2026-11-13, claude/project-thread-5ayjx3, after section 199's line merged in):** Shombith on the crew
+screen: "I don't like the blue background it looks so dull and also the text is not that interesting." Each crew cell
+is now a portrait card: the callsign's close-up fills the whole 164 x 212 card (cut to its width by a RectMask2D), a
+SurfaceBlack fade rises from its foot, and on the fade, left-aligned, the callsign in H3, the name, and "Sees {brief}"
+in TextLight; the picked mark draws over the art. The screen's ground is SurfaceBlack instead of the navy
+SurfaceVeryDark, so the paintings carry the colour, as the pilot scenes inside the Ark do; no blue text is left in a
+cell. `author_menu_ark.py` `pilot_card()` builds it, and the checks now hold the card's rows inside the fade and every
+callsign word in H3 on its card. No C#: the cell is still a SquadPickChip.
+
+## 205. Built: B steps back on the Ark's Pilots and Artifacts tabs (2026-11-14, claude/project-thread-ia8lnf, not run in Unity)
+
+**Asked (Shombith, 2026-11-14):** build every Ark UI picked on Frogma in Unity. The audit against `ark-rework`: the
+transitions (section 197), the Converter's holo dais (196), the Artifacts lens (201), the nautilus PDA with crew cards
+and sight lines (192, 198, 199) are all built and merged, and their generators pass `--check` on the merged branch. The
+Squads tab (Rev 106 B, Rev 110) is the one pick not in `ark-rework`: its boards and live vessel layer are on PR #1973
+and its panels are being built by the Squads thread. The one gap the built sections left open was section 192's "B on
+the pad does not lay the PDA down (no page of the Ark handles cancel yet)", and the Artifacts tab's three levels had
+the same hole.
+
+**Built:** `ArkTabsView` reads B on a pad and Escape while the Ark is the active screen and asks the shown page to step
+back one level through a new interface, `IArkTabBack.TryBack()`. `ArkPilotsPage`: a file goes back to the crew, the
+crew lays the PDA down (the put-down clip plays, as LAY DOWN does). `ArkArtifactsPage`: feeding back to the artifact, the
+artifact back to the hoard (its BACK button). At the top level the press is refused; under a modal (the pilot profile
+page closes itself on B) and on a guided path (`MenuGuide`) the Ark ignores it. No prefab change: the view finds the
+`ScreenSwitcher` itself when its new field is empty.
+
+**Ran:** `unity_refcompile` player and editor (0 errors in the changed files), `author_menu_ark.py --check`;
+`ArkTabBackTests` compiled, not run. Hand test: "B / Escape steps back on the Ark's Pilots and Artifacts tabs" in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 187. Rev 112 mockups: colour sets for a growing catalog - a world preview, one scrolling list, Free and Premium apart (2026-11-14; Shombith picked D)
 
@@ -9075,6 +10048,391 @@ Arena card changes at once and `--check` holds it; the Poster card goes into the
   board's side view. **The Arena card** (560 tall, eyebrow, tagline, domains, hull row) keeps its layout and gets the new
   picture; the Poster was drawn for the Arcade grid card.
 
+## 223. Rev 139 mockups: the Elemental Converter redrawn, three ways, and why CONVERT seemed to do nothing (2026-11-24, C picked, built in 223.1; replaced by the live combine in 223.2)
+
+**Asked** (Shombith, 2026-11-24, of the built Rev 104 B dais): "Converter - No convert animation happening even the UI
+is very weird and does not look good at all. Completely need to rework this. The BG is fine but not the UI." Kept: the
+pier and its clips, the player's real balances (10 of each to start, section 196). Style: the pilot scenes inside the
+Ark (Scales's holo table with its dotted routes, Flux's cockpit orb).
+
+**Why nothing seemed to happen:** CONVERT plays `converter_Nocturne_convert.mp4` (10.7 s) from frame 0, and in it the
+four crystals idle for the first 4.7 s before they fly (measured frame by frame). The dais's rays and counts step on
+the overlay's own clock, so the screen read Converting while the picture stood still. Every option starts the clip
+at its 4.7 s mark and answers the press on the same frame.
+
+**On the canvas:** the Ark tab, "Rev 139 - The Converter redrawn: the pier stays, the UI starts again, and CONVERT
+plays at once" (copies `Docs/MenuRedesignB/board/R139*.dc.html`, written by `Docs/MenuRedesignB/rounds/r139_converter_boards.py`
+over the pier stills of the shipped clips). A, B and C are interactive (CONVERT runs, counts step down, the balances
+switch shows 10 each / short of Time / none yet).
+- **Compare:** the convert moment of today's build, A, B, C and the trimmed clip on one clock.
+- **A - Light paths:** the four counts, CONVERT and the omni in one quiet line at the foot; on a press each count drops
+  and its dotted path draws up to the pier's ring, which flashes when the omni forms.
+- **B - Glass orb:** a small glass sphere at the foot holds the four, which spiral into one omni inside it; counts hang
+  off it on hairlines; CONVERT straddles its foot. The most to build (a sphere shader or a rendered sprite).
+- **C - The pad is the button (recommended):** the pier's own landing ring is CONVERT (press the thing in the picture;
+  A on a pad still presses it), the counts are one line at the foot, nothing else is drawn; the ring pulses as each
+  crystal lands. Recommended because it is the least UI and answers "I cannot click in the image itself", said of the
+  Artifacts tab the same day.
+- **Notes:** the above, and that the boards draw CONVERT Lime where the build has it gold (Purchase).
+
+**Differs from the build:** the dais (`author_menu_ark.py` `dais()`, its rings, beams and `DAIS_*`) goes in every
+option; the convert clip is trimmed to start where the crystals leave (or the view seeks it to 4.7 s); the overlay's
+per-crystal steps are timed to the trimmed clip.
+
+**Picked (Shombith, 2026-11-24):** C, the pad is the button.
+
+### 223.1 Built: Rev 139 C (2026-11-24, `claude/project-thread-42b2am`, not seen in Unity)
+
+- **The clip:** `converter_Nocturne_convert.mp4` re-encoded from its 4.4 s mark (same guid, 6.3 s, 30 fps; the step is in
+  `r104_converter_recomp.py`'s header). The crystals now move on the press.
+- **The overlay keeps the clip's clock:** with backdrops, `ElementalConverterView` times the counts, the omni and CONVERT's
+  label from the press (`landSeconds` 1.6 / 2.6 / 3.4 / 4.2, `omniFormedSeconds` 4.6, measured on the trimmed clip), not
+  from the unseen combine player, whose randomised lead-in is why the counts stepped while the picture stood still.
+- **The pad** (`author_menu_ark.py` `converter_overlay()`): a KitButton (Purchase, transparent: the gold ring and its 12 %
+  tint) laid on the clip's pad, anchored at 603/1080 from the top because the picture stretches to the screen; a 420 x 170
+  hit area; CONVERT's word over it; `padPulse`, a lime ring the view swells off it as each crystal lands and as the omni
+  forms. The board drew the ring Lime; the build keeps gold because converting spends (`Docs/UI_COLOR_RULES.md`).
+- **The foot line:** the four `ConverterBalance`s (no beam), a hairline, the omni wallet with its ceremony pop, the line
+  over them. The dais, its beams and the foot CONVERT are retired with their scene stubs; `validate` fails if they return,
+  if the pad loses its ring or moves off the clip's pad.
+- **Hand test:** "The Ark converter, Rev 139 C" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 223.2 Built: Garrett's live combine back on the CONVERTER tab (2026-11-24, Shombith: "No no bring back garretts older design where the crystals in the 3d view animates")
+
+- **The picture:** the CONVERTER tab shows the live 3D combine again (`OmniCombinePlayer` rendered by the view's own
+  off-screen camera into the RawImage, the bleeding-edge design), not the pier clip. `ElementalConverterView.livePier`
+  (default on) chooses it; the other Ark tabs keep their video backdrops, and the stage's RenderTexture is released when
+  the player leaves the tab. With the live stage the overlay times off the combine player again (`ClipTimed` is false),
+  so the counts step as the crystals in the picture land.
+- **The overlay:** one foot line, no cards: Space, Charge, the gold CONVERT KitButton (Purchase, it spends), Mass, Time, a
+  hairline, the Omni wallet with its pop, the balance line over them. The pad, its pulse ring and the dais stay retired
+  with their scene stubs; `validate` fails if they return or if CONVERT leaves the foot line between Charge and Mass.
+- **Kept from 223.1:** the trimmed convert clip (unused while `livePier` is on) and the balances' 10-each default.
+- **Hand test:** "The Ark converter, live combine" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 230. Rev 140 mockups: the Artifacts tab, touch the artifacts in the room - four ways (2026-11-24; Shombith picked A, built in section 231)
+
+**Asked (Shombith, 2026-11-24, on the built section 201):** "Artifacts again doesnt make sense I cannot click in the image
+itself that should be what I should be able to do. Rework on this and give me different design variations."
+
+**On the canvas:** tab **Ark**, round "Rev 140 - The Artifacts tab: touch the artifacts in the room, four ways", six
+boards, written by `Docs/MenuRedesignB/rounds/r140_artifacts_in_room.py` (it reuses `r105_artifacts.py`'s content and
+logic; copies in `Docs/MenuRedesignB/board/R140*.dc.html`). In every option the rail of medallions is gone: the four
+artifacts on their pedestals in the backdrop ARE the buttons (a hit area over each one's place in the clip, measured on
+`artifacts_Nocturne_loop.mp4`; hover or pad focus lights its pedestal ring and a halo, its name above it), and the dark
+prisms in the alcoves are the slots still to find. Rev 105's three levels, words, feed of 5 and 10 crystals of each stay.
+Only what happens on a touch differs:
+
+- **A - Lit where it stands (`R140A`):** its pedestal lights, the room dims round it, the words hang in the open air on
+  the side with room, tied to it by a line.
+- **B - Step up to it (`R140B`):** the view walks in (1.9x) to its pedestal; the words and its four tracks stand on the
+  right; the neighbours are one press either side. Back walks out.
+- **C - Written on the floor (`R140C`):** the words lie on the deck in front of its pedestal, lit like the floor rings;
+  the buttons stay upright under it.
+- **D - The column shows it (`R140D`, recommended):** a beam ties it to the column of light, whose upper half becomes
+  the lens Shombith picked in Rev 105 B and plays what it does (Hydra's heads fan out); words left, tracks right.
+- **Compare (`R140Compare`):** the moment after touching Hydra, four ways. **Notes (`R140Notes`).**
+
+**Recommended: D** - it keeps the part of Rev 105 B that was picked (seeing what an artifact does) and moves it into the
+room, so the whole tab is the room. A is the quietest; B reads best on a phone but needs sharper clips; C is the most
+in-world but long words get hard to read on the floor.
+
+**Differs from the build (section 201):** `ArtifactMedallion`'s rail goes; each artifact gets an invisible button over
+its place in the backdrop with a ring and halo on top; D re-shapes `ArtifactLens` into the column. No new data.
+
+Affects: Shombith's Ark screen (the Artifacts tab, `ArkArtifactsPage`, `author_menu_ark.py`) once picked.
+
+**Picked (Shombith, 2026-11-24):** "Lets build A". Built in section 231.
+
+## 231. Built: the Artifacts tab as Rev 140 A, lit where it stands (2026-11-24, claude/project-thread-lgiktq, not run in Unity)
+
+**Asked:** Shombith picked A in section 230 ("Lets build A").
+
+**Built** (`Tools/Build/author_menu_ark.py` writes `ArkView.prefab`'s Artifacts page; `--check` and `--self-test` clean):
+- **The room is the buttons.** `ArtifactSpot` (new) is an invisible button laid over each artifact and its pedestal in
+  the clip, anchored to its place as a fraction of the picture (the clip stretches over the page, so the spot stays on
+  it at any aspect), plus one over each of the four dark alcoves. Its light is a halo round the artifact (`kit_ring_glow`)
+  and a pool and two rings on the pedestal's top: dark at rest, 60 % while pointed at or focused by the pad (with the
+  kind's name over it), full while picked. Positions are the clip's own, measured on its first frame (`ART_SPOTS`,
+  `ALCOVES`; the round script's `SPOTS`).
+- **A pedestal holds a kind.** Pressing it opens the first artifact of that kind in the hoard; pressing it again steps to
+  the next of the same kind. A kind the hoard has none of, or an alcove, says so in the hint line ("An empty alcove. It
+  waits for an artifact you have still to find."). The validator fails unless every catalog kind has its pedestal.
+- **Lit where it stands.** The picked one's light goes full, the room dims round it (`Artifacts/Spotlight`: a 4000 px
+  dark field with a clear hole, `Assets/_Graphics/UI/Ark/ark_spotlight_hole.png`, SurfaceBlack at 62 %, laid on the
+  spot), and its words stand on the side with room (right of the room for Javelin and Hydra, left for Aftershock and
+  Aegis; `wordsRightX` / `wordsLeftX`), tied to it by a leader straight up from the artifact and across to the kicker.
+- **The words** are Rev 105's, 420 wide: kind and serial, name, what it does, the attuned element and value, who carries
+  it, FEED IT and GIVE TO A SEAT, and now the three tracks it was rolled with ("Rolled with it, fixed"). Feeding is
+  unchanged. Every word is a field on `ArkArtifactsPage`.
+- **Gone:** the medallion rail (`ArtifactMedallion`) and the lens (`ArtifactLens`), both deleted.
+
+**Not done / to judge in Unity:** the spots are placed on the Nocturne clip; another colour set's clip would need the same
+framing. The halo and rings are themed UI images, not light in the clip. A kind added to the catalog needs a pedestal in
+the room (the validator says so).
+
+**Also found:** Rev 105 B's constants set a second `RAIL_Y = 890` that overrode the Squads rail's `RAIL_Y = 40` in the
+same file, so the shipped Squads prefab was built with 890. Kept as it was here (the Squads tab is unchanged byte for
+byte); flagged for the Squads rework.
+
+**Verified:** `author_menu_ark.py --check / --self-test` (new planted defects: a pedestal's light unwired, a pedestal
+moved off its artifact, a kind on two pedestals, the spotlight a plain sheet, the rail back), reference compile (0 errors
+in changed files; 30 elsewhere were already there), `check_console_logging.py`, `check_conditional_compilation.py`. Not
+run in the Unity editor: hand test in `Docs/UNITY_VERIFICATION_CHECKLIST.md` ("The Artifacts tab as Rev 140 A").
+
+Affects: Shombith's Ark screen (the Artifacts tab).
+
+## 232. Fixed: the Squads rail stood under the screen; a slimmer rail; Back on every level (2026-11-24, claude/project-thread-ffv5m4, not run in Unity)
+
+**Asked (Shombith, 2026-11-24, of the Squads tab in Unity):** "Same problem there is no UI, the footer tab is too big the
+vessels appear out of world, once select cannot press the back button the vessels go out of screen this is the worst
+of the lot."
+
+**Why there was no UI.** `author_menu_ark.py` named two module constants `RAIL_Y`: the Squads rail's controls' top (40,
+section 206) and, further down, the Artifacts rail's line (890, section 201). Python reads a global when the function
+runs, so `squad_rail()` placed every rail control at y -890 inside a 136-high rail: Prev, the name, Next, Make, Join,
+Delete, the squad's light, Mission and Arena all stood 850 px under the screen, and the rail showed as an empty dark
+bar. `--check` passed, because it compared the prefab with the generator that wrote it. The Squads one is now
+`SQUAD_RAIL_Y`, and `validate()` holds every rail control inside the rail (a new negative control, "the rail's MAKE under
+the screen", fires on the prefab that shipped).
+
+**Also changed:** the rail is 96 high instead of 136 (Shombith: "the footer tab is too big"), its controls centred in it;
+the projection's Back shows at every level, so a picked seat can be closed on screen as well as with B / Escape.
+
+**Not changed here:** where the hulls stand. They stand on the clip's own pads, and those sit left of centre (projected
+at x 207, 579 and 1141 of 1920, Rogue One's at the screen's edge), while the plates are centred at 640, 960 and 1280.
+That is a layout question, drawn in section 233.
+
+Affects: Shombith's Ark screen (`author_menu_ark.py`, `ArkView.prefab`, `SquadsPage`).
+
+## 233. Rev 141 mockups: the Squads tab started again - the vessels in the room, press the vessel itself, a slim foot (2026-11-24, awaiting a pick)
+
+**Asked (Shombith, 2026-11-24):** the Squads tab is "the worst of the lot" (no UI, a big footer, vessels out of the world and
+off screen, no way back from a seat); of Artifacts the same day, "I cannot click in the image itself, that should be
+what I should be able to do".
+
+**On the canvas** (Ark tab, Rev 141; copies `Docs/MenuRedesignB/board/R141*.dc.html`). Every option keeps three levels
+(the squad, one seat, one list), you press the vessel itself, there are no cards, a seat's picks are words with one thin
+line in the squad's colour, Back is on screen and on B at every level, and the foot is 72 px: the squad's name (press it
+for your squads, Make and Join), its light, Take into Mission / Arena.
+- **R141A - Line abreast (recommended):** the three hulls stand side by side across the floor on pads in one row; each
+  seat's role, who and vessel in three lines under it. Pressing a hull walks the view up to it and its words stand
+  beside it; a list opens as a strip (hulls, faces, words).
+- **R141B - The holo table:** the hangar clip stays, dimmed; the squad stands as holograms over one brass-rimmed table.
+  Nothing has to line up with the clip's pads.
+- **R141C - One bay:** one seat at a time, big on a centre pad; the other two seats a short list on the left (LB / RB).
+- **R141Compare:** Rogue One picked with its Vessel list open, in the build and in A, B and C. **R141Notes:** the brief,
+  what was broken, what each option costs.
+
+Recommended A: the squad reads as three ships parked in your Ark, and pressing the one you want is the whole
+interaction. The mockups use the shipped Nocturne clips' first frames and the class card renders; A's pads in a row and
+C's single pad are drawn over the current room.
+
+**Differs from the build:** the plates, the dome and the projection go. A needs the hangar clips re-rendered with the
+pads in a row and the pads moved in `ArkBackdropConfigSO.Hangar` (the wall pictures need stand-ins, section 202); B needs
+a hologram look on `SquadVesselLayer`'s hulls and no new clips; C needs one pad, re-rendered or cropped.
+
+**Picked (Shombith, 2026-11-24): A**, with notes: "the camera in the background can go more left like the tube and the
+center panel should be centered with the camera ... I want the vessels centered when all 3 shows up with the bg's
+platforms ... the 3rd set is over the prism blocks which is wrong". Built in section 234.
+
+## 234. Rev 141 A built: the line abreast in the game (2026-11-24, `claude/project-thread-ffv5m4`)
+
+**The room.** `r67_ark_tabs_render.py` with `ARK_ROW=1`: the camera stands square to the tube at x 0 ((0, -85, -15.6)
+aimed at (0, -62, -20.6), Blender coordinates), the model's middle hex plate is copied to x -9 and +9 so the three pads
+are one row of the room's own platforms, and the prism heaps that stood under the old third pad move back to y -82.
+The hangar is now Photic only (Shombith, 2026-11-24: "Just do Photic x Jade, Ruby and Gold"): the three Photic clips
+were rendered again with it (guids kept), the six Nocturne and Dart Frog hangar clips were deleted, and every colour
+set plays the Photic clip of its squad's domain (`ArkBackdropConfigSO.Find` now falls back by domain before anything else). Stills: `/mnt/project-files/ark-squads/rev141a/`.
+`author_ark_backdrop_assets.py` HANGAR follows: camera (0, -15.6, -85) aimed at (0, -20.6, -62), pads (0, -23, -64),
+(-9, -23, -64), (9, -23, -64) in Unity coordinates, hulls 7 m long. On screen the pads stand at x 439, 960 and 1481 of
+1920, their feet 380 px up from the foot.
+
+**The page** (`author_menu_ark.py`, `SquadsPage`, `SquadSeatPlate`, `SquadVesselLayer`, `ElementalConverterView`):
+- The dome of light and the projection's beam are gone. Each seat's plate is a tag under its own pad (x -521, 0, +521
+  from the centre, top 356 up), with a clear hit area over it (300 x 240) covering the hull: pressing the vessel picks
+  the seat. `validate()` projects HANGAR through the clips' camera (`pad_on_screen`) and fails when a plate leaves its pad.
+- Picking a seat walks the view up to its hull: the picture and the vessel layer scale 1.45 about the pad so its feet
+  land at (-340, -220) from the centre, easing over 0.4 s (`SquadsPage.zoomScale / zoomFoot / zoomSeconds`,
+  `SquadVesselLayer.ZoomOffset`, played in `ElementalConverterView.ZoomHangar`). The picture always covers the screen,
+  so Rogue Two's hull stops at x +324. The other two plates hide; the picked plate stands under the walked-up feet.
+  Back (or B, or pressing the plate again) walks back; leaving the tab snaps the picture whole.
+- The projection (the seat's lines, its lists, the join list) is docked on the right (centre x 710, standing on the
+  rail), clear of every walked-up hull (`validate()` checks each seat).
+- The rail stays section 232's 96 px bar.
+
+**Not done here:** the 72 px foot of the mockups and the seat's words beside the hull (the projection carries them).
+Plates and zoom assume a 16:9 screen. Not yet opened in Unity (checklist entry).
+## 226. Rev 133 mockups: the Milestone 2 Voyages UI, three ways (2026-11-24; Shombith picked a mix: Board B, Seats A+B, Pause A, Vote B, Awards A)
+
+**Asked** (Shombith, 2026-11-24, after the Milestone 2 design https://claude.ai/artifact/41YTUVhkuX1wPDwJQhub3g): "For
+this we have to create a well engaging UI and the world and the 4 missions very interesting ... How do we start? First
+the app shell and in game UI". Then, on the Voyage Codex (https://claude.ai/artifact/S4aH7rcMZhd6xrSen9oZSD): "Bounty,
+salvage, piracy are voyage types they cannot be names", and "the in game UI and world everything should be very well
+defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 133 - Milestone 2 Voyages UI, three ways". Generator
+`Docs/MenuRedesignB/rounds/r133_voyages_m2.py`; copies `Docs/MenuRedesignB/board/R133*.dc.html`. Five screens per
+direction, each its own board (Board, Seats, Pause, Vote, Awards), plus Notes:
+- **A The Chart (recommended)**: jobs are giver pins on the HyperSea map, a pin slides open the giver's card (classes
+  wanted, squad fit, pay); seats are Rev 115 A's line-up with class, mood and rank; pause is the chart framed on the lane
+  with the Ark live in its cell, events next door with timers and the rival; the vote is a lit membrane plus a low centre
+  D-pad vote; the end board draws the run on the chart over one award card per seat. Recommended because pillar 1 (the
+  sea is real) is one picture from the board to the run.
+- **B The Quay**: the givers stand on the quay (pilot scenes) and ask, your pilots answer in their mood; seats are pilot
+  cards; pause is the lane as a column beside the paused world; the pilot who saw the event asks the vote.
+- **C The Ledger**: a sortable list with fit, pay and danger columns and a detail pane; seats as rows with a refusal
+  line; pause is a course strip; the vote rides in the HUD chip; the end board is a table with the pay itemised.
+Same content in all three: docked at Gullbone Landing; the Codex's four voyages by name (The Glassmere Shatter, The
+Tollmoor Crossing, Black Tide Rising, Ironmouth Holds) with the type only as a small label; givers Cass Morrow, Captain
+Theo Lark, Juno Rask, Marshal Edda Kroll (shown with their callsign's portrait); the default squad Sparrow, Squirrel,
+Dolphin fits 1 of 3 for Salvage (+10%). Marks: the seven class glyphs (outline), mood as three bars (Refuses a struck
+circle in the threat red), rank as one to three chevrons per verb, fit as three segments; no domain colour. In-game
+boards keep Rev 120 B (plate over the Ark, chip, feed) at the game's text sizes. `check_mockup.py` noise: A Board 128
+and A Seats 105 (the picked Rev 115 A line-up) are over the budget of 60; the in-game boards are within it.
+
+**Differs from the build**: none of it is built. The job board today is the Rev 113 sea page and crew popup (no giver,
+classes, fit or pay); seats show no class, mood or rank; pause has no map; there is no detour vote or role award.
+
+**Next**: after the pick, one round of every screen and state of the picked direction (locked jobs, a refusing pilot,
+solo and party votes, a tie, the Ark lost, joining at the next cell) and how the world reads in play (zones, cell
+crossings, the five events next door, rival arrivals).
+
+**Picked (Shombith, 2026-11-24)**: "For the board I like B / Seats can be mixture of A and B / Pause A / Vote B / Awards A
+/ I think we are missing more screens". The mix on every screen and state, with the missing screens, is Rev 134.
+
+## 227. Rev 134 mockups: the picked Milestone 2 Voyages UI on every screen and state, and how the world reads (2026-11-24, awaiting board approval)
+
+**Asked**: the Rev 133 pick (section 226), "I think we are missing more screens", and "the in game UI and world everything
+should be very well defined for these to work".
+
+**On the canvas**: tab Voyages, "Rev 134 - The picked Milestone 2 Voyages UI on every screen and state". Generator
+`Docs/MenuRedesignB/rounds/r134_voyages_m2_all.py` (builds on r133); copies `Docs/MenuRedesignB/board/R134*.dc.html`.
+22 boards in the order a run meets them, plus Notes:
+- Shell: Board (B, the quay), BoardRefuse (a pilot refuses Black Tide Rising, in the crew's reply and on the sail line),
+  Seats (A's hulls standing, B's pilots speaking under them, with mood and rank), SeatsRefuse (Set sail held until the
+  refusing pilot is swapped), Pilots (the picker: each pilot's mood for this job and rank in its verb, who refuses
+  dimmed, how the mood moves the AI's rung), Party (a friend still choosing, Set sail waits).
+- Run: Intro (the voyage's name, giver, squad), Crossing (a membrane names the cell), Event (lit next door + the feed),
+  Vote (B, party), VoteTie (one each, a friend did not press: the host wins), VoteSolo (one press; none presses on),
+  Detour, Rival (racing), Hostile (attacking the Ark, plate red), Joins (a friend takes the AI's seat at the next cell),
+  Pause (A), Dock (banking), Awards (A), Lost (moods drop).
+- World: WorldEvents (the five events next door as they read through a membrane; each shows in the world, the feed
+  and the pause chart; only a rival wears the threat red), WorldSea (the five zones with who you meet and the danger,
+  a lane as the chart draws it; danger is the sea's, never the clock).
+
+**Differs from the build**: none of it is built (see section 226).
+
+## 228. Rev 135 mockups: the full-screen HyperSea kept, and the vessel classes screen (2026-11-24; classes boards rejected, see 229)
+
+**Asked** (Shombith, on Rev 134): "We can build these. ... in the board in the first screen please make sure the fullscreen
+of hypersea feature stays, show me the screen which differentiates vessels as per their classes and what to choose and
+how effective they are in the missions. That screen show me before you start building".
+
+**On the canvas**: tab Voyages, "Rev 135 - Voyages: the full-screen HyperSea stays, and the vessel classes screen";
+copies `Docs/MenuRedesignB/board/R135*.dc.html`, generator `Docs/MenuRedesignB/rounds/r135_voyages_classes.py`.
+- **BoardFull**: Rev 134's quay board with the built Rev 111 Full screen control on its chart, and See every class (Y).
+- **FullScreen**: the HyperSea edge to edge as built (zoom row inside the map, + and -, Back from full screen, Hide),
+  now carrying the four givers on the right, their pins, your lane, the wreck, the bloom, The Rusted Grin, and the
+  picked voyage along the foot with Take the job.
+- **ClassesA**: the fleet by class, seven classes x four voyages (Best / Good / Poor), every vessel under its class.
+- **ClassesB (recommended)**: this voyage's shelf. Every vessel sorted Best / Good / Poor for the voyage you are on, what
+  each class does there, which vessels the AI can fly, your squad's fit and pay, and the one swap that lifts it
+  (Seat 3 Dolphin to Scarab: fit 1 to 2 of 3, pay 33 to 36). Recommended because it answers "what do I choose" for
+  the voyage in hand; A makes you find your column.
+- **ClassesPick**: the same shelf as the seat picker; in an AI seat the vessels with no voyage AI are dimmed ("Needs a person").
+- Effectiveness: Best = the giver asks for the class (adds to squad fit and the pay bonus), Good = does the work, no
+  bonus, Poor = little to do there. The table matches each giver's ask in the Voyage Codex (asserted in the generator).
+  A class is a label for voyages and never changes a kit.
+
+**Differs from the build**: the built Voyages tab has the full screen but no givers column or events on it, and no class
+screen at all; vessels have no voyage class in data yet (the class sort is the Milestone 2 design's, Brood Rush wins).
+
+**Rejected (Shombith, 2026-11-24)**: "I dont like any of them, there can be CTA try 2 more variations for the classes its too
+noisy and confusing", "Even the classes pick section", and "I already selected 134 for seats and pilots and
+classes/vessels should be another section following the same design principle no?" Rev 134's Seats and Pilots stand as
+picked; BoardFull and FullScreen stand.
+
+## 229. Rev 136 mockups: Vessels, a section of Your Ark in Rev 134's look (2026-11-24; Shombith picked E)
+
+**Asked**: the rejection above. **On the canvas**: tab Voyages, Rev 136; copies `Docs/MenuRedesignB/board/R136*.dc.html`,
+generator `Docs/MenuRedesignB/rounds/r136_voyages_vessels.py`. Rev 134's look kept: the voyage line on top, the hangar
+floor, hulls standing on it, one line under each, fit and pay along the foot, Lime only on the one CTA (Put Scarab in
+Seat 3 / Take the vessel).
+- **E One class on the floor** (EVessels, ESeat): a class's vessels stand on the floor; the seven classes run along the
+  foot, the giver's three brighter.
+- **F The wanted three on the floor** (FVessels, FSeat): the giver's three classes stand like three seats, each with its
+  other vessels as chips; the rest is one line and See all seven.
+- The Seat boards are the same section opened from Change vessel on a seat: what the AI cannot fly is dimmed.
+
+## 230. Rev 137 mockups: rival Arks and runaway crews, and how you beat them (2026-11-24; in game approved, built in its own thread)
+
+**Asked** (Shombith): "Lets make rival ark thats cooler and makes sense there can be runaway crews as well no problem both
+can be there and how do i defeat theses players?" **On the canvas**: tab Voyages, Rev 137; copies
+`Docs/MenuRedesignB/board/R137*.dc.html`, generator `Docs/MenuRedesignB/rounds/r137_voyages_rivals.py`.
+Chart (a rival Ark on its own lane, a runaway crew next door), ArkMeet (their Ark lit red in the world with its plate:
+hold, hull, escorts), ArkOpen (two escorts silenced, her hull open), ArkBreak (hull broken, the hold bursts as loose
+crystal, the crew turns back), Runaway (a runaway crew raids your drift), Rout (all three silenced at once: they drop
+their haul and run), Fall (the end board's rival lines, grudge, Rival Breaker). All AI crews in Milestone 2; PvP petals
+only. Rules for the build: a per-crew Ark / runaway flag; rout = all three silenced at the same moment; a rival Ark crew
+turns back when its Ark breaks. The voyage-build thread waits on this round for those rules.
+
+## 231. Rev 138 mockups: the final Voyages app shell, every screen and what you press (2026-11-24, awaiting board approval)
+
+**Asked** (Shombith): "I like E but why cant I see the vessels screenshots, so draw me a final round of the app shell and
+each screen and where would i click to get to the next screen or select vessels, pilots or anything else, I like in game
+you can start building on it on a separate thread"; "do not delete the old milestone 1 salvage mission we had keep it as
+well in the selection lot but do not update anything about it".
+
+**On the canvas**: tab Voyages, Rev 138; copies `Docs/MenuRedesignB/board/R138*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r138_voyages_shell_final.py`. Flow (every screen and every press between them), then each
+picked screen with numbered marks on what you press and what it opens: Board (five jobs: the four voyages and the
+Milestone 1 Crystal Run as it is today), Full (the HyperSea full screen), Seats, Vessels (E, from Seat 3, with the game's
+hangar previews from `Assets/_Graphics/Design Assests/Hangar`, uploaded to the canvas), Pilots, Party. Nothing picked was
+redrawn; the marks are the only addition. Tiger Moth has no hangar preview yet.
+
+**Differs from the build**: the built shell has no Vessels section, no class marks, no givers on the quay; the Crystal Run
+is unchanged. The in-game UI (Rev 134 run screens, Rev 137 rivals) was approved and is built in its own thread.
+
+**Picked (Shombith, 2026-11-24)**: "lets go build it".
+
+**Built, stage 1 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`)**: the voyage classes
+(`VoyageClass`, `VoyageClassesSO` in `Resources/Voyages/VoyageClasses.asset`, written by
+`Tools/Build/author_voyage_classes.py`, `--check`: the seven classes, their vessels, the three classes each M2 voyage kind
+wants; the Crystal Run wants none and stays as it was), the class glyphs (`VoyageGlyph` shapes 3-9), Vessels E
+(`VoyageVesselsPage`: the class's vessels standing on the hangar floor with their `PreviewImage`, the wanted line, the
+class row with LB / RB, the squad fit, Back and Take the vessel), and Your Ark's hooks (pressing a seat's hull opens
+Vessels; the class tag beside each vessel, muted when the voyage does not want it). Differs from the board: no "Pay 33 to
+36" (no pay bonus system exists yet); the previews are not faded at the edge; Change your seat (X) still opens the seat
+picker for pilot, element and artifact. Stage 2, the quay with givers and pilot mood and rank, waits on the givers and
+wanted classes per Codex voyage from the voyage-build thread.
+
+**Built, stage 2 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`, on the giver data of #2370)**: the
+quay (Rev 134 Board B as kept in Rev 138: `VoyageQuay`, laid out by `VoyageSeaPage` in the window): the jobs as 230 x 420
+cards along the top (the giver's portrait, the kind, the voyage's name, the classes it wants; the picked one with a cyan foot
+line), the map flat in the 620 x 420 chart with Full screen in its corner, the giver's ask with "Bring me" and See every
+class (Y, Vessels over the quay), Your crew says (each seat's face, line and mood mark), the squad fit, the pay and Take the
+job (A), which now opens Your Ark directly (Back from Your Ark returns to the quay; the briefing page stays reachable from
+the header only). Pilot mood (`PilotMood`, `VoyageMood.Of`: the voyage type's Keen / Reluctant / Refuse factions against
+the pilot's) shows on the quay and under each seat on Your Ark; a seat that refuses holds Set sail with "<pilot> refuses
+this voyage". Words in `VoyageQuaySO` (`Resources/Voyages/VoyageQuay.asset`). The Crystal Run card shows its own pilot and
+story, no classes, no mood, no fit. Differs from the board: no work-verb rank (no XP system yet), no "Docked at" line, no
+danger meter under the chart (the cell count only); the tilted table, zoom row and Open now column show in the full screen
+only.
+
+**Built, stage 3 (2026-11-24, branch `claude/project-thread-31vs8r` into `voyages`; Shombith: "looks nothing like the frogma
+pages")**: the shell rebuilt to the Rev 138 boards and checked screen by screen in Amoebius beside the board renders. The
+full-screen HyperSea (`VoyageSeaFull`): the scale row, the jobs pinned at their places with giver, kind and classes (two at
+one place stand side by side), rival crews bound for the quay's places ("Also bound for ..."), wrecks and blooms from the
+living sea, the Work at column and the picked job's foot with Take the job; it opens framed on the jobs and the events.
+Your Ark (`VoyageArkPage`, `VoyageJobHeader`): the job header (giver, name, danger, sea, cells, for whom, WANTED), three
+seats each with its hull standing on the floor, vessel, class and element, the pilot's face, name and quote, mood and why,
+and the Set sail bar with squad fit, Ark domain and pay; pressing a pilot or Change wingmate opens Pilots. Vessels
+(`VoyageVesselsPage`, Vessels E): full page over the floor, the job header, the class's hulls standing in a row, the class
+tabs, Back and Take the vessel. Pilots (`VoyagePilotsPage`, new): the list with face, faction, why and mood, the picked
+pilot's scene with quote and mood, Take the seat and Back. Words in `VoyageQuaySO`. Differs from the board: no Saga /
+Episodes strip (Rev 138 draws none); no "Pay +10%" or zone names or stow ranks (no data); the pilot scene is the portrait.
+
 ## 235. Rev 142 mockups: the Toy Box with motion, open, switch, spawn and Navigate into the preview, four ways (2026-11-24, awaiting a pick)
 
 **Asked (Shombith, 2026-11-24):** "I want to redesign the toybox UI in a more innovative way, spawning or switching or
@@ -9172,3 +10530,628 @@ The Toy Box grid is scaled to 0.84 under the taller Today card. Generator
 `KitCenteredGrid` (four over three, centred) and `KitDive` (Navigate grows the live preview to the full window before the
 hand-off). Differs: the lens and banner show the kit sea, not a world frame; Shuffle is a button beside Back with its
 line; the Today lens is the toy's glyph. Offline render beside the board: `Docs/Look/toybox-rev145h_2026-11-25.jpg`.
+
+## 236. Rev 147 mockups: the Maelstrom game set, Time / Mass-Space / Charge / all / curated squad, three ways (2026-11-28, picked A, built)
+
+**Asked** (Shombith, 2026-11-28): "there should be option to chose from time, mass-space or charge or all games which
+narrows down the number of matches in a maelstrom. So lets do this intensity 1 has 6 games, i2 8 games i3 9 games and i4
+all games of the selected category. The set should be random to select the games." and "add one more option for testing
+called curated squad maelstrom (Only squirrel, sparrow, thresher, swordfish, tiger moth and dolphin - their games can be
+played (all mass-space, time and charge games))". "Please get the UI approved before implementing."
+
+**On the canvas:** drawn on the first canvas (now Frogma (archive)), tab Menu Redesign A, "Rev 147 - Maelstrom: pick
+which games it deals"; all five boards moved to Frogma v2's Menu Redesign C tab (§237). Copies in
+`Docs/MenuRedesignB/board/R147*.dc.html` (v2) and `Docs/MenuRedesignB/board-v1/R147*.dc.html` (archive). Every option is the shipped Maelstrom configure window (Rev 4 column, §27, §33)
+with a game-set choice added; all three are live (press a choice, an intensity, Deal again).
+- **R147A (recommended):** a Games section at the top of the settings column, four chips (All, Time, Mass-Space, Charge,
+  each with its count) and a full-width TEST chip for the curated squad; each intensity node says how many games it deals;
+  the pool under the clip becomes "This Maelstrom deals", the dealt set, with DEAL AGAIN. Recommended because the choice
+  comes before intensity, every number is on the control that changes it, and the player sees the set before START.
+- **R147B:** the column keeps Intensity first; the game pool panel takes category tabs (and a Squad TEST tab) and lists
+  the whole category, lighting the dealt games.
+- **R147C:** one Games selector turned with LB / RB, and the curated squad as a TEST switch that overrides it.
+- **R147Compare:** the three pickers side by side, and the counts each choice deals at I1-I4 (from the pool on
+  bleeding-edge: 83 cards, 23 Time, 36 Mass-Space, 22 Charge, 2 Party; the curated squad 21: 6 Time, 9 Mass-Space,
+  6 Charge). **R147Notes:** the reading and the open decisions.
+
+**The reading drawn:** the set is dealt at random from the choice when the Maelstrom starts (6 / 8 / 9 / all), rounds are
+drawn from it by the existing bag, and the lobby intensity still caps each round's own roll. All games includes the Party
+cards (Scurry, Scarab Scramble).
+
+**Picked (Shombith, 2026-11-28): "Build A".** Built the same day: `MaelstromGameSet`, `MaelstromGameSets` (the
+rules), `MaelstromDataSO.Deal` / `GameSetSizes` / `CuratedSquad`, `MaelstromGameSetChip`, the panel's Games row,
+intensity counts and Deal again, the pool as "This Maelstrom deals", and the footer's set chip, authored by
+`author_menu_configure.py` (Games section above Intensity, the format rows two by two to give it room). Awaiting
+in-editor approval.
+
+**Differs from the build:** before this, the intensity picks Garrett's exclusive tiers (`MaelstromDataSO.IntensityTiers`,
+`maelstrom_tiers.py`, 2026-11-16); this replaces them with a random set of the chosen category, so the build goes into
+Garrett's `/approve` queue. New: a game-set field on the tournament and the round ticket, a Games section or tabs in
+`author_menu_configure.py`'s Maelstrom view, and `MaelstromPoolListView` showing the dealt set. Not drawn: Squirrel has
+no Mass-Space game since Scurry became Party; Marionette and Gorge are not in the Maelstrom's `GameQueue`.
+
+## 237. Frogma v2: the boards the game uses, on a canvas of their own (2026-11-28)
+
+**Asked** (Shombith): "frogma is reaching the 512 file limit, create frogma v2 board in the same skill and move what we
+use in the game today to the new board, Once done. put this board in archive and skill pulls up the new board."
+
+**Why**: a claude.ai artifact version holds at most 511 files plus its page. The first canvas held 511 (the Design type's
+own files, the index and 460 boards); Rev 146 was drawn as three tall boards to fit.
+
+**The canvases**
+- **Frogma v2**, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq: the board every Frogma skill opens from now on. It
+  launches on the Style Guide tab. Copy: `Docs/MenuRedesignB/board/`.
+- **Frogma (archive)**, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2: the first canvas, renamed and left as it was.
+  Every tab, round and option up to Rev 147 stays there. Nothing is published to it again. Copy:
+  `Docs/MenuRedesignB/board-v1/` (was `board/`).
+- Round numbers go on from the archive's: the next round is Rev 148 (`frogma.py next-rev` keeps a floor at 147), so a
+  section citing "Rev N" always names one board.
+
+**What moved (200 boards, 12 tabs)**: the picked or built option of each round, with its notes board; unpicked options,
+compare boards and rounds still waiting on a pick stayed on the archive.
+- Style Guide: all 11 boards. Menu Redesign: all 91 item 0-14 boards (built 2026-10-15), laid out as they were.
+- Menu Redesign A (colour sets): Rev 112 D and notes, Rev 51 Applied and Loading (the repaint), Rev 127 D and notes.
+- Portrait: Rev 63 B, Rev 72 (the storyboard of what is built), Rev 76 A (fade through, built), Rev 78 Glide, with notes.
+- Ark: Rev 67 Ark, Rev 99 C, Rev 104 B, Rev 105 B, Rev 109 B, Rev 110 B, with notes.
+- Voyages: Rev 138 (the shell, built in three stages), Rev 146 A, Rev 134's in-voyage screens and the world (approved
+  "in game" and built; Board, Seats, Pilots and Party are Rev 138's now), Rev 137 rivals.
+- Voyages playtest: Rev 115 A and all of Rev 120 (B on every in-game screen, built; it replaced Rev 116 A).
+- Loading Screens: Rev 91 F with the bar and notes, Rev 94 C. Quests: Rev 107 D. What's New: Rev 121 C and Settings.
+- Game Cards: Rev 128 E (the Poster) and Rev 129's row, with notes. Toy Box: Rev 144 G and Rev 145 H.
+- Menu Redesign C: Rev 147 (the Maelstrom game set: Time, Mass-Space, Charge, all, or the curated squad), drawn on the
+  first canvas the same day by another session while the move ran, waiting on a pick; all five boards moved, so the round
+  continues on v2.
+- Left on the archive only: the tool tabs (Compute Console, Froglet Analytics, Fleet Codex, Launch Console, Frogma Website,
+  Game Mode Codex), Ark Rev 139-141, Game Cards Rev 130-132 and Toy Box Rev 142-143 (no pick recorded), and every
+  superseded round (Rev 51 A, 54, 133, 135, 136, 116, ...). Bring one back by reading it from the archive and adding it to
+  v2 as a new round.
+
+**Layout**: the Style Guide and Menu Redesign tabs keep their old positions and sections; every other tab is laid out
+again, one section per round, oldest first, three boards to a row. Images were copied into v2's own asset store and the
+boards point at the copies.
+
+
+## 238. Rev 148 mockups: Tester What's New, an editor window that greets a tester with what landed on bleeding-edge, three ways (2026-11-29; Shombith picked A, built)
+
+**Asked (Shombith, 2026-11-28):** "I want to create a new tester whats new updated or added kind of a tool ... it should
+be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge. Pull up
+frogma and show me the layouts of how you would represent it. The tester can mark unmark or remove a report as well.
+There is no version but time and pushed by whom and what this changes where this changes. Mainly should focus on
+essentials rather than small bug fixes."
+
+**On the canvas:** a new tab, Tester What's New, round "Rev 148". Copies in `Docs/MenuRedesignB/board/R148*.dc.html`,
+drawn by `Docs/MenuRedesignB/rounds/r148_tester_whats_new.py` from the real merges into bleeding-edge of 24-29 Nov. Each
+option is the window floating over the Unity editor, in the editor's dark skin and `FrogletEditorPalette`'s colours
+(not the game's UI kit: it never ships). All three are interactive (Essentials / Everything / Removed, Mark, Remove,
+Restore, Mark all new).
+- **Compare:** the greeting when Unity opens (shared by all three: once per editor start, only when an essential or a
+  fix landed since the tester last looked; Show me / Later), and one change drawn by each option as new, marked and removed.
+- **A, Feed (recommended):** one column by day; each card carries kind, time, who, what it changes, where, a Try it line
+  and the PR; the day's fixes fold into one line. Recommended because nothing needs a second click.
+- **B, Inbox:** the list on the left, the selected change in full on the right (what, where, try it, Open the pull request).
+- **C, By place:** grouped by where in the game it changes (Vessels, Games, Menu, Look, Tools), one line each, opened by a click.
+- **Notes:** the reading, where each field comes from, and the decisions below.
+
+**The reading:** one entry is one merge into bleeding-edge. Who is the merger named through `Docs/TEAM.json` (branches
+are authored by Claude sessions). Kind comes from the PR title's conventional type: feat and tune are Essentials (the
+default view), fix folds away, docs / chore / skills / tools scopes show only under Everything. Where is the swim lane
+the changed paths fall in (`lanes.json`). Mark means tried; Remove hides an entry for that tester only; both stay in
+EditorPrefs on the tester's machine.
+
+**Open:** who is greeted (every person who opens the project, or only those who switch it on); a "Try it" line in the PR
+template so entries can say where to go (no PR carries one today).
+
+**Differs from the build:** nothing is built. The picked option becomes an editor window under
+`FrogletTools > Testing > What's New` (`Docs/TOOLING.md`), Shombith's tooling area.
+
+**Picked (Shombith, 2026-11-28):** "Lets do A".
+
+**Built (2026-11-29, `claude/project-thread-lrazl1`):** `FrogletTools > QA > What's New` (`Assets/_Scripts/Editor/QA/`:
+`TesterWhatsNewWindow` draws the Feed, `TesterWhatsNewFeed` turns the bleeding-edge log into changes and holds the rules,
+`TesterWhatsNewSource` fetches and reads off the main thread, `TesterWhatsNewState` keeps the tester's marks, removals and
+last look in EditorPrefs, `TesterWhatsNewStartup` and `TesterWhatsNewGreeting` are the start-up greeting). Under the QA
+section, not a new Testing one. Differs from the board: no avatar circles (the name only); "What it changes" shows the merge
+message's lines after the title, which a GitHub merge rarely has, so most cards are the title alone; "Try it" shows only
+when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 239. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
+
+**Asked** (Shombith, 2026-11-26, through the project coordinator): redesign the Voyages UI wherever roles touch it (the
+Vessels page, the seat picker, the class tags and the givers' recommendations), drawn on Frogma first. The roles board is
+final (https://claude.ai/artifact/Duwb9xJ7XdAykxMKAnMyFe; his JSON `/mnt/project-files/archetypes/board-2026-11-26.json`):
+Cultivator, Destroyer and Guardian are ROLES; Pumper, Builder, Burster / Sapper, Specialist, Nuke / Harraser, Zoner, Enhancer
+are ARCHETYPES; each vessel has a primary, a secondary and sometimes a tertiary archetype. They replace the seven Milestone 2
+classes.
+
+**On the canvas**: tab Voyages, "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways";
+copies `Docs/MenuRedesignB/board-v1/R146*.dc.html` (the picked A is also on Frogma v2, `board/R146A.dc.html`), generator `Docs/MenuRedesignB/rounds/r146_voyages_roles.py <root> 146`.
+The canvas held 508 of its 512 files, so each option is ONE tall board (1920 x 3240: the quay, Your Ark, Vessels from
+Seat 2, stacked); the compare and notes boards stay here (`--with-notes` writes them). The picked Rev 138 screens are kept;
+only what the classes did is redrawn, and difficulty is 1-9 (Rev 138's four-step sea bar is gone). The ask and fit rule
+come from the gameplay thread (2026-11-26): three seats, each one archetype (Salvage: Nuke, Sapper, Harraser; Escort:
+Enhancer, Harraser, Nuke; Bounty: Harraser, Specialist, Sapper; Hold the Core: Pumper, Burster, Sapper; the Crystal Run
+asks for no one); a vessel meets a seat fully on its primary, half on a secondary or tertiary; squad fit 0-3 in halves
+(Sparrow, Squirrel, Dolphin: 2.5). Only the three role glyphs (Rev 133's sprout, star and shield) are drawn; archetypes are
+words.
+- **A Seat asks (recommended)**: the giver asks for three archetypes, each with a reason, and your squad answers beside
+  each with a full or half ring; the job cards list the three archetypes; each seat on Your Ark wears "Fills <archetype>"
+  above the hull and the vessel's archetypes beside its name; Vessels opens on the seat's ask (vessels that lead with it on
+  the floor, those that have it second beside them, one line of counters, nine tabs under three roles).
+- **B Know the crew**: the giver names the rival crew's three vessels and their archetypes and asks for what counters each;
+  each seat names the rival it answers; Vessels picks by a counter wheel of the nine archetypes (arrows: what it counters,
+  what counters it).
+- **C Plain words**: the ask is one sentence ("Bring me a Nuke, a Sapper and a Harraser") with one line on the squad's fit;
+  seats say the ask they fill in words under the pilot; Vessels is a list of the nine under their roles with how many
+  vessels lead with each.
+- Recommended A: every screen answers the one question (which seat fills which ask, fully or half). B puts a rival crew on
+  every job, which only Bounty and the rival voyages have; C hides the half fit.
+- `check_mockup.py` noise fails on all three as it does on the picked R138 boards (the nav and sea chrome); kept equal.
+- Open: no vessel leads with Zoner; no starter (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish) leads with a
+  Guardian archetype; starters carry no mark; Tiger Moth has no hangar preview.
+
+**Differs from the build**: `VoyageClassesSO`, the class glyphs, the class tags on Your Ark, the class row in Vessels E and
+the quay's "Bring me" classes all give way to the archetypes; the data layer (`VesselRole`, `VesselArchetype`,
+`VoyageArchetypesSO`) is built by the gameplay thread "Redesign voyages around roles and archetypes", and this round's
+screens build on it after the pick.
+
+**Picked** (Shombith, 2026-11-26): "Lets go with A, also the hypersea map UI does not show up in the minimized board of the
+voyages."
+
+**Built** (2026-11-26, on the data layer of PR #2406):
+- Quay (`VoyageQuay`): each job card stacks its three asked archetypes (role glyph and name), the Crystal Run says "Asks
+  for no one"; under the giver's words, "Bring me" and one row per asked seat: the archetype, the giver's reason (the type's
+  `Reasons`; a named voyage's swapped seat says the crew it counters), and at the right under "Your squad" the vessel that
+  fills it with a met mark (`VoyageMetMark`: ring and dot whole, half or none) and ", half" when it is a second or third
+  archetype. Which vessel fills which seat is `VoyageSeatFill.Assign` (the best assignment `VesselArchetypes.Fit` totals,
+  ties in squad order). See every archetype (Y) moved under Your crew says, as the board stands it.
+- The chart's foot is "3 cells · Difficulty 4". The live map: `VoyageSeaPage` faded the window's table with the full-screen
+  ease (`alpha = e`), so the map was invisible while the quay stood; the table now stays drawn behind the chart (it takes
+  presses only once open) and the chart's panel turns clear over it (`VoyageQuay.LiveMap`), its drawn lane standing down.
+- Your Ark / Vessels header (`VoyageJobHeader`): a nine-segment difficulty meter and "Difficulty N" (1-9), "ASKS FOR" and
+  the asked archetypes with their role glyphs.
+- Your Ark (`VoyageArkPage`): a "Fills <archetype>" chip over each hull's top left ("half: its second" when partial; "Fills
+  no seat asked" when the vessel fills none), and the vessel's archetypes beside its name, the primary first.
+- Vessels (`VoyageVesselsPage`): opens on the archetype the seat fills (else the first unmet ask, else its primary); the
+  vessels that lead with it on the floor (archetypes and "Meets the seat fully." / "by half."), the ones with it second or
+  third as tiles at the right ("In this seat now" on the seat's vessel), the archetype's line with "Counters ..." and
+  "Countered by ...", the nine archetypes in their three roles as tabs (LB / RB step all nine; "(none yet)" on one no vessel
+  leads with), the fit change in the bar and "TAKE <VESSEL>".
+
+## 240. Rev 148 (archive canvas) mockups: choosing a seat's vessel, its pilot, and the archetypes, drawn new, four ways (2026-11-28; B picked, redrawn as Rev 149)
+
+**Asked** (Shombith, 2026-11-28, through the project coordinator): "The UI screens for selecting the vessel or the pilot or
+watching archetypes completely bugged need completely new UI mockups with different variations for this one." Mockups
+first; nothing is built until one is picked.
+
+**On the canvas**: the archive canvas (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), published minutes after Frogma v2
+opened, so its number collides with v2's Rev 148 (section 238); tab Voyages, "Rev 148 - Voyages: choosing a seat's vessel, its pilot, and the archetypes, drawn new -
+four ways"; copies `Docs/MenuRedesignB/board-v1/R148*.dc.html`, generator `Docs/MenuRedesignB/rounds/r148_voyage_picks.py
+<root> 148`. One board per screen (the canvas had 46 free files): Compare and Notes on the first row, then one row per
+option in its group (Vessels, Pilots, Archetypes). The same content on every board: Seat 2 (Rook) on The Glassmere
+Shatter, asked for a Harraser; the Squirrel and Karenth Amberweaver in the seat now; focused Starling, Zeko Mirethorn and
+Harraser. The mockup's hangar is the six starters plus one Starling, so the locked state shows. Game text sizes, one
+layout for every device.
+- **A Stage and strip**: the focused vessel (1000 px wide), pilot scene or archetype big in the middle, the seat's
+  current pick on the right, every choice on one strip under it with LB/RB filters.
+- **B Cards and detail (recommended)**: a grid of cards on the left (twelve vessels owned first, all eighteen pilots with
+  their mood, the nine archetypes three by three under their roles with the vessels that lead with each), the focused
+  one in full on the right in the same place on all three screens.
+- **C List and stage**: a grouped list on the left (vessels by how they meet the ask, pilots by mood, archetypes by
+  role), the focused one large on the right; the archetype screen is a counter diagram.
+- **D Side by side**: the seat's current vessel or pilot beside the one you are trying, choices in a row under them; the
+  archetype screen is one fleet chart, every vessel against the nine archetypes.
+- Recommended B: every choice readable at once, nothing cut, the focused one always in one place, and it is the
+  Hangar's pattern. D's fleet chart could replace B's archetype screen in a mix.
+
+**Differs from the build**: the built Vessels page (Rev 146 A on Rev 138's Vessels E) draws hulls about 120 px wide on
+a dark two-band floor with names cut short and the archetype tabs at the foot of the page; the built pilot picker leaves
+half its panel empty. Every option replaces both pages and adds an archetypes screen of its own.
+
+**Picked (Shombith, 2026-11-29)**: "I like the 3 vessel line up UI that we have right now but after clicking that we can do B
+but do not use leads with this that use the word primary and secondary and tertiary. Use the new frogma v2 board." Redrawn
+on Frogma v2 as Rev 149 (section 241).
+
+## 241. Rev 149 mockups: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary (2026-11-29, approved, built)
+
+**Asked** (Shombith, 2026-11-29): keep the three-vessel line-up of Your Ark as built; pressing a seat opens Rev 148 B
+(section 240); never "leads with": name archetypes as primary, secondary and tertiary; draw it on Frogma v2.
+
+**On the canvas**: Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), tab Voyages, "Rev 149 - Voyages: after
+the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary"; boards `R149Vessels`,
+`R149Pilots`, `R149Archetypes`, `R149Notes`, copies `Docs/MenuRedesignB/board/R149*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r149_voyage_picks_b.py <root> 149` (Rev 148 B with the words changed; `r149_blob_map.json`
+maps the archive's image ids to their Frogma v2 copies, 15 of them copied over for this round).
+- Vessels: the detail lists each archetype as primary, secondary or tertiary, and the fit line says "Harraser is its
+  primary: meets the ask" or "... its secondary: half the ask".
+- Archetypes: each card counts "N primary · M secondary or tertiary"; the detail lists Primary vessels and Secondary or
+  tertiary ones; Zoner says "No vessel has it as primary yet".
+- Pilots: unchanged from Rev 148 B.
+
+**Differs from the build**: the built Vessels page and pilot picker are replaced by these; Your Ark stays as built.
+
+**Approved** (Shombith, 2026-11-29): "Build it now approved".
+
+**Built** (2026-11-29, into `voyages`): `VoyagePickScreen` is the frame the three share (seat and voyage over the heading,
+the top-right tag or line, tabs between LB and RB, a scrolling card grid, the focused one in a 618 x 730 panel at the
+right, Back and the Lime call to action), in the board's own units fitted to the page slot.
+- `VoyageVesselsPage` (rebuilt): tabs Meets the ask / All / Cultivator / Destroyer / Guardian, four cards a row, owned
+  first, then by how fully each meets the seat's ask; the met ring on each card; locked ones dimmed with the lock; the
+  focused vessel with its archetypes as primary, secondary, tertiary, the fit line, its primary's line and counters; the
+  fit meter and pay in the bar. Y or the asked tag opens Every archetype.
+- `VoyagePilotsPage` (rebuilt): tabs For this job (the keen) / All / Crystals / Prisms / Life / Vessels / Paths, six
+  cards a row, keen first and who refuses last; "In this seat" and "In &lt;seat&gt;"; the focused pilot's scene (the
+  callsign's painted scene, else the portrait), callsign and house, quote, mood and why, and what the callsign sees.
+  The rank in a house ("Stow Seasoned") is not drawn: the game keeps no such rank yet.
+- `VoyageArchetypesPage` (new): the three roles by their three archetype cards, the focused one's counters, primary
+  vessels and secondary or tertiary ones; See &lt;archetype&gt; vessels opens Vessels on that role with its primary
+  focused. The quay's See every archetype now opens it (it opened Vessels).
+- Words: `VoyageArchetypesSO.Pick` (`PickWords`); `VoyageQuaySO.Second`/`Third` now read "secondary"/"tertiary", so
+  Your Ark's chip says "half: its secondary".
+- Checked in Amoebius beside the boards (`/mnt/project-files/voyages-rev149/`): all three match the boards' layout and
+  words. Not seen in Amoebius: pressing a seat's hull or face on Your Ark (Amoebius did not take the press on the clear
+  hit area; Change wingmate opened Pilots). Not yet opened in the Unity editor.
+
+## 242. Rev 151 mockup: the swap, C and B mixed (2026-11-29, built: "Builld it")
+
+(Section 241 is Rev 149's, on its own branch.)
+
+**Asked**: Shombith's words above, on Rev 150.
+
+**On the canvas** (Frogma v2, Voyages tab, Rev 151; copy `Docs/MenuRedesignB/board/R151D.dc.html`): **D**, Your Ark on
+The Tollmoor Crossing. C's fit bar over the seats and C's ghost card beside seat 2 (Tiger Moth, Enhancer +0.5, press to
+swap, Keep under it). Each seat holds B's dialogue box inside it: the pilot's avatar, name and seat, and their line.
+Seat 2's pilot speaks the swap ("A Squirrel won't shore up her prisms..."); after Swap the seat becomes the Tiger Moth,
+the bar grows to 2.5 and the line becomes "Tiger Moth it is..."; Keep closes the ghost card and the pilot agrees.
+
+**Differs from the build**: Your Ark gains the fit bar, a pilot line per seat (authored words per pilot and per
+swap) and the ghost card, read from `VoyageArchetypesSO.Fit` and the best swap among the owned six.
+
+**Built** (2026-11-29, Shombith: "Builld it"; branch `claude/project-thread-qh5lme`): `VoyageArkPage` stands the fit bar
+at the page's 56 (words) and 84 (bar), the seats 440 wide at 80, 580 and 1320 from 114, a pilot box in each seat
+(portrait 64 x 76, "NAME  ·  SEAT", the line), and `VoyageSwapCard` at 1070, 154 with Keep 270 under it and Undo swap
+in its place once swapped. The advice is `VoyageSwapAdvice.Best` (only a swap that raises the fit; AI seats before
+yours; an AI seat only takes a vessel the voyage AI flies). Every word is a `VoyageQuaySO` field. Kept from the build
+and not on the board: the mood and its reason under the pilot box, and the element beside the vessel's name. Amoebius
+sheets in `/mnt/project-files/voyages-rev151/`.
+
+## 243. Rev 150 mockups: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six (2026-11-29, mixed: Rev 151 D)
+
+**Asked** (Shombith, 2026-11-29, on the vanilla squad redesign): "YOu can start swap per types screen UI mockup as
+well." The voyages were redesigned around the six vessels every player owns (Squirrel, Sparrow, Dolphin, Thresher,
+Tiger Moth, Swordfish; default line-up Sparrow, Squirrel, Dolphin), each type asking for three archetype seats
+(`Docs/Voyages/ARCHETYPES.md` §3, PR #2442 into `voyages`).
+
+**On the canvas** (Frogma v2, Voyages tab, "Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage
+type, for the vanilla six"; copies in `Docs/MenuRedesignB/board/R150*.dc.html`). Every option is Your Ark as built
+(Rev 146 A) on The Tollmoor Crossing (Escort: Nuke, Sapper, Enhancer), where the default line-up fits 2 and Tiger Moth
+for Squirrel makes it 2.5:
+- **Compare**: the swap on each type, drawn as A. Salvage (Glassmere) keeps the line-up at 2.5; Escort Tiger Moth for
+  Squirrel, 2 to 2.5; Bounty against The Rusted Grin, Tiger Moth for Dolphin (the Enhancer counter), 1.5 to 2; Hold at
+  Ironmouth, Swordfish for Dolphin (the Sparrow builds), 2 to 2.5.
+- **A, on the seat (recommended)**: the offer sits in the seat it changes, under its vessel, with Swap and Keep; after
+  either, one line with Undo. Read where it acts, and nothing new elsewhere on the screen.
+- **B, the pilot says it**: the seat's pilot speaks the swap in one line across the seats, with Swap and Keep.
+- **C, the fit meter**: the line-up's fit as a bar over the seats; the swap is a ghost card beside the seat, pressed
+  to swap, and the bar grows.
+- **Notes**: the rule (at most one swap, to the vessel in your hangar that raises the fit most, never a locked one).
+
+**Differs from the build**: Your Ark has no recommendation today. The asks and fits it would read already exist
+(`VoyageArchetypesSO.AskOf` / `Fit`), so the build is the offer on the seat and its words as authored fields.
+
+**Picked (Shombith, 2026-11-29):** "Mix C and the dialogue box can be inside each configuration like B but with the
+avatar and everything." Drawn as Rev 151 D (section 242).
+
+
+## 244. Rev 152 mockups: The Voyage briefing, the real place you sail through, three ways (2026-11-29, B picked and built)
+
+**Asked** (Shombith, 2026-11-29): "Card 2 'the voyage' tab, the hypersea map is blurry it should show the actual location
+where we are travelling and this is where we brief the player and show the details, can you show me some mockups for this
+screen we need to rework this". Then on B: "I like B but not this part see that is getting cut out" (the camera ran past
+the map's edge at stop 3; fixed), and "I want the sections of the difficulty to show what they would experience in the
+hypersea map as well so if they get a rival ark that shows up in the map and is informed by the pilot as well".
+
+**On the canvas** (Frogma v2, Voyages tab, section "Rev 152"; copies `Docs/MenuRedesignB/board/R152*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r152_voyage_brief.py`):
+- **A, Into the cells**: the map zooms from the HyperSea to the cells the route crosses, the route draws and the Ark sails
+  it; Whole route / Destination cell; the three stops under the map.
+- **B, Stop by stop** (liked): Previous / Next stop fly the map to each stop at cell scale (the camera held inside the
+  map) and Haradek says one line there. The difficulty is in three sections, Calm 1-3, Rough 4-6, Deadly 7-9, with
+  "In the HyperSea at N" listing what the sea holds; Rough puts hunting packs in Glimmer Reach on the map, Deadly a rival
+  Ark (the Black Tide) with its dotted course to the same wreck, and the pilot warns of it at every stop ("Beware: other
+  businesses sail this sea").
+- **C, Chart and close-up**: the route chart beside the destination cell's close-up and a "what you'll meet" row.
+- Notes board: why the build is blurry and what each changes.
+
+**Differs from the build**: the briefing paints its own water (`VoyageRoutePoster`, a 320-texel density wash) where the
+boards show the live map's cells at the course's scale; the difficulty row carries no dangers and the pilot no warning.
+The cell foam on the boards is drawn to look like the game's; the build uses the real map.
+
+### 244.1 Built with this round: the route on the quay's chart, and Your Ark after Keep (2026-11-29)
+
+- **The HyperSea's chart animates the picked job's route** (Shombith: "do not show the route details, it should animate
+  the route details"). The live map in the chart is quiet, so `VoyageQuayRoute` draws the real course over it: the whole
+  course faint and dashed, the route drawing itself over 1.6 s, each stop popping in as the line reaches it, the
+  destination ring breathing, the port's and the destination's names, then the Ark sailing it on a loop. A new job draws
+  in again. Seen in Amoebius: `/mnt/project-files/voyages-rev152/amoebius-quay-route.png`.
+- **Your Ark** (Shombith: "Once I select keep it the cards should automatically adjust the orientation and padding ...
+  the texts and the borders in this screen are also too hard"): the seats leave room for the ghost card only while it or
+  Undo stands, and ease to an even spread (80, 700, 1320) when it goes; the vessel's name row is laid from each word's
+  width ("SparrowSapper" fixed); the line under the name, the Fills chip's outline, the pilot box's inset line and ground
+  are softer, the pilot's name is in Sub and their words at 86 % light. Amoebius sheets beside it in the same folder (its
+  Keep press does not fire there, as in section 242; the no-card state shows the even spread).
+
+### 244.2 Built: B, the briefing stop by stop on the live map (2026-11-29)
+
+Shombith: "Build the briefing screen". `VoyageBriefChart` (new) and `VoyageBriefPage`, at B's numbers (the pilot 440
+wide, the map 880 x 560 under the voyage's name, the difficulty column 440 at x 1400):
+- **The map is the live HyperSea map**, lent by the quay while the page is open (`VoyageSeaPage.Lend` / `Reclaim`, given
+  back on the view the quay had). It opens framed on the whole course while the route draws itself in
+  (`VoyageQuayRoute`, the quay's own drawing, with `Focus` lighting the stop the page is on), then flies to the first
+  stop at the cells' scale (`VoyageMapGraphic.FlyOn`, tier 4); Previous / Next stop (LB / RB, the hub leaves the
+  bumpers to the page there) fly stop to stop, a bar per stop between them. The map takes no press on this page, and a
+  board refresh that re-frames it is undone at once. The blurry `VoyageRoutePoster` is no longer used here.
+- **The pilot speaks at the map's foot**: their face, "pilot · place", the stop's own line, and the warning the
+  difficulty brings.
+- **The difficulty in three sections** (`VoyageQuaySO.Section`: Calm 1-3, Rough 4-6, Deadly 7-9), the picked one lit, and
+  "In the HyperSea at N · section" listing what the sea holds. Rough adds hunting packs (two pack glyphs and their name
+  on the map, at the stop before the destination; the pilot: "Packs hunt <place> at this depth. Keep the Ark moving.");
+  Deadly adds a rival crew's Ark (one of the content's crews that sail an Ark, the same one for the same voyage) coming
+  at the destination with its dotted course, and the pilot: "Beware: other businesses sail this sea. The <rival> wants
+  <place> too."
+- Every word is a `VoyageQuaySO` field (Brief*, Section*, Meet*, Warn*, Mark*). Colours: the HUD's traced Gold, Threat
+  and Breach.
+- The briefing only describes the sea; whether a run at Deadly really meets a rival Ark is the rival Ark work's to make
+  true.
+
+## 245. Rev 153 mockups: the voyage intro, four ways - no camera in the tube, the pilots speak (2026-11-29, A, B and C built, played at random until one is picked)
+
+**Asked** (Shombith, 2026-11-29): "the intro screen is too laggy and bad we do not need to follow the vessel inside the
+tube as well ... can you create 3-5 mockups for the intro for voyages"; "The pilot dialogues should show up and etc".
+
+**On the canvas**: tab Voyages playtest, "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots
+speak"; copies `Docs/MenuRedesignB/board/R153*.dc.html`. Each option board steps through its shots (the stepper in
+the bottom letterbox is a board control, not game UI). The Ark is the built round Ark (black hull, one big tube),
+cut out of `/mnt/project-files/ark-round/ark-round17-one-big-tube.png`.
+- **A, Stern Watch (recommended)**: one camera, fixed off the Ark's stern, outside. The squad bursts out of the big
+  tube past it and turns into its slots; your pilot gives the brief, each wingmate calls in as they launch, your pilot
+  says go; then the title and the swing into the chase camera. 9 s. Recommended: it keeps the launch from the Ark
+  (asked 2026-11-17) with the fewest camera moves, so nothing to trail or stutter.
+- **B, Already Flying**: no cutscene. The squad starts in formation, the stick is yours from the first frame, the brief
+  is radio lines while you fly, then the objective box drops in. Cheapest, cannot lag; no launch, no title moment.
+- **C, Roll Call**: three hard cuts outside the Ark, each a frozen frame of one vessel with its pilot's portrait and
+  line, then the three side by side under the title.
+- **D, Comms Deck**: one slow orbit of the Ark with the squad out, the briefing building as a conversation in a comms
+  column on the right, the title lower left.
+- **Compare**: the pilot's line in each, who speaks, length, camera, what happens to the tube. **Notes**: the lag.
+
+**Why today's intro lags** (read from `VoyageIntro.cs`, `ArkSortie.cs` and `CrystalRunIntro.asset`; not measured in
+Unity): (1) each launch shot orbits its vessel at about three hull sizes and slerps its frame toward the hull's
+rotation (`FrameDamping` 3) while `ArkSortie` turns the hull out of the tube into its slot, so the camera trails and
+swings behind it; (2) the reel advances on uncapped `Time.unscaledDeltaTime` while the launch path runs on `Time.time`,
+so a hitch (the first frames after the load veil, first draws of the Ark's inside and the vessels) jumps the camera
+ahead of its subject; (3) three near-identical close launch shots plus the Ark and course shots, about 15 s before the
+stick returns.
+
+**Differs from the build**: every option removes the per-vessel launch shots (`Subject` You / Wingmates with
+`Launch`). A, C and D add a pilot radio card to `VoyageIntro` (portrait, name, vessel, one authored line with tokens
+per shot); B removes the intro reel and plays the lines through the in-game radio instead.
+
+**Built (Shombith 2026-11-29: "Lets put A B and C in the game and they will played at random. I will let you know later
+which one I really like")**: `VoyageIntroSternWatch`, `VoyageIntroAlreadyFlying` and `VoyageIntroRollCall` under
+`Assets/Resources/Voyages/`, listed as `CrystalRunIntro`'s variants; D not built. Not run in Unity yet.
+
+## 246. The quick Ark rework: Squads rebuilt in the engine, Artifacts locked (2026-11-29, Shombith)
+
+**Asked.** "we gotta scrap the converted, squads and artifact screen. the arks model has changed and I do not no longer
+want to go to the path where you take hours to render an image. We need to do this quickly ... the voyages need the ark
+and the squad quick." Artifacts: "Lock it for now" (picked on the thread's card). No Frogma round: built straight in the
+engine.
+
+**Built** (branch `claude/project-thread-fz6xbi`, PR into `ark-rework`):
+- **SQUADS** is `ArkSquadsScreen` (`Assets/_Scripts/UI/Elements/Ark/`), built at runtime over the window's ground (the
+  veil and the sea lines, as DECOR) with the Voyage window's kit (`VoyageKit`) and seat rules (`VoyageSeats`): the saved
+  squads in a column (the one that sails next marked, New squad, Remove squad with a second press), the active squad's
+  three seats (role, who flies it, the hull, vessel, pilot, element, artifact), and the pick strip under them (Vessel,
+  Pilot, Element, Artifact). A pick saves into the `SquadBook` the Voyages tab sails and fills its AI seats from. A new
+  squad is you on your last hull and two AI wingmates (no open seats: Shombith, 2026-11-16).
+- **Gone:** `SquadsPage`, `SquadSeatPlate`, `SquadVesselLayer`, `SquadRowView`, `SquadHangarSeat`, `SquadMateCard`,
+  `SquadNanobotSwap`, the three Photic hangar clips (9 MB) and `ArkBackdropConfigSO`'s hangar camera, vessel prefabs and
+  offline livery. `ElementalConverterView` no longer zooms a hangar or stands vessels on pads. `ArkView.prefab` lost
+  about 44,000 lines. Joining a friend's squad from the Ark is gone with the old page (the data and `SquadMembership`
+  stay); the Voyages lobby is where friends join.
+- **ARTIFACTS** is Locked like DECOR (`LOCKED_TABS`); its page and code stay for later.
+- **CONVERTER** and **PILOTS** are unchanged (Garrett's live combine; the crew PDA).
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The quick Ark rework".
+
+## 247. Squads in levels, Artifacts and Decor as locked rooms, the room stills (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy): "I like the Levels idea of
+squads ... selecting elements or domain"; "Artifacts and decors are cool"; "Blue is not a domain"; quick still
+backgrounds, one per tab, not hour-long renders. Pilots and the Converter are another thread's.
+
+**Built** (branch `claude/project-thread-r7efhs`, stacked on section 246's PR, into `ark-rework`):
+- **SQUADS** (`ArkSquadsScreen`) stands on the hangar still in three levels. Level 1: one row per squad (name, domain,
+  the three hulls and their pilots), "Sails next" on the one that sails, + New squad. Level 2 (opening a squad makes it
+  the one that sails): the squad's domain, **Jade, Ruby or Gold only**, and its three seats on the still's three pads,
+  whose rings take the domain's colour; each seat shows hull, vessel, pilot and element; Remove squad (two presses).
+  Level 3 (a seat): the room veiled, the Vessel, Pilot and Element tabs (Artifact shown, locked), the tiles on the
+  left and the seat as picked so far on the right. B / Escape steps back a level. Every pick still goes through
+  `VoyageSeats`, so it saves into the `SquadBook` the Voyages tab sails.
+- **ARTIFACTS** and **DECOR** open (no more "Not open yet.") on their room, dimmed, with "Locked" and one line: "The vault
+  opens later", "The window room opens later". `ArkLockedRoom` names the room; `author_menu_ark.py` `LOCKED_ROOMS` holds
+  them, and taking a tab out of it gives ARTIFACTS its Rev 140 A page back. Nothing is VEILED any more.
+- **The room stills** (`Assets/_Graphics/Ark/Stills/`, from the project's `ark-backgrounds/` drafts):
+  `ArkBackdropConfigSO.stills` (room -> texture), `ArkBackdrop.ShowStill` (through the same HyperSea pass as a clip).
+  SQUADS (the hangar), ARTIFACTS and DECOR (new `ArkRoom.Decor = 5`) show theirs as the picture; the CONVERTER's still
+  is a plane at the live stage camera's far end (URP Unlit), so Garrett's combine plays in front of it. PILOTS keeps
+  its bench clips until its new design is picked. The artifacts clip is deleted.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Squads in levels".
+
+## 248. Pilots as the pilot's own scene, the Converter's Combine panel (2026-11-29, Shombith)
+
+**Asked.** Round 2 of the Ark screens (https://claude.ai/artifact/L26Mwy9QcRCcH6BB56oqTy). Pilots: "I do not want this PDA
+thing anymore, it should be something more interesting ... show the pilot's lore full screen option too, the squad he is
+in right now, his morale (just stubs right now) his class"; of three variations he picked **A**, "the scene is the
+screen". Converter: "the bleeding edge convert animation in the middle with the omni crystal and then the C - combine
+panel how it is used. None of the crystals should clip in the UI".
+
+**Built** (branch `claude/project-thread-fz6xbi`, into `ark-rework`):
+- **PILOTS** (`ArkCrewScreen`, new, built at runtime with `VoyageKit` and `VoyageSeats` like `ArkSquadsScreen`): the
+  pilot's callsign scene fills the screen (`PilotSceneImage`), shaded on the left and the foot. On the left: the callsign,
+  the name, Heritage, Faction (its domain's dot) and Class (the faction's type), Sight, Squad (the saved squad, seat and
+  vessel that fly them, or "Not in a squad") and Morale, a fixed bar marked "Not tracked yet". Under them Read lore (the
+  story over the same scene; B / Escape back), Give to a seat (the three seats of the squad that sails next; a hull the
+  callsign cannot fly, or a seat that is not yours, is shown and refused) and Full profile (Garrett's profile page,
+  section 92.1). The crew are cards along the foot, twelve a page with < and >. The PDA (`ArkPilotsPage`,
+  `PdaGlassImage`, `SquadPickChip`) is deleted, and the Pilots tab no longer plays the bench clips.
+- **CONVERTER**: Garrett's live combine is framed inside `ElementalConverterView.clearArea` (x 0.06-0.70, y 0.06-0.82 of
+  the picture): the camera centres it there and stands back until the whole sphere of `framing` x what is on stage fits,
+  so no crystal reaches the tab row or the panel. The foot line became the **Combine panel** on the right: the four
+  balances, Make with - and + (1 up to the shortest balance), CONVERT (purchase gold), Omni held and the line ("{count} of
+  each element makes {count} Omni"). CONVERT spends the Make amount of each element and adds as many Omni; the combine
+  plays once.
+
+Not seen in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Pilots as the pilot's scene".
+
+**248.1 (2026-11-29, after Shombith's first look in Unity).** "why is it taking care of the crystals not in the middle of
+the screen but on the left": `clearArea` is centred (x 0.28-0.72, y 0.07-0.81) and the generator now fails when it is not.
+The woken omni filled the screen because the player's measured reach leaves out its plates and effects, so the dolly in
+stops at `omniFrameRadii` (2.2) omni radii. Squads: "there should be two squads on default" - `ArkSquadsScreen` seeds,
+once per device, the first squad when there is none and the starter squad "Strike Wing" (Swordfish, Tiger Moth,
+Thresher; `starterVessels`), leaving the squad that sails as it was.
+
+**248.2 (2026-11-29, Squads Round 3 A, the live hangar).** Shombith on the Squads levels: "no animation kinda plain and
+dull, vessels should animate or use abilities". Four animated variations were drawn
+(https://claude.ai/artifact/Xi8VRz3z7S9EJKNM25BSxc: A live hangar, B formation fly-by, C spotlight, D squad banners); he
+picked **A** ("A is good build A") and kept the squad list as the start page ("I liked the old starting page with the
+squad tab and then we come to this screen"). Built on level 2 by `ArkHangarMotion` (tuning on `ArkSquadsScreen.motion`):
+the three hulls drop onto the pads when a squad opens, hover and bank, and take turns firing one of their four abilities
+(a flat ring in the squad's domain colour, the ability's icon from the hull's own HUD via `prefabs`, and its name from
+the ability map). Squad chips on the left switch squads in place: the hulls launch off to the right and the next squad
+drops in. A pressed hull lifts, then its picker (level 3) opens, where vessel, pilot and element change; the round-3
+page only showed a card, which is why nothing could be changed there.
+
+**248.3 (2026-11-29, Squads: 2D flipbooks).** Shombith: "for the squad screen I want some more engagement, like the
+vessels using their abilities the tiger moth starting to flap its wings also the vessels are not respective the domain or
+the color set change", then "I want it in 2D". Each hull's still on the pads is now a 2D FLIPBOOK rendered from its own
+model (`Tools/Build/ark_squad_flipbooks/flip.js`, three.js in software GL, about 3 s a hull; `fleet.json` names the model,
+the view and the takes): an idle loop of 12 frames (the Tiger Moth's and Thresher's authored wingbeat takes; the others
+breathe between rest and speedup) and one 8-frame clip per element (the hull's own element morph with a take; the Tiger
+Moth spreads for Mass and folds for Space, the Thresher flares for Charge and curls for Time). Each frame is two layers:
+the hull in greys with its domain parts cut out, and the domain parts alone in white, which `ArkHangarMotion` tints with
+the squad domain's colour from the worn colour set. When a hull fires an ability (ring, icon, name) it plays that
+element's clip. 21 hulls (`author_ark_squad_flipbooks.py`, `ArkSquadFlipbooksSO`); the Manta, Squirrel and Serpent models
+did not import cleanly and keep their stills. Preview: `/mnt/project-files/ark-squads/squads_flipbook_preview.mp4`.
+
+## 249. Fix: Rev 112 D's preview drawn with the game's own prisms, vessels and Ark (2026-11-29, claude/project-thread-tt6sbn, NOT RUN IN EDITOR)
+
+**Asked (Shombith, 2026-11-29):** "In the color set preview place, put actual vessel ark and prisms including danger and
+other stuff important so the user can see exactly what changes not 2D icons".
+
+**Built:** `ColorSetPreviewStage` (`Assets/_Scripts/UI/Elements/`, on the tiles node) renders four pictures from small
+dioramas on a private stage parked far from every gameplay camera (the `HangarVesselStage` pattern; one disabled camera,
+20 renders a second only while the page shows and is on screen):
+- **The world** behind the page, over the domains' glow: the round Ark with its 625 socket prisms (every kind, combined
+  into one mesh per kind), three vessels laying prism trails on the board's lanes, 40 loose prisms of every kind and domain.
+- **Prisms** ("shields and danger"): a row per domain of plain, shielded, super-shielded and danger prisms, rocking.
+- **Vessels and trails**: the Squirrel, Sparrow, Dolphin and Manta hulls (`VesselModelBuilder.TryBuildLive`) at the head
+  of their trails.
+- **The Ark** ("its prism hull"), replacing the Crystals tile, whose Codex renders never changed with the set.
+
+Nothing is painted by hand: the prisms wear their domain's real prism material per kind and the hulls their domain's ship
+material, the very materials `ThemeManager.PreviewColorSet` repaints in place, so the pictures change with the set being
+browsed; the Ark's trim (a property block) is repainted through the new `ArkModel.PaintHullTrim(root, ...)`. The 2D
+world prisms and hull icons (sections 189, 190) are retired with their panel fields. The Menus tile is unchanged.
+
+## 250. Rev 154 mockups: the Ark's Pilots tab with crew morale, four ways (2026-11-29, A picked, behind a button: section 247)
+
+**Asked** (Shombith, 2026-11-29): "Now we need to recreate the arks pilot screen with this new morale and everything.
+Can you on that start creating vartiation with the UI for me to check and approve". Read as the Ark screen's PILOTS
+tab (section 92.1), not the voyage seat picker. The morale design is `Docs/Voyages/CREW_MORALE.md` (the Crew Morale
+page, https://claude.ai/artifact/GQunEpijVVGQZxpcYo6esJ); its decisions are unanswered, so the boards use its
+recommended defaults and the notes board lists them: 8 bunks, the captain never leaves, a join request waits three
+voyages, a pilot who left can be met again, morale does not change how a pilot flies.
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 154 - The Ark's Pilots tab with crew morale"; copies in
+`Docs/MenuRedesignB/board/R154*.dc.html`, generator `Docs/MenuRedesignB/rounds/r154_ark_pilots_morale.py`). Every
+option holds the same crew of eight in a full Ark (8 of 8 bunks): TALON at morale 2 and thinking of leaving, a new
+defector, a pilot resting, the captain at 9, two join requests and one former pilot. Morale is a ten-step meter with
+its band in words (Restless, Uneasy, Content, Devoted); red marks only trouble, Lime only the one call to action,
+"Let go" is the commit button.
+- **Compare**: the same restless pilot as each option draws them, and where the file, the requests and a bigger crew go.
+- **A, Roster and file (recommended)**: every pilot a card, lowest morale first, tabs for Crew, Requests and Former
+  crew; the focused pilot's file always on the right (drive, temper, morale, the leaving warning, the last voyages
+  with each change and why). Closest to the built tab, and it holds 18 pilots on a page.
+- **B, The muster**: the crew stands in a line of tall portraits; the picked pilot slides open into their file.
+- **C, The mood deck**: four columns by how they feel, trouble on the left, each row with its last change and why;
+  requests and former crew always in view on the right.
+- **D, Bunks and the log**: the eight bunks as a berth plan, the picked pilot under them, and the ship's log of every
+  voyage (each change, arrival and farewell) beside it.
+- **Notes**: the assumed defaults, the colour and wording rules, what each option costs to build.
+
+**Differs from the build**: the PILOTS tab today is a 6x3 face grid (`ArkPilotsPage`) opening the full-screen
+`PilotProfileModal`; nothing stores morale (mood is `VoyageMood.Of` per voyage only). Any option needs the morale
+state, the dock-time rules, the requests and the former-crew list first, on a branch off `voyages`.
+
+**Picked (Shombith, 2026-11-29):** "I like A tho", with the built tab kept: drawn as Rev 155 (section 247).
+
+## 251. Rev 155 mockups: the Pilots tab kept, Crew morale behind a button (2026-11-29, built on its branch)
+
+**Asked** (Shombith, 2026-11-29, on Rev 154): "Okay I want the old ark's pilot tab to remain where we could see each
+pilot this can be opened with a button from that screen showing your pilot morale or your crew something like that"
+and "I like A tho".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button"; copies in
+`Docs/MenuRedesignB/board/R155*.dc.html`, generator `Docs/MenuRedesignB/rounds/r155_ark_pilots_morale_button.py`):
+- **Tab**: the PILOTS tab as built (the crew's faces in the order they joined, a press opens the full-screen profile)
+  with one new button at the foot, Crew morale, and beside it a red count when someone is thinking of leaving and a
+  count of join requests.
+- **Crew**: what the button opens, Rev 154 A unchanged but titled Crew morale; Back returns to the Pilots tab.
+- **Notes**: the ask, what is new on the tab, the defaults still assumed (section 250).
+
+**Differs from the build**: the tab gains one button and two counts; the Crew morale page, the morale state and its
+rules are all new (section 250).
+
+**Picked and built (Shombith, 2026-11-29): "build it".** `ArkPilotsPage` gains the Crew morale button (on the caption
+row, beside Your crew, with the red leaving count and the request count); `CrewMoraleScreen` is the page it opens
+(`Pilots/CrewMorale` in `ArkView.prefab`, from `author_menu_ark.py`). Rules and state: `Docs/Voyages/CREW_MORALE.md`.
+Branch `claude/project-thread-r13auh`, not merged into `voyages`. Amoebius drew the tab, the crew, the requests and
+the former crew beside the boards; not run in Unity.
+
+**Moved onto the new Pilots tab (2026-11-29, on the merge into bleeding-edge).** Section 248 replaced the face grid
+with the pilot's own scene (`ArkCrewScreen`) the same day, so the Crew morale button now sits beside that page's Morale
+bar, and the bar shows the pilot's real morale and band in place of the stub. `ArkPilotsPage` is gone.
+
+## 252. Rev 156 mockups: press a squad's tab to make it the one that sails, the active tab lit (2026-11-29, C picked and built)
+
+**Asked** (Shombith): first, a "Set as active squad" button on each squad so the player picks which squad voyages sail
+with (the Voyages quay's FLY WITH {squad}, `VoyageBoard.FlyWithSquad`, and Your Ark's seats, `SquadBook.GetActive()`);
+then, "It doesnt need to be a set as active squad button rather clicking the tab can do it, the tab can have a different
+color bg show me mockups before implementing".
+
+**On the canvas** (Frogma v2, Ark tab, "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active
+tab lit"; copies `Docs/MenuRedesignB/board/R156*.dc.html`): the seats level over the hangar still with three squads
+(Squad 1 Jade, Strike Wing Ruby, Night Shift Gold); pressing a tab makes it active and swaps the hulls.
+- **A, cyan wash**: the active tab filled faintly in the active-squad cyan (`VoyageKit.Cyan`), its edge cyan.
+- **B, domain fill**: the active tab filled in its own squad's domain colour; the active look changes per squad.
+- **C, solid cyan (recommended)**: the active tab solid cyan with dark words (`CtaText`), the domain dot ringed dark so a
+  Jade squad's dot still shows. One unmistakable "this one sails" on every squad.
+- **Compare**: the three tab looks with a Ruby and a Jade squad active, and the squad list row in each look.
+- **Notes**: what changes and what stays.
+
+**Differs from the build**: only the active tab's (and list row's) background; today it is a cyan edge. Pressing a tab
+already makes that squad active (`ArkSquadsScreen.SwitchSquad` -> `PickSquad`), exactly one squad is always active, and
+removing the active squad hands it to a neighbour (`SquadBook.RemoveAt`). No new colour: every fill is a `VoyageKit` token
+or a domain colour from the colour set.
+
+**Picked (Shombith, 2026-11-29): C, solid cyan.** **Built** (branch `claude/project-thread-degnxt`, PR into `voyages`):
+`ArkSquadTabLook` decides a squad tab's and row's colours from `VoyageKit` (active: `Cyan` plate and edge, `CtaText`
+words and dot ring, the domain colour inside the dot; idle: the plate, `Outline`, soft words). `ArkSquadsScreen` paints
+the seats' squad tabs and the list rows with it, and the active tab carries "Active" (`activeWord`, written by
+`author_menu_ark.py`). Pressing a tab still launches the hulls and makes that squad active through `PickSquad`; nothing
+changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
+solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
+Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".

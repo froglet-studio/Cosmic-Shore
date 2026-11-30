@@ -92,8 +92,9 @@ This file holds only the rules every session needs. Everything else moved verbat
   `Assets/_Scripts/UI/` answers the template's **UI checklist** (`ui-checklist.yml`, `check_ui_pr.py`); Shombith is code owner.
   Sections: 1-10 the rules; 11 the UI checklist; 12 the five worst screens; 13 open decisions; 14 outside the game
 - [`Docs/MENU_REDESIGN_B.md`](Docs/MENU_REDESIGN_B.md): **The UI redesign and its design board, Frogma.** Every menu, HUD, start-flow and
-  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma"
-  (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2; "Froglet Design Board" on 2026-11-02, "Menu Redesign B" before) before it is built.
+  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma v2"
+  (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq, since 2026-11-28; the first canvas, full at 511 files, is the read-only
+  archive of every round to Rev 147, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2) before it is built.
   The canvas is in tabs ("Menu Redesign" is the master tab of every earlier round, "Compute Console", "Menu Redesign C", ...), each round
   a section (a tinted frame under its boards) and sets of boards in groups (dashed outlines): **`/frogma-new`** opens a
   new tab and asks its name; the **`/frogma`** skill (was `/design-board`) brings the board into a

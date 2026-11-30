@@ -742,7 +742,7 @@ namespace CosmicShore.Data
             if (ReferenceEquals(a, b)) return true;
             if (a == null || b == null) return false;
             return a.Kind == b.Kind && a.IsReturn == b.IsReturn && a.TemplateId == b.TemplateId && a.PilotId == b.PilotId
-                   && a.From == b.From && a.To == b.To;
+                   && a.From == b.From && a.To == b.To && (a.VoyageId ?? string.Empty) == (b.VoyageId ?? string.Empty);
         }
 
         public static bool Take(VoyageState state, VoyageContent content, VoyageJob job)

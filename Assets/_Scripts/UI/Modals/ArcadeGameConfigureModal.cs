@@ -1117,6 +1117,10 @@ namespace CosmicShore.UI
 
             RefreshAIPreviewChips(total - humans);
             RefreshSeatLineup();
+
+            // Every roster change (a domain pick, an AI placed or kicked) lands here, and the
+            // Maelstrom's one-team rule reads the roster.
+            RefreshStartAvailability();
         }
 
         /// <summary>
@@ -1656,7 +1660,8 @@ namespace CosmicShore.UI
 
             if (!game || game.Vessels == null) return;
 
-            _availableShips.AddRange(game.Vessels.Where(s => s != null));
+            // In fleet order (the Hangar's list), so the same vessels lead the carousel as lead the Hangar.
+            _availableShips.AddRange(FleetOrderSO.Sort(game.Vessels.Where(s => s != null), s => s.Class));
         }
 
         void InitializeDefaultShipFromAvailable()
@@ -2007,6 +2012,12 @@ namespace CosmicShore.UI
             if (RequiresVesselConfirmation && !_vesselConfirmed)
             {
                 _activePanel.SetStartAvailable(false, "Claim a hull to start.");
+                return;
+            }
+
+            if (IsOneTeamMaelstrom())
+            {
+                _activePanel.SetStartAvailable(false, oneTeamStartReason);
                 return;
             }
 
@@ -2674,6 +2685,7 @@ namespace CosmicShore.UI
                 SpawnChipForPlayer(p,
                     NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL,
                     PlayerDataService.Instance);
+                RefreshStartAvailability();
                 return;
             }
 

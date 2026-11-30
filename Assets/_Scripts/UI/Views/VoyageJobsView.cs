@@ -87,6 +87,7 @@ namespace CosmicShore.UI
         VoyageBoard _board;
         VoyageLockedStrip _lockedStrip;
         readonly List<VoyageBoard.Offer> _offers = new();
+        readonly List<int> _quayOrder = new();
         readonly List<VoyageJob> _sailing = new();
         // Who is in the player's lobby: the Ark page's lobby view reads it.
         [Inject] HostConnectionDataSO _party;
@@ -161,7 +162,6 @@ namespace CosmicShore.UI
                 // No voyage content: a plain card, no map.
                 var shelf = voyage ? voyage : VoyageContentSO.Load();
                 var card = Use(0)[0];
-                card.ShowStepper(null, null, null, null);
                 card.Show(string.Empty, shelf ? shelf.Lines.VoyageName : null, null, null, false, null, null, null, null);
                 Stand(-1);
                 ShowMap(false);
@@ -191,7 +191,6 @@ namespace CosmicShore.UI
                 HideCard();
                 var job = harbour.CurrentJob;
                 var cards = Use(1);
-                cards[0].ShowStepper(null, null, null, null);
                 if (job == null)
                 {
                     cards[0].Show(string.Empty, lines.VoyageName, null, null, false, null, null, null, null);
@@ -221,9 +220,9 @@ namespace CosmicShore.UI
                 // Only the escort's card (after the no-work card) can be open here.
                 if (_open != 1 || !escort) _open = -1;
                 var none = Use(1 + extra);
-                none[0].ShowStepper(null, null, null, null);
                 none[0].Show(string.Empty, lines.NoWork, null, null, false, null, null, null, null);
-                if (escort) ShowEscort(none[1], content, lines, escort, Difficulty, VoyageRules.EscortRoute(state, content), sail: true,
+                if (escort) ShowEscort(none[1], content, lines, escort, EscortDifficulty(content, VoyageRules.EscortRoute(state, content)),
+                    VoyageRules.EscortRoute(state, content), sail: true,
                     open: _open == 1, onToggle: () => OpenCard(1));
                 Stand(_open);
                 HideCard();
@@ -233,7 +232,8 @@ namespace CosmicShore.UI
             if (_open >= jobs.Count + extra) _open = -1;
 
             var shown = Use(jobs.Count + extra);
-            if (escort) ShowEscort(shown[jobs.Count], content, lines, escort, Difficulty, VoyageRules.EscortRoute(state, content),
+            if (escort) ShowEscort(shown[jobs.Count], content, lines, escort,
+                EscortDifficulty(content, VoyageRules.EscortRoute(state, content)), VoyageRules.EscortRoute(state, content),
                 sail: true, open: _open == jobs.Count, onToggle: () => OpenCard(jobs.Count));
             bool focused = false;
             bool slide = cardColumn;
@@ -251,7 +251,6 @@ namespace CosmicShore.UI
                 bool open = i == _open;
                 var route = VoyageRules.Route(content, job.From, job.To);
                 string course = CourseLine(content, lines, route);
-                shown[i].ShowStepper(null, null, null, null);
                 // With the slide-in voyage the cards stay small: the open one slides over them instead.
                 bool expand = open && !slide;
                 // A locked job is shown but cannot sail (VoyageToyDefinitionSO.IsJobOpen, Milestone 1).
@@ -334,7 +333,8 @@ namespace CosmicShore.UI
                 if (VoyageToyDefinitionSO.JobSails(j)) _sailing.Add(j);
             var jobs = _sailing;
             string here = state?.At;
-            int count = jobs.Count + (escort ? 1 : 0);
+            var named = escort ? NamedEscortsFrom(content, here) : new List<NamedVoyage>();
+            int count = jobs.Count + (escort ? 1 : 0) + named.Count;
             _destinations.Clear();
             if (count == 0)
             {
@@ -342,6 +342,14 @@ namespace CosmicShore.UI
                 _board.Show(_offers, -1, _ => { }, map, lines.NoWork);
                 return true;
             }
+            // Every Milestone 2 voyage type's giver stands on the quay (Rev 138 Board): a type the port does not offer on its
+            // own today shows its named voyage of the day; a type whose rules are not built yet (VoyageTypeInfo.OnBoard)
+            // waits to set sail (Docs/Voyages/MILESTONE_2.md section 2).
+            jobs = new List<VoyageJob>(jobs);
+            int givers = jobs.Count;
+            count += AddGivers(content, state, jobs);
+            _board.Here = content.Location(here)?.Name;
+            _board.State = state;
             if (_open < 0 || _open >= count) _open = 0;
             for (int i = 0; i < jobs.Count; i++)
             {
@@ -349,6 +357,7 @@ namespace CosmicShore.UI
                 _destinations.Add(job.To);
                 var route = VoyageRules.Route(content, job.From, job.To);
                 _offers.Add(JobOffer(content, lines, job, route));
+                if (i >= givers && content.VoyageType(job.TemplateId) is not { OnBoard: true }) _offers[^1].SetSail = null;
                 if (i != _open) continue;
                 Map(content, lines, style, here, route, CourseLine(content, lines, route));
                 Frame(map, _offers[i].Course);
@@ -356,7 +365,7 @@ namespace CosmicShore.UI
             if (escort)
             {
                 var course = VoyageRules.EscortRoute(state, content);
-                _offers.Add(EscortOffer(content, lines, escort, Difficulty, course, sail: true,
+                _offers.Add(EscortOffer(content, lines, escort, EscortDifficulty(content, course), course, sail: true,
                     locked: !VoyageToyDefinitionSO.EscortSails()));
                 if (_open == jobs.Count)
                 {
@@ -364,9 +373,46 @@ namespace CosmicShore.UI
                     else Map(content, lines, style, here, null, null);
                     Frame(map, _offers[^1].Course);
                 }
+                // The named escort voyages that set out from here (Milestone 2), beside the plain escort.
+                foreach (var v in named)
+                {
+                    var route = VoyageRules.Route(content, v.From, v.To);
+                    _offers.Add(NamedEscortOffer(content, lines, escort, v, route));
+                    if (_open != _offers.Count - 1) continue;
+                    Map(content, lines, style, here, route, CourseLine(content, lines, route));
+                    Frame(map, _offers[^1].Course);
+                }
+            }
+            // The open job is always one the quay stands (Rev 138 Board): a first look opens its first card.
+            VoyageQuay.Order(_offers, _quayOrder);
+            if (_quayOrder.Count > 0 && !_quayOrder.Contains(_open))
+            {
+                _open = _quayOrder[0];
+                Refresh();
+                return true;
             }
             _board.Show(_offers, _open, PickBoardRow, map, null);
             return true;
+        }
+
+        /// <summary>Add to <paramref name="jobs"/> the day's named voyage of each voyage type the board has no job of (the
+        /// escort has its own card); returns how many were added, at the list's end.</summary>
+        static int AddGivers(VoyageContent content, VoyageState state, List<VoyageJob> jobs)
+        {
+            var here = state != null ? content.Location(state.At) : null;
+            if (content.VoyageTypes == null || here == null) return 0;
+            int added = 0;
+            foreach (var info in content.VoyageTypes)
+            {
+                if (info == null || info.Type == NamedVoyage.EscortType || jobs.Exists(j => j != null && j.TemplateId == info.Type))
+                    continue;
+                var giver = content.Person(info.Giver) ?? new CrewPerson { PilotId = info.Giver, Name = string.Empty };
+                var job = VoyageRaid.NamedOfTheDay(state, content, info.Type, here, giver);
+                if (job == null) continue;
+                jobs.Add(job);
+                added++;
+            }
+            return added;
         }
 
         /// <summary>Frame the table on <paramref name="course"/>, or on the whole galaxy right after the window opened.</summary>
@@ -454,7 +500,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>A job as the board offers it: its kind, its pilot with their portrait, house and story, its numbers on the
-        /// real sea, its pay, the difficulty its pilot recommends, its course and stops, and Set sail at a picked difficulty.</summary>
+        /// real sea, its pay, the difficulty its pilot recommends, its course and stops, and Set sail at that difficulty.</summary>
         VoyageBoard.Offer JobOffer(VoyageContent content, VoyageLines lines, VoyageJob job, IReadOnlyList<string> route)
         {
             var person = content.Person(job.PilotId);
@@ -470,8 +516,11 @@ namespace CosmicShore.UI
                 Kind = KindName(lines, job),
                 Title = job.Title,
                 Place = to?.Name,
+                From = content.Location(job.From)?.Name,
+                Cells = job.Cells > 0 ? job.Cells : Mathf.Max(1, (route?.Count ?? 1) - 1),
                 Pilot = person?.Name,
                 Key = VoyageSeatRecord.JobKey(job),
+                VoyageId = job.VoyageId,
                 Faction = PilotLoadoutStore.TryGetPilot(job.PilotId, out var record) ? record.FactionName : null,
                 House = record != null ? record.FactionType : person?.Faction ?? FactionType.None,
                 Story = !string.IsNullOrEmpty(job.Summary) ? job.Summary : person?.Story,
@@ -483,7 +532,7 @@ namespace CosmicShore.UI
                 Pay = pay,
                 Pays = !job.IsReturn && pay > 0,
                 Element = kind != null ? kind.RewardElement : Element.Omni,
-                Recommended = VoyageDifficulty.Recommended(job.Intensity),
+                Recommended = job.Difficulty > 0 ? VoyageDifficulty.Clamp(job.Difficulty) : VoyageDifficulty.Recommended(job.Intensity),
             };
             if (sea != null) foreach (var p in sea.Points) offer.Course.Add(VoyageMapGraphic.MapPoint(p));
             if (route != null)
@@ -541,8 +590,37 @@ namespace CosmicShore.UI
             };
         }
 
-        /// <summary>The Ark escort as the board offers it: its title and line at the last picked difficulty, its course, and,
-        /// before it sails, Set sail at the difficulty picked on the voyage page (its own 1-9).</summary>
+        /// <summary>The named escort voyages (Milestone 2) that set out from <paramref name="here"/>.</summary>
+        static List<NamedVoyage> NamedEscortsFrom(VoyageContent content, string here)
+        {
+            var list = new List<NamedVoyage>();
+            if (content?.Voyages == null || string.IsNullOrEmpty(here)) return list;
+            foreach (var v in content.Voyages)
+                if (v is { Type: NamedVoyage.EscortType } && v.From == here && content.Location(v.To) != null
+                    && !VoyageToyDefinitionSO.Grounded(v.Id))
+                    list.Add(v);
+            return list;
+        }
+
+        /// <summary>A named escort voyage's offer: its own name and line, its own difficulty (1-9, the one it sails at),
+        /// and its course.</summary>
+        VoyageBoard.Offer NamedEscortOffer(VoyageContent content, VoyageLines lines, ArkEscortSO escort, NamedVoyage v,
+            List<string> route)
+        {
+            var offer = EscortOffer(content, lines, escort, VoyageDifficulty.Clamp(v.Difficulty), route, sail: false);
+            offer.Key = VoyageSeatRecord.EscortKey;
+            offer.Title = v.Name;
+            offer.VoyageId = v.Id;
+            offer.Story = v.Line;
+            offer.SailLabel = null;
+            string id = v.Id;
+            offer.SetSail = picked => VoyageLaunch.Begin(VoyageLaunchRequest.ForEscort(VoyageDifficulty.Clamp(picked),
+                VoyageSeatRecord.Get(VoyageSeatRecord.EscortKey), false, id));
+            return offer;
+        }
+
+        /// <summary>The Ark escort as the board offers it: its title and line at its difficulty, its course, and, before it
+        /// sails, Set sail at that difficulty.</summary>
         VoyageBoard.Offer EscortOffer(VoyageContent content, VoyageLines lines, ArkEscortSO escort, int difficulty,
             IReadOnlyList<string> course, bool sail, bool locked = false)
         {
@@ -556,7 +634,15 @@ namespace CosmicShore.UI
                 Title = TemplateText.Fill(escort.CardTitle, "difficulty", d, "legs", legs),
                 Story = TemplateText.Fill(escort.CardLine, "legs", legs, "difficulty", d),
                 Recommended = VoyageDifficulty.Clamp(difficulty),
+                Cells = escort.Legs.Count,
             };
+            // A type is never a title (Voyage Codex): the escort carries its named voyage's name, the one that ends where
+            // this course ends, else the first the Codex names.
+            if (NamedEscort(content, course) is { } named)
+            {
+                offer.Title = named.Name;
+                offer.VoyageId = named.Id;
+            }
             if (course is { Count: >= 2 })
             {
                 var sea = VoyageChart.For(content)?.Along(course);
@@ -567,6 +653,7 @@ namespace CosmicShore.UI
                     offer.Minutes = sea.Minutes.ToString("N0", CultureInfo.InvariantCulture);
                 }
                 offer.Place = content.Location(course[^1])?.Name;
+                offer.From = content.Location(course[0])?.Name;
                 for (int i = 1; i < course.Count; i++)
                 {
                     var place = content.Location(course[i]);
@@ -577,13 +664,22 @@ namespace CosmicShore.UI
             // Locked (VoyageToyDefinitionSO.IsEscortOpen): no Set sail and no label, so the board shows it locked.
             if (locked) return offer;
             if (sail)
-                offer.SetSail = picked =>
-                {
-                    Difficulty = picked;
-                    SetSailEscort(Difficulty);
-                };
+                offer.SetSail = SetSailEscort;
             else offer.SailLabel = lines?.BoardUnderway;
             return offer;
+        }
+
+        static NamedVoyage NamedEscort(VoyageContent content, IReadOnlyList<string> course)
+        {
+            NamedVoyage first = null;
+            foreach (var v in content.Voyages ?? new List<NamedVoyage>())
+            {
+                if (v == null || v.Type != NamedVoyage.EscortType || string.IsNullOrEmpty(v.Name)
+                    || VoyageToyDefinitionSO.Grounded(v.Id)) continue;
+                first ??= v;
+                if (course is { Count: >= 2 } && v.To == course[^1]) return v;
+            }
+            return first;
         }
 
         /// <summary>Open card <paramref name="index"/> (closing any other), or close it if it is the open one.</summary>
@@ -864,19 +960,18 @@ namespace CosmicShore.UI
             _ => lines.SeaReef,
         };
 
-        const string DifficultyKey = "ArkEscort.Difficulty";
+        /// <summary>The plain escort's difficulty when the Codex names no escort for it.</summary>
         const int DefaultDifficulty = 3;
 
-        /// <summary>The escort difficulty this viewer last picked (a per-device convenience).</summary>
-        static int Difficulty
-        {
-            get => Mathf.Clamp(PlayerPrefs.GetInt(DifficultyKey, DefaultDifficulty),
-                ArkEscortSO.MinDifficulty, ArkEscortSO.MaxDifficulty);
-            set => PlayerPrefs.SetInt(DifficultyKey,
-                Mathf.Clamp(value, ArkEscortSO.MinDifficulty, ArkEscortSO.MaxDifficulty));
-        }
+        /// <summary>
+        /// The difficulty the plain escort sails <paramref name="course"/> at: the named escort it carries the name of
+        /// (<see cref="NamedEscort"/>), else <see cref="DefaultDifficulty"/>. Nobody picks it (Shombith, 2026-11-29: "the
+        /// recommended difficulty will only take effect, we cannot change it").
+        /// </summary>
+        static int EscortDifficulty(VoyageContent content, IReadOnlyList<string> course) =>
+            NamedEscort(content, course) is { } named ? VoyageDifficulty.Clamp(named.Difficulty) : DefaultDifficulty;
 
-        /// <summary>The Ark escort's card: its title at the picked difficulty; open, a stepper to change it, and Set sail. With
+        /// <summary>The Ark escort's card: its title at its recommended difficulty; open, Set sail. With
         /// a <paramref name="course"/> (location ids, from first; ARK_ESCORT.md §5) the card names where the escort sails
         /// from and to, as the jobs' cards do, and its course line is measured on the real HyperSea.</summary>
         void ShowEscort(VoyageJobCard card, VoyageContent content, VoyageLines lines, ArkEscortSO escort, int difficulty,
@@ -897,14 +992,9 @@ namespace CosmicShore.UI
                 sea = CourseLine(content, lines, course);
             }
             string courseText = string.IsNullOrEmpty(sea) ? worlds : string.IsNullOrEmpty(worlds) ? sea : sea + "\n" + worlds;
-            // Like a job's card it opens over the others, where the player picks the difficulty and sets sail.
+            // Like a job's card it opens over the others, where the player sets sail at the escort's own difficulty.
             card.Show(line, TemplateText.Fill(escort.CardTitle, "difficulty", d, "legs", legs), courseText, null, open, onToggle,
                 lines?.CardOpen, lines?.CardClose, sail ? () => SetSailEscort(difficulty) : null);
-            if (sail && open)
-                card.ShowStepper(escort.LowerLabel, escort.RaiseLabel,
-                    () => { Difficulty = difficulty - 1; Refresh(); },
-                    () => { Difficulty = difficulty + 1; Refresh(); });
-            else card.ShowStepper(null, null, null, null);
         }
 
         // Set sail loads the voyage scene with the choice (VoyageLaunch); freestyle is not involved.
