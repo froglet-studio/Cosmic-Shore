@@ -7,6 +7,8 @@ namespace CosmicShore.ScriptableObjects
     /// every other line.</summary>
     public partial class VoyageLines
     {
+        [Tooltip("Ark Race: the voyage type on its card and briefing (a type, never the voyage's name).")]
+        public string KindRace = "Ark Race";
         [Tooltip("Ark Race: the Jade Ark's name, for {ark}.")]
         public string RaceArkJade = "Jade Ark";
         [Tooltip("Ark Race: the Ruby Ark's name, for {ark}.")]
