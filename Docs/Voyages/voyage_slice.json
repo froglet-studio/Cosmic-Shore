@@ -1189,6 +1189,34 @@
    "always": true
   },
   {
+   "id": "job.race.ark",
+   "kind": "Exhibition",
+   "faction": "None",
+   "needs": "None",
+   "goes": "Port",
+   "verb": "Meet",
+   "goal": 0,
+   "role": "Cultivator",
+   "tier": 0,
+   "standing": 0,
+   "notoriety": 0,
+   "title": "{pilot}: race the Arks to {to}",
+   "summary": "Three Arks, Jade, Ruby and Gold, race four cells to {to}. Every Ark sails the thicket, the kaiju water and the predator badlands once, in its own order. Most crystals banked at {to} wins; below a quarter hull you are out.",
+   "success": [
+    "{pilot} brought the Ark into {to} first on crystals.",
+    "The Ark won the race to {to}."
+   ],
+   "fail": [
+    "The Ark lost the race to {to}."
+   ],
+   "reward": 14,
+   "element": "Omni",
+   "onSuccess": "",
+   "onFail": "",
+   "chronicle": "Raced the Arks to {to}.",
+   "always": true
+  },
+  {
    "id": "job.bounty.crew",
    "kind": "Bounty",
    "faction": "BountyHunter",
@@ -1797,14 +1825,14 @@
    "line": "Carry the Lantern Reach keepers home through quiet water. The first escort, and a short one."
   },
   {
-   "id": "voyage.escort.tollmoor",
-   "type": "escort",
+   "id": "voyage.race.tollmoor",
+   "type": "job.race.ark",
    "name": "The Tollmoor Crossing",
-   "from": "loc.harbour.jade",
-   "to": "loc.tollmoor",
-   "difficulty": 4,
+   "from": "",
+   "to": "loc.gullbone",
+   "difficulty": 5,
    "cells": 4,
-   "line": "A whole port's worth of traders aboard, through the busiest lane in the sea."
+   "line": "Three Arks leave Tollmoor together, Jade, Ruby and Gold, and race through Gullfold and Hookwater to Gullbone. Every Ark sails the thicket, the kaiju water and the badlands once. The most crystals banked wins."
   },
   {
    "id": "voyage.escort.maw",
@@ -1938,6 +1966,22 @@
     "Priest"
    ],
    "refuse": []
+  },
+  {
+   "type": "job.race.ark",
+   "giver": "pilot.callsign.zodiac",
+   "say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
+   "lore": "The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.",
+   "keen": [
+    "Sport",
+    "Pirate"
+   ],
+   "reluctant": [
+    "Preservationist",
+    "Priest"
+   ],
+   "refuse": [],
+   "onBoard": true
   },
   {
    "type": "escort",
@@ -3757,7 +3801,65 @@
   "ScoreLeviathanTitle": "The {kaiju} is felled",
   "ScoreLeviathanLostTitle": "The {kaiju} got away",
   "ScoreLeviathanStats": "{name} - lured {share}% of the time - {time}",
-  "ScoreVentureLeviathan": "Hunt the next one - {cells} cells"
+  "ScoreVentureLeviathan": "Hunt the next one - {cells} cells",
+  "RaceArkJade": "Jade Ark",
+  "RaceArkRuby": "Ruby Ark",
+  "RaceArkGold": "Gold Ark",
+  "RaceRouteThicket": "The thicket",
+  "RaceRouteBadlands": "Predator badlands",
+  "RaceRouteKaiju": "Kaiju water",
+  "RaceGunKicker": "{name}",
+  "RaceGunLine": "Three Arks, four cells. Most crystals banked at {to} wins.",
+  "RaceGunRoutes": "Your routes: {first}, then {second}, then {third}.",
+  "RaceReady": "Ready",
+  "RaceReadyKey": "A",
+  "RaceReadyWaiting": "Ready. Waiting for {count} more",
+  "RaceGo": "GO",
+  "ToastRaceLeg": "{route}",
+  "ToastRaceThicketSub": "Wind through the hoops round the flora walls. Cut the crystals out of the wall.",
+  "ToastRaceBadlandsSub": "Predators come for the hull the whole way across.",
+  "ToastRaceKaijuSub": "Straight and fast, but the kaiju is in the water.",
+  "ToastRaceStop": "GULLFOLD: ONE MINUTE",
+  "ToastRaceStopSub": "Every Ark stops over the nucleus and nobody can touch her. Hold the nucleus and she heals.",
+  "ToastRaceSailOn": "SAIL ON",
+  "ToastRaceSailOnSub": "Out of the nucleus every Ark can be hit again.",
+  "ToastRaceHookwater": "HOOKWATER",
+  "ToastRaceHookwaterSub": "Stop here from the pause menu, or sail straight through.",
+  "ToastRaceAnchored": "STOPPED AT HOOKWATER",
+  "ToastRaceAnchoredSub": "Sail on from the pause menu when you are ready.",
+  "PauseRaceStop": "Stop at Hookwater",
+  "PauseRaceStopCancel": "Sail through Hookwater",
+  "PauseRaceSailOn": "Sail on",
+  "ToastRaceBank": "GULLBONE: ONE MINUTE TO BANK",
+  "ToastRaceBankSub": "{ark} is in first. Bank every crystal you carry before the window shuts.",
+  "ToastRaceArkIn": "{ark} IS IN",
+  "ToastRaceArkInSub": "{time} left to bank.",
+  "ToastRaceArkOut": "{ark} IS OUT",
+  "ToastRaceArkOutSub": "Her hull fell below {line}%. Her squad scores nothing.",
+  "ToastRaceHullLow": "HULL AT {hull}%",
+  "ToastRaceHullLowSub": "Below {line}% you are out. Tiger Moth dust grows her plates back.",
+  "ObjectiveRaceGoal": "Bank the most crystals at {to}",
+  "ObjectiveRaceFigure": "{place} of {arks}",
+  "ObjectiveRaceHeld": "Press Ready to start",
+  "ObjectiveRaceCount": "Starting in {seconds}",
+  "ObjectiveRaceRoute": "{route} - leg {leg} of 3 - {hold} banked",
+  "ObjectiveRaceStop": "Safe at Gullfold - sails in {time}",
+  "ObjectiveRaceAnchored": "Stopped at Hookwater - Sail on from the pause menu",
+  "ObjectiveRaceBank": "Bank what you carry - {time} left - {hold} banked",
+  "ObjectiveRaceWaitBank": "Get to Gullbone - {time} left to bank",
+  "ObjectiveRaceHull": "Hull {hull}% - out below {line}%",
+  "ScoreRaceTitle": "You won the race to {to}",
+  "ScoreRaceLostTitle": "{ark} won the race",
+  "ScoreRaceOutTitle": "Out of the race",
+  "ScoreRaceNoneTitle": "Every Ark is out",
+  "ScoreRaceStats": "{name} - {standings} - {time}",
+  "ScoreRaceStanding": "{ark} {hold}",
+  "ScoreRaceStandingOut": "{ark} out",
+  "ScoreRaceStandingSeparator": " / ",
+  "ScoreRaceFinish": "Finish",
+  "ScoreRaceFinishLine": "Back to Voyages",
+  "ScoreRaceAgain": "Race again",
+  "ScoreRaceAgainLine": "The routes dealt again"
  },
  "toy": {
   "id": "voyage",

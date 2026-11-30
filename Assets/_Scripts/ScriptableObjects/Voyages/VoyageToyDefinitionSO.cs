@@ -115,11 +115,16 @@ namespace CosmicShore.ScriptableObjects
 
         [SerializeField, Tooltip("Named voyages kept off the board for now, by Codex id (Shombith, 2026-11-29: \"For now ground " +
                                  "tollmoor crossing and add leviathan\"). A grounded voyage shows nowhere and cannot set sail; " +
-                                 "take its id out to bring it back.")]
-        string[] groundedVoyages = { TollmoorCrossingId };
+                                 "take its id out to bring it back. Empty since 2026-11-30: The Tollmoor Crossing sails again, " +
+                                 "as the Ark Race.")]
+        string[] groundedVoyages = { };
 
-        /// <summary>The Tollmoor Crossing, the named escort grounded on 2026-11-29.</summary>
-        public const string TollmoorCrossingId = "voyage.escort.tollmoor";
+        /// <summary>The Tollmoor Crossing: a named escort until 2026-11-29 (grounded), the Ark Race since 2026-11-30
+        /// (Shombith: "Build this and replace it with Tollmoor crossing").</summary>
+        public const string TollmoorCrossingId = "voyage.race.tollmoor";
+
+        /// <summary>The Ark Race voyages' type (Docs/Voyages/ARK_RACE.md; Shombith, 2026-11-30).</summary>
+        public const string RaceJobId = "job.race.ark";
 
         [SerializeField, Tooltip("Offer \"Fill the AI seats from a saved squad\" on Your Ark (Shombith, 2026-11-21: removed " +
                                  "for now). Off = the button is hidden; each AI seat is still set on its own.")]
@@ -493,6 +498,62 @@ namespace CosmicShore.ScriptableObjects
                                                   "(0 = she stays at anchor; her escorts hunt either way).")]
         float heistChaseSpeed = 40f;
 
+        [Header("Voyage - Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30)")]
+        [SerializeField, Tooltip("The Ark Race's numbers (one difficulty, the recommended one): the count, the Gullfold stop, " +
+                                 "the Gullbone bank window from the first arrival, the out line, the pace from the hull, and " +
+                                 "the seconds a leg takes on each route (thicket 45, badlands 40, kaiju water 30).")]
+        VoyageArkRacePlan arkRace = VoyageArkRacePlan.Default();
+
+        [SerializeField, Range(100f, 1500f), Tooltip("How far to each side of the course the outer routes run, u: the Arks on " +
+                                                      "the left and right routes sail this far off the centre line.")]
+        float raceLaneSpread = 520f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
+        float raceArkScale = 1f;
+
+        [SerializeField, Range(0, 12), Tooltip("Predators sent at an Ark on the badlands and the thicket each wave.")]
+        int raceRaiders = 3;
+
+        [SerializeField, Range(3f, 60f), Tooltip("Seconds between predator waves on the badlands (the thicket waits twice as long).")]
+        float raceRaidSeconds = 10f;
+
+        [SerializeField, Range(0, 60), Tooltip("Crystals grown into the thicket's flora along each route leg.")]
+        int raceThicketCrystals = 18;
+
+        [SerializeField, Range(0f, 0.2f), Tooltip("The share of an AI Ark's hull one bite takes (her squad is simulated, so her " +
+                                                  "hull is too): a predator wave on the badlands every Race Raid Seconds, on " +
+                                                  "the thicket every twice that, and the kaiju once a crossing for three bites.")]
+        float raceAiBite = 0.03f;
+
+        [SerializeField, Range(1.2f, 5f), Tooltip("A hoop's mouth radius against the Ark's half length: the Ark sails through " +
+                                                  "every hoop of its route, so the mouth must clear her hull.")]
+        float raceHoopMouth = 2.2f;
+
+        [SerializeField, Range(2, 9), Tooltip("Hoops on a thicket leg. They wind round the flora walls (Shombith: 45 s).")]
+        int raceThicketHoops = 5;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a thicket hoop stands off the route's line, u, alternating sides.")]
+        float raceThicketBend = 420f;
+        [SerializeField, Range(2, 9), Tooltip("Hoops on a predator badlands leg.")]
+        int raceBadlandsHoops = 4;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a badlands hoop stands off the route's line, u.")]
+        float raceBadlandsBend = 240f;
+        [SerializeField, Range(2, 9), Tooltip("Hoops on a kaiju water leg: nearly a straight run.")]
+        int raceKaijuHoops = 3;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a kaiju water hoop stands off the route's line, u.")]
+        float raceKaijuBend = 40f;
+
+        [SerializeField, Range(0, 12), Tooltip("Flora walls planted on the inside of the thicket's bends, one per hoop at most " +
+                                               "(the Ark weaves round them).")]
+        int raceThicketFlora = 4;
+
+        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute while it races.")]
+        float raceAiHaulPerMinute = 8f;
+        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute in Gullbone's window.")]
+        float raceAiBankPerMinute = 12f;
+
+        [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
+        float raceArriveRadius = 260f;
+
         [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
         [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
                                  "the Ark into, and the seconds it stands at the destination before it escapes.")]
@@ -735,6 +796,26 @@ namespace CosmicShore.ScriptableObjects
         public float HeistBankRadius => heistBankRadius;
         public float HeistArkScale => heistArkScale;
         public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>The Ark Race's plan (one difficulty).</summary>
+        public VoyageArkRacePlan ArkRace => arkRace.Clamped();
+        public float RaceLaneSpread => raceLaneSpread;
+        public float RaceArkScale => raceArkScale;
+        public int RaceRaiders => raceRaiders;
+        public float RaceRaidSeconds => raceRaidSeconds;
+        public int RaceThicketCrystals => raceThicketCrystals;
+        public float RaceAiBite => raceAiBite;
+        public float RaceHoopMouth => raceHoopMouth;
+        public int RaceThicketFlora => raceThicketFlora;
+        public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
+        public float RaceAiBankPerMinute => raceAiBankPerMinute;
+        public float RaceArriveRadius => raceArriveRadius;
+        /// <summary>A route's hoops on one leg and how far they stand off its line (alternating sides).</summary>
+        public (int hoops, float bend) RaceHoops(ArkRaceRoute route) => route switch
+        {
+            ArkRaceRoute.Thicket => (raceThicketHoops, raceThicketBend),
+            ArkRaceRoute.Badlands => (raceBadlandsHoops, raceBadlandsBend),
+            _ => (raceKaijuHoops, raceKaijuBend),
+        };
         /// <summary>What a Leviathan voyage asks at <paramref name="difficulty"/> (1-9).</summary>
         public VoyageLeviathanPlan Leviathan(int difficulty) => VoyageLeviathanPlan.At(leviathan, difficulty);
         public float LeviathanLureRadius => leviathanLureRadius;

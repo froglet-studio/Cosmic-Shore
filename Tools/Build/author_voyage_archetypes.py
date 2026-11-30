@@ -74,6 +74,10 @@ ASKS = [
     ("job.heist.heart", [("Sapper", "Slips into her well and out again with the heart."),
                          ("Harraser", "Silences the crew that hunts the carrier."),
                          ("Nuke", "Clears her escorts off the carrier in one blow.")]),
+    # Shombith 2026-11-30: the Ark Race replaces The Tollmoor Crossing (Docs/Voyages/ARK_RACE.md).
+    ("job.race.ark", [("Enhancer", "Keeps her hull up: the dust grows her plates back."),
+                      ("Nuke", "Breaks the predators and the kaiju off her hull."),
+                      ("Sapper", "Cuts the crystals out of the thicket.")]),
     ("job.hunt.kaiju", [("Pumper", "Lays the long trail it chases off her hull."),
                         ("Sapper", "Wears its body down plate by plate."),
                         ("Nuke", "Breaks it when it turns to fight.")]),

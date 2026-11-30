@@ -259,6 +259,8 @@ namespace CosmicShore.Gameplay
             }
             // The scoreboard waits for the pilot's choice (Venture further, Finish, or its last button): the menu waits too.
             if (VoyageScoreboard.IsOpen && !_leaving) return;
+            // Race again: the voyage ended so the same one can sail again here.
+            if (_harbour.SailingAgain && !_leaving) return;
             // The voyage is over (docked, fallen, the escort's last world reached, or given up): the stop is shown, then
             // the menu.
             if (_sailed) ReturnToMenu(_leaving ? 0.5f : returnDelaySeconds);
@@ -276,7 +278,7 @@ namespace CosmicShore.Gameplay
         async UniTaskVoid AfterChoiceAsync(CancellationToken ct)
         {
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
-            if (!_harbour || _returning || VoyageScoreboard.IsOpen || _harbour.IsUnderway) return;
+            if (!_harbour || _returning || VoyageScoreboard.IsOpen || _harbour.IsUnderway || _harbour.SailingAgain) return;
             if (_sailed) ReturnToMenu(0.5f);
         }
 

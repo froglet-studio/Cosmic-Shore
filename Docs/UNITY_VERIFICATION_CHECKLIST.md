@@ -28304,3 +28304,19 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 - [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
 - [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
 - [ ] LB / RB and X / Y / B / A on a pad drive the page.
+
+## Ark Race: The Tollmoor Crossing as a race of three Arks (2026-11-30, claude/project-thread-1gvsfb)
+
+Not run in Unity (cloud session): the reference compile has no errors in the changed files and the voyage harness (172
+tests, `VoyageArkRaceTests` among them) passes. Spec: `Docs/Voyages/ARK_RACE.md`; code `VoyageRun.ArkRace.cs`,
+`VoyageArkRace.cs`, `VoyageArkRaceGun.cs`, `ArkwayRun.SteerVia`.
+- [ ] Run `VoyageArkRaceTests` (EditMode).
+- [ ] Voyages: The Tollmoor Crossing sets sail with the Ark in your lobby colour; the Your Ark page has no Invite a friend for it.
+- [ ] After the intro: the stick is held, the band shows the voyage's name, your three routes in order and the Ruby Ready; press it, 5-4-3-2-1, GO, and the stick comes back.
+- [ ] Two more Arks (the other two of Jade, Ruby and Gold) lie beside yours on their own lanes, at your Ark's size, and sail when GO is called.
+- [ ] Every leg: each Ark sails through hoops in its own colour; no two Arks sail the same route on one leg; your route's toast names it. Thicket hoops wind (flora walls and loose crystals by them), badlands bend, kaiju water is nearly straight.
+- [ ] Predators come at your Ark on badlands (and slower in the thicket); a kaiju in kaiju water. The other Arks lose plates on their own routes.
+- [ ] Gullfold: every Ark stops a minute, safe (plates super-shielded), then sails on. Hookwater: the pause menu's Stop at Hookwater stops you there until Sail on.
+- [ ] Below a quarter hull an Ark stops dead and says it is out; your own going out ends the race with the board.
+- [ ] Gullbone: the first Ark in opens a minute's bank window for everyone; when it closes the board names the winner (most crystals, a tie to the first in) with the standings, and offers Finish or Race again. Race again sails the same race from the start without leaving the scene.
+- [ ] Leg times feel right (thicket about 45 s, badlands 40, kaiju water 30 at a whole hull); tune them and the hoops in Voyage.asset's Ark Race fields if not.
