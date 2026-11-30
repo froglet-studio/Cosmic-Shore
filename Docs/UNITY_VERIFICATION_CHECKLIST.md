@@ -28304,3 +28304,15 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 - [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
 - [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
 - [ ] LB / RB and X / Y / B / A on a pad drive the page.
+
+## The Goby's dart press is never lost (2026-11-30, claude/project-thread-i4cy2y)
+
+Not compiled or run here: this cloud session has no .NET SDK (the proxy refuses the installer), so neither
+`Tools/Build/unity_refcompile` nor `GobyDartPressTests` ran. `GobyDartPress` (new, pure), `GobyPistolDuo` (human Goby
+only), `PERCH_RUN.md` 4.4 and 8.9. Asked for from Shombith's fun card (Perch Run I1, weakest Verb).
+- [ ] Compile; run `GobyDartPressTests` and `GobyPistolTests` (EditMode).
+- [ ] Perch Run I1: tap the dart while the last dart is still in flight; the Goby darts the moment it is ready, at the tapped (short) length.
+- [ ] Hold the dart through the cooldown: the Time gauge fills and the reach ring stands out at once; let go when ready and a full dart flies.
+- [ ] First race after opening the editor: dip the nose at the start and dart; the Goby leaves its start pad (it stopped there within 9 u in Shombith's first race).
+- [ ] Perch Run I3: face a coral head close up and let go; a wide ring stands round the hull for half a second, and the Goby does not move.
+- [ ] Two AI Gobys still race ring to ring as before (the AI never presses).
