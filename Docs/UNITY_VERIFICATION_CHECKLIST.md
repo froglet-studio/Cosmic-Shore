@@ -28457,3 +28457,11 @@ errors in the file); the editor was closed, so the behaviour was not exercised.
 
 - [ ] In Play, save a trivial C# edit so Unity recompiles. Stop Play. FrogletTools > Bug Ledger lists no new NullReferenceException from that run.
 - [ ] Play again without recompiling and raise a real error: it is listed.
+
+## Wormhole: the frame whose far corner is at infinity (2026-12-01)
+
+`WormholeMouth.RenderExact` skips the render on a frame where `WormholeGeometry.FarCornersAreFinite` is false
+("Screen position out of view frustum"). Compiled outside the editor; the maths was run outside Unity. Not played.
+
+- [ ] Test Runner, EditMode, `WormholeGeometryTests`: all pass (two new `FarCornersAreFinite` tests).
+- [ ] Tiger Moth: drop a wormhole and fly past and through it for a few minutes. The window looks as before; no "Screen position out of view frustum" in the Console.

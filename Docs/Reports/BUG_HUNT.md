@@ -252,6 +252,12 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   playing, which wipes every field Unity does not serialize. Not 22 bugs. `BugLedger` now files nothing from a
   reload during Play until edit mode is back, and that run validates no fix. Who recompiled was not established
   (a session committed at 22:39 UTC). Not exercised in the editor.
+- Wormhole "Screen position out of view frustum" (E-fcf50f15ac, Yash, three sightings): at one exact tilt of the
+  window camera's oblique near plane a far corner of its frustum is at infinity and Unity logs the error in
+  place of the render. `WormholeGeometry.FarCornersAreFinite` detects it and `RenderExact` skips that frame's
+  render. Shown with numbers outside the editor; not reproduced in the game.
+- Not fixed, cause unknown: the two AppManager "not found at injection time" errors of 11-26 (E-bb0801d0dc,
+  E-22344fbacd, edit mode), and the Relay timeouts (E-4d0d17e44b, E-0a098d80df).
 
 ### 2026-11-29 (daily sweep)
 
