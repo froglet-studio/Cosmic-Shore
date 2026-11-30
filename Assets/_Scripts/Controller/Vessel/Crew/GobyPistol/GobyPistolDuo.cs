@@ -73,8 +73,16 @@ namespace CosmicShore.Gameplay
         readonly Trail _trail = new();
 
         // the Goby: its dart and its lock
-        bool _dartHeld, _lockHeld, _prevLockHeld, _charging, _darting;
-        float _chargeT, _dartReadyAt, _dartDist, _dartWent, _dartSpeed;
+        bool _dartHeld, _lockHeld, _prevLockHeld, _darting;
+        GobyDartPress _press;                                  // a person's dart button: never lost to the cooldown
+        float _dartReadyAt, _dartDist, _dartWent, _dartSpeed;
+        // a dart let go with its line blocked at the nose went nowhere: the reach ring shows the block for a moment
+        // (Shombith's flights, 2026-11-26: 11 of 82 presses did nothing and nothing said why)
+        Vector3 _bumpAt; float _bumpUntil = -1f;
+        // the pads the Goby lays under its own perches, with the owner they were laid under: the start pad is laid as the
+        // hull binds, before a player's name may have arrived, so the name check alone can miss it and the Goby's nose
+        // stops on its own pad (Shombith's first race, 2026-11-26: five darts, none moved more than 9 u)
+        readonly Dictionary<Prism, string> _ownPads = new();
         Vector3 _dartDir, _dartUp;
         bool _dartPhase;
         Transform _lockTarget; IVesselStatus _lockVessel; bool _lockIsVessel;
@@ -289,7 +297,7 @@ namespace CosmicShore.Gameplay
             _trail.RecycleDestroyedMembers = true;
             _pathScore.Clear(); _scoreCursor = 0; _pathScoreMax = 0f; _choosing = false; _mapYaw = 0f; _mapPitch = Config.MapStartTilt; _mapPointer = default;
             _energy = 0f; _flightBlocks = 0; _crystalTakenAt.Clear();
-            _darting = _charging = false; _dartReadyAt = 0f; ClearLock();
+            _darting = false; _press.Clear(); _bumpUntil = -1f; _ownPads.Clear(); _dartReadyAt = 0f; ClearLock();
             _aiRng = new PistolAI.Mulberry32(20261022u); _ai = new PistolAI(31337u + 17u);
             _home = _gt.position; _aiHasDir = false; _aiIslandGoal = 0f; _perched = false; _perchT = 0f;
             _remotePistol = false; _sentPerches = -1; _sentLock = 0; _stateSendAt = 0f;
@@ -449,11 +457,12 @@ namespace CosmicShore.Gameplay
 
         void HumanGoby(float dt)
         {
-            if (_dartHeld && !_charging && DartReady) { _charging = true; _chargeT = 0f; }
-            if (_charging)
+            // the charge runs from the press, ready or not; a dart let go while it recovers fires the moment it is ready
+            float length = _press.Step(dt, _dartHeld, DartReady, Config.DartMinRange, Config.DartRange, Config.DartChargeSeconds);
+            if (length > 0f && !FireDart(length) && FirstOnLine(_gt.position, _gt.forward, length, out float along))
             {
-                _chargeT += dt;
-                if (!_dartHeld) { _charging = false; FireDart(Mathf.Lerp(Config.DartMinRange, Config.DartRange, Mathf.Clamp01(_chargeT / Config.DartChargeSeconds))); }
+                _bumpAt = _gt.position + _gt.forward * Mathf.Max(0f, along);
+                _bumpUntil = _t + BumpSeconds;
             }
             if (_lockHeld && !_prevLockHeld) TryLock();
             _prevLockHeld = _lockHeld;
@@ -464,8 +473,14 @@ namespace CosmicShore.Gameplay
         public bool TryDartReach(out Vector3 at)
         {
             at = default;
-            if (_goby == null || !_gt || _aiCrew || _human != Half.Goby || !_charging) return false;
-            float dist = Mathf.Lerp(Config.DartMinRange, Config.DartRange, Mathf.Clamp01(_chargeT / Config.DartChargeSeconds));
+            if (_goby == null || !_gt || _aiCrew || _human != Half.Goby || _darting) return false;
+            if (!_press.Charging)
+            {
+                if (_t >= _bumpUntil) return false;
+                at = _bumpAt;
+                return true;
+            }
+            float dist = GobyDartPress.LengthFor(_press.ChargeT, Config.DartMinRange, Config.DartRange, Config.DartChargeSeconds);
             Vector3 o = _gt.position, f = _gt.forward;
             bool phase = Abilities && Abilities.IsUpgradeActive(Element.Time);
             if (!phase && FirstOnLine(o, f, dist, out float along)) dist = Mathf.Max(0f, along);
@@ -474,24 +489,31 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>The charge the dart button holds, 0..1 (for the HUD).</summary>
-        public float DartCharge01 => _charging ? Mathf.Clamp01(_chargeT / Config.DartChargeSeconds) : 0f;
+        public float DartCharge01 => Config ? _press.Charge01(Config.DartChargeSeconds) : 0f;
+
+        /// <summary>How long the reach ring stays on the block a dart was let go against.</summary>
+        const float BumpSeconds = 0.5f;
+        /// <summary>A stop closer than this to the hull's centre is "at the nose": its reach ring is drawn wide.</summary>
+        const float NoseRingReach = 12f;
 
         /// <summary>Dart along the nose, <paramref name="dist"/> u at most. It stops on the first block on its line (not the
         /// pair's own); with the Time upgrade it passes through prisms and stops at the full distance, on a block there if
-        /// there is one. A dart that reaches nothing makes its own perch.</summary>
-        public void FireDart(float dist)
+        /// there is one. A dart that reaches nothing makes its own perch. False when nothing fired (not ready, or the line is
+        /// blocked at the nose).</summary>
+        public bool FireDart(float dist)
         {
-            if (_goby == null || !DartReady || dist < 20f) return;
+            if (_goby == null || !DartReady || dist < 20f) return false;
             Vector3 o = _gt.position, f = _gt.forward;
             _dartPhase = (Abilities && Abilities.IsUpgradeActive(Element.Time));
             float go = dist;
             if (!_dartPhase && FirstOnLine(o, f, dist, out float along)) go = Mathf.Max(0f, along);
-            if (go < 6f) return;
+            if (go < 6f) return false;
             _darting = true; _dartDir = f; _dartUp = _gt.up; _dartDist = go; _dartWent = 0f;
             _dartSpeed = go / Mathf.Max(0.05f, Config.DartSecondsFor(_status));   // Time: the dart's pace
             // the cooldown runs from launch, not landing, so a longer charge costs no extra wait (Will, 2026-11-24)
             _dartReadyAt = _t + Config.DartCooldownFor(_status);
             _perched = false; Pin(true);
+            return true;
         }
 
         /// <summary>The first block (not the pair's own) the hull's padded line meets within <paramref name="len"/>.</summary>
@@ -511,12 +533,16 @@ namespace CosmicShore.Gameplay
             return along < float.MaxValue;
         }
 
-        bool Perchable(Prism prism) => prism && !prism.destroyed && prism.prismProperties != null && prism.ownerID != _status.PlayerName;
+        bool Perchable(Prism prism) => prism && !prism.destroyed && prism.prismProperties != null && prism.ownerID != _status.PlayerName && !OwnPad(prism);
+
+        /// <summary>One of the pads this Goby laid, still under the owner it was laid with (a pooled block reused by someone
+        /// else carries their name, so it is theirs again).</summary>
+        bool OwnPad(Prism prism) => _ownPads.TryGetValue(prism, out var owner) && prism.ownerID == owner;
 
         /// <summary>The Goby's hull leaves the pair's own prisms alone (<see cref="IHullPrismFilter"/>): its perch pads, the
         /// Pistol's dens and the ground all sit where it perched, and turning away from a perch rammed or bounced off them
         /// (Will, 2026-11-24). Its darts already ignore them (<see cref="Perchable"/>).</summary>
-        public bool LeavesAlone(Prism prism) => prism && _status != null && prism.ownerID == _status.PlayerName;
+        public bool LeavesAlone(Prism prism) => prism && _status != null && (prism.ownerID == _status.PlayerName || OwnPad(prism));
 
         void StepDart(float dt)
         {
@@ -598,8 +624,9 @@ namespace CosmicShore.Gameplay
             {
                 Vector3 dir = Quaternion.AngleAxis(360f * i / n, den.Up) * side;
                 if (!SafeLookRotation.TryGet(dir, den.Up, out var rot, this, logError: false)) continue;
-                BoostRingBuilder.LayOne(channel, under + dir * r, rot, Vector3.one * Config.PerchBlockSize, PrismKind.Plain,
+                var pad = BoostRingBuilder.LayOne(channel, under + dir * r, rot, Vector3.one * Config.PerchBlockSize, PrismKind.Plain,
                     _status.Domain, _status.PlayerName, _status.PlayerName);
+                if (pad) _ownPads[pad] = pad.ownerID;
             }
         }
 
@@ -1958,7 +1985,7 @@ namespace CosmicShore.Gameplay
             // a press carried across the swap is not a press
             _ai?.ReleaseAll(); if (_p != null) { _p.prevGhost = _p.prevVortex = false; }
             _mouseDown = _aiming = false; _mouseAim = _padAim = null; _fingerId = -1;
-            _dartHeld = _lockHeld = _prevLockHeld = _charging = false;
+            _dartHeld = _lockHeld = _prevLockHeld = false; _press.Clear();
             _touchGhost = _touchSnap = _backPressed = false;
             _aiHasDir = false;
         }
@@ -2408,11 +2435,14 @@ namespace CosmicShore.Gameplay
             }
             // where a charging dart will stop is a fact in the world too (Perch Run, 2026-11-07: the length of a dart is the
             // Goby's whole skill, and the charge gauge alone says how much, not where): a small lit ring there, at the
-            // charged length or on the first block on the line, facing the Goby
+            // charged length or on the first block on the line, facing the Goby. A block at the nose would hide a 6 u ring
+            // inside the hull, so a ring that close is drawn wide enough to stand round it: the line is walled, turn
             if (TryDartReach(out Vector3 reach))
             {
                 Vector3 back = _gt.position - reach;
-                if (back.sqrMagnitude > 1e-4f) Draw(_torus, Matrix4x4.TRS(reach, Quaternion.LookRotation(back.normalized), Vector3.one * 6f), _reachMat);
+                float size = back.sqrMagnitude < NoseRingReach * NoseRingReach ? 14f : 6f;
+                Vector3 facing = back.sqrMagnitude > 1e-4f ? back.normalized : -_gt.forward;
+                Draw(_torus, Matrix4x4.TRS(reach, Quaternion.LookRotation(facing), Vector3.one * size), _reachMat);
             }
             // the lock is a fact in the world, so it is drawn there: a lit ring round the locked target, facing the Goby
             if (_lockTarget)
@@ -2501,7 +2531,7 @@ namespace CosmicShore.Gameplay
             GUI.Box(box, string.Empty);
             GUILayout.BeginArea(new Rect(box.x + 8f, box.y + 6f, box.width - 16f, box.height - 12f));
             GUILayout.Label($"GOBY & PISTOL   you fly: {(_human == Half.Goby ? "GOBY" : "PISTOL")}   AI: {aiLevel}   swap: D-pad left/right, 1/2 or double tap the small view");
-            GUILayout.Label($"Goby    route {(_aiHasRoute ? _aiRouteCount + " opposing" : "none")}   perches {_perches.Count}   dart {(DartReady ? "ready" : "...")}{(_charging ? $" charging {DartCharge01:0.00}" : "")}   lock {(_lockTarget ? (_lockIsVessel ? "vessel" : "fauna") : "none")}");
+            GUILayout.Label($"Goby    route {(_aiHasRoute ? _aiRouteCount + " opposing" : "none")}   perches {_perches.Count}   dart {(DartReady ? "ready" : "...")}{(_press.Charging ? $" charging {DartCharge01:0.00}" : _press.Queued ? " queued" : "")}   lock {(_lockTarget ? (_lockIsVessel ? "vessel" : "fauna") : "none")}");
             GUILayout.Label($"Pistol  {(_resting ? $"resting at perch {_at}" : $"riding {_seg} {(_dir > 0 ? "on" : "back")}")}   jump {_p.launch}   den prisms {DenPrisms}   heading {(_travelDir > 0 ? "on" : "back")}   rings {_rings.Count}");
             GUILayout.Label(_human == Half.Pistol
                 ? (_choosing

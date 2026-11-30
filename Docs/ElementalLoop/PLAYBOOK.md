@@ -252,16 +252,21 @@ model number (standing rule).
    branch, `apply` records the step 1 and 2 sign-offs). **First answer 2026-11-13** (Garrett, Honeyguide Slip Line I1:
    fun almost, rung right, weakest Rivals); no "yes" yet, so no sign-off. **Read the card with the flight it names**:
    the card says which dimension is weakest, the flight record (rings, rivals, rivals' state, inputs) says why
-   (`SLIP_LINE.md` section 10 is the worked example).
+   (`SLIP_LINE.md` section 10 is the worked example). **The Goby's two Perch Run I1 cards disagreed** (Will 2026-11-23
+   yes, Shombith 2026-11-26 no, weakest Verb). The records settle it: Will never pressed the dart in any of his four
+   flights (the Goby still cruised then; it stopped flying on 2026-11-24, `1a5ece719`), so his yes was for a hull that
+   no longer exists; Shombith's six flights show 26 of 82 dart presses doing nothing, silently (`PERCH_RUN.md` 4.4).
+   How `fun_cards.py` should weigh a yes and a no on one rung is open for Garrett (section 9).
 2. ~~No per-rung bars per game.~~ **Built 2026-11-12:** `rung_bars.json` (default bars, per-game overrides) and
    `Tools/Build/rung_bars.py` (checks every arcade game's I1-I4 from the human flights on the bugledger branches,
    learns a rung's bar from three "right" fun cards). First run: of the games with three or more finished-to-the-end
    races on a rung, Switchback I1, Serpent Time I1 and I3, Slingshot I2 and I3, Thresher Time I1 and I2 and Skim Race I1
    and I2 fail their finish-rate bar, and most rungs have too few flights for a verdict. In score games (Grizzly
    Charge, Scarab Scramble) "finished" may not mean a finish; give them a game override or let the card learn them.
-3. **Charge AIs need the per-attacker petal ledger** (`SILENCE.md` §6) before `charge-arcade` can be scored.
-   **Built 2026-11-23** (`PetalLedger`, `IRoundStats.PetalsTaken`, `ScoringMetric.PetalsTaken`; `SILENCE.md` §6). What is left: point the Charge AI's fitness and, where its owner
-   agrees, a Charge card's or Broadside's scoring at it, and see it count in the editor.
+3. ~~**Charge AIs need the per-attacker petal ledger** (`SILENCE.md` §6) before `charge-arcade` can be scored.~~
+   **Landed in b09bb299 (2026-11-23)**: `PetalLedger`, `IRoundStats.PetalsTaken`, `ScoringMetric.PetalsTaken`
+   (`SILENCE.md` §6). Pointing the Charge AI's fitness, and where its owner agrees a Charge card's or Broadside's scoring,
+   at it is ordinary step 3 and step 4 work now, not missing scaffolding.
 4. **No Mass or Space AI model or learner exists for any game**, and Brood Rush has no net-control-of-space measure and
    no cultivator/destroyer readout. Both are needed before Brood Rush's step 4.
 5. **Environment creators for Broadside and Brood Rush do not exist**; Regatta's is a fixed pool searched in a model,
@@ -289,6 +294,9 @@ model number (standing rule).
    or one coupled genome for Brood Rush.
 5. **Vessels with no arena seat** (Angler, Brittle Star, Goby, Grizzly, Honeyguide, Jacks, Meerkat, Orca, Shrike,
    Starling, Thresher, Tiger Moth, Wrasse): they still run steps 0-3 for the Toybox, the arcade and voyages; which arena games seat them is yours.
+6. **A yes and a no on the same rung** (2026-11-30, the Goby's Perch Run I1). `fun_cards.py` signs step 1 off on the
+   first "fun: yes" and only warns about a later "no". Here the yes was flown on a kit that changed before the no
+   (`1a5ece719`). Options are on Garrett's decision card in the weekly skill-priorities thread; nothing is settled in code.
 
 Step 5's redesign flags (Garrett, 2026-11-18: "if the tuning levers aren't working then flag the vessel for a
 redesign", too fast or too slow alike) are in [`REDESIGN.md`](REDESIGN.md), each with its measured gap and mechanism;
@@ -298,6 +306,7 @@ a flagged vessel's Time step 1 reads `redo` on the board.
 
 | Date | What moved |
 |---|---|
+| 2026-11-30 | The Goby's Perch Run cards disagreed (Will yes 11-23, Shombith no 11-26, weakest Verb). Read with the flights: Will never darted (the Goby still cruised), Shombith's presses did nothing 26 times in 82. The Goby's dart press is kept through the cooldown, a walled line shows its reach ring round the hull, and its own pads never stop its dart (`PERCH_RUN.md` 4.4). Section 7 item 3 struck (landed in b09bb299). Decision 6 opened. |
 | 2026-11-17 | **Garrett**: Mass and Space games merge into one Mass-Space category, team games of up to 9 vessels (3 per team); Party is everything else (Scurry, Scarab Scramble, Maelstrom), with no rules but every exception told to the player. Categories landed; plan in `../ArcadeRestructure/PLAN.md` |
 | 2026-11-16 | **Honeyguide Time step 1**, driven by the first fun card (Garrett, Slip Line I1, "almost", weakest Rivals): the recorded race showed the rival's ring uncounted after a ride and a 65 s far-side circle; the mode's AI now flies a rail-safe race line with the Regatta steering and a throttle floor, and `VesselTransformer.SetPose` no longer counts a zero-length pose as a teleport (`SLIP_LINE.md` section 10, `slip_line_ai_sim.py`). I1 unchanged; waits on Garrett's next flight and card |
 | 2026-11-15 | **Garrett**: "make all the missing games you can" (one per element is ideal). Step 0 rostered for the whole fleet in `GAME_KIT_ROSTER.md`: 35 games with reserved `GameModes` ids 91-125 (126-127 for the Jewel Wasp) and hint toasts 166-202; Grizzly, Jacks and Stoat Mass and Urchin Space excused in `no_game_ok` (kits make nothing to score); Starling waits for its kit |
