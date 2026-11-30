@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using CosmicShore.Core;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using TMPro;
 using UnityEngine;
@@ -40,7 +41,7 @@ namespace CosmicShore.UI
         // per asked seat (58 tall): the archetype, the giver's reason, and the squad vessel that fills it at the right.
         const float AskY = 470f, AskWidth = 1180f, QuoteY = 494f, QuoteHeight = 84f, BringY = 580f, RowY = 602f,
             RowHeight = 58f, ReasonX = 200f, CrewX = 1220f, CrewY = 531f, CrewStep = 56f, FootY = 829f, FootHeight = 56f,
-            TakeWidth = 290f, SeeX = 1220f, SeeY = 720f, SeeWidth = 350f, SeeHeight = 44f, Inset = 18f, FootShade = 190f,
+            TakeWidth = 290f, FlyWidth = 440f, FlyGap = 16f, SeeX = 1220f, SeeY = 720f, SeeWidth = 350f, SeeHeight = 44f, Inset = 18f, FootShade = 190f,
             DimPicture = 0.55f, FitWidth = 180f, CardRow = 22f;
 
         readonly VoyageBoard _board;
@@ -65,7 +66,9 @@ namespace CosmicShore.UI
         readonly List<VoyageRing> _cellRings = new();
         VoyageRing _fromMark, _toMark;
         VoyageChartLine _lane;
-        Button _take;
+        VoyageQuayRoute _route;
+        Button _take, _fly;
+        TMP_Text _flyWords;
 
         sealed class CardView
         {
@@ -127,6 +130,15 @@ namespace CosmicShore.UI
             set => _liveMap = value;
         }
 
+        /// <summary>The colour the live map draws a course in (its style's), for the route drawn over it.</summary>
+        public Color RouteColor { get; set; } = Color.white;
+
+        /// <summary>The picked job's route, drawn and animated over the live map (<see cref="VoyageQuayRoute"/>).</summary>
+        public VoyageQuayRoute Route => _route;
+
+        /// <summary>The chart's own rect, for the page to project the live map's points into it.</summary>
+        public RectTransform ChartTransform => _chart;
+
         // ── Building ─────────────────────────────────────────────────────────
 
         static RectTransform At(string name, RectTransform parent, float x, float y, float w, float h)
@@ -183,6 +195,7 @@ namespace CosmicShore.UI
             _from = Text(_chart, "FromName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _to = Text(_chart, "ToName", 0f, 0f, 260f, 22f, 15f, _kit.Light);
             _chartFoot = Text(_chart, "Length", 20f, Chart.height - 38f, Chart.width - 40f, 22f, 15f, _kit.Light);
+            _route = new VoyageQuayRoute(_kit, _chart);
         }
 
         VoyageRing Diamond(string name, bool filled)
@@ -226,7 +239,7 @@ namespace CosmicShore.UI
                 _askRows.Add(row);
             }
             var see = At("SeeEveryArchetype", Root, SeeX, SeeY, SeeWidth, SeeHeight);
-            _kit.Quiet(see, _words ? _words.SeeClassesKey : null, _words ? _words.SeeClasses : null, _board.BrowseVessels,
+            _kit.Quiet(see, _words ? _words.SeeClassesKey : null, _words ? _words.SeeClasses : null, _board.BrowseArchetypes,
                 out var seeWords);
             if (seeWords) seeWords.fontSize = 15f;
         }
@@ -259,15 +272,36 @@ namespace CosmicShore.UI
                 _fitSegments[i] = VoyageKit.Block(At("Segment" + i, _fit, i * (seg + 4f), 24f, seg, 8f), _kit.Light);
             _fitText = Text(_fit, "Words", FitWidth + 14f, 0f, 500f, FootHeight, 15f, _kit.Light);
 
-            // Right: the pay (a crystal and the number, 24) and Take the job (A), the screen's one call to action.
+            // Right: the pay (a crystal and the number, 24), Fly with squad (X, Ruby) and Take the job (A, Lime).
             float takeX = Chart.xMax - TakeWidth;
-            _payRow = At("Pay", Root, takeX - 24f - 200f, FootY, 200f, FootHeight);
+            float flyX = takeX - FlyGap - FlyWidth;
+            _payRow = At("Pay", Root, flyX - 24f - 200f, FootY, 200f, FootHeight);
             var gem = Glyph(_payRow, 200f - 22f - 64f, 17f, 22f);
             gem.Form = VoyageGlyph.Shape.Gem;
             gem.color = _kit.Light;
             _pay = Text(_payRow, "Crystals", 200f - 56f, 0f, 56f, FootHeight, 24f, _kit.Light);
             (_take, _) = _kit.Cta(At("TakeTheJob", Root, takeX, FootY, TakeWidth, FootHeight),
                 _words ? _words.TakeJobKey : null, _words ? _words.TakeJob : null, _board.TakeJob);
+            // Fly with squad (Shombith, 2026-11-29): sets sail at once with the Ark's active squad, no seat picking. Ruby,
+            // the style guide's no-way-back commit, as Set sail is. The squad's name is filled in on every draw.
+            (_fly, _flyWords) = _kit.Commit(At("FlyWithSquad", Root, flyX, FootY, FlyWidth, FootHeight),
+                _words ? _words.FlyWithSquadKey : null, null, _board.FlyWithSquad);
+            // It carries the squad's name, so it reads a step smaller than Take the job.
+            if (_flyWords) _flyWords.fontSize = 16f;
+        }
+
+        /// <summary>Fly with squad: shown while the content has words for it and the player sails their own voyages (not a
+        /// friend in someone else's lobby), named for the Ark's active squad, pressable when the picked voyage can sail.</summary>
+        void DrawFly(VoyageBoard.Offer offer)
+        {
+            if (!_fly) return;
+            bool shown = _words && !string.IsNullOrEmpty(_words.FlyWithSquad) && !VoyageLaunch.IsPartyGuest;
+            _fly.gameObject.SetActive(shown);
+            if (!shown) return;
+            var active = VoyageSeats.Active;
+            string name = active != null ? _rules.SquadName(active) : null;
+            VoyageKit.Set(_flyWords, TemplateText.Fill(_words.FlyWithSquad, "squad", name ?? string.Empty));
+            _fly.interactable = VoyageBoard.FlyWithSquadOf(offer) != null;
         }
 
         CardView CardFor(int index)
@@ -354,8 +388,8 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// The jobs the quay stands, in its order (Rev 138 Board): each voyage type's giver in the Codex's order, then the
-        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type's job shows even while its
-        /// Set sail waits; other locked work does not.
+        /// other work that sails now (the Crystal Run), at most <see cref="MaxCards"/>. A type shows its first job that sails;
+        /// its locked job shows only when none sails (its Set sail waits); other locked work does not.
         /// </summary>
         public static void Order(IReadOnlyList<VoyageBoard.Offer> offers, List<int> into)
         {
@@ -363,15 +397,35 @@ namespace CosmicShore.UI
             if (offers == null) return;
             var types = Content?.VoyageTypes;
             if (types != null)
-                foreach (var info in types)
-                    for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
-                        if (offers[i] != null && VoyageArchetypesSO.JobOf(offers[i].Key) == info?.Type && !into.Contains(i))
-                        {
-                            into.Add(i);
-                            break;
-                        }
+            {
+                // Each type's first job that sails, in the Codex's order; then, in the slots left, the types none of whose
+                // jobs sails (their Set sail waits). A locked type no longer takes a sailing type's slot: six types share
+                // five cards since the Heist and the Leviathan (Shombith, 2026-11-29: "ground tollmoor crossing and add
+                // leviathan" - the escort, locked with its named voyage grounded, steps aside for the Leviathan).
+                var placed = new HashSet<string>();
+                foreach (bool sailing in Passes)
+                    foreach (var info in types)
+                    {
+                        if (into.Count >= MaxCards || info == null || placed.Contains(info.Type)) continue;
+                        int pick = FirstOfType(offers, info.Type, into, sailing);
+                        if (pick < 0) continue;
+                        into.Add(pick);
+                        placed.Add(info.Type);
+                    }
+            }
             for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
                 if (offers[i] != null && !offers[i].Locked && !into.Contains(i)) into.Add(i);
+        }
+
+        static readonly bool[] Passes = { true, false };
+
+        static int FirstOfType(IReadOnlyList<VoyageBoard.Offer> offers, string type, List<int> taken, bool sailing)
+        {
+            for (int i = 0; i < offers.Count; i++)
+                if (offers[i] != null && !taken.Contains(i) && VoyageArchetypesSO.JobOf(offers[i].Key) == type
+                    && (!sailing || !offers[i].Locked))
+                    return i;
+            return -1;
         }
 
         /// <summary>The kind a card shows: its voyage type's, else the job's own (the Crystal Run keeps its words).</summary>
@@ -432,6 +486,7 @@ namespace CosmicShore.UI
             _fit.gameObject.SetActive(false);
             _payRow.gameObject.SetActive(false);
             _take.interactable = offer != null;
+            DrawFly(offer);
             DrawChart(offer, difficulty);
             if (offer == null || !_words) return;
 
@@ -459,6 +514,8 @@ namespace CosmicShore.UI
             // The live map draws the real course itself; the drawn lane stands in only when there is no map to show.
             _chartFill.color = _liveMap ? VoyageKit.Fade(_kit.Popup, ChartFillOverMap) : VoyageKit.Fade(_kit.Popup, 0.86f);
             bool shown = offer != null && !_liveMap;
+            if (_liveMap && offer != null) _route.Show(offer, string.IsNullOrEmpty(offer.From) ? _board.Here : offer.From, RouteColor);
+            else _route.Hide();
             var a = new Vector2(60f, 328f);
             var b = new Vector2(450f, 150f);
             _lane.Set(shown ? new[] { a, b } : null, 2f, 8f, 8f, 0f);

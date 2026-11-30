@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7796a618c7375884854d919985edb9de, type: 3}
+  m_Name: ArkSquadFlipbooks
+  m_EditorClassIdentifier:
+  columns: 8
+  cellWidth: 256
+  cellHeight: 192
+  idleFrames: 12
+  clipFrames: 8
+  framesPerSecond: 12
+  entries:
+  - vessel: 17
+    hull: {fileID: 2800000, guid: 743c07a685cb509ebfc3c6d92f9521ad, type: 3}
+    domain: {fileID: 2800000, guid: 4a3d46d040d75da4bd569a033c329cc9, type: 3}
+  - vessel: 16
+    hull: {fileID: 2800000, guid: 707c960c7dd4510c9ab1987c8641adab, type: 3}
+    domain: {fileID: 2800000, guid: fd122db02998544e9a117f1cb18a6be1, type: 3}
+  - vessel: 2
+    hull: {fileID: 2800000, guid: b081318dbe5551a1b18340b8de76cb55, type: 3}
+    domain: {fileID: 2800000, guid: 5fffe79e93f050cb9243ea8c9b4f0498, type: 3}
+  - vessel: 18
+    hull: {fileID: 2800000, guid: 9461e15b96a35338b433797073836e8c, type: 3}
+    domain: {fileID: 2800000, guid: 9f03d6e1dc785fa9ba58d23cbbeaf43e, type: 3}
+  - vessel: 5
+    hull: {fileID: 2800000, guid: 20ef2ebe0ca950da8d97011062f2b68b, type: 3}
+    domain: {fileID: 2800000, guid: 9b139c1017fe5ca8bf729bea72eeb638, type: 3}
+  - vessel: 23
+    hull: {fileID: 2800000, guid: f9912324c8315b8784df5933754670c1, type: 3}
+    domain: {fileID: 2800000, guid: d0e5a8258b22599383708e332ed117a2, type: 3}
+  - vessel: 22
+    hull: {fileID: 2800000, guid: 4041071a9e65584899e1647c97ee1760, type: 3}
+    domain: {fileID: 2800000, guid: ed5b635acee65b23867cb3390f8ce350, type: 3}
+  - vessel: 31
+    hull: {fileID: 2800000, guid: 2b155c2da390593ea123fbdfb130d927, type: 3}
+    domain: {fileID: 2800000, guid: da52de1782515bcb8207f93b1d66fafc, type: 3}
+  - vessel: 28
+    hull: {fileID: 2800000, guid: 2e78f7376d4f5a57a86d700dcaeb540f, type: 3}
+    domain: {fileID: 2800000, guid: da6d7b0244ac5655925f1a286b8fb794, type: 3}
+  - vessel: 20
+    hull: {fileID: 2800000, guid: 5fe6ded453f0589f9c3886568ff9a217, type: 3}
+    domain: {fileID: 2800000, guid: b93a44bb434a506f8ac1f289c22f3f89, type: 3}
+  - vessel: 3
+    hull: {fileID: 2800000, guid: 41cb1e3f68735eafbdad2a3e928dd594, type: 3}
+    domain: {fileID: 2800000, guid: 1f15539b78ff5bb7bd97682e786b33d7, type: 3}
+  - vessel: 12
+    hull: {fileID: 2800000, guid: 77c52452b50d55a7943f3d9466e1b556, type: 3}
+    domain: {fileID: 2800000, guid: e4846a1468d054aab4ade9daa6f1e7d2, type: 3}
+  - vessel: 10
+    hull: {fileID: 2800000, guid: 808e7b309e3d532d8612371ad82001cc, type: 3}
+    domain: {fileID: 2800000, guid: 1abe318272155f06a9200f7e7073473c, type: 3}
+  - vessel: 11
+    hull: {fileID: 2800000, guid: f46338ac49e45dcabb5db85f167e4450, type: 3}
+    domain: {fileID: 2800000, guid: e84d698cb0865c1d96e4ed2993b63c7e, type: 3}
+  - vessel: 21
+    hull: {fileID: 2800000, guid: d4af32a52c965a4c9551a2351b9bf75c, type: 3}
+    domain: {fileID: 2800000, guid: eb220394d440593f9e63aa44e5b4effa, type: 3}
+  - vessel: 15
+    hull: {fileID: 2800000, guid: 37b7bd98d42855c9939b86ee229909b0, type: 3}
+    domain: {fileID: 2800000, guid: 27634401e08f519c826e9cd3be88e4db, type: 3}
+  - vessel: 30
+    hull: {fileID: 2800000, guid: b4ce39bb153a58dbbfbf103486e1d1bc, type: 3}
+    domain: {fileID: 2800000, guid: 25521d7c18f458748b5cb5c0e05ada08, type: 3}
+  - vessel: 14
+    hull: {fileID: 2800000, guid: 014932d0912055988030fb4c81281d45, type: 3}
+    domain: {fileID: 2800000, guid: 34d4bc0c981f5800a11bf2b693226ff8, type: 3}
+  - vessel: 29
+    hull: {fileID: 2800000, guid: 8a4bbc1922c05106bfc0b82821d2aa6c, type: 3}
+    domain: {fileID: 2800000, guid: c302524aa3945b49b9fb275ca6fc9912, type: 3}
+  - vessel: 4
+    hull: {fileID: 2800000, guid: a7b1df26e5e15cba8aeab5e4ae447d01, type: 3}
+    domain: {fileID: 2800000, guid: baaf68682e7357c2aa0d8ce2e3414746, type: 3}
+  - vessel: 19
+    hull: {fileID: 2800000, guid: ec0e5326bc1c5c7b981dcd52e353628b, type: 3}
+    domain: {fileID: 2800000, guid: 7beabf47685b54c680dfbe0c219bc1c0, type: 3}

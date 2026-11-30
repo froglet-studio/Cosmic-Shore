@@ -110,6 +110,13 @@ namespace CosmicShore.Tests
             var squad = new[] { VesselClassType.Sparrow, VesselClassType.Squirrel, VesselClassType.Dolphin };
             Assert.AreEqual(2.5f, so.Fit("job.salvage.drift", null, squad));
             Assert.AreEqual(0f, so.Fit("job.raid.crystals", null, squad));
+            // The vanilla asks (Shombith, 2026-11-29): Hold (Pumper, Sapper, Nuke) is a full fit, Bounty (Harraser,
+            // Sapper, Nuke) 2.5, Escort (Nuke, Sapper, Enhancer) 2 until a Tiger Moth takes the Enhancer seat.
+            Assert.AreEqual(3f, so.Fit("job.defence.aid", null, squad));
+            Assert.AreEqual(2.5f, so.Fit("job.bounty.crew", null, squad));
+            Assert.AreEqual(2f, so.Fit("escort", null, squad));
+            Assert.AreEqual(2.5f, so.Fit("escort", null,
+                new[] { VesselClassType.Sparrow, VesselClassType.TigerMoth, VesselClassType.Dolphin }));
             Assert.AreEqual(100, so.FitPay(100, 0f));
             Assert.Greater(so.FitPay(100, 3f), so.FitPay(100, 1f));
             Assert.AreEqual("2.5", VoyageArchetypesSO.FitText(2.5f));
@@ -138,7 +145,7 @@ namespace CosmicShore.Tests
         public void HasRole_MatchesTheRolesTheAiFlies()
         {
             foreach (VesselClassType v in Enum.GetValues(typeof(VesselClassType)))
-                Assert.AreEqual(ArkEscortRoles.Create(v) is not HeartChaserRole, ArkEscortRoles.HasRole(v), v.ToString());
+                Assert.AreEqual(ArkEscortRoles.Create(v) is not VoyageBeginnerRole, ArkEscortRoles.HasRole(v), v.ToString());
         }
 
         [Test]
@@ -172,6 +179,46 @@ namespace CosmicShore.Tests
                     Assert.IsFalse(string.IsNullOrEmpty(words.MoodName(m)), m.ToString());
                     Assert.IsFalse(string.IsNullOrEmpty(words.Say(m)), m.ToString());
                 }
+        }
+
+        [Test]
+        public void Quay_ShowsATypesSailingJobBeforeItsLockedOne()
+        {
+            // The plain Ark escort is locked and comes before the named escorts: the quay must stand the named escort
+            // that sails (The Tollmoor Crossing, 2026-11-29), not the locked card, for the escort type.
+            var locked = new VoyageBoard.Offer { Key = VoyageSeatRecord.EscortKey, Title = "Ark escort" };
+            var sails = new VoyageBoard.Offer { Key = VoyageSeatRecord.EscortKey, Title = "The Tollmoor Crossing", SetSail = _ => { } };
+            var order = new List<int>();
+            VoyageQuay.Order(new List<VoyageBoard.Offer> { locked, sails }, order);
+            Assert.That(order, Has.Member(1), "the escort that sails is on the quay");
+            Assert.That(order, Has.No.Member(0), "the locked escort is not, while one of its type sails");
+
+            VoyageQuay.Order(new List<VoyageBoard.Offer> { locked }, order);
+            Assert.That(order, Has.Member(0), "a type with no job that sails still shows its locked one");
+        }
+
+        [Test]
+        public void Quay_ALockedTypeStepsAsideForOneThatSails()
+        {
+            // Seven types share five cards (2026-11-30): the escort, locked, steps aside; the Ark Race sails The Tollmoor
+            // Crossing (no longer grounded) in the second card, so the five sailing types after it in the Codex's order
+            // fill the rest and the last of them, the Leviathan, waits for a card.
+            var settings = VoyageToyDefinitionSO.Load();
+            Assert.IsFalse(settings && settings.IsGrounded(VoyageToyDefinitionSO.TollmoorCrossingId), "Tollmoor sails again");
+            string[] keys = { "job.salvage.drift", VoyageSeatRecord.EscortKey, "job.bounty.crew", "job.defence.aid",
+                VoyageToyDefinitionSO.HeistJobId, VoyageToyDefinitionSO.LeviathanJobId };
+            var offers = new List<VoyageBoard.Offer>();
+            foreach (var k in keys)
+                offers.Add(new VoyageBoard.Offer { Key = k, SetSail = k == VoyageSeatRecord.EscortKey ? null : _ => { } });
+            var order = new List<int>();
+            VoyageQuay.Order(offers, order);
+            Assert.That(order, Has.Member(5), "without a race on the board the Leviathan has a card");
+            Assert.That(order, Has.No.Member(1), "the locked escort gives up its card");
+
+            offers.Add(new VoyageBoard.Offer { Key = VoyageToyDefinitionSO.RaceJobId, SetSail = _ => { } });
+            VoyageQuay.Order(offers, order);
+            Assert.That(order, Has.Member(6), "the Ark Race has a card");
+            Assert.AreEqual(VoyageQuay.MaxCards, order.Count);
         }
     }
 }

@@ -122,6 +122,10 @@ namespace CosmicShore.Gameplay
         /// when the model has no reactor bone.</summary>
         public Transform ReactorPivot => _reactor ? _reactor : (_ark ? _ark.transform : transform);
 
+        /// <summary>The game's omni crystal this model draws in its reactor well (<see cref="AttachCrystal"/>), or null when
+        /// the model draws its own or none. A Heist lifts it out as the rival Ark's heart (VoyageRun.Heist).</summary>
+        public Transform ReactorCrystal => _crystal ? _crystal.transform : null;
+
         /// <summary>The action takes now, 0..1: the lance out, the hangar open.</summary>
         public float ReleaseAmount => _release;
         public float HangarAmount => _hangar;
@@ -321,12 +325,19 @@ namespace CosmicShore.Gameplay
         /// unconverted; the body stays black in every domain.</summary>
         void PaintHullTrim(SO_ColorSet colours, DomainColorSet set)
         {
-            if (!_root) return;
+            if (_root) PaintHullTrim(_root, colours, set, _crystal);
+        }
+
+        /// <summary>The same trim on any copy of the model under <paramref name="root"/> (the Profile's colour-set
+        /// preview draws a display Ark with no <see cref="Ark"/> behind it). <paramref name="skip"/> keeps its colours.</summary>
+        public static void PaintHullTrim(Transform root, SO_ColorSet colours, DomainColorSet set, Renderer skip = null)
+        {
+            if (!root || !colours || set == null) return;
             colours.GetPrismKindColors(set, PrismKind.Plain, out var bright, out var dark);
             s_trimBlock ??= new MaterialPropertyBlock();
-            foreach (var renderer in _root.GetComponentsInChildren<Renderer>(true))
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
-                if (renderer is TrailRenderer || renderer == _crystal || !WearsTrim(renderer)) continue;
+                if (renderer is TrailRenderer || renderer == skip || !WearsTrim(renderer)) continue;
                 renderer.GetPropertyBlock(s_trimBlock);
                 s_trimBlock.SetVector(TrimFaceId, (Vector4)dark);
                 s_trimBlock.SetVector(TrimRimId, (Vector4)bright);

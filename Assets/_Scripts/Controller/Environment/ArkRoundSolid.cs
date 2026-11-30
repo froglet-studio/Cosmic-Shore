@@ -102,6 +102,11 @@ namespace CosmicShore.Gameplay
             foreach (var (x0, x1, r) in MouthStack) d = Mathf.Min(d, Ring(a, x0, x1, 0f, r + PRISM_SKIN));
             d = Mathf.Min(d, Capsule(a, new Vector3(62.6f, 0f, 0f), new Vector3(62.6f, 0f, 0f), 6.4f));      // the dome
             d = Mathf.Min(d, Ring(a, 37f - 2.7f, 37f + 2.7f, 18.6f, 24.4f));
+            // The groove under the front gate, between the deck stack and the gate's slabs and closed by the back wall,
+            // is closed to the gate's far face: a dead end two hulls deep and one wide is no passage, and a vessel that
+            // slid into it had to back out (2026-11-28 flight simulation: nine in ten of the frames a glancing vessel
+            // still stalled were in it).
+            d = Mathf.Min(d, Ring(a, GAP_END, 37f + 2.7f, 0f, 18.6f));
             d = Mathf.Min(d, Ring(a, 63f - 2.7f, 63f + 2.7f, 18.6f, 24.4f));
             return d;
         }

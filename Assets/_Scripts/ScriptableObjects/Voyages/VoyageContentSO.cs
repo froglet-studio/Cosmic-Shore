@@ -632,15 +632,15 @@ namespace CosmicShore.ScriptableObjects
         public string BriefKicker = "{kind} - offered by {pilot}";
         [Tooltip("Under the voyage's name: how far, how long, how many stops.")]
         public string BriefStats = "{ly} ly - {minutes} min - {stops} stops";
-        [Tooltip("The difficulty picker's label (1 to 9).")]
+        [Tooltip("The difficulty gauge's label (1 to 9).")]
         public string BriefDifficulty = "DIFFICULTY";
-        [Tooltip("Beside the difficulty label: the pilot's own pick.")]
+        [Tooltip("Beside the difficulty label: the pilot's recommendation, the difficulty the voyage sails at.")]
         public string BriefRecommended = "Recommended by {pilot}: {difficulty}";
         [Tooltip("The rewards' label.")]
         public string BriefRewards = "REWARDS";
-        [Tooltip("The crystals the voyage pays at the picked difficulty.")]
+        [Tooltip("The crystals the voyage pays at its difficulty.")]
         public string BriefCrystals = "{pay} {element} crystals";
-        [Tooltip("Under the crystals: that the pay grows with the difficulty; {difficulty} is the one picked.")]
+        [Tooltip("Under the crystals: that the pay grows with the difficulty; {difficulty} is the voyage's.")]
         public string BriefCrystalsBy = "More at a higher difficulty";
         [Tooltip("A reward: standing with the house of the pilot who offers it.")]
         public string BriefStanding = "Standing with {faction}";
@@ -1275,6 +1275,14 @@ namespace CosmicShore.ScriptableObjects
         public string ChartLegendEvent = "Event next door";
         [Tooltip("Pause chart legend: a rival's mark.")]
         public string ChartLegendRival = "Rival crew";
+        [Tooltip("Pause chart legend: the squad's dots round the Ark.")]
+        public string ChartLegendSquad = "Your squad";
+        [Tooltip("Pause chart: your seat in the squad list by the Ark. {pilot}.")]
+        public string ChartSquadYou = "{pilot} - you";
+        [Tooltip("Pause chart: a party friend's seat in the squad list by the Ark. {pilot}, {player}.")]
+        public string ChartSquadFriend = "{pilot} - {player}";
+        [Tooltip("Pause chart: an AI wingmate's seat in the squad list by the Ark. {pilot}.")]
+        public string ChartSquadWingmate = "{pilot}";
         [Tooltip("How dangerous the sea is: the voyage's difficulty, 1-9 (Docs/Voyages/MILESTONE_2.md section 3). {difficulty}.")]
         public string SeaDifficulty = "difficulty {difficulty}";
         [Tooltip("Which side of the lane: port (left).")]

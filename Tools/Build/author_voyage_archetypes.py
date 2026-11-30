@@ -55,21 +55,40 @@ BOARD_VESSEL = {"Tiger Moth": "TigerMoth", "Brittle Star": "BrittleStar", "Goby 
 STARTERS = ["Squirrel", "Sparrow", "Dolphin", "Thresher", "TigerMoth", "Swordfish"]
 
 # What each voyage type asks for, and why each seat (Docs/Voyages/ARCHETYPES.md §3): the seats follow what decides the
-# voyage today. The Crystal Run (job.raid.crystals) is left out on purpose: it stays as Milestone 1 built it.
+# voyage today. The Crystal Run (job.raid.crystals) is left out on purpose: it stays as Milestone 1 built it, and is off the
+# board since 2026-11-29.
 ASKS = [
     ("job.salvage.drift", [("Nuke", "Cracks a wreck's mass open in one blow."),
                            ("Sapper", "Wears a wreck's mass down to its crystal."),
                            ("Harraser", "Keeps rival skimmers off the field.")]),
-    ("escort", [("Enhancer", "Shores up the prisms round the Ark."),
-                ("Harraser", "Silences what comes for her hull."),
-                ("Nuke", "Clears an assault before it lands.")]),
+    ("escort", [("Nuke", "Clears an assault off her hull in one blow."),
+                ("Sapper", "Picks off what comes for her one by one."),
+                ("Enhancer", "Shores up the prisms round the Ark.")]),
     ("job.bounty.crew", [("Harraser", "Silenced escorts cannot wall their Ark."),
-                         ("Specialist", "Breaks the walled hull."),
-                         ("Sapper", "Strips the crew's mass as they run.")]),
+                         ("Sapper", "Wears her walled hull down."),
+                         ("Nuke", "Breaks her hull while she is open.")]),
     ("job.defence.aid", [("Pumper", "The hold runs on your volume in the nucleus."),
-                         ("Burster", "Takes the core back in one surge."),
-                         ("Sapper", "Clears their mass off the core.")]),
+                         ("Sapper", "Clears their mass off the core."),
+                         ("Nuke", "Breaks each wave before it reaches the Ark.")]),
+    # Shombith 2026-11-29: the Heist and the Leviathan replace the Crystal Run (Docs/Voyages/HEIST_AND_LEVIATHAN.md).
+    ("job.heist.heart", [("Sapper", "Slips into her well and out again with the heart."),
+                         ("Harraser", "Silences the crew that hunts the carrier."),
+                         ("Nuke", "Clears her escorts off the carrier in one blow.")]),
+    # Shombith 2026-11-30: the Ark Race replaces The Tollmoor Crossing (Docs/Voyages/ARK_RACE.md).
+    ("job.race.ark", [("Enhancer", "Keeps her hull up: the dust grows her plates back."),
+                      ("Nuke", "Breaks the predators and the kaiju off her hull."),
+                      ("Sapper", "Cuts the crystals out of the thicket.")]),
+    ("job.hunt.kaiju", [("Pumper", "Lays the long trail it chases off her hull."),
+                        ("Sapper", "Wears its body down plate by plate."),
+                        ("Nuke", "Breaks it when it turns to fight.")]),
 ]
+
+# The first line-up a player sails with (VoyageToyDefinitionSO.FirstLineUp; Shombith, 2026-11-29).
+DEFAULT_LINE_UP = ["Sparrow", "Squirrel", "Dolphin"]
+# What the six must reach on every asked type (Shombith, 2026-11-29: the vanilla squad plays every voyage): the best
+# trio of the starters, and the default line-up.
+STARTER_BEST_FIT = 2.5
+DEFAULT_LINE_UP_FIT = 2.0
 
 # The Hold the Core voyages' retake crews (they meet these at the core; VoyageRun.Core sends them in this order). The
 # first hold has no retake crew at difficulty 1 and keeps its type's ask.
@@ -109,8 +128,10 @@ def load_board(board, values):
 
 def counter_for(threat, counters, vessels, taken):
     """The counter of THREAT a named voyage asks for: the counter most vessels hold as primary, a tie to the board's
-    archetype order; one already asked for passes to the next; None when no vessel holds any counter as primary."""
-    options = [f for f, t in counters if t == threat and f not in taken]
+    archetype order; one already asked for passes to the next; one no starter holds (primary or lesser) is never asked
+    for, so the vanilla six can always meet it (Shombith, 2026-11-29); None when no counter is left."""
+    held_by_starters = {a for s in STARTERS for a in vessels.get(s, [])}
+    options = [f for f, t in counters if t == threat and f not in taken and f in held_by_starters]
     held = {a: sum(1 for v in vessels.values() if v and v[0] == a) for a in options}
     options = [a for a in options if held[a] > 0]
     if not options:
@@ -178,6 +199,18 @@ def validate(vessels, counters, values, spec, asks=ASKS):
             errors.append(f"starter {s} has no archetype on the board")
         elif not any(vessels[s][0] in [a for a, _ in seats] for _, seats in asks):
             errors.append(f"starter {s}'s primary ({vessels[s][0]}) is a full seat on no voyage type")
+    for job, seats in asks:
+        names = [a for a, _ in seats]
+        best = best_starter_fit(names, vessels)
+        if best < STARTER_BEST_FIT:
+            errors.append(f"{job}: the best trio of the starters fits {best} of 3, under {STARTER_BEST_FIT}")
+        line_up = fit(names, DEFAULT_LINE_UP, vessels)
+        if line_up < DEFAULT_LINE_UP_FIT:
+            errors.append(f"{job}: the default line-up {DEFAULT_LINE_UP} fits {line_up} of 3, under {DEFAULT_LINE_UP_FIT}")
+    for vid, seats, _, _, _, _ in voyage_asks(spec, vessels, counters):
+        best = best_starter_fit(seats, vessels)
+        if best < STARTER_BEST_FIT - 0.5:
+            errors.append(f"{vid}: the best trio of the starters fits {best} of 3 after its counter swap")
     for f, t in counters:
         if f not in ARCH or t not in ARCH:
             errors.append(f"counter {f} -> {t} names an unknown archetype")
@@ -300,6 +333,12 @@ def self_test(values, board, spec):
     lone = [("escort", [("Enhancer", "x"), ("Harraser", "x"), ("Nuke", "x")])]
     assert any("TigerMoth" in e or "Squirrel" in e for e in validate(vessels, counters, values, spec, lone)), \
         "a starter that is a full seat nowhere must fail"
+    burst = [("job.defence.aid", [("Pumper", "x"), ("Burster", "x"), ("Sapper", "x")])] + ASKS[:3]
+    assert any("best trio of the starters" in e for e in validate(vessels, counters, values, spec, burst)), \
+        "an ask the vanilla six cannot fit 2.5 of must fail"
+    spec_off = [("escort", [("Pumper", "x"), ("Burster", "x"), ("Builder", "x")])] + ASKS[:1] + ASKS[2:]
+    assert any("default line-up" in e for e in validate(vessels, counters, values, spec, spec_off)), \
+        "an ask the default line-up fits under 2 must fail"
     # Fit: primary 1, lesser 0.5, one vessel per seat.
     assert fit(["Pumper", "Sapper", "Nuke"], ["Squirrel", "Sparrow", "Dolphin"], vessels) == 3.0
     assert fit(["Pumper", "Pumper", "Pumper"], ["Squirrel"], vessels) == 1.0, "one vessel fills one seat"
@@ -307,6 +346,8 @@ def self_test(values, board, spec):
     # Counters: Sapper is countered by Builder (Serpent, Meerkat) and Zoner (nobody): Builder.
     assert counter_for("Sapper", counters, vessels, []) == "Builder"
     assert counter_for("Builder", counters, vessels, ["Nuke"]) is None, "a counter already asked for passes on"
+    assert all(counter_for(t, counters, vessels, []) in (None,) + tuple(a for s in STARTERS for a in vessels[s])
+               for t in ARCH), "a named voyage only asks for a counter one of the six holds"
     # The board's tertiary: Sparrow's archetypes keep the board's order after the primary.
     assert vessels["Sparrow"][0] == "Sapper" and len(vessels["Sparrow"]) == 3
     words = render(values, board, spec, render(values, board, spec) + "  seatLine: edited\n")

@@ -32,7 +32,8 @@ namespace CosmicShore.Gameplay
         void TickNeighbours()
         {
             var job = _state?.Current;
-            if (!_def || job is not { IsNamed: true } || !_state.AtSea || _fallen)
+            // The Ark Race has no cell events or votes: its cells are the race's own (VoyageRun.ArkRace.cs).
+            if (!_def || job is not { IsNamed: true } || !_state.AtSea || _fallen || IsArkRace(job))
             {
                 if (_neighbours.Count > 0 && (job == null || !_state.AtSea)) ClearNeighbours();
                 return;
@@ -150,7 +151,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>The anchor the Ark drops at each cell: a Crystal Run's or a Salvage's window, plus a detour's hold.</summary>
-        float AnchorAtCell() => RaidAnchorSeconds() + TakeDetourAnchor();
+        float AnchorAtCell() => IsArkRace(_state?.Current) ? ArkRaceAnchorSeconds() : RaidAnchorSeconds() + TakeDetourAnchor();
 
         /// <summary>The screens' list: every planned event, lit ones with their time left, faded ones gone.</summary>
         void RefreshNeighbours()
