@@ -200,10 +200,11 @@ namespace CosmicShore.Tests
         [Test]
         public void Quay_ALockedTypeStepsAsideForOneThatSails()
         {
-            // Six types share five cards (2026-11-29): with the escort locked and The Tollmoor Crossing grounded, the
-            // Leviathan takes the escort's card.
+            // Seven types share five cards (2026-11-30): the escort, locked, steps aside; the Ark Race sails The Tollmoor
+            // Crossing (no longer grounded) in the second card, so the five sailing types after it in the Codex's order
+            // fill the rest and the last of them, the Leviathan, waits for a card.
             var settings = VoyageToyDefinitionSO.Load();
-            Assert.IsTrue(settings && settings.IsGrounded(VoyageToyDefinitionSO.TollmoorCrossingId), "Tollmoor is grounded");
+            Assert.IsFalse(settings && settings.IsGrounded(VoyageToyDefinitionSO.TollmoorCrossingId), "Tollmoor sails again");
             string[] keys = { "job.salvage.drift", VoyageSeatRecord.EscortKey, "job.bounty.crew", "job.defence.aid",
                 VoyageToyDefinitionSO.HeistJobId, VoyageToyDefinitionSO.LeviathanJobId };
             var offers = new List<VoyageBoard.Offer>();
@@ -211,8 +212,13 @@ namespace CosmicShore.Tests
                 offers.Add(new VoyageBoard.Offer { Key = k, SetSail = k == VoyageSeatRecord.EscortKey ? null : _ => { } });
             var order = new List<int>();
             VoyageQuay.Order(offers, order);
-            Assert.That(order, Has.Member(5), "the Leviathan has a card");
+            Assert.That(order, Has.Member(5), "without a race on the board the Leviathan has a card");
             Assert.That(order, Has.No.Member(1), "the locked escort gives up its card");
+
+            offers.Add(new VoyageBoard.Offer { Key = VoyageToyDefinitionSO.RaceJobId, SetSail = _ => { } });
+            VoyageQuay.Order(offers, order);
+            Assert.That(order, Has.Member(6), "the Ark Race has a card");
+            Assert.AreEqual(VoyageQuay.MaxCards, order.Count);
         }
     }
 }

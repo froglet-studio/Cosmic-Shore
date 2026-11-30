@@ -119,6 +119,11 @@ LINES_FIELDS += [
     "ToastHeistArk", "ToastHeistArkSub", "ToastHeistTaken", "ToastHeistTakenSub", "ToastHeistDropped", "ToastHeistDroppedSub", "ToastHeistReturned", "ToastHeistReturnedSub", "ToastHeistBanked", "ToastHeistBankedSub", "ToastHeistEscaped", "ToastHeistEscapedSub", "ObjectiveHeistGoal", "ObjectiveHeistReach", "ObjectiveHeistGuarded", "ObjectiveHeistCarried", "ObjectiveHeistCarriedYou", "ObjectiveHeistLoose", "ObjectiveHeistFigure", "ObjectiveHeistFigureOut", "ScoreHeistTitle", "ScoreHeistLostTitle", "ScoreHeistStats", "ScoreVentureHeist", "ToastLeviathanWakes", "ToastLeviathanWakesSub", "ToastLeviathanGrows", "ToastLeviathanGrowsSub", "ToastLeviathanCornered", "ToastLeviathanCorneredSub", "ToastLeviathanFelled", "ToastLeviathanFelledSub", "ToastLeviathanEscaped", "ToastLeviathanEscapedSub", "ObjectiveLeviathanGoal", "ObjectiveLeviathanWaking", "ObjectiveLeviathanLured", "ObjectiveLeviathanHull", "ObjectiveLeviathanCornered", "ObjectiveLeviathanFigure", "ScoreLeviathanTitle", "ScoreLeviathanLostTitle", "ScoreLeviathanStats", "ScoreVentureLeviathan",
 ]
 
+# The Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30): start panel, toasts, pause orders, objective box, end board.
+LINES_FIELDS += [
+    "RaceArkJade", "RaceArkRuby", "RaceArkGold", "RaceRouteThicket", "RaceRouteBadlands", "RaceRouteKaiju", "RaceGunKicker", "RaceGunLine", "RaceGunRoutes", "RaceReady", "RaceReadyKey", "RaceReadyWaiting", "RaceGo", "ToastRaceLeg", "ToastRaceThicketSub", "ToastRaceBadlandsSub", "ToastRaceKaijuSub", "ToastRaceStop", "ToastRaceStopSub", "ToastRaceSailOn", "ToastRaceSailOnSub", "ToastRaceHookwater", "ToastRaceHookwaterSub", "ToastRaceAnchored", "ToastRaceAnchoredSub", "PauseRaceStop", "PauseRaceStopCancel", "PauseRaceSailOn", "ToastRaceBank", "ToastRaceBankSub", "ToastRaceArkIn", "ToastRaceArkInSub", "ToastRaceArkOut", "ToastRaceArkOutSub", "ToastRaceHullLow", "ToastRaceHullLowSub", "ObjectiveRaceGoal", "ObjectiveRaceFigure", "ObjectiveRaceHeld", "ObjectiveRaceCount", "ObjectiveRaceRoute", "ObjectiveRaceStop", "ObjectiveRaceAnchored", "ObjectiveRaceBank", "ObjectiveRaceWaitBank", "ObjectiveRaceHull", "ScoreRaceTitle", "ScoreRaceLostTitle", "ScoreRaceOutTitle", "ScoreRaceNoneTitle", "ScoreRaceStats", "ScoreRaceStanding", "ScoreRaceStandingOut", "ScoreRaceStandingSeparator", "ScoreRaceFinish", "ScoreRaceFinishLine", "ScoreRaceAgain", "ScoreRaceAgainLine",
+]
+
 # Crystal Run's job keys (JobTemplate in VoyageContent.cs): an always-offered job counted from the moment the Ark sails.
 def crystal_run_fields(j):
     return {"Always": bool(j.get("always", False)), "CountsUnderway": bool(j.get("countsUnderway", False)),
@@ -187,7 +192,7 @@ TOKENS = {"from", "to", "about", "pilot", "rival", "n", "kaiju", "relic", "saga"
 SEALED = ("VaultField", "Hoard")
 # A voyage type's own name is never a voyage's title (Docs/Voyages/MILESTONE_2.md section 2).
 TYPE_NAMES = {"salvage", "escort", "escort the ark", "bounty", "hold the core", "piracy", "crystal run", "heist", "leviathan",
-              "lure the leviathan"}
+              "lure the leviathan", "race", "ark race"}
 PORTS = ("Port", "Harbour")
 
 

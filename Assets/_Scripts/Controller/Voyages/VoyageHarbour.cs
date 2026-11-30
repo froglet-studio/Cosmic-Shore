@@ -215,6 +215,33 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>A Race again is in hand: the voyage out ends and the same job sails again, so the voyage scene stays
+        /// (it would otherwise go back to the menu when the harbour stops being under way).</summary>
+        public bool SailingAgain { get; private set; }
+
+        /// <summary>
+        /// Sail <paramref name="job"/> again from the start (the Ark Race's Race again, Docs/Voyages/ARK_RACE.md): the
+        /// voyage out is given up, and once it has ended the job sets sail afresh with <paramref name="squad"/>, as the
+        /// quay launched it.
+        /// </summary>
+        public void SailAgain(VoyageJob job, SavedSquad squad = null)
+        {
+            if (job == null) return;
+            SailingAgain = true;
+            GiveUp("sailing again");
+            StartCoroutine(SailAgainWhenIdle(job, squad));
+        }
+
+        System.Collections.IEnumerator SailAgainWhenIdle(VoyageJob job, SavedSquad squad)
+        {
+            float until = Time.unscaledTime + 10f;
+            while (IsUnderway && Time.unscaledTime < until) yield return null;
+            SailingAgain = false;
+            if (!IsUnderway) SetSail(job, squad);
+            // Nothing sailed: the scene hears it and goes back to the menu.
+            if (!IsUnderway) RaiseChanged();
+        }
+
         /// <summary>Try the Ark escort again at <paramref name="difficulty"/>, once the fallen one has ended.</summary>
         public void TryAgainEscort(int difficulty, string voyageId = null) =>
             StartCoroutine(WhenIdle(() => SetSailEscort(difficulty, _escortSquad, _escortAiLocal, voyageId)));
