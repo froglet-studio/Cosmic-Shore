@@ -21,18 +21,22 @@ namespace CosmicShore.ScriptableObjects
         public string RaceRouteBadlands = "Predator badlands";
         [Tooltip("Ark Race: the kaiju water route's name, for {route}.")]
         public string RaceRouteKaiju = "Kaiju water";
-        [Tooltip("Ark Race: the start panel's kicker. {name} the voyage.")]
-        public string RaceGunKicker = "{name}";
-        [Tooltip("Ark Race: the start panel's line. {to}.")]
-        public string RaceGunLine = "Three Arks, four cells. Most crystals banked at {to} wins.";
-        [Tooltip("Ark Race: the start panel's routes line. {first} {second} {third}.")]
-        public string RaceGunRoutes = "Your routes: {first}, then {second}, then {third}.";
+        [Tooltip("Ark Race: the race's second cell, the safe stop (the voyage page and the chart name it).")]
+        public string RaceCellStop = "Gullfold";
+        [Tooltip("Ark Race: the line under the safe stop on the voyage page.")]
+        public string RaceCellStopLine = "Every Ark stops here for a minute. Nobody can touch her.";
+        [Tooltip("Ark Race: the race's third cell, the stop the squad chooses.")]
+        public string RaceCellChoice = "Hookwater";
+        [Tooltip("Ark Race: the line under the choice stop on the voyage page.")]
+        public string RaceCellChoiceLine = "Stop here from the pause menu, or sail straight through.";
         [Tooltip("Ark Race: the Ready button.")]
         public string RaceReady = "Ready";
         [Tooltip("Ark Race: the Ready button's key.")]
         public string RaceReadyKey = "A";
         [Tooltip("Ark Race: under the panel once you are ready. {count} pilots still to press.")]
         public string RaceReadyWaiting = "Ready. Waiting for {count} more";
+        [Tooltip("Ark Race: the line under the Ready button, as the arcade games'.")]
+        public string RaceReadyHint = "The race starts when every pilot is ready.";
         [Tooltip("Ark Race: shown when the count reaches zero.")]
         public string RaceGo = "GO";
         [Tooltip("Ark Race: a leg begins. {route} the Ark's route on it.")]
@@ -81,6 +85,28 @@ namespace CosmicShore.ScriptableObjects
         public string ToastRaceHullLow = "HULL AT {hull}%";
         [Tooltip("Ark Race: under the hull warning. {line}.")]
         public string ToastRaceHullLowSub = "Below {line}% you are out. Tiger Moth dust grows her plates back.";
+        [Tooltip("Ark Race: the race plate's kicker (top right, every Ark's standing).")]
+        public string RaceBoardKicker = "The race";
+        [Tooltip("Ark Race: your Ark's name on the race plate. {ark}.")]
+        public string RaceBoardYou = "{ark} (you)";
+        [Tooltip("Ark Race: an Ark's crystals banked on the race plate. {hold}.")]
+        public string RaceBoardHold = "{hold}";
+        [Tooltip("Ark Race: an Ark's hull on the race plate. {hull}.")]
+        public string RaceBoardHull = "{hull}%";
+        [Tooltip("Ark Race: an Ark at the line before the gun.")]
+        public string RaceBoardHeld = "At the line";
+        [Tooltip("Ark Race: an Ark sailing in to the first cell. {place}.")]
+        public string RaceBoardRunIn = "To {place}";
+        [Tooltip("Ark Race: an Ark under way. {leg} {route}.")]
+        public string RaceBoardLeg = "Leg {leg} - {route}";
+        [Tooltip("Ark Race: an Ark stopped at the safe cell. {place} {time}.")]
+        public string RaceBoardStop = "Safe at {place} - {time}";
+        [Tooltip("Ark Race: an Ark stopped at the choice cell. {place}.")]
+        public string RaceBoardAnchored = "Stopped at {place}";
+        [Tooltip("Ark Race: an Ark in the last cell. {place}.")]
+        public string RaceBoardIn = "In {place}";
+        [Tooltip("Ark Race: an Ark below the out line.")]
+        public string RaceBoardOut = "Out of the race";
         [Tooltip("Ark Race: the objective box's goal. {to}.")]
         public string ObjectiveRaceGoal = "Bank the most crystals at {to}";
         [Tooltip("Ark Race: the objective strip's figure. {place} your place, {arks} the Arks.")]

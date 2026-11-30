@@ -439,6 +439,36 @@ namespace CosmicShore.UI
                     TemplateText.Fill(r.Kind == VoyageRivalKind.Ark ? _lines.ChartRivalArk : _lines.ChartRunaway, "name", r.Name),
                     RivalLine(r), VoyageHudColors.Threat);
             }
+
+            RaceArks(line, o, mapped);
+        }
+
+        /// <summary>
+        /// An Ark Race's other two Arks (Shombith, 2026-11-30: "the pause menu does not have the UI"): each on the course
+        /// where it has got to, a little off the line so it never hides the squad's own, its mark in its domain's colour,
+        /// its name and where it is beside it. One that is out is drawn faint.
+        /// </summary>
+        void RaceArks(List<VoyageChartLayout.Point> line, in VoyageObjective o, bool mapped)
+        {
+            if (o.RaceStandings == null) return;
+            int side = 0;
+            foreach (var a in o.RaceStandings)
+            {
+                if (a.You || string.IsNullOrEmpty(a.Name)) continue;
+                float bearing = side++ == 0 ? 90f : -90f;
+                var p = VoyageChartLayout.Beside(line, Mathf.Clamp01(a.Progress), bearing, mapped ? 26f : 44f);
+                var at = new Vector2(p.X, p.Y);
+                var ink = a.Out ? VoyageKit.Fade(a.Color, 0.4f) : a.Color;
+                Ring(_chart, at, ArkR * 0.8f, ink, VoyageKit.Fade(_kit.Popup, 0.95f), 2f);
+                var glyph = Glyph(_chart, VoyageGlyph.Shape.Ark, ink);
+                Centre(glyph.rectTransform, at, 18f, 9f);
+                bool leftSide = at.x > ChartX + ChartW - 300f;
+                float x = leftSide ? at.x - 20f - 280f : at.x + 20f;
+                var align = leftSide ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+                float y = bearing > 0f ? at.y - 30f : at.y + 4f;
+                Caption(x, y, 280f, a.Name, ink, align, 14f);
+                Caption(x, y + 16f, 280f, a.Where, a.Out ? ink : VoyageHudColors.Second, align, 13f);
+            }
         }
 
         /// <summary>

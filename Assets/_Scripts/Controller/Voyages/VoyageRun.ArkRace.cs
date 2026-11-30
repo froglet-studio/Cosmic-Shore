@@ -14,11 +14,13 @@ namespace CosmicShore.Gameplay
     /// three Arks, Jade, Ruby and Gold, across four cells (Tollmoor, Gullfold, Hookwater, Gullbone). The rules are
     /// <see cref="VoyageArkRace"/>'s; this is the world they play in:
     /// <list type="bullet">
-    /// <item>After the intro every Ark is held; the pilot presses Ready (<see cref="VoyageArkRaceGun"/>), the count runs
-    /// 5 to 1, and the Arks sail.</item>
+    /// <item>After the intro every Ark and every vessel this machine flies is held still; the pilot presses Ready
+    /// (<see cref="VoyageArkRaceGun"/>, the arcade games' Ready), the count runs 3, 2, 1, GO, and they sail.</item>
     /// <item>Each Ark keeps its own lane and sails a different route on every leg (thicket, predator badlands, kaiju
-    /// water), through that route's hoops (<see cref="RaceGateRing"/>, in the Ark's colour). The route sets the leg's time
-    /// (45 / 40 / 30 s) and the hull sets the pace on it (85 % at the out line, 115 % whole).</item>
+    /// water), through that route's three hoops (<see cref="RaceGateRing"/>, in the Ark's colour; the same count and the
+    /// same spacing for every Ark, <see cref="ArkRaceRoutes.HoopAlong"/>). Every Ark sails at the Ark's own open-water
+    /// speed (Shombith, 2026-11-30: "we need the original ark speed"), times its hull's pace (85 % at the out line, 115 %
+    /// whole); the route's shape makes the thicket the longest way and kaiju water the shortest.</item>
     /// <item>The squad's own route is real: predators on the badlands and the thicket, the kaiju in kaiju water (the
     /// voyage's own raiders and kaiju, <see cref="TickRaiders"/> and <see cref="TickKaiju"/>), flora walls and loose
     /// crystals in the thicket. The other two Arks' squads are simulated: their hauls and the bites their routes take out
@@ -41,15 +43,13 @@ namespace CosmicShore.Gameplay
         /// <summary>Each cell of the race by its index (0 Tollmoor), as the corridor stands it.</summary>
         readonly Dictionary<int, Vector3> _raceCentres = new();
 
-        // The AI Arks' courses: the leg each sails, its waypoints (the route's hoops, then its stop in the next cell), the
-        // next waypoint, and the flat speed for the leg at a whole-hull pace.
+        // The AI Arks' courses: the leg each sails, its waypoints (on the first leg the run in to its place in Tollmoor,
+        // then the route's hoops, then its stop in the next cell) and the next waypoint.
         readonly int[] _raceLeg = { -1, -1, -1 };
         readonly List<Vector3>[] _raceCourse = { new(), new(), new() };
         readonly int[] _raceNext = new int[ArkRaceRoutes.Arks];
-        readonly float[] _raceLegSpeed = new float[ArkRaceRoutes.Arks];
-        // The first leg opens with the run in to Tollmoor (the corridor's first cell lies out of the home cell): that
-        // waypoint is sailed at the Ark's own speed, the same for all three, before the route's hoops begin.
-        readonly bool[] _raceRunIn = new bool[ArkRaceRoutes.Arks];
+        // Each Ark's hoops standing now: raised as it leaves a cell, struck as it reaches the next.
+        readonly List<RaceGateRing>[] _raceRingsOf = { new(), new(), new() };
         readonly float[] _raceHaul = new float[ArkRaceRoutes.Arks];
         readonly float[] _raceNextBite = new float[ArkRaceRoutes.Arks];
         readonly bool[] _raceKaijuBit = new bool[ArkRaceRoutes.Arks];
@@ -57,15 +57,16 @@ namespace CosmicShore.Gameplay
         readonly bool[] _raceOutToasted = new bool[ArkRaceRoutes.Arks];
         readonly bool[] _raceInToasted = new bool[ArkRaceRoutes.Arks];
 
-        // The squad's own Ark: the hoops of the leg it sails, the next one, and the leg's flat speed at a whole-hull pace.
+        // The squad's own Ark: the hoops of the leg it sails and the next one, and the last leg it finished (a leg is
+        // laid once: the corridor still aims at the cell the Ark lies anchored in, and that leg is sailed).
         readonly List<Vector3> _ownHoops = new();
-        int _ownHoopLeg = -1, _ownHoopNext;
-        float _ownLegSpeed;
-        Vector3 _ownLegEnd;
+        int _ownHoopLeg = -1, _ownHoopNext, _ownLegDone = -1;
 
-        readonly List<RaceGateRing> _raceRings = new();
+        // The vessels this machine flies, held still from the intro's end to GO, and whether an AI was flying each.
+        readonly List<(IVesselStatus status, bool ai, ArkEscortPilot escort)> _raceHeld = new();
         readonly List<Prism> _racePlates = new();
         VoyageArkRaceGun _raceGun;
+        readonly VoyageRaceArkFix[] _raceFixes = new VoyageRaceArkFix[ArkRaceRoutes.Arks];
         CancellationTokenSource _raceCts;
         float _raceNextTick;
         int _raceCountShown = -1;
@@ -174,39 +175,44 @@ namespace CosmicShore.Gameplay
 
         float RaceMembrane => CellConveyor.MembraneRadiusFloor * Mathf.Max(1f, _arkCfg?.CellScale ?? 1f);
 
-        float RaceRunInSpeed => Mathf.Max(1f, _arkCfg?.ArkSpeed ?? 60f);
+        /// <summary>Every Ark's speed in the race at a pace of 1: the Ark's own open-water speed (the Arkway's cruise, its
+        /// speed before a named voyage's cell clock slows it, times its cruise factor), the same for all three.</summary>
+        float RaceSpeed
+        {
+            get
+            {
+                float speed = _baseArkSpeed > 0f ? _baseArkSpeed : _arkCfg?.ArkSpeed ?? 20f;
+                return Mathf.Max(1f, speed * Mathf.Max(1f, _arkCfg?.ArkCruiseSpeedFactor ?? 1f));
+            }
+        }
 
         float HoopRadius => HullHalfLength * (_def ? _def.RaceHoopMouth : 2.2f);
 
         // ── Hoops ────────────────────────────────────────────────────────────
 
-        /// <summary>A route's hoops on the leg from <paramref name="a"/> to <paramref name="b"/>: spread through the open
-        /// water between the two membranes, off the line by the route's bend on alternating sides (the thicket's wind
-        /// round its flora walls, kaiju water's run nearly straight).</summary>
+        /// <summary>A route's three hoops on the leg from <paramref name="a"/> to <paramref name="b"/> (each a cell's
+        /// centre, or an Ark's place in it on its lane): a quarter, a half and three quarters of the way, off the lane by
+        /// the route's shape (<see cref="ArkRaceRoutes.HoopSide"/>) times its bend. The same for every Ark.</summary>
         void LayHoops(ArkRaceRoute route, Vector3 a, Vector3 b, List<Vector3> into)
         {
             into.Clear();
-            var (n, bend) = _def.RaceHoops(route);
             Vector3 along = b - a;
             float length = along.magnitude;
-            if (length < 1f || n <= 0) return;
-            Vector3 dir = along / length;
-            Vector3 side = RaceSide(dir);
-            // Out of both membranes when the water between them is wide enough; else the middle of the leg.
-            float t0 = (RaceMembrane * 0.9f) / length, t1 = 1f - t0;
-            if (t1 - t0 < 0.2f) { t0 = 0.2f; t1 = 0.8f; }
-            for (int k = 0; k < n; k++)
-            {
-                float t = n == 1 ? 0.5f : Mathf.Lerp(t0, t1, k / (float)(n - 1));
-                float off = bend * (k % 2 == 0 ? -1f : 1f);
-                into.Add(a + dir * (length * t) + side * off);
-            }
+            if (length < 1f) return;
+            Vector3 side = RaceSide(along / length);
+            float bend = _def.RaceBend(route);
+            for (int k = 0; k < ArkRaceRoutes.HoopsPerLeg; k++)
+                into.Add(a + along * ArkRaceRoutes.HoopAlong(k) + side * (bend * ArkRaceRoutes.HoopSide(route, k)));
         }
 
-        /// <summary>The rings of a course, in <paramref name="domain"/>'s colour, each facing the way the course runs.</summary>
-        void RaiseRings(List<Vector3> course, Vector3 from, Vector3 to, Domains domain)
+        /// <summary>Ark <paramref name="ark"/>'s rings for a course, in its colour, each facing the way the course runs
+        /// (the rings of its last leg struck first).</summary>
+        void RaiseRings(int ark, List<Vector3> course, Vector3 from, Vector3 to)
         {
+            StrikeRings(ark);
             var theme = ToyFactory.Theme(_context);
+            var domain = _arkRace.Arks[ark].Domain;
+            var rings = _raceRingsOf[ark];
             for (int k = 0; k < course.Count; k++)
             {
                 Vector3 prev = k == 0 ? from : course[k - 1];
@@ -215,21 +221,18 @@ namespace CosmicShore.Gameplay
                 var go = new GameObject($"RaceHoop {domain} {k}");
                 go.transform.SetParent(_root, false);
                 var ring = go.AddComponent<RaceGateRing>();
-                ring.Build(_raceRings.Count, new RaceGate(course[k], axis, HoopRadius), theme, 0.6f, null, domain);
-                _raceRings.Add(ring);
+                ring.Build(k, new RaceGate(course[k], axis, HoopRadius), theme, 0.6f, null, domain);
+                rings.Add(ring);
             }
         }
 
-        static float PathLength(Vector3 from, List<Vector3> via, Vector3 to)
+        /// <summary>Ark <paramref name="ark"/>'s rings wither away (it reached the cell they led to).</summary>
+        void StrikeRings(int ark, float seconds = 1.5f)
         {
-            float d = 0f;
-            Vector3 at = from;
-            foreach (var p in via)
-            {
-                d += Vector3.Distance(at, p);
-                at = p;
-            }
-            return d + Vector3.Distance(at, to);
+            var rings = _raceRingsOf[ark];
+            foreach (var ring in rings)
+                if (ring) ring.Retire(seconds);
+            rings.Clear();
         }
 
         /// <summary>Passed a hoop: beyond its plane (the way the course runs), or inside its mouth.</summary>
@@ -241,19 +244,18 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>The squad's Ark's course (<see cref="ArkwayRun.SteerVia"/>): through its route's hoops for the leg
-        /// it sails, then on to the cell's centre, at the route's speed times its hull's pace. Null leaves the corridor's
-        /// own aim (held, before Tollmoor, the race decided).</summary>
+        /// it sails, then on to the cell's centre, at the race's speed times its hull's pace. Null leaves the corridor's
+        /// own aim (held, the race decided).</summary>
         (Vector3 at, float speed)? RaceSteer(Vector3 arkAt, Vector3 target)
         {
             if (!ArkRaceOn || !_arkRace.Moving || !_def) return null;
             int targetIndex = LegCell(out _) - 1;   // the cell the corridor sails for, from 0
             int leg = targetIndex - 1;
-            float pace = Mathf.Max(0.1f, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
-            // The run in to Tollmoor, at the Ark's own speed (the other two sail theirs at the same).
-            if (targetIndex == 0) return (target, Mathf.Max(1f, RaceRunInSpeed * pace));
-            if (leg < 0 || leg >= ArkRaceRoutes.Legs) return null;
-            if (leg != _ownHoopLeg) BeginOwnLeg(leg, arkAt, target);
-            _ownLegEnd = target;
+            float speed = Mathf.Max(1f, RaceSpeed * Mathf.Max(0.1f, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull)));
+            // The run in to Tollmoor (the other two sail theirs at the same speed), and the cell she lies in once a leg is
+            // done: straight for the centre.
+            if (targetIndex <= 0 || leg <= _ownLegDone || leg >= ArkRaceRoutes.Legs) return (target, speed);
+            if (leg != _ownHoopLeg) BeginOwnLeg(leg, RaceCentre(leg), target);
             while (_ownHoopNext < _ownHoops.Count)
             {
                 Vector3 from = _ownHoopNext == 0 ? RaceCentre(leg) : _ownHoops[_ownHoopNext - 1];
@@ -261,20 +263,18 @@ namespace CosmicShore.Gameplay
                 if (!PassedHoop(arkAt, _ownHoops[_ownHoopNext], from, next)) break;
                 _ownHoopNext++;
             }
-            float speed = Mathf.Max(1f, _ownLegSpeed * pace);
             return (_ownHoopNext < _ownHoops.Count ? _ownHoops[_ownHoopNext] : target, speed);
         }
 
-        /// <summary>The squad's Ark leaves for its next cell: its route's hoops are raised and the leg's speed is set so
-        /// the route takes its own time (thicket 45 s, badlands 40 s, kaiju water 30 s) at a whole-hull pace of 1.</summary>
+        /// <summary>The squad's Ark leaves for its next cell: its route's three hoops are raised on the line from the cell
+        /// it leaves to the next, and the thicket's walls planted.</summary>
         void BeginOwnLeg(int leg, Vector3 from, Vector3 to)
         {
             _ownHoopLeg = leg;
             _ownHoopNext = 0;
             var route = _arkRace.RouteOf(_raceYou, leg);
             LayHoops(route, from, to, _ownHoops);
-            RaiseRings(_ownHoops, from, to, _arkRace.Arks[_raceYou].Domain);
-            _ownLegSpeed = PathLength(from, _ownHoops, to) / Mathf.Max(5f, _arkRace.Plan.SecondsOf(route));
+            RaiseRings(_raceYou, _ownHoops, from, to);
             if (route == ArkRaceRoute.Thicket) PlantThicket(_ownHoops, from, to, leg);
             if (Lines == null) return;
             VoyageToasts.Show(_sea, route == ArkRaceRoute.KaijuWater ? ArkwayVoyageHud.Mood.Threat : ArkwayVoyageHud.Mood.Event,
@@ -383,19 +383,15 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>Held: once the intro is over, the stick is held and the Ready band waits for the press.</summary>
+        /// <summary>Held: once the intro is over, the stick and every vessel this machine flies are held still, and the
+        /// Ready button waits for the press.</summary>
         void TickRaceHeld()
         {
             if (_intro) return;
             HoldRaceInput();
+            HoldRaceVessels();
             if (_raceGun || Lines == null) return;
-            var job = _arkRaceJob;
-            string routes = TemplateText.Fill(Lines.RaceGunRoutes,
-                "first", RouteName(_arkRace.RouteOf(_raceYou, 0)), "second", RouteName(_arkRace.RouteOf(_raceYou, 1)),
-                "third", RouteName(_arkRace.RouteOf(_raceYou, 2)));
-            _raceGun = VoyageArkRaceGun.Open(_root, Lines,
-                TemplateText.Fill(Lines.RaceGunKicker, "name", (job?.Title ?? string.Empty).ToUpperInvariant()),
-                TemplateText.Fill(Lines.RaceGunLine, "to", PlaceName(job?.To)), routes, PressReady);
+            _raceGun = VoyageArkRaceGun.Open(_root, Lines, PressReady);
         }
 
         void PressReady()
@@ -413,7 +409,7 @@ namespace CosmicShore.Gameplay
             int left = Mathf.CeilToInt(_arkRace.CountdownLeft);
             if (left == _raceCountShown) return;
             _raceCountShown = left;
-            if (_raceGun) _raceGun.Count(left.ToString());
+            if (_raceGun && left > 0) _raceGun.Count(left.ToString(), go: false);
             if (_def) VoyageToasts.PlayUi(_def.ArkHornSound);
         }
 
@@ -422,14 +418,53 @@ namespace CosmicShore.Gameplay
         {
             if (_raceGun)
             {
-                _raceGun.Count(Lines?.RaceGo ?? string.Empty);
+                _raceGun.Count(Lines?.RaceGo ?? string.Empty, go: true);
                 var gun = _raceGun;
                 _raceGun = null;
-                Destroy(gun.gameObject, 0.8f);
+                Destroy(gun.gameObject, 1.1f);
             }
             ReleaseRaceInput();
+            ReleaseRaceVessels();
             var own = Ark;
             if (own) own.SetUnderway(true);
+        }
+
+        /// <summary>
+        /// Every vessel this machine flies (the pilot's own and, on the host, the AI wingmates) stays where the intro left
+        /// it until GO (Shombith, 2026-11-30: "the vessel is moving before the ready button is pressed"): held stationary,
+        /// an AI flying it waiting, the way the Ark's launch holds them (<see cref="ArkSortie"/>). Pausing the stick alone
+        /// left the vessel flying on at its speed. A wingmate that joins later is held on the next tick.
+        /// </summary>
+        void HoldRaceVessels()
+        {
+            HoldRaceVessel(LocalVessel());
+            foreach (var w in _wingmates) HoldRaceVessel(Alive(w));
+        }
+
+        void HoldRaceVessel(IVesselStatus status)
+        {
+            if (status?.Vessel == null || !status.Transform || !ArkSortie.Moves(status)) return;
+            foreach (var held in _raceHeld)
+                if (ReferenceEquals(held.status, status)) return;
+            bool ai = status.AutoPilotEnabled;
+            if (ai) status.Vessel.ToggleAIPilot(false);
+            if (status.Transform.TryGetComponent(out ArkEscortPilot escort) && escort.enabled) escort.enabled = false;
+            else escort = null;
+            status.IsStationary = true;
+            _raceHeld.Add((status, ai, escort));
+        }
+
+        /// <summary>GO (or the race cleared): every held vessel flies again, its AI and escort role back.</summary>
+        void ReleaseRaceVessels()
+        {
+            foreach (var (status, ai, escort) in _raceHeld)
+            {
+                if (status?.Vessel == null || status is Object uo && !uo) continue;
+                status.IsStationary = false;
+                if (escort) escort.enabled = true;
+                if (ai) status.Vessel.ToggleAIPilot(true);
+            }
+            _raceHeld.Clear();
         }
 
         void HoldRaceInput()
@@ -488,16 +523,15 @@ namespace CosmicShore.Gameplay
                 _raceLeg[i] = e.Leg;
                 if (e.Leg >= ArkRaceRoutes.Legs) return;
                 Vector3 c0 = RaceCentre(e.Leg), c1 = RaceCentre(e.Leg + 1);
-                // The first leg starts with the run in to her place in Tollmoor; a later one from where she lies.
-                _raceRunIn[i] = e.Leg == 0;
-                Vector3 a = _raceRunIn[i] ? c0 + RaceSide(c1 - c0) * _raceLateral[i] : ark.Position;
+                // Her lane, from her place in the cell she leaves to her place in the next; the first leg starts with the
+                // run in to her place in Tollmoor.
+                Vector3 a = c0 + RaceSide(c1 - c0) * _raceLateral[i];
                 Vector3 b = c1 + RaceSide(c1 - c0) * _raceLateral[i];
                 var route = _arkRace.RouteOf(i, e.Leg);
                 LayHoops(route, a, b, _raceCourse[i]);
-                RaiseRings(_raceCourse[i], a, b, e.Domain);
-                _raceLegSpeed[i] = PathLength(a, _raceCourse[i], b) / Mathf.Max(5f, _arkRace.Plan.SecondsOf(route));
+                RaiseRings(i, _raceCourse[i], a, b);
                 _raceCourse[i].Add(b);
-                if (_raceRunIn[i]) _raceCourse[i].Insert(0, a);
+                if (e.Leg == 0) _raceCourse[i].Insert(0, a);
                 _raceNext[i] = 0;
                 _raceKaijuBit[i] = false;
                 _raceNextBite[i] = Time.time + BitePeriod(route) * Random.Range(0.5f, 1f);
@@ -520,8 +554,7 @@ namespace CosmicShore.Gameplay
                 ArriveRaceArk(i, e.Leg + 1);
                 return;
             }
-            if (n > 0) _raceRunIn[i] = false;
-            float v = Mathf.Max(1f, (_raceRunIn[i] ? RaceRunInSpeed : _raceLegSpeed[i]) * pace);
+            float v = Mathf.Max(1f, RaceSpeed * pace);
             ark.SetSpeedProfile(v, v, 0f);
             ark.SetDestination(course[n]);
             if (!ark.IsUnderway) ark.SetUnderway(true);
@@ -571,6 +604,7 @@ namespace CosmicShore.Gameplay
             var ark = _raceArks[i];
             bool opened = _arkRace.Arrive(i, cell);
             _raceCourse[i].Clear();
+            StrikeRings(i);
             if (ark) ark.SetUnderway(false);
             if (opened) BankOpened(i);
             else if (cell == VoyageArkRace.FinishCell) ArkIn(i);
@@ -653,8 +687,10 @@ namespace CosmicShore.Gameplay
             int cell = LegCell(out _) - 1;
             if (cell <= 0) return 0f;   // Tollmoor: the start
             bool opened = _arkRace.Arrive(_raceYou, cell);
+            _ownLegDone = Mathf.Max(_ownLegDone, cell - 1);
             _ownHoopLeg = -1;
             _ownHoops.Clear();
+            StrikeRings(_raceYou);
             var mood = ArkwayVoyageHud.Mood.Event;
             switch (cell)
             {
@@ -807,11 +843,12 @@ namespace CosmicShore.Gameplay
             }
             if (_raceGun) _raceGun.Close();
             _raceGun = null;
-            foreach (var ring in _raceRings)
-                if (ring) Destroy(ring.gameObject);
-            _raceRings.Clear();
+            ReleaseRaceVessels();
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
             {
+                foreach (var ring in _raceRingsOf[i])
+                    if (ring) Destroy(ring.gameObject);
+                _raceRingsOf[i].Clear();
                 if (i != _raceYou && _raceArks[i]) _raceArks[i].RetireAsync(this.GetCancellationTokenOnDestroy()).Forget();
                 _raceArks[i] = null;
                 _raceLeg[i] = -1;
@@ -819,7 +856,6 @@ namespace CosmicShore.Gameplay
                 _raceNext[i] = 0;
                 _raceHaul[i] = 0f;
                 _raceKaijuBit[i] = false;
-                _raceRunIn[i] = false;
                 _raceWalled[i] = false;
                 _raceOutToasted[i] = false;
                 _raceInToasted[i] = false;
@@ -828,12 +864,82 @@ namespace CosmicShore.Gameplay
             _ownHoops.Clear();
             _ownHoopLeg = -1;
             _ownHoopNext = 0;
+            _ownLegDone = -1;
             _racePlates.Clear();
             _raceHookOrder = false;
             _raceHullWarned = false;
             _raceCountShown = -1;
             _arkRace = null;
             _arkRaceJob = null;
+        }
+
+        // ── The objective box, the race plate and the pause chart ────────────
+
+        /// <summary>Ark <paramref name="i"/> as the race plate and the pause chart show it.</summary>
+        VoyageRaceArkFix RaceFix(int i, VoyageJob job)
+        {
+            var e = _arkRace.Arks[i];
+            string name = ArkName(i);
+            if (i == _raceYou && Lines != null) name = TemplateText.Fill(Lines.RaceBoardYou, "ark", name);
+            return new VoyageRaceArkFix
+            {
+                Name = name,
+                Color = ToyFactory.DomainAccentColor(ToyFactory.Theme(_context), e.Domain),
+                You = i == _raceYou,
+                Out = e.Out,
+                Finished = e.Finished,
+                Hull = i == _raceYou && Ark ? Ark.HealthFraction : e.Hull,
+                Hold = i == _raceYou ? _raid.Total : e.Hold,
+                Where = RaceWhere(i, job),
+                Progress = RaceProgress(i),
+            };
+        }
+
+        string RaceWhere(int i, VoyageJob job)
+        {
+            if (Lines == null) return string.Empty;
+            var e = _arkRace.Arks[i];
+            if (e.Out) return Lines.RaceBoardOut;
+            if (!_arkRace.Moving && !e.Finished) return Lines.RaceBoardHeld;
+            if (e.Finished) return TemplateText.Fill(Lines.RaceBoardIn, "place", PlaceName(job?.To));
+            if (e.StopLeft > 0f)
+                return TemplateText.Fill(Lines.RaceBoardStop, "place", Lines.RaceCellStop, "time", VoyageHudColors.Clock(e.StopLeft));
+            if (e.Anchored) return TemplateText.Fill(Lines.RaceBoardAnchored, "place", Lines.RaceCellChoice);
+            if (RaceRunningIn(i)) return TemplateText.Fill(Lines.RaceBoardRunIn, "place", PlaceName(_def ? _def.RaceStart : null));
+            return TemplateText.Fill(Lines.RaceBoardLeg, "leg", Mathf.Clamp(e.Leg + 1, 1, ArkRaceRoutes.Legs).ToString(),
+                "route", RouteName(_arkRace.RouteOf(i, Mathf.Min(e.Leg, ArkRaceRoutes.Legs - 1))));
+        }
+
+        /// <summary>Still sailing in to Tollmoor, before the first leg's hoops.</summary>
+        bool RaceRunningIn(int i)
+        {
+            if (_arkRace.Arks[i].Leg != 0) return false;
+            if (i == _raceYou) return LegCell(out _) - 1 <= 0;
+            return _raceLeg[i] == 0 && _raceNext[i] == 0 && _raceCourse[i].Count > ArkRaceRoutes.HoopsPerLeg + 1;
+        }
+
+        /// <summary>How far along the course Ark <paramref name="i"/> is, as the course fix measures the squad's own: the
+        /// cell it is bound for and how near its core.</summary>
+        float RaceProgress(int i)
+        {
+            const int cells = ArkRaceRoutes.Legs + 1;
+            if (i == _raceYou) return TryGetCourseFix(out var fix) ? fix.Progress : 0f;
+            var e = _arkRace.Arks[i];
+            var ark = _raceArks[i];
+            if (e.Finished) return 1f;
+            int target = e.Out || e.StopLeft > 0f || e.Anchored ? e.Cell
+                : !_arkRace.Moving || RaceRunningIn(i) ? 0 : Mathf.Min(e.Leg + 1, ArkRaceRoutes.Legs);
+            float within = 1f;
+            if (ark && _arkCfg != null)
+            {
+                float spacing = CellConveyor.CellSpacingFor(CellConveyor.MembraneRadiusFloor, Mathf.Max(1f, _arkCfg.CellScale),
+                    _arkCfg.CellGap);
+                Vector3 c = RaceCentre(target);
+                Vector3 along = target < ArkRaceRoutes.Legs ? RaceCentre(target + 1) - c : c - RaceCentre(target - 1);
+                Vector3 lane = c + RaceSide(along) * _raceLateral[i];
+                within = 1f - Mathf.Clamp01(Vector3.Distance(ark.Position, lane) / Mathf.Max(1f, spacing));
+            }
+            return VoyageCourseFix.ProgressOf(target + 1, cells, within);
         }
 
         // ── The objective box ────────────────────────────────────────────────
@@ -847,7 +953,11 @@ namespace CosmicShore.Gameplay
             if (_arkRace == null || Lines == null) return;
             var standings = _arkRace.Standings();
             for (int k = 0; k < standings.Count; k++)
+            {
                 if (standings[k].Index == _raceYou) objective.RacePlace = k + 1;
+                if (k < _raceFixes.Length) _raceFixes[k] = RaceFix(standings[k].Index, job);
+            }
+            objective.RaceStandings = _raceFixes;
             var e = _arkRace.Arks[_raceYou];
             string hold = _raid.Total.ToString();
             objective.RaceThreat = false;

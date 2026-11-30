@@ -1827,7 +1827,7 @@
   {
    "id": "voyage.race.tollmoor",
    "type": "job.race.ark",
-   "name": "The Tollmoor Crossing",
+   "name": "The Gullbone Cup",
    "from": "",
    "to": "loc.gullbone",
    "difficulty": 5,
@@ -1952,22 +1952,6 @@
  ],
  "voyageTypes": [
   {
-   "type": "job.salvage.drift",
-   "giver": "pilot.callsign.galleon",
-   "say": "The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.",
-   "lore": "When an Ark goes down, her hold bursts and her crystal drifts loose through the cells for days. Ours is nearly dry, and that drift is the only fuel nobody owns. Fly in, take every loose crystal you can reach, and bring it to the Ark before something with teeth takes it from you.",
-   "keen": [
-    "Pirate",
-    "Gatherer",
-    "Thief"
-   ],
-   "reluctant": [
-    "Aristocrat",
-    "Priest"
-   ],
-   "refuse": []
-  },
-  {
    "type": "job.race.ark",
    "giver": "pilot.callsign.zodiac",
    "say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
@@ -1982,6 +1966,22 @@
    ],
    "refuse": [],
    "onBoard": true
+  },
+  {
+   "type": "job.salvage.drift",
+   "giver": "pilot.callsign.galleon",
+   "say": "The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.",
+   "lore": "When an Ark goes down, her hold bursts and her crystal drifts loose through the cells for days. Ours is nearly dry, and that drift is the only fuel nobody owns. Fly in, take every loose crystal you can reach, and bring it to the Ark before something with teeth takes it from you.",
+   "keen": [
+    "Pirate",
+    "Gatherer",
+    "Thief"
+   ],
+   "reluctant": [
+    "Aristocrat",
+    "Priest"
+   ],
+   "refuse": []
   },
   {
    "type": "escort",
@@ -3809,13 +3809,26 @@
   "RaceRouteThicket": "The thicket",
   "RaceRouteBadlands": "Predator badlands",
   "RaceRouteKaiju": "Kaiju water",
-  "RaceGunKicker": "{name}",
-  "RaceGunLine": "Three Arks, four cells. Most crystals banked at {to} wins.",
-  "RaceGunRoutes": "Your routes: {first}, then {second}, then {third}.",
+  "RaceCellStop": "Gullfold",
+  "RaceCellStopLine": "Every Ark stops here for a minute. Nobody can touch her.",
+  "RaceCellChoice": "Hookwater",
+  "RaceCellChoiceLine": "Stop here from the pause menu, or sail straight through.",
   "RaceReady": "Ready",
   "RaceReadyKey": "A",
   "RaceReadyWaiting": "Ready. Waiting for {count} more",
   "RaceGo": "GO",
+  "RaceReadyHint": "The race starts when every pilot is ready.",
+  "RaceBoardKicker": "The race",
+  "RaceBoardYou": "{ark} (you)",
+  "RaceBoardHold": "{hold}",
+  "RaceBoardHull": "{hull}%",
+  "RaceBoardHeld": "At the line",
+  "RaceBoardRunIn": "To {place}",
+  "RaceBoardLeg": "Leg {leg} - {route}",
+  "RaceBoardStop": "Safe at {place} - {time}",
+  "RaceBoardAnchored": "Stopped at {place}",
+  "RaceBoardIn": "In {place}",
+  "RaceBoardOut": "Out of the race",
   "ToastRaceLeg": "{route}",
   "ToastRaceThicketSub": "Wind through the hoops round the flora walls. Cut the crystals out of the wall.",
   "ToastRaceBadlandsSub": "Predators come for the hull the whole way across.",

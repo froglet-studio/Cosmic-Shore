@@ -20,7 +20,7 @@ namespace CosmicShore.Tests
         static VoyageArkRacePlan Plan() => new()
         {
             CountdownSeconds = 5f, StopSeconds = 60f, BankSeconds = 60f, OutLine = 0.25f,
-            PaceAtOutLine = 0.85f, PaceAtFull = 1.15f, ThicketSeconds = 45f, BadlandsSeconds = 40f, KaijuSeconds = 30f,
+            PaceAtOutLine = 0.85f, PaceAtFull = 1.15f,
         };
 
         static VoyageArkRace Started(int seed = 7)
@@ -145,19 +145,38 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void ARouteTakesItsOwnTimeAndEveryArkSailsTheSameInAll()
+        public void EveryLegHasThreeEvenHoopsAndTheThicketIsTheLongestWay()
         {
-            var p = Plan();
-            Assert.AreEqual(45f, p.SecondsOf(ArkRaceRoute.Thicket));
-            Assert.AreEqual(40f, p.SecondsOf(ArkRaceRoute.Badlands));
-            Assert.AreEqual(30f, p.SecondsOf(ArkRaceRoute.KaijuWater));
-            var r = new VoyageArkRace(p, Three, 0, 3);
-            for (int ark = 0; ark < 3; ark++)
+            Assert.AreEqual(3, ArkRaceRoutes.HoopsPerLeg);
+            Assert.AreEqual(0.25f, ArkRaceRoutes.HoopAlong(0), 1e-5f);
+            Assert.AreEqual(0.5f, ArkRaceRoutes.HoopAlong(1), 1e-5f);
+            Assert.AreEqual(0.75f, ArkRaceRoutes.HoopAlong(2), 1e-5f);
+            for (int k = 0; k < 3; k++) Assert.AreEqual(0f, ArkRaceRoutes.HoopSide(ArkRaceRoute.KaijuWater, k), "kaiju water runs straight");
+            Assert.Less(ArkRaceRoutes.HoopSide(ArkRaceRoute.Thicket, 0) * ArkRaceRoutes.HoopSide(ArkRaceRoute.Thicket, 1), 0f,
+                "the thicket zigzags");
+            Assert.Greater(ArkRaceRoutes.HoopSide(ArkRaceRoute.Badlands, 1), ArkRaceRoutes.HoopSide(ArkRaceRoute.Badlands, 0),
+                "the badlands bend in one arc");
+
+            // The same bend on every route: at one speed the thicket takes longest and kaiju water least.
+            float thicket = Way(ArkRaceRoute.Thicket), badlands = Way(ArkRaceRoute.Badlands), kaiju = Way(ArkRaceRoute.KaijuWater);
+            Assert.Greater(thicket, badlands);
+            Assert.Greater(badlands, kaiju);
+            Assert.AreEqual(1000f, kaiju, 1e-3f);
+        }
+
+        static float Way(ArkRaceRoute route)
+        {
+            const float length = 1000f, bend = 200f;
+            float x = 0f, y = 0f, d = 0f;
+            for (int k = 0; k <= ArkRaceRoutes.HoopsPerLeg; k++)
             {
-                float total = 0f;
-                for (int leg = 0; leg < 3; leg++) total += p.SecondsOf(r.RouteOf(ark, leg));
-                Assert.AreEqual(115f, total, 1e-4f, "every Ark's three legs add up to the same");
+                float nx = k < ArkRaceRoutes.HoopsPerLeg ? ArkRaceRoutes.HoopAlong(k) * length : length;
+                float ny = k < ArkRaceRoutes.HoopsPerLeg ? ArkRaceRoutes.HoopSide(route, k) * bend : 0f;
+                d += (float)System.Math.Sqrt((nx - x) * (nx - x) + (ny - y) * (ny - y));
+                x = nx;
+                y = ny;
             }
+            return d;
         }
 
         [Test]
@@ -213,11 +232,13 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheTollmoorCrossingIsTheRace()
+        public void TheGullboneCupIsTheRaceAndTheFirstType()
         {
             var c = VoyageDepthHarness.LoadShippedContent();
             var v = c.Voyages.FirstOrDefault(x => x.Id == "voyage.race.tollmoor");
-            Assert.IsNotNull(v, "The Tollmoor Crossing is in the Codex");
+            Assert.IsNotNull(v, "the race is in the Codex");
+            Assert.AreEqual("The Gullbone Cup", v.Name, "Shombith, 2026-11-30: not The Tollmoor Crossing");
+            Assert.AreEqual(RaceType, c.VoyageTypes[0].Type, "the race is the quay's first card");
             Assert.AreEqual(RaceType, v.Type);
             Assert.AreEqual(4, v.Cells, "Tollmoor, Gullfold, Hookwater, Gullbone");
             Assert.IsNotNull(c.VoyageType(RaceType), "the race has a giver");
