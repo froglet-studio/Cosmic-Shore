@@ -227,6 +227,12 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
 - The Rider folder error on Yash's machine (E-15034bdc73) came back after the 11-22 marking: seen up to 11-27, 57
   sightings. Why the setting returned is not known. On 12-01 the script editor is none, the folder and Rider's
   install registration are gone, and an editor start plus a recompile were read clean from the log. Marked again.
+- Noise cut (`2db822d8a2`): `BugLedgerNoise` makes the ledger skip errors no game change can fix (one computer's
+  video codec, Unity's "fix the compiler errors" notice, the Android device tool, a dead Rider folder, the unity
+  CLI's bridge and eval; it replaces the eval-only check above, which missed the bridge's own frames). 66 open
+  issues of those kinds are marked against it, 62 of them Garrett's video files from 11-05. Ledger after it: 132
+  open that were seen since 11-01, 92 being checked. Its 15 cases pass against the shipped file outside Unity;
+  `BugLedgerNoiseTests` was not run in the Test Runner.
 
 ### 2026-11-29 (daily sweep)
 
