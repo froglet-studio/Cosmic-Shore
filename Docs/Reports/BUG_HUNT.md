@@ -213,6 +213,21 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
+### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
+
+Ledger after it: 198 open that were seen since 11-01, 26 being checked. The month's open errors by cause are on
+[Open Errors, November](https://claude.ai/artifact/UWuLzVxvjRSQz5YKowwAsp) (Yash's page, private until shared).
+
+- The offline "StartHost threw: port in use" and "StartHost failed" issues (E-ba3a604f7b, E-d369a5da76, E-6f8a396c25,
+  E-e6f444fe2c) were not the offline port fix of `475c34feb7` failing. They are `OfflineSessionTests.Case7`'s
+  expected errors: a session ran the test by reflection through the unity CLI's `eval`, so the stack had no Test
+  Runner frame and the ledger filed them. Fixed in `77ec1853a2`: `BugLedger.OnLogMessage` skips a stack that comes
+  from an eval. 16 open issues carried an eval frame and are marked against it. The filter was not exercised by
+  raising an error from an eval.
+- The Rider folder error on Yash's machine (E-15034bdc73) came back after the 11-22 marking: seen up to 11-27, 57
+  sightings. Why the setting returned is not known. On 12-01 the script editor is none, the folder and Rider's
+  install registration are gone, and an editor start plus a recompile were read clean from the log. Marked again.
+
 ### 2026-11-29 (daily sweep)
 
 - **E-3c78325323** "OutOfMemoryException: Out of memory" in `VertexHelper.AddVert` from
