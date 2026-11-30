@@ -2963,6 +2963,18 @@ MonoBehaviour:
       MovedLine: 'The {kaiju} has moved its lair to {about}.'
       FelledLine: 'The {kaiju} broke at {about}. The next one will be worse: the sea remembers how it died.'
     VoyageTypes:
+    - Type: job.race.ark
+      Giver: pilot.callsign.zodiac
+      Say: Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.
+      Lore: 'The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.'
+      Keen:
+      - 11
+      - 4
+      Reluctant:
+      - 13
+      - 15
+      Refuse: []
+      OnBoard: 1
     - Type: job.salvage.drift
       Giver: pilot.callsign.galleon
       Say: The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.
@@ -2976,18 +2988,6 @@ MonoBehaviour:
       - 15
       Refuse: []
       OnBoard: 0
-    - Type: job.race.ark
-      Giver: pilot.callsign.zodiac
-      Say: Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.
-      Lore: 'The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.'
-      Keen:
-      - 11
-      - 4
-      Reluctant:
-      - 13
-      - 15
-      Refuse: []
-      OnBoard: 1
     - Type: escort
       Giver: pilot.callsign.wingman
       Say: I don't need you to win anything out there. I need her hull green when we dock.
@@ -3123,7 +3123,7 @@ MonoBehaviour:
       Rival: 
     - Id: voyage.race.tollmoor
       Type: job.race.ark
-      Name: The Tollmoor Crossing
+      Name: The Gullbone Cup
       From: 
       To: loc.gullbone
       Difficulty: 5
@@ -4050,19 +4050,33 @@ MonoBehaviour:
     ScoreLeviathanLostTitle: 'The {kaiju} got away'
     ScoreLeviathanStats: '{name} - lured {share}% of the time - {time}'
     ScoreVentureLeviathan: 'Hunt the next one - {cells} cells'
+    KindRace: Ark Race
     RaceArkJade: Jade Ark
     RaceArkRuby: Ruby Ark
     RaceArkGold: Gold Ark
     RaceRouteThicket: The thicket
     RaceRouteBadlands: Predator badlands
     RaceRouteKaiju: Kaiju water
-    RaceGunKicker: '{name}'
-    RaceGunLine: 'Three Arks, four cells. Most crystals banked at {to} wins.'
-    RaceGunRoutes: 'Your routes: {first}, then {second}, then {third}.'
+    RaceCellStop: Gullfold
+    RaceCellStopLine: Every Ark stops here for a minute. Nobody can touch her.
+    RaceCellChoice: Hookwater
+    RaceCellChoiceLine: Stop here from the pause menu, or sail straight through.
     RaceReady: Ready
     RaceReadyKey: A
     RaceReadyWaiting: 'Ready. Waiting for {count} more'
     RaceGo: GO
+    RaceReadyHint: The race starts when every pilot is ready.
+    RaceBoardKicker: The race
+    RaceBoardYou: '{ark} (you)'
+    RaceBoardHold: '{hold}'
+    RaceBoardHull: '{hull}%'
+    RaceBoardHeld: At the line
+    RaceBoardRunIn: 'To {place}'
+    RaceBoardLeg: 'Leg {leg} - {route}'
+    RaceBoardStop: 'Safe at {place} - {time}'
+    RaceBoardAnchored: 'Stopped at {place}'
+    RaceBoardIn: 'In {place}'
+    RaceBoardOut: Out of the race
     ToastRaceLeg: '{route}'
     ToastRaceThicketSub: Wind through the hoops round the flora walls. Cut the crystals out of the wall.
     ToastRaceBadlandsSub: Predators come for the hull the whole way across.

@@ -3542,6 +3542,22 @@
  },
  "VoyageTypes": [
   {
+   "Type": "job.race.ark",
+   "Giver": "pilot.callsign.zodiac",
+   "Say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
+   "Lore": "The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.",
+   "Keen": [
+    11,
+    4
+   ],
+   "Reluctant": [
+    13,
+    15
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
    "Type": "job.salvage.drift",
    "Giver": "pilot.callsign.galleon",
    "Say": "The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.",
@@ -3557,22 +3573,6 @@
    ],
    "Refuse": [],
    "OnBoard": false
-  },
-  {
-   "Type": "job.race.ark",
-   "Giver": "pilot.callsign.zodiac",
-   "Say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
-   "Lore": "The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.",
-   "Keen": [
-    11,
-    4
-   ],
-   "Reluctant": [
-    13,
-    15
-   ],
-   "Refuse": [],
-   "OnBoard": true
   },
   {
    "Type": "escort",
@@ -3740,7 +3740,7 @@
   {
    "Id": "voyage.race.tollmoor",
    "Type": "job.race.ark",
-   "Name": "The Tollmoor Crossing",
+   "Name": "The Gullbone Cup",
    "From": "",
    "To": "loc.gullbone",
    "Difficulty": 5,

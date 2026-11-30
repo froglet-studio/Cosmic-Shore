@@ -323,6 +323,8 @@ namespace CosmicShore.Gameplay
         public int RaceArks;
         public string RaceLine;
         public bool RaceThreat;
+        /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
+        public VoyageRaceArkFix[] RaceStandings;
 
         /// <summary>Copy the Ark's live state from an escort or a job voyage's <see cref="ArkEscortStatus"/>.</summary>
         public void TakeArk(in ArkEscortStatus s)

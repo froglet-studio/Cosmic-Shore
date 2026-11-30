@@ -80,6 +80,7 @@ namespace CosmicShore.Tests
             foreach (var job in new[] { "job.salvage.drift", "escort", "job.bounty.crew", "job.defence.aid" })
                 Assert.AreEqual(3, so.AskOf(job).Count, job);
             Assert.AreEqual(0, so.AskOf("job.raid.crystals").Count, "the Crystal Run stays as Milestone 1 built it");
+            Assert.AreEqual(0, so.AskOf(VoyageToyDefinitionSO.RaceJobId).Count, "anyone can race (Shombith, 2026-11-30)");
             Assert.IsTrue(so.Wanted("job.salvage.drift", null, VesselRole.Destroyer));
             Assert.IsFalse(so.Wanted("job.raid.crystals", null, VesselRole.Destroyer));
         }
@@ -200,9 +201,9 @@ namespace CosmicShore.Tests
         [Test]
         public void Quay_ALockedTypeStepsAsideForOneThatSails()
         {
-            // Seven types share five cards (2026-11-30): the escort, locked, steps aside; the Ark Race sails The Tollmoor
-            // Crossing (no longer grounded) in the second card, so the five sailing types after it in the Codex's order
-            // fill the rest and the last of them, the Leviathan, waits for a card.
+            // Seven types share five cards (2026-11-30): the escort, locked, steps aside; the Ark Race (The Gullbone Cup)
+            // takes the first card (Shombith: "it should be the first one"), so the sailing types after it in the Codex's
+            // order fill the rest and the last of them, the Leviathan, waits for a card.
             var settings = VoyageToyDefinitionSO.Load();
             Assert.IsFalse(settings && settings.IsGrounded(VoyageToyDefinitionSO.TollmoorCrossingId), "Tollmoor sails again");
             string[] keys = { "job.salvage.drift", VoyageSeatRecord.EscortKey, "job.bounty.crew", "job.defence.aid",
@@ -217,7 +218,7 @@ namespace CosmicShore.Tests
 
             offers.Add(new VoyageBoard.Offer { Key = VoyageToyDefinitionSO.RaceJobId, SetSail = _ => { } });
             VoyageQuay.Order(offers, order);
-            Assert.That(order, Has.Member(6), "the Ark Race has a card");
+            Assert.AreEqual(6, order[0], "the Ark Race takes the first card");
             Assert.AreEqual(VoyageQuay.MaxCards, order.Count);
         }
     }

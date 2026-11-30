@@ -504,9 +504,15 @@ namespace CosmicShore.ScriptableObjects
                                  "the seconds a leg takes on each route (thicket 45, badlands 40, kaiju water 30).")]
         VoyageArkRacePlan arkRace = VoyageArkRacePlan.Default();
 
-        [SerializeField, Range(100f, 1500f), Tooltip("How far to each side of the course the outer routes run, u: the Arks on " +
-                                                      "the left and right routes sail this far off the centre line.")]
-        float raceLaneSpread = 520f;
+        [SerializeField, Tooltip("Where the Ark Race starts (a location id): the voyage and briefing pages draw its course from " +
+                                 "here to the voyage's end, through the race's four cells (Shombith, 2026-11-30: \"the voyage " +
+                                 "screen should show the exact path and hypersea too\").")]
+        string raceStart = "loc.tollmoor";
+
+        [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the outer lanes run, u: the Arks on " +
+                                                      "the left and right lanes sail this far off the centre line. Wide enough " +
+                                                      "that two lanes' hoops never meet (more than the two bends and a mouth).")]
+        float raceLaneSpread = 1500f;
 
         [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
         float raceArkScale = 1f;
@@ -529,18 +535,12 @@ namespace CosmicShore.ScriptableObjects
                                                   "every hoop of its route, so the mouth must clear her hull.")]
         float raceHoopMouth = 2.2f;
 
-        [SerializeField, Range(2, 9), Tooltip("Hoops on a thicket leg. They wind round the flora walls (Shombith: 45 s).")]
-        int raceThicketHoops = 5;
-        [SerializeField, Range(0f, 1500f), Tooltip("How far a thicket hoop stands off the route's line, u, alternating sides.")]
-        float raceThicketBend = 420f;
-        [SerializeField, Range(2, 9), Tooltip("Hoops on a predator badlands leg.")]
-        int raceBadlandsHoops = 4;
-        [SerializeField, Range(0f, 1500f), Tooltip("How far a badlands hoop stands off the route's line, u.")]
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a thicket hoop stands off its lane, u: the thicket's three hoops " +
+                                                   "zigzag out, across and out again round its flora walls (the plan's map).")]
+        float raceThicketBend = 360f;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far the middle badlands hoop stands off its lane, u (the two either " +
+                                                   "side stand at 0.6 of it): one arc. Kaiju water's hoops run straight.")]
         float raceBadlandsBend = 240f;
-        [SerializeField, Range(2, 9), Tooltip("Hoops on a kaiju water leg: nearly a straight run.")]
-        int raceKaijuHoops = 3;
-        [SerializeField, Range(0f, 1500f), Tooltip("How far a kaiju water hoop stands off the route's line, u.")]
-        float raceKaijuBend = 40f;
 
         [SerializeField, Range(0, 12), Tooltip("Flora walls planted on the inside of the thicket's bends, one per hoop at most " +
                                                "(the Ark weaves round them).")]
@@ -799,6 +799,8 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>The Ark Race's plan (one difficulty).</summary>
         public VoyageArkRacePlan ArkRace => arkRace.Clamped();
         public float RaceLaneSpread => raceLaneSpread;
+        /// <summary>Where the Ark Race starts (a location id).</summary>
+        public string RaceStart => raceStart;
         public float RaceArkScale => raceArkScale;
         public int RaceRaiders => raceRaiders;
         public float RaceRaidSeconds => raceRaidSeconds;
@@ -809,12 +811,12 @@ namespace CosmicShore.ScriptableObjects
         public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
         public float RaceAiBankPerMinute => raceAiBankPerMinute;
         public float RaceArriveRadius => raceArriveRadius;
-        /// <summary>A route's hoops on one leg and how far they stand off its line (alternating sides).</summary>
-        public (int hoops, float bend) RaceHoops(ArkRaceRoute route) => route switch
+        /// <summary>How far a route's hoops stand off its lane at most (<see cref="ArkRaceRoutes.HoopSide"/> shapes them).</summary>
+        public float RaceBend(ArkRaceRoute route) => route switch
         {
-            ArkRaceRoute.Thicket => (raceThicketHoops, raceThicketBend),
-            ArkRaceRoute.Badlands => (raceBadlandsHoops, raceBadlandsBend),
-            _ => (raceKaijuHoops, raceKaijuBend),
+            ArkRaceRoute.Thicket => raceThicketBend,
+            ArkRaceRoute.Badlands => raceBadlandsBend,
+            _ => 0f,
         };
         /// <summary>What a Leviathan voyage asks at <paramref name="difficulty"/> (1-9).</summary>
         public VoyageLeviathanPlan Leviathan(int difficulty) => VoyageLeviathanPlan.At(leviathan, difficulty);

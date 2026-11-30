@@ -28371,6 +28371,21 @@ tests, `VoyageArkRaceTests` among them) passes. Spec: `Docs/Voyages/ARK_RACE.md`
 - [ ] Gullbone: the first Ark in opens a minute's bank window for everyone; when it closes the board names the winner (most crystals, a tie to the first in) with the standings, and offers Finish or Race again. Race again sails the same race from the start without leaving the scene.
 - [ ] Leg times feel right (thicket about 45 s, badlands 40, kaiju water 30 at a whole hull); tune them and the hoops in Voyage.asset's Ark Race fields if not.
 
+### Play-test round 2 (2026-11-30, same branch)
+
+Shombith's play-test: the Ark barely moved, hoops random and close, vessels flew before Ready, no view of the other Arks,
+the name, archetypes and roles. Not run in Unity (cloud session): reference compile has no errors in the changed files
+(normal and editor configs); the voyage harness's 172 tests pass. `VoyageArchetypesTests` needs Unity (Resources).
+- [ ] Run `VoyageArkRaceTests` and `VoyageArchetypesTests` (EditMode).
+- [ ] The quay's first card is The Gullbone Cup (kind Ark Race); its card and the Your Ark page show no archetype asks, fit bar or role chips.
+- [ ] The quay and the voyage page draw the course from Tollmoor through Gullfold and Hookwater to Gullbone on the HyperSea map.
+- [ ] After the intro your vessel and the AI wingmates sit still (no drift) until GO; the AI flies again after GO.
+- [ ] Ready is the Ruby button with the A keycap under the middle of the screen, "The race starts when every pilot is ready." under it; then 3, 2, 1 in a filling hex and GO in green with the ring leaving it.
+- [ ] The run in to Tollmoor and every leg move at a real Ark pace (the Ark's open-water speed), the same for all three Arks.
+- [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
+- [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
+- [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
 ## The Bug Ledger's noise filter (2026-12-01)
 
 `BugLedgerNoise` makes the ledger skip errors no game change can fix (a computer's video codec, Unity's "fix the

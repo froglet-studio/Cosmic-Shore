@@ -30,6 +30,7 @@ TOKENS = "Docs/UI/froglet-tokens.json"
 KIT = "Assets/_Graphics/UI/Kit"
 PILOT_SCENES = "Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset"  # Rev 114 C2: the job told over its pilot's scene
 LABEL_FONT = "Assets/_Graphics/Fonts/ChakraPetch/ChakraPetch-SemiBold SDF.asset"
+DISPLAY_FONT = "Assets/Unity Assests/TextMesh Pro/Resources/Fonts & Materials/ALDRICH-REGULAR SDF.asset"
 
 SPRITES = [  # field, kit file
     ("Sliver10Fill", "kit_sliver10_fill"), ("Sliver10Line", "kit_sliver10_line1"),
@@ -107,6 +108,7 @@ def asset(style_guid):
         out.append(f"  {field}: {{fileID: 21300000, guid: {meta_guid(png)}, type: 3}}")
     out.append(f"  PilotScenes: {{fileID: 11400000, guid: {meta_guid(PILOT_SCENES)}, type: 2}}")
     out.append(f"  LabelFont: {{fileID: 11400000, guid: {meta_guid(LABEL_FONT)}, type: 2}}")
+    out.append(f"  DisplayFont: {{fileID: 11400000, guid: {meta_guid(DISPLAY_FONT)}, type: 2}}")
     for field, hexv, alpha in COLOURS:
         out.append(f"  {field}: {colour(hexv, alpha)}")
     for field, value in NUMBERS:
