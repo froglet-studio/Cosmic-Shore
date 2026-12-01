@@ -595,6 +595,10 @@ namespace CosmicShore.Data
         // creature). Most prisms taken off the board when the clock runs out wins. 127, the roster's (rows 36-37).
         Gorge = 127,
 
+        // UNRELEASED PROTOTYPE (DOLPHINMASSSPACE.md): the Dolphin's Mass-Space game at intensity 1. Brood Rush's
+        // controller, turn monitor and rule class, unchanged, in its own scene and cell, with Dolphins only.
+        DolphinMassSpace = 129,
+
         // The Grizzly's CHARGE game (STANDOFF.md): square posts of prism tiles stand on a sphere round an open centre.
         // A trigger bomb that touches a rival hull freezes on it; pull and release again to blow it. Every rival a blast
         // of yours catches is a point; Dig In behind a post to aim and recharge. First domain to the target wins.
@@ -632,7 +636,7 @@ namespace CosmicShore.Data
         Blastline = 113,
 
         // ADDING A MODE? Bump EnumIntegrityTests.GameModes_HasExpectedMemberCount (currently
-        // 120) in the same commit, and take the next free ID -- 7, 28, 29, 31, 47 and 76 stay reserved
+        // 121) in the same commit, and take the next free ID -- 7, 28, 29, 31, 47 and 76 stay reserved
         // forever.
         // That test is a deliberate tripwire, not an obstacle: it exists so a new member can
         // never land without someone confirming the ID is safe for saved selections.

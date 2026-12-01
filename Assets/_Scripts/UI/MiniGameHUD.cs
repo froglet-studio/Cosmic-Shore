@@ -741,6 +741,7 @@ namespace CosmicShore.UI
                     // pilot can shoot.
                     return CreateProviderComponent<WildlifeObjectiveProvider>("ObjectiveProvider_WildlifeLiberation");
                 case GameModes.BroodRush:
+                case GameModes.DolphinMassSpace:
                     // The nucleus: control is decided only by mass laid inside it, and every
                     // wave hatched under a claim is the score. Hidden while you are inside it.
                     return CreateProviderComponent<BroodRushObjectiveProvider>("ObjectiveProvider_BroodRush");
