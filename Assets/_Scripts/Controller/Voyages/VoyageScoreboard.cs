@@ -325,6 +325,20 @@ namespace CosmicShore.Gameplay
         public bool RaceThreat;
         /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
         public VoyageRaceArkFix[] RaceStandings;
+        /// <summary>Ark Race: the race map (the HUD draws it on its side, the pause menu across); null otherwise.</summary>
+        public VoyageRaceChart RaceChart;
+        /// <summary>Ark Race: the race strip's line and its clock, worded ("Leg 2 of 3 - The thicket - hoop 2 of 3", "1:12").</summary>
+        public string RaceStrip;
+        public string RaceClock;
+        /// <summary>Ark Race: the order the squad can give now ("Stop at Hookwater", empty for none), and the hold prompt
+        /// that offers it near Hookwater ("Hold to stop at Hookwater" and what that does; empty while it is not offered).</summary>
+        public string RaceOrder;
+        public string RaceOrderPrompt;
+        public string RaceOrderLine;
+        /// <summary>Ark Race: the bank window's clock while it is open (empty otherwise).</summary>
+        public string RaceBankClock;
+        /// <summary>Ark Race: every vessel still held at the line (the orders show Ready, not the race order).</summary>
+        public bool RaceHeld;
 
         /// <summary>Copy the Ark's live state from an escort or a job voyage's <see cref="ArkEscortStatus"/>.</summary>
         public void TakeArk(in ArkEscortStatus s)
