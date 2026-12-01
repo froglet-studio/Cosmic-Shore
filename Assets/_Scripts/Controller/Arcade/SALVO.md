@@ -27,6 +27,50 @@
 > The number is set in `Tools/Build/author_salvo_assets.py`; re-run the generator
 > rather than hand-editing the card.
 
+## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+Read from the code and the assets; nothing here was flown. Scored on the six fun dimensions of
+`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Space row beside the game (unknown counts against).
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| before | 5 | 6 | 3 | 6 | 3 | 3 | 4.3 | 3 Ladder / Rivals / Fairness |
+| after (est.) | 5 | 6 | 6 | 6 | 3 | 3 | 4.8 | 3 Rivals / Fairness |
+
+- **Verb 5.** Space is the guns' row, and on the Sparrow it reaches the guns only at level 5 (Piercing Bullets). Below
+  5 it widens a skimmer that carries no skim effect (`SparrowSkimmerImpactorDataContainer` is empty), so the element
+  the game teaches does nothing a pilot feels until the upgrade. The pierce does pay here: one round goes through a
+  line of prisms. Most of the levelling is the rocket (Charge). That is a vessel question (the Space row is waiting
+  for its re-cut, `SPARROW_SPRAY_ACCURACY.md` Round 7), not one this mode may answer.
+- **Ladder 3, the floor the environment could raise.** Salvo flew the Boneyard's four configs, whose cover grows 3.8x
+  from I1 to I4. That spread was tuned for Dog Fight, where wreckage is cover. Here wreckage is the score, so every
+  rung up put MORE to shoot in front of the pilot, with the same crystals. The ladder ran backwards.
+- **Rivals 3, Fairness 3.** The AI is the platform default (it flies at omni crystals and fires on timers) and nobody
+  has judged it. No person's flight of Salvo is on record, and 700 has no measured match behind it. Not raised here:
+  nothing was trained and nothing was flown.
+
+**What changed: Salvo's own four yards.** The same `SpawnableBoneyard` script, seed and scatter, with Salvo's counts
+(`author_salvo_assets.py` `SALVO_YARDS`, priced by `boneyard_budget.py`). The Boneyard's own configs are shared by
+nine scenes (Broadside's arena among them) and are not touched.
+
+| Rung | Yard | density, hulks / spires / frames / overpasses | prisms | omni crystals | what the pilot meets |
+|---|---|---|---|---|---|
+| I1 | Stockpile | 0.90, 12 / 8 / 3 / 2 | 16,698 | players + 5 | hull-heavy: a hulk is 594 prisms in one place, so a rocket into one is a big number. Teaches "rockets level hulks, guns restock" |
+| I2 | Yard | 0.90, 8 / 12 / 5 / 4 | 16,100 | players + 3 | the Boneyard's own intensity 2, the level that arena was tuned at; every hull starts at Space 5, so rounds pierce |
+| I3 | Lattice | 0.70, 3 / 12 / 14 / 9 | 15,424 | players + 1 | girders and broken spans: thin, see-through targets, so a blast finds less and aim does the work; three hulks are the prizes; each team's own Space crystals stand inside the yard |
+| I4 | Pickings | 0.45, 2 / 5 / 4 / 3 | 7,404 | players | under half the Yard, two hulks in the whole arena, so every domain converges on the same wreck; the scavengers (most at this rung) and the I4 fauna are a real share of what is left |
+
+- **The crystal ladder** is `CrystalCountMode.IntensityScaled`, the mode Rampage's ladder uses, on the scene's
+  `NetworkCrystalManager`. An omni crystal reloads the whole team's missile bays (the wingman reload), so fewer of
+  them means the guns have to earn the rockets and a reload is a thing two teams race for.
+- **I3's team crystals are inside the yard** (`SalvoController.CollectLadderCrystalPoints`). The platform default
+  scatters them out to 960 u, and the yard ends at 520: five in six hung in open water.
+- **Checked by the generator:** every yard holds at least 8 targets' worth of prisms, the hulk count falls rung by
+  rung, the crystal count never rises with the rung, the Yard equals the Boneyard's intensity 2, and the scene no
+  longer lists a Boneyard config. `--check` passes.
+- **Not known** (needs a flown match): whether 700 at Pickings is a fair race or a long one; whether the default AI
+  can find two hulks; frame rate is not a question (the heaviest yard is under half the heaviest Boneyard).
+
 ## Overview
 
 Salvo is the **Sparrow-only demolition race** — Dog Fight's inverse in the same Boneyard.
@@ -62,12 +106,12 @@ parallel solo demolition.
   `MaxDomainsAllowed = 3`
 - **Vessels**: **Sparrow only** — the standard three platform clamp layers, fed by the single
   `Vessels` entry on `ArcadeGameSalvo.asset`
-- **Crystals**: `CrystalCountMode.PlayerCountPlusExtra` **+5** (7 omni crystals in a 2-player
+- **Crystals** *(a ladder since 2026-12-01: players + 5 / + 3 / + 1 / + 0 by intensity, see the top section)*: `CrystalCountMode.PlayerCountPlusExtra` **+5** (7 omni crystals in a 2-player
   lobby, 9 in a full one) **plus** 14 scattered elemental pickups (seed 42)
 - **Comeback**: the rule's `DomainValue` (`PrismsDestroyed`), rate **0.013** (a quarter-of-target
   deficit ≈ 2.3 element levels — clears the "must buy a whole level" floor, well under
   Rampage's ~4.9-level footing since the target came down and the rate did not)
-- **Environment**: the Boneyard cell assets **reused verbatim** (`Boneyard Cell Config
+- **Environment** *(Salvo's own four yards since 2026-12-01, `Salvo Cell Config {1..4}` and `SpawnableSalvoYard{1..4}`: 16,698 / 16,100 / 15,424 / 7,404 prisms; the line below is the history)*: the Boneyard cell assets **reused verbatim** (`Boneyard Cell Config
   {1..4}`, spawn profiles, scavengers, `SpawnableBoneyard{1..4}`) — 9,043 → 34,654 prisms by
   intensity
 - **Config**: `_SO_Assets/Games/ArcadeGameSalvo.asset` (registered in
@@ -140,7 +184,7 @@ so what a rival hit does here now is drain petals, which this rule still pays no
 
 ## Crystals
 
-- **Omni**: `crystalCountMode: 1` (`PlayerCountPlusExtra`), `extraCrystalsToSpawnBeyondPlayerCount: 5`,
+- **Omni** *(since 2026-12-01 `crystalCountMode: 2`, `IntensityScaled`, four rows: players + 5 / + 3 / + 1 / + 0)*: `crystalCountMode: 1` (`PlayerCountPlusExtra`), `extraCrystalsToSpawnBeyondPlayerCount: 5`,
   `noNucleusSpawnRadius: 420` kept from the donor (the Boneyard has no nucleus; without the
   fallback every crystal stacks on the arena's exact centre). Rampage's inversion: there the
   crystal count IS the scarcity dial; here abundance is the point, because a Sparrow with an
@@ -189,7 +233,8 @@ behind it yet.
 | Scoring rule | `_SO_Assets/Scoring Rules/SalvoScoringRule.asset` |
 | Scene | `_Scenes/Multiplayer Scenes/MinigameSalvo.unity` (in `EditorBuildSettings`) |
 | End conditions | `Assets/Resources/EndConditionOverrides.asset` (`salvoPrismTarget`) |
-| Boneyard cell/profiles/arena | Dog Fight's `Boneyard *` assets, referenced verbatim — **not** forked |
+| Yards (4) | `_Prefabs/Spawnables/SpawnableSalvoYard{1..4}.prefab`, `_SO_Assets/Cell Configs/Salvo Cell/Salvo Cell Config {1..4}.asset` (2026-12-01) |
+| Spawn profiles, scavengers, the arena script | Dog Fight's `Boneyard *` assets and `SpawnableBoneyard.cs`, referenced, not forked |
 
 Every Salvo-owned asset is authored by `Tools/Build/author_salvo_assets.py` (deterministic
 GUIDs, idempotent, validates before writing). **Re-tune there and re-run** rather than
@@ -269,6 +314,8 @@ edits. The mode is deliberately a composition of shipped systems.
   `DomainRaceToasts` (a local poll over replicated RoundStats), and `GameToastConfig_Salvo.asset`
   authors its quarter (128), halfway (129) and lead-change (130) beats, the prisms-levelled stat
   toast (83) and the comeback toast (30). Rampage gets the same beats.
+- **The yards are Salvo's own since 2026-12-01** (the fork the next line said to make when the two modes needed to
+  diverge). What is still shared: the arena script, its scatter and the scavenger profiles.
 - **Shared-arena coupling is deliberate but real**: retuning the Boneyard for Dog Fight
   (structure counts, danger, PhaseThresholds) retunes Salvo's quarry too. If the two modes
   ever need to diverge, fork the cell configs then — not preemptively.

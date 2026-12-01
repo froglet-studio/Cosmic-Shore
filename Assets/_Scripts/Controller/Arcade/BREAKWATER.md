@@ -1351,7 +1351,53 @@ are unchanged; the legs were not lengthened. The shoals on the same legs are not
 **Tests:** `BreakwaterRuinsTests` (10, also run headless by the harness, whose `--self-test` proves three of them can
 fail). **Not compiled in Unity and not watched in the game.**
 
-## The barriers (2026-11-25, I4 only)
+## The ladder, second pass (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+Read from the code, the recorded flights and the headless harness; nothing here was flown. The 2026-11-23 scores
+(`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`) with the ladder re-read:
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-23 (est.) | 7 | 6 | 7 | 6 | 6 | 7 | 6.5 | 6 Flow / Feedback / Rivals |
+| the ladder re-read with I4's ruins and barriers | 7 | 6 | 5 | 6 | 6 | 7 | 6.2 | 5 Ladder |
+| after this pass (est.) | 7 | 6 | 7 | 6 | 6 | 7 | 6.5 | 6 Flow / Feedback / Rivals |
+
+**The floor.** The port narrows by rung (72 / 60 / 50 / 42 u) and the AI is not slowed by it (above: "AI: pace by
+difficulty"), so the port alone does not say whether a rung is harder for a person. What a pilot met by rung was: I1
+doors; I2 the same doors faster (the Time 5 start); I3 the same again with team crystals; then I4 with seven ruins,
+seven barriers of six kinds, and fauna, all at once. I2 and I3 added nothing to shoot or steer round, and I3 to I4 was
+a cliff (the playbook's step 2: "each rung adds one demand, with no cliff").
+
+**What changed: the barriers come down the ladder in the order a pilot can learn them.**
+
+| Rung | Port | Barriers on the bare legs | Also on the rung | What the pilot meets that the rung below did not ask for |
+|---|---|---|---|---|
+| I1 | 72 u | none | hulls at rest | the three verbs at a wide door: fire, saw or thread |
+| I2 | 60 u | **curtains**, on every second bare leg (legs 1, 5, 9, 13) | Time 5 start: faster afterburner, the snap roll, Elemental Ward while boosting | a wall across the line between two stations: shoot a hole (which is also ammunition), ram it, or fly round |
+| I3 | 50 u | the three kinds that stand still, in turn: **curtain, minefield, lock**, on every bare leg | each team's own Time crystals beside the stations | danger off the line with the thread open (a minefield), and a wall three sheets deep (a lock). The Elemental Ward from I2 is what makes boosting through a minefield's edge safe |
+| I4 | 42 u | all six: curtain, minefield, lock, **turnstile, shutter, flak battery** | garden ruins on the other legs, Time fauna | things that move: time a shutter, thread a turnstile, silence a battery |
+
+- `BreakwaterBarriers.OnRung` is now I2 and up; `KindsOnRung` is 1 / 3 / 6 kinds for I2 / I3 / I4, counted in the
+  order the constants are numbered; `OnBarrierLeg` picks the legs. **I4 is unchanged** (the same kinds on the same
+  legs: the harness measures the same 498 prisms and the same count of each kind as before).
+- A curtain or a lock whose plates on the line itself were cut away by the clearances is now not laid
+  (`CrossesTheLine`). It happens on the closing leg beside the way in, on the wider dishes of I2 and I3; what was
+  left was a ring round an open line.
+- **Measured** (`bash Tools/Build/breakwater_ruins_harness/run.sh --measure`, seeds 1-100): I2 1 to 4 curtains a
+  course (2.8 on average), 231 prisms (64 to 356); I3 6 to 7 barriers, 553 prisms (463 to 609); I4 7 barriers, 498
+  prisms, as before. With the arena that is about 4,030 / 3,280 / 3,630 prisms at I2 / I3 / I4 (I4 with its ruins),
+  all under intensity 1's 4,575. Every clearance test now runs on I2 to I4 with the rung's own, wider station reach.
+- **Tests:** `BreakwaterBarriersTests` (14: "I2 has curtains alone and I3 the three kinds that stand still" is new,
+  and the leg, line, thread and clearance tests cover I2 to I4). All 30 of the harness's tests pass, and its
+  `--self-test` fires 13 negative controls, three of them new (barriers at I1, movers at I3, a curtain on every bare
+  leg at I2). The changed C# compiles with Unity's own compiler against the editor's reference list (0 errors); it
+  was **not compiled inside Unity and not flown**.
+- **Not known** (needs a flown race): whether a curtain at I2 costs a person more than it costs the AI (the AI rams
+  plain prisms at about 0.25 s a clip); whether the AI's station rocket is spent on a curtain; whether I3's six
+  barriers a lap are too many for the "challenging" rung. `layBarriers` on the controller switches every rung's off.
+- Nothing here reads or writes a vessel, and nothing was trained.
+
+## The barriers (2026-11-25; I4 only until 2026-12-01, now I2 and up: see the section above)
 
 Yash, after watching a three-racer I4 race: "pass by obstacles, shoot and make passage if can't pass". The ruins keep a
 clear lane, so a pilot on the line never had to shoot anything but a door. The barriers stand ACROSS the line, on the

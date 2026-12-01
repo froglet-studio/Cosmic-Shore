@@ -9,6 +9,59 @@
 > `Tools/Build/rename_game_modes.py` + `rename_game_mode_files.py` and add the hop to
 > `GameModeRenameMigration`, which is what keeps players' cloud saves.
 
+## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+Read from the code, the assets and the recorded flights; nothing here was flown, and **nothing in this mode was
+changed in this pass**. Scored on the six fun dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the
+Sparrow's Space row (Pulsefire Cannons) beside the game.
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| as it stands (est.) | 5 | 6 | 4 | 6 | 3 | 4 | 4.7 | 3 Rivals, then 4 Ladder |
+
+- **Verb 5.** The guns kill a creature by breaking its last body prism, and at Space 5 a round pierces a whole
+  school. Below 5, Space does nothing a Sparrow pilot feels (it widens a skimmer that carries no skim effect). The
+  strongest kill is the rocket's warhead (a 95 u sphere), which is the Charge row, and every kill pays 1 whether it is
+  a one-prism QuadFish or a 26-prism worm colony.
+- **Flow 6.** The arrow points at the nearest living creature (`WildlifeObjectiveProvider`, wired in `MiniGameHUD`
+  since `854afa673d`; the "no objective arrow" line under Known limitations was out of date and is corrected).
+- **Rivals 3, the floor.** A hand-set room patrol that fires on timers, never judged; 18 AI flights are on record
+  and none is recorded as finished. Loop step 3; nothing was trained here.
+- **Fairness 4.** Six flights by two people, all at I3, none recorded as finished. 30 is unmeasured.
+- **Ladder 4, the floor the environment holds.** What each rung adds:
+
+| Rung | The cages (outer / middle / core openings) | Added by the standard element ladder | What the pilot meets |
+|---|---|---|---|
+| I1 | three geodesic spheres, 251 / 179 / 79 u | hulls at rest | wide cages, easy to fly through |
+| I2 | tighter spheres, 180 / 144 / 60 u | Space 5: piercing rounds | a round that goes through bars and a school |
+| I3 | the outer cage is a box, 87 / 103 / 48 u | each team's own Space crystals | flat walls and corners |
+| I4 | three nested boxes, 67 / 38 / 19 u; 158 danger traps in the core | all the wildlife becomes Space fauna | a core a hull (24.6 u across) cannot enter without shooting a bar out |
+
+  The rungs are plain to see and cost a hunter nothing. The wildlife roams one band, 0 to 1180 u, so about 30 % of it
+  (the shell outside the outer cage, 1 - (1050 / 1180)^3) is in the open water where the pilots spawn, the roster is
+  the same on every rung, and every kill pays 1. A pilot can reach 30 from the spawn ring on any rung without passing
+  a bar. The cage is the whole intensity ramp, and nothing asks anyone to go into it.
+
+**Why this pass did not change the arena.** Each lever that would give the cages teeth is one a person set on purpose,
+and the generator guards both: the wildlife roams everywhere because of the 2026-08 request ("make all the faunas
+disperse everywhere, do not need the layer-by-layer fauna structure"), and the roster is the same on every rung
+because of the request "keep around 600 rising to 1400 at all intensities - the later levels can have more
+complexity". Re-penning the wildlife by rung, or thinning it, would undo a play-tested decision from a desk.
+
+**The decision this needs (Garrett or Yash), either of which makes the rungs bite:**
+1. **Pull the open-water stock in on the upper rungs**: one band for every species still (no tiers), but its outer
+   edge at 990 u at I3 and I4, so the hunt starts by crossing the boxing ring. One number a rung in
+   `wildlife_cage_budget.py`; it reverses part of the 2026-08 dispersal, which is why it was not done here.
+2. **Pay by size**: a kill worth what the creature is (a shark more than a QuadFish), so the apex creatures and the
+   rooms they are safest hunted in matter. A scoring rule change.
+
+**Found in passing (not changed):**
+- The one omni crystal always spawns at the exact centre of the core cage. The scene authors
+  `noNucleusSpawnRadius: 0` and this cell has no nucleus, the case `DOGFIGHT.md` records as a bug there. Here it
+  happens to be the only thing that rewards breaking into the core (an 8 s ward), so it is left for a person to call.
+- I3's team crystals scatter through the whole jail (0 to 960 u), which is right for this arena. They are worth
+  little to a Sparrow, for the reason under Verb.
+
 ## Overview
 
 Wildlife Liberation is the **Sparrow-only hunt**. Three concentric cages at **1050 / 600 /
@@ -755,9 +808,8 @@ the band and the PhaseThresholds cannot drift apart.
   the arena silhouette are all defined against (the same reason Cleave fixes its outer radius).
   Growing the inner two shells at high intensity is a one-line change to `SHELL_RADII` if the
   tighter rooms are wanted.
-- **No objective-arrow provider**: like Rampage and Cleave,
-  `MiniGameHUD.CreateObjectiveProviderForGameMode` has no case — the wildlife is all around you,
-  so there is no single point to aim at.
+- ~~**No objective-arrow provider**~~ *(out of date; corrected 2026-12-01)*: the arrow points at the nearest living
+  creature (`WildlifeObjectiveProvider`, `MiniGameHUD.CreateObjectiveProviderForGameMode`, since `854afa673d`).
 - **No UGS stats reporter yet** (a "most creatures killed" leaderboard is a clean follow-up), and
   no dedicated end-game controller — the shared scoreboard handles it.
 - **The worm colony's segments are not individually banded.** Only the colony brain binds a

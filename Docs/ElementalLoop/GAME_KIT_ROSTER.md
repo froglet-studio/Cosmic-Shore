@@ -84,6 +84,7 @@ freely before it lands (the generator mints guids from the name), but keep the i
 | Jacks | Mass | its Mass ability (The Call) moves the herd, and a herd is not mass; Trawl is its Space game. |
 | Stoat | Mass | Heavy Launch is a harder kick out of the orbit and touches no mass; Fulmen is its Space game. |
 | Urchin | Space | Track Projector lays trail (mass) and the spikes steal; nothing destroys. Hijack is its Mass game. |
+| Sparrow | Mass | **no new game (Yash, 2026-12-01; in Garrett's `/approve` queue).** Breakwater (Time), Dog Fight (Charge) and Salvo with Wildlife Liberation (Space) are a full kit. Its Mass verb, Turret Stance, is not excused for good: it waits for the Mass-Space merge of `../ArcadeRestructure/PLAN.md`, which gives it a game to score in. Excused in `loop.json` until then. |
 | Starling | every element | its kit is not settled (`element_ability_table.py --gaps` still lists it) and it was left as it is on purpose (2026-11-07, 2026-11-15). Games wait for its kit. |
 
 Each skip is recorded in `loop.json` `no_game_ok` (Mass and Space only; the tool requires a Time and a Charge game).

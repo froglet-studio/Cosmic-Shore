@@ -31,9 +31,9 @@ Source: `Assets/Resources/ElementalAbilityMaps/<Vessel>.asset`. Every upgrade un
 |---|---|---|---|---|
 | Charge | Skyburst Rockets, stocked by breaking hostile prisms | widens the prism blast | Domain-Safe Skybursts | wired: `FireGunActionExecutor.cs:305` |
 | Mass | Turret Stance: stop and fire prisms | stretches the fired prisms; they swell x3 to x6 in flight | Shielded Prisms | wired: `FullAutoBlockShootActionExecutor.cs:211` |
-| Space | Pulsefire Cannons | the map says range; **unconfirmed** (the codex table says the range is fixed and Space widens the skimmer) | Piercing Bullets | wired: `FullAutoActionExecutor.cs:211`, `FullAutoBlockShootActionExecutor.cs:195` |
+| Space | Pulsefire Cannons | **settled 2026-12-01 from the code: the guns' range is fixed** (`FullAutoActionSO.ResolveSpeed` returns the authored 1350 u/s; no element reads it). Space scales only the skimmer, 20 to 40 (`Sparrow.prefab:1867`), and that skimmer's effect container is empty, so below level 5 Space changes nothing a pilot feels. The map text now says so; which ability the Space row should name is Garrett's re-cut | Piercing Bullets | wired: `FullAutoActionExecutor.cs:211`, `FullAutoBlockShootActionExecutor.cs:195` |
 | Time | Afterburner: hold to boost, one roll a press | boost speed; the roll snaps (half the time at 10) | Elemental Ward: no debuffs while boosting | wired: `VesselElementalImmunity.cs:136`, `Sparrow.prefab:1628` `upgradeGate: 4` |
-| Omni | "reloads its missiles" | - | - | label likely stale: the codex table says the crystal now wards for 8 s and rockets reload from prisms. **Unconfirmed** |
+| Omni | "wards its elements for 8 seconds" (was "reloads its missiles") | - | - | **settled 2026-12-01**: the Sparrow's one crystal effect is `SparrowVesselWardByCrystalEffect` (`wardSeconds: 8`); rockets reload from prisms shot with the guns (`VesselRearmOnPrismDestruction`). Salvo alone still reloads a team's bays on an omni crystal, by its own rule |
 
 ### Dolphin
 
@@ -95,14 +95,16 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 | Mass | none | | | | |
 | Space | excused | | | | |
 
-### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass `x x x`, Space `b b .`
+### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass excused (2026-12-01), Space `b b .`
+
+Fun pass on paper for all four games, 2026-12-01 (each game's doc, top section; branch `claude/sparrow-games-5d1f60`).
 
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
-| Time | Breakwater (50) | 2-9 / 2-3 | fourteen walled stations in order; time, golf | port 72 / 60 / 50 / 42 u, sharper corners each rung | `SparrowAIBoostPolicy_Breakwater`, trained, model only; pace by difficulty set 2026-11-17; the course rungs do not slow the AI |
-| Charge | Dog Fight (41) | 2-9 / 2-3 | guns 1 point, rockets 50; first domain to the target | the Boneyard: 9,043 / 16,100 / 24,807 / 34,654 prisms | hand-set lead pursuit; not editor-verified |
+| Time | Breakwater (50) | 2-9 / 2-3 | fourteen walled stations in order; time, golf | port 72 / 60 / 50 / 42 u, sharper corners each rung; barriers since 2026-12-01: none / curtains on every second bare leg / curtain, minefield, lock / all six kinds, with ruins and fauna at I4 | `SparrowAIBoostPolicy_Breakwater`, trained, model only; pace by difficulty set 2026-11-17; the course rungs do not slow the AI |
+| Charge | Dog Fight (41) | 2-9 / 2-3 | guns 1 point, rockets 10 / 20 / 30 by how close; first domain to 40 | the Boneyard: 9,043 / 16,100 / 24,807 / 34,654 prisms; I3's team Charge crystals now stand inside the yard (2026-12-01) | hand-set lead pursuit, the same at every lobby level; not editor-verified |
 | Mass | none | | | | |
-| Space | Salvo (44) | 2-9 / 2-3 | first domain to destroy 700 hostile prisms; team rocket reload | the same Boneyard configs | platform default, hand-set; not editor-verified |
+| Space | Salvo (44) | 2-9 / 2-3 | first domain to destroy 700 hostile prisms; team rocket reload | its own four yards since 2026-12-01: Stockpile / Yard / Lattice / Pickings, 16,698 / 16,100 / 15,424 / 7,404 prisms, hulks 12 / 8 / 3 / 2; omni crystals players + 5 / + 3 / + 1 / + 0 | platform default, hand-set; not editor-verified |
 | Space | Wildlife Liberation (40) | 1-9 / 2-3 | first domain to the kill count | three cages: 9,206 / 12,696 / 13,244 / 13,956 prisms, openings shrink (outer 251 u to 67 u) | hand-set room patrol; not editor-verified |
 
 ### Dolphin - loop: Time `D b b`, Charge `b b .`, Mass excused, Space `b b b`
@@ -156,11 +158,19 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 6. Editor check of the trained Skim Race AI.
 
 **Sparrow**
-1. Decide the Mass game: Turret Stance is the Mass verb and no card uses it.
-2. Settle the two map questions: does Space scale cannon range, and is the omni label "reloads its missiles" still true.
-3. AI for Charge (Dog Fight) and Space (Salvo, Wildlife Liberation) through loop step 3; both are hand-set and unjudged.
-4. Person flies abilities and upgrades, then fun cards for Breakwater, Dog Fight and one Space game, then I1-I4.
-5. Breakwater: the course rungs do not slow the AI, so the ladder for a person is unmeasured.
+1. ~~Decide the Mass game.~~ **Decided 2026-12-01 (Yash's working decision, in Garrett's `/approve` queue): no new
+   game.** Breakwater (Time), Dog Fight (Charge) and Salvo with Wildlife Liberation (Space) are a full kit under
+   Garrett's rule of a Time, a Charge and a Mass or Space game. Turret Stance, the Mass verb, waits for the
+   Mass-Space merge (`Docs/ArcadeRestructure/PLAN.md`).
+2. ~~Settle the two map questions.~~ Settled 2026-12-01 (section 1). Left for Garrett: re-cut the Space row, since
+   Space below level 5 changes nothing a Sparrow pilot feels.
+3. Person flies abilities and upgrades, then the four games, one fun card each, then I1-I4. What to look for on each
+   rung is in each game's doc (top section) and in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (2026-12-01, four entries).
+4. Wildlife Liberation: decide how the cages should bite (pull the open-water stock in at I3-I4, or pay a kill by
+   the creature's size). Nothing asks a pilot to enter a cage on any rung today (`WILDLIFE_LIBERATION.md`).
+5. AI for Charge (Dog Fight) and Space (Salvo, Wildlife Liberation) through loop step 3; all are hand-set, unjudged
+   and the same at every lobby level.
+6. Breakwater: the ladder for a person is still unmeasured; fly I2 and I3 with the new barriers.
 
 **Dolphin**
 1. Time step 2: fly Switchback I1-I4 (fun is already signed).
@@ -193,7 +203,11 @@ Gaps found (not changed: they are game assets or need a decision):
 - `ArcadeGameJoust.asset` description is "Joust joust joust".
 - `ArcadeGameDustup/Tapestry/Sirocco.asset` say "Butterflies"; `ArcadeGameWaystation.asset` says "Tiger Moths".
 - `ArcadeGameSkimRace.asset` seats 1-12; `SKIMRACE.md` says 1-4 players.
-- Sparrow: the map and the codex table disagree on what Space scales and on the omni crystal.
+- ~~Sparrow: the map and the codex table disagree on what Space scales and on the omni crystal.~~ Settled
+  2026-12-01: the map and the codex now say what the code does. Open: the Space row's re-cut (Garrett).
+- Sparrow, found 2026-12-01: `SparrowSkimmerImpactorDataContainer` has no effects, so the skimmer Space widens does
+  nothing; Wildlife Liberation's one omni crystal always spawns at the exact centre of the core
+  (`noNucleusSpawnRadius: 0`, no nucleus).
 - Squirrel Mass: the map says the ring is "conserved prism mass"; the codex table says "danger prisms". Unconfirmed.
 - The published Fleet Codex is stamped 2026-11-13 (`bleeding-edge` at `27ee35db8`), two weeks behind.
 
