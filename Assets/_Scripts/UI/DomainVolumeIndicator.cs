@@ -89,6 +89,9 @@ namespace CosmicShore.UI
         float _jadeNow, _rubyNow, _goldNow;
         int _dominant = -1;
         float _spawnCycle;
+        bool _frenzy;                       // the cell is in a Frenzy and the mode's rule set shows it (timer ring)
+        Color _dangerColor;                 // the worn colour set's danger colour (alpha 0: none authored)
+        float _pulseHz, _pulseDepth;
 
         // Push gating: SetState delta-checks downstream at 0.002, so pushes below
         // that epsilon are guaranteed no-ops — skip them here and the whole Update
@@ -352,8 +355,16 @@ namespace CosmicShore.UI
                 _jadeTarget = _rubyTarget = _goldTarget = 0f;
                 _dominant = -1;
                 _hasThresholds = false;
+                _frenzy = false;
                 return;
             }
+
+            // A mode's rule set (Cell.ModeRules; the voyages') shows a Frenzy on the timer ring: the danger colour,
+            // pulsing so it reads in every colour set.
+            var rules = Cell.ModeRules;
+            _frenzy = rules && rules.ShowControlAndFrenzy && cell.IsInFrenzy;
+            _pulseHz = rules ? rules.FrenzyPulseHz : 0f;
+            _pulseDepth = rules ? rules.FrenzyPulseDepth : 0f;
 
             // Volume is the spine (locked invariant), and the gauge reads the volume that
             // actually DECIDES this cell - Cell.GetControlVolume, the same source
@@ -376,7 +387,20 @@ namespace CosmicShore.UI
             float ruby = cell.GetControlVolume(Domains.Ruby);
             float gold = cell.GetControlVolume(Domains.Gold);
 
-            if (cell.HasNucleusControlZone)
+            if (Cell.FrenzyIsPerDomain && cell.FrenzyEnterVolume > 0f)
+            {
+                // A per-domain Frenzy (CellFrenzyMeasure.LargestDomain): each wedge is that domain's WHOLE-CELL live
+                // volume (every source, the controlling squad's own included) against the Frenzy threshold - the
+                // measure Cell.LargestDomainVolume trips the Frenzy on, so a wedge at the centre IS the trigger. The
+                // Restless ring is a whole-cell boundary a single domain's wedge does not describe, so it is hidden.
+                // The centre still shows who holds the cell (the control volume above).
+                float frenzy = cell.FrenzyEnterVolume;
+                _jadeTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Jade) / frenzy);
+                _rubyTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Ruby) / frenzy);
+                _goldTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Gold) / frenzy);
+                _hasThresholds = false;
+            }
+            else if (cell.HasNucleusControlZone)
             {
                 // Share of the claim. An almost-empty nucleus reading as one full wedge is
                 // honest: a single prism in there really does hold the whole cell.
@@ -470,7 +494,9 @@ namespace CosmicShore.UI
             // Steady state (fills converged, ring between epsilon steps, no fresh
             // sample) pushes nothing — the downstream delta gate would have
             // discarded it anyway.
-            if (!converging && !cycleMoved && !_statePushPending) return;
+            // A Frenzy pulses the timer ring, so it pushes every frame while it lasts (the graphic still skips a
+            // rebuild below its own epsilon).
+            if (!converging && !cycleMoved && !_statePushPending && !_frenzy) return;
             _statePushPending = false;
             PushState(cycle);
         }
@@ -480,8 +506,10 @@ namespace CosmicShore.UI
             if (!hexGraphic) return;
             _lastPushedCycle = cycle;
             // SetState rebuilds the mesh only on a meaningful delta.
+            float pulse = _frenzy ? CellRuleSetSO.Pulse(Time.unscaledTime, _pulseHz, _pulseDepth) : 1f;
             hexGraphic.SetState(_jadeNow, _rubyNow, _goldNow, _jadeColor, _rubyColor, _goldColor,
-                                _dominant, cycle, _hasThresholds ? _thresholdFracs : null);
+                                _dominant, cycle, _hasThresholds ? _thresholdFracs : null,
+                                _frenzy, _dangerColor, pulse);
         }
 
         // ------------------------------------------------------------------
@@ -552,8 +580,11 @@ namespace CosmicShore.UI
             if (colorSet == null)
             {
                 _jadeColor = _rubyColor = _goldColor = Color.white;
+                _dangerColor = default;
                 return;
             }
+
+            _dangerColor = colorSet.GetDangerSignalColor();
 
             _jadeColor = ResolveDomainColor(colorSet, Domains.Jade);
             _rubyColor = ResolveDomainColor(colorSet, Domains.Ruby);

@@ -65,6 +65,25 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Missions cell rules: per-domain Frenzy, no healing in a Frenzy, nucleus colours, 120 s fauna (`cece/charming-darwin-50akla`, 2026-12-01, Garrett) — NOT EDITOR-VERIFIED
+
+`Assets/_SO_Assets/Toys/MissionCellRules.asset` (a `CellRuleSetSO`, on `Voyage.asset`'s `cellRules`) is laid over
+every cell while `VoyageHarbour` stands (`Cell.SetModeRules`); freestyle and arcade keep the platform rules. Verified
+here: reference compile (player + editor configs, 0 errors in changed files) and the pure rules run outside Unity (162
+assertions, negative control caught). Not run: the NUnit suite (`MissionFrenzyRulesTests`) and anything in a scene.
+
+- [ ] Run EditMode tests `MissionFrenzyRulesTests` and `CellPhaseRulesTests`: all green.
+- [ ] Voyage: lay one domain's mass in a cell until its wedge on the pause hex reaches the centre: the cell enters
+      Frenzy then (not earlier from the three domains summed). Destroy or steal it back under the exit: the Frenzy ends.
+- [ ] Voyage, Ark inside its own held nucleus during a Frenzy: no plate regrows and the HUD's healing mark is off; it
+      resumes when the Frenzy ends. Same on an Ark escort leg (the run's `RegrowOverride` path).
+- [ ] The nucleus wears the claimant's domain colour, eases between colours, turns the danger colour (Fire) and pulses
+      in a Frenzy, and returns to its authored colours unclaimed. The pause hex's timer ring turns danger and pulses with it.
+      Check in Deuteranopia and Achromatopsia: the pulse alone reads as Frenzy.
+- [ ] Fauna: the timer ring takes 120 s a lap; each wave lands over about 0.75 s (no single-frame spike in the
+      Profiler at the tick); populations stay at or under each species' MaxLivePopulation.
+- [ ] Freestyle (Toybox) after leaving a voyage: nucleus authored colours, the old fauna cadence, whole-cell Frenzy.
+
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are

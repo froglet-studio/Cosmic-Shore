@@ -156,7 +156,9 @@ namespace CosmicShore.Gameplay
             // starvation - the food web, not this timer. Production still pauses when
             // opposing prism mass is below FaunaFoodFloor (no prey ⇒ no seeding either).
             // (Docs/ECOSYSTEM.md §6: prey-linked production + starvation + reproduction.)
-            float period = Mathf.Max(0.05f, spawnProfile.BaseFaunaSpawnTime);
+            // The cell resolves the period (a mode's rule set may author its own interval), so the spawns and the
+            // volume indicator's timer ring keep one clock.
+            float period = host.ResolveFaunaSpawnPeriod(spawnProfile);
 
             // Prey signal by diet: herbivore species seed on prism prey - opposing
             // ENVIRONMENT volume, per "volume is the spine" (fauna bodies excluded:
@@ -190,7 +192,10 @@ namespace CosmicShore.Gameplay
                 // Seed floor AND cap come from the CELL, so a profile's FaunaPopulationScale moves
                 // both together - scaling the floor alone would be clamped away by the authored
                 // cap and read as doing nothing. See Cell.ResolveFaunaPopulation.
-                int seedFloor = Mathf.Max(1, host.ResolveFaunaFloor(faunaCfg, faunaCfg.PopulationSize));
+                // A mode's rule set scales the amount per tick with its interval so the spawn RATE holds
+                // (Cell.ResolveFaunaWaveAmount); the cap below still bounds it and is never raised.
+                int seedFloor = Mathf.Max(1, host.ResolveFaunaWaveAmount(spawnProfile,
+                    host.ResolveFaunaFloor(faunaCfg, faunaCfg.PopulationSize)));
                 int cap = host.ResolveFaunaCap(faunaCfg);
 
                 int toSpawn = spawnProfile.SeedFullWaveEveryTick
@@ -303,16 +308,32 @@ namespace CosmicShore.Gameplay
             // CellLifeSpawnerBase.SpawnFaunaBanded so BOTH spawners share it - see the warning
             // there about which spawner a cell actually runs.
             bool banded = IsBanded(faunaCfg);
+            int batch = host.IsSatellite ? SatelliteFaunaSpawnBatchPerFrame : FaunaSpawnBatchPerFrame;
 
+            // A mode's rule set may release the wave over a window (Cell.FaunaWaveReleaseSeconds): creature i waits
+            // for its share of the window as well as for the per-frame batch, so a large wave never lands in a burst
+            // of frames. Frame yields only (no WaitForSeconds), so the release allocates nothing.
+            float window = host.FaunaWaveReleaseSeconds;
+            float start = Time.time;
+            int inFrame = 0;
             for (int i = 0; i < count; i++)
             {
+                while (window > 0f && i >= CellRuleSetSO.DueBy(count, Time.time - start, window))
+                {
+                    yield return null;
+                    inFrame = 0;
+                    if (!host) yield break;
+                }
                 if (!host) yield break;   // cell torn down mid-seed (scene change)
 
                 SpawnFaunaBanded(host, faunaCfg, color, goal,
                     banded ? null : goal + UnityEngine.Random.insideUnitSphere * FaunaSpawnJitter);
 
-                if (i + 1 < count && (i + 1) % (host.IsSatellite ? SatelliteFaunaSpawnBatchPerFrame : FaunaSpawnBatchPerFrame) == 0)
+                if (++inFrame >= batch && i + 1 < count)
+                {
                     yield return null;
+                    inFrame = 0;
+                }
             }
         }
 

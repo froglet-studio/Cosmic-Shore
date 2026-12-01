@@ -82,6 +82,9 @@ namespace CosmicShore.Gameplay
             // The Ark Race's standings, top right where a rival's plate stands (Shombith, 2026-11-30).
             go.AddComponent<CosmicShore.UI.VoyageRacePlate>().Configure(harbour);
             ArkEscortRun.Finished += harbour.OnEscortFinished;
+            // Missions' cell rules (Frenzy on one domain's volume, the fauna cadence, the nucleus and timer-ring read)
+            // hold for every cell while the harbour stands, and only then: the worlds are shared with freestyle.
+            Cell.SetModeRules(definition ? definition.CellRules : null);
             s_current = harbour;
             RaiseChanged();
             return harbour;
@@ -475,6 +478,7 @@ namespace CosmicShore.Gameplay
         void OnDestroy()
         {
             ArkEscortRun.Finished -= OnEscortFinished;
+            if (_def && Cell.ModeRules == _def.CellRules) Cell.SetModeRules(null);
             VoyageScoreboard.Hide();
             VoyageCourseLink.Stop(OnCourse);
             if (s_current == this) s_current = null;
