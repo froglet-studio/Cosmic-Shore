@@ -1406,12 +1406,22 @@ a cliff (the playbook's step 2: "each rung adds one demand, with no cliff").
 | Barrier prisms a course | 0 | 231 (64 to 356) | 553 (463 to 609) | 498 (460 to 561) | the same |
 | Kinds over 100 courses | - | 280 curtains | 296 curtains, 200 minefields, 188 locks | 243 / 100 / 100, and 86 turnstiles, 88 shutters, 83 batteries | the same |
 | Arena prisms with them | 4,575 | about 4,030 | about 3,280 | about 3,630 (with 744 of ruins) | the arena table plus the rows above |
-| Medium AI, a race (s), BEFORE the I2 and I3 barriers | 112 | 110 | 120 | 111 | real game, 2026-11-17, seeds 1-3 |
-| Legendary AI (s), BEFORE them | 99 | 82 | 82 | 81 | the same |
-| The same two rows WITH the I2 and I3 barriers | - | not measured | not measured | unchanged | needs `time_ladder_judge.py --mode Breakwater --hull Sparrow` (a slot) |
+| Medium AI, a race (s), as measured on 2026-11-17 | 112 | 110 | 120 | 111 | Amoebius headless, seeds 1-3, with an OLDER AI, vessel, judge and engine (the note under this table). History, not a "before" |
+| Legendary AI (s), as measured on 2026-11-17 | 99 | 82 | 82 | 81 | the same, with the same limits |
+| Either AI on this commit, with or without the I2 and I3 barriers | not measured | not measured | not measured | not measured | needs `time_ladder_judge.py --mode Breakwater --hull Sparrow` run both ways on one commit (a slot) |
 | People | 14 flights over all four rungs, 9 finished, median 83.8 s | | | | `VESSEL_MODE_CHART.md` section 3; the per-rung split was not read |
 
-**Guesses, not measurements:** that a curtain costs a person more than the 0.25 s a clip it costs the AI; one curtain
+**The 2026-11-17 times cannot show what the barriers changed.** They were measured before PR #2109 merged
+(2026-11-17 05:40 UTC), and since then, besides the barriers: the AI itself (`4db1c8b196`, 2.5 hours later, a new
+`SparrowAIBoostPolicy_Breakwater` at the Legendary nose 13.9/s), the vessel (ten commits to `Sparrow.prefab`: the Time
+pace levers, the Time tempo dials of 2026-11-18, the afterburner re-fit x1.75 to x2.15 of 2026-11-19, the barrel
+roll), the pilot code (nine commits under `Controller/AI`), the judge tools (ten commits) and the engine (31 commits
+under `Port/`). Their I4 column also predates I4's ruins and barriers (2026-11-24 and 25). A before and after for
+the barriers has to be the same commit raced twice, with and without them, on the same seeds, levels and judge. That
+has not been run. Until it is, nothing here says how the barriers change the AI's race time.
+
+**Guesses, not measurements:** that a curtain costs a person more than the 0.25 s a clip it cost the AI on 2026-11-17
+(itself measured on the older AI and vessel); one curtain
 every fourth leg at I2 and a barrier every second leg at I3 (chosen, not tuned); that six barriers a lap suit the
 "challenging" rung; the fun scores.
 
