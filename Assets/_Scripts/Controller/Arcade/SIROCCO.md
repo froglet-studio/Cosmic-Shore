@@ -172,6 +172,33 @@ move the number in the End Game Conditions window (`Docs/UNITY_VERIFICATION_CHEC
 Supply: I1's four flues hold 720 slabs, of which about half can be destroyed by first contacts and re-rolls; a 2v2
 needs 210 between the two teams.
 
+## The numbers: measured, modelled, guessed (2026-12-01)
+
+| Number | Value | Standing |
+|---|---|---|
+| The 400 target was not reached in a 200 s 1v1 | every match timed out | **Measured** headless, 2026-11-21 |
+| AI seat score, forest only | 11.7k-19.1k VC + VD, of which about 7k is its own wake | **Measured** headless, 2026-11-21 |
+| Forest volume stolen a seat | 1.8k-14k in 200 s | **Measured** headless, 2026-11-21 |
+| Forest prisms destroyed a seat | about 20-150 in 200 s (0.1-0.8 a second) | **Derived** from the line above at 91 volume a prism; the judge did not count prisms |
+| Slabs a run touches | 36 / 42 / 38 / 44 at the rung's starting Space | **Computed** from `SiroccoArena` (one slab a ring a shell in reach) |
+| Slabs a run destroys | 12 / 10.7 / 8.7 / 7.3 | **Modelled**: a third of the plain ones. Never seen |
+| A pilot's rate | about 0.75 a second | **Modelled** on a 13-16 s run cycle at 67 u/s |
+| Target | 60, plus 75% a further pilot | **Modelled** for 80 s a person, 100-130 s an AI 1v1. The first thing to time |
+| AI flue legs of 22 s, skip under 20 slabs | | **Guess** |
+
+**What to measure in the flight.** Switch the `[Arcade]` channel on (FrogletTools > Toolbox > Logging) before the flight: when a match ends the host prints one line (`[Sirocco] I<n> ended at <s> s ...`) with: the match length, the
+target, prisms destroyed by team, how many slabs are still neutral, held by a team, or gone, and the AI's runs
+started, through and given up. One match a rung, 1v1 and 2v2, gives:
+
+- match length against 90 s: move `siroccoPrismTarget` by the ratio;
+- slabs gone divided by runs through: destroyed a run, against 12 / 10.7 / 8.7 / 7.3 (an upper bound, since a
+  person's runs are not counted);
+- prisms destroyed minus slabs gone: what the forest still contributes;
+- runs given up against runs started: can the AI line up;
+- slabs still neutral at the end: were the flues spent before the target was reached (supply);
+- by eye: at I2, does the dust visibly take the second shell; at I3, does it start taking the third after one Space
+  crystal.
+
 ## Verification status
 
 **Type-checked and its layout tested, not run.** The original scripts are in the open editor's

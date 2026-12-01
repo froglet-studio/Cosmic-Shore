@@ -450,6 +450,7 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopProgressSampler();
+            LogMatchSummary(winningDomain, finishTime);
             DisarmPainters();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }
