@@ -28596,9 +28596,10 @@ or on a phone (cloud session).
 
 ## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
 
-Authored headless on Windows: `unity_refcompile` cannot run on that machine and the editor was in a play test, so
-**no C# in this change has been compiled**. What ran: `author_treeline_assets.py` and its `--check`, and the static
-gates named in the commit. Treeline: `Assets/_Scripts/Controller/Arcade/TREELINE.md`. Joust: `JOUST.md` (the last three
+Authored headless on Windows while the editor was in a play test. The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran:
+`author_treeline_assets.py` and its `--check`, and the static gates named in the commit. Treeline's toast rows and
+its `MiniGameHUD` row are held for a swim-lane decision (`TREELINE.md`), so the game has no toasts and no objective
+arrow until they are applied. Treeline: `Assets/_Scripts/Controller/Arcade/TREELINE.md`. Joust: `JOUST.md` (the last three
 sections).
 - [ ] The project compiles (new: `TreelineController`, `TreelineGrove`, `TreelineScoringRuleSO`, `TreelineSettingsSO`, `TreelineTimeTurnMonitor`, `TreelineTests`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`).
 - [ ] Run `TreelineTests` and `EnumIntegrityTests` (EditMode).

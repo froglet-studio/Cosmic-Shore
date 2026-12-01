@@ -92,7 +92,7 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 |---|---|---|---|---|---|
 | Time | Skim Race (33) | 1-4 (the card said 12 until 2026-12-01; the scene has four start points) / not set | collect every ring first; race time, golf | flat octagon / tilted undulating loop / dumbbell circuit / "Relativity", five lobes, with garden ruins | `SkimRaceAIConfig`, trained, model only, editor check pending |
 | Charge | Joust (34) | 2-4 (four start points) / 2+ | joust points for overtaking rivals; golf | a standing structure to skim, torus knot / Hopf / Schwarz P / gyroid, in the Barren cell; Charge 5 from I2, team Charge crystals at I3, Charge fauna at I4 (the platform's ladder) | the stock pilot chasing the nearest rival; since 2026-12-01 it lays the Boost Ring to reach joust speed (`SquirrelAIBoostPolicy_Joust`), hand-set, not run in Unity; loop step 3 is todo |
-| Mass-Space | Treeline (128), new 2026-12-01 | 1-9 / 1-3 | most volume built and taken on the volume books (VC + VD) when the 90 s clock ends | avenues of neutral rails to fly down: 8 x 2 rails / 10 x 3 / 12 x 4, half shielded / 14 x 4 on a bend, two thirds shielded (592 / 1,110 / 1,776 / 2,072 prisms); Mass 5 and Space 5 from I2, team Mass crystals at I3, Mass fauna at I4 | hand-set steering down the bores, rings from the hull's boost policy; not compiled or run in Unity |
+| Mass-Space | Treeline (128), new 2026-12-01 | 1-9 / 1-3 | most volume built and taken on the volume books (VC + VD) when the 90 s clock ends | avenues of neutral rails to fly down: 8 x 2 rails / 10 x 3 / 12 x 4, half shielded / 14 x 4 on a bend, two thirds shielded (592 / 1,110 / 1,776 / 2,072 prisms); Mass 5 and Space 5 from I2, team Mass crystals at I3, Mass fauna at I4 | hand-set steering down the bores, rings from the hull's boost policy; type-checked with the editor's compiler, not run in Unity |
 | Space | excused (Treeline scores Space with Mass) | | | | |
 
 ### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass `x x x`, Space `b b .`
@@ -149,7 +149,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 
 **Squirrel**
 1. Done 2026-12-01 (`claude/squirrel-games-192f41`): Yash decided ONE Mass-Space game; Treeline (128) is authored. Garrett hears of the kit decision and the game through `/approve`.
-2. Editor: compile Treeline (no C# in it has been type-checked), run `TreelineTests`, then one all-AI match a rung. The checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+2. Editor: open Treeline (its C# passes the editor compiler's type check, nothing has run), run `TreelineTests`, then one all-AI match a rung. Its toast rows and HUD row are held for a swim-lane decision (`TREELINE.md`). The checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 3. Done 2026-12-01: Joust's ladder was found in the assets and written into `JOUST.md`; its AI seat can now reach joust speed (hand-set). Editor: one all-AI Joust a rung. Loop Charge step 3 (a judged AI) is still to do.
 4. Done 2026-12-01: Joust's card has a description; Joust and Skim Race seat 4, what their scenes hold.
 5. Person flies each ability and upgrade, then Skim Race, Joust and Treeline at one intensity (fun cards), then I1-I4.
