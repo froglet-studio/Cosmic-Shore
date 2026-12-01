@@ -14,83 +14,58 @@ element (or two) they are labeled "party". scurry is the first that can be moved
 simply form a pair that should be scored and trained together, so it is fine if a vessel is poor at one as long as
 they are great at the other."
 
-## Garrett's direction for every vessel's arcade kit (2026-12-01, relayed by Yash)
+## Yash's core game rule (2026-12-02)
 
-Garrett said this to Yash in person on the evening of 2026-12-01. The quotes are **Yash's notes of Garrett's words**,
-word for word as Yash wrote them. Garrett did not write this block: it is in his `/approve` queue so he can correct it.
+This is Yash's decision, not Garrett's. It chooses games. It does not choose designs, win rules, code or deletions.
 
-- **The kit.** "every vessel's arcade game need to be charge time mass-space and party game. party games are games
-  that dont teach anything, rather something fun that players can do with the vessels. But other game modes actually
-  teach the vessels respective ability."
-- **Party.** "Scurry is a party game, as it's about getting shit tones of crystals, as we can line up and collect
-  multiple crystals. It should be relatable to player's own knowledge, no need to teach anything... Collecting crystals
-  of scurry is not following the fundamental rules of hypersea, which is only one crystal in nucleus of the cell."
-- **Priority.** "Mass - Space (1 game), Time and Charge games are first priorities, and party game can be developed
-  later."
-- **Time, and how Regatta is made.** "If racing game of a vessel is not fun (maybe time game), then we understand the
-  movement of the vessel to be fun. We make the time game to ensure that. Then we train the AIs to move effectively,
-  then we have AIs in regatta, by bringing the vessel to regatta, and thats how regatta will be made."
-- **Time, per vessel.** "time -> fast movement good maneauver, squirrel can skim prisms and move faster, so we add
-  tracks in squirrel, but dolphin can kinda slingshot with drifting, so it needs the target placed in good places so
-  its fun to drift and race faster."
-- **Mass-Space.** "mass-space -> creator or destroyer, but usually a kit stays either creator or destroyer."
-- **Charge.** "charge -> when hitting a vessel with charge, the vessel looses its charge and space abilities
-  momentarily. for squirrel, when jousted / hit by another vessel or it's charge / space abilities, then the squirrel
-  looses it's stealing ability (space), but keeps skimming (time). For dolphin it stops the blast ability of dolphin
-  (space-charge)."
-- **The squad and the AIs.** "One of our three squad slots, we choose pilot, element, and vessel. We train AIs on 3
-  core arcade game (mass-space, time, charge)."
-- **Order of work.** "We need to restructure our 3 arcade games for each vessels, maybe go with Dolphin, Squirrel, and
-  Swordfish first."
-- **An idea, not a ruling.** "also we might need to collect omni crystals to upgrade L5"
+- Each vessel has three core games: one Time game, one Charge game and ONE Mass-Space game, which covers both creation
+  and destruction. The first six vessels come first. Party games wait.
+- Separate Mass and Space games are merged into one Mass-Space game.
+- If there is only one such game, it is changed into the Mass-Space game where that works.
+- A new game is built only when there is nothing to change, or when a new one is better. The games it replaces are then
+  deleted. The rule does not name any. Sessions added a safeguard that is not part of Yash's rule: before anything is
+  deleted, Yash gets the exact list and must say yes.
+- If a vessel has more than one game of the same type, Yash is told, so that they can be merged.
 
-### What it rules
+**Two readings, which Yash can correct.** The rule mentions changing a lone Mass game. Doing the same for a lone Space
+game is a reading. The rule also lists a separate Mass game once. That is read as a slip, because the rule says that
+Mass-Space is one game.
 
-| Ruling (Garrett, 2026-12-01, relayed by Yash) |
-|---|
-| Every vessel's arcade kit is four games: a Time game, a Charge game, ONE Mass-Space game and a Party game. |
-| The Time, Charge and Mass-Space games teach the vessel's abilities. A Party game teaches nothing: it is something fun to do with the vessel that a player understands from what they already know. |
-| The Time, Charge and Mass-Space games come first. A vessel's Party game can be made later. |
-| Scurry is Party because collecting many crystals breaks the HyperSea's fundamental rule of one crystal, in the cell's nucleus. |
-| A vessel's Time game is built around what makes that vessel's movement fun (tracks to skim for the Squirrel, targets placed where a drift slingshot is fun for the Dolphin). The AIs are trained there, then the vessel is brought to Regatta: Regatta is made from the vessels, in that order. |
-| A vessel's Mass-Space kit is a creator or a destroyer, and usually stays one of the two. |
-| A Charge hit takes the victim's Charge and Space abilities for a moment and leaves Time alone (the Squirrel loses its steal and keeps skimming; the Dolphin's blast stops). This is the silence rule as it stands (`Docs/ElementalAbilitySystem/SILENCE.md`). |
-| The AIs are trained on the three core games (Mass-Space, Time, Charge). A squad slot is a pilot, an element and a vessel. |
-| Each vessel's three core games are restructured to this, "maybe" the Dolphin, Squirrel and Swordfish first. |
+**Garrett's earlier rulings (2026-11-17, "Decided" below) are separate.** Row 2 makes each vessel's Mass and Space games
+ONE Mass-Space game, and Yash's rule follows that. Row 6 says retired cards and code are deleted, not parked, and
+anything of value is flagged first. Yash's rule does not change any "Decided" row, including row 2's Brood Rush rule and
+row 7's order.
 
-### What it changes (the recording session's reading, not Garrett's words)
+Current games for the first six, from `Docs/ElementalLoop/STATUS.md`. Treeline is listed separately because it is not
+merged:
 
-- **The Sparrow needs one Mass-Space game.** Earlier on 2026-12-01 Yash had decided provisionally, in Garrett's place,
-  that the Sparrow gets no new game. That call is overturned.
-- **The Squirrel's one Mass-Space team game stands** (built that day as "Treeline" on `claude/squirrel-games-192f41`,
-  not merged).
-- **An excused Mass or Space element no longer leaves a vessel without the pair.** `Docs/Reports/SIX_VESSEL_MATRIX.md`
-  lists the Squirrel's Space and the Dolphin's Mass as excused; under this ruling each of them gets the one Mass-Space
-  game. The same reading applies to the `no_game_ok` excuses in `Docs/ElementalLoop/GAME_KIT_ROSTER.md`; Garrett has
-  not said so in those words.
-- **A vessel flagged for a Time redesign because it does not fit the Regatta field** (the Tiger Moth and the Manta,
-  `Docs/ElementalLoop/REDESIGN.md`) is now read the other way round: its Time game is made fun for its own movement
-  first and Regatta is built from the trained vessels. Garrett did not name either vessel.
+| Vessel | Time | Charge | Mass | Space | Mass-Space under the rule |
+|---|---|---|---|---|---|
+| Dolphin | Switchback | The Bends | excused | Rampage | Change Rampage if that works (a reading, above) |
+| Sparrow | Breakwater | Dog Fight | none | Salvo, Wildlife Liberation | Merge the two Space games into one, then make that the Mass-Space game. This replaces Yash's Sparrow plan of 2026-12-01 |
+| Squirrel | Skim Race | Joust | none | excused | Treeline, which is unmerged on `claude/squirrel-games-192f41` |
+| Swordfish | Spearline | Riposte | Palisade | Cleave | Merge Palisade and Cleave |
+| Thresher | Thresher Time | Jackstraw | Haul | Harvest | Merge Haul and Harvest |
+| Tiger Moth | Waystation | Dustup | Tapestry | Sirocco | Merge Tapestry and Sirocco |
 
-### The twelve questions Yash put to Garrett that evening
+**Not part of the first six:** the Serpent has two Mass games, Hedgerow and Longshot, and no Space game. Nothing about
+them changes here.
 
-Asked by Yash on 2026-12-01 about the six Beta Phase 1 vessels (Squirrel, Sparrow, Dolphin, Swordfish, Thresher, Tiger
-Moth). Only what the direction above answers is marked settled; the rest wait for Garrett's own answers.
+**Still open, and not changed here:**
 
-| # | Question | State after this direction |
-|---|---|---|
-| 1 | Do the three provisional kit calls stand (Squirrel one Mass-Space game, Sparrow no new game, Tiger Moth's Waystation as it is)? | **Settled in part.** Squirrel: yes. Sparrow: **no, it needs one Mass-Space game.** Tiger Moth: not named. |
-| 2 | May Yash sign fun and ladder passes for games his own sessions built? | Open. |
-| 3 | How far may Yash change what an ability does without asking first? | Open. |
-| 4 | Does each of the six need its merged Mass-Space game, or are separate Mass and Space games enough for now? | **Settled:** one Mass-Space game a vessel, a first priority beside Time and Charge. |
-| 5 | Are hand-set AIs acceptable for the beta while Froglet Compute is paused? | Open. The AIs are to be trained on the three core games; whether a hand-set one may ship meanwhile was not said. |
-| 6 | What does "done" mean for the six in 48 hours? | Open. An order was given: the Dolphin, Squirrel and Swordfish first. |
-| 7 | Swordfish: 4 seats a mode, or 9? | Open. |
-| 8 | Swordfish: is Quickdraw allowed in a race? | Open. |
-| 9 | Swordfish: when do Palisade and Cleave merge into one Mass-Space game? | **Settled in direction:** with the Swordfish's restructure, which is among the first three; no date was given. |
-| 10 | Tiger Moth Time: which way does the redesign go? | **Direction given, vessel not named:** make the Time game fun for the vessel's own movement, train the AIs there, then bring it to Regatta. |
-| 11 | Fix the development-build crash on quit now, or after the six? | Open. |
-| 12 | The Manta questions (its merge before the Dolphin pilot, "no new Mass or Space game", seats, one AI genome an element or one coupled, Soar and Redline, what I3 and I4 add) | **Settled in part:** one Mass-Space game a vessel; the Dolphin goes first. The rest are open; "train AIs on 3 core arcade game" bears on the genome question (`Docs/ElementalLoop/PLAYBOOK.md` section 9, decision 4) without deciding it. |
+- **Charge.** Under `Docs/ElementalAbilitySystem/SILENCE.md`, a silenced vessel's abilities still work but cannot harm.
+  Yash's 2026-12-01 account says a vessel hit with Charge "looses its charge and space abilities momentarily". Whether
+  these mean the same thing is open.
+- **Crystal counts.** `Docs/ElementalLoop/PLAYBOOK.md` step 2 gives each team four crystals at I3.
+  `Docs/ECOSYSTEM.md` section 29.3 sets a count from the number of players and the intensity. Yash's account also
+  mentions a rule of one crystal, in the nucleus. Which count each core game uses is open.
+- **Vessel AI choices.** These include whether Mass and Space use one genome per element or one coupled genome
+  (`Docs/ElementalLoop/PLAYBOOK.md` section 9, decision 4).
+
+**Correction.** Commit 497a7d017c presented an account from 2026-12-01 as Garrett's direction. It was Yash's account,
+not Garrett's direct words. Some points and quotes were credited too strongly, and the message did not name the Sparrow.
+The tables of readings and the twelve-question table are removed, because Yash has settled the kit choices. This page
+makes no claim about which questions were asked or answered. The old text is still in the public history.
 
 ## Decided
 
