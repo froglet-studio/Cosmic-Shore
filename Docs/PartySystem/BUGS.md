@@ -2206,11 +2206,36 @@ development build that opens Unity's error console over half the screen (Yash's 
   the first suspect). And `join3` of the Skim Race and Spearline games each had one refused read of ours 3 to 6 s
   after its presence lobby came up, while its party create was in flight (`Rate limited during refresh - backing
   off`, a warning, counted, the tick backs off 3 s): most likely a paced read of ours in the same second as one of
-  the SDK's. `LobbyReadPacer` could hold our reads while a create or join of ours is in flight; not built here.
+  the SDK's (fixed in the next item).
   Totals for the 16 player boots read: 1 SDK re-read refused, 2 reads of ours refused, 4 party creates refused once.
+- **Third fix, for the reads of ours next to the SDK's (2026-12-01).** The pacer spaced our reads from each other
+  and knew nothing of the SDK's. The SDK reads a lobby inside every session create and join (after it subscribes),
+  then saves to it twice on the way out, and a change event that skips a version makes it read again. Now:
+  - every session create and join of ours runs through `LobbyReadPacer.DuringSdkSessionCallAsync` (presence create
+    and both presence joins, party create and join, match create and join), inside the delegate handed to
+    `UgsRequestPolicy.ExecuteAsync`, so each attempt is marked;
+  - while one is in flight the refresh tick skips its two optional polls, the presence read and the party session
+    read (`LobbyReadPacer.IsSdkSessionCallInFlight`), and works from the lobbies as last read and as the SDK's
+    events keep them. The converge query, the party sync and the publish still run;
+  - the call's end claims the read slot, so our next read of any kind goes out no sooner than 1.05 s after it;
+  - nothing WAITS on a call in flight (a join can stay pending for good, B51), and a call that never ends stops
+    counting after `MAX_SDK_CALL_SECONDS` (8 s). The Play-start reset forgets calls the last Play left pending.
+  A read something waits on (the read before a write, the reconcile after a leave) is not skipped; it can still
+  share a second with the SDK's read and is retried by the policy as before.
+  **Cost:** the first read after a create or join can wait up to 1.05 s longer, which includes the joined-party
+  write a guest makes right after its join.
+  **Held by** `PartyRefreshRecoveryTests`: `ReadPacer_ASessionCallInFlightIsSeen_AndItsEndClaimsTheReadSlot`,
+  `ReadPacer_ASessionCallThatNeverEnds_StopsCountingAtItsLimit_AndANewPlayForgetsIt`,
+  `ReadPacer_DuringSdkSessionCall_MarksTheCallUntilItReturnsOrThrows`, and the gate
+  `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it scans the runtime source for an unmarked
+  `CreateSessionAsync` / `JoinSessionByIdAsync`; `TheSessionCallGate_FindsAnUnmarkedCall` is its negative
+  control). The tick's two lines have no test of their own. This does nothing for the SDK's two own reads
+  colliding (the item above), and nothing for the party creates refused at boot.
 - **Hand test.** A development build (or the harness), four players started together: no red console for a lobby
   rate limit; if the collision happens the log has the one `[Lobby SDK] Rate-limited` warning and `net_logs.py show`
-  counts it (`429s 1 (console 1)`).
+  counts it (`429s 1 (console 1)`). For the third fix: no `Rate limited during refresh - backing off` in the first
+  ten seconds of any boot (2 of 16 boots had one on 2026-12-01), and each joiner still reaches "in the party as a
+  client" and "the host counted everyone" in about the time it took before (5 to 7 s after JOIN in `r1201c`).
 
 ## B32 — After a guest leaves mid-match, the host sits in `Reconnecting` for the rest of the session 🟡 (observed 2026-10-16; root-caused & fixed 2026-10-17; needs a two-machine retest)
 
