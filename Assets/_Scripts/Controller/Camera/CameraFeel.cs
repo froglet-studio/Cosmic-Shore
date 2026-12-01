@@ -15,7 +15,7 @@ namespace CosmicShore.Gameplay
     /// before, and only boosts, stops and turns move the hull on screen, each with the same accelerating start and
     /// settle.</para>
     ///
-    /// <para><b>A drift never moves the hull on screen</b> (Garrett 2026-11-02). The game is truly 3D with no "up",
+    /// <para><b>A drift barely moves the hull on screen</b> (Garrett 2026-11-02, 2026-12-01). The game is truly 3D with no "up",
     /// so the hull's place in the frame is the pilot's reference for position, speed and orientation; displacing it
     /// in a drift hinders that read. A drift only rumbles. Its own G is held to
     /// <see cref="CameraFeelConfigSO.DriftGShare"/> too (Garrett 2026-12-01): grip turning momentum onto the nose is a

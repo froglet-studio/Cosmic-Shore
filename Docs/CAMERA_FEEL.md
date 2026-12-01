@@ -7,10 +7,11 @@ much, not too fancy". After flying the Squirrel (same day): hits were right, but
 should slide further off the centre, build "in an accelerated way, not a linear move", and the pilot should feel the
 G-force in their neck, more or less by vessel: a bigger, heavier hull's pilot feels less, an agile one's more.
 
-**A drift never moves the hull on screen (Garrett, 2026-11-02).** The drift slide built for that ask was removed: "these
+**A drift barely moves the hull on screen (Garrett, 2026-11-02 and 2026-12-01).** The drift slide built for that ask was removed: "these
 sort of features are disruptive to the players sense of their reference frame, position, speed, etc. Our game is truly
 3d and usually does its best to not have an 'up' ... we do things to help players, but we can't do things like drift
-displacement that hinder them." A drift is felt as a rumble only; test `ADrift_NeverMovesTheHullOnScreen` holds it.
+displacement that hinder them." A drift is felt as a rumble, and keeps only a tenth of its G (`driftGShare`, Garrett
+2026-12-01, below); tests `ADrift_NeverMovesTheHullOnScreen` and `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas` hold it.
 
 Every hull in the fleet flies `CameraMode.FixedCamera` (measured 2026-10-25: all 17 `CameraSettingsSO` assets), so the
 camera was hard-attached: the hull sat on one pixel whatever it did. Before this, five systems called
@@ -26,7 +27,7 @@ smooth from the clean pose, not from a shaken one. `CameraFeelTests.TheFeelComes
 
 | Part | What drives it | What you see |
 |---|---|---|
-| **G-force** | the framed point's ACCELERATION (never its speed, never a drift's slide), on one spring | a boost drops the camera back so the hull pulls ahead; a turn swings it outside so the hull leads into the turn; the same G tilts the view like the pilot's neck (thrown back by a boost, leaned outward in a turn); a steady cruise and a drift frame exactly as before |
+| **G-force** | the framed point's ACCELERATION (never its speed, never a drift's slide), on one spring | a boost drops the camera back so the hull pulls ahead; a turn swings it outside so the hull leads into the turn; the same G tilts the view like the pilot's neck (thrown back by a boost, leaned outward in a turn); a steady cruise frames exactly as before, and a drift keeps a tenth of its G |
 | **Kicks** | one damped spring every one-off event nudges | a skim pushes away from the prism, a hit shoves and tilts, a shot recoils, a crystal lifts |
 | **Shake** | trauma 0..1, felt squared, drains linearly | hits and blasts |
 | **Rumble** | a level 0..1, felt linearly | a fine wobble while skimming (it builds with each prism and fades) and while drifting |
@@ -50,7 +51,7 @@ The camera is modelled as a mass on a spring riding the hull: the framed point's
 lag (`maxLag` x drive), a constant velocity at none. The acceleration is normalised by the follow distance
 (`fullLagAcceleration` is in follow distances per second squared), so a boost reads alike on every hull.
 
-**A drift does not feed the G.** A drift locks the hull's course while its nose swings, so its real acceleration is
+**A drift feeds almost none of the G.** A drift locks the hull's course while its nose swings, so its real acceleration is
 near zero and the lag leaves the hull where it was on screen. That is on purpose: from 2026-10-25 to 2026-11-02 a
 drift's slide was a second rest point on this spring (`driftSlide` 0.08 of the follow distance), and it was removed
 because displacing the hull hindered the pilot's read of position, speed and orientation in a game with no "up". The
