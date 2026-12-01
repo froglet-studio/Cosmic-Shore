@@ -1,0 +1,20 @@
+{
+  "id": "H-20261201-camera-input-ce4aff",
+  "kind": "test",
+  "lane": "camera-input",
+  "laneName": "Cameras, input and haptics",
+  "laneKind": "system",
+  "by": "Garrett",
+  "to": "Andrew",
+  "on": "2026-12-01T01:59:06+00:00",
+  "branch": "cece/lucid-ptolemy-ruqqq4",
+  "pr": 2487,
+  "note": "Drift G cut to 10% (driftGShare 0.1) is merged in #2487; not yet flown in Unity.",
+  "what": "On bleeding-edge (#2487). 1) EditMode: run CameraFeelTests, incl. ADriftsGrip_ShiftsTheHullATenthOfWhatItWas and ADriftsEnd_SnapOntoTheNose_IsHeldToo. 2) Toybox freestyle, Squirrel: hold a long drift through a turn - the hull stays nearly where it sits in the frame, and letting go does not swing it back into place; the drift rumble is unchanged. 3) Outside a drift, boosts, stops and ordinary turns still move the hull on screen as before. 4) If it is still too much or too little, note it - driftGShare on Assets/Resources/CameraFeelConfig.asset is the dial. Checklist: Docs/UNITY_VERIFICATION_CHECKLIST.md, 'A drift keeps a tenth of its camera G (2026-12-01)'.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}
