@@ -498,3 +498,41 @@ dated heading, with the intensity and who was an AI.
 | Is 2 jousts a match? | `Time` | 45 to 120 s; under 20 s says the target is too low |
 | Does the ladder climb? | `Time` and the human's `Nj` across I1 to I4 against the same AI level | I1 is the slowest to win (it needs the most boost) |
 | Does I4's fauna matter? | by eye: Shepherd nourishing your creatures, creatures in the way | someone uses it |
+
+## The kit slot, and the joust against the silence rule (2026-12-01)
+
+**Slot: Charge** (Garrett, 2026-12-01: every vessel's kit is Charge, Time, one Mass-Space game, and a Party game
+later). Joust teaches the Squirrel's Charge ability, Crystal Joust: a joust needs speed, and Charge lowers the speed it
+needs. It teaches that today: the only score is a joust, and at I1 a joust needs 1.5 times cruise.
+
+**Garrett, the same day:** "when hitting a vessel with charge, the vessel looses its charge and space abilities
+momentarily... for squirrel, when jousted / hit by another vessel or it's charge / space abilities, then the squirrel
+looses it's stealing ability (space), but keeps skimming (time)".
+
+**Checked against the code: Joust already does this, through the platform. Nothing in the mode was changed.**
+
+| Garrett's rule | What the code does | Where |
+|---|---|---|
+| a joust takes the loser's abilities for a moment | a joust is a Strike, 8 points, admitted by `CombatHitDrain.TryAdmit`, which silences the loser for 8 / 10 x 4 x 1 = **3.2 s**; a second joust adds 3.2 s; the ceiling is 8 s | `VesselCombatHitBySkimmerEffectSO`, `VesselSilence.OnHitAdmitted`, `VesselSilenceConfig.asset` (`secondsPerPetal` 1, `maxSeconds` 8, contact is a silencing source) |
+| loses its Charge ability | a silenced Squirrel's overtake scores no joust point and takes no petals; it cannot joust a creature's crystal | `VesselExplosionBySkimmerEffectSO.Execute` (the `IsSilenced` return), `CombatHitDrain.TryAdmit`, `LifeForm.Jousted`, `Fauna.Predated` |
+| loses its stealing (Space) | every prism that is not its own colour deflects its steal, a rival's and a neutral one alike | `Prism.Steal` asks `DeflectsSilenced` first |
+| keeps skimming (Time) | the skim boost is a separate effect with no silence gate, so every prism it passes still pays boost | `SkimmerBoostPrismEffectSO` |
+| (not in Garrett's sentence) the Boost Ring | still laid, but its prisms come out plain, not danger, so at Time 5 it does not pay Live Wire's 10x | `Prism.Initialize`, `suppressDangerProduction` 1 |
+
+So in a Joust match the loser of a joust cannot joust back for 3.2 s and can still fly, skim and build boost. At
+90 u/s that is 288 u of flight; a second joust inside the window makes it 6.4 s.
+
+**The ladder by the standard rule** (`Docs/ElementalLoop/PLAYBOOK.md` step 2; the card authors no starting row, so the
+platform applies it): I1 every hull at rest (joust at 90 u/s); I2 every hull starts at Charge 5 (joust at 67.5 u/s, and
+Shepherd is live); I3 adds team Charge crystals, 4 a team, regrowing in 12 s; I4 adds Charge fauna in the cell's
+colour. No omni crystal is laid by the mode at any rung; an omni crystal grants no element level today
+(`Docs/ELEMENTAL_ECONOMY.md`).
+
+**What to measure in a flight, for silence.** By eye and from the match line: after you are jousted, your own overtake
+inside about 3 s must score nothing (the screen's danger vignette is on for the same time). If the loser regularly
+jousts back the moment the vignette clears, 3.2 s is too short to get away at I2 and up, where a joust needs only
+67.5 u/s. That is a fleet number (`VesselSilenceConfig.asset`), not the mode's.
+
+**What the AI must learn here (loop step 3, not done):** to arrive faster than the rival (skim the structure, lay the
+ring on a straight), to stay out of reach while silenced, and from I2 to stop when a joust would land on a rival who is
+already faster.

@@ -88,6 +88,8 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 
 ### Squirrel - loop: Time `b b b`, Charge `b b .`, Mass-Space `b b .` (Treeline, 2026-12-01), Space excused
 
+Kit by Garrett's four slots (2026-12-01): **Charge** Joust, **Time** Skim Race, **Mass-Space** Treeline, **Party** Scurry (later; it is already a Party card). The Squirrel is a **creator**: Boost Ring and trail add volume, Steal changes its owner, nothing destroys. Joust already follows his silence rule through the platform (a joust silences the loser 3.2 s: no joust, no steal, skimming kept). Skim Race already lays a track to skim on every rung; its rings sit up to 35 u off that line, which is the open change. Each game's doc has the section.
+
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
 | Time | Skim Race (33) | 1-4 (the card said 12 until 2026-12-01; the scene has four start points) / not set | collect every ring first; race time, golf | flat octagon / tilted undulating loop / dumbbell circuit / "Relativity", five lobes, with garden ruins | `SkimRaceAIConfig`, trained, model only, editor check pending |

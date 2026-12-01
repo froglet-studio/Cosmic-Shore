@@ -218,3 +218,46 @@ What only the editor can judge:
 - **A Boost Ring laid inside a bore** stands at the rails' radius and can overlap a rail prism. It changes no score.
 - **A client's steals** reach the books through the platform's client round-trip, as in every mode.
 - **No offline model.** The mode has no simulator, so no AI can be searched for it until one exists.
+
+## The kit slot: creator or destroyer (Garrett, 2026-12-01)
+
+**Slot: Mass-Space**, the Squirrel's one game for both elements. Garrett: "creator or destroyer, but usually a kit
+stays either creator or destroyer".
+
+**The Squirrel is a creator.** Nothing in its kit removes volume from the cell:
+
+| Ability | What it does to the books |
+|---|---|
+| Boost Ring (Mass) | adds 512 volume in the pilot's colour (VC) |
+| The trail | adds 82.5 volume every 7 u (VC) |
+| Steal (Space) | changes a prism's owner: VC for the thief, VD against the rival it came from, and the cell's total volume does not move |
+
+Its one "against the rival" verb is theft, which is still creation in its own colour. **Treeline is built on that:**
+every point is volume that ends a pass in the pilot's colour, no rule pays for a prism destroyed, and the match
+record's `gone` should read 0.
+
+**What it teaches today, measured on paper (no match has run):**
+
+| Ability | Taught? | The number |
+|---|---|---|
+| Steal (Space) | yes | fins are 98.5% or more of what a round can book at every rung |
+| Iron Grip (Space 5) | yes, from I3 | a shielded avenue is 479,520 taken whole, against 106,560 for a plain one |
+| Boost Ring (Mass), Twin Rings | weakly | a round's rings are 2,048 to 6,144 on the books, under 1.5% of the field; the ring's use here is boost |
+
+So as built this is the Squirrel's Space game with Mass along for the ride. The lever that keeps the vessel untouched
+is the environment (for example, fewer and farther avenues, so the boost a ring gives decides who reaches the next
+avenue first). It is not built: it needs a flight or a model first to show it changes who wins.
+
+**Silence in Treeline** (`JOUST.md`, the same date). A jousted pilot cannot steal for 3.2 s: rival AND neutral fins
+deflect. At cruise that is 192 u, 27 of an avenue's 37 fins a rail, so one joust at an avenue's mouth saves about three
+quarters of it. Every hull starts at Charge 0 on every rung, so the joust needs 90 u/s.
+
+**Where this differs from the restructure plan.** `Docs/ArcadeRestructure/PLAN.md` ruling 2 says a Mass-Space game
+uses Brood Rush's rule (fauna born under your nucleus claim score your team), with the volume books as the personal
+measure (ruling 12). Treeline is won on the books themselves and has no broods; that was this game's brief
+(2026-12-01, before Garrett's sitting). Whether Treeline moves to the brood rule is Garrett's and Yash's call. It
+would be a change to the win rule and the end screen, with the field and the AI kept.
+
+**Omni crystals.** The mode lays none. If level 5 were earned by collecting omni crystals (Garrett's open idea), I2's
+"start at Mass 5 and Space 5" row would go and the field would need omni crystals to collect: see the plan note in
+`SKIMRACE.md`.
