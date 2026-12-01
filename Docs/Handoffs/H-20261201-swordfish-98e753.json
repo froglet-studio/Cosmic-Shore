@@ -1,0 +1,18 @@
+{
+  "id": "H-20261201-swordfish-98e753",
+  "kind": "open",
+  "lane": "swordfish",
+  "laneName": "Swordfish",
+  "laneKind": "vessel",
+  "by": "Garrett",
+  "on": "2026-12-01T01:59:21+00:00",
+  "branch": "cece/youthful-cerf-974div",
+  "pr": 2488,
+  "note": "Sword camera pan slowed (billCameraPanSeconds 0.12 -> 1.5 s on SwordfishShieldSwipeConfig.asset): quick swings barely move the view, a held sword centres in ~4-5 s. Merged in #2488, not felt in Unity yet; hand test in UNITY_VERIFICATION_CHECKLIST.md. Tune that one field if it feels off.",
+  "signals": {
+    "laneKind": "vessel",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}
