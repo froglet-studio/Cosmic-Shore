@@ -22,10 +22,17 @@ namespace CosmicShore.Editor
     /// <see cref="DefaultAfterSeconds"/>. When Play stops, <see cref="BugHuntAutoSend"/> sends the new file to
     /// <c>bugledger/&lt;user&gt;</c> with no question; the daily sweep judges it.</para>
     ///
-    /// <para>Skipped, and said so on the badge: Code Optimization = Debug (C# ~5x slower, the sweep would refuse it
-    /// anyway), a paused editor, the boot scenes. Costs the play session one 15 s sampling window, a 180-frame
-    /// Profiler recording and one renderer census per scene, so the person may see a short hitch at the end of it.
-    /// Off on this machine with the EditorPrefs key <see cref="OffKey"/> (no UI by design).</para>
+    /// <para>Skipped, and said so on the badge: a paused editor, the boot scenes. Costs the play session one 15 s
+    /// sampling window, a 180-frame Profiler recording and one renderer census per scene, so the person may see a
+    /// short hitch at the end of it. Off on this machine with the EditorPrefs key <see cref="OffKey"/> (no UI by
+    /// design).</para>
+    ///
+    /// <para><b>In Debug code optimization it writes a light record instead of standing down</b> (Yash, 2026-12-01):
+    /// <c>diag &lt;label&gt;-debug 15</c>, the frame statistics, per-system timings, stuck frames and the machine
+    /// block, with no Profiler recording and no census. C# runs ~5x slower in Debug, so the sweep never compares the
+    /// record with a baseline; it exists because an editor left in Debug is the one most likely to stutter and used
+    /// to send nothing (one collaborator's branch held 498 load reports and no capture), so nobody could say what
+    /// its stuck frames were made of. Docs/DIAGNOSTICS.md § "The machine block".</para>
     ///
     /// <para>A scene whose record time is longer than <see cref="EarlySeconds"/> (Menu_Main's S2 waits 8 minutes) is also
     /// captured at <see cref="EarlySeconds"/> under its own label (<c>S2-4min</c>), so a shorter play test still sends
@@ -46,6 +53,7 @@ namespace CosmicShore.Editor
         const int CaptureSeconds = 15;
         const float EarlySeconds = 240f;
         const string EarlySuffix = "-4min";
+        const string DebugSuffix = "-debug";
         static readonly HashSet<string> SkippedScenes = new(StringComparer.OrdinalIgnoreCase) { "Bootstrap", "Authentication" };
 
         [Serializable] class Scenario { public string label; public string scene; public float afterSeconds; }
@@ -101,31 +109,30 @@ namespace CosmicShore.Editor
                 if (TickSlow(scene, now)) return;
 
                 var (recordLabel, recordAfter) = Target(scene);
+                // In Debug every label carries the suffix, so a switch to Release mid-session still gets its capture.
+                bool debug = DebugCode;
+                string suffix = debug ? DebugSuffix : "";
                 // The early capture first (when the record waits longer than it), then the record's own.
-                bool early = recordAfter > EarlySeconds && !s_captured.Contains(scene + "|" + recordLabel + EarlySuffix);
-                string label = early ? recordLabel + EarlySuffix : recordLabel;
+                bool early = recordAfter > EarlySeconds && !s_captured.Contains(scene + "|" + recordLabel + EarlySuffix + suffix);
+                string label = (early ? recordLabel + EarlySuffix : recordLabel) + suffix;
                 float after = early ? EarlySeconds : recordAfter;
                 if (s_captured.Contains(scene + "|" + label)) { StatusLine = $"Auto-capture: {label} done this session."; return; }
-                if (CompilationPipeline.codeOptimization == CodeOptimization.Debug)
-                {
-                    StatusLine = "Auto-capture off while Code Optimization is Debug (press Release).";
-                    return;
-                }
-                if (EditorApplication.isPaused || DiagnosticsHUD.CaptureRunning) return;
+                if (EditorApplication.isPaused || DiagnosticsHUD.CaptureRunning || DiagnosticsHUD.DiagRunning) return;
 
                 double left = after - (now - s_sceneSince);
                 if (left > 0)
                 {
-                    StatusLine = $"Auto-capture: {label} in {(int)left / 60}:{(int)left % 60:00}.";
+                    StatusLine = debug
+                        ? $"Auto-capture: {label} in {(int)left / 60}:{(int)left % 60:00} (a light record: Code Optimization is Debug, press Release for the full capture)."
+                        : $"Auto-capture: {label} in {(int)left / 60}:{(int)left % 60:00}.";
                     return;
                 }
 
-                string answer = DiagnosticsHUD.RunConsole($"{DiagnosticsHUD.CaptureCommand} {label} {CaptureSeconds}");
-                // The HUD spawns a moment into Play; until it answers, try again next second.
-                if (!DiagnosticsHUD.CaptureRunning && answer != null && answer.StartsWith("no DiagnosticsHUD", StringComparison.Ordinal))
-                    return;
+                if (!StartCapture(label, debug)) return;
                 s_captured.Add(scene + "|" + label);
-                StatusLine = early
+                StatusLine = debug
+                    ? $"Auto-capture: {label} running (15 s, a light record in Debug). Stop Play and it goes to Claude by itself."
+                    : early
                     ? $"Auto-capture: {label} running; {recordLabel} follows at {(int)recordAfter / 60} min. Stop Play once it finishes and it goes to Claude by itself."
                     : $"Auto-capture: {label} running (15 s, then the Profiler). Stop Play and it goes to Claude by itself.";
             }
@@ -134,6 +141,25 @@ namespace CosmicShore.Editor
                 // A measurement must never break a play test.
                 StatusLine = $"Auto-capture failed: {e.GetType().Name}";
             }
+        }
+
+        static bool DebugCode => CompilationPipeline.codeOptimization == CodeOptimization.Debug;
+
+        /// <summary>
+        /// Starts the capture for <paramref name="label"/>; in Debug the light record (<c>diag</c> alone: no
+        /// Profiler recording, no census). False when the HUD did not take it: it spawns a moment into Play, so the
+        /// caller tries again next second.
+        /// </summary>
+        static bool StartCapture(string label, bool debug)
+        {
+            if (debug)
+            {
+                DiagnosticsHUD.RunConsole($"{DiagnosticsHUD.DiagCommand} {label} {CaptureSeconds}");
+                return DiagnosticsHUD.DiagRunning;
+            }
+            string answer = DiagnosticsHUD.RunConsole($"{DiagnosticsHUD.CaptureCommand} {label} {CaptureSeconds}");
+            return DiagnosticsHUD.CaptureRunning || answer == null ||
+                   !answer.StartsWith("no DiagnosticsHUD", StringComparison.Ordinal);
         }
 
         static void ResetSlow()
@@ -149,7 +175,7 @@ namespace CosmicShore.Editor
         static bool TickSlow(string scene, double now)
         {
             int frame = Time.frameCount;
-            if (s_lastFrame < 0 || EditorApplication.isPaused || DiagnosticsHUD.CaptureRunning)
+            if (s_lastFrame < 0 || EditorApplication.isPaused || DiagnosticsHUD.CaptureRunning || DiagnosticsHUD.DiagRunning)
             {
                 s_lastFrame = frame;
                 s_lastFrameAt = now;
@@ -168,12 +194,10 @@ namespace CosmicShore.Editor
             }
             if (s_slowSince < 0) s_slowSince = now;
             if (now - s_slowSince < SlowHoldSeconds) return false;
-            if (CompilationPipeline.codeOptimization == CodeOptimization.Debug) return false;
 
-            string label = scene + (s_slowCaptures == 0 ? "-slow" : "-slower");
-            string answer = DiagnosticsHUD.RunConsole($"{DiagnosticsHUD.CaptureCommand} {label} {CaptureSeconds}");
-            if (!DiagnosticsHUD.CaptureRunning && answer != null && answer.StartsWith("no DiagnosticsHUD", StringComparison.Ordinal))
-                return false;
+            bool debug = DebugCode;
+            string label = scene + (s_slowCaptures == 0 ? "-slow" : "-slower") + (debug ? DebugSuffix : "");
+            if (!StartCapture(label, debug)) return false;
             s_slowCaptures++;
             s_slowCeiling = Mathf.Max(1f, fps * 0.5f);
             s_slowSince = -1;

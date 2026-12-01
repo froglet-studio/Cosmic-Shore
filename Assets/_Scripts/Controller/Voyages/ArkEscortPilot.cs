@@ -5,13 +5,6 @@ using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
-    /// <summary>
-    /// An AI seat on an Ark escort or a voyage (<see cref="IArkEscortHost"/>): the vessel's own <see cref="AIPilot"/> flies, this
-    /// dispatches to the hull's <b>role</b> (<see cref="IArkEscortRole"/>, chosen by vessel type in
-    /// <see cref="ArkEscortRoles.Create"/>) for where to fly, what to press and how far to roam. The roles share one
-    /// <see cref="ArkEscortContext"/> the run keeps: the threats ranked, seat claims, the lane-clear test.
-    /// A hull without a role of its own chases hearts as before (<see cref="HeartChaserRole"/>).
-    /// </summary>
     /// <summary>What a run asks of an escort seat over its role (<see cref="ArkEscortPilot.Errand"/>).</summary>
     public enum ArkEscortErrand
     {
@@ -20,8 +13,19 @@ namespace CosmicShore.Gameplay
         Bank = 1,
         /// <summary>Let the hull's own pilot hunt crystals.</summary>
         Seek = 2,
+        /// <summary>Fly to the run's goal for this seat (<see cref="ArkEscortPilot.GoalOf"/>): a Bounty's rival hull or
+        /// her open Ark, a core's nucleus or its retake crew (<c>VoyageRun.Duties</c>). The role still presses.</summary>
+        Goal = 3,
     }
 
+    /// <summary>
+    /// An AI seat on an Ark escort or a voyage (<see cref="IArkEscortHost"/>): the vessel's own <see cref="AIPilot"/> flies, this
+    /// dispatches to the hull's <b>role</b> (<see cref="IArkEscortRole"/>, chosen by vessel type in
+    /// <see cref="ArkEscortRoles.Create"/>) for where to fly, what to press and how far to roam. The roles share one
+    /// <see cref="ArkEscortContext"/> the run keeps: the threats ranked, seat claims, the lane-clear test.
+    /// A hull without a role of its own flies the voyage beginner AI (<see cref="VoyageBeginnerRole"/>): its own arcade AI,
+    /// the mind picked for the voyage's work.
+    /// </summary>
     public sealed class ArkEscortPilot : MonoBehaviour
     {
         /// <summary>How far from the Ark a creature counts as a threat to hunt (<c>ai.escort.guardRadius</c>).</summary>
@@ -39,6 +43,19 @@ namespace CosmicShore.Gameplay
         /// hunt, <c>VoyageRun.Wingmates</c>), asked every frame; null, or <see cref="ArkEscortErrand.None"/>, leaves the
         /// role in charge. The role still ticks (presses its abilities) either way.</summary>
         public Func<ArkEscortPilot, ArkEscortErrand> Errand;
+
+        /// <summary>Where a <see cref="ArkEscortErrand.Goal"/> errand flies this seat, asked every frame it is on.</summary>
+        public Func<ArkEscortPilot, Vector3> GoalOf;
+        /// <summary>The voyage duty this seat is on, asked by a role that flies differently per task (the beginner AI's mind,
+        /// <see cref="VoyageWingmateDuties.Mind"/>); null reads as <see cref="VoyageDuty.Role"/>.</summary>
+        public Func<ArkEscortPilot, VoyageDuty> DutyOf;
+
+        /// <summary>The element the squad seats this hull in (its slot's), set before <see cref="Arm"/>.</summary>
+        public Element SeatElement { get; set; }
+
+        /// <summary>The run's errand for this seat this frame (<see cref="Errand"/>).</summary>
+        public ArkEscortErrand CurrentErrand => _errand;
+
         CellRuntimeDataSO _homeCell;
         bool _retargeted;
 
@@ -130,6 +147,7 @@ namespace CosmicShore.Gameplay
             var ctx = _run != null ? _run.Context : null;
             if (ctx == null || !ctx.Ark || _role == null) return transform.position + transform.forward * 100f;
             if (_errand == ArkEscortErrand.Bank) return ctx.AvoidHull(transform.position, ctx.Ark.Position);
+            if (_errand == ArkEscortErrand.Goal && GoalOf != null) return ctx.AvoidHull(transform.position, GoalOf(this));
             return ctx.AvoidHull(transform.position, _role.Steer(ctx));
         }
 
@@ -147,6 +165,7 @@ namespace CosmicShore.Gameplay
             {
                 ArkEscortErrand.Bank => true,      // fly the crystals home to the Ark
                 ArkEscortErrand.Seek => false,     // the hull's own pilot hunts crystals
+                ArkEscortErrand.Goal => GoalOf != null,   // the voyage's duty: a rival hull, her open Ark, the nucleus
                 _ => _role.WantsSteering(ctx),
             });
         }

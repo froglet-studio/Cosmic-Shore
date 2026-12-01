@@ -50,6 +50,14 @@ namespace CosmicShore.Gameplay
             _ => 0f,
         };
 
+        /// <summary>
+        /// The normalized level a REMOTE copy shows for its owner. A published petal count above zero is the answer
+        /// (it includes temporary effects and the comeback bonus). At zero the count cannot say how far below zero
+        /// the owner is, because it is clamped there, so the published base level supplies the deficit.
+        /// </summary>
+        public static float RemoteLevel(int publishedPetals, float publishedBase) =>
+            publishedPetals > 0 ? publishedPetals / 10f : Mathf.Min(0f, publishedBase);
+
         /// <summary>Four base levels in the replicated order.</summary>
         public static Vector4 Pack(float charge, float mass, float space, float time) => new(charge, mass, space, time);
     }

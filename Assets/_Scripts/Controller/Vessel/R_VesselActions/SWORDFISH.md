@@ -75,7 +75,10 @@ Charge has PvP, each vessel morphs the omni crystal into its own effect, and not
 - **Quickdraw** divides the energize hold (1 -> 0.4 s), the energize cooldown (5 -> 2 s) and the swipe recovery
   (0.35 -> 0.14 s) by Time's rate, x1 at rest to x2.5 at level 10, floored x0.5
   (`ShieldSkimmerScaleConfigSO.timeSwordRateMultiplier`, `SwordfishShieldSwipeConfigSO.timeSwipeRateMultiplier`, read
-  live; the energize is decided on the owner and replicated, so only the owner's read matters for it). The let-go tail
+  live; the energize is decided on the owner and replicated, so only the owner's read matters for it). Every machine
+  holds the blade centred for the swipe recovery, and draws and cuts with the blade's Space length, so both read
+  `ElementalFloat.EvaluateAsOwner`: the pilot's own continuous level, and on a remote copy the level the pilot's
+  machine published, a deficit included (2026-12-01; a remote copy's own levels drift). The let-go tail
   is a duration and stays 5 s. The cooldown's length is taken when it starts, so the HUD veil sweeps what the pilot got.
 - **Flurry** (Time L5) takes the swipe recovery away for good: the sword swings as freely as an energized blade, lit or
   not (`SwordfishShieldSwipeConfigSO.flurryUpgradeElement`, `IsUpgradeActive(Time)` in

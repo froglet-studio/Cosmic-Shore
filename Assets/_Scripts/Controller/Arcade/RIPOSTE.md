@@ -14,7 +14,10 @@
 The Swordfish's **Charge** card is **Energize** and its PvP: a sword hit on a rival hull takes x1 -> x2.5 petals across
 Charge 0-10, knocked loose as crystals at the strike, and at Charge 5 **Sword Steal** pockets them instead
 (`SwordfishSwordStealBySkimmerEffect`). The hit itself is `VesselCombatHitBySword`: a **Strike**-class combat hit,
-once per victim per 0.5 s (1.4 s until the 2026-11-23 Broadside knee), and **only while the Swordfish is faster than its victim** (`requireFasterThanVictim`).
+once per victim per 0.5 s (1.4 s until the 2026-11-23 Broadside knee), and **only while the Swordfish is faster than its victim** (`requireFasterThanVictim`). Both speeds are their OWNER's
+(`VesselController.OwnerSpeedOf`, 2026-12-01): a remote hull's local speed is this machine's own simulation, not the
+victim's. Start stays off while every seat is on one team (`ArcadeGameConfigureModal.NeedsTwoTeams`), because only a
+strike on a rival team scores and the match has no clock.
 
 The Swordfish's speed is its **ramp**, which winds up to 840 u/s only on a straight line, and the ramp burns **fuel that
 only the bill's slices earn** (0.004 a prism, 0.1 a second at full ramp; an empty tank tops out at 125 u/s,

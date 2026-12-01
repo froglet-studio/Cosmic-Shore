@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-01-risky-merge-pr-2489-feat-voyages-mission-a3d44a",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-01T02:10:27+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2489 (feat(voyages): Missions cell rules - per-domain Frenzy, no Ark healing in a Frenzy, nucleus colours, 120 s fauna) went in without waiting for you.",
+  "why": "a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna, Voyages map",
+  "branch": "cece/charming-darwin-50akla",
+  "pr": 2489,
+  "commit": "8c4e8f95b",
+  "paths": [
+    "Assets/Resources/Voyages/Voyage.asset",
+    "Assets/_SO_Assets/Toys/MissionCellRules.asset",
+    "Assets/_SO_Assets/Toys/MissionCellRules.asset.meta",
+    "Assets/_Scripts/Controller/Environment/Ark.cs",
+    "Assets/_Scripts/Controller/Environment/ArkReactor.cs",
+    "Assets/_Scripts/Controller/Environment/Cell.RuleSet.cs",
+    "Assets/_Scripts/Controller/Environment/Cell.RuleSet.cs.meta",
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/Controller/Environment/IntensityWiseLifeSpawner.cs",
+    "Assets/_Scripts/Controller/Environment/NucleusControlTint.cs",
+    "Assets/_Scripts/Controller/Environment/NucleusControlTint.cs.meta",
+    "Assets/_Scripts/Controller/Environment/RandomLifeSpawner.cs",
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Chaos.cs",
+    "Assets/_Scripts/Controller/Voyages/VoyageHarbour.cs",
+    "Assets/_Scripts/ScriptableObjects/Voyages/VoyageToyDefinitionSO.cs",
+    "Assets/_Scripts/Tests/Editor/MissionFrenzyRulesTests.cs",
+    "Assets/_Scripts/Tests/Editor/MissionFrenzyRulesTests.cs.meta",
+    "Assets/_Scripts/UI/DomainVolumeHexGraphic.cs",
+    "Assets/_Scripts/UI/DomainVolumeIndicator.cs",
+    "Assets/_Scripts/Utility/DataContainers/CellPhaseThresholds.cs",
+    "Assets/_Scripts/Utility/DataContainers/CellRuleSetSO.cs",
+    "Assets/_Scripts/Utility/DataContainers/CellRuleSetSO.cs.meta",
+    "Docs/Approvals/Shombith/2026-12-01-missions-cell-rules-voyageharbour-lays-m-b666b8.json",
+    "Docs/Approvals/Yash/2026-12-01-under-a-mode-rule-set-only-the-voyages-t-e0e20f.json",
+    "Docs/ECOSYSTEM.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/Voyages/HANDOFF.md",
+    "Tools/Build/author_voyage_assets.py"
+  ],
+  "risky": [
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna, Voyages map"
+    }
+  ]
+}

@@ -614,9 +614,14 @@ namespace CosmicShore.Core
 
             // Platform sign-in (Steam / Google / Apple) behind the sign-in UI (Docs/MENU_REDESIGN_B.md §54). The
             // login branch replaces NoPlatformSignIn - every provider unavailable - with the real providers; it keeps
-            // passing AccountDeletionService through for Delete account.
+            // passing AccountDeletionService through for Delete account. PasswordPlatformSignIn wraps it: the
+            // TEMPORARY UGS username/password cross-play sign-in (PasswordSignInConfigSO switches it off).
             builder.RegisterFactory<IPlatformSignIn>(
-                c => new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
+                c => new PasswordPlatformSignIn(
+                    new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
+                    PasswordSignInConfigSO.LoadOrDefault(),
+                    c.Resolve<AuthenticationServiceFacade>(),
+                    () => UGSDataService.Instance ? UGSDataService.Instance.FlushAllAsync() : System.Threading.Tasks.Task.CompletedTask),
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );

@@ -132,6 +132,8 @@ namespace CosmicShore.UI
                 return;
             }
             if (_holding || !_pressable || !isActiveAndEnabled) return;
+            // A swipe in from the glass's edge is the phone's (bring back the bars to leave), not a press.
+            if (SystemEdgeGuard.OwnsPress(eventData.pressPosition)) return;
 
             if (_hold != null)
             {

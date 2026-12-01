@@ -52,6 +52,12 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The Ark escort: its worlds, its 1-9 difficulty tiers and its lines. Empty = no escort card.")]
         ArkEscortSO arkEscort;
 
+        [SerializeField, Tooltip("The rules every cell follows while the voyage scene stands (Missions, Garrett 2026-12-01): " +
+                                 "a Frenzy trips on any ONE domain's volume, the fauna spawn interval and wave size, the " +
+                                 "nucleus in its claimant's colour and the danger colour in a Frenzy. Empty = the platform " +
+                                 "rules, as in every other mode.")]
+        CosmicShore.Utility.CellRuleSetSO cellRules;
+
         [Header("Voyage - the squad")]
         [SerializeField, Range(0f, 1f), Tooltip("Element level a seat starts in its slot's element (normalized: 0.1 is one " +
                                                 "petal, 0.5 the level-5 twist). Raised to, never lowered.")]
@@ -113,17 +119,39 @@ namespace CosmicShore.ScriptableObjects
                                  "Locked, its card still shows in the crew's locked voyages but cannot be opened or sailed.")]
         bool lockEscort = true;
 
+        [SerializeField, Tooltip("Named voyages kept off the board for now, by Codex id (Shombith, 2026-11-29: \"For now ground " +
+                                 "tollmoor crossing and add leviathan\"). A grounded voyage shows nowhere and cannot set sail; " +
+                                 "take its id out to bring it back. Empty since 2026-11-30: The Tollmoor Crossing sails again, " +
+                                 "as the Ark Race.")]
+        string[] groundedVoyages = { };
+
+        /// <summary>The Tollmoor Crossing: a named escort until 2026-11-29 (grounded), the Ark Race since 2026-11-30
+        /// (Shombith: "Build this and replace it with Tollmoor crossing").</summary>
+        public const string TollmoorCrossingId = "voyage.race.tollmoor";
+
+        /// <summary>The Ark Race voyages' type (Docs/Voyages/ARK_RACE.md; Shombith, 2026-11-30).</summary>
+        public const string RaceJobId = "job.race.ark";
+
         [SerializeField, Tooltip("Offer \"Fill the AI seats from a saved squad\" on Your Ark (Shombith, 2026-11-21: removed " +
                                  "for now). Off = the button is hidden; each AI seat is still set on its own.")]
         bool offerFillFromSquad;
 
-        [SerializeField, Tooltip("The job templates that still sail while jobs are locked (VoyageJob.TemplateId). Milestone 1 " +
-                                 "keeps Sail home (job.return) and the crew's Crystal Run (job.raid.crystals, authored in " +
-                                 "voyage_slice.json); Milestone 2 adds the Salvage voyages (job.salvage.drift). Add a template id here to open that job.")]
-        string[] openJobs = { VoyageRules.ReturnJobId, CrystalRunJobId, SalvageJobId };
+        [SerializeField, Tooltip("The job templates that still sail while jobs are locked (VoyageJob.TemplateId). Sail home " +
+                                 "(job.return) and the Salvage voyages (job.salvage.drift). The Crystal Run (job.raid.crystals) " +
+                                 "was taken off the board on 2026-11-29 (Shombith: \"Remove the Crystal Ark mission\"); its " +
+                                 "named-voyage replacements, the Heist and the Leviathan, sail as named voyages. Add a template " +
+                                 "id here to open that job.")]
+        string[] openJobs = { VoyageRules.ReturnJobId, SalvageJobId };
 
-        /// <summary>The Milestone 1 crew voyage, Crystal Run (Shombith, 2026-11-16: steal elemental crystals on the way).</summary>
+        /// <summary>The Milestone 1 crew voyage, Crystal Run (Shombith, 2026-11-16: steal elemental crystals on the way).
+        /// Off the board since 2026-11-29 (Shombith: "Remove the Crystal Ark mission"); the id stays, saved records name it.</summary>
         public const string CrystalRunJobId = "job.raid.crystals";
+
+        /// <summary>The Heist voyages' type (Shombith, 2026-11-29: steal a rival Ark's heart, in place of the Crystal Run).</summary>
+        public const string HeistJobId = "job.heist.heart";
+
+        /// <summary>The Leviathan voyages' type: the Hunter's kaiju job, sailed as named voyages (Shombith, 2026-11-29).</summary>
+        public const string LeviathanJobId = "job.hunt.kaiju";
 
         /// <summary>The Milestone 2 Salvage voyages' type (Shombith, 2026-11-24: collect loose crystals), beside Crystal
         /// Run, which stays as it was.</summary>
@@ -454,6 +482,96 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0.2f, 1f), Tooltip("A rival Ark's hull length against the squad's Ark (she is a smaller ship).")]
         float rivalArkScale = 0.7f;
 
+        [Header("Voyage - Heist (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 1; Shombith 2026-11-29)")]
+        [SerializeField, Tooltip("What a Heist asks at each difficulty, 1 first: seconds her heart may stay in her before her " +
+                                 "crew sails her off (the clock stops while it is out of her), seconds a dropped heart floats " +
+                                 "before it flies home to her, and the crystals her hold spills when the heart is banked.")]
+        VoyageHeistPlan[] heist = VoyageHeistPlan.Defaults();
+
+        [SerializeField, Range(10f, 200f), Tooltip("How close a seat flies to her heart (the omni crystal in her reactor " +
+                                                   "well), or to a loose heart, to take it, u.")]
+        float heistGrabRadius = 45f;
+
+        [SerializeField, Range(20f, 400f), Tooltip("How close the carrier brings the heart to the squad's own Ark to bank " +
+                                                   "it, u (from her centre).")]
+        float heistBankRadius = 160f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("A Heist's rival Ark's hull length against the squad's Ark. Full size, so " +
+                                                    "her mouth and tube fit every vessel that flies in for her heart.")]
+        float heistArkScale = 1f;
+
+        [SerializeField, Range(0f, 200f), Tooltip("The speed she hunts the carrier at once her heart is out of her, u/s " +
+                                                  "(0 = she stays at anchor; her escorts hunt either way).")]
+        float heistChaseSpeed = 40f;
+
+        [Header("Voyage - Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30)")]
+        [SerializeField, Tooltip("The Ark Race's numbers (one difficulty, the recommended one): the count, the Gullfold stop, " +
+                                 "the Gullbone bank window from the first arrival, the out line, the pace from the hull, and " +
+                                 "the seconds a leg takes on each route (thicket 45, badlands 40, kaiju water 30).")]
+        VoyageArkRacePlan arkRace = VoyageArkRacePlan.Default();
+
+        [SerializeField, Tooltip("Where the Ark Race starts (a location id): the voyage and briefing pages draw its course from " +
+                                 "here to the voyage's end, through the race's four cells (Shombith, 2026-11-30: \"the voyage " +
+                                 "screen should show the exact path and hypersea too\").")]
+        string raceStart = "loc.tollmoor";
+
+        [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the outer lanes run, u: the Arks on " +
+                                                      "the left and right lanes sail this far off the centre line. Wide enough " +
+                                                      "that two lanes' hoops never meet (more than the two bends and a mouth).")]
+        float raceLaneSpread = 1500f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
+        float raceArkScale = 1f;
+
+        [SerializeField, Range(0, 12), Tooltip("Predators sent at an Ark on the badlands and the thicket each wave.")]
+        int raceRaiders = 3;
+
+        [SerializeField, Range(3f, 60f), Tooltip("Seconds between predator waves on the badlands (the thicket waits twice as long).")]
+        float raceRaidSeconds = 10f;
+
+        [SerializeField, Range(0, 60), Tooltip("Crystals grown into the thicket's flora along each route leg.")]
+        int raceThicketCrystals = 18;
+
+        [SerializeField, Range(0f, 0.2f), Tooltip("The share of an AI Ark's hull one bite takes (her squad is simulated, so her " +
+                                                  "hull is too): a predator wave on the badlands every Race Raid Seconds, on " +
+                                                  "the thicket every twice that, and the kaiju once a crossing for three bites.")]
+        float raceAiBite = 0.03f;
+
+        [SerializeField, Range(1.2f, 5f), Tooltip("A hoop's mouth radius against the Ark's half length: the Ark sails through " +
+                                                  "every hoop of its route, so the mouth must clear her hull.")]
+        float raceHoopMouth = 2.2f;
+
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a thicket hoop stands off its lane, u: the thicket's three hoops " +
+                                                   "zigzag out, across and out again round its flora walls (the plan's map).")]
+        float raceThicketBend = 360f;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far the middle badlands hoop stands off its lane, u (the two either " +
+                                                   "side stand at 0.6 of it): one arc. Kaiju water's hoops run straight.")]
+        float raceBadlandsBend = 240f;
+
+        [SerializeField, Range(0, 12), Tooltip("Flora walls planted on the inside of the thicket's bends, one per hoop at most " +
+                                               "(the Ark weaves round them).")]
+        int raceThicketFlora = 4;
+
+        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute while it races.")]
+        float raceAiHaulPerMinute = 8f;
+        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute in Gullbone's window.")]
+        float raceAiBankPerMinute = 12f;
+
+        [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
+        float raceArriveRadius = 260f;
+
+        [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
+        [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
+                                 "the Ark into, and the seconds it stands at the destination before it escapes.")]
+        VoyageLeviathanPlan[] leviathan = VoyageLeviathanPlan.Defaults();
+
+        [SerializeField, Range(50f, 1500f), Tooltip("How far the Leviathan smells the squad's trails, u: it goes for the " +
+                                                    "nearest squad trail prism within this reach before the Ark's plates.")]
+        float leviathanLureRadius = 420f;
+
+        [SerializeField, Range(100f, 1500f), Tooltip("How far behind the Ark the Leviathan wakes when she sets sail, u.")]
+        float leviathanWakeDistance = 600f;
+
         [Header("Voyage - Salvage's loose crystals (Shombith 2026-11-24: \"collect loose crystals\")")]
         [SerializeField, Min(0), Tooltip("Loose elemental crystals that drift through each cell of a voyage whose type " +
                                          "gathers (Salvage), before the difficulty's life: about one and a half times the goal per " +
@@ -518,6 +636,7 @@ namespace CosmicShore.ScriptableObjects
         public ArkwaySettingsSO WithArk => withArk;
         public VoyageContentSO Content => content ? content : VoyageContentSO.Load();
         public ArkEscortSO ArkEscort => arkEscort;
+        public CosmicShore.Utility.CellRuleSetSO CellRules => cellRules;
         // The map's colours are the worn colour set's (ColorTrace): the Voyage window draws them on its canvas.
         public Color RouteColor => ColorTrace.Retrace(ColorTrace.Ui, routeColor);
         public Color HereColor => ColorTrace.Retrace(ColorTrace.Ui, hereColor);
@@ -541,6 +660,22 @@ namespace CosmicShore.ScriptableObjects
             foreach (var id in openJobs)
                 if (!string.IsNullOrEmpty(id) && id == job.TemplateId) return true;
             return false;
+        }
+
+        /// <summary>True when the named voyage <paramref name="voyageId"/> is grounded (<see cref="groundedVoyages"/>).</summary>
+        public bool IsGrounded(string voyageId)
+        {
+            if (string.IsNullOrEmpty(voyageId) || groundedVoyages == null) return false;
+            foreach (var id in groundedVoyages)
+                if (id == voyageId) return true;
+            return false;
+        }
+
+        /// <summary><see cref="IsGrounded"/> on the shipped settings; with no settings asset nothing is grounded.</summary>
+        public static bool Grounded(string voyageId)
+        {
+            var settings = Load();
+            return settings && settings.IsGrounded(voyageId);
         }
 
         /// <summary>True when the Ark escort may set sail (<see cref="lockEscort"/> off).</summary>
@@ -662,6 +797,38 @@ namespace CosmicShore.ScriptableObjects
         public float BountySpread => bountySpread;
         public float BountyLeaveSeconds => bountyLeaveSeconds;
         public float RivalArkScale => rivalArkScale;
+        /// <summary>What a Heist asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageHeistPlan Heist(int difficulty) => VoyageHeistPlan.At(heist, difficulty);
+        public float HeistGrabRadius => heistGrabRadius;
+        public float HeistBankRadius => heistBankRadius;
+        public float HeistArkScale => heistArkScale;
+        public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>The Ark Race's plan (one difficulty).</summary>
+        public VoyageArkRacePlan ArkRace => arkRace.Clamped();
+        public float RaceLaneSpread => raceLaneSpread;
+        /// <summary>Where the Ark Race starts (a location id).</summary>
+        public string RaceStart => raceStart;
+        public float RaceArkScale => raceArkScale;
+        public int RaceRaiders => raceRaiders;
+        public float RaceRaidSeconds => raceRaidSeconds;
+        public int RaceThicketCrystals => raceThicketCrystals;
+        public float RaceAiBite => raceAiBite;
+        public float RaceHoopMouth => raceHoopMouth;
+        public int RaceThicketFlora => raceThicketFlora;
+        public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
+        public float RaceAiBankPerMinute => raceAiBankPerMinute;
+        public float RaceArriveRadius => raceArriveRadius;
+        /// <summary>How far a route's hoops stand off its lane at most (<see cref="ArkRaceRoutes.HoopSide"/> shapes them).</summary>
+        public float RaceBend(ArkRaceRoute route) => route switch
+        {
+            ArkRaceRoute.Thicket => raceThicketBend,
+            ArkRaceRoute.Badlands => raceBadlandsBend,
+            _ => 0f,
+        };
+        /// <summary>What a Leviathan voyage asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageLeviathanPlan Leviathan(int difficulty) => VoyageLeviathanPlan.At(leviathan, difficulty);
+        public float LeviathanLureRadius => leviathanLureRadius;
+        public float LeviathanWakeDistance => leviathanWakeDistance;
         public float ArkCrawlCeiling => arkCrawlCeiling;
         public int DriftCrystalsPerCell => driftCrystalsPerCell;
         public float DriftClusterShare => driftClusterShare;

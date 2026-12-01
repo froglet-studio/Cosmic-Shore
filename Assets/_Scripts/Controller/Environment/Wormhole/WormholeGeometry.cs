@@ -107,6 +107,41 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Whether all four far corners of <paramref name="projection"/> (a perspective projection:
+        /// centred or cropped, with or without an oblique near plane) sit at a finite distance.
+        ///
+        /// <para>An oblique near plane tilts the FAR plane with it. As the tilt changes there is one
+        /// value per corner at which that corner's ray runs parallel to the far plane, so the
+        /// corner is at infinity; Unity then cannot build its culling planes and logs "Screen
+        /// position out of view frustum" in place of the render (ledger E-fcf50f15ac, three
+        /// sightings in two weeks of play). The far plane is where clip z equals clip w: along the
+        /// corner's ray <c>(vx, vy, -1) t</c> that is <c>t = -r.w / (r.x vx + r.y vy - r.z)</c> for
+        /// <c>r = row2 - row3</c>. A denominator at zero is the corner at infinity.</para>
+        /// </summary>
+        public static bool FarCornersAreFinite(Matrix4x4 projection)
+        {
+            float p00 = projection.m00, p11 = projection.m11;
+            if (Mathf.Abs(p00) < 1e-6f || Mathf.Abs(p11) < 1e-6f) return false;
+
+            float rx = projection.m20 - projection.m30, ry = projection.m21 - projection.m31;
+            float rz = projection.m22 - projection.m32;
+            for (int i = 0; i < 4; i++)
+            {
+                float vx = (((i & 1) == 0 ? -1f : 1f) + projection.m02) / p00;
+                float vy = (((i & 2) == 0 ? -1f : 1f) + projection.m12) / p11;
+                float a = rx * vx, b = ry * vy;
+                float denominator = a + b - rz;
+                float scale = Mathf.Abs(a) + Mathf.Abs(b) + Mathf.Abs(rz);
+                if (float.IsNaN(denominator) || Mathf.Abs(denominator) <= FarCornerEpsilon * scale) return false;
+            }
+            return true;
+        }
+
+        /// <summary>How close to parallel (relative to the terms summed) a far corner's ray may run
+        /// to the far plane before <see cref="FarCornersAreFinite"/> calls it infinite.</summary>
+        public const float FarCornerEpsilon = 1e-4f;
+
+        /// <summary>
         /// Narrow a projection to a sub-rectangle of its viewport (0..1), the window's own
         /// footprint: x' = (x − c·w) / h for the rectangle's NDC centre c and half-extent h — a
         /// rewrite of rows 0 and 1 against the w row, so depth and an oblique near plane are

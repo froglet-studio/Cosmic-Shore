@@ -102,8 +102,8 @@ namespace CosmicShore.ScriptableObjects
         string aiCanFly = "The AI can fly it.";
         [SerializeField, Tooltip("Under a vessel the AI cannot fly when Vessels opens from an AI seat.")]
         string needsPerson = "Needs a person in the seat.";
-        [SerializeField, Tooltip("On the floor when no vessel of the fleet leads with the archetype yet. Token {role} (the archetype's name).")]
-        string noneOwned = "No vessel leads with {role} yet.";
+        [SerializeField, Tooltip("On the floor when no vessel of the fleet has the archetype as primary yet. Token {role} (the archetype's name).")]
+        string noneOwned = "No vessel has {role} as primary yet.";
         [SerializeField, Tooltip("Under a vessel the board gives the archetype that is not in your hangar yet (shown dimmed, " +
                                  "not takeable).")]
         string notOwned = "Not in your hangar yet.";
@@ -119,26 +119,25 @@ namespace CosmicShore.ScriptableObjects
                                  "{archetype}.")]
         string seatFills = "{seat}  ·  {who}  ·  fills {archetype}";
         [SerializeField, Tooltip("The seat's line when its vessel fills an asked seat by half. Tokens {seat}, {who}, " +
-                                 "{archetype}, {vessel} and {rank} (second or third).")]
+                                 "{archetype}, {vessel} and {rank} (secondary or tertiary).")]
         string seatFillsHalf = "{seat}  ·  {who}  ·  fills {archetype}, half ({vessel}'s {rank})";
-        [SerializeField, Tooltip("Over the tiles at the right: the vessels with the open archetype second or third. Token " +
-                                 "{archetype}.")]
-        string alsoTitle = "{archetype} SECOND OR THIRD";
+        [SerializeField, Tooltip("Over the vessels that have the open archetype as secondary or tertiary. Token {archetype}.")]
+        string alsoTitle = "Secondary or tertiary";
         [SerializeField, Tooltip("Under the tile of the vessel in the seat now.")]
         string inSeat = "In this seat now";
         [SerializeField, Tooltip("Under a vessel on the floor that meets the seat's ask with its primary.")]
         string meetsFull = "Meets the seat fully.";
-        [SerializeField, Tooltip("Under a vessel that meets the seat's ask with its second or third archetype.")]
+        [SerializeField, Tooltip("Under a vessel that meets the seat's ask with its secondary or tertiary archetype.")]
         string meetsHalf = "Meets the seat by half.";
         [SerializeField, Tooltip("On the counters line: what the open archetype counters. Token {list}.")]
         string countersLine = "Counters {list}.";
         [SerializeField, Tooltip("On the counters line: what counters the open archetype. Token {list}.")]
         string counteredByLine = "Countered by {list}.";
         [SerializeField, Tooltip("{list} when there is none.")]
-        string nothing = "nothing";
+        string nothing = "no one";
         [SerializeField, Tooltip("Between the names in {list}.")]
         string listJoin = ", ";
-        [SerializeField, Tooltip("An archetype's tab when no vessel leads with it yet. Token {archetype}.")]
+        [SerializeField, Tooltip("An archetype's tab when no vessel has it as primary yet. Token {archetype}.")]
         string noneYet = "{archetype} (none yet)";
         [SerializeField, Tooltip("The keycap on Take the vessel.")]
         string takeKey = "A";
@@ -150,6 +149,11 @@ namespace CosmicShore.ScriptableObjects
         string prevRoleKey = "LB";
         [SerializeField, Tooltip("The keycap at the role row's right end.")]
         string nextRoleKey = "RB";
+
+        [Header("Pick screens (Frogma v2 Rev 149: Vessels, Pilots, Archetypes)")]
+        [Tooltip("The words of the three pick screens a seat opens. A vessel's archetypes are only ever primary, secondary " +
+                 "and tertiary (Shombith, 2026-11-29).")]
+        public PickWords Pick = new();
 
         /// <summary>The fleet's table every vessel fact here is read from (null when it is missing).</summary>
         static VesselArchetypesSO Fleet => VesselArchetypesSO.Load();
@@ -201,6 +205,15 @@ namespace CosmicShore.ScriptableObjects
         public string NextRoleKey => nextRoleKey;
 
         // ── Vessels ─────────────────────────────────────────────────────────
+
+        /// <summary>A vessel's archetype by its place: primary (0), secondary (1), tertiary (2).</summary>
+        public string RankOf(int index) => index switch
+        {
+            0 => Pick.Primary,
+            1 => Pick.Secondary,
+            2 => Pick.Tertiary,
+            _ => string.Empty,
+        };
 
         /// <summary><paramref name="vessel"/>'s archetypes, primary first (the fleet's; empty for a vessel with none).</summary>
         public IReadOnlyList<VesselArchetype> ArchetypesOf(VesselClassType vessel) =>

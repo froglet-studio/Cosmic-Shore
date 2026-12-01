@@ -44,6 +44,42 @@ namespace CosmicShore.ScriptableObjects
         public string DangerHostile = "Hostile";
         public string DangerDeadly = "Deadly";
 
+        [Header("The voyage briefing (Frogma Rev 152 B): its stops and what the sea holds at each difficulty")]
+        [Tooltip("Steps the map back a stop.")]
+        public string BriefPrevious = "PREVIOUS STOP";
+        [Tooltip("The pad key drawn before Previous stop.")]
+        public string BriefPreviousKey = "LB";
+        [Tooltip("Flies the map on to the next stop.")]
+        public string BriefNext = "NEXT STOP";
+        [Tooltip("The pad key drawn after Next stop.")]
+        public string BriefNextKey = "RB";
+        [Tooltip("Over the pilot's words at a stop. Tokens {pilot} and {place}.")]
+        public string BriefSays = "{pilot}  ·  {place}";
+        [Tooltip("The pilot's words at a stop (the place's own line). Token {say}.")]
+        public string BriefSay = "\u201c{say}\u201d";
+        [Tooltip("Under the difficulty's 1-3: its section.")]
+        public string SectionCalm = "CALM";
+        [Tooltip("Under the difficulty's 4-6: its section.")]
+        public string SectionRough = "ROUGH";
+        [Tooltip("Under the difficulty's 7-9: its section.")]
+        public string SectionDeadly = "DEADLY";
+        [Tooltip("Over what the sea holds at the picked difficulty. Tokens {difficulty} and {section}.")]
+        public string MeetsHead = "IN THE HYPERSEA AT {difficulty}  ·  {section}";
+        [Tooltip("What every difficulty meets. Blank: no line.")]
+        public string MeetCalm = "Calm water, herds grazing";
+        [Tooltip("What Rough and Deadly add: predator packs at a stop on the way. Token {place}.")]
+        public string MeetPacks = "Hunting packs in {place}";
+        [Tooltip("What Deadly adds: a rival crew's Ark bound for the same place. Tokens {rival} and {place}.")]
+        public string MeetRival = "A rival Ark, the {rival}, bound for {place} too";
+        [Tooltip("The pilot's warning at Rough, under their words at every stop. Token {place}. Blank: no warning.")]
+        public string WarnRough = "\u201cPacks hunt {place} at this depth. Keep the Ark moving.\u201d";
+        [Tooltip("The pilot's warning at Deadly. Tokens {rival} and {place}. Blank: no warning.")]
+        public string WarnDeadly = "\u201cBeware: other businesses sail this sea. The {rival} wants {place} too.\u201d";
+        [Tooltip("Beside the packs on the map.")]
+        public string MarkPacks = "HUNTING PACK";
+        [Tooltip("Beside the rival Ark on the map. Token {rival}.")]
+        public string MarkRival = "{rival}  ·  RIVAL ARK";
+
         [Header("The giver's ask")]
         [Tooltip("Over the giver's words. Tokens {kind}, {giver} and {faction}.")]
         public string AskLabel = "{giver}  ·  {faction}";
@@ -55,13 +91,13 @@ namespace CosmicShore.ScriptableObjects
         public string YourSquad = "YOUR SQUAD";
         [Tooltip("An asked seat your squad meets fully: the vessel. Token {vessel}.")]
         public string SquadFull = "{vessel}";
-        [Tooltip("An asked seat your squad meets by half (a second or third archetype). Token {vessel}.")]
+        [Tooltip("An asked seat your squad meets by half (its secondary or tertiary archetype). Token {vessel}.")]
         public string SquadHalf = "{vessel}, half";
         [Tooltip("An asked seat no vessel in your squad meets: the vessels that lead with the archetype, the ones in your " +
                  "hangar first. Token {vessels}.")]
         public string SquadNone = "Not in your squad: {vessels}";
-        [Tooltip("An asked seat no vessel of the fleet leads with yet.")]
-        public string SquadNoneNobody = "No vessel leads with it yet";
+        [Tooltip("An asked seat no vessel of the fleet has as primary yet.")]
+        public string SquadNoneNobody = "No vessel has it as primary yet";
         [Tooltip("Between the vessel names in the empty seat's list.")]
         public string SquadNoneJoin = ", ";
         [Tooltip("How many vessel names the empty seat lists at most.")]
@@ -84,6 +120,11 @@ namespace CosmicShore.ScriptableObjects
         public string TakeJob = "TAKE THE JOB";
         [Tooltip("The keycap on Take the job.")]
         public string TakeJobKey = "A";
+        [Tooltip("Beside Take the job, in Ruby: sets sail at once with the Ark's active squad exactly as Your Ark built it, "
+            + "skipping the seat picking. Token {squad} (the squad's name). Blank hides the button.")]
+        public string FlyWithSquad = "FLY WITH {squad}";
+        [Tooltip("The keycap on Fly with squad.")]
+        public string FlyWithSquadKey = "X";
         [Tooltip("Opens Vessels to browse every archetype.")]
         public string SeeClasses = "SEE EVERY ARCHETYPE";
         [Tooltip("The keycap on See every archetype.")]
@@ -146,20 +187,50 @@ namespace CosmicShore.ScriptableObjects
         public string ArkDifficulty = "Difficulty {difficulty}";
         [Tooltip("The chip over a seat's hull: the asked archetype the vessel fills. Token {archetype}.")]
         public string Fills = "Fills {archetype}";
-        [Tooltip("After Fills when the vessel meets the seat by half. Token {rank} (Second or Third below).")]
+        [Tooltip("After Fills when the vessel meets the seat by half. Token {rank} (Second or Third below: secondary or tertiary).")]
         public string FillsHalf = "half: its {rank}";
         [Tooltip("The chip over a seat's hull when the vessel fills no asked seat. Blank: no chip.")]
         public string FillsNone = "Fills no seat asked";
-        [Tooltip("{rank} for a vessel's second archetype.")]
-        public string Second = "second";
-        [Tooltip("{rank} for a vessel's third archetype.")]
-        public string Third = "third";
+        [Tooltip("{rank} for a vessel's secondary archetype.")]
+        public string Second = "secondary";
+        [Tooltip("{rank} for a vessel's tertiary archetype.")]
+        public string Third = "tertiary";
         [Tooltip("Between a vessel's archetypes beside its name.")]
         public string ArchetypeJoin = "  ·  ";
         [Tooltip("After the sea under the job's name. Tokens {cells}, {giver}.")]
         public string ArkFor = "{cells} cells  ·  for {giver}";
         [Tooltip("Left of Set sail: what the job pays. Token {pay}.")]
         public string ArkPay = "Pay {pay}";
+
+        [Header("Your Ark: the line-up fit and the crew's swap (Rev 151 D)")]
+        [Tooltip("The fit bar's label over the seats. Blank: no label.")]
+        public string LineUpFit = "LINE-UP FIT";
+        [Tooltip("The fit beside its label. Token {fit} (0 to 3, in halves).")]
+        public string LineUpFitValue = "{fit} / 3";
+        [Tooltip("What the fit adds to the pay, after the fit. Token {percent}. Blank: no line.")]
+        public string LineUpFitPay = "+{percent}% pay";
+        [Tooltip("At the fit bar's right: how a seat is met. Blank: no line.")]
+        public string LineUpFitHow = "A primary fills a seat, a secondary half";
+        [Tooltip("The label in a seat's pilot box. Tokens {pilot}, {seat}.")]
+        public string SeatSays = "{pilot}  ·  {seat}";
+        [Tooltip("{seat} in the pilot box of your own seat.")]
+        public string SeatYou = "You";
+        [Tooltip("{seat} in the pilot box of another seat. Token {n} (1 to 3).")]
+        public string SeatNumber = "Seat {n}";
+        [Tooltip("What the pilot of the seat the crew would change says. Tokens {old}, {vessel}, {archetype}.")]
+        public string SwapSay = "A {old} won't fill the {archetype} seat. Give me the {vessel} and I'll take it.";
+        [Tooltip("What that pilot says once the swap is made. Tokens {vessel}, {archetype}.")]
+        public string SwapTaken = "{vessel} it is. I'll hold the {archetype} seat.";
+        [Tooltip("What that pilot says when you keep their vessel. Token {vessel}.")]
+        public string SwapKept = "{vessel} it is, then. I'll do what I can.";
+        [Tooltip("On the ghost card under the vessel: the seat it fills and the fit it adds. Tokens {archetype}, {gain}.")]
+        public string SwapGain = "{archetype}  ·  +{gain}";
+        [Tooltip("On the ghost card: press it to swap.")]
+        public string SwapIn = "Swap in";
+        [Tooltip("Under the ghost card: keep the seat as it is.")]
+        public string SwapKeep = "KEEP";
+        [Tooltip("Where the ghost card stood, once swapped: put the seat back.")]
+        public string SwapUndo = "UNDO SWAP";
 
         [Header("Pilots")]
         [Tooltip("Over the pilots list. Tokens {seat}, {voyage}.")]
@@ -183,13 +254,20 @@ namespace CosmicShore.ScriptableObjects
             _ => null,
         };
 
+        /// <summary>The briefing's section of <paramref name="difficulty"/> (1-9): 0 Calm (1-3), 1 Rough (4-6), 2 Deadly
+        /// (7-9). Rough brings hunting packs, Deadly a rival Ark as well (Shombith, 2026-11-29, Frogma Rev 152 B).</summary>
+        public static int Section(int difficulty) => (VoyageDifficulty.Clamp(difficulty) - 1) / 3;
+
+        /// <summary>The name of briefing section <paramref name="section"/> (<see cref="Section"/>).</summary>
+        public string SectionName(int section) => section <= 0 ? SectionCalm : section == 1 ? SectionRough : SectionDeadly;
+
         /// <summary>How dangerous the sea is at <paramref name="difficulty"/> (1-9), 1 (calm) to 4 (deadly).</summary>
         public static int DangerLevel(int difficulty) => difficulty <= 2 ? 1 : difficulty <= 4 ? 2 : difficulty <= 7 ? 3 : 4;
 
-        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         /// <summary>{rank}: the word for a vessel's archetype at <paramref name="rank"/> (1 second, 2 third), or empty.</summary>
         public string Rank(int rank) => rank == 1 ? Second : rank == 2 ? Third : string.Empty;
 
+        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         public string Danger(int difficulty) => DangerLevel(difficulty) switch
         {
             1 => DangerCalm,

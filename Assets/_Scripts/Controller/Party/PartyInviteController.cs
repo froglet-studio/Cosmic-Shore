@@ -46,6 +46,9 @@ namespace CosmicShore.Gameplay
         [Tooltip("Toast after a join whose party ended before we got in (its lobby is gone: the host left or the invite was stale). Empty shows no toast.")]
         [SerializeField, TextArea] private string partyEndedToast = "That party has ended.";
 
+        [Tooltip("Toast when a join did not finish: no answer within the join time limit, the connection never came up, or the game never became ready. Empty shows nothing.")]
+        [SerializeField, TextArea] private string joinFailedToast = "Couldn't join - returned to your menu.";
+
         [Tooltip("Toast when a HOST with other pilots in their party presses Join or Spectate on someone else. Joining tears " +
                  "down this machine's host, which ended the party for everyone in it without a word (2026-10-30: Caleb's " +
                  "spectate bounced Shombith, his join bounced two more). Empty shows no toast (the join is still refused).")]
@@ -257,7 +260,7 @@ namespace CosmicShore.Gameplay
                 if (!connected)
                 {
                     CSDebug.LogError("[PartyInviteController] Netcode client never connected - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
                 CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Netcode client connected.");
@@ -274,7 +277,7 @@ namespace CosmicShore.Gameplay
                 if (!ready)
                 {
                     CSDebug.LogError("[PartyInviteController] OnClientReady never fired within budget - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -305,6 +308,14 @@ namespace CosmicShore.Gameplay
                 // connection, so the player is told to update instead of seeing a generic bounce.
                 await UniTask.Yield(PlayerLoopTiming.Update);
                 await BounceToSoloMenuAsync(ProtocolMismatchMessage(pm));
+            }
+            catch (UgsCallTimedOutException timedOut)
+            {
+                // B51: the join never answered within its time limit (PartySessionService.JoinByIdAsync). Back to
+                // our own menu, told why, instead of a "joining" that never ends.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {timedOut.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
             }
             catch (Exception e) when (UgsRequestPolicy.Classify(e) is UgsFailureClass.Full or UgsFailureClass.Gone)
             {
@@ -495,7 +506,7 @@ namespace CosmicShore.Gameplay
                 if (HostConnectionService.Instance == null)
                 {
                     CSDebug.LogError("[PartyInviteController] HostConnectionService not available.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -507,7 +518,7 @@ namespace CosmicShore.Gameplay
                 if (!connected)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: Netcode client never connected - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -517,7 +528,7 @@ namespace CosmicShore.Gameplay
                 if (!ready)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: never became ready within budget - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -546,6 +557,14 @@ namespace CosmicShore.Gameplay
             {
                 await UniTask.Yield(PlayerLoopTiming.Update);
                 await BounceToSoloMenuAsync(ProtocolMismatchMessage(pm));
+            }
+            catch (UgsCallTimedOutException timedOut)
+            {
+                // B51: the join never answered within its time limit (PartySessionService.JoinByIdAsync). Back to
+                // our own menu, told why, instead of a "joining" that never ends.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {timedOut.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
             }
             catch (Exception e) when (UgsRequestPolicy.Classify(e) is UgsFailureClass.Full or UgsFailureClass.Gone)
             {

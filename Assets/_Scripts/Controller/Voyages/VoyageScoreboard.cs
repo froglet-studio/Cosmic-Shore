@@ -25,6 +25,12 @@ namespace CosmicShore.Gameplay
             CoreHold = 4,
             /// <summary>A Bounty was decided (the warrant served, or the crew made port): Venture further or Finish.</summary>
             Bounty = 5,
+            /// <summary>A Heist was decided (her heart banked, or she sailed off with it): Venture further or Finish.</summary>
+            Heist = 6,
+            /// <summary>A Leviathan voyage was decided (it was felled, or it sank into the deep): Venture further or Finish.</summary>
+            Leviathan = 7,
+            /// <summary>The Ark Race was decided (Gullbone's window shut, or the squad's Ark went out): Finish or Race again.</summary>
+            ArkRace = 8,
         }
 
         /// <summary>One seat's row.</summary>
@@ -69,6 +75,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Bounty: the hunted crew's name, and how it ended (<see cref="VoyageBountyFight.Outcome"/>).</summary>
         public string Rival = string.Empty;
         public VoyageBountyFight.Outcome BountyEnd;
+        /// <summary>Heist: the rival Ark's name, and how often her heart was taken and dropped.</summary>
+        public string RivalArk = string.Empty;
+        public int Grabs;
+        public int Drops;
+        /// <summary>Leviathan: the kaiju's name, and the share of its hunt the squad's trails drew off the Ark (0-1).</summary>
+        public string Kaiju = string.Empty;
+        public float Lured;
+        /// <summary>Ark Race: the winning Ark's name (empty when every Ark went out), whether the squad's own Ark went out,
+        /// and the standings already worded ("Jade Ark 44 / Ruby Ark 39 / Gold Ark out").</summary>
+        public string RaceWinner = string.Empty;
+        public bool RaceOut;
+        public string RaceStandings = string.Empty;
 
         public readonly List<Row> Rows = new();
         /// <summary>A named voyage's places in order, for the run line over the awards (Frogma Rev 134 Awards A): where it
@@ -121,11 +139,13 @@ namespace CosmicShore.Gameplay
         // ── The one open board ──────────────────────────────────────────────
 
         static VoyageScoreboard s_current;
+        static int s_closedFrame = -1;
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             s_current = null;
+            s_closedFrame = -1;
             Changed = null;
         }
 
@@ -134,6 +154,11 @@ namespace CosmicShore.Gameplay
 
         /// <summary>True while a board waits for the pilot's choice.</summary>
         public static bool IsOpen => s_current != null;
+
+        /// <summary>True while a board is up, and through the rest of the frame it closed in: the key that chose on it (B /
+        /// Escape is Finish) is still "pressed this frame" for every other reader, and the pause menu read it as a pause
+        /// (Shombith, 2026-11-29: "when I press finish nothing happens", the game paused on the same press).</summary>
+        public static bool HoldsInput => s_current != null || s_closedFrame == UnityEngine.Time.frameCount;
 
         /// <summary>A board was shown, or the open one closed (null).</summary>
         public static event System.Action<VoyageScoreboard> Changed;
@@ -157,6 +182,7 @@ namespace CosmicShore.Gameplay
         {
             if (s_current == null) return;
             s_current = null;
+            s_closedFrame = UnityEngine.Time.frameCount;
             Changed?.Invoke(null);
         }
 
@@ -187,6 +213,12 @@ namespace CosmicShore.Gameplay
             CoreHold = 4,
             /// <summary>Bounty: reach the hunted crew, then beat them before they make port.</summary>
             Bounty = 5,
+            /// <summary>Heist: reach the rival Ark, take her heart, carry it to the squad's Ark.</summary>
+            Heist = 6,
+            /// <summary>Lure the Leviathan: keep it off the Ark with your trails, fell it at the destination.</summary>
+            Leviathan = 7,
+            /// <summary>The Ark Race: three Arks, three routes each, most crystals banked at the finish wins.</summary>
+            ArkRace = 8,
         }
 
         public Kind Goal;
@@ -268,6 +300,31 @@ namespace CosmicShore.Gameplay
         public bool RivalOpen;
         public float RivalOpenSeconds;
         public float RivalLeft;
+
+        /// <summary>Heist (<see cref="Rival"/>, <see cref="RivalArk"/>, <see cref="RivalMet"/> and <see cref="RivalLeft"/>
+        /// as a Bounty's): where her heart is, the seconds before a loose heart flies home, and who carries it.</summary>
+        public VoyageHeist.Phase Heart;
+        public float HeartReturnLeft;
+        public string Carrier;
+        public bool CarrierIsYou;
+
+        /// <summary>Leviathan: its name, whether it is in the water yet, cornered at the destination, whether it chases a
+        /// squad trail now (else the Ark), the share of its hunt the trails took, and the seconds before it escapes.</summary>
+        public string Kaiju;
+        public bool KaijuOut;
+        public bool KaijuCornered;
+        public bool KaijuLured;
+        public float KaijuLuredShare;
+        public float KaijuLeft;
+
+        /// <summary>Ark Race: the squad's place among the Arks (from 1) and how many race, and the strip's line already
+        /// worded from the authored templates (the run knows the route, the stop and the window), with whether it warns.</summary>
+        public int RacePlace;
+        public int RaceArks;
+        public string RaceLine;
+        public bool RaceThreat;
+        /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
+        public VoyageRaceArkFix[] RaceStandings;
 
         /// <summary>Copy the Ark's live state from an escort or a job voyage's <see cref="ArkEscortStatus"/>.</summary>
         public void TakeArk(in ArkEscortStatus s)
