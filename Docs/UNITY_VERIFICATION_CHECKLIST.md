@@ -1663,6 +1663,19 @@ headless: the generator `--check` (with a negative control), the `/arcadegame` �
 **First-pass tuning (not settled):** round 90 s; plant caps 36 / 30 / 24 / 18; omni 4 / 3 / 3 / 2; grazers
 6 / 9 / 12 / 15; cactus at 1.4x leaf (~32,900 volume mature); comeback 0.00003. The open question is the
 retire condition: does the garden matter against the trail (~42,000 volume a round of cruising)?
+### 🟡 Redline and Manta EditMode tests, run in Unity (2026-12-01, Yash) — ONE FIX NOT RE-RUN
+
+**Ran:** Unity 6000.3.17f1 batch mode, EditMode, on commit `1800adcfd4` (the Multiplayer session's run, 22:12 to 22:19;
+results `B:\CosmicShoreBuild\runs\2v2_1800\editmode_gate_results.xml`). The project compiled with no errors, so
+`RedlineController.Ruins.cs` (below) is now compiled in Unity. Passed: `RedlineAISteeringTests` 4/4, `RedlineCourseTests`
+15/15, `RedlineRuinsTests` 9/9, `RedlineTimeCrystalsTests` 5/5, `MantaAutopilotDriveTests` 8/8, `MantaFuseChargeTests`
+8/8, `ElementLadderTests` 4/4, `ModeGenreTests` 39/39. **Failed:** `RedlineHeatTests.Grade_boundaries` (8/9): a thread at
+exactly 0.8 x full Soar graded Clean, because the threshold product was compared at a wider precision than the float
+speed. Fixed in `RedlineHeat.Grade` (the product is cast to float first). **Not run:** Unity after that fix; nothing
+was flown; Corona and Bloomrush have no tests of their own.
+
+- [ ] EditMode `RedlineHeatTests` passes 9/9 after the fix.
+
 ### 🔴 Redline: the I4 garden ruins (`Ys-bleeding-edge`, 2026-11-24, Yash) — NOT COMPILED IN UNITY, NOT FLOWN
 
 **What landed:** `Assets/_Scripts/Controller/Arcade/REDLINE.md` section 4b. Spearline's ruins (`SpearlineRuins`, called,
