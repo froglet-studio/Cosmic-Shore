@@ -18,6 +18,9 @@ namespace CosmicShore.Utility
         Image image;
         Sprite lastSprite;
 
+        static readonly int s_sheetRectId = Shader.PropertyToID("_SpriteSheetRect");
+        static MaterialPropertyBlock s_mpb;
+
         void Awake()
         {
             //References:
@@ -65,19 +68,21 @@ namespace CosmicShore.Utility
                 {
                     if(spriteRenderer.HasPropertyBlock())
                     {
-                        MaterialPropertyBlock mpb = new MaterialPropertyBlock();
+                        // Shared scratch block: GetPropertyBlock overwrites it whole, so reuse is safe
+                        // and a sprite-swapping renderer no longer allocates per swap (perf hunt 2026-12-01).
+                        var mpb = s_mpb ??= new MaterialPropertyBlock();
                         spriteRenderer.GetPropertyBlock(mpb);
-                        mpb.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
+                        mpb.SetVector(s_sheetRectId, GetSheetVector(lastSprite));
                         spriteRenderer.SetPropertyBlock(mpb);
                     }
                     else
                     {
-                        spriteRenderer.material.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
+                        spriteRenderer.material.SetVector(s_sheetRectId, GetSheetVector(lastSprite));
                     }
                 }
                 else if (image != null)
                 {
-                    image.materialForRendering.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
+                    image.materialForRendering.SetVector(s_sheetRectId, GetSheetVector(lastSprite));
                 }
             }
         }
