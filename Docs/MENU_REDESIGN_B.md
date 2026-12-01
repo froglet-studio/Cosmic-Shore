@@ -11155,3 +11155,33 @@ the seats' squad tabs and the list rows with it, and the active tab carries "Act
 changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
+
+## 253. Rev 157 mockups: The Gullbone Cup in game - the race HUD three ways, every race moment, and the start, hoops and Ark fixed (2026-12-01, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-01, after play-testing #2484): "The voyages start so close to each other and the hoops do not
+dissappear like see regetta or arcade time games the green loop we can make them rotating or something but the ark is still
+too slow and their movement is not at all interesting to see. For the in game UI I need mockups for everything : The opponent
+ark health, the race, the map, the controls. Show me everything and then we implement".
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 157 - The Gullbone Cup in game". Generator
+`Docs/MenuRedesignB/rounds/r157_ark_race_ingame.py`; copies `Docs/MenuRedesignB/board/R157*.dc.html`.
+- Compare: rival Ark health, the race, the map and the controls, side by side for A, B and C.
+- A Plates (recommended): a hull plate over every Ark in the world (name, hull with the 25% out line, crystals, where she is;
+  yours is the Rev 120 B plate every voyage has), one race strip on top (the four places, every Ark numbered at its place),
+  the orders bottom left. Recommended because health is read where the Ark is and it is the voyage HUD players know.
+- B Leaderboard: standings down the left (place, hull, crystals, gap), a minimap of the three lanes, the orders beside it.
+- C Ribbon: nothing over the Arks; one ribbon along the bottom is the course, each Ark in a ring of her hull; rivals off
+  screen get an edge arrow; an order shows only when it can be given.
+- A on every moment: Start (held, Ready as built), Go, Gullfold, Hookwater (hold Y to stop, or sail through), Hit (hull low,
+  a rival out), Bank (Gullbone's window), Pause (the race map, standings, the order).
+- World: Start (lanes 1500 to 2600 apart, bends turned outward: closest 900 to 2300), Hoops (Regatta's states: next lit lime
+  and turning, passed ones retire as passed, rivals' faint), Speed (108 to 180 u/s, a launch at GO of 30 u/s per second, a
+  surge to 240 through each hoop, bank 25 degrees, helm turn 40 degrees a second).
+- Notes.
+
+**Differs from the build**: the race plate top right (`VoyageRacePlate`) gives way to the picked option; the pause chart
+gains the lanes and hoops; the Hookwater order gets an on-screen hold prompt as well as the pause menu; the hoops retire one by
+one and light the next lime (`RaceGateRing.SetIsNextForLocalPilot`, `Retire`); `raceLaneSpread`, the bend sides and a race helm
+(speed, launch, surge, bank, turn) on `VoyageToyDefinitionSO`. New words (Orders, the hold prompt, Window shuts in) become
+`VoyageLines` fields. `check_mockup.py`: the world boards exceed the 60-element noise budget (the world art is drawn) and the
+next hoop is lime as Regatta's is in game; both as in Rev 134/137.
