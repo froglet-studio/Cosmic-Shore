@@ -30,14 +30,14 @@ Assets\_Scripts\Utility\AITraining\Telemetry\TrainingTelemetrySO.cs(34,16): erro
 Assets\_Scripts\Controller\Arcade\MultiplayerDomainGamesController.cs(118,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\MultiplayerMiniGameControllerBase.cs(489,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\MultiplayerMiniGameControllerBase.cs(907,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
-Assets\_Scripts\Controller\Arcade\TurnMonitors\NetworkJoustCollisionTurnMonitor.cs(154,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
-Assets\_Scripts\Controller\Arcade\TandavaSevering\TandavaSeveringController.cs(944,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\Racing\GateRaceController.cs(762,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\UI\NetworkVolumeUIController.cs(67,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
-Assets\_Scripts\Controller\Environment\FloraAndFauna\FaunaNetworkSync.cs(341,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\HijackController.cs(305,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\HijackController.cs(317,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Arcade\Tandava\TandavaController.cs(888,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+Assets\_Scripts\Controller\Arcade\TandavaSevering\TandavaSeveringController.cs(944,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+Assets\_Scripts\Controller\Arcade\TurnMonitors\NetworkJoustCollisionTurnMonitor.cs(154,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+Assets\_Scripts\Controller\Environment\FloraAndFauna\FaunaNetworkSync.cs(341,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Environment\FloraAndFauna\Swarm\SwarmFauna.cs(386,22): warning CS0108: 'SwarmFauna.StomachVolume(int)' hides inherited member 'Fauna.StomachVolume'. Use the new keyword if hiding was intended.
 Assets\_Scripts\Controller\Environment\FloraAndFauna\Swarm\SwarmFauna.cs(401,21): warning CS0108: 'SwarmFauna.IsStarving' hides inherited member 'Fauna.IsStarving'. Use the new keyword if hiding was intended.
 Assets\_Scripts\Controller\Environment\FlowField\NetworkCrystalManager.cs(330,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
@@ -58,21 +58,21 @@ Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(371,20):
 Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(386,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Vessel\VesselController.cs(491,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
 Assets\_Scripts\Controller\Vessel\VesselController.cs(501,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
-AssetDatabase: script compilation time: 5.591120s
+AssetDatabase: script compilation time: 5.788161s
 Scripts have compiler errors.
-0x00007ffdae644e2e (Unity) StackWalker::ShowCallstack
-0x00007ffdafe7f369 (Unity) PlatformStacktrace::GetStacktrace
-0x00007ffdafe7fbee (Unity) Stacktrace::GetStacktrace
-0x00007ffdae5f587f (Unity) DebugStringToFile
-0x00007ffdaf041177 (Unity) CheckBatchModeErrorString
-0x00007ffdb0e04fc3 (Unity) ShouldEnterSafeMode
-0x00007ffdb0de257f (Unity) DomainReloadIfAllowed
-0x00007ffdb0dfdd4b (Unity) RefreshInternalV2
-0x00007ffdb0e06f17 (Unity) StopAssetImportingV2Internal
-0x00007ffdb0df5b1f (Unity) InitialRefreshV2
-0x00007ffdb0d6c562 (Unity) AssetDatabase::InitialRefresh
-0x00007ffdaf6ad390 (Unity) Application::InitializeProject
-0x00007ffdaf4a14d3 (Unity) UnityMain
+0x00007ffd86354e2e (Unity) StackWalker::ShowCallstack
+0x00007ffd87b8f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffd87b8fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffd8630587f (Unity) DebugStringToFile
+0x00007ffd86d51177 (Unity) CheckBatchModeErrorString
+0x00007ffd88b14fc3 (Unity) ShouldEnterSafeMode
+0x00007ffd88af257f (Unity) DomainReloadIfAllowed
+0x00007ffd88b0dd4b (Unity) RefreshInternalV2
+0x00007ffd88b16f17 (Unity) StopAssetImportingV2Internal
+0x00007ffd88b05b1f (Unity) InitialRefreshV2
+0x00007ffd88a7c562 (Unity) AssetDatabase::InitialRefresh
+0x00007ffd873bd390 (Unity) Application::InitializeProject
+0x00007ffd871b14d3 (Unity) UnityMain
 0x00007ff62eb52f2a (Unity) __scrt_common_main_seh
 0x00007ffe7531dda7 (KERNEL32) BaseThreadInitThunk
 0x00007ffe75d79c5c (ntdll) RtlUserThreadStart
