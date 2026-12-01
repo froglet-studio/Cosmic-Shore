@@ -447,6 +447,38 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 The Lobby SDK's own rate-limited re-read is a counted warning, not a red console (2026-12-01, Yash, branch `claude/lobby-red-errors-f3c760`, NOT COMPILED IN THE EDITOR, NOT RUN IN THE TEST RUNNER)
+
+**What landed.** The red wall in a development build's error console on 2026-12-01 was one
+`LobbyServiceException: request_rate_limited` (HTTP 429) that the Lobby SDK raised and logged itself, on its own
+re-read of a lobby after a change event (`LobbyChannel.ProcessEvent`). No request of ours was refused and nothing
+was lost (`Docs/PartySystem/BUGS.md` B31, the 2026-12-01 paragraph). `BenignLobbyLogFilter` now counts that one
+shape as a rate limit and shows one warning line beginning `[Lobby SDK] Rate-limited (HTTP 429)`. Editor and
+development builds only.
+
+**Proven without the editor.** Both assemblies compile with Unity 6000.3.17f1's Roslyn against the editor's own
+references (0 errors). The three new `UgsRequestPolicyTests` pass on Unity's Mono outside the editor, and the two
+that plant the failure fail with the rule switched off. `check_conditional_compilation.py` and
+`check_console_logging.py` pass. `check_agent_first.py` fails on three files this branch does not touch
+(`Fauna.cs`, `HostConnectionService.cs`, `LogControlWindow.cs` grew past their baselines on `Ys-bleeding-edge`).
+
+**Not run.** `unity_refcompile` (it cannot run on this Windows machine), an in-editor compile, the editor's Test
+Runner, any player build, any harness run (one Unity job at a time; the harness was running).
+
+**Needs the editor.**
+1. Test Runner, EditMode, filter `UgsRequestPolicyTests`. Expect: all green, including
+   `SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429`,
+   `LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning` and
+   `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`.
+2. The next four-player harness run from a development build made with this change (the four players started
+   together, as `mp_auto.py` does). Expect: no red error console for a lobby rate limit on any player. Where the
+   collision happens, that player's log has the one `[Lobby SDK] Rate-limited` warning in place of the
+   `[Multiplayer]: Unity.Services.Lobbies.LobbyServiceException` exception, and `net_logs.py show` counts it
+   (`429s 1 (console 1)`). It happened in 1 of 16 boots on 2026-12-01, so one clean run does not prove the line;
+   the run proves nothing else broke.
+3. Any other red error still opens the console as before: in a development build's F7 console run a command that
+   fails loudly, or pull the network cable at boot. Expect: the error console opens.
+
 ## 🔴 Leak fixes: bound arcade delays and score trackers that unsubscribe on destroy (2026-11-25, Garrett, salvaged from `cece/nice-brahmagupta-ojclij` part K, NOT COMPILED IN UNITY, NOT RUN IN EDITOR)
 
 Four fire-and-forget delays in the arcade controllers are bound to their owner's lifetime

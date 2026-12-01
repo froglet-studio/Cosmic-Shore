@@ -167,6 +167,123 @@ namespace CosmicShore.Tests
             Assert.IsFalse(UgsRequestPolicy.IsLobbyUnsubscribeAfterWireTeardown(new ObjectDisposedException("never thrown")));
         }
 
+        // ── B31, 2026-12-01: the SDK's own lobby re-read refused with a 429 ──────────────────────────
+        // The text is cut from a player log of that day (join3 of the four-player Breakwater run): the
+        // exception the SDK logged from LobbyChannel.HandleLobbyChanges, with the frames that repeat
+        // at every await removed.
+        private const string SdkRereadRefusedInAPlayer =
+            "Unity.Services.Lobbies.LobbyServiceException: request_rate_limited ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[Unity.Services.Lobbies.Models.ErrorStatus]: (429) HTTP/1.1 429 Too Many Requests\n" +
+            "  at Unity.Services.Lobbies.Http.ResponseHandler.HandleAsyncResponse (Unity.Services.Lobbies.Http.HttpClientResponse response) [0x00074] in ResponseHandler.cs:114 \n" +
+            "  at Unity.Services.Lobbies.Apis.Lobby.LobbyApiClient.GetLobbyAsync (Unity.Services.Lobbies.Lobby.GetLobbyRequest request) [0x001bf] in LobbyApi.cs:433 \n" +
+            "   --- End of inner exception stack trace ---\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.ResolveErrorWrapping (Unity.Services.Lobbies.LobbyExceptionReason reason, System.Exception exception) [0x0002e] in WrappedLobbyService.cs:632 \n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.ProcessEvent (Unity.Services.Lobbies.ILobbyChanges nextToProcess, LobbyEventCallbacks callbacks) [0x00135] in LobbyChannel.cs:202 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.HandleLobbyChanges (Unity.Services.Lobbies.ILobbyChanges changes, LobbyEventCallbacks callbacks) [0x001f7] in LobbyChannel.cs:165 ";
+
+        // The same failure as the editor's Mono spells an async frame.
+        private const string SdkRereadRefusedInTheEditor =
+            "Unity.Services.Lobbies.LobbyServiceException: request_rate_limited ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[T]: (429) HTTP/1.1 429 Too Many Requests\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService+<GetLobbyAsync>d__22.MoveNext () [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel+<ProcessEvent>d__18.MoveNext () [0x00135] in LobbyChannel.cs:202 ";
+
+        // Negative controls: the SDK's re-read failing for another reason, and a 429 on a read of ours.
+        private const string SdkRereadLobbyGone =
+            "Unity.Services.Lobbies.LobbyServiceException: lobby not found ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[Unity.Services.Lobbies.Models.ErrorStatus]: (404) HTTP/1.1 404 Not Found\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.ProcessEvent (Unity.Services.Lobbies.ILobbyChanges nextToProcess, LobbyEventCallbacks callbacks) [0x00135] in LobbyChannel.cs:202 ";
+
+        private const string OurReadRefused =
+            "Unity.Services.Multiplayer.SessionException: request_rate_limited\n" +
+            "  at Unity.Services.Multiplayer.LobbyHandler.RefreshLobbyAsync () [0x000d1] in LobbyHandler.cs:432 \n" +
+            "  at CosmicShore.Utility.LobbyReadPacer.RefreshAsync (Unity.Services.Multiplayer.ISession session) [0x00090] in LobbyReadPacer.cs:66 ";
+
+        [Test]
+        public void SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429()
+        {
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadRefusedInAPlayer));
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadRefusedInTheEditor));
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited("[Multiplayer]: " + SdkRereadRefusedInAPlayer));
+
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadLobbyGone), "a lobby that is gone stays an error");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(OurReadRefused), "a 429 on a read of ours is the policy's to handle");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(LobbyPatcher.Throw()));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(Session(SessionError.RateLimitExceeded)));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited((string)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited((Exception)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(string.Empty));
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Stands in for Unity's own handler behind the filter and keeps what reached it.</summary>
+        private sealed class RecordingLogHandler : UnityEngine.ILogHandler
+        {
+            public readonly List<(UnityEngine.LogType type, string text)> Lines = new();
+            public readonly List<Exception> Exceptions = new();
+
+            public void LogFormat(UnityEngine.LogType logType, UnityEngine.Object context, string format, params object[] args) =>
+                Lines.Add((logType, args is { Length: > 0 } ? string.Format(format, args) : format));
+
+            public void LogException(Exception exception, UnityEngine.Object context) => Exceptions.Add(exception);
+        }
+
+        [Test]
+        public void LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning()
+        {
+            UgsRequestTelemetry.Reset();
+            try
+            {
+                var shown  = new RecordingLogHandler();
+                var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+                // The shape the SDK's Logger produces: Debug.unityLogger.Log(LogType.Exception, "[Multiplayer]", e).
+                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadRefusedInAPlayer);
+
+                Assert.AreEqual(1, shown.Lines.Count, "one line, not the exception's stack");
+                Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type, "a refused read is a warning, as ours is");
+                Assert.AreEqual(BenignLobbyLogFilter.SdkRereadRateLimitedLine, shown.Lines[0].text);
+                StringAssert.IsMatch("(?i)rate[- ]limited", shown.Lines[0].text, "the words net_logs.py counts in a console");
+                Assert.AreEqual(0, shown.Exceptions.Count);
+                Assert.AreEqual(1, UgsRequestTelemetry.Total(UgsRequestCounter.RateLimited), "counted with every other 429");
+            }
+            finally { UgsRequestTelemetry.Reset(); }
+        }
+
+        [Test]
+        public void LobbyLogFilter_LeavesEveryOtherErrorAsItWas()
+        {
+            UgsRequestTelemetry.Reset();
+            try
+            {
+                var shown  = new RecordingLogHandler();
+                var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+                // Negative controls: the same SDK frame failing for another reason, a 429 of ours, any error.
+                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadLobbyGone);
+                filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", OurReadRefused);
+                filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", "[VesselController] something of ours broke");
+                // The rule reads errors only: the same words in a plain log line pass through.
+                filter.LogFormat(UnityEngine.LogType.Log, null, "{0}", SdkRereadRefusedInAPlayer);
+                var ours = new InvalidOperationException("ours");
+                filter.LogException(ours, null);
+
+                Assert.AreEqual(4, shown.Lines.Count);
+                Assert.AreEqual(UnityEngine.LogType.Exception, shown.Lines[0].type);
+                StringAssert.Contains("lobby not found", shown.Lines[0].text);
+                Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[1].type);
+                Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[2].type);
+                Assert.AreEqual(UnityEngine.LogType.Log, shown.Lines[3].type);
+                Assert.AreEqual(1, shown.Exceptions.Count);
+                Assert.AreSame(ours, shown.Exceptions[0]);
+                Assert.AreEqual(0, UgsRequestTelemetry.Total(UgsRequestCounter.RateLimited), "nothing here is the SDK's refused re-read");
+            }
+            finally { UgsRequestTelemetry.Reset(); }
+        }
+#endif
+
         [Test]
         public void Classify_LobbyPatcherStaleIndex_IsBenign() =>
             Assert.AreEqual(UgsFailureClass.Benign, UgsRequestPolicy.Classify(LobbyPatcher.Throw()));

@@ -2163,6 +2163,55 @@ RepublishLocalIdentity error ... RateLimitExceeded", in Gradi's 25 Oct solo log 
 back-off; held by `LobbyPropertyWriterRetryTests` (3; the retry test fails with the old code). The other
 writes through it (joined party, invite clear) had no per-tick fallback and gain the most.
 
+**The SDK's own reads collide with each other (measured 2026-12-01; the red console in a development build).**
+Seen in the four-player harness run `r1201c` (`win_mp1e79`, four built players on one PC, Breakwater after Skim
+Race), player `join3`, 15:01:41.332Z: one `[Multiplayer]: Unity.Services.Lobbies.LobbyServiceException:
+request_rate_limited ---> ... (429) HTTP/1.1 429 Too Many Requests`, logged by the SDK as an exception. In a
+development build that opens Unity's error console over half the screen (Yash's screenshot, 20:35 IST).
+
+- **Whose call.** None of ours. The bottom of the trace is `LobbyChannel.HandleLobbyChanges` → `ProcessEvent` →
+  `WrappedLobbyService.GetLobbyAsync`: the SDK re-reads a lobby itself when a change event's version is not the
+  one after its cached lobby (`LobbyChannel.cs:202`). It also reads once right after it subscribes to a lobby's
+  events, in every create and join (`LobbyHandler.SubscribeToLobbyEventsAsync`, `LobbyHandler.cs:891`). Neither
+  read passes `LobbyReadPacer`, and nothing spaces them from each other.
+- **Why then.** All four players booted in the same second, each found no presence lobby (`Presence query: 0
+  lobbies`) and made its own; three then migrated into the fourth's (`QSJ7...`) at 15:01:40.86, 41.12 and 41.21.
+  `join3` was the last: the lobby's version had moved twice in the 350 ms before its join returned, so the first
+  change event it received skipped a version and the SDK re-read, in the same second as its own read after
+  subscribing. UGS allows one GET per second per player.
+- **What it costs.** Nothing a player sees. The SDK catches the 429 on its event task, logs it and drops that one
+  event; the read it collided with had already brought the lobby up to date, and `join3` converged, joined the
+  party, played Breakwater and returned (`PASS` on all four). One failure, not a retry loop: the wall of red is one
+  exception whose async stack repeats the same `HttpClient` frames at every await (26 lines name
+  `Lobbies.Http.HttpClient`, about 700 lines in all).
+- **Test artefact or real.** The frequency is the harness's: four boots in one second is what makes three joins
+  land on one lobby within 350 ms. On a player's machine it needs somebody else to join or leave the presence
+  lobby in the half second around their own join, and then it is invisible: a release build has no error console.
+- **What changed.** No request of ours was at fault, so no request changed. The failure was invisible to the record
+  (`429s 0`) and shown as a fault it is not, so `BenignLobbyLogFilter` now reads this one shape
+  (`UgsRequestPolicy.IsSdkLobbyRereadRateLimited`: the rate-limit words AND the `LobbyChannel` / `ProcessEvent`
+  frame), counts it as `UgsRequestCounter.RateLimited` and shows one warning line, `[Lobby SDK] Rate-limited (HTTP
+  429) on the SDK's own lobby re-read ...`, as a refused read of ours is shown. The SDK's re-read failing for any
+  other reason, and every 429 on a request of ours, are untouched. Editor and development builds only, like the rest
+  of the filter.
+- **Held by** `UgsRequestPolicyTests`: `SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429`,
+  `LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning`, `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`
+  (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
+  run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
+  editor's Test Runner.
+- **Also in that run, not changed.** One player in each of the first four games had its party create refused once
+  (`[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in: LobbyHandler.CreateLobbyAsync`,
+  retried by the policy after about 0.9 s and created). A boot makes two lobby creates, presence then party; why a
+  second create is refused in one boot of four is not known from these logs (four players behind one address is
+  the first suspect). And `join3` of the Skim Race and Spearline games each had one refused read of ours 3 to 6 s
+  after its presence lobby came up, while its party create was in flight (`Rate limited during refresh - backing
+  off`, a warning, counted, the tick backs off 3 s): most likely a paced read of ours in the same second as one of
+  the SDK's. `LobbyReadPacer` could hold our reads while a create or join of ours is in flight; not built here.
+  Totals for the 16 player boots read: 1 SDK re-read refused, 2 reads of ours refused, 4 party creates refused once.
+- **Hand test.** A development build (or the harness), four players started together: no red console for a lobby
+  rate limit; if the collision happens the log has the one `[Lobby SDK] Rate-limited` warning and `net_logs.py show`
+  counts it (`429s 1 (console 1)`).
+
 ## B32 — After a guest leaves mid-match, the host sits in `Reconnecting` for the rest of the session 🟡 (observed 2026-10-16; root-caused & fixed 2026-10-17; needs a two-machine retest)
 
 **Seen in.** Same log as B31. ys1 joined Caleb's party (client 1 approved at 72 s), both pressed Ready in
