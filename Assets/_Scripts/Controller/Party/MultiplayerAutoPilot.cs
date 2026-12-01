@@ -334,6 +334,10 @@ namespace CosmicShore.Gameplay
 
         const float ReturnSettleSeconds = 20f;   // how long after the menu shows the party is checked
         const float MatchRunSeconds = 10f;       // how long the turn runs before the host takes everyone back
+        const float EndScreenSeconds = 10f;      // -csMpPlay: how long everyone stays on the end screen first
+        // -csMpPlay, a game of several turns: how long a turn must have been over before Ready is pressed for the
+        // next one. The final scores reach a guest a moment after its turn stops; a press in that gap is not wanted.
+        const float NextTurnReadySeconds = 8f;
         // Longer than the countdown (four beats, about 4 s). A press during the countdown counts toward a new ready
         // gate, and when every player has pressed again the countdown restarts (CountdownTimer.BeginCountdown kills
         // the running one): at 3 s the turn never started (2026-11-22, both players pressing for 300 s).
@@ -341,6 +345,7 @@ namespace CosmicShore.Gameplay
         const string MenuSceneName = "Menu_Main";
         const string InMatchSuffix = ".inmatch";
         const string BackSuffix = ".back";
+        const string EndedSuffix = ".ended";
 
         static GameDataSO FindGameData()
         {
@@ -411,12 +416,26 @@ namespace CosmicShore.Gameplay
             Step("turn running");
             WriteMarker(InMatchSuffix);
 
+            if (_args.PlayToEnd)
+            {
+                string played = await PlayToEndAsync(ct, gameData);
+                if (played != null) return played;
+            }
+
             if (isHost)
             {
                 if (!_joinersWriteNoMarkers
                     && !await WaitUntil(ct, "every player is in the turn", () => MarkerCount(InMatchSuffix) >= _args.Expect))
                     return $"only {MarkerCount(InMatchSuffix)} of {_args.Expect} players reached a running turn";
-                await UniTask.Delay(TimeSpan.FromSeconds(MatchRunSeconds), DelayType.Realtime, cancellationToken: ct);
+                if (_args.PlayToEnd)
+                {
+                    if (!_joinersWriteNoMarkers
+                        && !await WaitUntil(ct, "every player saw the game end", () => MarkerCount(EndedSuffix) >= _args.Expect))
+                        return $"only {MarkerCount(EndedSuffix)} of {_args.Expect} players saw the game end";
+                    await UniTask.Delay(TimeSpan.FromSeconds(EndScreenSeconds), DelayType.Realtime, cancellationToken: ct);
+                }
+                else
+                    await UniTask.Delay(TimeSpan.FromSeconds(MatchRunSeconds), DelayType.Realtime, cancellationToken: ct);
                 var loader = FindAnyObjectByType<SceneLoader>();
                 if (loader == null) return "no SceneLoader to return to the menu with";
                 Step("returning everyone to the menu");
@@ -438,6 +457,85 @@ namespace CosmicShore.Gameplay
                 && !await WaitUntil(ct, "every player is back", () => MarkerCount(BackSuffix) >= _args.Expect))
                 return $"only {MarkerCount(BackSuffix)} of {_args.Expect} players confirmed the return";
             return null;
+        }
+
+        /// <summary>
+        /// -csMpPlay: this player's own hull goes to the AI (<see cref="PilotControl"/>, the Third Eye's You / AI
+        /// toggle: a hull is flown on the machine that owns it, so every player does this for itself) and the match
+        /// runs until the game ends by its own rules (<c>GameDataSO.OnWinnerCalculated</c>, raised on every peer
+        /// once the final scores are in). Leaves a step with the game's length, how far the hull flew and the
+        /// final scores: the scores of the players of one run are compared by whoever reads the results.
+        /// </summary>
+        async UniTask<string> PlayToEndAsync(CancellationToken ct, GameDataSO gameData)
+        {
+            bool ended = false;
+            void OnEnded() => ended = true;
+            gameData.OnWinnerCalculated.OnRaised += OnEnded;
+            try
+            {
+                float started = Time.realtimeSinceStartup;
+                float turnStoppedAt = -1f, nextPress = 0f, flown = 0f;
+                bool announced = false, hasLast = false;
+                Vector3 last = default;
+                while (!ended)
+                {
+                    float now = Time.realtimeSinceStartup;
+                    if (TimedOut())
+                        return $"the game never ended on its own ({now - started:0} s after the turn started, turn running: {gameData.IsTurnRunning}; {ScoreLine(gameData)})";
+                    if (ActiveScene() == MenuSceneName) return "back on the menu before the game ended";
+
+                    var me = gameData.LocalPlayer as Player;
+                    if (gameData.IsTurnRunning)
+                    {
+                        turnStoppedAt = -1f;
+                        // Also after a new turn has started: a turn start gives the sticks back to the player.
+                        if (me && !PilotControl.IsHeldByAI(me))
+                        {
+                            if (!PilotControl.TrySetAIFlies(me, true, gameData, out string refusal))
+                                return $"could not hand my hull to the AI: {refusal}";
+                            if (!announced) Step($"the AI flies my {me.Vessel.VesselStatus.VesselType}");
+                            announced = true;
+                        }
+                    }
+                    else
+                    {
+                        if (turnStoppedAt < 0f) turnStoppedAt = now;
+                        if (now - turnStoppedAt >= NextTurnReadySeconds && now >= nextPress)
+                        {
+                            var controller = FindAnyObjectByType<MiniGameControllerBase>();
+                            if (controller != null) controller.OnReadyClicked();
+                            nextPress = now + ReadyPressEverySeconds;
+                        }
+                    }
+
+                    if (me && me.Vessel is Component hull && hull)
+                    {
+                        Vector3 p = hull.transform.position;
+                        if (hasLast) flown += Vector3.Distance(last, p);
+                        last = p;
+                        hasLast = true;
+                    }
+                    await UniTask.Delay(TimeSpan.FromSeconds(PollSeconds), DelayType.Realtime, cancellationToken: ct);
+                }
+
+                Step($"game ended {Time.realtimeSinceStartup - started:0} s after the turn started; my hull flew {flown:0} u; {ScoreLine(gameData)}");
+                WriteMarker(EndedSuffix);
+                return null;
+            }
+            finally
+            {
+                gameData.OnWinnerCalculated.OnRaised -= OnEnded;
+            }
+        }
+
+        /// <summary>The winner and every pilot's score, in name order so two machines' lines compare as text.</summary>
+        static string ScoreLine(GameDataSO gameData)
+        {
+            var parts = new List<string>();
+            foreach (var stats in gameData.RoundStatsList)
+                if (stats != null) parts.Add($"{stats.Name}={stats.Score:0.##}");
+            parts.Sort(StringComparer.Ordinal);
+            return $"winner '{gameData.WinnerName}'; scores {string.Join(", ", parts)}";
         }
 
         // ── Shared ───────────────────────────────────────────────────────────────

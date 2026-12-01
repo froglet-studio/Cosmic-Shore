@@ -16,6 +16,10 @@
 //   -csMpTimeout <seconds>     give up after this long (default 240)
 //   -csMpResult <file>         where the result JSON goes (default persistentDataPath/MpAuto/<role>-<profile>.json)
 //   -csMpQuit                  quit when done: exit code 0 on success, 1 on failure
+//   -csMpLaunch <GameModes>    after the party forms, the host launches this mode and returns everyone to the menu
+//   -csMpPlay                  with -csMpLaunch: a whole game. The AI flies each automatic player's own hull, the
+//                              match runs to the game's own end, and each player records the final scores
+//   -csMpPartyLog              the Party log channel on from boot
 // Tools/Build/mp_auto.py launches N built players with these arguments and reads their results.
 // ─────────────────────────────────────────────────────────────────────────────
 using System;
@@ -56,6 +60,11 @@ namespace CosmicShore.Gameplay
         public const string LaunchArg = "-csMpLaunch";
         /// <summary>Switches the Party log channel on from boot, so the player's log carries the party trace.</summary>
         public const string PartyLogArg = "-csMpPartyLog";
+        /// <summary>With <see cref="LaunchArg"/>: play the whole game. Each automatic player hands its own hull to
+        /// the AI, the match runs until the game ends by its own rules, and the host returns everyone from the end
+        /// screen. Without it the turn runs a few seconds and nobody flies (Yash, 2026-12-01: "play full games,
+        /// dont just start and stop").</summary>
+        public const string PlayArg = "-csMpPlay";
 
         public const int DefaultExpect = 2;
         public const int MaxExpect = 4;          // A party is 4. Never 6 (Docs/MULTIPLAYER_START_HERE.md §2).
@@ -75,6 +84,7 @@ namespace CosmicShore.Gameplay
         public bool QuitWhenDone { get; private set; }
         public string LaunchMode { get; private set; } = string.Empty;
         public bool PartyLog { get; private set; }
+        public bool PlayToEnd { get; private set; }
 
         /// <summary>Problems found while parsing. A run with any is refused (the result file says why).</summary>
         public readonly List<string> Errors = new();
@@ -94,6 +104,7 @@ namespace CosmicShore.Gameplay
 
                 if (Is(arg, QuitArg)) { a.QuitWhenDone = true; continue; }
                 if (Is(arg, PartyLogArg)) { a.PartyLog = true; continue; }
+                if (Is(arg, PlayArg)) { a.PlayToEnd = true; continue; }
 
                 bool takesValue = Is(arg, ProfileArg) || Is(arg, HostArg) || Is(arg, JoinArg)
                                   || Is(arg, ExpectArg) || Is(arg, TimeoutArg) || Is(arg, ResultArg)
@@ -117,6 +128,8 @@ namespace CosmicShore.Gameplay
                 else if (Is(arg, LaunchArg)) a.LaunchMode = value;
             }
 
+            if (a.PlayToEnd && string.IsNullOrEmpty(a.LaunchMode))
+                a.Errors.Add($"{PlayArg} needs {LaunchArg} (there is no game to play)");
             if (a.IsActive && string.IsNullOrEmpty(a.Profile))
                 a.Errors.Add($"{ProfileArg} is required for an automatic run (two players on one PC would share one UGS player)");
             return a;
