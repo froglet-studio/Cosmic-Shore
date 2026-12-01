@@ -28465,3 +28465,32 @@ errors in the file); the editor was closed, so the behaviour was not exercised.
 
 - [ ] Test Runner, EditMode, `WormholeGeometryTests`: all pass (two new `FarCornersAreFinite` tests).
 - [ ] Tiger Moth: drop a wormhole and fly past and through it for a few minutes. The window looks as before; no "Screen position out of view frustum" in the Console.
+
+## Three Swordfish multiplayer fixes (2026-12-01, Yash)
+
+Found by reading the code for an office session of the four Swordfish games; none was seen happening in a match.
+
+1. Riposte needs two teams: Start stays off, and refuses, while every seat is on one team (it was the Maelstrom's rule).
+2. The faster-hull rule (Riposte's strikes, the Rhino's gore, the joust hulls' hit and joust point) compares each hull's
+   OWNER speed. It read this machine's own simulation of a remote hull.
+3. A remote Swordfish's blade length and swing recovery follow the level its pilot's machine published, a level below
+   zero included. They read this machine's own drifting copy.
+
+Checked 2026-12-01, with no window (Unity 6000.3.17f1, batch mode, `Ys-bleeding-edge` 84253196f7 plus these changes):
+the whole project compiled with 0 errors (KitText 58985d4d8c included). Of 682 related EditMode tests in 49 fixtures,
+670 passed and 12 failed. Four failed on a settings path that moved on 2026-11-13 (fe45e8bb03): the three in
+`SwordfishQuickdrawTests` and one new one. Both paths are corrected, and the rerun of those two fixtures and
+`OneTeamStartRuleTests` passed 15 of 15 (0 compile errors). The other eight do not read what changed and were left as
+they are: one in `AnglerFundamentalsTests` and two in `JacksScalingTests` (they expect values from before 27d0d27847),
+and one each in `EnumIntegrityTests`, `FleetOrderTests` and `SparrowBarrelRollStickTests`, and two in
+`TouchControlsTests`. Those eight were not run without these changes. The tests cover the team rule and the level
+rule, not the replicated speed, and nothing has been played on two machines.
+
+Play these on two machines, with the same build:
+
+- [ ] Riposte, every seat on Jade: Start is off on both machines with the reason shown. Move one pilot or AI to Ruby: it comes on. The same in the Maelstrom. Spearline, Palisade and Cleave still start on one team.
+- [ ] Riposte: the guest, clearly faster, strikes the host, and the other way round, and each also strikes an AI. Each counts once. A clearly slower strike never counts.
+- [ ] Squirrel joust: a faster pilot's hit gives both the joust point and the petals, and a slower one gives neither, from host and guest.
+- [ ] Swordfish: one pilot at high Space, then robbed below zero. The other machine's copy of the blade is as long as the pilot's own, to within a petal.
+- [ ] Swordfish: swing side to side at high Time and after being robbed. The remote blade keeps the pilot's rhythm.
+- [ ] Solo and offline: the pilot's own blade length and swing feel exactly as before.

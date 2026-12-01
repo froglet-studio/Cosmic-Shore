@@ -41,6 +41,19 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<bool> n_IsTranslationRestricted =
             new(writePerm: NetworkVariableWritePermission.Owner);
         
+        /// <summary>
+        /// The speed the OWNER of this hull is flying at: its live speed on the owner and offline, the last
+        /// replicated one on every other machine. A remote copy's <c>VesselStatus.Speed</c> is not that number:
+        /// this machine's own transformer also simulates the copy and writes over it every frame. A rule that
+        /// decides an outcome between two hulls reads this (<see cref="OwnerSpeedOf"/>).
+        /// </summary>
+        public float OwnerSpeed => IsNetworkClient ? n_Speed.Value : VesselStatus.Speed;
+
+        /// <summary><see cref="OwnerSpeed"/> of <paramref name="status"/>'s hull, or its local speed when the hull
+        /// is not a <see cref="VesselController"/> (nothing to replicate it).</summary>
+        public static float OwnerSpeedOf(IVesselStatus status) =>
+            status.Vessel is VesselController hull && hull ? hull.OwnerSpeed : status.Speed;
+
         public ulong PlayerNetId { get; private set; }
         public ulong VesselNetId => NetworkObjectId;
         public ulong OwnerClientNetId => OwnerClientId;
