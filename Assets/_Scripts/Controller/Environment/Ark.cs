@@ -118,7 +118,8 @@ namespace CosmicShore.Gameplay
     ///     (Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md): only an Ark, only into its own empty slots, at the fixed rate,
     ///     each prism growing in. A fallen Ark (no hull left) never regrows. It heals only inside a cell nucleus its own
     ///     domain holds (<see cref="InOwnNucleus"/>; Garrett, 2026-11-16), unless a run applies a stricter reading
-    ///     (<see cref="RegrowOverride"/>).
+    ///     (<see cref="RegrowOverride"/>), and never while that cell is in a Frenzy, whoever holds it
+    ///     (<see cref="ArkReactor.MayHeal"/>; Garrett, 2026-12-01).
     ///
     /// The Ark itself never removes mass and never runs a timer over anyone else's - the one
     /// clock it owns is its own unhurried course.
@@ -637,10 +638,20 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Whether the reactor may regrow a prism right now: the run's <see cref="RegrowOverride"/> when set, otherwise the
-        /// fleet rule (<see cref="InOwnNucleus"/>). The voyage HUD reads it for its "healing" mark.
+        /// Whether the reactor may regrow a prism right now: never while the cell the Ark is in is in a Frenzy
+        /// (<see cref="ArkReactor.MayHeal"/>, over the run's reading too); otherwise the run's <see cref="RegrowOverride"/>
+        /// when set, else the fleet rule (<see cref="InOwnNucleus"/>). The voyage HUD reads it for its "healing" mark.
         /// </summary>
-        public bool RegrowAllowed => RegrowOverride ?? InOwnNucleus();
+        public bool RegrowAllowed
+        {
+            get
+            {
+                var cell = Cell.FindCellContaining(Position);
+                var phase = cell ? cell.Phase : CellPhase.Calm;
+                if (phase == CellPhase.Frenzy) return false;   // short-circuit: no nucleus read during a Frenzy
+                return ArkReactor.MayHeal(phase, RegrowOverride, !RegrowOverride.HasValue && InOwnNucleus());
+            }
+        }
 
         /// <summary>
         /// The fixed rate: one beat every <see cref="CosmicShore.ScriptableObjects.ArkReactorSO.RegrowSeconds"/>, and a

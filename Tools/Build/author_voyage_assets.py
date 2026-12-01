@@ -50,6 +50,9 @@ TOY = "Assets/Resources/Voyages/Voyage.asset"
 TOYBOX = "Assets/Resources/Toybox.asset"
 ARKWAY_SETTINGS_META = "Assets/_SO_Assets/Toys/Wander_WithArk.asset.meta"
 ARK_ESCORT_META = "Assets/_SO_Assets/Toys/ArkEscort.asset.meta"
+# The Missions cell rules (Frenzy on one domain, the fauna cadence, the nucleus read; Garrett, 2026-12-01): a reference the
+# generator writes from the asset's own meta, as it does withArk.
+CELL_RULES_META = "Assets/_SO_Assets/Toys/MissionCellRules.asset.meta"
 ENUMS_CS = "Assets/_Scripts/Data/Voyages/VoyageEnums.cs"
 DOMAINS_CS = "Assets/_Scripts/Data/Enums/Domains.cs"
 ELEMENT_CS = "Assets/_Scripts/Data/Enums/Element.cs"
@@ -809,6 +812,7 @@ def emit_toy(spec):
             f"  withArk: {{fileID: 11400000, guid: {meta_guid(ARKWAY_SETTINGS_META)}, type: 2}}\n"
             f"  content: {{fileID: 11400000, guid: {guid_for('VoyageContent.asset')}, type: 2}}\n")
     out += current_ark_escort()
+    out += f"  cellRules: {{fileID: 11400000, guid: {meta_guid(CELL_RULES_META)}, type: 2}}\n"
     out += f"  seedElementLevel: {fnum(t['seedElementLevel'])}\n  wingmateLeash: {fnum(t['wingmateLeash'])}\n"
     out += (f"  strayRadiusCells: {fnum(t.get('strayRadiusCells', 1.25))}\n"
             f"  strayCountdownSeconds: {fnum(t.get('strayCountdownSeconds', 5))}\n")
