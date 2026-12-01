@@ -30,7 +30,7 @@ clock runs out wins.
 | Sounds | none added. The mode plays no sound of its own, so it has no slot to wire |
 | Generator | `Tools/Build/author_treeline_assets.py` (`--check`) |
 | Card art | **not rendered yet**: `/cardart` needs the .NET harness, which does not run on this Windows machine. The card wears the placeholder until it is rendered |
-| Tests | `Assets/_Scripts/Tests/Editor/TreelineTests.cs` (geometry and rule; not yet run in Unity) |
+| Tests | `Assets/_Scripts/Tests/Editor/TreelineTests.cs` (geometry and rule; they compile, not yet run in Unity) |
 
 ## Design brief: Treeline, 2026-12-01, claude/squirrel-games-192f41
 
@@ -144,9 +144,8 @@ after applying it, set `TOASTS = True` in the generator (the patch does) and re-
 
 ## Verification status
 
-**Authored headless, not yet compiled or run in Unity.** `unity_refcompile` cannot run on this machine and the editor
-was in use for a play test, so the C# has had no type check at all. What ran: the generator and its `--check`, and the
-static gates listed in the commit. The editor steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+**Authored headless, not yet run in Unity.** The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran: the generator and its
+`--check`, and the static gates listed in the commit. The editor steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 What only the editor can judge:
 
