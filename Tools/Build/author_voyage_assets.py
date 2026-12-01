@@ -50,6 +50,9 @@ TOY = "Assets/Resources/Voyages/Voyage.asset"
 TOYBOX = "Assets/Resources/Toybox.asset"
 ARKWAY_SETTINGS_META = "Assets/_SO_Assets/Toys/Wander_WithArk.asset.meta"
 ARK_ESCORT_META = "Assets/_SO_Assets/Toys/ArkEscort.asset.meta"
+# The Missions cell rules (Frenzy on one domain, the fauna cadence, the nucleus read; Garrett, 2026-12-01): a reference the
+# generator writes from the asset's own meta, as it does withArk.
+CELL_RULES_META = "Assets/_SO_Assets/Toys/MissionCellRules.asset.meta"
 ENUMS_CS = "Assets/_Scripts/Data/Voyages/VoyageEnums.cs"
 DOMAINS_CS = "Assets/_Scripts/Data/Enums/Domains.cs"
 ELEMENT_CS = "Assets/_Scripts/Data/Enums/Element.cs"
@@ -117,6 +120,11 @@ LINES_FIELDS += [
 # The Heist and the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md; Shombith 2026-11-29): toasts, objective box, end board.
 LINES_FIELDS += [
     "ToastHeistArk", "ToastHeistArkSub", "ToastHeistTaken", "ToastHeistTakenSub", "ToastHeistDropped", "ToastHeistDroppedSub", "ToastHeistReturned", "ToastHeistReturnedSub", "ToastHeistBanked", "ToastHeistBankedSub", "ToastHeistEscaped", "ToastHeistEscapedSub", "ObjectiveHeistGoal", "ObjectiveHeistReach", "ObjectiveHeistGuarded", "ObjectiveHeistCarried", "ObjectiveHeistCarriedYou", "ObjectiveHeistLoose", "ObjectiveHeistFigure", "ObjectiveHeistFigureOut", "ScoreHeistTitle", "ScoreHeistLostTitle", "ScoreHeistStats", "ScoreVentureHeist", "ToastLeviathanWakes", "ToastLeviathanWakesSub", "ToastLeviathanGrows", "ToastLeviathanGrowsSub", "ToastLeviathanCornered", "ToastLeviathanCorneredSub", "ToastLeviathanFelled", "ToastLeviathanFelledSub", "ToastLeviathanEscaped", "ToastLeviathanEscapedSub", "ObjectiveLeviathanGoal", "ObjectiveLeviathanWaking", "ObjectiveLeviathanLured", "ObjectiveLeviathanHull", "ObjectiveLeviathanCornered", "ObjectiveLeviathanFigure", "ScoreLeviathanTitle", "ScoreLeviathanLostTitle", "ScoreLeviathanStats", "ScoreVentureLeviathan",
+]
+
+# The Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30): start panel, toasts, pause orders, objective box, end board.
+LINES_FIELDS += [
+    "KindRace", "RaceArkJade", "RaceArkRuby", "RaceArkGold", "RaceRouteThicket", "RaceRouteBadlands", "RaceRouteKaiju", "RaceCellStop", "RaceCellStopLine", "RaceCellChoice", "RaceCellChoiceLine", "RaceReady", "RaceReadyKey", "RaceReadyWaiting", "RaceGo", "RaceReadyHint", "RaceBoardKicker", "RaceBoardYou", "RaceBoardHold", "RaceBoardHull", "RaceBoardHeld", "RaceBoardRunIn", "RaceBoardLeg", "RaceBoardStop", "RaceBoardAnchored", "RaceBoardIn", "RaceBoardOut", "ToastRaceLeg", "ToastRaceThicketSub", "ToastRaceBadlandsSub", "ToastRaceKaijuSub", "ToastRaceStop", "ToastRaceStopSub", "ToastRaceSailOn", "ToastRaceSailOnSub", "ToastRaceHookwater", "ToastRaceHookwaterSub", "ToastRaceAnchored", "ToastRaceAnchoredSub", "PauseRaceStop", "PauseRaceStopCancel", "PauseRaceSailOn", "ToastRaceBank", "ToastRaceBankSub", "ToastRaceArkIn", "ToastRaceArkInSub", "ToastRaceArkOut", "ToastRaceArkOutSub", "ToastRaceHullLow", "ToastRaceHullLowSub", "ObjectiveRaceGoal", "ObjectiveRaceFigure", "ObjectiveRaceHeld", "ObjectiveRaceCount", "ObjectiveRaceRoute", "ObjectiveRaceStop", "ObjectiveRaceAnchored", "ObjectiveRaceBank", "ObjectiveRaceWaitBank", "ObjectiveRaceHull", "ScoreRaceTitle", "ScoreRaceLostTitle", "ScoreRaceOutTitle", "ScoreRaceNoneTitle", "ScoreRaceStats", "ScoreRaceStanding", "ScoreRaceStandingOut", "ScoreRaceStandingSeparator", "ScoreRaceFinish", "ScoreRaceFinishLine", "ScoreRaceAgain", "ScoreRaceAgainLine",
 ]
 
 # Crystal Run's job keys (JobTemplate in VoyageContent.cs): an always-offered job counted from the moment the Ark sails.
@@ -187,7 +195,7 @@ TOKENS = {"from", "to", "about", "pilot", "rival", "n", "kaiju", "relic", "saga"
 SEALED = ("VaultField", "Hoard")
 # A voyage type's own name is never a voyage's title (Docs/Voyages/MILESTONE_2.md section 2).
 TYPE_NAMES = {"salvage", "escort", "escort the ark", "bounty", "hold the core", "piracy", "crystal run", "heist", "leviathan",
-              "lure the leviathan"}
+              "lure the leviathan", "race", "ark race"}
 PORTS = ("Port", "Harbour")
 
 
@@ -804,6 +812,7 @@ def emit_toy(spec):
             f"  withArk: {{fileID: 11400000, guid: {meta_guid(ARKWAY_SETTINGS_META)}, type: 2}}\n"
             f"  content: {{fileID: 11400000, guid: {guid_for('VoyageContent.asset')}, type: 2}}\n")
     out += current_ark_escort()
+    out += f"  cellRules: {{fileID: 11400000, guid: {meta_guid(CELL_RULES_META)}, type: 2}}\n"
     out += f"  seedElementLevel: {fnum(t['seedElementLevel'])}\n  wingmateLeash: {fnum(t['wingmateLeash'])}\n"
     out += (f"  strayRadiusCells: {fnum(t.get('strayRadiusCells', 1.25))}\n"
             f"  strayCountdownSeconds: {fnum(t.get('strayCountdownSeconds', 5))}\n")

@@ -236,16 +236,21 @@ namespace CosmicShore.Gameplay
             var job = _state?.Current;
             // The way home, and (raidersOutbound) the way out of a Crystal Run too: "more attacks outside the cell".
             bool raiding = job is { IsReturn: true } || (job is { CountsUnderway: true } && _def && _def.RaidersOutbound);
+            // The Ark Race: predators on the squad's badlands leg, and (slower) in its thicket (VoyageRun.ArkRace.cs).
+            bool race = IsArkRace(job);
+            bool thicket = race && ArkRaceOnRoute(ArkRaceRoute.Thicket);
+            if (race) raiding = ArkRaceOnRoute(ArkRaceRoute.Badlands) || thicket;
             // A named voyage's raiders come from its difficulty (the sea's danger): out from 5, home from 3.
-            if (job is { IsNamed: true } && _def) raiding = _def.SeaDanger(VoyageSea.DifficultyOf(job)).RaidersOut;
+            else if (job is { IsNamed: true } && _def) raiding = _def.SeaDanger(VoyageSea.DifficultyOf(job)).RaidersOut;
             else if (job is { IsReturn: true } && _def && _voyageDifficultyHome > 0) raiding = _def.SeaDanger(_voyageDifficultyHome).RaidersHome;
             if (!_def || !raiding || _fallen || _docked || _state is not { AtSea: true })
             {
                 _nextRaiderWave = -1f;
                 return;
             }
-            float period = _def.HomewardRaiderSeconds;
-            if (inside || period <= 0f || _def.HomewardRaiderCount <= 0) return;
+            float period = race ? _def.RaceRaidSeconds * (thicket ? 2f : 1f) : _def.HomewardRaiderSeconds;
+            int count = race ? _def.RaceRaiders : _def.HomewardRaiderCount;
+            if (inside || period <= 0f || count <= 0) return;
             if (_nextRaiderWave < 0f)
             {
                 _nextRaiderWave = Time.time + period * 0.5f;   // a breath of open water first
@@ -254,11 +259,11 @@ namespace CosmicShore.Gameplay
             if (Time.time < _nextRaiderWave || _raiders.Count >= _def.HomewardRaiderMax) return;
             _nextRaiderWave = Time.time + period;
 
-            var host = RaiderCell(ark.Domain, out var species);
+            var host = RaiderCell(ark.Domain, out var species, anyCell: race);
             if (!host) return;
             float d = _def.HomewardRaiderDistance;
             int spawned = 0;
-            for (int i = 0; i < _def.HomewardRaiderCount && _raiders.Count < _def.HomewardRaiderMax; i++)
+            for (int i = 0; i < count && _raiders.Count < _def.HomewardRaiderMax; i++)
             {
                 var side = Vector3.ProjectOnPlane(Random.onUnitSphere, ark.Forward).normalized;
                 var at = ark.Position + ark.Forward * (d * 0.6f) + side * (d * 0.8f);
@@ -282,12 +287,12 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A cell of this leg held by a colour other than the squad's, and its biggest species (predators when
         /// it has any): the raiders' home. Null when every cell is the squad's.</summary>
-        Cell RaiderCell(Domains squad, out List<FaunaConfigurationSO> species)
+        Cell RaiderCell(Domains squad, out List<FaunaConfigurationSO> species, bool anyCell = false)
         {
             species = s_raiderSpecies;
             foreach (var c in _legIndexOf.Keys)
             {
-                if (!c || c.ControllingDomain == squad) continue;
+                if (!c || !anyCell && c.ControllingDomain == squad) continue;
                 var profile = c.Config ? c.Config.SpawnProfile : null;
                 if (!profile || profile.SupportedFaunas is not { Count: > 0 }) continue;
                 species.Clear();

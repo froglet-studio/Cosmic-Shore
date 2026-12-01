@@ -253,7 +253,8 @@ namespace CosmicShore.UI
 
             // The crystals aboard against the goal, what you carry beside them (no count on an escort: its score is the hull).
             bool count = o.Goal is not (VoyageObjective.Kind.Escort or VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty
-                                        or VoyageObjective.Kind.Heist or VoyageObjective.Kind.Leviathan)
+                                        or VoyageObjective.Kind.Heist or VoyageObjective.Kind.Leviathan
+                                        or VoyageObjective.Kind.ArkRace)
                          && o.Target > 0;
             _countGroup.gameObject.SetActive(count);
             var countInk = good ? Lime : _kit.Light;
@@ -370,7 +371,7 @@ namespace CosmicShore.UI
                 ? TemplateText.Fill(lines.ObjectiveEscortKicker, "difficulty", o.Difficulty.ToString())
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
-                or VoyageObjective.Kind.Leviathan =>
+                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -387,6 +388,7 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Bounty => TemplateText.Fill(lines.ObjectiveBountyGoal, "rival", o.Rival, "to", o.To),
             VoyageObjective.Kind.Heist => TemplateText.Fill(lines.ObjectiveHeistGoal, "ark", o.RivalArk, "to", o.To),
             VoyageObjective.Kind.Leviathan => TemplateText.Fill(lines.ObjectiveLeviathanGoal, "kaiju", o.Kaiju, "to", o.To),
+            VoyageObjective.Kind.ArkRace => TemplateText.Fill(lines.ObjectiveRaceGoal, "to", o.To),
             _ => string.Empty,
         };
 
@@ -399,7 +401,7 @@ namespace CosmicShore.UI
                 ? lines.ObjectiveStripEscort
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
-                or VoyageObjective.Kind.Leviathan =>
+                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -419,6 +421,8 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Heist when o.RivalMet && o.Heart == VoyageHeist.Phase.Guarded =>
                 TemplateText.Fill(lines.ObjectiveHeistFigure, "time", VoyageHudColors.Clock(o.RivalLeft)),
             VoyageObjective.Kind.Heist when o.RivalMet => lines.ObjectiveHeistFigureOut,
+            VoyageObjective.Kind.ArkRace when o.RacePlace > 0 => TemplateText.Fill(lines.ObjectiveRaceFigure,
+                "place", o.RacePlace.ToString(), "arks", o.RaceArks.ToString()),
             VoyageObjective.Kind.Leviathan when o.KaijuOut =>
                 TemplateText.Fill(lines.ObjectiveLeviathanFigure, "share", Percent(o.KaijuLuredShare)),
             _ => TemplateText.Fill(lines.ObjectiveStripHull, "hull", Percent(o.Hull)),
@@ -478,6 +482,8 @@ namespace CosmicShore.UI
                 return HeistLine(lines, o);
             if (o.Goal == VoyageObjective.Kind.Leviathan)
                 return LeviathanLine(lines, o);
+            if (o.Goal == VoyageObjective.Kind.ArkRace && (o.Assault != ArkAssaultPhase.Active || o.RaceThreat))
+                return (o.RaceLine ?? string.Empty, o.RaceThreat);
             if (o.Goal == VoyageObjective.Kind.SailingHome && o.Assault != ArkAssaultPhase.Active)
             {
                 string leak = LeakLine(lines, o);
@@ -738,6 +744,10 @@ namespace CosmicShore.UI
                     "ark", b.RivalArk),
                 VoyageScoreboard.Kind.Leviathan => TemplateText.Fill(b.Succeeded ? _lines.ScoreLeviathanTitle
                     : _lines.ScoreLeviathanLostTitle, "kaiju", b.Kaiju),
+                VoyageScoreboard.Kind.ArkRace => b.Succeeded ? TemplateText.Fill(_lines.ScoreRaceTitle, "to", b.To)
+                    : b.RaceOut ? _lines.ScoreRaceOutTitle
+                    : string.IsNullOrEmpty(b.RaceWinner) ? _lines.ScoreRaceNoneTitle
+                    : TemplateText.Fill(_lines.ScoreRaceLostTitle, "ark", b.RaceWinner),
                 _ => _lines.ScoreLostTitle,
             };
             string stats = b.Board switch
@@ -765,6 +775,8 @@ namespace CosmicShore.UI
                     "grabs", b.Grabs.ToString(), "drops", b.Drops.ToString(), "time", time),
                 VoyageScoreboard.Kind.Leviathan => TemplateText.Fill(_lines.ScoreLeviathanStats, "name", b.Name,
                     "share", Mathf.RoundToInt(b.Lured * 100f).ToString(), "time", time),
+                VoyageScoreboard.Kind.ArkRace => TemplateText.Fill(_lines.ScoreRaceStats, "name", b.Name,
+                    "standings", b.RaceStandings, "time", time),
                 _ => string.Empty,
             };
             _kit.Text(head, 60, _kit.Light, TextAlignmentOptions.Center).text = title;
@@ -908,12 +920,18 @@ namespace CosmicShore.UI
                 // A lost Ark: back to Voyages (B, quiet) or the same voyage again (A, the call to action).
                 var back = VoyageKit.Node("Back", frame);
                 VoyageKit.At(back, left, ButtonsY, ButtonWidth, 64f);
-                _kit.Quiet(back, _lines.ScoreFinishKey, _lines.ScoreDone, () => VoyageScoreboard.Choose(b.Close));
-                Caption(frame, left - 60f, captionY, ButtonWidth + 60f, _lines.ScoreDoneLine, TextAlignmentOptions.Right);
+                // The Ark Race's end board (Shombith, 2026-11-30): Finish, or Race again.
+                bool race = b.Board == VoyageScoreboard.Kind.ArkRace;
+                _kit.Quiet(back, _lines.ScoreFinishKey, race ? _lines.ScoreRaceFinish : _lines.ScoreDone,
+                    () => VoyageScoreboard.Choose(b.Close));
+                Caption(frame, left - 60f, captionY, ButtonWidth + 60f, race ? _lines.ScoreRaceFinishLine : _lines.ScoreDoneLine,
+                    TextAlignmentOptions.Right);
                 var again = VoyageKit.Node("TryAgain", frame);
                 VoyageKit.At(again, right, ButtonsY, ButtonWidth, 64f);
-                primary = _kit.Cta(again, _lines.ScoreVentureKey, _lines.ScoreTryAgain, () => VoyageScoreboard.Choose(b.TryAgain)).button;
-                Caption(frame, right, captionY, ButtonWidth + 60f, _lines.ScoreTryAgainLine, TextAlignmentOptions.Left);
+                primary = _kit.Cta(again, _lines.ScoreVentureKey, race ? _lines.ScoreRaceAgain : _lines.ScoreTryAgain,
+                    () => VoyageScoreboard.Choose(b.TryAgain)).button;
+                Caption(frame, right, captionY, ButtonWidth + 60f, race ? _lines.ScoreRaceAgainLine : _lines.ScoreTryAgainLine,
+                    TextAlignmentOptions.Left);
             }
             else if (b.Venture == null && b.Finish == null)
             {

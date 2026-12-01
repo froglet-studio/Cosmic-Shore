@@ -109,6 +109,20 @@ namespace CosmicShore.Utility
 
         [Tooltip("Retries this client may spend per rolling minute across ALL UGS calls. When the budget is spent a failure is thrown on its first occurrence instead of retried - the layer degrades, it never hammers. 0 disables retries entirely.")]
         [Min(0)] public int retryBudgetPerMinute = 10;
+
+        [Tooltip("Longest (s) one party join may stay pending before it is given up and the player goes back to their own menu. A join normally takes about 5 s. 0 = no limit.")]
+        [Min(0)] public int joinTimeoutSeconds = 30;
+    }
+
+    /// <summary>
+    /// A UGS call that <see cref="UgsRequestPolicy.WithDeadlineAsync{T}"/> gave up on at its time limit. The call
+    /// itself may still be pending inside the SDK. Classified <see cref="UgsFailureClass.Fatal"/>: never retried,
+    /// because a second call would run beside the first one.
+    /// </summary>
+    public sealed class UgsCallTimedOutException : TimeoutException
+    {
+        public UgsCallTimedOutException(string label, int timeoutMs)
+            : base($"{label}: no answer within {timeoutMs / 1000f:0.#} s - given up.") { }
     }
 
     /// <summary>
@@ -191,6 +205,11 @@ namespace CosmicShore.Utility
                 {
                     case OperationCanceledException:
                         return UgsFailureClass.Cancelled;
+
+                    // Our own time limit (WithDeadlineAsync). Decided here, before the words are read: the
+                    // abandoned call may still be running, so a retry would put a second one beside it.
+                    case UgsCallTimedOutException:
+                        return UgsFailureClass.Fatal;
 
                     case SessionException se:
                     {
@@ -508,6 +527,69 @@ namespace CosmicShore.Utility
             var completion = new UniTaskCompletionSource<T>();
             if (coalesce) _inFlight[operationKey] = completion;
             RunAsync(operationKey, call, ct, completion).Forget();
+            return completion.Task;
+        }
+
+        /// <summary>
+        /// Runs <paramref name="call"/> once with a time limit. Within the limit the result or the exception is the
+        /// call's own. At the limit the returned task fails with <see cref="UgsCallTimedOutException"/> and the call
+        /// is left to finish on its own: a result that arrives later goes to <paramref name="onLateResult"/> (to
+        /// undo it), a late failure is dropped. <paramref name="timeoutMs"/> of 0 or less means no limit.
+        /// <para>
+        /// Why (B51, 2026-12-01): three pilots joined one party together and the SDK's join never answered on any of
+        /// them. Nothing failed, so nothing recovered, and each sat on "joining" for 5.5 minutes.
+        /// </para>
+        /// Put it INSIDE the delegate handed to <see cref="ExecuteAsync{T}"/>, so each attempt has its own limit.
+        /// </summary>
+        public UniTask<T> WithDeadlineAsync<T>(string label, Func<UniTask<T>> call, int timeoutMs, Action<T> onLateResult = null)
+        {
+            if (call == null) throw new ArgumentNullException(nameof(call));
+            if (timeoutMs <= 0) return call();
+
+            var completion = new UniTaskCompletionSource<T>();
+            // Never disposed: it has no timer and nobody reads its wait handle, and the call may cancel it long
+            // after the limit has passed.
+            var timerCancel = new CancellationTokenSource();
+            bool finished = false, abandoned = false;
+
+            async UniTaskVoid RunCall()
+            {
+                try
+                {
+                    T result = await call();
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) { completion.TrySetResult(result); return; }
+                    try { onLateResult?.Invoke(result); }
+                    catch (Exception e) { CSDebug.LogWarning($"[UgsRequestPolicy] {label}: undoing a late result failed ({e.GetType().Name}): {e.Message}"); }
+                }
+                catch (OperationCanceledException oce)
+                {
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) completion.TrySetCanceled(oce.CancellationToken);
+                }
+                catch (Exception e)
+                {
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) completion.TrySetException(e);
+                    else CSDebug.LogVerbose(CSLogChannel.Party, $"[UgsRequestPolicy] {label}: the call given up at its time limit failed later ({e.GetType().Name}: {e.Message}).");
+                }
+            }
+
+            async UniTaskVoid RunTimer()
+            {
+                try { await _delay(timeoutMs, timerCancel.Token); }
+                catch (OperationCanceledException) { return; }
+                if (finished) return;
+                abandoned = true;
+                CSDebug.LogWarning($"[UgsRequestPolicy] {label}: no answer within {timeoutMs / 1000f:0.#} s - giving up on this call.");
+                completion.TrySetException(new UgsCallTimedOutException(label, timeoutMs));
+            }
+
+            RunCall().Forget();
+            if (!finished) RunTimer().Forget();
             return completion.Task;
         }
 

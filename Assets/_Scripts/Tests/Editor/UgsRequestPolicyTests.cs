@@ -699,6 +699,123 @@ namespace CosmicShore.Tests
         }
 
         #endregion
+
+        // ─────────────────────────────────────────────────────────────────────
+        // The time limit (WithDeadlineAsync) - B51, 2026-12-01: three simultaneous party joins
+        // never answered and nothing failed, so nothing recovered for 5.5 minutes.
+        // The injected delay completes at once, so "the limit passed" is the default here;
+        // PendingDelayPolicy holds the timer open for the cases where the call answers first.
+        // ─────────────────────────────────────────────────────────────────────
+
+        /// <summary>A policy whose delay stays pending until its token is cancelled; says whether that happened.</summary>
+        private UgsRequestPolicy PendingDelayPolicy(Action onTimerCancelled) =>
+            new UgsRequestPolicy(
+                _settings,
+                clock: () => _now,
+                delay: (ms, ct) =>
+                {
+                    _delays.Add(ms);
+                    var never = new UniTaskCompletionSource();
+                    ct.Register(() => { onTimerCancelled?.Invoke(); never.TrySetCanceled(ct); });
+                    return never.Task;
+                },
+                random: new Random(7));
+
+        [Test]
+        public void Deadline_AnswerAtOnce_ReturnsIt_AndStartsNoTimer()
+        {
+            var policy = NewPolicy();
+            Assert.AreEqual(5, Run(policy.WithDeadlineAsync("party:join:x", () => UniTask.FromResult(5), 30_000)));
+            Assert.IsEmpty(_delays, "a call that answers synchronously never arms the limit");
+        }
+
+        [Test]
+        public void Deadline_AnswerBeforeTheLimit_ReturnsIt_AndCancelsTheTimer()
+        {
+            bool timerCancelled = false;
+            var policy = PendingDelayPolicy(() => timerCancelled = true);
+            var gate = new UniTaskCompletionSource<int>();
+            int late = -1;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, r => late = r);
+            Assert.AreEqual(UniTaskStatus.Pending, task.Status);
+            CollectionAssert.AreEqual(new[] { 30_000 }, _delays);
+            gate.TrySetResult(7);
+            Assert.AreEqual(7, Run(task));
+            Assert.IsTrue(timerCancelled, "the limit is disarmed once the call has answered");
+            Assert.AreEqual(-1, late, "an answer in time is a result, never a late one");
+        }
+
+        [Test]
+        public void Deadline_NoAnswer_FailsTimedOut_AndALateResultIsHandedBackToUndo()
+        {
+            var policy = NewPolicy(); // its delay completes at once: the limit has passed
+            var gate = new UniTaskCompletionSource<int>();
+            int late = -1;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, r => late = r);
+            var ex = Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            StringAssert.Contains("party:join:x", ex.Message);
+            Assert.AreEqual(-1, late);
+            gate.TrySetResult(9); // the SDK answers after all
+            Assert.AreEqual(9, late, "the session nobody holds goes to the undo callback");
+        }
+
+        [Test]
+        public void Deadline_NoAnswer_ThenALateFailure_IsDropped()
+        {
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            bool lateCalled = false;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, _ => lateCalled = true);
+            Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            Assert.DoesNotThrow(() => gate.TrySetException(new InvalidOperationException("relay never answered")));
+            Assert.IsFalse(lateCalled);
+        }
+
+        [Test]
+        public void Deadline_FailureBeforeTheLimit_IsTheCallsOwnException()
+        {
+            var policy = PendingDelayPolicy(null);
+            var gate = new UniTaskCompletionSource<int>();
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000);
+            gate.TrySetException(Session(SessionError.SessionNotFound, "lobby not found"));
+            Assert.Throws<SessionException>(() => Run(task));
+        }
+
+        [Test]
+        public void Deadline_ZeroOrLess_IsNoLimit()
+        {
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 0);
+            Assert.AreEqual(UniTaskStatus.Pending, task.Status, "with no limit the instant delay must not fail the call");
+            Assert.IsEmpty(_delays);
+            gate.TrySetResult(3);
+            Assert.AreEqual(3, Run(task));
+        }
+
+        [Test]
+        public void Deadline_TimedOut_IsFatal_SoThePolicyNeverRetriesIt()
+        {
+            Assert.AreEqual(UgsFailureClass.Fatal, UgsRequestPolicy.Classify(new UgsCallTimedOutException("party:join:x", 30_000)));
+            Assert.IsFalse(UgsRequestPolicy.IsRetryable(UgsFailureClass.Fatal));
+
+            // The shape PartySessionService.JoinByIdAsync uses: the limit INSIDE the policy's delegate.
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            int attempts = 0;
+            var task = policy.ExecuteAsync("party:join:x",
+                () => policy.WithDeadlineAsync("party:join:x", () => { attempts++; return gate.Task; }, 30_000));
+            Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            Assert.AreEqual(1, attempts, "a second join would run beside the one still pending in the SDK");
+            CollectionAssert.AreEqual(new[] { 30_000 }, _delays, "the only wait is the limit itself: no back-off, no retry");
+            Assert.AreEqual(0, policy.InFlightCount, "the key is free for the next join");
+        }
+
+        [Test]
+        public void Deadline_JoinLimit_DefaultsToThirtySeconds()
+        {
+            Assert.AreEqual(30, new UgsRequestPolicySettings().joinTimeoutSeconds);
+        }
     }
 
     /// <summary>

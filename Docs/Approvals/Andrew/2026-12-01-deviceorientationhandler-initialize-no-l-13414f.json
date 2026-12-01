@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-01-deviceorientationhandler-initialize-no-l-13414f",
+  "to": "Andrew",
+  "by": "Shombith",
+  "date": "2026-12-01T12:12:30+00:00",
+  "area": "Cameras, input and haptics (DeviceOrientationHandler)",
+  "summary": "DeviceOrientationHandler.Initialize no longer writes LandscapeLeft and then lets the policy turn back to portrait (two turns in one frame when a menu vessel spawned). It calls ScreenOrientationPolicy.PilotInputStarted, which keeps the old fixed landscape-left when nothing allows portrait and no load holds the screen.",
+  "branch": "claude/project-thread-wr9yw4",
+  "commit": "3d7035853"
+}

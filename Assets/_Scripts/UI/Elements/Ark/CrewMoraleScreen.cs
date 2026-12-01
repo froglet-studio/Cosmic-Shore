@@ -165,7 +165,6 @@ namespace CosmicShore.UI
 
         // ── Opening ──────────────────────────────────────────────────────────
 
-        /// <summary>Open in the Pilots page's room: the page's own cells and caption are switched off until it closes.</summary>
         /// <summary>Opens the page in its room. <paramref name="under"/> is what the tab drew there (hidden until the
         /// page closes); the tab's own ground stays, so the page stands on it.</summary>
         public void Open(ScreenSwitcher switcher, params GameObject[] under)

@@ -188,6 +188,8 @@ namespace CosmicShore.UI
         string SeatKey => Guest ? VoyageSeatRecord.PartyKey : _offer?.Key;
         /// <summary>The named voyage open here (its own archetype ask), or null.</summary>
         string VoyageId => _offer?.VoyageId;
+        /// <summary>The open voyage is an Ark Race (Docs/Voyages/ARK_RACE.md).</summary>
+        bool IsArkRace => VoyageArchetypesSO.JobOf(SeatKey) == VoyageToyDefinitionSO.RaceJobId;
 
         void SeatsChanged()
         {
@@ -928,6 +930,8 @@ namespace CosmicShore.UI
         {
             view.Change.gameObject.SetActive(state == SeatState.You && string.IsNullOrEmpty(line));
             view.AiButtons.gameObject.SetActive(state == SeatState.Ai && !Guest);
+            // The Ark Race is raced against two AI Arks for now: no friend joins it (Shombith, 2026-11-30).
+            if (view.Invite) view.Invite.gameObject.SetActive(!IsArkRace);
             VoyageKit.Set(view.Line, line);
         }
 

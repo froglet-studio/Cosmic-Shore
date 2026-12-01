@@ -206,7 +206,6 @@ namespace CosmicShore.ScriptableObjects
 
         // ── Vessels ─────────────────────────────────────────────────────────
 
-        /// <summary><paramref name="vessel"/>'s archetypes, primary first (the fleet's; empty for a vessel with none).</summary>
         /// <summary>A vessel's archetype by its place: primary (0), secondary (1), tertiary (2).</summary>
         public string RankOf(int index) => index switch
         {
@@ -216,6 +215,7 @@ namespace CosmicShore.ScriptableObjects
             _ => string.Empty,
         };
 
+        /// <summary><paramref name="vessel"/>'s archetypes, primary first (the fleet's; empty for a vessel with none).</summary>
         public IReadOnlyList<VesselArchetype> ArchetypesOf(VesselClassType vessel) =>
             Fleet is { } fleet ? fleet.ArchetypesOf(vessel) : Array.Empty<VesselArchetype>();
 
