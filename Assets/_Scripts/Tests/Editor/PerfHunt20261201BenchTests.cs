@@ -12,8 +12,11 @@ namespace CosmicShore.Tests
     /// Before/after timings for the 2026-12-01 perf hunt (Docs/PERFORMANCE_OPTIMIZATION.md §2).
     /// Uses only API that existed BEFORE the change, so the same file runs on the base commit
     /// and on the fixed one; each test logs "[PerfBench] name: X ms" for the comparison and
-    /// asserts nothing about speed (EditMode timings are machine-dependent).
+    /// asserts nothing about speed (EditMode timings are machine-dependent), so a pass says
+    /// nothing about performance. Explicit: each one builds thousands of objects, so it runs
+    /// only when someone picks it on purpose, never as part of a normal run.
     /// </summary>
+    [Explicit("Perf bench: run by name")]
     [Category("PerfBench")]
     public class PerfHunt20261201BenchTests
     {
@@ -90,7 +93,8 @@ namespace CosmicShore.Tests
             return trail;
         }
 
-        /// <summary>Finding 3: recycling a few dead prisms near the head of a long ribbon.</summary>
+        /// <summary>Finding 3: recycling a few dead prisms near the head of a long ribbon. This is the new
+        /// code's best case; how often real play looks like it is not measured.</summary>
         [Test]
         public void Bench_Trail_RemoveMembersNearHead()
         {
@@ -112,7 +116,8 @@ namespace CosmicShore.Tests
             Log("Trail.RemoveMembers (4 near head, 20k ribbon)", sw, batches);
         }
 
-        /// <summary>Finding 4: rolling 64 prisms off the tail one call at a time vs one batched cut.</summary>
+        /// <summary>Finding 4: rolling 64 prisms off the tail one call at a time vs one batched cut. Both
+        /// Trail methods existed before the change: this compares them, not the old and new callers.</summary>
         [Test]
         public void Bench_Trail_RollOldest64()
         {

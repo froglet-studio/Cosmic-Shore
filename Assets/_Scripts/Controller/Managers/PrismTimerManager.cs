@@ -78,11 +78,20 @@ namespace CosmicShore.Gameplay
         // monotonic counter; every heap entry carries the stamp it was scheduled under.
         // Cancel drops the owner's stamp, so its entries are stale and are skipped when
         // they surface. A later schedule draws a NEW stamp, so an old entry can never be
-        // mistaken for a live one. Observable behaviour is unchanged: what fires, when
-        // (the first Update with Time.time >= end), that a destroyed owner's callbacks
-        // never run, and that callbacks run after the scan so they may schedule/cancel.
-        // Only the ORDER among entries due in the same frame changed (now end time, then
-        // schedule order; before it was dictionary / reverse-list order, unspecified).
+        // mistaken for a live one. Kept from the flat lists: an entry fires on the first
+        // Update with Time.time >= its end, a destroyed owner's callbacks never run, and
+        // callbacks run after the scan so they may schedule/cancel.
+        //
+        // ORDER within one frame does not follow the heap. What the flat lists defined is
+        // restored after the scan, whatever the end times: due shields run newest schedule
+        // first, and one owner's due actions run together, newest schedule first. The order
+        // BETWEEN owners was the old dictionary's and cannot be reproduced: owners now run in
+        // the order their first due action leaves the heap, so it can differ from before.
+        //
+        // Counts and memory can include entries that are not due yet: a destroyed owner's
+        // actions stay until their end time, a destroyed target's shield timer until its end
+        // time or a cancel, and a cancelled entry keeps its slot until it surfaces or the heap
+        // compacts. (The flat lists dropped a destroyed owner's entries on the next Update.)
         // ------------------------------------------------------------------
 
         static readonly Unity.Profiling.ProfilerMarker s_updateMarker = new("PrismTimer.Update");
@@ -90,7 +99,7 @@ namespace CosmicShore.Gameplay
         struct HeapEntry
         {
             public float EndTime;
-            public long Seq;      // schedule order: FIFO among equal end times
+            public long Seq;      // schedule order: breaks heap ties, and orders what is due (see above)
             public long Stamp;    // the owner's stamp at schedule time
             public int Payload;   // index into the payload table (scheduled actions) or -1
         }
@@ -155,6 +164,17 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// Time.time + delay. A NaN end time becomes +infinity: that timer still never fires, as in the
+        /// flat lists. Left as NaN it could reach the heap's root, where every comparison is false and
+        /// nothing queued behind it would run.
+        /// </summary>
+        static float EndTimeAfter(float delay)
+        {
+            float end = Time.time + delay;
+            return float.IsNaN(end) ? float.PositiveInfinity : end;
+        }
+
         long _nextStamp = 1;
         long _nextSeq;
 
@@ -168,6 +188,15 @@ namespace CosmicShore.Gameplay
         private readonly Stack<int> shieldFree = new(64);
         private readonly Dictionary<PrismStateManager, long> shieldStamp = new(64);
         private readonly List<PrismStateManager> completionTargets = new(16);
+        private readonly List<DueShield> dueShields = new(16);
+
+        struct DueShield
+        {
+            public PrismStateManager Target;
+            public long Seq;
+        }
+
+        static readonly Comparison<DueShield> s_newestShieldFirst = (a, b) => b.Seq.CompareTo(a.Seq);
 
         // ------------------------------------------------------------------
         // Generalized scheduled actions — the clock-material law's touchpoint 3
@@ -190,19 +219,33 @@ namespace CosmicShore.Gameplay
             public int Live;
         }
 
+        struct DueAction
+        {
+            public ActionPayload Payload;
+            public long Seq;
+            public int Group;     // the owner's place among the owners due this frame
+        }
+
+        // A total order (Seq is unique), so an unstable sort still gives one answer.
+        static readonly Comparison<DueAction> s_byOwnerThenNewest = (a, b) =>
+            a.Group != b.Group ? a.Group.CompareTo(b.Group) : b.Seq.CompareTo(a.Seq);
+
         private readonly List<HeapEntry> actionHeap = new(256);
         private readonly List<ActionPayload> actionPayloads = new(256);
         private readonly Stack<int> actionFree = new(256);
         private readonly Dictionary<UnityEngine.Object, OwnerRecord> ownerRecords = new(256);
-        private readonly List<ActionPayload> dueActions = new(16);
+        private readonly List<DueAction> dueActions = new(16);
+        private readonly Dictionary<UnityEngine.Object, int> dueGroups = new(16);   // owner -> its group this frame
         int scheduledActionCount;
         int staleActionEntries;
         int staleShieldEntries;
 
-        /// <summary>Live (not cancelled, not yet fired) scheduled actions - telemetry and tests.</summary>
+        /// <summary>Scheduled actions neither cancelled nor fired - telemetry and tests. A destroyed
+        /// owner's actions still count until they are due.</summary>
         public int ScheduledActionCount => scheduledActionCount;
 
-        /// <summary>Live timed shield deactivations - telemetry and tests.</summary>
+        /// <summary>Timed shield deactivations neither cancelled nor fired - telemetry and tests. A
+        /// destroyed target's timer still counts until it is due or cancelled.</summary>
         public int ShieldTimerCount => shieldStamp.Count;
 
         /// <summary>
@@ -244,7 +287,7 @@ namespace CosmicShore.Gameplay
 
             HeapPush(actionHeap, new HeapEntry
             {
-                EndTime = Time.time + delay,
+                EndTime = EndTimeAfter(delay),
                 Seq = _nextSeq++,
                 Stamp = rec.Stamp,
                 Payload = slot
@@ -282,7 +325,7 @@ namespace CosmicShore.Gameplay
             else { slot = shieldTargets.Count; shieldTargets.Add(target); }
             HeapPush(shieldHeap, new HeapEntry
             {
-                EndTime = Time.time + delay,
+                EndTime = EndTimeAfter(delay),
                 Seq = _nextSeq++,
                 Stamp = stamp,
                 Payload = slot
@@ -364,6 +407,7 @@ namespace CosmicShore.Gameplay
             if (actionHeap.Count > 0)
             {
                 dueActions.Clear();
+                dueGroups.Clear();
                 while (actionHeap.Count > 0 && currentTime >= actionHeap[0].EndTime)
                 {
                     var e = HeapPop(actionHeap);
@@ -384,13 +428,20 @@ namespace CosmicShore.Gameplay
 
                     // A destroyed owner's callbacks never run (as before: its entries were dropped).
                     if (owner == null) continue;
-                    dueActions.Add(payload);
+                    if (!dueGroups.TryGetValue(owner, out int group))
+                    {
+                        group = dueGroups.Count;
+                        dueGroups.Add(owner, group);
+                    }
+                    dueActions.Add(new DueAction { Payload = payload, Seq = e.Seq, Group = group });
                 }
+                dueGroups.Clear();
+                if (dueActions.Count > 1) dueActions.Sort(s_byOwnerThenNewest);
 
                 // Run after the scan — callbacks may schedule/cancel actions.
                 for (int i = 0; i < dueActions.Count; i++)
                 {
-                    var a = dueActions[i];
+                    var a = dueActions[i].Payload;
                     try
                     {
                         if (a.Callback != null) a.Callback();
@@ -402,7 +453,29 @@ namespace CosmicShore.Gameplay
             }
 
             if (shieldHeap.Count == 0) return;
+            var dueTargets = CollectDueShields(currentTime);
+
+            // Execute completions after iteration to avoid re-entrancy issues
+            for (int i = 0; i < dueTargets.Count; i++)
+            {
+                var target = dueTargets[i];
+                if (target != null)
+                {
+                    target.ExecuteTimerDeactivation();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Takes every shield timer due at <paramref name="currentTime"/> off the heap and returns the
+        /// live targets in the order to deactivate them: newest schedule first, whatever their end times.
+        /// Update runs exactly this; it is internal so a test can read the order without running the
+        /// visual deactivation. The list is reused, so read it before the next call.
+        /// </summary>
+        internal List<PrismStateManager> CollectDueShields(float currentTime)
+        {
             completionTargets.Clear();
+            dueShields.Clear();
 
             while (shieldHeap.Count > 0 && currentTime >= shieldHeap[0].EndTime)
             {
@@ -416,18 +489,13 @@ namespace CosmicShore.Gameplay
                 }
                 shieldStamp.Remove(target);
                 if (target == null) continue;   // destroyed: dropped, as before
-                completionTargets.Add(target);
+                dueShields.Add(new DueShield { Target = target, Seq = e.Seq });
             }
 
-            // Execute completions after iteration to avoid re-entrancy issues
-            for (int i = 0; i < completionTargets.Count; i++)
-            {
-                var target = completionTargets[i];
-                if (target != null)
-                {
-                    target.ExecuteTimerDeactivation();
-                }
-            }
+            if (dueShields.Count > 1) dueShields.Sort(s_newestShieldFirst);
+            for (int i = 0; i < dueShields.Count; i++) completionTargets.Add(dueShields[i].Target);
+            dueShields.Clear();
+            return completionTargets;
         }
 
         private void OnDestroy()
@@ -441,6 +509,7 @@ namespace CosmicShore.Gameplay
             shieldFree.Clear();
             shieldStamp.Clear();
             completionTargets.Clear();
+            dueShields.Clear();
             actionHeap.Clear();
             actionPayloads.Clear();
             actionFree.Clear();
@@ -449,6 +518,7 @@ namespace CosmicShore.Gameplay
             staleActionEntries = 0;
             staleShieldEntries = 0;
             dueActions.Clear();
+            dueGroups.Clear();
         }
     }
 }

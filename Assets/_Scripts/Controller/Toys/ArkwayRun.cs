@@ -135,9 +135,10 @@ namespace CosmicShore.Gameplay
         static readonly Vector3 RetiredScale = new(0.02f, 0.02f, 0.02f);
         const float WitherSeconds = 0.8f;
 
-        /// <summary>Trail prisms recycled per tick. <see cref="Trail.RemoveOldest()"/> re-indexes
-        /// the whole ribbon, so an unbounded drain is quadratic — this spreads a cell's worth
-        /// over a few seconds, far faster than any vessel lays.</summary>
+        /// <summary>Trail prisms recycled per tick. Each tick detaches them in one
+        /// <see cref="Trail.RemoveOldest(int)"/> cut, which re-indexes the survivors once; the budget
+        /// still spreads a cell's worth of withers over a few seconds, far faster than any vessel
+        /// lays.</summary>
         const int TrailRecycleBudget = 64;
         readonly List<Prism> _rollScratch = new(TrailRecycleBudget);
 
