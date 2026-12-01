@@ -442,9 +442,14 @@ namespace CosmicShore.Gameplay
 
         void ScanVessels()
         {
+            // Registries, not scene walks: FindObjectsByType costs in proportion to every loaded
+            // object (each prism is one) and this ran once a second per Starling (perf hunt
+            // 2026-12-01). Live holds exactly the enabled instances the old filters kept.
             _rivals.Clear();
-            foreach (var v in FindObjectsByType<VesselStatus>(FindObjectsSortMode.None))
+            var live = VesselStatus.Live;
+            for (int i = 0; i < live.Count; i++)
             {
+                var v = live[i];
                 IVesselStatus rival = v;
                 if (!v || ReferenceEquals(rival, _status) || rival.Player == null) continue;
                 if (rival.Domain == _status.Domain) continue;
@@ -455,8 +460,12 @@ namespace CosmicShore.Gameplay
         void ScanFauna()
         {
             _fauna.Clear();
-            foreach (var f in FindObjectsByType<Fauna>(FindObjectsSortMode.None))
+            var live = Fauna.Live;
+            for (int i = 0; i < live.Count; i++)
+            {
+                var f = live[i];
                 if (f && f.isActiveAndEnabled) _fauna.Add(f);
+            }
         }
 
         void RefreshCell(Vector3 near, bool force)
