@@ -28185,6 +28185,19 @@ under .NET 8 outside Unity, with the feed parser also run against the real bleed
 - [ ] Close the window, then restart Unity after a new merge lands on bleeding-edge: the greeting shows once with "Show me" and "Later"; a restart with nothing new, or with only a tools merge, does not greet. Switch "Greet me when Unity opens" off in the footer: no greeting on the next start.
 - [ ] Light editor skin: the cards and text stay readable.
 
+## What's New merged into Source Control, with "In your copy" and Try it (2026-12-01, claude/project-thread-e9ayt3)
+
+The What's New window above is now the fifth tab of FrogletTools > Build > Source Control (FrogletTools > QA > What's New
+opens it there), drawn in the window's sea theme; the checks above still apply to the tab. Not run in the Unity editor:
+the reference compile (editor config) has 0 errors in the 7 changed files, and the copy-label and Try it rules passed
+under .NET 8 outside Unity.
+- [ ] FrogletTools > QA > What's New opens Source Control on the WHAT'S NEW tab; the tab's label counts the new essentials and fixes.
+- [ ] On a branch behind bleeding-edge: recent cards say "Pull to get this", older ones "In your copy", and the gold bar above the feed counts the missing ones. Press "Pull to get this" (or the bar's button): it runs Update from bleeding-edge (Pull when you are on bleeding-edge itself), and after the merge the cards turn to "In your copy" without pressing Refresh.
+- [ ] Switch branches in the Branches tab and come back: the labels follow the new checkout.
+- [ ] A card whose merge message has a "Try it:" line shows it under the title, in full.
+- [ ] Leave the tab (or close the window): the new dots clear; the start-up greeting's "Show me" opens the tab.
+- [ ] Every theme (Theme button): the cards, pills and buttons stay readable.
+
 ## Voyages shipped to bleeding-edge: the late voyages changes never run in Unity (2026-11-28, PR #2439)
 
 The last voyages PRs before this ship were checked by the reference compile only (0 errors in their files); none was
