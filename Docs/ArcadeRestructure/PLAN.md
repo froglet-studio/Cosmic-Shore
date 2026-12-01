@@ -36,8 +36,9 @@ ONE Mass-Space game, and Yash's rule follows that. Row 6 says retired cards and 
 anything of value is flagged first. Yash's rule does not change any "Decided" row, including row 2's Brood Rush rule and
 row 7's order.
 
-Current games for the first six, from `Docs/ElementalLoop/STATUS.md`. Treeline is listed separately because it is not
-merged:
+**The first six** are the vessels in `Docs/Reports/SIX_VESSEL_MATRIX.md`, not the first six in row 7. The table below
+does not set an order. Its current games are from `Docs/ElementalLoop/STATUS.md`. Treeline is listed separately because
+it is not merged:
 
 | Vessel | Time | Charge | Mass | Space | Mass-Space under the rule |
 |---|---|---|---|---|---|
