@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bloomrush Cell Config 4
+  m_EditorClassIdentifier:
+  CellName: Bloomrush
+  Description: 'Bloomrush arena, intensity 4 of 4: the cactus reef round a ~196u nucleus. Trail laid
+    inside the nucleus claims it, and every 30 s wave hatches in the holder''s colour and
+    scores that team a brood. The reef, nucleus and thresholds are Rampage''s model;
+    regenerate with Tools/Build/author_bloomrush_assets.py.'
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 4
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5,
+    type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: 1d3d15a174cc41388679c1487f53bced,
+    type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20,
+    type: 3}
+  CellModifiers: []
+  SpawnProfile: {fileID: 11400000, guid: e2ebb95ed50a15892004bc78b3c576dd, type: 2}
+  PhaseThresholds:
+    RestlessEnter: 700
+    RestlessExit: 500
+    FrenzyEnter: 12250
+    FrenzyExit: 9800
+    RestlessEnterVolume: 113000
+    RestlessExitVolume: 81000
+    FrenzyEnterVolume: 1630000
+    FrenzyExitVolume: 1260000
