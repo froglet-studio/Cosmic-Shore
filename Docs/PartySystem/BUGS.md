@@ -2199,7 +2199,8 @@ development build that opens Unity's error console over half the screen (Yash's 
   (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
   run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
   editor's Test Runner.
-- **Also in that run: the party create "refused" at boot, explained the same day.** One player in each of the four
+- **Also in that run: the party create "refused" at boot, explained the same day.** (From the 2026-12-01 log and
+  SDK review; not checked again since.) One player in each of the four
   games had `[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in:
   LobbyHandler.CreateLobbyAsync` (retried by the policy after about 0.9 s and created). **The create itself was not
   refused.** The stack under that line ends in `InitLobbyEventsAsync` -> `SubscribeToLobbyEventsAsync`

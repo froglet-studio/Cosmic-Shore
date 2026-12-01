@@ -28732,15 +28732,17 @@ the editor was closed, so nothing was played.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
 
-## Perf hunt: timers, trail rolls, boids, Starling scans (2026-12-01, perf/hunt-2026-12-01)
+## Perf hunt: timers, trail rolls, boids, Starling scans (2026-12-01)
 
-Same game, cheaper: compiled headless and the targeted EditMode tests pass, but nothing was played.
+Intended to keep the same game while doing less work. Tests on the final commit: to be recorded. Not played.
 
-- [ ] Any match with shields: a super-shield prism still drops its shield on time, and the jiggle settles (no prism left jiggling or oversized).
+- [ ] Any match with super-shields: a super-shielded prism that is hit but not destroyed jiggles and settles (no prism left jiggling or oversized). Check a WebGL build too, where the jiggle takes a different path.
 - [ ] Prism explosions/implosions and crystal tint settles finish and clean up as before (no lingering effects, no "Scheduled action threw").
 - [ ] Freestyle with a long trail: destroyed trail prisms are recycled; riding/aiming along the trail still follows the right prisms.
-- [ ] Ark voyage (Shombith/Garrett) and Arkway/Wanderway: the wake/ribbon rolls off behind the cell as before, withering in order (branch -roll only).
+- [ ] Ark voyage (Shombith/Garrett) and Arkway/Wanderway: the wake/ribbon rolls off behind the cell as before, withering in order.
 - [ ] Boids join their mound and build the gyroid as before.
-- [ ] Starling (Garrett): the swarm still finds rival vessels and fauna; a LightFaunaManager still spawns its group on phase change.
+- [ ] Starling (Garrett): the swarm still finds rival vessels (its rival scan changed) and fauna (its fauna scan did not).
+- [ ] Voyage (Andrew, beside the Missions cell rules section's own steps): a Frenzy still starts and ends as that section says while the Ark's wake rolls off. Trails count towards a Frenzy, and this was not traced all the way through.
+- [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
