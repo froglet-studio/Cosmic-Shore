@@ -6,8 +6,9 @@ Tapestry is the Butterfly's MASS game - a TIMED painting war scored on the prism
 has STANDING at the whistle (ScoringMetric.VolumeRemaining, a live stock). Mass mode paints a wake
 5x-20x wide; Dust mode raids a rival's painting. See Assets/_Scripts/Controller/Arcade/TAPESTRY.md.
 
-THE ARENA IS THE BARE BARREN CELL, referenced read-only (Switchback and Waystation run in it too):
-no environment and no food web, on purpose - the Hijack reasoning, see the doc.
+THE CELL IS THE BARE BARREN CELL, referenced read-only (Switchback and Waystation run in it too):
+no environment and no food web, on purpose - the Hijack reasoning, see the doc. THE ARENA IS THE LOOM,
+spools of neutral cloth the mode lays itself (TapestryArena.cs over DustTubes.cs, TAPESTRY.md "The Loom").
 
 THE COMEBACK RATE IS SIZED AGAINST A VOLUME, and a volume is a function of the hull. So the model
 below reads the Butterfly's wake off the SHIPPED assets (Butterfly.prefab's BaseScale, XScaler and
@@ -36,6 +37,11 @@ SCRIPT_PATHS = {
     "TapestryScoringRuleSO":   "Assets/_Scripts/Controller/Arcade/Tapestry/TapestryScoringRuleSO.cs",
     "TapestryTimeTurnMonitor": "Assets/_Scripts/Controller/Arcade/TurnMonitors/TapestryTimeTurnMonitor.cs",
     "ButterflyAutopilotModeDriver": "Assets/_Scripts/Controller/AI/Butterfly/ButterflyAutopilotModeDriver.cs",
+    "TapestryArena":           "Assets/_Scripts/Controller/Arcade/Tapestry/TapestryArena.cs",
+    "TapestryController.Arena": "Assets/_Scripts/Controller/Arcade/Tapestry/TapestryController.Arena.cs",
+    "DustTubes":               "Assets/_Scripts/Controller/Arcade/TigerMoth/DustTubes.cs",
+    "DustTubeField":           "Assets/_Scripts/Controller/Arcade/TigerMoth/DustTubeField.cs",
+    "DustTubesTests":          "Assets/_Scripts/Tests/Editor/DustTubesTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
 G_ASSET = {
@@ -54,6 +60,14 @@ EXISTING["Vessel_Butterfly"] = lib.VESSELS["TigerMoth"]
 EXISTING["BarrenCellConfig"] = lib.existing_guid("Assets/_SO_Assets/Cell Configs/Barren Cell/Barren Cell Config.asset") \
     if os.path.exists(os.path.join(lib.ROOT, "Assets/_SO_Assets/Cell Configs/Barren Cell/Barren Cell Config.asset.meta")) \
     else "52de45c2fab54ea0a35bc37a311d80e6"
+
+
+# -- The arena: the Loom's spools are DustTubes laid in C#; the generator authors only the prism they are laid with --
+ARENA_PRISM_PATH = "Assets/_Prefabs/Trails/SpawnablePrism.prefab"   # the environment prism Palisade's arena uses
+ARENA_PRISM = lib.existing_guid(ARENA_PRISM_PATH)
+ARENA_PRISM_FILE_ID = 4563009547826722997                           # its root Prism component
+EXISTING["SpawnablePrism"] = ARENA_PRISM
+ARENA_SOURCES = [SCRIPT_PATHS[k] for k in ("DustTubes", "DustTubeField", "TapestryArena", "TapestryController.Arena")]
 
 # ── The round ────────────────────────────────────────────────────────────────
 ROUND_SECONDS = 90            # kept in sync with EndConditionOverridesSO.DefaultTapestryRoundSeconds (150 until 2026-10-26)
@@ -99,6 +113,7 @@ CARD_REL = "Assets/_SO_Assets/Games/ArcadeGameTapestry.asset"
 for k, p in SCRIPT_PATHS.items():
     g.script_meta(p, G_SCRIPT[k])
 g.folder_meta("Assets/_Scripts/Controller/Arcade/Tapestry")
+g.folder_meta("Assets/_Scripts/Controller/Arcade/TigerMoth")
 g.folder_meta("Assets/_Scripts/Controller/AI/Butterfly")
 g.text_meta("Assets/_Scripts/Controller/Arcade/TAPESTRY.md")
 
@@ -110,6 +125,7 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/TapestryScoringRule.asset", G_ASSE
 # ── 3. Settings ──────────────────────────────────────────────────────────────
 g.emit_asset("Assets/_SO_Assets/Games/TapestrySettings.asset", G_ASSET["TapestrySettings"],
              lib.header_for(G_SCRIPT["TapestrySettingsSO"], "TapestrySettings") +
+             f"  arenaPrism: {{fileID: {ARENA_PRISM_FILE_ID}, guid: {ARENA_PRISM}, type: 3}}\n" +
              "  elementalCrystalCountByIntensity:\n" +
              "".join(f"  - {n}\n" for n in CRYSTALS_BY_INTENSITY) + """  crystalScatterRadius: 900
   crystalScatterSeed: 60
@@ -126,6 +142,10 @@ g.emit_asset("Assets/_SO_Assets/Games/TapestrySettings.asset", G_ASSET["Tapestry
   aiPaintOrbitFraction: 0.6
   aiPaintOrbitDegreesPerSecond: 6
   aiCrystalReach: 900
+  aiClaimEverySeconds: 22
+  aiClaimMinStanding: 12
+  aiTubeArriveDistance: 60
+  aiTubeLegSeconds: 30
   aiModeRetrySeconds: 1
 """)
 
@@ -135,10 +155,10 @@ g.emit_asset(CARD_REL, G_ASSET["ArcadeGameTapestry"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameTapestry") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Tapestry
-  Description: Butterflies only, and an empty sky to fill. Mass mode paints a wake many keys
-    wide - Mass crystals widen your brush. Flip to Dust mode and fly over a rival's painting
-    to shred it, shrink it or steal it for your own. When the clock runs out, the team with
-    the most standing wins.
+  Description: Tiger Moths only, and a sky to fill. Mass mode paints a wake many keys wide -
+    Mass crystals widen your brush. Flip to Dust mode and fly down a spool to steal its cloth,
+    or over a rival's painting to shred it, shrink it or steal it. When the clock runs out,
+    the team with the most standing wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background(CARD_REL)}, type: 3}}
@@ -170,8 +190,8 @@ g.register_toast_config(G_ASSET["GameToastConfigTapestry"])
 # ── 6. Mode preview ──────────────────────────────────────────────────────────
 g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Tapestry.asset", G_ASSET["ModePreviewTapestry"],
              lib.header_for(EXISTING["ModePreviewDefinitionSO"], "ModePreview_Tapestry") + f"""  Mode: {MODE_ID}
-  Notes: 'The bare Barren cell the mode runs in, and nothing else - the arena IS what you paint
-    into it. What the preview teaches is Mass mode''s wide wake. Vessel pinned to TigerMoth(29).'
+  Notes: 'The bare Barren cell the mode runs in. The Loom''s spools are laid by the mode itself, so a
+    preview has none. What the preview teaches is Mass mode''s wide wake. Vessel pinned to TigerMoth(29).'
   PreviewCell: {{fileID: 11400000, guid: {EXISTING['BarrenCellConfig']}, type: 2}}
   PreviewCellsByIntensity: []
   StructurePrefab: {{fileID: 0}}
@@ -222,7 +242,24 @@ if mass_width < 1.0:
 barren = g.read("Assets/_SO_Assets/Cell Configs/Barren Cell/Barren Cell Config.asset") \
     if os.path.exists(os.path.join(lib.ROOT, "Assets/_SO_Assets/Cell Configs/Barren Cell/Barren Cell Config.asset")) else ""
 if re.search(r"^  EnvironmentPrefab: \{fileID: [1-9]", barren, re.M):
-    errors.append("Barren Cell Config grew an EnvironmentPrefab - Tapestry's arena is meant to be bare")
+    errors.append("Barren Cell Config grew an EnvironmentPrefab - Tapestry's cell is meant to be bare (the Loom is the mode's)")
+
+# The arena: its sources never touch the vessel, it is laid in the no-team colour, the controller lays and clears it,
+# and the prism it is laid with is still the prefab's root Prism.
+for rel in ARENA_SOURCES:
+    src = g.read(rel)
+    for banned in ("PerformShipControllerActions", "InputStatus", "ElementalScaling", "IsUpgradeActive", "VesselStatus"):
+        if banned in src:
+            errors.append(f"{rel} mentions {banned} - a mode never changes the vessel")
+if "Domains.Blue, part.Kind" not in g.read(SCRIPT_PATHS["DustTubeField"]):
+    errors.append("the tubes are no longer laid in Domains.Blue - a team's colour would count them in that team's eyes")
+ctl = g.read(SCRIPT_PATHS["TapestryController"])
+if "public partial class TapestryController" not in ctl or "LayArena();" not in ctl or ctl.count("ClearArena();") < 2:
+    errors.append("TapestryController no longer lays the arena at the countdown's end and clears it on despawn and replay")
+if f"&{ARENA_PRISM_FILE_ID}\nMonoBehaviour:" not in g.read(ARENA_PRISM_PATH):
+    errors.append(f"{ARENA_PRISM_PATH} has no MonoBehaviour {ARENA_PRISM_FILE_ID} - the arena prism reference would dangle")
+if "public Prism arenaPrism;" not in g.read(SCRIPT_PATHS["TapestrySettingsSO"]):
+    errors.append("TapestrySettingsSO lost arenaPrism - the settings asset names it")
 
 common.assert_scene(errors, scene,
                     must_have={"TapestryController": G_SCRIPT["TapestryController"],
@@ -242,5 +279,6 @@ print(f"wake model: key {KEY_VOLUME:.1f} vol x {KEYS_PER_SECOND:.2f}/s = {PAINT_
 g.finish(errors, referenced=EXISTING,
          minted=list(G_SCRIPT.values()) + list(G_ASSET.values())
                 + [guid("folder/Assets/_Scripts/Controller/Arcade/Tapestry"),
+                   guid("folder/Assets/_Scripts/Controller/Arcade/TigerMoth"),
                    guid("folder/Assets/_Scripts/Controller/AI/Butterfly"),
                    guid("text/Assets/_Scripts/Controller/Arcade/TAPESTRY.md")])

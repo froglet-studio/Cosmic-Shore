@@ -12,6 +12,11 @@ namespace CosmicShore.Gameplay
         menuName = "ScriptableObjects/Arcade/TapestrySettings")]
     public class TapestrySettingsSO : ScriptableObject
     {
+        [Header("Arena - the Loom")]
+        [Tooltip("The prism the Loom's spools are laid with (TapestryArena; the environment prism the other " +
+                 "mode-laid structures use). Empty lays no spools.")]
+        public Prism arenaPrism;
+
         [Header("Elemental crystal pickups")]
         [Tooltip("Elemental crystals scattered through the cell at the start, BY INTENSITY (1-4). " +
                  "The Barren cell grows no lifeforms, so these are the ONLY element progression in " +
@@ -92,6 +97,22 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("A painting AI detours for an uncollected elemental crystal within this many units.")]
         [Min(0f)] public float aiCrystalReach = 450f;
+
+        [Header("AI - spool runs")]
+        [Tooltip("Seconds a painting AI paints between two spool runs (Dust mode down a spool's bore, stealing its " +
+                 "cloth). The first run is at GO. 0 = the AI never flies a spool.")]
+        [Min(0f)] public float aiClaimEverySeconds = 22f;
+
+        [Tooltip("An AI skips a spool with fewer slabs than this left for its team (neutral, or a rival's).")]
+        [Min(1)] public int aiClaimMinStanding = 12;
+
+        [Tooltip("How close an AI comes to its line-up point (300 u outside a spool's mouth, on the axis) before it " +
+                 "turns down the axis.")]
+        [Min(10f)] public float aiTubeArriveDistance = 60f;
+
+        [Tooltip("Seconds an AI gives each leg of a spool run (to the line-up point, then down the axis and through) " +
+                 "before it gives the run up. The spools stand up to 1,200 u apart and an AI cruises at 45 u/s.")]
+        [Min(2f)] public float aiTubeLegSeconds = 30f;
 
         [Tooltip("Seconds an AI waits for a mode-switch press to round-trip before asking again.")]
         [Min(0.1f)] public float aiModeRetrySeconds = 1f;

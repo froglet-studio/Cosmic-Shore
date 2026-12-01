@@ -37,6 +37,7 @@ SCRIPT_PATHS = {
     "DustupScoringRuleSO":    "Assets/_Scripts/Controller/Arcade/Dustup/DustupScoringRuleSO.cs",
     "DustupPointTurnMonitor": "Assets/_Scripts/Controller/Arcade/TurnMonitors/DustupPointTurnMonitor.cs",
     "ButterflyAutopilotModeDriver": "Assets/_Scripts/Controller/AI/Butterfly/ButterflyAutopilotModeDriver.cs",
+    "DustupController.Bank":  "Assets/_Scripts/Controller/Arcade/Dustup/DustupController.Bank.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
 G_ASSET = {
@@ -72,6 +73,11 @@ STRIKE_CLASS = 5      # CombatHitClass.Strike
 # Charge is the bite, Space the capsule's length.
 COMEBACK_RATE = 1.5
 
+# The petal bank (DUSTUP.md "The petal bank"): elemental crystals by intensity, laid and regrown by the mode itself.
+# The Boneyard's own cell configs are NOT edited (Dog Fight and Salvo share them).
+BANK_BY_INTENSITY = [18, 12, 8, 6]
+BANK_REGROW_SECONDS = 10
+
 # The Boneyard is NUCLEUS-LESS: Dog Fight's own ring and crystal volume, read off its scene below.
 SPAWN = common.spawn_block(40, 700, 0)
 NO_NUCLEUS_SPAWN_RADIUS = 420
@@ -92,13 +98,18 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/DustupScoringRule.asset", G_ASSET[
 
 # ── 3. Mode settings ─────────────────────────────────────────────────────────
 g.emit_asset("Assets/_SO_Assets/Games/DustupSettings.asset", G_ASSET["DustupSettings"],
-             lib.header_for(G_SCRIPT["DustupSettingsSO"], "DustupSettings") + """  firstMilestoneFraction: 0.25
+             lib.header_for(G_SCRIPT["DustupSettingsSO"], "DustupSettings") +
+             "  elementalCrystalCountByIntensity:\n" + "".join(f"  - {n}\n" for n in BANK_BY_INTENSITY) +
+             f"  crystalScatterRadius: 420\n  crystalScatterSeed: 59\n  crystalRegrowSeconds: {BANK_REGROW_SECONDS}\n" +
+             """  firstMilestoneFraction: 0.25
   secondMilestoneFraction: 0.5
   progressSampleSeconds: 0.5
   aiRetargetSeconds: 1.5
   aiInterceptLeadSeconds: 0.5
   aiHumanFocus: 3
   aiDustHover: 30
+  aiCrystalReach: 600
+  aiEmptyRivalPenalty: 4
   aiModeRetrySeconds: 1
 """)
 
@@ -109,10 +120,10 @@ g.emit_asset(CARD_REL, G_ASSET["ArcadeGameDustup"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameDustup") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Dustup
-  Description: Butterflies only, loose in the Boneyard, and not a gun between them. Flip to
-    Dust mode and your scale dust hangs below you - fly OVER a rival and every element they
-    have takes the bite. Charge makes it bite harder. One pass is one dusting; first team to
-    the target wins.
+  Description: Tiger Moths only, loose in the Boneyard, and not a gun between them. Flip to
+    Dust mode and your scale dust hangs below you - fly OVER a rival and it steals the petals
+    they hold, faster with Charge. Crystals are petals, so the pilot who banks them is the one
+    worth dusting. First team to the target wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background(CARD_REL)}, type: 3}}
@@ -188,6 +199,14 @@ if 0.25 * POINT_TARGET * COMEBACK_RATE < 1.0:
                   f"deficit buys {0.25 * POINT_TARGET * COMEBACK_RATE:.2f} element levels (< 1)")
 if DUST_POINTS < 1:
     errors.append("a dusting is worth nothing - the mode would score nothing")
+# The petal bank: at I1 every hull starts with no petals, so a rung with no crystals has nothing to shred.
+if len(BANK_BY_INTENSITY) != 4 or min(BANK_BY_INTENSITY) < 1 or any(b > a for a, b in zip(BANK_BY_INTENSITY, BANK_BY_INTENSITY[1:])):
+    errors.append("the petal bank must be four rungs, each with a crystal, non-increasing (intensity is scarcity)")
+ctl = g.read(SCRIPT_PATHS["DustupController"])
+if "public partial class DustupController" not in ctl or "LayBank();" not in ctl or ctl.count("ClearBank();") < 2:
+    errors.append("DustupController no longer lays the petal bank at the countdown's end and clears it on despawn and replay")
+if "public int[] elementalCrystalCountByIntensity" not in g.read(SCRIPT_PATHS["DustupSettingsSO"]):
+    errors.append("DustupSettingsSO lost the petal bank's counts - the settings asset names them")
 
 # The load-bearing assumption: the reporter the rule pays for is still Strike-class and still in
 # the dust container. If either moves, the mode's scoreboard stays at zero with nothing to say why.
