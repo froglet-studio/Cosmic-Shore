@@ -99,6 +99,8 @@ namespace CosmicShore.Gameplay
                 {
                     bool isHost = _args.Role == MultiplayerAutoRole.Host;
                     reason = isHost ? await HostAsync(ct) : await JoinAsync(ct);
+                    // The host picks its team once every joiner has confirmed; a joiner picked before it confirmed.
+                    if (reason == null && isHost) reason = await PickDomainAsync(ct);
                     if (reason == null && !string.IsNullOrEmpty(_args.LaunchMode)) reason = await MatchAsync(ct, isHost);
                 }
                 ok = reason == null;
@@ -272,6 +274,10 @@ namespace CosmicShore.Gameplay
                     if (IsClientInParty())
                     {
                         Step("in the party as a client");
+                        // Before the marker below: the host launches once every joiner has confirmed, so a joiner
+                        // is on its team before the match can start.
+                        string team = await PickDomainAsync(ct);
+                        if (team != null) return team;
                         if (_args.TargetKind == MultiplayerAutoTargetKind.RendezvousFile)
                         {
                             WriteAllTextAtomic(JoinedMarkerPath(_args.Profile), _args.Profile);   // tells the host it may close
@@ -460,6 +466,28 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// -csMpDomain: asks the server for this player's team with the request the launch screen's team tile
+        /// makes (<c>Player.RequestSetDomain_ServerRpc</c>), and waits until the server's answer is here.
+        /// </summary>
+        async UniTask<string> PickDomainAsync(CancellationToken ct)
+        {
+            if (!_args.HasDomain) return null;
+            Player me = null;
+            bool Spawned()
+            {
+                var data = FindGameData();
+                me = data != null ? data.LocalPlayer as Player : null;
+                return me != null && me.IsSpawned;
+            }
+            if (!await WaitUntil(ct, null, Spawned)) return "no spawned local player to pick a team with";
+            me.RequestSetDomain_ServerRpc(_args.Domain);
+            if (!await WaitUntil(ct, null, () => me != null && me.NetDomain.Value == _args.Domain))
+                return $"the pick of team {_args.Domain} never came back from the server";
+            Step($"on team {_args.Domain}");
+            return null;
+        }
+
+        /// <summary>
         /// -csMpPlay: this player's own hull goes to the AI (<see cref="PilotControl"/>, the Third Eye's You / AI
         /// toggle: a hull is flown on the machine that owns it, so every player does this for itself) and the match
         /// runs until the game ends by its own rules (<c>GameDataSO.OnWinnerCalculated</c>, raised on every peer
@@ -528,14 +556,14 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>The winner and every pilot's score, in name order so two machines' lines compare as text.</summary>
+        /// <summary>The winner and every pilot's team and score, in name order so two machines' lines compare as text.</summary>
         static string ScoreLine(GameDataSO gameData)
         {
             var parts = new List<string>();
             foreach (var stats in gameData.RoundStatsList)
-                if (stats != null) parts.Add($"{stats.Name}={stats.Score:0.##}");
+                if (stats != null) parts.Add($"{stats.Name} [{stats.Domain}]={stats.Score:0.##}");
             parts.Sort(StringComparer.Ordinal);
-            return $"winner '{gameData.WinnerName}'; scores {string.Join(", ", parts)}";
+            return $"winner '{gameData.WinnerName}' [{gameData.WinnerDomain}]; scores {string.Join(", ", parts)}";
         }
 
         // ── Shared ───────────────────────────────────────────────────────────────
