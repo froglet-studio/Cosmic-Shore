@@ -13,26 +13,24 @@ MonoBehaviour:
   m_Name: ModePreview_Bloomrush
   m_EditorClassIdentifier:
   Mode: 52
-  Notes: 'Rampage''s cactus forest referenced outright - the mode itself references the same four
-    configs (the Bends precedent), and the forest is identical at every intensity (only the
-    crystal ladder and the fuse vary, neither of which a satellite can draw), so the
-    intensity list is authored but visually static. Volume destroyed fires solo, so the
-    objective COUNTS once a bloom lands; the satellite''s own life spawner is suppressed, so
-    there is nothing to tag - the reef and the crystals are the taste.'
-  PreviewCell: {fileID: 11400000, guid: fc20698b2b983f9e1e9c20733ea92760, type: 2}
+  Notes: 'Bloomrush''s own four reefs (bloomrush_cells.py, Rampage''s arena model): the nucleus
+    shrinks and the reef thins with intensity. The satellite''s own life spawner is
+    suppressed, so no brood hatches and the objective stays at 0 - the nucleus, the reef and
+    the crystals are the taste.'
+  PreviewCell: {fileID: 11400000, guid: 93201f6126489fb867d13a12d4c3023b, type: 2}
   PreviewCellsByIntensity:
-  - {fileID: 11400000, guid: fc20698b2b983f9e1e9c20733ea92760, type: 2}
-  - {fileID: 11400000, guid: 398abbfc433510307e154b76aa4191b4, type: 2}
-  - {fileID: 11400000, guid: 789e13b3381f614d997ba4b7a830ff22, type: 2}
-  - {fileID: 11400000, guid: c6959b0e548d4f26bdde820ca48ac26e, type: 2}
+  - {fileID: 11400000, guid: 93201f6126489fb867d13a12d4c3023b, type: 2}
+  - {fileID: 11400000, guid: 7deebfcd52cf32b132836c293b168eee, type: 2}
+  - {fileID: 11400000, guid: dd1d3154fb157fe9014d6219a255dccf, type: 2}
+  - {fileID: 11400000, guid: e2118f6344b32cb45c70ab04bf351927, type: 2}
   StructurePrefab: {fileID: 0}
   TrackSpawnablesByIntensity: []
   CourseStructurePrefab: {fileID: 0}
   PreviewFauna: {fileID: 0}
   PreviewFaunaCount: 4
   Vessel: 1
-  ObjectiveText: Skim the reef, tag wildlife, cash out on a crystal
-  ObjectiveMetric: 11
+  ObjectiveText: Lay trail in the nucleus to claim it
+  ObjectiveMetric: 4
   ObjectiveTarget: 0
   DurationSeconds: 60
   SpawnFromCellRing: 1

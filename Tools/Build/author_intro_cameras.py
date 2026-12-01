@@ -409,7 +409,7 @@ WORDS = [
     ('ScarabScramble', 'Scarab Scramble', 'Fly through a bright crystal. It is your ball now.', 'Roll it through any hoop', 'Scarab'),
     ('Tollway', 'Tollway', 'Plant a ring. Every ball through it pays you.', 'First domain to the toll target', 'Scarab'),
     ('Hijack', 'Hijack', 'Grind your colour. Steal theirs.', 'Steal the prism target', 'Urchin'),
-    ('Bloomrush', 'Bloomrush', 'Skim to arm. Tag to plant. Beat the fuse.', '120 seconds: biggest bloom wins', 'Manta'),
+    ('Bloomrush', 'Bloomrush', 'Claim the nucleus. Bloom theirs away.', 'First team to three broods wins', 'Manta'),
     ('Tapestry', 'Tapestry', 'Paint the sky. Raid what they paint.', 'Most mass standing wins', 'Tiger Moth'),
     ('AstroLeague', 'Astro League', 'Hypersea soccer. Played with a sword.', 'Kickoff', 'Rhino'),
     ('BroodRush', 'Brood Rush', 'Hold the nucleus. Every brood born in your colour scores.', 'A brood every 30 seconds', 'Every domain'),

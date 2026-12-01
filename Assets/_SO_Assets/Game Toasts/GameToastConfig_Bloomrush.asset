@@ -14,6 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   gameMode: 52
   toasts:
+  - situation: 40
+    messageTemplate: '<b>{0}</b> brood hatched - {1}/{2}'
+    tintWithDomainColor: 1
+    useDomainColoredNames: 0
+    alpha: 1
+    isIdleHint: 0
+    resetOnSituation: 0
+    idleSeconds: 60
+    repeatWhileIdle: 1
   - situation: 90
     messageTemplate: '<b>{0}</b> KABLOOM - {1} bombs'
     tintWithDomainColor: 1
@@ -24,7 +33,7 @@ MonoBehaviour:
     idleSeconds: 60
     repeatWhileIdle: 1
   - situation: 91
-    messageTemplate: 'Skim the reef to arm - graze anything to tag it - grab a crystal to set them all off'
+    messageTemplate: 'Lay trail in the nucleus to claim it - tag rivals, then grab a crystal to bloom their mass away'
     tintWithDomainColor: 0
     useDomainColoredNames: 0
     alpha: 0.85

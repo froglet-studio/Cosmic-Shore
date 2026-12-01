@@ -17,7 +17,7 @@ namespace CosmicShore.Tests
     /// <see cref="ScoreReveal.FormatAsTime"/> makes the end-game sequencer print the value as
     /// MM:SS:CS (<c>EndGameSequencer</c> → <c>ScoreResultBuilder.FormatTime</c>), so a win in
     /// Tapestry showed 1,240 standing volume as "20:40:00". The golf-timed rules pass true on a
-    /// win because their winner's Score IS a finish time; Tapestry and Bloomrush had copied that.
+    /// win because their winner's Score IS a finish time; Tapestry and the old Bloomrush had copied that.
     /// </summary>
     [TestFixture]
     public class PointsRuleRevealTests
@@ -69,12 +69,12 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Bloomrush_Victory_RevealsVolume_NotATime()
+        public void BroodRush_Victory_RevealsThePilotsScore_NotATime()
         {
-            var rule = MakeRule<BloomrushScoringRuleSO>(ScoringMetric.VolumeDestroyed);
+            var rule = MakeRule<BroodRushScoringRuleSO>(ScoringMetric.Goals);
             var match = MakeMatch();
             var reveal = rule.BuildReveal(match, match.RoundStatsList[0], didWin: true);
-            Assert.IsFalse(reveal.FormatAsTime, "the value is a volume bloomed, not seconds");
+            Assert.IsFalse(reveal.FormatAsTime, "the value is VC + VD, not seconds");
             Assert.AreEqual(1240, reveal.Value);
         }
 
@@ -90,10 +90,10 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Bloomrush_Reveal_ReadsTheAuthoredWords()
+        public void BroodRush_Reveal_ReadsTheAuthoredWords()
         {
-            var rule = MakeRule<BloomrushScoringRuleSO>(ScoringMetric.VolumeDestroyed);
-            typeof(BloomrushScoringRuleSO).GetField("victoryHeader", BindingFlags.Instance | BindingFlags.NonPublic)
+            var rule = MakeRule<BroodRushScoringRuleSO>(ScoringMetric.Goals);
+            typeof(BroodRushScoringRuleSO).GetField("victoryHeader", BindingFlags.Instance | BindingFlags.NonPublic)
                                           .SetValue(rule, "BLOOMED");
             var match = MakeMatch();
             Assert.AreEqual("BLOOMED", rule.BuildReveal(match, match.RoundStatsList[0], true).Header);

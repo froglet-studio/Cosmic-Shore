@@ -1783,7 +1783,7 @@ namespace CosmicShore.ScriptableObjects
                 GameModes.SkimRace                   => hexRaceCrystalCount,
                 GameModes.Scurry => crystalCaptureCrystalCount,
                 GameModes.Joust          => joustCount > 0 ? joustCount : DefaultJoustCount,
-                GameModes.BroodRush               => nucleusRushWaveTarget > 0 ? nucleusRushWaveTarget : DefaultBroodRushWaveTarget,
+                GameModes.BroodRush or GameModes.Bloomrush => nucleusRushWaveTarget > 0 ? nucleusRushWaveTarget : DefaultBroodRushWaveTarget,
                 // Scalar only, as for Cleave below: the real answer is per-intensity
                 // (GetRampagePrismTarget(int)).
                 GameModes.Rampage                   => rampagePrismTarget > 0 ? rampagePrismTarget : DefaultRampagePrismTarget,

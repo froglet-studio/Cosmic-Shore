@@ -1,4 +1,5 @@
 using System.Collections;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEngine;
 using CosmicShore.Data;
@@ -18,6 +19,11 @@ namespace CosmicShore.Gameplay
             int idx = Mathf.Clamp((int)host.AggressionLevel, 0, FaunaSpawnIntervalByAggression.Length - 1);
             return Mathf.Max(0.05f, baseSeconds * FaunaSpawnIntervalByAggression[idx]);
         }
+
+        // The scored wave clock (SpawnProfileSO.ScoredWaveClock), held so it can restart alone.
+        Coroutine _waveClock;
+
+        protected override void OnStop(Cell host) => _waveClock = null;
 
         protected override void OnStart(Cell host, CellConfigDataSO config, CellRuntimeDataSO runtime, GameDataSO gameData)
         {
@@ -144,6 +150,12 @@ namespace CosmicShore.Gameplay
                 yield break;
             }
 
+            if (spawnProfile.ScoredWaveClock)
+            {
+                RestartWaveClock(host, runtime, spawnProfile);
+                yield break;
+            }
+
             foreach (var faunaCfg in roster)
             {
                 if (!faunaCfg)
@@ -231,7 +243,68 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        void TrySpawnFauna(Cell host, CellRuntimeDataSO runtime, FaunaConfigurationSO faunaCfg)
+        /// <summary>
+        /// Restart ONLY the scored wave clock, so wave 1 lands a full wait from now. The flora loops keep running:
+        /// restarting the whole spawner would plant the initial forest a second time.
+        /// </summary>
+        public void RestartWaveClock(Cell host, CellRuntimeDataSO runtime, SpawnProfileSO spawnProfile)
+        {
+            if (!host || !runtime || !spawnProfile) return;
+            if (_waveClock != null) host.StopCoroutine(_waveClock);
+            _waveClock = Track(host, RunWaveClock(host, runtime, spawnProfile));
+        }
+
+        /// <summary>
+        /// One clock for every species: a full wave of each, then ONE wave event however many species hatched (an
+        /// event per species would score a brood for each). The colour and the claim are read together at the tick,
+        /// before the hatch spreads over frames, so the team that scores is the team whose brood was born.
+        /// </summary>
+        IEnumerator RunWaveClock(Cell host, CellRuntimeDataSO runtime, SpawnProfileSO spawnProfile)
+        {
+            host.RecordFaunaSpawn();
+            float due = Time.time + Mathf.Max(0f, spawnProfile.InitialFaunaSpawnWaitTime);
+            while (true)
+            {
+                while (Time.time < due) yield return null;
+                if (!host) yield break;
+                // From the last due time, not from now: the frames a hatch takes never push the next wave back.
+                due += host.ResolveFaunaSpawnPeriod(spawnProfile);
+
+                Domains color = host.ControllingDomain;
+                bool claimed = host.TryGetNucleusClaim(out var claimant) && claimant == color;
+
+                int spawned = 0;
+                var roster = host.FaunaRoster;
+                for (int s = 0; s < roster.Count; s++)
+                {
+                    var cfg = roster[s];
+                    if (!cfg || !cfg.FaunaPrefab || !WavePreyAvailable(host, spawnProfile, cfg, color)) continue;
+                    int wave = FaunaReproductionRules.WaveSpawnCount(host.GetLiveFaunaCount(cfg),
+                        host.ResolveFaunaWaveAmount(spawnProfile, host.ResolveFaunaFloor(cfg, cfg.PopulationSize)),
+                        host.ResolveFaunaCap(cfg));
+                    for (int i = 0; i < wave; i++)
+                    {
+                        if (TrySpawnFauna(host, runtime, cfg, color)) spawned++;
+                        yield return null;   // one a frame, like the loops above
+                        if (!host) yield break;
+                    }
+                }
+
+                host.RecordFaunaSpawn();
+                runtime.OnFaunaWaveSpawned.Raise(new FaunaWaveData(host.ID, color, spawned, claimed));
+            }
+        }
+
+        static bool WavePreyAvailable(Cell host, SpawnProfileSO spawnProfile, FaunaConfigurationSO cfg, Domains color) =>
+            FaunaReproductionRules.PreyAvailable(cfg.FaunaPrefab.Diet == FaunaDiet.Predator,
+                host.GetLiveHerbivoreCount(), host.OpposingVolume(color), spawnProfile.FaunaFoodFloor);
+
+        // Per user spec: fauna spawn in the cell's controlling color, not random.
+        void TrySpawnFauna(Cell host, CellRuntimeDataSO runtime, FaunaConfigurationSO faunaCfg) =>
+            TrySpawnFauna(host, runtime, faunaCfg, host.ControllingDomain);
+
+        /// <summary>Spawn one creature in <paramref name="color"/>; false when a gate held it back.</summary>
+        bool TrySpawnFauna(Cell host, CellRuntimeDataSO runtime, FaunaConfigurationSO faunaCfg, Domains color)
         {
             // Staged release, same rule the RandomLifeSpawner enforces: a species seeds only
             // while its ReleaseTier is at or below the cell's. Gated HERE, at the single spawn
@@ -239,7 +312,7 @@ namespace CosmicShore.Gameplay
             // The gate belongs to the CELL, so which spawner a biome happens to use must never
             // decide whether a mode's seal holds. Defaults (config tier 0, cell int.MaxValue via
             // SpawnProfileSO.InitialFaunaReleaseTier) leave every shipped biome unchanged.
-            if (faunaCfg.ReleaseTier > host.FaunaReleaseTier) return;
+            if (faunaCfg.ReleaseTier > host.FaunaReleaseTier) return false;
 
             // Honour the performance backstop. This loop spawns ONE creature per tick forever,
             // so without a cap a long match walks a species past MaxLivePopulation - the number
@@ -247,7 +320,7 @@ namespace CosmicShore.Gameplay
             // (Fauna.TryReproduce) respects it. The other spawner has always capped here
             // (FaunaReproductionRules.SeedSpawnCount); 0 still means uncapped. The CELL resolves
             // it so the cap moves with the profile's FaunaPopulationScale (Cell.IsFaunaAtCap).
-            if (host.IsFaunaAtCap(faunaCfg)) return;
+            if (host.IsFaunaAtCap(faunaCfg)) return false;
 
             // Prefer the crystal as the initial goal, but fall back to the cell's own
             // position. The previous implementation silently skipped spawning when no
@@ -265,12 +338,9 @@ namespace CosmicShore.Gameplay
                 ? crystalGoal
                 : host.transform.position;
 
-            // Per user spec: fauna spawn in the cell's controlling color, not random.
-            Domains color = host.ControllingDomain;
-
             // Lineage-bind (inside SpawnFaunaBanded) so the species counts toward the cell's
             // live population and can reproduce if its config authors FeedsPerOffspring > 0.
-            SpawnFaunaBanded(host, faunaCfg, color, goal);
+            return SpawnFaunaBanded(host, faunaCfg, color, goal);
         }
     }
 }

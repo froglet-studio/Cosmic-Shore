@@ -536,10 +536,9 @@ namespace CosmicShore.UI
                     // ring is next, so the arrow is still the only per-pilot answer.
                     return CreateProviderComponent<RaceGateObjectiveProvider>("ObjectiveProvider_Regatta");
                 case GameModes.Bloomrush:
-                    // Rampage's provider again, and again on purpose: the nearest managed omni
-                    // crystal is the Kabloom trigger — the "cash in now?" half of the mode's
-                    // one decision, and exactly what the arrow should point at.
-                    return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Bloomrush");
+                    // Brood Rush's provider: the same rule, so the same answer - the nucleus, hidden
+                    // while the pilot is inside it.
+                    return CreateProviderComponent<BroodRushObjectiveProvider>("ObjectiveProvider_Bloomrush");
                 case GameModes.Dustup:
                     // The Bends' provider: the nearest pilot this player may dust. The domain
                     // check is the whole point - the dust spares teammates - and a duel between

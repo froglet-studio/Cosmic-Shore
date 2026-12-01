@@ -56,9 +56,7 @@ namespace CosmicShore.Gameplay
 
         [Header("Shared fuse (CHARGE card) - one timer for every bomb")]
         [Tooltip("The shared fuse at the RESTING Charge level, seconds. Every new bomb resets it to the full length " +
-                 "(this times fuseScale), so every bomb on the board always goes off together. Bloomrush replaces " +
-                 "this resting length per intensity through MantaBombRules.FuseSecondsOverride; Charge still scales " +
-                 "whichever applies.")]
+                 "(this times fuseScale), so every bomb on the board always goes off together.")]
         [SerializeField, Min(1f)] float fuseSeconds = 20f;
 
         [Tooltip("CHARGE → the fuse: how many times fuseSeconds a plant resets the shared fuse to, by the planter's " +
@@ -255,35 +253,18 @@ namespace CosmicShore.Gameplay
         /// so the continuous level is the right one, and it is finer than any petal.
         /// </summary>
         public float FuseSecondsFor(IVesselStatus status) =>
-            Mathf.Max(1f, FuseSecondsAtRest * fuseScale.EvaluateLive(status));
+            Mathf.Max(1f, fuseSeconds * fuseScale.EvaluateLive(status));
 
         /// <summary>
         /// <see cref="FuseSecondsFor"/> at a normalized Charge level (0 at rest, 1 at Charge 10, -0.5 to 1.5 at the band's
         /// ends): the pure form, for tests and the numbers the docs quote.
         /// </summary>
         public float FuseSecondsAtLevel(float chargeLevel01) =>
-            Mathf.Max(1f, FuseSecondsAtRest * fuseScale.EvaluateAtNormalizedLevel(chargeLevel01));
-
-        /// <summary>The fuse at the resting Charge level: the mode's override when one is set, else the authored length.</summary>
-        float FuseSecondsAtRest => MantaBombRules.FuseSecondsOverride ?? fuseSeconds;
+            Mathf.Max(1f, fuseSeconds * fuseScale.EvaluateAtNormalizedLevel(chargeLevel01));
 
         /// <summary>MASS → how long one of this vessel's decoys waits to be taken, seconds.</summary>
         public float DecoyLifetimeFor(IVesselStatus status) =>
             decoyLifetimeSeconds * ElementalScaling.Multiplier(status, Element.Mass,
                 decoyLifetimeAtFullMass, minDecoyLifetimeMultiplier);
-    }
-
-    /// <summary>
-    /// Mode-level dials for the Manta bomb system. A minigame that wants a different fuse (Bloomrush's per-intensity
-    /// ladder) sets the override at round start and clears it on teardown; the executor reads it each time a bomb
-    /// resets the shared fuse. The override replaces the RESTING length only: the planter's Charge still scales it
-    /// (<see cref="MantaStingConfigSO.FuseSecondsFor"/>). Static by design, with the mandatory domain-reload reset.
-    /// </summary>
-    public static class MantaBombRules
-    {
-        public static float? FuseSecondsOverride;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => FuseSecondsOverride = null;
     }
 }

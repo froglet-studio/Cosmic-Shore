@@ -111,6 +111,12 @@ namespace CosmicShore.Utility
                  "visibly births a brood in the controlling color - used by wave-scored modes (Brood Rush). " +
                  "Population is still bounded by starvation + the per-species cap; no imposed death.")]
         public bool SeedFullWaveEveryTick = false;
+        [Tooltip("ON: an IntensityWise cell runs ONE fixed wave clock for all its species (a full wave of each every " +
+                 "BaseFaunaSpawnTime, never sped up by aggression) and raises the fauna wave event once per wave, so " +
+                 "a brood-scored mode can give each intensity its own arena (Bloomrush). OFF (default): the cell's " +
+                 "own spawn loops, which raise no event. Only IntensityWise cells read it; the others raise the " +
+                 "event already.")]
+        public bool ScoredWaveClock = false;
         [Tooltip("Population control (prey-linked), authored in NOMINAL PRISMS: a herbivore population " +
                  "only spawns while the cell holds at least this many prisms' worth of opposing " +
                  "ENVIRONMENT VOLUME (value × 16, the nominal leaf volume - volume is the spine; fauna " +

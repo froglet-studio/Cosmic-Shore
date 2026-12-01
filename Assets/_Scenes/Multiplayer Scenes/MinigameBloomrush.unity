@@ -729,12 +729,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1628508325}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30f5bd573bfc4a29891fc9a175083c37, type: 3}
+  m_Script: {fileID: 11500000, guid: f437a47833d1408baa789e0274881dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
   _updateInterval: 1
-  duration: 90
   gameData: {fileID: 11400000, guid: b35f33752bb10a44cb5033b5670f50aa, type: 2}
   onUpdateTurnMonitorDisplay: {fileID: 11400000, guid: eeddfa759c802804cb806e62ab076f4d,
     type: 2}
@@ -819,15 +818,11 @@ MonoBehaviour:
   _onToggleReadyButton: {fileID: 11400000, guid: 49189b231ecf3ab4ea602699f3401cf2,
     type: 2}
   rule: {fileID: 11400000, guid: e498cdccc81cb8755b985d7a5c969fd4, type: 2}
+  onFaunaWaveSpawned: {fileID: 11400000, guid: e54a4036a4024f58839d0d88a2e7e57e, type: 2}
   arenaCell: {fileID: 1700000065}
-  fuseSecondsByIntensity:
-  - 30
-  - 25
-  - 20
-  - 20
-  elementalCrystalCount: 16
-  crystalScatterRadius: 850
-  crystalScatterSeed: 45
+  aiLayRadiusFraction: 0.7
+  aiLayArriveDistance: 60
+  aiLayRepickSeconds: 5
 --- !u!114 &1628508347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -970,10 +965,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   CellConfigs:
-  - {fileID: 11400000, guid: fc20698b2b983f9e1e9c20733ea92760, type: 2}
-  - {fileID: 11400000, guid: 398abbfc433510307e154b76aa4191b4, type: 2}
-  - {fileID: 11400000, guid: 789e13b3381f614d997ba4b7a830ff22, type: 2}
-  - {fileID: 11400000, guid: c6959b0e548d4f26bdde820ca48ac26e, type: 2}
+  - {fileID: 11400000, guid: 93201f6126489fb867d13a12d4c3023b, type: 2}
+  - {fileID: 11400000, guid: 7deebfcd52cf32b132836c293b168eee, type: 2}
+  - {fileID: 11400000, guid: dd1d3154fb157fe9014d6219a255dccf, type: 2}
+  - {fileID: 11400000, guid: e2118f6344b32cb45c70ab04bf351927, type: 2}
   cellTypeChoiceOptions: 1
   retireSuctionSeconds: 0
   runtime: {fileID: 11400000, guid: 8d4e8398eedc76c4dadb8604f89b9e1b, type: 2}

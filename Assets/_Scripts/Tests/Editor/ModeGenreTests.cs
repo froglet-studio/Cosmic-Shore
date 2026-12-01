@@ -88,7 +88,7 @@ namespace CosmicShore.Tests
         [TestCase(ScoringMetric.PrismsStolen,      Element.Mass)]   // Hijack - nothing is destroyed to score it
         [TestCase(ScoringMetric.VolumeRemaining,   Element.Mass)]   // Tapestry - the mass you hold standing
         [TestCase(ScoringMetric.PrismsDestroyed,   Element.Space)]  // Rampage, Cleave, Salvo, Wrecking Ball, Harvest
-        [TestCase(ScoringMetric.VolumeDestroyed,   Element.Space)]  // Bloomrush
+        [TestCase(ScoringMetric.VolumeDestroyed,   Element.Space)]
         [TestCase(ScoringMetric.LifeformsKilled,   Element.Space)]  // Wildlife Liberation
         [TestCase(ScoringMetric.Jousts,            Element.Charge)] // Joust
         [TestCase(ScoringMetric.CombatPoints,      Element.Charge)] // Dog Fight, The Bends, Undertow, Broadside
@@ -121,6 +121,7 @@ namespace CosmicShore.Tests
         [TestCase(GameModes.Tollway,   ScoringMetric.Goals,    Element.Mass,  Element.None)]
         [TestCase(GameModes.ScarabScramble, ScoringMetric.Goals, Element.Mass, Element.None)]
         [TestCase(GameModes.BroodRush, ScoringMetric.Goals,    Element.Mass,  Element.Space)]
+        [TestCase(GameModes.Bloomrush, ScoringMetric.Goals,    Element.Mass,  Element.Space)]
         public void Mode_OverridesItsMetricsGenre(GameModes mode, ScoringMetric metric,
                                                   Element expectedPrimary, Element expectedSecondary)
         {
@@ -202,7 +203,8 @@ namespace CosmicShore.Tests
                     Is.EqualTo(GameModes.Scurry)
                       .Or.EqualTo(GameModes.Tollway)
                       .Or.EqualTo(GameModes.ScarabScramble)
-                      .Or.EqualTo(GameModes.BroodRush),
+                      .Or.EqualTo(GameModes.BroodRush)
+                      .Or.EqualTo(GameModes.Bloomrush),
                     $"GameModes.{mode} answers with no metric, so it has a row in ModeGenre that " +
                     "is not in this list. Add it here and to Mode_OverridesItsMetricsGenre, so a " +
                     "shipped card's genre is pinned rather than merely present.");
@@ -233,6 +235,7 @@ namespace CosmicShore.Tests
         [TestCase(GameModes.ScarabScramble, ScoringMetric.Goals,           ArcadeCategory.Party)]
         [TestCase(GameModes.Tollway,        ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
         [TestCase(GameModes.BroodRush,      ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
+        [TestCase(GameModes.Bloomrush,      ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
         [TestCase(GameModes.Rampage,        ScoringMetric.PrismsDestroyed, ArcadeCategory.MassSpace)]
         [TestCase(GameModes.Hijack,         ScoringMetric.PrismsStolen,    ArcadeCategory.MassSpace)]
         [TestCase(GameModes.SkimRace,       ScoringMetric.Crystals,        ArcadeCategory.Time)]

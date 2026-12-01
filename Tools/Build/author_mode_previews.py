@@ -115,14 +115,12 @@ MODES = [
      "an aimed launch across a break. The FLIGHT phase also stands the rings on the cable (same "
      "RaceCourseSource) and starts the pilot on the match's own start line, behind the collar."),
     ("Bloomrush", "Bloomrush", "MinigameBloomrush", "Manta",
-     "Skim the reef, tag wildlife, cash out on a crystal",
-     "VolumeDestroyed",
-     "Rampage's cactus forest referenced outright - the mode itself references the same four "
-     "configs (the Bends precedent), and the forest is identical at every intensity (only the "
-     "crystal ladder and the fuse vary, neither of which a satellite can draw), so the "
-     "intensity list is authored but visually static. Volume destroyed fires solo, so the "
-     "objective COUNTS once a bloom lands; the satellite's own life spawner is suppressed, so "
-     "there is nothing to tag - the reef and the crystals are the taste."),
+     "Lay trail in the nucleus to claim it",
+     "Goals",
+     "Bloomrush's own four reefs (bloomrush_cells.py, Rampage's arena model): the nucleus shrinks "
+     "and the reef thins with intensity. The satellite's own life spawner is suppressed, so no "
+     "brood hatches and the objective stays at 0 - the nucleus, the reef and the crystals are "
+     "the taste."),
     ("Redline", "Redline", "MinigameRedline", "Manta",
      "Lap the circuit flat out",
      "SwitchesThreaded",

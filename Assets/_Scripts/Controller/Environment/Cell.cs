@@ -3734,11 +3734,18 @@ namespace CosmicShore.Gameplay
         /// the spawner otherwise starts when the first crystal registers, which is
         /// during the ready screen). No-op until the cell has post-initialized.
         /// Note: a profile with flora re-runs its initial flora batch on restart -
-        /// intended callers are fauna-only biomes.
+        /// intended callers are fauna-only biomes. The exception is a scored wave clock
+        /// (SpawnProfileSO.ScoredWaveClock, Bloomrush's reefs): only the clock restarts.
         /// </summary>
         public void RestartSpawnerForMode()
         {
             if (!postInitilized || !cellConfigData) return;
+            var profile = cellConfigData.SpawnProfile;
+            if (profile && profile.ScoredWaveClock && activeSpawner is IntensityWiseLifeSpawner waves)
+            {
+                waves.RestartWaveClock(this, runtime, profile);
+                return;
+            }
             StartSpawnerForMode();
         }
 

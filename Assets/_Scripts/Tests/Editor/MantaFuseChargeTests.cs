@@ -11,7 +11,7 @@ namespace CosmicShore.Tests
     /// of a rival, and a petal is a whole unit, too coarse a dial to tune.
     ///
     /// <para>Locks what a generator re-run or a hand edit could silently move: the curve's load-bearing values, that it
-    /// is continuous in Charge, how a mode's override composes with it, and the two shipped assets (the fuse curve on
+    /// is continuous in Charge, and the two shipped assets (the fuse curve on
     /// MantaStingConfig.asset, and the bloom's flat bite on MantaBombDebuffByExplosionEffect.asset).</para>
     /// </summary>
     public class MantaFuseChargeTests
@@ -33,7 +33,6 @@ namespace CosmicShore.Tests
         [TearDown]
         public void Clear()
         {
-            MantaBombRules.FuseSecondsOverride = null;
             if (_config) Object.DestroyImmediate(_config);
         }
 
@@ -69,17 +68,11 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void AModeOverrideReplacesTheRestingLength_AndChargeStillScalesIt()
-        {
-            MantaBombRules.FuseSecondsOverride = 30f;   // Bloomrush's intensity-1 rung
-            Assert.AreEqual(30f, _config.FuseSecondsAtLevel(Rest), 1e-4f, "Charge 0 under the override");
-            Assert.AreEqual(45f, _config.FuseSecondsAtLevel(Full), 1e-4f, "Charge 10 under the override");
-        }
-
-        [Test]
         public void TheFuseNeverRunsShorterThanOneSecond()
         {
-            MantaBombRules.FuseSecondsOverride = 1f;
+            typeof(MantaStingConfigSO).GetField("fuseSeconds", System.Reflection.BindingFlags.Instance |
+                                                              System.Reflection.BindingFlags.NonPublic)
+                                      .SetValue(_config, 1f);
             Assert.AreEqual(1f, _config.FuseSecondsAtLevel(Deficit), 1e-4f,
                 "a 1 s resting fuse at Charge -5 would be 0.75 s; the clamp holds it at 1 s");
         }

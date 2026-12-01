@@ -15,8 +15,8 @@ namespace CosmicShore.Tests
     /// The active set is the contiguous slice <c>ActiveDomains[0..RequestedDomainCount)</c>, so
     /// two pilots on Ruby and Gold widen the count to 3 and leave Jade EMPTY. An empty domain sums
     /// to 0 and used to win every all-zero tie by enum order: a winner with no pilot to name. In
-    /// Bloomrush the controller then found no representative, sent no final results, and the
-    /// timed round restarted.
+    /// Bloomrush (a timed round then) the controller found no representative, sent no final
+    /// results, and the round restarted.
     /// </summary>
     [TestFixture]
     public class ScoringRuleFieldedDomainTests
@@ -53,27 +53,10 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Bloomrush_AllZeroTie_GoesToAFieldedDomain_NotEmptyJade()
+        public void BaseRule_RealLead_StillWins()
         {
-            var rule = MakeRule<BloomrushScoringRuleSO>(ScoringMetric.VolumeDestroyed);
-            var match = MakeMatch(3, ("A", Domains.Ruby, 0f, 0), ("B", Domains.Gold, 0f, 0));
-            Assert.AreEqual(Domains.Ruby, rule.ResolveWinner(match),
-                "Jade has no pilot; the enum-order tie-break must start at the first FIELDED domain");
-        }
-
-        [Test]
-        public void Bloomrush_RealLead_StillWins()
-        {
-            var rule = MakeRule<BloomrushScoringRuleSO>(ScoringMetric.VolumeDestroyed);
+            var rule = MakeRule<RampageScoringRuleSO>(ScoringMetric.VolumeDestroyed);
             var match = MakeMatch(3, ("A", Domains.Ruby, 10f, 0), ("B", Domains.Gold, 40f, 0));
-            Assert.AreEqual(Domains.Gold, rule.ResolveWinner(match));
-        }
-
-        [Test]
-        public void Bloomrush_VolumeTie_BreaksOnFusesBeaten()
-        {
-            var rule = MakeRule<BloomrushScoringRuleSO>(ScoringMetric.VolumeDestroyed);
-            var match = MakeMatch(3, ("A", Domains.Ruby, 20f, 1), ("B", Domains.Gold, 20f, 3));
             Assert.AreEqual(Domains.Gold, rule.ResolveWinner(match));
         }
 

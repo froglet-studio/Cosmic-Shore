@@ -74,7 +74,9 @@ namespace CosmicShore.Data
                 // BOTH. The nucleus claim is won by laying your own mass inside it and taken by
                 // tearing the other side's out, so the mode is a making game and a destroying
                 // game at once and the card says both.
+                // Bloomrush is the Manta's Mass-Space game on the same rule (Docs/ArcadeRestructure/PLAN.md).
                 case GameModes.BroodRush:
+                case GameModes.Bloomrush:
                     primary = Element.Mass;
                     secondary = Element.Space;
                     return true;

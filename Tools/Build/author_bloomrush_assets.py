@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
-"""Author the Bloomrush mode set (GameModes.Bloomrush = 52) — the Manta's party game.
+"""Author the Bloomrush mode set (GameModes.Bloomrush = 52): the Manta's Mass-Space game.
 
-ONE-SHOT donor-clone migration in the author_salvo_assets.py family. It clones
-MinigameBends.unity (chosen for its ARENA: Bends already reuses Rampage's four
-cactus-forest cell configs verbatim, which are exactly Bloomrush's reef — dense
-forest, crystal-scarcity intensity ladder, wildlife climb) and swaps only the mode
-identity: the controller, the turn monitor (point-race → 90 s NetworkTimeBased),
-the scoring rule, and the crystal ladder. Then it registers the mode everywhere a
-mode must be registered (card, live game list, progression unlock, build settings).
+Brood Rush's rule (Docs/ArcadeRestructure/PLAN.md) in four reefs of Bloomrush's own, which bloomrush_cells.py
+derives from Rampage's arena model. It replaced the 90 s hostile-volume race on 2026-12-01.
 
-The clone asserts on the DONOR's exact field blocks, and it is a ONE-SHOT: it runs only
-while MinigameBloomrush.unity does not exist yet. Once the scene is committed the Editor
-owns it (its fileIDs, its Netcode GlobalObjectIdHash values, every later scene edit), so
-the committed scene is ADOPTED as-is (arcade_mode_lib.committed_scene) and the donor
-asserts STAND DOWN when Bends moves on - they print a note and every other check still
-runs (CLAUDE.md "a spent one-shot must STAND DOWN, not abort"). What the gate still
-enforces is that the blocks this script authors - the controller and monitor scripts,
-the controller's field block, the 90 s duration and the crystal ladder - appear
-verbatim in the committed scene, so retuning one here without the scene fails --check
-by name. Do not "fix" the donor asserts to chase Bends; the committed scene is the record.
+The scene is COMMITTED and the Editor owns it (its fileIDs, its GlobalObjectIdHash values, every later edit), so it
+is adopted as-is, never cloned. What this script still owns in it - the controller and its fields, the wave turn
+monitor, the four cells, the crystal ladder - must appear there verbatim, and what was retired must not, so a change
+here without the scene fails --check by name.
 
 Deterministic guids (md5 of a stable name), idempotent, --check compares.
 """
@@ -28,6 +17,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcade_mode_lib as aml  # noqa: E402  - card background + retired-key checks
+import bloomrush_cells  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = "--check" in sys.argv
@@ -43,10 +33,11 @@ RULE_GUID = guid_for("BloomrushScoringRule.asset")
 TOAST_CONFIG_GUID = guid_for("GameToastConfig_Bloomrush.asset")
 
 BLOOMRUSH_CONTROLLER_SCRIPT = "69368ea7f6e0e391ec445493af126df4"
-BLOOMRUSH_RULE_SCRIPT = "a750b5dde5b98470d4e0cc9c58c16ae0"
-BENDS_CONTROLLER_SCRIPT = "94ec6e4a35948f20e999eb581c8637e4"
-BENDS_MONITOR_SCRIPT = "55e3116c4ada864354f5693a022364a9"
-NETWORK_TIME_MONITOR_SCRIPT = "30f5bd573bfc4a29891fc9a175083c37"
+BROOD_RULE_SCRIPT = aml.existing_guid("Assets/_Scripts/Controller/Arcade/Scoring/BroodRushScoringRuleSO.cs")
+WAVE_MONITOR_SCRIPT = aml.existing_guid(
+    "Assets/_Scripts/Controller/Arcade/TurnMonitors/BroodRushWaveTurnMonitor.cs")
+WAVE_EVENT = aml.existing_guid("Assets/_SO_Assets/Cell Data/Event_OnFaunaWaveSpawned.asset")
+NETWORK_TIME_MONITOR_SCRIPT = "30f5bd573bfc4a29891fc9a175083c37"   # retired: must not come back
 SO_ARCADE_GAME_SCRIPT = "fe040efad3307fb449b6b72ad15362da"
 GAME_TOAST_CONFIG_SCRIPT = "86d1715b8f104fcc87cb60e015d4b563"
 MANTA_CLASS_GUID = "b0e6ec5495dbfb6419332830d585f364"
@@ -59,36 +50,14 @@ def sub(t: str, old: str, new: str, label: str) -> str:
 
 
 CONTROLLER_SCRIPT_LINE = "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % BLOOMRUSH_CONTROLLER_SCRIPT
-OLD_CONTROLLER_FIELDS = """  rule: {fileID: 11400000, guid: d17aa51522bc1bedc765900d767f71b5, type: 2}
+CONTROLLER_FIELDS = """  rule: {fileID: 11400000, guid: %s, type: 2}
+  onFaunaWaveSpawned: {fileID: 11400000, guid: %s, type: 2}
   arenaCell: {fileID: 1700000065}
-  firstMilestoneFraction: 0.25
-  secondMilestoneFraction: 0.5
-  progressSampleSeconds: 0.5
-  aiAimRetargetSeconds: 1.25
-  aiAimLeadSeconds: 0.35
-  aiAimBlastReach: 2400
-  aiAimBlastDuration: 2.7
-  aiAimHumanFocus: 3
-  aiAimMaxRange: 2400"""
-NEW_CONTROLLER_FIELDS = """  rule: {fileID: 11400000, guid: %s, type: 2}
-  arenaCell: {fileID: 1700000065}
-  fuseSecondsByIntensity:
-  - 30
-  - 25
-  - 20
-  - 20
-  elementalCrystalCount: 16
-  crystalScatterRadius: 850
-  crystalScatterSeed: 45""" % RULE_GUID
-MONITOR_SCRIPT_LINE = "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % NETWORK_TIME_MONITOR_SCRIPT
-MONITOR_DURATION = "  _updateInterval: 1\n  duration: 90\n"
-OLD_CRYSTAL_LADDER = """  - CrystalsPerPlayer: 2
-    ExtraCrystals: 0
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: 0
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: -1"""
-NEW_CRYSTAL_LADDER = """  - CrystalsPerPlayer: 3
+  aiLayRadiusFraction: 0.7
+  aiLayArriveDistance: 60
+  aiLayRepickSeconds: 5""" % (RULE_GUID, WAVE_EVENT)
+MONITOR_SCRIPT_LINE = "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % WAVE_MONITOR_SCRIPT
+CRYSTAL_LADDER = """  - CrystalsPerPlayer: 3
     ExtraCrystals: 2
   - CrystalsPerPlayer: 2
     ExtraCrystals: 1
@@ -97,40 +66,22 @@ NEW_CRYSTAL_LADDER = """  - CrystalsPerPlayer: 3
 SCENE_REL = "Assets/_Scenes/Multiplayer Scenes/MinigameBloomrush.unity"
 
 
-def clone_scene() -> str:
-    t = open(os.path.join(ROOT, "Assets/_Scenes/Multiplayer Scenes/MinigameBends.unity")).read()
-
-    # Controller identity: BendsController → BloomrushController, and its mode fields.
-    t = sub(t,
-        "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % BENDS_CONTROLLER_SCRIPT,
-        CONTROLLER_SCRIPT_LINE,
-        "controller script")
-    t = sub(t, OLD_CONTROLLER_FIELDS, NEW_CONTROLLER_FIELDS, "controller fields")
-
-    # Turn monitor: the Bends point race becomes the 90-second clock (120 until 2026-10-26). Same GameObject,
-    # same fileID, new class + one new key — the change-type-in-place technique.
-    t = sub(t,
-        "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % BENDS_MONITOR_SCRIPT,
-        MONITOR_SCRIPT_LINE,
-        "monitor script")
-    monitor = re.search(
-        r"(--- !u!114 &1628508337\nMonoBehaviour:\n.*?_updateInterval: 1\n)", t, re.S)
-    assert monitor, "DONOR DRIFT: monitor doc 1628508337 moved"
-    t = t[:monitor.end(1)] + "  duration: 90\n" + t[monitor.end(1):]
-
-    # Crystal ladder: plentiful at intensity 1 (crystals close and constant), contested by
-    # 4 — the Bloomrush spec's own axis, replacing Bends' inherited Rampage scarcity.
-    t = sub(t, OLD_CRYSTAL_LADDER, NEW_CRYSTAL_LADDER, "crystal ladder")
-    return t
+CELL_FILES, CELL_GUIDS, CELL_ERRORS = bloomrush_cells.build(ROOT, guid_for)
+CELL_LIST = "  CellConfigs:\n" + "".join(
+    "  - {fileID: 11400000, guid: %s, type: 2}\n" % g for g in CELL_GUIDS)
 
 
 def build_scene() -> "tuple[str, list[str]]":
-    """The donor clone on first bring-up, the committed scene after - see the module docstring.
-    Returns (scene text, errors naming any authored block the committed scene no longer has)."""
-    return aml.committed_scene(
-        SCENE_REL, clone_scene,
-        authored_blocks=(CONTROLLER_SCRIPT_LINE, NEW_CONTROLLER_FIELDS, MONITOR_SCRIPT_LINE,
-                         MONITOR_DURATION, NEW_CRYSTAL_LADDER))
+    """The committed scene, and an error for every owned block it lost or retired one it still has."""
+    with open(os.path.join(ROOT, SCENE_REL), encoding="utf-8") as fh:
+        scene = fh.read()
+    errors = ["MinigameBloomrush.unity: authored block missing:\n" + block
+              for block in (CONTROLLER_SCRIPT_LINE, CONTROLLER_FIELDS, MONITOR_SCRIPT_LINE, CELL_LIST, CRYSTAL_LADDER)
+              if block not in scene]
+    errors += ["MinigameBloomrush.unity: retired content is back: " + old
+               for old in (NETWORK_TIME_MONITOR_SCRIPT, "fuseSecondsByIntensity", "elementalCrystalCount")
+               if old in scene]
+    return scene, errors
 
 
 SCENE_META = """fileFormatVersion: 2
@@ -166,23 +117,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: %s, type: 3}
   m_Name: BloomrushScoringRule
   m_EditorClassIdentifier:
-  metric: 11
+  metric: 4
   golfRules: 0
-""" % BLOOMRUSH_RULE_SCRIPT
+""" % BROOD_RULE_SCRIPT
 
-# Comeback rate derivation. The comeback reads VolumeDestroyed because it reads what the mode
-# SCORES (ElementalComebackSystem -> ScoringRuleSO.DomainValue; a count deficit against a volume
-# score is uncalibratable). First-pass expected winning VOLUME over a 120 s round: ~300 cactus
-# prisms x 75 volume each (5x5x3 leaf, Rampage's arena) = 22,500; the round is 90 s since
-# 2026-10-26, so three quarters of that, and the rate rises by 4/3 to keep the 2 levels it bought. A quarter-of-expected
-# deficit x rate must buy at least one whole element level (the trap recorded on Dog
-# Fight / Bends / Wildlife Liberation, where re-targeting silently killed the buff); the
-# assert below fails the build rather than trusting the number. Re-derive from the first
-# playtest's real volumes.
-EXPECTED_WINNING_VOLUME = 300 * 75 * 90 // 120
-COMEBACK_RATE = 0.00048
-assert EXPECTED_WINNING_VOLUME / 4 * COMEBACK_RATE >= 1.0, "a quarter-of-expected deficit must buy a whole element level"
-assert EXPECTED_WINNING_VOLUME / 4 * COMEBACK_RATE <= 3.0, "comeback rate overshoots the Dog Fight curve"
+# Comeback: bonusLevels = deficit x rate, read in what the mode scores (broods). A quarter of the target must buy
+# at least one whole element level; at 2, one brood behind buys two. The target is Brood Rush's own setting.
+WAVE_TARGET = 3
+COMEBACK_RATE = 2
+assert 1.0 <= WAVE_TARGET / 4 * COMEBACK_RATE <= 3.0, "comeback rate is off the fleet's curve"
 
 CARD_ASSET = """%%YAML 1.1
 %%TAG !u! tag:unity3d.com,2011:
@@ -201,11 +144,10 @@ MonoBehaviour:
   Mode: 52
   IsMultiplayer: 1
   DisplayName: Bloomrush
-  Description: Mantas only, and nobody has to learn a button. Soar through the reef
-    to arm your bombs, graze wildlife and rival rays to plant them - silently, one
-    bomb per target, first tag takes it - then reach a crystal before the fuses burn
-    down and set the whole board off at once. Biggest bloomed volume in 90 seconds
-    wins it for your domain.
+  Description: Hold the nucleus. Lay trail inside it to claim it, and bloom rival mass
+    out of it - skim the reef to arm your bombs, graze rivals and wildlife to plant
+    them, then reach a crystal to set them all off. Every brood that hatches in your
+    color scores your team a point, and the first team to three wins. Mantas only.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: %(bg)s, type: 3}
@@ -243,6 +185,15 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   gameMode: 52
   toasts:
+  - situation: 40
+    messageTemplate: '<b>{0}</b> brood hatched - {1}/{2}'
+    tintWithDomainColor: 1
+    useDomainColoredNames: 0
+    alpha: 1
+    isIdleHint: 0
+    resetOnSituation: 0
+    idleSeconds: 60
+    repeatWhileIdle: 1
   - situation: 90
     messageTemplate: '<b>{0}</b> KABLOOM - {1} bombs'
     tintWithDomainColor: 1
@@ -253,7 +204,7 @@ MonoBehaviour:
     idleSeconds: 60
     repeatWhileIdle: 1
   - situation: 91
-    messageTemplate: 'Skim the reef to arm - graze anything to tag it - grab a crystal to set them all off'
+    messageTemplate: 'Lay trail in the nucleus to claim it - tag rivals, then grab a crystal to bloom their mass away'
     tintWithDomainColor: 0
     useDomainColoredNames: 0
     alpha: 0.85
@@ -269,6 +220,7 @@ MonoBehaviour:
 def main() -> int:
     scene, scene_errors = build_scene()
     writes = {
+        **CELL_FILES,
         "Assets/_SO_Assets/Game Toasts/GameToastConfig_Bloomrush.asset": TOAST_CONFIG,
         "Assets/_SO_Assets/Game Toasts/GameToastConfig_Bloomrush.asset.meta":
             ASSET_META.format(guid=TOAST_CONFIG_GUID),
@@ -324,7 +276,7 @@ def main() -> int:
         bs2 = sub(bs, anchor, new, "build settings")
         writes["ProjectSettings/EditorBuildSettings.asset"] = bs2
 
-    errors = scene_errors + aml.check_cards(writes)
+    errors = scene_errors + CELL_ERRORS + aml.check_cards(writes)
     if errors:
         print("VALIDATION FAILED - nothing written:\n  " + "\n  ".join(errors))
         return 1
@@ -336,6 +288,7 @@ def main() -> int:
         if have != want:
             drift.append(rel)
             if not CHECK:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
                 open(p, "w").write(want)
     if CHECK:
         if drift:
