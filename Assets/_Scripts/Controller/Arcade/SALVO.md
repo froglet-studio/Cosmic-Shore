@@ -29,6 +29,11 @@
 
 ## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
 
+> **Kit slot (Garrett, 2026-12-01): none of the three core slots.** Every vessel's kit is Charge, Time and ONE
+> Mass-Space game, with a Party game later. Salvo is proposed as the Sparrow's Party candidate, as it stands; the
+> Mass-Space game is proposed on Wildlife Liberation's cages (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`). Nothing is merged or retired until
+> Yash says so.
+
 Read from the code and the assets; nothing here was flown. Scored on the six fun dimensions of
 `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Space row beside the game (unknown counts against).
 

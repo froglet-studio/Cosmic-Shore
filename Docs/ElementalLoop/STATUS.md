@@ -23,7 +23,7 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
 | Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta |
 | Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
-| Sparrow | `b b b` | `b b .` | `- - -` | `b b .` | - | Regatta, BroodRush |
+| Sparrow | `b b b` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
 | Squirrel | `b b b` | `b b .` | `x x x` | `- - -` | Mass | Regatta, BroodRush |
 | Starling | `x x x` | `x x x` | `x x x` | `x x x` | Time, Charge, Mass or Space | - |
 | Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside, BroodRush |
@@ -62,7 +62,7 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Scarab | Scarab Rally | Undertow | Tollway | Wrecking Ball |
 | Serpent | Serpentine | Hood | Hedgerow, Longshot | - |
 | Shrike | Thornline | Larder | Thornbush | Lancefall |
-| Sparrow | Breakwater | Dog Fight | excused | Salvo, Wildlife Liberation |
+| Sparrow | Breakwater | Dog Fight | - | Salvo, Wildlife Liberation |
 | Squirrel | Skim Race | Joust | - | excused |
 | Starling | - | - | - | - |
 | Stoat | Slingshot | Shockfront | excused | Fulmen |

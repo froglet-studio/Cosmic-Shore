@@ -95,7 +95,11 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 | Mass | none | | | | |
 | Space | excused | | | | |
 
-### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass excused (2026-12-01), Space `b b .`
+### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass no game, Space `b b .`
+
+**Kit direction (Garrett, 2026-12-01):** Charge, Time and ONE Mass-Space game, a Party game later. The Sparrow has no
+Mass-Space game yet: Salvo and Wildlife Liberation both score destruction and neither scores Turret Stance. The plan
+is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md` (nothing built; Dolphin, Squirrel and Swordfish go first).
 
 Fun pass on paper for all four games, 2026-12-01 (each game's doc, top section; branch `claude/sparrow-games-5d1f60`).
 
@@ -103,7 +107,7 @@ Fun pass on paper for all four games, 2026-12-01 (each game's doc, top section; 
 |---|---|---|---|---|---|
 | Time | Breakwater (50) | 2-9 / 2-3 | fourteen walled stations in order; time, golf | port 72 / 60 / 50 / 42 u, sharper corners each rung; barriers since 2026-12-01: none / curtains on every second bare leg / curtain, minefield, lock / all six kinds, with ruins and fauna at I4 | `SparrowAIBoostPolicy_Breakwater`, trained, model only; pace by difficulty set 2026-11-17; the course rungs do not slow the AI |
 | Charge | Dog Fight (41) | 2-9 / 2-3 | guns 1 point, rockets 10 / 20 / 30 by how close; first domain to 40 | the Boneyard: 9,043 / 16,100 / 24,807 / 34,654 prisms; I3's team Charge crystals now stand inside the yard (2026-12-01) | hand-set lead pursuit, the same at every lobby level; not editor-verified |
-| Mass | none | | | | |
+| Mass | none: owed as half of the one Mass-Space game (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`) | | | | |
 | Space | Salvo (44) | 2-9 / 2-3 | first domain to destroy 700 hostile prisms; team rocket reload | its own four yards since 2026-12-01: Stockpile / Yard / Lattice / Pickings, 16,698 / 16,100 / 15,424 / 7,404 prisms, hulks 12 / 8 / 3 / 2; omni crystals players + 5 / + 3 / + 1 / + 0 | platform default, hand-set; not editor-verified |
 | Space | Wildlife Liberation (40) | 1-9 / 2-3 | first domain to the kill count | three cages: 9,206 / 12,696 / 13,244 / 13,956 prisms, openings shrink (outer 251 u to 67 u) | hand-set room patrol; not editor-verified |
 
@@ -158,10 +162,11 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 6. Editor check of the trained Skim Race AI.
 
 **Sparrow**
-1. ~~Decide the Mass game.~~ **Decided 2026-12-01 (Yash's working decision, in Garrett's `/approve` queue): no new
-   game.** Breakwater (Time), Dog Fight (Charge) and Salvo with Wildlife Liberation (Space) are a full kit under
-   Garrett's rule of a Time, a Charge and a Mass or Space game. Turret Stance, the Mass verb, waits for the
-   Mass-Space merge (`Docs/ArcadeRestructure/PLAN.md`).
+1. **The Mass-Space game (Garrett, 2026-12-01).** Every vessel's kit is Charge, Time and ONE Mass-Space game, so
+   the Sparrow needs one where Turret Stance and the Pulsefire Cannons both score. This replaces the "no new game"
+   decision recorded here earlier the same day, which is withdrawn (the `loop.json` excuse and the `/approve` entry
+   with it). Proposed in `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`: built on Wildlife Liberation's cages with a nucleus in the core; Salvo
+   becomes the Party candidate. Nothing is merged or retired until Yash says so.
 2. ~~Settle the two map questions.~~ Settled 2026-12-01 (section 1). Left for Garrett: re-cut the Space row, since
    Space below level 5 changes nothing a Sparrow pilot feels.
 3. Person flies abilities and upgrades, then the four games, one fun card each, then I1-I4. What to look for on each

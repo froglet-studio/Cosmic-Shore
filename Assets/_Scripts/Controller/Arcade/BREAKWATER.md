@@ -1353,6 +1353,9 @@ fail). **Not compiled in Unity and not watched in the game.**
 
 ## The ladder, second pass (2026-12-01, elemental loop steps 1 and 2, on paper)
 
+> **Kit slot (Garrett, 2026-12-01): the Sparrow's Time game.** It teaches the Afterburner and the strafing roll and
+> stays; whether the race is fun is a person's flight to answer. The kit plan is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`.
+
 Read from the code, the recorded flights and the headless harness; nothing here was flown. The 2026-11-23 scores
 (`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`) with the ladder re-read:
 

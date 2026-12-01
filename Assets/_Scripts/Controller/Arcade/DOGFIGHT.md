@@ -10,6 +10,9 @@
 
 ## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
 
+> **Kit slot (Garrett, 2026-12-01): the Sparrow's Charge game.** It teaches Skyburst Rockets and stays. The kit plan
+> is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`.
+
 Read from the code, the assets and the recorded flights; nothing here was flown. Scored on the six fun dimensions of
 `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Charge row (Skyburst Rockets) beside the game.
 
