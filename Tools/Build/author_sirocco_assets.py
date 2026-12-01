@@ -144,7 +144,7 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Sirocco.asset", G_AS
              f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(83, "<b>{0}</b> has eroded {1} prisms", tint_domain=1, domain_names=0, every_n=100) +
              lib.toast(126, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
-             lib.toast(127, "Pull the right trigger for Dust mode and skim LOW over the forest", idle=1, idle_seconds=25) +
+             lib.toast(127, "Pull the right trigger for Dust mode and fly down a flue - the dust takes its wall", idle=1, idle_seconds=25) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigSirocco"])
 

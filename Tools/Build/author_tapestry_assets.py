@@ -183,7 +183,7 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Tapestry.asset", G_A
              f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(123, "{0} takes the lead - {1} standing", tint_domain=1, domain_names=0) +
              lib.toast(124, "Mass mode paints a WIDE wake - everything you leave standing is score", idle=1, idle_seconds=20) +
-             lib.toast(125, "Behind? Pull the right trigger for Dust mode and fly over their painting", idle=1, idle_seconds=45) +
+             lib.toast(125, "Pull the right trigger for Dust mode and fly down a spool - the dust steals its cloth", idle=1, idle_seconds=45) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigTapestry"])
 

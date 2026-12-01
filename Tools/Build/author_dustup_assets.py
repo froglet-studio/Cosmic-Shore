@@ -149,7 +149,7 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Dustup.asset", G_ASS
              lib.toast(119, "{0} is a quarter of the way to {2}", tint_domain=1, domain_names=0) +
              lib.toast(120, "{0} is halfway to {2} - {1} dustings", tint_domain=1, domain_names=0) +
              lib.toast(121, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
-             lib.toast(122, "Pull the right trigger for Dust mode - the dust hangs BELOW you, so fly over a rival", idle=1, idle_seconds=25) +
+             lib.toast(122, "Pull the right trigger for Dust mode - the dust hangs BELOW you, so fly over a rival who holds petals", idle=1, idle_seconds=25) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigDustup"])
 
