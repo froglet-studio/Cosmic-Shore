@@ -127,9 +127,9 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
 | Time | Thresher Time (66) | 2-9 / 2-3 | two laps of swinging rings, lead runner; time, golf | the Belfry: hard corners 0 / 1 / 2 / 3 of 8, mouth 96 / 72 / 58 / 46 u, maces, ruins at I4 | `ThresherAIBoostPolicy_ThresherTime`, trained, model only; cruise pace with slings on sharp corners |
-| Charge | Jackstraw (85) | 2-9 / 2-3 | a strike is a point; first domain to 3; golf | stick heap: 408 / 1,122 / 2,114 / 3,566 prisms, danger tips and shielded sticks from I2 | `JackstrawHunter`, hand-set per level, nothing trained; not run in Unity |
-| Mass | Haul (93) | 1-9 / 1-3 | most volume in your colour when the clock ends | bales: 640 / 896 / 2,478 / 3,186 prisms, shielded crust from I3, omni crystals 4 / 3 / 3 / 2 | hand-set steering (haul or raid); not run in Unity |
-| Space | Harvest (88) | 1-9 / 2-3 | first domain to destroy 750 hostile prisms; golf | sheaves: 4,058 / 4,129 / 4,448 / 4,561 prisms; shields from I2, team Space crystals at I3, danger spokes and fauna at I4 | `HarvestReaper`, hand-set per level, nothing trained; not run in Unity |
+| Charge | Jackstraw (85) | 2-9 / 2-3 | a strike is a point; first domain to 3 / 9 / 12 / 15 (per intensity since 2026-12-01: the Charge 5 Magnet arrives at I2); golf | stick heap: 408 / 1,122 / 2,114 / 3,566 prisms, danger tips and shielded sticks from I2 | `JackstrawHunter`, hand-set per level, now runs out after a pass; judged in `thresher_arcade_lab`; not run in Unity |
+| Mass | Haul (93) | 1-9 / 1-3 | most volume in your colour when the clock ends (90 s) | hoops you lap inside with the Winch held (2026-12-01; bales before): 784 / 1,176 / 1,884 / 2,512 prisms in 8 / 12 / 12 / 16 hoops, inner ring shielded from I3, omni crystals 4 / 3 / 3 / 2 | `HaulHauler`: laps each ring with the Winch held; judged in `thresher_arcade_lab` (160-220 prisms a minute); not run in Unity |
+| Space | Harvest (88) | 1-9 / 2-3 | first domain to destroy 600 hostile prisms (750 until 2026-12-01); golf | sheaves: 4,058 / 4,129 / 4,448 / 4,561 prisms; shields from I2, team Space crystals at I3, danger spokes and fauna at I4 | `HarvestReaper`, hand-set per level, longer mow and dive since 2026-12-01; judged in `thresher_arcade_lab` (130-320 prisms a minute at 100 u/s); not run in Unity |
 
 ### Tiger Moth - loop: Time `R b .`, Charge `b b .`, Mass `b b b`, Space `b b b`
 
@@ -171,10 +171,10 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 **Swordfish**: the ordered list is in [`SWORDFISH_COMPLETION.md`](SWORDFISH_COMPLETION.md) section 5. Second edition, 2026-11-27: all four games now compile, pass their tests and play I1-I4 all-AI in Unity; what is left is a person flying them and five decisions.
 
 **Thresher**
-1. Compile and run Jackstraw, Haul and Harvest in the editor: none has been run in Unity.
+1. Run Jackstraw, Haul and Harvest in the editor: none has been run in Unity (they compile there). The 2026-12-01 fun pass (`claude/thresher-games-c273fc`) reshaped Haul's field and its AI, gave Jackstraw's AI a run-out and a per-intensity target, and retuned Harvest's AI and target, all from a headless lab (`Tools/Build/thresher_arcade_lab`); the four checklist entries dated 2026-12-01 are the editor steps.
 2. One all-AI match per rung in each, at clock 1x.
-3. AI for Charge, Mass and Space through loop step 3 (all hand-set; no judge exists for Jackstraw or Harvest).
-4. Person flies abilities and upgrades, four fun cards, then I1-I4. Targets (3 strikes, 750 prisms) are unplayed guesses.
+3. AI for Charge, Mass and Space through loop step 3 (all hand-set; the lab judges all three now, in open water, with a simple hull).
+4. Person flies abilities and upgrades, four fun cards, then I1-I4. Targets (3 / 9 / 12 / 15 strikes, 600 prisms) are unplayed, set from the lab. Open question for Garrett: the Charge 5 Magnet in Jackstraw at I2 and up (`JACKSTRAW.md`, Fun pass).
 5. Editor soak of the trained Thresher Time AI.
 
 **Tiger Moth**

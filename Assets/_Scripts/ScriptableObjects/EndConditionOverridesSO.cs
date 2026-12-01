@@ -157,7 +157,7 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>Harvest hostile-prism target used when <see cref="harvestPrismTarget"/> is 0. The Thresher's
         /// sheaves never grow back, so three domains' worth of it must fit in the smallest field (the generator,
         /// author_harvest_assets.py, asserts it); Wrecking Ball's 650 is the nearest played number.</summary>
-        public const int DefaultHarvestPrismTarget = 750;
+        public const int DefaultHarvestPrismTarget = 600;
         /// <summary>Shatterplane prism target used when <see cref="shatterplanePrismTarget"/> is 0 and the rung authors
         /// nothing. Hostile prisms a DOMAIN breaks (the neutral plates), summed across its pilots (ShatterplaneScoringRuleSO,
         /// Rampage's rule). An ESTIMATE pending a timed match: about 30% of a rung's breakable plate mass
@@ -716,6 +716,11 @@ namespace CosmicShore.ScriptableObjects
                  "a rival hull is one strike, summed across the domain's pilots. 0 = default (3).")]
         [Min(0)] public int jackstrawStrikeTarget = 3;
 
+        [Tooltip("Jackstraw: per-INTENSITY override of the target above - element 0 is intensity 1. Empty, a 0 " +
+                 "entry or a missing rung falls back to the scalar. From intensity 2 every hull starts at Charge 5, " +
+                 "whose Magnet draws the ball onto a rival, so strikes come far faster there (JACKSTRAW.md).")]
+        public List<int> jackstrawStrikeTargetByIntensity = new() { 3, 9, 12, 15 };
+
         [Tooltip("Riposte: STRIKES a DOMAIN needs to win (race to N). A Swordfish sword hit on a rival hull is one " +
                  "strike, summed across the domain's pilots. 0 = default (6).")]
         [Min(0)] public int riposteStrikeTarget = 6;
@@ -765,8 +770,8 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Harvest: hostile prisms (other domains' sheaves and neutral ones, rival trails, fauna) a DOMAIN " +
                  "must destroy between them to win (race to N) - with the Thresher's chain, ball or blast; your own " +
-                 "colour never counts. 0 = default (750).")]
-        [Min(0)] public int harvestPrismTarget = 750;
+                 "colour never counts. 0 = default (600).")]
+        [Min(0)] public int harvestPrismTarget = 600;
         [Tooltip("Shatterplane: hostile PRISMS a DOMAIN must break to win (race to N), the Brittle Star's space game. The " +
                  "plates are neutral, so every plate tile a round, a cord or a ring breaks counts; ribs and screens never " +
                  "break. 0 = default (1600).")]
@@ -973,6 +978,7 @@ namespace CosmicShore.ScriptableObjects
         [FormerlySerializedAs("serpentGulagSnipeTargetBuild")]
         [Min(0)] public int serpentHoodSnipeTargetBuild = 3;
         [Min(0)] public int jackstrawStrikeTargetBuild = 3;
+        [HideInInspector] public List<int> jackstrawStrikeTargetByIntensityBuild = new() { 3, 9, 12, 15 };
         [Min(0)] public int riposteStrikeTargetBuild = 6;
         [Min(0)] public int bullrushGoreTargetBuild = 5;
         [Min(0)] public int windrowRoundSecondsBuild = 90;
@@ -985,7 +991,7 @@ namespace CosmicShore.ScriptableObjects
         [Min(0)] public int fulmenPrismTargetBuild = 1200;
         [Min(0)] public int railrushHitTargetBuild = 20;
         [Min(0)] public int standoffBlastTargetBuild = 10;
-        [Min(0)] public int harvestPrismTargetBuild = 750;
+        [Min(0)] public int harvestPrismTargetBuild = 600;
         [Min(0)] public int shatterplanePrismTargetBuild = 1600;
         [HideInInspector] public List<int> shatterplanePrismTargetByIntensityBuild = new() { 1600, 1600, 2000, 1000 };
         [Min(0)] public int stingherdStingTargetBuild = 12;
@@ -1416,6 +1422,20 @@ namespace CosmicShore.ScriptableObjects
         public int GetJackstrawStrikeTarget() =>
             jackstrawStrikeTarget > 0 ? jackstrawStrikeTarget : DefaultJackstrawStrikeTarget;
 
+        /// <summary>
+        /// Jackstraw target for a given INTENSITY (1-based), falling back to <see cref="GetJackstrawStrikeTarget()"/>
+        /// for an empty list, a 0 entry or a missing rung. Resolved on the server
+        /// (<c>JackstrawStrikeTurnMonitor</c>) and replicated, so clients never read it.
+        /// </summary>
+        public int GetJackstrawStrikeTarget(int intensity)
+        {
+            if (jackstrawStrikeTargetByIntensity == null || jackstrawStrikeTargetByIntensity.Count == 0)
+                return GetJackstrawStrikeTarget();
+            int i = Mathf.Clamp(intensity - 1, 0, jackstrawStrikeTargetByIntensity.Count - 1);
+            int v = jackstrawStrikeTargetByIntensity[i];
+            return v > 0 ? v : GetJackstrawStrikeTarget();
+        }
+
         /// <summary>Riposte strike target ("first domain to N strikes"): the configured value when &gt; 0, otherwise
         /// <see cref="DefaultRiposteStrikeTarget"/>. Compared against a DOMAIN's summed CombatPoints.</summary>
         public int GetRiposteStrikeTarget() =>
@@ -1830,6 +1850,7 @@ namespace CosmicShore.ScriptableObjects
                 GameModes.Undertow                  => undertowPointTarget > 0 ? undertowPointTarget : DefaultUndertowPointTarget,
                 GameModes.Dustup                    => GetDustupPointTarget(),
                 GameModes.SerpentHood              => GetSerpentHoodSnipeTarget(),
+                // Scalar only, as for Cleave and Shatterplane: the real answer is per-intensity (GetJackstrawStrikeTarget(int)).
                 GameModes.Jackstraw                 => GetJackstrawStrikeTarget(),
                 GameModes.Riposte                   => GetRiposteStrikeTarget(),
                 GameModes.Bullrush                  => GetBullrushGoreTarget(),
@@ -1952,6 +1973,7 @@ namespace CosmicShore.ScriptableObjects
             dustupPointTarget == dustupPointTargetBuild &&
             serpentHoodSnipeTarget == serpentHoodSnipeTargetBuild &&
             jackstrawStrikeTarget == jackstrawStrikeTargetBuild &&
+            SameInts(jackstrawStrikeTargetByIntensity, jackstrawStrikeTargetByIntensityBuild) &&
             riposteStrikeTarget == riposteStrikeTargetBuild &&
             bullrushGoreTarget == bullrushGoreTargetBuild &&
             windrowRoundSeconds == windrowRoundSecondsBuild &&
@@ -2052,6 +2074,7 @@ namespace CosmicShore.ScriptableObjects
             dustupPointTarget = dustupPointTargetBuild;
             serpentHoodSnipeTarget = serpentHoodSnipeTargetBuild;
             jackstrawStrikeTarget = jackstrawStrikeTargetBuild;
+            jackstrawStrikeTargetByIntensity = CopyInts(jackstrawStrikeTargetByIntensityBuild);
             riposteStrikeTarget = riposteStrikeTargetBuild;
             bullrushGoreTarget = bullrushGoreTargetBuild;
             windrowRoundSeconds = windrowRoundSecondsBuild;
@@ -2153,6 +2176,7 @@ namespace CosmicShore.ScriptableObjects
             dustupPointTargetBuild = dustupPointTarget;
             serpentHoodSnipeTargetBuild = serpentHoodSnipeTarget;
             jackstrawStrikeTargetBuild = jackstrawStrikeTarget;
+            jackstrawStrikeTargetByIntensityBuild = CopyInts(jackstrawStrikeTargetByIntensity);
             riposteStrikeTargetBuild = riposteStrikeTarget;
             bullrushGoreTargetBuild = bullrushGoreTarget;
             windrowRoundSecondsBuild = windrowRoundSeconds;

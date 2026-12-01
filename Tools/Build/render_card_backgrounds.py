@@ -851,8 +851,8 @@ CAMERAS = {
     # Gorge: Chum's reef from the other side, a little higher, so the two cards read apart; the ridden creature
     # sucking the near shoal into its mouth (the meal, what scores) sits on it.
     "Gorge": (212, 18, 0.7, 46),
-    # Haul: close beside one bale of the I2 field, so its shells fill the plate with hauled bales of every colour behind,
-    # and the Jade ball on its chain swinging through it (the steal, what scores) sits on its near half.
+    # Haul: close beside one hoop of the I2 field, so its rings fill the plate with hauled hoops of every colour behind,
+    # and the Jade ball riding its inner ring (the steal, what scores) sits on its near arc.
     "Haul": (34, 12, 0.7, 46),
     # Hedgerow: close beside one hedge of the I2 field, side-on to its approach, so the hedge runs across the plate and
     # the Jade seed wall eating along it (the steal, what scores) stands in its middle with the stopped Serpent behind.
@@ -1527,17 +1527,20 @@ def recipe(stem, card_path, pal, ends):
         nucleus()
     elif s == "Haul":
         # MODEL tier: the cell grows nothing, so the card draws what the mode LAYS there at this intensity - HaulField's
-        # bales on Chum's reef geometry (the rung read off HaulField.cs, the constants off ChumReef.cs) - part-hauled:
-        # some bales already wear a domain's colour (a hoard), the rest are still no team's.
+        # hoops (the rung and every constant read off HaulField.cs) - part-hauled: some hoops already wear a domain's
+        # colour (a hoard), the rest are still no team's.
         tier = "MODEL"
         rng = Rng(stable_seed(s))
-        reef_cs = read(ROOT / "Assets/_Scripts/Controller/Arcade/Chum/ChumReef.cs")
         field_cs = read(ROOT / "Assets/_Scripts/Controller/Arcade/Haul/HaulField.cs")
-        size = float(re.search(r"public const float PrismSize = ([\d.]+)f;", reef_cs).group(1))
-        spacing = float(re.search(r"public const float Spacing = ([\d.]+)f;", reef_cs).group(1))
-        rungs = re.findall(r"(\d|_) => new ChumReef\.Rung\((\d+), (\d+), ([\d.]+)f, (true|false)\)", field_cs)
-        _, bales, shells, band, crusted = rungs[min(INTENSITY - 1, len(rungs) - 1)]
-        bales, shells, band, crusted = int(bales), int(shells), float(band), crusted == "true"
+
+        def haul_const(name):
+            return float(re.search(rf"\b{name} = ([\d.]+)f", field_cs).group(1))
+
+        size, spacing, inner_ring = haul_const("PrismSize"), haul_const("RingSpacing"), haul_const("InnerRadius")
+        clear_nucleus, clear_membrane = haul_const("NucleusClearance"), haul_const("MembraneClearance")
+        rungs = re.findall(r"(\d|_) => new Rung\((\d+), (\d+), ([\d.]+)f, (true|false)\)", field_cs)
+        _, hoops, rings, band, rind = rungs[min(INTENSITY - 1, len(rungs) - 1)]
+        hoops, rings, band, rind = int(hoops), int(rings), float(band), rind == "true"
 
         def fib(i, n):
             y = 1 - 2 * (i + 0.5) / max(1, n)
@@ -1545,10 +1548,12 @@ def recipe(stem, card_path, pal, ends):
             th = i * 2.39996323
             return [ring * math.cos(th), y, ring * math.sin(th)]
 
-        reach = shells * spacing + size
-        inner, outer = nuc + reach, max(nuc + reach, R - reach)
+        reach = inner_ring + (rings - 1) * spacing + size
+        inner = nuc + clear_nucleus
+        farthest = max(reach + 1, R - clear_membrane)
+        outer = max(inner, math.sqrt(farthest * farthest - reach * reach))
         radius = inner + (outer - inner) * band
-        centres = [v_mul(fib(k, bales), radius) for k in range(bales)]
+        centres = [v_mul(fib(k, hoops), radius) for k in range(hoops)]
         az = math.radians(cam["azimuth"])
         toward = [math.sin(az), 0.2, math.cos(az)]
         near = min(centres, key=lambda c: abs(v_dot(v_norm(c), v_norm(toward))) - 0.3 * v_norm(c)[1])
@@ -1556,22 +1561,28 @@ def recipe(stem, card_path, pal, ends):
         rows = []
         for idx, c in enumerate(centres):
             dom = BLUE if c is near else hoards.get(idx, BLUE)
-            rows.append(prism(c, [0, 0, 1], [0, 1, 0], [size] * 3, dom))
-            for sh in range(1, shells + 1):
-                n = max(6, int(math.floor(4 * math.pi * sh * sh + 0.5)))
-                kind = SHIELDED if (crusted and sh == shells) or dom != BLUE else PLAIN
+            axis = v_norm(c)
+            u = v_norm(v_cross(axis, [0, 1, 0] if abs(axis[1]) < 0.9 else [1, 0, 0]))
+            v = v_cross(axis, u)
+            swept = v_mul(v_norm(v_cross([0, 1, 0], c)), -1.0)   # the side toward the camera
+            for ring in range(rings):
+                rho = inner_ring + ring * spacing
+                n = int(math.floor(2 * math.pi * rho / spacing + 0.5))
+                phase = (ring & 1) * math.pi / n
+                kind = SHIELDED if (rind and ring == 0) or dom != BLUE else PLAIN
                 for k in range(n):
-                    pos = v_add(c, v_mul(fib(k, n), sh * spacing))
+                    a = phase + 2 * math.pi * k / n
+                    radial = v_add(v_mul(u, math.cos(a)), v_mul(v, math.sin(a)))
                     d = dom
-                    if c is near and v_dot(v_sub(pos, c), v_norm(v_cross([0, 1, 0], c))) < 0:
-                        d = JADE                     # the half the ball has already swept is Jade
-                    rows.append(prism(pos, [0, 0, 1], [0, 1, 0], [size] * 3, d, kind))
+                    if c is near and ring == 0 and v_dot(radial, swept) > 0:
+                        d = JADE                     # the arc of the inner ring the ball has already ridden is Jade
+                    rows.append(prism(v_add(c, v_mul(radial, rho)), axis, radial, [size] * 3, d, kind))
         layers.append({"kind": "prisms", "rows": rows})
         scene = read(next((ROOT / "Assets/_Scenes").rglob("MinigameHaul.unity")))
         extras = [int(x) for x in re.findall(r"ExtraCrystals: (\d+)", scene.split("crystalCountByIntensity:")[1])[:4]]
         for k in range(extras[min(INTENSITY - 1, len(extras) - 1)]):
             crystal(v_mul(rng.unit(), nuc * 0.6 * rng.u() ** 0.33), R * 0.02, (0.55, 1.2, 0.25))
-        stage["haul"] = {"bale": near, "reach": reach}
+        stage["haul"] = {"bale": near, "reach": reach, "ring": inner_ring}
         nucleus()
     elif s == "Hedgerow":
         # MODEL tier: the cell grows nothing, so the card draws what the mode LAYS there at this intensity -
@@ -1881,7 +1892,7 @@ def recipe(stem, card_path, pal, ends):
     elif s == "Haul":
         ha = stage.get("haul")
         cam["target"] = list(ha["bale"])
-        cam["radius"] = ha["reach"] * 5.0
+        cam["radius"] = ha["reach"] * 2.2
         stage.update({"centre": cam["target"], "radius": cam["radius"] * 0.9})
     elif s == "Hedgerow":
         hg = stage.get("hedgerow")
@@ -2351,20 +2362,19 @@ def accents(s, layers, stage, cam, pal, R, card_path):
                 streak(p, v_sub(hit, shooter), 18.0, RUBY)
             stage["vessels"] = vessels([(JADE, 0.3, 6, 320, 15), (RUBY, 0.35, -8, 160, 25), (GOLD, 0.5, 12, 250, 25)])
     elif s == "Haul":
-        # The steal: a Jade Thresher's ball in the middle of its swing through the bale (a glow in the domain's lit
-        # colour - Mass Mode never shows red), its chain back to the hull, the swept half of the bale already Jade.
+        # The steal: a Jade Thresher lapping INSIDE the near hoop with its Winch held, its ball riding the inner ring
+        # (a glow in the domain's lit colour - Mass Mode never shows red), the arc behind it already Jade.
         ha = stage.pop("haul", None)
         if ha:
-            bale, reach = ha["bale"], ha["reach"]
-            side = v_mul(v_norm(v_cross([0, 1, 0], bale)), -1.0)   # the swept (Jade) half, toward the camera
-            ball = v_add(bale, v_mul(side, reach * 0.9))
-            glow(ball, reach * 0.18, JADE, 1.4, 0.8)
-            hull = v_add(ball, v_add(v_mul(side, reach * 3.2), v_mul(v_norm(bale), reach * 1.5)))
-            for k in range(1, 12):
-                t = k / 12
-                sag = math.sin(math.pi * t) * reach * 0.4
-                p = v_add(v_add(ball, v_mul(v_sub(hull, ball), t)), [0, -sag, 0])
-                glow(p, reach * 0.04, JADE, 1.0, 0.7)
+            hoop, reach, ring = ha["bale"], ha["reach"], ha["ring"]
+            side = v_mul(v_norm(v_cross([0, 1, 0], hoop)), -1.0)   # the swept (Jade) arc, toward the camera
+            ahead = v_norm(v_cross(v_norm(hoop), side))             # the way the lap runs
+            ball = v_add(hoop, v_mul(side, ring))
+            glow(ball, reach * 0.06, JADE, 1.4, 0.8)
+            hull = v_add(hoop, v_add(v_mul(side, ring - 21.0), v_mul(ahead, 12.0)))
+            for k in range(1, 8):
+                p = v_add(ball, v_mul(v_sub(hull, ball), k / 8))
+                glow(p, reach * 0.012, JADE, 1.0, 0.7)
             stage["vessels"] = vessels([(JADE, 0.5, 6, 320, 15), (RUBY, 0.62, -8, 160, 25), (GOLD, 0.7, 12, 250, 25)])
     elif s == "Longshot":
         # The shot: a Jade Serpent behind the run's near end, its round a line of glow down the run's axis, and the
