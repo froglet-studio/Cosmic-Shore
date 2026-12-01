@@ -117,10 +117,10 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
-| Time | Spearline (96) | 4 / 2-3 | five laps, sealed rings count only through a cut hole; time, golf | seals a lap 2 / 3 / 4 / 5, armour none / 120 / 180 / 240 deg; garden: fuel hedges at I1, pillars and danger by I4, ruins at I4 | trained boost policy + coach; judged headless; raced in Unity before the garden |
-| Charge | Riposte (97) | 4 / 2-3 | six strikes win; golf | the Lists: 480 / 1,110 / 2,090 / 3,410 prisms | `RiposteDuelist`, hand-set; judged headless; a human seat the AI holds now duels too (`126073453e`); not watched |
-| Mass | Palisade (98) | 4 / 2-3 | most standing volume when the clock ends; re-judged 2026-11-27: Afterimage is about 90% of the score (`07ada7c6bf`) | picket lanes, frames, rubble: 78 / 57 / 38 / 38 arena prisms, more shielded and danger each rung; crystals 24 / 16 / 10 / 6 | sword hand trained 2026-11-19; re-judged headless with the arena 2026-11-27; never run in Unity |
-| Space | Cleave (39) | 4 / 2-3 | first domain to cut 300 / 400 / 550 / 600 prisms (`a7a530d779`, aimed at a 90 s match); golf | Panes / Swell / Cage / Twistbands, with lances | ran all four rungs in Unity at 1x on the OLD targets (280 / 208 / 161 / 152 s); not re-run on the new ones |
+| Time | Spearline (96) | 4 / 2-3 | five laps, sealed rings count only through a cut hole; time, golf | seals a lap 2 / 3 / 4 / 5, armour none / 120 / 180 / 240 deg; garden: fuel hedges at I1, pillars and danger by I4, ruins at I4 | trained boost policy + coach; raced I1-I4 in Unity with the garden (130 / 133 / 118 / 141 s); ladder flat |
+| Charge | Riposte (97) | 4 / 2-3 | six strikes win; golf | the Lists: 480 / 1,110 / 2,090 / 3,410 prisms | `RiposteDuelist`, hand-set; judged headless; a human seat the AI holds now duels too; I1-I4 played in Unity 2v2 (`34e1b0cfb4`); not watched |
+| Mass | Palisade (98) | 4 / 2-3 | most standing volume when the clock ends; re-judged 2026-11-27: Afterimage is about 90% of the score (`07ada7c6bf`) | picket lanes, frames, rubble: 78 / 57 / 38 / 38 arena prisms, more shielded and danger each rung; crystals 24 / 16 / 10 / 6 | sword hand trained 2026-11-19; re-judged headless with the arena and played I1-I4 in Unity 2026-11-27 (`46c85ba2ed`) |
+| Space | Cleave (39) | 4 / 2-3 | first domain to cut 165 / 235 / 550 / 600 prisms (`1de131d837`, aimed at a 90 s match); golf | Panes / Swell / Cage / Twistbands, with lances | all four rungs in Unity at 1x: 165 / 154 / 110 / 94 s on 300 / 400 / 550 / 600; I1-I2 not re-played on 165 / 235 |
 
 ### Thresher - loop: Time `b b b`, Charge `b b .`, Mass `b b .`, Space `b b .`
 
@@ -168,7 +168,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 3. Person flies abilities and upgrades, fun cards for The Bends and Rampage, then I1-I4.
 4. Editor check of the trained Switchback and Rampage AIs.
 
-**Swordfish**: the ordered list is in [`SWORDFISH_COMPLETION.md`](SWORDFISH_COMPLETION.md) section 6. First: compile, then one all-AI match per rung in Spearline, Riposte and Palisade, and Cleave again on its new targets.
+**Swordfish**: the ordered list is in [`SWORDFISH_COMPLETION.md`](SWORDFISH_COMPLETION.md) section 5. Second edition, 2026-11-27: all four games now compile, pass their tests and play I1-I4 all-AI in Unity; what is left is a person flying them and five decisions.
 
 **Thresher**
 1. Compile and run Jackstraw, Haul and Harvest in the editor: none has been run in Unity.

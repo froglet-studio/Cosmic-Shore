@@ -455,7 +455,7 @@
    "owner": "Garrett",
    "date": "2026-11-02",
    "words": "these sort of features are disruptive to the players sense of their reference frame, position, speed, etc. Our game is truly 3d and usually does its best to not have an 'up' ... we do things to help players, but we can't do things like drift displacement that hinder them.",
-   "rule": "A drift, or any camera-feel effect, never displaces the hull on screen: the camera may rumble or tilt a few degrees, but the hull keeps its screen position so the pilot's read of reference frame, position and speed is never hindered.",
+   "rule": "A drift, or any camera-feel effect, barely displaces the hull on screen: the camera may rumble or tilt a few degrees, and a drift keeps at most a tenth of its G lag (Garrett 2026-12-01: the Squirrel's drift shift cut to 10%), so the pilot's read of reference frame, position and speed is never hindered.",
    "source": {
     "file": "Docs/CAMERA_FEEL.md",
     "line": 10

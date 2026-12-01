@@ -85,6 +85,9 @@ namespace CosmicShore.UI
         int _dominant = -1;                              // 0/1/2 or -1 (none)
         float _spawnCycle;                               // 0..1 progress toward next fauna spawn
         float[] _thresholdFracs = System.Array.Empty<float>(); // phase enter thresholds / RabidEnter (ascending)
+        bool _frenzy;                                    // the cell is in a Frenzy: the timer ring turns danger
+        Color _dangerColor;                              // the colour set's danger colour (alpha 0: none authored)
+        float _pulse = 1f;                               // the Frenzy pulse's brightness, 1 at the top
 
         /// <summary>
         /// Push the live gauge state. Rebuilds the mesh only when something changed
@@ -97,9 +100,24 @@ namespace CosmicShore.UI
         /// </summary>
         public void SetState(float fillJade, float fillRuby, float fillGold,
                              Color cJade, Color cRuby, Color cGold, int dominant,
-                             float spawnCycle, float[] thresholdFracs)
+                             float spawnCycle, float[] thresholdFracs) =>
+            SetState(fillJade, fillRuby, fillGold, cJade, cRuby, cGold, dominant, spawnCycle, thresholdFracs,
+                     false, default, 1f);
+
+        /// <summary>
+        /// <inheritdoc cref="SetState(float, float, float, Color, Color, Color, int, float, float[])"/>
+        /// <para>While <paramref name="frenzy"/>, the timer ring is drawn in <paramref name="dangerColor"/> (the colour
+        /// set's danger colour; alpha 0 keeps the dominant domain's) at <paramref name="pulse"/> brightness, so the
+        /// Frenzy reads by brightness as well as by hue.</para>
+        /// </summary>
+        public void SetState(float fillJade, float fillRuby, float fillGold,
+                             Color cJade, Color cRuby, Color cGold, int dominant,
+                             float spawnCycle, float[] thresholdFracs,
+                             bool frenzy, Color dangerColor, float pulse)
         {
             bool changed =
+                _frenzy != frenzy ||
+                (frenzy && (_dangerColor != dangerColor || !Approximately(_pulse, pulse))) ||
                 !Approximately(_fill[0], fillJade) ||
                 !Approximately(_fill[1], fillRuby) ||
                 !Approximately(_fill[2], fillGold) ||
@@ -114,6 +132,9 @@ namespace CosmicShore.UI
             _domainColor[0] = cJade; _domainColor[1] = cRuby; _domainColor[2] = cGold;
             _dominant = dominant;
             _spawnCycle = spawnCycle;
+            _frenzy = frenzy;
+            _dangerColor = dangerColor;
+            _pulse = pulse;
             CopyThresholds(thresholdFracs);
             SetVerticesDirty();
         }
@@ -200,6 +221,12 @@ namespace CosmicShore.UI
             if (cycle > 0.001f)
             {
                 Color arcColor = (_dominant >= 0 && _dominant < 3) ? _domainColor[_dominant] : neutralCenterColor;
+                // A Frenzy: the danger colour (Fire), pulsing - and pulsing even where a palette authors none.
+                if (_frenzy)
+                {
+                    if (_dangerColor.a > 0f) arcColor = new Color(_dangerColor.r, _dangerColor.g, _dangerColor.b, arcColor.a);
+                    arcColor = new Color(arcColor.r * _pulse, arcColor.g * _pulse, arcColor.b * _pulse, arcColor.a);
+                }
                 AddRingArc(vh, c, ringOuter, ringInner, 0f, cycle, segs, arcColor);
             }
         }

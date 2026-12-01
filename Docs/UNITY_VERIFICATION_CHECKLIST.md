@@ -65,6 +65,25 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Missions cell rules: per-domain Frenzy, no healing in a Frenzy, nucleus colours, 120 s fauna (`cece/charming-darwin-50akla`, 2026-12-01, Garrett) — NOT EDITOR-VERIFIED
+
+`Assets/_SO_Assets/Toys/MissionCellRules.asset` (a `CellRuleSetSO`, on `Voyage.asset`'s `cellRules`) is laid over
+every cell while `VoyageHarbour` stands (`Cell.SetModeRules`); freestyle and arcade keep the platform rules. Verified
+here: reference compile (player + editor configs, 0 errors in changed files) and the pure rules run outside Unity (162
+assertions, negative control caught). Not run: the NUnit suite (`MissionFrenzyRulesTests`) and anything in a scene.
+
+- [ ] Run EditMode tests `MissionFrenzyRulesTests` and `CellPhaseRulesTests`: all green.
+- [ ] Voyage: lay one domain's mass in a cell until its wedge on the pause hex reaches the centre: the cell enters
+      Frenzy then (not earlier from the three domains summed). Destroy or steal it back under the exit: the Frenzy ends.
+- [ ] Voyage, Ark inside its own held nucleus during a Frenzy: no plate regrows and the HUD's healing mark is off; it
+      resumes when the Frenzy ends. Same on an Ark escort leg (the run's `RegrowOverride` path).
+- [ ] The nucleus wears the claimant's domain colour, eases between colours, turns the danger colour (Fire) and pulses
+      in a Frenzy, and returns to its authored colours unclaimed. The pause hex's timer ring turns danger and pulses with it.
+      Check in Deuteranopia and Achromatopsia: the pulse alone reads as Frenzy.
+- [ ] Fauna: the timer ring takes 120 s a lap; each wave lands over about 0.75 s (no single-frame spike in the
+      Profiler at the tick); populations stay at or under each species' MaxLivePopulation.
+- [ ] Freestyle (Toybox) after leaving a voyage: nucleus authored colours, the old fauna cadence, whole-cell Frenzy.
+
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
@@ -27318,6 +27337,10 @@ Time this mode's AI at 1x.
 
 Machine side done: `SpearlineGardenTests` 8 of 8 headless, compiles in the editor, the headless ladder judge finished
 24 of 24 (Legendary 141 / 143 / 139 / 154 s, `SPEARLINE.md` 2b). Not flown in the editor.
+2026-11-27, open editor 6000.3.17f1, Ys-bleeding-edge at 0cb1aedaac: `SpearlineSealsTests`, `SpearlineRuinsTests` and
+`SpearlineGardenTests` 33 of 33 pass. AI races with the garden, 4 Swordfish AI seats, clock 1x, each ended with a winner:
+I1 129.6 s, I2 133.1 s (274 garden parts, fps mean 56, min 32), I3 118.0 s (410 parts, fps mean 57, min 41), I4 140.6 s.
+No garden part missing or off place. One boot error each, `[LaunchFlags] ... NotFound` (the backend flags). Not flown by a person.
 
 - [ ] I1: a stroke into a fuel hedge refills the ramp and you feel the speed; the hull alone passes the hedges clean.
 - [ ] I2-I4: a pillar before a seal makes you choose a dodge or a cut, and costs time either way, never a trap.
@@ -27791,7 +27814,7 @@ Two console-error fixes from the daily sweep (`Docs/Reports/BUG_HUNT.md` section
 (the AI detours for its team's I3 Mass crystals, `PalisadeController.TryNearestCrystal`; `PalisadeLadderTests`) was
 not compiled: no Unity, Amoebius or reference compile ran. `author_palisade_assets.py --check` passes.
 
-- [ ] The project compiles and `PalisadeLadderTests` (7 tests) pass.
+- [x] The project compiles and `PalisadeLadderTests` (7 tests) pass (the open editor, 6000.3.17f1, 2026-11-27).
 - [ ] Palisade loads from its arcade card at I1 with two teams; the hint toast shows once; at 90 s the board shows
       each pilot's volume and prisms and names a winner.
 - [ ] I1: energize and let go. The afterimages count in the score, and a lit run through a rival's wall cuts it and
@@ -27832,6 +27855,11 @@ is still open too.
       creatures)?
 - [x] AI seats at I1-I4, one match each with the AI on every seat: a team reaches its target on every rung (times
       above). Holding each station until arrival made every rung run past 600 s, so it was reverted.
+- [x] The 90-second targets (300 / 400 / 550 / 600), played 2026-11-27 at x1 with the AI on all 4 seats: 165 / 154 /
+      110 / 94 game seconds, every match to a winner, no match errors. `CleaveLadderTests` 21/21 and
+      `SwordfishLevelFiveGateTests` 3/3 in the same editor. I1 and I2 are still slower than the ~90 s aim.
+- [ ] I1 and I2 at 165 / 235 (scaled by 90 / their time, comeback rate 0.0158 -> 0.025): re-play both at x1 with the
+      AI on all 4 seats; each should end near 90 s. `ShippedTargets_AreTheNinetySecondOnes` was edited, not re-run.
 - [ ] Watch an AI at I1 and I2: does it cross the 2,160 arena or meander at the edge (a new station every 2 s)? At
       I3, does it turn into the cage for its team's crystal and come back out, with none left circling one?
 - [ ] A person's call on pace: the AI takes 307-465 s against a ~90 s aim (the lances did not change that), and the
@@ -27921,7 +27949,14 @@ clock 1x, why the editor's matches are shorter than the judge's, and nobody has 
 (`bash Tools/Build/palisade_harness/run.sh --self-test`: 11 tests, 14 negative controls). The laying and the AI's lane
 runs (`PalisadeController.Arena.cs`) were not compiled: no Unity, Amoebius or reference compile ran.
 
-- [ ] The project compiles; `PalisadeArenaTests` (11) pass in the editor.
+- [x] The project compiles; `PalisadeArenaTests` (11) pass in the editor (2026-11-27). The settings asset loads with
+      its arena prism (`SpawnablePrism`).
+- [x] One all-AI match per rung at clock 1x in the editor (2026-11-27, commit 0cb1aedaac, the editor in front, the mode
+      smoke test, 4 Legendary Swordfish AIs, 2v2): I1, I2, I3 and I4 each ran the full match (91.4, 91.6, 91.3, 91.5 s
+      of game time), all 4 seats AI and all 4 moving, the game ended and a winner was called, 0 errors and 0
+      exceptions in the match. Each summary says "failed" only for the one boot line `[boot] NotFound` (the offline UGS
+      lookup, on every smoke run). `Logs/ModeSmoke/Palisade_I<n>_x1/summary.json`. The two earlier I1 tries stopped at
+      Boot with the editor in the background (the off-main-thread boot, fixed in 23dd974a86).
 - [ ] I1: at GO three rows of 14 posts stand about 640 u out, each ending in a closed hoop of 12 shielded stones. All
       of it is the neutral (Blue) colour of the worn colour set and none of it looks flat.
 - [ ] The arena appears at GO, not during the countdown. Is that acceptable, or should it be laid earlier?
@@ -28062,6 +28097,31 @@ Refcompile: 0 errors in project code. No Unity editor ran; `DesktopAndMobileHigh
 - [x] Desktop, Toy Box: fly far from the cell until the `diag` overlay's **Trail > Cell prisms** row reads past 20,000; it says "(no budget)", **Trail held** stays "no", and the trail never stops. (Caleb, 2026-11-27, Editor on PC: trail kept on to 26,000 cell prisms.)
 - [x] Desktop, back to the menu (lava lamp) with the cell over 20,000: its trail stops, **Cell prisms** shows "/ 20,000 budget" and **Trail held** turns YES. (Caleb, 2026-11-27, Editor on PC.)
 - [ ] Not yet checked: a swap to another vessel (the Manta) past 20,000 still lays trail; the load out of the menu after a long idle stays short (B45); the two `DeviceTierTests` named above pass.
+
+## Swordfish ability sound slots, shipped empty (2026-11-27, Ys-bleeding-edge)
+
+Six new `EventReference` fields, all empty: `energizeEvent`, `surgeEvent`, `shieldBreakEvent` on `ShieldSkimmerScaleConfigSO`,
+`swipeEvent` on `SwordfishShieldSwipeConfigSO`, `afterimageLaidEvent` on `SwordfishSwordAfterimageConfigSO`, `stealEvent` on
+`VesselOvertakeBySkimmerEffectSO`. Not compiled in the Unity editor (another session held it). A Roslyn compile with Unity's own
+`Assembly-CSharp.rsp` showed no error in these files; no tests ran.
+- [ ] The editor compiles; the four assets show an "Audio" header with the empty slots (the Squirrel's joust asset shows an empty `stealEvent` too).
+- [ ] Fly the Swordfish in the Toy Box with the slots still empty: swipe, energize, a Surge, an afterimage run, a Shield Breaker pop and a sword steal; no audio errors or warnings in the console.
+- [ ] Put any banked event in each slot by hand (do not commit it): each plays once at its moment; the swipe does not play under a combo flourish or while a direction is recovering.
+
+## The offline boot continues on the main thread after the data-init timeout (2026-11-27, Ys-bleeding-edge)
+
+`OfflineModeService.InitializeLocalDataAsync` waited at most 5 s for the offline data init; when that timeout fired,
+`CancelAfter`'s timer thread completed the await, and the rest of `EnterOfflineSessionAsync` (FindAnyObjectByType,
+StartHost) ran off the main thread, so the boot died in the Boot scene (seen with the editor ticking slowly in the
+background; a slow phone can hit it). The wait is now `AwaitWithTimeoutOnMainThread`, which ends in `.AsMainThread()`;
+the party-layer reset await got `.AsMainThread()` too. Two new edit-mode `[UnityTest]`s in `OfflineSessionTests`
+(timeout and finished-in-time both resume on the main thread). NOT compiled in the Unity editor and the tests NOT run
+(three other sessions held the editor). A headless Roslyn compile with Unity's own Bee response files
+(CosmicShore.Data, Assembly-CSharp, Assembly-CSharp-Editor) showed no errors. These are the first `[UnityTest]`s under
+`Assets/_Scripts`: they rely on the editor pumping Unity's SynchronizationContext between `yield return null` steps.
+- [ ] The editor compiles; Test Runner > EditMode > `OfflineSessionTests`: `DataInitTimeout_ResumesOnTheMainThread` and `DataInitFinishedInTime_ReportsTrue_OnTheMainThread` pass (each well under 5 s).
+- [ ] Negative control: remove `.AsMainThread()` from `AwaitWithTimeoutOnMainThread` and the timeout test fails; put it back.
+- [ ] Boot offline (the menu's offline toggle, or no network) with the editor in the background so the data init is slow: the menu loads; a "Offline data init timed out" warning is fine, no main-thread exception.
 
 ## Mass-Space AI rows (2026-11-21)
 
@@ -28304,3 +28364,87 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 - [ ] A Restless pilot sent on a job they are reluctant for leaves at the dock (never the captain, never below three crew).
 - [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
 - [ ] LB / RB and X / Y / B / A on a pad drive the page.
+
+## Ark Race: The Tollmoor Crossing as a race of three Arks (2026-11-30, claude/project-thread-1gvsfb)
+
+Not run in Unity (cloud session): the reference compile has no errors in the changed files and the voyage harness (172
+tests, `VoyageArkRaceTests` among them) passes. Spec: `Docs/Voyages/ARK_RACE.md`; code `VoyageRun.ArkRace.cs`,
+`VoyageArkRace.cs`, `VoyageArkRaceGun.cs`, `ArkwayRun.SteerVia`.
+- [ ] Run `VoyageArkRaceTests` (EditMode).
+- [ ] Voyages: The Tollmoor Crossing sets sail with the Ark in your lobby colour; the Your Ark page has no Invite a friend for it.
+- [ ] After the intro: the stick is held, the band shows the voyage's name, your three routes in order and the Ruby Ready; press it, 5-4-3-2-1, GO, and the stick comes back.
+- [ ] Two more Arks (the other two of Jade, Ruby and Gold) lie beside yours on their own lanes, at your Ark's size, and sail when GO is called.
+- [ ] Every leg: each Ark sails through hoops in its own colour; no two Arks sail the same route on one leg; your route's toast names it. Thicket hoops wind (flora walls and loose crystals by them), badlands bend, kaiju water is nearly straight.
+- [ ] Predators come at your Ark on badlands (and slower in the thicket); a kaiju in kaiju water. The other Arks lose plates on their own routes.
+- [ ] Gullfold: every Ark stops a minute, safe (plates super-shielded), then sails on. Hookwater: the pause menu's Stop at Hookwater stops you there until Sail on.
+- [ ] Below a quarter hull an Ark stops dead and says it is out; your own going out ends the race with the board.
+- [ ] Gullbone: the first Ark in opens a minute's bank window for everyone; when it closes the board names the winner (most crystals, a tie to the first in) with the standings, and offers Finish or Race again. Race again sails the same race from the start without leaving the scene.
+- [ ] Leg times feel right (thicket about 45 s, badlands 40, kaiju water 30 at a whole hull); tune them and the hoops in Voyage.asset's Ark Race fields if not.
+
+### Play-test round 2 (2026-11-30, same branch)
+
+Shombith's play-test: the Ark barely moved, hoops random and close, vessels flew before Ready, no view of the other Arks,
+the name, archetypes and roles. Not run in Unity (cloud session): reference compile has no errors in the changed files
+(normal and editor configs); the voyage harness's 172 tests pass. `VoyageArchetypesTests` needs Unity (Resources).
+- [ ] Run `VoyageArkRaceTests` and `VoyageArchetypesTests` (EditMode).
+- [ ] The quay's first card is The Gullbone Cup (kind Ark Race); its card and the Your Ark page show no archetype asks, fit bar or role chips.
+- [ ] The quay and the voyage page draw the course from Tollmoor through Gullfold and Hookwater to Gullbone on the HyperSea map.
+- [ ] After the intro your vessel and the AI wingmates sit still (no drift) until GO; the AI flies again after GO.
+- [ ] Ready is the Ruby button with the A keycap under the middle of the screen, "The race starts when every pilot is ready." under it; then 3, 2, 1 in a filling hex and GO in green with the ring leaving it.
+- [ ] The run in to Tollmoor and every leg move at a real Ark pace (the Ark's open-water speed), the same for all three Arks.
+- [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
+- [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
+- [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## A drift keeps a tenth of its camera G (2026-12-01, cece/lucid-ptolemy-ruqqq4)
+
+Garrett: the Squirrel still shifted on screen through a drift and moved back on release; make it 10% of what it was.
+`CameraFeel` now holds the G spring's drive to `CameraFeelConfigSO.driftGShare` (0.1) while `IsDrifting`, eased in
+at 12/s and out at 4/s. Not run in Unity (cloud session): the reference compile has no errors in the changed files
+(editor config included), and a Python model of the G math gives 0.100 of the steady shift and 0.21 of the release
+snap, which the two new tests assert. `Docs/CAMERA_FEEL.md`.
+- [ ] Run `CameraFeelTests` (EditMode), the two new ones `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas` and `ADriftsEnd_SnapOntoTheNose_IsHeldToo` among them.
+- [ ] Squirrel, freestyle: hold a long drift through a turn. The hull stays nearly where it sits in the frame, and letting go does not swing it back into place. The drift rumble is unchanged.
+- [ ] Out of a drift, boosts, stops and ordinary turns still move the hull on screen as before (the G lag and the neck tilt).
+- [ ] If any of it is still too much, or too little, change `driftGShare` live on `Assets/Resources/CameraFeelConfig.asset`.
+
+## Swordfish sword camera: swings barely move the view, a held sword is centred slowly (2026-12-01, cece/youthful-cerf-974div)
+
+Garrett: the camera moved too fast when the sword swings. `billCameraPanSeconds` (SwordfishShieldSwipeConfig.asset)
+went from 0.12 s to 1.5 s, an exponential time constant (63% of the way after 1.5 s, 95% after 4.5 s). Reference
+compile: 0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Fly the Swordfish (Toybox Vessel Changer): tap the triggers quickly back and forth; the camera barely moves.
+- [ ] Hold one trigger: the sword goes to the side and the camera drifts over until it is centred, within about 4-5 s; hold both: the same with a y pan.
+- [ ] Release: the camera glides back to the home framing. If any of it feels too slow or too fast, tune `billCameraPanSeconds` on the config asset.
+
+## Android: the swipe to leave the game no longer steers, and Quit Game is back (2026-12-01, claude/project-thread-f3t9j5)
+
+Shombith: swiping down to bring out Android's bars did not work well because the game took the same finger as input;
+bring back Quit Game on mobile like PC. `SystemEdgeGuard` drops a touch that starts within
+`TouchControlProfiles.systemEdgeMillimetres` (4 mm) of the top or bottom edge, and every touch while the app has no
+focus (and any touch begun before focus came back), from touch flight, the Starling's two-finger zoom and the ability
+cards. `GameSettingsPanelController` now shows Quit Game on Android as well as desktop (still hidden on iOS and web,
+still menu-only). Reference compile: 0 errors in the changed files. Not run in Unity or on a phone (cloud session).
+- [ ] Run `SystemEdgeGuardTests` (EditMode).
+- [ ] Android, in a race: swipe down from the top edge. The vessel does not turn or lurch; the status bar appears. Swipe down again and the shade opens; close it and keep flying with no stuck stick.
+- [ ] Android: swipe up from the bottom edge (gesture navigation) to go home. The vessel does not react on the way out.
+- [ ] Thumbs that start just inside the band (about 4 mm from the top or bottom edge) still fly. If the band is too wide or too narrow, tune `systemEdgeMillimetres` on `Assets/Resources/TouchControlProfiles.asset`.
+- [ ] Android, main menu: Settings > General shows Quit Game, and it closes the app. In a match it is greyed out with the menu-only hint, as on PC.
+- [ ] iOS: Quit Game is still hidden.
+
+## Phone orientation at boot: the intro follows how the phone is held, loads hold still (2026-12-01, claude/project-thread-wr9yw4)
+
+Shombith: turning the phone between portrait and landscape is laggy, the intro scenes should follow how the phone is
+held, and turning it during heavy loading froze the game. `ScreenOrientationPolicy` now lets the boot (splash and
+sign-in) turn upright until the menu is past its own loading, and holds the screen still while the loading cover is up
+(`SceneTransitionManager` → `HoldForLoading`); the turn happens once when the cover lifts. A menu vessel's input no
+longer turns an upright screen sideways and back in one frame (`DeviceOrientationHandler` → `PilotInputStarted`).
+`SeatOrientation.NoPortraitAtBoot` is gone. The splash and sign-in canvases got an `AdaptiveCanvasScaler` with the
+menu's upright layout (`author_menu_portrait.py`). Reference compile: 0 errors in the changed files. Not run in Unity
+or on a phone (cloud session).
+- [ ] Run `OrientationTests` (EditMode), the three new ones among them.
+- [ ] Android phone held upright, launch: the splash is upright and fills the width (poster scaled, windows readable), sign-in is upright.
+- [ ] Turn the phone while the splash says loading (boot, and the load into the menu): the screen does not turn and nothing freezes; when the splash lifts it turns once to how the phone is held.
+- [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
+- [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
+- [ ] Same on iOS; on PC nothing changes.

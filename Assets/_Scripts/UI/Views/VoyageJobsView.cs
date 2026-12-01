@@ -542,6 +542,8 @@ namespace CosmicShore.UI
                     if (place == null) continue;
                     offer.Stops.Add(new VoyageBoard.Stop { Name = place.Name, Line = place.Blurb, At = VoyageMapGraphic.PlacePoint(place) });
                 }
+            // The Ark Race is sailed from Tollmoor through its four cells, wherever the squad takes it from.
+            if (job.TemplateId == VoyageToyDefinitionSO.RaceJobId) VoyageRaceCourse.Fill(content, lines, offer, job.To);
             if (callsign)
             {
                 offer.SuggestedPilots.Add(callsign.Id);
@@ -565,6 +567,8 @@ namespace CosmicShore.UI
         {
             if (lines == null) return null;
             if (job.IsReturn) return lines.KindHome;
+            // The Ark Race is its own type, not the Exhibition its template is filed under (Docs/Voyages/ARK_RACE.md).
+            if (job.TemplateId == VoyageToyDefinitionSO.RaceJobId) return lines.KindRace;
             return job.Kind switch
             {
                 JobKind.Courier => lines.KindCourier,

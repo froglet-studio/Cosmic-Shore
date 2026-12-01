@@ -107,6 +107,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < touches.Count && found < 2; i++)
             {
                 if (FlightTouchClaims.Claims(touches[i].startScreenPosition)) continue;
+                if (SystemEdgeGuard.Owns(touches[i].startScreenPosition, touches[i].startTime)) continue;
                 if (found == 0) a = touches[i].screenPosition;
                 else b = touches[i].screenPosition;
                 found++;

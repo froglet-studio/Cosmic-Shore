@@ -29,6 +29,8 @@ namespace CosmicShore.Gameplay
             Heist = 6,
             /// <summary>A Leviathan voyage was decided (it was felled, or it sank into the deep): Venture further or Finish.</summary>
             Leviathan = 7,
+            /// <summary>The Ark Race was decided (Gullbone's window shut, or the squad's Ark went out): Finish or Race again.</summary>
+            ArkRace = 8,
         }
 
         /// <summary>One seat's row.</summary>
@@ -80,6 +82,11 @@ namespace CosmicShore.Gameplay
         /// <summary>Leviathan: the kaiju's name, and the share of its hunt the squad's trails drew off the Ark (0-1).</summary>
         public string Kaiju = string.Empty;
         public float Lured;
+        /// <summary>Ark Race: the winning Ark's name (empty when every Ark went out), whether the squad's own Ark went out,
+        /// and the standings already worded ("Jade Ark 44 / Ruby Ark 39 / Gold Ark out").</summary>
+        public string RaceWinner = string.Empty;
+        public bool RaceOut;
+        public string RaceStandings = string.Empty;
 
         public readonly List<Row> Rows = new();
         /// <summary>A named voyage's places in order, for the run line over the awards (Frogma Rev 134 Awards A): where it
@@ -210,6 +217,8 @@ namespace CosmicShore.Gameplay
             Heist = 6,
             /// <summary>Lure the Leviathan: keep it off the Ark with your trails, fell it at the destination.</summary>
             Leviathan = 7,
+            /// <summary>The Ark Race: three Arks, three routes each, most crystals banked at the finish wins.</summary>
+            ArkRace = 8,
         }
 
         public Kind Goal;
@@ -307,6 +316,15 @@ namespace CosmicShore.Gameplay
         public bool KaijuLured;
         public float KaijuLuredShare;
         public float KaijuLeft;
+
+        /// <summary>Ark Race: the squad's place among the Arks (from 1) and how many race, and the strip's line already
+        /// worded from the authored templates (the run knows the route, the stop and the window), with whether it warns.</summary>
+        public int RacePlace;
+        public int RaceArks;
+        public string RaceLine;
+        public bool RaceThreat;
+        /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
+        public VoyageRaceArkFix[] RaceStandings;
 
         /// <summary>Copy the Ark's live state from an escort or a job voyage's <see cref="ArkEscortStatus"/>.</summary>
         public void TakeArk(in ArkEscortStatus s)
