@@ -28731,3 +28731,16 @@ the editor was closed, so nothing was played.
 - [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
+
+## Perf hunt: timers, trail rolls, boids, Starling scans (2026-12-01, perf/hunt-2026-12-01)
+
+Same game, cheaper: compiled headless and the targeted EditMode tests pass, but nothing was played.
+
+- [ ] Any match with shields: a super-shield prism still drops its shield on time, and the jiggle settles (no prism left jiggling or oversized).
+- [ ] Prism explosions/implosions and crystal tint settles finish and clean up as before (no lingering effects, no "Scheduled action threw").
+- [ ] Freestyle with a long trail: destroyed trail prisms are recycled; riding/aiming along the trail still follows the right prisms.
+- [ ] Ark voyage (Shombith/Garrett) and Arkway/Wanderway: the wake/ribbon rolls off behind the cell as before, withering in order (branch -roll only).
+- [ ] Boids join their mound and build the gyroid as before.
+- [ ] Starling (Garrett): the swarm still finds rival vessels and fauna; a LightFaunaManager still spawns its group on phase change.
+- [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
+
