@@ -121,9 +121,50 @@
     note: Flown Arkway style; wingmates fly escort roles.
   plan:
     note: 2 to 5 minutes a lane. Leaving and arriving are where a squad's instance may change.
+  holes:
+  - 'on': n
+    q: The leg's Now says wingmates fly escort roles and cites ARK_ESCORT.md, but since 2026-11-30 the Ark Race replaced
+      The Tollmoor Crossing's escort (commit 9c7664dda, Docs/Voyages/ARK_RACE.md), and its legs are hoops on a route
+      that swaps each leg. Is the escort still a leg the board offers, or is the race's leg now the one a player flies?
+    fill: Both are legs. A leg is the lane between two cells; the job chooses what it asks (escort the Ark, race it through
+      hoops, run crystals), so the leg's Now lists each job's version and cites both docs.
   src:
   - Docs/Voyages/VOYAGES.md section 4
   - Docs/Voyages/ARK_ESCORT.md
+  - Docs/Voyages/ARK_RACE.md
+- id: voy.race
+  in: x
+  parent: voyages
+  at: 2
+  name: The Ark Race
+  tier: 5
+  kind: loop
+  t: [600, 900]
+  is: 'Three Arks, Jade, Ruby and Gold, race four cells in three legs. Each Ark keeps its lane and sails every route once:
+    the thicket, the predator badlands, kaiju water. Most crystals banked wins.'
+  phases:
+  - n: Ready, then 3, 2, 1, GO
+    d: The arcade games' Ready and count, so the start is one a player already knows.
+  - n: Sail a route through its three hoops
+    d: The route swaps every leg, so no two Arks share one on a leg.
+  - n: Haul crystals and keep the hull above the out line
+    d: Below 25 % hull an Ark stops dead and scores nothing.
+  - n: Gullfold's safe minute, then stop at Hookwater or sail on
+  - n: Bank at Gullbone before the window closes
+    d: The window opens at the first arrival and closes for everyone.
+  drivers: [rival, stake, goal, crew]
+  reps: '1'
+  repsOf: race per voyage
+  prop:
+    s: add
+    note: 'In the game since 2026-11-30 (Shombith: "Build it. Final."; play-test round 2 the same evening): the Gullbone
+      Cup is the quay''s first card and asks for no archetypes, so anyone can race. Proposed as a loop because it is the
+      first voyage with rivals on screen (the race plate, the other Arks on the pause map) and a fixed length, which makes
+      it the voyage a newcomer and a short sitting can finish. The other Arks'' squads are simulated (crystals a minute),
+      so this is also the shape voy.meet can grow from when another squad is real.'
+  src:
+  - Docs/Voyages/ARK_RACE.md
+  - Assets/_Scripts/Data/Voyages/VoyageArkRace.cs
 - id: voy.cell
   parent: voy.leg
   at: 2
@@ -159,6 +200,14 @@
     fill: 2 to 4 cells a leg, more on a rough lane, so a leg stays inside 2 to 5 minutes at 45 to 90 seconds a cell.
   - 'on': n
     q: Whether 'take the cell, the Ark regrows, move on' is the built loop or the intended one needs one editor run to confirm.
+  - 'on': nx
+    q: Since 2026-12-01 a Frenzy in a voyage cell starts when any one domain reaches the cell's Frenzy volume, the squad's
+      own included, and no Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy
+      and fauna rules', PR 2489). So cultivators who grow their own volume too far stop their own Ark regrowing. Is that
+      tension meant to be part of 'the Ark regrows', and how does a player learn it?
+    fill: It is meant. The cultivator's job in a voyage becomes holding the domain's wedge just short of the centre of the
+      volume indicator; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens
+      names the cause.
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md
