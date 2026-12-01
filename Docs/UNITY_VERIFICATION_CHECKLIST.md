@@ -28416,3 +28416,20 @@ compile: 0 errors in the changed files. Not run in Unity (cloud session).
 - [ ] Fly the Swordfish (Toybox Vessel Changer): tap the triggers quickly back and forth; the camera barely moves.
 - [ ] Hold one trigger: the sword goes to the side and the camera drifts over until it is centred, within about 4-5 s; hold both: the same with a y pan.
 - [ ] Release: the camera glides back to the home framing. If any of it feels too slow or too fast, tune `billCameraPanSeconds` on the config asset.
+
+## Phone orientation at boot: the intro follows how the phone is held, loads hold still (2026-12-01, claude/project-thread-wr9yw4)
+
+Shombith: turning the phone between portrait and landscape is laggy, the intro scenes should follow how the phone is
+held, and turning it during heavy loading froze the game. `ScreenOrientationPolicy` now lets the boot (splash and
+sign-in) turn upright until the menu is past its own loading, and holds the screen still while the loading cover is up
+(`SceneTransitionManager` → `HoldForLoading`); the turn happens once when the cover lifts. A menu vessel's input no
+longer turns an upright screen sideways and back in one frame (`DeviceOrientationHandler` → `PilotInputStarted`).
+`SeatOrientation.NoPortraitAtBoot` is gone. The splash and sign-in canvases got an `AdaptiveCanvasScaler` with the
+menu's upright layout (`author_menu_portrait.py`). Reference compile: 0 errors in the changed files. Not run in Unity
+or on a phone (cloud session).
+- [ ] Run `OrientationTests` (EditMode), the three new ones among them.
+- [ ] Android phone held upright, launch: the splash is upright and fills the width (poster scaled, windows readable), sign-in is upright.
+- [ ] Turn the phone while the splash says loading (boot, and the load into the menu): the screen does not turn and nothing freezes; when the splash lifts it turns once to how the phone is held.
+- [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
+- [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
+- [ ] Same on iOS; on PC nothing changes.
