@@ -89,6 +89,12 @@ MonoBehaviour:
     LookAhead: 0
     Title: "{vessel}"
     Line: ""
+  variants:
+  - {fileID: 11400000, guid: 0cce98d43e0540c19a74e29cacc1bf75, type: 2}
+  - {fileID: 11400000, guid: 9fc7c90d4bdf4f1b917fb01fc75ba5fb, type: 2}
+  - {fileID: 11400000, guid: 6ae091c6deb741a8bb406509c66baabf, type: 2}
+  takesCamera: 1
+  voiceName: "{pilot} \xB7 {vessel}"
   vessels: {fileID: 11400000, guid: 49c7c10ad2901c74589c28317a4eb17b, type: 2}
   worldSeparator: " \xB7 "
   cardLine: "{pilot} \xB7 {element}"

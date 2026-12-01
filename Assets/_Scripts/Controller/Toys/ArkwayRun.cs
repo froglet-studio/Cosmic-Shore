@@ -397,6 +397,16 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public System.Func<bool> HoldBanners { get; set; }
 
+        /// <summary>
+        /// A run's own course to the next cell (an Ark Race's hoops; Shombith, 2026-11-30: "the hoops should be there through
+        /// which the voyages go"): asked each tick with the Ark's position and the next cell's centre, it answers the point
+        /// to sail for and the flat speed to make, or null to keep the corridor's own aim and pace. The Ark arrives (anchor,
+        /// advance) only once the answer is the cell's centre itself. Unset, nothing changes.
+        /// </summary>
+        public System.Func<Vector3, Vector3, (Vector3 at, float speed)?> SteerVia { get; set; }
+
+        bool _steeringVia;
+
         bool BannersHeld() => _beginning || HoldBanners != null && HoldBanners();
 
         /// <summary>True while the corridor and hull are still building behind the veil —
@@ -761,6 +771,7 @@ namespace CosmicShore.Gameplay
             _conveyor.QueueDepartedOnceClear(_ark.Position);
 
             if (_holdingAtRouteEnd) return;
+            if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
             if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
             if (TickAnchor()) return;
 
@@ -853,6 +864,18 @@ namespace CosmicShore.Gameplay
         void AimArk()
         {
             if (!_ark) return;
+            _steeringVia = false;
+            if (SteerVia?.Invoke(_ark.Position, _conveyor.CurrentTargetCentre) is { } via)
+            {
+                // A run's own course to the next cell (an Ark Race's hoops): a flat speed all the way, and no arrival
+                // until the point it gives is the cell itself.
+                float v = Mathf.Max(1f, via.speed);
+                _ark.SetSpeedProfile(v, v, 0f);
+                _ark.SetDestination(via.at);
+                _ark.ClearDeparture();
+                _steeringVia = (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
+                return;
+            }
             if (_cfg.ArkPacing is { } pacing)
             {
                 // Cell-aware: brake onto the destination membrane, crawl its cytoplasm, and crawl on out through the far

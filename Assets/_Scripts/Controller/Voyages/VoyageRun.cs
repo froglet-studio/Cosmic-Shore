@@ -450,8 +450,11 @@ namespace CosmicShore.Gameplay
             if (vessel?.VesselStatus is not Component c || !c) return;
             var pilot = c.GetComponent<ArkEscortPilot>();
             if (!pilot) pilot = c.gameObject.AddComponent<ArkEscortPilot>();
+            pilot.SeatElement = _squad != null && seat >= 0 && seat < SavedSquad.SlotCount ? _squad.GetSlot(seat).Element : Element.None;
             pilot.Arm(this, seat);
             pilot.Errand = WingmateErrand;
+            pilot.GoalOf = DutyGoal;
+            pilot.DutyOf = DutyOf;
             if (!_pilots.Contains(pilot)) _pilots.Add(pilot);
         }
 
@@ -579,6 +582,7 @@ namespace CosmicShore.Gameplay
         void PrepareLeg(VoyageJob job)
         {
             _profile = VoyageRules.CorridorProfile(_state, Content, job.From, job.To);
+            if (IsArkRace(job)) _raceCentres.Clear();   // the race's cells, as this leg's corridor stands them
             // The way home sails faster (nothing is stolen on it; Voyage.asset, Homeward Ark Speed Factor); a named
             // voyage's Ark keeps the cell clock (VoyageRun.Sea.cs).
             if (_arkCfg != null && _baseArkSpeed > 0f)
@@ -596,6 +600,7 @@ namespace CosmicShore.Gameplay
         {
             if (!cell || !_active || routeIndex < 0 || _profile == null || routeIndex >= _profile.Count) return;
             NoteLegCell(cell, routeIndex);
+            NoteRaceCell(cell, routeIndex);
             // The leg's pacing, times the voyage's own life scale (its cells are big: Shombith 2026-11-17, more fauna and
             // more crystals).
             float life = _def ? Mathf.Max(0.1f, _def.CellLifeScale) : 1f;
@@ -637,6 +642,8 @@ namespace CosmicShore.Gameplay
             FormUp();
             OnAssaultUnderway();
             BeginIntro();
+            // The Ark Race holds every Ark until the pilots are Ready (VoyageRun.ArkRace.cs).
+            if (IsArkRace(_state.Current)) BeginArkRace(_state.Current);
         }
 
         void OnRouteEnded()
@@ -647,6 +654,13 @@ namespace CosmicShore.Gameplay
             if (_arrival == null || job == null) return;
             var ark = _sea.Ark;
             Banner(Line(Lines.Arrived, _state.At));
+            // The Ark Race is decided by its own rules (Gullbone's window), not by the stop (VoyageRun.ArkRace.cs).
+            if (IsArkRace(job))
+            {
+                SaveState();
+                VoyageHarbour.RaiseChanged();
+                return;
+            }
 
             if (_arrival.Extracts)
             {
@@ -665,6 +679,8 @@ namespace CosmicShore.Gameplay
             // Work decided by arriving (a courier, a convoy's hull floor) is decided now.
             else if (job.Verb == WorkVerb.Arrive) Resolve(VoyageRules.WorkDone(job, Tally()) ? JobOutcome.Succeeded : JobOutcome.Failed);
             else if (IsBounty(job)) BeginBounty(job);
+            else if (IsHeist(job)) BeginHeist(job);
+            else if (IsLeviathan(job)) CornerLeviathan(job);
             else if (job.Verb == WorkVerb.Meet) CheckWork();
             else if (IsCoreHold(job)) BeginCore(job);
             SaveState();
@@ -848,6 +864,8 @@ namespace CosmicShore.Gameplay
             _marks.Clear();
             ClearCore();
             ClearBounty();
+            ClearHeist();
+            ClearLeviathan();
             _arrival = null;
         }
 
@@ -872,6 +890,9 @@ namespace CosmicShore.Gameplay
             WatchHold();
             TickHold();
             TickBounty();
+            TickHeist();
+            TickLeviathan();
+            TickArkRace();
             TickNeighbours();
             TickObserve();
             if (Time.unscaledTime >= _nextWorkCheck)
@@ -1063,6 +1084,7 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (_arrival == null || job == null || _state.AtSea) return;
             if (job.Verb is WorkVerb.Arrive or WorkVerb.Hold or WorkVerb.Stow or WorkVerb.Meet) return;
+            if (IsLeviathan(job) || IsArkRace(job)) return;   // the Leviathan's own end decides it (VoyageRun.Leviathan.cs), not the kill count
             var tally = Tally();
             int bucket = Mathf.FloorToInt(VoyageRules.Progress(job, tally) * 10f);
             if (bucket != _progressBucket)
@@ -1124,6 +1146,8 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (job == null || _state.AtSea) return;
             if (IsBounty(job)) return;   // a Bounty is decided by its fight (VoyageRun.Bounty.cs), not by arriving
+            if (IsHeist(job) || IsLeviathan(job)) return;   // decided by the heart and by the Leviathan, not by arriving
+            if (IsArkRace(job)) return;   // decided by the race (VoyageRun.ArkRace.cs)
             if (VoyageRules.WorkDone(job, Tally())) Resolve(JobOutcome.Succeeded);
         }
 
@@ -1174,10 +1198,8 @@ namespace CosmicShore.Gameplay
             if (atSea) Banner(Lines.Failed);
         }
 
-        /// <summary>Home: everything aboard and every crystal owed is the player's now, a relic with its authored name and
-        /// lore, and the voyage ends at the dock.</summary>
-        /// <summary>Docked home: everything owed is banked. <paramref name="here"/> banks at the stop the Ark holds at
-        /// instead (a Crystal Run finished where it met its goal) and ends the voyage there.</summary>
+        /// <summary>Docked home: everything aboard and every crystal owed is banked, a relic with its authored name and
+        /// lore, and the voyage ends at the dock. <paramref name="here"/> banks at the stop the Ark holds at instead (a Crystal Run finished where it met its goal) and ends the voyage there.</summary>
         void Dock(bool here = false)
         {
             var x = VoyageRules.Extract(_state, Content, anywhere: here);
@@ -1263,6 +1285,7 @@ namespace CosmicShore.Gameplay
             _pendingLeg = null;
             _underway = false;
             StopIntro();
+            ClearArkRace();
             ArkFall.Settled -= OnFallSettled;
             if (_killHooked) Fauna.Killed -= OnFaunaKilled;
             _killHooked = false;
@@ -1272,6 +1295,8 @@ namespace CosmicShore.Gameplay
                 if (p)
                 {
                     p.Errand = null;
+                    p.GoalOf = null;
+                    p.DutyOf = null;
                     p.Disarm();
                 }
             _pilots.Clear();
@@ -1436,6 +1461,7 @@ namespace CosmicShore.Gameplay
         {
             _tearingDown = true;   // a docking ending cut short by the scene going never docks from here
             StopIntro();
+            ClearArkRace();
             ArkFall.Settled -= OnFallSettled;
             if (_killHooked) Fauna.Killed -= OnFaunaKilled;
             _killHooked = false;

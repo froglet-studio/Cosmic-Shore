@@ -75,7 +75,10 @@ namespace CosmicShore.Tests
         public void EveryNamedVoyageOnTheBoardIsOfABuiltType()
         {
             // All four Milestone 2 types are built (the escort's named voyages sail from its own card, not the board).
-            var built = new[] { SalvageType, VoyageCoreHoldTests.HoldType, VoyageBountyTests.BountyType };
+            // The Heist and the Leviathan replaced the Crystal Run on the board (Shombith, 2026-11-29); the Ark Race
+            // sails The Tollmoor Crossing (2026-11-30).
+            var built = new[] { SalvageType, VoyageCoreHoldTests.HoldType, VoyageBountyTests.BountyType,
+                VoyageHeistTests.HeistType, VoyageHeistTests.LeviathanType, VoyageArkRaceTests.RaceType };
             var c = Shipped();
             var s = VoyageRules.NewGalaxy(c, Domains.Ruby);
             foreach (var pilot in c.Crew.Select(p => p.PilotId))
@@ -105,7 +108,8 @@ namespace CosmicShore.Tests
         {
             var c = Shipped();
             var escorts = c.Voyages.Where(v => v.Type == NamedVoyage.EscortType).ToList();
-            Assert.GreaterOrEqual(escorts.Count, 3);
+            // Two since 2026-11-30: The Tollmoor Crossing became the Ark Race (Shombith).
+            Assert.GreaterOrEqual(escorts.Count, 2);
             foreach (var v in escorts)
             {
                 Assert.IsNotNull(c.Location(v.From), $"{v.Id} sets out from a known port");

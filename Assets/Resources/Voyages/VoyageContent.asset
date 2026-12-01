@@ -1212,6 +1212,78 @@ MonoBehaviour:
       VentureGoal: 0
       VentureCells: 0
       GoalPerCell: 0
+    - Id: job.heist.heart
+      Kind: 14
+      Faction: 0
+      Needs: 0
+      Goes: 1
+      Title: '{pilot}: steal the heart of {rival}''s Ark at {to}'
+      Summary: '{rival} sleep at anchor at {to}, and the heart of their Ark burns in her reactor well. Fly in, take it, and carry it to your own Ark before her crew takes it back.'
+      SuccessLine: '{pilot} stole the heart out of {rival}''s Ark at {to}. She sits dark there now.'
+      FailLine: '{rival} sailed out of {to} with their Ark''s heart still in her.'
+      SuccessLines:
+      - '{pilot} stole the heart out of {rival}''s Ark at {to}. She sits dark there now.'
+      - '{rival} woke at {to} to a cold reactor and an empty well.'
+      FailLines:
+      - '{rival} sailed out of {to} with their Ark''s heart still in her.'
+      Reward: 16
+      RewardElement: 5
+      OnSuccess: 
+      OnFail: 
+      Verb: 8
+      Goal: 0
+      HullFloor: 0
+      NoKill: 0
+      Role: 2
+      Tier: 0
+      StandingDelta: 0
+      NotorietyDelta: 1
+      GoesUncharted: 0
+      AvoidsOwnDomain: 0
+      RivalsMayTake: 1
+      ChronicleLine: 'Stole the heart of {rival}''s Ark at {to}.'
+      Always: 1
+      CountsUnderway: 0
+      Cells: 0
+      VentureGoal: 0
+      VentureCells: 0
+      GoalPerCell: 0
+    - Id: job.race.ark
+      Kind: 16
+      Faction: 0
+      Needs: 0
+      Goes: 1
+      Title: '{pilot}: race the Arks to {to}'
+      Summary: 'Three Arks, Jade, Ruby and Gold, race four cells to {to}. Every Ark sails the thicket, the kaiju water and the predator badlands once, in its own order. Most crystals banked at {to} wins; below a quarter hull you are out.'
+      SuccessLine: '{pilot} brought the Ark into {to} first on crystals.'
+      FailLine: 'The Ark lost the race to {to}.'
+      SuccessLines:
+      - '{pilot} brought the Ark into {to} first on crystals.'
+      - 'The Ark won the race to {to}.'
+      FailLines:
+      - 'The Ark lost the race to {to}.'
+      Reward: 14
+      RewardElement: 5
+      OnSuccess: 
+      OnFail: 
+      Verb: 8
+      Goal: 0
+      HullFloor: 0
+      NoKill: 0
+      Role: 3
+      Tier: 0
+      StandingDelta: 0
+      NotorietyDelta: 0
+      GoesUncharted: 0
+      AvoidsOwnDomain: 0
+      RivalsMayTake: 1
+      ChronicleLine: 'Raced the Arks to {to}.'
+      Always: 1
+      CountsUnderway: 0
+      Cells: 0
+      VentureGoal: 0
+      VentureCells: 0
+      GoalPerCell: 0
     - Id: job.bounty.crew
       Kind: 11
       Faction: 5
@@ -2891,6 +2963,18 @@ MonoBehaviour:
       MovedLine: 'The {kaiju} has moved its lair to {about}.'
       FelledLine: 'The {kaiju} broke at {about}. The next one will be worse: the sea remembers how it died.'
     VoyageTypes:
+    - Type: job.race.ark
+      Giver: pilot.callsign.zodiac
+      Say: Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.
+      Lore: 'The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.'
+      Keen:
+      - 11
+      - 4
+      Reluctant:
+      - 13
+      - 15
+      Refuse: []
+      OnBoard: 1
     - Type: job.salvage.drift
       Giver: pilot.callsign.galleon
       Say: The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.
@@ -2941,6 +3025,30 @@ MonoBehaviour:
       - 4
       - 6
       - 11
+      Refuse: []
+      OnBoard: 1
+    - Type: job.heist.heart
+      Giver: pilot.callsign.needle
+      Say: Every Ark has a heart, and every heart has a way in. Go in quiet. Come out fast. Don't stop for anything shiny.
+      Lore: 'A crew that sails its own Ark keeps her alive with one crystal: the omni heart in her reactor well. Take it and she cannot run, cannot heal and cannot hide. Her crew will wake the moment it leaves her, and they will chase it across the cell. Get it to your own Ark and her hold bursts open behind you.'
+      Keen:
+      - 8
+      - 4
+      Reluctant:
+      - 16
+      - 15
+      Refuse: []
+      OnBoard: 1
+    - Type: job.hunt.kaiju
+      Giver: pilot.callsign.talon
+      Say: It wants the Ark. Give it something it wants more. Lay trail across its nose and drag it where we choose.
+      Lore: 'The Leviathan follows Arks. It smells the crystal in their holds from a cell away, and it eats a hull plate by plate. It cannot be outrun, so the squad lures it: it goes for fresh trail before old plating. Draw it off her hull through every cell, and at the end of the line, where the water runs out, it turns to fight.'
+      Keen:
+      - 2
+      - 11
+      Reluctant:
+      - 13
+      - 12
       Refuse: []
       OnBoard: 1
     Words:
@@ -3013,14 +3121,14 @@ MonoBehaviour:
       Cells: 3
       Line: Carry the Lantern Reach keepers home through quiet water. The first escort, and a short one.
       Rival: 
-    - Id: voyage.escort.tollmoor
-      Type: escort
-      Name: The Tollmoor Crossing
-      From: loc.harbour.jade
-      To: loc.tollmoor
-      Difficulty: 4
+    - Id: voyage.race.tollmoor
+      Type: job.race.ark
+      Name: The Gullbone Cup
+      From: 
+      To: loc.gullbone
+      Difficulty: 5
       Cells: 4
-      Line: A whole port's worth of traders aboard, through the busiest lane in the sea.
+      Line: Three Arks leave Tollmoor together, Jade, Ruby and Gold, and race through Gullfold and Hookwater to Gullbone. Every Ark sails the thicket, the kaiju water and the badlands once. The most crystals banked wins.
       Rival: 
     - Id: voyage.escort.maw
       Type: escort
@@ -3084,6 +3192,42 @@ MonoBehaviour:
       Difficulty: 8
       Cells: 3
       Line: The oldest shrine in the sea, under the Leviathan's shadow. Three waves and a kaiju.
+      Rival: 
+    - Id: voyage.heist.undertow
+      Type: job.heist.heart
+      Name: The Undertow Sleeps
+      From: 
+      To: loc.pale.anchorage
+      Difficulty: 3
+      Cells: 2
+      Line: Black Tide moored the Undertow among the derelicts at Pale Anchorage and went to sleep on their winnings. Her heart is the brightest thing in the harbour.
+      Rival: rival.black-tide
+    - Id: voyage.heist.oldjaw
+      Type: job.heist.heart
+      Name: Old Jaw's Burning Heart
+      From: 
+      To: loc.gullbone
+      Difficulty: 7
+      Cells: 4
+      Line: The Rusted Grin keep Old Jaw at Gullbone Landing, in their own water, with their own guns. Nobody has ever taken anything from her. Be the first.
+      Rival: rival.rusted-grin
+    - Id: voyage.leviathan.gnawreach
+      Type: job.hunt.kaiju
+      Name: The Gnawreach Shadow
+      From: 
+      To: loc.gnawreach
+      Difficulty: 3
+      Cells: 3
+      Line: A young Leviathan has started following Arks out of Celadon. Draw it off the hull with your trails, all the way to Gnawreach, and fell it there.
+      Rival: 
+    - Id: voyage.leviathan.maw
+      Type: job.hunt.kaiju
+      Name: What Follows to the Maw
+      From: 
+      To: loc.maw
+      Difficulty: 7
+      Cells: 5
+      Line: The old one. It has eaten three Arks this season, and it grows in every cell it follows you through. Lure it into the Maw and finish it.
       Rival: 
   cellPool: []
   lines:
@@ -3562,6 +3706,10 @@ MonoBehaviour:
     ChartLegendArk: The Ark, live
     ChartLegendEvent: Event next door
     ChartLegendRival: Rival crew
+    ChartLegendSquad: Your squad
+    ChartSquadYou: '{pilot} - you'
+    ChartSquadFriend: '{pilot} - {player}'
+    ChartSquadWingmate: '{pilot}'
     SeaDifficulty: 'difficulty {difficulty}'
     ToastCoreAnchor: 'ANCHORED UNDER {to}'
     ToastCoreAnchorSub: Lay mass in the nucleus. The clock runs while the core is yours.
@@ -3858,3 +4006,119 @@ MonoBehaviour:
     ScoreFinishHereKey: X
     ScoreSailHome: SAIL HOME
     ScoreSailHomeLine: 'Escort the Ark home for {scale}x the crystals'
+    ToastHeistArk: '{ark} LIES AT ANCHOR'
+    ToastHeistArkSub: Her heart burns in her reactor well. Fly in and take it.
+    ToastHeistTaken: '{name} HAS HER HEART'
+    ToastHeistTakenSub: Fly it to the Ark. Her whole crew is coming for you.
+    ToastHeistDropped: THE HEART IS LOOSE
+    ToastHeistDroppedSub: Take it back before it flies home to her.
+    ToastHeistReturned: THE HEART FLEW HOME
+    ToastHeistReturnedSub: '{ark} is whole again. Go back in for it.'
+    ToastHeistBanked: HEART BANKED
+    ToastHeistBankedSub: '{ark} goes dark and her hold bursts. Take what spills.'
+    ToastHeistEscaped: '{ark} SAILED OFF'
+    ToastHeistEscapedSub: Her crew woke before her heart was yours.
+    ObjectiveHeistGoal: 'Steal {ark}''s heart at {to}'
+    ObjectiveHeistReach: '{ark} lies at anchor at {to}. Get there before her crew wakes.'
+    ObjectiveHeistGuarded: 'Fly into {ark} and take her heart - she sails in {time}'
+    ObjectiveHeistCarried: '{name} has her heart - cover them to the Ark!'
+    ObjectiveHeistCarriedYou: 'You have her heart - fly it to the Ark!'
+    ObjectiveHeistLoose: 'Her heart is loose - take it before it flies home in {time}'
+    ObjectiveHeistFigure: 'Sails in {time}'
+    ObjectiveHeistFigureOut: Her heart is out
+    ScoreHeistTitle: '{ark}''s heart is yours'
+    ScoreHeistLostTitle: '{ark} got away'
+    ScoreHeistStats: '{name} - taken {grabs}x, dropped {drops}x - {time}'
+    ScoreVentureHeist: 'Steal the next heart - {cells} cells'
+    ToastLeviathanWakes: 'THE {kaiju} WAKES'
+    ToastLeviathanWakesSub: It follows the Ark. Lay trail across its path to draw it off her hull.
+    ToastLeviathanGrows: 'THE {kaiju} GROWS'
+    ToastLeviathanGrowsSub: It is bigger in every cell it follows you into.
+    ToastLeviathanCornered: 'THE {kaiju} TURNS'
+    ToastLeviathanCorneredSub: '{to} is the end of its water. Fell it before it sinks.'
+    ToastLeviathanFelled: 'THE {kaiju} IS FELLED'
+    ToastLeviathanFelledSub: Every port will hear of this.
+    ToastLeviathanEscaped: 'THE {kaiju} SANK INTO THE DEEP'
+    ToastLeviathanEscapedSub: It will be back, and bigger.
+    ObjectiveLeviathanGoal: 'Lure the {kaiju} to {to} and fell it'
+    ObjectiveLeviathanWaking: 'The {kaiju} is waking behind the Ark'
+    ObjectiveLeviathanLured: It chases your trail - keep it off her hull
+    ObjectiveLeviathanHull: 'It is on her hull - lay trail across its path!'
+    ObjectiveLeviathanCornered: 'Fell the {kaiju} - it sinks in {time}'
+    ObjectiveLeviathanFigure: '{share}% lured'
+    ScoreLeviathanTitle: 'The {kaiju} is felled'
+    ScoreLeviathanLostTitle: 'The {kaiju} got away'
+    ScoreLeviathanStats: '{name} - lured {share}% of the time - {time}'
+    ScoreVentureLeviathan: 'Hunt the next one - {cells} cells'
+    KindRace: Ark Race
+    RaceArkJade: Jade Ark
+    RaceArkRuby: Ruby Ark
+    RaceArkGold: Gold Ark
+    RaceRouteThicket: The thicket
+    RaceRouteBadlands: Predator badlands
+    RaceRouteKaiju: Kaiju water
+    RaceCellStop: Gullfold
+    RaceCellStopLine: Every Ark stops here for a minute. Nobody can touch her.
+    RaceCellChoice: Hookwater
+    RaceCellChoiceLine: Stop here from the pause menu, or sail straight through.
+    RaceReady: Ready
+    RaceReadyKey: A
+    RaceReadyWaiting: 'Ready. Waiting for {count} more'
+    RaceGo: GO
+    RaceReadyHint: The race starts when every pilot is ready.
+    RaceBoardKicker: The race
+    RaceBoardYou: '{ark} (you)'
+    RaceBoardHold: '{hold}'
+    RaceBoardHull: '{hull}%'
+    RaceBoardHeld: At the line
+    RaceBoardRunIn: 'To {place}'
+    RaceBoardLeg: 'Leg {leg} - {route}'
+    RaceBoardStop: 'Safe at {place} - {time}'
+    RaceBoardAnchored: 'Stopped at {place}'
+    RaceBoardIn: 'In {place}'
+    RaceBoardOut: Out of the race
+    ToastRaceLeg: '{route}'
+    ToastRaceThicketSub: Wind through the hoops round the flora walls. Cut the crystals out of the wall.
+    ToastRaceBadlandsSub: Predators come for the hull the whole way across.
+    ToastRaceKaijuSub: Straight and fast, but the kaiju is in the water.
+    ToastRaceStop: 'GULLFOLD: ONE MINUTE'
+    ToastRaceStopSub: Every Ark stops over the nucleus and nobody can touch her. Hold the nucleus and she heals.
+    ToastRaceSailOn: SAIL ON
+    ToastRaceSailOnSub: Out of the nucleus every Ark can be hit again.
+    ToastRaceHookwater: HOOKWATER
+    ToastRaceHookwaterSub: Stop here from the pause menu, or sail straight through.
+    ToastRaceAnchored: STOPPED AT HOOKWATER
+    ToastRaceAnchoredSub: Sail on from the pause menu when you are ready.
+    PauseRaceStop: Stop at Hookwater
+    PauseRaceStopCancel: Sail through Hookwater
+    PauseRaceSailOn: Sail on
+    ToastRaceBank: 'GULLBONE: ONE MINUTE TO BANK'
+    ToastRaceBankSub: '{ark} is in first. Bank every crystal you carry before the window shuts.'
+    ToastRaceArkIn: '{ark} IS IN'
+    ToastRaceArkInSub: '{time} left to bank.'
+    ToastRaceArkOut: '{ark} IS OUT'
+    ToastRaceArkOutSub: 'Her hull fell below {line}%. Her squad scores nothing.'
+    ToastRaceHullLow: 'HULL AT {hull}%'
+    ToastRaceHullLowSub: 'Below {line}% you are out. Tiger Moth dust grows her plates back.'
+    ObjectiveRaceGoal: 'Bank the most crystals at {to}'
+    ObjectiveRaceFigure: '{place} of {arks}'
+    ObjectiveRaceHeld: Press Ready to start
+    ObjectiveRaceCount: 'Starting in {seconds}'
+    ObjectiveRaceRoute: '{route} - leg {leg} of 3 - {hold} banked'
+    ObjectiveRaceStop: 'Safe at Gullfold - sails in {time}'
+    ObjectiveRaceAnchored: Stopped at Hookwater - Sail on from the pause menu
+    ObjectiveRaceBank: 'Bank what you carry - {time} left - {hold} banked'
+    ObjectiveRaceWaitBank: 'Get to Gullbone - {time} left to bank'
+    ObjectiveRaceHull: 'Hull {hull}% - out below {line}%'
+    ScoreRaceTitle: 'You won the race to {to}'
+    ScoreRaceLostTitle: '{ark} won the race'
+    ScoreRaceOutTitle: Out of the race
+    ScoreRaceNoneTitle: Every Ark is out
+    ScoreRaceStats: '{name} - {standings} - {time}'
+    ScoreRaceStanding: '{ark} {hold}'
+    ScoreRaceStandingOut: '{ark} out'
+    ScoreRaceStandingSeparator: ' / '
+    ScoreRaceFinish: Finish
+    ScoreRaceFinishLine: Back to Voyages
+    ScoreRaceAgain: Race again
+    ScoreRaceAgainLine: The routes dealt again

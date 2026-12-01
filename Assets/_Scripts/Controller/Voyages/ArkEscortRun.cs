@@ -171,8 +171,8 @@ namespace CosmicShore.Gameplay
                 aiLocal = false;
                 named = string.IsNullOrEmpty(course.VoyageId) ? null : VoyageContentSO.Load()?.Content?.Voyage(course.VoyageId);
             }
-            // A named escort (Milestone 2) sails its own cells at the difficulty the crew picked (its own is the board's
-            // recommendation; Docs/Voyages/MILESTONE_2.md §6).
+            // A named escort (Milestone 2) sails its own cells at its own difficulty (the board's recommendation, which
+            // nobody changes since 2026-11-29; Docs/Voyages/MILESTONE_2.md §6).
             _named = named is { Type: NamedVoyage.EscortType } ? named : null;
             if (_named != null && difficulty <= 0) difficulty = VoyageDifficulty.Clamp(_named.Difficulty);
             UseRuntimeEscort(difficulty);

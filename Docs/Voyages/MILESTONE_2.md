@@ -44,8 +44,9 @@ lore, and the faction types keen, reluctant or refusing to sail it. The archetyp
 ## 3 Difficulty 1-9
 
 A voyage has one difficulty, 1 to 9 (Shombith, 2026-11-24: "There is no intensity difficulty on voyages, it is just
-difficulty from 1-9"). A named voyage is offered at its own (the Codex's), the crew may pick another on the voyage page,
-and the sea's danger follows the pick (`VoyageSea.DifficultyOf`, `VoyageSeaDanger.Defaults`):
+difficulty from 1-9"). A named voyage sails at its own (the Codex's). **Nobody picks another** (Shombith, 2026-11-29: "the recommended
+difficulty will only take effect, we cannot change it"): the voyage page shows the 1-9 levels as a gauge, not buttons,
+and the plain escort sails at the named escort it carries the name of (3 without one). The sea's danger follows it (`VoyageSea.DifficultyOf`, `VoyageSeaDanger.Defaults`):
 
 | Difficulty | Held cells | Life | Breach line | Raiders out / home | Kaiju |
 |---|---|---|---|---|---|
@@ -74,7 +75,7 @@ back at the cell's rim; seeded by the day, the voyage and the cell, so a party s
 
 The escort voyages (Spindrift, Lanterns Home, Tollmoor, ...) are offered on the board beside the plain escort, from the port
 they set out from (`VoyageJobsView.NamedEscortsFrom`). Each card shows the voyage's own name and line and recommends its own
-difficulty; the crew may pick another 1-9, and the escort's tier is that pick (`ArkEscortSO.TierFor`). It sails the voyage's
+difficulty, which it sails at (no pick since 2026-11-29), and the escort's tier is that difficulty (`ArkEscortSO.TierFor`). It sails the voyage's
 own cells (`ArkEscortVariety.Roll(..., worlds)`), and the party course carries the voyage id so friends sail the same one
 (`VoyageCourse.VoyageId`). The HUD kicker and the end board carry the voyage's name. Venture further sails the next named
 escort from where the Ark berthed, at that voyage's own difficulty; try again sails the same one.

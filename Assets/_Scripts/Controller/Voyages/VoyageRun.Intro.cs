@@ -31,7 +31,10 @@ namespace CosmicShore.Gameplay
             if (!_introPending) return;
             _introPending = false;
             var job = _state?.Current;
+            // One of the shipped intros at random (Rev 153 A, B and C; Shombith 2026-11-29: "they will played at random. I will
+            // let you know later which one I really like").
             var script = VoyageIntroSO.LoadCrystalRun();
+            if (script) script = script.Pick(Random.Range(0, int.MaxValue));
             var local = LocalVessel();
             if (!script)
             {
@@ -85,6 +88,12 @@ namespace CosmicShore.Gameplay
                 "breach", Mathf.RoundToInt(job.BreachHull * 100f).ToString(),
             });
 
+            // Rev 153 B: no cutscene. The squad stays in its slots and the stick stays the pilot's; only the lines play.
+            if (!script.TakesCamera)
+            {
+                _intro = VoyageIntro.Play(script, cast, _root, () => _intro = null);
+                return;
+            }
             HoldForIntro(local, mySeat, script);
             cast.Launch = LaunchSquad;
             _intro = VoyageIntro.Play(script, cast, _root, EndIntro);

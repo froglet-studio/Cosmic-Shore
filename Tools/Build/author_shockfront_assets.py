@@ -3,8 +3,8 @@
 Authors every serialized asset the Shockfront game mode needs (GameModes.Shockfront = 119).
 
 Shockfront is the Stoat's CHARGE game - a duel in Dog Fight's Boneyard. The Stoat's Charge ability is the RIPPLE
-(StoatRippleExecutor, R_VesselActions/STOAT_DIPOLE.md section 1c): every annihilation of its pair - the orbit's pair
-closing after a slingshot - throws a space-time ripple whose front strips one petal of every element from each rival it
+(StoatRippleExecutor, R_VesselActions/STOAT_DIPOLE.md section 1c): every swing hole that collapses
+throws a space-time ripple whose front strips one petal of every element from each rival it
 sweeps over. Every rival stripped is a Debuff-class combat hit (since 2026-11-15) and one point; first DOMAIN to the
 target wins. See Assets/_Scripts/Controller/Arcade/SHOCKFRONT.md.
 
@@ -116,9 +116,9 @@ g.emit_asset(CARD_REL, G_ASSET["ArcadeGameShockfront"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameShockfront") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Shockfront
-  Description: Stoats only, loose in the Boneyard. Squeeze a trigger to orbit, let go to sling - and
-    when your pair of holes closes, the meeting throws a ripple through space. Every rival its front
-    sweeps over loses a petal of every element. Charge widens the ripple. One rival stripped is one
+  Description: Stoats only, loose in the Boneyard. Squeeze a trigger to lay a black hole ahead, then
+    fly past beside it to swing round. When the hole collapses it throws a ripple through space. Every
+    rival its front sweeps over loses a petal of every element. Charge widens the ripple. One rival stripped is one
     hit; first team to the target wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
@@ -146,8 +146,8 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Shockfront.asset", G
              lib.toast(128, "{0} is a quarter of the way to {2} hits", tint_domain=1, domain_names=0) +
              lib.toast(129, "{0} is halfway - {1}/{2} hits", tint_domain=1, domain_names=0) +
              lib.toast(130, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
-             lib.toast(TOAST_HINT, "Squeeze a trigger to orbit, let go to sling. When your pair closes it throws a "
-                       "ripple - sling in close to a rival", domain_names=0) +
+             lib.toast(TOAST_HINT, "Squeeze a trigger to lay a black hole, fly past it to swing. When it collapses, "
+                       "its ripple strips nearby rivals", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigShockfront"])
 
@@ -156,7 +156,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Shockfront.asset", G_A
              lib.header_for(EXISTING["ModePreviewDefinitionSO"], "ModePreview_Shockfront") + f"""  Mode: {MODE_ID}
   Notes: 'Reuses Dog Fight''s Boneyard outright - referenced, not forked, exactly as the mode
     does. OPEN-ENDED: it scores on stripping rival pilots and a solo preview has none; what it
-    teaches is the orbit, the sling and the ripple its pair throws. Vessel pinned to Stoat(15).'
+    teaches is the swing and the ripple its black hole throws. Vessel pinned to Stoat(15).'
   PreviewCell: {{fileID: 11400000, guid: {BONEYARD[0]}, type: 2}}
   PreviewCellsByIntensity:
 {common.cell_list(BONEYARD)}  StructurePrefab: {{fileID: 0}}

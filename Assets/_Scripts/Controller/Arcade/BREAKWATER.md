@@ -13,7 +13,8 @@
 > note in particular that the scene still carries the Salvo donor's two `GlobalObjectIdHash`
 > values and needs one open-and-save before it is flown in a real lobby. *(Re-checked 2026-10-08:
 > `MinigameBreakwater.unity` still carries exactly Salvo's `1355002879` / `3459377201`, so the
-> scene has not been opened and saved yet.)*
+> scene has not been opened and saved yet.) (2026-12-01: `check_network_prefab_hashes.py --fix` wrote the scene's own
+> two values, the ones that save would write, so the open-and-save is no longer needed for the ids.)*
 
 ## Overview
 

@@ -7,10 +7,11 @@ much, not too fancy". After flying the Squirrel (same day): hits were right, but
 should slide further off the centre, build "in an accelerated way, not a linear move", and the pilot should feel the
 G-force in their neck, more or less by vessel: a bigger, heavier hull's pilot feels less, an agile one's more.
 
-**A drift never moves the hull on screen (Garrett, 2026-11-02).** The drift slide built for that ask was removed: "these
+**A drift barely moves the hull on screen (Garrett, 2026-11-02 and 2026-12-01).** The drift slide built for that ask was removed: "these
 sort of features are disruptive to the players sense of their reference frame, position, speed, etc. Our game is truly
 3d and usually does its best to not have an 'up' ... we do things to help players, but we can't do things like drift
-displacement that hinder them." A drift is felt as a rumble only; test `ADrift_NeverMovesTheHullOnScreen` holds it.
+displacement that hinder them." A drift is felt as a rumble, and keeps only a tenth of its G (`driftGShare`, Garrett
+2026-12-01, below); tests `ADrift_NeverMovesTheHullOnScreen` and `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas` hold it.
 
 Every hull in the fleet flies `CameraMode.FixedCamera` (measured 2026-10-25: all 17 `CameraSettingsSO` assets), so the
 camera was hard-attached: the hull sat on one pixel whatever it did. Before this, five systems called
@@ -26,7 +27,7 @@ smooth from the clean pose, not from a shaken one. `CameraFeelTests.TheFeelComes
 
 | Part | What drives it | What you see |
 |---|---|---|
-| **G-force** | the framed point's ACCELERATION (never its speed, never a drift's slide), on one spring | a boost drops the camera back so the hull pulls ahead; a turn swings it outside so the hull leads into the turn; the same G tilts the view like the pilot's neck (thrown back by a boost, leaned outward in a turn); a steady cruise and a drift frame exactly as before |
+| **G-force** | the framed point's ACCELERATION (never its speed, never a drift's slide), on one spring | a boost drops the camera back so the hull pulls ahead; a turn swings it outside so the hull leads into the turn; the same G tilts the view like the pilot's neck (thrown back by a boost, leaned outward in a turn); a steady cruise frames exactly as before, and a drift keeps a tenth of its G |
 | **Kicks** | one damped spring every one-off event nudges | a skim pushes away from the prism, a hit shoves and tilts, a shot recoils, a crystal lifts |
 | **Shake** | trauma 0..1, felt squared, drains linearly | hits and blasts |
 | **Rumble** | a level 0..1, felt linearly | a fine wobble while skimming (it builds with each prism and fades) and while drifting |
@@ -50,12 +51,19 @@ The camera is modelled as a mass on a spring riding the hull: the framed point's
 lag (`maxLag` x drive), a constant velocity at none. The acceleration is normalised by the follow distance
 (`fullLagAcceleration` is in follow distances per second squared), so a boost reads alike on every hull.
 
-**A drift does not feed the G.** A drift locks the hull's course while its nose swings, so its real acceleration is
+**A drift feeds almost none of the G.** A drift locks the hull's course while its nose swings, so its real acceleration is
 near zero and the lag leaves the hull where it was on screen. That is on purpose: from 2026-10-25 to 2026-11-02 a
 drift's slide was a second rest point on this spring (`driftSlide` 0.08 of the follow distance), and it was removed
 because displacing the hull hindered the pilot's read of position, speed and orientation in a game with no "up". The
 drift's slip (the sine of the slip angle, as a share of `driftFullSlipDegrees` 35, scaled by speed through
 `driftFullSpeed`) now drives only the rumble.
+
+**A drift keeps a tenth of its G (Garrett, 2026-12-01).** "Near zero" held for a course-locked drift, but not for a
+vector-flight hull like the Squirrel: its drift grip turns momentum back onto the nose for the whole slide, a steady
+sideways push the spring held as a shift of the hull that sprang back on release. While `IVesselStatus.IsDrifting`, the
+drive is scaled by `driftGShare` (0.1), eased in at 12/s and let go at 4/s, so the momentum's snap onto the nose at the
+drift's end is held too (about a fifth of the same snap outside a drift). Tests `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas`
+and `ADriftsEnd_SnapOntoTheNose_IsHeldToo`.
 
 **Not a linear move.** The spring (`inertiaFrequency` 1.3 Hz, `inertiaDamping` 0.7) starts from still, gathers speed,
 swings about 4% past and settles, the way a head is thrown and caught; the first version eased in along a decaying
@@ -86,7 +94,7 @@ player's camera feels the player's ship and a spectator's camera feels the ship 
 | A blast catches the vessel | `ExplosionImpactor.AcceptImpactee`, under the one-blast-one-victim ledger | `Blast` |
 | A round strikes the vessel | `ProjectileImpactor.AcceptImpactee`, after the own-domain rule | `Struck`, at most one per `struckMinInterval` (0.15 s) so a stream of rounds rattles without pinning the shake |
 | The vessel fires | `Gun.FireGun` and `Gun.FireRingBlast` (one per trigger, not per spike) | `Shot`: recoil back and nose up |
-| The vessel drifts | read each frame from `IVesselStatus.IsDrifting` / `Course` | rumble only (never a displacement) |
+| The vessel drifts | read each frame from `IVesselStatus.IsDrifting` / `Course` | rumble, and the G held to `driftGShare` (0.1) |
 | The vessel accelerates | read each frame from the framed point | the lag (G spring) |
 
 ### Different objects, different weight
@@ -144,7 +152,7 @@ Three things set how much G a pilot feels, so no two hulls feel the same:
 
 Select `Assets/Resources/CameraFeelConfig.asset` and change it in play mode: the controller reads the config and the
 hull's row every frame, so a change shows at once (the hull's size is measured once per follow). More drift rumble:
-raise `driftRumble` (a drift never moves the hull, so there is no slide to raise); a snappier or lazier G: `inertiaFrequency`; more or
+raise `driftRumble` (a drift has no slide to raise; `driftGShare` is how much of its G it keeps); a snappier or lazier G: `inertiaFrequency`; more or
 less overshoot: `inertiaDamping` (1 = none); more neck: `gRoll` / `gPitch`; less difference between big and small
 hulls: lower `sizeGExponent`. To turn a part off, set its amplitude to 0 (`breathAngle`,
 `rumbleAngle`, `maxLag`, ...); to turn all of it off, untick `feelEnabled`. If the whole thing reads too strong or too
@@ -174,3 +182,4 @@ weak, change `strength` before any single number.
 | 2026-10-25 | After Yash flew the Squirrel ("hits good, drift too little, not linear, feel the G in the neck, by size and agility"): inertia and drift lean became one **G-force** spring fed by acceleration AND slide (`driftSlide` 0.08, four times the old offset, at drift speed), damping 0.7 for an accelerating start and a small overshoot; neck tilt from the same G (`gPitch` 1.5, `gRoll` 3.5); hull size measured from the model (bigger: less G, slower); the per-hull table became character (`gForce`) on top of size. `driftRoll`, `driftYaw`, `driftOffset`, `driftEase` retired. |
 | 2026-10-27 | Garrett: the slide's return was jerky and broke the Squirrel's flow. The slide's rest point is now eased before the G spring (`driftSlideIn` 3/s, `driftSlideOut` 1.2/s), so a drift ending glides the hull home (peak return speed about a quarter of before) and never swings past centre; the build keeps its accelerating start. Drift screen rumble `driftRumble` 0.5 -> 0.15. Test `ADriftEnding_GlidesHome_WithoutSnappingOrSwingingPast`. |
 | 2026-11-02 | Garrett: the drift slide removed. Displacing the hull in a drift hinders the pilot's sense of reference frame, position and speed in a game with no "up", so a drift now only rumbles. `driftSlide`, `driftSlideIn`, `driftSlideOut` retired; the four slide tests replaced by `ADrift_NeverMovesTheHullOnScreen` and `ADrift_StillRumbles`. Affects Yash's camera feel. |
+| 2026-12-01 | Garrett: the Squirrel still shifted on screen through a drift and moved back on release. Cause: under the vector flight model the drift's grip turns momentum onto the nose for the whole slide, a steady sideways acceleration the G spring held. A drift now keeps `driftGShare` 0.1 of its G (eased in at 12/s, out at 4/s so the release snap is held too). Tests `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas`, `ADriftsEnd_SnapOntoTheNose_IsHeldToo`. Affects Yash's camera feel. |
