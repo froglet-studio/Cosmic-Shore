@@ -65,6 +65,92 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Scored wave clock for cells using `IntensityWiseLifeSpawner`, off by default (`claude/scored-wave-clock-1202`, 2026-12-02, Yash) — NOT COMPILED IN UNITY, NOT RUN, NOT EDITOR-VERIFIED
+
+`SpawnProfileSO.UseScoredWaveClock` adds the opt-in clock (`Docs/ECOSYSTEM.md` §13) to cells using
+`IntensityWiseLifeSpawner` (IntensityWise and CourseVariantWise). Every profile leaves it off. **Every check below is
+NOT RUN, and this list doesn't approve running any.** Its runtime behaviour isn't proven.
+Outside Unity, the code in this commit compiled with 0 errors across 18 assemblies (2026-12-02). This isn't a Unity compile or a test run.
+
+**Before it's used:** a local, uncommitted test copy may turn it on only with its own approval. Before the **first game
+that turns it on can merge**, these must pass:
+- the Unity compile and the full EditMode suite;
+- P1 for every cell it could affect, P2's normal start and that game's relevant refusal, P3 and P4;
+- that game's final GO, stop, restart and scoring checks (P7), and its I1-I4 and one-cell checks (P8);
+- a clear person-approved flight.
+
+The other Play checks stay NOT RUN, but **any behaviour the game depends on must pass before it merges**. Two-machine
+checks must pass before anyone calls it multiplayer-ready or releases it as a networked game. If it would be playable
+over the network after merging, they must pass before the merge. Don't call network scoring proven before then.
+
+**Play checks:** record the commit, scene, config, profile, intensity and start state, plus logs, fps, memory and errors.
+Don't recompile during Play. Use committed assets with the clock off. With it on, use uncommitted copies of a cell using
+this spawner, with a nucleus, full waves, and no flora or rings; never save a shared asset. `freeze on` holds
+production in every cell, so finish with `freeze off`. **Don't use the `cells` report during claim checks:** it reads
+`ControllingDomain`, which can publish new volume results. What each check needs:
+- **Probe:** a small test-only listener or probe. None exists.
+- **Route:** a way to run the copied scene with GO and scoring. None has been chosen.
+- **Hook:** a production test hook. None exists. Each of these needs its own review and go-ahead.
+
+- [ ] **EditMode, NOT RUN:** the project compiles; `ScoredWaveClockTests` and the full EditMode suite pass. Each new test must
+      also be seen to fail on the code change it guards (**still open**). They cover defaults, refusals, the start-roll
+      rule at, above and below 1, and the frame budget. They **don't** test the event, a Cell or timing:
+      `ScriptableEvent.Raise` does nothing outside Play.
+- [ ] **P1. OFF, before and after. Needs Probe; NOT RUN.** Compare the commit before this change with this one, using the
+      same start state and seed. Use an IntensityWise game, Regatta (CourseVariantWise), a cell with no fauna, freestyle,
+      and a voyage (mission and Frenzy intervals, release windows, timer ring). Pass: rolls, frames, births, GO and logs
+      match; there's no wave event from this spawner; old cells and scenes are unchanged. This covers only the states tested. If rolls or
+      the seed can't be matched, that part needs Hook; reading the code can't prove it.
+- [ ] **P2. Starts and refusals. Needs Probe, plus Route for GO; NOT RUN.** A supported cell sends its first event with no
+      refusal error. Each refusal, and several together, gives one error per start listing every reason, with no event
+      and no fauna from this spawner; check again after a restart. If there's no approved satellite setup, that case
+      stays NOT RUN. Flora may already be planting, and GO tries its first batch again. If every species loses its
+      start roll: one warning and no clock until restart (Hook if it can't be set up reliably; don't force it).
+- [ ] **P3. One event per wave. Needs Probe; NOT RUN.** Listen through at least two whole waves. No species that can hatch
+      sends 0 events; one or two species send exactly 1 per wave. With `freeze on`, it's still 1, with `SpawnedCount` 0.
+      This checks events, not scoring.
+- [ ] **P4. Claims. Needs Probe; NOT RUN; must pass before the first game that turns it on can merge.** During a hatch of three or more frames,
+      use **real prisms** to gain, lose and change the claim, in separate waves. Log when the cell publishes
+      each change. Pass: that wave's colour and `NucleusControlled` don't change. An unclaimed nucleus and a cell with
+      no zone never send `NucleusControlled=true`. Setting the leader in code isn't a real claim. Anything that can't
+      be set up reliably stays NOT RUN.
+- [ ] **P5. Timing, pause and stalls. Needs Probe; NOT RUN.** Check the first wait and a full wait after each event, including
+      hatches over several frames or longer than two periods. Unlike Random, the period is read again after every event:
+      change it mid-wait with `Cell.SetModeRules`, check that only the next wait changes, then restore the old rules.
+      Pause between waves, during a hatch and during a release window; also pause the Editor. Scaled time is limited to 0.333 s a frame, so a normal stall may not skip a
+      period. Use a short-period copy; raise `Time.maximumDeltaTime` **for this check only**, stall for over two periods,
+      confirm the jump and **always restore it, even if the check fails**. Pass: one wave, then a full wait, with no
+      burst. The exact wait is checked in the code; this check can't measure a difference of a few milliseconds.
+- [ ] **P6. Births, gates and frame limit. Needs Probe; NOT RUN.** For one species, compare births per frame, places and
+      goals with `RandomLifeSpawner`, plus the calculation; matching positions once isn't proof. Keep the period the same
+      while comparing: unlike Random, the clock reads it again after every event. Check real births against
+      `SpawnedCount`, the cap during a long hatch, food, release tiers, hold, predators after earlier births, and
+      bands. Check 6 attempts a frame across two species, with no frame added after the last attempt. Check release
+      windows with `Cell.SetModeRules`, then restore the old rules. **No safe one-PC way was found to make a valid species'
+      spawn fail:** use the two-machine check; a one-PC check needs Hook.
+- [ ] **P7. GO, stops and scoring. Needs Probe and Route; NOT RUN.** Try GO before the cell is ready and with old
+      creatures. Mid-hatch, try GO, restart, stop and cell removal. Pass: births stay, the cut-short wave sends no event, and
+      each restart has only one clock. Later waves don't score after turn end. A real claim with `freeze on` scores a
+      zero-birth wave once. With no flora, GO plants none. This doesn't prove network scoring.
+- [ ] **P8. I1-I4 and one scored cell. Needs Route, plus Probe for events; NOT RUN.** In an IntensityWise cell, each
+      intensity uses its own config and clock, and scores once. In a copy only, confirm that a second cell that can score
+      makes it score twice. It can be any choice type: a Random cell with a nucleus and fauna can count even with the clock
+      off. That's why every game needs a one-cell check. This proves only the copied setup.
+- [ ] **Two machines. Needs its own plan; NOT RUN.** On one commit, log both sides. Pass: the server scores each wave once
+      and no client adds another score. Cover different births (a client's `NetworkSynced` spawn counts 0), late join,
+      reconnect and GO. Record what happens if the host leaves; today's behaviour is unknown. A local host test isn't proof.
+- [ ] **Performance, NOT RUN:** compare OFF and ON frame time and memory, for one and two species, using the same Release
+      build settings and device. Don't claim a gain.
+- [ ] **Each game that turns it on, NOT RUN:** replace the "every profile is off" test with an explicit profile-to-game list.
+      Its EditMode check covers the saved setting, and that **only one cell, of any choice type, can send a wave event that
+      scores**; a Random cell with a nucleus and fauna can count even with the clock off. That one cell must be
+      IntensityWise with a nucleus (CourseVariantWise isn't approved for games), with full waves, no flora, rings or
+      satellite, and a chance of at least 1 for every species. Its generator writes
+      `useScoredWaveClock` and fails if it's missing or false. Its launch check needs a first event and no refusal error. With
+      several species, its own tests and flight also cover hatch time, changing caps, prey order and release
+      windows. After its own lane check, the first such change fixes the outdated `WormFauna.cs` comment and the
+      `CellRuntimeDataSO.cs` tooltip that says "per species loop".
+
 ### 🔴 Swordfish cards: the host can remove the AIs (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED, NOT PLAYED
 
 Spearline, Riposte, Cleave and Palisade open with 4 seats, and the seat floor was that opening count, so their AIs had

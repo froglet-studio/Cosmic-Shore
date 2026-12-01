@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using CosmicShore.Utility;
 using UnityEngine;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 using System.Linq;
 
 namespace CosmicShore.Gameplay
@@ -134,6 +136,11 @@ namespace CosmicShore.Gameplay
         {
             var spawnProfile = config.SpawnProfile;
             if (!spawnProfile) yield break;
+            if (spawnProfile.UseScoredWaveClock)
+            {
+                StartScoredWaveClock(host, config, runtime, spawnProfile);
+                yield break;   // ON replaces the loops below, refused or not; it never falls back to them
+            }
             var roster = host.FaunaRoster;   // the profile's species, or the element ladder's at I4 (Cell.FaunaRoster)
             if (roster is not { Count: > 0 })
             {
@@ -271,6 +278,209 @@ namespace CosmicShore.Gameplay
             // Lineage-bind (inside SpawnFaunaBanded) so the species counts toward the cell's
             // live population and can reproduce if its config authors FeedsPerOffspring > 0.
             SpawnFaunaBanded(host, faunaCfg, color, goal);
+        }
+
+        // ------------------------- SCORED WAVE CLOCK -------------------------
+        // Opt-in (SpawnProfileSO.UseScoredWaveClock, OFF by default; Docs/ECOSYSTEM.md §13). One wave of every
+        // species and ONE wave event per period, for modes that score on the event.
+
+        // Must match RandomLifeSpawner.FaunaSpawnBatchPerFrame and FaunaSpawnJitter (a deliberate private copy:
+        // sharing them would change every Random cell).
+        internal const int ScoredWaveAttemptsPerFrame = 6;
+        internal const float ScoredWaveSpawnJitter = 150f;
+
+        [System.Flags]
+        internal enum ScoredWaveRefusals
+        {
+            None = 0,
+            FullWavesOff = 1,
+            SpawnRing = 2,
+            Flora = 4,
+            Satellite = 8,
+            NoSpecies = 16,
+        }
+
+        /// <summary>Every reason this profile and cell can't run the scored wave clock.</summary>
+        internal static ScoredWaveRefusals FindScoredWaveRefusals(
+            SpawnProfileSO profile, bool isSatellite, bool hasSpecies)
+        {
+            var refusals = ScoredWaveRefusals.None;
+
+            if (!profile.SeedFullWaveEveryTick) refusals |= ScoredWaveRefusals.FullWavesOff;
+
+            // The same tests RandomLifeSpawner.SpawnFaunaPopulation uses to decide that a ring is active.
+            bool herbivoreRing = profile.HerbivoreSpawnPointCount > 1 && profile.HerbivoreSpawnRadius > 0f;
+            bool predatorRing = profile.PredatorSpawnPointCount > 0 && profile.PredatorSpawnRadius > 0f;
+            if (herbivoreRing || predatorRing) refusals |= ScoredWaveRefusals.SpawnRing;
+
+            if (profile.SupportedFloras is { Count: > 0 }) refusals |= ScoredWaveRefusals.Flora;
+            if (isSatellite) refusals |= ScoredWaveRefusals.Satellite;
+            if (!hasSpecies) refusals |= ScoredWaveRefusals.NoSpecies;
+
+            return refusals;
+        }
+
+        /// <summary>The reasons as one log line.</summary>
+        internal static string DescribeScoredWaveRefusals(ScoredWaveRefusals refusals)
+        {
+            var reasons = new List<string>();
+            if ((refusals & ScoredWaveRefusals.FullWavesOff) != 0) reasons.Add("SeedFullWaveEveryTick is off");
+            if ((refusals & ScoredWaveRefusals.SpawnRing) != 0) reasons.Add("a fauna spawn ring is active");
+            if ((refusals & ScoredWaveRefusals.Flora) != 0)
+                reasons.Add("the profile has flora (this refusal does NOT stop the flora: it may already be " +
+                            "planting, and a GO restart repeats its first batch)");
+            if ((refusals & ScoredWaveRefusals.Satellite) != 0) reasons.Add("the cell is a satellite");
+            if ((refusals & ScoredWaveRefusals.NoSpecies) != 0)
+                reasons.Add("no species has a config, a prefab and a SpawnProbability above 0");
+            return string.Join("; ", reasons);
+        }
+
+        internal static bool CanHatchInScoredWave(FaunaConfigurationSO faunaCfg) =>
+            faunaCfg && faunaCfg.FaunaPrefab && faunaCfg.SpawnProbability > 0f;
+
+        /// <summary>
+        /// Whether a species rolls for a place in the clock. Deliberately NOT RandomLifeSpawner's rule, which always
+        /// rolls: Random.value can be exactly 1, so even a chance of 1 could leave a match with no clock.
+        /// </summary>
+        internal static bool NeedsScoredWaveStartRoll(float spawnProbability) => spawnProbability < 1f;
+
+        /// <summary>One wave's running totals. One tally spans every species, so they share one frame budget.</summary>
+        internal struct ScoredWaveTally
+        {
+            public int AttemptsThisFrame { get; private set; }
+            public int Born { get; private set; }
+
+            /// <summary>
+            /// Whether attempt <paramref name="index"/> of a species' <paramref name="count"/> must wait a frame. Asked
+            /// only BEFORE an attempt, so nothing waits after a wave's last one. Must match the batch and release
+            /// window rules in RandomLifeSpawner.SpawnFaunaPopulation.
+            /// </summary>
+            public bool MustWait(int index, int count, float elapsed, float window) =>
+                AttemptsThisFrame >= ScoredWaveAttemptsPerFrame ||
+                (window > 0f && index >= CellRuleSetSO.DueBy(count, elapsed, window));
+
+            public void StartFrame() => AttemptsThisFrame = 0;
+
+            /// <summary>A failed spawn still uses its place in the frame; only a real birth is counted.</summary>
+            public void RecordAttempt(bool born)
+            {
+                AttemptsThisFrame++;
+                if (born) Born++;
+            }
+        }
+
+        void StartScoredWaveClock(
+            Cell host, CellConfigDataSO config, CellRuntimeDataSO runtime, SpawnProfileSO spawnProfile)
+        {
+            var roster = host.FaunaRoster;
+            bool hasSpecies = roster != null && roster.Any(CanHatchInScoredWave);
+            var refusals = FindScoredWaveRefusals(spawnProfile, host.IsSatellite, hasSpecies);
+            if (refusals != ScoredWaveRefusals.None)
+            {
+                CSDebug.LogError($"[IntensityWiseLifeSpawner] Cell {host.ID} '{config.name}': the scored wave clock on '{spawnProfile.name}' did not start, so this spawner hatches no fauna: {DescribeScoredWaveRefusals(refusals)}.");
+                return;
+            }
+
+            // One roll per species per start, like RandomLifeSpawner; a species that loses it sits out until a restart.
+            var species = new List<FaunaConfigurationSO>(roster.Count);
+            foreach (var faunaCfg in roster)
+            {
+                if (!CanHatchInScoredWave(faunaCfg))
+                {
+                    CSDebug.LogWarning($"[IntensityWiseLifeSpawner] Cell {host.ID} '{config.name}': the scored wave clock skips '{(faunaCfg ? faunaCfg.name : "a null species")}', which needs a prefab and a SpawnProbability above 0.");
+                    continue;
+                }
+                if (NeedsScoredWaveStartRoll(faunaCfg.SpawnProbability) && !AllowSpawn(faunaCfg.SpawnProbability))
+                    continue;
+                species.Add(faunaCfg);
+            }
+
+            if (species.Count == 0)
+            {
+                CSDebug.LogWarning($"[IntensityWiseLifeSpawner] Cell {host.ID} '{config.name}': every species lost its start roll, so the scored wave clock on '{spawnProfile.name}' is off until the spawner restarts.");
+                return;
+            }
+
+            Track(host, RunScoredWaveClock(host, runtime, spawnProfile, species));
+        }
+
+        // One flat coroutine on purpose: stopping it (GO restart, scene exit) ends the whole wave, so a wave cut short
+        // keeps its births and sends no event. Exact waits, not WaitCache.About, which rounds. Each wait starts after
+        // the last event, so a late wave is never made up with a burst. The period is read again after every event,
+        // unlike RandomLifeSpawner's: the amounts are re-read every wave, and an old period beside new amounts would
+        // change the spawn rate. A wait already running isn't shortened, so one wave can still mix the two.
+        IEnumerator RunScoredWaveClock(
+            Cell host,
+            CellRuntimeDataSO runtime,
+            SpawnProfileSO spawnProfile,
+            List<FaunaConfigurationSO> species)
+        {
+            if (spawnProfile.InitialFaunaSpawnWaitTime > 0f)
+                yield return new WaitForSeconds(spawnProfile.InitialFaunaSpawnWaitTime);
+
+            while (true)
+            {
+                if (!host) yield break;
+
+                // One snapshot for the whole wave, taken before any hatch. A scored wave's colour and claim come from
+                // the same successful read, so they can't disagree. The second read only picks the colour of an
+                // UNSCORED wave: if a claim lands between the two reads, the wave may hatch in that colour but still
+                // doesn't score, like any claim made after the snapshot. RandomLifeSpawner reads the claim AFTER its hatch.
+                bool claimed = host.TryGetNucleusClaim(out Domains color);
+                if (!claimed) color = host.ControllingDomain;
+
+                var tally = new ScoredWaveTally();
+                foreach (var faunaCfg in species)
+                {
+                    int count = ResolveScoredWaveCount(host, spawnProfile, faunaCfg, color);
+                    if (count <= 0) continue;
+
+                    Vector3 goal = host.GetDensestRegionAnyDomain();
+                    bool banded = IsBanded(faunaCfg);
+                    float window = host.FaunaWaveReleaseSeconds;
+                    float start = Time.time;
+                    for (int i = 0; i < count; i++)
+                    {
+                        while (tally.MustWait(i, count, Time.time - start, window))
+                        {
+                            yield return null;
+                            if (!host) yield break;
+                            tally.StartFrame();
+                        }
+                        if (!host) yield break;
+
+                        var fauna = SpawnFaunaBanded(host, faunaCfg, color, goal,
+                            banded ? null : goal + UnityEngine.Random.insideUnitSphere * ScoredWaveSpawnJitter);
+                        tally.RecordAttempt(fauna);
+                    }
+                }
+
+                // Once per wave, whether or not anything hatched: an empty wave still turns the ring and sends its event.
+                host.RecordFaunaSpawn();
+                runtime.OnFaunaWaveSpawned.Raise(new FaunaWaveData(host.ID, color, tally.Born, claimed));
+
+                yield return new WaitForSeconds(host.ResolveFaunaSpawnPeriod(spawnProfile));
+            }
+        }
+
+        /// <summary>
+        /// How many of one species this wave attempts: RandomLifeSpawner's full-wave rules, read when the species'
+        /// turn starts, so an earlier species' births can count as its prey. 0 when a gate is closed.
+        /// </summary>
+        static int ResolveScoredWaveCount(
+            Cell host, SpawnProfileSO spawnProfile, FaunaConfigurationSO faunaCfg, Domains color)
+        {
+            int floor = Mathf.Max(1, host.ResolveFaunaWaveAmount(spawnProfile,
+                host.ResolveFaunaFloor(faunaCfg, faunaCfg.PopulationSize)));
+            int count = FaunaReproductionRules.WaveSpawnCount(
+                host.GetLiveFaunaCount(faunaCfg), floor, host.ResolveFaunaCap(faunaCfg));
+
+            bool isPredator = faunaCfg.FaunaPrefab.Diet == FaunaDiet.Predator;
+            bool preyAvailable = FaunaReproductionRules.PreyAvailable(
+                isPredator, host.GetLiveHerbivoreCount(), host.OpposingVolume(color), spawnProfile.FaunaFoodFloor);
+            bool released = faunaCfg.ReleaseTier <= host.FaunaReleaseTier;
+
+            return preyAvailable && released && !Cell.DiagnosticProductionHold ? count : 0;
         }
     }
 }
