@@ -139,6 +139,7 @@ namespace CosmicShore.Gameplay
         /// the whole ribbon, so an unbounded drain is quadratic — this spreads a cell's worth
         /// over a few seconds, far faster than any vessel lays.</summary>
         const int TrailRecycleBudget = 64;
+        readonly List<Prism> _rollScratch = new(TrailRecycleBudget);
 
         /// <summary>How far along the departure heading the entrance station stands. The
         /// player's home pose is INSIDE the Arkway toy's own trigger (they flew through it), so
@@ -1219,26 +1220,33 @@ namespace CosmicShore.Gameplay
             int stop = trail.GetBlockIndex(mark);
             if (stop <= 0) { mark = null; return; }
 
+            // Decide over the ribbon's front first, then detach everything decided in ONE cut: the
+            // Trail re-indexes its survivors once instead of once per prism (up to 64 full re-indexes
+            // a frame on a corridor-long ribbon). Same prisms, same order, same stop rules; each
+            // withers after it has left the ribbon, as before (perf hunt 2026-12-01).
+            var list = trail.TrailList;
+            int take = 0;
+            bool notOurs = false;
+            _rollScratch.Clear();
             while (stop-- > 0 && budget-- > 0)
             {
-                var oldest = trail.TrailList[0];
-                if (!oldest) { trail.RemoveOldest(); continue; }   // eaten/exploded — drop the slot
-                if (oldest.OnReturnToPool == null) return;         // not ours to recycle
+                var oldest = list[take];
+                if (!oldest) { take++; continue; }                        // eaten/exploded — drop the slot
+                if (oldest.OnReturnToPool == null) { notOurs = true; break; }   // not ours to recycle
 
                 // Already gone home ahead of us — a strike (Cell.StrikeSatelliteWorld's own
                 // clearLooseTrailMass) returns a cell's loose trail prisms to the pool WITHOUT
                 // removing them from the vessel's ribbon, so the slot can outlive the prism and
                 // the prism can already have been re-issued to a fresh lay. Withering one of
                 // those would shrink live mass and double-return it. Drop the slot only.
-                if (!oldest.gameObject.activeInHierarchy || oldest.Trail != trail)
-                {
-                    trail.RemoveOldest();
-                    continue;
-                }
-
-                trail.RemoveOldest();
-                BeginWither(oldest);
+                take++;
+                if (!oldest.gameObject.activeInHierarchy || oldest.Trail != trail) continue;
+                _rollScratch.Add(oldest);
             }
+            if (take > 0) trail.RemoveOldest(take);
+            for (int i = 0; i < _rollScratch.Count; i++) BeginWither(_rollScratch[i]);
+            _rollScratch.Clear();
+            if (notOurs) return;
             if (stop < 0) mark = null;
         }
 
