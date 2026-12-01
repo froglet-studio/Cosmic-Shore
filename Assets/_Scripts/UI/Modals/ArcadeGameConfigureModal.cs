@@ -867,11 +867,17 @@ namespace CosmicShore.UI
         /// </summary>
         int BaseSeats => CurrentPartyHumanCount;
 
-        /// <summary>The fewest seats the match may hold: the card's minimum, or the party if it
-        /// is larger. A kick that would drop below it is refused rather than silently re-filled
-        /// with a balanced bot somewhere the host did not choose.</summary>
-        int MinSeats => _selectedGame
-            ? Mathf.Max(_selectedGame.MinPlayersAllowed, CurrentPartyHumanCount)
+        /// <summary>The fewest seats the match may hold: what the card needs
+        /// (<see cref="SO_ArcadeGame.FewestSeats"/>), or the party if it is larger. A kick that would drop below it
+        /// is refused rather than silently re-filled with a balanced bot somewhere the host did not choose.
+        /// <para>NOT the count the card opens with (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>): a Swordfish
+        /// card opens with 4 seats, and with that as the floor its AIs had no ✕ at all, so three people could not
+        /// play a 3-pilot match (Garrett, 2026-12-01). A weekly challenge keeps the opening count: its seats are
+        /// pinned.</para></summary>
+        int MinSeats => MinSeatsFor(_selectedGame);
+
+        int MinSeatsFor(SO_ArcadeGame game) => game
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -1610,8 +1616,9 @@ namespace CosmicShore.UI
             }
 
             // Player count - enforce minimum = party size so host can't select
-            // fewer total players than there are humans in the lobby.
-            int effectiveMin = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            // fewer total players than there are humans in the lobby. The floor is what the card
+            // needs (MinSeatsFor), not the count it opens with.
+            int effectiveMin = MinSeatsFor(game);
             int pcMax = Mathf.Min(game.MaxSeats, MaxSupportedPlayers);
 
             // Pinned for the weekly challenge: min == max, so the stepper renders with both arrows
