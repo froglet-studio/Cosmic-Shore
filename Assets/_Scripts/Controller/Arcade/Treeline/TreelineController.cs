@@ -80,6 +80,7 @@ namespace CosmicShore.Gameplay
         float _nextCensus;
 
         bool _finalResultsSent;
+        bool _hintPosted;
         Coroutine _booksRoutine;
         Domains _leaderDomain = Domains.Blue;
         float _lastLeadAnnounce = float.NegativeInfinity;
@@ -98,6 +99,7 @@ namespace CosmicShore.Gameplay
             numberOfRounds = 1;
             numberOfTurnsPerRound = 1;
             _finalResultsSent = false;
+            _hintPosted = false;
             _leaderDomain = Domains.Blue;
 
             LayField();
@@ -207,6 +209,14 @@ namespace CosmicShore.Gameplay
 
             StopBooksSampler();
             _booksRoutine = StartCoroutine(BooksRoutine());
+        }
+
+        void Update()
+        {
+            if (_hintPosted || _finalResultsSent || gameData == null || !gameData.IsTurnRunning) return;
+            _hintPosted = true;
+            var local = gameData.LocalPlayer;
+            if (local != null) GameToastAPI.Post(GameToastSituation.TreelineHint, local.Domain);
         }
 
         // ── The books as the live score (server posts, every peer reads) ──────
@@ -518,6 +528,7 @@ namespace CosmicShore.Gameplay
         {
             base.OnResetForReplayCustom();
             _finalResultsSent = false;
+            _hintPosted = false;
             _leaderDomain = Domains.Blue;
             _lastLeadAnnounce = float.NegativeInfinity;
 

@@ -149,7 +149,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 
 **Squirrel**
 1. Done 2026-12-01 (`claude/squirrel-games-192f41`): Yash decided ONE Mass-Space game; Treeline (128) is authored. Garrett hears of the kit decision and the game through `/approve`.
-2. Editor: open Treeline (its C# passes the editor compiler's type check, nothing has run), run `TreelineTests`, then one all-AI match a rung. Its toast rows and HUD row are held for a swim-lane decision (`TREELINE.md`). The checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+2. Editor: open Treeline (its C# passes the editor compiler's type check, nothing has run), run `TreelineTests`, then one all-AI match a rung. Its toast rows and HUD row went in on Yash's go after a by-name collision with the in-game HUD lane; those lines were not in the type check. The checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 3. Done 2026-12-01: Joust's ladder was found in the assets and written into `JOUST.md`; its AI seat can now reach joust speed (hand-set). Editor: one all-AI Joust a rung. Loop Charge step 3 (a judged AI) is still to do.
 4. Done 2026-12-01: Joust's card has a description; Joust and Skim Race seat 4, what their scenes hold.
 5. Person flies each ability and upgrade, then Skim Race, Joust and Treeline at one intensity (fun cards), then I1-I4.

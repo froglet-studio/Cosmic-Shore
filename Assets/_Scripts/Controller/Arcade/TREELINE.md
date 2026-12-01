@@ -25,8 +25,8 @@ clock runs out wins.
 | Comeback | a quarter of a reference domain score (a third of the I2 field, 46,250) behind buys 1.5 element levels (the generator asserts >= 1) |
 | Arena | four `Treeline Cell Config`s (IntensityWise): the standard 1,200 u cell with Barren's nucleus (~392 u), no environment, no flora |
 | Omni crystals | the scene's `NetworkCrystalManager` (4 / 3 / 3 / 2), respawning inside the nucleus; the Squirrel's omni bursts into a ring of shielded blocks, which is mass on the books |
-| Objective arrow | none yet: the `MiniGameHUD` row (Rampage's provider, the nearest omni crystal) is held, see "Held for a swim-lane decision" |
-| Toasts | none yet: the config (210 `TreelineHint`, 130 lead change, 30 comeback) is held, see "Held for a swim-lane decision". The controller already samples the lead change |
+| Objective arrow | `RampageObjectiveProvider`: the nearest omni crystal |
+| Toasts | 210 `TreelineHint` (new), 130 lead change (the controller's own sampler), 30 comeback |
 | Sounds | none added. The mode plays no sound of its own, so it has no slot to wire |
 | Generator | `Tools/Build/author_treeline_assets.py` (`--check`) |
 | Card art | **not rendered yet**: `/cardart` needs the .NET harness, which does not run on this Windows machine. The card wears the placeholder until it is rendered |
@@ -124,25 +124,18 @@ Hand-set. Nothing is trained and Froglet Compute is paused, so no search was que
 ## Platform changes
 
 - `GameModes.Treeline = 128`, `EnumIntegrityTests` 120 -> 121.
+- `GameToastSituation.TreelineHint = 210`.
+- `MiniGameHUD.CreateObjectiveProviderForGameMode`: Treeline -> `RampageObjectiveProvider`.
 - `EndConditionOverridesSO.treelineRoundSeconds` (+ `Build` twin, getter, `LiveMatchesBuild` / `Apply` / `Capture` rows)
   and the window's field, label and build-summary rows.
 - `author_preview_spawns.SCENE_FOR_MODE` 128.
 
-## Held for a swim-lane decision (2026-12-01)
-
-`approvals.py check` reported a COLLISION: the in-game HUD and scoreboard lane is occupied by Shombith
-(`claude/project-thread-jyvyv6`, PR #2448, which changes `Scoreboard.cs` only). The lane is matched by name, and four
-of this game's files carry its names, so they were left out until Yash decides or talks to Shombith:
-
-- `GameToastSituation.TreelineHint = 210` and the controller's one-time hint post;
-- `GameToastConfig_Treeline.asset` and its row in `GameToastLibrary.asset` (the generator's `TOASTS` switch);
-- the `MiniGameHUD.CreateObjectiveProviderForGameMode` row (Treeline -> `RampageObjectiveProvider`).
-
-None of them touches a file PR #2448 changes. The game plays without them: no hint, no lead-change or comeback
-toast, no objective arrow. The ready patch is `treeline-hud-lane.patch` in the sessions' shared notes folder;
-after applying it, set `TOASTS = True` in the generator (the patch does) and re-run it.
-
 ## Verification status
+
+The toast rows and the `MiniGameHUD` row (the `TreelineHint` enum member, the controller's hint post, the HUD
+`case`) were added after the type check below, on Yash's go: `approvals.py check` had reported a by-name COLLISION
+with the in-game HUD and scoreboard lane (Shombith, PR #2448, which changes `Scoreboard.cs` only). Those lines are
+the same shape as Haul's and have not been compiled.
 
 **Authored headless, not yet run in Unity.** The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran: the generator and its
 `--check`, and the static gates listed in the commit. The editor steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.

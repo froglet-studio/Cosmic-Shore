@@ -41,8 +41,9 @@ MODE_ID = 128                # highest id + 1 on every branch on 2026-12-01 (244
 TOAST_HINT = 210             # 203 was the next free; 203-209 left for the three sessions working beside this one
 TOAST_LEAD = 130             # DomainRaceLeadChanged, posted by the controller's own lead sampler
 # The game's toast rows (its config, the TreelineHint enum member, the hint post) sit in the in-game HUD lane, which was
-# occupied on 2026-12-01 (approvals.py check: COLLISION). They are held until Yash decides; set this True with them.
-TOASTS = False
+# occupied on 2026-12-01 (approvals.py check: COLLISION, by name only). Yash said to apply them the same day; False
+# authors the game without them.
+TOASTS = True
 ROUND_SECONDS = 90           # Docs/ARCADE_MATCH_LENGTH.md; EndConditionOverridesSO.DefaultTreelineRoundSeconds
 g = lib.Generator(MODE_ID, "Treeline")
 guid = lib.guid
