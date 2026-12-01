@@ -28417,6 +28417,21 @@ compile: 0 errors in the changed files. Not run in Unity (cloud session).
 - [ ] Hold one trigger: the sword goes to the side and the camera drifts over until it is centred, within about 4-5 s; hold both: the same with a y pan.
 - [ ] Release: the camera glides back to the home framing. If any of it feels too slow or too fast, tune `billCameraPanSeconds` on the config asset.
 
+## Android: the swipe to leave the game no longer steers, and Quit Game is back (2026-12-01, claude/project-thread-f3t9j5)
+
+Shombith: swiping down to bring out Android's bars did not work well because the game took the same finger as input;
+bring back Quit Game on mobile like PC. `SystemEdgeGuard` drops a touch that starts within
+`TouchControlProfiles.systemEdgeMillimetres` (4 mm) of the top or bottom edge, and every touch while the app has no
+focus (and any touch begun before focus came back), from touch flight, the Starling's two-finger zoom and the ability
+cards. `GameSettingsPanelController` now shows Quit Game on Android as well as desktop (still hidden on iOS and web,
+still menu-only). Reference compile: 0 errors in the changed files. Not run in Unity or on a phone (cloud session).
+- [ ] Run `SystemEdgeGuardTests` (EditMode).
+- [ ] Android, in a race: swipe down from the top edge. The vessel does not turn or lurch; the status bar appears. Swipe down again and the shade opens; close it and keep flying with no stuck stick.
+- [ ] Android: swipe up from the bottom edge (gesture navigation) to go home. The vessel does not react on the way out.
+- [ ] Thumbs that start just inside the band (about 4 mm from the top or bottom edge) still fly. If the band is too wide or too narrow, tune `systemEdgeMillimetres` on `Assets/Resources/TouchControlProfiles.asset`.
+- [ ] Android, main menu: Settings > General shows Quit Game, and it closes the app. In a match it is greyed out with the menu-only hint, as on PC.
+- [ ] iOS: Quit Game is still hidden.
+
 ## Phone orientation at boot: the intro follows how the phone is held, loads hold still (2026-12-01, claude/project-thread-wr9yw4)
 
 Shombith: turning the phone between portrait and landscape is laggy, the intro scenes should follow how the phone is
