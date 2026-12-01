@@ -184,6 +184,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 4. AI for Charge (Dustup) through loop step 3. Time one Sirocco match a rung against the new 60 / 105 / 150 target.
 5. Done 2026-12-01: all four cards say "Tiger Moths".
 6. Person flies abilities and upgrades, fun cards, then I1-I4.
+7. Garrett's kit direction (2026-12-01: Charge, Time, ONE Mass-Space game, a Party game later): the plan for this hull is `Docs/ArcadeRestructure/TIGER_MOTH_KIT.md`. Nothing is built from it; Tapestry and Sirocco stay two cards until Yash says.
 
 ## 4. Gaps and corrections
 
