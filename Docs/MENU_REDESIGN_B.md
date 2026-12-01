@@ -10655,6 +10655,11 @@ message's lines after the title, which a GitHub merge rarely has, so most cards 
 when a merge message carries a `Try it:` line; a "Greet me when Unity opens" switch in the footer. Hand test:
 `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
+**Merged into Source Control (Shombith, 2026-12-01):** the Feed is now the What's New tab of `FrogletTools > Build >
+Source Control` (`TesterWhatsNewPanel` replaced `TesterWhatsNewWindow`; `FrogletTools > QA > What's New` opens the tab),
+in that window's sea theme. Each card says "In your copy" or "Pull to get this", and the PR template, `/ship` and
+`Tools/Build/try_it.py` now carry a "Try it" line into the merge message. `Docs/SOURCE_CONTROL.md` section 8.
+
 ## 239. Rev 146 mockups: roles and archetypes on the Voyages quay, Your Ark and Vessels, three ways (2026-11-26, A picked and built)
 
 **Asked** (Shombith, 2026-11-26, through the project coordinator): redesign the Voyages UI wherever roles touch it (the

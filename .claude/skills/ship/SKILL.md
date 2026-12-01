@@ -422,6 +422,13 @@ scene) is still a NO.
   `Assets/_Scenes/Menu_Main.unity`, `GameCanvas`, `Assets/_SO_Assets/UI/` or `Assets/_Scripts/UI/`, the PR body carries the
   template's `## UI checklist` with every box ticked or `N/A - <why>` (`python3 Tools/Build/check_ui_pr.py --body-file
   <body> --files <changed>` before opening; the `UI checklist` workflow runs the same check on the PR).
+- **Try it, for gameplay changes** (Shombith, 2026-12-01): when `git diff --name-only origin/bleeding-edge...HEAD |
+  python3 Tools/Build/try_it.py needs` exits 0 (anything under `Assets/`, `Packages/` or `ProjectSettings/` outside an
+  `Editor/` or `Tests/` folder), fill the template's `## Try it` with ONE line a tester follows to see the change:
+  where to go and what to do ("Toybox > Sparrow, hold the right stick to barrel roll", "Arcade > Skein, I2: the rings
+  now drift"). Write it from what the branch changed, in the player's words, never a file or class name. Tools, docs
+  and tests only: delete the section. Source Control's What's New tab shows the line on the change's card, and it
+  reads only the merge commit, so §5.7 puts the line there.
 - PR body: what & why, per-system summary, **verification status** (what a human must
   still verify in-editor, with steps), **Tool output** (every tool the branch touched,
   reader vs writer, which commit carries its output, which tools were retired and which
@@ -514,14 +521,22 @@ branches at once on `bleeding-edge` instead of checking out each one. Skip this 
    run `python3 Tools/Build/risky_merge.py flag --pr <N> --by <person> --title "<PR title>" [--bypass]`, commit the
    entry it writes (`Docs/Approvals/Garrett/`) on the branch, push, and merge that head: the entry lands with the
    change and shows in the signer's `/approve` list as RISKY MERGE. A risky merge never waits; it is only flagged.
-3. **Merge with a merge commit**, never squash or rebase:
+3. **Merge with a merge commit**, never squash or rebase, and with the **Try it** line in its message (§5): write
+   the PR body to a file and run `python3 Tools/Build/try_it.py merge-message --title "<PR title>" --body-file <body>`;
+   it prints the PR title, then `Try it: <the line>` when the body has one (only the title when it has none).
+   GitHub's default message is the title alone, and the What's New tab reads only the merge commit:
 
    ```
    mcp__github__merge_pull_request
      owner: froglet-studio   repo: cosmic-shore
      pullNumber: <the PR>
      merge_method: merge
+     commit_message: <what try_it.py merge-message printed>
    ```
+
+   (With `gh api`: `gh api -X PUT repos/froglet-studio/Cosmic-Shore/pulls/<N>/merge -f merge_method=merge
+   -f commit_message="$(python3 Tools/Build/try_it.py merge-message --title "<PR title>" --body-file <body>)"`.)
+   Auto-merge (step 4) takes the same message where the tool has a commit body field.
 
    The team's readers rely on GitHub's `Merge pull request #N from froglet-studio/<branch>` commits: `who_works_where.py`,
    and `swimlanes.py` read who landed what and which lane opened from them, and a squash merge leaves no such commit,
