@@ -218,16 +218,21 @@ into the next.
 
 Measured outside Unity on this machine: the shipped C# through `Tools/Build/switchback_sim_harness/run.sh` (the layout,
 planner and course tests; the AI raced by the offline simulator). The simulator flies the old 347 u/s Dolphin (number 5
-in section 1), so its seconds compare a course before and after; they are not lap times.
+in section 1), so its seconds can only compare two courses run the same way; they are not lap times.
 
-**What has run, and what has not (2026-12-01).** Only the code BEFORE this branch's changes has run. The ring change,
-the crystal placement and their three new tests have never been compiled. Both "before" runs below were started
-without the machine slot this session was told to ask for. The sync session was told, and nothing more is run until it
-gives a slot. What else was using the machine is not known. The seconds are simulated time, so machine load does not
-change them, but the 59 s run time is not a benchmark.
+**What has run, and what has not (2026-12-01).** The ring change, the crystal placement and their three new tests have
+never been compiled. Two runs were made before those changes were written, without the machine slot this session was
+told to ask for. The sync session was told, and nothing more is run until it gives a slot. It found no other measured
+run at the same time (22:39:20 to 22:40:58), but it can only see runs that left files. Peak memory was not recorded,
+and the 59 s run time is not a benchmark.
 
-- Before: 148 Switchback tests passed, 0 failed (59 s).
-- Before: the AI simulator, 12 courses a cell (seeds 45501-45504 and 1-8), 26 gates. All 96 races finished.
+**These are earlier results, not a matched "before".** No copy or hash of the source was kept when they ran. The code is
+believed to be `f79b9988c4` plus a path fix in the harness's `run.sh`, from file times, the order of edits and the git
+diff. A before-and-after claim needs `f79b9988c4` and this branch each run in a slot, with the same seeds, settings and
+machine, and the source hashes of both recorded.
+
+- Earlier result: 148 Switchback tests passed, 0 failed (59 s).
+- Earlier result: the AI simulator, 12 courses a cell (seeds 45501-45504 and 1-8), 26 gates. All 96 races finished.
 
 | Rung | Medium median s (misses) | Legendary median s (misses) |
 |---|---|---|
@@ -236,11 +241,13 @@ change them, but the 59 s run time is not a benchmark.
 | I3 | 120.0 (6) | 102.3 (0) |
 | I4 | 164.9 (4) | 148.3 (0) |
 
-The same command after the change: `run.sh eval i=1,2,3,4 level=2,4 nseeds=12`. I1 has no hairpin, so it must come out
-identical. At I2-I4 watch the misses: a ring turned to face the sling is turned away from the leg after it, and a door
+The full command, for both runs of that pair: `run.sh eval i=1,2,3,4 level=2,4 nseeds=12`. The first simulation in a
+slot is 3 races (`i=2 level=2 seeds=45501,45502,45503`), with time, peak memory and lowest free commit recorded. I1 has
+no hairpin, so its two runs should match; if they do not, something besides the rings changed. At I2-I4 watch the misses: a ring turned to face the sling is turned away from the leg after it, and a door
 turns with its ring, so some blocked gates may gain or lose their door. The simulator lays no team crystals.
 
-`dolphin_sling_model.py` ran on the course tables, which these changes do not touch.
+`dolphin_sling_model.py` ran once, at a time that was not recorded: one Python process doing paper arithmetic. It reads
+the course tables, which these changes do not touch.
 
 | Measure in a flight | Paper number to compare |
 |---|---|
