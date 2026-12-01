@@ -46,7 +46,12 @@ namespace CosmicShore.Tests
         {
             var mgr = Spawn<PrismTimerManager>("PTM");
             var owners = new List<Object>();
-            for (int i = 0; i < 2000; i++) owners.Add(Spawn<Transform>("o" + i).gameObject);
+            for (int i = 0; i < 2000; i++)
+            {
+                var go = new GameObject("o" + i);
+                _spawned.Add(go);
+                owners.Add(go);
+            }
             System.Action noop = () => { };
             for (int i = 0; i < 20000; i++) mgr.ScheduleAction(owners[i % owners.Count], 1e6f, noop);
 
