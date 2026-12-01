@@ -37,10 +37,14 @@ Sparrow's Space row (Pulsefire Cannons) beside the game.
 | I3 | the outer cage is a box, 87 / 103 / 48 u | each team's own Space crystals | flat walls and corners |
 | I4 | three nested boxes, 67 / 38 / 19 u; 158 danger traps in the core | all the wildlife becomes Space fauna | a core a hull (24.6 u across) cannot enter without shooting a bar out |
 
-  The rungs are plain to see and cost a hunter nothing. The wildlife roams one band, 0 to 1180 u, so about 30 % of it
-  (the shell outside the outer cage, 1 - (1050 / 1180)^3) is in the open water where the pilots spawn, the roster is
-  the same on every rung, and every kill pays 1. A pilot can reach 30 from the spawn ring on any rung without passing
-  a bar. The cage is the whole intensity ramp, and nothing asks anyone to go into it.
+  The rungs are plain to see and cost a hunter nothing. The wildlife roams one band, 0 to 1180 u, the roster is the
+  same on every rung, and every kill pays 1. At I1 and I2 the outer cage is a sphere at 1050 u, so 29.5 % of the band's
+  volume (about 163 of the 553 creatures at seed) is outside it, where the pilots spawn. **At I3 and I4 the outer cage
+  is a box, and a box is a cube inscribed in the cage radius: its faces are 606 u from the centre, not 1050.** It holds
+  25.9 % of the band, so 74 % of the wildlife (about 410 of 553) is outside every cage on the two hardest rungs. A pilot
+  can reach 30 on any rung without passing a bar, and more easily at I3 and I4 than at I1. The cage is the whole
+  intensity ramp, nothing asks anyone to go into it, and the top of the ladder asks least. *(Corrected the same day:
+  the first write-up of this section gave 30 % for every rung and missed the box.)*
 
 **Why this pass did not change the arena.** Each lever that would give the cages teeth is one a person set on purpose,
 and the generator guards both: the wildlife roams everywhere because of the 2026-08 request ("make all the faunas
@@ -49,11 +53,18 @@ because of the request "keep around 600 rising to 1400 at all intensities - the 
 complexity". Re-penning the wildlife by rung, or thinning it, would undo a play-tested decision from a desk.
 
 **The decision this needs (Garrett or Yash), either of which makes the rungs bite:**
-1. **Pull the open-water stock in on the upper rungs**: one band for every species still (no tiers), but its outer
-   edge at 990 u at I3 and I4, so the hunt starts by crossing the boxing ring. One number a rung in
-   `wildlife_cage_budget.py`; it reverses part of the 2026-08 dispersal, which is why it was not done here.
-2. **Pay by size**: a kill worth what the creature is (a shark more than a QuadFish), so the apex creatures and the
-   rooms they are safest hunted in matter. A scoring rule change.
+1. **Pay by size**: a kill worth what the creature is (a shark more than a QuadFish), so the apex creatures matter.
+   A scoring rule change. It does not by itself send anyone into a cage.
+2. **Pay by place**: a kill made inside a cage worth more than one made outside (or only those count on the upper
+   rungs). A scoring rule change; it is the one option that makes the cage itself the rung.
+3. **Move the wildlife**: a band is a radius, and a box is not a sphere, so no band can sit inside a box without
+   emptying most of the arena. Inside the outer box at I3 and I4 means an outer edge of 606 u: every creature in
+   13.6 % of today's volume, 7.4 times as dense. At I1 and I2 an outer edge of 990 u would work (1.7 times as dense).
+   It also reverses the 2026-08 dispersal.
+4. **Move the pilots**: spawn them inside the outer cage on the upper rungs, so the bars are round them from the
+   first second. The spawn ring is one number for the scene today (1150 u).
+
+None of these was done here: each is a rule or a request a person set, and nothing was flown that shows one is better.
 
 **Found in passing (not changed):**
 - The one omni crystal always spawns at the exact centre of the core cage. The scene authors
@@ -61,6 +72,26 @@ complexity". Re-penning the wildlife by rung, or thinning it, would undo a play-
   happens to be the only thing that rewards breaking into the core (an 8 s ward), so it is left for a person to call.
 - I3's team crystals scatter through the whole jail (0 to 960 u), which is right for this arena. They are worth
   little to a Sparrow, for the reason under Verb.
+
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | Number | How it is known |
+|---|---|---|
+| Wildlife outside the outer cage, I1 and I2 (sphere, 1050 u) | 29.5 % of the band, about 163 of 553 at seed | arithmetic on `wildlife_cage_budget.py` (band 0 to 1180 u, volume-uniform draw) |
+| Wildlife outside the outer cage, I3 and I4 (box, faces at 606 u) | 74.1 %, about 410 of 553 | the same; `boxed_frame`: `e = radius / sqrt(3)` |
+| Inside the middle cage | 13.1 % at I1 to I3 (sphere, 600 u), 4.8 % at I4 (box) | the same |
+| Inside the core | 0.5 % at I1 to I3 (about 3 creatures at seed, 6 at the caps), 0.2 % at I4 | the same |
+| Creatures within gun range (258 u) of a pilot anywhere in the band | about 6 at seed, about 13 at the caps | 553 or 1,198 creatures over the band's volume |
+| Roster by rung | 553 at seed, 1,198 at cap, the same on all four | `roster_for`, `POPULATION_SCALE` 0.85 |
+| Kill target | 30 on every rung | `EndConditionOverrides.asset` |
+| Recorded flights | 6 by two people, all at I3, none recorded as finished; 18 AI flights, none finished | `VESSEL_MODE_CHART.md` section 3 |
+| **Guesses** | the six fun scores; that 30 is reachable from the spawn ring (never flown to check); what the AI scores | nothing measured |
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- time to 30 kills on each rung, and whether the AI reaches it first;
+- how many of the 30 were made outside every cage (count them: the paper answer is "all of them can be");
+- kills by the guns against kills by a rocket's warhead;
+- whether the omni crystal is at the core's centre every time, and whether anyone goes for it.
 
 ## Overview
 

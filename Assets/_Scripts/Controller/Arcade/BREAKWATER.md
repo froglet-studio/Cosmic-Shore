@@ -1397,6 +1397,31 @@ a cliff (the playbook's step 2: "each rung adds one demand, with no cliff").
   barriers a lap are too many for the "challenging" rung. `layBarriers` on the controller switches every rung's off.
 - Nothing here reads or writes a vessel, and nothing was trained.
 
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | I1 | I2 | I3 | I4 | How it is known |
+|---|---|---|---|---|---|
+| Port radius (u) | 72 | 60 | 50 | 42 | `BreakwaterCourseSettings` |
+| Barriers a lap | 0 | 1 to 4, 2.8 on average | 6 to 7 | 7 | harness `--measure`, seeds 1-100 |
+| Barrier prisms a course | 0 | 231 (64 to 356) | 553 (463 to 609) | 498 (460 to 561) | the same |
+| Kinds over 100 courses | - | 280 curtains | 296 curtains, 200 minefields, 188 locks | 243 / 100 / 100, and 86 turnstiles, 88 shutters, 83 batteries | the same |
+| Arena prisms with them | 4,575 | about 4,030 | about 3,280 | about 3,630 (with 744 of ruins) | the arena table plus the rows above |
+| Medium AI, a race (s), BEFORE the I2 and I3 barriers | 112 | 110 | 120 | 111 | real game, 2026-11-17, seeds 1-3 |
+| Legendary AI (s), BEFORE them | 99 | 82 | 82 | 81 | the same |
+| The same two rows WITH the I2 and I3 barriers | - | not measured | not measured | unchanged | needs `time_ladder_judge.py --mode Breakwater --hull Sparrow` (a slot) |
+| People | 14 flights over all four rungs, 9 finished, median 83.8 s | | | | `VESSEL_MODE_CHART.md` section 3; the per-rung split was not read |
+
+**Guesses, not measurements:** that a curtain costs a person more than the 0.25 s a clip it costs the AI; one curtain
+every fourth leg at I2 and a barrier every second leg at I3 (chosen, not tuned); that six barriers a lap suit the
+"challenging" rung; the fun scores.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- race time on I1, I2, I3 and I4 against the Medium AI's time, and the two lap splits the heat toasts show;
+- at each barrier, which way you took: shot a hole, rammed it, flew round;
+- at I3, whether a level dropped in a minefield with the afterburner lit (it should not), and without it;
+- rockets in the bay at each station after a barrier (do curtains fund the next door or starve it);
+- whether the AI finishes I2 and I3, and whether it fires its station rocket into a curtain.
+
 ## The barriers (2026-11-25; I4 only until 2026-12-01, now I2 and up: see the section above)
 
 Yash, after watching a three-racer I4 race: "pass by obstacles, shoot and make passage if can't pass". The ruins keep a

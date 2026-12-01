@@ -71,6 +71,31 @@ nine scenes (Broadside's arena among them) and are not touched.
 - **Not known** (needs a flown match): whether 700 at Pickings is a fair race or a long one; whether the default AI
   can find two hulks; frame rate is not a question (the heaviest yard is under half the heaviest Boneyard).
 
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | I1 Stockpile | I2 Yard | I3 Lattice | I4 Pickings | How it is known |
+|---|---|---|---|---|---|
+| Prisms | 16,698 | 16,100 | 15,424 | 7,404 | `boneyard_budget.budget`, the exact mirror of the C# |
+| In hulks (594 each) | 7,128, 43 % | 4,752, 30 % | 1,782, 12 % | 1,188, 16 % | the same |
+| In girder cages and overpasses | 1,284 | 2,226 | 5,940 | 1,752 | the same |
+| Danger prisms | 127 | 81 | 31 | 23 | the same |
+| Targets' worth (prisms / 700) | 23.9 | 23.0 | 22.0 | 10.6 | arithmetic; the generator fails under 8 |
+| Omni crystals, 2 pilots / 4 pilots | 7 / 9 | 5 / 7 | 3 / 5 | 2 / 4 | `CRYSTALS_BY_INTENSITY` |
+| Scavengers at seed / cap | 60 / 150 | 80 / 200 | 100 / 250 | 120 / 300 | the Boneyard's spawn profiles, unchanged |
+| Prisms before this pass | 9,043 | 16,100 | 24,807 | 34,654 | the Boneyard's four configs |
+| I3 team crystals inside the yard | - | - | all four a team (was about 1 in 6) | all four a team | a 120 to 400 u shell; the default 0 to 960 u shell has 15.9 % of its volume inside 520 u |
+
+**Guesses, not measurements:** every count in `SALVO_YARDS` (chosen for the direction of the ladder, never flown);
+that hulk-poor yards are harder and not just slower; the 700 target on any rung; the crystal steps; what the default
+AI scores; the fun scores. No match of Salvo is on record, by a person or an AI.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- time to 700 on each rung, and the rival domain's count at the end;
+- prisms from one rocket into a hulk (watch the score jump), and from ten seconds of gunfire;
+- how often the bays ran empty, and how many wing reloads (omni crystals) each team took;
+- at I4, whether the match ends at all, and where the AI spends its time;
+- frame rate at I1 if it stutters (it is the heaviest yard, under half of Dog Fight's I4).
+
 ## Overview
 
 Salvo is the **Sparrow-only demolition race** — Dog Fight's inverse in the same Boneyard.

@@ -120,7 +120,8 @@ could not:
 - [ ] On each rung, can 30 kills be reached from the spawn ring without passing a cage bar? (The paper answer is yes on all four.)
 - [ ] Does the objective arrow point at the nearest living creature?
 - [ ] Is the one omni crystal always at the exact centre of the core cage?
-- [ ] Which is wanted: the wildlife pulled inside the outer cage at I3 and I4, or a kill paid by the creature's size?
+- [ ] At I3 and I4, is most of the wildlife outside the outer box (the paper answer: about three quarters of it)?
+- [ ] Which is wanted: a kill paid by size, a kill paid by place (inside a cage), the wildlife moved, or the pilots spawned inside?
 
 ### 🔴 Sparrow map text: Space and the omni crystal (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOT OPENED IN THE EDITOR
 

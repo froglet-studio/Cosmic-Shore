@@ -166,8 +166,10 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
    Space below level 5 changes nothing a Sparrow pilot feels.
 3. Person flies abilities and upgrades, then the four games, one fun card each, then I1-I4. What to look for on each
    rung is in each game's doc (top section) and in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (2026-12-01, four entries).
-4. Wildlife Liberation: decide how the cages should bite (pull the open-water stock in at I3-I4, or pay a kill by
-   the creature's size). Nothing asks a pilot to enter a cage on any rung today (`WILDLIFE_LIBERATION.md`).
+4. Wildlife Liberation: decide how the cages should bite (pay a kill by size or by place, move the wildlife, or
+   spawn the pilots inside: `WILDLIFE_LIBERATION.md`, top section). Nothing asks a pilot to enter a cage on any rung,
+   and at I3 and I4 about 74 % of the wildlife is outside every cage (the box cages have faces at 606 u), against
+   29.5 % at I1 and I2.
 5. AI for Charge (Dog Fight) and Space (Salvo, Wildlife Liberation) through loop step 3; all are hand-set, unjudged
    and the same at every lobby level.
 6. Breakwater: the ladder for a person is still unmeasured; fly I2 and I3 with the new barriers.

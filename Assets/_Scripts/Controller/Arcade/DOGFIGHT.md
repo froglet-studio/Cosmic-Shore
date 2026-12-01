@@ -56,6 +56,30 @@ team's crystals hung in open water, most of them behind the spawn shell, and the
 **Verified:** the changed C# compiles with Unity's own compiler against the editor's reference list (0 errors).
 `author_dogfight_assets.py --check` passes (it authors none of this). **Not compiled inside Unity, not flown.**
 
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | Number | How it is known |
+|---|---|---|
+| Point target | 40 on every rung | `EndConditionOverrides.asset` |
+| Ways to 40 | 40 bullet hits; 4 shockwaves; 2 blasts; 1 direct strike and 1 shockwave | the price list (1 / 10 / 20 / 30) |
+| A rocket costs | 25 prisms shot with the guns (`ammoCost` 0.25, 1 % of a rack a prism), 4 to a full rack | `SkyBurstGunAction.asset`, `Sparrow.prefab` |
+| Cover by rung | 9,043 / 16,100 / 24,807 / 34,654 prisms; 4 / 8 / 13 / 19 hulks | `boneyard_budget.py`, the exact mirror of the C# |
+| Scavengers at seed / cap | 60 / 150, 80 / 200, 100 / 250, 120 / 300 | the Boneyard's spawn profiles |
+| I3 team crystals inside the yard, before | 15.9 % of the scatter volume (0 to 960 u against a 520 u yard), 38.8 % inside the spawn shell (700 u) | arithmetic on the platform default |
+| I3 team crystals inside the yard, now | all four a team, between 120 and 400 u | `CollectLadderCrystalPoints` |
+| Recorded flights | 6 by three people, all I1 against Medium, none recorded as finished; 8 AI flights, none finished | `VESSEL_MODE_CHART.md` section 3 |
+
+**Guesses, not measurements:** that 40 lands a match near 90 s (the aim it was cut to on 2026-10-26); the 1 / 10 / 20 /
+30 prices; how often a scavenger eats a rocket; anything about the AI; the fun scores. Nothing in this section was
+flown.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- time to 40 on each rung, and the loser's points;
+- your points from bullets against points from rockets, and which rocket tier landed;
+- rockets that burst on a scavenger before reaching the rival, by rung;
+- at I3, whether you went for a team crystal, and whether the wider blast then caught the rival;
+- what the Medium AI scores in the same time (if it scores nothing, the rung is not a duel).
+
 ## Overview
 
 Dog Fight is the **Sparrow-only gun duel**. Two to four pilots hunt each other through the
