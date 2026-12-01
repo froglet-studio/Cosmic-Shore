@@ -11,7 +11,7 @@ namespace CosmicShore.Gameplay
     /// before the next frame's pose, so no follow, zoom, rear view or portal math ever sees them:
     /// <list type="bullet">
     /// <item><b>G-force</b>: the camera lags the vessel's ACCELERATION (a boost pulls the hull ahead, a turn
-    /// swings it into the turn), never its speed, and never a drift (a drift only rumbles), so a
+    /// swings it into the turn), never its speed, and only a tenth of a drift's (<see cref="DriftGShare"/>), so a
     /// steady cruise sits exactly where it always did; the same G tilts the camera like the pilot's neck. A bigger
     /// hull's pilot feels less of it, and more slowly.</item>
     /// <item><b>Kicks</b>: one damped spring every one-off event nudges: a skim pushes away from the prism, a
@@ -268,7 +268,7 @@ namespace CosmicShore.Gameplay
         [Min(0.1f)]
         [SerializeField] float rumbleFrequency = 6.5f;
 
-        [Header("Drift: a rumble only; it never moves the hull on screen")]
+        [Header("Drift: a rumble; it barely moves the hull on screen")]
         [Tooltip("The slip angle (between where the hull points and where it travels) that counts as a full " +
                  "drift, degrees.")]
         [Range(1f, 90f)]
@@ -282,6 +282,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Rumble level at a full drift (0..1).")]
         [Range(0f, 1f)]
         [SerializeField] float driftRumble = 0.15f;
+
+        [Tooltip("Share of the G lag a drift keeps (0..1). A drift's grip turns momentum onto the nose the whole " +
+                 "slide, a steady sideways push that the G spring holds as a shift of the hull on screen until the " +
+                 "drift ends. 1 = the full shift, 0 = none. Garrett 2026-12-01: 10% of what it was.")]
+        [Range(0f, 1f)]
+        [SerializeField] float driftGShare = 0.1f;
 
         [Header("Breathing: always on, very slow")]
         [Tooltip("Slow drift of the view, degrees. 0 turns it off.")]
@@ -386,6 +392,7 @@ namespace CosmicShore.Gameplay
         public float DriftFullSlipDegrees => Mathf.Clamp(driftFullSlipDegrees, 1f, 90f);
         public float DriftFullSpeed => Mathf.Max(0.01f, driftFullSpeed);
         public float DriftRumble => Mathf.Clamp01(driftRumble);
+        public float DriftGShare => Mathf.Clamp01(driftGShare);
 
         public float BreathAngle => Mathf.Max(0f, breathAngle);
         public float BreathFrequency => Mathf.Max(0.01f, breathFrequency);
