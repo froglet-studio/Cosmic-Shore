@@ -1,6 +1,6 @@
 # Arcade sessions: hand-over note (2026-12-01)
 
-The "Arcade time mini-games" session and its sub-sessions are archived. This note holds what the other docs do not.
+This note collects arcade work that the other docs do not cover.
 Work on the six vessels is in [`SIX_VESSEL_MATRIX.md`](SIX_VESSEL_MATRIX.md) (with the test log) and
 [`SWORDFISH_COMPLETION.md`](SWORDFISH_COMPLETION.md) section 5. Reported on 2026-12-01: the Swordfish games were being
 restructured on `claude/swordfish-games-acb941`, which kept the Swordfish list current.
@@ -12,7 +12,8 @@ Confirm its status with the people responsible before restarting.
 **Where the Bloomrush merge is.** Branch `parked/manta-bloomrush-2026-12-01` (commit `c4959f79bc`, based on
 `442f7e7e52`). It is a git stash pushed as a commit. **Never merge the
 branch or run a plain `git stash pop`.** It also holds three Bug hunt files (`GyroidColonyFrontier.cs`,
-`AssembledFlora.cs`, `Flora.cs`), already committed separately in `cdafa38aa8`.
+`AssembledFlora.cs`, `Flora.cs`). `cdafa38aa8` also changes these files; whether its changes are the same has not been
+checked.
 
 **Restore it in its own worktree.** Use bash, on a new branch from current `bleeding-edge`, and check that it
 applies cleanly first (not tried there):
@@ -39,7 +40,8 @@ game on Brood Rush's rule: every 30 s the team holding the nucleus scores a broo
   run `approvals.py check` before starting.
 
 **State.** Its last compile, outside Unity, had 0 errors (the session's report). An earlier Unity compile of the
-unfinished files had 5 errors (missing `using` lines, since fixed, it says). No Unity compile since, no tests, not played.
+unfinished files had 5 errors (missing `using` lines, since fixed, it says). It also reported no Unity compile since,
+no tests and no play.
 
 **Still to do** (the session's report): the gates, card art, docs, checklist entries and `/approve` entries (not
 filed), then a Unity compile, the tests and I1-I4 matches.
@@ -56,17 +58,17 @@ filed), then a Unity compile, the tests and I1-I4 matches.
 
 ## Tests
 
-On `1800adcfd4`, eight of nine Redline, Manta, element-ladder and genre test groups passed in Unity.
-`RedlineHeatTests.Grade_boundaries` failed. `f79b9988c4` is meant to fix it, but **it has not been re-run in Unity**,
-so the cause (float rounding) is not proven. Details: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Redline and Manta
-EditMode tests".
+Reported for `1800adcfd4`: eight of nine Redline, Manta, element-ladder and genre test groups passed in Unity, and
+`RedlineHeatTests.Grade_boundaries` failed. `f79b9988c4`, which is in `cc9d654828`, is meant to fix it. The Redline
+heat test passed in the Unity editor on `cc9d654828` (9/9). Nobody played Redline in that test. The cause (float
+rounding) is not proven. Earlier run: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Redline and Manta EditMode tests".
 
 ## Unfinished Time-game commits (2026-11-11)
 
 Each was reported on 2026-12-01 as the only commit on its branch that was not in `Ys-bleeding-edge`. Check again
 before use. Later work may replace them. Compare before using them, and do not merge them blind.
 
-| Branch | Commit | What |
+| Branch | Commit | Reported contents (not checked) |
 |---|---|---|
 | `claude/scarab-time-upgrade-04f76d` | `bd805369e0` | Scarab Rally stages; not wired, not compiled |
 | `claude/squirrel-time-upgrade-b02f6b` | `9e61020d46` | Skim Race hoops, Time crystals, live wires |

@@ -490,8 +490,8 @@ Runner, any player build, any harness run (one Unity job at a time; the harness 
 3. Any other red error still opens the console as before: in a development build's F7 console run a command that
    fails loudly, or pull the network cable at boot. Expect: the error console opens.
 4. The same harness run, for the second commit. Expect: no `party:create: attempt 1 failed (RateLimited` in any
-   player log (it was 1 player in each of 4 games: the SDK's read inside the party create next to our first tick's
-   presence read), and no `Rate limited during refresh - backing off` in the first
+   player log (reported: 1 player in each of 4 games; the reported cause, the SDK's read inside the party create next
+   to our first tick's presence read, is not checked), and no `Rate limited during refresh - backing off` in the first
    ten seconds of any player's boot; every player still converges on one presence lobby (`Converge: migrated` or
    `on canonical`, then "host in the online list, joinable") and each joiner's "JOIN pressed" to "in the party as a
    client" stays about 5 to 7 s, as in `r1201c`. A join that got slower by more than a second or two, or an online
@@ -1715,7 +1715,7 @@ headless: the generator `--check` (with a negative control), the `/arcadegame` �
 **First-pass tuning (not settled):** round 90 s; plant caps 36 / 30 / 24 / 18; omni 4 / 3 / 3 / 2; grazers
 6 / 9 / 12 / 15; cactus at 1.4x leaf (~32,900 volume mature); comeback 0.00003. The open question is the
 retire condition: does the garden matter against the trail (~42,000 volume a round of cruising)?
-### 🟡 Redline and Manta EditMode tests, run in Unity (2026-12-01, Yash) — ONE FIX NOT RE-RUN
+### 🟡 Redline and Manta EditMode tests, run in Unity (2026-12-01, Yash) — FIX RE-RUN LATER; NOT FLOWN
 
 **Ran:** Unity 6000.3.17f1 batch mode, EditMode, on commit `1800adcfd4` (the Multiplayer session's run, 22:12 to 22:19;
 results `B:\CosmicShoreBuild\runs\2v2_1800\editmode_gate_results.xml`). The project compiled with no errors, so
@@ -1723,10 +1723,13 @@ results `B:\CosmicShoreBuild\runs\2v2_1800\editmode_gate_results.xml`). The proj
 15/15, `RedlineRuinsTests` 9/9, `RedlineTimeCrystalsTests` 5/5, `MantaAutopilotDriveTests` 8/8, `MantaFuseChargeTests`
 8/8, `ElementLadderTests` 4/4, `ModeGenreTests` 39/39. **Failed:** `RedlineHeatTests.Grade_boundaries` (8/9): a thread at
 exactly 0.8 x full Soar graded Clean, because the threshold product was compared at a wider precision than the float
-speed. Fixed in `RedlineHeat.Grade` (the product is cast to float first). **Not run:** Unity after that fix; nothing
-was flown; Corona and Bloomrush have no tests of their own.
+speed. Fixed in `RedlineHeat.Grade` (the product is cast to float first). **Not run in that batch:** Unity after
+that fix; nothing was flown; Corona and Bloomrush have no tests of their own.
 
-- [ ] EditMode `RedlineHeatTests` passes 9/9 after the fix.
+**Later:** `RedlineHeatTests` passed 9/9 in the Unity editor on `cc9d654828` (2026-12-02), which includes the fix.
+Nobody played Redline in that test.
+
+- [x] EditMode `RedlineHeatTests` passes 9/9 after the fix. (`cc9d654828`, 2026-12-02)
 
 ### 🔴 Redline: the I4 garden ruins (`Ys-bleeding-edge`, 2026-11-24, Yash) — NOT COMPILED IN UNITY, NOT FLOWN
 
@@ -28740,7 +28743,6 @@ Intended to keep the same game while doing less work. Tests on the final commit:
 - [ ] Prism explosions/implosions and crystal tint settles finish and clean up as before (no lingering effects, no "Scheduled action threw").
 - [ ] Freestyle with a long trail: destroyed trail prisms are recycled; riding/aiming along the trail still follows the right prisms.
 - [ ] Ark voyage (Shombith/Garrett) and Arkway/Wanderway: the wake/ribbon rolls off behind the cell as before, withering in order.
-- [ ] Boids join their mound and build the gyroid as before.
 - [ ] Starling (Garrett): the swarm still finds rival vessels (its rival scan changed) and fauna (its fauna scan did not).
 - [ ] Voyage (Andrew, beside the Missions cell rules section's own steps): a Frenzy still starts and ends as that section says while the Ark's wake rolls off. Trails count towards a Frenzy, and this was not traced all the way through.
 - [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.

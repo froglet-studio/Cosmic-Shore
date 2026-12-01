@@ -713,7 +713,7 @@ the prompter's direction.** `ClockAnimationEnabled` is constant `true`; the form
   global uniform every frame (the graphs' Clock input — never the Time node),
   plus `SettledPast` for behind-the-veil instant settling.
 - **`PrismTimerManager.ScheduleAction` / `CancelScheduledActions`** — the generalized
-  touchpoint-3 scheduler (flat list, one delegate per animation event).
+  touchpoint-3 scheduler (a min-heap on the end time; one delegate per animation event, or a cached static one).
 - No MPB stamp twins, by decision (§4.1): the clock path rides the instanced
   renderer; GameObject-fallback prisms keep the legacy CPU managers until those
   retire.
@@ -2494,13 +2494,14 @@ The under-covered prism frustum-culls away mid-wobble at the screen edge, which 
 mass blinking out. The four rows are pinned by `PrismSuperShieldJiggleTests` so the formula
 cannot quietly regress to the uniform one.
 
-**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` is a linear
-scan of the shared list, so cancelling per stamp would make one blast over N super-shielded
-prisms O(N²) — exactly the case that stamps N prisms in a frame. Instead the callback carries the
-stamp time it was scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches,
-which is O(1) and also invalidates a settle left over from a previous life (a pooled prism is
-deactivated, not destroyed, so the scheduler's own null-owner sweep never drops it —
-`Prism.ResetState` clears the stamp time).
+**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` was once a
+linear scan of a shared list, so cancelling per stamp would have made one blast over N
+super-shielded prisms O(N²). It now marks an owner's entries stale without scanning them, apart
+from an occasional heap compaction. The guard stays: the callback carries the stamp time it was
+scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches. That check is O(1)
+and also invalidates a settle left over from a previous life (a pooled prism is deactivated, not
+destroyed, so the scheduler's destroyed-owner check does not skip it — `Prism.ResetState` clears
+the stamp time).
 
 **Tuning** is `PrismSuperShieldJiggleConfigSO` (`Resources/PrismSuperShieldJiggleConfig`): duration,
 the tilt floor/ceiling and the impact speed that reaches the ceiling, both wobble rates, and the
