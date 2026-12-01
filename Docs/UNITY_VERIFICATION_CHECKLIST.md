@@ -28396,6 +28396,17 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] (Replaced by round 3's standings, below.) Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
 - [ ] (Replaced by round 3's pause race map, below.) Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
 
+## Ark Race play test 4: round minimap, berths in Ourobor and Orrery, cutscene and hold to GO (2026-12-01, claude/project-thread-1gvsfb)
+
+Not run in Unity. Reference compile (editor config): no error in the changed files.
+
+- [ ] The race opens with a cutscene intro every time; no vessel can be flown from the first frame until GO.
+- [ ] Gullfold stands the Ourobor and Gullbone the Orrery; both read as big structures.
+- [ ] All three Arks slow and stop inside Gullfold and Gullbone, at berths about 700 apart round the middle; none sails past.
+- [ ] The race map is a round minimap at the left: you are the arrow in the middle, it turns with the camera, the other Arks and the next stop sit on its rim when off it, your next hoop is lime.
+- [ ] The minimap's tab slides it off and back; M slides every panel.
+- [ ] Pause: the whole course at one scale with round cells, no big route washes; the race HUD is hidden behind it.
+
 ## Ark Race round 3: the final race screen, faster Arks, hoops that vanish (2026-12-01, claude/project-thread-1gvsfb)
 
 Not run in Unity. The reference compile (player and editor configs) has no error in the changed files; the 30 errors it

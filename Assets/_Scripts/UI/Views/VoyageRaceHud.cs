@@ -35,8 +35,10 @@ namespace CosmicShore.UI
         // The plan page's final race screen on the 1920 x 1080 frame.
         const float StripX = 560f, StripY = 28f, StripW = 800f, StripH = 104f, LineInset = 40f, LineY = 68f;
         const float StandX = 40f, StandY = 196f, StandW = 420f, RowH = 54f, RowGap = 4f;
-        const float MapX = 40f, MapY = 384f, MapW = 270f, MapH = 600f, MapPad = 12f, MapHead = 42f;
-        const float OrdX = 340f, OrdY = 884f, OrdW = 320f, OrdHead = 44f, OrdRow = 36f;
+        // The round minimap (Shombith, 2026-12-01: "inside a circular thing lets say like GTA"): its diameter, and the race
+        // units from its middle to its rim.
+        const float MapX = 40f, MapY = 384f, MapW = 300f, MapRange = 3400f, BlipSize = 16f;
+        const float OrdX = 40f, OrdY = 712f, OrdW = 320f, OrdHead = 44f, OrdRow = 36f;
         const float TabW = 24f, TabH = 64f;
         const float PromptX = 660f, PromptY = 790f, PromptW = 640f, PromptH = 64f;
         const float BankY = 150f;
@@ -49,20 +51,21 @@ namespace CosmicShore.UI
         VoyageLines _lines;
         VoyageToyDefinitionSO _def;
         CanvasGroup _group;
-        RectTransform _frame, _strip, _stripLine, _pins, _rows, _mapLabels, _ordRows, _prompt, _bank;
+        RectTransform _frame, _strip, _stripLine, _pins, _rows, _mapContent, _nextStop, _ordRows, _prompt, _bank;
         readonly RectTransform[] _panel = new RectTransform[Panels];
         readonly float[] _slide = new float[Panels];
         readonly float[] _panelX = { StandX, MapX, OrdX };
         readonly float[] _panelW = { StandW, MapW, OrdW };
         readonly VoyageGlyph[] _tabArrow = new VoyageGlyph[Panels];
-        TMP_Text _stripText, _stripClock, _mapClock, _promptHead, _promptLine, _bankClock;
+        TMP_Text _stripText, _stripClock, _promptHead, _promptLine, _bankClock;
         VoyageRaceChartGraphic _map;
+        readonly RectTransform[] _blips = new RectTransform[VoyageRaceChart.Arks];
+        readonly VoyageGlyph[] _blipGlyphs = new VoyageGlyph[VoyageRaceChart.Arks];
         VoyageCountdownRing _promptRing;
         VoyageHoldArea _promptHold;
         float _nextRefresh, _alpha, _hold;
         bool _shown, _holdSpent;
         string _rowsKey, _ordKey, _pinsKey;
-        int _labelsAt = -1;
         VoyageObjective _o;
         readonly StringBuilder _key = new(160);
 
@@ -145,27 +148,73 @@ namespace CosmicShore.UI
             return rt;
         }
 
+        /// <summary>The round minimap: the race drawn at one scale under a round mask, centred on the pilot and turned with
+        /// the camera every frame (<see cref="TickMap"/>); the other Arks and the next stop wait on its rim when they are
+        /// off it, and the pilot is the arrow in its middle.</summary>
         void BuildMap()
         {
-            _panel[1] = Panel("RaceMap", MapX, MapY, MapW, MapH, 1);
-            var title = Place(_kit.Label(_panel[1], 14, VoyageHudColors.Second), 16f, 14f, MapW - 100f, 20f);
-            title.text = _lines.RaceMapTitle ?? string.Empty;
-            _mapClock = Place(_kit.Text(_panel[1], 14, VoyageHudColors.Second, TextAlignmentOptions.Right), MapW - 96f, 14f, 80f, 20f);
-            var area = VoyageKit.Node("Chart", _panel[1]);
-            VoyageKit.At(area, MapPad, MapHead, MapW - 2f * MapPad, MapH - MapHead - MapPad);
-            _map = area.gameObject.AddComponent<VoyageRaceChartGraphic>();
+            _panel[1] = Panel("RaceMap", MapX, MapY, MapW, MapW, 1, fill: false);
+            var disc = VoyageKit.Node("Disc", _panel[1]);
+            VoyageKit.Stretch(disc);
+            var ground = disc.gameObject.AddComponent<VoyageRing>();
+            ground.raycastTarget = false;
+            ground.Width = 0f;
+            ground.Set(VoyageKit.Fade(_kit.Popup, 1f), VoyageKit.Fade(_kit.Popup, 0.84f));
+            disc.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+
+            _mapContent = VoyageKit.Node("Course", disc);
+            _mapContent.anchorMin = _mapContent.anchorMax = _mapContent.pivot = new Vector2(0.5f, 0.5f);
+            _mapContent.sizeDelta = Vector2.zero;
+            _map = _mapContent.gameObject.AddComponent<VoyageRaceChartGraphic>();
             _map.raycastTarget = false;
-            _map.Vertical = true;
+            _map.Radar = true;
+            _map.PixelsPerUnit = MapW * 0.5f / MapRange;
             _map.Ink = _kit.Light;
             _map.Mute = VoyageHudColors.Second;
             _map.Ground = _kit.Popup;
             _map.Lime = _kit.CtaFill;   // Lime, the call to action: the hoop to fly next
-            _map.Flora = _kit.CtaFill;
-            _map.Threat = VoyageHudColors.Threat;
-            _mapLabels = VoyageKit.Node("Labels", area);
-            _mapLabels.anchorMin = _mapLabels.anchorMax = _mapLabels.pivot = new Vector2(0f, 1f);
-            _mapLabels.anchoredPosition = Vector2.zero;
-            _mapLabels.sizeDelta = Vector2.zero;
+
+            var rim = VoyageKit.Node("Rim", _panel[1]);
+            VoyageKit.Stretch(rim);
+            var ring = rim.gameObject.AddComponent<VoyageRing>();
+            ring.raycastTarget = false;
+            ring.Width = 2f;
+            ring.Set(VoyageKit.Fade(_kit.Light, 0.55f), VoyageKit.Clear);
+
+            // The other Arks and the next stop, on the rim while they are off the map.
+            var blips = VoyageKit.Node("Blips", _panel[1]);
+            blips.anchorMin = blips.anchorMax = blips.pivot = new Vector2(0.5f, 0.5f);
+            blips.sizeDelta = Vector2.zero;
+            for (int i = 0; i < VoyageRaceChart.Arks; i++)
+            {
+                var b = VoyageKit.Node("Ark", blips);
+                b.anchorMin = b.anchorMax = b.pivot = new Vector2(0.5f, 0.5f);
+                b.sizeDelta = new Vector2(BlipSize, BlipSize);
+                _blipGlyphs[i] = b.gameObject.AddComponent<VoyageGlyph>();
+                _blipGlyphs[i].Form = VoyageGlyph.Shape.Right;
+                _blipGlyphs[i].raycastTarget = false;
+                _blips[i] = b;
+                b.gameObject.SetActive(false);
+            }
+            _nextStop = VoyageKit.Node("NextStop", blips);
+            _nextStop.anchorMin = _nextStop.anchorMax = _nextStop.pivot = new Vector2(0.5f, 0.5f);
+            _nextStop.sizeDelta = new Vector2(BlipSize, BlipSize);
+            var stop = _nextStop.gameObject.AddComponent<VoyageRing>();
+            stop.raycastTarget = false;
+            stop.Diamond = true;
+            stop.Width = 2f;
+            stop.Set(_kit.Light, VoyageKit.Fade(_kit.Light, 0.35f));
+            _nextStop.gameObject.SetActive(false);
+
+            // The pilot: the arrow in the middle, always pointing up (the map turns under it).
+            var you = VoyageKit.Node("You", _panel[1]);
+            you.anchorMin = you.anchorMax = you.pivot = new Vector2(0.5f, 0.5f);
+            you.sizeDelta = new Vector2(18f, 18f);
+            you.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            var arrow = you.gameObject.AddComponent<VoyageGlyph>();
+            arrow.Form = VoyageGlyph.Shape.Right;
+            arrow.color = _kit.Light;
+            arrow.raycastTarget = false;
         }
 
         void BuildOrders()
@@ -223,13 +272,17 @@ namespace CosmicShore.UI
             _group.alpha = _alpha;
             _group.blocksRaycasts = _shown;
             for (int i = 0; i < Panels; i++) Slide(i, dt);
-            if (_shown) TickKeys(dt);
+            if (_shown)
+            {
+                TickKeys(dt);
+                TickMap();
+            }
             if (Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + RefreshSeconds;
             var source = VoyageObjective.Source;
             bool race = source != null && source.TryGetObjective(out _o) && _o.Goal == VoyageObjective.Kind.ArkRace
                         && _o.RaceStandings is { Length: > 0 };
-            _shown = race && !VoyageScoreboard.IsOpen && !VoyageIntro.IsPlaying;
+            _shown = race && !VoyageScoreboard.IsOpen && !VoyageIntro.IsPlaying && !VoyagePauseChart.Showing;
             if (!race) return;
             DrawStrip();
             DrawRows();
@@ -402,39 +455,53 @@ namespace CosmicShore.UI
 
         void DrawMap()
         {
-            VoyageKit.Set(_mapClock, _o.RaceClock);
             var chart = _o.RaceChart;
             if (chart == null) return;
             _map.Chart = chart;
             _map.Refresh();
-            if (chart.Version == _labelsAt) return;
-            _labelsAt = chart.Version;
-            Clear(_mapLabels);
-            float r = _map.CellRadius;
-            for (int k = 0; k < VoyageRaceChart.Cells; k++)
-            {
-                var at = _map.ToLocal(chart.CellAt[k]);
-                bool inside = r > 40f;
-                var t = _kit.Text(_mapLabels, 14, VoyageHudColors.Second, inside ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
-                Label(t, inside ? at + new Vector2(-60f, 10f) : at + new Vector2(r + 6f, 10f), 120f, chart.CellName[k]);
-            }
             for (int i = 0; i < VoyageRaceChart.Arks; i++)
-            {
-                if (!chart.ArkYou[i]) continue;
-                var at = _map.ToLocal(chart.ArkAt[i]);
-                var t = _kit.Text(_mapLabels, 14, _kit.Light, TextAlignmentOptions.Left);
-                t.fontStyle = FontStyles.Bold;
-                Label(t, at + new Vector2(16f, 10f), 60f, _lines.RaceMapYou);
-            }
+                if (_blipGlyphs[i]) _blipGlyphs[i].color = chart.ArkOut[i] ? VoyageKit.Fade(chart.ArkColor[i], 0.4f) : chart.ArkColor[i];
         }
 
-        static void Label(TMP_Text t, Vector2 topLeft, float w, string words)
+        /// <summary>Every frame: the map under the pilot, turned so the camera's way is up; what is off it, on its rim.</summary>
+        void TickMap()
         {
-            var rt = t.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = topLeft;
-            rt.sizeDelta = new Vector2(w, 20f);
-            t.text = words ?? string.Empty;
+            var chart = _o.RaceChart;
+            if (chart == null || !_mapContent) return;
+            var cam = Camera.main;
+            int you = System.Array.IndexOf(chart.ArkYou, true);
+            Vector2 at = cam ? chart.Project(cam.transform.position) : you >= 0 ? chart.ArkAt[you] : Vector2.zero;
+            Vector2 heading = cam ? chart.Heading(cam.transform.forward) : you >= 0 ? chart.ArkHeading[you] : Vector2.right;
+            var turn = Quaternion.Euler(0f, 0f, VoyageRaceChart.RadarTurn(heading));
+            float ppu = _map.PixelsPerUnit;
+            Vector2 middle = VoyageRaceChart.ToRadar(at, ppu);
+            _mapContent.localRotation = turn;
+            _mapContent.anchoredPosition = -(Vector2)(turn * middle);
+
+            float rim = MapW * 0.5f - BlipSize * 0.5f - 2f;
+            for (int i = 0; i < VoyageRaceChart.Arks; i++)
+            {
+                if (!_blips[i]) continue;
+                var p = Vector2.zero;
+                bool off = !chart.ArkYou[i] && Rim(turn * (VoyageRaceChart.ToRadar(chart.ArkAt[i], ppu) - middle), rim, out p);
+                if (_blips[i].gameObject.activeSelf != off) _blips[i].gameObject.SetActive(off);
+                if (!off) continue;
+                _blips[i].anchoredPosition = p;
+                _blips[i].localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg);
+            }
+            var stop = chart.CellAt[Mathf.Clamp(chart.NextCell, 0, VoyageRaceChart.Cells - 1)];
+            bool far = Rim(turn * (VoyageRaceChart.ToRadar(stop, ppu) - middle), rim, out var sp);
+            if (_nextStop.gameObject.activeSelf != far) _nextStop.gameObject.SetActive(far);
+            if (far) _nextStop.anchoredPosition = sp;
+        }
+
+        /// <summary>Whether a point on the map lies past its rim, and where on the rim it shows.</summary>
+        static bool Rim(Vector2 p, float rim, out Vector2 onRim)
+        {
+            onRim = p;
+            if (p.sqrMagnitude <= rim * rim) return false;
+            onRim = p.normalized * rim;
+            return true;
         }
 
         // ── The orders ──────────────────────────────────────────────────────

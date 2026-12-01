@@ -25,9 +25,16 @@ https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9.
   is the race's own while it runs (`raceLaunch`, `raceTurnRate`, `raceBank`: a quicker launch, a harder turn, a lean
   into it) and the Ark's own again after. The routes' shapes make the thicket the longest way and kaiju water the
   shortest. The lanes start `raceLaneSpread` (2600) apart ("the voyages start so close to each other").
-- **Start.** After the intro every vessel this machine flies is held still (stationary, its AI waiting) and the Arks with
+- **Start.** The race always opens with a cutscene intro (`VoyageIntroSO.PickCutscene`), and from the first frame to GO
+  every vessel this machine flies is held still (play test 4: "we can control the vessels as soon as we spawn"). After
+  the intro every vessel this machine flies is held still (stationary, its AI waiting) and the Arks with
   them. Ready and the count are the arcade games' (`VoyageArkRaceGun`, MENU_REDESIGN_B 22.2): the Ruby Ready with the A
   keycap, then 3, 2, 1, GO in Aldrich in a hex that fills each beat. Before the first leg the Arks run in to Tollmoor.
+- **Stops and berths.** Gullfold stands the Ourobor world and Gullbone the Orrery (`cellWorlds` on `job.race.ark`;
+  play test 4: "there should be orrery or ourobor structures like our toybox"). The lanes run `raceLaneSpread` apart in
+  open water and close in to three berths `raceBerthSpread` (700) apart round each stop's middle; an Ark slows onto her
+  berth over `raceBerthSlow` and stops inside the cell ("None of the AI stopped at gullbone"). Tollmoor's start keeps
+  the lanes' spread.
 - **Gullfold.** A mandatory minute's stop. The Ark is safe (every live plate super-shielded).
 - **Hookwater.** Sail through, or stop when ordered: hold H (D-pad up, or the prompt on a phone) once the last hoop
   before it is near, or from the pause menu ("Stop at Hookwater"; "Sail on" when stopped).
@@ -47,18 +54,20 @@ vertical ... showing the whole map ... showing where we are and all these can be
 - **Strip** (top centre): the leg, its route and hoop and the clock (`RaceStrip*` lines), and every Ark at her place
   between Tollmoor and Gullbone with her standing (`VoyageRaceChart.Share`).
 - **Standings** (left): a row per Ark in her colour: place, name, route, hull with the out line marked, crystals banked.
-- **Race map** (left, under the standings, on its side): the whole race, Tollmoor at the bottom and Gullbone at the
-  top; the cells, each lane dashed through its hoops in her colour, the routes' water, the hoops still to sail (the
-  squad's next one lime) and every Ark where she is with her heading and "You" beside the squad's
-  (`VoyageRaceChart`, filled by `VoyageRun.ArkRace.Chart.cs`; drawn by `VoyageRaceChartGraphic`).
+- **Race map** (left, under the standings): a round minimap like GTA's (play test 4, "the map should be inside a
+  circular thing"): the pilot is the arrow in its middle, the map turns so the camera's way is up, about 3400 u to its
+  rim; the cells at their real size (the next stop brighter), each lane in her colour, the hoops still to sail (the
+  squad's next one lime), every Ark with her heading; the other Arks and the next stop wait on the rim when off it
+  (`VoyageRaceChart`, filled by `VoyageRun.ArkRace.Chart.cs`; drawn by `VoyageRaceChartGraphic` with `Radar` on).
 - **Orders**: H (held) the race order, M the panels, Menu the race map and orders; Ready before the start.
 - **Slide off**: a tab on each panel's edge, or M for all of them, slides a panel off the screen and back.
 - **Hold prompt** near Hookwater: "Hold to stop at Hookwater" (or to sail through, or to sail on), with a ring that
   fills while it is held (`raceOrderHold`). It gives the pause menu's own order (`PauseMenuAction`).
 - **Bank clock** under the strip while Gullbone's window is open.
 - **Start**: Ready and the count (`VoyageArkRaceGun`), with "Every vessel is held at the line until GO" under it.
-- **Pause** (`VoyagePauseChart.Race.cs`): the race map across the chart, the standings over the left column, a legend
-  for the hoops; the race order is the pause's action button.
+- **Pause** (`VoyagePauseChart.Race.cs`): the whole course across the chart at one scale (round cells, no route
+  washes), the standings over the left column, a legend for the hoops; the race order is the pause's action button.
+  The race HUD steps aside while the pause shows (`VoyagePauseChart.Showing`).
 - **Voyage page and quay** (`VoyageRaceCourse`): the race's own course on the HyperSea map, from
   `VoyageToyDefinitionSO.RaceStart` (Tollmoor) through Gullfold and Hookwater (`RaceCell*` lines) to Gullbone.
 
@@ -80,7 +89,7 @@ vertical ... showing the whole map ... showing where we are and all these can be
 `raceRaiders`, `raceRaidSeconds`, `raceThicketCrystals`, `raceThicketFlora`, `raceAiBite`, `raceAiHaulPerMinute`,
 `raceAiBankPerMinute`, `raceArriveRadius`, `raceHoopMouth`, `raceThicketBend`, `raceBadlandsBend`; "Ark Race helm":
 `raceSpeed`, `raceLaunch`, `raceSurgeSpeed`, `raceSurgeSeconds`, `raceBank`, `raceTurnRate`, `raceHoopSpin`,
-`raceHoopRetire`, `raceOrderHold`. Every word is a
+`raceHoopRetire`, `raceOrderHold`; berths: `raceBerthSpread`, `raceBerthSlow`, `raceBerthSpeed`. Every word is a
 `VoyageLines` Race* line (`VoyageLines.ArkRace.cs`, authored in `voyage_slice.json` under `hud`).
 
 ## Not done yet

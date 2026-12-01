@@ -69,17 +69,28 @@ namespace CosmicShore.UI
             PauseMenuStage.Current = this;
         }
 
-        void OnDestroy() => PauseMenuStage.Release(this);
+        void OnDestroy()
+        {
+            PauseMenuStage.Release(this);
+            if (_open) Showing = false;
+        }
 
         /// <summary>Only while a voyage is at sea; between voyages the pause is the window.</summary>
         public bool Wanted => VoyageScreenFeed.Source != null;
 
         // ── IPauseMenuStage ─────────────────────────────────────────────────
 
+        /// <summary>The voyage's pause is on the screen (the race HUD steps aside for it).</summary>
+        public static bool Showing { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetShowing() => Showing = false;
+
         public void Open(PauseMenu menu)
         {
             _menu = menu;
             _open = true;
+            Showing = true;
             _covered = false;
             Show();
         }
@@ -87,6 +98,7 @@ namespace CosmicShore.UI
         public void Close()
         {
             _open = false;
+            Showing = false;
             _menu = null;
             if (_root) _root.gameObject.SetActive(false);
         }

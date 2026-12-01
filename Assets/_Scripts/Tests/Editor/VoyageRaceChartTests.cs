@@ -6,17 +6,21 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// The Ark Race's map (Shombith, 2026-12-01: "this in the game should be vertical ... showing the whole map ... showing
-    /// where we are"): on its side Tollmoor is at the bottom and Gullbone at the top with the course's right to the right;
-    /// across, Tollmoor is at the left and the right of the course down; the whole course fills the drawing either way up,
-    /// and the race strip reads each Ark's share of the way.
+    /// The Ark Race's map: one scale both ways so cells stay round; across (the pause menu) Tollmoor at the left and the
+    /// right of the course down, the whole course inside the drawing; the round minimap (Shombith, 2026-12-01: "inside a
+    /// circular thing lets say like GTA") Gullbone up before it turns, and turned so the camera's way is up; the race strip
+    /// reads each Ark's share of the way.
     /// </summary>
     public class VoyageRaceChartTests
     {
         static VoyageRaceChart Chart()
         {
-            var c = new VoyageRaceChart { CellRadius = 1000f };
-            for (int k = 0; k < VoyageRaceChart.Cells; k++) c.CellAt[k] = new Vector2(k * 10000f, 0f);
+            var c = new VoyageRaceChart();
+            for (int k = 0; k < VoyageRaceChart.Cells; k++)
+            {
+                c.CellAt[k] = new Vector2(k * 10000f, 0f);
+                c.CellRadius[k] = 1000f;
+            }
             c.Lanes[0].Add(new Vector2(5000f, 2000f));
             c.Lanes[1].Add(new Vector2(5000f, 0f));
             c.Lanes[2].Add(new Vector2(5000f, -2000f));
@@ -27,30 +31,39 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Vertical_PutsTollmoorAtTheBottomAndGullboneAtTheTop()
-        {
-            var c = Chart();
-            var size = new Vector2(250f, 550f);
-            var start = c.ToDrawing(c.CellAt[0], size, vertical: true);
-            var finish = c.ToDrawing(c.CellAt[VoyageRaceChart.Cells - 1], size, vertical: true);
-            Assert.Less(start.y, finish.y, "Tollmoor below Gullbone");
-            Assert.AreEqual(size.x * 0.5f, start.x, 1e-3f, "the course runs up the middle");
-            Assert.AreEqual(0f, c.ToDrawing(new Vector2(c.AlongMin, 0f), size, true).y, 1e-3f, "the far edge of Tollmoor at the bottom");
-            Assert.AreEqual(size.y, c.ToDrawing(new Vector2(c.AlongMax, 0f), size, true).y, 1e-3f, "the far edge of Gullbone at the top");
-            var right = c.ToDrawing(new Vector2(5000f, 2000f), size, vertical: true);
-            Assert.AreEqual(size.x, right.x, 1e-3f, "the farthest lane to the right touches the right edge");
-        }
-
-        [Test]
-        public void Across_PutsTollmoorAtTheLeftAndTheRightOfTheCourseDown()
+        public void Across_FitsTheWholeCourseAtOneScale()
         {
             var c = Chart();
             var size = new Vector2(1250f, 670f);
-            var start = c.ToDrawing(c.CellAt[0], size, vertical: false);
-            var finish = c.ToDrawing(c.CellAt[VoyageRaceChart.Cells - 1], size, vertical: false);
+            var start = c.ToFit(c.CellAt[0], size);
+            var finish = c.ToFit(c.CellAt[VoyageRaceChart.Cells - 1], size);
             Assert.Less(start.x, finish.x, "Tollmoor left of Gullbone");
-            var right = c.ToDrawing(new Vector2(5000f, 2000f), size, vertical: false);
-            Assert.AreEqual(0f, right.y, 1e-3f, "the right of the course is drawn down (y up from the bottom)");
+            Assert.AreEqual(size.y * 0.5f, start.y, 1e-3f, "the course runs across the middle");
+            float s = c.FitScale(size);
+            Assert.AreEqual(size.x / 32000f, s, 1e-6f, "the long way decides the scale here");
+            Assert.GreaterOrEqual(c.ToFit(new Vector2(c.AlongMin, 0f), size).x, -1e-3f, "Tollmoor's far edge inside");
+            Assert.LessOrEqual(c.ToFit(new Vector2(c.AlongMax, 0f), size).x, size.x + 1e-3f, "Gullbone's far edge inside");
+            var right = c.ToFit(new Vector2(5000f, 2000f), size);
+            Assert.Less(right.y, start.y, "the right of the course is drawn down (y up from the bottom)");
+            Assert.AreEqual(2000f * s, start.y - right.y, 1e-3f, "the same scale across as along");
+        }
+
+        [Test]
+        public void Radar_PutsGullboneUpBeforeItTurns()
+        {
+            Assert.AreEqual(new Vector2(0f, 100f), VoyageRaceChart.ToRadar(new Vector2(1000f, 0f), 0.1f), "ahead is up");
+            Assert.AreEqual(new Vector2(50f, 0f), VoyageRaceChart.ToRadar(new Vector2(0f, 500f), 0.1f), "the right is right");
+        }
+
+        [Test]
+        public void Radar_TurnsTheCamerasWayUp()
+        {
+            foreach (var heading in new[] { new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(-1f, 0f), new Vector2(0.6f, -0.8f) })
+            {
+                var turned = Quaternion.Euler(0f, 0f, VoyageRaceChart.RadarTurn(heading)) * VoyageRaceChart.ToRadar(heading, 1f);
+                Assert.AreEqual(0f, turned.x, 1e-4f, $"{heading} points up once turned");
+                Assert.Greater(turned.y, 0f, $"{heading} points up once turned");
+            }
         }
 
         [Test]
@@ -63,13 +76,14 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Headings_TurnWithTheDrawing()
+        public void Project_ReadsTheFrameItWasFilledIn()
         {
-            var ahead = new Vector2(1f, 0f);
-            Assert.AreEqual(Vector2.up, VoyageRaceChart.HeadingInDrawing(ahead, vertical: true), "ahead is up on its side");
-            Assert.AreEqual(Vector2.right, VoyageRaceChart.HeadingInDrawing(ahead, vertical: false), "ahead is right across");
-            Assert.AreEqual(Vector2.right, VoyageRaceChart.HeadingInDrawing(new Vector2(0f, 1f), vertical: true),
-                "the course's right is right on its side");
+            var c = Chart();
+            c.Origin = new Vector3(100f, 0f, 0f);
+            c.Along = Vector3.forward;
+            c.Side = Vector3.right;
+            Assert.AreEqual(new Vector2(50f, 20f), c.Project(new Vector3(120f, 7f, 50f)));
+            Assert.AreEqual(new Vector2(0f, 1f), c.Heading(Vector3.right));
         }
 
         [Test]
