@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.Netcode;
+using CosmicShore.ScriptableObjects;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -50,30 +51,139 @@ namespace CosmicShore.Gameplay
         /// <summary>How far outside the surface a vessel's centre is held (its body still meets an edge-out blade).</summary>
         public const float VesselMargin = 1.2f;
 
+        /// <summary>The round Ark holds a vessel's centre further out: a hull's half width, so its wings and nose stay
+        /// out of the plating and the chase camera behind it stays out of the hull (Shombith's playtest, 2026-11-26: "I
+        /// can literally go inside the ark's model while boosting").</summary>
+        public const float RoundVesselMargin = 3f;
+
+        /// <summary>World units a vessel moves in one frame, at most, for the move to be swept (checked along its
+        /// length, so a boost cannot step over a wall between two frames); a longer jump is a teleport (a launch, a
+        /// reset) and is only held out where it lands.</summary>
+        public const float MaxSweep = 25f;
+
         /// <summary>The bulkhead's radius from the hinge: just aft of the brood's last row, just ahead of the jets.</summary>
         public const float BulkheadRho = 117.2f;
 
         const float MaxPushPerFrame = 30f;
         const float GradientStep = 0.4f;
         const float ReachPadding = 30f;
+        const float MinTraceStep = 0.25f;   // model units: thinner than any wall of either model
+        const int MaxTraceSteps = 96;
 
         static Vector3[] s_tunnel;
         static float[] s_mids;
 
         Ark _ark;
+        ArkModel _model;
+        ArkHullShape _shape = ArkHullShape.Reverse;
+        Quaternion _podTurn = Quaternion.identity;
         float _scale = 1f;
+
+        // Where each vessel was held last (model units, the Ark's frame) and on which frame: the start of its next sweep.
+        struct Track
+        {
+            public Vector3 Local;
+            public int Frame;
+            public bool Stationary;
+        }
+
+        readonly Dictionary<VesselStatus, Track> _tracks = new();
+        readonly List<VesselStatus> _stale = new();
+
+        const string PodsBone = "pods";   // the round Ark's orbiting pods (ArkRoundSolid turns their solid with them)
 
         /// <summary>Vessels set back on the hull since the Ark was built (a test, the HUD, a sim note).</summary>
         public int Contacts { get; private set; }
 
-        public static ArkHullSolid Attach(Ark ark, Transform modelRoot, float modelScale, Material body, Material window)
+        public static ArkHullSolid Attach(Ark ark, Transform modelRoot, float modelScale, Material body, Material window) =>
+            Attach(ark, modelRoot, modelScale, body, window, ArkHullShape.Reverse, null);
+
+        /// <summary>The solid of <paramref name="shape"/>'s model: ArkReverse's (with its stern bulkhead) or the round Ark's
+        /// (<see cref="ArkRoundSolid"/>, whose pods turn: read from <paramref name="model"/>).</summary>
+        public static ArkHullSolid Attach(Ark ark, Transform modelRoot, float modelScale, Material body, Material window,
+                                          ArkHullShape shape, ArkModel model)
         {
             var solid = ark.gameObject.AddComponent<ArkHullSolid>();
             solid._ark = ark;
+            solid._model = model;
+            solid._shape = shape;
             solid._scale = Mathf.Max(0.05f, modelScale);
-            if (modelRoot && body) solid.BuildBulkhead(ark.transform, body, window);
+            if (shape == ArkHullShape.Reverse && modelRoot && body) solid.BuildBulkhead(ark.transform, body, window);
             return solid;
         }
+
+        /// <summary>Which model's solid this is.</summary>
+        public ArkHullShape Shape => _shape;
+
+        /// <summary>How far outside the surface (world units) <paramref name="shape"/>'s solid holds a vessel's centre.</summary>
+        public static float MarginFor(ArkHullShape shape) => shape == ArkHullShape.Round ? RoundVesselMargin : VesselMargin;
+
+        /// <summary>The distance of <paramref name="shape"/>'s solid (model units, Ark local at scale 1), the round Ark's
+        /// pods turned by <paramref name="pods"/>.</summary>
+        public static float DistanceOf(ArkHullShape shape, Vector3 arkLocal, Quaternion pods) =>
+            shape == ArkHullShape.Round ? ArkRoundSolid.Distance(arkLocal, pods) : Distance(arkLocal);
+
+        /// <summary>
+        /// How far along the move <paramref name="from"/> -> <paramref name="to"/> (model units) a vessel can go before it
+        /// comes within <paramref name="margin"/> of <paramref name="shape"/>'s surface: 1 when the whole move is clear, else
+        /// the share of it (0..1) at the last clear point. Traced in steps no longer than the clearance itself, so a wall
+        /// thinner than one frame's travel still stops the vessel.
+        ///
+        /// A move that STARTS inside the margin (a vessel resting on the hull, held there a hair short of it last frame, or
+        /// a pod turned into it) is stopped only where it goes deeper than it started, by more than <see cref="Skin"/>: it
+        /// may slide along the hull or leave it. Where a step does cross the stop, the point is found between the last clear
+        /// step and that one (<see cref="RefineSteps"/> halvings), so a glancing slide keeps the part of its move that is
+        /// clear instead of losing the whole of a <see cref="MinTraceStep"/>.
+        ///
+        /// Before 2026-11-28 a move that started inside the margin was stopped at its start, and a blocked step gave back
+        /// only the last whole step: a vessel that touched the hull was frozen where it was on most frames it touched (the
+        /// "vessels get stuck" of Shombith's playtest). A flight simulation over the round Ark (260 vessels, four speeds)
+        /// measured 98.5% of the frames a vessel glanced along the hull stalled, and 19.6% after, all at the steps where
+        /// it flies into a face.
+        /// </summary>
+        public static float FirstContact(ArkHullShape shape, Quaternion pods, Vector3 from, Vector3 to, float margin)
+        {
+            var move = to - from;
+            float length = move.magnitude;
+            if (length < 1e-5f) return 1f;
+            float d0 = DistanceOf(shape, from, pods);
+            float stop = Mathf.Min(margin, d0 - Skin);   // a start on (or a hair off) the margin may slide along it
+            float s = 0f, clear = 0f;
+            for (int i = 0; i < MaxTraceSteps && s < length; i++)
+            {
+                float d = i == 0 ? d0 : DistanceOf(shape, from + move * (s / length), pods);
+                if (d < stop) return s > 0f ? Refine(shape, pods, from, move, length, clear, s, stop) : 0f;
+                clear = s;
+                s += Mathf.Max(d - stop, MinTraceStep);
+            }
+            if (DistanceOf(shape, to, pods) < stop) return Refine(shape, pods, from, move, length, clear, length, stop);
+            return 1f;
+        }
+
+        const int RefineSteps = 5;
+
+        /// <summary>The furthest point between <paramref name="clear"/> (clear) and <paramref name="blocked"/> (past the
+        /// stop) that is still clear, as a share of the move, by halving.</summary>
+        static float Refine(ArkHullShape shape, Quaternion pods, Vector3 from, Vector3 move, float length, float clear,
+            float blocked, float stop)
+        {
+            for (int k = 0; k < RefineSteps; k++)
+            {
+                float mid = 0.5f * (clear + blocked);
+                if (DistanceOf(shape, from + move * (mid / length), pods) >= stop) clear = mid;
+                else blocked = mid;
+            }
+            return clear / length;
+        }
+
+        /// <summary>Model units: how much deeper than its start a move that begins inside the margin may go before it is
+        /// stopped, and how far past the margin a vessel pushed out of the hull is set (twice this), so a hold-out never
+        /// leaves it a float's width inside the margin.</summary>
+        public const float Skin = 0.02f;
+
+        /// <summary>This Ark's signed distance now (Ark local, scale 1): its model's shape, the round Ark's pods where
+        /// they have turned to.</summary>
+        public float DistanceNow(Vector3 arkLocal) => DistanceOf(_shape, arkLocal, _podTurn);
 
         // ── The volume ───────────────────────────────────────────────────────
 
@@ -342,7 +452,8 @@ namespace CosmicShore.Gameplay
             if (!_ark || _ark.IsHullLost) return;
             var arkT = _ark.transform;
             float unit = _scale * Mathf.Max(1e-4f, arkT.lossyScale.x);   // model units -> world
-            float reach = (Mathf.Max(R, -NOSE_Y) + ENG_RHO1 - R + ReachPadding) * unit;
+            float reach = ((_shape == ArkHullShape.Round ? ArkRoundSolid.Reach : Mathf.Max(R, -NOSE_Y) + ENG_RHO1 - R) + ReachPadding) * unit;
+            _podTurn = _shape == ArkHullShape.Round && _model && _model.TryGetSpinDelta(PodsBone, out var turned) ? turned : Quaternion.identity;
             float reachSqr = reach * reach;
             var centre = arkT.position;
             var live = VesselStatus.Live;
@@ -355,6 +466,16 @@ namespace CosmicShore.Gameplay
                 if (!HasAuthority(vessel)) continue;
                 HoldOut(vessel, t, arkT, unit);
             }
+            if ((Time.frameCount & 127) == 0) ForgetStale();
+        }
+
+        void ForgetStale()
+        {
+            _stale.Clear();
+            foreach (var kv in _tracks)
+                if (!kv.Key || Time.frameCount - kv.Value.Frame > 2) _stale.Add(kv.Key);
+            for (int i = 0; i < _stale.Count; i++) _tracks.Remove(_stale[i]);
+            _stale.Clear();
         }
 
         static bool HasAuthority(Component vessel)
@@ -367,19 +488,68 @@ namespace CosmicShore.Gameplay
         void HoldOut(VesselStatus vessel, Transform t, Transform arkT, float unit)
         {
             var local = arkT.InverseTransformPoint(t.position) / _scale;
-            float margin = VesselMargin / unit;   // the world margin, in model units
-            float d = Distance(local);
-            if (d >= margin) return;
+            float margin = MarginFor(_shape) / unit;   // the world margin, in model units
+            IVesselStatus status = vessel;
+            bool stationary = status.IsStationary;   // held by a script (the launch), which places it itself
+
+            // Swept: a vessel that flew here since the last frame meets the hull where its path first does, so a boost
+            // cannot carry it over a wall between two checks. It is not stopped there: the rest of its move slides along
+            // the surface (only the part into the hull is taken away), so it glances off and never sticks. A jump (a
+            // launch, a reset) is held where it lands.
+            if (!stationary && _tracks.TryGetValue(vessel, out var track) && track.Frame == Time.frameCount - 1 &&
+                !track.Stationary && (local - track.Local).sqrMagnitude * unit * unit < MaxSweep * MaxSweep &&
+                DistanceNow(track.Local) >= margin * 0.5f)
+            {
+                float reach = FirstContact(_shape, _podTurn, track.Local, local, margin);
+                if (reach < 1f)
+                {
+                    var contact = Vector3.Lerp(track.Local, local, reach);
+                    var normal = Gradient(contact);
+                    local = contact + Slide(_shape, _podTurn, local - contact, normal, contact, margin);
+                    t.position = arkT.TransformPoint(local * _scale);
+                    Contacts++;
+                    if (normal.sqrMagnitude > 1e-8f) TurnAlong(status, t, arkT.TransformDirection(normal).normalized);
+                }
+            }
+
+            float d = DistanceNow(local);
+            if (d >= margin)
+            {
+                Remember(vessel, local, stationary);
+                return;
+            }
 
             var n = Gradient(local);
-            if (n.sqrMagnitude < 1e-8f) return;
-            float push = Mathf.Min(margin - d, MaxPushPerFrame / unit);
+            if (n.sqrMagnitude < 1e-8f)
+            {
+                Remember(vessel, local, stationary);
+                return;
+            }
+            float push = Mathf.Min(margin - d + 2f * Skin, MaxPushPerFrame / unit);   // set clear of the margin, not on it
             var worldN = arkT.TransformDirection(n).normalized;
             t.position += worldN * (push * unit);
             Contacts++;
+            Remember(vessel, arkT.InverseTransformPoint(t.position) / _scale, stationary);
+            TurnAlong(status, t, worldN);
+        }
 
-            // The nose turns along the hull: the part of its heading that points into the surface is taken away.
-            IVesselStatus status = vessel;
+        void Remember(VesselStatus vessel, Vector3 local, bool stationary) =>
+            _tracks[vessel] = new Track { Local = local, Frame = Time.frameCount, Stationary = stationary };
+
+        /// <summary>The part of <paramref name="rest"/> (the move left after the contact) that runs along the surface
+        /// whose outward normal is <paramref name="normal"/>, traced once more so a slide cannot cross a corner.</summary>
+        public static Vector3 Slide(ArkHullShape shape, Quaternion pods, Vector3 rest, Vector3 normal, Vector3 contact,
+            float margin)
+        {
+            if (normal.sqrMagnitude < 1e-8f) return Vector3.zero;
+            float into = Vector3.Dot(rest, normal);
+            if (into < 0f) rest -= normal * into;
+            return rest * FirstContact(shape, pods, contact, contact + rest, margin);
+        }
+
+        /// <summary>The nose turns along the hull: the part of its heading that points into the surface is taken away.</summary>
+        static void TurnAlong(IVesselStatus status, Transform t, Vector3 worldN)
+        {
             var transformer = status.VesselTransformer;
             if (!transformer) return;
             float into = Vector3.Dot(t.forward, worldN);
@@ -389,13 +559,13 @@ namespace CosmicShore.Gameplay
             transformer.GentleSpinShip(along.normalized, t.up, 0.35f);
         }
 
-        static Vector3 Gradient(Vector3 p)
+        Vector3 Gradient(Vector3 p)
         {
             float e = GradientStep;
             return new Vector3(
-                Distance(p + new Vector3(e, 0f, 0f)) - Distance(p - new Vector3(e, 0f, 0f)),
-                Distance(p + new Vector3(0f, e, 0f)) - Distance(p - new Vector3(0f, e, 0f)),
-                Distance(p + new Vector3(0f, 0f, e)) - Distance(p - new Vector3(0f, 0f, e))).normalized;
+                DistanceNow(p + new Vector3(e, 0f, 0f)) - DistanceNow(p - new Vector3(e, 0f, 0f)),
+                DistanceNow(p + new Vector3(0f, e, 0f)) - DistanceNow(p - new Vector3(0f, e, 0f)),
+                DistanceNow(p + new Vector3(0f, 0f, e)) - DistanceNow(p - new Vector3(0f, 0f, e))).normalized;
         }
 
         // ── The bulkhead ─────────────────────────────────────────────────────

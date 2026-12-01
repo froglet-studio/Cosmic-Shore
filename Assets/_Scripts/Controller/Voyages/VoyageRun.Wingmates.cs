@@ -18,6 +18,7 @@ namespace CosmicShore.Gameplay
     {
         ArkEscortErrand WingmateErrand(ArkEscortPilot pilot)
         {
+            if (DutyErrand(pilot) is var duty && duty != ArkEscortErrand.None) return duty;
             if (!pilot || !_active || !_underway || _fallen || !_def || !Raiding) return ArkEscortErrand.None;
             var status = pilot.Status;
             if (status == null || string.IsNullOrEmpty(status.PlayerName)) return ArkEscortErrand.None;

@@ -75,6 +75,12 @@ namespace CosmicShore.Gameplay
             // The voyage's own screen-space HUD: the objective box and the end-of-voyage scoreboard.
             go.AddComponent<CosmicShore.UI.VoyageObjectiveBox>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageScoreboardView>().Configure(harbour);
+            // The Milestone 2 run screens (Frogma Rev 134 / Rev 137): the pause chart, the detour vote, the rival plate.
+            go.AddComponent<CosmicShore.UI.VoyagePauseChart>().Configure(harbour);
+            go.AddComponent<CosmicShore.UI.VoyageVotePanel>().Configure(harbour);
+            go.AddComponent<CosmicShore.UI.VoyageRivalPlate>().Configure(harbour);
+            // The Ark Race's standings, top right where a rival's plate stands (Shombith, 2026-11-30).
+            go.AddComponent<CosmicShore.UI.VoyageRacePlate>().Configure(harbour);
             ArkEscortRun.Finished += harbour.OnEscortFinished;
             s_current = harbour;
             RaiseChanged();
@@ -144,12 +150,26 @@ namespace CosmicShore.Gameplay
         /// active squad): the squad deploys and the Ark sails the escort's worlds. <paramref name="aiLocal"/> hands the
         /// local seat to the AI as well (the escort sim).
         /// </summary>
-        public void SetSailEscort(int difficulty, SavedSquad squad = null, bool aiLocal = false)
+        public void SetSailEscort(int difficulty, SavedSquad squad = null, bool aiLocal = false, string voyageId = null)
         {
             if (IsUnderway || !_def || !_def.ArkEscort) return;
             // In a host's session only the host sets sail; a friend sails the host's escort (FollowEscort).
             if (VoyageCourseLink.IsFollower) return;
-            SailEscort(difficulty, squad, aiLocal);
+            SailEscort(difficulty, squad, aiLocal, null, NamedEscort(voyageId));
+        }
+
+        /// <summary>The named escort voyage <paramref name="voyageId"/> (Milestone 2), or null for the plain escort.</summary>
+        NamedVoyage NamedEscort(string voyageId) =>
+            string.IsNullOrEmpty(voyageId) ? null : Content?.Content?.Voyage(voyageId) is { Type: NamedVoyage.EscortType } v ? v : null;
+
+        /// <summary>The named escort that sets out from where <paramref name="done"/> ended, or null.</summary>
+        NamedVoyage NextEscort(NamedVoyage done)
+        {
+            var voyages = Content?.Content?.Voyages;
+            if (done == null || voyages == null) return null;
+            foreach (var v in voyages)
+                if (v is { Type: NamedVoyage.EscortType } && v.From == done.To && v.Id != done.Id) return v;
+            return null;
         }
 
         /// <summary>
@@ -197,9 +217,36 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>A Race again is in hand: the voyage out ends and the same job sails again, so the voyage scene stays
+        /// (it would otherwise go back to the menu when the harbour stops being under way).</summary>
+        public bool SailingAgain { get; private set; }
+
+        /// <summary>
+        /// Sail <paramref name="job"/> again from the start (the Ark Race's Race again, Docs/Voyages/ARK_RACE.md): the
+        /// voyage out is given up, and once it has ended the job sets sail afresh with <paramref name="squad"/>, as the
+        /// quay launched it.
+        /// </summary>
+        public void SailAgain(VoyageJob job, SavedSquad squad = null)
+        {
+            if (job == null) return;
+            SailingAgain = true;
+            GiveUp("sailing again");
+            StartCoroutine(SailAgainWhenIdle(job, squad));
+        }
+
+        System.Collections.IEnumerator SailAgainWhenIdle(VoyageJob job, SavedSquad squad)
+        {
+            float until = Time.unscaledTime + 10f;
+            while (IsUnderway && Time.unscaledTime < until) yield return null;
+            SailingAgain = false;
+            if (!IsUnderway) SetSail(job, squad);
+            // Nothing sailed: the scene hears it and goes back to the menu.
+            if (!IsUnderway) RaiseChanged();
+        }
+
         /// <summary>Try the Ark escort again at <paramref name="difficulty"/>, once the fallen one has ended.</summary>
-        public void TryAgainEscort(int difficulty) =>
-            StartCoroutine(WhenIdle(() => SetSailEscort(difficulty, _escortSquad, _escortAiLocal)));
+        public void TryAgainEscort(int difficulty, string voyageId = null) =>
+            StartCoroutine(WhenIdle(() => SetSailEscort(difficulty, _escortSquad, _escortAiLocal, voyageId)));
 
         /// <summary>Run <paramref name="then"/> once no voyage is out (a fall settles before the sea ends), giving up after
         /// a few seconds.</summary>
@@ -217,7 +264,7 @@ namespace CosmicShore.Gameplay
             if (_run && _run.IsActive) _run.GiveUp(reason);
         }
 
-        void SailEscort(int difficulty, SavedSquad squad, bool aiLocal, VoyageCourse course = null)
+        void SailEscort(int difficulty, SavedSquad squad, bool aiLocal, VoyageCourse course = null, NamedVoyage named = null)
         {
             var vessel = Alive(_context?.GameData?.LocalPlayer?.Vessel);
             if (vessel?.Transform == null)
@@ -234,7 +281,7 @@ namespace CosmicShore.Gameplay
             }
             _escortSquad = squad ?? VoyageRun.ActiveSquad(_context);
             _escortAiLocal = aiLocal;
-            _escort.SetSail(vessel, _escortSquad, difficulty, aiLocal, course);
+            _escort.SetSail(vessel, _escortSquad, difficulty, aiLocal, course, named);
             RaiseChanged();
         }
 
@@ -302,6 +349,7 @@ namespace CosmicShore.Gameplay
             if (report == null || _escortAiLocal || !_def) return;
             if (report.Result is not (ArkEscortReport.Outcome.Survived or ArkEscortReport.Outcome.Fallen)) return;
             bool survived = report.Result == ArkEscortReport.Outcome.Survived;
+            var named = _escort ? _escort.Named : null;
             // A party friend's board: the host's outcome and the host's rows (every seat), and no choice of its own.
             bool following = report.Following;
             var content = Content ? Content.Content : null;
@@ -325,6 +373,7 @@ namespace CosmicShore.Gameplay
             {
                 Board = survived ? VoyageScoreboard.Kind.Escort : VoyageScoreboard.Kind.Lost,
                 Succeeded = survived,
+                Name = named?.Name ?? string.Empty,
                 To = !string.IsNullOrEmpty(report.To) && content?.Location(report.To) is { } place ? place.Name : last?.Name ?? string.Empty,
                 Difficulty = report.Difficulty,
                 Worlds = report.ReachedLegs,
@@ -366,14 +415,21 @@ namespace CosmicShore.Gameplay
             }
             if (survived)
             {
-                if (report.Difficulty < ArkEscortSO.MaxDifficulty)
+                // A named escort ventures on to the next named escort from where it berthed (none: the voyage is done).
+                if (named != null)
+                {
+                    var next = NextEscort(named);
+                    if (next != null) board.Venture = () => SetSailEscort(VoyageDifficulty.Clamp(next.Difficulty), _escortSquad, false, next.Id);
+                }
+                else if (report.Difficulty < ArkEscortSO.MaxDifficulty)
                     board.Venture = () => SetSailEscort(board.NextDifficulty, _escortSquad);
                 board.Finish = SailHomeAfterEscort;
             }
             else
             {
                 int again = report.Difficulty;
-                board.TryAgain = () => TryAgainEscort(again);
+                string againVoyage = named?.Id;
+                board.TryAgain = () => TryAgainEscort(again, againVoyage);
                 // Back to Voyages ends what is left of the escort, so the scene returns to the menu.
                 board.Close = () => GiveUp("back to Voyages after the Ark fell");
             }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 147 - notes: what was asked, the reading, the counts, and what Garrett decides</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.slf{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.btn{appearance:none;border:0;padding:1px;cursor:pointer;background:var(--bc);font-family:'Chakra Petch',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn>span{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bf);color:var(--bt);padding:9px 16px;font-size:14px;white-space:nowrap;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.big>span{padding:14px 28px;font-size:18px}
+.btn:focus,.card:focus,.tile:focus{outline:none}
+.btn:disabled{cursor:default}
+.card,.tile{appearance:none;cursor:pointer;font:inherit;color:inherit;border:0;text-align:left;padding:0}
+.tab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#434C89 transparent}
+@keyframes csRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes csDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes csFade{from{opacity:0}to{opacity:1}}
+@keyframes csGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes csGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes csSparkX{from{left:-48px}to{left:100%}}
+@keyframes csSparkY{from{top:-36px}to{top:100%}}
+@keyframes csFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes csSweep{0%{left:-80px}55%,100%{left:110%}}
+@keyframes csPan{from{transform:scale(1.04) translate(-1%,0)}to{transform:scale(1.09) translate(1.2%,-1%)}}
+@keyframes csBlink{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes csPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes csGlow{0%,100%{box-shadow:0 0 18px rgba(153,255,128,.22)}50%{box-shadow:0 0 34px rgba(153,255,128,.5)}}
+@keyframes csShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes csSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes csSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes csDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes csCeremony{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tile,.card{transition:filter 120ms ease-out}
+.tile:hover,.card:hover{filter:brightness(1.18)}
+.grid{background-color:#00041F;background-image:linear-gradient(#0A0F33 1px,transparent 1px),linear-gradient(90deg,#0A0F33 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.slx{clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+@keyframes csCount{0%{opacity:0;transform:scale(1)}3%{opacity:1}18%{opacity:1;transform:scale(1.25)}25%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes csPunchA{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes csPunchB{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes csSlideIn{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes csBanner{0%{opacity:0;transform:scaleX(.3)}60%{opacity:1;transform:scaleX(1.03)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes csReveal{0%{opacity:0;transform:scale(.85)}45%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes csTextSweep{0%{left:-30%}100%{left:130%}}
+@keyframes csTick{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+.chip{appearance:none;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#747BAD;background:#0E1230;padding:0;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.chip small{font-family:Aldrich;font-size:12px;letter-spacing:.04em;text-transform:none;color:#434C89}
+.chip.on{color:#E6E9FF;background:#121a44}
+.chip.on small{color:#747BAD}
+.chip.on::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#00D4FF}
+.chip:focus-visible,.node:focus-visible,.tabp:focus-visible,.sw:focus-visible{outline:2px solid #00D4FF;outline-offset:2px}
+.node{appearance:none;border:0;cursor:pointer;background:#0E1230;color:#747BAD;font-family:'Chakra Petch',sans-serif;font-weight:600;padding:0;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.node b{font-size:24px;color:inherit}
+.node small{font-family:Aldrich;font-size:12px;color:#434C89}
+.node.on{color:#E6E9FF;background:#121a44}
+.node.on small{color:#747BAD}
+.node.on::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#00D4FF}
+.row{display:flex;align-items:center;height:34px;padding:0 12px;gap:12px;background:rgba(14,18,48,.6);font-size:15px}
+.row .h{margin-left:auto;font-family:'Chakra Petch';font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#747BAD}
+.row .e{width:96px;font-family:'Chakra Petch';font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#434C89}
+.row.off{opacity:.38}
+.row.lit{background:#121a44;box-shadow:inset 2px 0 0 #00D4FF}
+.tabp{appearance:none;border:0;background:none;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD;padding:6px 2px;position:relative}
+.tabp.on{color:#E6E9FF}
+.tabp.on::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#00D4FF}
+.glassp{position:absolute;background:rgba(0,4,31,.82);box-shadow:inset 0 0 0 1px #222645}
+.test{font-family:'Chakra Petch';font-weight:700;font-size:11px;letter-spacing:.14em;color:#00041F;background:#FFAE00;padding:1px 6px}
+.sw{appearance:none;border:0;cursor:pointer;width:56px;height:28px;background:#222645;position:relative;padding:0;border-radius:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.sw i{position:absolute;top:4px;left:4px;width:20px;height:20px;background:#747BAD;transition:left 120ms ease-out}
+.sw.on{background:#2a3570}
+.sw.on i{left:32px;background:#E6E9FF}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 5px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch';font-weight:600;font-size:12px;color:#747BAD}
+.pip{width:12px;height:12px;display:inline-block}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #00010A; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div style="position:absolute;inset:0;background:#00041F"></div><div style="position:absolute;left:60px;top:50px"><div class="lab">Rev 147 - notes</div><div style="font-size:32px;margin-top:6px">The Maelstrom game set: what was asked, the reading, and what it changes</div></div><div style="position:absolute;left:60px;top:170px;width:860px;font-size:17px;line-height:1.55"><div class="lab" style="color:#E6E9FF;font-size:16px;margin-bottom:12px">Asked (Shombith, 2026-11-28)</div><p style="margin:0 0 12px">&#8220;There should be option to chose from time, mass-space or charge or all games which narrows down the number of matches in a maelstrom. Intensity 1 has 6 games, i2 8 games, i3 9 games and i4 all games of the selected category. The set should be random.&#8221;</p><p style="margin:0 0 12px">&#8220;One more option for testing called curated squad maelstrom: only Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth and Dolphin - their Mass-Space, Time and Charge games.&#8221;</p><div class="lab" style="color:#E6E9FF;font-size:16px;margin:24px 0 12px">The reading drawn here</div><p style="margin:0 0 12px">The set is dealt at random when the Maelstrom starts, from the chosen category, and the rounds are drawn from that set as today (no repeat until every game in it is played). The intensity still caps each round's own roll at 1 to N.</p><p style="margin:0 0 12px">All games is every card in the Maelstrom pool, Party games (Scurry, Scarab Scramble) included. The curated squad is a fifth choice, tagged TEST, with the same 6 / 8 / 9 / all sizes.</p><p style="margin:0 0 12px">A recommended: the choice comes first, its count is on every chip and intensity node, and the player sees the set they will play before START, with Deal again to roll another.</p></div><div style="position:absolute;left:1000px;top:170px;width:860px;font-size:17px;line-height:1.55"><div class="lab" style="color:#E6E9FF;font-size:16px;margin-bottom:12px">Decisions this needs</div><p style="margin:0 0 12px"><b>Garrett's intensity tiers.</b> Today intensity picks Garrett's buckets (1 Beginner 6 games, 2 Great 1, 3 Good 7, 4 Floor 69; set 2026-11-16, maelstrom_tiers.py). A random 6 / 8 / 9 / all set replaces them. It goes into Garrett's approval queue when built; he can ask to deal only from his tiers instead.</p><p style="margin:0 0 12px"><b>Squirrel has no Mass-Space game.</b> Scurry became Party on 2026-11-17, so the curated squad deals 21 games (6 Time, 9 Mass-Space, 6 Charge), none of them a Squirrel Mass-Space game.</p><p style="margin:0 0 12px"><b>Two new cards are not in the pool.</b> Marionette and Gorge (merged 2026-11-19) are on no tier and not in the Maelstrom's game list, so no choice deals them yet.</p><p style="margin:0 0 12px"><b>Who decides the set in a party.</b> The host picks; clients see the same dealt set (it travels with the round ticket, as the drawn game does now).</p><p style="margin:0 0 12px"><b>Builds on the lobby fix.</b> The Maelstrom team composition and Start gating change merged on 2026-11-28 (#2427); the build of this round starts from it.</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -974,7 +974,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.courier.dispatch",
@@ -1015,7 +1016,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.convoy.contract",
@@ -1055,7 +1057,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.hunt.sighting",
@@ -1096,7 +1099,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.hunt.rumour",
@@ -1136,7 +1140,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.hunt.lair",
@@ -1176,7 +1181,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.hunt.kaiju",
@@ -1214,7 +1220,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.defence.aid",
@@ -1254,7 +1261,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.defence.patrol",
@@ -1293,7 +1301,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.defence.retake",
@@ -1331,7 +1340,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.salvage.wreck",
@@ -1370,7 +1380,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.raid.hoard",
@@ -1409,7 +1420,88 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
+  },
+  {
+   "Id": "job.heist.heart",
+   "Kind": 14,
+   "Faction": 0,
+   "Needs": 0,
+   "Goes": 1,
+   "Title": "{pilot}: steal the heart of {rival}'s Ark at {to}",
+   "Summary": "{rival} sleep at anchor at {to}, and the heart of their Ark burns in her reactor well. Fly in, take it, and carry it to your own Ark before her crew takes it back.",
+   "SuccessLine": "{pilot} stole the heart out of {rival}'s Ark at {to}. She sits dark there now.",
+   "FailLine": "{rival} sailed out of {to} with their Ark's heart still in her.",
+   "SuccessLines": [
+    "{pilot} stole the heart out of {rival}'s Ark at {to}. She sits dark there now.",
+    "{rival} woke at {to} to a cold reactor and an empty well."
+   ],
+   "FailLines": [
+    "{rival} sailed out of {to} with their Ark's heart still in her."
+   ],
+   "Reward": 16,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 8,
+   "Goal": 0,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 2,
+   "Tier": 0,
+   "StandingDelta": 0,
+   "NotorietyDelta": 1,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Stole the heart of {rival}'s Ark at {to}.",
+   "Always": true,
+   "CountsUnderway": false,
+   "Cells": 0,
+   "VentureGoal": 0,
+   "VentureCells": 0,
+   "GoalPerCell": 0
+  },
+  {
+   "Id": "job.race.ark",
+   "Kind": 16,
+   "Faction": 0,
+   "Needs": 0,
+   "Goes": 1,
+   "Title": "{pilot}: race the Arks to {to}",
+   "Summary": "Three Arks, Jade, Ruby and Gold, race four cells to {to}. Every Ark sails the thicket, the kaiju water and the predator badlands once, in its own order. Most crystals banked at {to} wins; below a quarter hull you are out.",
+   "SuccessLine": "{pilot} brought the Ark into {to} first on crystals.",
+   "FailLine": "The Ark lost the race to {to}.",
+   "SuccessLines": [
+    "{pilot} brought the Ark into {to} first on crystals.",
+    "The Ark won the race to {to}."
+   ],
+   "FailLines": [
+    "The Ark lost the race to {to}."
+   ],
+   "Reward": 14,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 8,
+   "Goal": 0,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 3,
+   "Tier": 0,
+   "StandingDelta": 0,
+   "NotorietyDelta": 0,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Raced the Arks to {to}.",
+   "Always": true,
+   "CountsUnderway": false,
+   "Cells": 0,
+   "VentureGoal": 0,
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.bounty.crew",
@@ -1447,7 +1539,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.bounty.writ",
@@ -1485,7 +1578,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.survey.uncharted",
@@ -1524,7 +1618,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.survey.fragment",
@@ -1562,7 +1657,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.survey.sound",
@@ -1600,7 +1696,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.liberate.pen",
@@ -1639,7 +1736,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.lift.dispatch",
@@ -1677,7 +1775,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.harvest.bloom",
@@ -1716,7 +1815,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.harvest.glean",
@@ -1754,7 +1854,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.raid.crystals",
@@ -1818,7 +1919,73 @@
    "CountsUnderway": true,
    "Cells": 4,
    "VentureGoal": 10,
-   "VentureCells": 1
+   "VentureCells": 1,
+   "GoalPerCell": 0
+  },
+  {
+   "Id": "job.salvage.drift",
+   "Kind": 2,
+   "Faction": 0,
+   "Needs": 0,
+   "Goes": 1,
+   "Title": "The drift to {to}",
+   "Summary": "An Ark broke up near {to} and her crystal is adrift in the cells on the way. Gather the loose crystal between the three of you while the Ark sails; how rough the water is depends on the voyage. Bring it home and it is yours; lose the Ark and you lose it.",
+   "SuccessLine": "The squad gathered the drift on the way to {to}.",
+   "FailLine": "The drift before {to} kept most of its crystal.",
+   "SuccessLines": [
+    "The squad gathered the drift on the way to {to}.",
+    "The hold is heavy with salvage from the drift before {to}."
+   ],
+   "FailLines": [
+    "The drift before {to} kept most of its crystal."
+   ],
+   "Reward": 10,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 3,
+   "Goal": 50,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 3,
+   "Tier": 0,
+   "StandingDelta": 0,
+   "NotorietyDelta": 0,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Salvaged the drift before {to}.",
+   "HostileCells": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "BreachHull": 0.1,
+   "CellWorlds": [
+    "Caldera",
+    "Orrery",
+    "Garland",
+    "Geode"
+   ],
+   "CellAnchorSeconds": [
+    20,
+    30,
+    30,
+    40
+   ],
+   "CellLife": [
+    0.8,
+    1.3,
+    0.9,
+    1.4
+   ],
+   "Always": true,
+   "CountsUnderway": true,
+   "Cells": 4,
+   "VentureGoal": 10,
+   "VentureCells": 1,
+   "GoalPerCell": 12
   },
   {
    "Id": "job.build.breach",
@@ -1856,7 +2023,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.build.shore",
@@ -1894,7 +2062,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.exhibition.run",
@@ -1932,7 +2101,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.study.creature",
@@ -1971,7 +2141,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.study.bloom",
@@ -2009,7 +2180,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.tend.nursery",
@@ -2047,7 +2219,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.rescue.derelict",
@@ -2086,7 +2259,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.vigil.shrine",
@@ -2125,7 +2299,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.parley.accord",
@@ -2163,7 +2338,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   },
   {
    "Id": "job.parley.envoy",
@@ -2201,7 +2377,8 @@
    "CountsUnderway": false,
    "Cells": 0,
    "VentureGoal": 0,
-   "VentureCells": 0
+   "VentureCells": 0,
+   "GoalPerCell": 0
   }
  ],
  "Events": [
@@ -2949,7 +3126,8 @@
    "Story": "Three hulls and no flag. They take the roughest water because nobody follows them into it.",
    "ArriveLine": "BLACK TIDE ARE HERE",
    "FallLine": "Black Tide went down at {about}.",
-   "WinLine": "Black Tide cracked a shell at {to} before you reached it."
+   "WinLine": "Black Tide cracked a shell at {to} before you reached it.",
+   "ArkName": "Undertow"
   },
   {
    "Id": "rival.rusted-grin",
@@ -2967,7 +3145,8 @@
    "Story": "The best crew out of Gullbone, and they know it. They go where the pay is and leave nothing behind.",
    "ArriveLine": "THE RUSTED GRIN ARE HERE",
    "FallLine": "The Rusted Grin went down at {about}. Gullbone will not believe it.",
-   "WinLine": "The Rusted Grin opened a shell at {to} while you were still on the lane."
+   "WinLine": "The Rusted Grin opened a shell at {to} while you were still on the lane.",
+   "ArkName": "Old Jaw"
   },
   {
    "Id": "rival.longwake",
@@ -2985,7 +3164,8 @@
    "Story": "Old hunters who take the near work and come home every time. They have opened more vaults than anyone living.",
    "ArriveLine": "LONGWAKE LODGE ARE HERE",
    "FallLine": "Longwake Lodge went down at {about}.",
-   "WinLine": "Longwake Lodge opened a vault at {to} first."
+   "WinLine": "Longwake Lodge opened a vault at {to} first.",
+   "ArkName": ""
   },
   {
    "Id": "rival.quiet-spear",
@@ -3003,7 +3183,8 @@
    "Story": "Young, loud, and after the predators nobody else will hunt. They lose more hulls than they keep.",
    "ArriveLine": "THE QUIET SPEAR ARE HERE",
    "FallLine": "The Quiet Spear went down at {about}, as everyone said they would.",
-   "WinLine": "The Quiet Spear got to the shells at {to} ahead of you."
+   "WinLine": "The Quiet Spear got to the shells at {to} ahead of you.",
+   "ArkName": ""
   },
   {
    "Id": "rival.brass-lantern",
@@ -3021,7 +3202,8 @@
    "Story": "Couriers on a schedule. Half the news on the sea rides in their hold, and they charge for every word.",
    "ArriveLine": "BRASS LANTERN COMPANY ARE HERE",
    "FallLine": "A Brass Lantern Ark went down at {about}. The schedule will be kept anyway.",
-   "WinLine": "Brass Lantern Company took the find at {to} first."
+   "WinLine": "Brass Lantern Company took the find at {to} first.",
+   "ArkName": ""
   },
   {
    "Id": "rival.writ-and-hook",
@@ -3039,7 +3221,8 @@
    "Story": "They serve warrants for whoever pays, and read every bounty board on the sea. If there is a price on you, they know it.",
    "ArriveLine": "WRIT AND HOOK ARE HERE",
    "FallLine": "Writ and Hook went down at {about}. Someone collected on them for once.",
-   "WinLine": "Writ and Hook took the find at {to} ahead of you."
+   "WinLine": "Writ and Hook took the find at {to} ahead of you.",
+   "ArkName": ""
   },
   {
    "Id": "rival.house-verdance",
@@ -3057,7 +3240,8 @@
    "Story": "A house that holds cores and keeps them. Slow, heavy and never surprised.",
    "ArriveLine": "HOUSE VERDANCE ARE HERE",
    "FallLine": "A House Verdance Ark went down at {about}. The house will send another.",
-   "WinLine": "House Verdance claimed the find at {to} before you."
+   "WinLine": "House Verdance claimed the find at {to} before you.",
+   "ArkName": ""
   },
   {
    "Id": "rival.far-shoal",
@@ -3075,7 +3259,8 @@
    "Story": "They want to be first everywhere and are, often enough. A place they charted first pays you half.",
    "ArriveLine": "FAR SHOAL SOCIETY ARE HERE",
    "FallLine": "Far Shoal Society went down at {about}, somewhere nobody had charted.",
-   "WinLine": "Far Shoal Society reached the shells at {to} first."
+   "WinLine": "Far Shoal Society reached the shells at {to} first.",
+   "ArkName": ""
   },
   {
    "Id": "rival.driftnet",
@@ -3093,7 +3278,8 @@
    "Story": "Harvesters who follow the blooms and sell the crystal at Deepreed. Harmless, unless you wanted the bloom.",
    "ArriveLine": "DRIFTNET COOPERATIVE ARE HERE",
    "FallLine": "A Driftnet Ark went down at {about}.",
-   "WinLine": "Driftnet Cooperative skimmed the bloom at {to} before you."
+   "WinLine": "Driftnet Cooperative skimmed the bloom at {to} before you.",
+   "ArkName": ""
   }
  ],
  "Sagas": [
@@ -3354,6 +3540,124 @@
   "MovedLine": "The {kaiju} has moved its lair to {about}.",
   "FelledLine": "The {kaiju} broke at {about}. The next one will be worse: the sea remembers how it died."
  },
+ "VoyageTypes": [
+  {
+   "Type": "job.race.ark",
+   "Giver": "pilot.callsign.zodiac",
+   "Say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
+   "Lore": "The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.",
+   "Keen": [
+    11,
+    4
+   ],
+   "Reluctant": [
+    13,
+    15
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
+   "Type": "job.salvage.drift",
+   "Giver": "pilot.callsign.galleon",
+   "Say": "The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.",
+   "Lore": "When an Ark goes down, her hold bursts and her crystal drifts loose through the cells for days. Ours is nearly dry, and that drift is the only fuel nobody owns. Fly in, take every loose crystal you can reach, and bring it to the Ark before something with teeth takes it from you.",
+   "Keen": [
+    4,
+    9,
+    8
+   ],
+   "Reluctant": [
+    3,
+    15
+   ],
+   "Refuse": [],
+   "OnBoard": false
+  },
+  {
+   "Type": "escort",
+   "Giver": "pilot.callsign.wingman",
+   "Say": "I don't need you to win anything out there. I need her hull green when we dock.",
+   "Lore": "Some crossings are made by people who cannot fly them: settlers, wounded crews, a whole port moving house. The Ark carries them, and every creature between here and the next nucleus has noticed. Nothing aboard is worth anything if she arrives in pieces.",
+   "Keen": [
+    14,
+    3,
+    1
+   ],
+   "Reluctant": [
+    6,
+    8
+   ],
+   "Refuse": [],
+   "OnBoard": false
+  },
+  {
+   "Type": "job.bounty.crew",
+   "Giver": "pilot.callsign.bandit",
+   "Say": "BANDIT sees them through anything. You just have to be faster than their nerve.",
+   "Lore": "Writ and Hook posts a price on any crew the ports are tired of. This one has been stripping wrecks that were not theirs and leaving the crews inside. They are two cells out and running for a port that will hide them. Serve the warrant at sea, and what they carry spills for whoever is close.",
+   "Keen": [
+    5,
+    2
+   ],
+   "Reluctant": [
+    16,
+    13
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
+   "Type": "job.defence.aid",
+   "Giver": "pilot.callsign.rampart",
+   "Say": "Build first. Shoot second. A wall that stands is worth ten kills.",
+   "Lore": "A core is a cell's heart, and whoever's mass holds it decides whose colour its waves wear. Ironmouth's core is wavering: another domain is laying mass faster than the wardens can clear it, and their creatures are already at the walls. Anchor the Ark under the nucleus and do not let it turn.",
+   "Keen": [
+    3,
+    14,
+    10
+   ],
+   "Reluctant": [
+    4,
+    6,
+    11
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
+   "Type": "job.heist.heart",
+   "Giver": "pilot.callsign.needle",
+   "Say": "Every Ark has a heart, and every heart has a way in. Go in quiet. Come out fast. Don't stop for anything shiny.",
+   "Lore": "A crew that sails its own Ark keeps her alive with one crystal: the omni heart in her reactor well. Take it and she cannot run, cannot heal and cannot hide. Her crew will wake the moment it leaves her, and they will chase it across the cell. Get it to your own Ark and her hold bursts open behind you.",
+   "Keen": [
+    8,
+    4
+   ],
+   "Reluctant": [
+    16,
+    15
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
+   "Type": "job.hunt.kaiju",
+   "Giver": "pilot.callsign.talon",
+   "Say": "It wants the Ark. Give it something it wants more. Lay trail across its nose and drag it where we choose.",
+   "Lore": "The Leviathan follows Arks. It smells the crystal in their holds from a cell away, and it eats a hull plate by plate. It cannot be outrun, so the squad lures it: it goes for fresh trail before old plating. Draw it off her hull through every cell, and at the end of the line, where the water runs out, it turns to fight.",
+   "Keen": [
+    2,
+    11
+   ],
+   "Reluctant": [
+    13,
+    12
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  }
+ ],
  "Words": {
   "RestockNews": "The shells at {about} are lit again.",
   "BountyOnYou": "A price is on an Ark out of {home}: yours. Writs are posted at every port.",
@@ -3387,5 +3691,183 @@
   "RelationCoOp": "{rival} fly your colour. Three more wingmen.",
   "RelationRace": "{rival} are after the same finds. First to crack a shell keeps it.",
   "RelationHostile": "{rival} came for your Ark."
- }
+ },
+ "Voyages": [
+  {
+   "Id": "voyage.salvage.spindrift",
+   "Type": "job.salvage.drift",
+   "Name": "Spindrift's Last Glitter",
+   "From": "",
+   "To": "loc.spindrift",
+   "Difficulty": 2,
+   "Cells": 2,
+   "Line": "A salvage run at the far end of Aurum Banks: the shallows still shine where a merchant Ark broke up last season. Calm water, slow drift, the first run anyone should sail.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.salvage.glassmere",
+   "Type": "job.salvage.drift",
+   "Name": "The Glassmere Shatter",
+   "From": "",
+   "To": "loc.glassmere",
+   "Difficulty": 4,
+   "Cells": 4,
+   "Line": "An Ark burst at Glassmere and her crystal is spread across four cells. Black Tide heard about it at the same time you did.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.salvage.cinder",
+   "Type": "job.salvage.drift",
+   "Name": "Embers of Cinder Shoal",
+   "From": "",
+   "To": "loc.cinder.shoal",
+   "Difficulty": 6,
+   "Cells": 5,
+   "Line": "The richest drift in Carmine Drift, burning in cells the Ruby crews hold. Kaiju wait between the cells.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.escort.lanterns",
+   "Type": "escort",
+   "Name": "Lanterns Home",
+   "From": "loc.lantern",
+   "To": "loc.harbour.jade",
+   "Difficulty": 2,
+   "Cells": 3,
+   "Line": "Carry the Lantern Reach keepers home through quiet water. The first escort, and a short one.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.race.tollmoor",
+   "Type": "job.race.ark",
+   "Name": "The Gullbone Cup",
+   "From": "",
+   "To": "loc.gullbone",
+   "Difficulty": 5,
+   "Cells": 4,
+   "Line": "Three Arks leave Tollmoor together, Jade, Ruby and Gold, and race through Gullfold and Hookwater to Gullbone. Every Ark sails the thicket, the kaiju water and the badlands once. The most crystals banked wins.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.escort.maw",
+   "Type": "escort",
+   "Name": "Through the Maw's Teeth",
+   "From": "loc.gnawreach",
+   "To": "loc.maw",
+   "Difficulty": 8,
+   "Cells": 6,
+   "Line": "Six cells of the Deep with a wounded crew aboard. Every cell is held against you.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.bounty.spear",
+   "Type": "job.bounty.crew",
+   "Name": "Hush the Quiet Spear",
+   "From": "",
+   "To": "loc.magpie",
+   "Difficulty": 2,
+   "Cells": 2,
+   "Line": "A young crew with more nerve than skill. Catch them before they learn better.",
+   "Rival": "rival.quiet-spear"
+  },
+  {
+   "Id": "voyage.bounty.tide",
+   "Type": "job.bounty.crew",
+   "Name": "Black Tide Rising",
+   "From": "",
+   "To": "loc.gullbone",
+   "Difficulty": 4,
+   "Cells": 3,
+   "Line": "Black Tide strip wrecks they did not sink. Catch them between Gullbone and the port that hides them.",
+   "Rival": "rival.black-tide"
+  },
+  {
+   "Id": "voyage.bounty.grin",
+   "Type": "job.bounty.crew",
+   "Name": "The Grin Runs Last",
+   "From": "",
+   "To": "loc.ironmouth",
+   "Difficulty": 8,
+   "Cells": 4,
+   "Line": "The Rusted Grin, strength 3 and greedy. They will come for your hold before you come for theirs.",
+   "Rival": "rival.rusted-grin"
+  },
+  {
+   "Id": "voyage.hold.verdigris",
+   "Type": "job.defence.aid",
+   "Name": "The Verdigris Vigil",
+   "From": "",
+   "To": "loc.verdigris",
+   "Difficulty": 1,
+   "Cells": 1,
+   "Line": "A short hold under a calm core while the wardens rest. One wave, no rival.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.hold.ironmouth",
+   "Type": "job.defence.aid",
+   "Name": "Ironmouth Holds",
+   "From": "",
+   "To": "loc.ironmouth",
+   "Difficulty": 4,
+   "Cells": 2,
+   "Line": "Another domain is laying mass at Ironmouth's core faster than the wardens can clear it.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.hold.ninefold",
+   "Type": "job.defence.aid",
+   "Name": "The Ninefold Stand",
+   "From": "",
+   "To": "loc.shrine.ninefold",
+   "Difficulty": 8,
+   "Cells": 3,
+   "Line": "The oldest shrine in the sea, under the Leviathan's shadow. Three waves and a kaiju.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.heist.undertow",
+   "Type": "job.heist.heart",
+   "Name": "The Undertow Sleeps",
+   "From": "",
+   "To": "loc.pale.anchorage",
+   "Difficulty": 3,
+   "Cells": 2,
+   "Line": "Black Tide moored the Undertow among the derelicts at Pale Anchorage and went to sleep on their winnings. Her heart is the brightest thing in the harbour.",
+   "Rival": "rival.black-tide"
+  },
+  {
+   "Id": "voyage.heist.oldjaw",
+   "Type": "job.heist.heart",
+   "Name": "Old Jaw's Burning Heart",
+   "From": "",
+   "To": "loc.gullbone",
+   "Difficulty": 7,
+   "Cells": 4,
+   "Line": "The Rusted Grin keep Old Jaw at Gullbone Landing, in their own water, with their own guns. Nobody has ever taken anything from her. Be the first.",
+   "Rival": "rival.rusted-grin"
+  },
+  {
+   "Id": "voyage.leviathan.gnawreach",
+   "Type": "job.hunt.kaiju",
+   "Name": "The Gnawreach Shadow",
+   "From": "",
+   "To": "loc.gnawreach",
+   "Difficulty": 3,
+   "Cells": 3,
+   "Line": "A young Leviathan has started following Arks out of Celadon. Draw it off the hull with your trails, all the way to Gnawreach, and fell it there.",
+   "Rival": ""
+  },
+  {
+   "Id": "voyage.leviathan.maw",
+   "Type": "job.hunt.kaiju",
+   "Name": "What Follows to the Maw",
+   "From": "",
+   "To": "loc.maw",
+   "Difficulty": 7,
+   "Cells": 5,
+   "Line": "The old one. It has eaten three Arks this season, and it grows in every cell it follows you through. Lure it into the Maw and finish it.",
+   "Rival": ""
+  }
+ ]
 }

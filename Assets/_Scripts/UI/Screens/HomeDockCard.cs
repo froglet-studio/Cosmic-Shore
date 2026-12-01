@@ -35,7 +35,24 @@ namespace CosmicShore.UI
         private bool _folded = true;
         private float _from, _to, _t = 1f;
 
+        private bool _locked;
+
         public bool IsFolded => _folded;
+
+        /// <summary>
+        /// A locked card stays folded to its strip: focus and hover do not open it (Home's quest card while the
+        /// quest system is shut, <see cref="ScreenSwitcher.QuestsLocked"/>). Its press still answers, with a refusal.
+        /// </summary>
+        public bool Locked
+        {
+            get => _locked;
+            set
+            {
+                if (_locked == value) return;
+                _locked = value;
+                Refold();
+            }
+        }
 
         private void Awake() => ApplyFold(instant: true);
 
@@ -53,7 +70,7 @@ namespace CosmicShore.UI
 
         private void Refold()
         {
-            bool folded = !(_selected || _hovered);
+            bool folded = _locked || !(_selected || _hovered);
             if (folded == _folded) return;
             _folded = folded;
             ApplyFold(instant: false);

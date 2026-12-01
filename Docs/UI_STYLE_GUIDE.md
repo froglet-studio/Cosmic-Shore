@@ -5,7 +5,7 @@ game, boards on Frogma, artifacts and diagrams, decks, the website, the Fleet Co
 the whole team, programmers or not. Each rule says what to do and what not to do, and both point at one of our own
 screens.
 
-- **See it drawn:** the **Style Guide** tab, the first page of Frogma (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2).
+- **See it drawn:** the **Style Guide** tab, the first page of Frogma (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq).
   The pictures below are those boards; the source that draws them is `Docs/MenuRedesignB/rounds/style_guide_boards.py`.
 - **Use the tokens, never type a colour:** in Unity the `UIThemeSO` (`Assets/_SO_Assets/UI/UITheme.asset`) and the kit
   prefabs; on any web page `Docs/UI/froglet.css` (or `Docs/UI/froglet-tokens.json` in a tool). Both are written from the

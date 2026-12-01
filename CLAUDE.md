@@ -92,8 +92,9 @@ This file holds only the rules every session needs. Everything else moved verbat
   `Assets/_Scripts/UI/` answers the template's **UI checklist** (`ui-checklist.yml`, `check_ui_pr.py`); Shombith is code owner.
   Sections: 1-10 the rules; 11 the UI checklist; 12 the five worst screens; 13 open decisions; 14 outside the game
 - [`Docs/MENU_REDESIGN_B.md`](Docs/MENU_REDESIGN_B.md): **The UI redesign and its design board, Frogma.** Every menu, HUD, start-flow and
-  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma"
-  (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2; "Froglet Design Board" on 2026-11-02, "Menu Redesign B" before) before it is built.
+  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma v2"
+  (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq, since 2026-11-28; the first canvas, full at 511 files, is the read-only
+  archive of every round to Rev 147, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2) before it is built.
   The canvas is in tabs ("Menu Redesign" is the master tab of every earlier round, "Compute Console", "Menu Redesign C", ...), each round
   a section (a tinted frame under its boards) and sets of boards in groups (dashed outlines): **`/frogma-new`** opens a
   new tab and asks its name; the **`/frogma`** skill (was `/design-board`) brings the board into a
@@ -315,6 +316,25 @@ problem (move the prism, time its collider, make the rider tolerate it) and keep
 off or flatten it. The modifier table and the Dolphin's worked example are in
 `Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md` § Trails tell the story of the flight.
 
+## Performance never changes the design (LOCKED rule, Yash, 2026-11-27)
+
+"If we stop spawning prisms, we can never stop spawning prisms." A performance change makes the SAME game cheaper.
+One that buys frames by giving the player less is a design change and lands only with a person's yes:
+- fewer, paused or held prisms or trails, a cap, an earlier wither;
+- fewer creatures or crystals, a removed or thinned effect;
+- a feature switched off on a device tier, or a changed rule.
+
+Ask Yash and the area's owner with the measured numbers. Then write `Design-approved-by: <name> (<where they said it>)`
+in the commit. Everything else in performance work is automatic: measure, fix, prove, commit, no questions.
+
+Run `py Tools/Build/check_perf_design.py` before committing performance work (`--self-test` proves it fires). It fails
+on a changed content lever (the `PlatformProfileSO` content fields, `SetTierHold`, trail caps) without that line.
+
+Why: a performance commit (2fadca9772, 2026-11-21) made the menu trail wait at 20,000 cell prisms through a field the
+Toy Box shares, so every vessel's trail stopped for good in freestyle (Caleb found it; #2417 fixed it). A second
+(5c5affcecf) lowered the lava lamp's wait to 13,000 and was reverted. Both were measured wins, and nobody had asked
+for either design change.
+
 ## Every colour comes from the colour set (LOCKED rule, Garrett, 2026-11-10)
 
 "All colors come from a color set. If that rule is broken then it is a sign of incompleteness or a bug, not something
@@ -363,6 +383,10 @@ or from another machine.
 
 - **The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. `/verify-unity` is not required until that skill merges.
 - **Headless real-editor check: `bash Tools/Build/verify_unity.sh --project <full worktree> [--commit <sha>]`** compiles with the real Unity editor in batchmode and runs the EditMode tests; it prints compile errors as `file:line` and exits non-zero (1 compile, 2 tests, 3 setup, 4 no verdict). This is the runnable `/verify-unity` until that skill merges. It needs a full (non-sparse, imported) checkout, refuses when another Unity has the project open, and restores the previous HEAD after `--commit`. `--no-tests` compiles only; `--filter` narrows the tests.
+- **Never run `eval` in a loop against the open editor** (measured 2026-11-26): each call compiles on the editor's main
+  thread and freezes it 1.2 to 1.6 s with 114 MB of garbage, so a probe polled every 2 s is a stuck picture every 3.6 s
+  for the person playing. Install a probe once and read its file, wait with `editor_status`, and never switch the
+  Profiler on from an `eval` in Play (it ended the editor). `Docs/unity-cli-setup.md` § "`eval` freezes the editor".
 - **`[CliCommand]` wrappers** are the editor methods exposed to the CLI's `unity command` surface —
   the sanctioned way to give the CLI a repo-specific operation. They are editor tooling: they live
   under an `Editor/` folder (Assembly-CSharp-Editor), never in runtime code.

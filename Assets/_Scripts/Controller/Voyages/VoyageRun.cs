@@ -116,7 +116,10 @@ namespace CosmicShore.Gameplay
 
         public Ark Ark => _sea ? _sea.Ark : null;
         public Cell CurrentCell => _corridor ? _corridor.CurrentCell : null;
-        public float HullHalfLength => _arkCfg != null ? Mathf.Max(30f, _arkCfg.ArkHullLength) * 0.5f : 55f;
+        /// <summary>Half the Ark's length: its model's when it is drawn as one (the round Ark), else the spindle's.</summary>
+        public float HullHalfLength => Ark ? Ark.HalfLengthOr(SpindleHalfLength) : SpindleHalfLength;
+
+        float SpindleHalfLength => _arkCfg != null ? Mathf.Max(30f, _arkCfg.ArkHullLength) * 0.5f : 55f;
         public ArkEscortContext Context => _escort;
         /// <summary>A voyage pacifies nothing: its cultivators lay for the hold, not the escort's claim.</summary>
         public bool IsPacified(Cell cell) => false;
@@ -166,8 +169,13 @@ namespace CosmicShore.Gameplay
         public void SetSail(IVesselStatus local, VoyageJob job, SavedSquad squad = null)
         {
             if (job == null || _active && _following) return;
+            bool embarked = !_active;
             if (!_active) Embark(local, following: false, squad);
-            if (_active) TakeJob(job);
+            if (!_active || TakeJob(job) || !embarked) return;
+            // Nothing sailed: an embark with no leg is no voyage. Ending it here lets the voyage scene see that and go back
+            // to the menu, instead of believing a voyage is out and holding its loading screen over an empty sea.
+            CSDebug.LogWarning($"[Voyage] '{job.Title}' ({job.From} to {job.To}) could not set sail - the voyage ends.");
+            Finish();
         }
 
         void Embark(IVesselStatus local, bool following, SavedSquad squad = null, VoyageCourse course = null)
@@ -190,7 +198,7 @@ namespace CosmicShore.Gameplay
             SaveState();
 
             _active = true;
-            _underway = _fallen = _fallTaken = _docked = false;
+            _underway = _fallen = _fallTaken = _docked = _stickHanded = false;
             _seeded.Clear();
             _voyageRaid.Clear();
             EnsureSea();
@@ -208,6 +216,7 @@ namespace CosmicShore.Gameplay
             Deploy(local, domain);
             VoyageObjective.Source = this;
             PauseMenuAction.Current = this;
+            HookScreens(true);
             (_alarms ??= new ArkAlarmToasts(this, () => _sea)).Hook();
             if (!_attackerMarks) _attackerMarks = ArkAttackerMarks.Create(transform, this, () => Ark);
             if (!_plate) _plate = ArkHudPlate.Create(transform, () => Ark);
@@ -385,6 +394,9 @@ namespace CosmicShore.Gameplay
             var state = VoyageStore.Load();
             if (state == null) return VoyageRules.NewGalaxy(content, home);
             VoyageRules.Resume(state, content, home, UniqueId.NowMs());
+            // Every voyage sets out from home (Shombith, 2026-11-25: no saving for now, Set sail restarts the level): a record
+            // left at sea (a waypoint, P13) or anchored at a far stop by an earlier build is brought home here.
+            if (state.AtSea || !state.IsHome()) VoyageRules.Abandon(state, content);
             return state;
         }
 
@@ -438,38 +450,70 @@ namespace CosmicShore.Gameplay
             if (vessel?.VesselStatus is not Component c || !c) return;
             var pilot = c.GetComponent<ArkEscortPilot>();
             if (!pilot) pilot = c.gameObject.AddComponent<ArkEscortPilot>();
+            pilot.SeatElement = _squad != null && seat >= 0 && seat < SavedSquad.SlotCount ? _squad.GetSlot(seat).Element : Element.None;
             pilot.Arm(this, seat);
             pilot.Errand = WingmateErrand;
+            pilot.GoalOf = DutyGoal;
+            pilot.DutyOf = DutyOf;
             if (!_pilots.Contains(pilot)) _pilots.Add(pilot);
         }
 
         // ── Taking a job: the leg ────────────────────────────────────────────
 
-        void TakeJob(VoyageJob job)
+        /// <summary>The squad's fit for the job's archetype ask (Docs/Voyages/ARCHETYPES.md §5) is recorded on the job and
+        /// added to its pay once, as the voyage sets sail. A job that asks for nothing (the Crystal Run, a way home) is
+        /// left as it is. Fit never touches a kit or the sea.</summary>
+        void PayFit(VoyageJob job)
         {
-            if (!_active || job == null) return;
-            var local = LocalVessel();
-            if (local == null) return;
+            if (job == null || job.FitPaid || job.IsReturn || _squad == null) return;
+            var archetypes = VoyageArchetypesSO.Load();
+            if (!archetypes) return;
+            var vessels = new List<VesselClassType>(SavedSquad.SlotCount);
+            for (int s = 0; s < SavedSquad.SlotCount; s++) vessels.Add(_squad.GetSlot(s).Vessel);
+            job.SquadFit = archetypes.Fit(job.TemplateId, job.VoyageId, vessels);
+            job.Pay = archetypes.FitPay(job.Pay, job.SquadFit);
+            job.FitPaid = true;
+        }
 
-            // A voyage left at sea waits at its waypoint: its job, sailed again, picks up at the last world reached (P13).
-            if (_state.HasWaypoint() && job == _state.Current)
+        /// <summary>Sail <paramref name="job"/>; false when no leg was set (the caller ends the embark).</summary>
+        bool TakeJob(VoyageJob job)
+        {
+            if (!_active || job == null) return false;
+            var local = LocalVessel();
+            if (local == null) return false;
+
+            // Still at sea from an earlier sitting: that voyage is given up so this one can sail (no voyage is resumed for
+            // now, Shombith 2026-11-25). VoyageRules.Take refuses any job while the record is at sea, so keeping it would
+            // strand every launch, on every restart, behind the loading screen.
+            if (_state.AtSea)
             {
-                ResumeWaypoint(local, job);
-                return;
+                CSDebug.LogWarning($"[Voyage] '{_state.Current?.Title}' was still out at sea from an earlier sitting - " +
+                                   $"it is given up so '{job.Title}' can sail.");
+                VoyageRules.Abandon(_state, Content);
+                SaveState();
             }
 
             // A job still open here ends now: done if its work is done, otherwise left undone.
             if (_state.Current != null && !_state.AtSea)
                 Resolve(VoyageRules.WorkDone(_state.Current, Tally()) ? JobOutcome.Succeeded : JobOutcome.Failed);
 
-            if (!VoyageRules.Take(_state, Content, job)) return;
+            if (!VoyageRules.Take(_state, Content, job))
+            {
+                CSDebug.LogWarning($"[Voyage] '{job.Title}' cannot be taken from {_state.At} (it sets out from {job.From}) - " +
+                                   "the job stays on the board.");
+                return false;
+            }
+            PayFit(job);
+            // A named voyage's sea (Milestone 2): its hostile cells, breach line and life from its difficulty, on the host, before
+            // the leg is sent to the party.
+            LaySea(job);
             var route = FitLeg(job, VoyageRules.Corridor(Content, job.From, job.To, _state.Day, _worlds, _state));
             if (route.Count == 0)
             {
                 CSDebug.LogWarning($"[Voyage] No course from {job.From} to {job.To} ({_worlds} worlds to sail) - the job stays on the board.");
                 _state.Current = null;
                 _state.AtSea = false;
-                return;
+                return false;
             }
 
             ClearStop();
@@ -502,14 +546,15 @@ namespace CosmicShore.Gameplay
             if (job.HullFloor > 0f && !string.IsNullOrEmpty(Lines.Convoy))
                 Banner(TemplateText.Fill(Lines.Convoy, "percent", Mathf.RoundToInt(job.HullFloor * 100f).ToString()));
             VoyageHarbour.RaiseChanged();
+            return true;
         }
 
         /// <summary>Pick up a voyage left at sea (P13, voyage chapters): the same job, sailed from the last world the Ark
-        /// reached, with what was aboard still aboard.</summary>
-        void ResumeWaypoint(IVesselStatus local, VoyageJob job)
+        /// reached, with what was aboard still aboard. False when no world is left to sail.</summary>
+        bool ResumeWaypoint(IVesselStatus local, VoyageJob job)
         {
             var route = VoyageWaypoint.Remaining(_state);
-            if (route.Count == 0) return;
+            if (route.Count == 0) return false;
             _waypointBase = _state.WaypointReached;
             ClearStop();
             _legSerial++;
@@ -529,6 +574,7 @@ namespace CosmicShore.Gameplay
             }
             if (!string.IsNullOrEmpty(Lines.WaypointResumed)) Banner(Line(Lines.WaypointResumed, job.To));
             VoyageHarbour.RaiseChanged();
+            return true;
         }
 
         /// <summary>The leg's pacing (each open cell's population, hardest in the middle) and whether the destination's
@@ -536,10 +582,14 @@ namespace CosmicShore.Gameplay
         void PrepareLeg(VoyageJob job)
         {
             _profile = VoyageRules.CorridorProfile(_state, Content, job.From, job.To);
-            // The way home sails faster (nothing is stolen on it; Voyage.asset, Homeward Ark Speed Factor).
+            if (IsArkRace(job)) _raceCentres.Clear();   // the race's cells, as this leg's corridor stands them
+            // The way home sails faster (nothing is stolen on it; Voyage.asset, Homeward Ark Speed Factor); a named
+            // voyage's Ark keeps the cell clock (VoyageRun.Sea.cs).
             if (_arkCfg != null && _baseArkSpeed > 0f)
-                _arkCfg.ArkSpeed = _baseArkSpeed * (job.IsReturn && _def ? Mathf.Max(1f, _def.HomewardArkSpeedFactor) : 1f);
+                _arkCfg.ArkSpeed = job.IsNamed ? PacedArkSpeed()
+                    : _baseArkSpeed * (job.IsReturn && _def ? Mathf.Max(1f, _def.HomewardArkSpeedFactor) : 1f);
             _hostileWorld = VoyageRules.HostileWorld(_state, Content, job.To);
+            BeginSea();
             BeginLegAssaults();
             BeginLegCount(job);
         }
@@ -550,6 +600,7 @@ namespace CosmicShore.Gameplay
         {
             if (!cell || !_active || routeIndex < 0 || _profile == null || routeIndex >= _profile.Count) return;
             NoteLegCell(cell, routeIndex);
+            NoteRaceCell(cell, routeIndex);
             // The leg's pacing, times the voyage's own life scale (its cells are big: Shombith 2026-11-17, more fauna and
             // more crystals).
             float life = _def ? Mathf.Max(0.1f, _def.CellLifeScale) : 1f;
@@ -561,6 +612,8 @@ namespace CosmicShore.Gameplay
             cell.RuntimeFloraShare = _def ? Mathf.Max(0.1f, _profile[routeIndex]) * Mathf.Max(0.1f, _def.CellFloraScale) / creatures : 1f;
             // A phone stills its creatures' rigs off screen (Voyage.asset, "Voyage - phones").
             cell.CullOffscreenAnimation = _def && _def.StillOffscreenCreatures;
+            // Salvage's loose crystals drift through the cell (VoyageRun.Sea.cs).
+            SeedDrift(cell, routeIndex);
             // The job's hostile cells (VoyageRun.Assault.cs); without a pattern, the destination when its place is hostile.
             if (PrepareAssaultCell(cell, routeIndex))
                 cell.SetReplicatedStartingController(CellControlRules.Opposing(LiveDomain(_context)));
@@ -583,11 +636,14 @@ namespace CosmicShore.Gameplay
                 }
             _holdKnown = hold ? hold.Artifacts.Count : 0;
             _underway = true;
+            HandStickToPilot();
             // Every seat beside the Ark, side by side with it (VoyageRun.Formation.cs); the intro may stow them in the
             // hangar next, to launch them there.
             FormUp();
             OnAssaultUnderway();
             BeginIntro();
+            // The Ark Race holds every Ark until the pilots are Ready (VoyageRun.ArkRace.cs).
+            if (IsArkRace(_state.Current)) BeginArkRace(_state.Current);
         }
 
         void OnRouteEnded()
@@ -598,6 +654,13 @@ namespace CosmicShore.Gameplay
             if (_arrival == null || job == null) return;
             var ark = _sea.Ark;
             Banner(Line(Lines.Arrived, _state.At));
+            // The Ark Race is decided by its own rules (Gullbone's window), not by the stop (VoyageRun.ArkRace.cs).
+            if (IsArkRace(job))
+            {
+                SaveState();
+                VoyageHarbour.RaiseChanged();
+                return;
+            }
 
             if (_arrival.Extracts)
             {
@@ -615,7 +678,11 @@ namespace CosmicShore.Gameplay
             if (job.CountsUnderway) ArriveRaid(job);
             // Work decided by arriving (a courier, a convoy's hull floor) is decided now.
             else if (job.Verb == WorkVerb.Arrive) Resolve(VoyageRules.WorkDone(job, Tally()) ? JobOutcome.Succeeded : JobOutcome.Failed);
+            else if (IsBounty(job)) BeginBounty(job);
+            else if (IsHeist(job)) BeginHeist(job);
+            else if (IsLeviathan(job)) CornerLeviathan(job);
             else if (job.Verb == WorkVerb.Meet) CheckWork();
+            else if (IsCoreHold(job)) BeginCore(job);
             SaveState();
             VoyageHarbour.RaiseChanged();
             if (!_following) return;
@@ -755,8 +822,11 @@ namespace CosmicShore.Gameplay
             var forward = ark ? ark.Forward : Vector3.forward;
             var prefabs = swapper.VesselPrefabContainer;
             int row = 0;
+            string hunted = IsBounty(_state?.Current) ? _state.Current.RivalId : null;
             foreach (var meeting in _arrival.Rivals)
             {
+                // A Bounty's crew comes with its own fight (VoyageRun.Bounty.cs), not as the stop's rivals.
+                if (meeting.Crew.Id == hunted) continue;
                 float side = row % 2 == 0 ? 1f : -1f;
                 int column = 0;
                 foreach (var hullName in meeting.Crew.Hulls ?? new List<string>())
@@ -792,6 +862,10 @@ namespace CosmicShore.Gameplay
                 if (swapper && Alive(r) != null) swapper.DespawnAiCompanion(r);
             _rivalVessels.Clear();
             _marks.Clear();
+            ClearCore();
+            ClearBounty();
+            ClearHeist();
+            ClearLeviathan();
             _arrival = null;
         }
 
@@ -815,6 +889,11 @@ namespace CosmicShore.Gameplay
             TickHullLeak();
             WatchHold();
             TickHold();
+            TickBounty();
+            TickHeist();
+            TickLeviathan();
+            TickArkRace();
+            TickNeighbours();
             TickObserve();
             if (Time.unscaledTime >= _nextWorkCheck)
             {
@@ -895,6 +974,11 @@ namespace CosmicShore.Gameplay
         {
             var job = _state.Current;
             if (_arrival == null || job == null || job.Verb != WorkVerb.Hold || _held || _state.AtSea) return;
+            if (IsCoreHold(job))
+            {
+                TickCore();
+                return;
+            }
             var ark = _sea.Ark;
             var t = LocalVessel()?.Transform;
             if (!ark || !t) return;
@@ -1000,6 +1084,7 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (_arrival == null || job == null || _state.AtSea) return;
             if (job.Verb is WorkVerb.Arrive or WorkVerb.Hold or WorkVerb.Stow or WorkVerb.Meet) return;
+            if (IsLeviathan(job) || IsArkRace(job)) return;   // the Leviathan's own end decides it (VoyageRun.Leviathan.cs), not the kill count
             var tally = Tally();
             int bucket = Mathf.FloorToInt(VoyageRules.Progress(job, tally) * 10f);
             if (bucket != _progressBucket)
@@ -1060,6 +1145,9 @@ namespace CosmicShore.Gameplay
         {
             var job = _state.Current;
             if (job == null || _state.AtSea) return;
+            if (IsBounty(job)) return;   // a Bounty is decided by its fight (VoyageRun.Bounty.cs), not by arriving
+            if (IsHeist(job) || IsLeviathan(job)) return;   // decided by the heart and by the Leviathan, not by arriving
+            if (IsArkRace(job)) return;   // decided by the race (VoyageRun.ArkRace.cs)
             if (VoyageRules.WorkDone(job, Tally())) Resolve(JobOutcome.Succeeded);
         }
 
@@ -1102,11 +1190,12 @@ namespace CosmicShore.Gameplay
         void EndAtStop()
         {
             bool atSea = _state.AtSea;
-            bool waits = atSea && !_following && _state.HasWaypoint();
-            VoyageRules.Anchor(_state, Content, VoyageRules.WorkDone(_state.Current, Tally()), keepWaypoint: !_following);
+            VoyageRules.Anchor(_state, Content, VoyageRules.WorkDone(_state.Current, Tally()), keepWaypoint: false);
+            // No voyage is kept for later (Shombith, 2026-11-25: "for now there is no saving, if they leave they leave. Set
+            // sail restarts the level"): the squad is back at home, and the next Set sail starts a fresh voyage.
+            if (!_following) VoyageRules.Abandon(_state, Content);
             SaveState();
-            if (waits) { if (!string.IsNullOrEmpty(Lines.WaypointSaved)) Banner(Lines.WaypointSaved); }
-            else if (atSea) Banner(Lines.Failed);
+            if (atSea) Banner(Lines.Failed);
         }
 
         /// <summary>Home: everything aboard and every crystal owed is the player's now, a relic with its authored name and
@@ -1198,6 +1287,7 @@ namespace CosmicShore.Gameplay
             _pendingLeg = null;
             _underway = false;
             StopIntro();
+            ClearArkRace();
             ArkFall.Settled -= OnFallSettled;
             if (_killHooked) Fauna.Killed -= OnFaunaKilled;
             _killHooked = false;
@@ -1207,6 +1297,8 @@ namespace CosmicShore.Gameplay
                 if (p)
                 {
                     p.Errand = null;
+                    p.GoalOf = null;
+                    p.DutyOf = null;
                     p.Disarm();
                 }
             _pilots.Clear();
@@ -1274,8 +1366,9 @@ namespace CosmicShore.Gameplay
             _sea.Underway += OnUnderway;
             _sea.RouteEnded += OnRouteEnded;
             _sea.ArkFallen += OnArkFallen;
-            // A Crystal Run's Ark anchors at each cell for the squad to raid it (VoyageRun.Raid.cs).
-            _sea.AnchorSeconds = RaidAnchorSeconds;
+            // A Crystal Run's Ark anchors at each cell for the squad to raid it (VoyageRun.Raid.cs); a detour the squad
+            // voted for holds it longer (VoyageRun.Neighbours.cs).
+            _sea.AnchorSeconds = AnchorAtCell;
             _sea.Anchored += OnRaidAnchored;
             _sea.Weighed += OnRaidWeighed;
             // A pilot who strays past the stray radius is warned 5-4-3-2-1, then recalled to their seat (VoyageRun.Stray.cs).
@@ -1307,6 +1400,29 @@ namespace CosmicShore.Gameplay
             VoyageLobbyLink.ArkDomain;
 
         IVesselStatus LocalVessel() => Alive(_context?.GameData?.LocalPlayer?.Vessel);
+
+        bool _stickHanded;
+
+        /// <summary>
+        /// The voyage opens with the pilot's own seat in the pilot's hands. The scene's spawner parks every hull it spawns on
+        /// autopilot with the stick held (<c>MenuServerPlayerVesselInitializer.ActivateAutopilot</c>, after its replication
+        /// wait), which lands AFTER the voyage scene's hand-over has already taken the autopilot off - so the pilot's vessel
+        /// flew itself beside the Ark and no input reached it. Only the intro's hand-over (<see cref="EndIntro"/>) used to
+        /// drop it again, so a voyage with no intro (Hold the Core) was stuck on the AI for good (Shombith, 2026-11-28:
+        /// "the pilot loses all control"). Escort the Ark does the same in its <c>SeedSeats</c>. The intro, when there is one,
+        /// takes the stick next and hands it back as before.
+        /// </summary>
+        void HandStickToPilot()
+        {
+            // Once, as the voyage opens: later on the pilot may be in a crew seat whose hull the AI flies on purpose.
+            if (_stickHanded) return;
+            _stickHanded = true;
+            var local = LocalVessel();
+            if (local?.Vessel == null) return;
+            if (local.AutoPilotEnabled) local.Vessel.ToggleAIPilot(false);
+            var input = _context?.GameData?.LocalPlayer?.InputController;
+            if (input) input.SetPause(false);
+        }
 
         static IVesselStatus Alive(IVessel vessel)
         {
@@ -1347,6 +1463,7 @@ namespace CosmicShore.Gameplay
         {
             _tearingDown = true;   // a docking ending cut short by the scene going never docks from here
             StopIntro();
+            ClearArkRace();
             ArkFall.Settled -= OnFallSettled;
             if (_killHooked) Fauna.Killed -= OnFaunaKilled;
             _killHooked = false;

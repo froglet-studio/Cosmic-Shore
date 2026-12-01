@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The run's banked crystals reach its goal: the Ark stops anchoring, and the pause window offers to
         /// complete the run here (Shombith, 2026-11-16).</summary>
-        bool GoalMet => Raiding && _state.Current.Goal > 0f && _raid.Total >= Mathf.CeilToInt(_state.Current.Goal);
+        bool GoalMet => Raiding && !IsArkRace(_state.Current) && _state.Current.Goal > 0f && _raid.Total >= Mathf.CeilToInt(_state.Current.Goal);
 
         /// <summary>The pause window's "Complete and set sail": the host, with the goal met, sailing a leg it has not
         /// finished.</summary>
@@ -63,7 +63,7 @@ namespace CosmicShore.Gameplay
         bool CrystalsAtRisk => !_def || _def.RaidCrystalsAtRisk;
 
         /// <summary>True while the job under way counts its work from the moment the Ark set sail.</summary>
-        bool Raiding => _state?.Current is { CountsUnderway: true };
+        bool Raiding => _state?.Current is { CountsUnderway: true } || IsArkRace(_state?.Current);
 
         // ── The leg ─────────────────────────────────────────────────────────
 
@@ -89,7 +89,7 @@ namespace CosmicShore.Gameplay
             if (!string.IsNullOrEmpty(job?.PilotId)) _runPilotId = job.PilotId;   // the way home keeps the run's pilot
             _voyageRaid.Absorb(_raid);
             _raid.Clear();
-            HookRaid(job is { CountsUnderway: true });
+            HookRaid(job is { CountsUnderway: true } || IsArkRace(job));
         }
 
         /// <summary>The corridor stood a cell: which of the leg's cells it is.</summary>
@@ -159,7 +159,7 @@ namespace CosmicShore.Gameplay
         void CheckGoalToast()
         {
             var job = _state?.Current;
-            if (job == null || _goalToastShown || _raid.Total < job.Goal) return;
+            if (job == null || _goalToastShown || _raid.Total < job.Goal || IsArkRace(job)) return;
             _goalToastShown = true;
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Good, TemplateText.Fill(Lines.ToastGoalReached, "goal", Mathf.CeilToInt(job.Goal).ToString()),
                 _following ? string.Empty : Lines.ToastGoalReachedSub);
@@ -167,12 +167,18 @@ namespace CosmicShore.Gameplay
 
         // ── Complete and set sail (Shombith, 2026-11-16) ────────────────────
 
-        public string PauseActionLabel => CanComplete ? Lines.PauseCompleteAndSail : string.Empty;
+        public string PauseActionLabel => IsArkRace(_state?.Current) ? ArkRacePauseLabel
+            : CanComplete ? Lines.PauseCompleteAndSail : string.Empty;
 
         /// <summary>The run ends where the Ark is: it holds there and the scoreboard asks what next (Venture further, or
         /// Finish and sail home).</summary>
         public void OnPauseAction()
         {
+            if (IsArkRace(_state?.Current))
+            {
+                OnArkRacePause();
+                return;
+            }
             if (CanComplete) _sea.EndRouteHere();
         }
 
@@ -195,6 +201,7 @@ namespace CosmicShore.Gameplay
             }
             if (Time.time < _nextLeak) return;
             _nextLeak = Time.time + _def.RaidHullLeakSeconds;
+            if (IsArkRace(_state.Current)) return;   // the race's hull line is its out line, not a leak
             var lost = Raiding ? _raid.Leak() : Element.None;
             if (lost != Element.None) _tallyDirty = true;
             else lost = _state.LeakOwed();
@@ -219,6 +226,8 @@ namespace CosmicShore.Gameplay
             var ark = Ark;
             if (_def.RaidAnchorMinLife > 0 && ark && CellLife(CurrentCell, ark.Domain) < _def.RaidAnchorMinLife) return 0f;
             int cell = LegCell(out _);
+            // A named voyage keeps the cell clock: one window a cell, whatever the cell (VoyageRun.Sea.cs).
+            if (_state?.Current is { IsNamed: true }) return Mathf.Max(0f, _def.NamedAnchorSeconds);
             bool hostile = cell > 0 && LegHostile(cell - 1);
             float window = hostile ? _def.RaidAnchorHostileSeconds : _def.RaidAnchorCalmSeconds;
             // The job's own window for this cell, when it names one (Shombith's storyboard: 20 / 30 / 30 / 40 s).
@@ -249,7 +258,7 @@ namespace CosmicShore.Gameplay
         void OnRaidAnchored(float seconds)
         {
             _anchorWarned = false;
-            if (!_active) return;
+            if (!_active || IsArkRace(_state?.Current)) return;   // the race says its own stops
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event, Lines.ToastAnchored,
                 TemplateText.Fill(Lines.ToastAnchoredSub, "seconds", Mathf.CeilToInt(seconds).ToString()));
         }
@@ -257,6 +266,11 @@ namespace CosmicShore.Gameplay
         void OnRaidWeighed()
         {
             _anchorWarned = false;
+            if (IsArkRace(_state?.Current))
+            {
+                OnArkRaceWeighed();
+                return;
+            }
             if (!_active || !Raiding) return;
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event, Lines.ToastWeighed);
         }
@@ -306,7 +320,8 @@ namespace CosmicShore.Gameplay
                 string goal = Mathf.CeilToInt(job?.Goal ?? 0f).ToString(), done = _raid.Total.ToString();
                 VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Good,
                     TemplateText.Fill(Lines.ToastBanked, "count", n.ToString(), "done", done, "goal", goal),
-                    TemplateText.Fill(Lines.ToastBankedSub, "count", n.ToString(), "done", done, "goal", goal));
+                    IsArkRace(job) ? string.Empty   // the race has no goal: the hold's count is on the objective box
+                        : TemplateText.Fill(Lines.ToastBankedSub, "count", n.ToString(), "done", done, "goal", goal));
             }
             CheckGoalToast();
         }
@@ -387,6 +402,12 @@ namespace CosmicShore.Gameplay
             int cell = LegCell(out int cells);
             if (cell <= 0 || cell == _toastedCell) return;
             _toastedCell = cell;
+            // A named voyage names the cell it crosses into (Frogma Rev 134 Crossing); Crystal Run keeps its own toasts.
+            if (_state.Current.IsNamed && TryGetObjective(out var objective))
+            {
+                VoyageScreenToasts.Crossing(_sea, Lines, VoyageObjectiveText.StopName(Lines, objective, cell - 1), cell, cells, SeaDifficulty);
+                return;
+            }
             if (cell == cells && cells > 1)
             {
                 VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event, Lines.ToastFinalCell);
@@ -449,10 +470,36 @@ namespace CosmicShore.Gameplay
             objective.HostileCells = new bool[Mathf.Max(0, objective.Cells)];
             for (int i = 0; i < objective.HostileCells.Length; i++) objective.HostileCells[i] = LegHostile(i);
             objective.TakeArk(Status);
+            if (IsArkRace(job))
+            {
+                FillArkRaceObjective(job, ref objective);
+                return true;
+            }
+            if (IsCoreHold(job))
+            {
+                FillCoreObjective(job, ref objective);
+                return true;
+            }
+            if (IsBounty(job))
+            {
+                FillBountyObjective(job, ref objective);
+                return true;
+            }
+            if (IsHeist(job))
+            {
+                FillHeistObjective(job, ref objective);
+                return true;
+            }
+            if (IsLeviathan(job))
+            {
+                FillLeviathanObjective(job, ref objective);
+                return true;
+            }
             if (job is { CountsUnderway: true })
             {
                 objective.Goal = VoyageObjective.Kind.CrystalRun;
                 objective.To = PlaceName(job.To);
+                objective.Name = job.IsNamed ? job.Title : null;
                 objective.Done = _raid.Total;
                 objective.Target = Mathf.CeilToInt(job.Goal);
                 objective.Crystals = new int[(int)Element.Omni + 1];
@@ -522,6 +569,7 @@ namespace CosmicShore.Gameplay
                 Board = VoyageScoreboard.Kind.CrystalRun,
                 Succeeded = r.Outcome == JobOutcome.Succeeded,
                 To = PlaceName(job.To),
+                Name = job.IsNamed ? job.Title ?? string.Empty : string.Empty,
                 Done = _raid.Total,
                 Goal = Mathf.CeilToInt(job.Goal),
                 Cells = _profile?.Count ?? job.Cells,
@@ -535,6 +583,7 @@ namespace CosmicShore.Gameplay
             };
             foreach (var e in VoyageRaid.Elements) board.Crystals[(int)e] = _raid.Of(e);
             AddRows(board);
+            TellScreens(board, job);
 
             if (missed && Lines != null)
                 VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Threat,
@@ -711,6 +760,7 @@ namespace CosmicShore.Gameplay
             };
             for (int e = 0; e < board.Crystals.Length && stake != null && e < stake.Length; e++) board.Crystals[e] = stake[e];
             AddVoyageRows(board);
+            TellScreens(board, lost);
             // Try again: the same work from wherever the fall left the crew, once the sea has ended.
             string template = lost?.TemplateId;
             if (!_following && lost is { CountsUnderway: true } && !string.IsNullOrEmpty(template))
@@ -734,6 +784,7 @@ namespace CosmicShore.Gameplay
             _plate = null;
             if (ReferenceEquals(VoyageObjective.Source, this)) VoyageObjective.Source = null;
             PauseMenuAction.Release(this);
+            HookScreens(false);
         }
     }
 }

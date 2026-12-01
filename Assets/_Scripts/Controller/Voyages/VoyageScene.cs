@@ -183,7 +183,13 @@ namespace CosmicShore.Gameplay
             ShowFlightHud(true);
             float blend = cameraController ? cameraController.ActiveTransitionDuration : handOverSeconds;
             await UniTask.Delay((int)(blend * 1000f), DelayType.UnscaledDeltaTime, cancellationToken: ct);
-            if (!aiLocal) player.InputController?.SetPause(false);
+            if (!aiLocal)
+            {
+                // The spawner's autopilot lands after the first frame (its replication wait), on top of the one taken off
+                // above: take it off again with the stick (VoyageRun.HandStickToPilot is the voyage's own guard).
+                if (player.Vessel.IsAlive() && player.Vessel.VesselStatus.AutoPilotEnabled) player.Vessel.ToggleAIPilot(false);
+                player.InputController?.SetPause(false);
+            }
             _flying = true;
             _flightEvents?.OnGameStateTransitionEnd.Raise();
 
@@ -198,6 +204,14 @@ namespace CosmicShore.Gameplay
                 return;
             }
             Sail(_request);
+            if (_harbour && !_harbour.IsUnderway)
+            {
+                // Nothing set out (the harbour said why): back to the menu now, not after the sail timeout behind the
+                // loading screen.
+                CSDebug.LogWarning($"[VoyageScene] {_request} did not set sail - back to the menu.");
+                ReturnToMenu(0f);
+                return;
+            }
             WatchSailAsync(ct).Forget();
         }
 
@@ -206,7 +220,7 @@ namespace CosmicShore.Gameplay
             if (!_harbour) return;
             CSDebug.LogVerbose(CSLogChannel.ToyBox, $"[VoyageScene] Sailing {request}.");
             if (request.Kind == VoyageLaunchKind.Escort)
-                _harbour.SetSailEscort(request.Difficulty, request.Squad, request.AiLocal);
+                _harbour.SetSailEscort(request.Difficulty, request.Squad, request.AiLocal, request.VoyageId);
             else
                 _harbour.SetSail(request.Job, request.Squad);
         }
@@ -245,6 +259,8 @@ namespace CosmicShore.Gameplay
             }
             // The scoreboard waits for the pilot's choice (Venture further, Finish, or its last button): the menu waits too.
             if (VoyageScoreboard.IsOpen && !_leaving) return;
+            // Race again: the voyage ended so the same one can sail again here.
+            if (_harbour.SailingAgain && !_leaving) return;
             // The voyage is over (docked, fallen, the escort's last world reached, or given up): the stop is shown, then
             // the menu.
             if (_sailed) ReturnToMenu(_leaving ? 0.5f : returnDelaySeconds);
@@ -262,7 +278,7 @@ namespace CosmicShore.Gameplay
         async UniTaskVoid AfterChoiceAsync(CancellationToken ct)
         {
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
-            if (!_harbour || _returning || VoyageScoreboard.IsOpen || _harbour.IsUnderway) return;
+            if (!_harbour || _returning || VoyageScoreboard.IsOpen || _harbour.IsUnderway || _harbour.SailingAgain) return;
             if (_sailed) ReturnToMenu(0.5f);
         }
 
