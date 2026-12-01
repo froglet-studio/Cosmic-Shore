@@ -28605,3 +28605,13 @@ or on a phone (cloud session).
 - [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
 - [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
 - [ ] Same on iOS; on PC nothing changes.
+
+## Gyroid colony: a stand-in donor plants the site's variant (2026-12-01)
+
+A frontier site records its contributor's variant; when the contributor is gone, the stand-in donor plants the
+daughter with that variant, not its own ("INCOHERENT SEED HANDOFF" 11.06u / 22.04u). Compiled outside the editor;
+the editor was closed, so nothing was played.
+
+- [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
+- [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
+- [ ] Lattice cell (one element per config): the colony grows as before.
