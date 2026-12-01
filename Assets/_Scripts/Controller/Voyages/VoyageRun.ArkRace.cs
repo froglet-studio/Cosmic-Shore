@@ -42,6 +42,7 @@ namespace CosmicShore.Gameplay
         readonly float[] _raceLateral = new float[ArkRaceRoutes.Arks];
         /// <summary>Each cell of the race by its index (0 Tollmoor), as the corridor stands it.</summary>
         readonly Dictionary<int, Vector3> _raceCentres = new();
+        readonly Dictionary<int, Cell> _raceCells = new();
 
         // The AI Arks' courses: the leg each sails, its waypoints (on the first leg the run in to its place in Tollmoor,
         // then the route's hoops, then its stop in the next cell) and the next waypoint.
@@ -93,7 +94,9 @@ namespace CosmicShore.Gameplay
         /// <summary>The corridor stood cell <paramref name="routeIndex"/>: where the race's cell of that index is.</summary>
         void NoteRaceCell(Cell cell, int routeIndex)
         {
-            if (cell && IsArkRace(_state?.Current)) _raceCentres[routeIndex] = cell.transform.position;
+            if (!cell || !IsArkRace(_state?.Current)) return;
+            _raceCentres[routeIndex] = cell.transform.position;
+            _raceCells[routeIndex] = cell;
         }
 
         /// <summary>The Ark is under way (from <see cref="OnUnderway"/>): every Ark is held, the other two are laid beside
@@ -229,6 +232,24 @@ namespace CosmicShore.Gameplay
             }
             return Ark ? Ark.Position : transform.position;
         }
+
+        /// <summary>
+        /// Where Ark <paramref name="i"/> lies in race cell <paramref name="cell"/>: in Tollmoor at her lane's spread (the
+        /// start stays wide), in every stop after it at her berth, <see cref="ScriptableObjects.VoyageToyDefinitionSO
+        /// .RaceBerthSpread"/> to her side of the cell's middle, so all three Arks come in and stop inside the cell
+        /// (Shombith, 2026-12-01: "None of the AI stopped at gullbone ... all arks should come stop somewhere").
+        /// </summary>
+        Vector3 RaceBerth(int i, int cell)
+        {
+            Vector3 along = cell <= 0 ? RaceCentre(1) - RaceCentre(0) : RaceCentre(cell) - RaceCentre(cell - 1);
+            float off = _raceLateral[i];
+            if (cell > 0 && _def && Mathf.Abs(off) > 1f) off = Mathf.Sign(off) * Mathf.Min(Mathf.Abs(off), _def.RaceBerthSpread);
+            return RaceCentre(cell) + RaceSide(along) * off;
+        }
+
+        /// <summary>Race cell <paramref name="index"/>'s membrane radius once it stands (its world's own), else the corridor's.</summary>
+        float RaceRadius(int index) =>
+            _raceCells.TryGetValue(index, out var cell) && cell && cell.MembraneRadius > 1f ? cell.MembraneRadius : RaceMembrane;
 
         float RaceMembrane => CellConveyor.MembraneRadiusFloor * Mathf.Max(1f, _arkCfg?.CellScale ?? 1f);
 
@@ -449,14 +470,15 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>Held: once the intro is over, the stick and every vessel this machine flies are held still, and the
-        /// Ready button waits for the press.</summary>
+        /// <summary>Held: the stick and every vessel this machine flies are held still from the first frame (a cutscene
+        /// holds them itself while it plays), and once the intro is over the Ready button waits for the press (Shombith,
+        /// 2026-12-01: "we can control the vessels as soon as we spawn, it should be only controllable after ready click").</summary>
         void TickRaceHeld()
         {
-            if (_intro) return;
+            if (_intro && _holdingForIntro) return;
             HoldRaceInput();
             HoldRaceVessels();
-            if (_raceGun || Lines == null) return;
+            if (_intro || _raceGun || Lines == null) return;
             _raceGun = VoyageArkRaceGun.Open(_root, Lines, PressReady);
         }
 
@@ -595,18 +617,20 @@ namespace CosmicShore.Gameplay
                 Vector3 b = c1 + RaceSide(c1 - c0) * _raceLateral[i];
                 var route = _arkRace.RouteOf(i, e.Leg);
                 LayHoops(route, a, b, _raceCourse[i], Outward(i));
-                RaiseRings(i, _raceCourse[i], a, b);
-                _raceCourse[i].Add(b);
-                if (e.Leg == 0) _raceCourse[i].Insert(0, a);
+                // Out of her berth, wide down her lane through the hoops, and in to her berth in the next cell.
+                Vector3 from = RaceBerth(i, e.Leg), to = RaceBerth(i, e.Leg + 1);
+                RaiseRings(i, _raceCourse[i], from, to);
+                _raceCourse[i].Add(to);
+                if (e.Leg == 0) _raceCourse[i].Insert(0, from);
                 _raceNext[i] = 0;
                 _raceKaijuBit[i] = false;
                 _raceNextBite[i] = Time.time + BitePeriod(route) * Random.Range(0.5f, 1f);
             }
             var course = _raceCourse[i];
             if (_raceNext[i] >= course.Count) return;
-            // Its stop in the next cell moves with the cell once the corridor has stood it.
-            Vector3 c0n = RaceCentre(e.Leg), c1n = RaceCentre(e.Leg + 1);
-            course[^1] = c1n + RaceSide(c1n - c0n) * _raceLateral[i];
+            // Its berth in the next cell moves with the cell once the corridor has stood it.
+            Vector3 c0n = RaceBerth(i, e.Leg);
+            course[^1] = RaceBerth(i, e.Leg + 1);
 
             Vector3 at = ark.Position;
             int n = _raceNext[i];
@@ -627,7 +651,9 @@ namespace CosmicShore.Gameplay
                 return;
             }
             float v = RaceSpeedFor(i, pace);
-            ark.SetSpeedProfile(v, v, 0f);
+            // On to her berth she slows and stops inside the cell; between hoops she runs flat out.
+            if (n == course.Count - 1) ark.SetSpeedProfile(Mathf.Min(v, _def.RaceBerthSpeed), v, _def.RaceBerthSlow);
+            else ark.SetSpeedProfile(v, v, 0f);
             ark.SetDestination(course[n]);
             if (!ark.IsUnderway) ark.SetUnderway(true);
             BiteRaceArk(i, ark, at);

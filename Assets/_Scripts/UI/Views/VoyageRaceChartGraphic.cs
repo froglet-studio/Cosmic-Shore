@@ -1,4 +1,3 @@
-using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,23 +5,28 @@ using UnityEngine.UI;
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// The Ark Race's map drawn as one mesh (the plan page's race chart, confirmed by Shombith 2026-12-01; "this in the game
-    /// should be vertical ... showing the whole map ... showing where we are"): the routes' water tinted on each lane, the four
-    /// cells as rings, each Ark's lane dashed in her colour, the hoops still to sail (the squad's next one lime, the other Arks'
-    /// faint), and every Ark a ring in her colour with her heading. <see cref="Vertical"/> stands it on its side for the race
-    /// HUD (Tollmoor at the bottom, Gullbone at the top); the pause menu draws it across. Names are the owner's text
-    /// (<see cref="ToLocal"/> places them). Every colour comes in from the owner, traced through the colour set.
+    /// The Ark Race's map drawn as one mesh, at one scale both ways so every cell is round: the cells (a faint disc and a
+    /// ring at their real size), each Ark's lane in her colour from berth to berth through her hoops, the hoops still to
+    /// sail (the squad's next one lime and larger, the squad's own white, the other Arks' faint) and every Ark a ring in
+    /// her colour with her heading. <see cref="Radar"/> draws it for the race HUD's round minimap (Shombith, 2026-12-01:
+    /// "the map should be inside a circular thing lets say like GTA"): Gullbone up, Tollmoor's centre at this rect's pivot,
+    /// <see cref="PixelsPerUnit"/> a race unit, for the owner to move and turn under a round mask; otherwise the whole
+    /// course across its rect (the pause menu). Names are the owner's text (<see cref="ToLocal"/> places them). Every colour
+    /// comes in from the owner, traced through the colour set.
     /// </summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class VoyageRaceChartGraphic : MaskableGraphic
     {
-        const int Segments = 40;
+        const int Segments = 48;
 
         public VoyageRaceChart Chart;
-        public bool Vertical = true;
+        /// <summary>On: the minimap's drawing (fixed scale, centred on Tollmoor). Off: the whole course fitted across.</summary>
+        public bool Radar;
+        /// <summary>Drawing units a race unit on the minimap.</summary>
+        public float PixelsPerUnit = 0.05f;
         /// <summary>The drawing's colours, every one set by the owner from the colour set (clear until it does).</summary>
-        public Color Ink, Mute, Ground, Lime, Flora, Threat;
-        /// <summary>The marks' size in this drawing's units (1: the race HUD's map; larger for the pause menu's).</summary>
+        public Color Ink, Mute, Ground, Lime;
+        /// <summary>The marks' size in this drawing's units (1: the race HUD's minimap; larger for the pause menu's).</summary>
         public float MarkScale = 1f;
 
         int _drawn = -1;
@@ -35,94 +39,72 @@ namespace CosmicShore.UI
             SetVerticesDirty();
         }
 
-        /// <summary>A chart point in this graphic's local space (its rect's own coordinates).</summary>
+        /// <summary>A chart point in this graphic's local space (its pivot's own coordinates).</summary>
         public Vector2 ToLocal(Vector2 chartPoint)
         {
+            if (Radar) return VoyageRaceChart.ToRadar(chartPoint, PixelsPerUnit);
             var r = rectTransform.rect;
-            return r.min + Chart.ToDrawing(chartPoint, r.size, Vertical);
+            return r.min + Chart.ToFit(chartPoint, r.size);
         }
 
-        /// <summary>A cell's radius in this graphic's units.</summary>
-        public float CellRadius => Chart == null ? 0f : Chart.CellRadius * Chart.Scale(rectTransform.rect.size, Vertical);
+        /// <summary>Drawing units a race unit.</summary>
+        public float Scale => Chart == null ? 0f : Radar ? PixelsPerUnit : Chart.FitScale(rectTransform.rect.size);
 
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
             var c = Chart;
             if (c == null) return;
-            var size = rectTransform.rect.size;
-            if (size.x < 4f || size.y < 4f) return;
-            float k = MarkScale;
-            float laneGap = LaneGap(size);
+            if (!Radar && (rectTransform.rect.width < 4f || rectTransform.rect.height < 4f)) return;
+            float k = MarkScale, scale = Scale;
 
-            // The routes' water: a soft wash on each lane's leg, lime for the thicket's flora, the threat colour for the rest.
-            foreach (var z in c.Zones)
-            {
-                var at = ToLocal(z.At);
-                float half = z.Length * 0.32f * c.Scale(size, Vertical);
-                float cross = laneGap * 0.42f;
-                var tint = Fade(z.Route == ArkRaceRoute.Thicket ? Flora : Threat, 0.1f);
-                Disc(vh, at, Vertical ? cross : half, Vertical ? half : cross, tint);
-            }
-
-            // The cells.
-            float rCell = CellRadius;
+            // The cells, at their real size: the next stop brighter.
             for (int i = 0; i < VoyageRaceChart.Cells; i++)
             {
                 var at = ToLocal(c.CellAt[i]);
-                Disc(vh, at, rCell, rCell, Fade(Ink, 0.05f));
-                Ring(vh, at, rCell, rCell, 1.5f * k, Fade(Ink, 0.45f));
+                float r = Mathf.Max(6f * k, c.CellRadius[i] * scale);
+                bool next = i == c.NextCell;
+                Disc(vh, at, r, r, Fade(Ink, next ? 0.14f : 0.07f));
+                Ring(vh, at, r, r, (next ? 2.5f : 1.5f) * k, Fade(Ink, next ? 0.85f : 0.45f));
             }
 
-            // Each Ark's lane, dashed in her colour.
+            // Each Ark's lane in her colour.
             for (int i = 0; i < VoyageRaceChart.Arks; i++)
             {
                 var lane = c.Lanes[i];
-                var col = Fade(c.ArkColor[i], c.ArkOut[i] ? 0.25f : 0.6f);
+                var col = Fade(c.ArkColor[i], c.ArkOut[i] ? 0.2f : c.ArkYou[i] ? 0.75f : 0.5f);
+                float w = (c.ArkYou[i] ? 2.5f : 1.75f) * k;
                 for (int p = 0; p + 1 < lane.Count; p++)
-                    Dashed(vh, ToLocal(lane[p]), ToLocal(lane[p + 1]), 2f * k, 3f * k, 6f * k, col);
+                    Dashed(vh, ToLocal(lane[p]), ToLocal(lane[p + 1]), w, 5f * k, 4f * k, col);
             }
 
-            // The hoops still to sail: across the lane, the squad's next one lime and larger.
+            // The hoops still to sail: the squad's next one lime and larger, its own white, the others' faint.
             foreach (var h in c.Hoops)
             {
                 var at = ToLocal(h.At);
-                float rx = 9f * k, ry = 3.5f * k;
-                if (!Vertical) (rx, ry) = (ry, rx);
                 if (h.Next)
                 {
-                    Ring(vh, at, rx * 1.45f, ry * 1.45f, 3.5f * k, Lime);
+                    Ring(vh, at, 8f * k, 8f * k, 3f * k, Lime);
                     continue;
                 }
                 bool mine = c.ArkYou[h.Ark];
-                Ring(vh, at, rx, ry, (mine ? 2f : 1.5f) * k, mine ? Fade(Ink, 0.85f) : Fade(Mute, 0.7f));
+                float r = (mine ? 5.5f : 4f) * k;
+                Ring(vh, at, r, r, (mine ? 2f : 1.5f) * k, mine ? Fade(Ink, 0.9f) : Fade(c.ArkColor[h.Ark], 0.55f));
             }
 
-            // Every Ark: a ring in her colour round the ground, an arrow the way she heads (yours a little larger).
+            // Every Ark: a ring in her colour round the ground, an arrow the way she heads (the squad's a little larger).
             for (int i = 0; i < VoyageRaceChart.Arks; i++)
             {
                 var at = ToLocal(c.ArkAt[i]);
-                float r = (c.ArkYou[i] ? 11f : 9f) * k;
+                float r = (c.ArkYou[i] ? 10f : 8.5f) * k;
                 var col = c.ArkOut[i] ? Fade(c.ArkColor[i], 0.4f) : c.ArkColor[i];
                 Disc(vh, at, r, r, Ground);
-                Ring(vh, at, r, r, 3f * k, col);
-                var f = VoyageRaceChart.HeadingInDrawing(c.ArkHeading[i], Vertical);
+                Ring(vh, at, r, r, 2.5f * k, col);
+                var f = VoyageRaceChart.HeadingInDrawing(c.ArkHeading[i], Radar);
                 var s = new Vector2(f.y, -f.x);
                 float a = r * 0.55f;
                 Tri(vh, at + f * a, at - f * a * 0.9f + s * a * 0.85f, at - f * a * 0.9f - s * a * 0.85f, col);
             }
-        }
-
-        /// <summary>Drawing units between two lanes, for the routes' wash.</summary>
-        float LaneGap(Vector2 size)
-        {
-            var c = Chart;
-            float reach = Mathf.Max(1f, c.SideReach);
-            float spread = 0f;
-            for (int i = 0; i < VoyageRaceChart.Arks; i++)
-                if (c.Lanes[i].Count > 0) spread = Mathf.Max(spread, Mathf.Abs(c.Lanes[i][0].y));
-            float cross = Vertical ? size.x : size.y;
-            return Mathf.Max(8f, spread / reach * cross * 0.5f);
         }
 
         static Color Fade(Color c, float a) => new(c.r, c.g, c.b, c.a * a);

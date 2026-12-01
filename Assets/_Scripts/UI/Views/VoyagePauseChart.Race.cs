@@ -39,14 +39,12 @@ namespace CosmicShore.UI
             VoyageKit.At(chartRt, 24f, 24f, ChartW - 48f, ChartH - 48f);
             _raceMap = chartRt.gameObject.AddComponent<VoyageRaceChartGraphic>();
             _raceMap.raycastTarget = false;
-            _raceMap.Vertical = false;
+            _raceMap.Radar = false;
             _raceMap.MarkScale = RaceMarkScale;
             _raceMap.Ink = _kit.Light;
             _raceMap.Mute = VoyageHudColors.Second;
             _raceMap.Ground = _kit.Popup;
             _raceMap.Lime = lime;
-            _raceMap.Flora = lime;
-            _raceMap.Threat = VoyageHudColors.Threat;
             _raceLabels = VoyageKit.Node("Labels", chartRt);
             _raceLabels.anchorMin = _raceLabels.anchorMax = _raceLabels.pivot = new Vector2(0f, 1f);
             _raceLabels.anchoredPosition = Vector2.zero;
@@ -106,9 +104,9 @@ namespace CosmicShore.UI
             if (chart.Version == _raceLabelsAt) return;
             _raceLabelsAt = chart.Version;
             for (int i = _raceLabels.childCount - 1; i >= 0; i--) Destroy(_raceLabels.GetChild(i).gameObject);
-            float r = _raceMap.CellRadius;
+            float scale = _raceMap.Scale;
             for (int k = 0; k < VoyageRaceChart.Cells; k++)
-                RaceLabel(_raceMap.ToLocal(chart.CellAt[k]) + new Vector2(-90f, -r - 6f), 180f, chart.CellName[k],
+                RaceLabel(_raceMap.ToLocal(chart.CellAt[k]) + new Vector2(-90f, -chart.CellRadius[k] * scale - 6f), 180f, chart.CellName[k],
                     VoyageHudColors.Second, TextAlignmentOptions.Center, false);
             for (int i = 0; i < VoyageRaceChart.Arks; i++)
                 if (chart.ArkYou[i])

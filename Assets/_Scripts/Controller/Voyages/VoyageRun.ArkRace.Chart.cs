@@ -32,13 +32,15 @@ namespace CosmicShore.Gameplay
             Vector3 along = RaceCentre(VoyageArkRace.FinishCell) - origin;
             along = along.sqrMagnitude > 1f ? along.normalized : (Ark ? Ark.Forward : Vector3.forward);
             Vector3 side = RaceSide(along);
-            c.CellRadius = RaceMembrane;
+            c.Origin = origin;
+            c.Along = along;
+            c.Side = side;
             for (int k = 0; k < VoyageRaceChart.Cells; k++)
             {
                 c.CellAt[k] = VoyageRaceChart.Project(RaceCentre(k), origin, along, side);
                 c.CellName[k] = RaceCellName(k);
+                c.CellRadius[k] = RaceRadius(k);
             }
-            for (int r = 0; r < ArkRaceRoutes.Routes; r++) c.RouteNames[r] = RouteName((ArkRaceRoute)r);
 
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
             {
@@ -48,10 +50,8 @@ namespace CosmicShore.Gameplay
                 {
                     Vector3 c0 = RaceCentre(leg), c1 = RaceCentre(leg + 1);
                     Vector3 offset = RaceSide(c1 - c0) * _raceLateral[i];
-                    Vector3 a = c0 + offset, b = c1 + offset;
-                    var route = _arkRace.RouteOf(i, leg);
-                    LayHoops(route, a, b, _chartHoops, Outward(i));
-                    if (leg == 0) lane.Add(VoyageRaceChart.Project(a, origin, along, side));
+                    LayHoops(_arkRace.RouteOf(i, leg), c0 + offset, c1 + offset, _chartHoops, Outward(i));
+                    if (leg == 0) lane.Add(VoyageRaceChart.Project(RaceBerth(i, 0), origin, along, side));
                     int passed = HoopsPassed(i, leg);
                     for (int k = 0; k < _chartHoops.Count; k++)
                     {
@@ -60,14 +60,7 @@ namespace CosmicShore.Gameplay
                         if (k < passed || e.Out) continue;
                         c.Hoops.Add(new VoyageRaceChart.Hoop { At = at, Ark = i, Next = false });
                     }
-                    lane.Add(VoyageRaceChart.Project(b, origin, along, side));
-                    c.Zones.Add(new VoyageRaceChart.Zone
-                    {
-                        At = VoyageRaceChart.Project((a + b) * 0.5f, origin, along, side),
-                        Length = Vector3.Distance(a, b),
-                        Route = route,
-                        Ark = i,
-                    });
+                    lane.Add(VoyageRaceChart.Project(RaceBerth(i, leg + 1), origin, along, side));
                 }
 
                 var ark = _raceArks[i];
@@ -78,6 +71,10 @@ namespace CosmicShore.Gameplay
                 c.ArkYou[i] = i == _raceYou;
                 c.ArkOut[i] = e.Out;
             }
+
+            var you = _arkRace.Arks[_raceYou];
+            c.NextCell = you.Finished ? VoyageArkRace.FinishCell
+                : Mathf.Clamp(you.StopLeft > 0f || you.Anchored ? you.Cell : you.Cell + 1, 0, VoyageArkRace.FinishCell);
 
             var standings = _arkRace.Standings();
             for (int k = 0; k < standings.Count; k++) c.ArkPlace[standings[k].Index] = standings[k].Out ? 0 : k + 1;

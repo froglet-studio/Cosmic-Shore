@@ -582,7 +582,12 @@ namespace CosmicShore.Gameplay
         void PrepareLeg(VoyageJob job)
         {
             _profile = VoyageRules.CorridorProfile(_state, Content, job.From, job.To);
-            if (IsArkRace(job)) _raceCentres.Clear();   // the race's cells, as this leg's corridor stands them
+            if (IsArkRace(job))
+            {
+                // The race's cells, as this leg's corridor stands them.
+                _raceCentres.Clear();
+                _raceCells.Clear();
+            }
             // The way home sails faster (nothing is stolen on it; Voyage.asset, Homeward Ark Speed Factor); a named
             // voyage's Ark keeps the cell clock (VoyageRun.Sea.cs).
             if (_arkCfg != null && _baseArkSpeed > 0f)

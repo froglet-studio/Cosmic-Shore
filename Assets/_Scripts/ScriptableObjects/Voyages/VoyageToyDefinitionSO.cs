@@ -562,6 +562,17 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
         float raceArriveRadius = 260f;
 
+        [SerializeField, Range(100f, 2000f), Tooltip("How far apart the Arks berth in a stop (Gullfold, Hookwater, Gullbone), u: " +
+                                                     "the lanes run wide in open water and close in to three berths round the " +
+                                                     "cell's middle, so every Ark comes in and stops inside it (Shombith, " +
+                                                     "2026-12-01: \"None of the AI stopped at gullbone\"). Tollmoor's start keeps " +
+                                                     "the lanes' spread.")]
+        float raceBerthSpread = 700f;
+        [SerializeField, Range(100f, 4000f), Tooltip("How far out from her berth an Ark starts to slow onto it, u.")]
+        float raceBerthSlow = 1400f;
+        [SerializeField, Range(1f, 60f), Tooltip("An Ark's speed as she comes onto her berth, u/s.")]
+        float raceBerthSpeed = 20f;
+
         [Header("Voyage - Ark Race helm (Shombith, 2026-12-01: \"the ark is still too slow and their movement is not at all interesting\")")]
         [SerializeField, Range(0f, 400f), Tooltip("Every Ark's race speed at full pace, u/s (times the hull's pace, 85-115%). " +
                                                   "0 sails the Ark's own open-water speed instead.")]
@@ -843,6 +854,9 @@ namespace CosmicShore.ScriptableObjects
         public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
         public float RaceAiBankPerMinute => raceAiBankPerMinute;
         public float RaceArriveRadius => raceArriveRadius;
+        public float RaceBerthSpread => raceBerthSpread;
+        public float RaceBerthSlow => raceBerthSlow;
+        public float RaceBerthSpeed => raceBerthSpeed;
         public float RaceSpeed => raceSpeed;
         public float RaceLaunch => raceLaunch;
         public float RaceSurgeSpeed => raceSurgeSpeed;
