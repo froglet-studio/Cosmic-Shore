@@ -4,6 +4,10 @@ The Thresher's **MASS** game: a timed steal. Row 3 of `Docs/ElementalLoop/GAME_K
 "make all the missing games you can"). It sits beside the Thresher's other cards: Thresher Time, Jackstraw (Charge) and
 Harvest (Space).
 
+> **Planned, not done (Garrett, 2026-12-01):** Haul and Harvest are to become ONE Thresher Mass-Space game. The plan,
+> and what of this game carries over, is `Docs/ArcadeRestructure/THRESHER_KIT.md`. Nothing is merged or retired until
+> Yash says so.
+
 **Hoops** of loose neutral prisms hang round the core. Every Thresher spawns in **Mass Mode**, where the ball steals
 every prism it touches that is not its colour, shields every one that is, and lays a trail of its own (`R_VesselActions/
 THRESHER.md` 2b). **The score is the volume standing in your colour when the clock runs out.**
