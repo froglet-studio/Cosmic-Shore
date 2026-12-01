@@ -29,7 +29,7 @@ MiniGameControllerBase (MonoBehaviour + NetworkBehaviour)
 
 User selects SkimRace from the Arcade screen. `ArcadeGameConfigureModal` opens with configuration controls:
 
-- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4)
+- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4). The card said 12 until 2026-12-01; the scene has four fixed start points, so a fifth pilot was dealt a start point another pilot already stood on (`GameDataSO.GetRandomSpawnPose` refills its pool), and 1-4 is what the code holds
 - **Intensity** (1-4): Constrained by `SO_ArcadeGame.MinIntensity` (1) and `MaxIntensity` (4)
 - **Vessel Selection**: From `SO_ArcadeGame.Vessels` list (Squirrel, Manta, Sparrow)
 

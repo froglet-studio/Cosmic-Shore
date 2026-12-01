@@ -28593,3 +28593,26 @@ or on a phone (cloud session).
 - [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
 - [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
 - [ ] Same on iOS; on PC nothing changes.
+
+## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
+
+Authored headless on Windows: `unity_refcompile` cannot run on that machine and the editor was in a play test, so
+**no C# in this change has been compiled**. What ran: `author_treeline_assets.py` and its `--check`, and the static
+gates named in the commit. Treeline: `Assets/_Scripts/Controller/Arcade/TREELINE.md`. Joust: `JOUST.md` (the last three
+sections).
+- [ ] The project compiles (new: `TreelineController`, `TreelineGrove`, `TreelineScoringRuleSO`, `TreelineSettingsSO`, `TreelineTimeTurnMonitor`, `TreelineTests`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`).
+- [ ] Run `TreelineTests` and `EnumIntegrityTests` (EditMode).
+- [ ] Treeline is on the Arcade grid under Mass-Space, Squirrel only, seats 1-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
+- [ ] Treeline I1: 8 avenues of two rails stand round the core, none in the nucleus, on the spawn ring or in the membrane.
+- [ ] Fly down the middle of an avenue: both rails turn your colour, boost climbs, the hull touches nothing.
+- [ ] The domain boxes on the HUD climb during the pass and after a Boost Ring; a rival's box does not.
+- [ ] Steal a rival's claimed avenue: your box climbs about twice as fast as on a neutral one.
+- [ ] The round ends at 90 s; the scoreboard shows each pilot's "total = built + taken" and each team's line; the winner is the team with the higher total.
+- [ ] Treeline I2: three rails; every Squirrel starts at Mass 5 and Space 5 (two rings a press, a bigger skimmer).
+- [ ] Treeline I3: every other avenue is shielded and is taken whole (shield kept) with Space 5; each team's Mass crystals are on the map.
+- [ ] Treeline I4: the avenues bend and can still be flown end to end at boost speed; Mass fauna appear in the cell's colour.
+- [ ] An all-AI Treeline (2 v 2) at each intensity: AIs line up on a mouth and fly the bore without scraping to a stop, lay rings on the run-up, and both teams score.
+- [ ] Joust card text reads as a description; the launch panel offers 2-4 players.
+- [ ] Joust I1, one human and one AI: the AI lays a Boost Ring on a straight chase, flies its bore and lands a joust (before this change it could not reach 90 u/s).
+- [ ] An all-AI Joust at each intensity reaches the joust target; at I3 team Charge crystals are on the map, at I4 Charge fauna.
+- [ ] Skim Race's launch panel offers 1-4 players.

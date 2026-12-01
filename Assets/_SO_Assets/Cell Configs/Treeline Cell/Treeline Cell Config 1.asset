@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Treeline Cell Config 1
+  m_EditorClassIdentifier:
+  CellName: Treeline
+  Description: 'Orchard - intensity 1 of Treeline - eight straight avenues of two rails - room to learn
+    the line down the middle. The standard 1200 u cell with its nucleus (~392 u), no
+    environment and no flora. The field (8 avenues of 2 rails, straight, 592 prisms of 5 u,
+    0 of them shielded) is laid by TreelineController. 4 omni crystals respawn inside the
+    nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (24,892
+    prisms, 2,504,000 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
+    rather than hand-editing.'
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a, type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CytoplasmShardDistance: 0
+  CellModifiers: []
+  SpawnProfile: {fileID: 11400000, guid: b3c26a7408c04d82134316e644466d40, type: 2}
+  EnvironmentPrefab: {fileID: 0}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2178
+    RestlessExit: 1556
+    FrenzyEnter: 31115
+    FrenzyExit: 26448
+    RestlessEnterVolume: 219100
+    RestlessExitVolume: 156500
+    FrenzyEnterVolume: 3130000
+    FrenzyExitVolume: 2660500
