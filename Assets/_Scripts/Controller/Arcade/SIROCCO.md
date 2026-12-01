@@ -3,6 +3,10 @@
 > **Flown by the Tiger Moth since 2026-10-29**, when it replaced the Butterfly (`R_VesselActions/TIGER_MOTH.md`): the
 > same airframe, dust and modes. "Butterfly" below
 > means that airframe.
+>
+> **2026-12-01: the fun pass, the flues and a target a match reaches** (sections "Fun pass", "The flues" and "The
+> target" below). The mode now lays dust tubes in the forest's clearing, and the target is 60 prisms for a one-pilot
+> team (105 for two, 150 for three), down from 400.
 
 The Butterfly's **SPACE** game — an erosion race through Rampage's cactus forest. On the Butterfly
 **Space is the reach of the Scale Dust**: the capsule hanging below the hull in Dust mode is 60
@@ -20,9 +24,9 @@ working pilots over), **Tapestry** (Mass, making mass), and this (Space, destroy
 | Metric | `ScoringMetric.PrismsDestroyed` (5) — **reused** |
 | Rule | `SiroccoScoringRuleSO : RampageScoringRuleSO` — Rampage's rule, only the reveal wording differs |
 | Turn monitor | `SiroccoPrismTurnMonitor` (Wrecking Ball's shape, its own getter) |
-| Target | `EndConditionOverridesSO.siroccoPrismTarget` (**600**) |
-| Comeback | rate **0.01** — a quarter behind (150 prisms) buys 1.5 element levels |
-| Arena | **Rampage's cactus forest**, referenced read-only (four intensity configs) |
+| Target | `EndConditionOverridesSO.siroccoPrismTarget` (**60** for a one-pilot team; the monitor adds 75% for each further pilot on the largest team: 105, 150). 600 until 2026-10-26, 400 until 2026-12-01 |
+| Comeback | rate **0.07** — a quarter behind buys 1.05 element levels on 60, 1.8 on 105, 2.6 on 150 |
+| Arena | **the flues** (`SiroccoArena`, the mode's own) in the clearing of **Rampage's cactus forest**, which is referenced read-only (four intensity configs) |
 | Objective arrow | `HostileMassObjectiveProvider` — the densest standing hostile stand (the point the AI's erosion runs steer to), never the crystal |
 | Generator | `Tools/Build/author_sirocco_assets.py` (`--check`) |
 
@@ -86,18 +90,102 @@ Seeds 1-4 at I2: 15.0k -> 16.6k (+10%). What is still wrong is the kit's, not th
 in three it touches, and destroyed neutral forest scores nothing on the volume books, so the hull's Space game pays
 mostly for its wake.
 
+## Fun pass (2026-12-01, elemental loop step 1, on paper)
+
+Scored on the six dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md` from the code, this doc and the 2026-11-21
+judge numbers above. Nobody has flown it.
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| Before | 4 | 4 | 5 | 5 | 3 | 2 | **3.8** | 2 Fairness |
+| With the flues and the new target (est.) | 7 | 7 | 6 | 5 | 4 | 5 | **5.7** | 4 Rivals |
+
+- **The abilities and the game together.** Space on the Tiger Moth is the dust's LENGTH, 60 u at rest and 150 u at
+  Space 10, along the hull's own down. A cactus forest is a volume with no down: the dust touches a plant only when
+  the belly happens to face it, and a longer dust then reaches mass a pilot was not aiming at. So in the forest the
+  element this game is about barely showed (Verb 4), and there was no line to fly (Flow 4).
+- **The lowest floor was Fairness: the match did not end.** The judge's 1v1 never reached the target in 200 s. From
+  its numbers a seat stole 1.8k to 14k of forest volume in 200 s; a forest prism averages 91 volume (I2: 3,965,178
+  over 43,468), and the dust steals as often as it destroys, so that is about 20 to 150 prisms destroyed, 0.1 to
+  0.8 a second. At that rate 400 takes 8 minutes or more.
+- **Raised through the environment:** the flues, which give the dust a wall to work on and make Space the depth of
+  a run; and a target sized from the flues' own yield. The vessel is not changed: one prism in three is still what
+  the dust takes.
+- **What is still low.** Rivals: the AI's flue run is new steering and unflown. Feedback: every 100 prisms had a
+  toast, which a 60-prism match never reaches (the lead-change toast still fires).
+
+## The flues (2026-12-01)
+
+Dust tubes in the forest's clearing (the cell's nucleus, which the planting band is clamped outside): rings of
+slabs round a 36 u bore, with more shells behind the first (`SiroccoArena` over `DustTubes`;
+`SiroccoController.Arena.cs` lays them through `DustTubeField`). Rampage's cell configs are not edited.
+
+**Why a tube.** Down a bore the wall is under the hull whichever way it is rolled, so a run is in the dust for its
+whole length. **Why shells.** The first shell's inner face is 36 u from the axis, the second 72 u, the third 108 u.
+The dust reaches one shell at rest (60 u), two from Space 3 (87 u) and three from Space 6 (114 u). Space is how deep
+a run bites, and a pilot can see the shell they are one crystal short of.
+
+The clearing shrinks with the rung (490 / 392 / 294 / 196 u), so the flues do too:
+
+| Rung | Flues | Length | Shells | Rings | Shielded rings | Danger mouths | Slabs | What the rung adds |
+|---|---|---|---|---|---|---|---|---|
+| I1 | 4 | 420 u | 1 | 36 | none | no | 720 | fly the bore in Dust mode: the whole run scores |
+| I2 | 3 | 320 u | 2 | 21 | every 4th | no | 945 | the Space 5 start (the standard ladder) reaches both shells; a shield takes two runs |
+| I3 | 2 | 260 u | 3 | 19 | every 3rd | yes | 1,140 | the third shell needs Space 6, one more than the start: the team Space crystals (the standard ladder) open it |
+| I4 | 1 | 260 u | 3 | 22 | every 2nd | yes | 660 | one flue for everybody, and Space fauna round it (the standard ladder) |
+
+A slab the dust steals turns your colour: your later runs tend it and it no longer scores for you, and a rival's
+run can destroy it. A used flue is a patchwork, which is the erosion the mode is named for. Nothing regrows; when
+the flues are spent the forest is what is left.
+
+**Rules it keeps** (Palisade's arena is the pattern): laid on every peer from a pure function of the rung, at GO;
+every slab is `Domains.Blue` with owner id `SiroccoFlues`, hostile to every team's dust
+(`StatsManager.IsFriendlyEnvironmentPrism`), so a slab destroyed scores like any hostile prism; colours are the Blue
+domain's own from the worn colour set; the prism is the lit environment prism (`SpawnablePrism.prefab` on
+`SiroccoSettings.arenaPrism`). The generator fails if an arena source mentions an input, an element scale or a
+vessel status, or if a Rampage cell's nucleus is no longer the radius the flues were sized for.
+
+**The AI flies them** (`TryFlueTarget`, steering only): to a line-up point 300 u outside the nearer mouth on the
+axis (skipped when the hull is already coming down the axis), then at a point 90 u ahead of itself on the axis until
+it is out of the far mouth, then the next flue; a leg not finished in 22 s is given up; seat N starts on flue N; a flue with fewer than 20
+slabs left for its team is skipped, and when none is left the AI flies the forest as before.
+
+## The target (2026-12-01)
+
+**60 prisms for a one-pilot team**, and 75% more for each further pilot on the largest team (105 for two, 150 for
+three; `SiroccoPrismTurnMonitor.extraPilotShare`, `SiroccoArena.TargetFor`), so a 1v1 and a 3v3 last about as long.
+One number could not do that: a team of three destroys about three times what one pilot does.
+
+The paper model it is sized on (not a measurement): the dust takes one slab a ring a shell and destroys a third of
+the plain ones. A run plus the turn to the next flue is 13 to 16 s at 67 u/s.
+
+| Rung | Slabs touched a run | Destroyed a run | A second, one pilot |
+|---|---|---|---|
+| I1 (one shell) | 36 | 12 | 0.77 |
+| I2 (two shells, a quarter shielded) | 42 | 10.7 | 0.76 |
+| I3 (two shells at Space 5; three at Space 6) | 38; 57 | 8.7; 13 | 0.66; 0.98 |
+| I4 (two shells at Space 5; three at Space 6) | 44; 66 | 7.3; 11 | 0.5; 0.7, plus the forest |
+
+At about 0.75 a second, 60 prisms is about 80 s for a person. An AI flies at 45 u/s unless the Mass-Space plan row
+lifts its throttle, and lines up less cleanly; expect 100 to 130 s in an all-AI 1v1. **Time one match a rung** and
+move the number in the End Game Conditions window (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Sirocco: the flues").
+Supply: I1's four flues hold 720 slabs, of which about half can be destroyed by first contacts and re-rolls; a 2v2
+needs 210 between the two teams.
+
 ## Verification status
 
-**Authored headless; nothing has been opened in the editor.** Proved: the generator's `--check`
-(watched failing on a mutated asset and passing once restored), the stand-down path, the clone's diff
-against its donor, and the standing out-of-editor gates. Not proved: that it plays, and the C# has
-had a syntax pass and an API-surface read but no type check.
+**Type-checked and its layout tested, not run.** The original scripts are in the open editor's
+`Assembly-CSharp.dll` (2026-12-01), so they compile in Unity. The flues, the AI's flue run and the per-pilot target
+were type-checked with Unity's own Roslyn and references outside the editor, and `DustTubesTests` (13 tests: the
+flues fit each rung's clearing, a clear bore, no flue inside another, which shells each Space level reaches, the
+ladder, the target by team size) passed in a runner outside Unity, with one negative control seen failing (an I4
+flue too long for its clearing). Neither is an editor compile or an EditMode run. Also proved: the generator's
+`--check` and the clone's diff against its donor. Not proved: that it plays.
 
 ## Known limitations
 
-- **The target is reasoned, not measured.** A pass through a cactus catches a fraction of it and
-  destroys a third of that; how many prisms a minute that is depends on how low a pilot dares fly.
-  600 is a guess at ~2-3 minutes for a two-pilot side. Play-test it.
+- **The target is a paper model, not a measurement** (section "The target"). It rests on a run taking one slab a
+  ring a shell, which nobody has seen. 600 and then 400 were guesses for the forest alone and were never reached.
 - **Charge plants are shielded** (the Charge armour law), so the dust sheds their shield first and
   takes them on a second pass.
 - **The AI's run is the DENSEST hostile stand, not the nearest.** A bot may cross the forest to

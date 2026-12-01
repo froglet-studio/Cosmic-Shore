@@ -307,8 +307,9 @@ namespace CosmicShore.ScriptableObjects
 
         /// <summary>Sirocco hostile-prism target used when <see cref="siroccoPrismTarget"/> is 0.
         /// Far under Rampage's 2000: the dust takes one prism in three it touches, where a Dolphin
-        /// cone takes hundreds at once.</summary>
-        public const int DefaultSiroccoPrismTarget = 400;
+        /// cone takes hundreds at once. What a ONE-pilot team needs: <c>SiroccoPrismTurnMonitor</c> adds a share
+        /// for each further pilot on the largest team (60 / 105 / 150). 400 until 2026-12-01 (SIROCCO.md).</summary>
+        public const int DefaultSiroccoPrismTarget = 60;
 
         /// <summary>Broadside points PER PILOT used when <see cref="broadsidePointsPerPilot"/>
         /// is 0. The mixed-fleet brawl prices a hit by its VERB (BroadsideScoringRuleSO): a round
@@ -901,8 +902,9 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Sirocco: hostile prisms (Rampage's cactus forest, rival trails, fauna bodies) a " +
                  "DOMAIN must destroy with the Scale Dust to win (race to N); your own team's " +
-                 "mass never counts. 0 = default (400).")]
-        [Min(0)] public int siroccoPrismTarget = 400;
+                 "mass never counts. What a ONE-pilot team needs; each further pilot on the largest team " +
+                 "adds a share (the monitor's Extra Pilot Share). 0 = default (60).")]
+        [Min(0)] public int siroccoPrismTarget = 60;
 
         [Tooltip("Broadside: points PER PILOT on a domain. The number a domain actually races " +
                  "to is this x (1 + 0.6 x (teamSize - 1)) - 100/160/220/280 for a 1/2/3/4 pilot " +
@@ -1018,7 +1020,7 @@ namespace CosmicShore.ScriptableObjects
         [Min(0)] public int snapHitTargetBuild = 5;
         [Min(0)] public int denBuilderRoundSecondsBuild = 150;
         [Min(0)] public int riptidePrismTargetBuild = 600;
-        [Min(0)] public int siroccoPrismTargetBuild = 400;
+        [Min(0)] public int siroccoPrismTargetBuild = 60;
         [Min(0)] public int broadsidePointsPerPilotBuild = 100;
         [Range(0, 100)] public int tandavaBreakPercentBuild = 35;
         [FormerlySerializedAs("tandavaFlamesToBreakBuild")]
