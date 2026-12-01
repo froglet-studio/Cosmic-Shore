@@ -13,7 +13,9 @@ namespace CosmicShore.Editor.QA
     /// <summary>
     /// Reads bleeding-edge for the tester's What's New window: fetches it, logs it and parses it on a worker thread
     /// so the editor never waits on the network, then hands the result to every listener on the main thread.
-    /// One read is shared by the window and the start-up greeting.
+    /// One read is shared by Source Control's What's New tab and the start-up greeting. Each read also works out
+    /// which changes the checkout already has (<see cref="TesterWhatsNewFeed.MarkCopy"/>), so Source Control asks
+    /// for a local re-read whenever a pull, a merge or a branch switch moves HEAD.
     /// </summary>
     public static class TesterWhatsNewSource
     {
@@ -22,6 +24,8 @@ namespace CosmicShore.Editor.QA
         const int FetchTimeoutMs = 60_000;
 
         static Task<Result> _running;
+        /// <summary>A read asked for while one ran: null for none, else whether it fetches.</summary>
+        static bool? _again;
 
         /// <summary>The last finished read, or null before the first one.</summary>
         public static Result Latest { get; private set; }
@@ -46,7 +50,12 @@ namespace CosmicShore.Editor.QA
         /// <summary>Starts a read unless one is running. <paramref name="fetch"/> false reads the local copy only.</summary>
         public static void Refresh(bool fetch = true)
         {
-            if (_running != null) return;
+            if (_running != null)
+            {
+                // HEAD may have moved since the running read began; read again when it ends.
+                _again = (_again ?? false) || fetch;
+                return;
+            }
             if (!FrogletGit.IsAvailable)
             {
                 Latest = new Result { ReadAt = DateTime.Now, Error = "git was not found on this computer, so the feed cannot be read." };
@@ -72,6 +81,11 @@ namespace CosmicShore.Editor.QA
                 : _running.Result;
             _running = null;
             Changed?.Invoke();
+            if (_again is { } fetch)
+            {
+                _again = null;
+                Refresh(fetch);
+            }
         }
 
         static Result Read(string root, bool fetch, IReadOnlyCollection<string> names,
@@ -87,6 +101,10 @@ namespace CosmicShore.Editor.QA
             var log = FrogletGit.RunInWithEnv(root, null, 30_000, TesterWhatsNewFeed.LogArguments(Days));
             if (!log.Ok) { r.Error = "git log failed: " + FirstLine(log.Text); return r; }
             r.Changes = TesterWhatsNewFeed.Parse(log.StdOut, names, people);
+
+            // Which of them the checkout has. A failure (no HEAD yet) leaves every card without the label.
+            var missing = FrogletGit.RunInWithEnv(root, null, 30_000, TesterWhatsNewFeed.MissingArguments);
+            if (missing.Ok) TesterWhatsNewFeed.MarkCopy(r.Changes, missing.StdOut);
 
             var remote = FrogletGit.RunInWithEnv(root, null, 10_000, "remote", "get-url", "origin");
             if (remote.Ok) r.RepoUrl = GitHubUrl(remote.StdOut.Trim());

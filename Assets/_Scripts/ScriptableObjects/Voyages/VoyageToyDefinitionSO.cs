@@ -52,6 +52,12 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The Ark escort: its worlds, its 1-9 difficulty tiers and its lines. Empty = no escort card.")]
         ArkEscortSO arkEscort;
 
+        [SerializeField, Tooltip("The rules every cell follows while the voyage scene stands (Missions, Garrett 2026-12-01): " +
+                                 "a Frenzy trips on any ONE domain's volume, the fauna spawn interval and wave size, the " +
+                                 "nucleus in its claimant's colour and the danger colour in a Frenzy. Empty = the platform " +
+                                 "rules, as in every other mode.")]
+        CosmicShore.Utility.CellRuleSetSO cellRules;
+
         [Header("Voyage - the squad")]
         [SerializeField, Range(0f, 1f), Tooltip("Element level a seat starts in its slot's element (normalized: 0.1 is one " +
                                                 "petal, 0.5 the level-5 twist). Raised to, never lowered.")]
@@ -630,6 +636,7 @@ namespace CosmicShore.ScriptableObjects
         public ArkwaySettingsSO WithArk => withArk;
         public VoyageContentSO Content => content ? content : VoyageContentSO.Load();
         public ArkEscortSO ArkEscort => arkEscort;
+        public CosmicShore.Utility.CellRuleSetSO CellRules => cellRules;
         // The map's colours are the worn colour set's (ColorTrace): the Voyage window draws them on its canvas.
         public Color RouteColor => ColorTrace.Retrace(ColorTrace.Ui, routeColor);
         public Color HereColor => ColorTrace.Retrace(ColorTrace.Ui, hereColor);

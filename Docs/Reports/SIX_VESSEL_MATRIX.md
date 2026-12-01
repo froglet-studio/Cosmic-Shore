@@ -75,7 +75,7 @@ Full audit: [`SWORDFISH_COMPLETION.md`](SWORDFISH_COMPLETION.md) section 1.
 | Mass | Mass / Dust Mode: Mass mode paints a wide wake | wake width, x5 to x20 at Mass 15 | Gilded Wake: Mass mode lays shielded prisms | wired: `SpreadWingsActionSO.cs:99` |
 | Space | Dust Reach: the dust works on prisms | capsule length | Diamond Dust: sometimes raises a super-shield on your plain mass | wired: `SkimmerScaleDustPrismEffectSO.cs:196`, `ButterflyScaleDustPrismEffect.asset` `superShieldUpgradeElement: 3` |
 | Time | Drop: hold to fall through everything | recharge, half at Time 10 | Afterburn: 3 s incorporeal with a boost after the drop | wired: `TigerMothDropActionSO.cs:156` |
-| Omni | **GAP: the map has no `omniAbilityLabel`** | - | - | the codex table calls it "Explosion" (a dust bloom), from `BUTTERFLY.md` |
+| Omni | "blooms its dust all around" (label added 2026-12-01; `AOEButterflyBloom` applies the Scale Dust to every prism its wavefront reaches and cleanses the pilot and allies) | - | - | - |
 
 All 24 upgrades are wired through `IsUpgradeActive`. None is recorded as seen working by a person in the files read.
 
@@ -136,9 +136,9 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
 | Time | Waystation (58) | 2-9 / 2-3 | ring clusters joined by Drop hops; time, golf | rings a cluster 3 / 4 / 5 / 6, mouth 56 / 50 / 44 / 40 u, longer hops; ruins at I4 | trained 2026-11-17 (151-323 s); loop step 3 still todo; **the vessel's Time is flagged for redesign** |
-| Charge | Dustup (59) | 2-9 / 2-3 | 3.2 petals shredded is one dusting; first domain to 10; golf | Dog Fight's Boneyard configs | hand-set hover hunt; not opened in the editor |
-| Mass | Tapestry (60) | 2-9 / 2-3 | most standing volume at the clock (90 s) | bare cell; crystals 24 / 16 / 10 / 6 | trained on the volume books 2026-11-21; not opened in the editor |
-| Space | Sirocco (61) | 1-9 / 2-3 | first domain to destroy 600 hostile prisms; golf | Rampage's forest: 295 / 217 / 137 / 59 plants | searched 2026-11-21, settings unchanged; the target is never reached in a 200 s 1v1 |
+| Charge | Dustup (59) | 2-9 / 2-3 | 3.2 petals shredded is one dusting; first domain to 4; golf | Dog Fight's Boneyard configs, plus the mode's petal bank: 18 / 12 / 8 / 6 elemental crystals that grow back (2026-12-01) | hand-set hover hunt, now after rivals who hold petals; compiled in Unity, not run |
+| Mass | Tapestry (60) | 2-9 / 2-3 | most standing volume at the clock (90 s) | the Loom (2026-12-01): 4 / 4 / 3 / 2 spools of neutral cloth Dust mode steals, in the bare cell; crystals 24 / 16 / 10 / 6 | trained on the volume books 2026-11-21; spool runs added 2026-12-01; compiled in Unity (the Loom type-checked outside it), not run |
+| Space | Sirocco (61) | 1-9 / 2-3 | first domain to destroy 60 hostile prisms a one-pilot team, 105 for two, 150 for three (2026-12-01, a paper model; 400 before); golf | the flues (2026-12-01): 4 / 3 / 2 / 1 dust tubes of 1 / 2 / 3 / 3 shells in the clearing of Rampage's forest (295 / 217 / 137 / 59 plants) | flue runs added 2026-12-01; compiled in Unity (the flues type-checked outside it), not run |
 
 Only the Swordfish has an AI recorded on all four elements. Only one step for these six is signed off by a person:
 the Dolphin's Time fun pass (Garrett, 2026-11-13).
@@ -179,19 +179,19 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 
 **Tiger Moth**
 1. Time redesign (Garrett, 2026-11-18): the vessel cannot be brought inside the Regatta field. Blocks Time steps 1-3.
-2. Add `omniAbilityLabel` to `TigerMoth.asset`. A game asset; Garrett's `/approve`.
-3. Open Dustup, Tapestry and Sirocco in the editor: none has been opened, and their C# has had no type check.
-4. AI for Charge (Dustup) through loop step 3. Sirocco's 600 target is never reached by the AI.
-5. Three cards say "Butterflies", one says "Tiger Moths": pick one name. Game assets; Yash's go.
+2. Done 2026-12-01: `omniAbilityLabel` added to `TigerMoth.asset` (queued for Garrett's `/approve`).
+3. Open Dustup, Tapestry and Sirocco in the editor: none has been run. Their C# is in the editor's compiled assembly; the 2026-12-01 additions (petal bank, Loom, flues) were type-checked outside the editor only.
+4. AI for Charge (Dustup) through loop step 3. Time one Sirocco match a rung against the new 60 / 105 / 150 target.
+5. Done 2026-12-01: all four cards say "Tiger Moths".
 6. Person flies abilities and upgrades, fun cards, then I1-I4.
 
 ## 4. Gaps and corrections
 
 Gaps found (not changed: they are game assets or need a decision):
 
-- `TigerMoth.asset` has no `omniAbilityLabel`.
+- Closed 2026-12-01: `TigerMoth.asset` has its `omniAbilityLabel`.
 - `ArcadeGameJoust.asset` description is "Joust joust joust".
-- `ArcadeGameDustup/Tapestry/Sirocco.asset` say "Butterflies"; `ArcadeGameWaystation.asset` says "Tiger Moths".
+- Closed 2026-12-01: all four Tiger Moth cards say "Tiger Moths".
 - `ArcadeGameSkimRace.asset` seats 1-12; `SKIMRACE.md` says 1-4 players.
 - Sparrow: the map and the codex table disagree on what Space scales and on the omni crystal.
 - Squirrel Mass: the map says the ring is "conserved prism mass"; the codex table says "danger prisms". Unconfirmed.
@@ -207,3 +207,24 @@ Docs corrected in this change:
 - `Assets/_Scripts/Controller/Arcade/RIPOSTE.md` section 5 said the Lists were not compiled by Unity; the checklist
   (`ba00cb40a1`) records that the open editor compiled them. Another session corrected it first (`d3649dd000`), so
   this change does not touch it.
+
+## 5. Test log
+
+One row per run or flight, newest last (Yash, 2026-12-01: "more thorough testing and data collecting for inspection
+and diagnosis"). A machine run is not a flight: **no vessel has been flown by a person in this log until a row says
+so.** Times are IST. Captures and flight records are in `Documents\CosmicShore Diagnostics\` (`Flights\` for the
+flight records); the after-play send puts new ones on `bugledger/<user>`.
+
+What records by itself in Play on Yash's editor, checked 2026-12-01 21:10:
+- `PerfAutoCapture` is on (no `CosmicShore.PerfAutoCapture.Off` key). Code Optimization is Debug, so it writes the
+  light record (`diag_<scene>-debug`: frame statistics, per-system timings, stuck frames, the machine block), not a
+  full capture. The newest capture on the machine before this log is 2026-11-24.
+- `HumanFlightRecorder` works (records from today 05:57). It records a match from Go to its end, so a Toybox flight
+  leaves no flight record.
+- The fun card is on. `Logs/RedConsole/` does not exist in this checkout yet.
+- "Script Changes While Playing" is "Recompile And Continue Playing": a script saved in the checkout during Play
+  recompiles under the pilot.
+
+| # | Time | Commit | What | Vessel / game / rung | Result | Frame data | Errors | Lowest free commit | Logs | Answers / changed afterwards |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 20:59-21:19 | `cbc18eb109` + 3 uncommitted Gyroid scripts | batch Unity, `verify_unity.sh --allow-dirty --filter` (Swordfish kit, ArenaSeating, the six vessels' games) | none flown | compile OK, 0 errors (21:04:28). EditMode tests: **no result**. The checkout was moved to `38ee8a0026` at 21:17:52 by another session's commit and merge while the tests ran, so the run was stopped | none (no Play) | none in the compile | 9.17 GB at 21:06 | session scratchpad `verify_six/compile.log`, `editmode.log` (machine-local) | Unity rewrote seven `Assets/_Graphics/Video/Ark/*.mp4.meta` (trailing spaces only); left as they are |

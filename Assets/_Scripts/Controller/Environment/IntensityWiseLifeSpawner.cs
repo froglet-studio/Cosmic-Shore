@@ -203,7 +203,8 @@ namespace CosmicShore.Gameplay
             host.RecordFaunaSpawn();
             while (true)
             {
-                float wait = Mathf.Max(0.05f, spawnProfile.BaseFaunaSpawnTime);
+                // The cell resolves the period (a mode's rule set may author its own interval).
+                float wait = host.ResolveFaunaSpawnPeriod(spawnProfile);
                 wait = ScaleFaunaInterval(host, wait);
                 yield return CosmicShore.Utility.WaitCache.About(wait);
 
@@ -211,8 +212,22 @@ namespace CosmicShore.Gameplay
                 if (!host.FaunaSpawningEnabled) continue;
                 if (!AllowSpawn(faunaCfg.SpawnProbability)) continue;
 
-                TrySpawnFauna(host, runtime, faunaCfg);
-                host.RecordFaunaSpawn();
+                // One creature a tick, or - under a mode's rule set - as many as keep the spawn rate across its
+                // interval, released over its window (TrySpawnFauna still honours the cap on each one).
+                int amount = host.ResolveFaunaWaveAmount(spawnProfile, 1);
+                float window = host.FaunaWaveReleaseSeconds;
+                float start = Time.time;
+                host.RecordFaunaSpawn();   // the ring restarts as the wave begins, not when its last creature lands
+                for (int i = 0; i < amount; i++)
+                {
+                    while (i > 0 && i >= CellRuleSetSO.DueBy(amount, Time.time - start, window))
+                    {
+                        yield return null;
+                        if (!host) yield break;
+                    }
+                    TrySpawnFauna(host, runtime, faunaCfg);
+                    if (i + 1 < amount && window <= 0f) yield return null;   // one a frame without a window
+                }
             }
         }
 

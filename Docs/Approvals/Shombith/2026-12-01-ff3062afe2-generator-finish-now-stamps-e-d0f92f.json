@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-01-ff3062afe2-generator-finish-now-stamps-e-d0f92f",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T00:02:51+00:00",
+  "area": "Tooling: arcade_mode_lib.py",
+  "summary": "ff3062afe2: Generator.finish now stamps each generated scene's own GlobalObjectIdHash (own_scene_hashes), so the 15 mode generators that clone a donor scene pass --check again after 2de2242710 fixed the 77 scenes; Skein's generator calls it too.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "ff3062afe"
+}

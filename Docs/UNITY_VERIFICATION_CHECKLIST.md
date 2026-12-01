@@ -65,6 +65,60 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Swordfish cards: the host can remove the AIs (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED, NOT PLAYED
+
+Spearline, Riposte, Cleave and Palisade open with 4 seats, and the seat floor was that opening count, so their AIs had
+no remove button (Garrett could not make a 3-pilot match). The floor is now `SO_ArcadeGame.FewestSeats` (2 on these
+cards). No Unity was free when this was committed (another session's player build was running), so it is not compiled.
+- [ ] The project compiles; `ArenaSeatingTests` passes (new: `FewestSeats_*`, `SwordfishCard_OpensWithFourSeats_*`).
+- [ ] Solo host, Spearline: opens with 4 seats (3 AIs); each AI shows a remove button until 2 seats are left; the last AI has none.
+- [ ] Three people, Spearline or Riposte: opens with 1 AI; the host removes it; the match starts with 3 pilots and ends normally.
+- [ ] Riposte with every pilot on one team: Start stays off with its reason (the one-team rule), also at 2 or 3 seats.
+- [ ] A card that opens with 2 (Switchback, two people): no change, no remove button on a seat the match needs.
+- [ ] The Swordfish cards' pilots line reads "2 - 4".
+
+### 🔴 Captures record the machine, and an editor in Debug still sends a light record (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED IN UNITY, NOT RUN IN EDITOR
+
+`Docs/DIAGNOSTICS.md` § "The machine block". No Unity compile ran (the editor slot was taken). What did run: the
+changed files compiled with the editor's own compiler options against `Library/ScriptAssemblies` (0 errors, with a
+negative control that fails); `MachineState.cs` and `FrameSplit.cs` compiled and run by themselves on this PC (a 3 s
+one-core spin read 97% of a core; free RAM, power plan and CPU speed matched Windows' own).
+- [ ] `unity recompile`: 0 errors. EditMode `MachineStateTests`: 12 of 12.
+- [ ] Release, Play in Menu_Main, HUD console `diag m 5`: the `.txt` has a `machine:` line with believable numbers (free RAM, the busiest other processes, the power plan, the display's Hz) and a `machine verdict:` line; the `.json` has `machine`, `machineSuspects`, and every entry of `spikes` has `playerLoopMs`, `held`.
+- [ ] Same run with a menu window opened and closed a few times (the canvas rebuild): those stuck frames read `held: game`, `playerLoopMs` close to `ms`.
+- [ ] One `unity eval "1+1"` during a `diag` run (once, never in a loop): that frame reads `held: editor`, and `machineSuspects` names an assembly compiled into the process. NOT CONFIRMED that an eval loads its code from memory; if `dynamicAssembliesLoaded` stays 0, say so here.
+- [ ] `EditorLoop` and `GC.Collect` are real recorder names in 6000.3: `editorLoopMs` and `gcMs` are not -1 in the editor. If they are, the split still works (an unrecorded loop counts as zero) but `held: editor` can never appear.
+- [ ] Debug (the bug icon), Play in Menu_Main for 4 minutes: the badge counts down to `S2-4min-debug`, a `diag_Menu_Main_S2-4min-debug_*.json` appears with no Profiler recording, and it is sent when Play stops. Back in Release the next session captures `S2-4min` as before.
+- [ ] `py Tools/Build/perf_hunt.py collect`: the Debug record is listed as invalid (never compared).
+
+### 🔴 B51: a party join that never answers gives up after 30 s (`Ys-bleeding-edge`, 2026-12-01, Yash) — COMPILED AND UNIT-TESTED IN THE EDITOR, NOT PLAYED
+
+`Docs/PartySystem/BUGS.md` B51. Compiled in the open editor (0 errors); `UgsRequestPolicyTests` 82 of 82 by
+reflection. No player build carries it, and the real hang cannot be made on demand.
+- [ ] Two players, ordinary Join and an invite accept: both still join in about 5 s, no "Couldn't join" toast.
+- [ ] Four built players pressing Join together (`mp_auto.py run --players 4 --extra "-csMpLaunch Bloomrush"`), several runs: every run either joins, or a joiner logs `[UgsRequestPolicy] party:join:<id>: no answer within 30 s` and is back on its own menu, in a solo party, with the toast.
+- [ ] After such a bounce the pilot can press Join again and get in (no "already a member").
+- [ ] Inspector: `HostConnectionDataSO` > Ugs Request Policy > Join Timeout Seconds shows 30; `PartyInviteController` > Join Failed Toast shows "Couldn't join - returned to your menu.".
+
+### 🔴 Missions cell rules: per-domain Frenzy, no healing in a Frenzy, nucleus colours, 120 s fauna (`cece/charming-darwin-50akla`, 2026-12-01, Garrett) — NOT EDITOR-VERIFIED
+
+`Assets/_SO_Assets/Toys/MissionCellRules.asset` (a `CellRuleSetSO`, on `Voyage.asset`'s `cellRules`) is laid over
+every cell while `VoyageHarbour` stands (`Cell.SetModeRules`); freestyle and arcade keep the platform rules. Verified
+here: reference compile (player + editor configs, 0 errors in changed files) and the pure rules run outside Unity (162
+assertions, negative control caught). Not run: the NUnit suite (`MissionFrenzyRulesTests`) and anything in a scene.
+
+- [ ] Run EditMode tests `MissionFrenzyRulesTests` and `CellPhaseRulesTests`: all green.
+- [ ] Voyage: lay one domain's mass in a cell until its wedge on the pause hex reaches the centre: the cell enters
+      Frenzy then (not earlier from the three domains summed). Destroy or steal it back under the exit: the Frenzy ends.
+- [ ] Voyage, Ark inside its own held nucleus during a Frenzy: no plate regrows and the HUD's healing mark is off; it
+      resumes when the Frenzy ends. Same on an Ark escort leg (the run's `RegrowOverride` path).
+- [ ] The nucleus wears the claimant's domain colour, eases between colours, turns the danger colour (Fire) and pulses
+      in a Frenzy, and returns to its authored colours unclaimed. The pause hex's timer ring turns danger and pulses with it.
+      Check in Deuteranopia and Achromatopsia: the pulse alone reads as Frenzy.
+- [ ] Fauna: the timer ring takes 120 s a lap; each wave lands over about 0.75 s (no single-frame spike in the
+      Profiler at the tick); populations stay at or under each species' MaxLivePopulation.
+- [ ] Freestyle (Toybox) after leaving a voyage: nucleus authored colours, the old fauna cadence, whole-cell Frenzy.
+
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
@@ -392,6 +446,56 @@ and beats at its joints on the CPU.
 
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
+
+## 🔴 Lobby rate limits at boot: the SDK's own refused re-read is a counted warning, and our refresh tick stays out of the SDK's second (2026-12-01, Yash, on `Ys-bleeding-edge` from `claude/lobby-red-errors-f3c760`, NOT COMPILED IN THE EDITOR, NOT RUN IN THE TEST RUNNER)
+
+**What landed.** The red wall in a development build's error console on 2026-12-01 was one
+`LobbyServiceException: request_rate_limited` (HTTP 429) that the Lobby SDK raised and logged itself, on its own
+re-read of a lobby after a change event (`LobbyChannel.ProcessEvent`). No request of ours was refused and nothing
+was lost (`Docs/PartySystem/BUGS.md` B31, the 2026-12-01 paragraph). `BenignLobbyLogFilter` now counts that one
+shape as a rate limit and shows one warning line beginning `[Lobby SDK] Rate-limited (HTTP 429)`. Editor and
+development builds only.
+
+Second commit, all builds: every session create and join of ours is marked for `LobbyReadPacer`
+(`DuringSdkSessionCallAsync`). While one is in flight the refresh tick skips its presence read and its party
+session read, and the call's end counts as a lobby read, so our next read waits 1.05 s. Two of sixteen boots that
+day had a refresh read of ours refused while the party create was in flight. Nothing waits on a call in flight, and
+a call that never ends stops counting after 8 s.
+
+**Proven without the editor.** Both assemblies compile with Unity 6000.3.17f1's Roslyn against the editor's own
+references (0 errors), after each commit. The three new `UgsRequestPolicyTests` pass on Unity's Mono outside the
+editor, and the two that plant the failure fail with the rule switched off. Four of the five new
+`PartyRefreshRecoveryTests` pass there too (with the two older pacer tests), and the fifth's scan, run on the real
+`Assets/_Scripts`, finds no unmarked session call; its negative control finds the planted one.
+`check_conditional_compilation.py` and
+`check_console_logging.py` pass. `check_agent_first.py` fails on three files this branch does not touch
+(`Fauna.cs`, `HostConnectionService.cs`, `LogControlWindow.cs` grew past their baselines on `Ys-bleeding-edge`).
+
+**Not run.** `unity_refcompile` (it cannot run on this Windows machine), an in-editor compile, the editor's Test
+Runner, any player build, any harness run (one Unity job at a time; the harness was running).
+
+**Needs the editor.**
+1. Test Runner, EditMode, filters `UgsRequestPolicyTests` and `PartyRefreshRecoveryTests`. Expect: all green,
+   including `SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429`,
+   `LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning`, `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`,
+   the three `ReadPacer_...SessionCall...` tests, `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it reads
+   `Application.dataPath`, so it has only run as a scan outside the editor) and
+   `TheSessionCallGate_FindsAnUnmarkedCall`.
+2. The next four-player harness run from a development build made with this change (the four players started
+   together, as `mp_auto.py` does). Expect: no red error console for a lobby rate limit on any player. Where the
+   collision happens, that player's log has the one `[Lobby SDK] Rate-limited` warning in place of the
+   `[Multiplayer]: Unity.Services.Lobbies.LobbyServiceException` exception, and `net_logs.py show` counts it
+   (`429s 1 (console 1)`). It happened in 1 of 16 boots on 2026-12-01, so one clean run does not prove the line;
+   the run proves nothing else broke.
+3. Any other red error still opens the console as before: in a development build's F7 console run a command that
+   fails loudly, or pull the network cable at boot. Expect: the error console opens.
+4. The same harness run, for the second commit. Expect: no `Rate limited during refresh - backing off` in the first
+   ten seconds of any player's boot; every player still converges on one presence lobby (`Converge: migrated` or
+   `on canonical`, then "host in the online list, joinable") and each joiner's "JOIN pressed" to "in the party as a
+   client" stays about 5 to 7 s, as in `r1201c`. A join that got slower by more than a second or two, or an online
+   list that fills later than before, is this change: say so.
+5. Two machines (or editor + MPPM Player 2): invite, accept, play a match, return, then one leaves. Expect: the
+   roster follows on both within a tick, as before; `net_logs.py show` reports `429s 0` and no `rate-limited` line.
 
 ## 🔴 Leak fixes: bound arcade delays and score trackers that unsubscribe on destroy (2026-11-25, Garrett, salvaged from `cece/nice-brahmagupta-ojclij` part K, NOT COMPILED IN UNITY, NOT RUN IN EDITOR)
 
@@ -1609,6 +1713,19 @@ headless: the generator `--check` (with a negative control), the `/arcadegame` �
 **First-pass tuning (not settled):** round 90 s; plant caps 36 / 30 / 24 / 18; omni 4 / 3 / 3 / 2; grazers
 6 / 9 / 12 / 15; cactus at 1.4x leaf (~32,900 volume mature); comeback 0.00003. The open question is the
 retire condition: does the garden matter against the trail (~42,000 volume a round of cruising)?
+### 🟡 Redline and Manta EditMode tests, run in Unity (2026-12-01, Yash) — ONE FIX NOT RE-RUN
+
+**Ran:** Unity 6000.3.17f1 batch mode, EditMode, on commit `1800adcfd4` (the Multiplayer session's run, 22:12 to 22:19;
+results `B:\CosmicShoreBuild\runs\2v2_1800\editmode_gate_results.xml`). The project compiled with no errors, so
+`RedlineController.Ruins.cs` (below) is now compiled in Unity. Passed: `RedlineAISteeringTests` 4/4, `RedlineCourseTests`
+15/15, `RedlineRuinsTests` 9/9, `RedlineTimeCrystalsTests` 5/5, `MantaAutopilotDriveTests` 8/8, `MantaFuseChargeTests`
+8/8, `ElementLadderTests` 4/4, `ModeGenreTests` 39/39. **Failed:** `RedlineHeatTests.Grade_boundaries` (8/9): a thread at
+exactly 0.8 x full Soar graded Clean, because the threshold product was compared at a wider precision than the float
+speed. Fixed in `RedlineHeat.Grade` (the product is cast to float first). **Not run:** Unity after that fix; nothing
+was flown; Corona and Bloomrush have no tests of their own.
+
+- [ ] EditMode `RedlineHeatTests` passes 9/9 after the fix.
+
 ### 🔴 Redline: the I4 garden ruins (`Ys-bleeding-edge`, 2026-11-24, Yash) — NOT COMPILED IN UNITY, NOT FLOWN
 
 **What landed:** `Assets/_Scripts/Controller/Arcade/REDLINE.md` section 4b. Spearline's ruins (`SpearlineRuins`, called,
@@ -26726,6 +26843,57 @@ headless), shipped course alone, seeds 1-3: card start 131 s (was 214), L5 start
       onto it and drops, then flies through the ring (not drops past or short of it).
 - [ ] Fly the Tiger Moth yourself in Waystation and Regatta: the Drop's recharge veil sweeps in about half the time a
       medium drop used to take, and Waystation's towers still read (a long hold past the lanterns still costs you).
+## Dustup: the petal bank (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+The dust takes only petals a rival holds, and at I1 nobody held any. The mode now lays a bank of elemental crystals
+through the Boneyard (18 / 12 / 8 / 6 by rung) that grow back 10 s after they are taken, and an AI hunts rivals who
+hold petals and banks a crystal when none does (`DustupController.Bank.cs`, `DUSTUP.md` "The petal bank"). Type-checked
+with Unity's Roslyn outside the editor; no editor compile, no test.
+- [ ] Dustup compiles and launches at I1 with AI: about 18 elemental crystals stand in the wreckage at GO, and a taken one is back in about 10 s.
+- [ ] I1: fly over an AI that has banked crystals, in Dust mode: its petals come to you and the score counts a dusting per 3.2 petals. Over an AI holding none, nothing is taken.
+- [ ] The AIs take crystals when nobody holds petals, and come for you once you hold some.
+- [ ] One match a rung: does a team reach 4 dustings, and in how long (aim about 90 s)? If not, the bank's size and regrow time are on `DustupSettings.asset`.
+- [ ] Two machines: both see the same crystals in the same places at GO.
+
+## Tapestry: the Loom (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+Tapestry played in a bare cell. It now lays spools, tubes of neutral cloth (4 / 4 / 3 / 2 by rung), whose slabs Dust
+mode steals onto your score when you fly down the bore; the AI makes a spool run at GO and after each 22 s of
+painting (`TapestryArena`, `DustTubes`, `TAPESTRY.md` "The Loom"). Type-checked with Unity's Roslyn and its layout
+tests run outside the editor; no editor compile or EditMode run.
+- [ ] Run `DustTubesTests` (EditMode, 13 tests).
+- [ ] Tapestry launches at I1: four spools stand round the centre at GO, in the Blue (no-team) colour, each a tube you can see down.
+- [ ] Fly down a spool in Dust mode: slabs turn your colour (stolen), some vanish, some shrink, and your standing volume jumps by about 7k a stolen slab at I1. The hull fits the bore without clipping.
+- [ ] I1, Mass mode at Mass 0: the wake is about 5 keys wide (the judge measured the narrow wake's rate at I1).
+- [ ] The AIs fly through the spools (in at one mouth, out at the other) and then paint. If they circle a mouth, `aiTubeArriveDistance` and `aiTubeLegSeconds` are on `TapestrySettings.asset`.
+- [ ] I2 to I4: is a spool run worth leaving the brush for? The model says 1.1 to 1.3 times painting.
+- [ ] Does the cell change phase at GO (the cloth is 3.5M to 6.1M of neutral volume; Barren's Frenzy threshold is 640k), and does anything visible follow from it?
+- [ ] The card's background still shows the bare cell: re-run `/cardart` once the Loom is seen.
+
+## Sirocco: the flues and the new target (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+The 400-prism target was never reached. The mode now lays flues, dust tubes with one to three shells, in the
+forest's clearing (4 / 3 / 2 / 1 by rung); the AI flies them before the forest; and the target is 60 prisms for a
+one-pilot team, 105 for two, 150 for three (`SiroccoArena`, `SiroccoPrismTurnMonitor`, `SIROCCO.md` "The flues" and
+"The target"). Type-checked with Unity's Roslyn and its layout tests run outside the editor; no editor compile or
+EditMode run. The target is a paper model.
+- [ ] Sirocco launches at I1: four flues stand in the clearing at the middle of the forest, clear of the plants, and the goal reads 60 in a 1v1.
+- [ ] Fly a flue in Dust mode: slabs along the bore are destroyed, shrunk or turn your colour, and the count rises by about 12 a run at I1.
+- [ ] I2: the dust reaches the second shell from GO (Space 5). I3: it does not reach the third until one more Space crystal.
+- [ ] Time one match a rung, 1v1 and 2v2: about 90 s? Move `siroccoPrismTarget` in FrogletTools > Game Modes > End Game Conditions if not; the share for each further pilot is `Extra Pilot Share` on the scene's `SiroccoPrismTurnMonitor`.
+- [ ] The AIs fly through the flues and move to the forest when the flues are spent.
+- [ ] I4: the single flue (232 u across with its three shells) sits inside the 196 u clearing without touching a plant, and the Space fauna do not sit in it.
+- [ ] I1 frame rate with the flues (720 more prisms on the heaviest arcade cell).
+
+## Tiger Moth cards and omni label (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT SEEN IN UNITY
+
+`TigerMoth.asset` gained `omniAbilityLabel: blooms its dust all around` (the omni crystal sets off `AOEButterflyBloom`,
+which applies the Scale Dust to every prism its wavefront reaches and cleanses the pilot and allies). The Dustup,
+Tapestry and Sirocco cards now say "Tiger Moths only", as Waystation's did, and describe the bank, the spools and
+the flues. Waystation itself is unchanged (`WAYSTATION.md` "Fun pass").
+- [ ] The configure window's controls list shows the omni line for the Tiger Moth.
+- [ ] The three cards read correctly in the Arcade grid, and none says Butterfly.
+
 ## #2203 Starling elements (2026-11-18)
 - [ ] Fly the Starling in the Toybox; collect Mass crystals to level 5+: the next Mass hand's cards read Lv 2 (Lv 3 at level 10).
 - [ ] At Mass level 5, pick a Mass card: the hand stays up for one more pick (Encore); the second pick closes it.
@@ -28166,6 +28334,19 @@ under .NET 8 outside Unity, with the feed parser also run against the real bleed
 - [ ] Close the window, then restart Unity after a new merge lands on bleeding-edge: the greeting shows once with "Show me" and "Later"; a restart with nothing new, or with only a tools merge, does not greet. Switch "Greet me when Unity opens" off in the footer: no greeting on the next start.
 - [ ] Light editor skin: the cards and text stay readable.
 
+## What's New merged into Source Control, with "In your copy" and Try it (2026-12-01, claude/project-thread-e9ayt3)
+
+The What's New window above is now the fifth tab of FrogletTools > Build > Source Control (FrogletTools > QA > What's New
+opens it there), drawn in the window's sea theme; the checks above still apply to the tab. Not run in the Unity editor:
+the reference compile (editor config) has 0 errors in the 7 changed files, and the copy-label and Try it rules passed
+under .NET 8 outside Unity.
+- [ ] FrogletTools > QA > What's New opens Source Control on the WHAT'S NEW tab; the tab's label counts the new essentials and fixes.
+- [ ] On a branch behind bleeding-edge: recent cards say "Pull to get this", older ones "In your copy", and the gold bar above the feed counts the missing ones. Press "Pull to get this" (or the bar's button): it runs Update from bleeding-edge (Pull when you are on bleeding-edge itself), and after the merge the cards turn to "In your copy" without pressing Refresh.
+- [ ] Switch branches in the Branches tab and come back: the labels follow the new checkout.
+- [ ] A card whose merge message has a "Try it:" line shows it under the title, in full.
+- [ ] Leave the tab (or close the window): the new dots clear; the start-up greeting's "Show me" opens the tab.
+- [ ] Every theme (Theme button): the cards, pills and buttons stay readable.
+
 ## Voyages shipped to bleeding-edge: the late voyages changes never run in Unity (2026-11-28, PR #2439)
 
 The last voyages PRs before this ship were checked by the reference compile only (0 errors in their files); none was
@@ -28376,3 +28557,175 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
 - [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
 - [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## The Bug Ledger's noise filter (2026-12-01)
+
+`BugLedgerNoise` makes the ledger skip errors no game change can fix (a computer's video codec, Unity's "fix the
+compiler errors" notice, the Android device tool, a dead Rider folder, the unity CLI's bridge and eval). Compiled in
+the open editor (0 errors). Its 15 cases passed against the shipped file outside Unity; the NUnit copy
+(`BugLedgerNoiseTests`) was not run in the Test Runner, because the CLI's test command needs a newer pipeline package.
+
+- [ ] Test Runner, EditMode, `BugLedgerNoiseTests`: all pass.
+- [ ] After a play session with a real game error, FrogletTools > Bug Ledger still lists that error.
+
+## Plant limbs leave a retired world the short way (2026-12-01, Ys-bleeding-edge)
+
+On the return from a match the scene-exit drain destroys every plant behind the splash. Each limb then ran its whole
+death path (renderer restored, parent and plant told), which the scene unload skips. `Spindle.GoingWithWorld` now gives
+a limb whose plant was retired with its world (`LifeForm.RetireWithWorld`) the unload's path. Before, in a built
+Release player with the Profiler on (Bloomrush I1, 90 s, about 130,000 limbs): four drain frames of 0.8-1.9 s, of
+which `Spindle.OnDestroy` 1.9 s and `Spindle.OnDisable` 0.7 s in all. Compiled in the open editor (0 errors).
+**Measured after (2026-12-01, built Release players, no Profiler, same commit with and without the change, two
+runs each):** the whole return took 14.0 and 12.9 s before, 11.2 and 10.9 s after; frames over 1 s: 6 and 5 before,
+4 and 4 after. The frames left are the menu waking, not the drain.
+
+- [ ] Play Bloomrush to the end and return to the menu: no errors, the menu's own plants grow as usual.
+- [ ] Play a second match after the return: plants grow, wither and die as before (limbs fade, crystals drop).
+- [ ] Arkway (Wanderway): a struck cell disappears with no death sounds and no leftover limbs.
+- [x] Built Release player, Bloomrush return: shorter than before (bench `Bloomrush:1:90`, numbers above).
+
+## Projectiles: the round-end double release and chain fire after teardown (2026-12-01)
+
+`SkyBurstProjectile.prefab`'s round-end listener now listens only while the round is live (it was returning rounds
+that were already resting in the pool: "Projectile already released!"). `LoadedGun.FireGun` fires nothing when the
+pools its volley comes from are gone. The game assembly was compiled outside the editor with Unity's compiler (no
+errors in the changed files); the editor was closed, so nothing was played.
+
+- [ ] Sparrow, any multiplayer mode: fire SkyBursts, let a round end. No "Projectile already released!" in the Console.
+- [ ] Same match: a SkyBurst still flying when the round ends disappears at round end.
+- [ ] Urchin: fire spikes into mass and leave the match mid-cascade. No MissingReferenceException from ProjectileChainFirePrismEffect.
+
+## Cloned game scenes carry their own network object ids (2026-12-01)
+
+77 scenes carried a donor scene's `GlobalObjectIdHash` on their in-scene Game and Cell objects (the client error
+"NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!").
+`check_network_prefab_hashes.py --fix` wrote each scene's own value; the check and its self-test pass. No host and
+client were joined afterwards.
+
+- [ ] Editor as host, a build of the same commit as client: start a game the errors came from. The client spawns in; no "hash was not found" on either side.
+- [ ] Open one fixed scene (for example MinigameBends) in the editor and save: `git diff` shows no change to a `GlobalObjectIdHash` line.
+
+## Kit labels are not laid out again on every theme repaint (2026-12-01, Ys-bleeding-edge)
+
+`KitText.Apply` wrote the role's font size on every call. On a label auto-size had shrunk, TMP's setter saw a different
+number and marked the label changed, so it was laid out again from the top. The theme sweep calls Apply on every label
+of a canvas whenever that canvas gains or loses a child. Found with a probe in a built player: in the menu's first
+frames 538 auto-sized labels were regenerated with no change to their text, colour, size or font size. Apply now leaves
+the font size alone while auto-size is on and staying on (TMP's layout starts from the base size clamped to min and
+max, so the write changed nothing it draws). **Not compiled and not measured:** the editor was closed and the build
+worktree was in use when this was committed.
+
+- [ ] The project compiles (three lines in `Assets/_Scripts/UI/Kit/KitText.cs`).
+- [ ] Menu: every label looks as before on Home, Arcade, Arena, Ark and Settings, at 1920x1080 and at a narrow window
+      (labels that shrank before still shrink to the same size).
+- [ ] Change the colour set in Settings: every label takes the new colours.
+- [ ] Built Release player: the menu's second and third frames no longer spend 0.8-0.9 s in `TMP.GenerateText`.
+
+## The Bug Ledger after a recompile during Play (2026-12-01)
+
+`BugLedger` stops filing errors once the scripts are recompiled while the game is playing, until edit mode is
+back, and does not count that run as a clean session. The editor assembly was compiled outside the editor (no
+errors in the file); the editor was closed, so the behaviour was not exercised.
+
+- [ ] In Play, save a trivial C# edit so Unity recompiles. Stop Play. FrogletTools > Bug Ledger lists no new NullReferenceException from that run.
+- [ ] Play again without recompiling and raise a real error: it is listed.
+
+## Wormhole: the frame whose far corner is at infinity (2026-12-01)
+
+`WormholeMouth.RenderExact` skips the render on a frame where `WormholeGeometry.FarCornersAreFinite` is false
+("Screen position out of view frustum"). Compiled outside the editor; the maths was run outside Unity. Not played.
+
+- [ ] Test Runner, EditMode, `WormholeGeometryTests`: all pass (two new `FarCornersAreFinite` tests).
+- [ ] Tiger Moth: drop a wormhole and fly past and through it for a few minutes. The window looks as before; no "Screen position out of view frustum" in the Console.
+
+## Three Swordfish multiplayer fixes (2026-12-01, Yash)
+
+Found by reading the code for an office session of the four Swordfish games; none was seen happening in a match.
+
+1. Riposte needs two teams: Start stays off, and refuses, while every seat is on one team (it was the Maelstrom's rule).
+2. The faster-hull rule (Riposte's strikes, the Rhino's gore, the joust hulls' hit and joust point) compares each hull's
+   OWNER speed. It read this machine's own simulation of a remote hull.
+3. A remote Swordfish's blade length and swing recovery follow the level its pilot's machine published, a level below
+   zero included. They read this machine's own drifting copy.
+
+Checked 2026-12-01, with no window (Unity 6000.3.17f1, batch mode, `Ys-bleeding-edge` 84253196f7 plus these changes):
+the whole project compiled with 0 errors (KitText 58985d4d8c included). Of 682 related EditMode tests in 49 fixtures,
+670 passed and 12 failed. Four failed on a settings path that moved on 2026-11-13 (fe45e8bb03): the three in
+`SwordfishQuickdrawTests` and one new one. Both paths are corrected, and the rerun of those two fixtures and
+`OneTeamStartRuleTests` passed 15 of 15 (0 compile errors). The other eight do not read what changed and were left as
+they are: one in `AnglerFundamentalsTests` and two in `JacksScalingTests` (they expect values from before 27d0d27847),
+and one each in `EnumIntegrityTests`, `FleetOrderTests` and `SparrowBarrelRollStickTests`, and two in
+`TouchControlsTests`. Those eight were not run without these changes. The tests cover the team rule and the level
+rule, not the replicated speed, and nothing has been played on two machines.
+
+Play these on two machines, with the same build:
+
+- [ ] Riposte, every seat on Jade: Start is off on both machines with the reason shown. Move one pilot or AI to Ruby: it comes on. The same in the Maelstrom. Spearline, Palisade and Cleave still start on one team.
+- [ ] Riposte: the guest, clearly faster, strikes the host, and the other way round, and each also strikes an AI. Each counts once. A clearly slower strike never counts.
+- [ ] Squirrel joust: a faster pilot's hit gives both the joust point and the petals, and a slower one gives neither, from host and guest.
+- [ ] Swordfish: one pilot at high Space, then robbed below zero. The other machine's copy of the blade is as long as the pilot's own, to within a petal.
+- [ ] Swordfish: swing side to side at high Time and after being robbed. The remote blade keeps the pilot's rhythm.
+- [ ] Solo and offline: the pilot's own blade length and swing feel exactly as before.
+
+## A drift keeps a tenth of its camera G (2026-12-01, cece/lucid-ptolemy-ruqqq4)
+
+Garrett: the Squirrel still shifted on screen through a drift and moved back on release; make it 10% of what it was.
+`CameraFeel` now holds the G spring's drive to `CameraFeelConfigSO.driftGShare` (0.1) while `IsDrifting`, eased in
+at 12/s and out at 4/s. Not run in Unity (cloud session): the reference compile has no errors in the changed files
+(editor config included), and a Python model of the G math gives 0.100 of the steady shift and 0.21 of the release
+snap, which the two new tests assert. `Docs/CAMERA_FEEL.md`.
+- [ ] Run `CameraFeelTests` (EditMode), the two new ones `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas` and `ADriftsEnd_SnapOntoTheNose_IsHeldToo` among them.
+- [ ] Squirrel, freestyle: hold a long drift through a turn. The hull stays nearly where it sits in the frame, and letting go does not swing it back into place. The drift rumble is unchanged.
+- [ ] Out of a drift, boosts, stops and ordinary turns still move the hull on screen as before (the G lag and the neck tilt).
+- [ ] If any of it is still too much, or too little, change `driftGShare` live on `Assets/Resources/CameraFeelConfig.asset`.
+
+## Swordfish sword camera: swings barely move the view, a held sword is centred slowly (2026-12-01, cece/youthful-cerf-974div)
+
+Garrett: the camera moved too fast when the sword swings. `billCameraPanSeconds` (SwordfishShieldSwipeConfig.asset)
+went from 0.12 s to 1.5 s, an exponential time constant (63% of the way after 1.5 s, 95% after 4.5 s). Reference
+compile: 0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Fly the Swordfish (Toybox Vessel Changer): tap the triggers quickly back and forth; the camera barely moves.
+- [ ] Hold one trigger: the sword goes to the side and the camera drifts over until it is centred, within about 4-5 s; hold both: the same with a y pan.
+- [ ] Release: the camera glides back to the home framing. If any of it feels too slow or too fast, tune `billCameraPanSeconds` on the config asset.
+
+## Android: the swipe to leave the game no longer steers, and Quit Game is back (2026-12-01, claude/project-thread-f3t9j5)
+
+Shombith: swiping down to bring out Android's bars did not work well because the game took the same finger as input;
+bring back Quit Game on mobile like PC. `SystemEdgeGuard` drops a touch that starts within
+`TouchControlProfiles.systemEdgeMillimetres` (4 mm) of the top or bottom edge, and every touch while the app has no
+focus (and any touch begun before focus came back), from touch flight, the Starling's two-finger zoom and the ability
+cards. `GameSettingsPanelController` now shows Quit Game on Android as well as desktop (still hidden on iOS and web,
+still menu-only). Reference compile: 0 errors in the changed files. Not run in Unity or on a phone (cloud session).
+- [ ] Run `SystemEdgeGuardTests` (EditMode).
+- [ ] Android, in a race: swipe down from the top edge. The vessel does not turn or lurch; the status bar appears. Swipe down again and the shade opens; close it and keep flying with no stuck stick.
+- [ ] Android: swipe up from the bottom edge (gesture navigation) to go home. The vessel does not react on the way out.
+- [ ] Thumbs that start just inside the band (about 4 mm from the top or bottom edge) still fly. If the band is too wide or too narrow, tune `systemEdgeMillimetres` on `Assets/Resources/TouchControlProfiles.asset`.
+- [ ] Android, main menu: Settings > General shows Quit Game, and it closes the app. In a match it is greyed out with the menu-only hint, as on PC.
+- [ ] iOS: Quit Game is still hidden.
+
+## Phone orientation at boot: the intro follows how the phone is held, loads hold still (2026-12-01, claude/project-thread-wr9yw4)
+
+Shombith: turning the phone between portrait and landscape is laggy, the intro scenes should follow how the phone is
+held, and turning it during heavy loading froze the game. `ScreenOrientationPolicy` now lets the boot (splash and
+sign-in) turn upright until the menu is past its own loading, and holds the screen still while the loading cover is up
+(`SceneTransitionManager` → `HoldForLoading`); the turn happens once when the cover lifts. A menu vessel's input no
+longer turns an upright screen sideways and back in one frame (`DeviceOrientationHandler` → `PilotInputStarted`).
+`SeatOrientation.NoPortraitAtBoot` is gone. The splash and sign-in canvases got an `AdaptiveCanvasScaler` with the
+menu's upright layout (`author_menu_portrait.py`). Reference compile: 0 errors in the changed files. Not run in Unity
+or on a phone (cloud session).
+- [ ] Run `OrientationTests` (EditMode), the three new ones among them.
+- [ ] Android phone held upright, launch: the splash is upright and fills the width (poster scaled, windows readable), sign-in is upright.
+- [ ] Turn the phone while the splash says loading (boot, and the load into the menu): the screen does not turn and nothing freezes; when the splash lifts it turns once to how the phone is held.
+- [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
+- [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
+- [ ] Same on iOS; on PC nothing changes.
+
+## Gyroid colony: a stand-in donor plants the site's variant (2026-12-01)
+
+A frontier site records its contributor's variant; when the contributor is gone, the stand-in donor plants the
+daughter with that variant, not its own ("INCOHERENT SEED HANDOFF" 11.06u / 22.04u). Compiled outside the editor;
+the editor was closed, so nothing was played.
+
+- [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
+- [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
+- [ ] Lattice cell (one element per config): the colony grows as before.

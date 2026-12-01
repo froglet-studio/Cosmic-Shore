@@ -13,8 +13,20 @@ namespace CosmicShore.ScriptableObjects
         [FormerlySerializedAs("Captains")]
         public List<SO_Vessel> Vessels;
 
+        [Tooltip("How many seats the launch screen OPENS with: with fewer pilots in the party, AIs fill up to it. " +
+                 "The host may then remove AIs down to FewestSeats.")]
         public int MinPlayersAllowed = 1;
         public int MaxPlayersAllowed = 2;
+
+        /// <summary>
+        /// The fewest seats a host may bring a match down to by removing AIs. <see cref="MinPlayersAllowed"/> is
+        /// what the launch screen opens with, and a card may open fuller than it needs: the four Swordfish cards
+        /// open with 4 of 4. What a match needs is a pilot for every team the card requires, and two pilots on any
+        /// card that is not solo. Never above <see cref="MinPlayersAllowed"/>.
+        /// <para>Why (2026-12-01): on a Swordfish card with three people the fourth seat's AI had no remove
+        /// button, because the floor was the opening count, so Garrett could not make it a 3-pilot match.</para>
+        /// </summary>
+        public int FewestSeats => Mathf.Min(MinPlayersAllowed, Mathf.Max(2, MinDomainsAllowed));
         [Tooltip("Minimum number of domains (teams) this mode requires. Modes that need opposing teams (e.g. Joust) set this to 2 so the lobby can never launch with every player on one domain - which would leave no opponents.")]
         [Range(1, 3)] public int MinDomainsAllowed = 1;
         [Tooltip("Maximum number of domains (teams) this mode allows. Modes with a fixed team shape (e.g. Astro League needs exactly two domains for its two goals) set this equal to MinDomainsAllowed to pin the count.")]

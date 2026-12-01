@@ -1290,7 +1290,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// Fixed period (seconds) between this cell's periodic fauna population spawns -
-        /// just BaseFaunaSpawnTime. Per the ecology redesign the spawn cadence and swarm
+        /// BaseFaunaSpawnTime, or the running mode's interval (<see cref="ResolveFaunaSpawnPeriod"/>). Per the ecology redesign the spawn cadence and swarm
         /// size are FIXED; prism count drives fauna *aggression/behavior*, not spawn rate
         /// (Docs/ECOSYSTEM.md §5). HUDs read this for the spawn-cycle ring. Returns 0 when
         /// no profile is wired (HUD treats 0 as "no cycle to show").
@@ -1301,7 +1301,7 @@ namespace CosmicShore.Gameplay
             {
                 var profile = cellConfigData ? cellConfigData.SpawnProfile : null;
                 if (!profile) return 0f;
-                return Mathf.Max(0.05f, profile.BaseFaunaSpawnTime * Mathf.Max(0.05f, RuntimeFaunaSpawnPeriodScale));
+                return Mathf.Max(0.05f, ResolveFaunaSpawnPeriod(profile) * Mathf.Max(0.05f, RuntimeFaunaSpawnPeriodScale));
             }
         }
 
@@ -1577,7 +1577,10 @@ namespace CosmicShore.Gameplay
             var thresholds = ResolveThresholds();
             // Volume is the spine: the ladder climbs on live volume; prism count is
             // only the Frenzy perf backstop inside Compute.
-            var newPhase = CellPhaseRules.Compute(LiveVolume, LiveBlockCount, phase, in thresholds);
+            // A mode's rule set may move the Frenzy rung onto the largest single domain's volume (Cell.RuleSet.cs);
+            // Restless and the count backstop keep reading the whole cell.
+            float volume = LiveVolume;
+            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), LiveBlockCount, phase, in thresholds);
 
             // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
             // ladder is unchanged - the floor can only raise the answer, never lower it,
@@ -1593,6 +1596,7 @@ namespace CosmicShore.Gameplay
                 newPhase = CellPhase.Frenzy;
 
             ApplyAuthoritativePhaseAndDomain(newPhase, DominantDomain);
+            EnsureNucleusControlTint();
         }
 
         CellPhaseThresholds ResolveThresholds()

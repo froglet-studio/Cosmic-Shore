@@ -5,14 +5,6 @@ using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
-    /// <summary>
-    /// An AI seat on an Ark escort or a voyage (<see cref="IArkEscortHost"/>): the vessel's own <see cref="AIPilot"/> flies, this
-    /// dispatches to the hull's <b>role</b> (<see cref="IArkEscortRole"/>, chosen by vessel type in
-    /// <see cref="ArkEscortRoles.Create"/>) for where to fly, what to press and how far to roam. The roles share one
-    /// <see cref="ArkEscortContext"/> the run keeps: the threats ranked, seat claims, the lane-clear test.
-    /// A hull without a role of its own flies the voyage beginner AI (<see cref="VoyageBeginnerRole"/>): its own arcade AI,
-    /// the mind picked for the voyage's work.
-    /// </summary>
     /// <summary>What a run asks of an escort seat over its role (<see cref="ArkEscortPilot.Errand"/>).</summary>
     public enum ArkEscortErrand
     {
@@ -26,6 +18,14 @@ namespace CosmicShore.Gameplay
         Goal = 3,
     }
 
+    /// <summary>
+    /// An AI seat on an Ark escort or a voyage (<see cref="IArkEscortHost"/>): the vessel's own <see cref="AIPilot"/> flies, this
+    /// dispatches to the hull's <b>role</b> (<see cref="IArkEscortRole"/>, chosen by vessel type in
+    /// <see cref="ArkEscortRoles.Create"/>) for where to fly, what to press and how far to roam. The roles share one
+    /// <see cref="ArkEscortContext"/> the run keeps: the threats ranked, seat claims, the lane-clear test.
+    /// A hull without a role of its own flies the voyage beginner AI (<see cref="VoyageBeginnerRole"/>): its own arcade AI,
+    /// the mind picked for the voyage's work.
+    /// </summary>
     public sealed class ArkEscortPilot : MonoBehaviour
     {
         /// <summary>How far from the Ark a creature counts as a threat to hunt (<c>ai.escort.guardRadius</c>).</summary>

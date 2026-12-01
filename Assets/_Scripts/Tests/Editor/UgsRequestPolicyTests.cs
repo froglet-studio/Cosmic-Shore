@@ -167,6 +167,123 @@ namespace CosmicShore.Tests
             Assert.IsFalse(UgsRequestPolicy.IsLobbyUnsubscribeAfterWireTeardown(new ObjectDisposedException("never thrown")));
         }
 
+        // ── B31, 2026-12-01: the SDK's own lobby re-read refused with a 429 ──────────────────────────
+        // The text is cut from a player log of that day (join3 of the four-player Breakwater run): the
+        // exception the SDK logged from LobbyChannel.HandleLobbyChanges, with the frames that repeat
+        // at every await removed.
+        private const string SdkRereadRefusedInAPlayer =
+            "Unity.Services.Lobbies.LobbyServiceException: request_rate_limited ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[Unity.Services.Lobbies.Models.ErrorStatus]: (429) HTTP/1.1 429 Too Many Requests\n" +
+            "  at Unity.Services.Lobbies.Http.ResponseHandler.HandleAsyncResponse (Unity.Services.Lobbies.Http.HttpClientResponse response) [0x00074] in ResponseHandler.cs:114 \n" +
+            "  at Unity.Services.Lobbies.Apis.Lobby.LobbyApiClient.GetLobbyAsync (Unity.Services.Lobbies.Lobby.GetLobbyRequest request) [0x001bf] in LobbyApi.cs:433 \n" +
+            "   --- End of inner exception stack trace ---\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.ResolveErrorWrapping (Unity.Services.Lobbies.LobbyExceptionReason reason, System.Exception exception) [0x0002e] in WrappedLobbyService.cs:632 \n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.ProcessEvent (Unity.Services.Lobbies.ILobbyChanges nextToProcess, LobbyEventCallbacks callbacks) [0x00135] in LobbyChannel.cs:202 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.HandleLobbyChanges (Unity.Services.Lobbies.ILobbyChanges changes, LobbyEventCallbacks callbacks) [0x001f7] in LobbyChannel.cs:165 ";
+
+        // The same failure as the editor's Mono spells an async frame.
+        private const string SdkRereadRefusedInTheEditor =
+            "Unity.Services.Lobbies.LobbyServiceException: request_rate_limited ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[T]: (429) HTTP/1.1 429 Too Many Requests\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService+<GetLobbyAsync>d__22.MoveNext () [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel+<ProcessEvent>d__18.MoveNext () [0x00135] in LobbyChannel.cs:202 ";
+
+        // Negative controls: the SDK's re-read failing for another reason, and a 429 on a read of ours.
+        private const string SdkRereadLobbyGone =
+            "Unity.Services.Lobbies.LobbyServiceException: lobby not found ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[Unity.Services.Lobbies.Models.ErrorStatus]: (404) HTTP/1.1 404 Not Found\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at Unity.Services.Lobbies.Internal.LobbyChannel.ProcessEvent (Unity.Services.Lobbies.ILobbyChanges nextToProcess, LobbyEventCallbacks callbacks) [0x00135] in LobbyChannel.cs:202 ";
+
+        private const string OurReadRefused =
+            "Unity.Services.Multiplayer.SessionException: request_rate_limited\n" +
+            "  at Unity.Services.Multiplayer.LobbyHandler.RefreshLobbyAsync () [0x000d1] in LobbyHandler.cs:432 \n" +
+            "  at CosmicShore.Utility.LobbyReadPacer.RefreshAsync (Unity.Services.Multiplayer.ISession session) [0x00090] in LobbyReadPacer.cs:66 ";
+
+        [Test]
+        public void SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429()
+        {
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadRefusedInAPlayer));
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadRefusedInTheEditor));
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadRateLimited("[Multiplayer]: " + SdkRereadRefusedInAPlayer));
+
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(SdkRereadLobbyGone), "a lobby that is gone stays an error");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(OurReadRefused), "a 429 on a read of ours is the policy's to handle");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(LobbyPatcher.Throw()));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(Session(SessionError.RateLimitExceeded)));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited((string)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited((Exception)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadRateLimited(string.Empty));
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Stands in for Unity's own handler behind the filter and keeps what reached it.</summary>
+        private sealed class RecordingLogHandler : UnityEngine.ILogHandler
+        {
+            public readonly List<(UnityEngine.LogType type, string text)> Lines = new();
+            public readonly List<Exception> Exceptions = new();
+
+            public void LogFormat(UnityEngine.LogType logType, UnityEngine.Object context, string format, params object[] args) =>
+                Lines.Add((logType, args is { Length: > 0 } ? string.Format(format, args) : format));
+
+            public void LogException(Exception exception, UnityEngine.Object context) => Exceptions.Add(exception);
+        }
+
+        [Test]
+        public void LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning()
+        {
+            UgsRequestTelemetry.Reset();
+            try
+            {
+                var shown  = new RecordingLogHandler();
+                var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+                // The shape the SDK's Logger produces: Debug.unityLogger.Log(LogType.Exception, "[Multiplayer]", e).
+                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadRefusedInAPlayer);
+
+                Assert.AreEqual(1, shown.Lines.Count, "one line, not the exception's stack");
+                Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type, "a refused read is a warning, as ours is");
+                Assert.AreEqual(BenignLobbyLogFilter.SdkRereadRateLimitedLine, shown.Lines[0].text);
+                StringAssert.IsMatch("(?i)rate[- ]limited", shown.Lines[0].text, "the words net_logs.py counts in a console");
+                Assert.AreEqual(0, shown.Exceptions.Count);
+                Assert.AreEqual(1, UgsRequestTelemetry.Total(UgsRequestCounter.RateLimited), "counted with every other 429");
+            }
+            finally { UgsRequestTelemetry.Reset(); }
+        }
+
+        [Test]
+        public void LobbyLogFilter_LeavesEveryOtherErrorAsItWas()
+        {
+            UgsRequestTelemetry.Reset();
+            try
+            {
+                var shown  = new RecordingLogHandler();
+                var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+                // Negative controls: the same SDK frame failing for another reason, a 429 of ours, any error.
+                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadLobbyGone);
+                filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", OurReadRefused);
+                filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", "[VesselController] something of ours broke");
+                // The rule reads errors only: the same words in a plain log line pass through.
+                filter.LogFormat(UnityEngine.LogType.Log, null, "{0}", SdkRereadRefusedInAPlayer);
+                var ours = new InvalidOperationException("ours");
+                filter.LogException(ours, null);
+
+                Assert.AreEqual(4, shown.Lines.Count);
+                Assert.AreEqual(UnityEngine.LogType.Exception, shown.Lines[0].type);
+                StringAssert.Contains("lobby not found", shown.Lines[0].text);
+                Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[1].type);
+                Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[2].type);
+                Assert.AreEqual(UnityEngine.LogType.Log, shown.Lines[3].type);
+                Assert.AreEqual(1, shown.Exceptions.Count);
+                Assert.AreSame(ours, shown.Exceptions[0]);
+                Assert.AreEqual(0, UgsRequestTelemetry.Total(UgsRequestCounter.RateLimited), "nothing here is the SDK's refused re-read");
+            }
+            finally { UgsRequestTelemetry.Reset(); }
+        }
+#endif
+
         [Test]
         public void Classify_LobbyPatcherStaleIndex_IsBenign() =>
             Assert.AreEqual(UgsFailureClass.Benign, UgsRequestPolicy.Classify(LobbyPatcher.Throw()));
@@ -699,6 +816,123 @@ namespace CosmicShore.Tests
         }
 
         #endregion
+
+        // ─────────────────────────────────────────────────────────────────────
+        // The time limit (WithDeadlineAsync) - B51, 2026-12-01: three simultaneous party joins
+        // never answered and nothing failed, so nothing recovered for 5.5 minutes.
+        // The injected delay completes at once, so "the limit passed" is the default here;
+        // PendingDelayPolicy holds the timer open for the cases where the call answers first.
+        // ─────────────────────────────────────────────────────────────────────
+
+        /// <summary>A policy whose delay stays pending until its token is cancelled; says whether that happened.</summary>
+        private UgsRequestPolicy PendingDelayPolicy(Action onTimerCancelled) =>
+            new UgsRequestPolicy(
+                _settings,
+                clock: () => _now,
+                delay: (ms, ct) =>
+                {
+                    _delays.Add(ms);
+                    var never = new UniTaskCompletionSource();
+                    ct.Register(() => { onTimerCancelled?.Invoke(); never.TrySetCanceled(ct); });
+                    return never.Task;
+                },
+                random: new Random(7));
+
+        [Test]
+        public void Deadline_AnswerAtOnce_ReturnsIt_AndStartsNoTimer()
+        {
+            var policy = NewPolicy();
+            Assert.AreEqual(5, Run(policy.WithDeadlineAsync("party:join:x", () => UniTask.FromResult(5), 30_000)));
+            Assert.IsEmpty(_delays, "a call that answers synchronously never arms the limit");
+        }
+
+        [Test]
+        public void Deadline_AnswerBeforeTheLimit_ReturnsIt_AndCancelsTheTimer()
+        {
+            bool timerCancelled = false;
+            var policy = PendingDelayPolicy(() => timerCancelled = true);
+            var gate = new UniTaskCompletionSource<int>();
+            int late = -1;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, r => late = r);
+            Assert.AreEqual(UniTaskStatus.Pending, task.Status);
+            CollectionAssert.AreEqual(new[] { 30_000 }, _delays);
+            gate.TrySetResult(7);
+            Assert.AreEqual(7, Run(task));
+            Assert.IsTrue(timerCancelled, "the limit is disarmed once the call has answered");
+            Assert.AreEqual(-1, late, "an answer in time is a result, never a late one");
+        }
+
+        [Test]
+        public void Deadline_NoAnswer_FailsTimedOut_AndALateResultIsHandedBackToUndo()
+        {
+            var policy = NewPolicy(); // its delay completes at once: the limit has passed
+            var gate = new UniTaskCompletionSource<int>();
+            int late = -1;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, r => late = r);
+            var ex = Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            StringAssert.Contains("party:join:x", ex.Message);
+            Assert.AreEqual(-1, late);
+            gate.TrySetResult(9); // the SDK answers after all
+            Assert.AreEqual(9, late, "the session nobody holds goes to the undo callback");
+        }
+
+        [Test]
+        public void Deadline_NoAnswer_ThenALateFailure_IsDropped()
+        {
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            bool lateCalled = false;
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000, _ => lateCalled = true);
+            Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            Assert.DoesNotThrow(() => gate.TrySetException(new InvalidOperationException("relay never answered")));
+            Assert.IsFalse(lateCalled);
+        }
+
+        [Test]
+        public void Deadline_FailureBeforeTheLimit_IsTheCallsOwnException()
+        {
+            var policy = PendingDelayPolicy(null);
+            var gate = new UniTaskCompletionSource<int>();
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 30_000);
+            gate.TrySetException(Session(SessionError.SessionNotFound, "lobby not found"));
+            Assert.Throws<SessionException>(() => Run(task));
+        }
+
+        [Test]
+        public void Deadline_ZeroOrLess_IsNoLimit()
+        {
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            var task = policy.WithDeadlineAsync("party:join:x", () => gate.Task, 0);
+            Assert.AreEqual(UniTaskStatus.Pending, task.Status, "with no limit the instant delay must not fail the call");
+            Assert.IsEmpty(_delays);
+            gate.TrySetResult(3);
+            Assert.AreEqual(3, Run(task));
+        }
+
+        [Test]
+        public void Deadline_TimedOut_IsFatal_SoThePolicyNeverRetriesIt()
+        {
+            Assert.AreEqual(UgsFailureClass.Fatal, UgsRequestPolicy.Classify(new UgsCallTimedOutException("party:join:x", 30_000)));
+            Assert.IsFalse(UgsRequestPolicy.IsRetryable(UgsFailureClass.Fatal));
+
+            // The shape PartySessionService.JoinByIdAsync uses: the limit INSIDE the policy's delegate.
+            var policy = NewPolicy();
+            var gate = new UniTaskCompletionSource<int>();
+            int attempts = 0;
+            var task = policy.ExecuteAsync("party:join:x",
+                () => policy.WithDeadlineAsync("party:join:x", () => { attempts++; return gate.Task; }, 30_000));
+            Assert.Throws<UgsCallTimedOutException>(() => Run(task));
+            Assert.AreEqual(1, attempts, "a second join would run beside the one still pending in the SDK");
+            CollectionAssert.AreEqual(new[] { 30_000 }, _delays, "the only wait is the limit itself: no back-off, no retry");
+            Assert.AreEqual(0, policy.InFlightCount, "the key is free for the next join");
+        }
+
+        [Test]
+        public void Deadline_JoinLimit_DefaultsToThirtySeconds()
+        {
+            Assert.AreEqual(30, new UgsRequestPolicySettings().joinTimeoutSeconds);
+        }
     }
 
     /// <summary>
