@@ -15,7 +15,9 @@ never a verdict: nothing records who opens an editor window or types a console w
     py Tools/Build/tool_census.py --tool colour_trace  # everything known about one tool, and who points at it
     py Tools/Build/tool_census.py --json out.json    # every record (the cleanup board reads this)
     py Tools/Build/tool_census.py --md out.md        # the candidates and the look list as a table
-    py Tools/Build/tool_census.py --probe            # also run each script's own --self-test (slow, opt-in)
+    py Tools/Build/tool_census.py --probe            # also run each script's own --self-test (slow, opt-in); a script
+                                                     #   that can write files is skipped unless --probe-writers, and that
+                                                     #   one only when nothing else has the checkout open
     py Tools/Build/tool_census.py --ci               # also read each workflow's last runs with gh (opt-in)
     py Tools/Build/tool_census.py --who 30           # also name the PR author who added each of the 30 weakest
     py Tools/Build/tool_census.py --self-test
@@ -82,6 +84,8 @@ SKILL_FAMILY = re.compile(r"/(?<![\w./\-]/)([a-z][a-z0-9\-]*-)<")  # "/handoff-t
 STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 REGISTER = re.compile(r'RegisterCommand\(\s*("([^"]+)"|[A-Za-z_]\w*)')
 CONST = re.compile(r'const\s+string\s+(\w+)\s*=\s*"([^"]+)"')
+# Any way a script can change a file. A self-test of such a script is never run by a plain --probe.
+WRITES = re.compile(r"""write_text|write_bytes|write_quiet|\.write\(|open\([^)\n]*["'][wax]b?\+?["']|shutil\.|os\.(?:remove|rename|replace|unlink|makedirs)|\.unlink\(|\.mkdir\(""")
 DOCSTRING = re.compile(r'^(?:\s*#[^\n]*\n|\s*\n|\s*from __future__[^\n]*\n)*\s*[rRuU]?("""|\'\'\')(.*?)\1', re.S)
 
 SHIP_GATES = ("Tools/Build/ship_gates.py", ".claude/skills/ship/gates.sh")
@@ -210,6 +214,8 @@ def discover(paths, texts):
                 t["keys"].add(name)
             src = texts.get(p, "")
             t["selftest"] = "--self-test" in src
+            # A generator writes by definition, often through a shared library its own text never shows.
+            t["writes"] = t["kind"] in ("generator", "one-shot") or bool(WRITES.search(src))
             t["check"] = '"--check"' in src or "'--check'" in src
     for upath, members in folders.items():
         if not any(m.endswith(CODE_EXT) for m in members):
@@ -497,9 +503,22 @@ def load_history(tools):
     return history
 
 
-def run_probes(tools, jobs):
-    """Run each script's own --self-test. Only scripts that declare one; nothing else is ever executed."""
-    todo = [t for t in tools if t.get("selftest") and t["where"].endswith(".py")]
+def run_probes(tools, jobs, writers=False):
+    """Run each script's own --self-test. Only scripts that declare one; nothing else is ever executed.
+
+    A script that can write files is skipped unless `writers` is set. The generators' self-tests break a real
+    asset on disk and restore it (author_jewel_wasp_assets.py, author_swordfish_assets.py and
+    author_tigermoth_assets.py rewrote eight assets that way on 2026-12-01, while a Unity run shared the
+    checkout), so a probe of those is safe only when nothing else has the checkout open.
+    """
+    todo = []
+    for t in tools:
+        if not (t.get("selftest") and t["where"].endswith(".py")):
+            continue
+        if t.get("writes") and not writers:
+            t["probe"] = {"self-test": "skipped: it can write files"}
+        else:
+            todo.append(t)
 
     def one(t):
         try:
@@ -681,6 +700,11 @@ def self_test() -> int:
     probe["probe"] = {"self-test": "fail"}
     score(tools, history, now)
     checks.append(("a failed self-test drops a band", probe["band"] == "look" and "self-test fail" in probe["flags"]))
+    writer = dict(where="x.py", selftest=True, writes=bool(WRITES.search('open(path, "w").write(text)')))
+    reader = dict(where="y.py", selftest=False, writes=bool(WRITES.search("print(open(path).read())")))
+    ran = run_probes([writer, reader], 1)
+    checks.append(("a probe never runs a script that can write files",
+                   ran == 0 and writer["writes"] and not reader["writes"] and writer["probe"]["self-test"].startswith("skipped")))
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print(("ok    " if ok else "FAIL  ") + name)
@@ -700,7 +724,11 @@ def main(argv=None) -> int:
     ap.add_argument("--tool", help="everything about one tool")
     ap.add_argument("--json", metavar="PATH", help="write every record ('-' for stdout)")
     ap.add_argument("--md", metavar="PATH", help="write the candidates and the look list as markdown")
-    ap.add_argument("--probe", action="store_true", help="run each selected script's own --self-test")
+    ap.add_argument("--probe", action="store_true",
+                    help="run each selected script's own --self-test, skipping scripts that can write files")
+    ap.add_argument("--probe-writers", action="store_true",
+                    help="with --probe: also run the self-tests of scripts that can write files. Some break and "
+                         "restore real assets, so use it only when nothing else (Unity, another session) has the checkout open")
     ap.add_argument("--jobs", type=int, default=2, help="how many self-tests at once (default 2)")
     ap.add_argument("--ci", action="store_true", help="read each workflow's last runs with gh")
     ap.add_argument("--who", type=int, default=0, metavar="N", help="name the PR author who added the N weakest")
@@ -728,7 +756,7 @@ def main(argv=None) -> int:
             rows = [t for t in rows if a.match.lower() in (t["name"] + " " + t["where"]).lower()]
         return rows
 
-    probed = run_probes(selected(list(tools.values())), a.jobs) if a.probe else 0
+    probed = run_probes(selected(list(tools.values())), a.jobs, a.probe_writers) if a.probe else 0
     if a.ci:
         read_ci(selected(list(tools.values())))
     score(tools, history, time.time())
