@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
     ///
     /// LENGTH — SPACE ALONE (Garrett, 2026-10-26: "Space alone can grow the sword, but move the camera
     /// accordingly"). The blade's world length is the Skimmer's live Space scale
-    /// (<c>Skimmer.LiveElementalScale</c>, 24 at rest → 40 at Space 10, on Rhino.prefab), eased at
+    /// (<c>Skimmer.OwnerElementalScale</c>, 24 at rest → 40 at Space 10, on Rhino.prefab), eased at
     /// <c>SpaceLengthEaseSpeed</c>, along local Y only so the authored X/Z silhouette holds. Nothing
     /// else resizes it - no energy, no surge burst. The driver sets <c>Skimmer.HasExternalScaleDriver</c>
     /// so the Skimmer's own (un-eased) write stands down: one writer. The local human pilot's camera
@@ -345,7 +345,7 @@ namespace CosmicShore.Gameplay
         void UpdateLength(float dt)
         {
             if (!_skimmer || !_skimmer.IsInitialized) return;
-            float target = Mathf.Max(0.01f, _skimmer.LiveElementalScale);
+            float target = Mathf.Max(0.01f, _skimmer.OwnerElementalScale);
             _lengthWorld = _lengthWorld < 0f
                 ? target
                 : Mathf.MoveTowards(_lengthWorld, target, config.SpaceLengthEaseSpeed * dt);

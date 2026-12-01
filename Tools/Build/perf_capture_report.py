@@ -70,6 +70,16 @@ def validity(b):
     if mj and mj > 0.2:
         rows = ", ".join(f"{r.get('caller','?')} {r.get('avgMs',0):.2f} ms" for r in (p.get("managedJobs") or [])[:4])
         out.append(f"ERROR  {mj:.2f} ms/frame of Burst jobs ran as MANAGED code ({rows}) - the Burst fix is not in effect; read the 'burst' section")
+    # The machine block (MachineState, 2026-12-01): what the computer was doing during the run, and each stuck
+    # frame split into the game's loop, the editor's loop and time neither accounts for.
+    for s in (d.get("machineSuspects") or []):
+        out.append("WARN   machine: " + s)
+    held = [s for s in (d.get("spikes") or []) if s.get("held") in ("editor", "outside")]
+    if held:
+        worst = max(held, key=lambda s: s.get("ms", 0))
+        out.append(f"WARN   {len(held)} stuck frame(s) were held outside the game's own loop (worst {worst.get('ms', 0):.0f} ms: "
+                   f"game {worst.get('playerLoopMs', 0):.0f}, editor {worst.get('editorLoopMs', 0):.0f}, "
+                   f"unaccounted {worst.get('unaccountedMs', 0):.0f}) - look at the machine or at what drives the editor, not the game")
     for n in (p.get("notes") or []):
         out.append("NOTE   prof: " + n)
     for n in (b.get("notes") or []):
@@ -256,6 +266,12 @@ def self_test():
     bad["prof"]["managedJobs"] = [{"caller": "ShellContactQueryJob", "avgMs": 1.3}]
     v = validity(bad)
     assert any("Code Optimization" in x for x in v) and any("Deep Profile" in x for x in v) and any("MANAGED" in x for x in v), v
+    sysm = json.loads(json.dumps(good))
+    sysm["diag"]["machineSuspects"] = ["free RAM 600 MB of 16000 MB: Windows is likely paging"]
+    sysm["diag"]["spikes"] = [{"ms": 1400.0, "playerLoopMs": 30.0, "editorLoopMs": 1360.0, "unaccountedMs": 10.0, "held": "editor"},
+                              {"ms": 380.0, "playerLoopMs": 378.0, "editorLoopMs": 2.0, "unaccountedMs": 0.0, "held": "game"}]
+    v = validity(sysm)
+    assert any("machine: free RAM" in x for x in v) and any("1 stuck frame(s) were held outside" in x for x in v), v
     two = json.loads(json.dumps(good)); two["cameras"] = "2 enabled | Main Camera screen depth 0 | ThirdEye 960x540 rt depth 1"
     assert any("cameras" in x for x in validity(two)), validity(two)
     ed = json.loads(json.dumps(good)); ed["editor"] = "sceneViews 0 | gameView 1920x1080 | deepProfile 0 | profileEditor 0 | profilerRecording 1"

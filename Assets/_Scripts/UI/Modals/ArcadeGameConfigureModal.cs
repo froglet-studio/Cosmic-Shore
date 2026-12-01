@@ -1119,7 +1119,7 @@ namespace CosmicShore.UI
             RefreshSeatLineup();
 
             // Every roster change (a domain pick, an AI placed or kicked) lands here, and the
-            // Maelstrom's one-team rule reads the roster.
+            // one-team rule (Maelstrom, Riposte) reads the roster.
             RefreshStartAvailability();
         }
 
@@ -2015,7 +2015,7 @@ namespace CosmicShore.UI
                 return;
             }
 
-            if (IsOneTeamMaelstrom())
+            if (IsOneTeamLobby())
             {
                 _activePanel.SetStartAvailable(false, oneTeamStartReason);
                 return;
@@ -2930,6 +2930,14 @@ namespace CosmicShore.UI
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                     "[ArcadeConfigModal] Start refused - no vessel confirmed yet.");
+                return;
+            }
+
+            // And for a mode that cannot end without an opponent: a one-team lobby never starts it.
+            if (IsOneTeamLobby())
+            {
+                CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
+                    "[ArcadeConfigModal] Start refused - every pilot is on one team.");
                 return;
             }
 

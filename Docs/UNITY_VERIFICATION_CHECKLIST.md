@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Captures record the machine, and an editor in Debug still sends a light record (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED IN UNITY, NOT RUN IN EDITOR
+
+`Docs/DIAGNOSTICS.md` § "The machine block". No Unity compile ran (the editor slot was taken). What did run: the
+changed files compiled with the editor's own compiler options against `Library/ScriptAssemblies` (0 errors, with a
+negative control that fails); `MachineState.cs` and `FrameSplit.cs` compiled and run by themselves on this PC (a 3 s
+one-core spin read 97% of a core; free RAM, power plan and CPU speed matched Windows' own).
+- [ ] `unity recompile`: 0 errors. EditMode `MachineStateTests`: 12 of 12.
+- [ ] Release, Play in Menu_Main, HUD console `diag m 5`: the `.txt` has a `machine:` line with believable numbers (free RAM, the busiest other processes, the power plan, the display's Hz) and a `machine verdict:` line; the `.json` has `machine`, `machineSuspects`, and every entry of `spikes` has `playerLoopMs`, `held`.
+- [ ] Same run with a menu window opened and closed a few times (the canvas rebuild): those stuck frames read `held: game`, `playerLoopMs` close to `ms`.
+- [ ] One `unity eval "1+1"` during a `diag` run (once, never in a loop): that frame reads `held: editor`, and `machineSuspects` names an assembly compiled into the process. NOT CONFIRMED that an eval loads its code from memory; if `dynamicAssembliesLoaded` stays 0, say so here.
+- [ ] `EditorLoop` and `GC.Collect` are real recorder names in 6000.3: `editorLoopMs` and `gcMs` are not -1 in the editor. If they are, the split still works (an unrecorded loop counts as zero) but `held: editor` can never appear.
+- [ ] Debug (the bug icon), Play in Menu_Main for 4 minutes: the badge counts down to `S2-4min-debug`, a `diag_Menu_Main_S2-4min-debug_*.json` appears with no Profiler recording, and it is sent when Play stops. Back in Release the next session captures `S2-4min` as before.
+- [ ] `py Tools/Build/perf_hunt.py collect`: the Debug record is listed as invalid (never compared).
+
+### 🔴 B51: a party join that never answers gives up after 30 s (`Ys-bleeding-edge`, 2026-12-01, Yash) — COMPILED AND UNIT-TESTED IN THE EDITOR, NOT PLAYED
+
+`Docs/PartySystem/BUGS.md` B51. Compiled in the open editor (0 errors); `UgsRequestPolicyTests` 82 of 82 by
+reflection. No player build carries it, and the real hang cannot be made on demand.
+- [ ] Two players, ordinary Join and an invite accept: both still join in about 5 s, no "Couldn't join" toast.
+- [ ] Four built players pressing Join together (`mp_auto.py run --players 4 --extra "-csMpLaunch Bloomrush"`), several runs: every run either joins, or a joiner logs `[UgsRequestPolicy] party:join:<id>: no answer within 30 s` and is back on its own menu, in a solo party, with the toast.
+- [ ] After such a bounce the pilot can press Join again and get in (no "already a member").
+- [ ] Inspector: `HostConnectionDataSO` > Ugs Request Policy > Join Timeout Seconds shows 30; `PartyInviteController` > Join Failed Toast shows "Couldn't join - returned to your menu.".
+
 ### 🔴 Missions cell rules: per-domain Frenzy, no healing in a Frenzy, nucleus colours, 120 s fauna (`cece/charming-darwin-50akla`, 2026-12-01, Garrett) — NOT EDITOR-VERIFIED
 
 `Assets/_SO_Assets/Toys/MissionCellRules.asset` (a `CellRuleSetSO`, on `Voyage.asset`'s `cellRules`) is laid over
@@ -28408,6 +28431,115 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
 - [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
 - [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## The Bug Ledger's noise filter (2026-12-01)
+
+`BugLedgerNoise` makes the ledger skip errors no game change can fix (a computer's video codec, Unity's "fix the
+compiler errors" notice, the Android device tool, a dead Rider folder, the unity CLI's bridge and eval). Compiled in
+the open editor (0 errors). Its 15 cases passed against the shipped file outside Unity; the NUnit copy
+(`BugLedgerNoiseTests`) was not run in the Test Runner, because the CLI's test command needs a newer pipeline package.
+
+- [ ] Test Runner, EditMode, `BugLedgerNoiseTests`: all pass.
+- [ ] After a play session with a real game error, FrogletTools > Bug Ledger still lists that error.
+
+## Plant limbs leave a retired world the short way (2026-12-01, Ys-bleeding-edge)
+
+On the return from a match the scene-exit drain destroys every plant behind the splash. Each limb then ran its whole
+death path (renderer restored, parent and plant told), which the scene unload skips. `Spindle.GoingWithWorld` now gives
+a limb whose plant was retired with its world (`LifeForm.RetireWithWorld`) the unload's path. Before, in a built
+Release player with the Profiler on (Bloomrush I1, 90 s, about 130,000 limbs): four drain frames of 0.8-1.9 s, of
+which `Spindle.OnDestroy` 1.9 s and `Spindle.OnDisable` 0.7 s in all. Compiled in the open editor (0 errors).
+**Measured after (2026-12-01, built Release players, no Profiler, same commit with and without the change, two
+runs each):** the whole return took 14.0 and 12.9 s before, 11.2 and 10.9 s after; frames over 1 s: 6 and 5 before,
+4 and 4 after. The frames left are the menu waking, not the drain.
+
+- [ ] Play Bloomrush to the end and return to the menu: no errors, the menu's own plants grow as usual.
+- [ ] Play a second match after the return: plants grow, wither and die as before (limbs fade, crystals drop).
+- [ ] Arkway (Wanderway): a struck cell disappears with no death sounds and no leftover limbs.
+- [x] Built Release player, Bloomrush return: shorter than before (bench `Bloomrush:1:90`, numbers above).
+
+## Projectiles: the round-end double release and chain fire after teardown (2026-12-01)
+
+`SkyBurstProjectile.prefab`'s round-end listener now listens only while the round is live (it was returning rounds
+that were already resting in the pool: "Projectile already released!"). `LoadedGun.FireGun` fires nothing when the
+pools its volley comes from are gone. The game assembly was compiled outside the editor with Unity's compiler (no
+errors in the changed files); the editor was closed, so nothing was played.
+
+- [ ] Sparrow, any multiplayer mode: fire SkyBursts, let a round end. No "Projectile already released!" in the Console.
+- [ ] Same match: a SkyBurst still flying when the round ends disappears at round end.
+- [ ] Urchin: fire spikes into mass and leave the match mid-cascade. No MissingReferenceException from ProjectileChainFirePrismEffect.
+
+## Cloned game scenes carry their own network object ids (2026-12-01)
+
+77 scenes carried a donor scene's `GlobalObjectIdHash` on their in-scene Game and Cell objects (the client error
+"NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!").
+`check_network_prefab_hashes.py --fix` wrote each scene's own value; the check and its self-test pass. No host and
+client were joined afterwards.
+
+- [ ] Editor as host, a build of the same commit as client: start a game the errors came from. The client spawns in; no "hash was not found" on either side.
+- [ ] Open one fixed scene (for example MinigameBends) in the editor and save: `git diff` shows no change to a `GlobalObjectIdHash` line.
+
+## Kit labels are not laid out again on every theme repaint (2026-12-01, Ys-bleeding-edge)
+
+`KitText.Apply` wrote the role's font size on every call. On a label auto-size had shrunk, TMP's setter saw a different
+number and marked the label changed, so it was laid out again from the top. The theme sweep calls Apply on every label
+of a canvas whenever that canvas gains or loses a child. Found with a probe in a built player: in the menu's first
+frames 538 auto-sized labels were regenerated with no change to their text, colour, size or font size. Apply now leaves
+the font size alone while auto-size is on and staying on (TMP's layout starts from the base size clamped to min and
+max, so the write changed nothing it draws). **Not compiled and not measured:** the editor was closed and the build
+worktree was in use when this was committed.
+
+- [ ] The project compiles (three lines in `Assets/_Scripts/UI/Kit/KitText.cs`).
+- [ ] Menu: every label looks as before on Home, Arcade, Arena, Ark and Settings, at 1920x1080 and at a narrow window
+      (labels that shrank before still shrink to the same size).
+- [ ] Change the colour set in Settings: every label takes the new colours.
+- [ ] Built Release player: the menu's second and third frames no longer spend 0.8-0.9 s in `TMP.GenerateText`.
+
+## The Bug Ledger after a recompile during Play (2026-12-01)
+
+`BugLedger` stops filing errors once the scripts are recompiled while the game is playing, until edit mode is
+back, and does not count that run as a clean session. The editor assembly was compiled outside the editor (no
+errors in the file); the editor was closed, so the behaviour was not exercised.
+
+- [ ] In Play, save a trivial C# edit so Unity recompiles. Stop Play. FrogletTools > Bug Ledger lists no new NullReferenceException from that run.
+- [ ] Play again without recompiling and raise a real error: it is listed.
+
+## Wormhole: the frame whose far corner is at infinity (2026-12-01)
+
+`WormholeMouth.RenderExact` skips the render on a frame where `WormholeGeometry.FarCornersAreFinite` is false
+("Screen position out of view frustum"). Compiled outside the editor; the maths was run outside Unity. Not played.
+
+- [ ] Test Runner, EditMode, `WormholeGeometryTests`: all pass (two new `FarCornersAreFinite` tests).
+- [ ] Tiger Moth: drop a wormhole and fly past and through it for a few minutes. The window looks as before; no "Screen position out of view frustum" in the Console.
+
+## Three Swordfish multiplayer fixes (2026-12-01, Yash)
+
+Found by reading the code for an office session of the four Swordfish games; none was seen happening in a match.
+
+1. Riposte needs two teams: Start stays off, and refuses, while every seat is on one team (it was the Maelstrom's rule).
+2. The faster-hull rule (Riposte's strikes, the Rhino's gore, the joust hulls' hit and joust point) compares each hull's
+   OWNER speed. It read this machine's own simulation of a remote hull.
+3. A remote Swordfish's blade length and swing recovery follow the level its pilot's machine published, a level below
+   zero included. They read this machine's own drifting copy.
+
+Checked 2026-12-01, with no window (Unity 6000.3.17f1, batch mode, `Ys-bleeding-edge` 84253196f7 plus these changes):
+the whole project compiled with 0 errors (KitText 58985d4d8c included). Of 682 related EditMode tests in 49 fixtures,
+670 passed and 12 failed. Four failed on a settings path that moved on 2026-11-13 (fe45e8bb03): the three in
+`SwordfishQuickdrawTests` and one new one. Both paths are corrected, and the rerun of those two fixtures and
+`OneTeamStartRuleTests` passed 15 of 15 (0 compile errors). The other eight do not read what changed and were left as
+they are: one in `AnglerFundamentalsTests` and two in `JacksScalingTests` (they expect values from before 27d0d27847),
+and one each in `EnumIntegrityTests`, `FleetOrderTests` and `SparrowBarrelRollStickTests`, and two in
+`TouchControlsTests`. Those eight were not run without these changes. The tests cover the team rule and the level
+rule, not the replicated speed, and nothing has been played on two machines.
+
+Play these on two machines, with the same build:
+
+- [ ] Riposte, every seat on Jade: Start is off on both machines with the reason shown. Move one pilot or AI to Ruby: it comes on. The same in the Maelstrom. Spearline, Palisade and Cleave still start on one team.
+- [ ] Riposte: the guest, clearly faster, strikes the host, and the other way round, and each also strikes an AI. Each counts once. A clearly slower strike never counts.
+- [ ] Squirrel joust: a faster pilot's hit gives both the joust point and the petals, and a slower one gives neither, from host and guest.
+- [ ] Swordfish: one pilot at high Space, then robbed below zero. The other machine's copy of the blade is as long as the pilot's own, to within a petal.
+- [ ] Swordfish: swing side to side at high Time and after being robbed. The remote blade keeps the pilot's rhythm.
+- [ ] Solo and offline: the pilot's own blade length and swing feel exactly as before.
 
 ## A drift keeps a tenth of its camera G (2026-12-01, cece/lucid-ptolemy-ruqqq4)
 

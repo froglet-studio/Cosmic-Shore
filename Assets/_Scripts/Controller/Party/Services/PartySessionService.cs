@@ -285,9 +285,17 @@ namespace CosmicShore.Gameplay
             // host, "join code not found") left us listed in the lobby, and every later join into it was refused
             // "already a member" (the four-player test of 2026-10-30). Now a failure removes us, and a stale
             // membership is cleared and the join made once more.
+            // Under a time limit (B51): the SDK's join can stay pending for good - three simultaneous joins did, for
+            // 5.5 minutes, with the host already listing all three. At the limit the join fails like any other
+            // (UgsCallTimedOutException, not retried), StaleLobbyMembership removes us from the lobby the SDK did
+            // join, and the caller's recovery returns the pilot to a solo party.
+            string joinKey     = $"party:join:{sessionId}";
+            int    joinLimitMs = Math.Max(0, _policy.Settings.joinTimeoutSeconds) * 1000;
             var session = await StaleLobbyMembership.JoinAsync(_policy, sessionId,
-                () => _policy.ExecuteAsync($"party:join:{sessionId}",
-                    async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
+                () => _policy.ExecuteAsync(joinKey,
+                    () => _policy.WithDeadlineAsync(joinKey,
+                        async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread(),
+                        joinLimitMs, LeaveLateJoin)),
                 leaveOnFailure: true, tag: "PartySessionService");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
             // Launch blocker 6: a party session made by a build that speaks another Netcode protocol (or by an old build
@@ -298,6 +306,25 @@ namespace CosmicShore.Gameplay
             ActiveSession = session;
             Attach(ActiveSession);
             CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Joined party session {ActiveSession.Id}.");
+        }
+
+        /// <summary>
+        /// A join given up at its time limit answered after all: nobody holds this session, so leave it.
+        /// </summary>
+        private void LeaveLateJoin(ISession late)
+        {
+            if (late == null || ReferenceEquals(late, ActiveSession)) return;
+            CSDebug.LogWarning($"[PartySessionService] A join given up at its time limit finished late (session {late.Id}) - leaving it.");
+            LeaveQuietlyAsync(late).Forget();
+        }
+
+        private static async UniTaskVoid LeaveQuietlyAsync(ISession session)
+        {
+            try { await session.LeaveAsync().AsMainThread(); }
+            catch (Exception e)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leaving the late session did not go through ({e.GetType().Name}): {e.Message}");
+            }
         }
 
         /// <summary>
