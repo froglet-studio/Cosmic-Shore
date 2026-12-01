@@ -165,8 +165,8 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 1. **The Mass-Space game (Garrett, 2026-12-01).** Every vessel's kit is Charge, Time and ONE Mass-Space game, so
    the Sparrow needs one where Turret Stance and the Pulsefire Cannons both score. This replaces the "no new game"
    decision recorded here earlier the same day, which is withdrawn (the `loop.json` excuse and the `/approve` entry
-   with it). Proposed in `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`: built on Wildlife Liberation's cages with a nucleus in the core; Salvo
-   becomes the Party candidate. Nothing is merged or retired until Yash says so.
+   with it). Decided by Yash the same day (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`): built on Wildlife Liberation's cages with a nucleus in the core; Salvo
+   is the Party game. Built after the Dolphin, Squirrel and Swordfish; until then both cards play as today.
 2. ~~Settle the two map questions.~~ Settled 2026-12-01 (section 1). Left for Garrett: re-cut the Space row, since
    Space below level 5 changes nothing a Sparrow pilot feels.
 3. Person flies abilities and upgrades, then the four games, one fun card each, then I1-I4. What to look for on each

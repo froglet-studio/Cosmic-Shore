@@ -1,7 +1,8 @@
 # The Sparrow's arcade kit: a plan to Garrett's direction (2026-12-01)
 
-**A plan only. Nothing here is built, merged or retired**, and nothing is until Yash says so. Dolphin, Squirrel and
-Swordfish are restructured first; the Sparrow follows their pattern. Written from the code, the assets and each
+**Decided by Yash, 2026-12-01 ("Yes, as proposed"): the Sparrow's Mass-Space game is built on Wildlife Liberation,
+and Salvo is its Party game.** The order of section 7 is part of what was agreed: Dolphin, Squirrel and Swordfish are
+restructured first and the Sparrow follows their pattern, so **nothing here is built, merged or retired yet**. Written from the code, the assets and each
 game's doc on `claude/sparrow-games-5d1f60`; nothing was flown. Section 6 lists what is a guess.
 
 ## 1. The direction (Garrett with Yash, 2026-12-01, in Yash's notes)
@@ -25,8 +26,8 @@ withdrawn from `GAME_KIT_ROSTER.md`, `SIX_VESSEL_MATRIX.md`, `loop.json` and Gar
 |---|---|---|---|---|
 | Time | Breakwater (50) | Afterburner: hold to boost, one strafing roll a press; Time 5 Elemental Ward | Yes on paper, not flown on its current ladder | Nothing now. A person's flight decides (section 3) |
 | Charge | Dog Fight (41) | Skyburst Rockets | Yes: a rocket is 10 / 20 / 30 of the 40 points, a bullet 1, and every scored hit silences | The crystals, if Garrett's one-crystal rule binds core games (section 5). The AI is loop step 3 |
-| Mass-Space | **owed.** Proposed: built on Wildlife Liberation (40) | Turret Stance (Mass) and Pulsefire Cannons (Space) | **No.** No game scores Turret Stance; Salvo and Wildlife Liberation score destruction and kills, most of it by rocket | A new rule (Brood Rush's) in Wildlife Liberation's cages (section 4) |
-| Party | later. Proposed: Salvo (44) | none | - | Nothing now |
+| Mass-Space | **owed.** Decided: built on Wildlife Liberation (40) | Turret Stance (Mass) and Pulsefire Cannons (Space) | **No.** No game scores Turret Stance; Salvo and Wildlife Liberation score destruction and kills, most of it by rocket | A new rule (Brood Rush's) in Wildlife Liberation's cages (section 4) |
+| Party | later. Decided: Salvo (44) | none | - | Nothing now |
 
 **Creator or destroyer: destroyer.** Three of the Sparrow's four abilities take mass away (the guns, the rockets,
 and a turret round hits like a bullet). It creates only from Turret Stance, where it must stop. Garrett, 2026-11-17:
@@ -72,10 +73,13 @@ to three, nine vessels. The board shows each pilot's VC (volume made) and VD (vo
   one-crystal rule that made Scurry a Party game. So Salvo is the Party candidate, as it stands today.
 
 **How both abilities score.** A turret round stays where the bullet would have died: at the end of its range (258 u
-from a cold gun) or on the first prism it meets. A round stopped by a cage bar lodges on the bar, outside the nucleus,
-and claims nothing. So the pilot either shoots a window in the bars first (Pulsefire Cannons, VD) and then posts up
-and fires mass through it (Turret Stance, VC), or flies inside. To out-hold a rival, gun their rounds out of the
-nucleus. Turret Stance stops the hull within reach of every rival, which is the risk that makes the claim cost
+from a cold gun) or, below Space 5, on the first prism it meets. **That makes the window an I1 idea only.** At I1 a
+round stopped by a cage bar lodges on the bar, outside the nucleus, and claims nothing, so the pilot fires through an
+opening, shoots a window in the bars first (Pulsefire Cannons), or flies inside. From I2 everyone starts at Space 5
+and rounds pierce, so the bars no longer stop them: range decides where the mass lands, and the bars only stop hulls.
+On every rung, to out-hold a rival, gun their rounds out of the nucleus (VD) and lay your own (Turret Stance, VC).
+**So above I1 the two abilities meet in the nucleus, not at the bars.** Whether the cages still matter enough there is
+the first thing to test when this is built (section 6). Turret Stance stops the hull within reach of every rival, which is the risk that makes the claim cost
 something. The rocket still matters without being the score: a hit silences a rival, whose rounds then stop breaking
 yours for up to 8 s.
 
@@ -87,7 +91,7 @@ by rung, as rocket ammunition (a gunned prism returns 1 % of a rack) and as food
 |---|---|---|---|
 | I1 | spheres, 251 / 179 / 79 u | hulls at rest | wide openings: post up outside the core and fire through one |
 | I2 | spheres, 180 / 144 / 60 u | Mass 5 and Space 5 start (`ElementLadder.LevelFiveIn` takes two elements) | rounds arrive shielded and pierce: one round clears a line of rival mass and still lodges at its range |
-| I3 | outer box, 87 / 103 / 48 u | team crystals, 4 a team, regrow 12 s, in the room between the middle and core cages | a reason to leave the post; flat walls to shoot through |
+| I3 | outer box, 87 / 103 / 48 u | team crystals, 4 a team, regrow 12 s, in the room between the middle and core cages. **Not laid today:** `ElementLadderCrystals` stands down on a two-element card (section 6) | a reason to leave the post; flat walls to shoot through |
 | I4 | three boxes, 67 / 38 / 19 u; danger traps in the core | the brood hatches as fierce Mass and Space creatures that hunt (PLAN ruling 8) | a core a hull (24.6 u) cannot enter without opening a bar, and a brood that comes for the post |
 
 **What goes and what stays, only on Yash's word.** Goes: Wildlife Liberation's kill count, its standing wildlife
@@ -107,16 +111,35 @@ at the centre. The Mass-Space game keeps Wildlife Liberation's one, in the nucle
 - **The floated idea** (omni crystals to reach level 5) is not planned for. If ruled in, it replaces I2's level-5
   start on all three games, and the single crystal becomes the thing every pilot fights over.
 
-## 6. What is a guess
+## 6. What was read from the code, and what is still a guess
 
-- That a claim made of lodged turret rounds is enough volume to hold a nucleus, and how many rounds it takes. Not
-  computed: a round swells 3x over its flight (6x at Mass 10) and the nucleus's size is not chosen.
-- That a turret round lodged inside the nucleus counts toward the claim at all (`Cell.DominantDomain` counts trail
-  and flora; a fired prism's bookkeeping there was not read), and whether the Sparrow's own trail counts.
+Read on 2026-12-01, after the decision (no run, no compile):
+
+- **A lodged turret round counts toward the claim.** The claim is every environment prism whose position is inside
+  the nucleus radius, summed by domain on each refresh (`PrismSpatialIndex`, the `CellNucleusEnvVolumeBySlot` sum). A
+  turret round is an ordinary prism of the shooter's domain (`FullAutoBlockShootActionExecutor`: `ChangeTeam`,
+  `Initialize`), and one stopped early is moved to where it stopped and re-filed (`NotifyPositionChanged`). The
+  Sparrow's trail counts the same way.
+- **Below Space 5 a round stops on the first prism it meets and stays there; from Space 5 it pierces to the end of its
+  range** (the same executor, `stopOnFirstPrismImpact: !piercing`). Going by that flag, the cage stops rounds at I1,
+  where its openings are widest, and not from the I2 start. A pilot knocked below Space 4 loses the pierce again
+  (`RelockBelowLevel`). Not read: whether a shielded bar or a danger trap stops a piercing round anyway.
+- **Holding is relative.** The leader is whoever has more volume inside (`Cell.DominantDomain`); one round claims
+  an empty nucleus. So the question is not how many rounds a claim takes but how fast a rival's guns remove them.
+- **A mode can set the nucleus's size** (`Cell.SetNucleusWorldRadius`, as Astro League does), so the size is one
+  number on the mode, not a new prefab.
+- **I3's team crystals are not laid on a two-element card.** `ElementLadderCrystals` returns when the card's genre
+  has a second element. Every vessel's Mass-Space game meets this, so it belongs to the shared pattern (step 2 of
+  section 7): either that component learns two elements or each mode lays its own.
+
+Still a guess:
+
 - The nucleus's size inside the 200 u core cage, and that the cage bars read as a wall to shoot through and not a
   nuisance.
-- That piercing at I2 does not make the cages stop mattering for rounds (they still stop hulls).
-- Where I3's team crystals go, and whether a two-element game lays 4 a team in all or 4 of each element.
+- How fast a claim changes hands: rounds a second in against rounds a second gunned out, at each rung.
+- That the cages still matter from I2, when piercing rounds pass their bars. They still stop hulls, but a pilot
+  within range can claim from outside, so the tighter openings of I2 to I4 may not make holding the core harder.
+- Where I3's team crystals go, and whether a team gets 4 in all or 4 of each element.
 - Salvo's hulks as exterior food and ammunition: fauna grazing a hulk was not checked.
 - That Salvo is fun enough as a Party game. Nobody has flown its new yards.
 - Every fun score in this plan is from paper. No AI time on this branch's Breakwater ladder is measured.
@@ -128,4 +151,6 @@ at the centre. The Mass-Space game keeps Wildlife Liberation's one, in the nucle
    2026-12-01 entries).
 2. The Dolphin, Squirrel and Swordfish Mass-Space games set the pattern: the rule's code, the nucleus in a custom
    arena, the card.
-3. Then the Sparrow's, through `/arcadegame`, on Yash's word: nucleus in the core cage, the rule, the ladder above.
+3. Then the Sparrow's, through `/arcadegame`: nucleus in the core cage, the rule, the ladder above. Wildlife
+   Liberation's kill count and standing roster retire with that build, and Salvo is marked Party
+   (`ModeGenre.IsParty`) in the same change, not before: until then both cards play as they do today.

@@ -11,9 +11,9 @@
 
 ## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
 
-> **Kit slot (Garrett, 2026-12-01): proposed as the base of the Sparrow's ONE Mass-Space game.** Its cages would
-> carry over as the four rungs, with a nucleus in the core and Brood Rush's rule in place of the kill count
-> (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`, section 4). Nothing is merged or retired until Yash says so, and this mode is unchanged.
+> **Kit slot (Garrett, 2026-12-01; base decided by Yash the same day): the Sparrow's ONE Mass-Space game is built
+> on this mode.** Its cages carry over as the four rungs, with a nucleus in the core and Brood Rush's rule in place of the kill count
+> (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`, section 4). That build comes after the Dolphin, Squirrel and Swordfish; until then this mode is unchanged.
 
 Read from the code, the assets and the recorded flights; nothing here was flown, and **nothing in this mode was
 changed in this pass**. Scored on the six fun dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the
