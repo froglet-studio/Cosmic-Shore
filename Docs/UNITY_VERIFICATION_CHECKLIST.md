@@ -447,6 +447,56 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 Lobby rate limits at boot: the SDK's own refused re-read is a counted warning, and our refresh tick stays out of the SDK's second (2026-12-01, Yash, branch `claude/lobby-red-errors-f3c760`, NOT COMPILED IN THE EDITOR, NOT RUN IN THE TEST RUNNER)
+
+**What landed.** The red wall in a development build's error console on 2026-12-01 was one
+`LobbyServiceException: request_rate_limited` (HTTP 429) that the Lobby SDK raised and logged itself, on its own
+re-read of a lobby after a change event (`LobbyChannel.ProcessEvent`). No request of ours was refused and nothing
+was lost (`Docs/PartySystem/BUGS.md` B31, the 2026-12-01 paragraph). `BenignLobbyLogFilter` now counts that one
+shape as a rate limit and shows one warning line beginning `[Lobby SDK] Rate-limited (HTTP 429)`. Editor and
+development builds only.
+
+Second commit, all builds: every session create and join of ours is marked for `LobbyReadPacer`
+(`DuringSdkSessionCallAsync`). While one is in flight the refresh tick skips its presence read and its party
+session read, and the call's end counts as a lobby read, so our next read waits 1.05 s. Two of sixteen boots that
+day had a refresh read of ours refused while the party create was in flight. Nothing waits on a call in flight, and
+a call that never ends stops counting after 8 s.
+
+**Proven without the editor.** Both assemblies compile with Unity 6000.3.17f1's Roslyn against the editor's own
+references (0 errors), after each commit. The three new `UgsRequestPolicyTests` pass on Unity's Mono outside the
+editor, and the two that plant the failure fail with the rule switched off. Four of the five new
+`PartyRefreshRecoveryTests` pass there too (with the two older pacer tests), and the fifth's scan, run on the real
+`Assets/_Scripts`, finds no unmarked session call; its negative control finds the planted one.
+`check_conditional_compilation.py` and
+`check_console_logging.py` pass. `check_agent_first.py` fails on three files this branch does not touch
+(`Fauna.cs`, `HostConnectionService.cs`, `LogControlWindow.cs` grew past their baselines on `Ys-bleeding-edge`).
+
+**Not run.** `unity_refcompile` (it cannot run on this Windows machine), an in-editor compile, the editor's Test
+Runner, any player build, any harness run (one Unity job at a time; the harness was running).
+
+**Needs the editor.**
+1. Test Runner, EditMode, filters `UgsRequestPolicyTests` and `PartyRefreshRecoveryTests`. Expect: all green,
+   including `SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429`,
+   `LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning`, `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`,
+   the three `ReadPacer_...SessionCall...` tests, `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it reads
+   `Application.dataPath`, so it has only run as a scan outside the editor) and
+   `TheSessionCallGate_FindsAnUnmarkedCall`.
+2. The next four-player harness run from a development build made with this change (the four players started
+   together, as `mp_auto.py` does). Expect: no red error console for a lobby rate limit on any player. Where the
+   collision happens, that player's log has the one `[Lobby SDK] Rate-limited` warning in place of the
+   `[Multiplayer]: Unity.Services.Lobbies.LobbyServiceException` exception, and `net_logs.py show` counts it
+   (`429s 1 (console 1)`). It happened in 1 of 16 boots on 2026-12-01, so one clean run does not prove the line;
+   the run proves nothing else broke.
+3. Any other red error still opens the console as before: in a development build's F7 console run a command that
+   fails loudly, or pull the network cable at boot. Expect: the error console opens.
+4. The same harness run, for the second commit. Expect: no `Rate limited during refresh - backing off` in the first
+   ten seconds of any player's boot; every player still converges on one presence lobby (`Converge: migrated` or
+   `on canonical`, then "host in the online list, joinable") and each joiner's "JOIN pressed" to "in the party as a
+   client" stays about 5 to 7 s, as in `r1201c`. A join that got slower by more than a second or two, or an online
+   list that fills later than before, is this change: say so.
+5. Two machines (or editor + MPPM Player 2): invite, accept, play a match, return, then one leaves. Expect: the
+   roster follows on both within a tick, as before; `net_logs.py show` reports `429s 0` and no `rate-limited` line.
+
 ## 🔴 Leak fixes: bound arcade delays and score trackers that unsubscribe on destroy (2026-11-25, Garrett, salvaged from `cece/nice-brahmagupta-ojclij` part K, NOT COMPILED IN UNITY, NOT RUN IN EDITOR)
 
 Four fire-and-forget delays in the arcade controllers are bound to their owner's lifetime

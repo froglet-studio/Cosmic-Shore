@@ -1760,9 +1760,9 @@ namespace CosmicShore.Gameplay
                 try
                 {
                     // A safety-poll tick reads the presence lobby and, below, the party session: two GETs that
-                    // LobbyReadPacer holds a second apart (B31), once per tick (Block 5 step 8). A push tick
-                    // reads neither.
-                    bool presenceRead = fetchFromServer;
+                    // LobbyReadPacer holds a second apart (B31), once per tick (Block 5 step 8). A push tick reads
+                    // neither, nor does a tick during a session create / join of ours: the SDK is reading (B31).
+                    bool presenceRead = fetchFromServer && !LobbyReadPacer.IsSdkSessionCallInFlight;
                     if (presenceRead)
                         await _lobbyService.RefreshAsync();
 
@@ -1830,7 +1830,7 @@ namespace CosmicShore.Gameplay
                 // fill PartyMembers with the whole match and publish "IN PARTY 4/4" for a viewer).
                 // Fetch ticks only: the party session is another lobby, with its own push (step 4).
                 if (fetchFromServer && _partySessionService.ActiveSession != null && !connectionData.IsSpectating)
-                    await RefreshPartyMembersAsync(readFromServer: true);
+                    await RefreshPartyMembersAsync(readFromServer: !LobbyReadPacer.IsSdkSessionCallInFlight);
 
                 await PublishPartyStateIfChangedAsync();
 
