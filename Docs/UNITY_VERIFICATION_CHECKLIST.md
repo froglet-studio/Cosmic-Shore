@@ -28393,8 +28393,27 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] Ready is the Ruby button with the A keycap under the middle of the screen, "The race starts when every pilot is ready." under it; then 3, 2, 1 in a filling hex and GO in green with the ring leaving it.
 - [ ] The run in to Tollmoor and every leg move at a real Ark pace (the Ark's open-water speed), the same for all three Arks.
 - [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
-- [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
-- [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+- [ ] (Replaced by round 3's standings, below.) Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
+- [ ] (Replaced by round 3's pause race map, below.) Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## Ark Race round 3: the final race screen, faster Arks, hoops that vanish (2026-12-01, claude/project-thread-1gvsfb)
+
+Not run in Unity. The reference compile (player and editor configs) has no error in the changed files; the 30 errors it
+reports are in packages it cannot fetch here (Services Multiplayer, Friends, Vivox), as on bleeding-edge. Frogma Rev 157
+picks and the plan page's final race screen (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9).
+
+- [ ] The three Arks start well apart (raceLaneSpread 2600) and their lanes never cross.
+- [ ] The Ark is clearly faster (raceSpeed 180) and surges for a moment after every hoop; she leans into turns.
+- [ ] Every hoop turns slowly; the squad's next hoop is lime; a hoop an Ark threads is gone half a second later.
+- [ ] The strip (top centre): "Leg 2 of 3 - The thicket - hoop 2 of 3", the clock, the four places, every Ark at her place with her number.
+- [ ] The standings (left): three rows in standing order, colour stripe, route, hull bar with the red out line, crystals.
+- [ ] The race map (left, under the standings) stands on its side: Tollmoor at the bottom, Gullbone at the top, every Ark where she is, "You" beside yours, your next hoop lime.
+- [ ] Each panel's tab slides it off and back; M slides all of them off, and back.
+- [ ] Near Hookwater the hold prompt shows; holding H (D-pad up, or a finger on the prompt) for a second orders the stop; the ring fills while held; "Sail on" works the same once stopped.
+- [ ] Gullbone's window clock shows under the strip while it is open.
+- [ ] The start shows "Every vessel is held at the line until GO" under Ready's hint.
+- [ ] The pause shows the race map across, the standings top left and the hoop legend; the HyperSea map is not drawn.
+- [ ] Phone: the panels and the prompt sit inside the safe area; a finger can hold the prompt.
 
 ## A drift keeps a tenth of its camera G (2026-12-01, cece/lucid-ptolemy-ruqqq4)
 

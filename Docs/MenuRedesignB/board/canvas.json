@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "ark"
+    "page": "voyages-playtest"
   },
   "pages": [
     {
@@ -2031,6 +2031,126 @@
       "h": 900,
       "page": "ark",
       "title": "Rev 156 - notes: what changes, and what stays"
+    },
+    "R157Compare.dc.html": {
+      "x": 0,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C"
+    },
+    "R157A.dc.html": {
+      "x": 2100,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)"
+    },
+    "R157B.dc.html": {
+      "x": 4200,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it"
+    },
+    "R157C.dc.html": {
+      "x": 0,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge"
+    },
+    "R157AStart.dc.html": {
+      "x": 2100,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AStart - A at the start: three Arks on the line, held, Ready"
+    },
+    "R157AGo.dc.html": {
+      "x": 4200,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGo - A at GO: the Arks launch, the first hoop lit"
+    },
+    "R157AGullfold.dc.html": {
+      "x": 0,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her"
+    },
+    "R157AHookwater.dc.html": {
+      "x": 2100,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen"
+    },
+    "R157AHit.dc.html": {
+      "x": 4200,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHit - A under attack: your hull low, a rival out"
+    },
+    "R157ABank.dc.html": {
+      "x": 0,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 ABank - A at Gullbone: the bank window"
+    },
+    "R157APause.dc.html": {
+      "x": 2100,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 APause - A paused: the race map with every Ark"
+    },
+    "R157WorldStart.dc.html": {
+      "x": 4200,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldStart - The start: the Arks spread wide, each lane its own"
+    },
+    "R157WorldHoops.dc.html": {
+      "x": 0,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone"
+    },
+    "R157WorldSpeed.dc.html": {
+      "x": 2100,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop"
+    },
+    "R157Notes.dc.html": {
+      "x": 0,
+      "y": 23900,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - notes: what each option changes and what is fixed in the world"
     }
   },
   "order": [
@@ -2272,7 +2392,22 @@
     "R156A.dc.html",
     "R156B.dc.html",
     "R156C.dc.html",
-    "R156Notes.dc.html"
+    "R156Notes.dc.html",
+    "R157Compare.dc.html",
+    "R157A.dc.html",
+    "R157B.dc.html",
+    "R157C.dc.html",
+    "R157AStart.dc.html",
+    "R157AGo.dc.html",
+    "R157AGullfold.dc.html",
+    "R157AHookwater.dc.html",
+    "R157AHit.dc.html",
+    "R157ABank.dc.html",
+    "R157APause.dc.html",
+    "R157WorldStart.dc.html",
+    "R157WorldHoops.dc.html",
+    "R157WorldSpeed.dc.html",
+    "R157Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3819,6 +3954,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark"
+    },
+    "rev157": {
+      "kind": "title1",
+      "text": "Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed",
+      "x": 0,
+      "y": 17200,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev157": {
+      "kind": "rect",
+      "x": -160,
+      "y": 17040,
+      "w": 6440,
+      "h": 7920,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
     }
   },
   "noteOrder": [
@@ -3890,6 +4049,7 @@
     "sec-rev154",
     "sec-rev155",
     "sec-rev156",
+    "sec-rev157",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3947,7 +4107,8 @@
     "rev153",
     "rev154",
     "rev155",
-    "rev156"
+    "rev156",
+    "rev157"
   ],
   "attachments": {},
   "designSystems": []

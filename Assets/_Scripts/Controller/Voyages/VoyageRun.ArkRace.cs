@@ -56,6 +56,10 @@ namespace CosmicShore.Gameplay
         readonly bool[] _raceWalled = new bool[ArkRaceRoutes.Arks];
         readonly bool[] _raceOutToasted = new bool[ArkRaceRoutes.Arks];
         readonly bool[] _raceInToasted = new bool[ArkRaceRoutes.Arks];
+        // Each Ark surges after a hoop until this time (Shombith, 2026-12-01: the Ark "too slow ... not at all interesting").
+        readonly float[] _raceSurgeUntil = new float[ArkRaceRoutes.Arks];
+        // The squad's Ark's own helm before the race's was put on her, given back when the race clears.
+        ArkHelmSettings? _raceHelmSaved;
 
         // The squad's own Ark: the hoops of the leg it sails and the next one, and the last leg it finished (a leg is
         // laid once: the corridor still aims at the cell the Ark lies anchored in, and that leg is sailed).
@@ -117,6 +121,8 @@ namespace CosmicShore.Gameplay
             _raceLateral[1] = -_def.RaceLaneSpread;
             _raceLateral[2] = _def.RaceLaneSpread;
             _raceArks[_raceYou] = ark;
+            _raceHelmSaved = ark.Helm.Settings;
+            RaceHelm(ark);
             ark.SetUnderway(false);
             if (_sea) _sea.SteerVia = RaceSteer;
 
@@ -139,6 +145,7 @@ namespace CosmicShore.Gameplay
             var rival = Ark.Create(_root, at, Quaternion.LookRotation(squad.Forward, Vector3.up));
             _raceArks[index] = rival;
             rival.UseModel(_arkCfg.ArkModel, ToyFactory.Theme(_context));
+            RaceHelm(rival);
             try
             {
                 await rival.LayHullAsync(_arkCfg.PrismPrefab, _arkRace.Arks[index].Domain,
@@ -150,6 +157,56 @@ namespace CosmicShore.Gameplay
             }
             if (rival) rival.SetUnderway(false);
         }
+
+        /// <summary>
+        /// The race's helm on <paramref name="ark"/> (Shombith, 2026-12-01: "the ark is still too slow and their movement is
+        /// not at all interesting to see"): she launches off the line and out of every stop at
+        /// <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceLaunch"/>, swings her bow up to its turn rate and banks up to
+        /// its bank into every hoop's bend. Her weave, swell and flinch stay her model's.
+        /// </summary>
+        void RaceHelm(Ark ark)
+        {
+            if (!ark || !_def) return;
+            var s = ark.Helm.Settings;
+            s.Acceleration = _def.RaceLaunch;
+            s.Jerk = Mathf.Max(s.Jerk, _def.RaceLaunch * 2f);
+            s.SpeedResponse = Mathf.Min(s.SpeedResponse, 0.8f);
+            s.MaxTurnRate = _def.RaceTurnRate;
+            s.TurnAcceleration = Mathf.Max(s.TurnAcceleration, _def.RaceTurnRate * 1.5f);
+            s.MaxBank = _def.RaceBank;
+            ark.Helm.Use(s);
+        }
+
+        /// <summary>The speed for an Ark at <paramref name="pace"/>: the race's, or the surge's for a while after a hoop.</summary>
+        float RaceSpeedFor(int ark, float pace)
+        {
+            float v = RaceSpeed * Mathf.Max(0.1f, pace);
+            if (_def && _def.RaceSurgeSpeed > 0f && Time.time < _raceSurgeUntil[ark])
+                v = Mathf.Max(v, _def.RaceSurgeSpeed * Mathf.Max(0.1f, pace));
+            return Mathf.Max(1f, v);
+        }
+
+        /// <summary>Ark <paramref name="ark"/> threaded her hoop <paramref name="index"/> of the leg: it goes (as Regatta's and
+        /// the arcade time games' do), she surges, and the squad's own next hoop lights lime.</summary>
+        void ThreadedHoop(int ark, int index)
+        {
+            var rings = _raceRingsOf[ark];
+            if (index >= 0 && index < rings.Count && rings[index]) rings[index].Retire(_def ? _def.RaceHoopRetire : 0.5f);
+            if (_def && _def.RaceSurgeSeconds > 0f) _raceSurgeUntil[ark] = Time.time + _def.RaceSurgeSeconds;
+            if (ark == _raceYou) LightNextHoop(index + 1);
+        }
+
+        /// <summary>The squad's hoop <paramref name="index"/> goes lime (Regatta's next ring), every other one its colour.</summary>
+        void LightNextHoop(int index)
+        {
+            var rings = _raceRingsOf[_raceYou];
+            for (int k = 0; k < rings.Count; k++)
+                if (rings[k]) rings[k].SetIsNextForLocalPilot(k == index);
+        }
+
+        /// <summary>The way a lane's bends turn: away from the centre line (the centre lane's to its right), so no two lanes'
+        /// hoops lean toward each other.</summary>
+        float Outward(int ark) => _raceLateral[ark] < 0f ? -1f : 1f;
 
         /// <summary>The side a lane lies to, square to <paramref name="along"/> and level.</summary>
         static Vector3 RaceSide(Vector3 along)
@@ -181,6 +238,7 @@ namespace CosmicShore.Gameplay
         {
             get
             {
+                if (_def && _def.RaceSpeed > 0f) return _def.RaceSpeed;
                 float speed = _baseArkSpeed > 0f ? _baseArkSpeed : _arkCfg?.ArkSpeed ?? 20f;
                 return Mathf.Max(1f, speed * Mathf.Max(1f, _arkCfg?.ArkCruiseSpeedFactor ?? 1f));
             }
@@ -192,8 +250,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A route's three hoops on the leg from <paramref name="a"/> to <paramref name="b"/> (each a cell's
         /// centre, or an Ark's place in it on its lane): a quarter, a half and three quarters of the way, off the lane by
-        /// the route's shape (<see cref="ArkRaceRoutes.HoopSide"/>) times its bend. The same for every Ark.</summary>
-        void LayHoops(ArkRaceRoute route, Vector3 a, Vector3 b, List<Vector3> into)
+        /// the route's shape (<see cref="ArkRaceRoutes.HoopSide"/>) times its bend, turned <paramref name="outward"/> (+1 to
+        /// the right of the course, -1 to the left). The same for every Ark.</summary>
+        void LayHoops(ArkRaceRoute route, Vector3 a, Vector3 b, List<Vector3> into, float outward)
         {
             into.Clear();
             Vector3 along = b - a;
@@ -202,7 +261,7 @@ namespace CosmicShore.Gameplay
             Vector3 side = RaceSide(along / length);
             float bend = _def.RaceBend(route);
             for (int k = 0; k < ArkRaceRoutes.HoopsPerLeg; k++)
-                into.Add(a + along * ArkRaceRoutes.HoopAlong(k) + side * (bend * ArkRaceRoutes.HoopSide(route, k)));
+                into.Add(a + along * ArkRaceRoutes.HoopAlong(k) + side * (outward * bend * ArkRaceRoutes.HoopSide(route, k)));
         }
 
         /// <summary>Ark <paramref name="ark"/>'s rings for a course, in its colour, each facing the way the course runs
@@ -222,8 +281,13 @@ namespace CosmicShore.Gameplay
                 go.transform.SetParent(_root, false);
                 var ring = go.AddComponent<RaceGateRing>();
                 ring.Build(k, new RaceGate(course[k], axis, HoopRadius), theme, 0.6f, null, domain);
+                // The hoops turn round their mouths, each the other way from the last (Shombith, 2026-12-01).
+                var visual = go.transform.Find("Visual");
+                if (visual && _def && _def.RaceHoopSpin > 0f)
+                    visual.gameObject.AddComponent<RaceHoopSpin>().DegreesPerSecond = k % 2 == 0 ? _def.RaceHoopSpin : -_def.RaceHoopSpin;
                 rings.Add(ring);
             }
+            if (ark == _raceYou) LightNextHoop(0);
         }
 
         /// <summary>Ark <paramref name="ark"/>'s rings wither away (it reached the cell they led to).</summary>
@@ -251,7 +315,7 @@ namespace CosmicShore.Gameplay
             if (!ArkRaceOn || !_arkRace.Moving || !_def) return null;
             int targetIndex = LegCell(out _) - 1;   // the cell the corridor sails for, from 0
             int leg = targetIndex - 1;
-            float speed = Mathf.Max(1f, RaceSpeed * Mathf.Max(0.1f, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull)));
+            float speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
             // The run in to Tollmoor (the other two sail theirs at the same speed), and the cell she lies in once a leg is
             // done: straight for the centre.
             if (targetIndex <= 0 || leg <= _ownLegDone || leg >= ArkRaceRoutes.Legs) return (target, speed);
@@ -261,8 +325,10 @@ namespace CosmicShore.Gameplay
                 Vector3 from = _ownHoopNext == 0 ? RaceCentre(leg) : _ownHoops[_ownHoopNext - 1];
                 Vector3 next = _ownHoopNext + 1 < _ownHoops.Count ? _ownHoops[_ownHoopNext + 1] : target;
                 if (!PassedHoop(arkAt, _ownHoops[_ownHoopNext], from, next)) break;
+                ThreadedHoop(_raceYou, _ownHoopNext);
                 _ownHoopNext++;
             }
+            speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
             return (_ownHoopNext < _ownHoops.Count ? _ownHoops[_ownHoopNext] : target, speed);
         }
 
@@ -273,7 +339,7 @@ namespace CosmicShore.Gameplay
             _ownHoopLeg = leg;
             _ownHoopNext = 0;
             var route = _arkRace.RouteOf(_raceYou, leg);
-            LayHoops(route, from, to, _ownHoops);
+            LayHoops(route, from, to, _ownHoops, Outward(_raceYou));
             RaiseRings(_raceYou, _ownHoops, from, to);
             if (route == ArkRaceRoute.Thicket) PlantThicket(_ownHoops, from, to, leg);
             if (Lines == null) return;
@@ -528,7 +594,7 @@ namespace CosmicShore.Gameplay
                 Vector3 a = c0 + RaceSide(c1 - c0) * _raceLateral[i];
                 Vector3 b = c1 + RaceSide(c1 - c0) * _raceLateral[i];
                 var route = _arkRace.RouteOf(i, e.Leg);
-                LayHoops(route, a, b, _raceCourse[i]);
+                LayHoops(route, a, b, _raceCourse[i], Outward(i));
                 RaiseRings(i, _raceCourse[i], a, b);
                 _raceCourse[i].Add(b);
                 if (e.Leg == 0) _raceCourse[i].Insert(0, a);
@@ -547,14 +613,20 @@ namespace CosmicShore.Gameplay
             if (n < course.Count - 1)
             {
                 Vector3 from = n == 0 ? c0n : course[n - 1];
-                if (PassedHoop(at, course[n], from, course[n + 1])) _raceNext[i] = ++n;
+                if (PassedHoop(at, course[n], from, course[n + 1]))
+                {
+                    // The first leg's course opens with the run in to her place in Tollmoor, before the hoops.
+                    int hoop = e.Leg == 0 ? n - 1 : n;
+                    if (hoop >= 0) ThreadedHoop(i, hoop);
+                    _raceNext[i] = ++n;
+                }
             }
             else if ((at - course[n]).sqrMagnitude <= _def.RaceArriveRadius * _def.RaceArriveRadius)
             {
                 ArriveRaceArk(i, e.Leg + 1);
                 return;
             }
-            float v = Mathf.Max(1f, RaceSpeed * pace);
+            float v = RaceSpeedFor(i, pace);
             ark.SetSpeedProfile(v, v, 0f);
             ark.SetDestination(course[n]);
             if (!ark.IsUnderway) ark.SetUnderway(true);
@@ -861,6 +933,9 @@ namespace CosmicShore.Gameplay
                 _raceInToasted[i] = false;
             }
             if (_sea) _sea.SteerVia = null;
+            if (_raceHelmSaved is { } helm && Ark) Ark.Helm.Use(helm);
+            _raceHelmSaved = null;
+            System.Array.Clear(_raceSurgeUntil, 0, _raceSurgeUntil.Length);
             _ownHoops.Clear();
             _ownHoopLeg = -1;
             _ownHoopNext = 0;
@@ -892,6 +967,7 @@ namespace CosmicShore.Gameplay
                 Hold = i == _raceYou ? _raid.Total : e.Hold,
                 Where = RaceWhere(i, job),
                 Progress = RaceProgress(i),
+                Route = RaceRouteWord(i),
             };
         }
 
@@ -958,6 +1034,7 @@ namespace CosmicShore.Gameplay
                 if (k < _raceFixes.Length) _raceFixes[k] = RaceFix(standings[k].Index, job);
             }
             objective.RaceStandings = _raceFixes;
+            FillRaceStrip(ref objective);
             var e = _arkRace.Arks[_raceYou];
             string hold = _raid.Total.ToString();
             objective.RaceThreat = false;

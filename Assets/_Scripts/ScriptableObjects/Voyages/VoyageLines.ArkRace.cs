@@ -151,5 +151,59 @@ namespace CosmicShore.ScriptableObjects
         public string ScoreRaceAgain = "Race again";
         [Tooltip("Ark Race: under Race again.")]
         public string ScoreRaceAgainLine = "The routes dealt again";
+        [Tooltip("Ark Race: the race strip before GO: the first leg's routes.")]
+        public string RaceStripStart = "Leg 1 - {route} for you, {other1} and {other2} for them";
+        [Tooltip("Ark Race: the race strip while the Arks run in to the start.")]
+        public string RaceStripRunIn = "To {place} - the start";
+        [Tooltip("Ark Race: the race strip on a leg.")]
+        public string RaceStripLeg = "Leg {leg} of 3 - {route} - hoop {hoop} of 3";
+        [Tooltip("Ark Race: the race strip in Gullfold's stop.")]
+        public string RaceStripStop = "{place} - every Ark stops one minute";
+        [Tooltip("Ark Race: the race strip while stopped at Hookwater.")]
+        public string RaceStripAnchored = "Stopped at {place}";
+        [Tooltip("Ark Race: the race strip after the last hoop before Hookwater.")]
+        public string RaceStripHookwater = "{place} ahead - stop or sail through";
+        [Tooltip("Ark Race: the race strip once Gullbone's window is open.")]
+        public string RaceStripBank = "{place} - one minute to bank";
+        [Tooltip("Ark Race: the race strip once your Ark is out.")]
+        public string RaceStripOut = "Out of the race";
+        [Tooltip("Ark Race: the race map panel's title.")]
+        public string RaceMapTitle = "Race map";
+        [Tooltip("Ark Race: beside your Ark on the race map.")]
+        public string RaceMapYou = "You";
+        [Tooltip("Ark Race: the orders panel's title.")]
+        public string RaceOrdersTitle = "Orders";
+        [Tooltip("Ark Race: the key that gives the race's order (held; D-pad up on a pad).")]
+        public string RaceOrderKey = "H";
+        [Tooltip("Ark Race: the key that slides the race panels off and back.")]
+        public string RacePanelsKey = "M";
+        [Tooltip("Ark Race: the orders row for the panels key.")]
+        public string RacePanelsHide = "Hide the race panels";
+        [Tooltip("Ark Race: the pause key on the orders panel.")]
+        public string RaceMenuKey = "Menu";
+        [Tooltip("Ark Race: the orders row for the pause key.")]
+        public string RaceMenuOrders = "Race map and orders";
+        [Tooltip("Ark Race: the hold prompt after the last hoop before Hookwater.")]
+        public string RaceHoldStop = "Hold to stop at {place}";
+        [Tooltip("Ark Race: under the hold prompt to stop.")]
+        public string RaceHoldStopLine = "Do nothing and she sails straight through";
+        [Tooltip("Ark Race: the hold prompt once ordered to stop.")]
+        public string RaceHoldCancel = "Hold to sail through {place}";
+        [Tooltip("Ark Race: under the hold prompt to cancel the stop.")]
+        public string RaceHoldCancelLine = "She stops in {place} and heals while your squad holds the nucleus";
+        [Tooltip("Ark Race: the hold prompt while stopped at Hookwater.")]
+        public string RaceHoldSailOn = "Hold to sail on";
+        [Tooltip("Ark Race: under the hold prompt to sail on.")]
+        public string RaceHoldSailOnLine = "She heals in {place} while your squad holds the nucleus";
+        [Tooltip("Ark Race: over the bank window's clock at the top.")]
+        public string RaceBankKicker = "Window shuts in";
+        [Tooltip("Ark Race: under the Ready button.")]
+        public string RaceHeldLine = "Every vessel is held at the line until GO";
+        [Tooltip("Ark Race: the pause menu's race map legend, the lime hoop.")]
+        public string RaceLegendNext = "Your next hoop";
+        [Tooltip("Ark Race: the pause menu's race map legend, the hoops ahead.")]
+        public string RaceLegendHoops = "Hoops still to sail";
+        [Tooltip("Ark Race: the pause menu's race map legend, the hoops behind.")]
+        public string RaceLegendPassed = "Passed hoops are gone";
     }
 }

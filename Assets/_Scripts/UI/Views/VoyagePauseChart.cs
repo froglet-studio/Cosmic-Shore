@@ -26,7 +26,7 @@ namespace CosmicShore.UI
     /// Resume, Settings and Leave, so pausing and leaving behave exactly as they do everywhere else. Every word is
     /// <see cref="VoyageLines"/>' Pause* and Chart* lines.</para>
     /// </summary>
-    public sealed class VoyagePauseChart : MonoBehaviour, IPauseMenuStage
+    public sealed partial class VoyagePauseChart : MonoBehaviour, IPauseMenuStage
     {
         const int SortingOrder = 24000;     // above the voyage HUD (20000-20001), below the intro and the scoreboard (25000)
         const float RefreshSeconds = 0.5f;
@@ -56,6 +56,7 @@ namespace CosmicShore.UI
         readonly List<VoyageScreenSeat> _seats = new();
         readonly List<Vector2> _course = new();
         VoyageMapGraphic _map;
+        RectTransform _legend;
         string _mapKey;
 
         public void Configure(VoyageHarbour harbour)
@@ -177,7 +178,8 @@ namespace CosmicShore.UI
             _leave = Button(by, string.Empty, _lines.PauseLeave, () => _menu?.OnClickMainMenu(), out _leaveLabel);
             _party = Place(_kit.Text(_frame, 15, VoyageHudColors.Second, TextAlignmentOptions.Left), SideX, by + ButtonH + 30f, SideW + 80f, 22f);
 
-            Legend();
+            _legend = Legend();
+            BuildRace();
         }
 
         Button Button(float y, string key, string words, System.Action onClick, out TMP_Text label)
@@ -202,7 +204,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>Bottom right: what the chart's three marks mean.</summary>
-        void Legend()
+        RectTransform Legend()
         {
             var row = VoyageKit.Node("Legend", _frame);
             VoyageKit.At(row, 960f, LegendY, 900f, 24f);
@@ -236,6 +238,7 @@ namespace CosmicShore.UI
             }
             Item(VoyageGlyph.Shape.Flag, VoyageHudColors.Second, _lines.ChartLegendEvent);
             Item(VoyageGlyph.Shape.Warn, VoyageHudColors.Threat, _lines.ChartLegendRival);
+            return row;
         }
 
         // ── Refresh ─────────────────────────────────────────────────────────
@@ -276,6 +279,15 @@ namespace CosmicShore.UI
             LinkButtons();
 
             for (int i = _chart.childCount - 1; i >= 0; i--) Destroy(_chart.GetChild(i).gameObject);
+            // An Ark Race shows its own race map across the chart, its standings over the left column.
+            bool race = haveObjective && o.Goal == VoyageObjective.Kind.ArkRace && o.RaceChart != null;
+            ShowRace(race, o);
+            if (race)
+            {
+                _map.gameObject.SetActive(false);
+                _mapKey = null;
+                return;
+            }
             if (!haveFix)
             {
                 _map.gameObject.SetActive(false);
@@ -438,36 +450,6 @@ namespace CosmicShore.UI
                 Marked(at, r.Kind == VoyageRivalKind.Ark ? VoyageGlyph.Shape.Ark : VoyageGlyph.Shape.Warn, VoyageHudColors.Threat,
                     TemplateText.Fill(r.Kind == VoyageRivalKind.Ark ? _lines.ChartRivalArk : _lines.ChartRunaway, "name", r.Name),
                     RivalLine(r), VoyageHudColors.Threat);
-            }
-
-            RaceArks(line, o, mapped);
-        }
-
-        /// <summary>
-        /// An Ark Race's other two Arks (Shombith, 2026-11-30: "the pause menu does not have the UI"): each on the course
-        /// where it has got to, a little off the line so it never hides the squad's own, its mark in its domain's colour,
-        /// its name and where it is beside it. One that is out is drawn faint.
-        /// </summary>
-        void RaceArks(List<VoyageChartLayout.Point> line, in VoyageObjective o, bool mapped)
-        {
-            if (o.RaceStandings == null) return;
-            int side = 0;
-            foreach (var a in o.RaceStandings)
-            {
-                if (a.You || string.IsNullOrEmpty(a.Name)) continue;
-                float bearing = side++ == 0 ? 90f : -90f;
-                var p = VoyageChartLayout.Beside(line, Mathf.Clamp01(a.Progress), bearing, mapped ? 26f : 44f);
-                var at = new Vector2(p.X, p.Y);
-                var ink = a.Out ? VoyageKit.Fade(a.Color, 0.4f) : a.Color;
-                Ring(_chart, at, ArkR * 0.8f, ink, VoyageKit.Fade(_kit.Popup, 0.95f), 2f);
-                var glyph = Glyph(_chart, VoyageGlyph.Shape.Ark, ink);
-                Centre(glyph.rectTransform, at, 18f, 9f);
-                bool leftSide = at.x > ChartX + ChartW - 300f;
-                float x = leftSide ? at.x - 20f - 280f : at.x + 20f;
-                var align = leftSide ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
-                float y = bearing > 0f ? at.y - 30f : at.y + 4f;
-                Caption(x, y, 280f, a.Name, ink, align, 14f);
-                Caption(x, y + 16f, 280f, a.Where, a.Out ? ink : VoyageHudColors.Second, align, 13f);
             }
         }
 

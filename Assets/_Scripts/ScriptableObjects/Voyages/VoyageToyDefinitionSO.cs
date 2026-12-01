@@ -517,8 +517,10 @@ namespace CosmicShore.ScriptableObjects
 
         [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the outer lanes run, u: the Arks on " +
                                                       "the left and right lanes sail this far off the centre line. Wide enough " +
-                                                      "that two lanes' hoops never meet (more than the two bends and a mouth).")]
-        float raceLaneSpread = 1500f;
+                                                      "that two lanes' hoops never meet (more than the two bends and a mouth). " +
+                                                      "Shombith, 2026-12-01: the Arks started too close; 2600 with every bend " +
+                                                      "turned outward keeps two lanes 2300 apart at their nearest.")]
+        float raceLaneSpread = 2600f;
 
         [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
         float raceArkScale = 1f;
@@ -559,6 +561,29 @@ namespace CosmicShore.ScriptableObjects
 
         [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
         float raceArriveRadius = 260f;
+
+        [Header("Voyage - Ark Race helm (Shombith, 2026-12-01: \"the ark is still too slow and their movement is not at all interesting\")")]
+        [SerializeField, Range(0f, 400f), Tooltip("Every Ark's race speed at full pace, u/s (times the hull's pace, 85-115%). " +
+                                                  "0 sails the Ark's own open-water speed instead.")]
+        float raceSpeed = 180f;
+        [SerializeField, Range(1f, 80f), Tooltip("How fast an Ark gathers way in the race, u/s per second: off the line at GO " +
+                                                 "and out of every stop.")]
+        float raceLaunch = 30f;
+        [SerializeField, Range(0f, 400f), Tooltip("The speed an Ark surges to as she threads a hoop, u/s at full pace (0: no surge).")]
+        float raceSurgeSpeed = 240f;
+        [SerializeField, Range(0f, 6f), Tooltip("Seconds the surge after a hoop lasts.")]
+        float raceSurgeSeconds = 2f;
+        [SerializeField, Range(0f, 45f), Tooltip("Most an Ark banks into a turn in the race, degrees.")]
+        float raceBank = 25f;
+        [SerializeField, Range(5f, 120f), Tooltip("Fastest an Ark's bow swings in the race, degrees per second.")]
+        float raceTurnRate = 40f;
+        [SerializeField, Range(0f, 180f), Tooltip("How fast the race's hoops turn round their mouths, degrees per second (each " +
+                                                  "hoop the other way from the last).")]
+        float raceHoopSpin = 40f;
+        [SerializeField, Range(0.05f, 2f), Tooltip("Seconds a hoop takes to go once an Ark has threaded it.")]
+        float raceHoopRetire = 0.5f;
+        [SerializeField, Range(0.2f, 3f), Tooltip("Seconds the race's order key (Stop at Hookwater, Sail on) is held to give it.")]
+        float raceOrderHold = 1f;
 
         [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
         [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
@@ -818,6 +843,15 @@ namespace CosmicShore.ScriptableObjects
         public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
         public float RaceAiBankPerMinute => raceAiBankPerMinute;
         public float RaceArriveRadius => raceArriveRadius;
+        public float RaceSpeed => raceSpeed;
+        public float RaceLaunch => raceLaunch;
+        public float RaceSurgeSpeed => raceSurgeSpeed;
+        public float RaceSurgeSeconds => raceSurgeSeconds;
+        public float RaceBank => raceBank;
+        public float RaceTurnRate => raceTurnRate;
+        public float RaceHoopSpin => raceHoopSpin;
+        public float RaceHoopRetire => raceHoopRetire;
+        public float RaceOrderHold => raceOrderHold;
         /// <summary>How far a route's hoops stand off its lane at most (<see cref="ArkRaceRoutes.HoopSide"/> shapes them).</summary>
         public float RaceBend(ArkRaceRoute route) => route switch
         {
