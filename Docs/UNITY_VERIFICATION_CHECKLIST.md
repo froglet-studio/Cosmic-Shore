@@ -28376,3 +28376,15 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
 - [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
 - [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## A drift keeps a tenth of its camera G (2026-12-01, cece/lucid-ptolemy-ruqqq4)
+
+Garrett: the Squirrel still shifted on screen through a drift and moved back on release; make it 10% of what it was.
+`CameraFeel` now holds the G spring's drive to `CameraFeelConfigSO.driftGShare` (0.1) while `IsDrifting`, eased in
+at 12/s and out at 4/s. Not run in Unity (cloud session): the reference compile has no errors in the changed files
+(editor config included), and a Python model of the G math gives 0.100 of the steady shift and 0.21 of the release
+snap, which the two new tests assert. `Docs/CAMERA_FEEL.md`.
+- [ ] Run `CameraFeelTests` (EditMode), the two new ones `ADriftsGrip_ShiftsTheHullATenthOfWhatItWas` and `ADriftsEnd_SnapOntoTheNose_IsHeldToo` among them.
+- [ ] Squirrel, freestyle: hold a long drift through a turn. The hull stays nearly where it sits in the frame, and letting go does not swing it back into place. The drift rumble is unchanged.
+- [ ] Out of a drift, boosts, stops and ordinary turns still move the hull on screen as before (the G lag and the neck tilt).
+- [ ] If any of it is still too much, or too little, change `driftGShare` live on `Assets/Resources/CameraFeelConfig.asset`.
