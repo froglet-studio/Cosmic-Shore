@@ -28388,3 +28388,12 @@ snap, which the two new tests assert. `Docs/CAMERA_FEEL.md`.
 - [ ] Squirrel, freestyle: hold a long drift through a turn. The hull stays nearly where it sits in the frame, and letting go does not swing it back into place. The drift rumble is unchanged.
 - [ ] Out of a drift, boosts, stops and ordinary turns still move the hull on screen as before (the G lag and the neck tilt).
 - [ ] If any of it is still too much, or too little, change `driftGShare` live on `Assets/Resources/CameraFeelConfig.asset`.
+
+## Swordfish sword camera: swings barely move the view, a held sword is centred slowly (2026-12-01, cece/youthful-cerf-974div)
+
+Garrett: the camera moved too fast when the sword swings. `billCameraPanSeconds` (SwordfishShieldSwipeConfig.asset)
+went from 0.12 s to 1.5 s, an exponential time constant (63% of the way after 1.5 s, 95% after 4.5 s). Reference
+compile: 0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Fly the Swordfish (Toybox Vessel Changer): tap the triggers quickly back and forth; the camera barely moves.
+- [ ] Hold one trigger: the sword goes to the side and the camera drifts over until it is centred, within about 4-5 s; hold both: the same with a y pan.
+- [ ] Release: the camera glides back to the home framing. If any of it feels too slow or too fast, tune `billCameraPanSeconds` on the config asset.
