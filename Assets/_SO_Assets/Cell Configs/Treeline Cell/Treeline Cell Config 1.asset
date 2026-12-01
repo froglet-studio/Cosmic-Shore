@@ -15,10 +15,10 @@ MonoBehaviour:
   CellName: Treeline
   Description: 'Orchard - intensity 1 of Treeline - eight straight avenues of two rails - room to learn
     the line down the middle. The standard 1200 u cell with its nucleus (~392 u), no
-    environment and no flora. The field (8 avenues of 2 rails, straight, 592 prisms of 5 u,
-    0 of them shielded) is laid by TreelineController. 4 omni crystals respawn inside the
-    nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (24,892
-    prisms, 2,504,000 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
+    environment and no flora. The field (8 avenues of 2 rails, straight, 592 fins of 8 x 15
+    x 6 u, 0 of them shielded) is laid by TreelineController. 4 omni crystals respawn inside
+    the nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (24,892
+    prisms, 2,856,240 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
     rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
@@ -37,7 +37,7 @@ MonoBehaviour:
     RestlessExit: 1556
     FrenzyEnter: 31115
     FrenzyExit: 26448
-    RestlessEnterVolume: 219100
-    RestlessExitVolume: 156500
-    FrenzyEnterVolume: 3130000
-    FrenzyExitVolume: 2660500
+    RestlessEnterVolume: 249921
+    RestlessExitVolume: 178515
+    FrenzyEnterVolume: 3570300
+    FrenzyExitVolume: 3034755

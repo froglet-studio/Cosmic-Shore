@@ -16,9 +16,14 @@ element ladder (the card authors Mass 5 AND Space 5 from I2, because a Mass-Spac
 team Mass crystals at I3 and Mass fauna at I4):
   I1 Orchard  - eight straight avenues of two rails.
   I2 Grove    - ten avenues of three rails; Twin Rings and Iron Grip are live from the start.
-  I3 Ironwood - twelve avenues of four rails, every other one SHIELDED (Iron Grip takes a shielded prism whole, and its
+  I3 Ironwood - twelve avenues of four rails, one in four SHIELDED (Iron Grip takes a shielded prism whole, and its
                 shell is 3.5 more boxes on the books; without it a pass only strips the shield).
-  I4 Wildwood - fourteen avenues of four rails on a 360 u bend, two in three shielded.
+  I4 Wildwood - fourteen avenues of four rails on a 360 u bend, one in three shielded.
+
+A RAIL PRISM IS A FIN (8 across, 15 outward, 6 along: 720 volume), not a small cube. The Squirrel lays 82.5 volume of
+trail every 7 u it flies, so at cruise a pilot's own trail is about 64,000 volume a round; with 125-volume cubes the
+whole I1 field was worth one pilot's trail and the avenues would not have decided a match. The generator fails if a
+rung's field is worth less than one and a half times four pilots' whole-round cruise trail.
 
 NOTHING ABOUT THE SQUIRREL CHANGES (the LOCKED vessel rule). The AI only steers; the hull's own boost policy lays rings.
 
@@ -105,9 +110,15 @@ SPAWN_RING = 450
 PILOTS = 9
 
 # TreelineGrove's constants (checked against the C# below).
-PRISM_SIZE = 5.0
+FIN_WIDTH = 8.0
+FIN_DEPTH = 15.0
+FIN_LENGTH = 6.0
+BORE_HALF_WIDTH = 5.5
 PITCH = 7.0
-RAIL_OFFSET = 8.0
+RAIL_OFFSET = BORE_HALF_WIDTH + 0.5 * FIN_DEPTH
+RAIL_PRISM = FIN_WIDTH * FIN_DEPTH * FIN_LENGTH
+CRUISE = 60.0                # the Squirrel's cruise, u/s (JoustSpeedConfigSO's tooltip; SQUIRREL.md)
+REFERENCE_PILOTS = 4         # the field must outweigh this many pilots' trail
 NUCLEUS_MARGIN = 60.0
 MEMBRANE_MARGIN = 140.0
 GOLDEN = 2.39996323
@@ -117,10 +128,10 @@ RUNGS = [
          blurb="eight straight avenues of two rails - room to learn the line down the middle"),
     dict(i=2, label="Grove", avenues=10, rails=3, length=252.0, arc=0.0, band=0.45, sc=0, cy=0, omni=3,
          blurb="ten avenues of three rails, with Twin Rings and Iron Grip live from the start"),
-    dict(i=3, label="Ironwood", avenues=12, rails=4, length=252.0, arc=0.0, band=0.50, sc=1, cy=2, omni=3,
-         blurb="twelve avenues of four rails, every other one shielded - Iron Grip takes them whole"),
-    dict(i=4, label="Wildwood", avenues=14, rails=4, length=252.0, arc=360.0, band=0.55, sc=2, cy=3, omni=2,
-         blurb="fourteen avenues of four rails on a bend, two in three shielded"),
+    dict(i=3, label="Ironwood", avenues=12, rails=4, length=252.0, arc=0.0, band=0.50, sc=1, cy=4, omni=3,
+         blurb="twelve avenues of four rails, one in four shielded - Iron Grip takes them whole"),
+    dict(i=4, label="Wildwood", avenues=14, rails=4, length=252.0, arc=360.0, band=0.55, sc=1, cy=3, omni=2,
+         blurb="fourteen avenues of four rails on a bend, one in three shielded"),
 ]
 
 
@@ -169,9 +180,9 @@ for r in RUNGS:
     r["min_radius"], r["max_radius"] = min(radii), max(radii)
     r["gap"] = min(math.dist(p, q) for k, a in enumerate(r["bores"]) for b in r["bores"][k + 1:]
                    for p in a[::4] for q in b[::4])
-    r["volume"] = (r["prisms"] + r["shielded"] * SHIELD_SHELL) * PRISM_SIZE ** 3
+    r["volume"] = (r["prisms"] + r["shielded"] * SHIELD_SHELL) * RAIL_PRISM
+    r["plain_volume"] = r["prisms"] * RAIL_PRISM
 
-RAIL_PRISM = PRISM_SIZE ** 3
 # A reference domain's score is a third of the I2 field taken once. A quarter of THAT behind must buy at least one
 # element level; the rate is chosen to buy 1.5.
 REFERENCE_DOMAIN_SCORE = RUNGS[1]["volume"] / 3
@@ -186,6 +197,12 @@ def tube(field):
 
 
 RING_VOLUME = tube("segments") * tube("prismScale") ** 3
+SQUIRREL_PREFAB = g.read("Assets/_Prefabs/Spacevessels/Squirrel.prefab")
+_trail = re.search(r"^  BaseScale: \{x: ([0-9.]+), y: ([0-9.]+), z: ([0-9.]+)\}", SQUIRREL_PREFAB, re.M)
+_wave = re.search(r"^  initialWavelength: ([0-9.]+)", SQUIRREL_PREFAB, re.M)
+assert _trail and _wave, "Squirrel.prefab: the trail's BaseScale / initialWavelength not found"
+TRAIL_PRISM = float(_trail.group(1)) * float(_trail.group(2)) * float(_trail.group(3))
+TRAIL_ROUND = TRAIL_PRISM / float(_wave.group(1)) * CRUISE * ROUND_SECONDS   # one pilot, cruising all round
 
 
 def ladder(r):
@@ -319,7 +336,7 @@ for r in RUNGS:
     bend = f"on a {int(r['arc'])} u bend" if r["arc"] > 0 else "straight"
     desc = (f"{r['label']} - intensity {i} of Treeline - {r['blurb']}. The standard {int(MEMBRANE_RADIUS)} u cell with "
             f"its nucleus (~{int(NUCLEUS_RADIUS)} u), no environment and no flora. The field ({r['avenues']} avenues of "
-            f"{r['rails']} rails, {bend}, {r['prisms']:,} prisms of {int(PRISM_SIZE)} u, {r['shielded']:,} of them "
+            f"{r['rails']} rails, {bend}, {r['prisms']:,} fins of {int(FIN_WIDTH)} x {int(FIN_DEPTH)} x {int(FIN_LENGTH)} u, {r['shielded']:,} of them "
             f"shielded) is laid by TreelineController. {r['omni']} omni crystals respawn inside the nucleus (the scene's "
             f"CrystalManager). Frenzy sits 25% above the full arena ({TH['maxCount']:,} prisms, {TH['maxVolume']:,} "
             f"volume). Authored by Tools/Build/author_treeline_assets.py - re-run it rather than hand-editing.")
@@ -458,15 +475,19 @@ for r in RUNGS:
         errors.append(f"I{r['i']}: two avenues pass {r['gap']:.0f} u apart - closer than a run-up")
     if r["arc"] > 0 and r["arc"] < 250:
         errors.append(f"I{r['i']}: a {r['arc']:.0f} u bend is tighter than a boosted Squirrel holds")
-    if RAIL_OFFSET - PRISM_SIZE / 2 >= 7.5:
+    if BORE_HALF_WIDTH >= 7.5:
         errors.append("a rail's inner face is out of the resting skimmer's reach (diameter 15)")
-    if RAIL_OFFSET - PRISM_SIZE / 2 < 4.5:
+    if BORE_HALF_WIDTH < 4.5:
         errors.append("the bore is narrower than the hull")
+    if r["plain_volume"] < 1.5 * REFERENCE_PILOTS * TRAIL_ROUND:
+        errors.append(f"I{r['i']}: the field's {r['plain_volume']:,.0f} plain volume is under one and a half times "
+                      f"{REFERENCE_PILOTS} pilots' cruise trail ({TRAIL_ROUND:,.0f} each) - the trail would decide")
 if RING_VOLUME * 6 > RUNGS[0]["volume"] / 2:
     errors.append("six Boost Rings outweigh half the I1 field - the avenues would not matter")
-if tube("radius") != RAIL_OFFSET:
-    errors.append(f"SquirrelTubeAction radius is {tube('radius')}, the rails stand at {RAIL_OFFSET}: the bore is meant "
-                  f"to be the Boost Ring's (re-derive TreelineGrove.RailOffset; do not edit the vessel)")
+RING_BORE = tube("radius") - tube("prismScale") / 2
+if not RING_BORE - 1.0 <= BORE_HALF_WIDTH <= RING_BORE:
+    errors.append(f"the Boost Ring's bore is {RING_BORE}, the avenue's {BORE_HALF_WIDTH}: an avenue is meant to be flown "
+                  f"like the ring (re-derive TreelineGrove.BoreHalfWidth; do not edit the vessel)")
 for name, (values, way) in LADDERS.items():
     pairs = list(zip(values, values[1:]))
     if any((b < a) if way == "up" else (b > a) for a, b in pairs):
@@ -479,8 +500,10 @@ for r in RUNGS:
            f"{lib.num(r['arc'])}f, {r['band']:.2f}f, {r['sc']}, {r['cy']}),")
     if row not in grove_cs:
         errors.append(f"TreelineGrove.ForIntensity no longer has '{row}' - the generator's RUNGS and the C# disagree")
-for needle in (f"PrismSize = {lib.num(PRISM_SIZE)}f;", f"Pitch = {lib.num(PITCH)}f;",
-               f"RailOffset = {lib.num(RAIL_OFFSET)}f;", f"NucleusMargin = {lib.num(NUCLEUS_MARGIN)}f;",
+for needle in (f"FinWidth = {lib.num(FIN_WIDTH)}f;", f"FinDepth = {lib.num(FIN_DEPTH)}f;",
+               f"FinLength = {lib.num(FIN_LENGTH)}f;", f"BoreHalfWidth = {lib.num(BORE_HALF_WIDTH)}f;",
+               "RailOffset = BoreHalfWidth + 0.5f * FinDepth;", f"Pitch = {lib.num(PITCH)}f;",
+               "new Vector3(FinWidth, FinDepth, FinLength);", f"NucleusMargin = {lib.num(NUCLEUS_MARGIN)}f;",
                f"MembraneMargin = {lib.num(MEMBRANE_MARGIN)}f;", "const float GoldenAngle = 2.39996323f;",
                "float turn = avenue * GoldenAngle * 1.7f;", "Mathf.FloorToInt(Length / Pitch) + 1"):
     if needle not in grove_cs:
@@ -543,7 +566,7 @@ for r in RUNGS:
           f"({r['shielded']} shielded), {r['volume']:,.0f} volume on the books, avenues {r['min_radius']:.0f}-"
           f"{r['max_radius']:.0f} u out, nearest pair {r['gap']:.0f} u")
 print(f"comeback {COMEBACK_RATE} against a reference domain score of {REFERENCE_DOMAIN_SCORE:.0f} "
-      f"({at_quarter:.2f} levels a quarter behind); a rail prism is {RAIL_PRISM:.0f} volume, a Boost Ring "
+      f"({at_quarter:.2f} levels a quarter behind); a rail prism is {RAIL_PRISM:.0f} volume, a pilot's cruise trail {TRAIL_ROUND:,.0f} a round, a Boost Ring "
       f"{RING_VOLUME:.0f}")
 
 g.finish(errors, referenced=EXISTING,

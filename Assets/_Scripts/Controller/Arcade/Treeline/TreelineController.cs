@@ -68,6 +68,8 @@ namespace CosmicShore.Gameplay
             public readonly List<Vector3> Line = new();
             public int Next;
             public float GiveUpAt;
+            /// <summary>Passes flown out the far mouth, and passes dropped on the timeout: the match record's.</summary>
+            public int Finished, GivenUp;
         }
 
         readonly List<TreelineGrove.Piece> _pieces = new();
@@ -130,7 +132,7 @@ namespace CosmicShore.Gameplay
             _fieldRoot = new GameObject("TreelineGrove").transform;
             _fieldRoot.position = Centre;
             var trail = new Trail();
-            var scale = Vector3.one * TreelineGrove.PrismSize;
+            var scale = TreelineGrove.PrismScale;
 
             _avenueNeutral = new int[_rung.Avenues];
             _avenueOwned = new int[_rung.Avenues, DomainSlots];
@@ -329,7 +331,10 @@ namespace CosmicShore.Gameplay
 
                     Vector3 at = selfTf.position;
                     if (pass.Avenue < 0 || pass.Next >= pass.Line.Count || now >= pass.GiveUpAt)
+                    {
+                        if (pass.Avenue >= 0 && pass.Next < pass.Line.Count) pass.GivenUp++;
                         ChoosePass(captured, pass, at, level);
+                    }
                     if (pass.Avenue < 0)
                         return arenaCell ? arenaCell.GetExplosionTarget(captured.Domain) : centre;
 
@@ -340,7 +345,11 @@ namespace CosmicShore.Gameplay
                         (pass.Next > 0 && Vector3.Dot(to, selfTf.forward) < 0f && to.sqrMagnitude < arrive * arrive * 9f))
                     {
                         pass.Next++;
-                        if (pass.Next >= pass.Line.Count) return at + selfTf.forward * arrive;
+                        if (pass.Next >= pass.Line.Count)
+                        {
+                            pass.Finished++;
+                            return at + selfTf.forward * arrive;
+                        }
                     }
                     return pass.Line[pass.Next];
                 });
@@ -436,8 +445,43 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopBooksSampler();
+            LogMatchRecord(winningDomain);
             DisarmPilots();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
+        }
+
+        /// <summary>
+        /// The match's record, once, on the server, on the ArcadeMatch log channel (off by default; FrogletTools >
+        /// Toolbox > Logging): what each pilot LAID against what they STOLE, their books, how the rails ended and how
+        /// the AIs' passes went. It is the data for TREELINE.md's open questions: do the avenues decide a match or
+        /// does the trail, and does an AI hold a bore?
+        /// </summary>
+        void LogMatchRecord(Domains winner)
+        {
+            if (!CSDebug.IsVerbose(CSLogChannel.ArcadeMatch)) return;
+
+            TakeCensus();
+            int neutral = 0, owned = 0;
+            for (int avenue = 0; avenue < _avenueNeutral.Length; avenue++)
+            {
+                neutral += _avenueNeutral[avenue];
+                for (int slot = 0; slot < DomainSlots; slot++) owned += _avenueOwned[avenue, slot];
+            }
+
+            var text = new System.Text.StringBuilder();
+            text.Append($"[Treeline] record: intensity {Intensity}, {Time.time - gameData.TurnStartTime:0.#} s, winner {winner}. ")
+                .Append($"Rails: {_rails.Count} laid, {neutral} still neutral, {owned} owned, {_rails.Count - neutral - owned} gone.");
+            foreach (var s in gameData.RoundStatsList)
+            {
+                if (s == null) continue;
+                var line = gameData.VolumeLedger.Get(s.Name);
+                text.Append($" | {s.Name} ({s.Domain}): score {line.Total:0}, built {line.Created:0}, taken {line.Reduced:0}, ")
+                    .Append($"lost {line.Lost:0}, standing {(line.HasCount ? line.Counted : line.Remaining):0}; ")
+                    .Append($"laid {s.VolumeCreated:0}, stolen {s.VolumeStolen:0} in {s.PrismStolen} prisms");
+            }
+            foreach (var kv in _passes)
+                text.Append($" | AI {kv.Key.Name}: {kv.Value.Finished} passes finished, {kv.Value.GivenUp} given up");
+            CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, text.ToString());
         }
 
         protected override void SetupNewRound()

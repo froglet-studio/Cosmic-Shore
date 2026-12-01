@@ -28604,7 +28604,8 @@ sections).
 - [ ] The project compiles (new: `TreelineController`, `TreelineGrove`, `TreelineScoringRuleSO`, `TreelineSettingsSO`, `TreelineTimeTurnMonitor`, `TreelineTests`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`).
 - [ ] Run `TreelineTests` and `EnumIntegrityTests` (EditMode).
 - [ ] Treeline is on the Arcade grid under Mass-Space, Squirrel only, seats 1-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
-- [ ] Treeline I1: 8 avenues of two rails stand round the core, none in the nucleus, on the spawn ring or in the membrane.
+- [ ] Treeline I1: 8 avenues of two rails stand round the core, none in the nucleus, on the spawn ring or in the membrane. Each rail prism is a fin reaching 15 u outward from the bore (8 across, 6 along); no two overlap.
+- [ ] With the ArcadeMatch log channel on, the end of a Treeline match logs one `[Treeline] record` line; copy it into `TREELINE.md` ("What to measure in a flight" says what each number answers). Same for Joust's `[JoustController] Calculating scores` line into `JOUST.md`.
 - [ ] Fly down the middle of an avenue: both rails turn your colour, boost climbs, the hull touches nothing.
 - [ ] The domain boxes on the HUD climb during the pass and after a Boost Ring; a rival's box does not.
 - [ ] Steal a rival's claimed avenue: your box climbs about twice as fast as on a neutral one.

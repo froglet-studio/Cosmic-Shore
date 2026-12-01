@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Treeline Cell Config 3
   m_EditorClassIdentifier:
   CellName: Treeline
-  Description: 'Ironwood - intensity 3 of Treeline - twelve avenues of four rails, every other one
-    shielded - Iron Grip takes them whole. The standard 1200 u cell with its nucleus (~392
-    u), no environment and no flora. The field (12 avenues of 4 rails, straight, 1,776
-    prisms of 5 u, 888 of them shielded) is laid by TreelineController. 3 omni crystals
-    respawn inside the nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full
-    arena (26,076 prisms, 3,040,500 volume). Authored by
-    Tools/Build/author_treeline_assets.py - re-run it rather than hand-editing.'
+  Description: 'Ironwood - intensity 3 of Treeline - twelve avenues of four rails, one in four shielded
+    - Iron Grip takes them whole. The standard 1200 u cell with its nucleus (~392 u), no
+    environment and no flora. The field (12 avenues of 4 rails, straight, 1,776 fins of 8 x
+    15 x 6 u, 444 of them shielded) is laid by TreelineController. 3 omni crystals respawn
+    inside the nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena
+    (26,076 prisms, 4,827,600 volume). Authored by Tools/Build/author_treeline_assets.py -
+    re-run it rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 3
   CellEndGameScore: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
     RestlessExit: 1630
     FrenzyEnter: 32595
     FrenzyExit: 27706
-    RestlessEnterVolume: 266044
-    RestlessExitVolume: 190031
-    FrenzyEnterVolume: 3800625
-    FrenzyExitVolume: 3230531
+    RestlessEnterVolume: 422415
+    RestlessExitVolume: 301725
+    FrenzyEnterVolume: 6034500
+    FrenzyExitVolume: 5129325

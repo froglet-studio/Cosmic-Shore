@@ -15,11 +15,11 @@ MonoBehaviour:
   CellName: Treeline
   Description: 'Grove - intensity 2 of Treeline - ten avenues of three rails, with Twin Rings and Iron
     Grip live from the start. The standard 1200 u cell with its nucleus (~392 u), no
-    environment and no flora. The field (10 avenues of 3 rails, straight, 1,110 prisms of 5
-    u, 0 of them shielded) is laid by TreelineController. 3 omni crystals respawn inside the
-    nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (25,410
-    prisms, 2,568,750 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
-    rather than hand-editing.'
+    environment and no flora. The field (10 avenues of 3 rails, straight, 1,110 fins of 8 x
+    15 x 6 u, 0 of them shielded) is laid by TreelineController. 3 omni crystals respawn
+    inside the nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena
+    (25,410 prisms, 3,229,200 volume). Authored by Tools/Build/author_treeline_assets.py -
+    re-run it rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 2
   CellEndGameScore: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
     RestlessExit: 1588
     FrenzyEnter: 31762
     FrenzyExit: 26998
-    RestlessEnterVolume: 224766
-    RestlessExitVolume: 160547
-    FrenzyEnterVolume: 3210938
-    FrenzyExitVolume: 2729297
+    RestlessEnterVolume: 282555
+    RestlessExitVolume: 201825
+    FrenzyEnterVolume: 4036500
+    FrenzyExitVolume: 3431025

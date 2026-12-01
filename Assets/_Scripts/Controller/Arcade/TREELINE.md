@@ -17,12 +17,13 @@ clock runs out wins.
 | Scene | `Assets/_Scenes/Multiplayer Scenes/MinigameTreeline.unity` (cloned from `MinigameHaul.unity`: identity, monitor, cells and the four AI hulls swapped) |
 | Controller | `TreelineController : MultiplayerDomainGamesController` (lays the field on every peer; posts the books as the live score; lead sampler; steering-only AI; end snapshot with the books) |
 | Field | `TreelineGrove`: the ladder and the avenue geometry, pure |
+| Data | one `[Treeline] record` line a match on the ArcadeMatch log channel: laid against stolen per pilot, the books, how the rails ended, the AIs' passes (see "What to measure in a flight") |
 | Metric | the volume books, `VolumeLedger` (VC + VD). The rule's serialized metric is `VolumeRemaining` (12), which only names the element (Mass) for the standard ladder; see "How the score reaches every peer" |
 | Score keeping | the platform's: `StatsManager` books every lay, steal and loss into `gameData.VolumeLedger`. The mode adds nothing |
 | Rule | `TreelineScoringRuleSO`: timed, highest wins, `IsObjectiveReached` never fires; every line an authored template |
 | Turn monitor | `TreelineTimeTurnMonitor : NetworkTimeBasedTurnMonitor` |
 | Round length | `EndConditionOverridesSO.treelineRoundSeconds` (**90**) |
-| Comeback | a quarter of a reference domain score (a third of the I2 field, 46,250) behind buys 1.5 element levels (the generator asserts >= 1) |
+| Comeback | a quarter of a reference domain score (a third of the I2 field, 266,400) behind buys 1.5 element levels (the generator asserts >= 1) |
 | Arena | four `Treeline Cell Config`s (IntensityWise): the standard 1,200 u cell with Barren's nucleus (~392 u), no environment, no flora |
 | Omni crystals | the scene's `NetworkCrystalManager` (4 / 3 / 3 / 2), respawning inside the nucleus; the Squirrel's omni bursts into a ring of shielded blocks, which is mass on the books |
 | Objective arrow | `RampageObjectiveProvider`: the nearest omni crystal |
@@ -52,17 +53,18 @@ The retire condition           in a playtest the avenues do not matter (trail an
 
 - **Steal (Space).** Any prism the skimmer touches that is not your colour becomes yours
   (`SkimmerStealPrismEffectSO`). The resting skimmer is a sphere 15 u across; Space grows it to 30 u at level 10. A rail
-  stands 8 u from the bore's centre line, the Boost Ring's own radius, so the rail's inner face is 5.5 u out: inside the
-  resting skimmer with 2 u to spare, and the hull (about 4 u across) has an 11 u bore to fly.
+  prism is a FIN: 8 u across, 15 u outward, 6 u along, with its inner face 5.5 u from the bore's centre line. That is
+  inside the resting skimmer with 2 u to spare, just inside the Boost Ring's own bore (6 u), and the hull (about 4 u
+  across) has an 11 u bore to fly.
 - **Skim boost (Time, free).** Every stolen prism is also a skim, so a pass through 74 to 148 prisms is the fastest
   boost in the cell. Leaving an avenue fast is how you reach the next one first.
 - **Boost Ring (Mass).** One ring is 8 prisms of 64 volume, 512 on the books, every 20 s at rest (15 s at Mass 5, and
   two rings a press with Twin Rings). The ring is danger prisms: a rival can steal it by skimming it, and loses their
-  boost if they clip it.
-- **Raiding.** A stolen prism of a rival pilot counts in both books: +125 built for you, +125 taken for you, and it
-  leaves their standing volume. A neutral rail prism is +125 built only.
+  boost if they clip it. On the books a ring is small (see the numbers); what it buys is boost.
+- **Raiding.** A stolen prism of a rival pilot counts in both books: +720 built for you, +720 taken for you, and it
+  leaves their standing volume. A neutral fin is +720 built only.
 - **Iron Grip (Space 5).** A shielded prism is taken whole and keeps its shell, which the books count as 3.5 more boxes:
-  a shielded rail prism is 562.5. Without Iron Grip a pass only strips the shield.
+  a shielded fin is 3,240. Without Iron Grip a pass only strips the shield.
 
 ## The intensity ladder
 
@@ -70,12 +72,12 @@ On top of the standard element ladder (`Docs/ElementalLoop/PLAYBOOK.md` step 2):
 
 | | Name | Avenues | Rails | Shape | Shielded avenues | Prisms | Volume on the books | Elements | Platform adds |
 |---|---|---:|---:|---|---:|---:|---:|---|---|
-| I1 | Orchard | 8 | 2 | straight | 0 | 592 | 74,000 | at rest | |
-| I2 | Grove | 10 | 3 | straight | 0 | 1,110 | 138,750 | Mass 5 and Space 5 | |
-| I3 | Ironwood | 12 | 4 | straight | 6 | 1,776 | 610,500 | Mass 5 and Space 5 | team Mass crystals |
-| I4 | Wildwood | 14 | 4 | 360 u bend | 10 | 2,072 | 906,500 | Mass 5 and Space 5 | team Mass crystals, Mass fauna |
+| I1 | Orchard | 8 | 2 | straight | 0 | 592 | 426,240 | at rest | |
+| I2 | Grove | 10 | 3 | straight | 0 | 1,110 | 799,200 | Mass 5 and Space 5 | |
+| I3 | Ironwood | 12 | 4 | straight | 3 | 1,776 | 2,397,600 | Mass 5 and Space 5 | team Mass crystals |
+| I4 | Wildwood | 14 | 4 | 360 u bend | 5 | 2,072 | 3,356,640 | Mass 5 and Space 5 | team Mass crystals, Mass fauna |
 
-- An avenue is 252 u long, 37 prisms a rail, a 5 u cube every 7 u.
+- An avenue is 252 u long, 37 fins a rail, one every 7 u.
 - **The card authors its own `StartingElements`** (rows for I2, I3 and I4: Mass 0.5 and Space 0.5). The platform default
   would raise the game's one named element (Mass) alone; a Mass-Space game raises both, and the shielded avenues of I3
   and I4 are taken whole only with Space 5.
@@ -83,6 +85,64 @@ On top of the standard element ladder (`Docs/ElementalLoop/PLAYBOOK.md` step 2):
   rule's metric names Mass, so they are Mass crystals and Mass fauna. Nothing in the mode lays them.
 - Avenue centres sit on a golden-angle spiral 665 to 786 u from the centre, each in the plane tangent to the cell
   there; the generator fails if two avenues pass within 150 u or one reaches the spawn ring or the membrane.
+
+## The numbers behind the choices (2026-12-01)
+
+Everything here is computed from authored values. **Nothing is a measurement of play**: no match has been run.
+
+| Quantity | Value | From |
+|---|---:|---|
+| Trail a Squirrel lays | 82.5 volume every 7 u flown | `Squirrel.prefab` `BaseScale` 20 x 0.75 x 5.5, `initialWavelength` 7 |
+| The same, a second | 707 at cruise (60 u/s), 1,414 at 120 u/s | |
+| The same, a whole round | 63,643 at cruise, 127,286 at 120 u/s | 90 s |
+| One fin | 720 | 8 x 15 x 6 |
+| One plain avenue, one pass | 53,280 (I1) / 79,920 (I2) / 106,560 (I3, I4) | rails x 37 x 720 |
+| A rival's plain avenue | twice that | built + taken |
+| One shielded avenue with Iron Grip | 479,520 | 4 x 37 x 3,240 |
+| Time in an avenue | 4.2 s at cruise, 2.1 s at 120 u/s | 252 u |
+| Score a second inside an I1 avenue | 12,686 at cruise, 18 times the trail's 707 | |
+| Boost Rings in a round | 2,048 (I1: 4 rings) / 6,144 (I2-I4: 6 presses of 2) | 512 a ring |
+| Field against four pilots' cruise trail | 1.7 x (I1), 3.1 x (I2), 9.4 x (I3), 13.2 x (I4) | 254,571 for four pilots |
+| Comeback | 0.000023 levels a point behind: 1.5 levels at 66,600 behind | a quarter of a third of the I2 field |
+
+**The choice these numbers made.** The first field used 5 u cubes (125 volume). The whole I1 field was then 74,000,
+about ONE pilot's cruise trail for a round, so with four pilots the trail would have been three quarters of every
+score and the avenues would not have decided a match: the retire condition, met on paper. The rails became fins
+(720) the same day, with the bore unchanged. The generator now fails if any rung's field is worth less than one and a
+half times four pilots' whole-round cruise trail. Shielded avenues were cut from 6 and 10 to 3 and 5, because at 4.5
+times a plain one they would otherwise be the only avenues worth flying at I3 and I4.
+
+**Still guesses, in the order I trust them least:**
+
+1. The trail's real volume in play. The prefab's 82.5 is the base block; the trail's own scalers and Mass may change it.
+   If the real trail is twice that, I1's field is 0.8 x four pilots' trail and the fins need to grow again.
+2. How long the neutral field lasts. With avenues about 500 u apart, a pass plus the flight to the next is about 9 s,
+   so four pilots clear I1's eight avenues in about 20 s and the other 70 s are raids on each other's avenues. If that
+   feels like a different, worse game, the lever is more avenues or a regrowing field.
+3. Whether a person holds the bore. 2 u of skimmer overlap and 3.5 u of hull clearance each side came from the Boost
+   Ring's own bore, which the hull is built to thread; the I4 bend (360 u) is unflown.
+4. The comeback rate at I3 and I4, where one shielded avenue (479,520) is worth 11 levels of deficit by itself.
+5. The Boost Ring is under 1% of a round's score at every rung. If building should weigh more on the books, that is
+   a vessel number (the ring's prism size), not the mode's.
+6. The AI ladders. All three are first guesses.
+
+## What to measure in a flight
+
+Turn on the **ArcadeMatch** log channel (FrogletTools > Toolbox > Logging) before the match. At the whistle the server
+logs one line, `[Treeline] record: ...`, with the numbers below. Copy it into this doc under a dated heading.
+
+| Question | Read from the record | The number that says it works |
+|---|---|---|
+| Do the avenues decide, or the trail? | each pilot's `laid` against `stolen` | `stolen` is over half of `built` for the pilots who flew avenues |
+| Is the field too small? | `still neutral` at the end; by eye, the second the last neutral avenue goes | neutral rails last past 30 s at I1 with four pilots |
+| Is anything destroying rails? | `gone` | 0, or close (fauna at I4 may eat some) |
+| Do the books balance? | `built` less `lost` against `standing` | within 0.1% |
+| Does an AI hold a bore? | each AI's passes `finished` against `given up` | at least 6 finished and under a quarter given up, at Hard |
+| Is raiding worth it? | `taken` against `built` | the winner's `taken` is not 0 |
+| Is the comeback too strong? | by eye: the trailing team's element bars | not all four at 10 before the last 20 s |
+
+By eye, with no number yet: boost resets inside a bore (a wing clipped a fin), and whether the I4 bend can be held at
+boost speed.
 
 ## How the score reaches every peer
 
@@ -137,6 +197,8 @@ The toast rows and the `MiniGameHUD` row (the `TreelineHint` enum member, the co
 with the in-game HUD and scoreboard lane (Shombith, PR #2448, which changes `Scoreboard.cs` only). Those lines are
 the same shape as Haul's and have not been compiled.
 
+The fin geometry, the match record and the AI's pass counters were also added after that type check (the same evening, while compiler runs were on hold for low memory) and have not been compiled.
+
 **Authored headless, not yet run in Unity.** The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran: the generator and its
 `--check`, and the static gates listed in the commit. The editor steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
@@ -151,7 +213,7 @@ What only the editor can judge:
 
 - **The per-pilot HUD column** reads the rule's serialized metric (standing volume), while the domain boxes read the
   books. If the two side by side confuse, the fix is a HUD row for this mode, not a change to the score.
-- **One comeback rate for four field sizes.** The I4 field is worth 12 times the I1 field, so the same deficit rate is
+- **One comeback rate for four field sizes.** The I4 field is worth 8 times the I1 field, so the same deficit rate is
   strong at I3 and I4. If the trailing team's elements max out too early there, the card needs a per-intensity rate.
 - **A Boost Ring laid inside a bore** stands at the rails' radius and can overlap a rail prism. It changes no score.
 - **A client's steals** reach the books through the platform's client round-trip, as in every mode.

@@ -8,10 +8,12 @@ namespace CosmicShore.Gameplay
     /// (TREELINE.md).
     ///
     /// <para><b>A field is AVENUES.</b> An avenue is two to four straight (or, at I4, gently curved) RAILS of neutral
-    /// prisms round an open bore, standing in the shell between the nucleus and the membrane. The bore is the
-    /// Squirrel's own Boost Ring (<see cref="RailOffset"/> is that ring's radius), so a hull flown down the middle
-    /// touches nothing while its skimmer reaches every rail: one clean pass steals the whole avenue and pays skim boost
-    /// for every prism. That line is the game.</para>
+    /// prisms round an open bore, standing in the shell between the nucleus and the membrane. A rail prism is a FIN:
+    /// its inner face stands <see cref="BoreHalfWidth"/> from the bore's centre line (just inside the Boost Ring's own
+    /// bore) and it reaches <see cref="FinDepth"/> outward, so a hull flown down the middle touches nothing while its
+    /// skimmer reaches every rail: one clean pass steals the whole avenue and pays skim boost for every prism. That
+    /// line is the game. The fin's depth is what makes an avenue worth more than the trail a pilot lays getting to
+    /// it (TREELINE.md, "The numbers").</para>
     ///
     /// <para>Laid by the mode on every peer from the intensity alone: avenue centres sit on a golden-angle spiral, each
     /// avenue lies in the plane tangent to the cell there, and nothing is drawn from a random stream, so every machine
@@ -20,15 +22,29 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class TreelineGrove
     {
-        /// <summary>A rail prism is a cube this many units a side (125 volume).</summary>
-        public const float PrismSize = 5f;
+        /// <summary>A fin's size across the bore's circumference, in units.</summary>
+        public const float FinWidth = 8f;
+
+        /// <summary>A fin's reach outward from the bore, in units.</summary>
+        public const float FinDepth = 15f;
+
+        /// <summary>A fin's size along the avenue, in units.</summary>
+        public const float FinLength = 6f;
+
+        /// <summary>A rail prism's scale in its own frame: x across, y outward from the bore, z along the avenue
+        /// (720 volume).</summary>
+        public static Vector3 PrismScale => new Vector3(FinWidth, FinDepth, FinLength);
 
         /// <summary>Distance between two prism centres along a rail.</summary>
         public const float Pitch = 7f;
 
-        /// <summary>A rail's distance from the bore's centre line: the Boost Ring's radius
-        /// (<c>SquirrelTubeAction.asset</c> radius 8), so the bore is the one the hull already threads.</summary>
-        public const float RailOffset = 8f;
+        /// <summary>A fin's inner face from the bore's centre line. The Boost Ring's bore is 6
+        /// (<c>SquirrelTubeAction.asset</c>: radius 8, prisms of 4), the resting skimmer reaches 7.5, the hull is
+        /// about 4 across.</summary>
+        public const float BoreHalfWidth = 5.5f;
+
+        /// <summary>A rail prism's centre from the bore's centre line.</summary>
+        public const float RailOffset = BoreHalfWidth + 0.5f * FinDepth;
 
         /// <summary>The avenues keep this far outside the nucleus and inside the membrane.</summary>
         public const float NucleusMargin = 60f;
@@ -88,8 +104,8 @@ namespace CosmicShore.Gameplay
         {
             1 => new Rung(8, 2, 252f, 0f, 0.35f, 0, 0),
             2 => new Rung(10, 3, 252f, 0f, 0.45f, 0, 0),
-            3 => new Rung(12, 4, 252f, 0f, 0.50f, 1, 2),
-            _ => new Rung(14, 4, 252f, 360f, 0.55f, 2, 3),
+            3 => new Rung(12, 4, 252f, 0f, 0.50f, 1, 4),
+            _ => new Rung(14, 4, 252f, 360f, 0.55f, 1, 3),
         };
 
         /// <summary>The radius the avenue centres stand at.</summary>
@@ -154,16 +170,16 @@ namespace CosmicShore.Gameplay
                     Vector3 bore = BorePoint(rung, avenue, start + j * Pitch, nucleusRadius, membraneRadius,
                                              out var forward, out var up);
                     Vector3 side = Vector3.Cross(up, forward);
-                    var rotation = Quaternion.LookRotation(forward, up);
                     for (int k = 0; k < rung.Rails; k++)
                     {
-                        // Two rails stand left and right; three and four are spread evenly round the bore.
+                        // Two rails stand left and right; three and four are spread evenly round the bore. Each
+                        // fin's own up points away from the bore, so its depth reaches outward.
                         float angle = 2f * Mathf.PI * k / rung.Rails;
-                        Vector3 offset = (side * Mathf.Cos(angle) + up * Mathf.Sin(angle)) * RailOffset;
+                        Vector3 outward = side * Mathf.Cos(angle) + up * Mathf.Sin(angle);
                         into.Add(new Piece
                         {
-                            Position = bore + offset,
-                            Rotation = rotation,
+                            Position = bore + outward * RailOffset,
+                            Rotation = Quaternion.LookRotation(forward, outward),
                             Avenue = avenue,
                             Shielded = shielded,
                         });

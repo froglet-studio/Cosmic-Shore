@@ -82,10 +82,13 @@ namespace CosmicShore.Tests
                 {
                     float fromBore = (pieces[index].Position - bore).magnitude;
                     Assert.AreEqual(TreelineGrove.RailOffset, fromBore, 0.01f);
-                    // The resting skimmer is a sphere 15 across; the rail's inner face must be inside it, and the
+                    // The resting skimmer is a sphere 15 across; the fin's inner face must be inside it, and the
                     // hull (about 4 across) must pass between the faces.
-                    Assert.Less(fromBore - TreelineGrove.PrismSize * 0.5f, 7.5f);
-                    Assert.Greater(fromBore - TreelineGrove.PrismSize * 0.5f, 4.5f);
+                    Assert.Less(fromBore - TreelineGrove.FinDepth * 0.5f, 7.5f);
+                    Assert.Greater(fromBore - TreelineGrove.FinDepth * 0.5f, 4.5f);
+                    // The fin's own up points away from the bore, so its depth is laid outward.
+                    Vector3 outward = (pieces[index].Position - bore).normalized;
+                    Assert.Greater(Vector3.Dot(pieces[index].Rotation * Vector3.up, outward), 0.999f);
                 }
             }
         }
@@ -100,7 +103,18 @@ namespace CosmicShore.Tests
             for (int i = 0; i < pieces.Count; i++)
             for (int j = i + 1; j < Mathf.Min(pieces.Count, i + 12); j++)
                 least = Mathf.Min(least, (pieces[i].Position - pieces[j].Position).magnitude);
-            Assert.Greater(least, TreelineGrove.PrismSize * 1.2f, "two rail prisms overlap");
+            Assert.Greater(least, TreelineGrove.FinLength + 0.5f, "two rail prisms overlap");
+        }
+
+        [Test]
+        public void Grove_AFinIsWorthMoreThanTheTrailLaidFlyingPastIt()
+        {
+            // The Squirrel's trail prism is 20 x 0.75 x 5.5 every 7 u (Squirrel.prefab): 82.5 volume for the same
+            // 7 u of flight that passes one fin on every rail.
+            var scale = TreelineGrove.PrismScale;
+            float fin = scale.x * scale.y * scale.z;
+            Assert.AreEqual(720f, fin, 0.01f);
+            Assert.Greater(2f * fin, 10f * 82.5f, "an I1 avenue must outweigh the trail laid flying it ten times over");
         }
 
         [Test]

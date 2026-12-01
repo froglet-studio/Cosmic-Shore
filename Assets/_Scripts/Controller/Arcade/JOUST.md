@@ -467,3 +467,34 @@ teams), and this scene has four fixed start points (`arrangeSpawnPointsAroundCel
 start point another pilot already stands on (`GameDataSO.GetRandomSpawnPose` refills its pool). The card now says 2-4,
 which is what the scene holds. Seating 9 needs the cell-ring start the 86 nine-seat cards use, a scene change to make
 and check in the editor.
+
+## The numbers, and what to measure in a flight (2026-12-01)
+
+Read from the assets. **Nothing here is a measurement of play.**
+
+| Quantity | Value | From |
+|---|---:|---|
+| Jousts a team needs | 2 | `EndConditionOverrides.asset` `joustCount` |
+| Least joust speed | 90 u/s at Charge 0, 67.5 at Charge 5, 45 at Charge 10 | `SquirrelJoustSpeed.asset` |
+| Cruise | 60 u/s | the joust speed config's own note |
+| Boost needed to joust at I1 | 1.5 times cruise | 90 / 60 |
+| Boost needed from I2 | 1.125 times cruise | 67.5 / 60 |
+| A Boost Ring | 8 danger prisms at radius 8, laid 100 u ahead, every 20 s | `SquirrelTubeAction.asset` |
+| The AI lays one when | boost under 3, nose and course within 2.5 degrees of the rival, the rival at least 120 u off | `SquirrelAIBoostPolicy_Joust.asset` (100 + `clearanceBeyondRing` 20) |
+| Comeback | 1 element level for each joust behind | the card's default rate, 1.0 |
+
+Guesses, least trusted first: that one ring's 8 skims lift an AI past 90 u/s (the skim energy per contact was not read
+off the hull); that a chasing AI is ever within 2.5 degrees for long enough to lay one; that 2 jousts is a match and
+not a coin toss (the comeback gives the trailing team one level for the single joust it can be behind).
+
+**In a flight.** Turn on the ArcadeMatch log channel (FrogletTools > Toolbox > Logging): at the end the controller
+logs `[JoustController] Calculating scores. Winner=... Time=... Players=[name(domain):Nj, ...]`. Copy it here under a
+dated heading, with the intensity and who was an AI.
+
+| Question | Read | The number that says it works |
+|---|---|---|
+| Can an AI joust at all? | an AI's `Nj` in the line | above 0 in most matches, at I1 |
+| Does the ring do it? | by eye: an AI lays a ring on a chase, flies it, then jousts | at least one ring a match per AI |
+| Is 2 jousts a match? | `Time` | 45 to 120 s; under 20 s says the target is too low |
+| Does the ladder climb? | `Time` and the human's `Nj` across I1 to I4 against the same AI level | I1 is the slowest to win (it needs the most boost) |
+| Does I4's fauna matter? | by eye: Shepherd nourishing your creatures, creatures in the way | someone uses it |

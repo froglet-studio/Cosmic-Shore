@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Treeline Cell Config 4
   m_EditorClassIdentifier:
   CellName: Treeline
-  Description: 'Wildwood - intensity 4 of Treeline - fourteen avenues of four rails on a bend, two in
+  Description: 'Wildwood - intensity 4 of Treeline - fourteen avenues of four rails on a bend, one in
     three shielded. The standard 1200 u cell with its nucleus (~392 u), no environment and
-    no flora. The field (14 avenues of 4 rails, on a 360 u bend, 2,072 prisms of 5 u, 1,480
-    of them shielded) is laid by TreelineController. 2 omni crystals respawn inside the
+    no flora. The field (14 avenues of 4 rails, on a 360 u bend, 2,072 fins of 8 x 15 x 6 u,
+    740 of them shielded) is laid by TreelineController. 2 omni crystals respawn inside the
     nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (26,372
-    prisms, 3,336,500 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
+    prisms, 5,786,640 volume). Authored by Tools/Build/author_treeline_assets.py - re-run it
     rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 4
@@ -37,7 +37,7 @@ MonoBehaviour:
     RestlessExit: 1648
     FrenzyEnter: 32965
     FrenzyExit: 28020
-    RestlessEnterVolume: 291944
-    RestlessExitVolume: 208531
-    FrenzyEnterVolume: 4170625
-    FrenzyExitVolume: 3545031
+    RestlessEnterVolume: 506331
+    RestlessExitVolume: 361665
+    FrenzyEnterVolume: 7233300
+    FrenzyExitVolume: 6148305
