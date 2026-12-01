@@ -207,3 +207,24 @@ Docs corrected in this change:
 - `Assets/_Scripts/Controller/Arcade/RIPOSTE.md` section 5 said the Lists were not compiled by Unity; the checklist
   (`ba00cb40a1`) records that the open editor compiled them. Another session corrected it first (`d3649dd000`), so
   this change does not touch it.
+
+## 5. Test log
+
+One row per run or flight, newest last (Yash, 2026-12-01: "more thorough testing and data collecting for inspection
+and diagnosis"). A machine run is not a flight: **no vessel has been flown by a person in this log until a row says
+so.** Times are IST. Captures and flight records are in `Documents\CosmicShore Diagnostics\` (`Flights\` for the
+flight records); the after-play send puts new ones on `bugledger/<user>`.
+
+What records by itself in Play on Yash's editor, checked 2026-12-01 21:10:
+- `PerfAutoCapture` is on (no `CosmicShore.PerfAutoCapture.Off` key). Code Optimization is Debug, so it writes the
+  light record (`diag_<scene>-debug`: frame statistics, per-system timings, stuck frames, the machine block), not a
+  full capture. The newest capture on the machine before this log is 2026-11-24.
+- `HumanFlightRecorder` works (records from today 05:57). It records a match from Go to its end, so a Toybox flight
+  leaves no flight record.
+- The fun card is on. `Logs/RedConsole/` does not exist in this checkout yet.
+- "Script Changes While Playing" is "Recompile And Continue Playing": a script saved in the checkout during Play
+  recompiles under the pilot.
+
+| # | Time | Commit | What | Vessel / game / rung | Result | Frame data | Errors | Lowest free commit | Logs | Answers / changed afterwards |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 20:59-21:19 | `cbc18eb109` + 3 uncommitted Gyroid scripts | batch Unity, `verify_unity.sh --allow-dirty --filter` (Swordfish kit, ArenaSeating, the six vessels' games) | none flown | compile OK, 0 errors (21:04:28). EditMode tests: **no result**. The checkout was moved to `38ee8a0026` at 21:17:52 by another session's commit and merge while the tests ran, so the run was stopped | none (no Play) | none in the compile | 9.17 GB at 21:06 | session scratchpad `verify_six/compile.log`, `editmode.log` (machine-local) | Unity rewrote seven `Assets/_Graphics/Video/Ark/*.mp4.meta` (trailing spaces only); left as they are |
