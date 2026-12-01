@@ -250,7 +250,8 @@ namespace CosmicShore.Gameplay
                     },
                 }.WithRelayNetwork(r);
                 return _policy.ExecuteAsync("party:create",
-                    async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread());
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread()));
             }, "party:create");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
             RelayRegionPreference.MarkHostedSession(region);
@@ -294,7 +295,8 @@ namespace CosmicShore.Gameplay
             var session = await StaleLobbyMembership.JoinAsync(_policy, sessionId,
                 () => _policy.ExecuteAsync(joinKey,
                     () => _policy.WithDeadlineAsync(joinKey,
-                        async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread(),
+                        () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                            async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
                         joinLimitMs, LeaveLateJoin)),
                 leaveOnFailure: true, tag: "PartySessionService");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
