@@ -450,14 +450,48 @@ the bottom-left corner of every Scene view. It opens expanded once per editor st
   `capture <label> 15` by itself in Play, once per scene per session, after the scene's time from the status file
   (S2 8 min, Skim Race 90 s, S5 2 min; any other gameplay scene 90 s under its own name). A scene whose time is
   over 4 minutes (today only S2) also gets an early capture at 4 minutes, labelled `S2-4min`, so a shorter play test
-  still sends data (Yash, 2026-10-18); the sweep keeps its baseline apart from S2's. It skips Debug code
-  optimization, a paused editor and the boot scenes. While playing, the badge shows its countdown. A new capture
+  still sends data (Yash, 2026-10-18); the sweep keeps its baseline apart from S2's. It skips a paused editor and
+  the boot scenes. **In Debug code optimization it writes a light record instead of standing down** (Yash,
+  2026-12-01): `diag <label>-debug 15`, which is the frame statistics, the per-system timings, the stuck frames and
+  the machine block below, with no Profiler recording and no renderer census. The sweep never compares a Debug
+  record with a baseline (its label and its `codeOptimization` both keep it apart); it is there so an editor left in
+  Debug still says what its stuck frames were made of. Before this an editor in Debug sent nothing: one
+  collaborator's branch held 498 load reports and no capture. While playing, the badge shows its countdown. A new capture
   then goes to Claude by itself after Play. It costs one short hitch per scene (a 180-frame Profiler recording and a
   renderer census). Turn it off on one machine with the EditorPrefs key `CosmicShore.PerfAutoCapture.Off`.
 
 It replaced the Capture Performance window. Every other question (what regressed, what to test, what to fix next) is
 answered in Claude: the `.claude/hooks/health_status.py` hook hands any session that is asked the same status file
 (`python3 Tools/Build/perf_hunt.py status`).
+
+### The machine block: is it the system or the game? (2026-12-01)
+
+Every `diag` report (and so every capture, and the Debug record) now says what the computer was doing during the
+run and what each stuck frame was made of, so "it stutters on my PC and not on yours" is answered from the file.
+
+- **`machine`** (`MachineState`, read by `MachineStateSampler` when the run starts and after its last frame, outside
+  the measured frames; Windows only, `available: false` elsewhere): `systemCpuPct` (all cores), `processCpuPct` and
+  `otherCpuPct` (100 = one logical core), `processRamMB`, `freePhysicalMB` / `totalPhysicalMB`, `freeCommitMB` /
+  `totalCommitMB`, `memoryLoadPct`, `cpuMhz` / `cpuMaxMhz` / `cpuSpeedPct`, `powerPlan`, `onBattery`,
+  `batterySaver`, `displayHz`, `displayCount`, `busiestOthers` (five names with CPU and RAM), and
+  `dynamicAssembliesLoaded` with `lastDynamicAssembly` (assemblies loaded from memory during the run: nothing in the
+  game does that, code compiled into a playing editor does).
+- **`machineSuspects`**: the plain-language list of what on the machine could explain a slow or stuck frame (free
+  RAM under 1 GB, free commit under 2 GB, CPU under 70% of its rated speed, battery, every core busy, other
+  processes using a whole core or more, code compiled into the editor). Empty means nothing outside the game stood
+  out. The `.txt` twin prints it as `machine verdict:`.
+- **Each entry of `spikes`** gains `playerLoopMs` (the game), `editorLoopMs` (the editor's own loop: its windows,
+  its tools, a CLI call), `gcMs`, `unaccountedMs` (neither loop) and `held`: `game`, `editor`, `outside` or `mixed`,
+  whichever holds half the frame or more. The two clocks do not line up to the frame, so each loop time is the
+  largest of the frame before, the frame itself and the frame after.
+- `Tools/Build/perf_capture_report.py` prints the suspects and the frames held outside the game as `WARN` lines.
+
+Reading it: `held: game` with an empty `machineSuspects` is the game. `held: editor` is something driving or
+drawing the editor (a session's `eval` is a 1.2 to 1.6 s frame with 30 to 80 ms of game loop in it; whether its
+time shows as editor loop or as unaccounted is not confirmed yet). `held: outside` with low free RAM, a
+throttled CPU or a busy other process is the system. Not recorded: hard page faults a second, script reloads and
+asset refreshes during Play, and the machine's state at the moment of each stuck frame (the block is the run's
+average). The numbers were checked against Windows' own on 2026-12-01 by compiling `MachineState.cs` by itself.
 
 ### Honest limits
 
