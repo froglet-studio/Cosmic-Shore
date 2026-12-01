@@ -17,7 +17,7 @@ hold; §1b is still the swing's section number.
 | Element | Ability (map label) | Input | What the element scales | Level 5 |
 |---|---|---|---|---|
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
-| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp ×2.5 → ×5 (`StoatDipoleConfig.boost`) | — open since Foresight was deleted |
+| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | — open since Foresight was deleted |
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Launch | passive | a second push at the fling ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
@@ -158,7 +158,7 @@ descriptions say the swing):
 | Element | Input | Scales | L5 upgrade (gate) |
 |---|---|---|---|
 | **Space** | LT / RT | the swing's reach ×1 → ×1.4 (`StoatSlingConfigSO.orbitReach`) | **Accretion** — `StoatSlingExecutor.StepAccretion`, `IsUpgradeActive(Space)` |
-| **Time** | passive | the warp ×2.5 → ×5 (`StoatDipoleConfigSO.boost`) | none (open) |
+| **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | none (open) |
 | **Charge** | passive | the ripple's reach ×1 → ×2 | **Siphon** — `StoatRippleConfigSO.Siphons`, `IsUpgradeActive(Charge)` |
 | **Mass** | passive | the second push ×1 → ×2.5 (`launchPower`), shipped off | **Armoured Wake** — `StoatSlingConfigSO.ShieldsLaunchTrail`, `IsUpgradeActive(Mass)` |
 

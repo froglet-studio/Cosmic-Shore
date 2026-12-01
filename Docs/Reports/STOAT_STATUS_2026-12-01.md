@@ -76,6 +76,11 @@ see, feel and hear.
 
 ## 3. Ranked improvements
 
+**#1 is done (2026-12-01).** The class description, the Slingshot and Shockfront cards, Shockfront's hint, the ability
+map's warp number, and a line this audit had missed (Slingshot's intro tagline, "Your poles do the steering") now
+describe the swing, with their generators. Not read in the game yet. Section 1 is the audit as it was measured, before
+that fix.
+
 All of these follow the LOCKED rules. No line or ring comes back. Cues are light and shape on objects in the 3D world,
 and colours come from the colour set. The ripple stays colourless. Kit changes are made on the vessel for every mode.
 No effect or prism is cut for speed. Sizes are estimates.

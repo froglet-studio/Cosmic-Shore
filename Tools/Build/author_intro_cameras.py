@@ -385,7 +385,7 @@ WORDS = [
     ('Skein', 'Skein', 'Change strands. The fast line runs inside.', 'Thread the last ring', 'Urchin'),
     ('Waystation', 'Waystation', 'Thread the last ring on the line you want to leave on.', 'Lead runner home wins', 'Tiger Moth'),
     ('GrizzlyTime', 'Grizzly Time', 'Your speed is your bombs.', 'Against the clock', 'Grizzly'),
-    ('Slingshot', 'Slingshot', 'You cruise slow and turn wide. Your poles do the steering.', 'Lead runner home wins', 'Stoat'),
+    ('Slingshot', 'Slingshot', 'You cruise slow and turn wide. Let black holes swing you round.', 'Lead runner home wins', 'Stoat'),
     ('Warpline', 'Warpline', 'Bend the tunnel. Dig the line. Ride it out.', 'Time is everything', 'Meerkat'),
     ('BurrowRun', 'Burrow Run', 'Eight rings a lap. Thread every one.', 'Lead runner home wins', 'Jewel Wasp'),
     ('ThresherTime', 'Thresher Time', 'Plant the ball. Orbit it. Let go.', 'Against the clock', 'Thresher'),
