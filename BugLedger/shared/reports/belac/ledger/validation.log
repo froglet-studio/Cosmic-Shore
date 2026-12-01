@@ -291,3 +291,15 @@
 2026-12-01T00:12:50.030Z editor load: play=False capture=True minPlay=15s issues=30
 2026-12-01T00:13:00.798Z E-fcf50f15ac: fix fde492f52 is not in this checkout yet — waiting for a pull
 2026-12-01T00:32:25.241Z PlayMode session ended (690s play run, exiting play mode): 0 fix(es) waiting; counted: none; fired: E-930ca435ca
+2026-12-01T00:51:30.399Z PlayMode session ended (56s play run, exiting play mode): 0 fix(es) waiting; counted: none; fired: E-930ca435ca
+2026-12-01T00:58:27.224Z EditMode session ended (46min editor session): 0 fix(es) waiting; counted: none; fired: E-930ca435ca
+2026-12-01T17:24:14.032Z editor load: play=False capture=True minPlay=15s issues=30
+2026-12-01T17:26:30.213Z E-0221e91bca: fix cdafa38aa is not in this checkout yet — waiting for a pull
+2026-12-01T17:26:30.256Z E-faa24ff5b6: fix cdafa38aa is not in this checkout yet — waiting for a pull
+2026-12-01T17:26:30.301Z E-fcf50f15ac: fix fde492f52 is not in this checkout yet — waiting for a pull
+2026-12-01T17:45:26.373Z EditMode session ended (21min editor span, script reload): 0 fix(es) waiting; counted: none
+2026-12-01T18:49:59.163Z editor load: play=False capture=True minPlay=15s issues=30
+2026-12-01T18:50:40.886Z E-0221e91bca: fix cdafa38aa taken (PlayMode); needs 2 clean run(s)
+2026-12-01T18:50:40.924Z E-faa24ff5b6: fix cdafa38aa taken (PlayMode); needs 2 clean run(s)
+2026-12-01T18:50:40.964Z E-fcf50f15ac: fix fde492f52 taken (PlayMode); needs 2 clean run(s)
+2026-12-01T19:25:45.755Z PlayMode session ended (2088s play run, exiting play mode): 3 fix(es) waiting; counted: E-0221e91bca 1/2 E-faa24ff5b6 1/2 E-fcf50f15ac 1/2; fired: E-930ca435ca
