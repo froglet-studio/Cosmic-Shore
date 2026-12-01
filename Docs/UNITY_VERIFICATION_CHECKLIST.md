@@ -26780,6 +26780,57 @@ headless), shipped course alone, seeds 1-3: card start 131 s (was 214), L5 start
       onto it and drops, then flies through the ring (not drops past or short of it).
 - [ ] Fly the Tiger Moth yourself in Waystation and Regatta: the Drop's recharge veil sweeps in about half the time a
       medium drop used to take, and Waystation's towers still read (a long hold past the lanterns still costs you).
+## Dustup: the petal bank (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+The dust takes only petals a rival holds, and at I1 nobody held any. The mode now lays a bank of elemental crystals
+through the Boneyard (18 / 12 / 8 / 6 by rung) that grow back 10 s after they are taken, and an AI hunts rivals who
+hold petals and banks a crystal when none does (`DustupController.Bank.cs`, `DUSTUP.md` "The petal bank"). Type-checked
+with Unity's Roslyn outside the editor; no editor compile, no test.
+- [ ] Dustup compiles and launches at I1 with AI: about 18 elemental crystals stand in the wreckage at GO, and a taken one is back in about 10 s.
+- [ ] I1: fly over an AI that has banked crystals, in Dust mode: its petals come to you and the score counts a dusting per 3.2 petals. Over an AI holding none, nothing is taken.
+- [ ] The AIs take crystals when nobody holds petals, and come for you once you hold some.
+- [ ] One match a rung: does a team reach 4 dustings, and in how long (aim about 90 s)? If not, the bank's size and regrow time are on `DustupSettings.asset`.
+- [ ] Two machines: both see the same crystals in the same places at GO.
+
+## Tapestry: the Loom (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+Tapestry played in a bare cell. It now lays spools, tubes of neutral cloth (4 / 4 / 3 / 2 by rung), whose slabs Dust
+mode steals onto your score when you fly down the bore; the AI makes a spool run at GO and after each 22 s of
+painting (`TapestryArena`, `DustTubes`, `TAPESTRY.md` "The Loom"). Type-checked with Unity's Roslyn and its layout
+tests run outside the editor; no editor compile or EditMode run.
+- [ ] Run `DustTubesTests` (EditMode, 13 tests).
+- [ ] Tapestry launches at I1: four spools stand round the centre at GO, in the Blue (no-team) colour, each a tube you can see down.
+- [ ] Fly down a spool in Dust mode: slabs turn your colour (stolen), some vanish, some shrink, and your standing volume jumps by about 7k a stolen slab at I1. The hull fits the bore without clipping.
+- [ ] I1, Mass mode at Mass 0: the wake is about 5 keys wide (the judge measured the narrow wake's rate at I1).
+- [ ] The AIs fly through the spools (in at one mouth, out at the other) and then paint. If they circle a mouth, `aiTubeArriveDistance` and `aiTubeLegSeconds` are on `TapestrySettings.asset`.
+- [ ] I2 to I4: is a spool run worth leaving the brush for? The model says 1.1 to 1.3 times painting.
+- [ ] Does the cell change phase at GO (the cloth is 3.5M to 6.1M of neutral volume; Barren's Frenzy threshold is 640k), and does anything visible follow from it?
+- [ ] The card's background still shows the bare cell: re-run `/cardart` once the Loom is seen.
+
+## Sirocco: the flues and the new target (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
+
+The 400-prism target was never reached. The mode now lays flues, dust tubes with one to three shells, in the
+forest's clearing (4 / 3 / 2 / 1 by rung); the AI flies them before the forest; and the target is 60 prisms for a
+one-pilot team, 105 for two, 150 for three (`SiroccoArena`, `SiroccoPrismTurnMonitor`, `SIROCCO.md` "The flues" and
+"The target"). Type-checked with Unity's Roslyn and its layout tests run outside the editor; no editor compile or
+EditMode run. The target is a paper model.
+- [ ] Sirocco launches at I1: four flues stand in the clearing at the middle of the forest, clear of the plants, and the goal reads 60 in a 1v1.
+- [ ] Fly a flue in Dust mode: slabs along the bore are destroyed, shrunk or turn your colour, and the count rises by about 12 a run at I1.
+- [ ] I2: the dust reaches the second shell from GO (Space 5). I3: it does not reach the third until one more Space crystal.
+- [ ] Time one match a rung, 1v1 and 2v2: about 90 s? Move `siroccoPrismTarget` in FrogletTools > Game Modes > End Game Conditions if not; the share for each further pilot is `Extra Pilot Share` on the scene's `SiroccoPrismTurnMonitor`.
+- [ ] The AIs fly through the flues and move to the forest when the flues are spent.
+- [ ] I4: the single flue (232 u across with its three shells) sits inside the 196 u clearing without touching a plant, and the Space fauna do not sit in it.
+- [ ] I1 frame rate with the flues (720 more prisms on the heaviest arcade cell).
+
+## Tiger Moth cards and omni label (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT SEEN IN UNITY
+
+`TigerMoth.asset` gained `omniAbilityLabel: blooms its dust all around` (the omni crystal sets off `AOEButterflyBloom`,
+which applies the Scale Dust to every prism its wavefront reaches and cleanses the pilot and allies). The Dustup,
+Tapestry and Sirocco cards now say "Tiger Moths only", as Waystation's did, and describe the bank, the spools and
+the flues. Waystation itself is unchanged (`WAYSTATION.md` "Fun pass").
+- [ ] The configure window's controls list shows the omni line for the Tiger Moth.
+- [ ] The three cards read correctly in the Arcade grid, and none says Butterfly.
+
 ## #2203 Starling elements (2026-11-18)
 - [ ] Fly the Starling in the Toybox; collect Mass crystals to level 5+: the next Mass hand's cards read Lv 2 (Lv 3 at level 10).
 - [ ] At Mass level 5, pick a Mass card: the hand stays up for one more pick (Encore); the second pick closes it.

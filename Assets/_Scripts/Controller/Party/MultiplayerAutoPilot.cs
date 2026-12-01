@@ -43,6 +43,10 @@ namespace CosmicShore.Gameplay
             public float seconds;
             public int expect;
             public string partyLine;
+            /// <summary>-csMpPlay: frames while the turn ran (count, average rate, worst frame, frames over 100 ms).</summary>
+            public string play;
+            /// <summary>This player's UGS request totals for the whole run (UgsRequestTelemetry), by outcome.</summary>
+            public string ugs;
             public List<string> steps = new();
         }
 
@@ -58,6 +62,34 @@ namespace CosmicShore.Gameplay
         readonly Result _result = new();
         float _startTime;
         bool _joinersWriteNoMarkers;   // host: the joiners came by id or name, so no marker file will ever arrive
+
+        // -csMpPlay: frames are counted in Update while the turn runs (the async loops poll twice a second, so they
+        // cannot). Yash, 2026-12-01: "more thorough testing and data collecting for inspection and diagnosis".
+        bool _countFrames;
+        int _frames, _framesOver100;
+        float _frameSeconds, _worstFrame;
+
+        void Update()
+        {
+            if (!_countFrames) return;
+            float dt = Time.unscaledDeltaTime;
+            _frames++;
+            _frameSeconds += dt;
+            if (dt > _worstFrame) _worstFrame = dt;
+            if (dt > 0.1f) _framesOver100++;
+        }
+
+        string FrameLine() =>
+            $"{_frames} frames at {(_frameSeconds > 0f ? _frames / _frameSeconds : 0f):0} fps, worst {_worstFrame * 1000f:0} ms, {_framesOver100} over 100 ms";
+
+        /// <summary>This player's lifetime UGS request totals, by outcome (what UgsRequestPolicy counted).</summary>
+        static string UgsLine()
+        {
+            static long T(UgsRequestCounter c) => UgsRequestTelemetry.Total(c);
+            return $"requests={T(UgsRequestCounter.Requests)} lobbyReads={T(UgsRequestCounter.LobbyReads)} retries={T(UgsRequestCounter.Retries)} " +
+                   $"rateLimited={T(UgsRequestCounter.RateLimited)} transient={T(UgsRequestCounter.Transient)} conflict={T(UgsRequestCounter.Conflict)} " +
+                   $"full={T(UgsRequestCounter.Full)} gone={T(UgsRequestCounter.Gone)} fatal={T(UgsRequestCounter.Fatal)} budgetOut={T(UgsRequestCounter.BudgetExhausted)}";
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ParseArgs()
@@ -502,6 +534,8 @@ namespace CosmicShore.Gameplay
             try
             {
                 float started = Time.realtimeSinceStartup;
+                _frames = 0; _framesOver100 = 0; _frameSeconds = 0f; _worstFrame = 0f;
+                _countFrames = true;
                 float turnStoppedAt = -1f, nextPress = 0f, flown = 0f;
                 bool announced = false, hasLast = false;
                 Vector3 last = default;
@@ -546,12 +580,15 @@ namespace CosmicShore.Gameplay
                     await UniTask.Delay(TimeSpan.FromSeconds(PollSeconds), DelayType.Realtime, cancellationToken: ct);
                 }
 
-                Step($"game ended {Time.realtimeSinceStartup - started:0} s after the turn started; my hull flew {flown:0} u; {ScoreLine(gameData)}");
+                _countFrames = false;
+                _result.play = FrameLine();
+                Step($"game ended {Time.realtimeSinceStartup - started:0} s after the turn started; my hull flew {flown:0} u; {_result.play}; {ScoreLine(gameData)}");
                 WriteMarker(EndedSuffix);
                 return null;
             }
             finally
             {
+                _countFrames = false;
                 gameData.OnWinnerCalculated.OnRaised -= OnEnded;
             }
         }
@@ -620,6 +657,7 @@ namespace CosmicShore.Gameplay
             _result.reason = reason;
             _result.seconds = Time.realtimeSinceStartup - _startTime;
             _result.partyLine = StateLine();
+            _result.ugs = UgsLine();
 
             string path = !string.IsNullOrEmpty(_args.ResultPath)
                 ? _args.ResultPath
