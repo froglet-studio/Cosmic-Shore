@@ -706,17 +706,22 @@ namespace CosmicShore.Gameplay
             // by NewBlock WITHOUT Prism.Initialize, so they never register with the
             // spatial index - their colliders on the dedicated Mound layer are the
             // only way to find them (tiny population, narrow layer; physics is fine).
-            Collider[] colliders = new Collider[0];
-            while (colliders.Length == 0)
+            // Per frame per boid until it bonds, so no allocation (perf hunt 2026-12-01): the layer
+            // mask is resolved once, the query fills a shared growable buffer (never truncated - the
+            // same colliders, in the same order, as OverlapSphere), and the exit test is the old one:
+            // a non-empty result whose LAST visited assembler is non-null ends the hunt (that is what
+            // "colliders kept unless !nakedEdge" did), otherwise retry next frame.
+            if (s_moundMask == 0) s_moundMask = 1 << LayerMask.NameToLayer("Mound");
+            int found;
+            GyroidAssembler nakedEdge;
+            do
             {
-                int layerIndex = LayerMask.NameToLayer("Mound");
-                int layerMask = 1 << layerIndex;
-                colliders = Physics.OverlapSphere(transform.position, scanRadius, layerMask);
+                found = OverlapMound(transform.position, scanRadius);
 
-                GyroidAssembler nakedEdge = null;
-                foreach (var collider in colliders)
+                nakedEdge = null;
+                for (int i = 0; i < found; i++)
                 {
-                    nakedEdge = collider.GetComponent<GyroidAssembler>();
+                    nakedEdge = s_moundHits[i].GetComponent<GyroidAssembler>();
                     if (nakedEdge && !nakedEdge.IsFullyBonded() && nakedEdge.preferedBlocks.Count == 0 && (nakedEdge.IsBonded() || nakedEdge.isSeed))
                     {
                         (var newBlock1, var gyroidBlock1) = NewBlock();
@@ -729,9 +734,9 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
-                if (!nakedEdge) colliders = new Collider[0];
                 yield return null;
             }
+            while (found == 0 || !nakedEdge);
 
             isTraveling = false;
 
@@ -739,6 +744,27 @@ namespace CosmicShore.Gameplay
             embeddedHealthPrism.IsLargest = false;
             embeddedHealthPrism.DeactivateShields();
             embeddedHealthPrism.Grow(-3);
+        }
+
+        static int s_moundMask;
+        static Collider[] s_moundHits = new Collider[32];
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetMoundQueryStatics()
+        {
+            s_moundMask = 0;
+            s_moundHits = new Collider[32];
+        }
+
+        /// <summary>OverlapSphere on the Mound layer into the shared buffer, grown until it holds every hit.</summary>
+        static int OverlapMound(Vector3 position, float radius)
+        {
+            while (true)
+            {
+                int n = Physics.OverlapSphereNonAlloc(position, radius, s_moundHits, s_moundMask);
+                if (n < s_moundHits.Length) return n;
+                s_moundHits = new Collider[s_moundHits.Length * 2];
+            }
         }
 
         private (Prism, GyroidAssembler) NewBlock()
@@ -1022,7 +1048,7 @@ namespace CosmicShore.Gameplay
         // --- Possession (Fauna.Possession) -------------------------------------
 
         public override float PossessionTopSpeed => Mathf.Max(1f, maxSpeed);
-        public override float PossessionMouthReach => Mathf.Max(base.PossessionMouthReach, FeedReach, feedingClusterRadius);
+        public override float PossessionMouthReach => CosmicShore.Utility.MathfNoAlloc.Max(base.PossessionMouthReach, FeedReach, feedingClusterRadius);
 
         /// <summary>A boid's body is its own prisms (and every block it lays takes its domain when laid), so it can be stolen.</summary>
         public override bool CanBeStolen => true;
