@@ -28679,3 +28679,16 @@ the editor was closed, so nothing was played.
 - [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
+
+## Swordfish kit pass: Riposte's strike lesson and team crystals, match records (2026-12-01, `claude/swordfish-games-acb941`)
+
+Not compiled or run in Unity. Outside Unity, `riposte_harness` passes 34 of 34, but it does not compile the two
+controllers or the toast enum. Switch on the `ArcadeMatch` log channel (FrogletTools > Toolbox > Logging) first.
+
+- [ ] The project compiles. `RiposteYardTests` (3 new), `RiposteLanesTests`, `RiposteDuelTests` and the Spearline suites pass in the Test Runner.
+- [ ] Both generators pass `--check`: `author_riposte_assets.py` and `author_spearline_assets.py`. Neither has run since the last edits.
+- [ ] Riposte I1: the card and the opening hint mention the blunted sword and fit their boxes.
+- [ ] Riposte: the first time you are struck, one toast gives the seconds and says where to go. It does not repeat in that match, comes back after Play Again, and never shows for an AI seat or a hull the AI flies. While silenced your sword cuts no neutral stick.
+- [ ] Riposte I3 and I4: each team's four Charge crystals float inside refuel clearings, not in sticks or on the mode's crystals. Only the owning team can take one, and it regrows after 12 s. On a second client they are in the same places.
+- [ ] Riposte: one `[Riposte] record` line at the end, with every pilot and believable numbers. After Play Again the new line counts only the new match. With the channel off there is none.
+- [ ] Spearline: one `[Spearline] record` line at the end. The lap times add up to the winner's finish, the speeds match what you flew, and the host's line includes the AI seats. A client's line has only its own pilot. After Play Again the counts start from zero.
