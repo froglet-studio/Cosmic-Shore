@@ -11156,7 +11156,7 @@ changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
 
-## 253. Rev 157 mockups: The Gullbone Cup in game - the race HUD three ways, every race moment, and the start, hoops and Ark fixed (2026-12-01, awaiting a pick)
+## 253. Rev 157 mockups: The Gullbone Cup in game - the race HUD three ways, every race moment, and the start, hoops and Ark fixed (2026-12-01, picked; the map is confirmed on the plan page)
 
 **Asked** (Shombith, 2026-12-01, after play-testing #2484): "The voyages start so close to each other and the hoops do not
 dissappear like see regetta or arcade time games the green loop we can make them rotating or something but the ark is still
@@ -11185,3 +11185,12 @@ one and light the next lime (`RaceGateRing.SetIsNextForLocalPilot`, `Retire`); `
 (speed, launch, surge, bank, turn) on `VoyageToyDefinitionSO`. New words (Orders, the hold prompt, Window shuts in) become
 `VoyageLines` fields. `check_mockup.py`: the world boards exceed the 60-element noise budget (the world art is drawn) and the
 next hoop is lime as Regatta's is in game; both as in Rev 134/137.
+
+**Picked** (Shombith, 2026-12-01): "I like A for the strip, B for the race map and the orders tab and also the left tabs
+showing three lanes. For Start A is okay. Everything else including pause menu is good but the image I shared is not the
+map this is wrong get the map confirmed from me using the artifact". So the build is A's race strip on top, B's standings
+rows on the left, B's corner race map and B's orders, A's Start board, and the other moments and the pause menu as drawn.
+R157APause's map is rejected. In its place, the map is the Ark Race plan page's own race chart (the "Watch a race" course:
+four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
+colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
+game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
