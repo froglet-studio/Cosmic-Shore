@@ -30,8 +30,9 @@ notes disagree on the CPU (11-20 says 12 cores; 12-01 says i7-8700K, 6 cores and
 
 ## 2. The build
 
-- **Commit:** `origin/bleeding-edge` after Yash merges the multiplayer PR ([#2495](https://github.com/froglet-studio/Cosmic-Shore/pull/2495)). Use the merge commit and write its full id in
-  every result. If `bleeding-edge` moves before the build starts, take its tip and say so.
+- **Commit:** the tip of `origin/bleeding-edge` when the build starts. Write its full id in every result. On 2026-12-01
+  at 23:41 IST it was `cc9d654828` (after #2496 and #2498; #2495 is no longer needed). CI compiled it only with the
+  reference compile, not Unity (`TRUNK_HEALTH.md`, 2026-12-01).
 - **Type:** Windows x64 IL2CPP development build (`BuildWindowsDevelopment`), in `A:\CosmicShoreBuild\worktree`. The
   pipeline's comment says `-il2cppRelease` no longer changes anything; check the log for a Release compiler
   configuration. A Debug one made the 11-26 multiplayer runs fail. Never use `-useMono` for frame times.
@@ -77,8 +78,9 @@ py Tools/Build/mp_auto.py run --player "B:\CosmicShoreBuild\out\win_be_<commit>\
 **What is known (2026-12-01).** Windows logged 24 `CosmicShore.exe` crashes: six groups of four, every one in
 `UnityPlayer.dll` at offset `0xc2dec9` with code `0xc0000005`. The times are 05:40, 05:49, 05:55, 20:34, 20:39 and
 20:45-20:46. The three evening groups match Breakwater, Switchback and Spearline, and Skim Race that evening had none.
-The cause is not known. Whether the morning groups came from the harness was not checked. The same fault was reported
-on a 2026-11-27 `bleeding-edge` build; that was not checked here either.
+The sync session matched the morning groups to harness runs too. One of them used `win_lavabe1127`, an older
+`bleeding-edge` build, so this says nothing about today's `bleeding-edge`. In its record, every player that crashed had
+already logged its result: read it as "passed, crashed on exit", not a clean pass. The cause is not known.
 
 **A harness PASS does not rule it out.** `mp_auto.py` prints PASS from the result file and ignores the exit code when that
 file says OK. All 16 players in that evening's four games got PASS, and 12 of them crashed.
@@ -143,11 +145,17 @@ second build and a second set of runs. The sync session runs the daily compare o
 
 ## 7. Where the results go
 
-Everything goes in `B:\CosmicShoreBuild\runs\be_<commit>\`: the build log, each R3 folder, crash dumps and event-log text.
-Copy in the `diag`/`capture` files (from `Documents\CosmicShore Diagnostics`) and the Load Insights files (from
-`%USERPROFILE%\AppData\LocalLow\Froglet Games\Cosmic Shore\Benchmarks\LoadInsights`) after each run, so the next one
-can't overwrite them. The report gives the full commit, build folder, PC, start and end times, every number with its
-file, and what was not tested. Add a dated row to `Docs/PERFORMANCE_OPTIMIZATION.md` §1.
+**The results go in the repo, so the whole team can read them** (Yash, 2026-12-01). After each run, add a report,
+`Docs/Reports/BLEEDING_EDGE_PERF_RESULTS_<date>.md`. It gives the full commit, build settings, PC, start and end times,
+every number, every error and crash (with module and offset), and what was not tested. Commit the small evidence files
+beside it: `diag` and `capture` JSON, Load Insights reports, and the harness verdicts and result JSON. **The repo is
+public:** remove account names, player ids, tokens and personal paths from every file first. Push after each run, and
+add a dated row to `Docs/PERFORMANCE_OPTIMIZATION.md` §1.
+
+The game and its tools write to disk while they run, and some output cannot go in git: builds (8.4 to 8.8 GB), crash
+dumps (about 172 MB each) and large logs. These stay on the test PC as temporary output and are never the only record.
+The report has the facts read from them. If someone needs a dump or full log, ask Yash where to share it. Never delete
+old builds without asking.
 
 ## 8. What Yash decides
 
