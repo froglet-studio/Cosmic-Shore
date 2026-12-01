@@ -2199,14 +2199,26 @@ development build that opens Unity's error console over half the screen (Yash's 
   (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
   run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
   editor's Test Runner.
-- **Also in that run, not changed.** One player in each of the first four games had its party create refused once
-  (`[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in: LobbyHandler.CreateLobbyAsync`,
-  retried by the policy after about 0.9 s and created). A boot makes two lobby creates, presence then party; why a
-  second create is refused in one boot of four is not known from these logs (four players behind one address is
-  the first suspect). And `join3` of the Skim Race and Spearline games each had one refused read of ours 3 to 6 s
-  after its presence lobby came up, while its party create was in flight (`Rate limited during refresh - backing
-  off`, a warning, counted, the tick backs off 3 s): most likely a paced read of ours in the same second as one of
-  the SDK's (fixed in the next item).
+- **Also in that run: the party create "refused" at boot, explained the same day.** One player in each of the four
+  games had `[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in:
+  LobbyHandler.CreateLobbyAsync` (retried by the policy after about 0.9 s and created). **The create itself was not
+  refused.** The stack under that line ends in `InitLobbyEventsAsync` -> `SubscribeToLobbyEventsAsync`
+  (`LobbyHandler.cs:915`) -> `WrappedLobbyService.GetLobbyAsync`: the lobby was made, the SDK subscribed, and its
+  read after subscribing got the 429 (1 GET per second per player). The other GET in that second was ours: the
+  refresh tick's first presence read. `OnPresenceLobbyJoined` asks for it 2 s after the join
+  (`FIRST_POLL_AFTER_JOIN_SECONDS`), the scheduler counts `Time.unscaledDeltaTime`, and a boot has 3 s frames, so
+  the tick fires on the very next frame, while the party create that started in the join's frame is between its
+  POST and its read. The four refusals were logged 1.6, 2.0, 2.6 and 2.8 s after "Presence lobby joined", every
+  player in its own account, so it is per player and not the four players behind one address. `join3` of the Skim
+  Race and Spearline games show the same collision lost the other way: one refused read of ours 3 to 6 s after the
+  presence lobby came up, party create in flight (`Rate limited during refresh - backing off`, a warning, counted,
+  the tick backs off 3 s). So 6 of the 16 boots had it, and the next item removes our half.
+  **What a refusal costs (read from the SDK's source, not seen on the server):** `LobbyHandler.CreateLobbyAsync`
+  throws after the lobby exists and nothing in `SessionManager.CreateAsync` leaves it, so the policy's retry makes
+  a second party lobby and the first stays on the server with this player in it: private, never queried, no
+  heartbeat, gone when the player disconnects or UGS ages it out. A join refused the same way leaves a seat, and
+  `StaleLobbyMembership` (B40) already removes that one. Not built: leaving the lobby a failed create left behind
+  (its id never reaches us; it would take a joined-lobbies read, 1 per 30 s).
   Totals for the 16 player boots read: 1 SDK re-read refused, 2 reads of ours refused, 4 party creates refused once.
 - **Third fix, for the reads of ours next to the SDK's (2026-12-01).** The pacer spaced our reads from each other
   and knew nothing of the SDK's. The SDK reads a lobby inside every session create and join (after it subscribes),

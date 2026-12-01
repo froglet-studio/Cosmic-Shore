@@ -489,7 +489,9 @@ Runner, any player build, any harness run (one Unity job at a time; the harness 
    the run proves nothing else broke.
 3. Any other red error still opens the console as before: in a development build's F7 console run a command that
    fails loudly, or pull the network cable at boot. Expect: the error console opens.
-4. The same harness run, for the second commit. Expect: no `Rate limited during refresh - backing off` in the first
+4. The same harness run, for the second commit. Expect: no `party:create: attempt 1 failed (RateLimited` in any
+   player log (it was 1 player in each of 4 games: the SDK's read inside the party create next to our first tick's
+   presence read), and no `Rate limited during refresh - backing off` in the first
    ten seconds of any player's boot; every player still converges on one presence lobby (`Converge: migrated` or
    `on canonical`, then "host in the online list, joinable") and each joiner's "JOIN pressed" to "in the party as a
    client" stays about 5 to 7 s, as in `r1201c`. A join that got slower by more than a second or two, or an online
