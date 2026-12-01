@@ -314,6 +314,15 @@ Phase is the single dial the rest of the ecology reads:
   friendly avoidance, ignore danger prisms (L2). The cell only leaves Frenzy when
   an active force eats its mass back below the Frenzy exit threshold.
 
+**A mode's rule set may move the Frenzy rung onto one domain** (Garrett, 2026-12-01; only the voyages today):
+`CellRuleSetSO.FrenzyMeasure = LargestDomain` makes the Frenzy rung read the largest single domain's live volume
+(`Cell.LargestDomainVolume`: Jade, Ruby or Gold, every source, the controlling squad's own included) against the same
+`FrenzyEnterVolume` / `FrenzyExitVolume` buffer; Restless and the prism-count backstop keep reading the whole cell
+(`CellPhaseRules.Compute(volume, frenzyVolume, ...)`). The voyage harbour lays `MissionCellRules.asset` over every cell
+(`Cell.SetModeRules`), which also moves the fauna cadence to 120 s with the amount per tick scaled to keep the rate
+(caps unchanged) and blocks every Ark's regrowth during a Frenzy (`ArkReactor.MayHeal`). With no rule set, nothing here
+changes. Decision record: `Docs/Voyages/HANDOFF.md` §8.
+
 ---
 
 ## 2. Full ecosystem diagram
