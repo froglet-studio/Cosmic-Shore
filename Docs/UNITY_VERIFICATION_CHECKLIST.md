@@ -28731,3 +28731,12 @@ the editor was closed, so nothing was played.
 - [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
+
+## AppManager: no missing-manager errors when Play is stopped during startup (2026-12-01)
+
+While the editor is leaving Play mode, a manager lookup that finds nothing returns null without an error.
+`AppManager.cs` alone compiled outside the editor, with and without `UNITY_EDITOR`; nothing was played, and the
+error was never reproduced.
+
+- [ ] Before the fix if you can, then after it: press Play and stop 1 to 3 seconds later, while the menu is still loading, about ten times. Before: some stops log "[AppManager] ... not found at injection time". After: none do. If they still appear, the editor state this reads is not set at that moment.
+- [ ] Start Play and let the menu load fully: no "[AppManager] ... not found at injection time" error, and menu sound works.

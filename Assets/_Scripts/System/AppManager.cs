@@ -695,12 +695,35 @@ namespace CosmicShore.Core
                         return found;
                     }
 
+                    // Play is ending, so there is nothing left to find: not a wiring fault.
+                    if (IsLeavingPlayMode) return null;
+
                     Debug.LogError($"[AppManager] {typeof(T).Name} not found at injection time - DI resolution failed.");
                     return null;
                 },
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );
+        }
+
+        /// <summary>
+        /// True while the editor is leaving Play mode. When Play is stopped during startup, the scene
+        /// that was still loading can be activated and injected after the stop, when the managers
+        /// cannot be found. Reads the editor's own state rather than <see cref="Application.quitting"/>:
+        /// Reflex stops injecting scenes on that event, so an injection that still happens may come
+        /// before it. Always false in a player build, where a missing manager stays an error.
+        /// </summary>
+        static bool IsLeavingPlayMode
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return UnityEditor.EditorApplication.isPlaying
+                       && !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode;
+#else
+                return false;
+#endif
+            }
         }
 
         static void EnsurePersistent(Component component)

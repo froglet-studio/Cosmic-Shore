@@ -281,6 +281,15 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   plants the daughter with it. Not played.
 - Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
   message. It now names the missing piece (`442f7e7e52`). Still open.
+- AppManager "not found at injection time" (E-bb0801d0dc, E-22344fbacd, E-99d4d23e58, E-4445f3521c): Play was
+  stopped during startup. In the three crash-detector logs that hold it (one on Yash's machine, two on
+  gradi's) and in belac's ledger times, the errors come 0.6 to 2.6 s after "leaving play mode". Play had been
+  running 1 to 14 s (Yash's 328 s run was about 316 s of a stuck main thread). No full stack survives, so the
+  late scene load is inferred, and why the managers are already gone is not known. While the editor is leaving
+  Play mode the lookup now returns null without the error; during play and in a build it still reports it. It
+  reads the editor's state, not `Application.quitting`: Reflex unhooks scene injection on that event, so an
+  injection that still runs may come before it. Not reproduced, not played. E-9fce069a8c and E-9fe3e1b54c
+  (September, same message) have no log, so they are not counted as this.
 
 ### 2026-11-29 (daily sweep)
 
