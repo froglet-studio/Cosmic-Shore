@@ -121,6 +121,8 @@ namespace CosmicShore.Gameplay
         float _rideCamBlendSeconds;        // the camera's own SpectateBlendSeconds, put back when the ride lets it go
         bool _wasAutopilot;                // last frame's AutoPilotEnabled, to see the hand-over
         float _camS;                       // how far along that tunnel's line the hull is (past L after the way out)
+        bool _rideBackward;                // the hull is sliding back toward the way in (the camera trails it the other way)
+        bool _rideOutBack;                 // ...and it came back out of the way in (the follow camera takes it at once)
         float _rideS;
         // the slide (2026-10-29, the slip-and-slide): the tunnel as a network of one, slid by a vessel-agnostic rider
         readonly SolitonTunnelRider _slider = new();
@@ -425,6 +427,7 @@ namespace CosmicShore.Gameplay
             _ride = t;
             _slider.Enter(t, hull.position, vIn, hull.up);
             _rideS = _slider.Along;
+            _rideBackward = _rideOutBack = false;
             _retLive = false;
             _retAge = 0f;
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();   // the page's `if (stance) stance = false`
@@ -486,6 +489,7 @@ namespace CosmicShore.Gameplay
                 _ride = t;
                 _slider.Enter(t, hull.position, Mathf.Max(1f, _status.Speed), hull.up);
                 _rideS = _slider.Along;   // entered where the hull meets the way in
+                _rideBackward = _rideOutBack = false;
                 _retLive = false;
                 _retAge = 0f;
                 _aiPlanned = false;
@@ -545,10 +549,13 @@ namespace CosmicShore.Gameplay
             var hull = _status.Transform;
             var res = _slider.Step(flight, RtLive(), dt, current, hull ? hull.up : Vector3.up, out position, out rotation,
                 out speed, out heading, out _);
+            float was = _rideS;
             _rideS = _slider.Along;
+            if (!Mathf.Approximately(_rideS, was)) _rideBackward = _rideS < was;
             if (res == SolitonTunnelMath.FlightResult.Riding) return true;
             // out of the far mouth, or back out of the way in: the slingshot
             cameOut = true;
+            _rideOutBack = res == SolitonTunnelMath.FlightResult.OutOfSource;
             _ride = null;
             _slider.Clear();
             _lastRide = t;
@@ -573,6 +580,8 @@ namespace CosmicShore.Gameplay
             {
                 var t = live[i];
                 if (!ReferenceEquals(t.Maker, this)) continue;
+                // one its maker never came out of (a peer that missed the word, a ride cut short) does not stand for good
+                if (t != _ride && t.LeftUnridden(SolitonIsolation.AnyoneIn(t), dt)) t.RiderOut();
                 if (!t.Step(dt, out bool collapsed)) { SolitonTunnel.Remove(t); continue; }
                 if (collapsed) PlayOneShot(config.CollapseEvent, t.At(t.W.S0, out _));
             }
@@ -637,9 +646,15 @@ namespace CosmicShore.Gameplay
         /// with no offset and no lag, so the hull is always at the centre of the screen. While a tunnel flies the hull, the
         /// camera stays that same distance behind it but ON the tube's centreline, looking at the hull, through
         /// <see cref="CustomCameraController.Spectate"/> with no blend: on the straight run in it is exactly where the follow
-        /// camera already was, and round the bend it never cuts the chord out of the tube. Out of the far mouth it keeps to the
-        /// tunnel's line until it is past the mouth itself (a straight-behind camera would jump sideways there). Only the local
-        /// player's hull (whoever holds its sticks), and only while the camera follows this hull.
+        /// camera already was, and round the bend it never cuts the chord out of the tube.
+        /// <para><b>It never leaves the tube during the ride</b> (Yash, 2026-12-03: "our camera should not go out of the
+        /// tunnel itself"; <see cref="MeerkatSolitonMath.RideCameraAlong"/>). It is on the centreline, so the wall is the
+        /// tube's whole radius away at the throat, in a bend and at a mouth alike. It follows the hull IN through the way
+        /// in (it trails by the follow distance, so it crosses that mouth a moment after the hull) and OUT through the
+        /// way out, keeping to the tunnel's line until it is past that mouth (a straight-behind camera would cut the
+        /// corner through the wall there). A hull sliding back toward the way in is trailed from the other side, inside
+        /// the tube; one that comes back out of the way in is handed to the follow camera at once.</para>
+        /// Only the local player's hull (whoever holds its sticks), and only while the camera follows this hull.
         /// </summary>
         void StepRideCamera()
         {
@@ -650,6 +665,7 @@ namespace CosmicShore.Gameplay
             // AI still moves nobody's camera: the menu has no active camera (the follow check below finds none), and a
             // ride it was in the middle of when the pilot clicked to fly is ended by HandOver.
             if (_ride != null) { _camTunnel = _ride; _camS = _rideS; }
+            else if (_camTunnel != null && _rideOutBack) _camTunnel = null;   // back out of the way in: none of the tube is ahead
             else if (_camTunnel != null) _camS += Mathf.Max(0f, _status.Speed) * dt;
             var t = _camTunnel;
             bool mine = t != null && Contains(SolitonTunnel.Live, t) && _status.Player != null && _status.IsLocalUser && !_status.IsInitializedAsAI;
@@ -671,7 +687,8 @@ namespace CosmicShore.Gameplay
             cam.SpectateBlendSeconds = 0f;   // a cut both ways: the two cameras coincide where they hand over
             cam.Spectate = new CustomCameraController.SpectateView
             {
-                Position = t.AtExtended(_camS - back), LookAt = hull.position, Up = hull.up,
+                Position = t.AtExtended(MeerkatSolitonMath.RideCameraAlong(_camS, back, t.L, _ride != null && _rideBackward)),
+                LookAt = hull.position, Up = hull.up,
             };
         }
 
@@ -954,8 +971,10 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The page's <c>rootCam</c> (round 20): inside a network the camera rides the channel's centreline
         /// <see cref="NetworkCameraBack"/> u behind the hull (into the channel behind it when that is behind), half the hull's
-        /// way out to the wall, looking at the hull, so it is always inside. Only the local human pilot's camera. False when
-        /// the hull is not in a network.
+        /// way out to the wall and never past <see cref="MeerkatSolitonMath.CameraWallShare"/> of the channel's radius
+        /// where the CAMERA is (a channel narrows toward its tip, so the hull's own offset could carry the camera through
+        /// the wall behind it), looking at the hull, so it is always inside. Only the local human pilot's camera. False
+        /// when the hull is not in a network.
         /// </summary>
         bool StepNetworkCamera()
         {
@@ -982,17 +1001,22 @@ namespace CosmicShore.Gameplay
             SolitonTunnelMath.ChanAt(c, System.Math.Max(0, System.Math.Min(c.L, g.S)), out var t);
             double hs = g.H.Dot(t) < 0 ? -1 : 1, s = g.S - hs * NetworkCameraBack;
             SolitonTunnelMath.D3 p;
-            if (s < 0 && c.Parent >= 0) p = SolitonTunnelMath.ChanAt(net[c.Parent], net[c.Parent].L + s, out _);
+            var camChan = c;      // the channel the camera itself is in, and how far along it
+            double camS = s;
+            if (s < 0 && c.Parent >= 0) { camChan = net[c.Parent]; camS = camChan.L + s; }
             else if (s > c.L && c.Kids.Count > 0)
             {
-                int k = c.Kids.Contains(g.Prev) ? g.Prev : c.Kids[0];
-                p = SolitonTunnelMath.ChanAt(net[k], s - c.L, out _);
+                camChan = net[c.Kids.Contains(g.Prev) ? g.Prev : c.Kids[0]];
+                camS = s - c.L;
             }
-            else p = SolitonTunnelMath.ChanAt(c, s, out _);
+            camS = System.Math.Max(0, System.Math.Min(camChan.L, camS));
+            p = SolitonTunnelMath.ChanAt(camChan, camS, out _);
+            float wall = (float)SolitonTunnelMath.Radius(camChan, camS, network.Config ? network.Config.NetworkTip : 1.0);
             cam.SpectateBlendSeconds = 0f;
             cam.Spectate = new CustomCameraController.SpectateView
             {
-                Position = SolitonNetwork.V(p + g.Dr * 0.5), LookAt = hull.position, Up = hull.up,
+                Position = SolitonNetwork.V(p) + MeerkatSolitonMath.KeepInsideWall(SolitonNetwork.V(g.Dr * 0.5), wall),
+                LookAt = hull.position, Up = hull.up,
             };
             return true;
         }
@@ -1090,7 +1114,8 @@ namespace CosmicShore.Gameplay
         Color DomainColour()
         {
             var colorSet = gameData && gameData.ThemeManagerData ? gameData.ThemeManagerData.ColorSet : null;
-            if (colorSet == null || _status?.Player == null) return new Color(0.31f, 0.85f, 1f);   // the page's 0x4fd8ff
+            if (colorSet == null || _status?.Player == null)   // no set or no pilot yet: the page's 0x4fd8ff, as the worn set paints it
+                return ColorTrace.Retrace(ColorTrace.World, new Color(0.31f, 0.85f, 1f));
             return colorSet.GetDomainSignalColor(_status.Player.Domain);
         }
 
