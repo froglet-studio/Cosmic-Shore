@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-the-cached-sign-in-no-longer-gives-up-af-6869fd",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-02T18:07:45+00:00",
+  "area": "Sign-in scene boot (AuthenticationSceneController)",
+  "summary": "The cached sign-in no longer gives up after 3 s: when a saved session is still restoring, the sign-in window waits for it (the 10 s safety timeout still bounds the boot), so a signed-in player no longer sees the chooser flash. Shombith reported it on 2026-12-02.",
+  "branch": "claude/project-thread-nj555p",
+  "commit": "0c9ed9010"
+}

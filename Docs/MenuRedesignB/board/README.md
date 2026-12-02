@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev 51 to Rev 159, 264 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev 51 to Rev 160, 271 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -171,6 +171,16 @@ Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev
 
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
 
+#### Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account
+
+- [`R160Chooser.dc.html`](R160Chooser.dc.html) - Rev 160 Chooser - Username on top and focused, the providers locked
+- [`R160Create.dc.html`](R160Create.dc.html) - Rev 160 Create - The create-account screen
+- [`R160Taken.dc.html`](R160Taken.dc.html) - Rev 160 Taken - Create account: the username is taken
+- [`R160Account.dc.html`](R160Account.dc.html) - Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime
+- [`R160Save.dc.html`](R160Save.dc.html) - Rev 160 Save - Save this guest pilot to a username
+- [`R160Delete.dc.html`](R160Delete.dc.html) - Rev 160 Delete - Delete account, for a guest too
+- [`R160Notes.dc.html`](R160Notes.dc.html) - Rev 160 - notes: what changed from Rev 158 and what is built
+
 #### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
 
 - [`R159Before.dc.html`](R159Before.dc.html) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
@@ -179,13 +189,13 @@ Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev
 
 #### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
 
-- `R158Chooser.dc.html` (not copied yet) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
-- `R158Window.dc.html` (not copied yet) - Rev 158 Window - Username window over the chooser: sign in or create
-- `R158Wrong.dc.html` (not copied yet) - Rev 158 Wrong - Username window: the password did not match
-- `R158Account.dc.html` (not copied yet) - Rev 158 Account - Settings > Account: the new Username row
-- `R158Save.dc.html` (not copied yet) - Rev 158 Save - Save this pilot to a username, over the Account tab
-- `R158SignOut.dc.html` (not copied yet) - Rev 158 SignOut - Guest sign-out confirm: the game closes
-- `R158Notes.dc.html` (not copied yet) - Rev 158 - notes: what is new against the current UI, and what the build does
+- [`R158Chooser.dc.html`](R158Chooser.dc.html) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
+- [`R158Window.dc.html`](R158Window.dc.html) - Rev 158 Window - Username window over the chooser: sign in or create
+- [`R158Wrong.dc.html`](R158Wrong.dc.html) - Rev 158 Wrong - Username window: the password did not match
+- [`R158Account.dc.html`](R158Account.dc.html) - Rev 158 Account - Settings > Account: the new Username row
+- [`R158Save.dc.html`](R158Save.dc.html) - Rev 158 Save - Save this pilot to a username, over the Account tab
+- [`R158SignOut.dc.html`](R158SignOut.dc.html) - Rev 158 SignOut - Guest sign-out confirm: the game closes
+- [`R158Notes.dc.html`](R158Notes.dc.html) - Rev 158 - notes: what is new against the current UI, and what the build does
 
 #### Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad
 
