@@ -9,18 +9,19 @@ using CosmicShore.Utility;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// THE Soliton look, a plain wormhole (Yash, 2026-11-01: "plain worm hole with wider mouth looking cool from outside and
-    /// inside, bending and warping of space time"): the bent space everyone sees round every Soliton Tunnel and every Soliton Network channel,
-    /// made by a vessel or placed (<c>Docs/Shaders/WORMHOLE_SHADERS.md</c> §14), the sibling of <see cref="BlackHoleLensPass"/> and <see cref="VortexRingLensPass"/> with the same plumbing. After
-    /// URP has drawn the TRANSPARENTS the camera's colour is copied and drawn back through one full-screen triangle
+    /// THE Soliton look, a wormhole shown by bent space alone: what everyone sees round every Soliton Tunnel and every
+    /// Soliton Network channel, made by a vessel or placed (<c>Docs/Shaders/WORMHOLE_SHADERS.md</c> §16 to §19), the sibling
+    /// of <see cref="BlackHoleLensPass"/> and <see cref="VortexRingLensPass"/> with the same plumbing. After URP has drawn
+    /// the TRANSPARENTS the camera's colour is copied and drawn back through one full-screen triangle
     /// (<c>SolitonTunnel.shader</c>): each pixel's ray is marched through a thin shell on the walls of the
-    /// <see cref="MaxTubes"/> tubes nearest the camera, bent along them and refracted a little at the wall (a clear jelly), the
-    /// bend breathing slowly; a clear rim, a glint, a faint glow, and its config's domain tint (<c>_MWTubeTint</c>). Each live
-    /// mouth of those tubes (<see cref="ScreenWells"/>, up to <see cref="MaxWells"/>) is a gravitational lens with an Einstein
-    /// ring; riding a tube, its throat stretches and streams toward the way out (<c>_MWHole</c>). Each tube draws with its own config's <see cref="SolitonTunnelLook"/>; a tube the camera is inside draws with its
-    /// <see cref="SolitonTunnelRideView"/> (calmer, a still centre); <see cref="SolitonTunnelComfort"/> scales every motion
-    /// and caps its speed. Tunnels are <c>Shape.y</c> 0; network channels 1, a 3D polyline (<see cref="PathPoints"/> points at
-    /// even steps of s, each its radius, and the channel's carried normal).
+    /// <see cref="MaxTubes"/> tubes nearest the camera, bent along them and refracted a little at the wall (a clear jelly),
+    /// the bend breathing slowly, in its config's domain tint (<c>_MWTubeTint</c>). Each live mouth of those tubes
+    /// (<see cref="ScreenWells"/>, up to <see cref="MaxWells"/>) is a gravitational lens that shows the place round its
+    /// other mouth; no ring of light is drawn at a mouth (Yash, 2026-12-03). A camera inside a tube sees the universe
+    /// wound onto the tube and never the plain world (<see cref="Throat"/>). Each tube draws with its own config's
+    /// <see cref="SolitonTunnelLook"/>; <see cref="SolitonTunnelComfort"/> scales every motion and caps its speed.
+    /// Tunnels are <c>Shape.y</c> 0; network channels 1, a 3D polyline (<see cref="PathPoints"/> points at even steps of
+    /// s, each its radius, and the channel's carried normal).
     /// Injected from script on every base game camera while a tunnel or a network is live (URP's "inject a pass via
     /// scripting" route); a scene with none pays nothing, nor one whose tubes have nothing to draw. The camera depth texture (a
     /// vessel in front of a tube is not bent) is held on through <see cref="BlackHoleLens.CameraSupport"/> while anything is live.
@@ -52,7 +53,6 @@ namespace CosmicShore.Gameplay
         static readonly int TubeTintId = Shader.PropertyToID("_MWTubeTint");
         static readonly int WellCId = Shader.PropertyToID("_MWWellC");
         static readonly int WellPId = Shader.PropertyToID("_MWWellP");
-        static readonly int WellTId = Shader.PropertyToID("_MWWellT");
         static readonly int HoleId = Shader.PropertyToID("_MWHole");
         static readonly int WellFId = Shader.PropertyToID("_MWWellF");
         static readonly int ThroatId = Shader.PropertyToID("_MWThroat");
@@ -117,13 +117,12 @@ namespace CosmicShore.Gameplay
             public readonly Vector4[] Look = new Vector4[10];          // per kind (tunnel 0..4, network 5..9): see PackLook
             public readonly Vector4[] Tint = new Vector4[MaxTubes];    // rgb the domain tint, a its strength (0 = clear)
             public readonly Vector4[] WellC = new Vector4[MaxWells];   // a mouth on screen: x, y (screen heights), depth, radius
-            public readonly Vector4[] WellP = new Vector4[MaxWells];   // its Einstein angle, lens strength, ring, shadow
-            public readonly Vector4[] WellT = new Vector4[MaxWells];   // its tube's tint
+            public readonly Vector4[] WellP = new Vector4[MaxWells];   // its Einstein angle, lens strength, -, shadow
             public readonly Vector4[] WellF = new Vector4[MaxWells];   // its tube's other mouth on screen (x, y), the far view's amount
-            public Vector4 Hole;                                       // mouths, throat stretch, flow phase, twist
+            public Vector4 Hole;                                       // mouths, -, the throat's wave phase, -
             public Vector4 Throat, Throat2, Throat3, ThroatTint;       // riding: see Throat()
             public readonly Vector4[] RingC = new Vector4[Rings];      // riding: a ring of the wall on screen (x, y, its radius)
-            public readonly Vector4[] RingS = new Vector4[Rings];      // ...how far along the tube, how far ahead, its frame's normal on screen
+            public readonly Vector4[] RingS = new Vector4[Rings];      // ...how far along the tube, how far ahead
             public readonly Vector4[] Hull = new Vector4[MaxHulls];    // a rider in the tube on screen (x, y, its radius, its depth)
             public Vector4 CamPos, CamR, CamU, CamF;
             /// <summary>How far the eye is inside a tube (0..1), and that tube's kind's steady centre.</summary>
@@ -142,7 +141,6 @@ namespace CosmicShore.Gameplay
                 System.Array.Copy(Tint, o.Tint, MaxTubes);
                 System.Array.Copy(WellC, o.WellC, MaxWells);
                 System.Array.Copy(WellP, o.WellP, MaxWells);
-                System.Array.Copy(WellT, o.WellT, MaxWells);
                 System.Array.Copy(WellF, o.WellF, MaxWells);
                 o.Hole = Hole;
                 o.Throat = Throat; o.Throat2 = Throat2; o.Throat3 = Throat3; o.ThroatTint = ThroatTint;
@@ -273,7 +271,6 @@ namespace CosmicShore.Gameplay
                     d.block.SetVectorArray(TubeTintId, t.Tint);
                     d.block.SetVectorArray(WellCId, t.WellC);
                     d.block.SetVectorArray(WellPId, t.WellP);
-                    d.block.SetVectorArray(WellTId, t.WellT);
                     d.block.SetVector(HoleId, t.Hole);
                     d.block.SetVectorArray(WellFId, t.WellF);
                     d.block.SetVector(ThroatId, t.Throat);
@@ -373,10 +370,8 @@ namespace CosmicShore.Gameplay
             bank.CamPos = new Vector4(eye.x, eye.y, eye.z, Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f));
             bank.CamR = ct.right; bank.CamU = ct.up; bank.CamF = ct.forward;
             int wells = ScreenWells(cam, bank);
-            float I = Mathf.Clamp01(comfort.DistortionIntensity), flow = 0f;
-            if (insideAt >= 0 && bank.Inside > 0f) flow = s_phase[s_near[insideAt].Tunnel != null ? 1 : 3];
-            bank.Hole = new Vector4(wells, 0f, flow, 0f);   // z: the inner wall's ripple phase
-            Throat(cam, bank, insideAt, I);
+            bank.Hole = new Vector4(wells, 0f, 0f, 0f);   // z: the throat's wave phase (Throat)
+            Throat(cam, bank, insideAt, Mathf.Clamp01(comfort.DistortionIntensity));
             return count;
         }
 
@@ -392,37 +387,52 @@ namespace CosmicShore.Gameplay
         static readonly Dictionary<int, RideState> s_rides = new();
 
         /// <summary>
-        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-11-22: "the view camera should give view of inside the
-        /// worm hole path, players should not be able to see outer world that time, it's like gliding through the inner
-        /// surface of the space-time hole, and exiting to the universe again"). Nothing of the outer world is drawn. The
-        /// shader draws the tube's own inner wall from <see cref="Rings"/> rings of it: the centreline from just ahead of
-        /// the eye to the tube's end, at distances that grow geometrically (<see cref="RingAhead"/>), each as its place and
-        /// radius on screen, how far along the tube it is (the wall's grid stands still in the tube) and the tube's frame
-        /// there (so the grid does not turn with the camera). A pixel is on the wall between the last ring it is inside
-        /// and the first it is outside; a pixel inside them all looks out of the way out. The riders in this tube stay in
-        /// sight (<see cref="HullOnScreen"/>). <c>_MWThroat.w</c> is how far into the ride the camera has eased
-        /// (<see cref="RideEaseSeconds"/>); for <see cref="PopSeconds"/> after it leaves, the ripple. No allocation after
-        /// a camera's first ride.
+        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-12-03: "We should have a realistic or space-time
+        /// warping effect if we are even watching from inside the wormhole ... we should only watch the entire universe
+        /// from inside the tunnel. We should not be able to see outside the tunnel"): the universe wound onto the tube,
+        /// never the plain world. The shader reads the scene copy per pixel from where that pixel meets the tube's wall,
+        /// which it finds from <see cref="Rings"/> rings of the wall: the centreline from just ahead of the eye to the
+        /// tube's end, at distances that grow geometrically (<see cref="RingAhead"/>), each as its place and radius on
+        /// screen, how far along the tube it is (the waves of bending stand still in the tube) and how far ahead. A
+        /// pixel is on the wall between the last ring it is inside and the first it is outside; a pixel inside them all
+        /// looks out of the way out. The riders in this tube stay in sight (<see cref="HullOnScreen"/>).
+        /// <para><c>_MWThroat.w</c> is how far into that view the camera is (<see cref="RideAmount"/>): 1 for as long as
+        /// it is inside a tube; rising to 1 as it dives at a tunnel's mouth (<see cref="MouthApproach"/>), so it is
+        /// already all there when the eye crosses; easing away over <see cref="RideEaseSeconds"/> once it is out. For
+        /// <see cref="PopSeconds"/> after it leaves, the ripple. No allocation after a camera's first ride.</para>
         /// </summary>
         static void Throat(Camera cam, ContourTubes bank, int insideAt, float intensity)
         {
             int id = cam.GetInstanceID();
             if (!s_rides.TryGetValue(id, out var ride)) s_rides[id] = ride = new RideState();
             bool inside = insideAt >= 0 && bank.Inside > 0.5f;
+            // not inside one: is the eye diving at a tunnel's mouth? (the tube whose view takes over, and by how much)
+            int tubeAt = inside ? insideAt : -1;
+            float approach = 0f;
+            if (!inside)
+            {
+                var eyeAt = cam.transform.position;
+                var looking = cam.transform.forward;
+                for (int i = 0; i < bank.Count; i++)
+                {
+                    float a = ApproachOf(s_near[i], eyeAt, looking);
+                    if (a > approach) { approach = a; tubeAt = i; }
+                }
+            }
             if (ride.Frame != Time.frameCount)
             {
                 ride.Frame = Time.frameCount;
                 float dt = Time.deltaTime;
-                ride.Amount = Mathf.MoveTowards(ride.Amount, inside ? 1f : 0f, dt / RideEaseSeconds);
+                ride.Amount = RideAmount(ride.Amount, inside, approach, dt);
                 if (ride.WasInside && !inside) ride.Pop = 0f;   // it just came out: throw the ripple
                 else if (ride.Pop < 1f) ride.Pop = Mathf.Min(1f, ride.Pop + dt / PopSeconds);
                 ride.WasInside = inside;
             }
             float f = 0.5f / Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f);
             for (int h = 0; h < MaxHulls; h++) bank.Hull[h] = Vector4.zero;
-            if (inside)
+            if (tubeAt >= 0)
             {
-                var near = s_near[insideAt];
+                var near = s_near[tubeAt];
                 var look = near.Config.Look;
                 var w2c = cam.worldToCameraMatrix;
                 var eye = cam.transform.position;
@@ -442,7 +452,7 @@ namespace CosmicShore.Gameplay
                     s0 = (float)w.S0; s1 = (float)w.S1;
                 }
                 se = Mathf.Clamp(se, s0, s1);
-                SampleTube(near, se, out _, out float rHere, out _, out var tangent);
+                SampleTube(near, se, out _, out float rHere, out var tangent);
                 bool forward = Vector3.Dot(cam.transform.forward, tangent) >= 0f;
                 float end = forward ? s1 : s0, remaining = Mathf.Abs(end - se);
                 if (near.Tunnel != null) mouthAhead = true;
@@ -455,11 +465,9 @@ namespace CosmicShore.Gameplay
                 for (int k = 0; k < Rings; k++)
                 {
                     float d = RingAhead(d0, remaining, k, Rings), s = forward ? se + d : se - d;
-                    SampleTube(near, s, out var at, out float r, out var normal, out _);
+                    SampleTube(near, s, out var at, out float r, out _);
                     bank.RingC[k] = RingOnScreen(f, w2c.MultiplyPoint3x4(at), r);
-                    var nv = w2c.MultiplyVector(normal);
-                    float nm = Mathf.Sqrt(nv.x * nv.x + nv.y * nv.y);
-                    bank.RingS[k] = nm > 1e-4f ? new Vector4(s, d, nv.x / nm, nv.y / nm) : new Vector4(s, d, 1f, 0f);
+                    bank.RingS[k] = new Vector4(s, d, 0f, 0f);
                 }
                 // the riders in this tube stay in sight
                 object tube = near.Tunnel != null ? near.Tunnel : near.Net;
@@ -473,19 +481,20 @@ namespace CosmicShore.Gameplay
                     var on = HullOnScreen(f, w2c.MultiplyPoint3x4(hull.position), hullRadius);
                     if (on.w > 0f) bank.Hull[h++] = on;
                 }
-                float spacing = Mathf.Clamp(look.InsideGridSpacing, 2f, 40f);
-                bank.Throat = new Vector4(Mathf.Clamp(look.InsideFog, 20f, 600f), spacing, Mathf.Round(Mathf.Clamp(look.InsideGridSpokes, 4f, 48f)), ride.Amount);
-                bank.Throat2 = new Vector4(Mathf.Clamp01(look.InsideGrid), Mathf.Clamp01(look.InsideGlow), 0f, 0f);
+                bank.Hole.z = s_phase[near.Tunnel != null ? 1 : 3];
+                bank.Throat = new Vector4(Mathf.Clamp(look.InsideFog, 20f, 600f), Mathf.Clamp(look.InsideWaveLength, 10f, 200f),
+                    Mathf.Clamp(look.InsideFilm, 0f, 0.3f), ride.Amount);
+                bank.Throat2 = new Vector4(Mathf.Clamp01(look.InsideWarp), 0f, 0f, 0f);
                 bank.Throat3 = new Vector4(Mathf.Clamp(look.InsideStretch, 0f, 0.5f) * intensity,
-                    Mathf.Clamp(look.InsideSwirl, 0f, 0.5f) * intensity * SwirlPerUnit * (forward ? 1f : -1f), mouthAhead ? 1f : 0f, f);
-                bank.ThroatTint = bank.Tint[insideAt];
-                ride.PopStrength = Mathf.Clamp(look.ExitPop, 0f, 0.3f) * intensity;
+                    Mathf.Clamp(look.InsideSwirl, 0f, 0.5f) * intensity * SwirlTurn * (forward ? 1f : -1f), mouthAhead ? 1f : 0f, f);
+                bank.ThroatTint = bank.Tint[tubeAt];
+                if (inside) ride.PopStrength = Mathf.Clamp(look.ExitPop, 0f, 0.3f) * intensity;
             }
             else
             {
                 // out of the tube (the ride easing away): every ring is passed, so the throat is the world itself
-                for (int k = 0; k < Rings; k++) { bank.RingC[k] = new Vector4(0f, 0f, WholeView, 0f); bank.RingS[k] = new Vector4(0f, 0f, 1f, 0f); }
-                bank.Throat = new Vector4(100f, 10f, 16f, ride.Amount);
+                for (int k = 0; k < Rings; k++) { bank.RingC[k] = new Vector4(0f, 0f, WholeView, 0f); bank.RingS[k] = Vector4.zero; }
+                bank.Throat = new Vector4(100f, 40f, 0f, ride.Amount);
                 bank.Throat2 = Vector4.zero;
                 bank.Throat3 = new Vector4(0f, 0f, 1f, f);
                 bank.ThroatTint = Vector4.zero;
@@ -495,10 +504,58 @@ namespace CosmicShore.Gameplay
             bank.Throat2.w = 0.12f + 0.9f * ride.Pop;
         }
 
+        /// <summary>The dive at a mouth starts this many mouth radii out: the tube's view takes the screen over that
+        /// stretch (where the mouth's lens fades out as the eye closes on it, <see cref="ScreenWells"/>).</summary>
+        public const float ApproachLead = 2f;
+
+        /// <summary>
+        /// How far into a tube's view an eye diving at one of its mouths is (0..1): the eye is
+        /// <paramref name="beyond"/> u outside the mouth along the tube's line (0 at the mouth; negative is inside the
+        /// tube, which is not an approach), <paramref name="fromAxis"/> u off that line, the mouth
+        /// <paramref name="mouthRadius"/> wide, and <paramref name="facing"/> is how squarely it looks into the tube
+        /// (the dot of its view and the way in). 1 at the mouth on the line, 0 from
+        /// <see cref="ApproachLead"/> radii out, off to the side past the mouth's rim, or looking away.
+        /// </summary>
+        public static float MouthApproach(float beyond, float fromAxis, float mouthRadius, float facing)
+        {
+            if (mouthRadius <= 1e-3f || beyond < 0f || facing <= 0f) return 0f;
+            float along = 1f - Mathf.SmoothStep(0f, 1f, beyond / (ApproachLead * mouthRadius));
+            return along * InsideAmount(fromAxis, mouthRadius) * Mathf.SmoothStep(0f, 1f, facing / 0.3f);
+        }
+
+        /// <summary>
+        /// How far into the tube's view a camera is this frame (0..1) from <paramref name="amount"/> last frame: all of
+        /// it while <paramref name="inside"/> a tube that it was diving at (<paramref name="approach"/> reached 1 at the
+        /// mouth), never less than the dive has reached, and otherwise eased over <see cref="RideEaseSeconds"/> (a tube
+        /// entered with no dive, a network's channel; and the way out).
+        /// </summary>
+        public static float RideAmount(float amount, bool inside, float approach, float dt) =>
+            Mathf.Max(Mathf.MoveTowards(amount, inside ? 1f : 0f, Mathf.Max(0f, dt) / RideEaseSeconds), Mathf.Clamp01(approach));
+
+        /// <summary>The dive of an eye at <paramref name="eye"/> looking along <paramref name="looking"/> at either
+        /// mouth of a banked tunnel (<see cref="MouthApproach"/>). A network's channel has none (its camera is placed
+        /// inside it).</summary>
+        static float ApproachOf(in Near near, Vector3 eye, Vector3 looking)
+        {
+            var t = near.Tunnel;
+            if (t == null || t.W.S1 - t.W.S0 < 1f) return 0f;
+            float best = 0f;
+            for (int end = 0; end < 2; end++)
+            {
+                float s = end == 0 ? t.W.S0 : t.W.S1;
+                var mouth = t.At(s, out var into);
+                if (end == 1) into = -into;   // the way into the tube from its far mouth
+                var v = eye - mouth;
+                float beyond = -Vector3.Dot(v, into);
+                best = Mathf.Max(best, MouthApproach(beyond, (v + into * beyond).magnitude, t.Radius(s), Vector3.Dot(looking, into)));
+            }
+            return best;
+        }
+
         /// <summary>A ring's radius on screen (screen heights) once it is at the eye or behind it: it holds the whole view.</summary>
         public const float WholeView = 8f;
-        /// <summary>The grid's twist per unit of <see cref="SolitonTunnelLook.InsideSwirl"/> (radians per u ahead).</summary>
-        public const float SwirlPerUnit = 0.05f;
+        /// <summary>The wall's twist half way down the tube per unit of <see cref="SolitonTunnelLook.InsideSwirl"/> (radians).</summary>
+        public const float SwirlTurn = 6f;
 
         /// <summary>
         /// How far ahead of the eye ring <paramref name="k"/> of <paramref name="n"/> is (u): from <paramref name="d0"/>
@@ -531,16 +588,15 @@ namespace CosmicShore.Gameplay
             return new Vector4(f * view.x / depth, f * view.y / depth, f * radius / depth, depth);
         }
 
-        /// <summary>The banked tube's centreline at <paramref name="s"/>: the point, the wall's radius there, the tube's
-        /// frame normal and its heading (world).</summary>
-        static void SampleTube(in Near near, float s, out Vector3 at, out float radius, out Vector3 normal, out Vector3 tangent)
+        /// <summary>The banked tube's centreline at <paramref name="s"/>: the point, the wall's radius there and its
+        /// heading (world).</summary>
+        static void SampleTube(in Near near, float s, out Vector3 at, out float radius, out Vector3 tangent)
         {
             if (near.Tunnel != null)
             {
                 var t = near.Tunnel;
                 float sc = Mathf.Clamp(s, 0f, t.L);
                 at = t.At(sc, out tangent);
-                t.Frame(sc, out normal, out _);
                 radius = t.Radius(sc);
                 return;
             }
@@ -548,8 +604,6 @@ namespace CosmicShore.Gameplay
             double sd = System.Math.Max(0.0, System.Math.Min(c.L, s));
             at = SolitonNetwork.V(SolitonTunnelMath.At(c.Path, sd, out var tan));
             tangent = SolitonNetwork.V(tan);
-            SolitonTunnelMath.Frame(c.Path, sd, out var nd, out _);
-            normal = SolitonNetwork.V(nd);
             radius = (float)SolitonTunnelMath.Radius(c, sd, near.Config.NetworkTip);
         }
 
@@ -576,7 +630,8 @@ namespace CosmicShore.Gameplay
         /// end of a tunnel's live window, and each true opening of a network channel (<c>MouthIn</c> / <c>MouthOut</c>) its
         /// dug window has reached, in front of the camera. Its Einstein angle is the mouth's angular radius × the look's
         /// <see cref="SolitonTunnelLook.MouthFlare"/>; its strength fades with the tube, as the camera comes right up to the
-        /// mouth, and (×0.3) for the tube you are riding. No allocations. Returns how many.
+        /// mouth, and (×0.3) for the tube you are riding. It adds no light: the bending shows the mouth (Yash, 2026-12-03).
+        /// No allocations. Returns how many.
         /// </summary>
         static int ScreenWells(Camera cam, ContourTubes bank)
         {
@@ -590,21 +645,18 @@ namespace CosmicShore.Gameplay
                 var near = s_near[i];
                 var cfg = near.Config;
                 var look = cfg.Look;
-                if (look.MouthLens <= 0f && look.EinsteinRing <= 0f && look.MouthShadow <= 0f && look.FarView <= 0f) continue;
-                if (bank.Shape[i].z > 0.5f) continue;   // the tube you ride: its way ahead is the throat's clear disk, not a lens
+                if (look.MouthLens <= 0f && look.MouthShadow <= 0f && look.FarView <= 0f) continue;
+                if (bank.Shape[i].z > 0.5f) continue;   // the tube you ride: its way ahead is the throat's way out, not a lens
                 float ride = 1f - 0.7f * bank.Shape[i].z;
                 for (int end = 0; end < 2 && n < MaxWells; end++)
                 {
-                    Vector3 at, other; float rM, fade, farView = Mathf.Clamp01(look.FarView), flare = 1f;
+                    Vector3 at, other; float rM, fade, farView = Mathf.Clamp01(look.FarView);
                     if (near.Tunnel != null)
                     {
                         var t = near.Tunnel;
                         float s = end == 0 ? t.W.S0 : t.W.S1;
                         at = t.At(s, out _); rM = t.Radius(s); fade = t.Fade;
                         other = t.At(end == 0 ? t.W.S1 : t.W.S0, out _);
-                        // forming: its mouths' rings flare, settling as it opens
-                        if (t.W.Phase == SolitonTunnelShapeMath.Phase.Form)
-                            flare += Mathf.Max(0f, look.FormFlare) * (1f - Mathf.Clamp01(t.W.Grow));
                     }
                     else
                     {
@@ -624,20 +676,19 @@ namespace CosmicShore.Gameplay
                     if (k <= 0.004f) continue;
                     float thE = BlackHoleLens.Angular(f, rM * Mathf.Max(1f, look.MouthFlare), D);
                     bank.WellC[n] = new Vector4(f * view.x / depth, f * view.y / depth, depth, rM);
-                    bank.WellP[n] = new Vector4(thE, Mathf.Clamp01(look.MouthLens) * I * k * ride,
-                        Mathf.Clamp01(look.EinsteinRing) * k * flare, Mathf.Clamp01(look.MouthShadow) * k * ride);
-                    bank.WellT[n] = bank.Tint[i];
+                    bank.WellP[n] = new Vector4(thE, Mathf.Clamp01(look.MouthLens) * I * k * ride, 0f,
+                        Mathf.Clamp01(look.MouthShadow) * k * ride);
                     var farView3 = worldToCamera.MultiplyPoint3x4(other);
                     var far = FarCentre(f, farView3.x, farView3.y, -farView3.z);
                     bank.WellF[n] = new Vector4(far.x, far.y, farView * k * ride, 0f);
                     n++;
                 }
             }
-            for (int i = n; i < MaxWells; i++) bank.WellC[i] = bank.WellP[i] = bank.WellT[i] = bank.WellF[i] = Vector4.zero;
+            for (int i = n; i < MaxWells; i++) bank.WellC[i] = bank.WellP[i] = bank.WellF[i] = Vector4.zero;
             return n;
         }
 
-        /// <summary>Whether a tube of this kind has anything to draw (bending, or light on its wall).</summary>
+        /// <summary>Whether a tube of this kind has anything to draw (bending, a far view, or light on its wall).</summary>
         static bool Draws(SolitonTunnelConfigSO cfg) => cfg.Look.Visible(cfg.Comfort.DistortionIntensity);
 
         /// <summary>The main light's direction (toward it) and strength for the glint: the scene's sun, else a soft key.</summary>
@@ -687,7 +738,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>How far <paramref name="eye"/> is inside a tube of radius <paramref name="r"/> at distance
         /// <paramref name="d"/> from its centreline (1 well inside, fading to 0 at the wall).</summary>
-        static float InsideAmount(float d, float r) => r <= 1e-3f ? 0f : 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.75f * r, r, d));
+        public static float InsideAmount(float d, float r) => r <= 1e-3f ? 0f : 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.75f * r, r, d));
 
         /// <summary>Keeps the <see cref="MaxTubes"/> nearest tubes, nearest first.</summary>
         static void Offer(in Near c)

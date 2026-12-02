@@ -84,5 +84,80 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Vector4.zero, SolitonTunnelLensPass.HullOnScreen(f, new Vector3(0f, 0f, 5f), 8f), "behind the eye: not drawn");
             Assert.AreEqual(Vector4.zero, SolitonTunnelLensPass.HullOnScreen(f, new Vector3(0f, 0f, -21f), 0f), "no radius: not drawn");
         }
+
+        // ---- 2026-12-03: the tube's view takes the screen on the dive, and holds it for as long as the eye is inside ----
+
+        [Test]
+        public void DivingAtAMouth_TheTubesViewIsAllThereWhenTheEyeCrosses()
+        {
+            const float mouth = 22f;
+            Assert.AreEqual(1f, SolitonTunnelLensPass.MouthApproach(0f, 0f, mouth, 1f), 1e-5f, "at the mouth, on its line, looking in");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(SolitonTunnelLensPass.ApproachLead * mouth, 0f, mouth, 1f), 1e-5f,
+                "the dive starts this far out");
+            float prev = 0f;
+            for (float beyond = SolitonTunnelLensPass.ApproachLead * mouth; beyond >= 0f; beyond -= 1f)
+            {
+                float a = SolitonTunnelLensPass.MouthApproach(beyond, 0f, mouth, 1f);
+                Assert.GreaterOrEqual(a, prev, "it only grows as the eye closes on the mouth");
+                Assert.LessOrEqual(a, 1f);
+                prev = a;
+            }
+        }
+
+        [Test]
+        public void PassingAMouth_OffItsLineOrLookingAway_IsNoDive()
+        {
+            const float mouth = 22f;
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(5f, mouth, mouth, 1f), 1e-5f, "level with the rim: beside the mouth");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(5f, 3f * mouth, mouth, 1f), 1e-5f, "well to the side");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(5f, 0f, mouth, 0f), "looking across the mouth");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(5f, 0f, mouth, -1f), "looking away: just out of the way out");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(-4f, 0f, mouth, 1f), "inside the tube is not an approach");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.MouthApproach(5f, 0f, 0f, 1f), "a mouth with no width");
+            Assert.Greater(SolitonTunnelLensPass.MouthApproach(5f, 0.5f * mouth, mouth, 1f), 0.5f, "inside the rim's line it is a dive");
+        }
+
+        [Test]
+        public void InsideATube_TheViewIsWhole_NeverAShareOfThePlainWorld()
+        {
+            // a tunnel: the dive has brought it to 1 at the mouth, and it stays 1 every frame inside
+            float amount = SolitonTunnelLensPass.RideAmount(0.6f, false, 1f, 1f / 60f);
+            Assert.AreEqual(1f, amount, 1e-6f, "the dive reached the mouth");
+            for (int k = 0; k < 600; k++)
+            {
+                amount = SolitonTunnelLensPass.RideAmount(amount, true, 0f, 1f / 60f);
+                Assert.AreEqual(1f, amount, 1e-6f, "inside: frame " + k);
+            }
+            // out: it eases away, it does not cut
+            float after = SolitonTunnelLensPass.RideAmount(amount, false, 0f, 1f / 60f);
+            Assert.Less(after, 1f);
+            Assert.Greater(after, 0.9f);
+            for (int k = 0; k < 60; k++) after = SolitonTunnelLensPass.RideAmount(after, false, 0f, 1f / 60f);
+            Assert.AreEqual(0f, after, 1e-6f, "gone well inside a second");
+        }
+
+        [Test]
+        public void ATubeEnteredWithNoDive_EasesIn_AndADiveNeverLosesGround()
+        {
+            // a network's channel: no approach, the view eases in over RideEaseSeconds
+            float amount = 0f;
+            int frames = 0;
+            while (amount < 1f && frames < 1000) { amount = SolitonTunnelLensPass.RideAmount(amount, true, 0f, 1f / 60f); frames++; }
+            Assert.AreEqual(SolitonTunnelLensPass.RideEaseSeconds * 60f, frames, 1.01f);
+            // the dive sets a floor: a frame's ease toward 0 cannot pull the view below what the dive has reached
+            Assert.AreEqual(0.7f, SolitonTunnelLensPass.RideAmount(0.2f, false, 0.7f, 1f / 60f), 1e-6f);
+            Assert.AreEqual(0f, SolitonTunnelLensPass.RideAmount(0f, false, 0f, 0f), "nothing near: nothing drawn");
+            Assert.AreEqual(1f, SolitonTunnelLensPass.RideAmount(0.5f, false, 4f, 1f / 60f), "never past 1");
+        }
+
+        [Test]
+        public void AnEyeOnTheCentreline_IsFullyInside_AndOneAtTheWallIsNot()
+        {
+            Assert.AreEqual(1f, SolitonTunnelLensPass.InsideAmount(0f, 3.55f), 1e-6f, "the ride camera's place, at the throat");
+            Assert.AreEqual(1f, SolitonTunnelLensPass.InsideAmount(MeerkatSolitonMath.CameraWallShare * 3.55f, 3.55f), 1e-6f,
+                "the furthest a tube camera is ever held from the centreline still reads as fully inside");
+            Assert.AreEqual(0f, SolitonTunnelLensPass.InsideAmount(3.55f, 3.55f), 1e-6f);
+            Assert.AreEqual(0f, SolitonTunnelLensPass.InsideAmount(1f, 0f), "no tube");
+        }
     }
 }

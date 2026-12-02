@@ -25,6 +25,37 @@ namespace CosmicShore.Gameplay
         /// <summary>A ridden soliton is not re-entered by the same rider for this long (the page's 1.5 s).</summary>
         public const float RideAgainSeconds = 1.5f;
 
+        /// <summary>A camera inside a tube is never further from its centreline than this share of the wall's radius
+        /// there, so its near plane and a little shake stay inside too.</summary>
+        public const float CameraWallShare = 0.6f;
+
+        /// <summary>
+        /// Where along its tunnel's line the ride camera sits (u; Yash, 2026-12-03: "our camera should not go out of the
+        /// tunnel itself"): <paramref name="back"/> behind the hull the way the hull is going, on the centreline.
+        /// <list type="bullet">
+        /// <item>Going on through (<paramref name="backward"/> false): <c>hullAlong - back</c>. Below 0 it is still on the
+        /// straight run to the way in (it follows the hull in). It is never past the way out
+        /// (<paramref name="length"/>): after the hull has left, <paramref name="hullAlong"/> runs on and the camera stops
+        /// at that mouth, where the follow camera takes over.</item>
+        /// <item>Sliding back toward the way in: <c>hullAlong + back</c>, held inside the tube (0 to
+        /// <paramref name="length"/>), so the camera is never left ahead of the hull or outside.</item>
+        /// </list>
+        /// </summary>
+        public static float RideCameraAlong(float hullAlong, float back, float length, bool backward)
+        {
+            back = Mathf.Max(0f, back);
+            length = Mathf.Max(0f, length);
+            return backward ? Mathf.Clamp(hullAlong + back, 0f, length) : Mathf.Min(hullAlong - back, length);
+        }
+
+        /// <summary>A camera's offset from a tube's centreline, shortened so it is no further out than
+        /// <see cref="CameraWallShare"/> of the wall's <paramref name="radius"/> there (its direction kept).</summary>
+        public static Vector3 KeepInsideWall(Vector3 offset, float radius)
+        {
+            float most = CameraWallShare * Mathf.Max(0f, radius), far = offset.magnitude;
+            return far > most && far > 1e-6f ? offset * (most / far) : offset;
+        }
+
         // ------------------------------------------------------------------ Time: the ride
 
         /// <summary>The page's <c>kitOverrides</c>: the throat's ride multiplier × the rush (Time's ElementalFloat).</summary>
