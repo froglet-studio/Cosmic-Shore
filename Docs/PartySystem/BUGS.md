@@ -2439,6 +2439,16 @@ machine. If it shows "no freeze", the drop is a network fault and needs a differ
 Tickets: T-20261025-482c (#1520, the retest) and T-20261024-0212 (#1495, Bloomrush's slow frames after the
 prism creation queue; it now also times the return to the menu).
 
+**Which freeze a drop names (2026-12-02).** `relayDrop` named the latest freeze in the last 30 s, so a 3.2 s one hid a
+21.1 s one that ended 15 s before the drop. It now names the longest that ended in those 30 s and after the previous
+recorded drop; reports within 5 s of a drop's first report are that same drop and repeat its answer
+(`FrameStallWatch.RecordRelayDrop`; `DescribeRecentStall` only reads). This changes which freeze is named, not whether
+Relay drops anyone. A Python model of the rule, replayed over 37 recorded drop reports, changes 3: one clearly better,
+two not confirmed (the logs hold no connection id). The longest freeze alone, without the previous-drop rule, named the
+wrong freeze in 2. **Limit:** it follows recorded drops, not connections, so after a reconnect with no drop recorded it
+can still name an older freeze. A freeze just before a drop can be recorded just after it (Netcode reports in
+EarlyUpdate, the watch records in Update), and then counts toward the next drop. `FrameStallWatchTests` not yet run.
+
 **The freeze, measured in Amoebius (2026-10-25).** Lever L14 in `Docs/PERFORMANCE_OPTIMIZATION.md` §3.3 has the
 numbers. After 90 s of Bloomrush on `Ys-bleeding-edge`, 26,680 laid prisms still wait for creation, each already a
 GameObject, and the switch to the menu is one frame of 1.3-1.5 s in Amoebius. A sampling trace of that frame puts

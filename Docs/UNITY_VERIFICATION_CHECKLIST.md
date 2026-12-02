@@ -26432,6 +26432,18 @@ Measured in `Docs/Multiplayer/BUGS.md` (the 41% row).
 - [ ] A development build: the line carries markers. A release build: it reads "no profiler markers on this build".
 - [ ] No frame-rate change from the recorders (about 120, started once online): compare a menu's fps online and offline.
 
+## 🔴 A Relay drop names the longest freeze since the previous drop (B36, 2026-12-02, NOT COMPILED, NOT PLAYED)
+
+`FrameStallWatch`, `FrameStallWatchTests`, one call in `MultiplayerSetup`. It changes which freeze the `relayDrop` mark
+names, not whether Relay drops anyone. The rule was replayed over 37 recorded drop reports with a Python model, not with
+these tests. Limit: it follows recorded drops, not connections.
+
+- [ ] A full Unity compile: 0 errors.
+- [ ] `FrameStallWatchTests` all pass in Unity (before the merge).
+- [ ] `ADrop_NamesTheLongestRecentFreeze_NotTheLatest` fails against the old `FrameStallWatch` (a separate run).
+- [ ] The next real drop after two freezes: its `relayDrop` names the longer `stall` in the last 30 s that came after any
+      earlier drop, and repeated marks within 5 s name the same one.
+
 ## 🟡 Maelstrom seats its AI where the host placed them (2026-11-20, Yash, COMPILED and PLAYED by a session, solo host)
 
 `ServerPlayerVesselInitializerWithAI.PlacedOrBalancedDomain`, used by the match spawner and by
