@@ -11412,3 +11412,41 @@ board row by row before it is shown.**
 
 **Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 
+
+## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-02): "Maelstrom doesnt have a preview so either play a video or something there or lets
+create a new kind of UI for maelstrom in the app shell with variations also in game maelstrom UI the preview game does
+not work at all thats a problem. Pull up frogma create that and also remove the ready timer in maelstrom between
+matches." Then, on a picture of the hub between rounds: "UIs like here should show description of the game which vessel
+is coming etc. In the app shell game mode arcade cards the elemental icon is wrong it should be the petals please fix
+that too".
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 165 - Maelstrom: a menu window with something to watch, and a
+hub that briefs the next game (no timer)". Copies `Docs/MenuRedesignB/board/R165*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r165_maelstrom.py`.
+- **A Menu, the reel:** the picture frame plays a four-second clip of each dealt game with its name, vessel, element
+  and one line. Needs a recorded clip per game.
+- **B Menu, the dealt wall:** no picture frame; the dealt games as posters (art, name, vessel, element petals, one line).
+- **C Menu, how it plays:** no picture frame; the rules in three steps, then the dealt games as a strip.
+- **D Hub, briefing card:** today's layout; under the live preview the next game's name, one line, the vessel that is
+  coming and its element.
+- **E Hub, big preview (recommended):** the arena large, a briefing column beside it (name, one line, vessel, element,
+  what wins the round, who is ready); the round history becomes one row. Recommended because the next game is the only
+  news on this screen.
+- **F Hub, ticket:** the world stays open; one strip along the bottom carries the briefing and the ready seats.
+- **Notes:** what each needs. On every hub board there is no countdown, and an element is the HUD's flower of petals.
+
+**Built with this round, without a board (both asked outright):**
+- **No ready timer between matches.** `MaelstromLobby`: `autoStartSeconds`, `allReadySeconds` and
+  `countdownVisibleSeconds` ship at 0 (off). The round launches when every pilot has readied; nothing counts down and
+  "Game starts in" is never shown. A value above 0 brings each clock back. Cost: a pilot who never readies holds the
+  party in the hub.
+- **Petals on the arcade cards.** `ArcadeGameCard`'s genre mark is the HUD's flower (`KitElementFlower`, five petals, at
+  the level the player has bought), wired to `GameCard.GenreFlower` / `GenreFlowerSecondary` by `author_menu_arcade.py`;
+  it replaces the element's shape icon (2026-10-28).
+
+**Differs from the build:** the hub today names only the next game; no board's briefing exists. The game has no short
+line per game on bleeding-edge (`ShortDescription` is on the unmerged PR 2356): the boards' lines are drafts. The menu
+window's picture frame is empty for Maelstrom because `ModePreviewLibrarySO.IsPreviewable` excludes it. Tap to play in
+the hub preview: not diagnosed, it needs what happens on screen when it is pressed.

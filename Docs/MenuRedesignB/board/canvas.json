@@ -2661,6 +2661,62 @@
       "h": 900,
       "page": "lobby-and-ai-seats",
       "title": "Rev 164 - notes: what was asked, what changed, the style guide"
+    },
+    "R165A.dc.html": {
+      "x": 0,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game"
+    },
+    "R165B.dc.html": {
+      "x": 2100,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element"
+    },
+    "R165C.dc.html": {
+      "x": 4200,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set"
+    },
+    "R165D.dc.html": {
+      "x": 0,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 D - Hub, briefing card: description, vessel and element under the live preview"
+    },
+    "R165E.dc.html": {
+      "x": 2100,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)"
+    },
+    "R165F.dc.html": {
+      "x": 4200,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind"
+    },
+    "R165Notes.dc.html": {
+      "x": 0,
+      "y": 23460,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 - notes: what each option changes, what is shared, what differs from the build"
     }
   },
   "order": [
@@ -2976,7 +3032,14 @@
     "R164EArena.dc.html",
     "R164FArcade.dc.html",
     "R164FArena.dc.html",
-    "R164Notes.dc.html"
+    "R164Notes.dc.html",
+    "R165A.dc.html",
+    "R165B.dc.html",
+    "R165C.dc.html",
+    "R165D.dc.html",
+    "R165E.dc.html",
+    "R165F.dc.html",
+    "R165Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4742,6 +4805,30 @@
       "w": 240,
       "x": 4200,
       "y": 15920
+    },
+    "rev165": {
+      "kind": "title1",
+      "text": "Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)",
+      "x": 0,
+      "y": 20540,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev165": {
+      "kind": "rect",
+      "x": -160,
+      "y": 20380,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
     }
   },
   "noteOrder": [
@@ -4821,6 +4908,7 @@
     "sec-rev162",
     "sec-rev163",
     "sec-rev164",
+    "sec-rev165",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4889,7 +4977,8 @@
     "f2u-r161c",
     "rev164",
     "f2u-r164earcade",
-    "f2u-r164carena"
+    "f2u-r164carena",
+    "rev165"
   ],
   "attachments": {},
   "designSystems": []
