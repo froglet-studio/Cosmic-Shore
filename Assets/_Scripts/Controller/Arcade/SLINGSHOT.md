@@ -25,8 +25,8 @@ that resembles and can take opportunity from stoat's orbit mechanics." Slingshot
 every corner is a body you whip round (`SlingshotOrrery`, laid by `SlingshotController.OnCourseRaised`).
 
 **The move.** The orrery was laid for the catch pair's press point, 150 u ahead and 45 u to that side
-(`SlingshotOrrery.PressAhead` / `PressSide`). Since 2026-12-03 the swing lays its hole on the nose line 40 u ahead, so the
-press point no longer puts the hole by the moon (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
+(`SlingshotOrrery.PressAhead` / `PressSide`); the swing lays its hole 150 u ahead and 35 u aside, so a press as the moon
+comes up puts the hole just inside it (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
 outside its ring, on the turn's inside (its surface 8 u from the rim). **The moons are only obstacles** (LOCKED: a game
 mode never changes the vessel): they pull nothing.
 
@@ -184,7 +184,7 @@ replicated path, the Stoat on the toy roster and a class asset), the course harn
 offline refcompile. What only the editor can say: how the throw FEELS at these numbers — the pull
 was tuned for a black hole spawned ahead of a camera, not for racing — and whether the AI's
 swing helps or hurts it. **The first tuning knobs**, in order: `StoatSlingConfig` (`swingReach`,
-`swingDegreesPerSecond`, `swingAhead`, `catchWarpShare`), then the course's mouths.
+`swingDegreesPerSecond`, `swingSide`, `catchWarpShare`), then the course's mouths.
 
 **Known limits.** The card wears the placeholder background until `/cardart` renders the mode;
 the black hole itself is the placeholder system (`Docs/BLACK_HOLE.md`), so a hole is laid on every peer

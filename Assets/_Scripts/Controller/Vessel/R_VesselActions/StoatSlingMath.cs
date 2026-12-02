@@ -101,22 +101,13 @@ namespace CosmicShore.Gameplay
 
         // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
-        /// <summary>Where the swing's black hole is laid: straight ahead on the nose line, <paramref name="ahead"/> in front
-        /// (Yash, 2026-12-03: "straight on the front, rather than on sides. just at a little offset"). The hole no longer marks
-        /// the swing's side: the pressed trigger does (<see cref="SwingSideDirection"/>).</summary>
-        public static Vector3 SwingHole(Vector3 position, Vector3 forward, float ahead)
+        /// <summary>Where the swing's black hole is laid: <paramref name="ahead"/> along the nose and <paramref name="side"/> to
+        /// the pressed side (RT right, LT left), so flying on you pass beside it on that side.</summary>
+        public static Vector3 SwingHole(Vector3 position, Vector3 forward, Vector3 right, bool pressedRight, float ahead, float side)
         {
             var f = forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward;
-            return position + f * Mathf.Max(0f, ahead);
-        }
-
-        /// <summary>The side a swing turns you to: the pressed trigger's (RT right, LT left), a unit vector in the world. The hole
-        /// sits on the nose line, so the side is the press's, never the hole's: flying straight through it, the side the hull
-        /// drifts past it on is noise.</summary>
-        public static Vector3 SwingSideDirection(Vector3 right, bool pressedRight)
-        {
             var r = right.sqrMagnitude > 1e-8f ? right.normalized : Vector3.right;
-            return pressedRight ? r : -r;
+            return position + f * Mathf.Max(0f, ahead) + r * ((pressedRight ? 1f : -1f) * Mathf.Max(0f, side));
         }
 
         /// <summary>The swing starts: within <paramref name="reach"/> of the hole, with the hole at least
@@ -127,9 +118,8 @@ namespace CosmicShore.Gameplay
             return toHole.sqrMagnitude <= reach * reach && Vector3.Angle(forward, toHole) >= catchDegrees;
         }
 
-        /// <summary>The swing's turn axis, fixed at its start: turning the nose about it by a positive angle turns it toward
-        /// <paramref name="toHole"/> (the plane of the nose and that direction; the executor passes the pressed side,
-        /// <see cref="SwingSideDirection"/>). Dead ahead or behind, the hull's up.</summary>
+        /// <summary>The swing's turn axis, fixed at its start: turning the nose about it by a positive angle turns it toward the
+        /// hole (the plane of the nose and the hole). Dead ahead or behind, the hull's up.</summary>
         public static Vector3 SwingAxis(Vector3 forward, Vector3 toHole, Vector3 fallbackUp)
         {
             var axis = Vector3.Cross(forward, toHole);

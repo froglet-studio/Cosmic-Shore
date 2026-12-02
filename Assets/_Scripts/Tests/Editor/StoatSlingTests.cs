@@ -376,33 +376,13 @@ namespace CosmicShore.Tests
         // only as before, then make the slingshot angle dynamic based on our controller's axis like before... try a better approach
         // this time")
 
-        // Yash, 2026-12-03: "make the black hole straight on the front, rather than on sides. just at a little offset."
         [Test]
-        public void SwingHole_LaidStraightAheadOnTheNoseLine_ALittleInFront()
+        public void SwingHole_LaidAheadOnThePressedSide()
         {
-            Assert.AreEqual(new Vector3(0f, 0f, 40f), StoatSlingMath.SwingHole(Vector3.zero, Vector3.forward, 40f));
-            // Any heading: on the nose line, never to a side.
-            var nose = new Vector3(1f, 0.5f, 2f).normalized;
-            var at = new Vector3(10f, -3f, 7f);
-            var hole = StoatSlingMath.SwingHole(at, nose * 5f, 40f);
-            Assert.AreEqual(40f, (hole - at).magnitude, 1e-3f, "the offset, whatever the forward's length");
-            Assert.AreEqual(0f, Vector3.Angle(nose, hole - at), 0.01f, "dead ahead");
-            Assert.AreEqual(Vector3.zero, StoatSlingMath.SwingHole(Vector3.zero, Vector3.forward, -5f), "never behind");
-        }
-
-        [Test]
-        public void SwingSide_IsThePressedTrigger_AndTurnsTheNoseThatWay()
-        {
-            Assert.AreEqual(Vector3.right, StoatSlingMath.SwingSideDirection(Vector3.right * 3f, true), "RT: right");
-            Assert.AreEqual(Vector3.left, StoatSlingMath.SwingSideDirection(Vector3.right, false), "LT: left");
-            foreach (bool pressedRight in new[] { true, false })
-            {
-                var axis = StoatSlingMath.SwingAxis(Vector3.forward, StoatSlingMath.SwingSideDirection(Vector3.right, pressedRight), Vector3.up);
-                var turned = Quaternion.AngleAxis(45f, axis) * Vector3.forward;
-                Assert.AreEqual(pressedRight, turned.x > 0f, "the swing turns the nose to the pressed side");
-                // The stick toward the pressed side asks for the most.
-                Assert.AreEqual(90f, StoatSlingMath.SwingTurnDegrees(pressedRight ? 1f : -1f, 0f, pressedRight ? 1f : -1f, 0f, 15f, 90f), 1e-4f);
-            }
+            var right = StoatSlingMath.SwingHole(Vector3.zero, Vector3.forward, Vector3.right, true, 150f, 35f);
+            Assert.AreEqual(new Vector3(35f, 0f, 150f), right);
+            var left = StoatSlingMath.SwingHole(Vector3.zero, Vector3.forward, Vector3.right, false, 150f, 35f);
+            Assert.AreEqual(new Vector3(-35f, 0f, 150f), left);
         }
 
         [Test]
@@ -464,7 +444,7 @@ namespace CosmicShore.Tests
         public void SlingConfig_ShipsTheSwing()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingAhead: 40\n","swingHorizon: 0.8\n", "swingReach: 55\n",
+            foreach (var row in new[] { "swingAhead: 150\n", "swingSide: 35\n", "swingHorizon: 0.8\n", "swingReach: 55\n",
                          "swingCatchDegrees: 40\n", "swingMinDegrees: 15\n", "swingMaxDegrees: 90\n", "swingDegreesPerSecond: 150\n",
                          "swingSeconds: 4\n", "aiSwingFaceDegrees: 8\n",
                          // ONE slingshot (Yash, 2026-11-19): the swing's own speed-up; no second push at the exit.

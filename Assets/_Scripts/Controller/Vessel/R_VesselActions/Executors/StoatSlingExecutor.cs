@@ -10,10 +10,10 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// The Stoat's SLINGSHOT is the SWING (Yash, 2026-11-11, <c>R_VesselActions/STOAT_DIPOLE.md</c> §1b "The swing"): a lone,
-    /// small BLACK HOLE, no white hole, no orbit. PRESS lays it straight ahead on the nose line,
-    /// <see cref="StoatSlingConfigSO.SwingAhead"/> in front (2026-12-03). Reach it and it SWINGS you to the pressed side
+    /// small BLACK HOLE, no white hole, no orbit. PRESS lays it <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
+    /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side. Pass beside it and it SWINGS you toward itself
     /// (ω = v / d, capped) until you have turned the angle the stick asks (<see cref="StoatSlingMath.SwingTurnDegrees"/>, read
-    /// every frame: toward the pressed side the most, away the least), then lets you go on that heading. Nothing is drawn for it
+    /// every frame: toward the hole the most, away the least), then lets you go on that heading. Nothing is drawn for it
     /// (2026-11-22).
     /// ONE slingshot (2026-11-19): the swing's own speed-up is kept as momentum, with no second push at the exit
     /// (<see cref="StoatSlingConfigSO.SwingKickShare"/> ships 0). Letting go of the trigger mid-swing lets you go at once; before
@@ -232,8 +232,8 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
         /// <summary>
-        /// The press: a lone, small BLACK HOLE laid straight ahead on the nose line, <see cref="StoatSlingConfigSO.SwingAhead"/>
-        /// in front, held still. The pressed trigger picks the side the swing turns you to. Owned by this hull, so it pulls no vessel.
+        /// The press: a lone, small BLACK HOLE laid <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
+        /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side, held still. Owned by this hull, so it pulls no vessel.
         /// Every peer lays its own copy from the replicated press.
         /// </summary>
         void LaySwing(Side side)
@@ -250,7 +250,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            var at = StoatSlingMath.SwingHole(hull.position, hull.forward, config.SwingAhead);
+            var at = StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
             float strength = config.PoleGM / Mathf.Max(1e-3f, bh.GmPerStrength);
             _swingHole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
             if (_swingHole == null) return;
@@ -270,7 +270,7 @@ namespace CosmicShore.Gameplay
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();
             CSDebug.LogVerbose(CSLogChannel.BlackHole,
-                $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead on the nose, reach {_swingReach:F0} u");
+                $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead, {config.SwingSide:F0} u aside, reach {_swingReach:F0} u");
         }
 
         /// <summary>
@@ -288,10 +288,9 @@ namespace CosmicShore.Gameplay
             float d = toHole.magnitude;
             if (d <= _swingReach) _swingWasNear = true;
 
-            // The angle the stick asks for now, about the pressed side of the nose (the hole is on the nose line).
+            // The angle the stick asks for now, about the hole's side of the nose.
             Stick(out float x, out float y);
-            var sideDir = StoatSlingMath.SwingSideDirection(hull.right, _swingSide == Side.Right);
-            _swingWant = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(sideDir, hull.right), Vector3.Dot(sideDir, hull.up),
+            _swingWant = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(toHole, hull.right), Vector3.Dot(toHole, hull.up),
                 config.SwingMinDegrees, config.SwingMaxDegrees);
 
             var transformer = _status.VesselTransformer;
@@ -300,7 +299,7 @@ namespace CosmicShore.Gameplay
                 if (!_swinging && StoatSlingMath.SwingStarts(hull.position, hull.forward, _swingHolePos, _swingReach, config.SwingCatchDegrees))
                 {
                     _swinging = true;
-                    _swingAxis = StoatSlingMath.SwingAxis(hull.forward, sideDir, hull.up);
+                    _swingAxis = StoatSlingMath.SwingAxis(hull.forward, toHole, hull.up);
                     _swingTurned = 0f;
                     PlayOneShot(config.SwingStartEvent);
                     if (IsLocalHumanPilot) HapticController.PlaySkim(1f);
@@ -416,7 +415,7 @@ namespace CosmicShore.Gameplay
         /// The swing an autopilot cannot press (the arcade rule: never assume an AI can use a human's input). It presses toward
         /// a turn it wants (target at least <c>aiSlingMinTurnDegrees</c> off the nose, far enough away, every
         /// <c>aiSlingIntervalSeconds</c>; or for the warp on a long leg, <c>aiWarpMinDistance</c>) and lets go at once - the
-        /// hole stays up. The hole sits on the nose line and the press is on the turn's side, so it reaches the hole and is swung; it
+        /// hole stays up. The hole sits on the turn's side, so steering toward its target it passes beside it and is swung; it
         /// is let go once it faces its target (<see cref="StepSwing"/>). Both edges through the REPLICATED path, so every peer
         /// runs the same swing a human's would. Simulating machine only.
         /// </summary>
@@ -439,7 +438,7 @@ namespace CosmicShore.Gameplay
             var side = turnLeft ? Side.Left : Side.Right;
             if (!ResolveBoundInput(side, handler, out var ie)) return;
             _aiLastSlingTime = Time.time;
-            handler.PerformShipControllerActionsReplicated(ie);   // the black hole is laid ahead; the press picks the turn's side
+            handler.PerformShipControllerActionsReplicated(ie);   // the black hole is laid ahead on the turn's side
             handler.StopShipControllerActionsReplicated(ie);      // and stays up
         }
 
