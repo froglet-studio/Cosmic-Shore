@@ -20,6 +20,7 @@ in two families, when a shot is malformed, or when the asset on disk differs fro
 script would write. Docs/IntroCameras/README.md.
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -47,7 +48,7 @@ SPACE = {'arena': 0, 'units': 1, 'local': 2, 'localunits': 3}
 KIND = {'move': 0, 'orbit': 1, 'path': 2, 'vertigo': 3, 'cuts': 4, 'hold': 5}
 EASE = {'smooth': 0, 'linear': 1, 'inOut': 2, 'out': 3, 'in': 4, 'expoOut': 5, 'expoIn': 6, 'back': 7}
 PATH = {'gates': 0, 'crystals': 1, 'ring': 2}
-SLOT = {'title': 0, 'tagline': 1, 'objective': 2}
+SLOT = {'title': 0, 'tagline': 1, 'objective': 2, 'callout': 3}
 
 
 def game_modes():
@@ -92,7 +93,8 @@ def shot(kind, name, dur, ease='smooth', **kw):
         if k == 'f':
             s['fov0'], s['fov1'] = (v, v) if not isinstance(v, tuple) else v
         elif k == 'cue':
-            s['cues'] = [{'slot': SLOT[c[0]], 'at': c[1], 'duration': c[2]} for c in v]
+            s['cues'] = [{'slot': SLOT[c[0]], 'at': c[1], 'duration': c[2], 'text': c[3] if len(c) > 3 else ''}
+                         for c in v]
         elif k == 'flash':
             s['flashes'] = [{'at': a, 'duration': d} for a, d in v]
         elif k == 'units':
@@ -415,6 +417,89 @@ WORDS = [
     ('BroodRush', 'Brood Rush', 'Hold the nucleus. Every brood born in your colour scores.', 'A brood every 30 seconds', 'Every domain'),
 ]
 
+# ---------------------------------------------------------------- mode intros (teach the objective)
+
+# Shombith, 2026-12-02: an intro should show what to do - zoom on the crystals and say "go through the omni crystals,
+# collect 14" - and an arcade intro should teach the vessel's element. Every listed mode but Maelstrom (no intro of
+# its own, Shombith 2026-12-02) gets FOUR beats, approved on the Game Intro Board
+# (https://claude.ai/artifact/2GMeXBVLRfrwfFywydKf1Q): the set-up, the thing you play with, the vessel's verb, and
+# how to win on a hero move. The beats are data, shared with the board: Docs/IntroCameras/intro_scripts.json.
+SCRIPTS = 'Docs/IntroCameras/intro_scripts.json'
+NO_MODE_INTRO = {'Maelstrom'}
+
+# The board's focus names, as the game's anchors. Prisms, creatures and rails are framed as the arena's biggest
+# geometry (a forest, a plate, a hedge, a cage: what those games are full of), a ball as the crystal it hatches
+# from, the nucleus as the cell centre.
+FOCUS = {'Center': 'Center', 'Player': 'Player', 'Rival': 'Rival', 'Teammate': 'Teammate', 'Pilots': 'Pilots',
+         'Crystal': 'Crystal', 'Gate': 'Gate', 'Landmark': 'Landmark', 'Prism': 'Landmark', 'Creature': 'Landmark',
+         'Rail': 'Landmark', 'Nucleus': 'Center', 'Ball': 'Crystal'}
+VESSEL = {'Player', 'Rival', 'Teammate', 'Pilots'}
+
+
+def load_scripts():
+    with open(os.path.join(ROOT, SCRIPTS)) as f:
+        return json.load(f)['games']
+
+
+def _at(anchor, off):
+    """A point near an anchor: world units on a vessel's own axes, arena units (scaled) on anything else."""
+    if anchor in VESSEL:
+        return P(anchor, -1 if anchor == 'Pilots' else 0, off, 'localunits')
+    return P(anchor, 0, off, 'local' if anchor == 'Gate' else 'arena')
+
+
+def beat_shot(camera, focus, dur, name, cues):
+    """One beat of a mode intro: the board's camera word, aimed at the focus."""
+    a = FOCUS[focus]
+    v = a in VESSEL
+    if camera == 'reveal':
+        return orbit(name, dur, P(a, -1 if a == 'Pilots' else 0), (230, 180), (90, 40), (20, 80), 'inOut', f=(64, 56),
+                     cue=cues)
+    if camera == 'push-in':
+        frm, to = ((0, 10, -60), (0, 3, -16)) if v else ((0, 30, -110), (0, 8, -34))
+        return move(name, dur, _at(a, frm), _at(a, to), _at(a, (0, 0, 0)), ease='inOut', f=(60, 46), cue=cues)
+    if camera == 'follow':
+        frm, to = ((7, 5, -26), (3, 3, -14)) if v else ((10, 14, -70), (4, 8, -40))
+        ahead = (0, 0, 40) if v else (0, 0, 0)
+        return move(name, dur, _at(a, frm), _at(a, to), _at(a, ahead), ease='smooth', f=(58, 52), cue=cues)
+    if camera == 'orbit':
+        r, h = ((40, 28), (10, 6)) if v else ((70, 48), (24, 12))
+        return orbit(name, dur, P(a, -1 if a == 'Pilots' else 0), r, h, (30, 160), 'inOut', f=56, cue=cues)
+    if camera == 'crane':
+        frm, to = ((0, 8, -40), (0, 120, -90)) if v else ((0, 20, -70), (0, 170, -130))
+        return move(name, dur, _at(a, frm), _at(a, to), _at(a, (0, 0, 0)), ease='inOut', f=(54, 70), cue=cues)
+    if camera == 'whip':
+        return move(name, dur, C(-60, 50, -170), C(-40, 45, -160), P('Player', 0), _at(a, (0, 0, 0)), 'expoOut',
+                    f=(62, 50), cue=cues)
+    if camera == 'hero':
+        frm, to = ((-14, -3, 30), (-6, 1, 12)) if v else ((-50, -10, 70), (-22, 2, 30))
+        return move(name, dur, _at(a, frm), _at(a, to), _at(a, (0, 0, 0)), ease='out', f=(40, 34), roll0=-4, roll1=0,
+                    flash=[(0, 0.12)], cue=cues)
+    raise ValueError(f'unknown camera {camera}')
+
+
+def mode_intro(game):
+    shots = []
+    for i, b in enumerate(game['beats']):
+        dur = b['dur']
+        focus = b.get('needsAnchor', b['focus'])
+        if i == 0:
+            cues = [TITLE(0.15, min(1.6, dur - 0.2)), ('callout', 0.45, dur - 0.6, b.get('subtitle', ''))]
+        else:
+            cues = [('callout', 0.15, dur - 0.3, b['callout'])]
+        shots.append(beat_shot(b['camera'], focus, dur, f"{i + 1} {b['camera']} on {focus}", cues))
+    return seq(f"{game['name']} intro", game['mode'], *shots)
+
+
+GAMES = [g for g in load_scripts() if g['mode'] not in NO_MODE_INTRO]
+MODE_INTROS = [mode_intro(g) for g in GAMES]
+
+# Words for listed modes no family worded (the lower third and the loading screen's fallback name read them).
+_worded = {w[0] for w in WORDS}
+WORDS = WORDS + [(g['mode'], g['name'], '', g['goal'],
+                  'Every hull' if len(g['vessels']) > 6 else ', '.join(g['vessels']))
+                 for g in GAMES if g['mode'] not in _worded]
+
 # ---------------------------------------------------------------- validation
 
 def listed_modes():
@@ -465,14 +550,29 @@ def validate():
                 for c in sh['cues'] + sh['flashes']:
                     if c['at'] < 0 or c['at'] >= sh['duration']:
                         errors.append(f'{s["name"]} / {sh["name"]}: a cue or flash starts outside the shot')
+    intro_modes = set()
+    for s in MODE_INTROS:
+        mode = next((k for k, v in GM.items() if v == s['designedFor']), None)
+        if mode in intro_modes:
+            errors.append(f'{mode} has two mode intros')
+        intro_modes.add(mode)
+        if not 5 <= sum(sh['duration'] for sh in s['shots']) <= 12:
+            errors.append(f'mode intro {s["name"]} is not 5-12 s long')
+        for sh in s['shots']:
+            for c in sh['cues']:
+                if c['at'] < 0 or c['at'] + c['duration'] > sh['duration'] + 1e-6:
+                    errors.append(f'{s["name"]} / {sh["name"]}: a cue runs outside the shot')
+                if c['slot'] == SLOT['callout']:
+                    if not c['text'] or not SAFE.match(c['text']) or len(c['text']) > 60:
+                        errors.append(f'{s["name"]} / {sh["name"]}: callout must be 1-60 plain characters')
     worded = {w[0] for w in WORDS}
     for w in WORDS:
         if w[0] not in GM:
             errors.append(f'words for unknown mode {w[0]}')
     for mid, card in sorted(listed_modes().items()):
         name = next((k for k, v in GM.items() if v == mid), str(mid))
-        if name not in seen:
-            errors.append(f'{name} ({card}) is on a game list but in no intro family')
+        if name not in seen and name not in intro_modes:
+            errors.append(f'{name} ({card}) is on a game list but has no mode intro and no intro family')
         if name not in worded:
             errors.append(f'{name} ({card}) is on a game list but has no intro words')
     return errors
@@ -534,6 +634,7 @@ def shot_yaml(lines, ind, s):
                     lines.append(f'{ind}- slot: {c["slot"]}')
                     lines.append(f'{ind}  at: {num(c["at"])}')
                     lines.append(f'{ind}  duration: {num(c["duration"])}')
+                    lines.append(f'{ind}  text: {text(c["text"])}')
         elif k == 'flashes':
             if not v:
                 lines.append(f'{lead}flashes: []')
@@ -564,6 +665,13 @@ def build():
             L.append('      shots:')
             for sh in s['shots']:
                 shot_yaml(L, '        ', sh)
+    L.append('  modeIntros:')
+    for s in MODE_INTROS:
+        L.append(f'  - name: {text(s["name"])}')
+        L.append(f'    designedFor: {s["designedFor"]}')
+        L.append('    shots:')
+        for sh in s['shots']:
+            shot_yaml(L, '      ', sh)
     L.append('  modeWords:')
     for mode, title, tagline, objective, pilots in WORDS:
         L.append(f'  - mode: {GM[mode]}')
@@ -577,7 +685,7 @@ def build():
           f'  captionFont: {{fileID: 11400000, guid: {font_guid(ALDRICH)}, type: 2}}',
           f'  detailFont: {{fileID: 11400000, guid: {font_guid(CHAKRA)}, type: 2}}',
           '  titleFontSize: 118', '  taglineFontSize: 26', '  objectiveFontSize: 15', '  lowerTitleFontSize: 34',
-          '  lowerLineFontSize: 13']
+          '  lowerLineFontSize: 13', '  calloutFontSize: 40']
     return '\n'.join(L) + '\n'
 
 
@@ -599,13 +707,22 @@ def self_test():
     try:
         FAMILIES = saved[0] + [('Dupe', ['Joust'], [CRYSTAL_FIELDS[1]])]
         assert any('two families' in e for e in validate()), 'a mode in two families was not caught'
-        FAMILIES = [(n, [m for m in ms if m != 'Hijack'], s) for n, ms, s in saved[0]]
-        FAMILIES = [(n, ms, [x for x in s if x['designedFor'] != GM['Hijack']]) for n, ms, s in FAMILIES]
-        assert any('Hijack' in e and 'no intro family' in e for e in validate()), 'a listed mode with no family was not caught'
+        FAMILIES = [(n, [m for m in ms if m != 'Maelstrom'], s) for n, ms, s in saved[0]]
+        FAMILIES = [(n, ms, [x for x in s if x['designedFor'] != GM['Maelstrom']]) for n, ms, s in FAMILIES]
+        assert any('Maelstrom' in e and 'no mode intro and no intro family' in e for e in validate()), \
+            'a listed mode with neither a mode intro nor a family was not caught'
         FAMILIES = saved[0]
         WORDS = [w for w in saved[1] if w[0] != 'Cleave']
         assert any('Cleave' in e and 'no intro words' in e for e in validate()), 'missing words were not caught'
         WORDS = saved[1]
+        global MODE_INTROS
+        saved_intros = MODE_INTROS
+        MODE_INTROS = saved_intros + [saved_intros[0]]
+        assert any('two mode intros' in e for e in validate()), 'a duplicate mode intro was not caught'
+        long_line = shot('hold', 'long', 2.0, cue=[('callout', 0.1, 1.5, 'x' * 61)])
+        MODE_INTROS = saved_intros + [{'name': 'y', 'designedFor': -2, 'shots': [long_line] * 3}]
+        assert any('1-60 plain characters' in e for e in validate()), 'a too-long callout was not caught'
+        MODE_INTROS = saved_intros
         bad = shot('hold', 'bad', 1.0, cue=[TITLE(1.5)])
         FAMILIES = saved[0] + [('Bad', [], [{'name': 'x', 'designedFor': -1, 'shots': [bad]}])]
         assert any('outside the shot' in e for e in validate()), 'a cue outside its shot was not caught'
@@ -613,7 +730,7 @@ def self_test():
         FAMILIES, WORDS = saved
     assert not validate(), validate()
     assert text("It's") == "It's" and text('a: b') == "'a: b'" and num(0.5) == '0.5' and num(2.0) == '2'
-    print('self-test passed: 4 negative controls fired, the shipped tables validate')
+    print('self-test passed: 6 negative controls fired, the shipped tables validate')
 
 
 def main():
@@ -640,11 +757,13 @@ def main():
         if drift:
             print('DRIFT: ' + ', '.join(drift) + ' differ from what author_intro_cameras.py writes')
             return 1
-        print(f'ok: {len(FAMILIES)} families, {n_intros} intros, {len(WORDS)} modes worded, asset matches')
+        print(f'ok: {len(FAMILIES)} families, {n_intros} intros, {len(MODE_INTROS)} mode intros, '
+              f'{len(WORDS)} modes worded, asset matches')
         return 0
     open(path, 'w').write(out)
     open(meta, 'w').write(META)
-    print(f'wrote {ASSET}: {len(FAMILIES)} families, {n_intros} intros, {len(WORDS)} modes worded')
+    print(f'wrote {ASSET}: {len(FAMILIES)} families, {n_intros} intros, {len(MODE_INTROS)} mode intros, '
+          f'{len(WORDS)} modes worded')
     return 0
 
 

@@ -52,8 +52,9 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class SlingshotOrrery
     {
-        // ── The Stoat's press: PressAhead is StoatSlingConfig.asset's swingAhead (SlingshotOrreryTests reads it back). PressSide
-        //    is the retired catch pair's side (catchSide 45, deleted 2026-11-21); the swing lays its hole swingSide (35) aside. ──
+        // ── The Stoat's press, as the retired catch pair laid it (150 u ahead, catchSide 45 aside; deleted 2026-11-21). Since
+        //    2026-12-03 the swing lays its hole on the nose line, StoatSlingConfig.asset's swingAhead (40) in front, so these are
+        //    the course's own numbers now (STOAT_DIPOLE.md D18). ──
         public const float PressAhead = 150f;
         public const float PressSide = 45f;
 

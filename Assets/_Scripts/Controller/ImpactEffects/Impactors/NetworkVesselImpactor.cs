@@ -33,13 +33,24 @@ namespace CosmicShore.Gameplay
         void ExecuteJoust_ServerRpc(NetworkBehaviourReference impactorRef) =>
             ExecuteJoust_ClientRpc(impactorRef);
 
+        // The confirmed joust reads BOTH pilots (the local-player audio, the toast's names and
+        // domains), so it keeps the crystal broadcasts' rule below for both hulls: a client still
+        // loading the scene can hold either hull before its pilot is paired here, and the effects
+        // then threw NullReferenceException in IVesselStatus.IsLocalUser (an "Unhandled RPC
+        // exception" on Yash's guest, a Maelstrom Skim Race launch, 2026-12-02). The point itself is
+        // the server's (its OnJoustCollision raise is the one StatsManager records), so a client
+        // that skips here only misses its own copy of the blast.
         [ClientRpc]
         void ExecuteJoust_ClientRpc(NetworkBehaviourReference impactorRef)
         {
             if (!impactorRef.TryGet(out NetworkVesselImpactor impactorNetImpactor))
                 return;
 
-            vesselImpactor.ExecuteJoustImpact(impactorNetImpactor.VesselImpactor);
+            var impactor = impactorNetImpactor.VesselImpactor;
+            if (!vesselImpactor.IsInitializedForImpact || !impactor || !impactor.IsInitializedForImpact)
+                return;
+
+            vesselImpactor.ExecuteJoustImpact(impactor);
         }
 
 
