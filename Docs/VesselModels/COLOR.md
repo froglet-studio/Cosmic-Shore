@@ -73,6 +73,35 @@ Team first, then cockpit, then the shape, all against a dark ship that sits well
 | `mantis_shapekey_with_animations.fbx.meta` (the inactive copy) | `N` → Lime | `N` → Engine |
 | Rhino (`rhino_shapekey_with_animations.fbx.meta`) | `BASE.005` → domain (80 % of the hull was team colour), `accent.005` → body, `N.005` (the nozzles) → window glass | `BASE.005` → body, `accent.005` → domain (the artist's neon stripes), `N.005` → Engine |
 
+### 3.1 Unity's slot order, and the hulls that wore the team colour on the body (fixed 2026-12-02)
+
+Garrett, 2026-12-02: "A vessel should be mostly the base material and the domain material should be like racing
+stripes on a tron lightcycle. some vessels seem to have this relationship swapped like the manta."
+
+**The Manta row in the table above was wrong.** Unity orders an FBX's submeshes by the order the POLYGONS first use
+each material, not by the material list. The Manta's first polygon is `BASE`, so its slots are `BASE, windsheild,
+accent, N`, and the array it shipped with (`[BlueBase, Screen, GreenAccent, Lime]`) was right but for the Lime. The
+"fix" above rewrote it in list order and put the domain on 86 % of the Manta, Termite and Falcon. The same reading hid
+the legacy paint path: with `_domainReplacesMaterials` empty, a skinned hull is painted on `materials[0]`, Unity's first
+submesh, which is the body on every hull whose first polygon is body.
+
+| hull | team colour was on | now |
+|---|---|---|
+| Manta, Termite, Falcon | the body, 86 % | the eye-spots and trim, 7 %: array `[BlueBase, Screen, GreenAccent, Engine]` (first-use order) |
+| Goby, Honeyguide, Orca, Wrasse, Serpent | the body, 64-77 % | the Domain slot, 18-29 %: `_domainReplacesMaterials = [GreenAccent]` |
+| Squirrel, Sparrow | the Domain slot (by luck of polygon order) | the same, by identity, so it no longer depends on order |
+| Tiger Moth (Butterfly.fbx), Jewel Wasp | wing fields, 41 % | a costa line and one band inside the wing margin, 12 % and 18 % (`specs/butterfly.py`, `specs/jewelwasp.py`) |
+
+The rule: a vessel is mostly its base. The domain covers at most 30 % of the surface and the base at least 55 %
+(the fleet now runs 7-29 %). `python3 Tools/Build/vessel_model/domain_share.py` prints every hull's slots in Unity's
+order with their surface shares; `--check` (a `/ship` gate) fails on a team colour on the wrong slot, an unpainted
+placeholder, or a domain that has become a paint job.
+
+**Still open:** the flares are positional too. `VesselAnimation` flares slot 3 as the engine and slot 0 as the domain,
+so on hulls whose first-use order differs, boost lights the glass (Goby, Grizzly, Jewel Wasp, Meerkat, Scarab, Starling,
+Wrasse, Dolphin, Serpent, Urchin) and a shove brightens the body. The fix is to resolve the flare slots by material
+identity like the paint; it is a C# change, not made here.
+
 Not changed:
 
 - **Grizzly's jet renderers wore `LimeVesselMaterial`** until 2026-10-27, when the Grizzly's new model

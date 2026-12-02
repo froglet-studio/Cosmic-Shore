@@ -178,25 +178,29 @@ def build(ctx):
                 return 0.28 < x < 0.60
         return False
 
+    # The domain is TRIM, not the wing (Garrett, 2026-12-02: "mostly the base material and the domain material should
+    # be like racing stripes on a tron lightcycle"): the membrane is Body, and the domain runs as two lines - the costa
+    # (the leading-edge vein) and one band just inside the dark margin. The wing fields wore it until then (41 % of the
+    # hull); tools: domain_share.py --check.
     def fore_pattern(t, s, uv, vein):
-        if t < 0.20 or vein:
-            return H                     # the dark base and the vein frame
-        if 0.47 <= t < 0.53 and 0.10 < s < 0.62:
-            return H                     # the cross-vein closing the discal cell
         if t >= 0.80:                   # the dark margin: a row of cyan cells on its inner ring, a dark rim outside
             return W if margin_spots(t, s, 13, ((0.80, 0.90, 0.0),)) else H
+        if vein and s < 3.0 / 56 and t >= 0.20:
+            return D                     # the costa: a domain line along the leading edge
+        if t < 0.20 or vein:
+            return H                     # the dark base and the vein frame
         if t >= 0.66 and s < 0.20:      # the dark sub-apical bar with its own cells
             return W if margin_spots(t, s, 22, ((0.70, 0.76, 0.25),)) else H
-        return D
+        return D if t >= 0.70 else H     # the domain band inside the margin; the cells are Body
 
     def hind_pattern(t, s, uv, vein):
-        if t < 0.18 or vein:
-            return H
-        if 0.42 <= t < 0.48 and 0.12 < s < 0.70:
-            return H
         if t >= 0.78:
             return W if margin_spots(t, s, 11, ((0.78, 0.89, 0.0),)) else H
-        return D
+        if vein and s < 2.0 / 56 and t >= 0.18:
+            return D
+        if t < 0.18 or vein:
+            return H
+        return D if t >= 0.67 else H
 
     n_out = 56
     # vein columns (first column, width): the costa along the leading edge is the widest
