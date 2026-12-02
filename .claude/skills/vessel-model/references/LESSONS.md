@@ -558,7 +558,9 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
       generator must keep a bake the baker writes later, so it drops only the bakes that equal the Sparrow's.
     - **The flare renderer.** `VesselAnimation.SkinnedMeshRenderer` is serialized on the hidden Sparrow mesh, and an FBX
       sub-object id cannot be written offline, so boost lights nothing. Hand it the drawn mesh at runtime
-      (`HoneyguideBody.Awake`). The Wrasse has neither fix yet.
+      (`HoneyguideBody.Awake`). Since 2026-12-02 the flares no longer depend on this field: they light the slots
+      `VesselCustomization` resolves on the drawn geometries by material (`_engineMaterials`), so a new hull needs
+      only its Engine slot remapped to `EngineVesselMaterial`.
     - **The rule that landed while you built.** The model was built welded the morning `/vessel-model` §0.5 (hovering
       assembly) landed on bleeding-edge; only the `/ship` merge showed it. After merging the base, run
       `assembly_report.py` on every model the branch made, not only on the ones made after the rule.
@@ -696,5 +698,6 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
     a renderer's own `m_Materials` is written in first-use order (`domain_share.unity_slots`); the domain is trim, at
     most 30 % of the surface and the base at least 55 % (the Butterfly and Jewel Wasp wings were 41 % domain fields and
     became a costa line and one band inside the margin). Gate: `domain_share.py --check` (in `ship_gates.py`), which
-    reads every vessel prefab the way the game does. Still positional and still wrong on most hulls: the flares
-    (`VesselAnimation` slots 0 and 3) - see `Docs/VesselModels/COLOR.md` section 3.1.
+    reads every vessel prefab the way the game does. The flares had the same bug (`VesselAnimation` slots 3 and 0: the
+    glass on nine hulls, the whole body on most) and now find their slots by identity too: an engine part wears
+    `EngineVesselMaterial` and the prefab's `VesselCustomization._engineMaterials` names it (`COLOR.md` section 3.1).

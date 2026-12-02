@@ -28742,3 +28742,15 @@ Why and what changed: `Docs/VesselModels/COLOR.md` §3.1.
 - [ ] Squirrel and Sparrow look unchanged.
 - [ ] Tiger Moth and Jewel Wasp: dark wings with a team-coloured leading-edge line and one band inside the margin.
 - [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning on any of these.
+
+**The flares by material (same branch, C#: `VesselCustomization`, `VesselAnimation`, `_engineMaterials` on all 26
+vessel prefabs).** Offline: `unity_refcompile` clean for the changed files (its 31 errors are in untouched multiplayer
+files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the edit-mode suite (new
+`VesselFlareSlotTests`) or a flight.
+
+- [ ] Edit-mode tests: `VesselFlareSlotTests` and `DomainMaterialSlotTests` pass.
+- [ ] Freestyle, boost on Goby, Meerkat, Starling, Wrasse, Dolphin, Serpent, Urchin, Grizzly, Jewel Wasp: the ember engine parts glow, not the canopy glass or a stripe.
+- [ ] Honeyguide, Orca, Wrasse: boost glows on the visible hull (it used to light the hidden Sparrow mesh).
+- [ ] A shove or speed pad (velocity modifier) on Manta, Goby, Honeyguide: only the team-coloured stripes brighten and fade, not the whole hull.
+- [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
+- [ ] Scarab: boost still lights its whole hull, as before.

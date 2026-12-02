@@ -30,9 +30,10 @@ Here `facing` is the view-space normal's z: 1 where the surface faces the camera
 The result then passes through `VesselVisionShade`, the distance-gated cel band in `Docs/VESSEL_VISION.md`, which
 is off at close range. Colours are stored as sRGB, and the project renders in linear space.
 
-The engine slot's multiplier is 1 at rest. `VesselAnimation.FlareEngine` sets it to 5 under boost on
-`materials[3]`, and `StopFlareEngine` sets it back to 1. `FlareBody` drives `materials[0]`, the domain slot, the
-same way.
+The engine slot's multiplier is 1 at rest. `VesselAnimation.FlareEngine` sets it to 5 under boost on every slot
+wearing `EngineVesselMaterial`, and `StopFlareEngine` sets it back to 1. `FlareBody` drives the domain slots (the
+racing stripes) the same way. Both find their slots by material identity (`VesselCustomization._engineMaterials` and
+`_domainReplacesMaterials`, §3.1), never by index.
 
 The body (`BlueBaseVesselMaterial`) is the one TRANSPARENT slot. Its alpha is a distance fade:
 `clamp(distance / 2.5 − 2.5)`. It also writes no depth. Its surface mode was left as it was (see §6).
@@ -92,15 +93,27 @@ submesh, which is the body on every hull whose first polygon is body.
 | Squirrel, Sparrow | the Domain slot (by luck of polygon order) | the same, by identity, so it no longer depends on order |
 | Tiger Moth (Butterfly.fbx), Jewel Wasp | wing fields, 41 % | a costa line and one band inside the wing margin, 12 % and 18 % (`specs/butterfly.py`, `specs/jewelwasp.py`) |
 
+Two of these were first wired wrong and corrected in the same branch: the reader missed Unity's QUOTED
+`'m_Materials.Array.data[i]'` instance overrides, so the Squirrel's identity was set to GreenAccent while its domain
+slot wears `RedAccentVesselMaterial` (its identity is now RedAccent), and the Goby's three positional overrides were
+replaced by by-name `.meta` remaps (Body → `BlueBaseOpaque`, Engine → `EngineVesselMaterial`). The Sparrow, Serpent and
+Dolphin models' engine slots, which wore the FBX's embedded material, now remap to `EngineVesselMaterial` too.
+
 The rule: a vessel is mostly its base. The domain covers at most 30 % of the surface and the base at least 55 %
 (the fleet now runs 7-29 %). `python3 Tools/Build/vessel_model/domain_share.py` prints every hull's slots in Unity's
 order with their surface shares; `--check` (a `/ship` gate) fails on a team colour on the wrong slot, an unpainted
 placeholder, or a domain that has become a paint job.
 
-**Still open:** the flares are positional too. `VesselAnimation` flares slot 3 as the engine and slot 0 as the domain,
-so on hulls whose first-use order differs, boost lights the glass (Goby, Grizzly, Jewel Wasp, Meerkat, Scarab, Starling,
-Wrasse, Dolphin, Serpent, Urchin) and a shove brightens the body. The fix is to resolve the flare slots by material
-identity like the paint; it is a C# change, not made here.
+**The flares, fixed the same day.** `VesselAnimation` used to flare slot 3 as the engine and slot 0 as the domain, on
+its own serialized skinned mesh. Under Unity's first-use order slot 3 was not the engine on the Goby, Grizzly, Jewel
+Wasp, Meerkat, Starling, Wrasse, Dolphin, Serpent or Urchin (boost lit the glass or a stripe), slot 0 was the BODY on
+most hulls (a shove lit the whole hull), and the Honeyguide, Orca and Wrasse flared the hidden Sparrow mesh. Now
+`VesselCustomization` resolves, from the authored materials and before the first paint, every drawn slot that wears
+one of `_engineMaterials` (all 26 prefabs name `EngineVesselMaterial`) and every domain slot, and `FlareEngine` /
+`FlareBody` write their per-slot property blocks there (`VesselAnimation.WriteFlare`). The fixed slots remain only as
+the fallback for a vessel whose customization never initialized. The Scarab keeps its own flare, which lights every
+slot of its hull by design. `domain_share.py --check` also fails when the boost flare would miss the engine or light
+anything else, and on a slot left on the model's embedded material.
 
 Not changed:
 

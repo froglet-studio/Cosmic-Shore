@@ -33,7 +33,11 @@ reaches -> each slot's share of the hull's surface area (polygon area from the F
 
 THE GATE (--check), per drawn hull:
   - the domain repaint reaches the model's DOMAIN material (named Domain or accent*) and no other;
-  - no slot keeps the Domain placeholder unpainted (it would show jade on every team);
+  - no slot keeps a Domain placeholder unpainted (GreenAccent or the Squirrel's RedAccent: one colour on every team);
+  - no slot wears a model's EMBEDDED material (a slot the .fbx.meta does not remap is outside the colour set);
+  - the boost flare (VesselAnimation.FlareEngine) finds the hull's ENGINE material through
+    VesselCustomization._engineMaterials and lights nothing else. It used to light slot 3, which Unity's first-use
+    order made the engine on fewer than half the hulls, and the velocity flare lit slot 0, the body on most.
   - the painted share is at most MAX_DOMAIN_SHARE and the body is at least MIN_BODY_SHARE of the surface.
 Reader only: writes nothing.
 """
@@ -51,6 +55,9 @@ import fbx_binary as F  # noqa: E402
 
 PREFABS = "Assets/_Prefabs/Spacevessels/*.prefab"
 DOMAIN_PLACEHOLDER = "539a8c65974bf0b48aae77d83884c13b"   # GreenAccentVesselMaterial: the slot the domain replaces
+RED_PLACEHOLDER = "5e4677e2359056046839d737e79d18cc"      # RedAccentVesselMaterial: the Squirrel's domain placeholder
+PLACEHOLDERS = {DOMAIN_PLACEHOLDER: "jade", RED_PLACEHOLDER: "ruby"}
+ENGINE_MATERIAL = "0c127fffc48780b4d93a10811a37ae8a"      # EngineVesselMaterial: what the boost flare finds
 ROOT_GO_FILEID = "919132149155446097"                     # a model's root GameObject in every Unity model import
 # Racing stripes, not paint jobs. The fleet's measured band after this change: 6.7 % (Manta) .. 30 % (Squirrel).
 MAX_DOMAIN_SHARE = 0.30
@@ -200,16 +207,20 @@ def resolve(prefab):
     geoms = [fid for fid, _g in _list(vc, "_shipGeometries")]
     identities = [g for _f, g in _list(vc, "_domainReplacesMaterials") if g]
     slot_index = int(_field(vc, "_domainMaterialSlot") or 1)
+    engines = [g for _f, g in _list(vc, "_engineMaterials") if g]
     instances = {}
     for iid, (c, _s, body) in D.items():
         if c != 1001:
             continue
         src = _REF.search(_field(body, "m_SourcePrefab")).group(2)
         over = {}
-        for m in re.finditer(r"- target: \{fileID: (-?\d+),\s+guid: [0-9a-f]+,\s+type: 3\}\n\s+propertyPath: "
-                             r"m_Materials\.Array\.data\[(\d+)\]\n\s+value: ?\n\s+objectReference: "
+        # Unity QUOTES this path ('m_Materials.Array.data[0]'); an unquoted-only pattern silently read the Squirrel's
+        # and the Goby's overrides as absent.
+        for m in re.finditer(r"- target: \{fileID: (-?\d+),\s+guid: ([0-9a-f]+),\s+type: 3\}\n\s+propertyPath: "
+                             r"'?m_Materials\.Array\.data\[(\d+)\]'?\n\s+value: ?\n\s+objectReference: "
                              r"\{fileID: -?\d+(?:,\s+guid: ([0-9a-f]+))?", body):
-            over[int(m.group(2))] = m.group(3)
+            if m.group(2) == src:   # an override on this instance's own model (not a nested prefab's)
+                over.setdefault(m.group(1), {})[int(m.group(3))] = m.group(4)
         parent = re.search(r"m_TransformParent: \{fileID: (-?\d+)\}", body).group(1)
         instances[iid] = (guid_paths().get(src, ""), over, parent)
 
@@ -255,12 +266,16 @@ def resolve(prefab):
             painted = {0 if skinned else min(slot_index, len(h["slots"]) - 1)}
         h["slots"] = [(n, g, share, i in painted) for i, (n, g, share) in enumerate(h["slots"])]
         h["by_identity"] = bool(identities)
+        h["engines"] = engines
     return hulls
 
 
 def _model_hull(label, path, over):
     mesh = fbx_meshes(path)[0]
     remap = meta_remap(path)
+    if len(over) > 1:
+        raise ValueError("%s: material overrides on %d renderers of one model; this reader expects one" % (label, len(over)))
+    over = next(iter(over.values()), {})
     slots = [(n, over.get(i) or remap.get(n) or "embedded:" + n, share) for i, (n, share, _a) in enumerate(mesh)]
     return {"hull": label, "model": os.path.basename(path), "slots": slots, "skinned": True}
 
@@ -281,8 +296,17 @@ def problems(h):
             out.append("the team colour lands on '%s' (%s, %.0f%% of the hull)" % (n, role, share * 100))
         if not painted and role == "domain":
             out.append("the domain stripes '%s' are never repainted (they wear %s)" % (n, mat_name(g)))
-        if not painted and g == DOMAIN_PLACEHOLDER:
-            out.append("'%s' keeps the jade placeholder on every team" % n)
+        if not painted and g in PLACEHOLDERS:
+            out.append("'%s' keeps the %s placeholder on every team" % (n, PLACEHOLDERS[g]))
+        if g.startswith("embedded:"):
+            out.append("'%s' wears the model's embedded material (no remap in the .fbx.meta), outside the colour set" % n)
+        # The boost flare (VesselAnimation.FlareEngine) lights every slot wearing one of _engineMaterials.
+        engines = h.get("engines")
+        if engines is not None:
+            if role == "engine" and g not in engines:
+                out.append("the engine '%s' wears %s, so the boost flare never lights it" % (n, mat_name(g)))
+            if role != "engine" and g in engines:
+                out.append("the boost flare lights '%s' (%s, %.0f%% of the hull)" % (n, role, share * 100))
     if dom > MAX_DOMAIN_SHARE:
         out.append("the domain covers %.0f%% of the hull (racing stripes stay under %.0f%%)" % (dom * 100, MAX_DOMAIN_SHARE * 100))
     if body < MIN_BODY_SHARE:
@@ -310,7 +334,17 @@ def self_test():
     assert problems(good)[0] == [], problems(good)
     broad = {"hull": "t", "slots": [("Body", "x", 0.54, False), ("Domain", "d", 0.41, True), ("Window", "w", 0.05, False)]}
     assert any("covers 41%" in x for x in problems(broad)[0]), problems(broad)
-    print("self-test: unity order, the wrong-slot, placeholder and share gates all fire")
+    red = {"hull": "t", "slots": [("Domain", RED_PLACEHOLDER, 0.2, False), ("Body", "x", 0.8, False)]}
+    assert any("ruby placeholder" in x for x in problems(red)[0]), problems(red)
+    raw = {"hull": "t", "slots": [("Body", "x", 0.8, False), ("Domain", "d", 0.15, True), ("Engine", "embedded:Engine", 0.05, False)]}
+    assert any("embedded material" in x for x in problems(raw)[0]), problems(raw)
+    lit = dict(good, engines=[ENGINE_MATERIAL])
+    assert any("never lights" in x for x in problems(lit)[0]), problems(lit)
+    lit = {"hull": "t", "engines": ["y"], "slots": [("BASE", "y", 0.86, False), ("accent", "d", 0.07, True), ("N", "y", 0.07, False)]}
+    assert any("boost flare lights 'BASE'" in x for x in problems(lit)[0]), problems(lit)
+    lit = {"hull": "t", "engines": ["y"], "slots": [("BASE", "x", 0.86, False), ("accent", "d", 0.07, True), ("N", "y", 0.07, False)]}
+    assert problems(lit)[0] == [], problems(lit)
+    print("self-test: unity order, the wrong-slot, placeholder, embedded, engine-flare and share gates all fire")
 
 
 def main():
