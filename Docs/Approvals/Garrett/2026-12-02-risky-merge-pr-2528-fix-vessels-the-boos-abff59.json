@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-02-risky-merge-pr-2528-fix-vessels-the-boos-abff59",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-02T20:00:24+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2528 (fix(vessels): the boost and shove glows find their slots by material, not by index) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Angler.prefab, Assets/_Prefabs/Spacevessels/BrittleStar.prefab, Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Falcon.prefab and 22 more",
+  "branch": "cece/serene-edison-fl5tz1",
+  "pr": 2528,
+  "commit": "425a2a7bb",
+  "paths": [
+    ".claude/skills/asset-surgery/references/TRAPS.md",
+    ".claude/skills/vessel-model/references/LESSONS.md",
+    "Assets/_Models/Vessel",
+    "Assets/_Prefabs/Spacevessels/Angler.prefab",
+    "Assets/_Prefabs/Spacevessels/BrittleStar.prefab",
+    "Assets/_Prefabs/Spacevessels/Dolphin.prefab",
+    "Assets/_Prefabs/Spacevessels/Falcon.prefab",
+    "Assets/_Prefabs/Spacevessels/Goby.prefab",
+    "Assets/_Prefabs/Spacevessels/Grizzly.prefab",
+    "Assets/_Prefabs/Spacevessels/Honeyguide.prefab",
+    "Assets/_Prefabs/Spacevessels/Jacks.prefab",
+    "Assets/_Prefabs/Spacevessels/JewelWasp.prefab",
+    "Assets/_Prefabs/Spacevessels/Manta.prefab",
+    "Assets/_Prefabs/Spacevessels/Meerkat.prefab",
+    "Assets/_Prefabs/Spacevessels/Orca.prefab",
+    "Assets/_Prefabs/Spacevessels/Rhino.prefab",
+    "Assets/_Prefabs/Spacevessels/Scarab.prefab",
+    "Assets/_Prefabs/Spacevessels/Serpent.prefab",
+    "Assets/_Prefabs/Spacevessels/Shrike.prefab",
+    "Assets/_Prefabs/Spacevessels/Sparrow.prefab",
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab",
+    "Assets/_Prefabs/Spacevessels/Starling.prefab",
+    "Assets/_Prefabs/Spacevessels/Stoat.prefab",
+    "Assets/_Prefabs/Spacevessels/Swordfish.prefab",
+    "Assets/_Prefabs/Spacevessels/Termite.prefab",
+    "Assets/_Prefabs/Spacevessels/Thresher.prefab",
+    "Assets/_Prefabs/Spacevessels/TigerMoth.prefab",
+    "Assets/_Prefabs/Spacevessels/Urchin.prefab",
+    "Assets/_Prefabs/Spacevessels/Wrasse.prefab",
+    "Assets/_Scripts/Controller/Animation/VesselAnimation.cs"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Angler.prefab, Assets/_Prefabs/Spacevessels/BrittleStar.prefab, Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Falcon.prefab and 22 more"
+    }
+  ]
+}
