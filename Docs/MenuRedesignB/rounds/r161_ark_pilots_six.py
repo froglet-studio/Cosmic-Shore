@@ -46,8 +46,6 @@ SQUADS = [("First Light", "Sails next", [("Lead", "Sparrow", "HORNET"), ("Seat 2
           ("Strike Wing", "", [("Lead", "Swordfish", "WINGMAN"), ("Seat 2", "Thresher", "CITADEL"), ("Seat 3", "Dolphin", "NEEDLE")])]
 SEAT = {cs: (sq, seat, v) for sq, _, seats in SQUADS for seat, v, cs in seats}
 BENCH = [cs for cs in JOINED if cs not in SEAT]
-LORE = ("Waveline grew up reading mud at sunrise in the Hollowfen brickyards: what walked through, how heavy, how long ago. "
-        "The Trackers sent them after the thing that took the eastern weirs, and they never came back for the reward.")
 LEAVING, REQUESTS = 1, 2
 
 
@@ -91,9 +89,10 @@ def morale_row(cs, s=26, h=10, button=True):
             f'{r.tag(cs, 14)}<span style="margin-left:auto"></span>{btn}</span></span>')
 
 
-def actions(gap=16, give_w=300):
+def actions(gap=16, give_w=300, lore=False):
+    """Give to a seat and Full profile; the profile already holds the lore (Shombith, 2026-12-02), so only Today keeps Read lore."""
     return (f'<span class="row" style="gap:{gap}px">'
-            f'<button class="btn sm soft" type="button" style="width:190px">{kc("X")}Read lore</button>'
+            + (f'<button class="btn sm soft" type="button" style="width:190px">{kc("X")}Read lore</button>' if lore else "") +
             f'<button class="btn soft-cta" type="button" style="width:{give_w}px">{kc("A")}Give to a seat</button>'
             f'<button class="btn sm soft" type="button" style="width:200px">{kc("RS")}Full profile</button></span>')
 
@@ -150,7 +149,7 @@ def compare():
             f'{headline(FOCUS, 48)}{facts(FOCUS)}'
             f'<span style="display:flex;gap:18px;align-items:center"><span class="lab" style="width:120px;flex:none">Morale</span>'
             f'{meter(P[FOCUS]["m"], 26, 10)}<button class="btn sm soft" type="button" style="width:200px">Crew morale</button></span>'
-            f'<span style="height:10px"></span>{actions()}</div>')
+            f'<span style="height:10px"></span>{actions(lore=True)}</div>')
     cards = "".join(built_card(cs, 40 + i * 148, 780) for i, cs in enumerate(JOINED))
     pager = (f'<span class="abs row" style="left:{40 + 8 * 148 + 10}px;top:850px;gap:10px;z-index:2">'
              f'<button class="btn sm soft" type="button" style="width:56px">&lt;</button><span style="font-size:15px;color:{SOFT}">1 of 1</span>'
@@ -219,11 +218,10 @@ def file_panel(cs, x=1262, y=200, w=618, h=770):
              f'<div class="abs" style="left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(0,4,31,0),rgba(0,4,31,.92))"></div></div>'
              f'<div class="abs" style="left:28px;right:28px;top:200px;display:flex;flex-direction:column;gap:12px">'
              f'{headline(cs, 44)}<span style="height:2px"></span>{facts(cs)}{morale_row(cs, 22, 8)}'
-             f'<span style="font-size:15px;line-height:1.5;color:{SOFT}">{LORE[:118]}...</span></div>'
+             f'</div>'
              f'<div class="abs row" style="left:28px;right:28px;bottom:24px;gap:12px">'
              f'<button class="btn soft-cta" type="button" style="flex:1">{kc("A")}Give to a seat</button>'
-             f'<button class="btn sm soft" type="button" style="width:150px">{kc("X")}Lore</button>'
-             f'<button class="btn sm soft" type="button" style="width:170px">{kc("RS")}Profile</button></div>')
+             f'<button class="btn sm soft" type="button" style="width:220px">{kc("RS")}Full profile</button></div>')
     return r.r148.detail_panel(inner, x, y, w, h)
 
 
@@ -342,7 +340,7 @@ def e_board():
 
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-# F  Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+# F  Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and voyages on the right
 # ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 def list_row(cs, y):
     on, p = cs == FOCUS, P[cs]
@@ -375,9 +373,9 @@ def f_board():
             f'<span class="row" style="gap:14px;margin-top:6px">{meter(P[FOCUS]["m"], 24, 8)}<span style="font-size:15px;color:{RED}">{band(P[FOCUS]["m"])}</span></span>'
             f'</span></div>')
     side = (f'<div class="abs" style="left:1080px;top:200px;width:800px;display:flex;flex-direction:column;gap:18px">'
-            f'<span class="lab">Lore</span><span style="font-size:22px;line-height:1.55;color:{INK}">{LORE}</span>'
-            f'<button class="btn sm soft" type="button" style="width:200px;align-self:flex-start">{kc("X")}Read on</button>'
-            f'<span style="height:18px"></span><span class="lab">Flies in</span>'
+            f'<span class="lab">Drive and temper</span>{r.traits(FOCUS, 15)}'
+            f'<span style="height:10px"></span><span class="lab">Last voyages</span><span style="display:flex;flex-direction:column;gap:4px">{r.history(16)}</span>'
+            f'<span style="height:10px"></span><span class="lab">Flies in</span>'
             f'<span class="row" style="gap:18px">{pic(SEAT[FOCUS][2], 200, 112)}<span style="display:flex;flex-direction:column;gap:6px">'
             f'<span style="font-size:20px">{SEAT[FOCUS][0]}</span><span style="font-size:15px;color:{SOFT}">{SEAT[FOCUS][1]}  ·  {SEAT[FOCUS][2]}  ·  sails next</span></span></span>'
             f'<span style="height:6px"></span>{r.leaving_note(FOCUS, 15)}</div>'
@@ -385,7 +383,7 @@ def f_board():
             f'<button class="btn soft-cta" type="button" style="width:300px">{kc("A")}Give to a seat</button>'
             f'<button class="btn sm soft" type="button" style="width:200px">{kc("RS")}Full profile</button>'
             f'<button class="btn sm soft" type="button" style="width:200px">{kc("Y")}Crew morale</button></div>')
-    return board("F - Pilot card: the picked pilot as one big collectible card (callsign, faction, class, sight, morale); the crew a list down the left; the lore and squad on the right",
+    return board("F - Pilot card: the picked pilot as one big collectible card (callsign, faction, class, sight, morale); the crew a list down the left; the drive, temper, last voyages and squad on the right",
                  full_scene(FOCUS, dim=.86) + rows + card + side + foot(counts(), ""))
 
 
@@ -394,7 +392,7 @@ def notes():
     rows = [
         ("Asked", "Shombith, 2 Dec: rework the Pilots screen inside the Ark, on its own board, six variations."),
         ("Same content", "Every option draws the same eight pilots, TALON picked (Restless, thinking of leaving), two squads (First Light "
-                         "sails next, Strike Wing) and two pilots on the bench. Heritage, Class, the squads' hulls and the lore line are "
+                         "sails next, Strike Wing) and two pilots on the bench. Heritage, Class and the squads' hulls are "
                          "sample words; the game's own come from the pilot records."),
         ("Today", "The pilot's scene behind everything, the facts at one weight, the crew cards say only the callsign (section 248)."),
         ("A  Scene and filmstrip", "The smallest change from the build: callsign and sight lead, the facts drop to one column, the cards "
@@ -407,10 +405,10 @@ def notes():
                      "needs a deck plan drawn for the Ark."),
         ("E  By squad", "Answers 'who flies where': pilots under their squad and seat with the hull beside them, the bench below. Overlaps "
                         "the Squads tab."),
-        ("F  Pilot card (recommended)", "The pilot as a collectible card: one strong picture, the sight as its ability, the lore given "
-                                        "room on the right, the crew a list with morale. Keeps the painted scenes as the hero, reads "
+        ("F  Pilot card (recommended)", "The pilot as a collectible card: one strong picture, the sight as its ability, drive, temper "
+                                        "and the last voyages on the right, the crew a list with morale. Keeps the painted scenes as the hero, reads "
                                         "on phone and PC, and makes each pilot feel like something you own."),
-        ("Not changed", "Every action stays: Read lore, Give to a seat, Full profile, Crew morale. Lime only on Give to a seat."),
+        ("Actions", "Give to a seat, Full profile and Crew morale. No Read lore button or lore panel: the full profile already shows the lore (Shombith, 2 Dec). Lime only on Give to a seat."),
     ]
     html = r.ark_blobs(r.r133.notes_page("notes: the Ark's Pilots screen, six ways", rows))
     return html.replace("height: 1080px", "height: 900px").replace('"height":1080', '"height":900')

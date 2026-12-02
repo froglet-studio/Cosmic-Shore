@@ -11225,7 +11225,7 @@ the username window's Create account turns it into the Create face (`PasswordSig
 create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
 sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
 
-## 256. Rev 161 mockups: the Ark's Pilots screen reworked, six ways (2026-12-02, awaiting a pick)
+## 256. Rev 161 mockups: the Ark's Pilots screen reworked, six ways (2026-12-02, C picked and built)
 
 **Asked** (Shombith, 2026-12-02): "I want to rework on the pilots screen UI inside the ark ... Seperate threads sepearete
 frogma boards and show me like 6 variations of each." The lobby and the AI seat selection are separate rounds on their
@@ -11244,7 +11244,7 @@ next, Strike Wing) and two on the bench. Heritage, Class, the squads' hulls and 
 - **D, Bunks**: the crew quarters from above, each of the 8 bunks a pilot, the mess in the middle; the file beside it.
 - **E, By squad**: pilots under the squad and seat they fly in with the hull beside them, the bench below.
 - **F, Pilot card (recommended)**: the picked pilot as one big collectible card (faction, class, sight as its ability,
-  morale), the crew a list down the left, the lore and squad on the right. The painted scene stays the hero and each
+  morale), the crew a list down the left, drive, temper, last voyages and squad on the right. The painted scene stays the hero and each
   pilot reads as something you own.
 - **Notes**: the ask, the sample data, what each option costs.
 
@@ -11256,3 +11256,19 @@ and the data `ArkCrewScreen` already reads; what changes is the layout of the fa
 plan of the Ark to draw; for E, the squads read from `SquadBook`). Nothing is built until a pick.
 
 Affects: Garrett's pilot profile page (section 92.1) and the section 248 Pilots tab, neither changed by this round.
+
+**Lore (Shombith, 2026-12-02):** "There doesnt need to be a button and a panel for lore, profile already shows that."
+Read lore and every lore panel came off A-F (the Today board keeps it, as built).
+
+**Picked and built (Shombith, 2026-12-02): "lets create C, build it".** `ArkCrewScreen` is now the line-up: the shown
+pilot's scene full screen, dimmed (`sceneDim` 0.78); seven portrait slots (the shown pilot 360 x 470 in the middle,
+then 220 x 320, 170 x 250 and 130 x 190 either side at alpha 0.8, 0.55, 0.35; the row wraps from seven pilots, fewer show
+each pilot once); a press on a side portrait or < / > brings that pilot forward; a red dot marks one thinking of leaving.
+Under it: `identityTemplate` (name · faction · class), the sight, Squad and Morale, the leaving mark, Give to a seat and
+Full profile; the foot holds the leaving and request counts and Crew morale. Removed: Heritage, the faction dot, Read lore
+and its panel, the crew cards and their pages (their words fields are gone from `author_menu_ark.py`). Words are fields;
+the generator writes them. Branch `claude/project-thread-ab2b1d`; not run in Unity (hand test in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Pilots tab as the line-up").
+**Differs from the board**: LB / RB on the board's edges are < and > buttons (LB / RB already switch the Ark's tabs);
+Heritage is not on C's board and is not on the screen (the profile page has it).
+
