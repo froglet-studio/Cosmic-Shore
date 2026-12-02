@@ -1,0 +1,124 @@
+using System;
+using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CosmicShore.UI
+{
+    /// <summary>
+    /// The picked seat's card under <see cref="ConfigureSeatLineup"/> (Docs/MENU_REDESIGN_B.md section 259, the
+    /// Rev 164 boards): which seat it is, and a tile per team that moves the seat there in one press. The team
+    /// stepper's arrows on every pedestal are gone; the AI's difficulty row sits on this card, shown for an AI.
+    ///
+    /// <para>It is a VIEW. The modal hands it the seat (<see cref="Show"/>) and answers
+    /// <see cref="OnDomainPicked"/> with the methods a domain pick always went through.</para>
+    /// </summary>
+    [AddComponentMenu("Cosmic Shore/UI Kit/Configure Seat Card")]
+    public class ConfigureSeatCard : MonoBehaviour
+    {
+        /// <summary>One team's tile: its dot, its name (authored on the label) and how many pilots it holds.</summary>
+        [Serializable]
+        public struct DomainTile
+        {
+            [Tooltip("The team this tile moves the seat to.")]
+            public Domains Domain;
+            [Tooltip("The tile's group: hidden on a card that has fewer teams.")]
+            public CanvasGroup Group;
+            public Button Button;
+            [Tooltip("The picked plate, tinted the team's colour; shown on the seat's own team.")]
+            public Image Picked;
+            [Tooltip("The team's dot, tinted its colour.")]
+            public Image Dot;
+            [Tooltip("The team's name. Its words are authored here; the card only colours it.")]
+            public TMP_Text Name;
+            [Tooltip("How many pilots the team holds.")]
+            public TMP_Text Count;
+        }
+
+        /// <summary>The picked seat, as the modal sees it.</summary>
+        public struct State
+        {
+            public int SeatNumber;
+            public string Name;
+            public string Role;
+            public Domains Domain;
+            /// <summary>How many of the tiles the card offers (Jade, Ruby, Gold in that order); under 2 hides the row.</summary>
+            public int Teams;
+            public int[] Counts;
+            public bool CanChangeTeam;
+            public bool ShowDifficulty;
+        }
+
+        [Header("Seat")]
+        [Tooltip("The seat's dot, tinted its team's colour.")]
+        [SerializeField] private Image seatDot;
+        [SerializeField] private TMP_Text seatText;
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text roleText;
+        [Tooltip("The seat's line. {n} is its number.")]
+        [SerializeField] private string seatLine = "Seat {n}";
+
+        [Header("Rows")]
+        [Tooltip("The AI difficulty row: shown while the picked seat is an AI.")]
+        [SerializeField] private CanvasGroup difficultyRow;
+        [Tooltip("The domain row: hidden on a card with one team.")]
+        [SerializeField] private CanvasGroup domainRow;
+        [Tooltip("The team tiles, in the order Jade, Ruby, Gold.")]
+        [SerializeField] private DomainTile[] tiles = { };
+
+        [Header("Colour")]
+        [Tooltip("The domain palette: the dots and the picked plate take the team's colour.")]
+        [SerializeField] private SO_ColorSet colorSet;
+        [Tooltip("The chrome theme. Unwired falls back to the authored values.")]
+        [SerializeField] private UIThemeSO theme;
+
+        /// <summary>A team's tile was pressed: move the picked seat there.</summary>
+        public event Action<Domains> OnDomainPicked;
+
+        void Awake()
+        {
+            foreach (var tile in tiles)
+            {
+                if (!tile.Button) continue;
+                var domain = tile.Domain;
+                tile.Button.onClick.AddListener(() => OnDomainPicked?.Invoke(domain));
+            }
+        }
+
+        public void Show(State state)
+        {
+            var palette = CosmicShore.Gameplay.ThemeManager.LiveOr(colorSet);
+            var lit = UITheme.Resolve(theme, UIColorToken.TextLight);
+            var quiet = UITheme.Resolve(theme, UIColorToken.NeutralLightest);
+
+            if (seatDot) seatDot.color = palette ? palette.GetDomainSignalColor(state.Domain) : lit;
+            if (seatText) seatText.text = TemplateText.Fill(seatLine, "n", state.SeatNumber.ToString());
+            if (nameText) nameText.text = state.Name ?? string.Empty;
+            if (roleText) roleText.text = state.Role ?? string.Empty;
+
+            KitVisibility.SetShown(difficultyRow, state.ShowDifficulty);
+            KitVisibility.SetShown(domainRow, state.Teams > 1);
+
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                var tile = tiles[i];
+                bool offered = i < state.Teams && state.Teams > 1;
+                bool picked = offered && tile.Domain == state.Domain;
+                KitVisibility.SetShown(tile.Group, offered);
+                var colour = palette ? palette.GetDomainSignalColor(tile.Domain) : lit;
+                if (tile.Dot) tile.Dot.color = colour;
+                if (tile.Picked)
+                {
+                    tile.Picked.color = colour;
+                    tile.Picked.enabled = picked;
+                }
+                if (tile.Name) tile.Name.color = picked ? lit : quiet;
+                if (tile.Count)
+                    tile.Count.text = state.Counts != null && i < state.Counts.Length ? state.Counts[i].ToString() : string.Empty;
+                if (tile.Button) tile.Button.interactable = offered && state.CanChangeTeam;
+            }
+        }
+    }
+}
