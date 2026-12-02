@@ -2742,6 +2742,15 @@
       "page": "ark-pilots",
       "title": "Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive",
       "is_interactive": true
+    },
+    "R168A.dc.html": {
+      "x": 0,
+      "y": 8680,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive",
+      "is_interactive": true
     }
   },
   "order": [
@@ -3067,7 +3076,8 @@
     "R165Notes.dc.html",
     "R166B.dc.html",
     "R166Notes.dc.html",
-    "R167A.dc.html"
+    "R167A.dc.html",
+    "R168A.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4908,6 +4918,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark-pilots"
+    },
+    "rev168": {
+      "kind": "title1",
+      "text": "Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list",
+      "x": 0,
+      "y": 8280,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev168": {
+      "kind": "rect",
+      "x": -160,
+      "y": 8120,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
     }
   },
   "noteOrder": [
@@ -4989,6 +5023,7 @@
     "sec-rev164",
     "sec-rev165",
     "sec-rev167",
+    "sec-rev168",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -5062,7 +5097,8 @@
     "rev166",
     "f2u-r166b",
     "f2u-r165d",
-    "rev167"
+    "rev167",
+    "rev168"
   ],
   "attachments": {},
   "designSystems": []

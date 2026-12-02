@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796253079-03d2` of **Frogma v2**: Rev 51 to Rev 167, 323 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -484,6 +484,10 @@ Copied on 2026-12-02 from canvas version `1796253079-03d2` of **Frogma v2**: Rev
 - [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
 
 ### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list
+
+- [`R168A.dc.html`](R168A.dc.html) - Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive
 
 #### Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand
 
