@@ -811,11 +811,19 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
+                // A vessel a guest owns is taken back first and goes once the guest's writes to it have
+                // landed, so none of them reaches a host that no longer has it (B53, SceneExitDespawn).
+                var vesselObjects = new List<NetworkObject>(gameData.Vessels.Count);
                 for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
                 {
-                    var vessel = gameData.Vessels[i];
-                    if (vessel is VesselController vc && vc.IsSpawned)
-                        vc.NetworkObject.Despawn(true);
+                    if (gameData.Vessels[i] is VesselController vc && vc.IsSpawned)
+                        vesselObjects.Add(vc.NetworkObject);
+                }
+                await SceneExitDespawn.DespawnAsync(vesselObjects, this.GetCancellationTokenOnDestroy());
+                if (!this)
+                {
+                    gameData.IsReplayReload = false;
+                    return;
                 }
                 gameData.Vessels.Clear();
 

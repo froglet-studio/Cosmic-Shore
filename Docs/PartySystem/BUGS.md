@@ -61,6 +61,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
 | B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
 | B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
+| B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3110,3 +3111,53 @@ values of the scene file (they match the scene, 26 Nov). Never seen between two 
 above log 0 such lines) or between the editor and an MPPM virtual player. Not known: which two in-scene objects,
 and why the editor's hash for them differs from the player's. It blocks only editor + exe testing, which is how a
 session checks a multiplayer change without two builds.
+
+## B53 - the host's `[Deferred OnSpawn]` timeout at every scene change (2026-12-03, fixed, not played)
+
+**Seen in:** `belac+yskha-20261201_224501` (2026-12-02; Caleb hosting in his editor, Yash the guest in his, both on
+`bleeding-edge` `9df939b50c`). The host logged 16 of these, each 10.0-10.9 s after a LoadInsights "Recording load"
+(a launch, a return to the menu, a Maelstrom hub launch), and none after the guest had left:
+`[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage associated with
+id (7), but the NetworkObject was not received within the timeout period 10 second(s).` (13 of them
+`NetworkVariableDeltaMessage`, 3 `NetworkTransformMessage`). Also seen on 2026-12-01.
+
+**Symptom:** a warning on the host once per scene change while a guest is in the party. Nothing visible breaks.
+
+**Root cause:** a guest owns its vessel and writes to it every network tick: the owner-write variables
+(`VesselController.n_Speed`, `n_Course`, `n_BlockRotation`, `InputStatus`, `R_VesselActionHandler`) and the
+owner-authoritative `ClientNetworkTransform`. At a scene change the host despawned every vessel at once
+(`SceneLoader.ClearPlayerVesselReferences`, first thing in `LoadSceneAsync`; the same in the Play Again reload,
+`MultiplayerMiniGameControllerBase.ExecuteSceneReloadReplay`). The guest kept writing until that despawn reached it,
+so what it sent in the last round trip reached a host that no longer had the object. Netcode cannot tell "already
+despawned" from "not spawned yet": it parks such messages as early arrivals (`DeferredMessageManager`) and, after
+`NetworkConfig.SpawnTimeout` (10 s), drops them with this warning. NGO 2.13.3's own source names the race
+(`NetworkVariableDeltaMessage.Handle`, "When a client-spawned NetworkObject is despawned by the owner client, the
+owner client will still get messages for deltas"). Only messages FROM a guest (the host never receives its own),
+only for objects the host had just despawned, and the warning's ids are low recycled ids: the guest's vessel.
+
+**Not B52.** B52's `[Deferred OnSpawn]` timeouts are on the GUEST, for host messages to in-scene objects whose soft
+synchronization failed (`NetworkPrefab hash was not found!`), and only with an editor host and a built guest. B53 is
+on the host, for the guest's own vessel, between two editors; no hash error is logged. Different direction and cause.
+
+**Fix (`SceneExitDespawn`, `Assets/_Scripts/Controller/Multiplayer/`):** the write is taken away before the object.
+At the scene exit the host first takes each guest-owned vessel back (`ChangeOwnership` to the server, the hand-over
+the leaver-to-AI path already uses), and despawns it only after twice the guest's round trip plus 0.2 s (0.3 s at
+least, 2 s at most; the transport's `GetCurrentRtt`). A write that lands in that window finds the object still
+spawned and owned by the server, and Netcode drops it there without a log (a variable write without permission is
+logged only at `LogLevel.Developer`; a transform update from a former owner is ignored). Vessels the host owns (its
+own, the AI's) have no remote writer and go at once, as before. `SceneLoader.LoadSceneAsync` awaits the despawn
+before the load, alongside the splash cover, the scene exit drain and the trail release it already waits for, so
+the wait adds at most what is left of it (measured as "Guest vessels' last writes landing before their despawn" in
+the load report). No wire change: no protocol bump.
+
+**What it does not cover:** a guest whose frame is frozen for longer than the wait at the very moment the hand-over
+reaches it sends its last writes after the frame ends, possibly after the despawn: one warning, as before. The other
+despawns of a guest-owned object outside a scene change (none were seen) still despawn at once.
+
+**Held by:** `SceneExitDespawnTests` (11): a guest-owned vessel is taken back and a host- or AI-owned one is not; the
+wait covers the last write in flight for round trips 0-0.85 s; its bounds; and both scene-exit despawns go through
+`SceneExitDespawn` (fails on the old source, negative control run 2026-12-03).
+
+**Hand test:** two machines (or two editors), host + guest, three launches and three returns to the menu, and one
+Play Again. Expect: the host's log has no `[Deferred OnSpawn]` line; the load report of each launch has the
+"Guest vessels' last writes landing" wait (about 0.3-1 s); the guest flies normally until the splash.
