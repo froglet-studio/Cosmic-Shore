@@ -28729,3 +28729,15 @@ the editor was closed, so nothing was played.
 - [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
+
+## The Swordfish AI's sword search costs less on the host (2026-12-02)
+
+`SwordfishSwordAutopilot.Look` searches the 1.6x hardened ring only when the blade can charge and pop, reads a
+prism's transform after the domain test, and stops at the first prism that settles an energize. It was compiled
+with Unity's Roslyn (both assemblies, 0 errors, plus a negative control) and not run in Unity: no slot, and free
+commit memory was 12.4 GB.
+
+- [ ] EditMode: `SwordfishSwordSearchTests` passes (old and new search decide the same energize and target on three seeded fields).
+- [ ] Negative control: make `Look` always query `reach` (drop the hardened ring); the test fails on a canEnergize + canPop trial. Revert.
+- [ ] Cleave I4, AI only, 4 AIs, offline host: `SwordfishSwordAutopilot.Update` per frame before (12-19 ms a look, 47-66 ms in frames where three AIs looked) and after.
+- [ ] Fly a Swordfish match with AI Swordfish: they still swing at hostile mass, combo, and energize in crowds and near hardened mass.
