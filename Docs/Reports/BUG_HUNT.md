@@ -154,8 +154,8 @@
   (E-fc9c4c779c) is being checked against `1ad3e1bd8a`. No new phone session (the report still lists the 2026-11-02
   one); `check_gamelist_scenes.py` is clean.
 - **Daily sweep, 2026-12-02 (232 branches): 304 open, 119 being checked after a fix** (423 issues). Five issues were
-  seen since the 12-01 sweep; one is new and none is a fault in game code, so nothing was fixed. New: "Blender could
-  not be found" (E-fd64b43840, a new machine `ashle` and Andrew's, 12-01 17:39 UTC, at editor load): Unity imports
+  seen since the 12-01 sweep; none is a fault in game code, so nothing was fixed. New to this report: "Blender could
+  not be found" (E-fd64b43840, Andrew's machine since 10-26, now on a new machine `ashle`, 12-01 17:39 UTC, at editor load): Unity imports
   `Assets/_Models/shield1.blend` through Blender, which those machines do not have installed (the file is old, is
   referenced by no prefab or scene, and Amoebius's asset-tool tests read it). Machine environment: install Blender, or
   the asset's owner moves it out of `Assets/` or converts it to FBX. Seen again, unchanged: Vivox's empty server, its
