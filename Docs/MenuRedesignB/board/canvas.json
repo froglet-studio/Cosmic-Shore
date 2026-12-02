@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "menu-redesign-c"
+    "page": "ark-pilots"
   },
   "pages": [
     {
@@ -61,6 +61,10 @@
     {
       "id": "tester-what-s-new",
       "name": "Tester What's New"
+    },
+    {
+      "id": "ark-pilots",
+      "name": "Ark Pilots"
     }
   ],
   "boards": {
@@ -2287,6 +2291,70 @@
       "h": 900,
       "page": "menu-redesign-c",
       "title": "Rev 160 - notes: what changed from Rev 158 and what is built"
+    },
+    "R161Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)"
+    },
+    "R161A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks"
+    },
+    "R161B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right"
+    },
+    "R161C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle"
+    },
+    "R161D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it"
+    },
+    "R161E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below"
+    },
+    "R161F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right"
+    },
+    "R161Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "ark-pilots",
+      "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
     }
   },
   "order": [
@@ -2560,7 +2628,15 @@
     "R160Account.dc.html",
     "R160Save.dc.html",
     "R160Delete.dc.html",
-    "R160Notes.dc.html"
+    "R160Notes.dc.html",
+    "R161Compare.dc.html",
+    "R161A.dc.html",
+    "R161B.dc.html",
+    "R161C.dc.html",
+    "R161D.dc.html",
+    "R161E.dc.html",
+    "R161F.dc.html",
+    "R161Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4203,6 +4279,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "menu-redesign-c"
+    },
+    "rev161": {
+      "kind": "title1",
+      "text": "Rev 161 - The Ark's Pilots screen reworked, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev161": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
     }
   },
   "noteOrder": [
@@ -4278,6 +4378,7 @@
     "sec-rev158",
     "sec-rev159",
     "sec-rev160",
+    "sec-rev161",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4339,7 +4440,8 @@
     "rev157",
     "rev158",
     "rev159",
-    "rev160"
+    "rev160",
+    "rev161"
   ],
   "attachments": {},
   "designSystems": []

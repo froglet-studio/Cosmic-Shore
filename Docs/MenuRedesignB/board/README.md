@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev 51 to Rev 160, 271 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796237707-955d` of **Frogma v2**: Rev 51 to Rev 161, 279 boards on 14 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -482,5 +482,18 @@ Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev
 - [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
 - [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
 - [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
+
+### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 161 - The Ark's Pilots screen reworked, six ways
+
+- [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
+- [`R161A.dc.html`](R161A.dc.html) - Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks
+- [`R161B.dc.html`](R161B.dc.html) - Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right
+- [`R161C.dc.html`](R161C.dc.html) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
+- [`R161D.dc.html`](R161D.dc.html) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
+- [`R161E.dc.html`](R161E.dc.html) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
+- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+- [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 <!-- frogma.py readme: end -->

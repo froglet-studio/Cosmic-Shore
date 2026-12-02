@@ -11224,3 +11224,35 @@ chooser after 3 s. **Picked (Shombith, 2026-12-02)**: "Okay cool lets build this
 the username window's Create account turns it into the Create face (`PasswordSignInWindow.Mode.Create`: the config's
 create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
 sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
+
+## 256. Rev 161 mockups: the Ark's Pilots screen reworked, six ways (2026-12-02, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-02): "I want to rework on the pilots screen UI inside the ark ... Seperate threads sepearete
+frogma boards and show me like 6 variations of each." The lobby and the AI seat selection are separate rounds on their
+own tabs; this round is the Ark's PILOTS tab only (`ArkCrewScreen`, section 248).
+
+**On the canvas** (Frogma v2, new tab **Ark Pilots**, "Rev 161 - The Ark's Pilots screen reworked, six ways"; copies in
+`Docs/MenuRedesignB/board/R161*.dc.html`, generator `Docs/MenuRedesignB/rounds/r161_ark_pilots_six.py`). Every option
+draws the same eight pilots (Rev 154's crew), TALON picked (Restless, thinking of leaving), two squads (First Light sails
+next, Strike Wing) and two on the bench. Heritage, Class, the squads' hulls and the lore line are sample words.
+- **Compare (Today)**: the tab as built, the pilot's scene behind everything, facts at one weight, the crew cards say only
+  the callsign.
+- **A, Scene and filmstrip**: the built screen tidied: callsign and sight lead, one fact column, the crew a strip of faces
+  with morale ticks and a red dot for trouble. Cheapest.
+- **B, Crew wall**: every pilot a tall card with sight, morale and squad; the picked pilot's file on the right.
+- **C, Line-up**: the crew stand in a row of portraits, LB / RB brings the next one forward; facts under them.
+- **D, Bunks**: the crew quarters from above, each of the 8 bunks a pilot, the mess in the middle; the file beside it.
+- **E, By squad**: pilots under the squad and seat they fly in with the hull beside them, the bench below.
+- **F, Pilot card (recommended)**: the picked pilot as one big collectible card (faction, class, sight as its ability,
+  morale), the crew a list down the left, the lore and squad on the right. The painted scene stays the hero and each
+  pilot reads as something you own.
+- **Notes**: the ask, the sample data, what each option costs.
+
+`check_mockup.py` passes the one-call-to-action rule on every board and fails its noise budget (60) on all but the
+notes, as Rev 154 A and Rev 155 did: eight pilot cards with morale and the nav chrome come to 74-122 elements.
+
+**Differs from the build**: every option keeps the four actions (Read lore, Give to a seat, Full profile, Crew morale)
+and the data `ArkCrewScreen` already reads; what changes is the layout of the facts and the crew list (and for D, a deck
+plan of the Ark to draw; for E, the squads read from `SquadBook`). Nothing is built until a pick.
+
+Affects: Garrett's pilot profile page (section 92.1) and the section 248 Pilots tab, neither changed by this round.
