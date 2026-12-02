@@ -11457,3 +11457,7 @@ Menu B and hub D. **Rev 166** (same tab, `R166B.dc.html`, `r165_maelstrom.py <ro
 lineup, the picked seat's Difficulty and Domain (as on the Arena window, Rev 164 C) and no test set in Games; the format
 moved into the line under the title. Shown once; the build waits on his yes. The repo copy holds the two boards; the
 index copy was not pulled (another session published to the canvas the same minutes).
+
+**Rev 166 B changed on his word (2026-12-02):** "Too cramped up make it look like the arcade only bro". The right column
+is now the Arcade window's card (Rev 164 E): intensity, three large seats and the open seat, the picked seat's
+Difficulty (segmented) and Domain tiles; the Games filter moved over the dealt games on the left.
