@@ -1,11 +1,11 @@
 # Thresher AI comparison: plan only (2026-12-01)
 
 **Status: plan only. Nothing has been run.** The session that built `claude/thresher-games-c273fc` wrote it, and "I"
-means that session. "The sync session" schedules work on Yash's PC. Yash's decision: the Thresher PR waits for this
-comparison ("Yes, compare first"). **Still open:** whether Harvest only is enough. Branch status:
+means that session. "The sync session" schedules work on the test PC. Yash's decision: the Thresher PR waits for this
+comparison. **Still open:** whether Harvest only is enough. Branch status:
 [`Docs/Reports/BLEEDING_EDGE_PR_QUEUE.md`](../Reports/BLEEDING_EDGE_PR_QUEUE.md).
 
-Nothing here has been run, built, fetched, checked out or ported. I read files, git objects already on this PC, and
+Nothing here has been run, built, fetched, checked out or ported. I read files, git objects already on the test PC, and
 its free disk and memory. Yash chose to compare before the PR. This plan does not choose an AI or answer decision 9.
 
 **Short answer**
@@ -176,7 +176,7 @@ checked whether it still happens. If T does not build, stop and report it. Do no
 | Build memory | 2 to 4 GB | Guess |
 | One game process | 2.5 to 3 GB | From the hand-off, on another machine. Not measured here |
 | Processes at once | 1 (REGATTA_JUDGE_WORKERS=1) | Plan choice |
-| This PC now | 31.9 GB RAM, 7.7 GB free; 9.6 GB commit free | Measured while planning. Check again before a slot |
+| Free memory on the test PC | check before a slot | Not recorded here |
 | Time per match | 1 to 5 minutes | Guess. I found no recorded time |
 | Pilot, 4 matches plus build | 10 to 30 minutes | Guess |
 | All 200 matches | about 3.5 to 17 hours | Guess: 200 x 1 to 5 minutes. Replace it with the pilot's time |

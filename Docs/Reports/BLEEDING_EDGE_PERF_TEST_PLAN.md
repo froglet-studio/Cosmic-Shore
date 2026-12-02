@@ -1,8 +1,8 @@
 # Performance test plan for `bleeding-edge` (2026-12-01)
 
 **Status: written, not run.** Nothing starts until Yash says so and the sync session gives a machine slot.
-Yash asked for it: "we will test the performance of bleeding-edge well enough, to match our requirements of fps and
-memory etc."
+Yash asked for it: a test of `bleeding-edge` thorough enough to check it against the frame-rate and memory
+requirements.
 
 ## 1. The requirements, as numbers
 
@@ -25,28 +25,27 @@ he does, a proposed number is reported but does not fail the run.
 | Multiplayer freeze | none. A freeze over about 10 s made Relay drop a player (2026-11-26 report) | **Proposed**: fail on any frame of 5 s or more. Four-player Bloomrush has had 3.0 to 3.8 s frames |
 | Crashes, including on quit | none | **Proposed**: zero |
 
-**Reference PC.** The docs never name it. Yash's PC has been used for these benches: RTX 4070 Ti, 32 GB RAM, 1920x1080. The
-notes disagree on the CPU (11-20 says 12 cores; 12-01 says i7-8700K, 6 cores and 12 threads), so use what `diag` records.
+**Reference PC.** The docs never name it. Use the PC the earlier benches ran on, and take its hardware from what
+`diag` records.
 
 ## 2. The build
 
 - **Commit:** the tip of `origin/bleeding-edge` when the build starts. Write its full id in every result. On 2026-12-01
-  at 23:41 IST it was `cc9d654828` (after #2496 and #2498; #2495 is no longer needed). CI compiled it only with the
+  it was `cc9d654828` (after #2496 and #2498; #2495 is no longer needed). CI compiled it only with the
   reference compile, not Unity (`TRUNK_HEALTH.md`, 2026-12-01).
-- **Type:** Windows x64 IL2CPP development build (`BuildWindowsDevelopment`), in `A:\CosmicShoreBuild\worktree`. The
+- **Type:** Windows x64 IL2CPP development build (`BuildWindowsDevelopment`), in a separate worktree outside the repo. The
   pipeline's comment says `-il2cppRelease` no longer changes anything; check the log for a Release compiler
   configuration. A Debug one made the 11-26 multiplayer runs fail. Never use `-useMono` for frame times.
 - **Script debugging:** §4.7 asks for it OFF, but the pipeline's development build turns it ON (`AllowDebugging`),
   which makes a build read slower by an unknown amount. The switch to turn it off (`test_build_flags.patch`) is not
   merged. So with today's pipeline **a pass is trustworthy; a miss is only "to confirm"** on a build with it off.
-- **Output:** `B:\CosmicShoreBuild\out\win_be_<commit>`. At 22:30 IST on 12-01, A: had 24 GB free (under the 30 GB
-  rule) and B: had 170 GB.
+- **Output:** `<build-root>\out\win_be_<commit>`, a folder outside the repo on a drive with room (section 6).
 - **The build counts only if** the log says `[Build] Succeeded` and `GameAssembly.dll` is new.
 
 ## 3. The runs
 
-One at a time, editor closed, no other build or test. PC plugged in, High Performance power plan, 1920x1080, game
-window focused, `fps uncap` in the HUD console (F7). Save the console log of every run.
+One at a time, editor closed, no other build or test. PC plugged in, High Performance power plan, the same resolution on
+every run (record it), game window focused, `fps uncap` in the HUD console (F7). Save the console log of every run.
 
 | # | Run | What a person or tool does | Recorded by |
 |---|---|---|---|
@@ -59,7 +58,7 @@ window focused, `fps uncap` in the HUD console (F7). Save the console log of eve
 R3, with `<Mode>` and `<commit>` filled in (a timeout of 600 s; the slowest match on 12-01 took 303 s):
 
 ```powershell
-py Tools/Build/mp_auto.py run --player "B:\CosmicShoreBuild\out\win_be_<commit>\CosmicShore.exe" --players 4 --teams 1201 --timeout 600 --out "B:\CosmicShoreBuild\runs\be_<commit>\R3_<Mode>" --extra "-csMpLaunch <Mode> -csMpPlay -csMpPartyLog -csmloadinsights"
+py Tools/Build/mp_auto.py run --player "<build-root>\out\win_be_<commit>\CosmicShore.exe" --players 4 --teams 1201 --timeout 600 --out "<build-root>\runs\be_<commit>\R3_<Mode>" --extra "-csMpLaunch <Mode> -csMpPlay -csMpPartyLog -csmloadinsights"
 ```
 
 **What these instruments cannot do:**
@@ -112,7 +111,7 @@ Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application
    drops. Report every 429 from `ugs`.
 6. **Crashes.** None, checked as in section 4 (a proposed limit).
 
-**Old numbers for comparison only, not limits** (RTX 4070 Ti, I1, all AI, 30 s or less per mode):
+**Old numbers for comparison only, not limits** (the reference PC, I1, all AI, 30 s or less per mode):
 - 2026-11-20, `Ys-bleeding-edge` `7788ad036d`, editor in Play for part of it: menu 79.3 fps (worst frame 46.7 ms),
   Skim Race 89.8 fps (worst 32.3 ms), Wildlife Liberation 21.0 fps.
 - 2026-11-22, `97aab2a6a7`, editor closed: Wildlife Liberation 43.7 fps. Sirocco (17.2), Rampage (23.8), Fulmen (24.9),
@@ -137,10 +136,10 @@ second build and a second set of runs. The sync session runs the daily compare o
 | R4 | about 20 min |
 | **Total** | **about 3 to 3.5 hours**, plus about 15 min to read the results. A second build to compare adds about the same again |
 
-- **Disk:** 8.4 to 8.8 GB for the build. Allow 15 GB on B: for it, the logs, captures and crash dumps (each about 172 MB).
+- **Disk:** 8.4 to 8.8 GB for the build. Allow 15 GB on the output drive for it, the logs, captures and crash dumps (each about 172 MB).
   Never delete old builds without asking.
-- **Memory:** do not start the build below 26 GB of free commit (the sync session's number). At about 22:50 IST on
-  12-01 it was 15.9 GB of 50.7, **so the build could not start then**. What four players need together has not been
+- **Memory:** do not start the build below 26 GB of free commit (the sync session's number); check it just before
+  the build. What four players need together has not been
   measured: note free commit before and during R3, and stop if Windows reports low virtual memory (System log, event 26).
 
 ## 7. Where the results go
