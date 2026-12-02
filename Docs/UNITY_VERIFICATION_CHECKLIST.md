@@ -28811,3 +28811,15 @@ Compiled outside the editor with Roslyn and Unity's own response files (0 errors
 - [ ] Open the project after pulling: it compiles with no errors, and no `Missing script` warning appears in Menu_Main or a game scene.
 - [ ] Run `RequireInterfaceAttributeTests` (EditMode): all pass (it now expects five consumers).
 - [ ] `git status` after the import shows no new `TesterWhatsNewPanel.cs.meta` or `Ark.meta` change.
+
+## A freeze in an online editor session names its script (2026-12-02, B45 in Cleave)
+
+`StallFrameMarkers` now records each script's Update, FixedUpdate, LateUpdate, Start and trigger-callback markers in
+every online editor session (it was only the automatic multiplayer run), and tops the set up 3 s after each scene
+opens. Compiled with Unity's Roslyn outside the editor (both assemblies, 0 errors; a negative control failed). Not run
+in Unity: no editor test run, nothing played online.
+
+- [ ] Run `FrameStallWatchTests` (EditMode), `ScriptMarkers_AreRecordedOnlyWhenAskedFor` among them.
+- [ ] Host an online game in the editor and launch any arcade game. The frame rate is the same as before (the extra recorders are only read on a stall).
+- [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
+- [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
