@@ -104,7 +104,7 @@ S = dict(
     tile=K.kit_script("KitTile"), cover=K.kit_script("KitCoverImage"), entrance=K.kit_script("KitEntrance"),
     ambient=K.kit_script("KitAmbient"), spark=K.kit_script("KitSpark"), shake=K.kit_script("KitShake"),
     lineup=script("ConfigureSeatLineup"), pedestal=script("ConfigureSeatPedestal"),
-    seatcard=script("ConfigureSeatCard"), presets=script("ConfigureTeamPresets"),
+    seatcard=script("ConfigureSeatCard"),
     stepper=script("IntensityStepper"), pip=script("KitIntensityPip"), gradient=K.kit_script("KitGradient"),
 )
 RAW_IMAGE = "1344c3c82d62a2a41a3576d8abb8e3ea"
@@ -612,19 +612,29 @@ def build_domain_column():
 
 # Section 82 (Shombith, 2026-10-26: "this place is a bit noisy"): the hull's icon alone - the caption row names the hull
 # on show - and no outline until the tile is the pick or under the pointer.
-HULL_W, HULL_H, HULL_GAP = 76, 60, 7
+HULL_W, HULL_H, HULL_GAP = 40, 34, 4                 # Rev 164 C: a hull is a capsule on the seat card's Vessel row
+HULL_ART = 26
 
 
 def build_hull_tile():
+    """Rev 164 C (section 259): a hull is a small capsule - its icon in a pill outline, the pick lit in the Selection
+    band over its wash. No sliver corners (Shombith, 2026-12-02: the hard edges "look weird")."""
     root = N("root", "ConfigureHullTile", R(size=(HULL_W, HULL_H)))
     root.add("cg", 225, canvas_group(True))
-    ring_node(root, "FocusRing", 10)
-    frame_nodes(root, "Frame", 10, "SurfaceVeryDark", "SurfaceDark", raycast=True, themed_paint=False)
-    art_node(root, "Art", "Art", R((0.5, 0.5), None, (0, 0), (56, 46)), SQUIRREL_ICON, preserve=True)
-    lock = image_node(root, "Lock", "Lock", TR(6, 6, 12, 14), "TextLight", K.chrome_sprite("chrome_lock"), preserve=True)
+    root.child(N("FocusRing", "FocusRing", R((0, 0), (1, 1), (0, 0), (8, 8)))).add("cr", 222, K.canvas_renderer()) \
+        .add("img", 114, K.image(tok("Cta", 0.0), K.kit_sprite("kit_pill_line1"), True)).add("le", 114, le(ignore=True))
+    root.child(N("Frame/Fill", "Fill", STRETCH)).add("cr", 222, K.canvas_renderer()) \
+        .add("img", 114, K.image(tok("SurfaceVeryDark"), K.kit_sprite("kit_pill_fill"), True, True)).add("le", 114, le(ignore=True))
+    root.child(N("Frame/Border", "Border", STRETCH)).add("cr", 222, K.canvas_renderer()) \
+        .add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite("kit_pill_line1"), True)).add("le", 114, le(ignore=True))
+    art_node(root, "Art", "Art", R((0.5, 0.5), None, (0, 0), (HULL_ART, HULL_ART)), SQUIRREL_ICON, preserve=True)
+    lock = image_node(root, "Lock", "Lock", TR(2, 2, 9, 11), "TextLight", K.chrome_sprite("chrome_lock"), preserve=True)
     lock.comps = [x for x in lock.comps if x[0] != "th"]
-    root.add("tile", 114, A.tile_body(c("FocusRing", "img"), c("Frame/Fill", "img"), c("Frame/Border", "img"), 10,
-                                      art=[c("Art", "img")], lock=c("Lock", "img"), border_at_rest=False))
+    tile = A.tile_body(c("FocusRing", "img"), c("Frame/Fill", "img"), c("Frame/Border", "img"), 10,
+                       art=[c("Art", "img")], lock=c("Lock", "img"))
+    root.add("tile", 114, lambda ctx, go: tile(ctx, go)
+             .replace(K.sprite_ref(K.kit_sprite("kit_sliver10_line2")), K.sprite_ref(K.kit_sprite("kit_pill_sel1")))
+             .replace(K.sprite_ref(K.kit_sprite("kit_sliver10_line1")), K.sprite_ref(K.kit_sprite("kit_pill_line1"))))
     root.add("hull", 114, lambda ctx, go: mono(go, S["hull"],
              f"  tile: {ref(ctx.c('root', 'tile'))}\n"
              f"  art: {ref(ctx.c('Art', 'img'))}\n"
@@ -1313,11 +1323,10 @@ BAR_W, BAR_SLOT, BAR_H0, BAR_STEP = 12, 18, 8, 6       # the signal sign: bars 1
 G_SEATS = {"arcade": 9, "arena": 9}                  # MaxMatchSeats / MaxArenaSeats (ArcadeGameConfigureModal)
 PED_GAP = {"arcade": 6, "arena": 6}
 PED_MAX_W = 150                                      # the widest a seat is drawn (ConfigureSeatLineup.maxSeatWidth)
-# Rev 164 (section 259): no Pilots caption row; the Arcade window's team set-ups above the lineup; under it the picked
-# seat's card - which seat, (Arena) its vessel strip, a tile per team, and the AI's difficulty (shown for an AI, so it
-# is the last row and nothing moves when it hides).
-PRESETS = ("EVEN TEAMS", "FRIENDS VS AI", "ME AND THE AI VS FRIENDS")
-PRESET_H, PRESET_GAP, PRESET_PAD, DOT, DOT_GAP, DOT_TEAM_GAP = 64, 8, 10, 12, 3, 8
+# Rev 164 (section 259; Shombith 2026-12-02: no Pilots row, and no team set-ups on either window): under the lineup
+# the picked seat's card - which seat, (Arena) its vessel row, the AI's difficulty (shown for an AI), a tile per team.
+# ConfigureSeatCard moves the Domain row up into the Difficulty row's place while that row is hidden.
+PED_MAX_H = 176                                      # a pedestal is no taller than this; the card's foot stays open
 SEAT_HEAD_H, SEAT_ROW_GAP, TILE_ROW_H, TILE_GAP = 24, 10, 46, 8
 G_ACT_H = 44
 AIC_GAP, AIC_PAD, AIC_MIN = 6, 20, 56   # the compact AI row: gap between plates, a plate's padding round its word, its least width
@@ -1334,9 +1343,8 @@ def aic_btn_x(i):
 
 
 AIC_W = aic_btn_x(len(AI_LEVELS) - 1) + aic_btn_w(AI_LEVELS[-1][0])
-STRIP_HEAD = 38                                      # the vessel strip's caption row: caption, the hull's name, CLAIM / CHANGE
 STRIP_SLOTS = 6                                      # hull tiles on the strip; the < > arrows slide it over more hulls
-G_STRIP_H = STRIP_HEAD + HULL_H
+G_STRIP_H = HULL_H                                   # Rev 164 C: one row - Vessel, < the hull pills >, its name, CLAIM
 CARD_LEAN, CARD_KNEE, CARD_CHAMFER, CARD_RAIL = 40, 0.46, 30, 0.70
 
 
@@ -1346,17 +1354,14 @@ def ped_w(kind):
 
 def g_sections(kind):
     """The card's sections, top to bottom, as (name, height) - the pilots' height fills what the others leave."""
-    secs = [("intensity", G_INT_H)]
-    if kind == "arcade":
-        secs.append(("presets", PRESET_H))
-    secs += [("pilots", None), ("seat", SEAT_HEAD_H)]
+    secs = [("intensity", G_INT_H), ("pilots", None), ("seat", SEAT_HEAD_H)]
     if kind == "arena":
         secs.append(("vessel", G_STRIP_H))
-    return secs + [("domain", TILE_ROW_H), ("ai", CHOICE_H)]
+    return secs + [("ai", CHOICE_H), ("domain", TILE_ROW_H)]
 
 
 # The gap under each section: the seat card's rows sit closer together than the card's sections.
-SEC_GAP_AFTER = {"seat": 8, "vessel": SEAT_ROW_GAP, "domain": SEAT_ROW_GAP}
+SEC_GAP_AFTER = {"seat": 8, "vessel": SEAT_ROW_GAP, "ai": SEAT_ROW_GAP}
 
 
 def sec_gap(name):
@@ -1374,7 +1379,7 @@ def ped_h(kind):
     """The card fills the column under the controls; the pedestals take what the other sections leave."""
     secs = g_sections(kind)
     fixed = G_PAD_T + G_PAD_B + sum(h for _, h in secs if h) + sum(sec_gap(n) for n, _ in secs[:-1])
-    return g_card_h(kind) - fixed
+    return min(PED_MAX_H, g_card_h(kind) - fixed)
 
 
 def g_content(kind):
@@ -1641,48 +1646,6 @@ def soft_button(target_key, audio_key):
         + A.calls([(ctx.c(audio_key, "audio"), "CosmicShore.UI.MenuAudio", "PlayAudio")]))
 
 
-def g_presets(cfg, y):
-    """Rev 164 E (the Arcade window): the three team set-ups as small cards, each showing the teams it deals as dots in
-    the teams' colours and its name under them. ConfigureTeamPresets places and tints the dots."""
-    soft = SOFT["seg"]
-    w = (G_INNER - 2 * PRESET_GAP) // 3
-    words_w = w - 2 * PRESET_PAD
-    row = cfg.child(N("Presets", "Presets", TL(G_PAD_L, y, G_INNER, PRESET_H)))
-    row.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=2))
-    for i, name in enumerate(PRESETS):
-        key = f"Presets/Card{i + 1}"
-        lines = math.ceil(K.label_width(name, "BodySmall") / words_w)
-        assert lines <= 2, f"the set-up {name!r} needs {lines} lines of its card"
-        card = row.child(N(key, f"Card{i + 1}", TL(i * (w + PRESET_GAP), 0, w, PRESET_H)))
-        card.child(N(f"{key}/Plate", "Plate", STRETCH)).add("cr", 222, K.canvas_renderer()) \
-            .add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite(soft["line"]), True, raycast=True))
-        card.child(N(f"{key}/Picked", "Picked", STRETCH)).add("cr", 222, K.canvas_renderer()) \
-            .add("img", 114, hidden_image(tok("Selection"), K.kit_sprite(soft["sel1"]), True))
-        dots = card.child(N(f"{key}/Dots", "Dots", TL(PRESET_PAD, PRESET_PAD, words_w, DOT)))
-        for d in range(G_SEATS["arcade"]):
-            dots.child(N(f"{key}/Dots/Dot{d + 1}", f"Dot{d + 1}", R((0, 0.5), None, (d * (DOT + DOT_GAP), 0), (DOT, DOT), (0, 0.5)))) \
-                .add("cr", 222, K.canvas_renderer()) \
-                .add("img", 114, hidden_image(tok("TextLight"), K.kit_sprite("kit_ring_fill")))
-        cap = card.child(N(f"{key}/Label", "Label", R((0, 0), (1, 0), (0, PRESET_PAD - 2), (-2 * PRESET_PAD, 32), (0.5, 0))))
-        cap.add("cr", 222, K.canvas_renderer()) \
-            .add("tmp", 114, text(name, "BodySmall", tok("NeutralLightest"), valign="bottom", wrap=True)) \
-            .add("kt", 114, K.kit_text("BodySmall", "NeutralLightest", driven=True))
-        card.add("audio", 114, A.menu_audio(2)).add("button", 114, soft_button(f"{key}/Plate", key))
-    row.add("presets", 114, lambda ctx, go: mono(go, S["presets"],
-            "  cards:\n" + "".join(
-                f"  - Button: {ref(ctx.c(f'Presets/Card{i + 1}', 'button'))}\n"
-                f"    Picked: {ref(ctx.c(f'Presets/Card{i + 1}/Picked', 'img'))}\n"
-                f"    Label: {ref(ctx.c(f'Presets/Card{i + 1}/Label', 'tmp'))}\n"
-                "    Dots:\n" + "".join(f"    - {ref(ctx.c(f'Presets/Card{i + 1}/Dots/Dot{d + 1}', 'img'))}\n"
-                                          for d in range(G_SEATS["arcade"]))
-                for i in range(len(PRESETS)))
-            + f"  group: {ref(ctx.c('Presets', 'cg'))}\n  lockedAlpha: 0.45\n"
-            f"  dotSize: {DOT}\n  dotGap: {DOT_GAP}\n  teamGap: {DOT_TEAM_GAP}\n"
-            f"  colorSet: {K.ref(11400000, COLOR_SET, 2)}\n"
-            f"  theme: {K.ref(11400000, K.THEME, 2)}\n"))
-    return row
-
-
 def g_seat_head(cfg, y):
     """The picked seat's card starts here: a rule, then the seat's dot, "Seat 3", who sits there and their line."""
     head = cfg.child(N("SeatCard", "SeatCard", TL(G_PAD_L, y, G_INNER, SEAT_HEAD_H)))
@@ -1750,6 +1713,8 @@ def seat_card_body(ctx, go, kind):
                 "  seatLine: Seat {n}\n"
                 f"  difficultyRow: {ref(ctx.c('DifficultyRow', 'cg'))}\n"
                 f"  domainRow: {ref(ctx.c('DomainRow', 'cg'))}\n"
+                f"  difficultyRowRect: {ref(ctx.rt('DifficultyRow'))}\n"
+                f"  domainRowRect: {ref(ctx.rt('DomainRow'))}\n"
                 "  tiles:\n" + "".join(
                     f"  - Domain: {dval}\n"
                     f"    Group: {ref(ctx.c(f'DomainRow/{dname}', 'cg'))}\n"
@@ -1783,35 +1748,34 @@ def chevron(parent, key, name, r, glyph):
 
 
 def g_vessel(cfg, y):
-    """Rev 25 B: the card's hulls for the pressed seat - your own, or an AI's you may pick for - under the lineup. The
-    caption row names whose hull it is ("Your vessel", ArenaLaunchPanel), the hull, and holds CLAIM - or, once claimed,
-    CHANGE, which takes the claim back (section 83: "claim needs a change button"); under it < the hull icons > across
-    the card's width. Quiet (section 83, "a bit noisy"): no rule, no names on the tiles, an outline only on the pick."""
+    """Rev 164 C (section 259): the picked seat's hull as one row of the seat card - "Vessel", < the card's hulls as
+    capsules >, the hull's name, and CLAIM (or, once claimed, CHANGE, which takes the claim back) at the row's end."""
     sec = cfg.child(N("Step1", "Step1", TL(G_PAD_L, y, G_INNER, G_STRIP_H)))
     sec.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=3))
     (cw, bh), (gw, _) = K.button_size("CLAIM", small=True), K.button_size("CHANGE", small=True)
     bw = max(cw, gw)
-    label(sec.child(N("Step1/Caption", "Caption", TL(0, (STRIP_HEAD - 20) // 2 - 2, 180, 20))), "Your vessel", "Label", "TextLight")
-    label_e(sec.child(N("Step1/Value", "Value", TL(184, (STRIP_HEAD - 24) // 2 - 2, G_INNER - 184 - bw - 16, 24))), "Dolphin",
-            "Body", "TextLight", align="right")
+    label(sec.child(N("Step1/Caption", "Caption", TL(0, (G_STRIP_H - 18) // 2, ROW_LABEL_W, 18))), "Vessel", "Label",
+          "NeutralLightest")
+    aw, ag = 16, 2          # slim chevrons: the board has none, the game needs them past six hulls
+    row_w = STRIP_SLOTS * HULL_W + (STRIP_SLOTS - 1) * HULL_GAP
+    strip_w = row_w + 2 * (aw + ag)
+    strip = sec.child(N("HullStrip", "HullStrip", TL(ROW_LABEL_W, 0, strip_w, HULL_H)))
+    x0 = aw + ag
+    for i in range(STRIP_SLOTS):
+        strip.children.append(Inst(f"Hull{i + 1}", "ConfigureHullTile", f"Hull{i + 1}",
+                                   TL(x0 + i * (HULL_W + HULL_GAP), 0, HULL_W, HULL_H)))
+    chevron(strip, "PrevVesselButton", "PrevVesselButton", TL(0, 0, aw, HULL_H), "<")
+    chevron(strip, "NextVesselButton", "NextVesselButton", TL(x0 + row_w + ag, 0, aw, HULL_H), ">")
+    name_x = ROW_LABEL_W + strip_w + 10
+    name_w = G_INNER - name_x - bw - 10
+    assert name_w >= 64, f"the vessel row leaves the hull's name {name_w} px"
+    label_e(sec.child(N("Step1/Value", "Value", TL(name_x, (G_STRIP_H - 24) // 2, name_w, 24))), "Dolphin", "Body", "TextLight")
     for key, caption, variant, w in (("Claim", "CLAIM", "Cta", cw), ("Change", "CHANGE", "Default", gw)):
-        slot = sec.child(N(key, key, TR(0, (STRIP_HEAD - bh) // 2 - 2, w, bh)))
+        slot = sec.child(N(key, key, TR(0, (G_STRIP_H - bh) // 2, w, bh)))
         # CHANGE starts hidden (the panel shows it once the claim lands; the button has no CanvasGroup, so SetActive).
         hidden = [("root#go", "m_IsActive", 0, None)] if key == "Change" else []
         slot.children.append(Inst(f"{key}Button", "KitButtonSmall", f"{key}Button", STRETCH,
                                   K.button_mods("KitButtonSmall", variant, False, caption, small=True) + hidden))
-    tile_w = (G_INNER - 2 * (ARROW_W + ARROW_GAP) - (STRIP_SLOTS - 1) * HULL_TILE_GAP) // STRIP_SLOTS
-    row_w = STRIP_SLOTS * tile_w + (STRIP_SLOTS - 1) * HULL_TILE_GAP
-    x0 = (G_INNER - row_w) // 2
-    strip = sec.child(N("HullStrip", "HullStrip", TL(0, STRIP_HEAD, G_INNER, HULL_H)))
-    for i in range(STRIP_SLOTS):
-        strip.children.append(Inst(f"Hull{i + 1}", "ConfigureHullTile", f"Hull{i + 1}",
-                                   TL(x0 + i * (tile_w + HULL_TILE_GAP), 0, tile_w, HULL_H)))
-    prev_x, next_x = x0 - ARROW_GAP - ARROW_W, x0 + row_w + ARROW_GAP
-    chevron(strip, "PrevVesselButton", "PrevVesselButton", TL(prev_x, 0, ARROW_W, HULL_H), "<")
-    chevron(strip, "NextVesselButton", "NextVesselButton", TL(next_x, 0, ARROW_W, HULL_H), ">")
-    assert prev_x >= 0 and next_x + ARROW_W <= G_INNER and tile_w >= 80, \
-        f"the vessel strip's arrows or tiles do not fit its width ({prev_x}, {next_x + ARROW_W}, {tile_w})"
     return sec
 
 
@@ -1837,23 +1801,21 @@ def g_column(chrome, kind):
     for name, h in g_content(kind):
         if name == "intensity":
             g_intensity(cfg, y)
-        elif name == "presets":
-            g_presets(cfg, y)
         elif name == "pilots":
             g_pilots(cfg, y, kind)
         elif name == "seat":
             head = g_seat_head(cfg, y)
         elif name == "vessel":
             g_vessel(cfg, y)
-        elif name == "domain":
-            g_domain(cfg, y, kind)
-        else:
+        elif name == "ai":
             g_ai(cfg, y, kind)
+        else:
+            g_domain(cfg, y, kind)
             y += h
             break
         y += h + sec_gap(name)
     head.add("seatcard", 114, lambda ctx, go: seat_card_body(ctx, go, kind))
-    assert y + G_PAD_B == g_card_h(kind), f"{kind}: the card's sections and its height disagree"
+    assert y + G_PAD_B <= g_card_h(kind), f"{kind}: the card's sections run past its foot"
     assert ped_w(kind) >= 56, f"{kind}: nine seats leave a pedestal {ped_w(kind)} px"
     assert ped_h(kind) - WORDS_H - IMG_GAP - IMG_TOP >= 120, f"{kind}: the pedestals leave the portraits no room"
     ctrl = glass(chrome, "ControlsPanel", "ControlsPanel", TL(G_SET_X, TOP, G_SET_W, G_CTRL_H), 3)
@@ -2111,11 +2073,8 @@ def upright_g_card(root, kind):
             pose(root, "Step3", TL(G_PAD_L, y, UP_INNER, h))
             pose(root, "Lineup", TL(0, 0, UP_INNER, h))
         elif name == "vessel":
-            (cw, _), (gw, _) = K.button_size("CLAIM", small=True), K.button_size("CHANGE", small=True)
-            pose(root, "Step1", TL(G_PAD_L, y, UP_INNER, h))
-            pose(root, "Step1/Value", TL(184, (STRIP_HEAD - 24) // 2 - 2, UP_INNER - 184 - max(cw, gw) - 16, 24))
-            # The strip keeps its PC tiles and arrows, centred on the wider card.
-            pose(root, "HullStrip", TL((UP_INNER - G_INNER) // 2, STRIP_HEAD, G_INNER, HULL_H))
+            # The vessel row keeps its PC width on the left, like the rows under it.
+            pose(root, "Step1", TL(G_PAD_L, y, G_INNER, h))
         y += h + sec_gap(name)
 
 
@@ -2206,7 +2165,7 @@ def check_upright(files):
                 assert b0 <= t1 + 0.01, f"{name}: upright {k0} (y {t0:g}-{b0:g}) overlaps {k1} (y {t1:g}-{b1:g}) on {canvas_h}"
         # The pieces inside the widened card / column stay inside it.
         inner = UP_INNER if kind in G_KINDS else UP_MAEL_INNER
-        for key in (("Step2", "Step3", "Lineup") + (("Step1", "HullStrip") if kind == "arena" else ())
+        for key in (("Step2", "Step3", "Lineup") + (("Step1",) if kind == "arena" else ())
                     if kind in G_KINDS else ("Step1", "Step2", "Format")):
             _, body = comp_doc(text, F(f"{key}#portrait"))
             assert body, f"{name}: {key} has no upright pose"
@@ -2279,7 +2238,6 @@ def panel_body(ctx, go, kind):
               + refs("intensityButtons", nodes) + refs("domainTiles", tiles)
               + f"  seatLineup: {ref(ctx.c('Lineup', 'lineup') if g else 0)}\n"
               + f"  seatCard: {ref(ctx.c('SeatCard', 'seatcard') if g else 0)}\n"
-              + f"  teamPresets: {ref(ctx.c('Presets', 'presets') if kind == 'arcade' else 0)}\n"
               + f"  startButton: {ref(start)}\n"
               f"  waitingForOthersLabel: {ref(ctx.go('Status/Waiting'))}\n"
               f"  leaderboardButton: {ref(ctx.iref('LeaderboardButton', 'root#button'))}\n"
@@ -2309,8 +2267,8 @@ def panel_body(ctx, go, kind):
                    f"  changeVesselButton: {ref(ctx.iref('ChangeButton', 'root#button'))}\n"
                    + refs("hullTiles", [ctx.iref(f"Hull{i + 1}", "root#hull") for i in range(STRIP_SLOTS)])
                    + f"  seatCaptionText: {ref(ctx.c('Step1/Caption', 'tmp'))}\n"
-                   "  ownSeatCaption: Your vessel\n"
-                   "  aiSeatCaption: '{domain} AI''s vessel'\n"
+                   "  ownSeatCaption: Vessel\n"
+                   "  aiSeatCaption: Vessel\n"
                    "  autoVesselLine: Auto\n"
                    + refs("seatVesselNameTexts", [ctx.c("Step1/Value", "tmp")]))
     if kind == "maelstrom":
@@ -3016,7 +2974,8 @@ def validate_prefabs(files):
     # Section 82: the strip's tiles are quiet - an outline only on the pick (and under the pointer), no names.
     hull_tile = files[prefab_path("ConfigureHullTile")]
     _, hull_kt = comp_doc(hull_tile, K.FileIds("ConfigureHullTile")("root#tile"))
-    assert "  borderAtRest: 0\n" in hull_kt, "ConfigureHullTile: every hull is outlined at rest (the strip is noisy again)"
+    # Rev 164 C: the hulls are round pills, outlined at rest like every other choice in the window.
+    assert K.kit_sprite("kit_pill_line1") in hull_tile, "ConfigureHullTile: the hull pill lost its round outline"
     assert "  m_Name: Name\n" not in hull_tile, "ConfigureHullTile: the hull's name is back on the tile"
     # The seat being picked glows on its podium; no outline round the pilot (it ran over the neighbours' portraits).
     ped = files[prefab_path("ConfigureSeatPedestal")]
@@ -3238,13 +3197,11 @@ def validate_g(text, body, V, kind, view):
     assert f"plateSelected: {K.sprite_ref(K.kit_sprite(soft['sel1']))}" in pick, f"{view}: the difficulty choices are hard-edged again"
     assert A.doc_of(text, V("AIRow#rt"))[1].count(f"m_Father: {{fileID: {V('DifficultyRow#rt')}}}") == 1, \
         f"{view}: the difficulty row is not on the seat card"
-    if kind == "arcade":
-        wired(text, body, "teamPresets", S["presets"], view)
-        _, pre = comp_doc(text, V("Presets#presets"))
-        assert pre.count("  - Button: ") == len(PRESETS) and "{fileID: 0}" not in pre.split("  cards:")[1].split("  group:")[0], f"{view}: a team set-up card is missing a part"
-    else:
-        assert "  teamPresets: {fileID: 0}\n" in body and "  m_Name: Presets\n" not in text, \
-            f"{view}: the team set-ups are on the Arena window (Shombith: remove even teams etc from there)"
+    assert "  m_Name: Presets\n" not in text and "even teams" not in text.lower(), \
+        f"{view}: the team set-ups are back (Shombith, 2026-12-02: remove them from the Arcade and the Arena)"
+    order = [float(re.search(r"m_AnchoredPosition: \{x: [-\d.]+, y: ([-\d.]+)\}", A.doc_of(text, V(f"{k}#rt"))[1]).group(1))
+             for k in ("DifficultyRow", "DomainRow")]
+    assert order[0] > order[1], f"{view}: Difficulty must sit above Domain, as the board draws them"
     assert f"aiProfiles: {{fileID: 11400000, guid: {AI_PROFILES}" in lineup, f"{view}: the AI seats have no portraits"
     words = " ".join(re.findall(r"^  m_text: (.*)$", text, re.M)).lower()
     assert "invite" not in words, f"{view}: an invite control is back (Shombith: remove the invite a friend button)"
@@ -3434,8 +3391,8 @@ def self_test(files):
                 r"  selectVesselButton: \{fileID: (-?\d+)", f[arena]).group(1), f[arena], count=1)), validate_prefabs),
         ("CHANGE unwired", lambda f: f.__setitem__(arena, re.sub(
             r"(  changeVesselButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[arena], count=1)), validate_prefabs),
-        ("the hull tiles outlined at rest", lambda f: f.__setitem__(prefab_path("ConfigureHullTile"), f[
-            prefab_path("ConfigureHullTile")].replace("  borderAtRest: 0\n", "", 1)), validate_prefabs),
+        ("a hard-edged hull tile", lambda f: f.__setitem__(prefab_path("ConfigureHullTile"), f[
+            prefab_path("ConfigureHullTile")].replace(K.kit_sprite("kit_pill_line1"), K.kit_sprite("kit_sliver10_line2"))), validate_prefabs),
         ("the Arena's AI difficulty row unwired", lambda f: f.__setitem__(prefab_path("ConfigureArenaView"), re.sub(
             r"(  aiDifficultyPicker: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ConfigureArenaView")])),
          validate_prefabs),
@@ -3455,8 +3412,6 @@ def self_test(files):
             "  m_text: Difficulty\n", "  m_text: Pilots\n", 1)), validate_prefabs),
         ("a hard-edged team tile", lambda f: f.__setitem__(view, f[view].replace(
             f"guid: {K.kit_sprite('kit_round8_sel2')}", f"guid: {K.kit_sprite('kit_sliver10_line2')}", 1)), validate_prefabs),
-        ("a team set-up card with no button", lambda f: f.__setitem__(view, re.sub(
-            r"(  cards:\n  - Button: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), validate_prefabs),
         ("START held to launch again", lambda f: f.__setitem__(view, f[view].replace(
             "  m_text: START\n", "  m_text: HOLD TO LAUNCH\n", 1)), validate_prefabs),
         ("START no longer the Ruby Commit slab", lambda f: f.__setitem__(view, f[view].replace(

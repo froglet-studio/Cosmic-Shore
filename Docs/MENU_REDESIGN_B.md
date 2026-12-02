@@ -11380,9 +11380,8 @@ that rule for choice controls (a Design feedback queue item on a pick); B, D and
 **Differs from the build:** as section 258, without the named AI pilot (nothing changes in how the match draws it).
 
 **Picked (Shombith, 2026-12-02):** "Lets build E arcade but remove the pilots tab there please. For arena C is good and
-remove the pilots tab and even teams etc from there as well." Read as: the Arcade window is E (the team set-up cards
-stay, they are what makes it E) without the PILOTS caption row and its count; the Arena window is C (pills) without that
-row and without the team set-ups.
+remove the pilots tab and even teams etc from there as well." First read (wrong, see Corrected below) as the Arcade keeping its team set-up cards. He meant: neither window has
+the PILOTS caption row or the team set-ups; the Arcade is E's rounded tiles, the Arena is C's pills.
 
 **Built (2026-12-02, spec `Docs/UI/specs/lobby-seat-card.md`, sheet `Docs/Look/lobby-seat-card_2026-12-02.jpg`):** in
 `Tools/Build/author_menu_configure.py`, for the Arcade and Arena windows (the Maelstrom window keeps its column).
@@ -11392,17 +11391,24 @@ row and without the team set-ups.
   on the card and shows for an AI seat; with your own seat picked it is hidden, so it no longer sets every AI at once.
 - **Soft choices:** new kit sprites `kit_round8_*` (Arcade, segmented) and `kit_pill_*` (Arena, capsules), each a
   hairline outline and a picked plate (`author_ui_kit_sprites.py`).
-- **Team set-ups (Arcade):** `ConfigureTeamPresets` draws three cards with the teams each would make as dots;
-  `TeamPresetDeal` is the rule. A set-up moves the AI seats only (a pilot picks their own team) and is lit while the
-  lobby matches it. Host only.
 - **The lineup** draws the seated pilots and one open seat, sharing the row; nine pedestals, because the modal has
   seated up to nine on every card while the lineup drew four and six (the generator's `--check` was red on that).
 - **Removed:** the Pilots caption and its "1 of N", the ADD AI PILOT prompt (the open seat adds an AI; gamepad X still
   does), the 28 px Cancel button on an AI seat (now a 22 px soft x).
 
-**Differs from the board:** Difficulty is the last row (under Domain), so nothing moves when it hides; intensity stays
-the signal sign; an AI seat names no pilot; the Arena's vessel strip is the existing one (CLAIM / CHANGE), only moved;
-the game seats nine, not the board's twelve. Not run in Unity (checklist entry added).
+**Differs from the board:** intensity stays the signal sign; an AI seat names no pilot; the game seats nine, not the
+board's twelve; the Arena vessel row keeps slim < > chevrons and CLAIM / CHANGE at its end (the board draws neither;
+the game has more hulls than six and a claim). Not run in Unity (checklist entry added).
+
+**Corrected (2026-12-02, same day):** Shombith, on the first build (PR #2530): "remove this from the arcade I told you
+so man wth. Does arena look any bit like the built version?" The pick had been misread: no team set-ups on EITHER
+window. Now: `ConfigureTeamPresets`, `TeamPresetDeal` and their test are deleted and the Arcade card has no set-up
+cards; the rows run in the board's order (Vessel on Arena, Difficulty, Domain; the Domain row moves up when Difficulty
+hides for a pilot's own seat, `ConfigureSeatCard.domainRowRect`); the Arena vessel row is the board's one row of round
+pill hulls with the hull's name beside it (`ConfigureHullTile` is a 40 x 34 pill, new `kit_pill_fill` /
+`kit_round8_fill`), no longer the tall strip; the pedestals stop at 176 tall so the card's foot stays open as drawn.
+**Lesson: "remove X and Y etc" on a board picture means everything in that picture; and a build is compared with the
+board row by row before it is shown.**
 
 **Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 
