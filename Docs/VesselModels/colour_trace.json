@@ -7,7 +7,7 @@
   "fixed": 3365,
   "inert": 31600,
   "token": 4248,
-  "traced": 2125,
+  "traced": 2123,
   "untraced": 18
  },
  "inert": {
@@ -4035,20 +4035,6 @@
     "Assets/_Prefabs/Projectile/AOEConicSkyBurst.prefab ParticleSystem"
    ]
   },
-  "world:120030": {
-   "role": "world",
-   "photic": [
-    0.07058824,
-    0.0,
-    0.1882353,
-    1.0
-   ],
-   "family": "blue",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/RedAccentVesselMaterial.mat Material(Shader Graphs/VesselGraph)"
-   ]
-  },
   "world:121111": {
    "role": "world",
    "photic": [
@@ -5239,22 +5225,6 @@
     "Assets/_SO_Assets/VesselActions/Honeyguide/HoneyguideConfig.asset HoneyguideConfigSO",
     "Assets/_Scripts/Controller/Vessel/Crew/HoneyguideConfigSO.cs code"
    ]
-  },
-  "world:5D00FFx1.50": {
-   "role": "world",
-   "photic": [
-    0.54901963,
-    0.0,
-    1.4980392,
-    1.0
-   ],
-   "family": "ruby",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/RedAccentVesselMaterial.mat Material(Shader Graphs/VesselGraph)"
-   ],
-   "palette": "RubyColors.ShipColor2",
-   "palette_scale": 2.0
   },
   "world:5D87FFx1.70": {
    "role": "world",
