@@ -28807,6 +28807,31 @@ the editor was closed, so nothing was played.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
 
+## Vessel domain colour: racing stripes, not paint jobs (2026-12-02, cece/affectionate-ritchie-sekkmk) 🔴 unverified
+
+Prefab material wiring and two rebuilt models; no C#. Offline: `domain_share.py --check` passes for all 26 hulls,
+`build.py butterfly|jewelwasp --check` OK, every touched generator's `--check` OK. Not run: a Unity re-import or a flight.
+Why and what changed: `Docs/VesselModels/COLOR.md` §3.1.
+
+- [ ] Reimport `Butterfly.fbx` and `JewelWasp.fbx`; no import warnings.
+- [ ] Toybox Vessel Changer, Ruby then Gold: Manta, Termite, Falcon show a dark body with team-coloured eye-spots and trim, glass canopy, ember stripes (they were team colour all over).
+- [ ] Same for Goby, Honeyguide, Orca, Wrasse, Serpent: dark body, team colour only on the stripes/plates (they were team colour all over, with jade stripes).
+- [ ] Squirrel and Sparrow look unchanged.
+- [ ] Tiger Moth and Jewel Wasp: dark wings with a team-coloured leading-edge line and one band inside the margin.
+- [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning on any of these.
+
+**The flares by material (same branch, C#: `VesselCustomization`, `VesselAnimation`, `_engineMaterials` on all 26
+vessel prefabs).** Offline: `unity_refcompile` clean for the changed files (its 31 errors are in untouched multiplayer
+files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the edit-mode suite (new
+`VesselFlareSlotTests`) or a flight.
+
+- [ ] Edit-mode tests: `VesselFlareSlotTests` and `DomainMaterialSlotTests` pass.
+- [ ] Freestyle, boost on Goby, Meerkat, Starling, Wrasse, Dolphin, Serpent, Urchin, Grizzly, Jewel Wasp: the ember engine parts glow, not the canopy glass or a stripe.
+- [ ] Honeyguide, Orca, Wrasse: boost glows on the visible hull (it used to light the hidden Sparrow mesh).
+- [ ] A shove or speed pad (velocity modifier) on Manta, Goby, Honeyguide: only the team-coloured stripes brighten and fade, not the whole hull.
+- [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
+- [ ] Scarab: boost still lights its whole hull, as before.
+
 ## Toy Box: Navigate returns the player to freestyle (2026-12-01, cece/peaceful-galileo-455kdq)
 
 Garrett: the greyed-out Navigate button in a toy's window used to take the player to the toy's world version, and
