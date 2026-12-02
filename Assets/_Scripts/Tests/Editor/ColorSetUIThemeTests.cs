@@ -143,6 +143,50 @@ namespace CosmicShore.Tests
             }
             Assert.AreEqual(theme.surfaceDark, UITheme.Resolve(theme, UIColorToken.SurfaceDark));
         }
+
+        // A canvas sweep paints what needs it; a second sweep of the unchanged canvas skips what the first settled and
+        // changes nothing; and a settled graphic whose colour code changed since is swept again (the record never hides
+        // a change). The sweep is what UIThemeLive.Tick runs for a root canvas whose hierarchy changed.
+        [Test]
+        public void Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing()
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<UIThemeSO>(ThemePath);
+            var catalog = AssetDatabase.LoadAssetAtPath<ColorSetCatalogSO>(CatalogPath);
+            var dartFrog = catalog.Get(catalog.IndexOfId("dartfrog"));
+            Assert.IsNotNull(dartFrog);
+            var palette = ColorSetUITheme.Build(theme, dartFrog.colorSet);
+            var root = new GameObject("SweepRoot", typeof(RectTransform));
+            try
+            {
+                var panel = new GameObject("Panel", typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+                panel.transform.SetParent(root.transform, false);
+                var label = new GameObject("Label", typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+                label.transform.SetParent(root.transform, false);
+                label.gameObject.SetActive(false);   // an inactive window's graphic is swept too
+                var authoredDark = theme.surfaceDark;
+                panel.color = new Color(authoredDark.r, authoredDark.g, authoredDark.b, 0.5f);
+                label.color = theme.textLight;
+
+                UIThemeLive.Wear(palette, theme);
+                UIThemeLive.Sweep(root);
+                var dark = palette[UIColorToken.SurfaceDark];
+                Assert.AreEqual(new Color(dark.r, dark.g, dark.b, 0.5f), panel.color, "an authored token takes the worn one, alpha kept");
+                Assert.AreEqual(palette[UIColorToken.TextLight], label.color, "an inactive graphic is swept");
+
+                var panelAfter = panel.color;
+                UIThemeLive.Sweep(root);
+                Assert.AreEqual(panelAfter, panel.color, "a second sweep changes nothing");
+
+                label.color = theme.surfaceLight;   // code wrote an authored colour after the sweep settled the label
+                UIThemeLive.Sweep(root);
+                Assert.AreEqual(palette[UIColorToken.SurfaceLight], label.color, "a settled graphic whose colour changed is swept again");
+            }
+            finally
+            {
+                UIThemeLive.Clear();
+                Object.DestroyImmediate(root);
+            }
+        }
     }
 }
 #endif

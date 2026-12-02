@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using TMPro;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -52,10 +53,39 @@ namespace CosmicShore.UI
         static readonly HashSet<int> CanvasDirty = new();                    // root canvases changed since their last sweep
         const float SweepEvery = 0.25f;   // a canvas whose hierarchy keeps changing is swept at most this often
         static readonly List<Canvas> RootCanvases = new(16);
-        static readonly List<Graphic> Scratch = new(256);
-        static readonly List<Selectable> Selectables = new(64);
-        static readonly List<Shadow> Shadows = new(16);
-        static readonly List<TMP_InputField> Inputs = new(8);
+        static readonly List<MonoBehaviour> Behaviours = new(1024);   // one walk of a canvas: everything a sweep paints
+
+        // What a sweep left each graphic of a root canvas as (root canvas id -> graphic id -> colour and material). A
+        // sweep is a fixed point, so a graphic whose colour and material are still what the last sweep left is skipped:
+        // the menu's root canvas holds thousands of graphics, inactive windows included, and every toast or row that
+        // came or went swept them all again (0.06-0.1 s of ThemeManager.Update a time, measured 2026-11-30 and 12-01).
+        // Forgotten whenever the worn theme or the colour trace changes; rebuilt per canvas on each sweep, so a
+        // destroyed graphic is never kept.
+        static readonly Dictionary<int, Dictionary<int, Settled>> CanvasSettled = new();
+        static Dictionary<int, Settled> _settledSpare = new(256);
+        static int _settledTraceVersion = int.MinValue;
+        static ColorSetUITheme.Palette _settledPalette;
+
+        readonly struct Settled
+        {
+            readonly Color _color;
+            readonly Material _material;
+
+            public Settled(Color color, Material material)
+            {
+                _color = color;
+                _material = material;
+            }
+
+            public bool Is(Color color, Material material) =>
+                ReferenceEquals(material, _material) &&
+                color.r == _color.r && color.g == _color.g && color.b == _color.b && color.a == _color.a;
+        }
+
+        static readonly ProfilerMarker SweepMarker = new("UIThemeLive.Sweep");
+        static readonly ProfilerMarker CollectMarker = new("UIThemeLive.Sweep.Collect");
+        static readonly ProfilerMarker ColoursMarker = new("UIThemeLive.Sweep.Colours");
+        static readonly ProfilerMarker KitMarker = new("UIThemeLive.Sweep.Kit");
         static float _nextTick;
         static bool _sceneHooked;
         static int _prefabPaintFrame;            // 0: none pending; else the frame the prefab assets are painted on
@@ -92,6 +122,8 @@ namespace CosmicShore.UI
             CanvasSwept.Clear();
             CanvasDirty.Clear();
             RootCanvases.Clear();
+            Behaviours.Clear();
+            ForgetSettled();
             _nextTick = 0f;
             _prefabPaintFrame = 0;
             Changed = null;
@@ -150,7 +182,6 @@ namespace CosmicShore.UI
             {
                 if (canvas.gameObject.scene != scene || !IsTopCanvas(canvas)) continue;
                 SweepCanvas(canvas.gameObject, _live);
-                RepaintKit(canvas.gameObject);
                 CanvasCounts[canvas.GetInstanceID()] = canvas.transform.hierarchyCount;
             }
             // The UI prefab assets this scene brought into memory: painted out of the load's frame, so rows built from
@@ -206,29 +237,104 @@ namespace CosmicShore.UI
                 CanvasDirty.Remove(id);
                 CanvasSwept[id] = unscaledTime;
                 SweepCanvas(canvas.gameObject, _live);
-                RepaintKit(canvas.gameObject);
             }
         }
 
-        // Every colour under `root` into the current theme: graphics, then the colours that are not Graphics.
+        /// <summary>
+        /// Sweeps <paramref name="root"/> and everything under it into the worn theme now, as <see cref="Tick"/> does for
+        /// a root canvas whose hierarchy changed: every colour a canvas draws, then the kit asked to paint. Nothing when
+        /// no colour set's theme is worn. A second sweep of an unchanged root changes nothing and skips every graphic
+        /// the first one settled.
+        /// </summary>
+        public static void Sweep(GameObject root)
+        {
+            if (_live == null || !root) return;
+            SweepCanvas(root, _live);
+        }
+
+        // Every colour under `root` into the current theme (graphics, then the colours that are not Graphics), then the
+        // kit asked to paint, from ONE walk of the hierarchy (it used to be seven, three of them allocating arrays).
         static void SweepCanvas(GameObject root, ColorSetUITheme.Palette from)
         {
-            Scratch.Clear();
-            root.GetComponentsInChildren(true, Scratch);
-            foreach (var g in Scratch) Swap(g, from);
-            Selectables.Clear();
-            root.GetComponentsInChildren(true, Selectables);
-            foreach (var sel in Selectables) RetraceTint(sel, from);
-            Shadows.Clear();
-            root.GetComponentsInChildren(true, Shadows);
-            foreach (var sh in Shadows) RetraceShadow(sh, from);
-            Inputs.Clear();
-            root.GetComponentsInChildren(true, Inputs);
-            foreach (var f in Inputs) RetraceInput(f, from);
+            using var _ = SweepMarker.Auto();
+            if (_settledTraceVersion != ColorTrace.Version || !ReferenceEquals(_settledPalette, _live))
+            {
+                ForgetSettled();
+                _settledTraceVersion = ColorTrace.Version;
+                _settledPalette = _live;
+            }
+
+            Behaviours.Clear();
+            using (CollectMarker.Auto()) root.GetComponentsInChildren(true, Behaviours);
+
+            int rootId = root.GetInstanceID();
+            CanvasSettled.TryGetValue(rootId, out var was);
+            var now = _settledSpare;
+            now.Clear();
+            using (ColoursMarker.Auto())
+            {
+                // Each kind paints its own fields, so one pass in hierarchy order is the same as one pass per kind.
+                foreach (var b in Behaviours)
+                {
+                    switch (b)
+                    {
+                        case Graphic g: SwapUnlessSettled(g, from, was, now); break;
+                        case TMP_InputField f: RetraceTint(f, from); RetraceInput(f, from); break;
+                        case Selectable sel: RetraceTint(sel, from); break;
+                        case Shadow sh: RetraceShadow(sh, from); break;
+                    }
+                }
+            }
+            CanvasSettled[rootId] = now;
+            _settledSpare = was ?? new Dictionary<int, Settled>(256);
+
+            // The kit, in the order it was always painted (a selectable last, so it wins over a themed graphic it owns).
+            using (KitMarker.Auto())
+            {
+                foreach (var b in Behaviours)
+                    if (b is KitThemedGraphic t) t.Apply();
+                foreach (var b in Behaviours)
+                    if (b is KitText t) t.Apply();
+                foreach (var b in Behaviours)
+                    if (b is KitSelectableBase s) s.RepaintTheme();
+            }
+            Behaviours.Clear();
+        }
+
+        // Swap, unless the graphic is still exactly what the last sweep of this canvas left it as (same palette, same
+        // colour trace): a sweep is a fixed point, so it would change nothing. A text with a vertex gradient and a sea-lines
+        // graphic are never settled (their gradient and their material's colours are not in the record).
+        static void SwapUnlessSettled(Graphic g, ColorSetUITheme.Palette from, Dictionary<int, Settled> was,
+                                      Dictionary<int, Settled> now)
+        {
+            if (!g) return;
+            int id = g.GetInstanceID();
+            if (was != null && was.TryGetValue(id, out var settled) && settled.Is(g.color, MaterialOf(g)))
+            {
+                now[id] = settled;
+                return;
+            }
+            Swap(g, from);
+            if (g is TMP_Text text && text.enableVertexGradient) return;
+            var m = MaterialOf(g);
+            if (m && (SeaCopySet.Contains(m) || m.HasProperty(LineColorId))) return;
+            now[id] = new Settled(g.color, m);
+        }
+
+        // A TMP sub-mesh's `material` getter clones its shared material (see SwapSea); its shared material is the read.
+        static Material MaterialOf(Graphic g) => g is TMP_SubMeshUI subMesh ? subMesh.sharedMaterial : g.material;
+
+        static void ForgetSettled()
+        {
+            CanvasSettled.Clear();
+            _settledSpare.Clear();
+            _settledTraceVersion = int.MinValue;
+            _settledPalette = null;
         }
 
         static void RepaintAll(ColorSetUITheme.Palette previous)
         {
+            ForgetSettled();
             foreach (var g in Object.FindObjectsByType<Graphic>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 Swap(g, previous);
             foreach (var sel in Object.FindObjectsByType<Selectable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -238,7 +344,7 @@ namespace CosmicShore.UI
             foreach (var f in Object.FindObjectsByType<TMP_InputField>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 RetraceInput(f, previous);
             PaintPrefabAssets(previous);
-            RepaintKit(null);
+            RepaintKit();
             CanvasCounts.Clear();
             CanvasDirty.Clear();
             RootCanvases.Clear();
@@ -369,16 +475,9 @@ namespace CosmicShore.UI
             WorldColorTrace.RecordAssetChange(f, 2, sel, selTo, () => f.selectionColor, v => f.selectionColor = v, Exact);
         }
 
-        // The kit paints from tokens: ask it to paint again (null root: everything loaded).
-        static void RepaintKit(GameObject root)
+        // The kit paints from tokens: ask everything loaded to paint again (a canvas sweep asks its own, SweepCanvas).
+        static void RepaintKit()
         {
-            if (root)
-            {
-                foreach (var t in root.GetComponentsInChildren<KitThemedGraphic>(true)) t.Apply();
-                foreach (var t in root.GetComponentsInChildren<KitText>(true)) t.Apply();
-                foreach (var s in root.GetComponentsInChildren<KitSelectableBase>(true)) s.RepaintTheme();
-                return;
-            }
             foreach (var t in Object.FindObjectsByType<KitThemedGraphic>(FindObjectsInactive.Include, FindObjectsSortMode.None)) t.Apply();
             foreach (var t in Object.FindObjectsByType<KitText>(FindObjectsInactive.Include, FindObjectsSortMode.None)) t.Apply();
             foreach (var s in Object.FindObjectsByType<KitSelectableBase>(FindObjectsInactive.Include, FindObjectsSortMode.None)) s.RepaintTheme();
