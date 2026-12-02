@@ -14,7 +14,7 @@ namespace CosmicShore.Gameplay
     /// clock (<see cref="VesselTransformer.FlightTimeScale"/>) rises toward <see cref="StoatSlingConfigSO.CatchWarpTarget"/> of
     /// <see cref="StoatDipoleConfigSO.Boost"/> (Time is rate) - EARNED: before the swing starts only
     /// <see cref="StoatSlingConfigSO.PressWarpShare"/> of it, the whole of it (and <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>
-    /// more) while the swing turns the hull, and after the fling its momentum (<see cref="StoatSlingExecutor.MomentumWarp"/>). The
+    /// more, and <see cref="StoatSlingExecutor.PairSpeedBonus"/> between two holes) while the swing turns the hull, and after the fling its momentum (<see cref="StoatSlingExecutor.MomentumWarp"/>). The
     /// largest wins; they never add. This is the swing's speed-up: the one slingshot.</para>
     ///
     /// <para><b>Nothing is drawn, for any pilot</b> (Yash, 2026-11-22: "I dont need to see the drawing line either"). The swing's
@@ -82,9 +82,10 @@ namespace CosmicShore.Gameplay
             if (!warped && sc)
             {
                 // EARNED: a laid hole alone gives pressWarpShare of the swing's warp, the swing all of it and a little more,
-                // a fling its momentum. The flight runs at the largest, never their sum.
+                // (more again while two holes pull against each other, StoatSlingExecutor.PairSpeedBonus), a fling its
+                // momentum. The flight runs at the largest, never their sum.
                 float swingTop = sc.CatchWarpTarget(target);
-                float held = _sling.IsOrbiting ? swingTop * (1f + sc.OrbitSpeedBonus)
+                float held = _sling.IsOrbiting ? swingTop * (1f + sc.OrbitSpeedBonus + _sling.PairSpeedBonus)
                     : _sling.WarpsFlight ? 1f + (swingTop - 1f) * sc.PressWarpShare : 1f;
                 target = Mathf.Max(held, _sling.MomentumWarp);
                 warped = target > 1.001f;

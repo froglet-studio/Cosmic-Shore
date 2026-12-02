@@ -7,8 +7,9 @@ namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
     /// The Stoat's SLINGSHOT, the SWING (<c>R_VesselActions/STOAT.md</c>, <c>STOAT_DIPOLE.md</c> §1b): every number behind a
-    /// trigger that lays a lone, small black hole ahead on the pressed side, which swings the hull round it by the angle the
-    /// stick asks and lets it go on that heading. The hole itself is the black hole's (<c>Docs/BLACK_HOLE.md</c>); this file
+    /// trigger that lays a small black hole ahead on its own side (one per trigger, up while the trigger is held), which swings
+    /// the hull round it by the angle the stick asks and lets it go on that heading; with both up, a pass between them is
+    /// thrown straight on, faster. The hole itself is the black hole's (<c>Docs/BLACK_HOLE.md</c>); this file
     /// only decides where, how big, how long and how it turns you.
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash): the catch orbit and its aimed exit, the skim sling, the trampoline and the
@@ -26,9 +27,11 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 1f)] float autopilotHold01 = 0.5f;
 
         [Header("The SWING (Yash, 2026-11-11: a lone black hole, the angle from the stick)")]
-        [Tooltip("How far ahead of the nose the black hole is laid, world units: straight on the nose line, a little in front " +
-                 "(Yash, 2026-12-03). The pressed trigger, not the hole, picks the side the swing turns you to.")]
-        [SerializeField, Range(10f, 400f)] float swingAhead = 40f;
+        [Tooltip("How far ahead of the hull the black hole is laid, world units.")]
+        [SerializeField, Range(40f, 400f)] float swingAhead = 150f;
+
+        [Tooltip("How far to the pressed side of your line the black hole is laid, world units: flying on, you pass it this close.")]
+        [SerializeField, Range(5f, 150f)] float swingSide = 35f;
 
         [Tooltip("The black hole's horizon, world units: its size on screen.")]
         [SerializeField, Range(0.2f, 10f)] float swingHorizon = 0.8f;
@@ -49,8 +52,12 @@ namespace CosmicShore.ScriptableObjects
                  "to this): slower is easier to aim with the stick.")]
         [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 200f;
 
-        [Tooltip("Seconds a black hole nobody swings round stays up.")]
+        [Tooltip("The longest a black hole stays up with its trigger held and nobody swinging round it, seconds.")]
         [SerializeField, Range(0.5f, 15f)] float swingSeconds = 4f;
+
+        [Tooltip("A hole lives while its trigger is held. Let go, it collapses this many seconds later (unless it is swinging " +
+                 "you by then: it then stays until it lets you go).")]
+        [SerializeField, Range(0f, 3f)] float swingReleaseSeconds = 0.35f;
 
         [Tooltip("The share of a second push paid when a swing lets you go (the hold's squeeze × Mass, under the caps). 0 " +
                  "(Yash, 2026-11-19: \"I want only one slingshot, the first one\"): the swing's own speed-up is the one slingshot, " +
@@ -75,6 +82,19 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Played when a swing lets you go. Empty = silent.")]
         [SerializeField] EventReference swingFlingEvent;
+
+        [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
+        [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
+                 "orbitSpeedBonus, × the share of their pull that cancels (0.25 = 25% more through the exact middle).")]
+        [SerializeField, Range(0f, 1f)] float pairSpeedBonus = 0.25f;
+
+        [Tooltip("A pass between two holes throws you at the swing's flight clock raised by this share × the pull that " +
+                 "cancelled (0.3 = 30% faster than a single swing through the exact middle), never past speedCapShare × it.")]
+        [SerializeField, Range(0f, 1f)] float pairFlingShare = 0.3f;
+
+        [Tooltip("ASSIST, off at 0 (Yash: \"for now, let's try making it pure raw\"). Above 0 it widens the centre: a pass " +
+                 "whose pulls cancel by 1 - this or more flies straight and earns the full forward push.")]
+        [SerializeField, Range(0f, 0.9f)] float pairAssist = 0f;
 
         [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power")]
         [Tooltip("MASS's dial on the Stoat: how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
@@ -139,13 +159,18 @@ namespace CosmicShore.ScriptableObjects
                  "(0 = it presses only to turn).")]
         [SerializeField, Min(0f)] float aiWarpMinDistance = 0f;
 
+        [Tooltip("When an autopilot presses for the WARP alone (aiWarpMinDistance) it presses BOTH triggers and flies between " +
+                 "the two holes for the forward slingshot. Off: it presses one side, as the trained rows did.")]
+        [SerializeField] bool aiWarpPressesPair;
+
         [Header("Audio (FMOD) — slots shipped EMPTY, wire in the inspector")]
         [Tooltip("Played once when a squeeze begins (the wind-up). Empty = silent.")]
         [SerializeField] EventReference holdStartEvent;
 
         public float HoldRampSeconds => Mathf.Clamp(holdRampSeconds, 0.1f, 5f);
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
-        public float SwingAhead => Mathf.Clamp(swingAhead, 10f, 400f);
+        public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
+        public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
         public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
         public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
         public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);
@@ -153,6 +178,11 @@ namespace CosmicShore.ScriptableObjects
         public float SwingMaxDegrees => Mathf.Clamp(Mathf.Max(swingMinDegrees, swingMaxDegrees), 0f, 180f);
         public float SwingDegreesPerSecond => Mathf.Clamp(swingDegreesPerSecond, 30f, 720f);
         public float SwingSeconds => Mathf.Clamp(swingSeconds, 0.5f, 15f);
+        public float SwingReleaseSeconds => Mathf.Clamp(swingReleaseSeconds, 0f, 3f);
+        public float PairSpeedBonus => Mathf.Clamp01(pairSpeedBonus);
+        public float PairFlingShare => Mathf.Clamp01(pairFlingShare);
+        public float PairAssist => Mathf.Clamp(pairAssist, 0f, 0.9f);
+        public bool AiWarpPressesPair => aiWarpPressesPair;
         public float SwingKickShare => Mathf.Clamp01(swingKickShare);
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
         public ElementalFloat OrbitReach => orbitReach;
