@@ -91,6 +91,10 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   1 the stick turns you as many degrees a second at any warp as at cruise, so the turning circle grows with the speed. It
   eases with the clock (no step), reaches pitch, yaw and roll and the AI's reachability test alike, and is handed back at 1
   with the clock. The swing's own turn (`ApplyRotation`) does not read it. 0 restores the old feel; above 1 is steadier.
+  **A person's thumb only** (`IsInitializedAsAI` / `AutoPilotEnabled` keep 1), as the input strategy's "no nose lag" is:
+  an AI's stick is exact, and its corners are flown on the warped turn. Steadied in the model, the trained Slingshot rows
+  went 61.0 -> 140.7 s at I1 with 8 gate misses a race, and the hull rows mostly did not finish
+  (`stoat_orbit_sim.py --swing`, the "steadied AI" rows).
 - **Nothing is drawn (2026-11-22).** Until then the local pilot saw a faint ring at the reach, a dotted EXIT LINE along
   the heading the stick asked for, and a lime ring at each fling. All three are deleted, for every pilot, with the world
   dots that drew them. What shows a swing now: the black hole's own look, the HUD's Time card, and the Charge ripple.

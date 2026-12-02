@@ -69,8 +69,8 @@ SWING_AHEAD, SWING_SIDE, SWING_REACH, SWING_CATCH, SWING_MIN, SWING_MAX, SWING_R
 # so between two the pulls cancel and the cancelled pull is paid as flight clock. No assist ("pure raw"): PAIR_ASSIST 0.
 SWING_RELEASE, PAIR_SPEED_BONUS, PAIR_FLING, PAIR_ASSIST, SPEED_CAP_SHARE = 0.35, 0.25, 0.3, 0.0, 1.6
 # Steering at speed (Yash, 2026-12-03: "the faster the vessels move, the more controlled its orientation should be"): the
-# stick's turn keeps clock^-STEER_STEADINESS of its rate (StoatSlingMath.SteerScale), never under STEER_FLOOR. A row's
-# "steady" overrides it (0 = the warp speeds the turn up, as before 2026-12-03).
+# stick's turn keeps clock^-STEER_STEADINESS of its rate (StoatSlingMath.SteerScale), never under STEER_FLOOR. A PERSON's
+# thumb only: every row here is an AI, which keeps the warped turn (steady 0); a row's "steady" shows what it would cost.
 STEER_STEADINESS, STEER_FLOOR = 1.0, 0.3
 # the turn a graze of the 30 u shell gives at 150 u/s: 0.5 -> 49, 0.75 -> 23, 0.9 -> 8 deg, head-on 180 (about (1 - line) x 100)
 TRAMP_TURN_SCALE, TRAMP_LINE_MIN, TRAMP_LINE_MAX = 140.0, 0.3, 0.92
@@ -608,7 +608,7 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
             judge, want = fwd, steer
         s = ai_stick(ang(judge, want))
         # StoatPathfinderExecutor writes ExternalTurnRateMultiplier = SteerScale(clock) with the clock
-        fwd, cmd = L.turn_with_lag(fwd, cmd, want, math.radians(TURN * s) * dtf * steer_scale(clock, row.get("steady", STEER_STEADINESS)), dtf, True)
+        fwd, cmd = L.turn_with_lag(fwd, cmd, want, math.radians(TURN * s) * dtf * steer_scale(clock, row.get("steady", 0.0)), dtf, True)
         shift = [0.0, 0.0, 0.0]
         if kick is not None:
             age = (t - kick[2]) / BOOST_SECONDS
@@ -832,10 +832,8 @@ if __name__ == "__main__":
                                                                           min_turn=20.0, swing_kick=0.0), seeds=a.seeds, dt=1 / 60)), flush=True)
         print(line("SWING rate 150 reach 55, turn>=20, hold 1", score(dict(SHIPPED_ROW, aimed=False, swing=True, rate=150.0, reach=55.0,
                                                                            min_turn=20.0), seeds=a.seeds, dt=1 / 60)), flush=True)
-        print(line("  as before 2026-12-03: the warp speeds the stick's turn (steady 0), trained rows",
-                   score(dict(trained, swing_kick=0.0, steady=0.0), seeds=a.seeds, dt=1 / 60)), flush=True)
-        print(line("  as before 2026-12-03 (steady 0), hull rows", score(dict(SHIPPED_ROW, aimed=False, swing=True, rate=150.0, reach=55.0,
-                                                                  min_turn=20.0, swing_kick=0.0, steady=0.0), seeds=a.seeds, dt=1 / 60)), flush=True)
+        print(line("  if the AI were steadied too (steady 1), trained rows",
+                   score(dict(trained, swing_kick=0.0, steady=STEER_STEADINESS), seeds=a.seeds, dt=1 / 60)), flush=True)
         print(line("  + the AI's pair on warp presses, trained rows", score(dict(trained, swing_kick=0.0, warp_pair=True), seeds=a.seeds, dt=1 / 60)), flush=True)
         if not a.swing_grid:
             sys.exit(0)

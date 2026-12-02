@@ -756,7 +756,9 @@ namespace CosmicShore.Tests
         public void ThePathfinder_WritesTheSteadyTurnWithTheClock_AndHandsBothBack()
         {
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
-            StringAssert.Contains("transformer.ExternalTurnRateMultiplier = sc ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;", path);
+            StringAssert.Contains("transformer.ExternalTurnRateMultiplier = sc && IsHumanPilot", path, "a person's thumb only");
+            StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;", path);
+            StringAssert.Contains("bool IsHumanPilot => _status != null && !_status.IsInitializedAsAI && !_status.AutoPilotEnabled;", path);
             StringAssert.Contains("transformer.ExternalTurnRateMultiplier = 1f;", path, "handed back at 1 with the clock");
             string text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             StringAssert.Contains("  steerSteadiness: 1\n", text);

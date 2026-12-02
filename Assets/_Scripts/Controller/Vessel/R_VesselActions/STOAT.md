@@ -48,7 +48,9 @@ the simulating machine; prisms feel the hole.
 the thumbsticks"). The warp runs the whole flight faster, and the stick's turn with it, so after a slingshot a normal
 thumb over-rotated the nose. The pathfinder now holds the stick's turn rate to what it is at cruise
 (`StoatSlingMath.SteerScale`, `steerSteadiness` 1): you still fly faster, the curve opens with the speed, and you stop
-overshooting. The swing's own turn is not affected.
+overshooting. The swing's own turn is not affected. It is a person's thumb feel only, like the human-only "no nose lag":
+an AI's stick is exact, and steadied it flew Slingshot's corners far worse (`stoat_orbit_sim.py --swing`), so an AI keeps
+the warped turn.
 
 **Nothing is drawn** (2026-11-22): the reach ring, the dotted exit line and the fling ring are deleted for every pilot.
 The black hole's own look and the Charge ripple are the only things on screen; the HUD's Time card fills through the swing.

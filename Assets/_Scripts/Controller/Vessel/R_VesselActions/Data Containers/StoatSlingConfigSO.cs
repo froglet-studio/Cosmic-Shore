@@ -146,7 +146,8 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Steering at speed (Yash, 2026-12-03: \"the faster the vessels move, the more controlled its orientation should " +
                  "be\"). The warp runs the stick's turn faster too; the stick keeps clock^-this of its rate. 0 = the warp speeds the " +
-                 "turn up as before; 1 = the stick turns you as many degrees a second at any warp as at cruise; above 1, slower still.")]
+                 "turn up as before; 1 = the stick turns you as many degrees a second at any warp as at cruise; above 1, slower still. " +
+                 "A person's thumb only: an AI pilot keeps the warped turn.")]
         [SerializeField, Range(0f, 2f)] float steerSteadiness = 1f;
 
         [Tooltip("The least share of the stick's turn rate steerSteadiness can leave, however fast you fly.")]

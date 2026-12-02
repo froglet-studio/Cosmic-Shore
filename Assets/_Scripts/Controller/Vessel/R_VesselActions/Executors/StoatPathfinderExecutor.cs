@@ -22,7 +22,8 @@ namespace CosmicShore.Gameplay
     /// a slingshot's speed. With the clock it writes <see cref="VesselTransformer.ExternalTurnRateMultiplier"/> =
     /// <see cref="StoatSlingMath.SteerScale"/> (<see cref="StoatSlingConfigSO.SteerSteadiness"/> 1: the stick turns you as many
     /// degrees a second at any warp as at cruise). It eases with the clock, and it is handed back at 1 with it. The swing's
-    /// own turn (<c>ApplyRotation</c>) does not read it.</para>
+    /// own turn (<c>ApplyRotation</c>) does not read it. A PERSON's thumb only, like the input strategy's other
+    /// human-only feel (no nose lag): an AI's stick is exact and its corners are flown on the warped turn.</para>
     ///
     /// <para><b>Nothing is drawn, for any pilot</b> (Yash, 2026-11-22: "I dont need to see the drawing line either"). The swing's
     /// reach ring, its dotted exit line and its fling ring were deleted with the class that drew them; Time 5's Foresight
@@ -100,12 +101,18 @@ namespace CosmicShore.Gameplay
             _warped = flying && warped;
             _boost = flying ? StoatDipoleMath.StepBoost(_boost, warped, target, config.BoostRise, config.BoostFadeSeconds, Time.deltaTime) : 1f;
             transformer.FlightTimeScale = _boost;
-            // The stick's turn, held steady as the clock runs it faster (the one writer of both on the Stoat).
-            transformer.ExternalTurnRateMultiplier = sc ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;
+            // The stick's turn, held steady as the clock runs it faster (the one writer of both on the Stoat). A person's thumb
+            // only: an AI's stick is exact, and its corners are flown on the warped turn (stoat_orbit_sim.py: steadied, the
+            // trained rows took 61 -> 141 s at I1 and missed gates).
+            transformer.ExternalTurnRateMultiplier = sc && IsHumanPilot
+                ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;
 
             if (warped && !_wasWarped) PlayOneShot(config.WarpEvent);
             _wasWarped = warped;
         }
+
+        /// <summary>A person flies this hull (no AI seat, no autopilot): the steady turn is theirs.</summary>
+        bool IsHumanPilot => _status != null && !_status.IsInitializedAsAI && !_status.AutoPilotEnabled;
 
         void ReleaseClock()
         {
