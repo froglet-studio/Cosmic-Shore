@@ -5,7 +5,7 @@ here when picking either one up again.
 
 | PR | What it does | State |
 |---|---|---|
-| [#2509](https://github.com/froglet-studio/Cosmic-Shore/pull/2509) | An online editor freeze names the script that held the frame | Merged. Reference compile only. Cause of the freeze **not found** |
+| [#2509](https://github.com/froglet-studio/Cosmic-Shore/pull/2509) | An online editor freeze names the script that held the frame (best-effort) | Merged. Reference compile only. Cause of the freeze **not found** |
 | [#2511](https://github.com/froglet-studio/Cosmic-Shore/pull/2511) | The Swordfish AI's sword search costs less on the host | Merged. Reference compile only. **Not measured, test not run** |
 
 ## 1. The 9.4 s Cleave freeze (B45 in Cleave)
@@ -24,8 +24,11 @@ here when picking either one up again.
 - Ruled out by reading: the lances' lay cost, `ArmCageBreakers`, the progress sampler, the shield refile on Frenzy,
   and the LOD restores.
 - #2509: `StallFrameMarkers` now records every script's `Update`, `FixedUpdate`, `LateUpdate`, `Start` and trigger
-  markers in every online **editor** session, and rescans 3 s after each scene opens. The next freeze's `stallFrame`
-  line names the script. Built players are unchanged.
+  markers in every online **editor** session, and rescans 3 s after each scene opens. Built players are unchanged.
+  Naming the script is best-effort: the line lists only markers that took at least 5% of the stall, and at most the
+  top 8 (`StallFrameMarkers.MinShareOfStall`, `TopCount`). A freeze spread thinly across many scripts may still name
+  only `Update.ScriptRunBehaviourUpdate`. That is not a sign the instrumentation failed: it means no single script
+  owned the frame.
 
 ### To do
 - Play the next **two-machine Cleave I4** test and read the host's `stallFrame` line in its net record. The rerun
@@ -38,7 +41,8 @@ here when picking either one up again.
 - [ ] EditMode: `FrameStallWatchTests`, including `ScriptMarkers_AreRecordedOnlyWhenAskedFor`.
 - [ ] Host online in the editor and launch any arcade game: the frame rate is unchanged.
 - [ ] A frame of 3 s or more records a `stallFrame` mark that names a `<Script>.Update()` when a script held it.
-- [ ] The next two-machine Cleave I4 test: if the host freezes, the line names the script.
+- [ ] The next two-machine Cleave I4 test: if the host freezes, the line names the script that held at least 5% of
+  the frame (or names none, if no script did).
 
 ## 2. The Swordfish AI's sword search (#2511)
 
