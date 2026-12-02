@@ -136,6 +136,14 @@ namespace CosmicShore.UI
         [SerializeField] private string crewFullWord = "Five already";
         [SerializeField] private string refreshWord = "Refresh";
         [SerializeField] private string closeWord = "Close";
+        [Tooltip("The tag on a Tumult pilot's portrait in the line-up (Frogma Rev 168).")]
+        [SerializeField] private string tumultTag = "From Tumult";
+        [Tooltip("A Tumult pilot's facts line: {identity} is the identity line.")]
+        [SerializeField] private string tumultIdentityTemplate = "{identity}  ·  from Tumult";
+
+        [Header("Look")]
+        [Tooltip("How strong the Jade glow round a side portrait is (the shown pilot's is twice this, Frogma Rev 168).")]
+        [SerializeField, Range(0f, 1f)] private float glowStrength = 0.22f;
 
         VoyageKit _kit;
         VoyageLines _lines;
@@ -168,6 +176,7 @@ namespace CosmicShore.UI
         {
             public RectTransform Root;
             public TMP_Text Words, Action;
+            public Image Face;
             public Button Button;
         }
 
@@ -176,7 +185,9 @@ namespace CosmicShore.UI
             public RectTransform Root;
             public CanvasGroup Group;
             public Image Face, Edge;
-            public TMP_Text Word;
+            public TMP_Text Word, Tag;
+            public RectTransform TagRoot;
+            public VoyageSoftFill Glow;
             public VoyageRing Leaving;
             public int CrewIndex;
         }
@@ -354,8 +365,12 @@ namespace CosmicShore.UI
                 int slot = Reach + side * far;
                 var size = SlotSize[far];
                 float cx = MidX + side * SlotOffset[far];
+                // A soft Jade light behind the card, a little larger than it (Frogma Rev 168: "glowy borders, of jade").
+                const float halo = 48f;
+                var glow = VoyageKit.Glow(At($"Glow{slot}", cx - size.x * 0.5f - halo, RowFoot - size.y - halo,
+                    size.x + 2f * halo, size.y + 2f * halo, _row), Color.clear);
                 var root = At($"Portrait{slot}", cx - size.x * 0.5f, RowFoot - size.y, size.x, size.y, _row);
-                var view = new PortraitView { Root = root, Group = root.gameObject.AddComponent<CanvasGroup>() };
+                var view = new PortraitView { Root = root, Group = root.gameObject.AddComponent<CanvasGroup>(), Glow = glow };
                 var b = _kit.Plated(root, VoyageKit.Fade(_kit.Popup, 0.9f), true, out _, out view.Edge);
                 int s = slot;
                 b.onClick.AddListener(() => PressPortrait(s));
@@ -365,6 +380,11 @@ namespace CosmicShore.UI
                     VoyageKit.Fade(_kit.Popup, 0.6f), VoyageKit.Fade(_kit.Popup, 0.9f), 0.5f);
                 float wordSize = far == 0 ? 22f : 13f;
                 view.Word = LabelAt(root, 12f, size.y - wordSize - 14f, size.x - 24f, wordSize + 4f, wordSize, _kit.Light);
+                view.TagRoot = At("Tumult", 10f, 10f, Mathf.Min(150f, size.x - 20f), 24f, root);
+                VoyageKit.Block(view.TagRoot, VoyageKit.Fade(_kit.Popup, 0.86f));
+                view.Tag = LabelAt(view.TagRoot, 8f, 4f, Mathf.Min(150f, size.x - 20f) - 16f, 16f, far == 0 ? 12f : 10f, _kit.Cyan);
+                view.Tag.text = tumultTag ?? string.Empty;
+                view.TagRoot.gameObject.SetActive(false);
                 var dot = At("Leaving", size.x - 20f, 10f, 10f, 10f, root);
                 view.Leaving = dot.gameObject.AddComponent<VoyageRing>();
                 view.Leaving.raycastTarget = false;
@@ -442,7 +462,10 @@ namespace CosmicShore.UI
                 int at = i;
                 var root = At($"Pilot{i}", 20f, 96f + i * 52f, W - 40f, 46f, _tumult);
                 var row = new TumultRow { Root = root };
-                row.Words = TextAt(root, 0f, 10f, W - 260f, 26f, 18, _kit.Light);
+                var face = At("Face", 0f, 2f, 34f, 42f, root);
+                VoyageKit.Block(face, VoyageKit.Fade(_kit.Cyan, 0.7f));
+                row.Face = VoyageKit.CoverBox(At("Picture", 1f, 1f, 32f, 40f, face));
+                row.Words = TextAt(root, 48f, 10f, W - 308f, 26f, 18, _kit.Light);
                 row.Button = _kit.Quiet(At("Add", W - 240f, 2f, 200f, 42f, root), null, redeemWord, () => RedeemTumult(at),
                     out row.Action);
                 _tumultRows[i] = row;
@@ -516,6 +539,9 @@ namespace CosmicShore.UI
         static string Word(PilotRecord person, CallsignSetSO.Callsign row) =>
             !string.IsNullOrEmpty(row?.word) ? row.word : person.CallsignWord();
 
+        /// <summary>A pilot copied from the player's Tumult pilots (<see cref="TumultCrew.Origin"/>).</summary>
+        static bool IsTumult(PilotRecord person) => person != null && person.Origin == TumultCrew.Origin;
+
         static bool IsLeaving(PilotRecord person)
         {
             var mood = CrewMoraleStore.State.Of(person.Id);
@@ -540,6 +566,7 @@ namespace CosmicShore.UI
                 int d = slot - Reach;
                 bool has = d >= -left && d <= right;
                 view.Root.gameObject.SetActive(has);
+                if (view.Glow) view.Glow.gameObject.SetActive(has);
                 if (!has) continue;
                 int index = ((at + d) % n + n) % n;
                 view.CrewIndex = index;
@@ -547,9 +574,11 @@ namespace CosmicShore.UI
                 int far = Distance(slot);
                 view.Group.alpha = SlotAlpha[far];
                 var face = scenes && scenes.TryGetFor(person, out var entry) ? entry.closeUp : null;
-                VoyageKit.ShowCover(view.Face, face, SlotSize[far] - new Vector2(4f, 4f), VoyageKit.FaceFocus);
+                VoyageKit.FillCover(view.Face, face, SlotSize[far] - new Vector2(4f, 4f), VoyageKit.FaceFocus);
                 VoyageKit.Set(view.Word, Word(person, Row(person)));
-                if (view.Edge) view.Edge.color = far == 0 ? _kit.Cyan : _kit.Outline;
+                if (view.Edge) view.Edge.color = _kit.Cyan;
+                if (view.Glow) view.Glow.color = VoyageKit.Fade(_kit.Cyan, glowStrength * (far == 0 ? 2f : SlotAlpha[far]));
+                view.TagRoot.gameObject.SetActive(IsTumult(person) && !string.IsNullOrEmpty(tumultTag));
                 bool leaving = far != 0 && IsLeaving(person);
                 view.Leaving.gameObject.SetActive(leaving);
                 if (leaving) view.Leaving.Set(ThreatColor, ThreatColor);
@@ -562,7 +591,9 @@ namespace CosmicShore.UI
         void DrawFacts(PilotRecord person)
         {
             var row = Row(person);
-            VoyageKit.Set(_identity, Fill(identityTemplate, person, row));
+            string identity = Fill(identityTemplate, person, row);
+            VoyageKit.Set(_identity, IsTumult(person) && !string.IsNullOrEmpty(tumultIdentityTemplate)
+                ? TemplateText.Fill(tumultIdentityTemplate, "identity", identity) : identity);
             VoyageKit.Set(_sight, string.IsNullOrEmpty(row?.brief) ? string.Empty : Fill(sightTemplate, person, row));
             VoyageKit.Set(_squad, SquadLine(person.Id));
             // Their own morale once the crew's is tracked; the stub for anyone the morale state does not hold.
@@ -621,6 +652,9 @@ namespace CosmicShore.UI
                 if (!on) continue;
                 var t = pilots[i];
                 VoyageKit.Set(row.Words, TemplateText.Fill(tumultRowTemplate, "name", t.Name, "callsign", t.Callsign));
+                var record = TumultCrew.ToRecord(t, 0);
+                var close = record != null && scenes && scenes.TryGetFor(record, out var entry) ? entry.closeUp : null;
+                VoyageKit.FillCover(row.Face, close, new Vector2(32f, 40f), VoyageKit.FaceFocus);
                 bool inCrew = TumultPilotsService.InCrew(t);
                 bool full = !inCrew && held >= TumultCrew.Max;
                 VoyageKit.Set(row.Action, inCrew ? inCrewWord : full ? crewFullWord : redeemWord);
