@@ -19,10 +19,12 @@ namespace CosmicShore.UI
     /// <item><b>No controls block</b> — the hull changes every round (four of the pool's modes are
     /// vessel-locked), so there is no one set of controls to teach here.</item>
     /// <item>A <b>pool list</b> in that space instead, because the question this card actually
-    /// raises is "what am I going to end up playing?" - it lists the games dealt for this run.</item>
+    /// raises is "what am I going to end up playing?" - it lists the games dealt for this run. Since Rev 166 B
+    /// (Shombith 2026-12-02) the list is a wall of posters where the clip was, and the right column is the Arcade
+    /// window's card (the seat lineup and the picked seat's Difficulty and Domain).</item>
     /// </list>
     /// <para>And one control of its own, the <b>Games</b> row (the Rev 147 A board, Shombith 2026-11-28): the host
-    /// picks the set the run deals from (All, Time, Mass-Space, Charge, or the curated squad for testing), each
+    /// picks the set the run deals from (All, Time, Mass-Space, Charge - the chips the row carries), each
     /// intensity deals <see cref="MaelstromDataSO.GameSetSizes"/> of it at random, and Deal again rolls another.</para>
     /// <para><b>One deal for the whole party.</b> Only the host rolls. Every deal it makes goes into the replicated lobby
     /// (<see cref="ArcadeConfigSyncManager.NotifyMaelstromDeal"/>), and a guest's panel takes the host's games from it
@@ -121,8 +123,9 @@ namespace CosmicShore.UI
             _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
             if (IsGuest)
                 ApplyHostDeal();
-            else if (tournamentData && !tournamentData.HasDealFor(tournamentData.GameSet, _intensity))
-                DealSet(tournamentData.GameSet);
+            else if (tournamentData && (!IsOffered(tournamentData.GameSet)
+                                        || !tournamentData.HasDealFor(tournamentData.GameSet, _intensity)))
+                DealSet(Offered(tournamentData.GameSet));
             else
             {
                 PublishDeal();
@@ -204,6 +207,31 @@ namespace CosmicShore.UI
             if (_sync) _sync.OnMaelstromDealChangedOnClient -= ApplyHostDeal;
         }
 
+        /// <summary>True when the Games row carries a chip for <paramref name="set"/> (or carries no chips at all).</summary>
+        bool IsOffered(MaelstromGameSet set)
+        {
+            bool any = false;
+            foreach (var chip in gameSetChips)
+            {
+                if (!chip) continue;
+                if (chip.Set == set) return true;
+                any = true;
+            }
+            return !any;
+        }
+
+        /// <summary>
+        /// <paramref name="set"/> when the Games row offers it, else the row's first set: a set kept from an earlier
+        /// build (the curated squad, a test set the row no longer shows) is never dealt from a row that cannot show it.
+        /// </summary>
+        MaelstromGameSet Offered(MaelstromGameSet set)
+        {
+            if (IsOffered(set)) return set;
+            foreach (var chip in gameSetChips)
+                if (chip) return chip.Set;
+            return set;
+        }
+
         string SetName(MaelstromGameSet set)
         {
             foreach (var chip in gameSetChips)
@@ -255,7 +283,7 @@ namespace CosmicShore.UI
             base.HandleIntensityChanged(intensity);
             _intensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
             // Each intensity deals its own size of the set, so a new intensity is a new deal (the host's, on a guest).
-            DealSet(tournamentData ? tournamentData.GameSet : MaelstromGameSet.All);
+            DealSet(tournamentData ? Offered(tournamentData.GameSet) : MaelstromGameSet.All);
 
             CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                 $"[ArcadeLaunch] Maelstrom intensity {intensity} → " +

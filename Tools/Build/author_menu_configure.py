@@ -94,7 +94,8 @@ S = dict(
     briefing=script("GameBriefingView"), objective=script("ObjectiveBoxView"), preview=script("ModePreviewWindow"),
     toast=script("PreviewMicroToast"), favorite=script("FavoriteIcon"), controls=script("VesselControlsPanel"),
     row=script("VesselControlRow"), video=script("ModeVideoView"), pool=script("MaelstromPoolListView"), setchip=script("MaelstromGameSetChip"),
-    pool_entry=script("MaelstromPoolEntry"), chip=script("DomainAvatarChip"),
+    pool_entry=script("MaelstromPoolEntry"), brief=script("ArcadeGameBrief"), flower=K.kit_script("KitElementFlower"),
+    chip=script("DomainAvatarChip"),
     lbpanel=script("WeeklyChallengeLeaderboardPanel"), lbmodal=script("WeeklyChallengeLeaderboardModal"),
     podium=script("LeaderboardPodiumSlot"), band=script("LeaderboardRewardBand"), node=script("KitIntensityNode"),
     dtile=script("KitDomainTile"), hull=script("KitHullTile"), close=script("ModalWindowCloseButton"),
@@ -422,31 +423,51 @@ def build_ability_row():
 
 
 # --------------------------------------------------------------------------------------------
-# ConfigurePoolRow.prefab - one Maelstrom pool row (836 x 44)
+# ConfigurePoolRow.prefab - one dealt game of the Maelstrom's wall, as a poster (356 x 274)
+# Rev 166 B (Docs/MENU_REDESIGN_B.md section 260; Shombith 2026-12-02): the game's card picture with its element's
+# flower top left and its hull top right, then its name, "HULL · ELEMENT" and its one short line (ArcadeGameBrief).
+# The file keeps its name and guid (MaelstromPoolListView.rowPrefab); it was a 44-tall list row until Rev 166.
 # --------------------------------------------------------------------------------------------
 
-POOL_W = 836
+POSTER_W, POSTER_H, POSTER_ART_H, POSTER_PAD = 356, 274, 160, 16
 
 
 def build_pool_row():
-    root = N("root", "ConfigurePoolRow", R(size=(POOL_W, 44)))
+    root = N("root", "ConfigurePoolRow", R(size=(POSTER_W, POSTER_H)))
     root.add("cg", 225, canvas_group(True))
-    image_node(root, "Fill", "Fill", STRETCH, "SurfaceDark", K.kit_sprite("kit_sliver10_fill"), sliced=True,
-               alpha=0.55, layout=le(ignore=True))
-    art_node(root, "Icon", "Icon", R((0, 0.5), None, (30, 0), (26, 26)), SQUIRREL_ICON, preserve=True)
-    # Rev 3: the pool lives in a 560-wide glass panel, so the name stretches and the detail keeps 190.
-    label_e(root.child(N("Name", "Name", R((0, 0.5), (1, 0.5), ((58 - 220) / 2, 0), (-(58 + 220), 24)))), "Mode", "Body",
-            "TextLight", align="left")
-    label_e(root.child(N("Detail", "Detail", R((1, 0.5), None, (-20, 0), (190, 18), (1, 0.5)))), "TIER 1  -  HULL",
-            "Label", "NeutralLightest", align="right")
-    root.add("entry", 114, lambda ctx, go: mono(go, S["pool_entry"],
-             f"  icon: {ref(ctx.c('Icon', 'img'))}\n"
+    H.framed(root, "Frame", 14, "SurfaceVeryDark", "SurfaceDark")
+    across = lambda y, h, pad=POSTER_PAD: R((0, 1), (1, 1), (0, -y), (-2 * pad, h), (0.5, 1))
+    clip = root.child(N("ArtClip", "ArtClip", across(1, POSTER_ART_H, 1)))
+    clip.add("mask", 114, A.rect_mask()).add("cover", 114, lambda ctx, go: mono(go, S["cover"],
+             f"  image: {ref(ctx.c('ArtClip/Art', 'img'))}\n  overscan: 1\n"))
+    art = clip.child(N("ArtClip/Art", "Art", STRETCH))
+    art.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(K.WHITE))
+    image_node(clip, "ArtClip/Fade", "Fade", R((0, 0), (1, 0), (0, 40), (0, 80)), "SurfaceVeryDark", K.kit_sprite("kit_fade_v"))
+    H.element_flower(root, "Flower", "Flower", TL(12, 12, 40, 40), "Charge", active=False)
+    hull = root.child(N("Hull", "Hull", TR(12, 10, 96, 54)))
+    hull.add("cr", 222, K.canvas_renderer()).add("img", 114, hidden_image(K.WHITE, None, preserve=True))
+    label_e(root.child(N("Name", "Name", across(POSTER_ART_H + 10, 30))), "Game", "H3", "TextLight", driven=True)
+    label_e(root.child(N("Detail", "Detail", across(POSTER_ART_H + 44, 18))), "HULL", "Label", "NeutralLightest", driven=True)
+    short = root.child(N("Short", "Short", across(POSTER_ART_H + 66, POSTER_H - POSTER_ART_H - 66 - 8)))
+    short.add("cr", 222, K.canvas_renderer()) \
+        .add("tmp", 114, text("", "BodySmall", tok("TextLight"), valign="top", wrap=True)) \
+        .add("kt", 114, K.kit_text("BodySmall", "TextLight", driven=True))
+    root.add("brief", 114, lambda ctx, go: mono(go, S["brief"],
+             f"  art: {ref(ctx.c('ArtClip', 'cover'))}\n"
              f"  nameText: {ref(ctx.c('Name', 'tmp'))}\n"
+             f"  shortText: {ref(ctx.c('Short', 'tmp'))}\n"
              f"  detailText: {ref(ctx.c('Detail', 'tmp'))}\n"
-             "  lockedText: {fileID: 0}\n"
+             "  detailLine: \"{hull} \\xB7 {element}\"\n  detailNoElementLine: '{hull}'\n"
+             f"  hullImage: {ref(ctx.c('Hull', 'img'))}\n"
+             "  hullText: {fileID: 0}\n  hullLine: \n  anyHullName: Any vessel\n"
+             f"  flower: {ref(ctx.c('Flower', 'flower'))}\n"
+             "  elementText: {fileID: 0}\n  elementLine: \n"
+             "  elementNames:\n  - Charge\n  - Mass\n  - Space\n  - Time\n  elementJoin: '-'\n"))
+    root.add("entry", 114, lambda ctx, go: mono(go, S["pool_entry"],
+             "  icon: {fileID: 0}\n  nameText: {fileID: 0}\n  detailText: {fileID: 0}\n  lockedText: {fileID: 0}\n"
+             f"  brief: {ref(ctx.c('root', 'brief'))}\n"
              "  lockedFormat: Intensity {0}\n  neverUnlockedText: Not in pool\n"
              "  detailFormat: TIER {0}  -  {1}\n  lockedAlpha: 0.4\n"))
-    root.add("le", 114, le(ph=44))
     root.add("in", 114, M.entrance("Rise", by_sibling=True, distance=8))
     return root
 
@@ -724,8 +745,8 @@ def header(parent, kind):
 
 
 def preview_window(root, kind):
-    """The live arena (ModePreviewWindow) or, for Maelstrom, the clip (ModeVideoView): one framed window on
-    the left (rev 4 simple). Its tap-to-fly surface is navigation None: drawn first, it would otherwise be
+    """The live arena (ModePreviewWindow): one framed window on the left (rev 4 simple). The Maelstrom window has none
+    (Rev 166 B: its left is the wall of dealt games). Its tap-to-fly surface is navigation None: drawn first, it would otherwise be
     the control the pad lands on when the window opens; the pad flies through FLY instead
     (ModePreviewWindow.RequestFocus)."""
     pv = root.child(N("Preview", "Preview", TL(MARGIN, TOP, PV_W, PV_H)))
@@ -741,16 +762,6 @@ def preview_window(root, kind):
                K.kit_sprite("kit_fade_v"), alpha=0.8)
     M.bracket_nodes(pv, "Preview/Bracket")
     mid = R((0.5, 0.5), None, (0, 10), (600, 60))
-    if kind == "maelstrom":
-        na = pv.child(N("Preview/Unavailable", "Unavailable", mid))
-        label(na, "No clip for this card yet.", "Body", "NeutralLightest", align="center")
-        na.active = False
-        pv.add("video", 114, lambda ctx, go: mono(go, S["video"],
-               f"  surface: {ref(ctx.c('Preview/Surface', 'raw'))}\n"
-               f"  unavailableLabel: {ref(ctx.go('Preview/Unavailable'))}\n"
-               "  loop: 1\n  playAudio: 0\n  textureHeight: 360\n"))
-        pv.add("vp", 328, video_player)
-        return pv
     status = pv.child(N("Preview/Status", "Status", mid))
     status.add("cr", 222, K.canvas_renderer()) \
         .add("tmp", 114, text("LOADING PREVIEW...", "Label", tok("NeutralLightest"), align="center", wrap=True)) \
@@ -857,21 +868,6 @@ def flying_hint(root):
     return n
 
 
-def video_player(ctx, go):
-    """Unity's VideoPlayer, cloned from the Maelstrom window's shipped one (render to a texture)."""
-    return ("VideoPlayer:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n"
-            "  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n"
-            f"  m_GameObject: {{fileID: {go}}}\n  m_Enabled: 1\n  m_VideoClip: {{fileID: 0}}\n"
-            "  m_TargetCameraAlpha: 1\n  m_TargetCamera3DLayout: 0\n  m_TargetCamera: {fileID: 0}\n"
-            "  m_TargetTexture: {fileID: 0}\n  m_TimeReference: 0\n  m_TargetMaterialRenderer: {fileID: 0}\n"
-            "  m_TargetMaterialProperty: <noninit>\n  m_RenderMode: 2\n  m_AspectRatio: 2\n  m_DataSource: 0\n"
-            "  m_TimeUpdateMode: 2\n  m_PlaybackSpeed: 1\n  m_AudioOutputMode: 2\n  m_TargetAudioSources:\n"
-            "  - {fileID: 0}\n  m_DirectAudioVolumes:\n  - 1\n  m_Url: \n  m_EnabledAudioTracks: 01\n"
-            "  m_DirectAudioMutes: 00\n  m_ControlledAudioTrackCount: 1\n  m_PlayOnAwake: 1\n  m_SkipOnDrop: 1\n"
-            "  m_Looping: 0\n  m_WaitForFirstFrame: 1\n  m_FrameReadyEventEnabled: 0\n  m_VideoShaders: []\n")
-
-
-
 def objective_bar(parent, r):
     ob = parent.child(N("Objective", "Objective", r))
     ob.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=1))
@@ -895,11 +891,10 @@ def objective_bar(parent, r):
 
 
 def briefing(chrome, kind):
-    """The briefing under the preview: two lines of Body (the R4Configure board). Maelstrom keeps it on the
-    left and gives the right of that strip to the game pool."""
-    w = 520 if kind == "maelstrom" else PV_W
-    h = BOTTOM - UNDER_TOP if kind == "maelstrom" else 64
-    b = chrome.child(N("Briefing", "Briefing", TL(MARGIN, UNDER_TOP, w, h)))
+    """The briefing under the preview: two lines of Body (the R4Configure board). The Maelstrom's sits under its wall
+    of dealt games and the race target."""
+    top = WALL_BRIEF_TOP if kind == "maelstrom" else UNDER_TOP
+    b = chrome.child(N("Briefing", "Briefing", TL(MARGIN, top, PV_W, 64)))
     b.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=2))
     body = b.child(N("Briefing/Body", "Body", STRETCH))
     body.add("cr", 222, K.canvas_renderer()) \
@@ -970,75 +965,8 @@ def section(steps, key, top, h, caption, value, stagger, x=PAD, w=SET_W - 2 * PA
     return sec
 
 
-FORMAT_ROW_H = 44
-FORMAT_COL_GAP = 28                  # the gap between the format's two columns
-# Rev 147 A (Docs/MENU_REDESIGN_B.md section 236): the four format rows sit two by two, which gives the Games row its
-# room in the column.
-FORMAT_H = SEC_HEAD + 2 * FORMAT_ROW_H
-
-
-def format_section(steps, top):
-    fb = section(steps, "Format", top, FORMAT_H, "Format", None, 2)
-    for i, (cap, key, value) in enumerate(FORMAT_ROWS):
-        col, line = i % 2, i // 2
-        row = fb.child(N(f"Format/{key}", key, R((col * 0.5, 1), (col * 0.5 + 0.5, 1),
-                                                 (FORMAT_COL_GAP / 2 * (1 if col else -1),
-                                                  -(SEC_HEAD + line * FORMAT_ROW_H)),
-                                                 (-FORMAT_COL_GAP / 2, FORMAT_ROW_H - 4), (0.5, 1))))
-        label(row.child(N(f"Format/{key}/Caption", "Caption", STRETCH)), cap, "Body", "NeutralLightest")
-        label(row.child(N(f"Format/{key}/Value", "Value", STRETCH)), value, "Data", "TextLight", align="right")
-        image_node(row, f"Format/{key}/Rule", "Rule", R((0, 0), (1, 0), (0, 0), (0, 1), (0.5, 0)), "SurfaceDark")
-    return fb
-
-
 HULL_TILE_GAP = 4
 ARROW_W, ARROW_GAP = 26, 6        # the strip's < > chevrons: fixed size (a KitButton sizes itself to its label)
-
-
-def foot_top(kind):
-    """The launch row sits just under the settings column (the R4Configure board)."""
-    top = TOP + column_height(kind) + 20
-    assert top + K.button_size("START GAME")[1] <= BOTTOM, f"{kind}: the launch row runs off the bottom"
-    return top
-
-
-def footer(chrome, kind):
-    """The launch row under the settings column: status over the summary chips, START on the right."""
-    w, h = K.button_size("START GAME")
-    left = SET_W - w - 20
-    top = foot_top(kind)
-    status = chrome.child(N("Status", "Status", TL(SET_X, top, left, 26)))
-    rdy = status.child(N("Status/Ready", "Ready", STRETCH))
-    rdy.add("cg", 225, canvas_group(True))
-    label(rdy, "Ready to launch", "Body", "TextLight")
-    why = status.child(N("Status/Reason", "Reason", STRETCH))
-    why.add("cg", 225, canvas_group(False))
-    label_e(why, "", "Body", "Danger")   # why it cannot launch: a problem, so fire (never the spend gold)
-    wait = status.child(N("Status/Waiting", "Waiting", STRETCH))
-    wait.add("cg", 225, canvas_group(False)).add("amb", 114, M.ambient("Breathe", period=1.6, amplitude=0.5))
-    label(wait, "Waiting for others...", "Body", "ControlActive")
-    chips = chrome.child(N("Chips", "Chips", TL(SET_X, top + 32, left, 26)))
-    chips.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 8, 3, (0, 0), (0, 0)))
-    chip_node(chips, "Chips/Vessel", "Vessel", "Maelstrom" if kind == "maelstrom" else "Squirrel")
-    chip_node(chips, "Chips/Intensity", "Intensity", "Intensity 1")
-    chip_node(chips, "Chips/Pilots", "Pilots", "1 pilot")
-    if kind == "maelstrom":
-        chip_node(chips, "Chips/GameSet", "GameSet", "Time - 6 games")
-    start = chrome.child(N("Start", "Start", TR(MARGIN, top, w, h)))
-    start.add("in", 114, M.entrance("Rise", stagger=5)).add("cg", 225, canvas_group(True))
-    start.children.append(Inst("StartButton", "KitButton", "StartButton", STRETCH,
-                               K.button_mods("KitButton", "Commit", True, "START GAME"),
-                               added=[("mask", 114, A.rect_mask())],
-                               added_nodes=[sweep_node()]))
-
-
-def sweep_node():
-    """The highlight sweep across Start (ambient, Q1): a KitSpark with a pause between passes,
-    clipped by the button's RectMask2D and kept out of its layout."""
-    n = N("StartSweep", "Sweep", R((0, 0), (0, 1), (-48, 0), (48, 0), (0, 0.5)))
-    n.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.35), K.kit_sprite("kit_spark"))) \
-        .add("le", 114, le(ignore=True)).add("sp", 114, M.spark_body(False, period=3.2, pause=0.45, delay=1.0))
-    return n
 
 
 # AIDifficulty (Assets/_Scripts/Data), easiest first; Legendary is the AI with no deliberate mistakes (2026-10-26)
@@ -1055,7 +983,7 @@ SOFT = {
     "seg": dict(line="kit_round8_line1", sel1="kit_round8_sel1", sel2="kit_round8_sel2", rail=True, pad=3, gap=0, word=22),
     "pill": dict(line="kit_pill_line1", sel1="kit_pill_sel1", sel2="kit_pill_sel2", rail=False, pad=0, gap=8, word=28),
 }
-G_STYLE = {"arcade": "seg", "arena": "pill"}
+G_STYLE = {"arcade": "seg", "arena": "pill", "maelstrom": "seg"}
 CHOICE_H = 34                  # a difficulty choice's row
 ROW_LABEL_W = 104              # the seat card's captions (Difficulty, Domain) sit in this column
 
@@ -1147,62 +1075,91 @@ def ai_row(card, inner, top, compact_x=None, style=None):
             f"  plateSelectedMaterial: {{fileID: 2100000, guid: {M._lattice_guid('selection_rim_mat')}, type: 2}}\n")))
 
 
-def pool_panel(chrome):
-    """The Maelstrom's game pool under the clip, beside the briefing."""
-    x = MARGIN + 540
-    pool = glass(chrome, "Pool", "Pool", TL(x, UNDER_TOP, PV_W - 540, BOTTOM - UNDER_TOP), 3)
-    # Rev 147 A: "This Maelstrom deals" - the dealt set, its count line under the title, Deal again top right.
-    section_label(pool, "Pool/Title", "Title", "This Maelstrom deals", TL(PAD, PAD, 300, 18))
-    label_e(pool.child(N("Pool/Summary", "Summary", TL(PAD, PAD + 24, PV_W - 540 - 2 * PAD, 20))),
-            "6 of 23 Time games, dealt at random", "BodySmall", "NeutralLightest")
-    dw, dh = K.button_size("DEAL AGAIN", small=True)
-    deal = pool.child(N("Pool/Deal", "Deal", TR(PAD, PAD - 8, dw, dh)))
-    deal.children.append(Inst("DealAgainButton", "KitButtonSmall", "DealAgainButton", STRETCH,
-                              K.button_mods("KitButtonSmall", "Default", False, "DEAL AGAIN", small=True)))
-    sc = pool.child(N("Pool/Scroll", "Scroll", R((0, 0), (1, 1), (0, -22), (-2 * PAD, -88))))
-    sc.add("scroll", 114, A.scroll_rect("Pool/Scroll/Viewport/Content", "Pool/Scroll/Viewport", 20))
-    vp = sc.child(N("Pool/Scroll/Viewport", "Viewport", STRETCH))
-    vp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True)) \
-        .add("mask", 114, A.rect_mask())
-    content = vp.child(N("Pool/Scroll/Viewport/Content", "Content", R((0, 1), (1, 1), (0, 0), (0, 0), (0.5, 1))))
-    content.add("vlg", 114, K.hv_layout(True, (0, 4, 0, 0), 6, 0, (1, 1), (1, 0))).add("csf", 114, K.fitter(0, 2))
-    pool.add("list", 114, lambda ctx, go: mono(go, S["pool"],
-             f"  rowContainer: {ref(ctx.rt('Pool/Scroll/Viewport/Content'))}\n"
-             f"  rowPrefab: {K.ref(K.FileIds('ConfigurePoolRow')('root#entry'), asset_guid('ConfigurePoolRow'))}\n"
-             f"  tournamentData: {K.ref(11400000, TOURNAMENT, 2)}\n"
-             f"  summaryText: {ref(ctx.c('Pool/Summary', 'tmp'))}\n"
-             "  summaryFormat: '{dealt} of {total} {set} games, dealt at random'\n"
-             "  allDealtFormat: 'All {total} {set} games'\n"))
-
-
-INTENSITY_SEC_H = SEC_HEAD + NODE_H + STUB_H
-
-# Rev 147 A (Shombith 2026-11-28, Docs/MENU_REDESIGN_B.md section 236): the Games row at the top of the Maelstrom's
-# column - the set a run deals from, each with its count; MaelstromGameSetChip, MaelstromLaunchPanel.gameSetChips.
+# --------------------------------------------------------------------------------------------
+# Rev 166 B (Docs/MENU_REDESIGN_B.md section 260; Shombith 2026-12-02: "I like B for menu", then "make it look like the
+# arcade only"): the Maelstrom window. A mode that draws other modes has no arena to preview, so the left is what it
+# will deal - the Games row (All, Time, Mass-Space, Charge; no test set), "deals 6 at random", DEAL AGAIN, and the dealt
+# games as a wall of posters - over one heading, the race target and the card's briefing. The right column is the
+# Arcade window's card (g_column) from the top of the column, with no controls panel (the hull changes every round).
+#   x 60 - 1160, y 196 - 236    the deal line: "This Maelstrom deals", how many, DEAL AGAIN
+#   y 252 - 816                 the wall: three posters a row, two rows showing, more scroll
+#   y 832 - 972                 "A different game every round.", the race target, the briefing
+# The Games chips are the card's first section (g_games), as the board draws them.
 # (key, caption, the name the panel shows, MaelstromGameSet value, count line)
-GAME_SETS = (("All", "All", "All", 0, "{games} games"), ("Time", "Time", "Time", 1, "{games} games"),
-             ("MassSpace", "Mass-Space", "Mass-Space", 2, "{games} games"),
-             ("Charge", "Charge", "Charge", 3, "{games} games"),
-             ("Squad", "Squad", "Curated squad", 4, "{games} - test"))
-GSET_H, GSET_GAP = 56, 8
-GSET_W = (SET_W - 2 * PAD - (len(GAME_SETS) - 1) * GSET_GAP) // len(GAME_SETS)
-GAMES_SEC_H = SEC_HEAD + GSET_H
-INT_GAMES_Y, INT_GAMES_H = SEC_HEAD + NODE_H + 4, 20      # an intensity's game count, under its node beside the stub
+# --------------------------------------------------------------------------------------------
+GAME_SETS = (("All", "All", "All", 0, "{games}"), ("Time", "Time", "Time", 1, "{games}"),
+             ("MassSpace", "Mass-Space", "Mass-Space", 2, "{games}"), ("Charge", "Charge", "Charge", 3, "{games}"))
+GSET_H, GSET_GAP, GSET_COUNT_W, GSET_INSET = 34, 8, 34, 14
+GAMES_ROW_H = 40
+WALL_COLS, WALL_ROWS, WALL_GAP = 3, 2, 16
+WALL_TOP = TOP + GAMES_ROW_H + 16
+WALL_H = WALL_ROWS * POSTER_H + (WALL_ROWS - 1) * WALL_GAP
+WALL_HEAD_TOP = WALL_TOP + WALL_H + 16
+WALL_HEAD_H, WALL_TARGET_H, WALL_BRIEF_H = 36, 24, 64
+WALL_TARGET_TOP = WALL_HEAD_TOP + WALL_HEAD_H + 8
+WALL_BRIEF_TOP = WALL_TARGET_TOP + WALL_TARGET_H + 8
+GAMES_CAPTION_W = 78
 
 
-def game_set_section(steps, top, w=SET_W - 2 * PAD):
-    gs = section(steps, "GameSet", top, GAMES_SEC_H, "Games", "All", 1, w=w)
+def gset_w(caption):
+    return GSET_INSET + math.ceil(K.label_width(caption, "Label")) + 8 + GSET_COUNT_W + GSET_INSET - 8
+
+
+def gset_x(i):
+    return sum(gset_w(g[1]) + GSET_GAP for g in GAME_SETS[:i])
+
+
+G_GAMES_H = SEC_HEAD + GSET_H + 2
+
+
+def g_games(cfg, y):
+    """The Games section, first in the Maelstrom's card (Rev 166 B): a soft chip per set with its count, the picked one
+    lit. MaelstromGameSetChip per chip; MaelstromLaunchPanel wires the clicks."""
+    soft = SOFT[G_STYLE["maelstrom"]]
+    sec = g_section(cfg, "StepGames", y, G_GAMES_H, "Games", None, 0)
+    assert gset_x(len(GAME_SETS) - 1) + gset_w(GAME_SETS[-1][1]) <= G_INNER, "the Games chips are wider than the card"
     for i, (key, caption, _, _, _) in enumerate(GAME_SETS):
         k = f"GameSet/{key}"
-        chip = gs.child(N(k, key, TL(i * (GSET_W + GSET_GAP), SEC_HEAD, GSET_W, GSET_H)))
-        frame_nodes(chip, f"{k}/Frame", 10, "SurfaceVeryDark", "SurfaceDark", raycast=True)
-        label(chip.child(N(f"{k}/Caption", "Caption", TL(0, 8, GSET_W, 20))), caption, "Label", "TextLight", align="center")
-        label(chip.child(N(f"{k}/Count", "Count", TL(0, 30, GSET_W, 20))), "", "BodySmall", "NeutralLightest",
-              align="center")
-        mark = image_node(chip, f"{k}/Mark", "Mark", R((0, 0), (1, 0), (0, 0), (-20, 2), (0.5, 0)), "ControlActive")
-        mark.add("cg", 225, canvas_group(key == "All"))
-        chip.add("button", 114, plain_button(c(f"{k}/Frame/Fill", "img")))
-    return gs
+        w = gset_w(caption)
+        chip = sec.child(N(k, key, TL(gset_x(i), SEC_HEAD, w, GSET_H)))
+        chip.child(N(f"{k}/Plate", "Plate", STRETCH)).add("cr", 222, K.canvas_renderer()) \
+            .add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite(soft["line"]), True, raycast=True))
+        mark = chip.child(N(f"{k}/Mark", "Mark", STRETCH))
+        mark.add("cr", 222, K.canvas_renderer()) \
+            .add("img", 114, K.image(tok("Selection"), K.kit_sprite(soft["sel1"]), True)).add("cg", 225, canvas_group(key == "All"))
+        label(chip.child(N(f"{k}/Caption", "Caption", R((0, 0), (1, 1), ((GSET_INSET - GSET_COUNT_W - 6) / 2, 0),
+                                                      (-(GSET_INSET + GSET_COUNT_W + 6), 0)))), caption, "Label", "TextLight")
+        label(chip.child(N(f"{k}/Count", "Count", R((1, 0), (1, 1), (-(GSET_INSET - 8), 0), (GSET_COUNT_W, 0), (1, 0.5)))), "",
+              "Label", "NeutralLightest", align="right")
+        chip.add("audio", 114, A.menu_audio(2)).add("button", 114, soft_button(f"{k}/Plate", k))
+        chip.add("setchip", 114, lambda ctx, go, key=key: game_set_chip_body(ctx, go, key))
+    return sec
+
+
+DEAL_CAPTION = "This Maelstrom deals"
+
+
+def deal_caption_w():
+    return math.ceil(K.label_width(DEAL_CAPTION, "Label")) + 16
+
+
+def games_row(chrome):
+    """The line over the wall (Rev 166 B): "This Maelstrom deals", how many of the set, and DEAL AGAIN on the right.
+    The set chips are in the card (g_games)."""
+    row = chrome.child(N("GameSet", "GameSet", TL(MARGIN, TOP, PV_W, GAMES_ROW_H)))
+    row.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=1))
+    cw = deal_caption_w()
+    label(row.child(N("GameSet/Caption", "Caption", TL(0, (GAMES_ROW_H - 18) // 2, cw, 18))), DEAL_CAPTION, "Label",
+          "TextLight")
+    dw, dh = K.button_size("DEAL AGAIN", small=True)
+    deal = row.child(N("GameSet/Deal", "Deal", TR(0, (GAMES_ROW_H - dh) // 2, dw, dh)))
+    deal.children.append(Inst("DealAgainButton", "KitButtonSmall", "DealAgainButton", STRETCH,
+                              K.button_mods("KitButtonSmall", "Default", False, "DEAL AGAIN", small=True)))
+    sum_w = PV_W - cw - dw - 16
+    assert sum_w >= 300, f"the deal row leaves the deal line {sum_w} px"
+    label_e(row.child(N("GameSet/Summary", "Summary", TL(cw, (GAMES_ROW_H - 20) // 2, sum_w, 20))),
+            "6 of 85 games, drawn at random", "BodySmall", "NeutralLightest")
+    return row
 
 
 def game_set_chip_body(ctx, go, key):
@@ -1215,65 +1172,40 @@ def game_set_chip_body(ctx, go, key):
                 f"  countText: {ref(ctx.c(f'{k}/Count', 'tmp'))}\n"
                 f"  countLine: '{line}'\n"
                 f"  selectedMark: {ref(ctx.c(f'{k}/Mark', 'cg'))}\n")
-PILOTS_BODY_H = TILE_H + 10 + 2 * (SEAT_H + 6)
-AI_ROW_H = 30 + AI_BTN_H
 
 
-def ai_row_h(kind):
-    """The Rev 4 AI row: caption over the plates; the Maelstrom's is the one-line compact row (its column also holds
-    the Format section, and the two-line row left no room for a crowded domain above BOTTOM)."""
-    return G_ACT_H if kind == "maelstrom" else AI_ROW_H
-
-
-def column_height(kind):
-    """The settings column hugs its sections (never past SET_H, the room above the launch row). Only the Maelstrom
-    window keeps the Rev 4 column (Rev 25: the Arcade and the Arena take the open card); it carries the AI row (every
-    mode offers the difficulty, 2026-10-26)."""
-    assert kind == "maelstrom", f"{kind}: the Rev 4 column is the Maelstrom's alone"
-    ai = AI_ROW_GAP + ai_row_h(kind)
-    secs = [GAMES_SEC_H, INTENSITY_SEC_H, SEC_HEAD + PILOTS_BODY_H + ai, FORMAT_H]
-    h = 2 * PAD + sum(secs) + SEC_GAP * (len(secs) - 1)
-    assert h <= SET_H, f"{kind}: the settings column overflows ({h} > {SET_H})"
-    return h
-
-
-def steps_row(chrome, kind):
-    """The ONE settings column (rev 4 simple), the Maelstrom's: Intensity, Pilots, then Format. Sibling order is FOCUS
-    order (ScreenSwitcher.Refocus takes the first live Selectable): the column comes first in the chrome, so the pad
-    lands on an intensity node or a domain - never on Back. Its sections are Step1..2 so the panel's value labels keep
-    their keys."""
-    steps = glass(chrome, "Steps", "Steps", TL(SET_X, TOP, SET_W, column_height(kind)), 0)
-    y = PAD
-    keys = (None, "Step1", "Step2")
-    gs = game_set_section(steps, y)
-    for key, *_ in GAME_SETS:
-        find_node(gs, f"GameSet/{key}").add("setchip", 114, lambda ctx, go, key=key: game_set_chip_body(ctx, go, key))
-    y += GAMES_SEC_H + SEC_GAP
-    ci = section(steps, keys[1], y, INTENSITY_SEC_H, "Intensity", "1", 2)
-    for i in range(4):
-        ci.children.append(Inst(f"Intensity{i + 1}", "ConfigureIntensityNode", f"Intensity{i + 1}",
-                                TL(i * (NODE_W + NODE_GAP), SEC_HEAD, NODE_W, NODE_H),
-                                [("root#in", "staggerIndex", i + 2, None)]))
-        # Left of the node's route stub (drawn down its centre while selected), so the two never touch.
-        label(ci.child(N(f"Step1/Games{i + 1}", f"Games{i + 1}",
-                         TL(i * (NODE_W + NODE_GAP), INT_GAMES_Y, NODE_W // 2 - 6, INT_GAMES_H))),
-              "", "Label", "NeutralLightest")
-    y += INTENSITY_SEC_H + SEC_GAP
-    ph = SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP + ai_row_h(kind)
-    cp = section(steps, keys[2], y, ph, "Pilots", "1 of 4", 3)
-    for i, (dname, dval) in enumerate(DOMAINS):
-        cp.children.append(Inst(f"Domain{dname}", "ConfigureDomainColumn", f"{dname}Column",
-                                TL(i * (COL_W + COL_GAP), SEC_HEAD, COL_W, TILE_H + 6 + SEAT_H),
-                                [("root#dtile", "domain", dval, None), ("root#in", "staggerIndex", i + 6, None)]))
-    # Every mode offers the difficulty (AIDifficultyRules.IsOfferedFor, Yash 2026-10-26), the Maelstrom's included -
-    # its rounds keep the host's pick as they keep the AI seats.
-    ai_row(cp, AIC_W, SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP, compact_x=0)
-    y += ph + SEC_GAP
-    format_section(steps, y)
-    y += FORMAT_H + SEC_GAP
-    assert y - SEC_GAP + PAD == column_height(kind), f"{kind}: the column's sections and its height disagree"
-    steps.add("fit", 114, lambda ctx, go: pilots_fit_body(ctx, go, kind, keys))
-    return steps
+def games_wall(chrome):
+    """The dealt games as posters, three a row (MaelstromPoolListView builds one ConfigurePoolRow per game under the
+    grid); a deal of more than two rows scrolls. Under it the heading and the race target."""
+    pool = chrome.child(N("Pool", "Pool", TL(MARGIN, WALL_TOP, PV_W, WALL_H)))
+    pool.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=2))
+    sc = pool.child(N("Pool/Scroll", "Scroll", STRETCH))
+    sc.add("scroll", 114, A.scroll_rect("Pool/Scroll/Viewport/Content", "Pool/Scroll/Viewport", 20))
+    vp = sc.child(N("Pool/Scroll/Viewport", "Viewport", STRETCH))
+    vp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True)) \
+        .add("mask", 114, A.rect_mask())
+    content = vp.child(N("Pool/Scroll/Viewport/Content", "Content", R((0, 1), (1, 1), (0, 0), (0, 0), (0.5, 1))))
+    assert WALL_COLS * POSTER_W + (WALL_COLS - 1) * WALL_GAP == PV_W, "three posters do not fill the wall"
+    content.add("grid", 114, lambda ctx, go: mono(go, GRID_LAYOUT,
+                "  m_Padding:\n    m_Left: 0\n    m_Right: 0\n    m_Top: 0\n    m_Bottom: 0\n"
+                "  m_ChildAlignment: 0\n  m_StartCorner: 0\n  m_StartAxis: 0\n"
+                f"  m_CellSize: {{x: {POSTER_W}, y: {POSTER_H}}}\n  m_Spacing: {{x: {WALL_GAP}, y: {WALL_GAP}}}\n"
+                f"  m_Constraint: 1\n  m_ConstraintCount: {WALL_COLS}\n")).add("csf", 114, K.fitter(0, 2))
+    pool.add("list", 114, lambda ctx, go: mono(go, S["pool"],
+             f"  rowContainer: {ref(ctx.rt('Pool/Scroll/Viewport/Content'))}\n"
+             f"  rowPrefab: {K.ref(K.FileIds('ConfigurePoolRow')('root#entry'), asset_guid('ConfigurePoolRow'))}\n"
+             f"  tournamentData: {K.ref(11400000, TOURNAMENT, 2)}\n"
+             f"  summaryText: {ref(ctx.c('GameSet/Summary', 'tmp'))}\n"
+             "  summaryFormat: '{dealt} of {total} games, drawn at random'\n"
+             "  allDealtFormat: all {total} games\n"))
+    info = chrome.child(N("Wall", "Wall", TL(MARGIN, WALL_HEAD_TOP, PV_W, WALL_TARGET_TOP + WALL_TARGET_H - WALL_HEAD_TOP)))
+    info.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=3))
+    label(info.child(N("Wall/Heading", "Heading", TL(0, 0, PV_W, WALL_HEAD_H))), "A different game every round.", "H2",
+          "TextLight")
+    label(info.child(N("Wall/Target", "Target", TL(0, WALL_TARGET_TOP - WALL_HEAD_TOP, PV_W, WALL_TARGET_H))), "", "Body",
+          "TextLight")
+    assert WALL_BRIEF_TOP + WALL_BRIEF_H <= BOTTOM, "the wall's words run off the bottom"
+    return pool
 
 
 # --------------------------------------------------------------------------------------------
@@ -1293,7 +1225,8 @@ def steps_row(chrome, kind):
 #   y 968 - 1048                   START
 # --------------------------------------------------------------------------------------------
 
-G_KINDS = ("arcade", "arena")
+G_KINDS = ("arcade", "arena")                       # the windows with a live preview, FLY, the objective and the controls
+CARD_KINDS = G_KINDS + ("maelstrom",)                # every window carries the open card (Rev 166 B: the Maelstrom too)
 # Section 108 (Shombith, 2026-10-31: "when we press fullscreen it goes actual full screen rather the play area should
 # extend as a tray and the other parts of the UI (right side) should get hidden"): FULL SCREEN slides the preview's right
 # edge across the settings column, which fades (ConfigureCinema.extendAsTray); the preview renders that wide from the
@@ -1320,13 +1253,15 @@ G_INT_BODY_H = 34
 G_INT_H = SEC_HEAD + G_INT_BODY_H
 INT_KEY_W, INT_KEY_H, INT_KEY_GLYPH, INT_GAP = 54, 32, 24, 14
 BAR_W, BAR_SLOT, BAR_H0, BAR_STEP = 12, 18, 8, 6       # the signal sign: bars 12 wide, rising 6 a step
-G_SEATS = {"arcade": 9, "arena": 9}                  # MaxMatchSeats / MaxArenaSeats (ArcadeGameConfigureModal)
-PED_GAP = {"arcade": 6, "arena": 6}
+# MaxMatchSeats / MaxArenaSeats (ArcadeGameConfigureModal); MaelstromDataSO.SeatCount's ceiling
+G_SEATS = {"arcade": 9, "arena": 9, "maelstrom": 4}
+PED_GAP = {"arcade": 6, "arena": 6, "maelstrom": 6}
 PED_MAX_W = 150                                      # the widest a seat is drawn (ConfigureSeatLineup.maxSeatWidth)
 # Rev 164 (section 259; Shombith 2026-12-02: no Pilots row, and no team set-ups on either window): under the lineup
 # the picked seat's card - which seat, (Arena) its vessel row, the AI's difficulty (shown for an AI), a tile per team.
 # ConfigureSeatCard moves the Domain row up into the Difficulty row's place while that row is hidden.
 PED_MAX_H = 176                                      # a pedestal is no taller than this; the card's foot stays open
+PED_MAX_H_OF = {"maelstrom": 240}                    # Rev 166 B: four seats, drawn large
 SEAT_HEAD_H, SEAT_ROW_GAP, TILE_ROW_H, TILE_GAP = 24, 10, 46, 8
 G_ACT_H = 44
 AIC_GAP, AIC_PAD, AIC_MIN = 6, 20, 56   # the compact AI row: gap between plates, a plate's padding round its word, its least width
@@ -1355,6 +1290,8 @@ def ped_w(kind):
 def g_sections(kind):
     """The card's sections, top to bottom, as (name, height) - the pilots' height fills what the others leave."""
     secs = [("intensity", G_INT_H), ("pilots", None), ("seat", SEAT_HEAD_H)]
+    if kind == "maelstrom":
+        secs.insert(0, ("games", G_GAMES_H))
     if kind == "arena":
         secs.append(("vessel", G_STRIP_H))
     return secs + [("ai", CHOICE_H), ("domain", TILE_ROW_H)]
@@ -1371,15 +1308,20 @@ def sec_gap(name):
 G_SEC_GAP = 16
 
 
+def g_card_top(kind):
+    """The card sits under the controls panel; the Maelstrom window has none, so its card starts the column."""
+    return TOP if kind == "maelstrom" else G_CARD_TOP
+
+
 def g_card_h(kind):
-    return G_CARD_BOTTOM - G_CARD_TOP
+    return G_CARD_BOTTOM - g_card_top(kind)
 
 
 def ped_h(kind):
     """The card fills the column under the controls; the pedestals take what the other sections leave."""
     secs = g_sections(kind)
     fixed = G_PAD_T + G_PAD_B + sum(h for _, h in secs if h) + sum(sec_gap(n) for n, _ in secs[:-1])
-    return min(PED_MAX_H, g_card_h(kind) - fixed)
+    return min(PED_MAX_H_OF.get(kind, PED_MAX_H), g_card_h(kind) - fixed)
 
 
 def g_content(kind):
@@ -1782,7 +1724,7 @@ def g_vessel(cfg, y):
 def open_card(chrome, kind):
     """The Hangar's open angled border (Rev 24 "2 Rail") as the configure card: open at the top-left, the rail along the
     top from 70 % across, chamfered into the right side, which leans in from 46 % down; the body fades in from faint."""
-    top, h = G_CARD_TOP, g_card_h(kind)
+    top, h = g_card_top(kind), g_card_h(kind)
     card = chrome.child(N("Steps", "Steps", TL(G_SET_X, top, G_SET_W, h)))
     card.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", stagger=0))
     card.child(N("Steps/Fill", "Fill", STRETCH)).add("cr", 222, K.canvas_renderer()) \
@@ -1799,7 +1741,9 @@ def g_column(chrome, kind):
     y = G_PAD_T
     head = None
     for name, h in g_content(kind):
-        if name == "intensity":
+        if name == "games":
+            g_games(cfg, y)
+        elif name == "intensity":
             g_intensity(cfg, y)
         elif name == "pilots":
             g_pilots(cfg, y, kind)
@@ -1818,6 +1762,8 @@ def g_column(chrome, kind):
     assert y + G_PAD_B <= g_card_h(kind), f"{kind}: the card's sections run past its foot"
     assert ped_w(kind) >= 56, f"{kind}: nine seats leave a pedestal {ped_w(kind)} px"
     assert ped_h(kind) - WORDS_H - IMG_GAP - IMG_TOP >= 120, f"{kind}: the pedestals leave the portraits no room"
+    if kind not in G_KINDS:
+        return cfg
     ctrl = glass(chrome, "ControlsPanel", "ControlsPanel", TL(G_SET_X, TOP, G_SET_W, G_CTRL_H), 3)
     controls(ctrl, TL(PAD, PAD, G_SET_W - 2 * PAD, G_CTRL_H - 2 * PAD), cols=CTRL_COLS, inner_w=G_SET_W - 2 * PAD)
     name_w = (G_SET_W - 2 * PAD - (CTRL_COLS - 1) * 28) // CTRL_COLS - 36 - CTRL_NAME_RIGHT
@@ -1844,49 +1790,8 @@ def g_footer(chrome):
                   key_size=34, sliver=14)
 
 
-def pilots_fit_body(ctx, go, kind, keys):
-    """ConfigurePilotsFit on the Maelstrom's settings column: the tallest domain column decides the Pilots section's
-    height, and the next section and the launch row move down with it."""
-    moved = ["Format", "Status", "Chips", "Start"]
-    return mono(go, S["fit"],
-                f"  pilotsSection: {ref(ctx.rt(keys[2]))}\n"
-                + refs("columns", [ctx.iref(f"Domain{d}", "root#dtile") for d, _ in DOMAINS])
-                + f"  aiRow: {ref(ctx.c('AIRow', 'cg'))}\n"
-                f"  rowGap: {AI_ROW_GAP}\n"
-                + refs("below", [ctx.rt(k) for k in moved])
-                + f"  maxGrowth: {fmt(max_growth(kind))}\n"
-                f"  seatHeight: {SEAT_H}\n  minSeatHeight: {SEAT_MIN}\n  compactGap: {ROW_GAP_COMPACT}\n")
-
-
 def fmt(v):
     return f"{v:.6g}"
-
-
-def max_growth(kind):
-    """How far the settings column may grow before START reaches BOTTOM."""
-    return BOTTOM - (foot_top(kind) + K.button_size("START GAME")[1])
-
-
-def column_natural(seats, open_seat):
-    """A domain column's height with `seats` full-size seat rows, and the open seat under them or not."""
-    rows = 3 if open_seat else 2
-    return (TILE_H + (rows - 1) * COL_SPACING + STRIP_PAD + seats * SEAT_H + max(0, seats - 1) * STRIP_GAP
-            + (SEAT_H if open_seat else 0))
-
-
-def pilots_fit(natural, room, most, rows, strip_gaps, column_gaps):
-    """ConfigurePilotsFit.Solve, line for line: (growth, seat row height)."""
-    need = natural - room
-    growth = min(max(need, 0.0), max(0.0, most))
-    over = need - growth
-    if over <= 0.01:
-        return growth, SEAT_H
-    rest = over - strip_gaps * (STRIP_GAP - ROW_GAP_COMPACT) - column_gaps * (COL_SPACING - ROW_GAP_COMPACT)
-    seat = SEAT_H
-    if rest > 0 and rows:
-        seat = min(max(SEAT_H - rest / rows, SEAT_MIN), SEAT_H)
-    residual = rest - rows * (SEAT_H - seat)
-    return growth + max(0.0, residual), seat
 
 
 MODAL_SCRIPT = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
@@ -1917,29 +1822,6 @@ def asset_path_of(guid):
     raise AssertionError(f"no asset with guid {guid}")
 
 
-def check_pilots_fit():
-    """Every domain column a match can launch with fits under its window's AI row without the launch row passing
-    BOTTOM; a lobby that cannot launch (every pilot in one domain of a card that needs two) may push START further,
-    but never off the screen. ConfigurePilotsFit.Solve is the same arithmetic."""
-    worst = []
-    for kind in VIEW_NAME:
-        if kind in G_KINDS:       # Rev 20 G / Rev 25: no Pilots column (see validate_prefabs)
-            continue
-        ceiling = seat_ceiling(kind)
-        rooms = [PILOTS_BODY_H, PILOTS_BODY_H + AI_ROW_GAP + ai_row_h(kind)]
-        most = max_growth(kind)
-        for elsewhere, cap in ((0, most), (0, most + 1080 - BOTTOM - 8)):
-            for seats in range(ceiling - elsewhere + 1):
-                open_seat = seats + elsewhere < ceiling
-                for room in rooms:
-                    growth, seat = pilots_fit(column_natural(seats, open_seat), room, most,
-                                              seats + (1 if open_seat else 0), max(0, seats - 1), 2 if open_seat else 1)
-                    assert growth <= cap + 0.01, (f"{kind}: {seats} pilots in one domain push the launch row "
-                                                  f"{growth - most:.1f} px past BOTTOM (seat rows at {seat:.1f})")
-                    worst.append((growth, kind, seats))
-    return max(worst)
-
-
 # --------------------------------------------------------------------------------------------
 # Upright (Docs/MENU_REDESIGN_B.md section 138, the picked Rev 63 B; Docs/UI_STYLE_GUIDE.md section 8): when a phone is
 # held upright the canvas is 1080 wide (about 2337 tall on a 390 x 844-pt phone, 1920 on a 16:9 one) and every
@@ -1960,9 +1842,8 @@ UP_GAP = 14                                  # between stacked blocks (the PC G_
 UP_TOP = TOP                                 # the preview starts where it does on PC, under the header
 UP_FOOT = 40                                 # START's gap to the bottom edge (the safe area adds the home bar)
 UP_INNER = UP_COL - G_PAD_L - G_PAD_R        # the open card's inner width upright: 922
-UP_MAEL_INNER = UP_COL - 2 * PAD             # the Maelstrom column's section width upright: 964
 UP_BRIEF_H = 64                              # two lines of Body, as under the Arcade's preview on PC
-UP_POOL_H = 180                              # the Maelstrom's game pool upright (a scroll list: rows scroll)
+UP_POSTER_W = (UP_COL - (WALL_COLS - 1) * WALL_GAP) // WALL_COLS      # the Maelstrom's posters upright: 322 wide
 # The friends orb draws over every window in the bottom-left corner (author_menu_arcade.ORB_*): the launch row starts
 # right of it, the gutter every hub window keeps on PC, and runs to the column's right edge.
 UP_LAUNCH_L = A.ORB_CLEARANCE
@@ -2007,35 +1888,35 @@ def header_title_w():
 def upright_blocks(kind):
     """The column's blocks upright, top to bottom, as (key, (form, x, y, w, h), overlay): the arithmetic the poses and
     the validation share. TL is from the canvas's top-left, BL from its bottom-left. `overlay` blocks sit over or beside
-    another (FLY over the preview, the Maelstrom's chips and START beside its status) and stay out of the stack check."""
+    another (FLY over the preview) and stay out of the stack check."""
     y = UP_TOP
-    out = [("Preview", ("TL", UP_M, y, UP_COL, UP_PV_H), False)]
-    if kind in G_KINDS:
-        out.append(("Fly", ("TL", UP_M + 24, y + UP_PV_H - 58, 460, 44), True))
-    y += UP_PV_H + UP_GAP
-    if kind in G_KINDS:
-        out.append(("Objective", ("TL", UP_M, y, UP_COL, 48), False))
-        y += 48 + UP_GAP
+    if kind not in G_KINDS:
+        # The Maelstrom (Rev 166 B): the Games row, the wall (posters narrowed to three a row), its words, the card.
+        out = [("GameSet", ("TL", UP_M, y, UP_COL, GAMES_ROW_H), False)]
+        y += GAMES_ROW_H + 16
+        out.append(("Pool", ("TL", UP_M, y, UP_COL, WALL_H), False))
+        y += WALL_H + UP_GAP
+        wall_h = WALL_TARGET_TOP + WALL_TARGET_H - WALL_HEAD_TOP
+        out.append(("Wall", ("TL", UP_M, y, UP_COL, wall_h), False))
+        y += wall_h + 8
         out.append(("Briefing", ("TL", UP_M, y, UP_COL, UP_BRIEF_H), False))
         y += UP_BRIEF_H + UP_GAP
-        out.append(("ControlsPanel", ("TL", UP_M, y, UP_COL, G_CTRL_H), False))
-        y += G_CTRL_H + UP_GAP
         out.append(("Steps", ("TL", UP_M, y, UP_COL, g_card_h(kind)), False))
         out.append(("Status", ("BL", UP_LAUNCH_L, UP_FOOT + G_START_H + 4, UP_LAUNCH_W, G_STATUS_H), False))
         out.append(("Start", ("BL", UP_LAUNCH_L, UP_FOOT, UP_LAUNCH_W, G_START_H), False))
-    else:
-        out.append(("Briefing", ("TL", UP_M, y, UP_COL, UP_BRIEF_H), False))
-        y += UP_BRIEF_H + UP_GAP
-        out.append(("Pool", ("TL", UP_M, y, UP_COL, UP_POOL_H), False))
-        y += UP_POOL_H + UP_GAP
-        out.append(("Steps", ("TL", UP_M, y, UP_COL, column_height(kind)), False))
-        y += column_height(kind) + 20
-        # The launch row stays under the column, as on PC: ConfigurePilotsFit moves it down as a crowded domain grows.
-        sw, sh = K.button_size("START GAME")
-        left = UP_LAUNCH_W - sw - 20
-        out.append(("Status", ("TL", UP_LAUNCH_L, y, left, 26), False))
-        out.append(("Chips", ("TL", UP_LAUNCH_L, y + 32, left, 26), False))
-        out.append(("Start", ("TL", UP_M + UP_COL - sw, y, sw, sh), True))
+        return out
+    out = [("Preview", ("TL", UP_M, y, UP_COL, UP_PV_H), False)]
+    out.append(("Fly", ("TL", UP_M + 24, y + UP_PV_H - 58, 460, 44), True))
+    y += UP_PV_H + UP_GAP
+    out.append(("Objective", ("TL", UP_M, y, UP_COL, 48), False))
+    y += 48 + UP_GAP
+    out.append(("Briefing", ("TL", UP_M, y, UP_COL, UP_BRIEF_H), False))
+    y += UP_BRIEF_H + UP_GAP
+    out.append(("ControlsPanel", ("TL", UP_M, y, UP_COL, G_CTRL_H), False))
+    y += G_CTRL_H + UP_GAP
+    out.append(("Steps", ("TL", UP_M, y, UP_COL, g_card_h(kind)), False))
+    out.append(("Status", ("BL", UP_LAUNCH_L, UP_FOOT + G_START_H + 4, UP_LAUNCH_W, G_STATUS_H), False))
+    out.append(("Start", ("BL", UP_LAUNCH_L, UP_FOOT, UP_LAUNCH_W, G_START_H), False))
     return out
 
 
@@ -2065,7 +1946,9 @@ def upright_g_card(root, kind):
         pose(root, key, r)
     y = G_PAD_T
     for name, h in g_content(kind):
-        if name == "intensity":
+        if name == "games":
+            pose(root, "StepGames", TL(G_PAD_L, y, UP_INNER, h))
+        elif name == "intensity":
             pose(root, "Step2", TL(G_PAD_L, y, UP_INNER, h))
             pose(root, "Stepper", TL(0, SEC_HEAD, UP_INNER, G_INT_BODY_H))
         elif name == "pilots":
@@ -2076,35 +1959,6 @@ def upright_g_card(root, kind):
             # The vessel row keeps its PC width on the left, like the rows under it.
             pose(root, "Step1", TL(G_PAD_L, y, G_INNER, h))
         y += h + sec_gap(name)
-
-
-def upright_mael_column(root):
-    """The Maelstrom's settings column widened to the column: the sections take the width (captions left, values right,
-    the format rows stretch), and the intensity nodes, the domain columns and the AI row keep their PC sizes and
-    spacing, centred under their captions."""
-    y = PAD
-    nodes_w = 4 * NODE_W + 3 * NODE_GAP
-    cols_w = 3 * COL_W + 2 * COL_GAP
-    chips_w = len(GAME_SETS) * GSET_W + (len(GAME_SETS) - 1) * GSET_GAP
-    pose(root, "GameSet", TL(PAD, y, UP_MAEL_INNER, GAMES_SEC_H))
-    gx = (UP_MAEL_INNER - chips_w) // 2
-    for i, (key, *_) in enumerate(GAME_SETS):
-        pose(root, f"GameSet/{key}", TL(gx + i * (GSET_W + GSET_GAP), SEC_HEAD, GSET_W, GSET_H))
-    y += GAMES_SEC_H + SEC_GAP
-    pose(root, "Step1", TL(PAD, y, UP_MAEL_INNER, INTENSITY_SEC_H))
-    nx = (UP_MAEL_INNER - nodes_w) // 2
-    for i in range(4):
-        pose(root, f"Intensity{i + 1}", TL(nx + i * (NODE_W + NODE_GAP), SEC_HEAD, NODE_W, NODE_H))
-        pose(root, f"Step1/Games{i + 1}", TL(nx + i * (NODE_W + NODE_GAP), INT_GAMES_Y, NODE_W // 2 - 6, INT_GAMES_H))
-    y += INTENSITY_SEC_H + SEC_GAP
-    ph = SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP + ai_row_h("maelstrom")
-    pose(root, "Step2", TL(PAD, y, UP_MAEL_INNER, ph))
-    cx = (UP_MAEL_INNER - cols_w) // 2
-    for i, (dname, _) in enumerate(DOMAINS):
-        pose(root, f"Domain{dname}", TL(cx + i * (COL_W + COL_GAP), SEC_HEAD, COL_W, TILE_H + 6 + SEAT_H))
-    pose(root, "AIRow", TL(cx, SEC_HEAD + PILOTS_BODY_H + AI_ROW_GAP, AIC_W, G_ACT_H))
-    y += ph + SEC_GAP
-    pose(root, "Format", TL(PAD, y, UP_MAEL_INNER, FORMAT_H))
 
 
 def upright(root, kind):
@@ -2119,9 +1973,13 @@ def upright(root, kind):
         pose(root, "Controls/Scroll/Viewport/Content", None, grid=dict(cell=(cell_w, CTRL_CELL_H)))
         # Shown only while flying: centred over the preview's top, as on PC.
         pose(root, "FlyingHint", R((0, 1), None, (UP_M + UP_COL / 2, -(UP_TOP + 34)), (820, 40)))
-        upright_g_card(root, kind)
     else:
-        upright_mael_column(root)
+        dw = K.button_size("DEAL AGAIN", small=True)[0]
+        pose(root, "GameSet/Summary", TL(deal_caption_w(), (GAMES_ROW_H - 20) // 2, UP_COL - deal_caption_w() - dw - 16, 20))
+        pose(root, "Pool/Scroll/Viewport/Content", None, grid=dict(cell=(UP_POSTER_W, POSTER_H)))
+        pose(root, "Wall/Heading", TL(0, 0, UP_COL, WALL_HEAD_H))
+        pose(root, "Wall/Target", TL(0, WALL_TARGET_TOP - WALL_HEAD_TOP, UP_COL, WALL_TARGET_H))
+    upright_g_card(root, kind)
     return root
 
 
@@ -2164,9 +2022,8 @@ def check_upright(files):
             for (t0, b0, k0), (t1, b1, k1) in zip(stack, stack[1:]):
                 assert b0 <= t1 + 0.01, f"{name}: upright {k0} (y {t0:g}-{b0:g}) overlaps {k1} (y {t1:g}-{b1:g}) on {canvas_h}"
         # The pieces inside the widened card / column stay inside it.
-        inner = UP_INNER if kind in G_KINDS else UP_MAEL_INNER
-        for key in (("Step2", "Step3", "Lineup") + (("Step1",) if kind == "arena" else ())
-                    if kind in G_KINDS else ("Step1", "Step2", "Format")):
+        inner = UP_INNER
+        for key in ("Step2", "Step3", "Lineup") + (("Step1",) if kind == "arena" else ()):
             _, body = comp_doc(text, F(f"{key}#portrait"))
             assert body, f"{name}: {key} has no upright pose"
             x, _, w, _ = upright_rect(body, 0)
@@ -2180,20 +2037,20 @@ def build_view(kind):
     image_node(root, "Veil", "Veil", R((0, 0), (1, 1), (0, -42), (0, -84)), "SurfaceBlack", alpha=1.0, raycast=True)
     # §67: the sea lines over the veil (Sea_Window.mat).
     root.child(M.window_sea_node("VeilLattice", rect=R((0, 0), (1, 1), (0, -42), (0, -84))))
-    preview_window(root, kind)
+    if kind in G_KINDS:
+        preview_window(root, kind)
 
     # Everything but the preview. ConfigureCinema fades this one group while the player flies.
     chrome = root.child(N("Chrome", "Chrome", STRETCH))
     chrome.add("cg", 225, canvas_group(True))
+    g_column(chrome, kind)
+    g_footer(chrome)
     if kind in G_KINDS:
-        g_column(chrome, kind)
-        g_footer(chrome)
         fly_row(chrome, kind)
         objective_bar(chrome, TL(MARGIN + PV_W - 24 - 500, TOP + PV_H - 66, 500, 48))
     else:
-        steps_row(chrome, kind)
-        footer(chrome, kind)
-        pool_panel(chrome)
+        games_row(chrome)
+        games_wall(chrome)
     briefing(chrome, kind)
     header(chrome, kind)
     if kind != "maelstrom":
@@ -2223,21 +2080,16 @@ def vessel_names(ctx, kind):
 
 
 def panel_body(ctx, go, kind):
-    g = kind in G_KINDS           # Rev 20 G / Rev 25: the pips are the intensity buttons, START is the prompt slab
-    if g:
-        nodes = [ctx.c(f"Stepper/Pips/Pip{i + 1}", "pip") for i in range(4)] + [0, 0, 0]
-    else:
-        nodes = [ctx.iref(f"Intensity{i + 1}", "root#node") for i in range(4)] + [0, 0, 0]
+    # Rev 20 G / Rev 25 / Rev 166 B: on every window the pips are the intensity buttons and START is the prompt slab.
+    nodes = [ctx.c(f"Stepper/Pips/Pip{i + 1}", "pip") for i in range(4)] + [0, 0, 0]
     tiles = [ctx.iref(f"Domain{d}", "root#dtile") for d, _ in DOMAINS]
-    step_int = 1 if kind == "maelstrom" else 2
-    step_pil = 2 if kind == "maelstrom" else 3
-    start = ctx.c("Start/Button", "button") if g else ctx.iref("StartButton", "root#button")
+    start = ctx.c("Start/Button", "button")
     fields = (f"  gameNameText: {ref(ctx.c('Header/Title', 'tmp'))}\n"
               f"  briefing: {ref(ctx.c('Briefing', 'view'))}\n"
               f"  favoriteIcon: {ref(ctx.c('Header/Star', 'fav'))}\n"
               + refs("intensityButtons", nodes) + refs("domainTiles", tiles)
-              + f"  seatLineup: {ref(ctx.c('Lineup', 'lineup') if g else 0)}\n"
-              + f"  seatCard: {ref(ctx.c('SeatCard', 'seatcard') if g else 0)}\n"
+              + f"  seatLineup: {ref(ctx.c('Lineup', 'lineup'))}\n"
+              + f"  seatCard: {ref(ctx.c('SeatCard', 'seatcard'))}\n"
               + f"  startButton: {ref(start)}\n"
               f"  waitingForOthersLabel: {ref(ctx.go('Status/Waiting'))}\n"
               f"  leaderboardButton: {ref(ctx.iref('LeaderboardButton', 'root#button'))}\n"
@@ -2247,11 +2099,8 @@ def panel_body(ctx, go, kind):
               + f"  eyebrowText: {ref(ctx.c('Header/Eyebrow', 'tmp'))}\n"
               "  vesselDescriptionText: {fileID: 0}\n"
               f"  vesselArt: {ref(0)}\n"
-              f"  intensityValueText: {ref(0 if g else ctx.c(f'Step{step_int}/Value', 'tmp'))}\n"
-              f"  intensityChipText: {ref(0 if g else ctx.c('Chips/Intensity/Label', 'tmp'))}\n"
-              f"  seatValueText: {ref(0 if g else ctx.c(f'Step{step_pil}/Value', 'tmp'))}\n"
-              f"  pilotsChipText: {ref(0 if g else ctx.c('Chips/Pilots/Label', 'tmp'))}\n"
-              f"  readyLabel: {ref(0 if g else ctx.go('Status/Ready'))}\n")
+              "  intensityValueText: {fileID: 0}\n  intensityChipText: {fileID: 0}\n  seatValueText: {fileID: 0}\n"
+              "  pilotsChipText: {fileID: 0}\n  readyLabel: {fileID: 0}\n")
     fields += f"  aiDifficultyPicker: {ref(ctx.c('AIRow', 'picker'))}\n"
     if kind in ("arcade", "arena"):
         fields += (f"  previewWindow: {ref(ctx.c('Preview', 'window'))}\n"
@@ -2272,18 +2121,20 @@ def panel_body(ctx, go, kind):
                    "  autoVesselLine: Auto\n"
                    + refs("seatVesselNameTexts", [ctx.c("Step1/Value", "tmp")]))
     if kind == "maelstrom":
-        fields += (f"  videoView: {ref(ctx.c('Preview', 'video'))}\n"
+        # Rev 166 B: no clip, no format block, no per-intensity counts and no summary chip - the wall shows the deal,
+        # one line names the race target.
+        fields += ("  videoView: {fileID: 0}\n"
                    f"  poolList: {ref(ctx.c('Pool', 'list'))}\n"
                    f"  tournamentData: {K.ref(11400000, TOURNAMENT, 2)}\n"
-                   f"  winTargetText: {ref(ctx.c('Format/WinTarget/Value', 'tmp'))}\n"
-                   f"  gameCapText: {ref(ctx.c('Format/GameCap/Value', 'tmp'))}\n"
-                   f"  pointsByPlaceText: {ref(ctx.c('Format/Points/Value', 'tmp'))}\n"
-                   f"  seatsText: {ref(ctx.c('Format/Seats/Value', 'tmp'))}\n"
+                   f"  winTargetText: {ref(ctx.c('Wall/Target', 'tmp'))}\n"
+                   "  gameCapText: {fileID: 0}\n"
+                   "  winTargetLine: First domain to {points} points wins\n"
+                   "  gameCapLine: \n  noGameCapLine: \n"
+                   "  pointsByPlaceText: {fileID: 0}\n  seatsText: {fileID: 0}\n"
                    + refs("gameSetChips", [ctx.c(f"GameSet/{k}", "setchip") for k, *_ in GAME_SETS])
-                   + f"  gameSetValueText: {ref(ctx.c('GameSet/Value', 'tmp'))}\n"
-                   + refs("intensityGameTexts", [ctx.c(f"Step1/Games{i + 1}", "tmp") for i in range(4)])
-                   + "  intensityGamesLine: '{games} games'\n  intensityAllLine: 'All {games}'\n"
-                   f"  gameSetChipText: {ref(ctx.c('Chips/GameSet/Label', 'tmp'))}\n"
+                   + "  gameSetValueText: {fileID: 0}\n  intensityGameTexts: []\n"
+                   "  intensityGamesLine: '{games} games'\n  intensityAllLine: 'All {games}'\n"
+                   "  gameSetChipText: {fileID: 0}\n"
                    "  gameSetChipLine: '{set} - {games} games'\n"
                    f"  dealAgainButton: {ref(ctx.iref('DealAgainButton', 'root#button'))}\n")
     return mono(go, S[PANEL_CLASS[kind]], fields)
@@ -2933,7 +2784,9 @@ PART_FIELDS = [
                                           backdropButton=A.BUTTON, closeButton=S["button"])),
     ("ConfigureAbilityRow", "root#row", dict(icon=IMG, elementPetal=IMG, nameText=TMP, descriptionText=TMP,
                                              chipGlyph=IMG, chipLabel=TMP)),
-    ("ConfigurePoolRow", "root#entry", dict(icon=IMG, nameText=TMP, detailText=TMP)),
+    ("ConfigurePoolRow", "root#entry", dict(brief=S["brief"])),
+    ("ConfigurePoolRow", "root#brief", dict(art=S["cover"], nameText=TMP, shortText=TMP, detailText=TMP, hullImage=IMG,
+                                            flower=S["flower"])),
     ("ConfigureIntensityNode", "root#node", dict(tile=S["tile"], nodeGroup=225, numeralText=S["kt"],
                                                  captionText=S["kt"], meterGroup=225, meterGrow=S["entrance"],
                                                  goalText=S["kt"], goalGroup=225, routeStub=225)),
@@ -3030,42 +2883,24 @@ def validate_prefabs(files):
     tmpl = f"rowTemplate: {{fileID: {K.FileIds('LeaderboardRow')('root#rt')}, guid: {asset_guid('LeaderboardRow')}"
     assert tmpl in panel, "the row template is not the LeaderboardRow prefab"
 
-    check_pilots_fit()
     for kind, view in VIEW_NAME.items():
         text = files[prefab_path(view)]
         V = K.FileIds(view)
-        # The settings column fits its tallest domain column (ConfigurePilotsFit): without it a second pilot in a
-        # domain runs into the AI row and a third sits behind its buttons.
-        # Rev 20 G (section 74) and Rev 25 (section 79): the Arcade and Arena windows have no Pilots column to fit -
-        # their pilots are the pedestal lineup and their domain columns a hidden seat book - so the fit lives on the
-        # Maelstrom view only.
-        if kind in G_KINDS:
-            assert S["fit"] not in text, f"{view}: ConfigurePilotsFit would move START and the lineup to fit the hidden seat book"
-        else:
-            _, fit = comp_doc(text, V("Steps#fit"))
-            assert fit and S["fit"] in fit, f"{view}: the settings column carries no ConfigurePilotsFit"
-            wired(text, fit, "pilotsSection", 224, view)
-            cols = re.findall(r"^  - \{fileID: (-?\d+)\}", fit.split("  columns:")[1].split("  aiRow:")[0], re.M)
-            assert len(cols) == 3 and all(A.kind_of(text, x) == (114, S["dtile"]) for x in cols), \
-                f"{view}: ConfigurePilotsFit needs the three domain columns"
-            moved = re.findall(r"^  - \{fileID: (-?\d+)\}", fit.split("  below:")[1].split("  maxGrowth:")[0], re.M)
-            assert len(moved) == 4 and "0" not in moved, f"{view}: ConfigurePilotsFit must move the next section and the launch row"
-            wired(text, fit, "aiRow", 225, view)
-            assert f"  maxGrowth: {fmt(max_growth(kind))}\n" in fit, f"{view}: ConfigurePilotsFit's maxGrowth is not the room above BOTTOM"
+        # No window fits a Pilots column any more (Rev 20 G, Rev 25, and Rev 166 B for the Maelstrom): the pilots are the
+        # pedestal lineup and the domain columns a hidden seat book, which a ConfigurePilotsFit would move START to fit.
+        assert S["fit"] not in text, f"{view}: ConfigurePilotsFit would move START and the lineup to fit the hidden seat book"
         cls, body = comp_doc(text, V("root#panel"))
         assert body and S[PANEL_CLASS[kind]] in body, f"{view}: the root carries no {PANEL_CLASS[kind]} launch panel"
         for field, want in PANEL_FIELDS.items():
-            if kind in G_KINDS and field in G_DROPPED:
+            if field in G_DROPPED:
                 assert re.search(r"^  " + field + r": \{fileID: 0\}", body, re.M), f"{view}: {field} is back (Rev 20 G dropped it)"
                 continue
             wired(text, body, field, want, view)
         nodes = re.findall(r"^  - \{fileID: (-?\d+)\}", body.split("  intensityButtons:")[1].split("  domainTiles:")[0], re.M)
         live = [n for n in nodes if n != "0"]
         assert len(live) == 4 and len(set(live)) == 4, f"{view}: needs four distinct intensity nodes, ascending"
-        want_node = S["pip"] if kind in G_KINDS else S["node"]
-        assert all(A.kind_of(text, n) == (114, want_node) for n in live), f"{view}: an intensity entry is not a {'pip' if kind in G_KINDS else 'node'}"
-        if kind in G_KINDS:
-            validate_g(text, body, V, kind, view)
+        assert all(A.kind_of(text, n) == (114, S["pip"]) for n in live), f"{view}: an intensity entry is not a pip"
+        validate_g(text, body, V, kind, view)
         tiles = re.findall(r"^  - \{fileID: (-?\d+)\}", body.split("  domainTiles:")[1].split("  startButton:")[0], re.M)
         assert len(tiles) == 3 and all(A.kind_of(text, t) == (114, S["dtile"]) for t in tiles), \
             f"{view}: needs the three domain tiles"
@@ -3108,22 +2943,19 @@ def validate_prefabs(files):
                 f"{view}: the hull strip needs {STRIP_SLOTS} hull tiles"
             assert f"roster: {{fileID: 11400000, guid: {ARENA_ROSTER}" in body, f"{view}: no Arena roster (Handles is false)"
         if kind == "maelstrom":
-            for field, want in (("videoView", S["video"]), ("poolList", S["pool"]), ("winTargetText", TMP)):
-                wired(text, body, field, want, view)
-            _, video = comp_doc(text, V("Preview#video"))
-            assert video and A.doc_of(text, V("Preview#vp"))[0] == 328, f"{view}: ModeVideoView needs its VideoPlayer"
+            validate_maelstrom(text, body, V, view)
         # Focus order: the step cards before FLY and the header (Back), so the first A press neither
         # takes off nor closes the window.
         order = re.findall(r"^  - \{fileID: (-?\d+)\}", A.doc_of(text, V("Chrome#rt"))[1], re.M)
         assert order[0] == str(V("Steps#rt")), f"{view}: the step cards must come first in focus order"
         assert order.index(str(V("Steps#rt"))) < order.index(str(V("Header#rt"))), f"{view}: Back must come last in focus order"
-        # Rev 3.1: the preview is a framed window - a background and a border, never a bare surface.
-        for part in ("Preview/Frame/Fill#img", "Preview/Frame/Border#img"):
-            assert A.doc_of(text, V(part))[0] == 114, f"{view}: the preview lost its {part.split('/')[2].split('#')[0].lower()}"
-        root_kids = re.findall(r"^  - \{fileID: (-?\d+)\}", A.doc_of(text, V("root#rt"))[1], re.M)
-        assert root_kids.index(str(V("Preview#rt"))) < root_kids.index(str(V("Chrome#rt"))), \
-            f"{view}: the preview must draw BEHIND the settings (rev 3: full-bleed)"
         if kind != "maelstrom":
+            # Rev 3.1: the preview is a framed window - a background and a border, never a bare surface.
+            for part in ("Preview/Frame/Fill#img", "Preview/Frame/Border#img"):
+                assert A.doc_of(text, V(part))[0] == 114, f"{view}: the preview lost its {part.split('/')[2].split('#')[0].lower()}"
+            root_kids = re.findall(r"^  - \{fileID: (-?\d+)\}", A.doc_of(text, V("root#rt"))[1], re.M)
+            assert root_kids.index(str(V("Preview#rt"))) < root_kids.index(str(V("Chrome#rt"))), \
+                f"{view}: the preview must draw BEHIND the settings (rev 3: full-bleed)"
             # Rev 3 cinema: the full-bleed surface is drawn first, so it must not be the control the pad
             # lands on; FLY is the pad's way in, and ConfigureCinema hides the settings while flying.
             _, focus = comp_doc(text, V("Preview/Focus#button"))
@@ -3166,8 +2998,32 @@ def validate_prefabs(files):
             f"{view}: Back must close through ModalWindowCloseButton, not a persistent call"
 
 
+def validate_maelstrom(text, body, V, view):
+    """Rev 166 B, as approved (section 260): the dealt games as a wall of posters where the clip was, the Games row over
+    it with no test set, one line for the race target, and the right column the Arcade window's card."""
+    for field, want in (("poolList", S["pool"]), ("winTargetText", TMP), ("dealAgainButton", S["button"])):
+        wired(text, body, field, want, view)
+    assert "  videoView: {fileID: 0}\n" in body and "VideoPlayer:" not in text, \
+        f"{view}: the clip is back (Rev 166 B: the wall of dealt games takes its place)"
+    chips = re.findall(r"^  - \{fileID: (-?\d+)\}", body.split("  gameSetChips:")[1].split("  gameSetValueText:")[0], re.M)
+    sets = [re.search(r"^  set: (\d+)$", comp_doc(text, c)[1], re.M).group(1) for c in chips]
+    assert sets == ["0", "1", "2", "3"], \
+        f"{view}: the Games row must be All, Time, Mass-Space, Charge - no curated squad test set (Shombith, 2026-12-02): {sets}"
+    words = " ".join(re.findall(r"^  (?:m_text|displayName): (.*)$", text, re.M)).lower()
+    assert not re.search(r"\b(squad|curated|test)\b", words), f"{view}: the test set is named on the window again"
+    _, lst = comp_doc(text, V("Pool#list"))
+    assert f"rowPrefab: {{fileID: {K.FileIds('ConfigurePoolRow')('root#entry')}, guid: {asset_guid('ConfigurePoolRow')}" in lst, \
+        f"{view}: the wall does not build posters"
+    wired(text, lst, "summaryText", TMP, view)
+    _, grid = comp_doc(text, V("Pool/Scroll/Viewport/Content#grid"))
+    assert grid and f"  m_ConstraintCount: {WALL_COLS}\n" in grid and f"m_CellSize: {{x: {POSTER_W}, y: {POSTER_H}}}" in grid, \
+        f"{view}: the wall is not {WALL_COLS} posters a row"
+    assert "  m_Name: Preview\n" not in text and "  m_Name: Format\n" not in text, f"{view}: the Rev 4 clip or format block is back"
+
+
 def validate_g(text, body, V, kind, view):
-    """Rev 20 G, as approved, on the Arcade and (Rev 25) the Arena window: the pedestal lineup - a pedestal per seat the
+    """Rev 20 G, as approved, on the Arcade and (Rev 25) the Arena window, and since Rev 166 B the Maelstrom's (its card
+    alone: it has no controls panel): the pedestal lineup - a pedestal per seat the
     window's cards hold, each pilot standing on their hull - with ADD AI PILOT and no invite; START pressed (no hold);
     intensity a signal sign whose bars are the panel's intensity buttons, no numeral; the card the Hangar's open
     angled border; the controls at the top of the right column."""
@@ -3208,7 +3064,14 @@ def validate_g(text, body, V, kind, view):
     assert "hold" not in words, f"{view}: START holds again (Shombith: remove the hold to launch, START is enough)"
     _, start = comp_doc(text, V("Start/Button#button"))
     assert f"  variant: {K.VARIANTS['Commit']}\n  fill: 1\n" in start, f"{view}: START is not the solid Ruby Commit slab (Play / Ready)"
-    assert "START GAME" not in words.upper(), f"{view}: the old START GAME button is back"
+    assert "START GAME" not in [w.upper() for w in re.findall(r"^  m_text: (.*)$", text, re.M)], \
+        f"{view}: the old START GAME button is back"
+    if kind in G_KINDS:
+        validate_g_controls(text, V, view)
+    validate_g_card(text, body, V, kind, view)
+
+
+def validate_g_controls(text, V, view):
     # Section 90: the controls tab shows the hull's Omni crystal ability after its four elements.
     ctrl = re.search(r"--- !u!114 &-?\d+\nMonoBehaviour:\n(?:(?!^--- ).*\n)*?  m_Script: \{fileID: 11500000, guid: %s, type: 3\}\n(?:(?!^--- ).*\n)*"
                      % S["controls"], text, re.M)
@@ -3217,6 +3080,12 @@ def validate_g(text, body, V, kind, view):
     shapes = re.search(r"^  elementShapes:\n((?:  - .*\n)+)", ctrl.group(0), re.M)
     assert shapes and re.findall(r"guid: (\w+)", shapes.group(1)) == ELEMENT_SHAPES, \
         f"{view}: the controls' element marks are not the four ElementShapes icons, Charge to Time (the Codex's)"
+    wired(text, comp_doc(text, V("root#panel"))[1], "controlsPanel", S["controls"], view)
+    ctrl = A.doc_of(text, V("Controls#rt"))[1]
+    assert f"m_Father: {{fileID: {V('ControlsPanel#rt')}}}" in ctrl, f"{view}: the controls are not at the top of the right column"
+
+
+def validate_g_card(text, body, V, kind, view):
     for gone in ("Chips", "Ready", "VesselNode", "Sweep", "ClassInfo", "Numeral", "AddAi", "AddAiButton"):
         assert f"  m_Name: {gone}\n" not in text, f"{view}: {gone} is back (Rev 20 G / Rev 25 / Rev 164 removed it)"
     assert "pilots" not in re.findall(r"^  m_text: (.*)$", text.lower(), re.M), \
@@ -3236,9 +3105,6 @@ def validate_g(text, body, V, kind, view):
                   if f"m_GameObject: {{fileID: {go}}}" in d)
         heights.append(float(re.search(r"m_SizeDelta: \{x: [-\d.]+, y: ([-\d.]+)\}", rt).group(1)))
     assert all(b > a for a, b in zip(heights, heights[1:])), f"{view}: the signal sign's bars must rise level by level ({heights})"
-    wired(text, comp_doc(text, V("root#panel"))[1], "controlsPanel", S["controls"], view)
-    ctrl = A.doc_of(text, V("Controls#rt"))[1]
-    assert f"m_Father: {{fileID: {V('ControlsPanel#rt')}}}" in ctrl, f"{view}: the controls are not at the top of the right column"
     book = A.doc_of(text, V("SeatBook#cg"))[1]
     assert "  m_Alpha: 0\n  m_Interactable: 0\n  m_BlocksRaycasts: 0\n" in book, \
         f"{view}: the domain columns (the modal's seat book) must stay hidden under the lineup"
@@ -3345,7 +3211,7 @@ def self_test(files):
     V = K.FileIds("ConfigureView")
     AV = K.FileIds("ConfigureArenaView")
     arena, mael, ped = prefab_path("ConfigureArenaView"), prefab_path("ConfigureMaelstromView"), prefab_path("ConfigureSeatPedestal")
-    lb_row = prefab_path("LeaderboardRow")
+    lb_row, pool_row = prefab_path("LeaderboardRow"), prefab_path("ConfigurePoolRow")
     cases = [
         omni_plant + (validate_prefabs,),
         shape_plant + (validate_prefabs,),
@@ -3353,12 +3219,13 @@ def self_test(files):
          validate_prefabs),
         ("the AI difficulty row unwired", lambda f: f.__setitem__(view, re.sub(
             r"(  aiDifficultyPicker: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view])), validate_prefabs),
-        # ConfigurePilotsFit lives on the Maelstrom view alone (Rev 20 G and Rev 25 took the others' Pilots column).
-        ("the settings column no longer fitting its pilots", lambda f: f.__setitem__(mael, re.sub(
-            r"(  pilotsSection: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[mael])), validate_prefabs),
-        ("the launch row left behind as the pilots grow", lambda f: f.__setitem__(mael, re.sub(
-            r"(  below:\n(?:  - \{fileID: -?\d+\}\n){3})  - \{fileID: -?\d+\}\n", r"\1", f[mael])),
-         validate_prefabs),
+        # Rev 166 B (section 260): the Maelstrom's wall and its Games row.
+        ("the curated squad test set back on the Games row", lambda f: f.__setitem__(mael, f[mael].replace(
+            "  set: 3\n", "  set: 4\n", 1)), validate_prefabs),
+        ("a poster that tells no game", lambda f: f.__setitem__(pool_row, re.sub(
+            r"(  brief: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[pool_row])), validate_prefabs),
+        ("the Maelstrom's lineup unwired", lambda f: f.__setitem__(mael, re.sub(
+            r"(  seatLineup: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[mael])), validate_prefabs),
         ("a pilots fit on the Arena view, moving START to fit the hidden seat book", lambda f: f.__setitem__(arena,
             f[arena] + f"  m_Script: {{fileID: 11500000, guid: {S['fit']}, type: 3}}\n"), validate_prefabs),
         # Rev 25 (section 79), as approved.

@@ -11413,7 +11413,7 @@ board row by row before it is shown.**
 **Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 
 
-## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02; menu B and hub D picked, B redrawn as Rev 166, awaiting his yes)
+## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02; menu B (Rev 166) and hub D picked and built, PR 2535)
 
 **Asked** (Shombith, 2026-12-02): "Maelstrom doesnt have a preview so either play a video or something there or lets
 create a new kind of UI for maelstrom in the app shell with variations also in game maelstrom UI the preview game does
@@ -11461,3 +11461,20 @@ index copy was not pulled (another session published to the canvas the same minu
 **Rev 166 B changed on his word (2026-12-02):** "Too cramped up make it look like the arcade only bro". The right column
 is now the Arcade window's card (Rev 164 E): intensity, three large seats and the open seat, the picked seat's
 Difficulty (segmented) and Domain tiles; the Games filter moved over the dealt games on the left.
+
+**Approved (Shombith, 2026-12-02):** "Yeah good build it".
+
+**Built (2026-12-02, PR 2535, spec `Docs/UI/specs/maelstrom-menu-and-hub.md`, sheet
+`Docs/Look/maelstrom-menu-and-hub_2026-12-02.jpg`):**
+- **Menu B:** `ConfigureMaelstromView.prefab` and `ConfigurePoolRow.prefab` (`author_menu_configure.py`). The dealt
+  games are a wall of posters (card art, element flower, hull, name, "{hull} · {element}", the short line) under the
+  deal line and DEAL AGAIN; the right column is the Arcade window's card with Games as its first section (All, Time,
+  Mass-Space, Charge; the curated squad test set has no chip). The Rev 4 column, its format block and the empty picture
+  frame are gone.
+- **Hub D:** a briefing under the live preview in `Maelstrom.unity` (`author_maelstrom_ui.py`): "Next round", the
+  game's name, its short line, the hull that is coming and its element. `MaelstromSceneView.roundBrief`.
+- **The short line** is `SO_Game.ShortDescription`, the field and table of the open PR 2356, written into the 86 cards
+  (`author_card_short_lines.py`). `ArcadeGameBrief` tells one game on the poster and in the hub.
+- **Differs from the boards:** no focused poster; no "Fly it now" button (the hub keeps tap to play, whose fault is not
+  diagnosed); intensity is the signal sign; the short lines are the table's, not the boards' drafts; no keycap on DEAL
+  AGAIN. Not run in Unity; the sheet is an offline simulation.
