@@ -60,10 +60,11 @@ CATCH_WARP_SHARE = 1.15
 TRAMP_AHEAD, TRAMP_R, TRAMP_LINE, TRAMP_SOFT, TRAMP_LIFE, TRAMP_PREDICT_MAX = 140.0, 30.0, 0.75, 0.35, 4.0, 90.0
 TRAMP_CORE = 0.2
 # The swing (Yash, 2026-11-11: "change it to a black hole only as before, then make the slingshot angle dynamic based on our
-# controller's axis"): a lone black hole laid ahead on the pressed side; pass beside it and it bends you round it at
-# min(v / d, SWING_RATE), toward itself, until you have turned the angle the stick asks (SWING_MIN..SWING_MAX), then the kick.
-SWING_AHEAD, SWING_SIDE, SWING_REACH, SWING_CATCH, SWING_MIN, SWING_MAX, SWING_RATE, SWING_LIFE = \
-    150.0, 35.0, 70.0, 40.0, 15.0, 90.0, 200.0, 4.0
+# controller's axis"): a lone black hole laid straight ahead on the nose line, SWING_AHEAD in front (2026-12-03: "straight on
+# the front, rather than on sides. just at a little offset"); reach it and it bends you at min(v / d, SWING_RATE) to the
+# pressed side until you have turned the angle the stick asks (SWING_MIN..SWING_MAX), then the kick.
+SWING_AHEAD, SWING_REACH, SWING_CATCH, SWING_MIN, SWING_MAX, SWING_RATE, SWING_LIFE = \
+    40.0, 70.0, 40.0, 15.0, 90.0, 200.0, 4.0
 # the turn a graze of the 30 u shell gives at 150 u/s: 0.5 -> 49, 0.75 -> 23, 0.9 -> 8 deg, head-on 180 (about (1 - line) x 100)
 TRAMP_TURN_SCALE, TRAMP_LINE_MIN, TRAMP_LINE_MAX = 140.0, 0.3, 0.92
 
@@ -343,8 +344,8 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
                     laid = True; caught = False; orbit_side_left = left
                     radius = orbit_radius(row["hold"]); swept = 0.0; laid_at = t
                     if swing:
-                        # StoatSlingMath.SwingHole: ahead, swingSide toward the pressed side
-                        hole = add(add(pos, mul(f, row.get("ahead", SWING_AHEAD))), mul(right, -row.get("side", SWING_SIDE) if left else row.get("side", SWING_SIDE)))
+                        # StoatSlingMath.SwingHole: straight ahead on the nose line
+                        hole = add(pos, mul(f, row.get("ahead", SWING_AHEAD)))
                     if tramp:
                         tramp_c = tramp_centre(pos, f, right, left, omega if row.get("predict") else None, CRUISE * clock,
                                                t_line, t_r, t_ahead)
@@ -400,7 +401,10 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
             if not caught:
                 if d <= reach and ang(fwd, to_h) >= SWING_CATCH:
                     caught = True; catches_n += 1; turned = 0.0
-                    ax = cross(fwd, to_h); swing_axis = unit(ax) if norm(ax) > 1e-6 else [0.0, 1.0, 0.0]
+                    # StoatSlingMath.SwingAxis toward SwingSideDirection: the pressed side, never the hole's
+                    hr = unit(cross([0.0, 1.0, 0.0], fwd)) if abs(fwd[1]) < 0.999 else [1.0, 0.0, 0.0]
+                    ax = cross(fwd, mul(hr, -1.0 if orbit_side_left else 1.0))
+                    swing_axis = unit(ax) if norm(ax) > 1e-6 else [0.0, 1.0, 0.0]
                 elif (dot(fwd, rad) > 0 and d > reach) or t - laid_at >= SWING_LIFE:
                     laid = False
             if caught:

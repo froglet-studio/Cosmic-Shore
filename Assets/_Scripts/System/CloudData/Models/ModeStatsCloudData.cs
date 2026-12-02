@@ -19,11 +19,13 @@ namespace CosmicShore.Core
     /// Sole writer: <c>UGSStatsManager.Report*Stats</c> at game end.
     /// </summary>
     [Serializable]
-    public class ModeStatsCloudData
+    public class ModeStatsCloudData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         /// <summary>Keyed by <see cref="MakeKey"/> - "{GameMode}:{Intensity}".</summary>
         public Dictionary<string, ModeRecord> Modes = new();

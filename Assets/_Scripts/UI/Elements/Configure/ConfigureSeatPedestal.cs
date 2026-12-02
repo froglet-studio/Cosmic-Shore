@@ -9,12 +9,14 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// One seat of <see cref="ConfigureSeatLineup"/>: a pilot's portrait standing on a pool of their team's
-    /// light, their name, a status line and the team stepper - or, for an open seat, the + octagon that
-    /// adds an AI. It draws what the lineup hands it and raises what the pilot presses; it decides nothing.
+    /// light, their name and a status line - or, for an open seat, the + octagon that adds an AI. It draws what the lineup hands it and raises what the pilot presses; it decides nothing.
     ///
     /// <para>Rev 25 (Docs/MENU_REDESIGN_B.md section 79): the pilot stands on the hull they fly, and on a card
     /// whose hulls are picked (an Arena card, a voyage) pressing the pilot points the vessel strip under the
-    /// lineup at this seat. A card with one team hides the team stepper.</para>
+    /// lineup at this seat.</para>
+    ///
+    /// <para>Rev 164 (section 259): the seat no longer carries a team stepper. Pressing the pilot picks the seat,
+    /// and the card under the lineup (<see cref="ConfigureSeatCard"/>) moves it between teams.</para>
     /// </summary>
     [AddComponentMenu("Cosmic Shore/UI Kit/Configure Seat Pedestal")]
     public class ConfigureSeatPedestal : MonoBehaviour
@@ -41,13 +43,6 @@ namespace CosmicShore.UI
         [SerializeField] private TMP_Text statusText;
         [Tooltip("The AI tag beside an AI's name.")]
         [SerializeField] private CanvasGroup aiTag;
-
-        [Header("Team")]
-        [Tooltip("Changes the seat's team with left / right; its arrows do the same by pointer.")]
-        [SerializeField] private ConfigureTeamStepper teamStepper;
-        [SerializeField] private TMP_Text teamText;
-        [Tooltip("The stepper's group: hidden on a card with one team. Optional.")]
-        [SerializeField] private CanvasGroup teamGroup;
 
         [Header("Vessel")]
         [Tooltip("The hull the pilot flies (SO_Vessel.IconActive), under their feet. Optional.")]
@@ -81,9 +76,6 @@ namespace CosmicShore.UI
         /// <summary>The open seat was pressed.</summary>
         public event Action OnOpenPressed;
 
-        /// <summary>The team stepper moved (-1 or +1).</summary>
-        public event Action<int> OnTeamStep;
-
         /// <summary>The ✕ was pressed (this AI's placement ordinal).</summary>
         public event Action<int> OnKick;
 
@@ -101,12 +93,11 @@ namespace CosmicShore.UI
         {
             if (seatButton) seatButton.onClick.AddListener(() => { if (_open) OnOpenPressed?.Invoke(); });
             if (kickButton) kickButton.onClick.AddListener(() => { if (IsAi && _aiOrdinal >= 0) OnKick?.Invoke(_aiOrdinal); });
-            if (teamStepper) teamStepper.OnStep += dir => OnTeamStep?.Invoke(dir);
             if (pickButton) pickButton.onClick.AddListener(() => { if (_pickable) OnPicked?.Invoke(); });
         }
 
-        public void ShowPilot(string pilotName, Sprite portrait, Domains domain, string team, string status, bool isAi,
-                              bool isLocal, bool canChangeTeam, bool canKick, int aiOrdinal)
+        public void ShowPilot(string pilotName, Sprite portrait, Domains domain, string status, bool isAi,
+                              bool canKick, int aiOrdinal)
         {
             _open = false;
             IsAi = isAi;
@@ -132,15 +123,9 @@ namespace CosmicShore.UI
             KitVisibility.SetShown(aiTag, isAi);
             if (nameText) nameText.text = pilotName ?? string.Empty;
             SetStatus(status);
-            if (teamText)
-            {
-                teamText.text = team ?? string.Empty;
-                teamText.color = palette ? palette.GetDomainUIColor(domain) : colour;
-            }
-            if (teamStepper) teamStepper.SetChangeable(canChangeTeam);
             KitVisibility.SetShown(kickGroup, isAi && canKick);
             if (kickButton) kickButton.interactable = isAi && canKick;
-            // A taken seat is not a button: the pad reaches its team stepper instead.
+            // A taken seat is not the open seat's button: the pad reaches its pick button instead.
             if (seatButton) seatButton.interactable = false;
         }
 
@@ -154,7 +139,6 @@ namespace CosmicShore.UI
             KitVisibility.SetShown(openGroup, true);
             KitVisibility.SetShown(kickGroup, false);
             if (kickButton) kickButton.interactable = false;
-            if (teamStepper) teamStepper.SetChangeable(false);
             if (openNameText) openNameText.text = openName ?? string.Empty;
             if (openLineText) openLineText.text = line ?? string.Empty;
             if (seatButton) seatButton.interactable = canAddAi;
@@ -169,7 +153,6 @@ namespace CosmicShore.UI
             KitVisibility.SetShown(seatGroup, false);
             if (seatButton) seatButton.interactable = false;
             if (kickButton) kickButton.interactable = false;
-            if (teamStepper) teamStepper.SetChangeable(false);
             SetVessel(null, false, false);
         }
 
@@ -195,9 +178,6 @@ namespace CosmicShore.UI
             }
             KitVisibility.SetShown(editingMark, pickable && editing);
         }
-
-        /// <summary>Whether the team stepper shows at all (a card with one team has nothing to step).</summary>
-        public void SetTeamShown(bool shown) => KitVisibility.SetShown(teamGroup, shown);
 
         public void SetStatus(string status)
         {

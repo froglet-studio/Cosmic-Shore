@@ -228,3 +228,60 @@ What records by itself in Play on Yash's editor, checked 2026-12-01 21:10:
 | # | Time | Commit | What | Vessel / game / rung | Result | Frame data | Errors | Lowest free commit | Logs | Answers / changed afterwards |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 20:59-21:19 | `cbc18eb109` + 3 uncommitted Gyroid scripts | batch Unity, `verify_unity.sh --allow-dirty --filter` (Swordfish kit, ArenaSeating, the six vessels' games) | none flown | compile OK, 0 errors (21:04:28). EditMode tests: **no result**. The checkout was moved to `38ee8a0026` at 21:17:52 by another session's commit and merge while the tests ran, so the run was stopped | none (no Play) | none in the compile | 9.17 GB at 21:06 | session scratchpad `verify_six/compile.log`, `editmode.log` (machine-local) | Unity rewrote seven `Assets/_Graphics/Video/Ark/*.mp4.meta` (trailing spaces only); left as they are |
+| 2 | 12-02 00:42-00:45 | `cc9d654828` | the editor's own refresh after the branch switch (not a test) | none flown | 1 script build (79.51 s) with 0 compile errors, 1 script reload, 82 imports, refresh 134.9 s | none (no Play) | no compile errors; the Console was not read until about 01:12 (Note 2) | **3.52 GB at 00:43:54, below the 6 GB limit**; 8.04 GB just before row 3 | editor log not usable before 00:46:14 (Note 2) | no test group was started until memory recovered |
+| 3 | 12-02 00:50-00:58 | `cc9d654828` | eight EditMode groups in the open editor's Test Runner, one group at a time (Run Selected; Note 3) | none flown | **258 of 259 passed**, 0 skipped, 0 inconclusive: `RedlineHeatTests` 9/9, `ArenaSeatingTests` **17/18**, `DustTubesTests` 13/13, `MissionFrenzyRulesTests` 18/18, `CellPhaseRulesTests` 26/26, `VoyageArkRaceTests` 73/73, `UgsRequestPolicyTests` 85/85, `PartyRefreshRecoveryTests` 17/17 | none (no Play) | one failure (Note 4); the Console showed 0 errors at about 01:12, not checked after each group | 6.33 GB, in a memory log from about 00:46 to 00:58, which also covers the time before the first group | result files kept on the test PC, not in the repo | nothing changed; no group was rerun |
+| 4 | 12-02 01:16-01:23 | `cc9d654828` | one editor Play from Bootstrap, about 7 minutes, controlled on screen by a Claude session; one person in the editor, **no match, nobody flew** (Note 5) | Menu; Spearline and Riposte launch screens, not played | Menu, 2 min 10 s: no Lobby error seen. Spearline: the card reads 2 - 4 and opens with 4 seats (the host and 3 AIs); AIs could be removed down to 2 seats, the last AI had no remove button, and no AI was added back in the few seconds watched. Riposte: with both pilots on one team, Start turned grey and showed "Put a pilot on a second team to start."; with two teams, it looked available again | none used: the one automatic capture overlapped the Spearline check, so it is not a menu-only result, and a busy editor's frame rate is not a performance result | 1 red error, `E-930ca435ca` (Note 6); the 15, then 16, warnings were not readable | 6.49 GB at 01:16:30, with gaps between readings; Unity briefly did not respond while loading | no new flight record | seats and teams put back to how they started; git status showed no new project change |
+
+Notes on rows 2 to 4 (2026-12-02). `cc9d654828` has the same Assets, Packages and ProjectSettings as `72e3961b56` and
+`6423177d83`.
+
+- **Note 1. Who asked, and what it is not.** Yash asked a Claude session to run the editor tests that did not need a
+  person, then chose the three checks in row 4. Nobody flew. Rows 2 to 4 support no fun, intensity or AI sign-off, and
+  **no vessel has been flown by a person in this log yet.**
+- **Note 2. A mistake damaged the editor log.** At 00:46:14 the session tried to bring Unity into focus with an "open
+  application" action, which started a second Unity with no project. It had closed by itself by 00:46:35 and the open
+  editor kept running, but it overwrote the start of the editor log. Everything in that log from before 00:46:14
+  counts as lost, so row 2's numbers come from readings taken before then. The computer-use tool also hid other
+  windows just before row 2's refresh started. That may have given Unity focus and started the refresh, but this is
+  not proven. The action is not used on Unity any more.
+- **Note 3. Checks made only at the end.** For the first six groups, git status was checked after all six, not after
+  each one. Free memory was read just before the first group, then after each group. For the last two groups, both
+  were checked each time. For `ArenaSeatingTests`, the assembly row was selected by mistake, but the search filter
+  limited the run to its 18 tests.
+- **Note 4. The one failure.** `ArenaSeatingTests.ArenaCard_SeatsEachHullOnceInTheWholeMatch` expected 9 seats and got
+  4. It also failed on `1800adcfd4`. An arena hull is flown once in the whole match
+  (`Docs/ArcadeRestructure/PLAN.md`, "Decided", row 11), and that fits 4, so the test looks out of date. Garrett
+  decides. It stays a failure, and the test is unchanged. `RedlineHeatTests.Grade_boundaries` failed on `1800adcfd4`
+  and passes in Unity on `cc9d654828`, with 9 of 9 in its group. That is not a play test of Redline.
+- **Note 5. What row 4 does not show.** Whether clicking Start is blocked (it was never clicked), a match with 2 or 3
+  pilots, a three-person match, multiplayer, performance, or fun, feel and look. No Lobby error was seen, but one
+  session does not confirm the Lobby rate-limit fix. Previews started by themselves when the launch screens opened,
+  and were not clicked or flown. Pending invites and joins were not checked separately. What a preview or a team
+  change might save was not fully traced.
+- **Note 6. The red error.** The ledger matched it to `E-930ca435ca` by the error's signature, and reported no other
+  error ID for this Play. That does not rule out other errors or warnings. The ledger does not name the cloud script.
+  The backend hand-off [`H-20261121-backend-d2b886`](../Handoffs/H-20261121-backend-d2b886.json) says it is
+  `launch-flags`, which is not deployed on the backend this editor uses.
+- **Note 7. Bug Ledger credit is not test evidence.** Row 4 gave 24 PlayMode fixes their first clean run (1 of 2),
+  which is not evidence that they are fixed, and closed none. As of this entry, another Play of 15 seconds or more
+  could close up to 24 of them, if their errors do not come back and they are still eligible. One of their two clean
+  runs would be this menu-only Play. Separately, 22 EditMode fixes reached 2 of 2, taking open issues from 111 to 89.
+  They were credited for time in the editor at two script reloads (00:44:15 and 01:23:29). Their errors were not
+  recorded in that time, but this does not show that anyone tested those fixes. This list is for rechecking; nothing
+  was reopened or edited. To recheck:
+  E-14118549ba, E-15034bdc73, E-207c4fcf7a, E-25b4ba509d, E-270a8af1ef, E-34127459e3, E-49e7cdae67, E-5298b5f813,
+  E-57c0298011, E-61bdbed499, E-6821a96b89, E-6f8a396c25, E-8909c619e5, E-8b349e9b84, E-a771e8a767, E-ba3a604f7b,
+  E-d25fe6be93, E-d369a5da76, E-e339480c7b, E-e6f444fe2c, E-ea423dc7e2, E-f7eea0fbbd.
+- **Note 8. The after-play send.** It started when Play stopped. Its window counts newly noticed files before the
+  limit of 12 files per send, so it does not show how many were sent. At about 01:25, nothing from this send had
+  reached GitHub. Scripts reloaded 7 seconds after Play ended. That may have stopped the send, but this is not proven,
+  and neither is the cause of the reload. It was not retried. A later Play may try again.
+- **Note 9. Merged before these tests.** #2496 and #2498 were merged before the planned Unity tests were done; who
+  merged them is not recorded here. On #2496, Static validation failed before the merge, and again on `6423177d83`.
+  #2498 was merged before its own check finished; that check passed after the merge, and Static validation passed on
+  `cc9d654828`. The job called "Unity compile" on `cc9d654828` used the reference compile because Unity's licence did
+  not activate, so it was not a Unity compile. The editor's compile is in row 2. None of this is a play test.
+
+**Still to do:** Yash's flights, a three-person Swordfish match, the two-PC lobby and multiplayer checks, a player
+build, the full EditMode suite (the Test Runner showed 7,178 tests on 2 December, and they have not all been run), and
+the Start click in Riposte with one team.

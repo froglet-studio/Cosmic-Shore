@@ -1,6 +1,6 @@
 > **2026-11-21 - THE SWING IS THE ONLY SLINGSHOT, FOR EVERY PILOT (Yash: "make sure all AI uses our latest slingshot
-> mechanics, and delete all other old pathfinding and other mechanics").** A press lays ONE small black hole ahead and to
-> the pressed side (RT right, LT left); passing beside it turns your heading toward it; the stick picks the exit angle
+> mechanics, and delete all other old pathfinding and other mechanics").** A press lays ONE small black hole straight ahead
+> on the nose line, a little in front (2026-12-03); reaching it turns your heading to the pressed side (RT right, LT left); the stick picks the exit angle
 > live; the swing's own speed-up is the one slingshot, kept as momentum (`swingKickShare` 0). Every AI Stoat flies the same
 > swing in every mode. **Nothing is drawn for any pilot (2026-11-22, Yash: "I dont need to see the drawing line either"):**
 > no reach ring, no exit line, no path. The field dipole and its predicted path, Time 5's
@@ -11,8 +11,8 @@
 > **Naming.** Player-facing, the Stoat lays a small **black hole**. In code it is the black-hole system's own type
 > (`BlackHole`, `HolePolarity.Sink`), spawned through `BlackHoleRegistry.Spawn` and owned by the Stoat that laid it.
 
-`VesselClassType.Stoat = 15`. A two-thumb hull whose ONE ability lays a small black hole beside its line and swings round
-it: that turn, kept as speed, is the **slingshot**. Its second input is the Sparrow's **stop**, verbatim.
+`VesselClassType.Stoat = 15`. A two-thumb hull whose ONE ability lays a small black hole just ahead on its nose line and swings
+it to the pressed side: that turn, kept as speed, is the **slingshot**. Its second input is the Sparrow's **stop**, verbatim.
 
 **Size (2026-10-13):** the root Transform is scaled **0.8** (`author_stoat_assets.py` stage 5, `HULL_SCALE`):
 the drawn hull, its colliders and skimmers shrink together; `WarpFieldVesselScaler` keeps it as the rest scale.
@@ -25,10 +25,10 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 35 u to the LEFT; this hull's previous hole collapses first; if the hull was holding still (X) the stance ENDS — a swing is a launch |
-| fly past it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose, it swings your heading toward itself (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward), then lets you go on that heading, keeping the swing's warp as momentum |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid straight ahead on the nose line, `swingAhead` 40 u in front (2026-12-03); the swing will turn you LEFT; this hull's previous hole collapses first; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| reach it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose (flying straight, the moment you pass it), it swings your heading to the pressed side (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward the pressed side), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; before it: nothing (the hole stays up until passed or 4 s) |
-| **RT** (`RightStickAction`, 1) | the mirror: the hole on the right |
+| **RT** (`RightStickAction`, 1) | the mirror: the same hole ahead, the swing to the right |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
 
 **Nobody else is moved.** An owned hole is skipped by `BlackHoleVesselPull` for every vessel: a vessel may not move an
@@ -51,10 +51,10 @@ squeeze and the stick do not.
 |---|---|---|
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
-| `swingAhead` / `swingSide` | 150 / 35 u | where the hole is laid |
+| `swingAhead` | 40 u | where the hole is laid: on the nose line, this far in front (`swingSide` retired 2026-12-03) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms |
 | `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
-| `swingCatchDegrees` | 40° | the hole must be this far off the nose (passing beside it) |
+| `swingCatchDegrees` | 40° | the hole must be this far off the nose (flying straight, the moment you pass it) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 90° | the stick's range: away from the hole .. toward it |
 | `swingDegreesPerSecond` | 150°/s | the fastest the swing turns you |
 | `swingSeconds` | 4 s | how long a hole nobody swings round stays up |
