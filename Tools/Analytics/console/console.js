@@ -30,6 +30,7 @@
     economy: { title: "Economy", build: true, days: DAYS },
     social: { title: "Social", build: true, days: DAYS },
     errors: { title: "Errors", build: true, days: DAYS, play: false, era: true, device: true },
+    signins: { title: "Sign-ins", build: true, days: DAYS, play: false, era: true, device: true },
     health: { title: "Data health", build: false, days: [14, 30, 90] },
     ask: { title: "Ask Claude", build: false, days: null },
     query: { title: "Query Studio", build: true, days: DAYS, play: true, era: true, admin: true },
@@ -803,7 +804,9 @@
     "overview.setups.series": "Match setups over time",
     "sessions.active": "Daily, weekly and monthly players", "sessions.per_day": "Sessions per day", "sessions.length": "Session length",
     "balance.split": "Score, placement and wins", "balance.difficulty": "Won against each AI difficulty", "balance.grid": "Intensity by AI difficulty",
-    "quits.split": "Quit rate", "quits.series": "Quits over time", "errors.split": "Errors by", "social.invites": "Invite funnel",
+    "quits.split": "Quit rate", "quits.series": "Quits over time", "errors.split": "Errors by", "signins.per_day": "Sign-ins per day",
+    "signins.accounts": "Guest and username accounts", "signins.provider": "Identity provider", "signins.where": "Sign-ins by",
+    "signins.players": "Every player by", "social.invites": "Invite funnel",
   };
   const chartTitle = (id) => CHART_TITLES[id] || String(id || "").replace(/[._]/g, " ");
   const presetable = (cfg) => !cfg.compact && cfg.views !== false && !/^(profile|dash|query)\./.test(cfg.id) && !(state.page === "players" && state.person);
@@ -2465,6 +2468,63 @@
     ];
   }
 
+  // Sign-ins (Shombith, 2026-12-02): GET /v1/signins. signed_in by identity provider, account type, device and
+  // country; every player of the range by device and country. Counts only.
+  const ACCOUNT_LABEL = { guest: "Guest", username: "Username", platform: "Platform account", browser: "Browser (no account)",
+                          account: "Account", not_recorded: "Not recorded", unknown: "Not sent" };
+  const PROVIDER_LABEL = { anonymous: "Anonymous (guest)", username: "Username and password", steam: "Steam",
+                           apple_game_center: "Game Center", google_play_games: "Google Play Games", none: "None (browser)",
+                           guest: "Guest", google: "Google", discord: "Discord", email: "Email code", other: "Other", unknown: "Not sent" };
+  const HOW_LABEL = { launch: "At launch", switch: "Switched account", session: "Page opened signed in", new_guest: "New guest",
+                      signed_in: "Signed in", linked: "Linked to a guest", unknown: "Not sent" };
+  async function signinsPage() {
+    const d = await api(`/v1/signins?${filterQuery()}`);
+    setUpdated(d.built_ms);
+    state.unfiltered = d.unfiltered || [];
+    if (d.empty) return [empty(NOTHING_YET)];
+    const t = d.tiles || {}, first = (d.history || {}).first_signin_day;
+    const none = "No sign-ins in this range: builds from 2 Dec send signed_in.";
+    const where = [["by_device", "Device"], ["by_country", "Country"], ["by_how", "How"], ["by_platform", "Platform"], ["by_build", "Build"]];
+    return [
+      tileRow([
+        ["Sign-ins", fmt(t.sign_ins), rangeLabel(), t.sign_ins > 0],
+        ["Players signed in", fmt(t.players_signed_in), "each once"],
+        ["Guest share", pct(t.guest_pct), "of guest and account players"],
+        ["Account share", pct(t.account_pct), "username or platform"],
+        ["Every player", fmt(t.players), "any event in range"],
+      ]),
+      sinceLine(first, "Sign-ins"),
+      chartPanel({ id: "signins.per_day", title: "Sign-ins per day", note: "by kind of account", forms: ["bars", "line", "table"],
+        defaults: { form: "bars" }, emptyText: none,
+        load: staticLoad(() => {
+          const rows = fromFirst(d.per_day || [], first), keys = d.kinds || [], v = new Map();
+          for (const r of rows) for (const k of keys) v.set(String(r.day) + SEP + k, r[k]);
+          return makeFrame({ time: true, xs: rows.map((r) => r.day), keys, v, kind: "count", label: (k) => ACCOUNT_LABEL[k] || k });
+        }) }),
+      h("div", { class: "grid2" },
+        chartPanel({ id: "signins.accounts", title: "Guest and username accounts", note: "players, each once; Not recorded: no sign-in sent",
+          forms: ["bars", "pie", "table"], defaults: { form: "bars" }, emptyText: "Nobody in this range.",
+          load: staticLoad(() => catFrame(d.account_split || [], "key", "players", { kname: "Account", vname: "Players", label: (k) => ACCOUNT_LABEL[k] || k })) }),
+        chartPanel({ id: "signins.provider", title: "Identity provider", measures: [["sign_ins", "Sign-ins"], ["players", "Players"]],
+          forms: ["bars", "pie", "table"], emptyText: none,
+          load: staticLoad(({ measure }) => catFrame(d.by_provider || [], "key", measure,
+            { kname: "Provider", vname: measure === "players" ? "Players" : "Sign-ins", label: (k) => PROVIDER_LABEL[k] || k })) })),
+      chartPanel({ id: "signins.where", title: "Sign-ins by", measureLabel: "By", measures: where, forms: ["bars", "pie", "table"],
+        emptyText: none,
+        load: staticLoad(({ measure }) => catFrame(d[measure] || [], "key", "sign_ins", {
+          by: measure === "by_country" ? "country" : undefined, kname: (where.find((x) => x[0] === measure) || [, ""])[1], vname: "Sign-ins",
+          label: measure === "by_device" ? deviceLabel : measure === "by_build" ? buildLabel : measure === "by_how" ? (k) => HOW_LABEL[k] || k : null,
+          colours: measure === "by_build" ? BUILD_COLOURS : null })) }),
+      chartPanel({ id: "signins.players", title: "Every player by", note: "any event in range, so from before sign-ins were sent", measureLabel: "By",
+        measures: [["players_by_device", "Device"], ["players_by_country", "Country"]], forms: ["bars", "pie", "table"],
+        emptyText: "Nobody in this range.",
+        load: staticLoad(({ measure }) => catFrame(d[measure] || [], "key", "players", {
+          by: measure === "players_by_country" ? "country" : undefined, kname: measure === "players_by_country" ? "Country" : "Device",
+          vname: "Players", label: measure === "players_by_device" ? deviceLabel : null })) }),
+      howCounted(notesBlock(d.notes)),
+    ];
+  }
+
   // Invites, on the Social page: GET /v1/invites (attribution is worked out on the server; only counts arrive).
   async function invitesSection() {
     let v;
@@ -3064,7 +3124,7 @@
 
   const PAGE_FNS = () => ({ overview, players, cohorts, eras: erasPage, playtypes: playtypesPage, retention, matches, health,
     ftue: ftuePage, economy: economyPage, social: socialPage, query: queryPage, dashboards: dashboardsPage,
-    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, ...EXTRA_PAGES });
+    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, ...EXTRA_PAGES });
   const EXTRA_PAGES = {};                              // pages in their own file register here (FA_CONSOLE.register)
 
   let renderTicket = 0, shownView = null;

@@ -56,6 +56,10 @@ namespace CosmicShore.Gameplay
             public bool Refuelling;
 
             public bool RunningOut;
+            // The pass that started the last run-out. It stays spent while the rival is still close behind, so a rival
+            // that trails the hull after the run-out cannot start another one; it clears once the rival is in front,
+            // out of range, or a new rival is chosen.
+            public bool PassSpent;
             public Vector3 RunOutTo;
             public float PhaseEndsAt = -1f;
         }
@@ -166,7 +170,9 @@ namespace CosmicShore.Gameplay
         void Retarget(Hunter h, Transform self, float now)
         {
             h.NextRetargetAt = now + Mathf.Max(0.1f, JackstrawSettingsSO.Rung(_settings.aiRetargetSeconds, h.Level));
+            var previous = h.Rival;
             h.Rival = ChooseRival(h, self);
+            if (!ReferenceEquals(previous, h.Rival)) h.PassSpent = false;
             // A fresh miss for the run: a random direction, at up to the rung's radius.
             var d = new Vector3((float)(h.Rng.NextDouble() * 2 - 1), (float)(h.Rng.NextDouble() * 2 - 1),
                                 (float)(h.Rng.NextDouble() * 2 - 1));
@@ -174,7 +180,8 @@ namespace CosmicShore.Gameplay
                          (JackstrawSettingsSO.Rung(_settings.aiMissRadius, h.Level) * (float)h.Rng.NextDouble());
         }
 
-        /// <summary>The pass is over (the rival is close and behind the nose) or the charge has run its time.</summary>
+        /// <summary>A new pass is over (the rival is close and behind the nose, and that pass has not already started a
+        /// run-out) or the charge has run its time.</summary>
         bool ShouldRunOut(Hunter h, Transform self, float now)
         {
             if (JackstrawSettingsSO.Rung(_settings.aiRunOutDistance, h.Level) <= 0f) return false;   // 0 = never
@@ -184,7 +191,10 @@ namespace CosmicShore.Gameplay
             Vector3 to = rivalTf.position - self.position;
             bool passed = to.sqrMagnitude < _settings.aiPassRange * _settings.aiPassRange &&
                           Vector3.Dot(self.forward, to) < 0f;
-            return passed || now >= h.PhaseEndsAt;
+            if (!passed) h.PassSpent = false;
+            bool newPass = passed && !h.PassSpent;
+            if (newPass) h.PassSpent = true;
+            return newPass || now >= h.PhaseEndsAt;
         }
 
         /// <summary>Straight on for the rung's distance, kept inside the heap's ball.</summary>

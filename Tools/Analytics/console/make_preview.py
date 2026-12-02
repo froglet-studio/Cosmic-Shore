@@ -52,6 +52,7 @@ NEW_BUILD_DAYS = 8           # builds this recent send element, the Toybox's ves
 IDENTIFY_DAYS = 25           # builds since 12 Oct re-identify after each Toybox flight (selected_vessel)
 DOMAIN_DAYS = 3              # builds this recent send the match setup (domain, humans_on_*_domain(s), ai_on_*_domain(s))
 VESSELS = ["Squirrel", "Sparrow", "Manta", "Dolphin", "Rhino", "Urchin"]
+SIGNIN_DAYS = 9              # builds this recent send signed_in (the Sign-ins page)
 R67_DAYS = 12                # builds this recent send sessions, score / placement / AI difficulty, quits, errors, invite ids
 DEVICE_SENT_DAYS = 14        # builds this recent send device, os and device_model (older ones: the platform only)
 DIFFICULTIES = ["Easy", "Medium", "Hard"]
@@ -107,6 +108,14 @@ def sample_events(seed=7):
         if r67:
             send(player, "session_started", t, platform, version, session_id=sid,
                  launch_kind="resume" if rng.random() < 0.25 and not first else "cold")
+            if start > now - timedelta(days=SIGNIN_DAYS):       # builds from 2026-12-02 send signed_in
+                if platform == "WebGLPlayer":
+                    sign = ("none", "browser")
+                else:
+                    pick = sum(map(ord, player)) % 10
+                    sign = (("username", "username") if pick < 3 else ("steam", "platform") if pick == 3 and
+                            platform == "WindowsPlayer" else ("anonymous", "guest"))
+                send(player, "signed_in", t, platform, version, provider=sign[0], account_type=sign[1], how="launch")
             if rng.random() < 0.2:
                 kind, frame, scene = rng.choice(FRAMES[:2] if rng.random() < 0.7 else FRAMES)
                 send(player, "client_exception", t + timedelta(seconds=rng.randint(5, 600)), platform, version,
@@ -378,7 +387,7 @@ def snapshot(store, agg):
             get["/v1/social" + q] = V.social(agg, build, days)
             get["/v1/people" + q] = store.people_list(None if build == "all" else build, days)   # searched on the page
             for name, view in (("sessions", V.sessions), ("balance", V.balance), ("quits", V.quits),
-                               ("invites", V.invites), ("errors", V.errors)):       # round 67's pages
+                               ("invites", V.invites), ("errors", V.errors), ("signins", V.signins)):
                 get[f"/v1/{name}" + q] = view(agg, build, days)
     for build in DEVICE_BUILDS:                    # the Device filter, on every page that takes it
         for days in DEVICE_DAYS:
@@ -389,7 +398,8 @@ def snapshot(store, agg):
                 get["/v1/overview" + q] = page
                 for name, view in (("retention", V.retention), ("matches", V.matches), ("sessions", V.sessions),
                                    ("balance", V.balance), ("quits", V.quits), ("invites", V.invites),
-                                   ("errors", V.errors), ("cohorts", V.cohorts), ("freestyle", V.freestyle)):
+                                   ("errors", V.errors), ("signins", V.signins), ("cohorts", V.cohorts),
+                                   ("freestyle", V.freestyle)):
                     get[f"/v1/{name}" + q] = view(agg, build, days, "all", None, device)
                 get["/v1/playtypes" + q] = V.playtypes(agg, build, days, None, device)
                 for name, view in (("audience", V.audience), ("ftue", V.ftue), ("economy", V.economy),

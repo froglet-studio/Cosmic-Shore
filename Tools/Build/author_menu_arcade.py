@@ -1106,6 +1106,10 @@ def build_card(placeholder_art):
         # element's SHAPE (GameCard.GenreShapes, the Codex's and the ability rows' icon), centred; the shape fills 0.95
         # of its sprite, so it is drawn at 0.7 of the slot.
         image_node(slot, f"{key}/Image", "Image", R(size=(GENRE_SHAPE, GENRE_SHAPE)), "TextLight", None, preserve=True)
+        # 2026-12-02 (Shombith: "the elemental icon is wrong it should be the petals"): the HUD's flower, five copies of
+        # the element's petal (KitElementFlower), at the level the player has bought. GameCard draws it in place of the
+        # shape above whenever it is wired, and hides it on a mode with no genre.
+        H.element_flower(slot, f"{key}/Flower", "Flower", H.STRETCH if hasattr(H, "STRETCH") else STRETCH, "Charge")
 
     # On the art: who in the party asked for it (top left) and the favourite star (top right, on a dark disc).
     picks = root.child(N("Picks", "AvatarSpace", R((0, 1), None, (12 + FLOWER + 8, -15), (200, 24), (0, 1))))
@@ -1154,8 +1158,8 @@ def build_card(placeholder_art):
              f"  GenrePetal: {ref(ctx.c('Petal/Image', 'img'))}\n"
              f"  GenrePetalSecondary: {ref(ctx.c('PetalSecondary/Image', 'img'))}\n"
              "  GenreShapes:\n" + "".join(f"  - {K.ref(21300000, g, 3)}\n" for g in GENRE_SHAPES) +
-             "  GenreFlower: {fileID: 0}\n"
-             "  GenreFlowerSecondary: {fileID: 0}\n"
+             f"  GenreFlower: {ref(ctx.c('Petal/Flower', 'flower'))}\n"
+             f"  GenreFlowerSecondary: {ref(ctx.c('PetalSecondary/Flower', 'flower'))}\n"
              f"  AvatarSpace: {ref(ctx.rt('Picks'))}\n"
              f"  ProfileIcons: {K.ref(11400000, PROFILE_ICONS, 2)}\n"
              "  LocalPickBorder: {fileID: 0}\n"
@@ -1877,6 +1881,9 @@ def validate_prefabs(files, guids):
     check_poster(files[prefab_path("ArcadeGameCard")])
     # 2026-10-28: the genre icon is the element's shape (Charge, Mass, Space, Time), never the lone HUD petal.
     _, card = doc_of(files[prefab_path("ArcadeGameCard")], K.FileIds("ArcadeGameCard")("root#card"))
+    # 2026-12-02: the genre mark is the HUD's flower of petals; both flowers are wired on the card.
+    for field in ("GenreFlower", "GenreFlowerSecondary"):
+        assert re.search(rf"^  {field}: \{{fileID: [1-9-]", card, re.M), f"GameCard.{field} is not wired: the card draws no petals"
     shapes = re.search(r"^  GenreShapes:\n((?:  - .*\n)*)", card, re.M)
     assert shapes and re.findall(r"guid: (\w+)", shapes.group(1)) == GENRE_SHAPES, \
         "GameCard.GenreShapes must name the four ElementShapes icons, Charge to Time"
@@ -2135,6 +2142,8 @@ def self_test(current, files, guids):
         "stub names an object missing from KitButtonSmall": prefab_plant(panel, lambda t: re.sub(
             r"(m_CorrespondingSourceObject: \{fileID: )\d+(, guid: " + K.prefab_guid("KitButtonSmall") + ")",
             r"\g<1>4242\2", t, count=1)),
+        "the genre flower unwired (no petals on the card)": prefab_plant(card, lambda t: re.sub(
+            r"(  GenreFlower: )\{fileID: -?\d+\}", r"\1{fileID: 0}", t, count=1)),
         "the card art standing still": prefab_plant(card, lambda t: t.replace(ART_DRIFT_MAT, "0" * 32)),
         "the genre icon back to the petal": prefab_plant(card, lambda t: t.replace(GENRE_SHAPES[0], GENRE_SHAPES[1], 1)),
         "the hull back to a dark render": prefab_plant(card, lambda t: t.replace(HULL_LIT_MAT, ART_DRIFT_MAT)),

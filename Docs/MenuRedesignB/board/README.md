@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev 51 to Rev 159, 264 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796245570-7e91` of **Frogma v2**: Rev 51 to Rev 165, 320 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -171,6 +171,16 @@ Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev
 
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
 
+#### Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account
+
+- [`R160Chooser.dc.html`](R160Chooser.dc.html) - Rev 160 Chooser - Username on top and focused, the providers locked
+- [`R160Create.dc.html`](R160Create.dc.html) - Rev 160 Create - The create-account screen
+- [`R160Taken.dc.html`](R160Taken.dc.html) - Rev 160 Taken - Create account: the username is taken
+- [`R160Account.dc.html`](R160Account.dc.html) - Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime
+- [`R160Save.dc.html`](R160Save.dc.html) - Rev 160 Save - Save this guest pilot to a username
+- [`R160Delete.dc.html`](R160Delete.dc.html) - Rev 160 Delete - Delete account, for a guest too
+- [`R160Notes.dc.html`](R160Notes.dc.html) - Rev 160 - notes: what changed from Rev 158 and what is built
+
 #### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
 
 - [`R159Before.dc.html`](R159Before.dc.html) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
@@ -179,13 +189,13 @@ Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev
 
 #### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
 
-- `R158Chooser.dc.html` (not copied yet) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
-- `R158Window.dc.html` (not copied yet) - Rev 158 Window - Username window over the chooser: sign in or create
-- `R158Wrong.dc.html` (not copied yet) - Rev 158 Wrong - Username window: the password did not match
-- `R158Account.dc.html` (not copied yet) - Rev 158 Account - Settings > Account: the new Username row
-- `R158Save.dc.html` (not copied yet) - Rev 158 Save - Save this pilot to a username, over the Account tab
-- `R158SignOut.dc.html` (not copied yet) - Rev 158 SignOut - Guest sign-out confirm: the game closes
-- `R158Notes.dc.html` (not copied yet) - Rev 158 - notes: what is new against the current UI, and what the build does
+- [`R158Chooser.dc.html`](R158Chooser.dc.html) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
+- [`R158Window.dc.html`](R158Window.dc.html) - Rev 158 Window - Username window over the chooser: sign in or create
+- [`R158Wrong.dc.html`](R158Wrong.dc.html) - Rev 158 Wrong - Username window: the password did not match
+- [`R158Account.dc.html`](R158Account.dc.html) - Rev 158 Account - Settings > Account: the new Username row
+- [`R158Save.dc.html`](R158Save.dc.html) - Rev 158 Save - Save this pilot to a username, over the Account tab
+- [`R158SignOut.dc.html`](R158SignOut.dc.html) - Rev 158 SignOut - Guest sign-out confirm: the game closes
+- [`R158Notes.dc.html`](R158Notes.dc.html) - Rev 158 - notes: what is new against the current UI, and what the build does
 
 #### Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad
 
@@ -472,5 +482,73 @@ Copied on 2026-12-02 from canvas version `1796234697-2c74` of **Frogma v2**: Rev
 - [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
 - [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
 - [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
+
+### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 161 - The Ark's Pilots screen reworked, six ways
+
+- [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
+- [`R161A.dc.html`](R161A.dc.html) - Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks
+- [`R161B.dc.html`](R161B.dc.html) - Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right
+- [`R161C.dc.html`](R161C.dc.html) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
+- [`R161D.dc.html`](R161D.dc.html) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
+- [`R161E.dc.html`](R161E.dc.html) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
+- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right
+- [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
+
+### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)
+
+- [`R165A.dc.html`](R165A.dc.html) - Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game
+- [`R165B.dc.html`](R165B.dc.html) - Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element
+- [`R165C.dc.html`](R165C.dc.html) - Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set
+- [`R165D.dc.html`](R165D.dc.html) - Rev 165 D - Hub, briefing card: description, vessel and element under the live preview
+- [`R165E.dc.html`](R165E.dc.html) - Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)
+- [`R165F.dc.html`](R165F.dc.html) - Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind
+- [`R165Notes.dc.html`](R165Notes.dc.html) - Rev 165 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways
+
+- [`R164AArcade.dc.html`](R164AArcade.dc.html) - Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164AArena.dc.html`](R164AArena.dc.html) - Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164BArcade.dc.html`](R164BArcade.dc.html) - Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164BArena.dc.html`](R164BArena.dc.html) - Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164CArcade.dc.html`](R164CArcade.dc.html) - Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive
+- [`R164CArena.dc.html`](R164CArena.dc.html) - Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive
+- [`R164DArcade.dc.html`](R164DArcade.dc.html) - Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164DArena.dc.html`](R164DArena.dc.html) - Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164EArcade.dc.html`](R164EArcade.dc.html) - Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164EArena.dc.html`](R164EArena.dc.html) - Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164FArcade.dc.html`](R164FArcade.dc.html) - Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164FArena.dc.html`](R164FArena.dc.html) - Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164Notes.dc.html`](R164Notes.dc.html) - Rev 164 - notes: what was asked, what changed, the style guide
+
+#### Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card
+
+- [`R163AArcade.dc.html`](R163AArcade.dc.html) - Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163AArena.dc.html`](R163AArena.dc.html) - Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163BArcade.dc.html`](R163BArcade.dc.html) - Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163BArena.dc.html`](R163BArena.dc.html) - Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163CArcade.dc.html`](R163CArcade.dc.html) - Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163CArena.dc.html`](R163CArena.dc.html) - Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163DArcade.dc.html`](R163DArcade.dc.html) - Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163DArena.dc.html`](R163DArena.dc.html) - Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163EArcade.dc.html`](R163EArcade.dc.html) - Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163EArena.dc.html`](R163EArena.dc.html) - Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163FArcade.dc.html`](R163FArcade.dc.html) - Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163FArena.dc.html`](R163FArena.dc.html) - Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163Notes.dc.html`](R163Notes.dc.html) - Rev 163 - notes: what was asked, the six, what it changes
+
+#### Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways
+
+- [`R162Compare.dc.html`](R162Compare.dc.html) - Rev 162 - the AI seat set-up of all six, side by side
+- [`R162A.dc.html`](R162A.dc.html) - Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive
+- [`R162B.dc.html`](R162B.dc.html) - Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive
+- [`R162C.dc.html`](R162C.dc.html) - Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive
+- [`R162D.dc.html`](R162D.dc.html) - Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive
+- [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
+- [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
+- [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
 
 <!-- frogma.py readme: end -->

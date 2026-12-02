@@ -19,8 +19,10 @@ namespace CosmicShore.UI
     /// domain tiles always used (Add AI, a domain pick, a kick), so the network and the placement rules
     /// stay in one place.</para>
     ///
-    /// <para>Teams: a seat's team stepper changes it with left / right (yours, or an AI's for the host).
-    /// A new AI joins the team with the fewest pilots - the modal decides which that is.</para>
+    /// <para>Rev 164 (section 259): the lineup draws the pilots and ONE open seat after them, as wide as the
+    /// row allows, and a press on a pilot picks that seat for the card under the lineup
+    /// (<see cref="ConfigureSeatCard"/>), which moves it between teams. A new AI joins the team with the fewest
+    /// pilots - the modal decides which that is.</para>
     /// </summary>
     [AddComponentMenu("Cosmic Shore/UI Kit/Configure Seat Lineup")]
     public class ConfigureSeatLineup : MonoBehaviour
@@ -56,11 +58,11 @@ namespace CosmicShore.UI
         [Tooltip("The pedestals, left to right. A card that seats fewer pilots hides the rest.")]
         [SerializeField] private ConfigureSeatPedestal[] pedestals = { };
 
-        [Header("Add AI")]
-        [Tooltip("The ADD AI PILOT prompt under the lineup (gamepad X).")]
-        [SerializeField] private Button addAiButton;
-        [Tooltip("The prompt's group: shown while an AI may be added.")]
-        [SerializeField] private CanvasGroup addAiGroup;
+        [Header("Layout")]
+        [Tooltip("The gap between two seats (canvas units).")]
+        [SerializeField] private float seatGap = 6f;
+        [Tooltip("The widest a seat is drawn: a lobby of two does not spread across the whole row.")]
+        [SerializeField] private float maxSeatWidth = 150f;
 
         [Header("AI portraits")]
         [Tooltip("The AI roster (MainAIProfileList). An AI seat shows one of its portraits, the same one for " +
@@ -87,14 +89,9 @@ namespace CosmicShore.UI
         [SerializeField] private string openName = "Open";
         [Tooltip("An open seat's line. {n} is its seat number.")]
         [SerializeField] private string seatLine = "Seat {n}";
-        [Tooltip("The team names, in the order Jade, Ruby, Gold.")]
-        [SerializeField] private string[] teamNames = { "Jade", "Ruby", "Gold" };
 
-        /// <summary>The ADD AI PILOT prompt, an open pedestal or gamepad X.</summary>
+        /// <summary>The open pedestal, or gamepad X.</summary>
         public event Action OnAddAiRequested;
-
-        /// <summary>A seat's team stepper moved: (the seat's index in the last <see cref="Show"/>, -1 or +1).</summary>
-        public event Action<int, int> OnTeamStepRequested;
 
         /// <summary>The ✕ on an AI seat: (that AI's placement ordinal).</summary>
         public event Action<int> OnKickRequested;
@@ -110,13 +107,11 @@ namespace CosmicShore.UI
         void Awake()
         {
             _seatDifficulty = new AIDifficulty[pedestals.Length];
-            if (addAiButton) addAiButton.onClick.AddListener(RequestAddAi);
             for (int i = 0; i < pedestals.Length; i++)
             {
                 if (!pedestals[i]) continue;
                 int index = i;
                 pedestals[i].OnOpenPressed += RequestAddAi;
-                pedestals[i].OnTeamStep += dir => OnTeamStepRequested?.Invoke(index, dir);
                 pedestals[i].OnKick += ordinal => OnKickRequested?.Invoke(ordinal);
                 pedestals[i].OnPicked += () => OnSeatPicked?.Invoke(index);
             }
@@ -124,12 +119,10 @@ namespace CosmicShore.UI
 
         void Update()
         {
-            // X adds an AI, as the prompt says - never while the preview holds the stick (the pad is the
-            // vessel's then) and never while the lineup is faded or the prompt is down.
+            // X adds an AI - never while the preview holds the stick (the pad is the vessel's then).
             if (!_canAddAi || ModePreviewWindow.AnyHasFocus) return;
             var pad = Gamepad.current;
             if (pad == null || !pad.buttonWest.wasPressedThisFrame) return;
-            if (addAiGroup && !addAiGroup.interactable) return;
             RequestAddAi();
         }
 
@@ -149,32 +142,30 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Draw the roster: <paramref name="seats"/> in order, then open seats up to <paramref name="seatCount"/>
-        /// (the match's seats). <paramref name="canAddAi"/>: this pilot may add one (the host, with a seat free).
-        /// <paramref name="showTeams"/>: the card has teams to step through (a one-team card hides the steppers).
+        /// Draw the roster: <paramref name="seats"/> in order, then one open seat while <paramref name="canAddAi"/>
+        /// (the host, with a seat free in the match's <paramref name="seatCount"/>).
         /// </summary>
-        public void Show(IReadOnlyList<Seat> seats, int seatCount, bool canAddAi, bool showTeams = true)
+        public void Show(IReadOnlyList<Seat> seats, int seatCount, bool canAddAi)
         {
             _canAddAi = canAddAi && seats.Count < seatCount;
-            if (addAiGroup) KitVisibility.SetShown(addAiGroup, _canAddAi);
-            if (addAiButton) addAiButton.interactable = _canAddAi;
 
-            int shown = Mathf.Min(seatCount, pedestals.Length);
+            int shown = Mathf.Min(seats.Count + (_canAddAi ? 1 : 0), pedestals.Length);
+            float row = ((RectTransform)transform).rect.width;
+            float width = shown > 0 ? Mathf.Min(maxSeatWidth, (row - seatGap * (shown - 1)) / shown) : 0f;
             for (int i = 0; i < pedestals.Length; i++)
             {
                 var p = pedestals[i];
                 if (!p) continue;
                 if (i >= shown) { p.Hide(); continue; }
+                ((RectTransform)p.transform).SetInsetAndSizeFromParentEdge(RectTransform.Edge.Left, i * (width + seatGap), width);
 
                 if (i < seats.Count)
                 {
                     var s = seats[i];
                     bool ai = s.Kind == SeatKind.Ai;
                     if (i < _seatDifficulty.Length) _seatDifficulty[i] = ai ? s.Difficulty : 0;
-                    p.ShowPilot(ai ? aiName : s.Name, ai ? AiPortrait(s.AiOrdinal) : s.Avatar, s.Domain,
-                                TeamName(s.Domain), ai ? AiStatus(s.Difficulty) : HumanStatus(s), ai, s.IsLocal,
-                                s.CanChangeTeam && showTeams, s.CanKick, s.AiOrdinal);
-                    p.SetTeamShown(showTeams);
+                    p.ShowPilot(SeatName(s), ai ? AiPortrait(s.AiOrdinal) : s.Avatar, s.Domain, SeatStatus(s), ai,
+                                s.CanKick, s.AiOrdinal);
                     p.SetVessel(s.Hull, s.CanPickVessel, s.EditingVessel);
                 }
                 else
@@ -183,6 +174,12 @@ namespace CosmicShore.UI
                 }
             }
         }
+
+        /// <summary>The name a seat is drawn with (an AI seat names no pilot: the match draws its own).</summary>
+        public string SeatName(Seat s) => s.Kind == SeatKind.Ai ? aiName : s.Name;
+
+        /// <summary>The line under a seat's name: host, you, or how the AI flies.</summary>
+        public string SeatStatus(Seat s) => s.Kind == SeatKind.Ai ? AiStatus(s.Difficulty) : HumanStatus(s);
 
         string HumanStatus(Seat s) => s.IsHost ? hostLine : s.IsLocal ? youLine : pilotLine;
 
@@ -197,12 +194,6 @@ namespace CosmicShore.UI
             int i = (int)d - 1;
             string name = difficultyNames != null && i >= 0 && i < difficultyNames.Length ? difficultyNames[i] : string.Empty;
             return TemplateText.Fill(aiDifficultyLine, "difficulty", name);
-        }
-
-        string TeamName(Domains domain)
-        {
-            int i = domain switch { Domains.Jade => 0, Domains.Ruby => 1, Domains.Gold => 2, _ => -1 };
-            return teamNames != null && i >= 0 && i < teamNames.Length ? teamNames[i] : string.Empty;
         }
 
         /// <summary>A stable portrait for an AI seat: the same seat shows the same face while the lobby is open.</summary>
