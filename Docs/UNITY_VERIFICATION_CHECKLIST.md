@@ -154,6 +154,18 @@ assertions, negative control caught). Not run: the NUnit suite (`MissionFrenzyRu
       Profiler at the tick); populations stay at or under each species' MaxLivePopulation.
 - [ ] Freestyle (Toybox) after leaving a voyage: nucleus authored colours, the old fauna cadence, whole-cell Frenzy.
 
+### 🔴 The Pilots tab as the line-up, Rev 161 C (`claude/project-thread-ab2b1d`, 2026-12-02, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 256. Compiled with `unity_refcompile` only (0 errors in changed files; the other 31 are
+packages the cloud session cannot fetch); never opened in Unity. Replaces the facts column, the crew cards and Read lore below.
+- [ ] Ark > PILOTS: the shown pilot's scene fills the screen, dimmed; seven portraits stand in a row, the shown pilot big in the middle, three either side smaller and fainter; nothing overlaps the tab row.
+- [ ] Press a side portrait, or < / > at the edges: that pilot comes to the middle, the scene and the line under them change; the row wraps past the last pilot. With fewer than seven pilots each shows once.
+- [ ] A side portrait of a pilot thinking of leaving has a red dot; the shown one's morale bar and band turn red and "Thinking of leaving" shows under them.
+- [ ] Under the row: name · faction · class, "Sees ...", Squad and Morale read clearly; no Read lore button anywhere.
+- [ ] Give to a seat replaces the facts with the active squad's three seats; Cancel and B go back. Full profile opens the profile page (the lore is there).
+- [ ] Foot: "N thinking of leaving" and "N asking for a bunk" only when non-zero; Crew morale opens the morale page and Back returns.
+- [ ] Gamepad: the portraits, < >, Give to a seat, Full profile and Crew morale are all reachable; 16:9, 19.5:9 and 4:3 fit.
+
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
 `Docs/MENU_REDESIGN_B.md` 248. Compiled with `unity_refcompile` only (0 errors in changed files; the other 30 are
@@ -28925,3 +28937,15 @@ no EditMode run, nothing played, the saving not measured.
       vessel takes no hit from nothing.
 - [ ] Profiler or a Release capture of the menu's start: `ImpactorBase.OnTriggerEnter` is no longer called thousands of
       times in one of the first frames.
+
+## Web Toybox analytics and the signed_in event (2026-12-02, #2525 via analytics-and-backend)
+
+The browser Toybox now asks the privacy question and, once the player is old enough and agrees, sends to Froglet
+Analytics only (no UGS sink) as `web_<install id>`. Every build sends `signed_in` (provider, account_type, how) once
+per player id per session, for the console's Sign-ins page. `unity_refcompile`: 0 errors in the changed files (the
+player config's other errors are packages this cloud sandbox cannot fetch). Not run in Unity.
+- [ ] WebGL Toybox build: the privacy overlay shows on first load; after agreeing, events reach the analytics server as `web_...` with `signed_in` provider `none`, account_type `browser`.
+- [ ] WebGL Toybox: declining (or answering under 13) sends nothing.
+- [ ] Editor, guest sign-in: one `signed_in` with provider `anonymous`, account_type `guest`, how `launch`.
+- [ ] Username sign-in, then switch to another account in the same session: a second `signed_in` with how `switch`.
+- [ ] The console's Sign-ins page shows the new rows.

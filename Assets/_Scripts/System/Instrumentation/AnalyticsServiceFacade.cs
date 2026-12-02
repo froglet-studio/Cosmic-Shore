@@ -112,6 +112,7 @@ namespace CosmicShore.Core
         int _consecutiveLosses;
         int _droppedEvents;
         bool _warnedNotCollecting;
+        string _signedInRecordedFor; // the player id signed_in last went out for this session (null: none yet)
 
         /// <summary>The vessels flown in the current Freestyle (Toybox) stretch - see <see cref="FreestyleVesselLog"/>.</summary>
         readonly FreestyleVesselLog _freestyleVessels = new();
@@ -203,7 +204,8 @@ namespace CosmicShore.Core
             _liveInstance?.Unsubscribe();
             _liveInstance = this;
 
-            _sinks.Add(new UgsAnalyticsSink(Log));
+            if (!WebToybox.IsBuild) // the browser Toybox has no UGS sign-in: our own server only (WEBGL_TOYBOX.md 2)
+                _sinks.Add(new UgsAnalyticsSink(Log));
 
             // Our own analytics server (Tools/Analytics/server/). The asset ships pointed at the
             // server; nothing is filled in by hand.
@@ -376,6 +378,9 @@ namespace CosmicShore.Core
             var network = NetworkData;
             if (network != null && network.IsOnline && !_isConnected)
                 HandleNetworkFound();
+
+            if (WebToybox.IsBuild) // raises no sign-in: a visitor who consented collects from the start
+                StartCollectionIfReady();
         }
 
         #region Consent & collection lifecycle
@@ -461,6 +466,7 @@ namespace CosmicShore.Core
             _signedIn = true;
             TryWireUiActions();
             TryWireProfileRefresh();
+            if (_collecting) { IdentifyPlayer(); MaybeRecordSignedInAsync().Forget(); return; } // a new player id
             StartCollectionIfReady();
         }
 
@@ -482,13 +488,14 @@ namespace CosmicShore.Core
 
         void StartCollectionIfReady()
         {
-            if (_collecting || !_signedIn || !_isConnected)
+            bool web = WebToybox.IsBuild;
+            if (_collecting || (!web && !_signedIn) || !_isConnected)
                 return;
             // Opt-in: collect only for an age-eligible player who explicitly granted.
             // Undecided / under-13 / declined all read false here.
             if (!AgeEligible || !ConsentGranted)
                 return;
-            if (UnityServices.State != ServicesInitializationState.Initialized)
+            if (!web && UnityServices.State != ServicesInitializationState.Initialized)
                 return;
 
             foreach (var sink in _sinks)
@@ -503,6 +510,19 @@ namespace CosmicShore.Core
             // After the identify: the Froglet sink drops events until it knows who the player is.
             MaybeRecordSessionStarted();
             MaybeRecordFirstLaunch();
+            MaybeRecordSignedInAsync().Forget();
+        }
+
+        /// <summary>signed_in, once per player id per session (AnalyticsSignIn).</summary>
+        async UniTaskVoid MaybeRecordSignedInAsync()
+        {
+            string id = _collecting ? ResolveDistinctId() : null;
+            if (string.IsNullOrEmpty(id) || id == _signedInRecordedFor) return;
+            string how = _signedInRecordedFor == null ? AnalyticsSignIn.HowLaunch : AnalyticsSignIn.HowSwitch;
+            _signedInRecordedFor = id;
+            var (provider, accountType) = await AnalyticsSignIn.ResolveAsync();
+            if (_collecting && ResolveDistinctId() == id)
+                RecordEvent(UGSKeys.EventSignedIn, AnalyticsSignIn.BuildParameters(provider, accountType, how));
         }
 
         void StopCollection()
@@ -634,6 +654,8 @@ namespace CosmicShore.Core
         /// </summary>
         string ResolveDistinctId()
         {
+            if (WebToybox.IsBuild) // no UGS player: web_<install id>
+                return AnalyticsSignIn.BrowserDistinctId(FrogletAnalyticsSink.InstallId);
             try
             {
                 if (AuthData != null && !string.IsNullOrEmpty(AuthData.PlayerId))
