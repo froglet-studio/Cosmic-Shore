@@ -453,7 +453,8 @@ namespace CosmicShore.Gameplay
                     SessionProperties = sessionProperties
                 }.WithRelayNetwork(region);
                 return Policy.ExecuteAsync("match:create",
-                    async () => await MultiplayerService.Instance.CreateSessionAsync(sessionOpts).AsMainThread());
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await MultiplayerService.Instance.CreateSessionAsync(sessionOpts).AsMainThread()));
             }, "match:create");
             gameData.ActiveSession = session;
 
@@ -472,7 +473,8 @@ namespace CosmicShore.Gameplay
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[MultiplayerSetup] Joining session {sessionId}");
             gameData.ActiveSession = await Policy.ExecuteAsync($"match:join:{sessionId}",
-                async () => await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, joinOpts).AsMainThread());
+                () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                    async () => await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, joinOpts).AsMainThread()));
         }
 
         // --------------------------

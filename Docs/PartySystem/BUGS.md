@@ -59,6 +59,8 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
+| B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
+| B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -2161,6 +2163,80 @@ RepublishLocalIdentity error ... RateLimitExceeded", in Gradi's 25 Oct solo log 
 back-off; held by `LobbyPropertyWriterRetryTests` (3; the retry test fails with the old code). The other
 writes through it (joined party, invite clear) had no per-tick fallback and gain the most.
 
+**The SDK's own reads collide with each other (measured 2026-12-01; the red console in a development build).**
+Seen in the four-player harness run `r1201c` (`win_mp1e79`, four built players on one PC, Breakwater after Skim
+Race), player `join3`, 15:01:41.332Z: one `[Multiplayer]: Unity.Services.Lobbies.LobbyServiceException:
+request_rate_limited ---> ... (429) HTTP/1.1 429 Too Many Requests`, logged by the SDK as an exception. In a
+development build that opens Unity's error console over half the screen (Yash's screenshot, 20:35 IST).
+
+- **Whose call.** None of ours. The bottom of the trace is `LobbyChannel.HandleLobbyChanges` → `ProcessEvent` →
+  `WrappedLobbyService.GetLobbyAsync`: the SDK re-reads a lobby itself when a change event's version is not the
+  one after its cached lobby (`LobbyChannel.cs:202`). It also reads once right after it subscribes to a lobby's
+  events, in every create and join (`LobbyHandler.SubscribeToLobbyEventsAsync`, `LobbyHandler.cs:891`). Neither
+  read passes `LobbyReadPacer`, and nothing spaces them from each other.
+- **Why then.** All four players booted in the same second, each found no presence lobby (`Presence query: 0
+  lobbies`) and made its own; three then migrated into the fourth's (`QSJ7...`) at 15:01:40.86, 41.12 and 41.21.
+  `join3` was the last: the lobby's version had moved twice in the 350 ms before its join returned, so the first
+  change event it received skipped a version and the SDK re-read, in the same second as its own read after
+  subscribing. UGS allows one GET per second per player.
+- **What it costs.** Nothing a player sees. The SDK catches the 429 on its event task, logs it and drops that one
+  event; the read it collided with had already brought the lobby up to date, and `join3` converged, joined the
+  party, played Breakwater and returned (`PASS` on all four). One failure, not a retry loop: the wall of red is one
+  exception whose async stack repeats the same `HttpClient` frames at every await (26 lines name
+  `Lobbies.Http.HttpClient`, about 700 lines in all).
+- **Test artefact or real.** The frequency is the harness's: four boots in one second is what makes three joins
+  land on one lobby within 350 ms. On a player's machine it needs somebody else to join or leave the presence
+  lobby in the half second around their own join, and then it is invisible: a release build has no error console.
+- **What changed.** No request of ours was at fault, so no request changed. The failure was invisible to the record
+  (`429s 0`) and shown as a fault it is not, so `BenignLobbyLogFilter` now reads this one shape
+  (`UgsRequestPolicy.IsSdkLobbyRereadRateLimited`: the rate-limit words AND the `LobbyChannel` / `ProcessEvent`
+  frame), counts it as `UgsRequestCounter.RateLimited` and shows one warning line, `[Lobby SDK] Rate-limited (HTTP
+  429) on the SDK's own lobby re-read ...`, as a refused read of ours is shown. The SDK's re-read failing for any
+  other reason, and every 429 on a request of ours, are untouched. Editor and development builds only, like the rest
+  of the filter.
+- **Held by** `UgsRequestPolicyTests`: `SdkLobbyRereadRateLimited_MatchesOnlyTheSdkEventReadRefusedWith429`,
+  `LobbyLogFilter_TurnsTheSdkRereadRateLimitIntoOneCountedWarning`, `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`
+  (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
+  run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
+  editor's Test Runner.
+- **Also in that run, not changed.** One player in each of the first four games had its party create refused once
+  (`[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in: LobbyHandler.CreateLobbyAsync`,
+  retried by the policy after about 0.9 s and created). A boot makes two lobby creates, presence then party; why a
+  second create is refused in one boot of four is not known from these logs (four players behind one address is
+  the first suspect). And `join3` of the Skim Race and Spearline games each had one refused read of ours 3 to 6 s
+  after its presence lobby came up, while its party create was in flight (`Rate limited during refresh - backing
+  off`, a warning, counted, the tick backs off 3 s): most likely a paced read of ours in the same second as one of
+  the SDK's (fixed in the next item).
+  Totals for the 16 player boots read: 1 SDK re-read refused, 2 reads of ours refused, 4 party creates refused once.
+- **Third fix, for the reads of ours next to the SDK's (2026-12-01).** The pacer spaced our reads from each other
+  and knew nothing of the SDK's. The SDK reads a lobby inside every session create and join (after it subscribes),
+  then saves to it twice on the way out, and a change event that skips a version makes it read again. Now:
+  - every session create and join of ours runs through `LobbyReadPacer.DuringSdkSessionCallAsync` (presence create
+    and both presence joins, party create and join, match create and join), inside the delegate handed to
+    `UgsRequestPolicy.ExecuteAsync`, so each attempt is marked;
+  - while one is in flight the refresh tick skips its two optional polls, the presence read and the party session
+    read (`LobbyReadPacer.IsSdkSessionCallInFlight`), and works from the lobbies as last read and as the SDK's
+    events keep them. The converge query, the party sync and the publish still run;
+  - the call's end claims the read slot, so our next read of any kind goes out no sooner than 1.05 s after it;
+  - nothing WAITS on a call in flight (a join can stay pending for good, B51), and a call that never ends stops
+    counting after `MAX_SDK_CALL_SECONDS` (8 s). The Play-start reset forgets calls the last Play left pending.
+  A read something waits on (the read before a write, the reconcile after a leave) is not skipped; it can still
+  share a second with the SDK's read and is retried by the policy as before.
+  **Cost:** the first read after a create or join can wait up to 1.05 s longer, which includes the joined-party
+  write a guest makes right after its join.
+  **Held by** `PartyRefreshRecoveryTests`: `ReadPacer_ASessionCallInFlightIsSeen_AndItsEndClaimsTheReadSlot`,
+  `ReadPacer_ASessionCallThatNeverEnds_StopsCountingAtItsLimit_AndANewPlayForgetsIt`,
+  `ReadPacer_DuringSdkSessionCall_MarksTheCallUntilItReturnsOrThrows`, and the gate
+  `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it scans the runtime source for an unmarked
+  `CreateSessionAsync` / `JoinSessionByIdAsync`; `TheSessionCallGate_FindsAnUnmarkedCall` is its negative
+  control). The tick's two lines have no test of their own. This does nothing for the SDK's two own reads
+  colliding (the item above), and nothing for the party creates refused at boot.
+- **Hand test.** A development build (or the harness), four players started together: no red console for a lobby
+  rate limit; if the collision happens the log has the one `[Lobby SDK] Rate-limited` warning and `net_logs.py show`
+  counts it (`429s 1 (console 1)`). For the third fix: no `Rate limited during refresh - backing off` in the first
+  ten seconds of any boot (2 of 16 boots had one on 2026-12-01), and each joiner still reaches "in the party as a
+  client" and "the host counted everyone" in about the time it took before (5 to 7 s after JOIN in `r1201c`).
+
 ## B32 — After a guest leaves mid-match, the host sits in `Reconnecting` for the rest of the session 🟡 (observed 2026-10-16; root-caused & fixed 2026-10-17; needs a two-machine retest)
 
 **Seen in.** Same log as B31. ys1 joined Caleb's party (client 1 approved at 72 s), both pressed Ready in
@@ -2933,3 +3009,76 @@ rejoin held: host `clientLeft` -> `leaverToAI` -> `clientApproved 2 rejoin` -> `
 `rejoinedRunningTurn 344.8s in`, flying with no intro and no READY, stats intact, one `readyGate` press on the host for
 the whole match. Stays 🟡: input by hand, the match's end and a multi-turn mode (does the rejoiner get READY for the
 next turn?) are not checked; the checklist entry has the detail.
+
+### B45 on the return to the menu, Release builds (2026-12-01): four players stay together
+
+The four-player failure of 2026-11-22 above was measured on the editor-made build in `Builds/Windows64`. Until
+`56b9ada61e` (2026-11-27) a development build made without `-il2cppRelease` was compiled IL2CPP **Debug**
+(`GameAssembly.dll` 1.26 GB against 511 MB), and a Debug player runs the menu at 8-19 s a frame: the bisect of
+2026-11-27 passed every commit from `4cc6f120c6` to `1e790e7f` as a Release build and failed the Debug build of the
+same commit. Whether the 22 Nov build was Debug was not checked at the time (its files are gone); the note of that day
+records "the built player is about four times slower than the editor, not explained".
+
+Re-run with four built **Release** players on one PC, Bloomrush match then return
+(`mp_auto.py run --players 4 --extra "-csMpLaunch Bloomrush -csMpPartyLog -timestamps"`):
+
+| Build | Result | Host: return pressed to back on the menu | Frames of 3 s or more |
+|---|---|---|---|
+| Ys-bleeding-edge `5c5affcecf` (`win_lavays1127`), run b | PASS, party together 20 s after the return | 3.6 s | none, any player |
+| Ys-bleeding-edge `5c5affcecf`, run c | PASS | 5.7 s | none |
+| bleeding-edge `1d24d23c13` (`win_lavabe1127`) | PASS | 5.6 s | none |
+| Ys-bleeding-edge `5c5affcecf`, run a | FAIL before the match: B51, the joiners never finished joining | - | none |
+
+So on a Release build the return no longer drops anyone on this PC, and the two branches behave the same. The only
+"Host disconnected" in these logs is the host quitting after its own PASS. **Read with care:** one PC, a 10 s turn, so
+few prisms are alive at the return, and B45's other half (the frame grows with the prisms alive; Garrett's 82.6 s
+frame in a Maelstrom swap) is not exercised by this run. B45 and B36 stay open until a long match on two or more
+machines returns cleanly.
+
+## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
+
+Run a of the table above. Timeline (UTC, 2026-11-30): all four players created their solo party at 19:43:21-35, three
+of them after one or two `request_rate_limited` answers to `party:create`. The three joiners pressed Join at
+19:43:37.756, .767 and .792. Each shut its NetworkManager down, left its own session by 19:43:38.9 and called
+`HostConnectionService.JoinPartyDirectAsync` -> `PartySessionService.JoinByIdAsync`. The host logged
+`Member joined` for all three at 19:43:39.4-41.4, so the lobby join reached UGS. No joiner ever logged
+`Joined party session`: the await never came back, with no exception and no retry, until the harness's 360 s limit.
+The host logged one `Curl error 28: Operation timed out after 10000 milliseconds` at 19:43:53. The next run,
+7 minutes later with the same build and the same simultaneous presses, joined in 5.6 s.
+
+Not known: which step inside the SDK's join stayed pending (the Relay join or the Netcode client start), and whether
+the rate limiting a few seconds earlier matters. What is certain is the missing limit: a pilot in this state sees a
+join that never ends and never fails. Logs: session scratchpad `mp/r1201/ys4_a` (not in the repo).
+
+**Time limit added 2026-12-01.** `UgsRequestPolicy.WithDeadlineAsync` runs one call under a limit, and
+`PartySessionService.JoinByIdAsync` puts the SDK's join inside it (`UgsRequestPolicySettings.joinTimeoutSeconds`, 30 s
+by default, on `HostConnectionDataSO`; 0 switches it off). Every join goes through that method: the direct Join, the
+invite accept and a spectate. At the limit:
+- the join fails with `UgsCallTimedOutException`, classified Fatal so the policy does not retry it (a second join would
+  run beside the one still pending in the SDK);
+- `StaleLobbyMembership` removes the pilot from the lobby the SDK did join, as after any failed join;
+- `PartyInviteController` bounces to the solo menu with the authored `joinFailedToast` (the same sentence the
+  never-connected and never-ready bounces showed from five string literals, now one field);
+- if the SDK's join answers later after all, the session nobody holds is left (`LeaveLateJoin`).
+
+Proof so far: `UgsRequestPolicyTests` 82 of 82 in the open editor (8 new `Deadline_*` tests: answer at once, answer in
+time, no answer, late result, late failure, no limit, not retried, the default), and 185 of 186 across eleven party
+fixtures; the one failure, `PresencePushTests.Update_PollsOnlyOnTheSafetyTick_InAnyScene`, is in presence polling,
+which this change does not touch, and is not explained. **Not proven:** the limit firing in a real hung join. The
+hang came once in four runs and cannot be made on demand, and no player build carries the change yet. Why the SDK's
+join stays pending is still not known. Stays 🟡 until a built four-player run shows either no hang or the bounce.
+
+## B52 - editor host + built guest: the guest never gets the scene's network objects (2026-11-22, open)
+
+Seen every time the editor hosts and a built player joins and a match launches: 22 Nov (`b45guest2/3`), 26 Nov
+(`ed1126b/c/d`) and 27 Nov with a Release guest built from the editor's own commit (`5c5affcecf`, `ed1127r`). The
+guest logs `[Netcode] NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!`
+twice at the scene load (the host receives the same line from client 1), then `[Deferred OnSpawn]` timeouts for
+messages addressed to objects 6, 7 and 12. On 26 Nov the guest also logged size mismatches (64/58 and 137/121).
+The party, the launch, the return to the menu and a second Play all work on the host's side.
+
+Ruled out: a Debug-compiled guest (the Release guest does the same), a commit mismatch, and the `GlobalObjectIdHash`
+values of the scene file (they match the scene, 26 Nov). Never seen between two built players (the four-player runs
+above log 0 such lines) or between the editor and an MPPM virtual player. Not known: which two in-scene objects,
+and why the editor's hash for them differs from the player's. It blocks only editor + exe testing, which is how a
+session checks a multiplayer change without two builds.

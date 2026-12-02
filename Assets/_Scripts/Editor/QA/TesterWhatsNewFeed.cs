@@ -21,6 +21,17 @@ namespace CosmicShore.Editor.QA
         Tools = 3,
     }
 
+    /// <summary>Whether a change is in the tester's checkout (the "In your copy" / "Pull to get this" label).</summary>
+    public enum TesterCopy
+    {
+        /// <summary>Not worked out (no checkout, or git could not answer): the card shows no label.</summary>
+        Unknown = 0,
+        /// <summary>HEAD already has it: what the card describes is in the editor now.</summary>
+        Have = 1,
+        /// <summary>Only on GitHub: pull (or update from bleeding-edge) to get it.</summary>
+        Missing = 2,
+    }
+
     /// <summary>One merge into bleeding-edge, as a tester reads it.</summary>
     public sealed class TesterChange
     {
@@ -42,6 +53,8 @@ namespace CosmicShore.Editor.QA
         /// <summary>The pull request number, or 0 for a direct push.</summary>
         public int Pr;
         public int Files;
+        /// <summary>Whether the tester's checkout has it (<see cref="TesterWhatsNewFeed.MarkCopy"/>).</summary>
+        public TesterCopy Copy;
 
         public bool IsEssential => Kind == TesterChangeKind.Feature || Kind == TesterChangeKind.Tuning;
         public DateTime LocalTime => DateTimeOffset.FromUnixTimeSeconds(Time).LocalDateTime;
@@ -69,6 +82,33 @@ namespace CosmicShore.Editor.QA
             "log", Branch, "--first-parent", "-m", "--name-only", "--since=" + days + ".days.ago",
             "--format=%x1d%H%x1f%ct%x1f%an%x1f%s%x1f%b%x1e",
         };
+
+        /// <summary>
+        /// Every commit bleeding-edge has that the checkout lacks, each with its parents: what
+        /// <see cref="MarkCopy"/> reads. One call, however long the feed.
+        /// </summary>
+        public static readonly string[] MissingArguments = { "rev-list", "--parents", "HEAD.." + Branch };
+
+        /// <summary>
+        /// Sets <see cref="TesterChange.Copy"/> on every change from the output of <see cref="MissingArguments"/>.
+        /// A change is in the copy when its commit is reachable from HEAD, or, for a merge, when the pull request it
+        /// merged is (the tester merged the branch itself, not bleeding-edge): the content is there either way.
+        /// </summary>
+        public static void MarkCopy(IEnumerable<TesterChange> changes, string revList)
+        {
+            var missing = new Dictionary<string, string[]>(StringComparer.Ordinal);
+            foreach (var line in (revList ?? "").Replace("\r", "").Split('\n'))
+            {
+                var parts = line.Trim().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length > 0) missing[parts[0]] = parts;
+            }
+            foreach (var c in changes)
+            {
+                if (!missing.TryGetValue(c.Sha, out var parts)) { c.Copy = TesterCopy.Have; continue; }
+                bool branchIn = parts.Length > 2 && !missing.ContainsKey(parts[2]);
+                c.Copy = branchIn ? TesterCopy.Have : TesterCopy.Missing;
+            }
+        }
 
         static readonly Regex PrMerge = new(@"^Merge pull request #(\d+) from ", RegexOptions.Compiled);
         static readonly Regex LocalPrMerge = new(@"^Merge PR #(\d+):\s*(.*)$", RegexOptions.Compiled);

@@ -3,6 +3,10 @@
 > **Flown by the Tiger Moth since 2026-10-29**, when it replaced the Butterfly (`R_VesselActions/TIGER_MOTH.md`): the
 > same airframe, dust and modes. "Butterfly" below
 > means that airframe.
+>
+> **2026-12-01: the fun pass and the petal bank** (sections "Fun pass" and "The petal bank" below). The dust takes
+> only petals a rival holds, and at I1 nobody held any: the mode now lays a bank of elemental crystals that grow
+> back, and an AI hunts rivals who hold petals and banks a crystal when none does.
 
 The Butterfly's **CHARGE** game — a dust duel. The Butterfly carries no gun; its one weapon is the
 **Scale Dust**, a capsule that hangs **below** the hull while it is in Dust mode. So a rival is hit
@@ -22,9 +26,9 @@ It is one of the Butterfly's four element games, one per element and one per gen
 | Metric | `ScoringMetric.CombatPoints` (8) — **reused** |
 | Rule | `DustupScoringRuleSO` — a dusting (`CombatHitClass.Strike`) is 1 point, every other class 0 |
 | Turn monitor | `DustupPointTurnMonitor : CombatPointTurnMonitorBase` |
-| Target | `EndConditionOverridesSO.dustupPointTarget` (**10**) |
-| Comeback | rate **0.6** — a quarter of the race behind (2.5 dustings) buys 1.5 element levels |
-| Arena | Dog Fight's **Boneyard**, referenced read-only (four intensity configs) |
+| Target | `EndConditionOverridesSO.dustupPointTarget` (**4**; 10 until 2026-10-26, when it was unreached at 211 s) |
+| Comeback | rate **1.5** — a quarter of the race behind (1 dusting) buys 1.5 element levels |
+| Arena | Dog Fight's **Boneyard**, referenced read-only (four intensity configs), plus the mode's own **petal bank** |
 | Objective arrow | `BendsObjectiveProvider` — the nearest pilot you may dust |
 | Generator | `Tools/Build/author_dustup_assets.py` (`--check`) |
 
@@ -81,19 +85,67 @@ despawn, on the whistle and on replay.
 
 | | value | why |
 |---|---|---|
-| target | 10 | set for ten clean passes; with the shred it is 32 s of dust contact at Charge 0, 3.2 s at Charge 10 — **re-tune after a playtest** |
+| target | 4 | 12.8 petals shredded: 12.8 s of dust contact at Charge 0, 7 s at Charge 5, 1.3 s at Charge 10, on rivals who hold that many (10 until 2026-10-26) — **re-tune after a playtest** |
+| petal bank | 18 / 12 / 8 / 6 crystals, regrow 10 s | what there is to shred at I1; scarcer up the ladder (section "The petal bank") |
 | points per dusting | 1 | the only scoring event, so it needs no weighting |
 | min players / domains | 2 / 2 | a **rule**: the dust spares teammates, so a solo lobby has nobody to score on |
 | spawn ring | 40 outside, floor 700, Symmetric | Dog Fight's own — the Boneyard has no nucleus |
 | `noNucleusSpawnRadius` | 420 | Dog Fight's — without it every omni crystal spawns at the exact centre |
 
+## Fun pass (2026-12-01, elemental loop step 1, on paper)
+
+Scored on the six dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md` from the code, this doc and the one
+measurement there is (the 10-point target unreached at 211 s). Nobody has flown it, so Rivals and Fairness are low.
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| Before | 7 | 3 | 3 | 5 | 3 | 3 | **4.0** | 3 Flow / Ladder / Fairness |
+| With the petal bank (est.) | 7 | 6 | 6 | 5 | 4 | 5 | **5.5** | 4 Rivals |
+
+- **The abilities and the game together.** The Tiger Moth's Charge is the Scale Dust on pilots: it steals one petal
+  of one element the rival HOLDS, once a second at Charge 0 and ten a second at Charge 10, and a dusting is 3.2
+  petals. So the score is made of rivals' petals, and nothing else in the kit scores.
+- **The lowest floor was the same thing three times: nothing to take.** At I1 every hull starts at rest
+  (`ElementLadder`), so no pilot holds a petal, and the cell gives one omni crystal. Flow: no rival was worth
+  chasing. Ladder: I1 could not score until somebody found that crystal. Fairness: a rival stripped to zero pays
+  nothing, so a match could stall under the target. That is why 10 points was not reached in 211 s.
+- **Raised through the environment, not the kit:** the petal bank (next section). The vessel is not changed.
+- **What is still low.** Rivals: the hunters are hand-set and unflown; their hover is a guess (Known limitations).
+  Feedback: a shred shows on the victim's flowers and the thief's, and there is no sound slot for it.
+
+## The petal bank (2026-12-01)
+
+Elemental crystals scattered through the Boneyard (a 420 u shell, a fixed seed, one random element each) that grow
+back 10 s after they are taken. Laid and regrown by the mode on every peer (`DustupController.Bank.cs`, Tapestry's
+recipe); the Boneyard's cell configs are not edited, because Dog Fight and Salvo share them.
+
+A crystal is a petal you carry, and a petal you carry is what a rival's dust is after. So banking is a decision:
+it makes your own dust stronger (a Charge crystal is shred rate, a Space crystal is reach) and makes you worth
+dusting. A stolen petal goes to the thief, so the pilot who has been winning carries the most and is the best target.
+
+| Rung | Bank | What the rung adds | Boneyard prisms |
+|---|---|---|---|
+| I1 | 18 crystals | the bank is the only source of petals: bank, or wait above the crystal a rival wants | 9,043 |
+| I2 | 12 | every hull starts at Charge 5 (the standard ladder): worth 1.5 dustings at GO, shredding about 1.8 a second | 16,100 |
+| I3 | 8 | team Charge crystals (the standard ladder): your shred rate grows where a rival cannot take the crystal | 24,807 |
+| I4 | 6 | Charge fauna (the standard ladder), the thickest wreckage, and the fewest crystals: a petal is rare | 34,654 |
+
+Supply against the target: 4 dustings is 12.8 petals. At I1 a 1v1 needs the rival to have banked about 13 crystals
+over the match; 18 stand at once and each slot refills in 10 s. At I4 a rival starts with 5 petals (1.5 dustings)
+and the bank adds 6 at a time.
+
+**The AI** (`DustupController.ArmHunters`, inputs only): a hunter weighs a rival who holds no petals as four times
+farther away (`aiEmptyRivalPenalty`), and when its chosen rival holds none it flies for the nearest bank crystal
+within 600 u (`aiCrystalReach`) instead. That is also what puts petals on the bots for a person to take.
+
 ## Verification status
 
-**Authored headless; nothing has been opened in the editor.** What is proved: the generator's
-`--check`, the standing out-of-editor gates, and the clone's diff against its donor (the identity,
-the four AI hulls, the spawn ring, the crystal volume and the four cell configs, and nothing else).
-Not proved: that it plays. The controller, the rule and the driver have had a syntax pass and an
-API-surface read and no type check.
+**Type-checked, not run.** The three scripts are in the open editor's `Assembly-CSharp.dll` (2026-12-01), so the
+original controller, rule and driver compile in Unity. The petal bank and the petal-aware hunt were type-checked
+with Unity's own Roslyn and references outside the editor (2026-12-01), not by an editor compile, and no test
+covers them. Also proved: the generator's `--check`, and the clone's diff against its donor (the identity, the
+four AI hulls, the spawn ring, the crystal volume and the four cell configs, and nothing else). Not proved: that
+it plays. `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Dustup: the petal bank".
 
 ## Known limitations
 

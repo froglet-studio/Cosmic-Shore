@@ -101,6 +101,42 @@ namespace CosmicShore.Tests
             Assert.IsFalse(TesterWhatsNewFeed.ShouldGreet(new[] { feat }, 0, marked, removed), "marked");
         }
 
+        static TesterChange At(string sha) => new() { Sha = sha };
+
+        [Test]
+        public void InYourCopyWhenHeadHasTheMergeOrItsBranch()
+        {
+            var have = At("m1");          // HEAD has the merge commit itself
+            var missing = At("m2");       // neither the merge nor its pull request
+            var branchIn = At("m3");      // the tester merged the pull request's branch, not bleeding-edge
+            var direct = At("d4");        // a direct push HEAD lacks
+            // rev-list --parents HEAD..origin/bleeding-edge: sha, then its parents.
+            var revList = "m2 m1 p2\np2 base\nm3 m2 p3\nd4 m3\n";
+            TesterWhatsNewFeed.MarkCopy(new[] { have, missing, branchIn, direct }, revList);
+            Assert.AreEqual(TesterCopy.Have, have.Copy);
+            Assert.AreEqual(TesterCopy.Missing, missing.Copy);
+            Assert.AreEqual(TesterCopy.Have, branchIn.Copy, "p3 is not missing, so the pull request's content is in the copy");
+            Assert.AreEqual(TesterCopy.Missing, direct.Copy);
+        }
+
+        [Test]
+        public void EverythingIsInYourCopyWhenNothingIsMissing()
+        {
+            var c = At("m1");
+            TesterWhatsNewFeed.MarkCopy(new[] { c }, "");
+            Assert.AreEqual(TesterCopy.Have, c.Copy);
+        }
+
+        [Test]
+        public void ReadsTheTryItLineOutOfTheMergeMessage()
+        {
+            var c = TesterWhatsNewFeed.Build("abc", "1764300000", "FenrysUnchained",
+                "Merge pull request #2500 from froglet-studio/claude/x",
+                "feat(sparrow): barrel roll\n\nTry it: Toybox > Sparrow, hold the right stick\n", new[] { "Assets/a.cs" }, Names, People);
+            Assert.AreEqual("Toybox > Sparrow, hold the right stick", c.TryIt);
+            Assert.AreEqual("Barrel roll", c.Title);
+        }
+
         [Test]
         public void GitHubUrlFromEitherRemoteForm()
         {

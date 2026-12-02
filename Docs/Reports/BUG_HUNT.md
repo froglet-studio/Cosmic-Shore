@@ -1,4 +1,4 @@
-# Bug Hunt — where it stands (2026-11-30)
+# Bug Hunt — where it stands (2026-12-01)
 
 **Owner:** Yash. **Branch:** fixes land on `Ys-bleeding-edge` first and reach `bleeding-edge` with each merge.
 **Board:** [Team Bug Board](https://claude.ai/artifact/5zNw9wDjMrxvZVjGD7KBno). Mechanism: `Docs/DIAGNOSTICS.md` § "The Bug Ledger".
@@ -138,6 +138,21 @@
   now on Shombith's at 2026-11-29 20:05 UTC; package code, no project frame, the machine's network). Seen again: the
   `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last 23:11 UTC; Shombith's backend deploy).
   No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-12-01 (212 branches): 306 open, 117 being checked after a fix** (423 issues). The drop from
+  415 open is Yash's work on 11-30 (section 3, 2026-12-01): the ledger's noise cut and eval filter (`2db822d8a2`,
+  `77ec1853a2`, `d656cbf966`) and five fixes, 111 issues marked. Fourteen issues were seen since the 11-30 sweep; four
+  are new to this report and none is a fault in game code, so nothing was fixed. Vivox "initialization failed" with a
+  NullReferenceException inside the package, called from `FactionChatService.cs:50` (E-af714de326, Garrett's and
+  Will's machines) and the services gateway token's empty answer (E-b617cede11, Andrew's) are in the backend hand-off
+  to Shombith (`H-20261201-backend-09cf9c`). "Failed to establish connection with the Relay server (server didn't
+  answer any BIND message)" (E-ced2f8d740, four machines, last 11-30 05:39 UTC) is for the multiplayer work. URP's
+  global settings calling `AssetDatabase.SaveAssetIfDirty` during an asset import (E-13dedc42f7, Andrew's machine,
+  11-30 04:01 UTC, edit mode) has no project frame: Unity's render pipeline package, not code. Seen again, unchanged:
+  Vivox's empty server and the 403s (E-ca127debd0, E-33876f4909, E-ae8d2e4fa2), the services core cancel and closed
+  socket (E-3e9077e16b, E-fdf6dcdfc7), the Relay drop pair (E-e5ff2abb8c, E-e6054bc064), the `launch-flags` 404 and
+  the `weekly_challenge` board (E-930ca435ca, E-c8e2f49696; Shombith's backend). "Projectile already released!"
+  (E-fc9c4c779c) is being checked against `1ad3e1bd8a`. No new phone session (the report still lists the 2026-11-02
+  one); `check_gamelist_scenes.py` is clean.
 - **Ledger on 2026-11-21 (03:57 UTC sweep, 182 branches): 386 open, 35 being checked after a fix** (421 issues).
   The routine's first run with the repository attached: its push to `Ys-bleeding-edge` worked. Eight issues were new
   or seen again since the 11-20 report. One was code and is fixed (`65ffb622dd`, section 3); the rest are not code or
@@ -212,6 +227,60 @@ games the daily challenge should offer is its owner's call.
    player: a machine condition, never a code fix.
 
 ## 3. Fixed
+
+### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
+
+Ledger after it: 198 open that were seen since 11-01, 26 being checked. The month's open errors by cause are on
+[Open Errors, November](https://claude.ai/artifact/UWuLzVxvjRSQz5YKowwAsp) (Yash's page, private until shared).
+
+- The offline "StartHost threw: port in use" and "StartHost failed" issues (E-ba3a604f7b, E-d369a5da76, E-6f8a396c25,
+  E-e6f444fe2c) were not the offline port fix of `475c34feb7` failing. They are `OfflineSessionTests.Case7`'s
+  expected errors: a session ran the test by reflection through the unity CLI's `eval`, so the stack had no Test
+  Runner frame and the ledger filed them. Fixed in `77ec1853a2`: `BugLedger.OnLogMessage` skips a stack that comes
+  from an eval. 16 open issues carried an eval frame and are marked against it. The filter was not exercised by
+  raising an error from an eval.
+- The Rider folder error on Yash's machine (E-15034bdc73) came back after the 11-22 marking: seen up to 11-27, 57
+  sightings. Why the setting returned is not known. On 12-01 the script editor is none, the folder and Rider's
+  install registration are gone, and an editor start plus a recompile were read clean from the log. Marked again.
+- Noise cut (`2db822d8a2`): `BugLedgerNoise` makes the ledger skip errors no game change can fix (one computer's
+  video codec, Unity's "fix the compiler errors" notice, the Android device tool, a dead Rider folder, the unity
+  CLI's bridge and eval; it replaces the eval-only check above, which missed the bridge's own frames). 66 open
+  issues of those kinds are marked against it, 62 of them Garrett's video files from 11-05. Ledger after it: 132
+  open that were seen since 11-01, 92 being checked. Its 15 cases pass against the shipped file outside Unity;
+  `BugLedgerNoiseTests` was not run in the Test Runner.
+- "Projectile already released! Should not call twice!" (E-fc9c4c779c, Andrew 11-30, at round end): the SkyBurst
+  round's round-end listener was bound until destroy, so every round RESTING in the pool heard the round end and
+  returned itself again. The prefab's listener now listens only while the round is live. Not played.
+- Chain fire on a destroyed pool (E-11a0f573e2, Andrew 11-02 and 11-14): an Urchin spike still flying after its
+  shooter's pools were destroyed threw from the chain-fire effect. `LoadedGun.FireGun` now asks
+  `ProjectileFactory.CanSupply` first and fires nothing. Not played. "Gun.FireSingle - Failed to spawn projectile"
+  (E-debe17fb43) has the same stack and dates but a live pool that handed back nothing; its cause is not known and
+  it stays open.
+- Multiplayer spawn errors on Yash's host (E-00c68d60ca, E-7f1752921e, E-e301146740, 11-22 to 11-27: "NetworkPrefab
+  hash was not found! In-Scene placed NetworkObject soft synchronization failure!"): the Game and Cell ids in the
+  errors are a DONOR scene's. 77 of the 98 scenes with in-scene network objects had never been saved by the
+  Editor after being cloned and carried a donor's ids (154 objects). `check_network_prefab_hashes.py` now checks
+  scenes and `--fix` wrote each scene's own values. Not played: no host and client were joined afterwards.
+- The 22 errors of 11-24 on Yash's machine (22:33 and 23:29 UTC, each seen once: NullReferenceExceptions in
+  PosterDrift, KitAmbient, InputController, BootStepBar, CrystalFlipWave and others, plus Unity Analytics, Netcode
+  and Animation Rigging in the same seconds) were one event: the scripts were recompiled while the game was
+  playing, which wipes every field Unity does not serialize. Not 22 bugs. `BugLedger` now files nothing from a
+  reload during Play until edit mode is back, and that run validates no fix. Who recompiled was not established
+  (a session committed at 22:39 UTC). Not exercised in the editor.
+- Wormhole "Screen position out of view frustum" (E-fcf50f15ac, Yash, three sightings): at one exact tilt of the
+  window camera's oblique near plane a far corner of its frustum is at infinity and Unity logs the error in
+  place of the render. `WormholeGeometry.FarCornersAreFinite` detects it and `RenderExact` skips that frame's
+  render. Shown with numbers outside the editor; not reproduced in the game.
+- Not fixed, cause unknown: the two AppManager "not found at injection time" errors of 11-26 (E-bb0801d0dc,
+  E-22344fbacd, edit mode), and the Relay timeouts (E-4d0d17e44b, E-0a098d80df).
+- Gyroid colony "INCOHERENT SEED HANDOFF" (E-0221e91bca, E-faa24ff5b6): the tables the message blames are
+  right. When a site's contributor has died, another plant stands in as donor and the daughter inherited the
+  STAND-IN's variant. With element spread on (11 Gyroid configs) one book holds lattices of several scales, so
+  a Charge or Time stand-in planted an unscaled daughter into a Mass or Space frame: 11.06 = 10.063 x (2.099 - 1)
+  and 22.04 = 10.063 x (3.1902 - 1). A frontier site now carries its contributor's variant and a stand-in
+  plants the daughter with it. Not played.
+- Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
+  message. It now names the missing piece (`442f7e7e52`). Still open.
 
 ### 2026-11-29 (daily sweep)
 
@@ -493,42 +562,41 @@ T-20261015-56dd, -3e0b, -3972, -1551, -7edd.
 This block is refreshed by `python3 Tools/Build/team_report.py area bug-hunt --write`.
 
 <!-- team_report:begin (generated by Tools/Build/team_report.py; do not edit) -->
-_Generated 2026-11-30 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
+_Generated 2026-12-01 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
 
 ### Recent changes (25+)
-- 2026-11-29 `e40bb51fd` bugledger: 132 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
-- 2026-11-29 `d37c13803` bugledger: 131 open error(s) from Shombith's play tests, 11 report file(s) — on another branch
-- 2026-11-29 `3daeaecf2` bugledger: E-3c78325323 fixed in c503160f16 — on another branch
-- 2026-11-28 `8bfef89ca` bugledger: 131 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
-- 2026-11-28 `499ce8c31` bugledger: 67 open error(s) from Owner's play tests, 12 report file(s) — on another branch
-- 2026-11-28 `1aa72c928` bugledger: E-07a99d5bfe fixed in 23dd974a86 — on another branch
-- 2026-11-27 `199aae783` bugledger: 30 open error(s) from belac's play tests, 12 report file(s) — on another branch
-- 2026-11-27 `38023c949` bugledger: 111 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-26 `8aaf5e9e4` bugledger: 128 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
-- 2026-11-26 `e644e057a` bugledger: 24 open error(s) from mrglo's play tests, 7 report file(s) — on another branch
-- 2026-11-26 `244f18cf0` bugledger: 24 open error(s) from mrglo's play tests, 6 report file(s) — on another branch
-- 2026-11-26 `5d4f8616a` bugledger: E-b616bf230d fixed in e56a9f1d5d — on another branch
-- 2026-11-26 `559f7c5f7` bugledger: E-73d2a1057f fixed in 2f8c9d7c55 — on another branch
-- 2026-11-26 `18393629e` bugledger: 66 open error(s) from Owner's play tests, 12 report file(s) — on another branch
-- 2026-11-26 `d94b63d24` bugledger: 110 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-26 `de2ea315c` bugledger: 109 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-25 `984b8bcb8` bugledger: 65 open error(s) from Owner's play tests, 12 report file(s) — on another branch
-- 2026-11-25 `885255b85` docs(checklist): fix the data path of the 15-minute menu run — on Ys-bleeding-edge, bleeding-edge
-- 2026-11-25 `8036d1cbd` bugledger: 24 open error(s) from mrglo's play tests, 8 report file(s) — on another branch
-- 2026-11-25 `d9dd2c906` bugledger: 106 open error(s) from yskha's play tests — on another branch
-- 2026-11-25 `214d3a7da` bugledger: 202 open error(s) from gradi's play tests — on another branch
-- 2026-11-25 `a4238499d` bugledger: E-ca266cef07 fixed in 0fe1070306 — on another branch
-- 2026-11-25 `bbe7dd240` bugledger: E-111d87fec0 fixed in 3f7ec9c5a4 — on another branch
-- 2026-11-24 `9c0e92fb9` bugledger: 107 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-24 `1f08c761f` bugledger: 202 open error(s) from gradi's play tests, 12 report file(s) — on another branch
+- 2026-12-01 `902e33dfc` feat(diag): captures record the machine's state, and an editor in Debug still sends a light record — on Ys-bleeding-edge
+- 2026-12-01 `f055de050` bugledger: 200 open error(s) from gradi's play tests, 12 report file(s) — on another branch
+- 2026-12-01 `1ca4ff373` bugledger: 30 open error(s) from belac's play tests, 12 report file(s) — on another branch
+- 2026-11-30 `d44f255b9` bugledger: E-fcf50f15ac fixed in fde492f525 — on another branch
+- 2026-11-30 `5eee3b524` bugledger: E-f7eea0fbbd fixed in d656cbf966 — on another branch
+- 2026-11-30 `151d0a889` bugledger: E-f46b6735b2 fixed in d656cbf966 — on another branch
+- 2026-11-30 `0954ca8e7` bugledger: E-f127d8f532 fixed in d656cbf966 — on another branch
+- 2026-11-30 `af25aa73b` bugledger: E-ed4206b1f4 fixed in d656cbf966 — on another branch
+- 2026-11-30 `fff3985e8` bugledger: E-ea423dc7e2 fixed in d656cbf966 — on another branch
+- 2026-11-30 `a1b68a4c6` bugledger: E-d9571a18d3 fixed in d656cbf966 — on another branch
+- 2026-11-30 `b9d33e694` bugledger: E-d451263fb3 fixed in d656cbf966 — on another branch
+- 2026-11-30 `0fa9f97dc` bugledger: E-d25fe6be93 fixed in d656cbf966 — on another branch
+- 2026-11-30 `d0c514a1d` bugledger: E-ca61559adc fixed in d656cbf966 — on another branch
+- 2026-11-30 `9a15e61c0` bugledger: E-c91d0cf94f fixed in d656cbf966 — on another branch
+- 2026-11-30 `db3135224` bugledger: E-b8f21a782f fixed in d656cbf966 — on another branch
+- 2026-11-30 `904a59a84` bugledger: E-99c4b7a2b9 fixed in d656cbf966 — on another branch
+- 2026-11-30 `34ed7e2db` bugledger: E-8b349e9b84 fixed in d656cbf966 — on another branch
+- 2026-11-30 `d3b101c35` bugledger: E-6821a96b89 fixed in d656cbf966 — on another branch
+- 2026-11-30 `6b4c88f3a` bugledger: E-670a324288 fixed in d656cbf966 — on another branch
+- 2026-11-30 `1c18b088e` bugledger: E-5fa83423d7 fixed in d656cbf966 — on another branch
+- 2026-11-30 `10305df8d` bugledger: E-36f32a651e fixed in d656cbf966 — on another branch
+- 2026-11-30 `b4658223e` bugledger: E-34127459e3 fixed in d656cbf966 — on another branch
+- 2026-11-30 `d6041c4be` bugledger: E-30296bfbc7 fixed in d656cbf966 — on another branch
+- 2026-11-30 `4e110b6bb` bugledger: E-207c4fcf7a fixed in d656cbf966 — on another branch
+- 2026-11-30 `3899350df` bugledger: E-194a50b4a5 fixed in d656cbf966 — on another branch
 
 ### Also in flight on other branches
-- `bugledger/shombith` (Shombith, Yash, 2026-11-30): bugledger: 132 open error(s) from Shombith's play tests, 12 report file(s)
-- `bugledger/owner` (Andrew, Yash, 2026-11-28): bugledger: 67 open error(s) from Owner's play tests, 12 report file(s)
-- `bugledger/yskha` (Yash, 2026-11-28): bugledger: E-07a99d5bfe fixed in 23dd974a86
-- `bugledger/belac` (Caleb, Yash, 2026-11-27): bugledger: 30 open error(s) from belac's play tests, 12 report file(s)
+- `bugledger/gradi` (Yash, Garrett, 2026-11-30): bugledger: 200 open error(s) from gradi's play tests, 12 report file(s)
+- `bugledger/belac` (Caleb, Yash, 2026-11-30): bugledger: 30 open error(s) from belac's play tests, 12 report file(s)
+- `bugledger/yskha` (Yash, 2026-12-01): bugledger: E-fcf50f15ac fixed in fde492f525
+- `bugledger/shombith` (Shombith, Yash, 2026-12-01): bugledger: E-fcf50f15ac fixed in fde492f525
+- `bugledger/owner` (Andrew, Yash, 2026-12-01): bugledger: E-fcf50f15ac fixed in fde492f525
+- `bugledger/will` (Yash, ownerbynight, 2026-12-01): bugledger: E-fc9c4c779c fixed in 1ad3e1bd8a
 - `bugledger/mrglo` (jtgjones, 2026-11-26): bugledger: 24 open error(s) from mrglo's play tests, 7 report file(s)
-- `bugledger/gradi` (Yash, Garrett, 2026-11-26): bugledger: E-b616bf230d fixed in e56a9f1d5d
-- `bugledger/will` (Yash, ownerbynight, 2026-11-23): bugledger: 39 open error(s) from Will's play tests, 2 report file(s)
-- `claude/project-thread-jw78fe` (Garrett, 2026-11-18): test(proven-win): vessel hull off-screen skinning rejected (~3 us per hull)
 <!-- team_report:end -->

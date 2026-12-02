@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-30-multiplayer-only-a-pilot-s-own-tuning-is-59d113",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-11-30T23:56:02+00:00",
+  "area": "the Swordfish's sword and the faster-hull hit rule",
+  "summary": "Multiplayer only; a pilot's own tuning is unchanged. (1) A remote Swordfish's blade length and swing recovery follow the level its pilot published, below zero too (new ElementalFloat.EvaluateAsOwner). (2) The faster-than-your-victim rule (Riposte's sword, the Rhino's gore, the joust hulls' hit and joust point) compares each hull's owner speed. (3) The starling_rules_parity stub gains the two members ElementalFloat now reads.",
+  "why": "Each machine used its own drifting copy of a remote hull's element levels and its own simulated speed for it, so screens and hits could disagree. Found by reading the code; Yash approved the fix on 2026-12-01.",
+  "branch": "Ys-bleeding-edge",
+  "lane": "swordfish",
+  "commit": "fde492f52",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Skimmer Effects/VesselCombatHitBySkimmerEffectSO.cs",
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Skimmer Effects/VesselExplosionBySkimmerEffectSO.cs",
+    "Assets/_Scripts/Controller/Vessel/ElementalFloat.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselElementalAbilityHandler.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselController.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Swordfish"
+    ]
+  }
+}
