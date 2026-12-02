@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "lobby-and-ai-seats"
+    "page": "ark-pilots"
   },
   "pages": [
     {
@@ -2717,6 +2717,31 @@
       "h": 900,
       "page": "lobby-and-ai-seats",
       "title": "Rev 165 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R166B.dc.html": {
+      "x": 0,
+      "y": 25820,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set"
+    },
+    "R166Notes.dc.html": {
+      "x": 0,
+      "y": 27080,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R167A.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive",
+      "is_interactive": true
     }
   },
   "order": [
@@ -3039,7 +3064,10 @@
     "R165D.dc.html",
     "R165E.dc.html",
     "R165F.dc.html",
-    "R165Notes.dc.html"
+    "R165Notes.dc.html",
+    "R166B.dc.html",
+    "R166Notes.dc.html",
+    "R167A.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4830,6 +4858,15 @@
       },
       "page": "lobby-and-ai-seats"
     },
+    "rev166": {
+      "kind": "title1",
+      "text": "Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set",
+      "x": 0,
+      "y": 25420,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
     "f2u-r166b": {
       "kind": "title1",
       "maxW": 1920,
@@ -4847,6 +4884,30 @@
       "w": 240,
       "x": 0,
       "y": 23320
+    },
+    "rev167": {
+      "kind": "title1",
+      "text": "Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev167": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
     }
   },
   "noteOrder": [
@@ -4927,6 +4988,7 @@
     "sec-rev163",
     "sec-rev164",
     "sec-rev165",
+    "sec-rev167",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4996,7 +5058,11 @@
     "rev164",
     "f2u-r164earcade",
     "f2u-r164carena",
-    "rev165"
+    "rev165",
+    "rev166",
+    "f2u-r166b",
+    "f2u-r165d",
+    "rev167"
   ],
   "attachments": {},
   "designSystems": []

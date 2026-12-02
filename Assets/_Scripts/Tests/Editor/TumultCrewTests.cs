@@ -117,6 +117,23 @@ namespace CosmicShore.Tests
             Assert.IsNotNull(inv.Pilot(TumultCrew.IdFor("made_1", PilotVision.Volt)), "the first to name a callsign keeps it");
             Assert.IsNull(inv.Pilot(TumultCrew.IdFor("made_2", PilotVision.Volt)));
         }
+
+        [Test]
+        public void ARedeemedPilotJoinsOnceAndTheCapHolds()
+        {
+            var inv = CrewWithPainted();
+            var ada = Made("made_r1", "VOLT");
+            Assert.IsFalse(TumultCrew.Holds(inv, ada));
+            Assert.AreEqual(AccountInventory.AddResult.Added, TumultCrew.Redeem(inv, ada, Now), "a callsign the painted crew holds is no bar");
+            Assert.IsTrue(TumultCrew.Holds(inv, ada));
+            Assert.AreEqual(AccountInventory.AddResult.DuplicateId, TumultCrew.Redeem(inv, ada, Now));
+            Assert.AreEqual(AccountInventory.AddResult.Invalid, TumultCrew.Redeem(inv, Made("made_r2", "NOPE"), Now));
+            string[] words = { "BANDIT", "RAMPART", "WINGMAN", "ANVIL" };
+            for (int i = 0; i < words.Length; i++)
+                Assert.AreEqual(AccountInventory.AddResult.Added, TumultCrew.Redeem(inv, Made("made_s" + i, words[i]), Now), words[i]);
+            Assert.AreEqual(AccountInventory.AddResult.Full, TumultCrew.Redeem(inv, Made("made_s9", "CITADEL"), Now));
+            Assert.AreEqual(TumultCrew.Max, TumultCount(inv));
+        }
     }
 }
 #endif

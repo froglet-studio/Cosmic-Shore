@@ -26,7 +26,12 @@ namespace CosmicShore.UI
     /// that").</item>
     /// <item><b>Give to a seat</b> lists the three seats of the squad that sails next, in place of the facts; a seat whose
     /// hull their callsign cannot fly is shown and refused. A pick goes through <see cref="VoyageSeats.Pick"/>.</item>
-    /// <item><b>The foot</b>: how many are thinking of leaving and asking for a bunk, and Crew morale.</item>
+    /// <item><b>The foot</b>: how many are thinking of leaving and asking for a bunk, Tumult pilots and Crew morale.</item>
+    /// <item><b>Tumult pilots</b> (Shombith, 2026-12-02: "add a button to show pilots redeemed from tumult and when we
+    /// redeem from that menu it gets added to our pilot list, this way we can confirm if it is working") lists the
+    /// player's own Tumult pilots as <see cref="TumultPilotsService"/> last heard them, with where the link stands (not
+    /// linked, not set up and why, Tumult unreachable), an Add to crew on each one the crew does not hold, and Refresh,
+    /// which asks Tumult again. Docs/Pilots/TUMULT_PILOTS.md.</item>
     /// </list>
     /// Every word is a field here; an empty one shows nothing.
     /// </summary>
@@ -108,6 +113,30 @@ namespace CosmicShore.UI
         [Tooltip("The owner's name while the game does not know it.")]
         [SerializeField] private string ownerFallback = "the squad's owner";
 
+        [Header("Words: Tumult pilots")]
+        [SerializeField] private string tumultWord = "Tumult pilots";
+        [SerializeField] private string tumultCaption = "Your pilots from Tumult";
+        [Tooltip("Before UGS sign-in has finished.")]
+        [SerializeField] private string tumultWaiting = "Waiting for sign-in.";
+        [SerializeField] private string tumultAsking = "Asking Tumult...";
+        [Tooltip("{count}: how many pilots Tumult sent.")]
+        [SerializeField] private string tumultLinked = "Linked. Tumult sent {count}.";
+        [SerializeField] private string tumultNone = "Linked, but you have no pilots on Tumult yet.";
+        [SerializeField] private string tumultNotLinked = "Not linked. Sign in to Tumult with this Cosmic Shore username and password, then Refresh.";
+        [Tooltip("{detail}: what the Secret Manager said.")]
+        [SerializeField] private string tumultNotSetUp = "The link is not set up on this server ({detail}).";
+        [Tooltip("{detail}: what Tumult answered.")]
+        [SerializeField] private string tumultUnreachable = "Tumult did not answer ({detail}).";
+        [Tooltip("{detail}: the error.")]
+        [SerializeField] private string tumultFailed = "Could not ask Tumult ({detail}).";
+        [Tooltip("{name}, {callsign}")]
+        [SerializeField] private string tumultRowTemplate = "{name}  ·  {callsign}";
+        [SerializeField] private string redeemWord = "Add to crew";
+        [SerializeField] private string inCrewWord = "In crew";
+        [SerializeField] private string crewFullWord = "Five already";
+        [SerializeField] private string refreshWord = "Refresh";
+        [SerializeField] private string closeWord = "Close";
+
         VoyageKit _kit;
         VoyageLines _lines;
         VoyageSeats _rules;
@@ -127,7 +156,20 @@ namespace CosmicShore.UI
         // The pilot shown, kept for the session: the tab opens on them again.
         static string s_shown;
 
-        bool _shown, _giving;
+        bool _shown, _giving, _tumultOpen;
+
+        // The Tumult list: its panel, status line and one row a pilot Tumult may send.
+        RectTransform _tumult;
+        TMP_Text _tumultStatus;
+        readonly TumultRow[] _tumultRows = new TumultRow[TumultCrew.Max];
+        TumultPilotsService _tumultService;
+
+        sealed class TumultRow
+        {
+            public RectTransform Root;
+            public TMP_Text Words, Action;
+            public Button Button;
+        }
 
         sealed class PortraitView
         {
@@ -154,6 +196,7 @@ namespace CosmicShore.UI
         {
             _shown = shown;
             _giving = false;
+            _tumultOpen = false;
             if (!shown)
             {
                 if (morale) morale.Close();     // another tab was picked: the page gives the room back
@@ -174,6 +217,11 @@ namespace CosmicShore.UI
                 return true;
             }
             if (morale && morale.ClosedFrame == Time.frameCount) return true;   // its own Back closed it this frame
+            if (_tumultOpen)
+            {
+                CloseTumult();
+                return true;
+            }
             if (!_giving) return false;
             _giving = false;
             Draw();
@@ -190,6 +238,17 @@ namespace CosmicShore.UI
         {
             AccountInventoryStore.Changed -= Redraw;
             CrewMoraleStore.Changed -= Redraw;
+            ListenToTumult(null);
+        }
+
+        /// <summary>Follows <paramref name="service"/>'s changes (the service is made after the menu at times, so this
+        /// is called again whenever the list opens).</summary>
+        void ListenToTumult(TumultPilotsService service)
+        {
+            if (_tumultService == service) return;
+            if (_tumultService != null) _tumultService.Changed -= Redraw;
+            _tumultService = service;
+            if (_tumultService != null) _tumultService.Changed += Redraw;
         }
 
         void OnDestroy()
@@ -252,6 +311,7 @@ namespace CosmicShore.UI
             BuildRow();
             BuildFacts();
             BuildGive();
+            BuildTumult();
             BuildFoot();
             return true;
         }
@@ -365,12 +425,40 @@ namespace CosmicShore.UI
             _giveNone = none;
         }
 
+        /// <summary>The Tumult list, over the facts while it is open: caption, where the link stands, a row a pilot, then
+        /// Refresh and Close.</summary>
+        void BuildTumult()
+        {
+            const float W = 640f, H = 420f;
+            _tumult = At("Tumult", MidX - W * 0.5f, 560f, W, H, _frame);
+            var ground = VoyageKit.Node("Ground", _tumult);
+            VoyageKit.Stretch(ground);
+            VoyageKit.Block(ground, VoyageKit.Fade(_kit.Popup, 0.92f), hit: true);
+            LabelAt(_tumult, 20f, 14f, W - 40f, 18f, 12, _kit.Sub).text = tumultCaption ?? string.Empty;
+            _tumultStatus = TextAt(_tumult, 20f, 38f, W - 40f, 48f, 16, _kit.Light);
+            _tumultStatus.textWrappingMode = TextWrappingModes.Normal;
+            for (int i = 0; i < _tumultRows.Length; i++)
+            {
+                int at = i;
+                var root = At($"Pilot{i}", 20f, 96f + i * 52f, W - 40f, 46f, _tumult);
+                var row = new TumultRow { Root = root };
+                row.Words = TextAt(root, 0f, 10f, W - 260f, 26f, 18, _kit.Light);
+                row.Button = _kit.Quiet(At("Add", W - 240f, 2f, 200f, 42f, root), null, redeemWord, () => RedeemTumult(at),
+                    out row.Action);
+                _tumultRows[i] = row;
+            }
+            _kit.Quiet(At("Refresh", 20f, H - 54f, 160f, 40f, _tumult), null, refreshWord, RefreshTumult);
+            _kit.Quiet(At("Close", W - 180f, H - 54f, 160f, 40f, _tumult), null, closeWord, CloseTumult);
+        }
+
         void BuildFoot()
         {
             _leavingCount = LabelAt(_frame, 40f, 1012f, 300f, 20f, 14, ThreatColor);
             _requestsCount = LabelAt(_frame, 340f, 1012f, 300f, 20f, 14, _kit.Sub);
             if (morale && !string.IsNullOrEmpty(crewMoraleWord))
                 _kit.Quiet(At("CrewMorale", Design.x - 280f, 996f, 240f, 48f, _frame), null, crewMoraleWord, OpenMorale);
+            if (!string.IsNullOrEmpty(tumultWord))
+                _kit.Quiet(At("TumultPilots", Design.x - 540f, 996f, 240f, 48f, _frame), null, tumultWord, OpenTumult);
         }
 
         static Color ThreatColor => ColorTrace.Retrace(ColorTrace.Ui, VoyageHudColors.ThreatAuthored);
@@ -392,14 +480,17 @@ namespace CosmicShore.UI
             bool any = at >= 0;
             if (any) s_shown = _crew[at].Id;
             else _giving = false;
+            if (_tumultOpen) _giving = false;
 
             _row.gameObject.SetActive(any);
-            _facts.gameObject.SetActive(any && !_giving);
-            _leaving.gameObject.SetActive(any && !_giving);
-            _actions.gameObject.SetActive(any && !_giving);
+            _facts.gameObject.SetActive(any && !_giving && !_tumultOpen);
+            _leaving.gameObject.SetActive(any && !_giving && !_tumultOpen);
+            _actions.gameObject.SetActive(any && !_giving && !_tumultOpen);
             _give.gameObject.SetActive(any && _giving);
-            VoyageKit.Set(_empty, any ? string.Empty : emptyLine);
+            _tumult.gameObject.SetActive(_tumultOpen);
+            VoyageKit.Set(_empty, any || _tumultOpen ? string.Empty : emptyLine);
             DrawFoot();
+            if (_tumultOpen) DrawTumult();
             if (!any)
             {
                 _scene.Release();
@@ -496,6 +587,45 @@ namespace CosmicShore.UI
                 ? TemplateText.Fill(leavingCountTemplate, "count", leaving.ToString(CultureInfo.InvariantCulture)) : string.Empty);
             VoyageKit.Set(_requestsCount, asking > 0
                 ? TemplateText.Fill(requestsCountTemplate, "count", asking.ToString(CultureInfo.InvariantCulture)) : string.Empty);
+        }
+
+        void DrawTumult()
+        {
+            var service = TumultPilotsService.Current;
+            ListenToTumult(service);
+            var pilots = service?.Pilots;
+            int count = pilots?.Count ?? 0;
+            string detail = service?.Detail;
+            string status = service == null ? tumultWaiting : service.State switch
+            {
+                TumultPilotsService.LinkState.Asking => tumultAsking,
+                TumultPilotsService.LinkState.Linked => count == 0 ? tumultNone
+                    : TemplateText.Fill(tumultLinked, "count", count.ToString(CultureInfo.InvariantCulture)),
+                TumultPilotsService.LinkState.NotLinked => tumultNotLinked,
+                TumultPilotsService.LinkState.NotSetUp => TemplateText.Fill(tumultNotSetUp, "detail", detail),
+                TumultPilotsService.LinkState.Unreachable => TemplateText.Fill(tumultUnreachable, "detail", detail),
+                TumultPilotsService.LinkState.Failed => TemplateText.Fill(tumultFailed, "detail", detail),
+                _ => tumultWaiting,
+            };
+            VoyageKit.Set(_tumultStatus, status);
+
+            int held = 0;
+            if (AccountInventoryStore.IsCloudLoaded && AccountInventoryStore.Current?.Pilots != null)
+                foreach (var p in AccountInventoryStore.Current.Pilots)
+                    if (p != null && p.Origin == TumultCrew.Origin) held++;
+            for (int i = 0; i < _tumultRows.Length; i++)
+            {
+                var row = _tumultRows[i];
+                bool on = i < count;
+                row.Root.gameObject.SetActive(on);
+                if (!on) continue;
+                var t = pilots[i];
+                VoyageKit.Set(row.Words, TemplateText.Fill(tumultRowTemplate, "name", t.Name, "callsign", t.Callsign));
+                bool inCrew = TumultPilotsService.InCrew(t);
+                bool full = !inCrew && held >= TumultCrew.Max;
+                VoyageKit.Set(row.Action, inCrew ? inCrewWord : full ? crewFullWord : redeemWord);
+                row.Button.interactable = !inCrew && !full && AccountInventoryStore.IsCloudLoaded;
+            }
         }
 
         static string IdOf(SquadSlot slot) => PilotLoadoutStore.TryGetPilot(slot.PilotId, out var p) ? p.Id : slot.PilotId;
@@ -615,6 +745,40 @@ namespace CosmicShore.UI
         void CloseGive()
         {
             _giving = false;
+            Draw();
+        }
+
+        void OpenTumult()
+        {
+            _giving = false;
+            _tumultOpen = true;
+            ListenToTumult(TumultPilotsService.Current);
+            Draw();
+        }
+
+        void CloseTumult()
+        {
+            _tumultOpen = false;
+            Draw();
+        }
+
+        void RefreshTumult()
+        {
+            var service = TumultPilotsService.Current;
+            ListenToTumult(service);
+            service?.Refresh();    // Changed redraws
+            Draw();
+        }
+
+        /// <summary>Adds the listed pilot to the crew and shows them in the line-up.</summary>
+        void RedeemTumult(int index)
+        {
+            var service = TumultPilotsService.Current;
+            if (service == null || index < 0 || index >= service.Pilots.Count) return;
+            var pilot = service.Pilots[index];
+            if (service.Redeem(pilot) != AccountInventory.AddResult.Added) return;
+            var record = TumultCrew.ToRecord(pilot, 0);
+            if (record != null) s_shown = record.Id;
             Draw();
         }
 

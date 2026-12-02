@@ -128,6 +128,31 @@ namespace CosmicShore.Data
                 ? at.ToUnixTimeMilliseconds()
                 : fallback;
 
+        /// <summary>Whether the crew already holds <paramref name="t"/> (the crew pilot its id and callsign make).</summary>
+        public static bool Holds(AccountInventory inventory, TumultPilot t)
+        {
+            var record = ToRecord(t, 0);
+            return inventory != null && record != null && inventory.Pilot(record.Id) != null;
+        }
+
+        /// <summary>
+        /// Adds one Tumult pilot to the crew by hand (the Pilots tab's Tumult list; Shombith, 2026-12-02: "when we redeem
+        /// from that menu it gets added to our pilot list"). Invalid for a pilot that cannot be one, DuplicateId when the
+        /// crew holds it already, Full when the crew carries <see cref="Max"/> Tumult pilots.
+        /// </summary>
+        public static AccountInventory.AddResult Redeem(AccountInventory inventory, TumultPilot t, long nowMs)
+        {
+            var record = ToRecord(t, nowMs);
+            if (inventory == null || record == null) return AccountInventory.AddResult.Invalid;
+            inventory.Pilots ??= new List<PilotRecord>();
+            if (inventory.Pilot(record.Id) != null) return AccountInventory.AddResult.DuplicateId;
+            int held = 0;
+            foreach (var p in inventory.Pilots)
+                if (p != null && p.Origin == Origin) held++;
+            if (held >= Max) return AccountInventory.AddResult.Full;
+            return inventory.TryAddPilot(record);
+        }
+
         /// <summary>What <see cref="Reconcile"/> changed.</summary>
         public struct Result
         {
