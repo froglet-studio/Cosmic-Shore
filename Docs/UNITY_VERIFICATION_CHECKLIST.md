@@ -28899,3 +28899,20 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Settings > Account: Username is the first row with SAVE; every LINK and SAVE is Lime.
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
 - [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.
+
+## Spawn Point Codex: see, flag and set where pilots start (2026-12-02, claude/project-thread-2bc2xk)
+
+Shombith: spawns are sometimes weird (a vessel starts right in front of a crystal and the camera sees nothing else). New
+editor window **FrogletTools > Game Modes > Spawn Point Codex** (`Assets/_Scripts/Editor/SpawnCodex/`): the open mode's
+seats in the Scene view at a chosen intensity and player count, the crystal anchors or crystal zone, the nucleus and the
+membrane, automatic flags, move/rotate handles, "Look through seat camera", in Play mode the server's real
+`GameDataSO.SpawnPoses`, "Capture my vessel as seat N" and "Fly to seat N", and Export/Import JSON in the same schema as the
+web Spawn Point Codex artifact (`Docs/SpawnCodex/<Scene>.json`, recorded for Validate & Push). It changes no runtime code.
+Reference compile (editor config): 0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Open MinigameSkimRace, open the window: four seats drawn near (700, 0, -200), the ten I2 crystal anchors shown with their jitter rings; switching I1-I4 changes the anchors.
+- [ ] Select a seat, drag it with the handles: the scene is dirty, Undo puts it back, the seat row says "moved".
+- [ ] "Look through seat camera" puts the Scene view behind the seat at the chosen vessel's follow offset.
+- [ ] Open MinigameRampage: the window says the ring falls back to the scene points (4 configs, no floor) and the seats show "inside the crystal zone". "Set ring floor from the nucleus" fills the floor list and the seats move out to the ring.
+- [ ] Play Rampage (or any mode): the window lists the server's poses. Do they match what the window predicted in Edit mode? (This confirms or refutes the fallback reading.)
+- [ ] In Play: fly somewhere, "Capture my vessel as seat 1", stop playing, "Apply 1 captured seat(s)": seat 1's transform moves there.
+- [ ] Export JSON writes Docs/SpawnCodex/<Scene>.json; Import of a file exported from the web codex applies its seats and ring fields.
