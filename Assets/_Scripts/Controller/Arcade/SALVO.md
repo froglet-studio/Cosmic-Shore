@@ -33,6 +33,8 @@
 > Mass-Space game, with a Party game later. Salvo is the Sparrow's Party game (Yash, 2026-12-01), as it stands; the
 > Mass-Space game is built on Wildlife Liberation's cages (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`). The card is
 > marked Party when that game is built, after the Dolphin, Squirrel and Swordfish; until then nothing changes here.
+> **Replaced by Yash's core game rule of 2026-12-02** ([`Docs/ArcadeRestructure/PLAN.md`](../../../../Docs/ArcadeRestructure/PLAN.md)): Salvo and
+> Wildlife Liberation, the Sparrow's two Space games, are merged into its ONE Mass-Space game. Nothing is built yet.
 
 Read from the code and the assets; nothing here was flown. Scored on the six fun dimensions of
 `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Space row beside the game (unknown counts against).

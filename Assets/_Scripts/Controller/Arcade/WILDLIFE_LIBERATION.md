@@ -14,6 +14,8 @@
 > **Kit slot (Yash's account of 2026-12-01, not confirmed by Garrett; base decided by Yash the same day): the
 > Sparrow's ONE Mass-Space game is built on this mode.** Its cages carry over as the four rungs, with a nucleus in the core and Brood Rush's rule in place of the kill count
 > (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`, section 4). That build comes after the Dolphin, Squirrel and Swordfish; until then this mode is unchanged.
+> **Replaced by Yash's core game rule of 2026-12-02** ([`Docs/ArcadeRestructure/PLAN.md`](../../../../Docs/ArcadeRestructure/PLAN.md)): the Mass-Space
+> game is made by merging this mode and Salvo, the Sparrow's two Space games; which parts carry over is not decided.
 
 Read from the code, the assets and the recorded flights; nothing here was flown, and **nothing in this mode was
 changed in this pass**. Scored on the six fun dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the

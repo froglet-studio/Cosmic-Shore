@@ -147,6 +147,8 @@ on the map", and each table's Start column moves to its Crystals column. Nothing
 
 - **Candidate A, recommended: Sirocco's flue run.** Fly through tunnels and bring them down, first team to the target.
   It is built and waits only for a flight, and it keeps the flues' work when the merge takes the card's Space slot.
+  *Note (2026-12-02):* Yash's core game rule ([`PLAN.md`](PLAN.md)) merges Tapestry and Sirocco and deletes the games
+  a merge replaces, once Yash has seen the list; keeping Sirocco's card as the Party game needs Yash's yes against that.
 - **Candidate B: Moths to the lamp.** Waystation's lantern towers as a free-for-all: light the most lanterns before
   the clock. It needs new scoring.
 

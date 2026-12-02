@@ -101,7 +101,9 @@ Kit by the four slots of Yash's account of 2026-12-01 (not confirmed by Garrett;
 
 **Kit (Yash's core game rule, 2026-12-02, [`PLAN.md`](../ArcadeRestructure/PLAN.md)):** Charge, Time and ONE Mass-Space game, Party games later. The Sparrow has no
 Mass-Space game yet: Salvo and Wildlife Liberation both score destruction and neither scores Turret Stance. The plan
-is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md` (nothing built; Dolphin, Squirrel and Swordfish go first).
+is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md` (nothing built; Dolphin, Squirrel and Swordfish go first). Under the
+2026-12-02 rule that game is made by merging Salvo and Wildlife Liberation; the plan's 2026-12-01 base (Wildlife
+Liberation, with Salvo as the Party game) is replaced.
 
 Fun pass on paper for all four games, 2026-12-01 (each game's doc, top section; branch `claude/sparrow-games-5d1f60`).
 
@@ -171,6 +173,8 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
    decision recorded here earlier the same day, which is withdrawn (the `loop.json` excuse and the `/approve` entry
    with it). Decided by Yash the same day (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`): built on Wildlife Liberation's cages with a nucleus in the core; Salvo
    is the Party game. Built after the Dolphin, Squirrel and Swordfish; until then both cards play as today.
+   **Replaced** by Yash's core game rule of 2026-12-02 ([`PLAN.md`](../ArcadeRestructure/PLAN.md)): one Mass-Space
+   game made by merging Salvo and Wildlife Liberation.
 2. ~~Settle the two map questions.~~ Settled 2026-12-01 (section 1). Left for Garrett: re-cut the Space row, since
    Space below level 5 changes nothing a Sparrow pilot feels.
 3. Person flies abilities and upgrades, then the four games, one fun card each, then I1-I4. What to look for on each

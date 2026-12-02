@@ -1,5 +1,10 @@
 # The Sparrow's arcade kit: a plan (2026-12-01)
 
+> **Replaced by Yash's core game rule of 2026-12-02** ([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game
+> rule"): the Sparrow's two Space games, Salvo and Wildlife Liberation, are merged into ONE Mass-Space game. The
+> 2026-12-01 decision below (Wildlife Liberation as the base, Salvo as the Party game) stays as the record of that day;
+> where it differs, the 2026-12-02 rule applies. Which parts of the two games the merged game keeps is not decided.
+
 **Decided by Yash, 2026-12-01, as proposed: the Sparrow's Mass-Space game is built on Wildlife Liberation,
 and Salvo is its Party game.** The order of section 7 is part of what was agreed: Dolphin, Squirrel and Swordfish are
 restructured first and the Sparrow follows their pattern, so **nothing here is built, merged or retired yet**. Written from the code, the assets and each
@@ -30,8 +35,8 @@ withdrawn from `GAME_KIT_ROSTER.md`, `SIX_VESSEL_MATRIX.md`, `loop.json` and Gar
 |---|---|---|---|---|
 | Time | Breakwater (50) | Afterburner: hold to boost, one strafing roll a press; Time 5 Elemental Ward | Yes on paper, not flown on its current ladder | Nothing now. A person's flight decides (section 3) |
 | Charge | Dog Fight (41) | Skyburst Rockets | Yes: a rocket is 10 / 20 / 30 of the 40 points, a bullet 1, and every scored hit silences | The crystals, if Garrett's one-crystal rule binds core games (section 5). The AI is loop step 3 |
-| Mass-Space | **owed.** Decided: built on Wildlife Liberation (40) | Turret Stance (Mass) and Pulsefire Cannons (Space) | **No.** No game scores Turret Stance; Salvo and Wildlife Liberation score destruction and kills, most of it by rocket | A new rule (Brood Rush's) in Wildlife Liberation's cages (section 4) |
-| Party | later. Decided: Salvo (44) | none | - | Nothing now |
+| Mass-Space | **owed.** Decided 2026-12-01: built on Wildlife Liberation (40). Replaced 2026-12-02: merge Salvo and Wildlife Liberation (see the top) | Turret Stance (Mass) and Pulsefire Cannons (Space) | **No.** No game scores Turret Stance; Salvo and Wildlife Liberation score destruction and kills, most of it by rocket | A new rule (Brood Rush's) in Wildlife Liberation's cages (section 4) |
+| Party | later. Decided 2026-12-01: Salvo (44). Replaced 2026-12-02: Salvo goes into the Mass-Space merge (see the top) | none | - | Nothing now |
 
 **Creator or destroyer: destroyer.** Three of the Sparrow's four abilities take mass away (the guns, the rockets,
 and a turret round hits like a bullet). It creates only from Turret Stance, where it must stop. Garrett, 2026-11-17:
@@ -65,7 +70,8 @@ environment cannot raise.
 holds the cell; every 30 s the cell births a brood in the holder's colour and that team scores; first to 3. Teams of up
 to three, nine vessels. The board shows each pilot's VC (volume made) and VD (volume taken from rivals).
 
-**Why Wildlife Liberation becomes it, not Salvo.**
+**Why Wildlife Liberation becomes it, not Salvo** (the 2026-12-01 reasoning; replaced by the 2026-12-02 merge, see the
+top).
 - The rule needs a centre to hold and fauna to be born. Wildlife Liberation has three cages round the cell's centre
   (1050 / 600 / 200 u), a fauna roster and one omni crystal at the exact centre. It has no nucleus today; one goes
   inside the core cage. Salvo's yards have no centre, no nucleus and no fauna of their own.
@@ -100,7 +106,8 @@ by rung, as rocket ammunition (a gunned prism returns 1 % of a rack) and as food
 
 **What goes and what stays, only on Yash's word.** Goes: Wildlife Liberation's kill count, its standing wildlife
 roster (the brood replaces it) and "no nucleus". Stays: the cages and their generator, the scene, the card art's
-arena. Salvo keeps its card, its four yards and its crystal ladder untouched. The Sparrow is already seated in Brood
+arena. Salvo keeps its card, its four yards and its crystal ladder untouched (2026-12-01 plan; under the 2026-12-02
+rule Salvo is merged in, see the top). The Sparrow is already seated in Brood
 Rush, so the arena side needs nothing.
 
 ## 5. Omni crystals
@@ -157,4 +164,5 @@ Still a guess:
    arena, the card.
 3. Then the Sparrow's, through `/arcadegame`: nucleus in the core cage, the rule, the ladder above. Wildlife
    Liberation's kill count and standing roster retire with that build, and Salvo is marked Party
-   (`ModeGenre.IsParty`) in the same change, not before: until then both cards play as they do today.
+   (`ModeGenre.IsParty`) in the same change, not before: until then both cards play as they do today. *(2026-12-01
+   order; under the 2026-12-02 rule Salvo is merged into the Mass-Space game instead, see the top.)*
