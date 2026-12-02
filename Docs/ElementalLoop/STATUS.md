@@ -24,7 +24,7 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta |
 | Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
 | Sparrow | `b b b` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
-| Squirrel | `b b b` | `b b .` | `x x x` | `- - -` | Mass | Regatta, BroodRush |
+| Squirrel | `b b b` | `b b .` | `b b .` | `- - -` | - | Regatta, BroodRush |
 | Starling | `x x x` | `x x x` | `x x x` | `x x x` | Time, Charge, Mass or Space | - |
 | Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside, BroodRush |
 | Swordfish | `b b b` | `b b b` | `b b b` | `b b b` | - | Regatta, BroodRush |
@@ -63,7 +63,7 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Serpent | Serpentine | Hood | Hedgerow, Longshot | - |
 | Shrike | Thornline | Larder | Thornbush | Lancefall |
 | Sparrow | Breakwater | Dog Fight | - | Salvo, Wildlife Liberation |
-| Squirrel | Skim Race | Joust | - | excused |
+| Squirrel | Skim Race | Joust | Treeline | excused |
 | Starling | - | - | - | - |
 | Stoat | Slingshot | Shockfront | excused | Fulmen |
 | Swordfish | Spearline | Riposte | Palisade | Cleave |
