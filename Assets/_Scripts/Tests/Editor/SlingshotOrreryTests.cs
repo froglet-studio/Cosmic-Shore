@@ -73,7 +73,7 @@ namespace CosmicShore.Tests
         public void APressAtThePressPoint_LaysThePairOnTheMoon()
         {
             // PressAhead (150) and PressSide (45) are the course's own numbers, the retired catch pair's press point. The swing
-            // now lays its hole on the nose line, swingAhead (40) in front (2026-12-03; STOAT_DIPOLE.md D18).
+            // now lays its hole on the nose line, swingAhead (60) in front (2026-12-03; STOAT_DIPOLE.md D18).
             var moons = new List<OrreryMoon>();
             Lay(Circuit(1, 17), 1, moons);
             foreach (var m in moons)

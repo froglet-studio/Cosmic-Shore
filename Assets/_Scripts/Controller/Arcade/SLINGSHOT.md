@@ -25,7 +25,7 @@ that resembles and can take opportunity from stoat's orbit mechanics." Slingshot
 every corner is a body you whip round (`SlingshotOrrery`, laid by `SlingshotController.OnCourseRaised`).
 
 **The move.** The orrery was laid for the catch pair's press point, 150 u ahead and 45 u to that side
-(`SlingshotOrrery.PressAhead` / `PressSide`). Since 2026-12-03 the swing lays its hole on the nose line 40 u ahead, so the
+(`SlingshotOrrery.PressAhead` / `PressSide`). Since 2026-12-03 the swing lays its hole on the nose line 60 u ahead, so the
 press point no longer puts the hole by the moon (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
 outside its ring, on the turn's inside (its surface 8 u from the rim). **The moons are only obstacles** (LOCKED: a game
 mode never changes the vessel): they pull nothing.

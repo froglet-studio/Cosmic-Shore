@@ -28,7 +28,7 @@ namespace CosmicShore.ScriptableObjects
         [Header("The SWING (Yash, 2026-11-11: a lone black hole, the angle from the stick)")]
         [Tooltip("How far ahead of the nose the black hole is laid, world units: straight on the nose line, a little in front " +
                  "(Yash, 2026-12-03). The pressed trigger, not the hole, picks the side the swing turns you to.")]
-        [SerializeField, Range(10f, 400f)] float swingAhead = 40f;
+        [SerializeField, Range(10f, 400f)] float swingAhead = 60f;
 
         [Tooltip("The black hole's horizon, world units: its size on screen.")]
         [SerializeField, Range(0.2f, 10f)] float swingHorizon = 0.8f;

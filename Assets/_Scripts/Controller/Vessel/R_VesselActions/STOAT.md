@@ -25,7 +25,7 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid straight ahead on the nose line, `swingAhead` 40 u in front (2026-12-03); the swing will turn you LEFT; this hull's previous hole collapses first; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid straight ahead on the nose line, `swingAhead` 60 u in front (2026-12-03); the swing will turn you LEFT; this hull's previous hole collapses first; if the hull was holding still (X) the stance ENDS — a swing is a launch |
 | reach it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose (flying straight, the moment you pass it), it swings your heading to the pressed side (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward the pressed side), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; before it: nothing (the hole stays up until passed or 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: the same hole ahead, the swing to the right |
@@ -51,7 +51,7 @@ squeeze and the stick do not.
 |---|---|---|
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
-| `swingAhead` | 40 u | where the hole is laid: on the nose line, this far in front (`swingSide` retired 2026-12-03) |
+| `swingAhead` | 60 u | where the hole is laid: on the nose line, this far in front (`swingSide` retired 2026-12-03) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms |
 | `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
 | `swingCatchDegrees` | 40° | the hole must be this far off the nose (flying straight, the moment you pass it) |

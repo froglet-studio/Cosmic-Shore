@@ -28927,7 +28927,7 @@ player config's other errors are packages this cloud sandbox cannot fetch). Not 
 ## Stoat: the swing's black hole forms straight ahead on the nose (2026-12-03, claude/stoat-hole-front-f8a582)
 
 Yash: "make the black hole straight on the front, rather than on sides. just at a little offset." The hole is laid on the
-nose line, `swingAhead` 40 u in front (was 150 u ahead and `swingSide` 35 u aside); the pressed trigger now picks the swing's
+nose line, `swingAhead` 60 u in front (40 u in the first cut; was 150 u ahead and `swingSide` 35 u aside); the pressed trigger now picks the swing's
 side. Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor (0 errors), `stoat_orbit_sim.py --self-test`.
 Not run: the EditMode tests (the open editor is on B:, not this branch).
 - [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.

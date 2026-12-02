@@ -28,7 +28,7 @@ controller's axis like before... try a better approach this time... the black ho
 hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`, `StoatSlingMath`, `StoatSlingConfigSO`
 (`_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`).
 
-- **The press** lays a lone BLACK HOLE straight ahead on the nose line, `swingAhead` 40 u in front
+- **The press** lays a lone BLACK HOLE straight ahead on the nose line, `swingAhead` 60 u in front
   (`StoatSlingMath.SwingHole`; Yash, 2026-12-03: "make the black hole straight on the front, rather than on sides. just at
   a little offset". Until then it sat 150 u ahead and `swingSide` 35 u to the pressed side, a field now retired). The
   pressed trigger picks the swing's side (RT right, LT left; `SwingSideDirection`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
@@ -201,7 +201,7 @@ the swing; no AI Stoat draws a line").
 | D13 | report | **`BlackHoleWaves` has no caller now**: its only producer was the deleted dipole. Keep it as an opt-in look or retire the pipeline with its studio rows (Garrett's black-hole system). |
 | D14 | walked past | `Tools/Shaders/verify_stoat_ripple.py` fails under glslang 15.1 (its URP mock). |
 | D17 | decision | **Mass scales nothing on the swing** while `swingKickShare` is 0 (Heavy Launch dormant), and **Time 5 is open**. Both are Yash's element-map calls. |
-| D18 | report | `SlingshotOrrery.PressAhead` / `PressSide` (150 / 45 u, the old catch pair's press point) still place Slingshot's moons; since 2026-12-03 the swing lays its hole on the nose line 40 u ahead, so the course's press point no longer puts the hole by the moon. Re-lay the moons for it (the Slingshot course's call). |
+| D18 | report | `SlingshotOrrery.PressAhead` / `PressSide` (150 / 45 u, the old catch pair's press point) still place Slingshot's moons; since 2026-12-03 the swing lays its hole on the nose line 60 u ahead, so the course's press point no longer puts the hole by the moon. Re-lay the moons for it (the Slingshot course's call). |
 | D19 | report | `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused; remove them with the next protocol bump. |
 | D20 | report | **The four ability cards still picture the orbit** (attractor, repulsor, orbit ring, 90-degree window) and carry a hidden Foresight part. They are the icon kit's (`Tools/Build/icon_kit/specs/stoat.py`): redraw them for the swing with `/ability-icon`. |
 | D21 | report | `StoatPathDots.shader` / `.mat` keep the Stoat's name but only the Angler uses them. |

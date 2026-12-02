@@ -464,7 +464,7 @@ namespace CosmicShore.Tests
         public void SlingConfig_ShipsTheSwing()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingAhead: 40\n","swingHorizon: 0.8\n", "swingReach: 55\n",
+            foreach (var row in new[] { "swingAhead: 60\n", "swingHorizon: 0.8\n", "swingReach: 55\n",
                          "swingCatchDegrees: 40\n", "swingMinDegrees: 15\n", "swingMaxDegrees: 90\n", "swingDegreesPerSecond: 150\n",
                          "swingSeconds: 4\n", "aiSwingFaceDegrees: 8\n",
                          // ONE slingshot (Yash, 2026-11-19): the swing's own speed-up; no second push at the exit.

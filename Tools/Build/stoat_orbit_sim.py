@@ -64,7 +64,7 @@ TRAMP_CORE = 0.2
 # the front, rather than on sides. just at a little offset"); reach it and it bends you at min(v / d, SWING_RATE) to the
 # pressed side until you have turned the angle the stick asks (SWING_MIN..SWING_MAX), then the kick.
 SWING_AHEAD, SWING_REACH, SWING_CATCH, SWING_MIN, SWING_MAX, SWING_RATE, SWING_LIFE = \
-    40.0, 70.0, 40.0, 15.0, 90.0, 200.0, 4.0
+    60.0, 70.0, 40.0, 15.0, 90.0, 200.0, 4.0
 # the turn a graze of the 30 u shell gives at 150 u/s: 0.5 -> 49, 0.75 -> 23, 0.9 -> 8 deg, head-on 180 (about (1 - line) x 100)
 TRAMP_TURN_SCALE, TRAMP_LINE_MIN, TRAMP_LINE_MAX = 140.0, 0.3, 0.92
 
