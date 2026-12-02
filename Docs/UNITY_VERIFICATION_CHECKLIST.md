@@ -28902,3 +28902,13 @@ Reference compile (editor config): 0 errors in the changed files. Not run in Uni
 - [ ] Play Rampage (or any mode): the window lists the server's poses. Do they match what the window predicted in Edit mode? (This confirms or refutes the fallback reading.)
 - [ ] In Play: fly somewhere, "Capture my vessel as seat 1", stop playing, "Apply 1 captured seat(s)": seat 1's transform moves there.
 - [ ] Export JSON writes Docs/SpawnCodex/<Scene>.json; Import of a file exported from the web codex applies its seats and ring fields.
+
+**Spawn fix (same branch, same day).** Shombith: "implement the correct spawn points in the game". Nine ring modes
+(Rampage, Bends, Bloomrush, Sirocco, Fulmen, Woodpecker, Depth Charge, Blastline, Warren) now carry
+`spawnRingRadiusFloor` + `spawnRingRadiusFloorByIntensity` = nucleus + `spawnDistanceOutsideNucleus` per intensity
+(Rampage arena 990 / 892 / 794 / 696, Warren 542). Before, the nucleus read 0 at spawn time (four-config cell, not yet
+latched) and the server used the scene's points about 70 u from the centre, inside the nucleus. Generators and mode
+previews updated; every `author_*_assets.py --check` passes. Thresher Time and Spearline need the same (542 x4) and are
+held because Yash occupies the Thresher lane. Not run in Unity.
+- [ ] Play Rampage at I1 and I4 with 4 players: everyone starts outside the nucleus (about 990 u out at I1, 696 u at I4), facing the cell, with crystals ahead and not filling the screen. The console has no "cell nucleus radius is unavailable - using authored spawn points" warning.
+- [ ] Same quick look in Warren (542 u out) and one of Bends / Sirocco / Blastline.
