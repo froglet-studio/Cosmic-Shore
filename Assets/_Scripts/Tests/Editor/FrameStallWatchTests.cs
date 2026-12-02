@@ -53,6 +53,23 @@ namespace CosmicShore.Tests
         string[] FrameMarks() => NetSessionRecorder.BuildRecord().lifecycle
             .Where(e => e.e == "stallFrame").Select(e => e.detail).ToArray();
 
+        // Cleave, 2026-12-02: a 9.4 s editor-host frame was named only "Update.ScriptRunBehaviourUpdate 9340 ms". With
+        // script markers on, each script's Update (and FixedUpdate, trigger callbacks) is recorded too.
+        [TestCase("Update.ScriptRunBehaviourUpdate", false, true)]
+        [TestCase("GC.Collect", false, true)]
+        [TestCase("SwordfishSwordAutopilot.Update()", false, false)]
+        [TestCase("SwordfishSwordAutopilot.Update()", true, true)]
+        [TestCase("DOTweenComponent.Update()", true, true)]
+        [TestCase("Skimmer.FixedUpdate()", true, true)]
+        [TestCase("SkimmerImpactor.OnTriggerEnter()", true, true)]
+        [TestCase("PrismRenderService.LateUpdate()", true, true)]
+        [TestCase("Prism.Create.Visibility", true, false)]
+        [TestCase("", true, false)]
+        public void ScriptMarkers_AreRecordedOnlyWhenAskedFor(string marker, bool includeScripts, bool wanted)
+        {
+            Assert.AreEqual(wanted, StallFrameMarkers.Wanted(marker, includeScripts));
+        }
+
         [Test]
         public void AStall_IsNamedByTheMarkersItSpentItsTimeIn_OneFrameLater()
         {

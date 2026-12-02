@@ -14,6 +14,52 @@ element (or two) they are labeled "party". scurry is the first that can be moved
 simply form a pair that should be scored and trained together, so it is fine if a vessel is poor at one as long as
 they are great at the other."
 
+## Yash's core game rule (2026-12-02)
+
+This is Yash's decision, not Garrett's. It chooses games. It does not choose designs, win rules, code or deletions.
+
+- Each vessel has three core games: one Time game, one Charge game and ONE Mass-Space game, which covers both creation
+  and destruction. The first six vessels come first. Party games wait.
+- Separate Mass and Space games are merged into one Mass-Space game.
+- If there is only one such game, it is changed into the Mass-Space game where that works.
+- A new game is built only when there is nothing to change, or when a new one is better. The games it replaces are then
+  deleted. The rule does not name any. Sessions added a safeguard that is not part of Yash's rule: before anything is
+  deleted, Yash gets the exact list and must say yes.
+- If a vessel has more than one game of the same type, Yash is told, so that they can be merged.
+
+**A reading, which Yash can correct:** a lone Space game is treated the same way as a lone Mass game.
+
+**Garrett's earlier rulings (2026-11-17, "Decided" below) are separate.** Row 2 makes each vessel's Mass and Space games
+ONE Mass-Space game, and Yash's rule follows that. Row 6 says retired cards and code are deleted, not parked, and
+anything of value is flagged first. Yash's rule does not change any "Decided" row, including row 2's Brood Rush rule and
+row 7's order.
+
+**The first six** are the vessels in `Docs/Reports/SIX_VESSEL_MATRIX.md`, not the first six in row 7. The table below
+does not set an order. Its current games are from `Docs/ElementalLoop/STATUS.md`. Treeline is listed separately because
+it is not merged:
+
+| Vessel | Time | Charge | Mass | Space | Mass-Space under the rule |
+|---|---|---|---|---|---|
+| Dolphin | Switchback | The Bends | excused | Rampage | Change Rampage if that works (a reading, above) |
+| Sparrow | Breakwater | Dog Fight | none | Salvo, Wildlife Liberation | Merge the two Space games into one, then make that the Mass-Space game |
+| Squirrel | Skim Race | Joust | none | excused | Treeline, which is unmerged on `claude/squirrel-games-192f41` |
+| Swordfish | Spearline | Riposte | Palisade | Cleave | Merge Palisade and Cleave |
+| Thresher | Thresher Time | Jackstraw | Haul | Harvest | Merge Haul and Harvest |
+| Tiger Moth | Waystation | Dustup | Tapestry | Sirocco | Merge Tapestry and Sirocco |
+
+**Not part of the first six:** the Serpent has two Mass games, Hedgerow and Longshot, and no Space game. Nothing about
+them changes here.
+
+**Still open, and not changed here:**
+
+- **Charge.** `Docs/ElementalAbilitySystem/SILENCE.md` describes today's rule: abilities still work but cannot do harm.
+  Whether a Charge hit in the core games works the same way is still open.
+- **Crystal counts.** `Docs/ElementalLoop/PLAYBOOK.md` step 2 gives each team four crystals at I3.
+  `Docs/ECOSYSTEM.md` section 29.3 sets a count from the number of players and the intensity. Which count each core
+  game uses is open.
+- **Vessel AI choices.** These include whether Mass and Space use one genome per element or one coupled genome
+  (`Docs/ElementalLoop/PLAYBOOK.md` section 9, decision 4).
+
 ## Decided
 
 | # | Ruling (Garrett, 2026-11-17) |
