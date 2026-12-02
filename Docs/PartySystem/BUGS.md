@@ -3050,6 +3050,34 @@ few prisms are alive at the return, and B45's other half (the frame grows with t
 frame in a Maelstrom swap) is not exercised by this run. B45 and B36 stay open until a long match on two or more
 machines returns cleanly.
 
+### B45 in Cleave (2026-12-02): a 9.4 s frame in script Update on the editor host, not reproduced with AI alone
+
+**What happened.** Caleb's editor host (bleeding-edge `9df939b50c`, Release code) froze **9.4 s** in Cleave I4 at
+about 23:22 UTC on 2026-12-01, with Yash's editor as the guest. The record says `PlayerLoop 9499 ms;
+Update.ScriptRunBehaviourUpdate 9340 ms`. Lining the record's clock up with the console's (they differ by 14.87 s, the
+same on both stall marks), the frame began about 7.3 s after the ready gate passed, so about 3.3 s into the turn, not
+at the countdown's end. Earlier, during the same scene's load, the host spent **3.8 s** in
+`FixedUpdate.PhysicsFixedUpdate`. The guest froze in neither (no stall in its record), so both are host-side.
+
+**What a one-PC rerun showed** (2026-12-02, batchmode editor, `ModeSmokeLauncher`, Cleave I4, x1, 4 Legendary AI
+seats, offline host, `-nographics`, non-deep Profiler with a probe dumping every frame over 300 ms; records in
+`B:\CosmicShoreBuild\runs\cleave_freeze_1202\`): the match ran to a winner in 89 game seconds with **no frame over
+0.55 s** after the scene finished loading and no physics stall. The heaviest gameplay frame was the countdown's end,
+547 ms: the DOTween callback that runs `CleaveController.OnCountdownTimerEnded` (lances laid, 307 `Instantiate`,
+288 ms self) and the AI sword hand. `SwordfishSwordAutopilot.Update` costs 45-55 ms a frame across 4 AIs (its
+`QuerySphere` falls back to `PrismSpatialIndex.LinearScan` and its loop walks most of the arena), host only, every
+frame of the match. Neither explains 9 s.
+
+**So:** an AI-only host does not freeze. What the online test had and the rerun did not is two humans, one of them a
+remote vessel on the host. Not run: an online two-machine Cleave with the Profiler, which this PC cannot afford beside
+the editor (the first rerun with graphics ran out of commit memory on the scene load).
+
+**What the next freeze will say.** The stall mark could only name the player-loop phase. In the editor, every online
+session now also records each script's `Update()`, `FixedUpdate()`, `LateUpdate()`, `Start()` and trigger-callback
+markers (`StallFrameMarkers.IncludeScriptMarkers`, previously only the automatic multiplayer run), and tops the set up
+3 s after each scene opens (`StallFrameMarkers.Rescan`), so the next Cleave freeze on a tester's editor names its
+script. Built players are unchanged.
+
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 
 Run a of the table above. Timeline (UTC, 2026-11-30): all four players created their solo party at 19:43:21-35, three
