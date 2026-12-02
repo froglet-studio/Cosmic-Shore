@@ -7,7 +7,11 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
+<<<<<<< HEAD
     "page": "lobby-and-ai-seats"
+=======
+    "page": "ark-pilots"
+>>>>>>> origin/bleeding-edge
   },
   "pages": [
     {
@@ -65,10 +69,13 @@
     {
       "id": "ark-pilots",
       "name": "Ark Pilots"
+<<<<<<< HEAD
     },
     {
       "id": "lobby-and-ai-seats",
       "name": "Lobby and AI Seats"
+=======
+>>>>>>> origin/bleeding-edge
     }
   ],
   "boards": {
@@ -2359,6 +2366,7 @@
       "h": 900,
       "page": "ark-pilots",
       "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
+<<<<<<< HEAD
     },
     "R162Compare.dc.html": {
       "x": 0,
@@ -2545,6 +2553,8 @@
       "h": 900,
       "page": "lobby-and-ai-seats",
       "title": "Rev 163 - notes: what was asked, the six, what it changes"
+=======
+>>>>>>> origin/bleeding-edge
     }
   },
   "order": [
@@ -2826,6 +2836,7 @@
     "R161D.dc.html",
     "R161E.dc.html",
     "R161F.dc.html",
+<<<<<<< HEAD
     "R161Notes.dc.html",
     "R162Compare.dc.html",
     "R162A.dc.html",
@@ -2848,6 +2859,9 @@
     "R163FArcade.dc.html",
     "R163FArena.dc.html",
     "R163Notes.dc.html"
+=======
+    "R161Notes.dc.html"
+>>>>>>> origin/bleeding-edge
   ],
   "notes": {
     "sec-style-guide": {
@@ -4514,6 +4528,7 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark-pilots"
+<<<<<<< HEAD
     },
     "rev162": {
       "kind": "title1",
@@ -4562,6 +4577,8 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "lobby-and-ai-seats"
+=======
+>>>>>>> origin/bleeding-edge
     }
   },
   "noteOrder": [
@@ -4638,8 +4655,11 @@
     "sec-rev159",
     "sec-rev160",
     "sec-rev161",
+<<<<<<< HEAD
     "sec-rev162",
     "sec-rev163",
+=======
+>>>>>>> origin/bleeding-edge
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4702,9 +4722,13 @@
     "rev158",
     "rev159",
     "rev160",
+<<<<<<< HEAD
     "rev161",
     "rev162",
     "rev163"
+=======
+    "rev161"
+>>>>>>> origin/bleeding-edge
   ],
   "attachments": {},
   "designSystems": []

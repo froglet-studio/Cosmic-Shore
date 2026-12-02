@@ -11226,6 +11226,7 @@ the username window's Create account turns it into the Create face (`PasswordSig
 create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
 sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
 
+<<<<<<< HEAD
 ## 256. Rev 162 mockups: the lobby and AI seat selection, six ways (2026-12-02; A's layout kept, the others rejected, followed up in section 257)
 
 **Asked** (Shombith, 2026-12-02): "rework on the pilots screen UI inside the ark and the lobby and AI seat selection.
@@ -11268,7 +11269,7 @@ for all with a per-seat override). Built through `author_menu_configure.py` afte
 **Picked (Shombith, 2026-12-02):** "I like the layout of A ... I do not LIke any other desigsn". B to F are rejected; A's
 layout is the base of section 257.
 
-## 257. Rev 163 mockups: the lobby on A, seat and domain selection six ways, arcade and arena (2026-12-02, awaiting a pick)
+## 257. Rev 163 mockups: the lobby on A, seat and domain selection six ways, arcade and arena (2026-12-02; F liked, followed up in section 258)
 
 **Asked** (Shombith, 2026-12-02, on Rev 162): "Dont use roman numbers I like the layout of A, but improve the seat
 selection in all arcade, arena and show me as well, if it is too small you can provide a rad idea but all the variations
@@ -11301,4 +11302,82 @@ The local render (`render_local.cjs`) does not expand a list inside a list, so B
 **Differs from the build:** the domain is picked by pressing it, not by left / right on a focused seat
 (`ConfigureTeamStepper`); an AI seat names its pilot and keeps its own difficulty; on the arena card the seat card picks
 the vessel, so the separate vessel strip goes; START is Ruby. Built through `author_menu_configure.py` after the pick.
+=======
+## 256. Rev 161 mockups: the Ark's Pilots screen reworked, six ways (2026-12-02, C picked and built)
+
+**Asked** (Shombith, 2026-12-02): "I want to rework on the pilots screen UI inside the ark ... Seperate threads sepearete
+frogma boards and show me like 6 variations of each." The lobby and the AI seat selection are separate rounds on their
+own tabs; this round is the Ark's PILOTS tab only (`ArkCrewScreen`, section 248).
+
+**On the canvas** (Frogma v2, new tab **Ark Pilots**, "Rev 161 - The Ark's Pilots screen reworked, six ways"; copies in
+`Docs/MenuRedesignB/board/R161*.dc.html`, generator `Docs/MenuRedesignB/rounds/r161_ark_pilots_six.py`). Every option
+draws the same eight pilots (Rev 154's crew), TALON picked (Restless, thinking of leaving), two squads (First Light sails
+next, Strike Wing) and two on the bench. Heritage, Class, the squads' hulls and the lore line are sample words.
+- **Compare (Today)**: the tab as built, the pilot's scene behind everything, facts at one weight, the crew cards say only
+  the callsign.
+- **A, Scene and filmstrip**: the built screen tidied: callsign and sight lead, one fact column, the crew a strip of faces
+  with morale ticks and a red dot for trouble. Cheapest.
+- **B, Crew wall**: every pilot a tall card with sight, morale and squad; the picked pilot's file on the right.
+- **C, Line-up**: the crew stand in a row of portraits, LB / RB brings the next one forward; facts under them.
+- **D, Bunks**: the crew quarters from above, each of the 8 bunks a pilot, the mess in the middle; the file beside it.
+- **E, By squad**: pilots under the squad and seat they fly in with the hull beside them, the bench below.
+- **F, Pilot card (recommended)**: the picked pilot as one big collectible card (faction, class, sight as its ability,
+  morale), the crew a list down the left, drive, temper, last voyages and squad on the right. The painted scene stays the hero and each
+  pilot reads as something you own.
+- **Notes**: the ask, the sample data, what each option costs.
+
+`check_mockup.py` passes the one-call-to-action rule on every board and fails its noise budget (60) on all but the
+notes, as Rev 154 A and Rev 155 did: eight pilot cards with morale and the nav chrome come to 74-122 elements.
+
+**Differs from the build**: every option keeps the four actions (Read lore, Give to a seat, Full profile, Crew morale)
+and the data `ArkCrewScreen` already reads; what changes is the layout of the facts and the crew list (and for D, a deck
+plan of the Ark to draw; for E, the squads read from `SquadBook`). Nothing is built until a pick.
+
+Affects: Garrett's pilot profile page (section 92.1) and the section 248 Pilots tab, neither changed by this round.
+
+**Lore (Shombith, 2026-12-02):** "There doesnt need to be a button and a panel for lore, profile already shows that."
+Read lore and every lore panel came off A-F (the Today board keeps it, as built).
+
+**Picked and built (Shombith, 2026-12-02): "lets create C, build it".** `ArkCrewScreen` is now the line-up: the shown
+pilot's scene full screen, dimmed (`sceneDim` 0.78); seven portrait slots (the shown pilot 360 x 470 in the middle,
+then 220 x 320, 170 x 250 and 130 x 190 either side at alpha 0.8, 0.55, 0.35; the row wraps from seven pilots, fewer show
+each pilot once); a press on a side portrait or < / > brings that pilot forward; a red dot marks one thinking of leaving.
+Under it: `identityTemplate` (name · faction · class), the sight, Squad and Morale, the leaving mark, Give to a seat and
+Full profile; the foot holds the leaving and request counts and Crew morale. Removed: Heritage, the faction dot, Read lore
+and its panel, the crew cards and their pages (their words fields are gone from `author_menu_ark.py`). Words are fields;
+the generator writes them. Branch `claude/project-thread-ab2b1d`; not run in Unity (hand test in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Pilots tab as the line-up").
+**Differs from the board**: LB / RB on the board's edges are < and > buttons (LB / RB already switch the Ark's tabs);
+Heritage is not on C's board and is not on the screen (the profile page has it).
+>>>>>>> origin/bleeding-edge
+
+**Picked (Shombith, 2026-12-02):** "I like F but not the pilots part and the remove button thats weird and why is there
+no gold tab? I still dont know its too hard edges the buttons its too weird." Followed up in section 258.
+
+## 258. Rev 164 mockups: the lobby, F kept, its choices drawn softer six ways, arcade and arena (2026-12-02, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-02, on Rev 163 F, with a picture of the three team set-up buttons): the words above, then
+"Create 6 more". Read as: keep F (team set-ups, the lineup, the picked seat's card); drop the row that picks an AI's
+pilot; drop the Remove button; show Gold; soften the choice buttons.
+
+**Gold was missing by mistake.** Rev 162 and 163 drew the arcade card with two domains; `ArcadeGameSkimRace.asset` allows
+three (`MaxDomainsAllowed: 3`, as 85 of the 86 cards do) and 12 pilots. Every Rev 164 arcade board has Jade, Ruby and Gold.
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on
+every card, the choices drawn softer six ways". `R164<X>Arcade` (Skim Race) and `R164<X>Arena` (Regatta), all twelve
+live, plus `R164Notes`. Copies in `Docs/MenuRedesignB/board/R164*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r164_lobby_f_softer.py <root> 164` (it builds on the Rev 163 script). On every board: no pilot
+picker (the match deals the AI's pilot, as the game does today); a small x on each AI's seat in place of Remove; the
+seat card is Vessel (arena), Difficulty and Domain. The six differ only in how a choice is drawn:
+- **A Segmented (recommended):** each choice is one soft bar with the picked part lit; domain tiles with a soft corner.
+- **B Underline:** no boxes, the picked word underlined like the top nav.
+- **C Pills:** fully rounded capsules.
+- **D Soft chips:** a 5 px cut corner, filled, no outline.
+- **E Team cards:** each set-up is a small card showing its teams as coloured dots.
+- **F Split bar:** the domain is one bar split by team size; press a part to move the seat.
+
+**Against the style guide:** section 6 says nothing is rounded. A, C and E round their corners, so picking one changes
+that rule for choice controls (a Design feedback queue item on a pick); B, D and F keep it. START and Back stay the kit's.
+
+**Differs from the build:** as section 257, without the named AI pilot (nothing changes in how the match draws it).
 
