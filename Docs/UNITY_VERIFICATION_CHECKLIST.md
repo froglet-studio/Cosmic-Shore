@@ -28958,3 +28958,9 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Host with a client: same as solo on the host; the client sees Rematch? (its vote) and no offer.
 - [ ] Lose a game: no offer, only Play again and Main menu.
 - [ ] Lobby: a friend joins and readies ("Lion joined", "Lion Ready"): both lines end at the same right edge, and each new line slides in and rests there, never short of it.
+
+## Top-bar scores fit their columns (2026-12-02, claude/project-thread-o5q497)
+
+Not run in the editor. Changed: `DomainScorePanel.prefab` only (DomainSum auto-size floor 34 -> 20; the number is still written in full).
+- [ ] A three-team volume game (Starweave, Haul, Glasshouse, Den Builder): five-digit scores like 51166 shrink to fit inside their columns, and still roll and punch on a change.
+- [ ] A count mode (Skim Race crystals, Joust): the columns look exactly as before.
