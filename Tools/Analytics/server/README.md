@@ -409,6 +409,31 @@ by build (match health by build, a series by build, Data health) keeps one row p
 test checks that All's matches are the sum of the kinds and that a player on two builds is one player of All. The
 default build is still release.
 
+## Sign-ins, and the browser Toybox's data (2026-12-02)
+
+Shombith, 2026-12-02: "nothing from the web ends up to the analytics ... we also need a chart where we can see how much
+user logged in from what device and which identity provider they used and maybe a graphs to show location and share
+between guest accounts and username accounts".
+
+**Why no web visit had ever arrived.** The browser Toybox never signs in to UGS, and every build started collecting
+only from `OnSignedIn`, so the Toybox was written to collect nothing and never showed the consent screen
+(`Docs/WEBGL_TOYBOX.md` section 2). From 2026-12-02 it shows the same age question and consent as every build and then
+sends to this server only (no UGS), as `web_<install id>`, `build_kind` `web`. `ingest_origins` gained
+`https://froglet.games` beside `www` and `play`.
+
+**`signed_in`** (Froglet Analytics only): Cosmic Shore sends one when collection starts for a signed-in player and again
+when the player id changes, with `provider` (`anonymous`, `username`, `steam`, `apple_game_center`,
+`google_play_games`, `other`, or `none` for the browser Toybox), `account_type` (`guest`, `username`, `platform`,
+`browser`) and `how` (`launch`, `switch`). Tumult's instance takes the same event from its web version (`provider`
+`guest`, `google`, `discord`, `email`; `account_type` `guest` or `account`).
+
+**The Sign-ins page** (`GET /v1/signins`, same build, range, era and device filters as the rest): sign-ins and players
+signed in; the guest and account shares; sign-ins per day by account type; the account split (with **Not recorded**,
+the players of the range no sign-in came from: older builds); sign-ins and players by identity provider; sign-ins by
+device, country, how and build; and every player of the range by device and country from any event, so those two go
+back before `signed_in` existed. Table `sign_ins` (no player id) and the `player_counts` dims `signin`,
+`signin_provider` and `account_type`.
+
 ## Backups and restore
 
 Shombith, 2026-11-07: off-VM copies come from the **Oracle boot-volume backup policy** (daily at 05:00 UTC, 5 kept),

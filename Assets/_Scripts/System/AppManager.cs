@@ -178,9 +178,9 @@ namespace CosmicShore.Core
 
             ConfigureGameData();
 
-            // The browser Toybox (WebToybox) talks to no online service: no network monitor, no
-            // UGS sign-in, and so no Cloud Save, presence lobby, Friends or analytics, all of which
-            // start from OnSignedIn. The Authentication scene starts the single-player local host
+            // The browser Toybox (WebToybox) signs in to no online service: no network monitor, no
+            // UGS sign-in, and so no Cloud Save, presence lobby or Friends, all of which start from
+            // OnSignedIn. Its one connection is Froglet Analytics, after consent (below). The Authentication scene starts the single-player local host
             // and loads Menu_Main (AuthenticationSceneController.RunAuthFlowAsync).
             if (WebToybox.IsBuild)
             {
@@ -298,10 +298,10 @@ namespace CosmicShore.Core
                 // silently dropping every analytics event in the game. The overlay is persistent
                 // and non-blocking: bootstrap continues to Authentication underneath it, and
                 // granting consent starts collection whenever the player answers.
-                // The browser Toybox collects no analytics (UGS never signs in), so there is
-                // nothing to consent to and no age question to ask.
-                if (!WebToybox.IsBuild)
-                    PrivacyConsentOverlay.CreateIfNeeded(analyticsServiceFacade);
+                // The browser Toybox asks too (Shombith, 2026-12-02: web play must reach analytics): it never signs
+                // in to UGS, but it sends to Froglet Analytics as web_<install id> once the player is old enough
+                // and agrees (AnalyticsServiceFacade.StartCollectionIfReady).
+                PrivacyConsentOverlay.CreateIfNeeded(analyticsServiceFacade);
 
                 string targetScene = _sceneNames != null ? _sceneNames.AuthenticationScene : "Authentication";
                 Log($"Loading scene: {targetScene}");
