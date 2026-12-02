@@ -77,8 +77,14 @@ MARKS = {
                   "<ControllerType>: <name> pressed Ready | <ControllerType>: client <id> disconnected"),
     "leaverToAI": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs ConvertPlayerToAI (host only)", "<display name>"),
     "seatReclaimed": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs TryReclaimSeat (host only)", "<display name>"),
-    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast (nothing torn down)",
-                "the JoinTargetValidator message: <name>'s party is no longer available. | <name>'s party is full. | hosting a party with others"),
+    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast and PartyLayerBusyToast (nothing torn down); "
+                "Controller/Party/StateMachine/PartyJoinTurns.cs BeginJoinOrThrow (B55)",
+                "the JoinTargetValidator message: <name>'s party is no longer available. | <name>'s party is full. | hosting a party with others | "
+                "<flow>: party layer <State>[, own session still being created | , another join in flight] (B55)"),
+    "createStoodDown": ("Controller/Party/StateMachine/PartyJoinTurns.cs, asked by EnsurePartySessionAsync (B55)",
+                        "at entry | while session creation waited for its turn | after create, <State>: a join owned the party layer"),
+    "joinNotLanded": ("Controller/Party/PartyInviteController.cs LandedAsClientOf (B55), followed by a bounce",
+                      "<flow>, after connect|after ready: connectedClient=<bool> server=<bool> otherSession=<bool>"),
     "bounce": ("Controller/Party/PartyInviteController.cs BounceToSoloMenuAsync",
                "the toast: That party is full. | Host disconnected | Connection lost | "
                "Couldn't follow the party - returned to your menu. | That party has ended."),

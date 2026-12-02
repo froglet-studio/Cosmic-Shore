@@ -61,6 +61,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
 | B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
 | B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
+| B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03). B53 and B54 are on `fix/mp-b54-sdk-reads-paced` | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3110,3 +3111,75 @@ values of the scene file (they match the scene, 26 Nov). Never seen between two 
 above log 0 such lines) or between the editor and an MPPM virtual player. Not known: which two in-scene objects,
 and why the editor's hash for them differs from the player's. It blocks only editor + exe testing, which is how a
 session checks a multiplayer change without two builds.
+
+## B55 - a Rejoin pressed during the boot's session create ends as a host listed in the other party (2026-12-03)
+
+Seen once, in a three-PC editor test on `bleeding-edge` (Yash, Caleb, Will; 2 Dec 20:47-21:10 UTC, 3 Dec in India).
+After Yash stopped Play and pressed Play and Rejoin, his screen said he was a host with Caleb under him, and Caleb's
+said Caleb hosted a party of three. All three logs are on the Bug Ledger (`bugledger/belac`, `bugledger/will`) and in
+Yash's `Logs/NetSessions`; the `Party`, `NetworkFlow` and `Boot` channels were off on all three.
+
+Timeline (UTC), from the three logs merged:
+- 20:55:01 Yash's Play stops. Caleb's host hands his seat to the AI. The match moves on to another game.
+- 20:55:28 Yash presses Play. 20:55:38 `party InPresenceLobby->HostingParty`: the boot's session create starts.
+  20:55:43.6 the boot's Relay host is up; the create has not returned yet.
+- **20:55:44.1 Rejoin pressed** (the menu loads before the Relay host since B36). The join asks for
+  `HostingParty -> JoiningParty`, the state machine answers `Illegal transition`, and the join carries on.
+- 20:55:46.8 the joining client starts toward Caleb's session. 20:55:47.2 a second Relay create starts.
+  20:55:49.4 Yash's NetworkManager is a host again. 20:55:50.0 Caleb's host marks `rejoinRefused`.
+- 20:55:52 `StartAsync: NetworkManager is already connected`, `Illegal transition: InParty -> InParty`. No `bounce`,
+  no toast. The Rejoin "succeeded".
+- 20:56:51 Will's next join to Caleb answers "already a member" (B40's shape), and works on the retry at 20:57:19.
+- 20:57:13 Yash logs `NetworkManager was started outside of the session` and rehosts; 20:57:35 Caleb rehosts;
+  from 20:57:51 the three screens agree.
+
+**Root cause, three parts, each needed:**
+1. **The join ignored its refusal.** `AcceptInviteAsync`, `JoinPartyDirectAsync` and `JoinAsSpectatorAsync` called
+   `TryTransition(JoiningParty)` and did not read the answer. A join pressed while this machine's own session was
+   still being created left the half-made session and joined the other one anyway.
+2. **The create did not know a join was running.** `EnsurePartySessionAsync` finished after the join and wrote the
+   host flag, a roster of one and `InParty` over the join's; the boot's Relay retry called it once more on top.
+3. **"Connected" and "ready" were satisfied by this machine's own host.** `WaitForClientConnectionAsync` accepted
+   `IsConnectedClient`, which is also true for a host, and `WaitForClientReadyAsync` accepts any local vessel, the
+   pilot's own menu vessel included. So the flow reported success and nobody left the other party's session: the
+   pilot stayed in its member list.
+
+**Fix (2026-12-03, direction B of the diagnosis; Yash's go-ahead).**
+- `PartyJoinTurns` (new, owned by `PartyStateMachine.Turns`) holds whose turn the party layer is: a join, this
+  machine's own session create, or nobody. `PartyJoinGate` (new) holds the decisions as pure functions.
+- **A join is binding.** Each of the three joins starts with `Turns.BeginJoinOrThrow`: refused while a create runs,
+  while another join runs, or from a state the table does not let reach `JoiningParty`. It throws
+  `PartyJoinRefusedException` before any session is left or joined, and marks
+  `refused <flow>: party layer <State>, own session still being created`.
+- **The pre-flight asks first.** `PartyInviteController.PartyLayerBusyToast` runs after the existing pre-flight and
+  before any teardown in Accept, Join, Spectate and Rejoin. A busy party layer costs the authored `joinFailedToast`
+  and nothing else: nothing is shut down, the invite is not declined, and the remembered match is not forgotten, so
+  Home offers the Rejoin again a few seconds later.
+- **A create stands down for a join.** `EnsurePartySessionAsync` returns at its entry and again when it gets its turn
+  if a join is in flight (`createStoodDown`), and after the create it claims the host flag and the roster only if no
+  join began meanwhile. The failed join's own recovery recreates the solo session, as before.
+- **A join lands only as a real client.** `WaitForClientConnectionAsync` returns false when the NetworkManager is a
+  server. `PartyInviteController.LandedAsClientOf` asks after the connection wait and again after the ready wait:
+  a connected client, not a server, holding the session it asked for. A no marks `joinNotLanded` and bounces with
+  `joinFailedToast`; the bounce leaves the session held and returns the pilot to a solo party.
+- **Three starts that worked only because the refusal was ignored are now legal**, so they keep working:
+  `Inviting -> JoiningParty` (a join made while an invite of ours is out), `Reconnecting -> JoiningParty`, and
+  `HostingParty -> JoiningParty` when no create is running (our own create failed, the manual retry is on screen,
+  and the pilot accepts an invite instead). `InPresenceLobby -> JoiningParty` stays illegal.
+
+**Checked and left alone:** rematch and Maelstrom rounds use no party join; `MultiplayerAutoPilot` retries a
+refused join attempt. The Amoebius copy of the party layer (`Port/`) is not changed.
+
+**What a pilot sees that they did not before.** A join or Rejoin pressed while their own session is still being
+created shows the failed-join toast instead of going on. An invite with no session id, which used to end in a quiet
+solo host and a "completed" log line, now bounces with the toast.
+
+**Not covered.** If the session this machine holds after a join is not the one it asked for, the bounce leaves the
+session held; the asked-for session's reference is gone, so a membership there would wait for B40's stale-membership
+clear. With the turns in place no path is known to reach that state. Will's "already a member" at 20:56:51 is B40
+again, from the same test; it is not changed here.
+
+Held by: `PartyJoinGateTests` (36 cases). Outside Unity, against a Roslyn build of this commit: 28 of the 28 pure
+cases pass. The 8 that drive a real `PartyStateMachine` need the editor and have not run. Marks to read in the next
+test: `refused <flow>: party layer ...`, `createStoodDown`, `joinNotLanded`; a good run has no `Illegal transition`
+line. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "B55". Stays 🟡 until that two-PC run.
