@@ -17,8 +17,8 @@ namespace CosmicShore.Gameplay
     /// <see cref="MaxTubes"/> tubes nearest the camera, bent along them and refracted a little at the wall (a clear jelly),
     /// the bend breathing slowly, in its config's domain tint (<c>_MWTubeTint</c>). Each live mouth of those tubes
     /// (<see cref="ScreenWells"/>, up to <see cref="MaxWells"/>) is a gravitational lens that shows the place round its
-    /// other mouth; no ring of light is drawn at a mouth (Yash, 2026-12-03). A camera inside a tube sees the universe
-    /// wound onto the tube and never the plain world (<see cref="Throat"/>). Each tube draws with its own config's
+    /// other mouth; no ring of light is drawn at a mouth (Yash, 2026-12-03). A camera inside a tube looks out through
+    /// clear, slightly jelly glass, like an aquarium tunnel (<see cref="Throat"/>). Each tube draws with its own config's
     /// <see cref="SolitonTunnelLook"/>; <see cref="SolitonTunnelComfort"/> scales every motion and caps its speed.
     /// Tunnels are <c>Shape.y</c> 0; network channels 1, a 3D polyline (<see cref="PathPoints"/> points at even steps of
     /// s, each its radius, and the channel's carried normal).
@@ -387,10 +387,11 @@ namespace CosmicShore.Gameplay
         static readonly Dictionary<int, RideState> s_rides = new();
 
         /// <summary>
-        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-12-03: "We should have a realistic or space-time
-        /// warping effect if we are even watching from inside the wormhole ... we should only watch the entire universe
-        /// from inside the tunnel. We should not be able to see outside the tunnel"): the universe wound onto the tube,
-        /// never the plain world. The shader reads the scene copy per pixel from where that pixel meets the tube's wall,
+        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-12-03, after the first try: "It's too distorted inside
+        /// the tunnel, we can make it more transparent ... like an underwater aquarium tunnel, just a refraction of
+        /// tunnel's glass surface (can be little more jelly like)"): the world through the tube's clear glass, shifted a
+        /// little where you look along the wall, with slow jelly ripples that stream past.
+        /// The shader reads the scene copy per pixel from where that pixel meets the tube's wall,
         /// which it finds from <see cref="Rings"/> rings of the wall: the centreline from just ahead of the eye to the
         /// tube's end, at distances that grow geometrically (<see cref="RingAhead"/>), each as its place and radius on
         /// screen, how far along the tube it is (the waves of bending stand still in the tube) and how far ahead. A
@@ -484,7 +485,7 @@ namespace CosmicShore.Gameplay
                 bank.Hole.z = s_phase[near.Tunnel != null ? 1 : 3];
                 bank.Throat = new Vector4(Mathf.Clamp(look.InsideFog, 20f, 600f), Mathf.Clamp(look.InsideWaveLength, 10f, 200f),
                     Mathf.Clamp(look.InsideFilm, 0f, 0.3f), ride.Amount);
-                bank.Throat2 = new Vector4(Mathf.Clamp01(look.InsideWarp), 0f, 0f, 0f);
+                bank.Throat2 = new Vector4(Mathf.Clamp(look.InsideRefraction, 0f, 0.5f) * intensity, 0f, 0f, 0f);
                 bank.Throat3 = new Vector4(Mathf.Clamp(look.InsideStretch, 0f, 0.5f) * intensity,
                     Mathf.Clamp(look.InsideSwirl, 0f, 0.5f) * intensity * SwirlTurn * (forward ? 1f : -1f), mouthAhead ? 1f : 0f, f);
                 bank.ThroatTint = bank.Tint[tubeAt];
