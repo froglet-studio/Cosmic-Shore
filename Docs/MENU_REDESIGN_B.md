@@ -11160,3 +11160,24 @@ the seats' squad tabs and the list rows with it, and the active tab carries "Act
 changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
+
+## 253. Rev 158 boards: the temporary username sign-in, drawn over the current sign-in window and Account tab (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith): "Draw them in frogma on top of the current UI", after the six-screen preview of the temporary
+username and password sign-in (built and merged in #2462, `PasswordPlatformSignIn`, `PasswordSignInWindow`).
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round "Rev 158 - Temporary username sign-in, drawn over the
+current sign-in window and Account tab", a states round. Copies in `Docs/MenuRedesignB/board/R158*.dc.html`. Each board
+is the Rev 9 board it sits on (`board-v1/R9Chooser`, `board-v1/R9Account`, their images copied into v2), with the new part added:
+- **Chooser**: Sign in with Username, a new row after Steam, Google and Apple (still locked) and before "or".
+- **Window**: the username window over the dimmed chooser: Sign in, Create account, Cancel.
+- **Wrong**: the same window after a wrong password: "The username or password did not match." in Danger.
+- **Account**: a Username row under the providers, "Not saved to a username" and SAVE; Sign out shows for a guest too.
+- **Save**: "Save this pilot to a username" over the Account tab, with the rules line.
+- **SignOut**: "Leave this guest pilot?" with Sign out in the Ruby tone (no way back) and Cancel.
+- **Notes**: what is new and what the build does.
+
+The words are the config asset's (`PasswordSignInConfig`), so a wording change is an asset edit.
+
+**Differs from the build**: the build draws the window and the confirm as a plain runtime overlay
+(`PasswordSignInWindow`), not the Rev 9 kit; approving these boards would move them onto the kit drawn here.
