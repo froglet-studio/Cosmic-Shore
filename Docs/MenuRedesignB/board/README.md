@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796245570-7e91` of **Frogma v2**: Rev 51 to Rev 165, 320 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796253079-03d2` of **Frogma v2**: Rev 51 to Rev 167, 323 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -485,6 +485,10 @@ Copied on 2026-12-02 from canvas version `1796245570-7e91` of **Frogma v2**: Rev
 
 ### Tab: Ark Pilots  (`ark-pilots`)
 
+#### Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand
+
+- [`R167A.dc.html`](R167A.dc.html) - Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive
+
 #### Rev 161 - The Ark's Pilots screen reworked, six ways
 
 - [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
@@ -497,6 +501,11 @@ Copied on 2026-12-02 from canvas version `1796245570-7e91` of **Frogma v2**: Rev
 - [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 ### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set
+
+- [`R166B.dc.html`](R166B.dc.html) - Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set
+- [`R166Notes.dc.html`](R166Notes.dc.html) - Rev 166 - notes: what each option changes, what is shared, what differs from the build
 
 #### Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)
 
