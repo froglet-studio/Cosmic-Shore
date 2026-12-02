@@ -28741,3 +28741,15 @@ Reference compile: 0 errors in the changed file. Not run in Unity (cloud session
 - [ ] Open a toy without picking a row: Navigate is still lit and does the same.
 - [ ] Spawn Matrix: spawn a creature, press Navigate. You arrive facing the creature with its arrow, as before.
 - [ ] After flying, return to the menu: the Toy Box is not left open over the home screen.
+
+## Automated runs tag their analytics ai-test (2026-12-02, claude/compute-ai-test-analytics-tag-291304)
+
+Yash: automated and AI-only runs must not mix with player data. `AiTestSession` adds `session_class = "ai-test"` to
+the Froglet Analytics envelope when a runner says the session is a test (`-csAiTest`, a runner's own argument, or an
+editor launcher's one-Play mark); a person's Play carries no `session_class`. Roslyn compile of Assembly-CSharp and
+Assembly-CSharp-Editor against Unity's references: 0 errors; `AiTestSessionTests` pure tests passed outside Unity. Not
+compiled or played in Unity. Docs/Compute/README.md section 21.
+- [ ] EditMode: `AiTestSessionTests` all pass (the schema test reads `Docs/Analytics/EVENT_SCHEMA.json`).
+- [ ] Press Play by hand with analytics consent granted: no Froglet Analytics event has `session_class` (the queue file `froglet_analytics_queue.json` under persistentDataPath, or the console's live events).
+- [ ] FrogletTools > Build > Mode Smoke Test > Run Quick Set: the run's events carry `session_class: ai-test`, and a Play pressed by hand afterwards carries none.
+- [ ] AI Training window, Learn with no human seat: the events carry `session_class: ai-test`; Learn with "human plays" carries none.
