@@ -296,3 +296,12 @@
 2026-11-30T05:37:44.544Z editor load: play=False capture=True minPlay=15s issues=71
 2026-11-30T05:38:41.472Z E-1eea72bc60: fix e23ccc465 is not in this checkout yet — waiting for a pull
 2026-11-30T05:42:32.905Z PlayMode session ended (222s play run, exiting play mode): 1 fix(es) waiting; counted: E-b616bf230d 2/2; fired: E-930ca435ca E-c8e2f49696 E-ced2f8d740 E-e5ff2abb8c E-e6054bc064
+2026-11-30T06:06:39.160Z PlayMode session ended (993s play run, exiting play mode): 0 fix(es) waiting; counted: none; fired: E-930ca435ca E-c8e2f49696
+2026-12-02T04:12:05.680Z EditMode session ended (2794min editor span, script reload): 0 fix(es) waiting; counted: none; fired: E-930ca435ca E-c8e2f49696 E-ced2f8d740 E-e5ff2abb8c E-e6054bc064 E-3e9077e16b E-742744315c E-8e979cd5be E-fffbda0c5b
+2026-12-02T04:12:44.603Z editor load: play=False capture=True minPlay=15s issues=70
+2026-12-02T04:13:17.727Z E-11a0f573e2: fix 1ad3e1bd8 taken (PlayMode); needs 2 clean run(s)
+2026-12-02T04:13:17.849Z E-1eea72bc60: fix e23ccc465 is not in this checkout yet — waiting for a pull
+2026-12-02T04:13:17.969Z E-faa24ff5b6: fix cdafa38aa taken (PlayMode); needs 2 clean run(s)
+2026-12-02T04:13:18.093Z E-fc9c4c779c: fix 1ad3e1bd8 taken (PlayMode); needs 2 clean run(s)
+2026-12-02T04:13:18.250Z E-fcf50f15ac: fix fde492f52 taken (PlayMode); needs 2 clean run(s)
+2026-12-02T05:40:57.462Z PlayMode session ended (5243s play run, exiting play mode): 4 fix(es) waiting; counted: E-11a0f573e2 1/2 E-faa24ff5b6 1/2 E-fc9c4c779c 1/2 E-fcf50f15ac 1/2; fired: E-930ca435ca

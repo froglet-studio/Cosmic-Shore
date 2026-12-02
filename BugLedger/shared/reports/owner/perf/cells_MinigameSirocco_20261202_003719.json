@@ -1,0 +1,159 @@
+{
+    "scene": "MinigameSirocco",
+    "timestamp": "2026-12-02 00:37:19",
+    "label": "",
+    "secondsSinceSceneLoad": 95.27471160888672,
+    "floraObjectsInScene": 393,
+    "faunaObjectsInScene": 5,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Rampage Cell Config 2",
+            "spawnProfile": "Rampage Spawn Profile 2",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 509304.71875,
+            "liveEnvironmentVolume": 503839.6875,
+            "livePrismCount": 11907,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 1016000.0,
+            "frenzyEnterVolume": 14650000.0,
+            "frenzyExitVolume": 11330000.0,
+            "frenzyEnterCount": 44250,
+            "frenzyExitCount": 35400,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Jade",
+            "floraPopulationScale": 3.6700000762939455,
+            "floraPrismScale": 1.399999976158142,
+            "faunaPopulationScale": 2.0,
+            "floraLiveTotal": 288,
+            "faunaLiveTotal": 5,
+            "flora": [
+                {
+                    "config": "Rampage Cacti Flora Config Data",
+                    "prefab": "CactiFlora",
+                    "live": 120,
+                    "initialBatch": 95,
+                    "seedFloor": 95,
+                    "cap": 143,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Spire Flora Config Data",
+                    "prefab": "SpireFlora",
+                    "live": 37,
+                    "initialBatch": 37,
+                    "seedFloor": 37,
+                    "cap": 55,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Pine Flora Config Data",
+                    "prefab": "PineFlora",
+                    "live": 55,
+                    "initialBatch": 37,
+                    "seedFloor": 37,
+                    "cap": 55,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Rosette Flora Config Data",
+                    "prefab": "RosetteFlora",
+                    "live": 26,
+                    "initialBatch": 26,
+                    "seedFloor": 26,
+                    "cap": 37,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Coral Flora Config Data",
+                    "prefab": "CoralFlora",
+                    "live": 22,
+                    "initialBatch": 22,
+                    "seedFloor": 22,
+                    "cap": 33,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Borromean Flora Charge Config Data",
+                    "prefab": "BorromeanFlora",
+                    "live": 7,
+                    "initialBatch": 7,
+                    "seedFloor": 7,
+                    "cap": 11,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Borromean Flora Mass Config Data",
+                    "prefab": "BorromeanFlora",
+                    "live": 7,
+                    "initialBatch": 7,
+                    "seedFloor": 7,
+                    "cap": 11,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Borromean Flora Space Config Data",
+                    "prefab": "BorromeanFlora",
+                    "live": 7,
+                    "initialBatch": 7,
+                    "seedFloor": 7,
+                    "cap": 11,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Rampage Borromean Flora Time Config Data",
+                    "prefab": "BorromeanFlora",
+                    "live": 7,
+                    "initialBatch": 7,
+                    "seedFloor": 7,
+                    "cap": 11,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Blob Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 1,
+                    "initialBatch": 8,
+                    "cap": 12,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Blob Shark Fauna Config Data",
+                    "prefab": "MassSharkFauna",
+                    "live": 4,
+                    "initialBatch": 2,
+                    "cap": 4,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
