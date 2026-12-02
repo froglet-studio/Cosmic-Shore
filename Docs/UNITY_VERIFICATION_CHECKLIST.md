@@ -28933,3 +28933,18 @@ Not run: the EditMode tests (the open editor is on B:, not this branch).
 - [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.
 - [ ] Toybox, Stoat: press LT, then RT. Each time the hole appears straight ahead of the nose, a little in front, never to a side; flying on, the swing turns you LEFT for LT and RIGHT for RT, and the stick still picks the angle.
 - [ ] Slingshot with an AI Stoat: it still swings at the corners and finishes. The moons were laid for the old hole (D18 in `STOAT_DIPOLE.md`).
+
+## Lobby: the picked seat's card, soft choices, team set-ups (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from missing packages). The look was checked only on a simulation drawn from the prefab files (`Docs/Look/lobby-seat-card_2026-12-02.jpg`).
+- [ ] Arcade card (Skim Race), solo host: no Pilots caption; your seat is lit and the card under the lineup says Seat 1 with Jade, Ruby and Gold tiles; pressing Ruby moves you and the tile lights in Ruby's colour.
+- [ ] Press the open seat (or gamepad X) to add AI up to nine: the seats share the row and stay readable; names ellipsize, nothing overlaps.
+- [ ] Press an AI seat: the card names it, the Difficulty row appears (segmented on Arcade, pills on Arena) and sets only that AI; a tile moves that AI's team; the x removes it and the selection returns to your seat.
+- [ ] Arcade team set-ups with two AI: each card shows the dots it would deal; pressing one moves the AI and lights the card; with no AI, or as a guest, the row is dim and not pressable.
+- [ ] Arena card (Regatta): no team set-ups; the vessel strip sits between the seat's head and the Domain row and still claims and changes hulls for your seat and an AI's.
+- [ ] As a guest in a friend's lobby: you can move only your own seat; AI seats are not pickable except an ally's hull on an Arena card.
+- [ ] A one-team card: the Domain row is hidden.
+- [ ] The rounded sprites: a 34-tall pill and a 46-tall tile are clean capsules (no stretched corners); the selection light on the picked difficulty reads on the round plate.
+- [ ] Gamepad: left / right and up / down reach the set-up cards, the seats, the tiles and the difficulty choices, each showing focus.
+- [ ] Phone upright: the card widens and the lineup takes the width.
+

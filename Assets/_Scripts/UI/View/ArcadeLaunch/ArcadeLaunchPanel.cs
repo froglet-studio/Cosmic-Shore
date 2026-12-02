@@ -60,6 +60,13 @@ namespace CosmicShore.UI
                                  "panel without one draws its pilots on the domain tiles' seat strips.")]
         protected ConfigureSeatLineup seatLineup;
 
+        [SerializeField, Tooltip("The picked seat's card under the lineup: its team tiles and the AI row (Rev 164, " +
+                                 "section 259). Optional.")]
+        protected ConfigureSeatCard seatCard;
+
+        [SerializeField, Tooltip("The team set-ups above the lineup (Rev 164 E, the Arcade window). Optional.")]
+        protected ConfigureTeamPresets teamPresets;
+
         [SerializeField, Tooltip("Start / ready-up button.")]
         protected Button startButton;
 
@@ -197,6 +204,8 @@ namespace CosmicShore.UI
         public IReadOnlyList<DomainInfoData> DomainTiles => domainTiles;
         public Button StartButton => startButton;
         public ConfigureSeatLineup SeatLineup => seatLineup;
+        public ConfigureSeatCard SeatCard => seatCard;
+        public ConfigureTeamPresets TeamPresets => teamPresets;
         public GameObject WaitingForOthersLabel => waitingForOthersLabel;
         public FavoriteIcon Favorite => favoriteIcon;
 

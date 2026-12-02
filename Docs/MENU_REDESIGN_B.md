@@ -42,6 +42,7 @@ section here. The build that follows a pick is verified against the picked board
 | Voyages playtest | `voyages-playtest` | What the first Milestone 1 playtest asked for: four options each for the crew screen, the intro, the objective box, the toasts and the feel in flight (Rev 114), and your Ark with its seat picker five ways (Rev 115) | Shombith, 2026-11-16 (sections 210, 211) |
 | Loading Screens | `loading-screens` | Every loading screen: the loading screen into a game (Rev 91, F picked, section 173) and the boot splash and sign-in scene (Rev 92, section 174) | Shombith, 2026-11-12 (section 173) |
 | Quests | `quests` | The Quests screen, out of the Voyage window and a screen of its own, from Rev 101 | Shombith, 2026-11-13 (section 207) |
+| Lobby and AI Seats | `lobby-and-ai-seats` | The game lobby (the configure window every arcade card opens) and how a seat is filled with an AI, from Rev 162; Rev 164 E (Arcade) and C (Arena) built | Shombith, 2026-12-02 (sections 257-259) |
 
 Work goes one item at a time, with three approval gates per item:
 1. **Plan:** the inventory, build order and kit (this document).
@@ -11271,4 +11272,137 @@ the generator writes them. Branch `claude/project-thread-ab2b1d`; not run in Uni
 `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Pilots tab as the line-up").
 **Differs from the board**: LB / RB on the board's edges are < and > buttons (LB / RB already switch the Ark's tabs);
 Heritage is not on C's board and is not on the screen (the profile page has it).
+
+## 257. Rev 162 mockups: the lobby and AI seat selection, six ways (2026-12-02; A's layout kept, the others rejected, followed up in section 258)
+
+**Asked** (Shombith, 2026-12-02): "rework on the pilots screen UI inside the ark and the lobby and AI seat selection.
+Seperate threads sepearete frogma boards and show me like 6 variations of each"; then "Lobby can AI seat selection can
+use the same thread". The Ark's Pilots screen is its own round on the Ark Pilots tab (Rev 161, another thread).
+
+**The reading drawn:** the lobby is the game configure window every arcade card opens (`ArcadeGameConfigureModal`,
+built as Rev 20 G, section 74: the preview on the left, the pedestal lineup, ADD AI PILOT, one AI difficulty row,
+START). The Voyages crew lobby is not this round. Every board shows the same lobby: Skim Race on Squirrel, four seats in
+two teams (Kestrel, you and host; Marlo, a friend, ready; one AI; one open seat), and every board is live (press a seat,
+add or remove an AI, pick its pilot, difficulty and team, intensity, START).
+
+**On the canvas:** Frogma v2, new tab **Lobby and AI Seats**, "Rev 162 - Lobby and AI seats: who flies, and how you fill
+a seat with an AI, six ways". Copies in `Docs/MenuRedesignB/board/R162*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r162_lobby_ai_seats.py` (writes all eight boards).
+- **R162A Pedestals (recommended):** Rev 20 G kept; pressing a seat opens its card under the lineup in the same panel:
+  the AI's pilot (six roster faces), difficulty and team, Remove. Recommended because it keeps what was picked and built
+  and adds only what an AI seat lacks.
+- **R162B Versus:** Jade and Ruby columns face each other across the game's poster with the score of seats (2 v 1); an
+  AI row opens down in its team column with its pilot, difficulty and team.
+- **R162C Hangar line:** the four vessels stand on their team's pools; press the vessel; a tray rises from the foot with
+  the pilot faces, difficulty, team and Remove, START beside it.
+- **R162D Roster:** application-like numbered rows (the Rev 159 scoreboard's language) and the selected seat's details
+  in a side panel: the pilot's picture, faces, difficulty, team.
+- **R162E Cinema:** the game's picture fills the screen, a slim seat bar and START along the foot; an AI seat's set-up
+  rises over the bar.
+- **R162F Fill rule:** one rule for every open seat (fill with AI or leave open, one AI level for all), AI pilots dealt
+  from the roster with Another pilot, and a seat pressed only to override it.
+- **R162Compare:** the third seat (an AI on Jade) set up in each option. **R162Notes:** the reading, the
+  recommendation, what it changes in the build.
+
+`check_mockup.py` counts 87-101 elements on the option boards (budget 60; the picked Rev 151 D and Rev 144 G count 109
+and 86), most of them the nav band and the sea lines every board carries.
+
+**Differs from the build:** START is Ruby (the style guide's commit colour; the built slab is lime). An AI seat gets a
+named pilot picked from the roster: today the match draws its own pilot at spawn and the seat says "AI pilot", so a pick
+needs the seat's pilot sent to the match. Difficulty moves from one row for every AI to each AI seat (F keeps one level
+for all with a per-seat override). Built through `author_menu_configure.py` after the pick.
+
+**Picked (Shombith, 2026-12-02):** "I like the layout of A ... I do not LIke any other desigsn". B to F are rejected; A's
+layout is the base of section 258.
+
+## 258. Rev 163 mockups: the lobby on A, seat and domain selection six ways, arcade and arena (2026-12-02; F liked, followed up in section 259)
+
+**Asked** (Shombith, 2026-12-02, on Rev 162): "Dont use roman numbers I like the layout of A, but improve the seat
+selection in all arcade, arena and show me as well, if it is too small you can provide a rad idea but all the variations
+should build upon A, I want the domain selection to be better than arrows as well".
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 163 - Lobby on A: seat and domain selection six ways, each for
+an arcade and an arena card", under Rev 162. Every option keeps A's layout (the preview and words on the left; one panel on
+the right with intensity, the pilots, the seat card and a Ruby START). Intensity is 1 - 4, no Roman numerals. Each option is
+drawn twice: `R163<X>Arcade` (Skim Race, four seats, Jade and Ruby) and `R163<X>Arena` (Regatta, six of nine seats, Jade,
+Ruby and Gold, a vessel per seat). All twelve are live. The seat card is rows with a label column: Pilot (six roster
+faces), Vessel (arena only), Difficulty. Copies in `Docs/MenuRedesignB/board/R163*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r163_lobby_seats_on_a.py <root> 163`.
+- **A Domain tiles (recommended):** the card's Domain row is colour tiles, one per domain, each with its pilot count; one
+  press moves the seat. Recommended because it is A unchanged plus one row, and it reads the same at 4 and 9 seats.
+- **B Domain bays:** the pilots stand in their domains (a bay per domain, its seats as small rows); press a bay to move the
+  picked seat, + in a bay adds an AI to that domain.
+- **C Press the light:** the pool a pilot stands in is their domain; press the pilot again and the domains fan out as pools
+  under them.
+- **D Formation (the rad one):** a map of the start with each domain's base where it spawns, the pilots' faces on their
+  base; press a base to send the picked seat there; a strip of seat chips under the map picks a seat.
+- **E Rows by domain:** the lineup becomes rows under each domain's heading, colour chips on every row to move it, + AI per
+  domain.
+- **F Teams in one press:** set-ups above the lineup (Even teams, Friends vs AI, Me and the AI vs friends), then A's domain
+  tiles for one seat.
+- **R163Notes:** the ask, the six, what changes in the build.
+
+The local render (`render_local.cjs`) does not expand a list inside a list, so B's bays and E's rows show raw holes there;
+`frogma.py check` runs their logic and passes, and older boards (R105B, Profile) use the same nesting on the canvas.
+
+**Differs from the build:** the domain is picked by pressing it, not by left / right on a focused seat
+(`ConfigureTeamStepper`); an AI seat names its pilot and keeps its own difficulty; on the arena card the seat card picks
+the vessel, so the separate vessel strip goes; START is Ruby. Built through `author_menu_configure.py` after the pick.
+
+**Picked (Shombith, 2026-12-02):** "I like F but not the pilots part and the remove button thats weird and why is there
+no gold tab? I still dont know its too hard edges the buttons its too weird." Followed up in section 259.
+
+## 259. Rev 164 mockups: the lobby, F kept, its choices drawn softer six ways, arcade and arena (2026-12-02; E picked for the Arcade and C for the Arena, built)
+
+**Asked** (Shombith, 2026-12-02, on Rev 163 F, with a picture of the three team set-up buttons): the words above, then
+"Create 6 more". Read as: keep F (team set-ups, the lineup, the picked seat's card); drop the row that picks an AI's
+pilot; drop the Remove button; show Gold; soften the choice buttons.
+
+**Gold was missing by mistake.** Rev 162 and 163 drew the arcade card with two domains; `ArcadeGameSkimRace.asset` allows
+three (`MaxDomainsAllowed: 3`, as 85 of the 86 cards do) and 12 pilots. Every Rev 164 arcade board has Jade, Ruby and Gold.
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on
+every card, the choices drawn softer six ways". `R164<X>Arcade` (Skim Race) and `R164<X>Arena` (Regatta), all twelve
+live, plus `R164Notes`. Copies in `Docs/MenuRedesignB/board/R164*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r164_lobby_f_softer.py <root> 164` (it builds on the Rev 163 script). On every board: no pilot
+picker (the match deals the AI's pilot, as the game does today); a small x on each AI's seat in place of Remove; the
+seat card is Vessel (arena), Difficulty and Domain. The six differ only in how a choice is drawn:
+- **A Segmented (recommended):** each choice is one soft bar with the picked part lit; domain tiles with a soft corner.
+- **B Underline:** no boxes, the picked word underlined like the top nav.
+- **C Pills:** fully rounded capsules.
+- **D Soft chips:** a 5 px cut corner, filled, no outline.
+- **E Team cards:** each set-up is a small card showing its teams as coloured dots.
+- **F Split bar:** the domain is one bar split by team size; press a part to move the seat.
+
+**Against the style guide:** section 6 says nothing is rounded. A, C and E round their corners, so picking one changes
+that rule for choice controls (a Design feedback queue item on a pick); B, D and F keep it. START and Back stay the kit's.
+
+**Differs from the build:** as section 258, without the named AI pilot (nothing changes in how the match draws it).
+
+**Picked (Shombith, 2026-12-02):** "Lets build E arcade but remove the pilots tab there please. For arena C is good and
+remove the pilots tab and even teams etc from there as well." Read as: the Arcade window is E (the team set-up cards
+stay, they are what makes it E) without the PILOTS caption row and its count; the Arena window is C (pills) without that
+row and without the team set-ups.
+
+**Built (2026-12-02, spec `Docs/UI/specs/lobby-seat-card.md`, sheet `Docs/Look/lobby-seat-card_2026-12-02.jpg`):** in
+`Tools/Build/author_menu_configure.py`, for the Arcade and Arena windows (the Maelstrom window keeps its column).
+- **The picked seat's card** (`ConfigureSeatCard`): a press on a seat picks it; under the lineup the card names the seat
+  and offers a tile per team (dot, name, how many pilots) that moves the seat in one press, your own or, for the host,
+  an AI's. The `< Ruby >` stepper on every pedestal is gone (`ConfigureTeamStepper` deleted). The AI difficulty row sits
+  on the card and shows for an AI seat; with your own seat picked it is hidden, so it no longer sets every AI at once.
+- **Soft choices:** new kit sprites `kit_round8_*` (Arcade, segmented) and `kit_pill_*` (Arena, capsules), each a
+  hairline outline and a picked plate (`author_ui_kit_sprites.py`).
+- **Team set-ups (Arcade):** `ConfigureTeamPresets` draws three cards with the teams each would make as dots;
+  `TeamPresetDeal` is the rule. A set-up moves the AI seats only (a pilot picks their own team) and is lit while the
+  lobby matches it. Host only.
+- **The lineup** draws the seated pilots and one open seat, sharing the row; nine pedestals, because the modal has
+  seated up to nine on every card while the lineup drew four and six (the generator's `--check` was red on that).
+- **Removed:** the Pilots caption and its "1 of N", the ADD AI PILOT prompt (the open seat adds an AI; gamepad X still
+  does), the 28 px Cancel button on an AI seat (now a 22 px soft x).
+
+**Differs from the board:** Difficulty is the last row (under Domain), so nothing moves when it hides; intensity stays
+the signal sign; an AI seat names no pilot; the Arena's vessel strip is the existing one (CLAIM / CHANGE), only moved;
+the game seats nine, not the board's twelve. Not run in Unity (checklist entry added).
+
+**Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 

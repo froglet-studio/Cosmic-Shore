@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "ark-pilots"
+    "page": "lobby-and-ai-seats"
   },
   "pages": [
     {
@@ -65,6 +65,10 @@
     {
       "id": "ark-pilots",
       "name": "Ark Pilots"
+    },
+    {
+      "id": "lobby-and-ai-seats",
+      "name": "Lobby and AI Seats"
     }
   ],
   "boards": {
@@ -2355,6 +2359,308 @@
       "h": 900,
       "page": "ark-pilots",
       "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
+    },
+    "R162Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - the AI seat set-up of all six, side by side"
+    },
+    "R162A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R162B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive",
+      "is_interactive": true
+    },
+    "R162C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive",
+      "is_interactive": true
+    },
+    "R162D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive",
+      "is_interactive": true
+    },
+    "R162E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive",
+      "is_interactive": true
+    },
+    "R162F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive",
+      "is_interactive": true
+    },
+    "R162Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - notes: the reading, the recommendation and what it changes in the build"
+    },
+    "R163AArcade.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163AArena.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163BArcade.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163BArena.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163CArcade.dc.html": {
+      "x": 2100,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163CArena.dc.html": {
+      "x": 4200,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163DArcade.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163DArena.dc.html": {
+      "x": 2100,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163EArcade.dc.html": {
+      "x": 4200,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163EArena.dc.html": {
+      "x": 0,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163FArcade.dc.html": {
+      "x": 2100,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163FArena.dc.html": {
+      "x": 4200,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163Notes.dc.html": {
+      "x": 0,
+      "y": 11180,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 - notes: what was asked, the six, what it changes"
+    },
+    "R164AArcade.dc.html": {
+      "x": 0,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164AArena.dc.html": {
+      "x": 2100,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164BArcade.dc.html": {
+      "x": 4200,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164BArena.dc.html": {
+      "x": 0,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164CArcade.dc.html": {
+      "x": 2100,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164CArena.dc.html": {
+      "x": 4200,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164DArcade.dc.html": {
+      "x": 0,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164DArena.dc.html": {
+      "x": 2100,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164EArcade.dc.html": {
+      "x": 4200,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164EArena.dc.html": {
+      "x": 0,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164FArcade.dc.html": {
+      "x": 2100,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164FArena.dc.html": {
+      "x": 4200,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164Notes.dc.html": {
+      "x": 0,
+      "y": 18580,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 - notes: what was asked, what changed, the style guide"
     }
   },
   "order": [
@@ -2636,7 +2942,41 @@
     "R161D.dc.html",
     "R161E.dc.html",
     "R161F.dc.html",
-    "R161Notes.dc.html"
+    "R161Notes.dc.html",
+    "R162Compare.dc.html",
+    "R162A.dc.html",
+    "R162B.dc.html",
+    "R162C.dc.html",
+    "R162D.dc.html",
+    "R162E.dc.html",
+    "R162F.dc.html",
+    "R162Notes.dc.html",
+    "R163AArcade.dc.html",
+    "R163AArena.dc.html",
+    "R163BArcade.dc.html",
+    "R163BArena.dc.html",
+    "R163CArcade.dc.html",
+    "R163CArena.dc.html",
+    "R163DArcade.dc.html",
+    "R163DArena.dc.html",
+    "R163EArcade.dc.html",
+    "R163EArena.dc.html",
+    "R163FArcade.dc.html",
+    "R163FArena.dc.html",
+    "R163Notes.dc.html",
+    "R164AArcade.dc.html",
+    "R164AArena.dc.html",
+    "R164BArcade.dc.html",
+    "R164BArena.dc.html",
+    "R164CArcade.dc.html",
+    "R164CArena.dc.html",
+    "R164DArcade.dc.html",
+    "R164DArena.dc.html",
+    "R164EArcade.dc.html",
+    "R164EArena.dc.html",
+    "R164FArcade.dc.html",
+    "R164FArena.dc.html",
+    "R164Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4303,6 +4643,105 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark-pilots"
+    },
+    "rev162": {
+      "kind": "title1",
+      "text": "Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev162": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "rev163": {
+      "kind": "title1",
+      "text": "Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev163": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r161c": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "ark-pilots",
+      "text": "Built in Unity - the Pilots tab as the line-up, PR #2526, merged into bleeding-edge (2026-12-02); not run in the editor yet",
+      "w": 240,
+      "x": 0,
+      "y": 2380
+    },
+    "rev164": {
+      "kind": "title1",
+      "text": "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways",
+      "x": 0,
+      "y": 13140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev164": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12980,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r164earcade": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arcade window (without the Pilots row), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 17180
+    },
+    "f2u-r164carena": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arena window (without the Pilots row and the team set-ups), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 15920
     }
   },
   "noteOrder": [
@@ -4379,6 +4818,9 @@
     "sec-rev159",
     "sec-rev160",
     "sec-rev161",
+    "sec-rev162",
+    "sec-rev163",
+    "sec-rev164",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4441,7 +4883,13 @@
     "rev158",
     "rev159",
     "rev160",
-    "rev161"
+    "rev161",
+    "rev162",
+    "rev163",
+    "f2u-r161c",
+    "rev164",
+    "f2u-r164earcade",
+    "f2u-r164carena"
   ],
   "attachments": {},
   "designSystems": []

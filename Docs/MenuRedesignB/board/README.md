@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796237707-955d` of **Frogma v2**: Rev 51 to Rev 161, 279 boards on 14 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev 51 to Rev 164, 313 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -493,7 +493,52 @@ Copied on 2026-12-02 from canvas version `1796237707-955d` of **Frogma v2**: Rev
 - [`R161C.dc.html`](R161C.dc.html) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
 - [`R161D.dc.html`](R161D.dc.html) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
 - [`R161E.dc.html`](R161E.dc.html) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
-- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right
 - [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
+
+### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways
+
+- [`R164AArcade.dc.html`](R164AArcade.dc.html) - Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164AArena.dc.html`](R164AArena.dc.html) - Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164BArcade.dc.html`](R164BArcade.dc.html) - Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164BArena.dc.html`](R164BArena.dc.html) - Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164CArcade.dc.html`](R164CArcade.dc.html) - Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive
+- [`R164CArena.dc.html`](R164CArena.dc.html) - Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive
+- [`R164DArcade.dc.html`](R164DArcade.dc.html) - Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164DArena.dc.html`](R164DArena.dc.html) - Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164EArcade.dc.html`](R164EArcade.dc.html) - Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164EArena.dc.html`](R164EArena.dc.html) - Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164FArcade.dc.html`](R164FArcade.dc.html) - Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164FArena.dc.html`](R164FArena.dc.html) - Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164Notes.dc.html`](R164Notes.dc.html) - Rev 164 - notes: what was asked, what changed, the style guide
+
+#### Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card
+
+- [`R163AArcade.dc.html`](R163AArcade.dc.html) - Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163AArena.dc.html`](R163AArena.dc.html) - Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163BArcade.dc.html`](R163BArcade.dc.html) - Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163BArena.dc.html`](R163BArena.dc.html) - Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163CArcade.dc.html`](R163CArcade.dc.html) - Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163CArena.dc.html`](R163CArena.dc.html) - Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163DArcade.dc.html`](R163DArcade.dc.html) - Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163DArena.dc.html`](R163DArena.dc.html) - Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163EArcade.dc.html`](R163EArcade.dc.html) - Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163EArena.dc.html`](R163EArena.dc.html) - Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163FArcade.dc.html`](R163FArcade.dc.html) - Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163FArena.dc.html`](R163FArena.dc.html) - Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163Notes.dc.html`](R163Notes.dc.html) - Rev 163 - notes: what was asked, the six, what it changes
+
+#### Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways
+
+- [`R162Compare.dc.html`](R162Compare.dc.html) - Rev 162 - the AI seat set-up of all six, side by side
+- [`R162A.dc.html`](R162A.dc.html) - Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive
+- [`R162B.dc.html`](R162B.dc.html) - Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive
+- [`R162C.dc.html`](R162C.dc.html) - Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive
+- [`R162D.dc.html`](R162D.dc.html) - Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive
+- [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
+- [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
+- [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
 
 <!-- frogma.py readme: end -->
