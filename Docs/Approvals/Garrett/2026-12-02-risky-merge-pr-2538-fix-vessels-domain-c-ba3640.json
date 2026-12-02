@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-02-risky-merge-pr-2538-fix-vessels-domain-c-ba3640",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-02T21:49:29+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2538 (fix(vessels): domain colour as racing stripes, and flares that find the engine) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Angler.prefab, Assets/_Prefabs/Spacevessels/BrittleStar.prefab, Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Falcon.prefab and 22 more",
+  "branch": "cece/affectionate-ritchie-sekkmk",
+  "pr": 2538,
+  "commit": "8f62d10a1",
+  "paths": [
+    ".claude/skills/vessel-model/references/LESSONS.md",
+    "Assests/Hangar/Butterfly_Hangar_Preview.png",
+    "Assests/Hangar/JewelWasp_Hangar_Preview.png",
+    "Assets/_Graphics/CardImages/Butterfly.png",
+    "Assets/_Graphics/CardImages/Butterfly_Inactive.png",
+    "Assets/_Graphics/CardImages/Butterfly_large.png",
+    "Assets/_Graphics/CardImages/Butterfly_silhouette.png",
+    "Assets/_Graphics/CardImages/JewelWasp.png",
+    "Assets/_Graphics/CardImages/JewelWasp_Inactive.png",
+    "Assets/_Graphics/CardImages/JewelWasp_large.png",
+    "Assets/_Graphics/Design",
+    "Assets/_Models/Vessel",
+    "Assets/_Prefabs/Spacevessels/Angler.prefab",
+    "Assets/_Prefabs/Spacevessels/BrittleStar.prefab",
+    "Assets/_Prefabs/Spacevessels/Dolphin.prefab",
+    "Assets/_Prefabs/Spacevessels/Falcon.prefab",
+    "Assets/_Prefabs/Spacevessels/Goby.prefab",
+    "Assets/_Prefabs/Spacevessels/Grizzly.prefab",
+    "Assets/_Prefabs/Spacevessels/Honeyguide.prefab",
+    "Assets/_Prefabs/Spacevessels/Jacks.prefab",
+    "Assets/_Prefabs/Spacevessels/JewelWasp.prefab",
+    "Assets/_Prefabs/Spacevessels/Manta.prefab",
+    "Assets/_Prefabs/Spacevessels/Meerkat.prefab",
+    "Assets/_Prefabs/Spacevessels/Orca.prefab",
+    "Assets/_Prefabs/Spacevessels/Rhino.prefab",
+    "Assets/_Prefabs/Spacevessels/Scarab.prefab",
+    "Assets/_Prefabs/Spacevessels/Serpent.prefab",
+    "Assets/_Prefabs/Spacevessels/Shrike.prefab",
+    "Assets/_Prefabs/Spacevessels/Sparrow.prefab",
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Angler.prefab, Assets/_Prefabs/Spacevessels/BrittleStar.prefab, Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Falcon.prefab and 22 more"
+    }
+  ]
+}

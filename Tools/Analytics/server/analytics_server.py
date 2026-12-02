@@ -68,6 +68,8 @@ HTTP:
 
   2026-11-07 (Shombith): sessions, balance, quits, invites, errors; backups.
     GET  /v1/sessions|balance|quits|invites|errors?build&days&play&era    the five round-67 pages (README.md)
+  2026-12-02 (Shombith): sign-ins by identity provider, account type, device and country.
+    GET  /v1/signins?build&days&era&device    the Sign-ins page (README.md)
     GET  /v1/series?measure=score|placement|win_pct|abandon_pct, by=ai_difficulty
     GET  /v1/health                        adds new_events and backups (the last local copy; off-VM is Oracle's policy)
 
@@ -133,7 +135,7 @@ DEFAULTS = {
     "allowed_origins": [],             # origins that may READ (the console on another host): every read route
     # Origins whose pages may SEND events from a browser (the WebGL Toybox on play.froglet.games, embedded in
     # www.froglet.games): CORS on the ingest routes only, never on a read route. The ingest key is public anyway.
-    "ingest_origins": ["https://play.froglet.games", "https://www.froglet.games"],
+    "ingest_origins": ["https://play.froglet.games", "https://www.froglet.games", "https://froglet.games"],
     "retention_days": 395,
     "nightly_hour_utc": 5,
     "claude_model": C.DEFAULT_MODEL,
@@ -684,7 +686,8 @@ def _releases(h):
 
 
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
-           "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors)}
+           "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors),
+           "/v1/signins": _r67_page(V.signins)}
 
 REV65_GET = {"/v1/eras": _eras_get, "/v1/eras/compare": _eras_compare, "/v1/cohorts": _cohorts,
              "/v1/playtypes": _playtypes, "/v1/series": _series, "/v1/schema": _schema, "/v1/queries": _queries_get,

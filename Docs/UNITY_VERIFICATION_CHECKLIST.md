@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Meerkat: the universe wound onto the tube, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
+
+**What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §19. Riding a Soliton Tunnel shows the scene wound onto the tube
+(not the grid wall); the Einstein ring and forming flare are removed and the wall's edge light fades out at each
+opening; the ride camera is held inside the tube; an open tunnel nobody finished riding closes after `unriddenSeconds`.
+
+**What ran:** Unity 6000.3.17f1's Roslyn on the runtime and editor assemblies (0 errors); `fxc` ps_5_0 on both shader
+variants; `author_meerkat_assets.py --check` and `--self-test`; `studio_to_unity.py --vessel meerkat --check` (0 drift);
+`colour_trace.py --check`; `check_console_logging.py`; `check_perf_design.py`; `look_kit/audit.py --check`. A software
+render of the new inside maths over a made-up scene was looked at; it is not the game's picture.
+
+**What did not run (the worktree has no Library, and the open editor was left alone):**
+- [ ] EditMode: `SolitonTunnelThroatTests`, `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` (12 new tests among them).
+- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
+- [ ] Fly it (Toybox, Meerkat, RT): inside, the wall is the world wound round the tube and twisting, never an opaque wall and never the plain world; your hull is whole; the way out grows into the world with no cut.
+- [ ] The camera: no frame from outside the tube while riding, on the way in, riding backward, and in a network channel.
+- [ ] From outside: no ring of light at either mouth, forming or formed; the mouth still reads by its bending and its far view. If rings are still seen, note whether they are the aim reticle (pilot only, before the tunnel forms) or the exit portal's six prisms (Garrett's Mass ability).
+- [ ] Shimmer on the wall toward the way out (one tap, minified about two times).
+- [ ] Comfort at 0 and at 1.
+- [ ] The cost of the ride and of a mouth from outside, by `WORMHOLE_SHADERS.md` §17.3's method, against 0.5 ms.
+- [ ] A tunnel closes 10 s after its maker comes out; a tunnel formed and never entered closes about 20 s + 10 s after it opens; a sentinel-held tunnel stands.
+- [ ] Multiplayer: the unridden rule on a guest's machine agrees with the host's (it reads the same rider list; not tried with two players).
+
 ### 🔴 B54: the lobby read pacer also spaces our reads from the SDK's own (`fix/mp-b54-sdk-reads-paced`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, TESTS RUN OUTSIDE UNITY, NOT PLAYED
 
 One party read was refused (429) on the host 10 s after the guest left in `belac+yskha-20261201_224501`. The Sessions
@@ -187,6 +210,18 @@ assertions, negative control caught). Not run: the NUnit suite (`MissionFrenzyRu
 - [ ] Fauna: the timer ring takes 120 s a lap; each wave lands over about 0.75 s (no single-frame spike in the
       Profiler at the tick); populations stay at or under each species' MaxLivePopulation.
 - [ ] Freestyle (Toybox) after leaving a voyage: nucleus authored colours, the old fauna cadence, whole-cell Frenzy.
+
+### 🔴 The Pilots tab as the line-up, Rev 161 C (`claude/project-thread-ab2b1d`, 2026-12-02, Shombith) — NOT EDITOR-VERIFIED
+
+`Docs/MENU_REDESIGN_B.md` 256. Compiled with `unity_refcompile` only (0 errors in changed files; the other 31 are
+packages the cloud session cannot fetch); never opened in Unity. Replaces the facts column, the crew cards and Read lore below.
+- [ ] Ark > PILOTS: the shown pilot's scene fills the screen, dimmed; seven portraits stand in a row, the shown pilot big in the middle, three either side smaller and fainter; nothing overlaps the tab row.
+- [ ] Press a side portrait, or < / > at the edges: that pilot comes to the middle, the scene and the line under them change; the row wraps past the last pilot. With fewer than seven pilots each shows once.
+- [ ] A side portrait of a pilot thinking of leaving has a red dot; the shown one's morale bar and band turn red and "Thinking of leaving" shows under them.
+- [ ] Under the row: name · faction · class, "Sees ...", Squad and Morale read clearly; no Read lore button anywhere.
+- [ ] Give to a seat replaces the facts with the active squad's three seats; Cancel and B go back. Full profile opens the profile page (the lore is there).
+- [ ] Foot: "N thinking of leaving" and "N asking for a bunk" only when non-zero; Crew morale opens the morale page and Back returns.
+- [ ] Gamepad: the portraits, < >, Give to a seat, Full profile and Crew morale are all reachable; 16:9, 19.5:9 and 4:3 fit.
 
 ### 🔴 Pilots as the pilot's scene, the Converter's Combine panel (`claude/project-thread-fz6xbi`, 2026-11-29, Shombith) — NOT EDITOR-VERIFIED
 
@@ -28829,6 +28864,31 @@ the editor was closed, so nothing was played.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
 
+## Vessel domain colour: racing stripes, not paint jobs (2026-12-02, cece/affectionate-ritchie-sekkmk) 🔴 unverified
+
+Prefab material wiring and two rebuilt models; no C#. Offline: `domain_share.py --check` passes for all 26 hulls,
+`build.py butterfly|jewelwasp --check` OK, every touched generator's `--check` OK. Not run: a Unity re-import or a flight.
+Why and what changed: `Docs/VesselModels/COLOR.md` §3.1.
+
+- [ ] Reimport `Butterfly.fbx` and `JewelWasp.fbx`; no import warnings.
+- [ ] Toybox Vessel Changer, Ruby then Gold: Manta, Termite, Falcon show a dark body with team-coloured eye-spots and trim, glass canopy, ember stripes (they were team colour all over).
+- [ ] Same for Goby, Honeyguide, Orca, Wrasse, Serpent: dark body, team colour only on the stripes/plates (they were team colour all over, with jade stripes).
+- [ ] Squirrel and Sparrow look unchanged.
+- [ ] Tiger Moth and Jewel Wasp: dark wings with a team-coloured leading-edge line and one band inside the margin.
+- [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning on any of these.
+
+**The flares by material (same branch, C#: `VesselCustomization`, `VesselAnimation`, `_engineMaterials` on all 26
+vessel prefabs).** Offline: `unity_refcompile` clean for the changed files (its 31 errors are in untouched multiplayer
+files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the edit-mode suite (new
+`VesselFlareSlotTests`) or a flight.
+
+- [ ] Edit-mode tests: `VesselFlareSlotTests` and `DomainMaterialSlotTests` pass.
+- [ ] Freestyle, boost on Goby, Meerkat, Starling, Wrasse, Dolphin, Serpent, Urchin, Grizzly, Jewel Wasp: the ember engine parts glow, not the canopy glass or a stripe.
+- [ ] Honeyguide, Orca, Wrasse: boost glows on the visible hull (it used to light the hidden Sparrow mesh).
+- [ ] A shove or speed pad (velocity modifier) on Manta, Goby, Honeyguide: only the team-coloured stripes brighten and fade, not the whole hull.
+- [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
+- [ ] Scarab: boost still lights its whole hull, as before.
+
 ## Toy Box: Navigate returns the player to freestyle (2026-12-01, cece/peaceful-galileo-455kdq)
 
 Garrett: the greyed-out Navigate button in a toy's window used to take the player to the toy's world version, and
@@ -28865,6 +28925,32 @@ test fails on "a second sweep skips what the first settled" (expected 0, was 2).
 - [ ] Menu with Dart Frog worn: Home, Arcade with a game's configure window, Hangar, Ark and Settings look as before;
       change the colour set in Settings and every panel and label takes the new colours.
 - [ ] A Release editor capture in the menu with windows open: no `ThemeManager.Update` frame over 20 ms.
+
+## A batch of cloned prisms waits far from the world until it is laid (2026-12-03, claude/menu-return-perf)
+
+`EnvironmentPrismPool.GetBatchAsync` clones prisms in batches (2,048 while the load gate holds, 256 otherwise) and the
+lay then poses them in time slices. Until a prism was posed it stood at its parent's origin, active, with the prefab's
+collider on. Unity integrates a batch in EarlyUpdate and physics runs before the lay continues in Update, so a vessel at
+that origin hit the whole pile. Built-player Profiler capture of the menu's start (2026-11-27, frame 3, 535 ms): one
+batch of 2,048 integrated, then 9 physics steps with 7,684 `ImpactorBase.OnTriggerEnter` calls: `VesselImpactor` 2,050,
+`Prism.Destroy` 2,048 (each a destroy effect request, a stat raise and a sound), `SkimmerImpactor` 1,793; 255 ms in
+`PhysicsFixedUpdate` and 37 ms in `PrismCollisionBurst.Drain`. The lay then reset each prism, so the world came out the
+same, but the vessel's contact effects and 2,048 "prism destroyed" stats had fired on prisms nobody could see.
+
+Now every prism a batch hands back waits at `LayWaitPosition` (0, -100000, 0, the spot `GenericPoolManager` incubates
+at) until `ConfigureLaid` poses it. The laid world is the same: same prisms, same poses, same count.
+
+**Compiled offline (2026-12-03):** Assembly-CSharp and Assembly-CSharp-Editor with Unity 6000.3.17f1's Roslyn and the
+project's compiler settings, 0 errors; a negative control (the wait spot misnamed) fails with CS0103. NOT run in Unity:
+no EditMode run, nothing played, the saving not measured.
+
+- [ ] The project compiles; `EnvironmentPrismPoolTests.BatchPrisms_WaitFarFromTheWorld_UntilTheLayPosesThem` passes.
+- [ ] Start the game to the menu, and return to the menu from a match: the cell's flora and structures stand where they
+      did, nothing is missing, and no burst of impact sounds or explosion effects plays while the menu appears.
+- [ ] Toy Box: change the cell (Cell Selector) while flying near the middle: the new world builds as before and the
+      vessel takes no hit from nothing.
+- [ ] Profiler or a Release capture of the menu's start: `ImpactorBase.OnTriggerEnter` is no longer called thousands of
+      times in one of the first frames.
 
 ## Cleanup: 13 unused scripts removed, two metas added (2026-12-02, claude/project-cleanup-c7faae)
 
@@ -28933,3 +29019,97 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Settings > Account: Username is the first row with SAVE; every LINK and SAVE is Lime.
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
 - [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.
+
+## Tumult pilots join the crew (2026-12-02, claude/project-thread-6t7q8g)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (the failures it lists are elsewhere, from packages the session could not fetch). `TumultCrewTests` were run outside Unity against the compiled `CosmicShore.Data` (4 of 4 pass). Needs the setup in `Docs/Pilots/TUMULT_PILOTS.md` first.
+- [ ] Sign in with a Cosmic Shore account that signed in to Tumult and made pilots there: the Pilots tab lists them beside the crew, with their callsign, animals and bio.
+- [ ] Delete one in Tumult and make another, relaunch: the deleted one is gone and the new one is there.
+- [ ] An account Tumult does not know: the crew is unchanged and no error shows.
+
+## Web Toybox analytics and the signed_in event (2026-12-02, #2525 via analytics-and-backend)
+
+The browser Toybox now asks the privacy question and, once the player is old enough and agrees, sends to Froglet
+Analytics only (no UGS sink) as `web_<install id>`. Every build sends `signed_in` (provider, account_type, how) once
+per player id per session, for the console's Sign-ins page. `unity_refcompile`: 0 errors in the changed files (the
+player config's other errors are packages this cloud sandbox cannot fetch). Not run in Unity.
+- [ ] WebGL Toybox build: the privacy overlay shows on first load; after agreeing, events reach the analytics server as `web_...` with `signed_in` provider `none`, account_type `browser`.
+- [ ] WebGL Toybox: declining (or answering under 13) sends nothing.
+- [ ] Editor, guest sign-in: one `signed_in` with provider `anonymous`, account_type `guest`, how `launch`.
+- [ ] Username sign-in, then switch to another account in the same session: a second `signed_in` with how `switch`.
+- [ ] The console's Sign-ins page shows the new rows.
+
+## Lobby: the picked seat's card, soft choices (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from missing packages). The look was checked only on a simulation drawn from the prefab files (`Docs/Look/lobby-seat-card_2026-12-02.jpg`).
+- [ ] Arcade card (Skim Race), solo host: no Pilots caption; your seat is lit and the card under the lineup says Seat 1 with Jade, Ruby and Gold tiles; pressing Ruby moves you and the tile lights in Ruby's colour.
+- [ ] Press the open seat (or gamepad X) to add AI up to nine: the seats share the row and stay readable; names ellipsize, nothing overlaps.
+- [ ] Press an AI seat: the card names it, the Difficulty row appears (segmented on Arcade, pills on Arena) and sets only that AI; a tile moves that AI's team; the x removes it and the selection returns to your seat.
+- [ ] Neither window shows team set-up cards (EVEN TEAMS, FRIENDS VS AI, ME AND THE AI VS FRIENDS).
+- [ ] Rows under the seat's head: Arena is Vessel, Difficulty, Domain; Arcade is Difficulty, Domain. With your own seat picked the Difficulty row is hidden and Domain sits in its place, with no gap.
+- [ ] Arena card (Regatta): the Vessel row is one line: slim < >, six round pill hulls (the picked one lit), the hull's name, CLAIM at the end (CHANGE once claimed). It still claims and changes hulls for your seat and an AI's, and the arrows page past six hulls.
+- [ ] As a guest in a friend's lobby: you can move only your own seat; AI seats are not pickable except an ally's hull on an Arena card.
+- [ ] A one-team card: the Domain row is hidden.
+- [ ] The rounded sprites: a 34-tall pill and a 46-tall tile are clean capsules (no stretched corners); the selection light on the picked difficulty reads on the round plate.
+- [ ] Gamepad: left / right and up / down reach the seats, the tiles and the difficulty choices, each showing focus.
+- [ ] Phone upright: the card widens and the lineup takes the width.
+
+
+## Scoreboard: one Play again, and the toast feed's lines aligned (2026-12-02, Shombith's thread)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from packages the cloud proxy could not fetch). Changed: `ScoreboardBreath.cs`, `Scoreboard.cs`, `GameToastView.cs`.
+- [ ] Solo, win an arcade game at I1: the scoreboard shows Play again (Ruby, A cap) and beside it ONE offer such as "Next: Intensity 2" in the standard (Default) style with no keycap; no second "Play again" and no text in a keycap.
+- [ ] Pad: A restarts the game only; the offer is reached with left / right and pressed with the focus.
+- [ ] Host with a client: same as solo on the host; the client sees Rematch? (its vote) and no offer.
+- [ ] Lose a game: no offer, only Play again and Main menu.
+- [ ] Lobby: a friend joins and readies ("Lion joined", "Lion Ready"): both lines end at the same right edge, and each new line slides in and rests there, never short of it.
+
+## Maelstrom: no ready timer; arcade cards draw petals (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` only.
+- [ ] Maelstrom hub between rounds, solo: nothing counts down; pressing READY launches the round at once (after the arena hand-over, up to 5 s).
+- [ ] Maelstrom hub, two or more pilots: the round does not start until every pilot has pressed READY, however long that takes; "Game starts in" never shows.
+- [ ] Arcade grid: each card's top-left mark is the five-petal flower of its element (two flowers on a two-genre mode), not the shape icon; a mode with no genre shows none.
+
+## Maelstrom: the dealt wall in the menu, the briefing in the hub (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` and the generators' checks only. The proof sheet is an offline simulation.
+- [ ] Arcade, open Maelstrom: six posters (art, flower, hull icon, name, hull and element, one line) fill the left; no empty picture frame; no "Curated squad" in Games.
+- [ ] Press Time, Mass-Space, Charge, All: the wall re-deals from that set and the deal line counts it; DEAL AGAIN deals another six.
+- [ ] The card: add an AI, pick its difficulty and domain, change intensity; START launches with those.
+- [ ] Phone upright: the wall is three posters a row above the card; nothing overlaps START.
+- [ ] Hub between rounds: under the live preview the briefing names the next game, its line, "You fly" the hull and the element's flower; it changes when the round does. READY and the pilots sit under it.
+- [ ] Every arcade and arena card still shows its picture and name (the cards gained `ShortDescription`).
+
+## Top-bar scores fit their columns (2026-12-02, claude/project-thread-o5q497)
+
+Not run in the editor. Changed: `DomainScorePanel.prefab` only (DomainSum auto-size floor 34 -> 20; the number is still written in full).
+- [ ] A three-team volume game (Starweave, Haul, Glasshouse, Den Builder): five-digit scores like 51166 shrink to fit inside their columns, and still roll and punch on a change.
+- [ ] A count mode (Skim Race crystals, Joust): the columns look exactly as before.
+
+## Stoat: a hole per trigger, and the pair (2026-12-03, claude/stoat-twin-holes-88ac67)
+
+Yash: "if we press both LT and RT, then spawn two black holes ... maneuver towards the middle of those two black holes, and
+that will pull us faster and then shoot us forward more faster". The hole is back on the pressed side (the nose-line hole
+of #2533 is reverted). Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor (0 errors),
+`stoat_orbit_sim.py --self-test` (it holds the same pair numbers `StoatSlingTests` asserts). Not run: the EditMode tests
+and everything below (the open editor is on B:, not this branch).
+- [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.
+- [ ] Toybox, Stoat, LT alone then RT alone: the hole appears ahead on that side (LT left, RT right) and stays while the trigger is held; flying on, it swings you toward it and the stick still picks the angle, as before the nose-line change.
+- [ ] Press LT and let go at once, before reaching the hole: the hole vanishes about a third of a second later and throws its ripple. Hold LT and never reach it: it goes after 4 s.
+- [ ] Hold LT and RT together: two holes, one each side. Fly between them through the middle: no turn, and you leave clearly faster than after a single swing. Does the extra speed read (`pairSpeedBonus` 0.25, `pairFlingShare` 0.3)? Is anything jerky?
+- [ ] Same, a little left of the middle, then a little right: you are turned left, then right, more the further off; no snap toward the middle.
+- [ ] Press LT, then RT about a quarter second later (the holes not on one line): the throw is weaker and bends toward the first hole.
+- [ ] Holding both, let go of one trigger before the holes: only that side's hole goes; the other still swings you alone.
+- [ ] Two holes collapse: two Charge ripples, one from each. With Space 5, each hole's ripple grows from its own steals; the HUD's ripple and Accretion gauges show the fuller one.
+- [ ] Host and client, each watching the other's Stoat: both holes appear and vanish on the other machine with the presses and releases.
+- [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish (the AI now holds its trigger while its hole is up; `aiWarpPressesPair` is off).
+
+## Tumult pilots wear their own Tumult painting (2026-12-02, claude/tumult-pilot-art)
+
+Shombith: "imra has different pictures ... the correct picture should be available in the avatar set which makes 18 to
+23". Verified: `unity_refcompile` (0 errors in changed files; 31 elsewhere predate this), `tumult-pilots.test.cjs`.
+Not run: the EditMode tests and the steps below (no editor here). Needs Tumult 2.148.2 live and the script deployed.
+- [ ] EditMode `TumultCrewTests` (`ATumultPilotWearsItsOwnPaintingAndJoinsTheAvatars`) and `PaintedCrewTests`: all pass.
+- [ ] Sign in with an account linked to Tumult, Pilots tab: Imra (BANDIT) shows the red panda and caracal painting (Siphon), the same as Tumult's Crew grid; her profile has no "Pictured:" caption.
+- [ ] Profile, Avatar: the crew's 18 faces plus each Tumult pilot's painting not already among them; picking one sticks after a restart.

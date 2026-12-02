@@ -681,7 +681,7 @@ def build():
         L.append(f'    pilots: {text(pilots)}')
     # The look is the Rev 33 cell-gate board's (Docs/MENU_REDESIGN_B.md section 99, board A): 132 px bars at 1080,
     # the title and the lower third's name in Aldrich, the smaller lines in Chakra Petch SemiBold (the kit's faces).
-    L += ['  referenceRadius: 240', '  scaleMultiplier: 1', f'  letterbox: {LETTERBOX}',
+    L += ['  referenceRadius: 240', '  scaleMultiplier: 1', '  minimumSeconds: 5', f'  letterbox: {LETTERBOX}',
           f'  captionFont: {{fileID: 11400000, guid: {font_guid(ALDRICH)}, type: 2}}',
           f'  detailFont: {{fileID: 11400000, guid: {font_guid(CHAKRA)}, type: 2}}',
           '  titleFontSize: 118', '  taglineFontSize: 26', '  objectiveFontSize: 15', '  lowerTitleFontSize: 34',

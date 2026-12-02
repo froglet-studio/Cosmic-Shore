@@ -32,6 +32,16 @@ namespace CosmicShore.Gameplay
                  "Leave empty to use the slot index above.")]
         [SerializeField] List<Material> _domainReplacesMaterials = new();
 
+        [Tooltip("The authored material(s) of the ENGINE parts - normally exactly " +
+                 "EngineVesselMaterial. The boost flare (VesselAnimation.FlareEngine) brightens " +
+                 "every slot wearing one, whatever index it sits at on each renderer; the " +
+                 "velocity flare (FlareBody) brightens the domain slots above. Unity orders a " +
+                 "model's submeshes by the order its polygons first use each material, so a " +
+                 "fixed slot number lands on a different part on almost every hull. Leave empty " +
+                 "only on a hull with no engine parts: the boost flare then falls back to the " +
+                 "old slot 3 of the animation's skinned mesh.")]
+        [SerializeField] List<Material> _engineMaterials = new();
+
         /// <summary>
         /// Per-geometry slot indices the domain colour is painted into, resolved ONCE from the
         /// authored materials before the first paint. It has to be cached: after that paint the
@@ -40,6 +50,13 @@ namespace CosmicShore.Gameplay
         /// ship would simply stop responding to its domain.
         /// </summary>
         int[][] _domainSlots;
+
+        /// <summary>
+        /// The slots the two flares brighten, resolved once in <see cref="Initialize"/> BEFORE the first paint (the
+        /// legacy paint path writes <c>materials</c>, whose clones would hide every authored identity). Null until
+        /// then, and <see cref="_engineSlotRefs"/> stays null on a hull that authors no engine material.
+        /// </summary>
+        MaterialSlot[] _engineSlotRefs, _domainSlotRefs;
 
         IVesselStatus vesselStatus;
 
@@ -54,6 +71,18 @@ namespace CosmicShore.Gameplay
         /// <summary>The slot index the domain colour lands on when no material identities are authored.</summary>
         public int DomainMaterialSlot => _domainMaterialSlot;
 
+        /// <summary>
+        /// Every drawn slot wearing an engine material, for the boost flare. Null before <see cref="Initialize"/> and
+        /// on a hull that authors no engine material; the caller then keeps its own fallback.
+        /// </summary>
+        public IReadOnlyList<MaterialSlot> EngineSlots => _engineSlotRefs;
+
+        /// <summary>
+        /// Every drawn slot that wears the domain colour (the racing stripes), for the velocity flare. Null before
+        /// <see cref="Initialize"/>.
+        /// </summary>
+        public IReadOnlyList<MaterialSlot> DomainSlots => _domainSlotRefs;
+
         public void Initialize(IVesselStatus vesselStatus)
         {
             if (!TryPassNullChecks(vesselStatus))
@@ -67,6 +96,7 @@ namespace CosmicShore.Gameplay
             else
                 this.vesselStatus.ShipGeometries.AddRange(_shipGeometries);
 
+            ResolveFlareSlots();
             ApplyShipMaterial(this.vesselStatus.ShipMaterial);
         }
 
@@ -116,19 +146,76 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        bool HasDomainMaterialIdentities()
+        bool HasDomainMaterialIdentities() => HasAny(_domainReplacesMaterials);
+
+        static bool HasAny(List<Material> identities)
         {
-            if (_domainReplacesMaterials == null) return false;
-            for (int i = 0; i < _domainReplacesMaterials.Count; i++)
-                if (_domainReplacesMaterials[i]) return true;
+            if (identities == null) return false;
+            for (int i = 0; i < identities.Count; i++)
+                if (identities[i]) return true;
             return false;
         }
 
-        bool IsDomainMaterial(Material candidate)
+        /// <summary>
+        /// Adds to <paramref name="into"/> the index of every slot in <paramref name="shared"/> whose material is one of
+        /// <paramref name="identities"/>. The one identity rule both the domain paint and the flares use: a slot is
+        /// found by the material it wears, never by its position.
+        /// </summary>
+        public static void FindSlots(IReadOnlyList<Material> shared, IReadOnlyList<Material> identities, List<int> into)
         {
-            for (int i = 0; i < _domainReplacesMaterials.Count; i++)
-                if (candidate == _domainReplacesMaterials[i]) return true;
-            return false;
+            if (shared == null || identities == null) return;
+            for (int slot = 0; slot < shared.Count; slot++)
+            {
+                var material = shared[slot];
+                if (!material) continue;
+                for (int i = 0; i < identities.Count; i++)
+                    if (material == identities[i]) { into.Add(slot); break; }
+            }
+        }
+
+        /// <summary>
+        /// Resolve the flare slots from the AUTHORED materials, before anything paints them. The engine slots are found by
+        /// <see cref="_engineMaterials"/>; the domain slots by <see cref="_domainReplacesMaterials"/>, or, on a hull that
+        /// names none, by the same slot rule the legacy paint uses (a skinned mesh's slot 0, a mesh renderer's
+        /// <see cref="_domainMaterialSlot"/>).
+        /// </summary>
+        void ResolveFlareSlots()
+        {
+            if (_domainSlots == null && HasDomainMaterialIdentities()) ResolveDomainSlots();
+
+            var engine = HasAny(_engineMaterials) ? new List<MaterialSlot>() : null;
+            var domain = new List<MaterialSlot>();
+            var slots = new List<int>();
+            var shared = new List<Material>();
+
+            for (int i = 0; i < _shipGeometries.Count; i++)
+            {
+                var geometry = _shipGeometries[i];
+                var renderer = geometry ? geometry.GetComponent<Renderer>() : null;
+                if (!renderer) continue;
+                renderer.GetSharedMaterials(shared);
+
+                if (engine != null)
+                {
+                    slots.Clear();
+                    FindSlots(shared, _engineMaterials, slots);
+                    foreach (var slot in slots) engine.Add(new MaterialSlot(renderer, slot));
+                }
+
+                if (_domainSlots != null)
+                {
+                    if (i < _domainSlots.Length)
+                        foreach (var slot in _domainSlots[i]) domain.Add(new MaterialSlot(renderer, slot));
+                }
+                else if (shared.Count > 0)
+                {
+                    int slot = renderer is SkinnedMeshRenderer ? 0 : Mathf.Clamp(_domainMaterialSlot, 0, shared.Count - 1);
+                    domain.Add(new MaterialSlot(renderer, slot));
+                }
+            }
+
+            _engineSlotRefs = engine?.ToArray();
+            _domainSlotRefs = domain.ToArray();
         }
 
         /// <summary>
@@ -141,6 +228,7 @@ namespace CosmicShore.Gameplay
         {
             _domainSlots = new int[_shipGeometries.Count][];
             var slots = new List<int>();
+            var shared = new List<Material>();
 
             for (int i = 0; i < _shipGeometries.Count; i++)
             {
@@ -149,9 +237,8 @@ namespace CosmicShore.Gameplay
                 var renderer = geometry ? geometry.GetComponent<Renderer>() : null;
                 if (renderer)
                 {
-                    var shared = renderer.sharedMaterials;
-                    for (int slot = 0; slot < shared.Length; slot++)
-                        if (IsDomainMaterial(shared[slot])) slots.Add(slot);
+                    renderer.GetSharedMaterials(shared);
+                    FindSlots(shared, _domainReplacesMaterials, slots);
 
                     if (slots.Count == 0)
                         CSDebug.LogWarning(
@@ -176,6 +263,19 @@ namespace CosmicShore.Gameplay
                 return false;
             }
             return true;
+        }
+
+        /// <summary>One material slot of one renderer: where a flare (a per-slot property block) is written.</summary>
+        public readonly struct MaterialSlot
+        {
+            public readonly Renderer Renderer;
+            public readonly int Index;
+
+            public MaterialSlot(Renderer renderer, int index)
+            {
+                Renderer = renderer;
+                Index = index;
+            }
         }
     }
 }

@@ -148,6 +148,17 @@ namespace CosmicShore.Tests
             Assert.IsNull(lib.FamilyFor(GameModes.Tandava), "a mode outside every family keeps the orbit");
         }
 
+        // Shombith, 2026-12-02: no intro plays for less than five seconds.
+        [Test]
+        public void ShortIntrosAreSlowedToTheMinimum()
+        {
+            Assert.AreEqual(2f, IntroCameraLibrarySO.Stretch(2.5f, 5f), 1e-5f, "a 2.5 s intro plays at half speed");
+            Assert.AreEqual(1f, IntroCameraLibrarySO.Stretch(9f, 5f), "a long intro keeps its pace");
+            Assert.AreEqual(1f, IntroCameraLibrarySO.Stretch(0f, 5f), "an empty intro is not divided by zero");
+            var lib = AssetDatabase.LoadAssetAtPath<IntroCameraLibrarySO>(LibraryPath);
+            Assert.That(lib.MinimumSeconds, Is.GreaterThanOrEqualTo(5f));
+        }
+
         // Shombith, 2026-12-02: every intro teaches its game - four beats, each with its own callout line.
         [Test]
         public void ShippedModeIntrosTeachWithACalloutEveryBeat()

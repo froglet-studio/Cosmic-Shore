@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-02-risky-merge-pr-2537-merge-analytics-and-a0f903",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-02T21:42:51+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2537 (merge(analytics-and-backend): Tumult pilots join the crew) went in without waiting for you.",
+  "why": "UGS or the backend: Assets/_Scripts/System/CloudData/TumultPilotsService.cs, Assets/_Scripts/System/CloudData/TumultPilotsService.cs.meta, Tools/UGS/CloudCode/tumult-pilots.js, Tools/UGS/CloudCode/tumult-pilots.test.cjs and 2 more",
+  "branch": "analytics-and-backend",
+  "pr": 2537,
+  "commit": "53e866569",
+  "paths": [
+    "Assets/_Scripts/Data/Inventory/TumultCrew.cs",
+    "Assets/_Scripts/Data/Inventory/TumultCrew.cs.meta",
+    "Assets/_Scripts/System/AppManager.cs",
+    "Assets/_Scripts/System/CloudData/TumultPilotsService.cs",
+    "Assets/_Scripts/System/CloudData/TumultPilotsService.cs.meta",
+    "Assets/_Scripts/Tests/Editor/TumultCrewTests.cs",
+    "Assets/_Scripts/Tests/Editor/TumultCrewTests.cs.meta",
+    "Docs/Pilots/TUMULT_PILOTS.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Tools/UGS/CloudCode/tumult-pilots.js",
+    "Tools/UGS/CloudCode/tumult-pilots.test.cjs",
+    "Tools/UGS/README.md",
+    "Tools/UGS/deploy.sh"
+  ],
+  "risky": [
+    {
+      "key": "backend",
+      "name": "UGS or the backend",
+      "detail": "Assets/_Scripts/System/CloudData/TumultPilotsService.cs, Assets/_Scripts/System/CloudData/TumultPilotsService.cs.meta, Tools/UGS/CloudCode/tumult-pilots.js, Tools/UGS/CloudCode/tumult-pilots.test.cjs and 2 more"
+    }
+  ]
+}

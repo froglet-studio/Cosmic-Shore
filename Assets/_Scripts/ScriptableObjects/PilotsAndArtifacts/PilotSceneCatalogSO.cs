@@ -77,16 +77,32 @@ namespace CosmicShore.ScriptableObjects
             return false;
         }
 
+        /// <summary>The scene whose word is <paramref name="key"/> in any case (a Tumult painting's <c>SIPHON</c> is the
+        /// scene <c>Siphon</c>). False when there is none.</summary>
+        public bool TryGetAnyCase(string key, out Entry entry)
+        {
+            if (TryGet(key, out entry)) return true;
+            if (scenes == null || string.IsNullOrEmpty(key)) return false;
+            foreach (var candidate in scenes)
+            {
+                if (candidate == null || !string.Equals(candidate.key, key, System.StringComparison.OrdinalIgnoreCase)) continue;
+                entry = candidate;
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>The scene of <paramref name="callsign"/>'s own painted pilot (the one whose key is its word).</summary>
         public bool TryGet(PilotVision callsign, out Entry entry) => TryGet(Callsigns.WordOf(callsign), out entry);
 
-        /// <summary>The scene a crew person shows: their own when they are a painted pilot, else their callsign's own
-        /// painted pilot. A quiet probe: false when neither has one.</summary>
+        /// <summary>The scene a crew person shows: their own when they are a painted pilot, else the painting they wear
+        /// (<see cref="PilotRecord.ArtKey"/>, a Tumult pilot's), else their callsign's own painted pilot. A quiet probe:
+        /// false when none has one.</summary>
         public bool TryGetFor(PilotRecord person, out Entry entry)
         {
             entry = null;
             if (person == null) return false;
-            return TryGet(person.PaintedKey, out entry) || TryGet(person.Vision(), out entry);
+            return TryGet(person.PaintedKey, out entry) || TryGetAnyCase(person.ArtKey, out entry) || TryGet(person.Vision(), out entry);
         }
     }
 }

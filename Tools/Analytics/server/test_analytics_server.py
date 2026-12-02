@@ -1692,6 +1692,46 @@ class Errors(R67Case):
         self.assertIsNone(listed[("match_abandoned", None)]["last_received_ms"])
 
 
+class SignIns(R67Case):
+    """The Sign-ins page (Shombith, 2026-12-02): signed_in by identity provider, account type, device and country, the
+    guest / username split, and every player of the range by device and country; counts only."""
+
+    def test_sign_ins_split_by_provider_account_device_and_country(self):
+        self.store.ingest([
+            ev("signed_in", "zq-g1", T0, provider="anonymous", account_type="guest", how="launch", device="iphone"),
+            ev("signed_in", "zq-g1", T0 + 60_000, provider="anonymous", account_type="guest", how="launch", device="iphone"),
+            ev("signed_in", "zq-u1", T0, provider="username", account_type="username", how="switch", device="windows"),
+            ev("session_started", "zq-old", T0, session_id="s", launch_kind="cold", device="android_phone"),
+        ], country="SE")
+        self.store.ingest([ev("signed_in", "web_abc", T0, provider="none", account_type="browser", how="launch",
+                              device="web_desktop", platform="WebGLPlayer")], country="US")
+        self.store.rebuild_aggregates()
+        page = V.signins(self.store.agg_path, "all", 30)
+        t = page["tiles"]
+        self.assertEqual((t["sign_ins"], t["players_signed_in"], t["players"]), (4, 3, 4))
+        self.assertEqual((t["guest_pct"], t["account_pct"]), (50.0, 50.0))
+        split = {r["key"]: r["players"] for r in page["account_split"]}
+        self.assertEqual(split, {"guest": 1, "username": 1, "browser": 1, "not_recorded": 1})
+        providers = {r["key"]: (r["sign_ins"], r["players"]) for r in page["by_provider"]}
+        self.assertEqual(providers, {"anonymous": (2, 1), "username": (1, 1), "none": (1, 1)})
+        self.assertEqual({r["key"]: r["sign_ins"] for r in page["by_country"]}, {"SE": 3, "US": 1})
+        self.assertEqual({r["key"]: r["sign_ins"] for r in page["by_device"]},
+                         {"iphone": 2, "windows": 1, "web_desktop": 1})
+        self.assertEqual({r["key"]: r["players"] for r in page["players_by_device"]}["android_phone"], 1)
+        self.assertEqual(sum(sum(v for k, v in d.items() if k != "day") for d in page["per_day"]), 4)
+        self.assertNotIn("zq-", self.dump())
+        self.assertNotIn("web_abc", self.dump())
+
+    def test_web_builds_and_the_device_filter_reach_the_page(self):
+        self.store.ingest([ev("signed_in", "web_x", T0, provider="none", account_type="browser", how="launch",
+                              device="web_mobile", platform="WebGLPlayer")])
+        self.store.rebuild_aggregates()
+        page = V.signins(self.store.agg_path, "web", 30, device="web")
+        self.assertEqual(page["tiles"]["sign_ins"], 1)
+        self.assertEqual(V.signins(self.store.agg_path, "release", 30)["tiles"]["sign_ins"], 0)
+        self.assertEqual(V.signins(self.store.agg_path, "web", 30, device="ios")["tiles"]["sign_ins"], 0)
+
+
 class Backups(R67Case):
     def test_a_backup_is_a_snapshot_of_both_databases_and_restores(self):
         import tarfile
@@ -1886,7 +1926,7 @@ class R67Http(unittest.TestCase):
         self.app.rebuild()
 
     def test_the_new_pages_answer_readers_and_refuse_bad_input(self):
-        for path in ("/v1/sessions", "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors"):
+        for path in ("/v1/sessions", "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/signins"):
             status, page, _ = self.call("GET", path + "?days=7", key="read-key")
             self.assertEqual(status, 200, path)
             self.assertNotIn("zq-player-7", json.dumps(page), path)
@@ -2178,7 +2218,7 @@ class DeviceHttp(unittest.TestCase):
     def test_every_read_route_takes_device_and_build_all_and_refuses_bad_values(self):
         routes = ("/v1/overview", "/v1/retention", "/v1/matches", "/v1/health", "/v1/audience", "/v1/ftue",
                   "/v1/economy", "/v1/social", "/v1/cohorts", "/v1/playtypes", "/v1/freestyle", "/v1/sessions",
-                  "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/people", "/v1/eras",
+                  "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/signins", "/v1/people", "/v1/eras",
                   "/v1/series?measure=players&by=device&over=week",
                   "/v1/series?measure=matches&by=os&over=none", "/v1/dashboards/tile?source=builtin:new_players")
         for path in routes:
@@ -2222,7 +2262,7 @@ class DeviceHttp(unittest.TestCase):
         _, _, headers = self.call("GET", "/v1/overview?days=7", key="read-key", origin="https://dash.example")
         self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://dash.example")
         self.assertIn("ingest_origins", A.LIVE_FIELDS)
-        self.assertEqual(A.DEFAULTS["ingest_origins"], ["https://play.froglet.games", "https://www.froglet.games"])
+        self.assertEqual(A.DEFAULTS["ingest_origins"], ["https://play.froglet.games", "https://www.froglet.games", "https://froglet.games"])
 
 
 if __name__ == "__main__":
