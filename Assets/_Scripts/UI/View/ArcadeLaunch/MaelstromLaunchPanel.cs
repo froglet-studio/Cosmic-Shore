@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
@@ -219,7 +220,13 @@ namespace CosmicShore.UI
             string name = SetName(set);
 
             foreach (var chip in gameSetChips)
-                if (chip) chip.Draw(tournamentData.GamesInSet(chip.Set).Count, chip.Set == set);
+            {
+                if (!chip) continue;
+                int count = tournamentData.GamesInSet(chip.Set).Count;
+                chip.Draw(count, chip.Set == set);
+                // The browser build carries only some sets' games (Time only, WebBuildScopeSO): hide a set it cannot deal.
+                if (WebToybox.IsBuild) chip.gameObject.SetActive(count > 0);
+            }
 
             if (gameSetValueText) gameSetValueText.text = name;
 
@@ -235,7 +242,8 @@ namespace CosmicShore.UI
             if (poolList) poolList.Show(dealt, total, name);
             if (gameSetChipText)
                 gameSetChipText.text = TemplateText.Fill(gameSetChipLine, "set", name, "games", dealt.Count.ToString());
-            if (dealAgainButton) dealAgainButton.gameObject.SetActive(dealt.Count < total);
+            // The browser build deals its whole intensity bucket, so dealing again would deal the same games.
+            if (dealAgainButton) dealAgainButton.gameObject.SetActive(!WebToybox.IsBuild && dealt.Count < total);
         }
 
         void DrawFormat()

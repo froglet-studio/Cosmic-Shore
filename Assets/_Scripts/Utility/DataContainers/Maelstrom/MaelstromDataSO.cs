@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Soap;
@@ -516,13 +517,27 @@ namespace CosmicShore.Utility
             var result = new List<SO_ArcadeGame>();
             if (GameQueue == null) return result;
             foreach (var game in GameQueue)
+                if (IsInSet(game, set) && IsInThisBuildsPool(game)) result.Add(game);
+            return result;
+        }
+
+        /// <summary>
+        /// The games of <paramref name="set"/> in this build's intensity bucket: the browser build deals the
+        /// whole bucket of <see cref="WebBuildScopeSO.MaelstromTiers"/> (Shombith, 2026-11-21: Time games only,
+        /// 2 / 4 / 6 / 8 by intensity), so its deal is the bucket, not a random pick of the set.
+        /// </summary>
+        List<SO_ArcadeGame> WebBucket(MaelstromGameSet set, int intensity)
+        {
+            var result = new List<SO_ArcadeGame>();
+            foreach (var game in GamesInTier(intensity))
                 if (IsInSet(game, set)) result.Add(game);
             return result;
         }
 
         /// <summary>How many games <paramref name="set"/> deals at <paramref name="intensity"/>.</summary>
-        public int SetSizeAt(MaelstromGameSet set, int intensity) =>
-            MaelstromGameSets.SizeAt(GameSetSizes, intensity, GamesInSet(set).Count);
+        public int SetSizeAt(MaelstromGameSet set, int intensity) => WebToybox.IsBuild
+            ? WebBucket(set, intensity).Count
+            : MaelstromGameSets.SizeAt(GameSetSizes, intensity, GamesInSet(set).Count);
 
         /// <summary>True when <see cref="DealtGames"/> was dealt from <paramref name="set"/> at <paramref name="intensity"/>.</summary>
         public bool HasDealFor(MaelstromGameSet set, int intensity) =>
@@ -536,11 +551,16 @@ namespace CosmicShore.Utility
         public List<SO_ArcadeGame> Deal(MaelstromGameSet set, int intensity, System.Random rng)
         {
             int level = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
-            var pool = GamesInSet(set);
             GameSet = set;
             _dealtSet = set;
             _dealtIntensity = level;
-            DealtGames = MaelstromGameSets.Deal(pool, MaelstromGameSets.SizeAt(GameSetSizes, level, pool.Count), rng);
+            if (WebToybox.IsBuild)
+                DealtGames = WebBucket(set, level);
+            else
+            {
+                var pool = GamesInSet(set);
+                DealtGames = MaelstromGameSets.Deal(pool, MaelstromGameSets.SizeAt(GameSetSizes, level, pool.Count), rng);
+            }
             DrawnGames.Clear();
             return new List<SO_ArcadeGame>(DealtGames);
         }
@@ -593,7 +613,8 @@ namespace CosmicShore.Utility
             var result = new List<SO_ArcadeGame>();
             if (GameQueue == null) return result;
 
-            if (IntensityTiers != null && IntensityTiers.Count > 0)
+            var tiers = ActiveTiers;
+            if (tiers != null && tiers.Count > 0)
             {
                 int level = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
                 foreach (var game in GameQueue)
@@ -602,16 +623,42 @@ namespace CosmicShore.Utility
                 if (result.Count > 0) return result;
             }
 
+            // The legacy whole-queue pool - in the browser build only the cards it carries, because a draw
+            // of any other card would load a scene the build does not have.
             foreach (var game in GameQueue)
-                if (game != null) result.Add(game);
+                if (game != null && WebToybox.Offers(game)) result.Add(game);
             return result;
         }
+
+        /// <summary>
+        /// The buckets this build deals from: <see cref="WebBuildScopeSO.MaelstromTiers"/> in the browser build
+        /// (Shombith, 2026-11-21: Time games only, 2 / 4 / 6 / 8 by intensity), <see cref="IntensityTiers"/>
+        /// everywhere else.
+        /// </summary>
+        public List<MaelstromIntensityTier> ActiveTiers
+        {
+            get
+            {
+                if (!WebToybox.IsBuild) return IntensityTiers;
+                var scope = WebBuildScopeSO.Load();
+                return scope ? scope.MaelstromTiers : null;
+            }
+        }
+
+        /// <summary>
+        /// True when this build's Maelstrom can ever deal <paramref name="game"/>, so a roster list (the launch
+        /// panel's pool, the hub's pool count) leaves out what this build does not carry. Every queued card
+        /// outside the browser build, where a card in no bucket still shows, greyed.
+        /// </summary>
+        public bool IsInThisBuildsPool(SO_ArcadeGame game) =>
+            game != null && (!WebToybox.IsBuild || UnlockIntensityOf(game) > 0);
 
         /// <summary>True when the <paramref name="intensity"/> bucket lists <paramref name="game"/>.</summary>
         public bool IsInTier(SO_ArcadeGame game, int intensity)
         {
-            if (game == null || IntensityTiers == null) return false;
-            foreach (var tier in IntensityTiers)
+            var tiers = ActiveTiers;
+            if (game == null || tiers == null) return false;
+            foreach (var tier in tiers)
                 if (tier?.Games != null && Mathf.Clamp(tier.Intensity, 1, 4) == intensity && tier.Games.Contains(game))
                     return true;
             return false;
@@ -639,10 +686,11 @@ namespace CosmicShore.Utility
         public int UnlockIntensityOf(SO_ArcadeGame game)
         {
             if (game == null) return 0;
-            if (IntensityTiers == null || IntensityTiers.Count == 0) return 1;
+            var tiers = ActiveTiers;
+            if (tiers == null || tiers.Count == 0) return WebToybox.Offers(game) ? 1 : 0;
 
             int best = 0;
-            foreach (var tier in IntensityTiers)
+            foreach (var tier in tiers)
             {
                 if (tier?.Games == null) continue;
                 if (!tier.Games.Contains(game)) continue;

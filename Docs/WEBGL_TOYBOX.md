@@ -71,11 +71,33 @@ so unlocks and painting progress persist per browser.
 in the Editor, so the toybox path can be played before it is built). Everywhere else the loopback
 `UnityTransport` host is unchanged.
 
-## 3. Menu: the toybox and nothing else
+## 3. Menu: the toybox, and the cards the scope lists
 
-- `ScreenSwitcher.IsModalInWebToybox`: Toybox, Toybox configure, Settings and Credits open; every other
-  modal is refused, and `WebToyboxTests` enumerates the enum, so a new modal is refused until someone decides.
-- Every screen but HOME, and the Arcade, Arena and Mission hub entries, read **Locked: "In the full game"**.
+**Beta Phase 1 scope (Shombith, 2026-11-21):** "web has the toybox, all of squirrel's games and all the time games and
+arena's regatta unlocked. Maelstrom only picks between time games: I1 2 games, I2 4, I3 6, I4 8." No Missions, no
+Voyages, no other Arena game, no multiplayer.
+
+- **One asset decides it:** `WebBuildScopeSO` at `Assets/Resources/WebBuildScope.asset`, written by
+  `python3 Tools/Build/web_build_scope.py --write` from that rule (cards read from the shipped assets: every ArcadeGames
+  card that seats the Squirrel, every non-party Time card, the Regatta card, the Maelstrom card). `--check` (a `/ship`
+  gate) fails when the asset drifts or a rule breaks; `WebBuildScopeTests` holds the same in Unity.
+- **The build** adds every listed card's scene to the four Toybox scenes (`WebToyboxBuild.RequireScenes`), and fails
+  naming any card whose scene it cannot find.
+- **The menu** opens the Arcade and Arena windows and their configure panels and the Maelstrom's
+  (`ScreenSwitcher.IsModalInWebToybox`); the grids show only cards `WebToybox.Offers` accepts. The weekly challenge card
+  is hidden (its board is a UGS leaderboard).
+- **The Maelstrom** deals from the scope's buckets instead of `MaelstromData`'s own (`MaelstromDataSO.ActiveTiers`).
+  Buckets are exclusive, as in the full game: a run at intensity N draws only bucket N. The 20 dealt Time games are
+  ordered by their full-game tier, then measured maturity (`maelstrom_tiers.json`); Decoy Run, Perch Run and Spearline
+  are in the Arcade but never dealt. Edit `TIERS` in the script and `--write` to re-deal.
+- **Test it** as a real WebGL build on localhost (§0 steps 2-3), not as an artifact.
+
+What follows is the freestyle Toybox's own menu rules, unchanged:
+
+- `ScreenSwitcher.IsModalInWebToybox`: Toybox, Toybox configure, Settings, Credits, and (since 2026-11-21) the
+  Arcade, Arena and their configure windows open; every other modal is refused, and `WebToyboxTests` enumerates the
+  enum, so a new modal is refused until someone decides.
+- Every screen but HOME and the Profile (its colour sets; Shombith, 2026-11-22), and the Mission hub entry, read **Locked: "In the full game"** (`ScreenSwitcher.IsScreenInWebToybox`).
   The layout stays intact, the tap explains itself, and it points at the full game.
 - `OfflineUIGate` keeps hiding online-only UI but no longer reveals the offline notice or reconnect button.
   `OnlineStatusIndicator` and `ReconnectButton` hide themselves, and `ReconnectService.ReconnectAsync` refuses.
@@ -146,8 +168,12 @@ not worse than before.
 **Painting SHARE** downloads the viewer `.html` (`Plugins/WebGL/FrogletDownload.jslib`); a WebGL player has no share
 sheet, and its files live in IndexedDB.
 
-**Audio (FMOD).** The WebGL node inherits the Default settings, like every shipping platform, and Unity 6 links
-`html5/lib/3.1.39`. Banks load asynchronously from StreamingAssets, so the toybox waits on "Loading sound…" (up to
+**Audio (FMOD).** The WebGL node inherits the Default settings except its DSP buffer (4096 x 4, set 2026-11-30), and
+Unity 6 links `html5/lib/3.1.39`. Why the buffer: without cross-origin isolation FMOD's HTML5 output is an AudioWorklet holding only TWO buffers of one
+DSP block each, refilled by a message the main thread answers between frames. At FMOD's default block (1024 samples,
+21 ms at 48 kHz) any frame over 21 ms (under ~48 fps, normal for the browser build) let the worklet replay the stale
+buffer, which is the buzzing, broken sound 0.3.0-web2 shipped with. 4096 tolerates frames up to ~85 ms (about 12 fps)
+for ~85-170 ms of latency. If sound still breaks up, raise it; if SFX feel late on a fast machine, try 2048. Banks load asynchronously from StreamingAssets, so the toybox waits on "Loading sound…" (up to
 90 s) before the menu: an event created before its bank arrives fails once and stays silent. FMOD resumes the
 browser's audio only on click and touch; `WebAudioResume` + `FrogletAudioResume.jslib` add a key press. Open idea:
 FADPCM web banks, since Vorbis decodes on the main thread.
