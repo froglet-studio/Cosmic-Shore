@@ -29,6 +29,11 @@
       "privacy": "P0",
       "description": "editor | port | web | development | release (AnalyticsDevice.BuildKindOf). web is every WebGL build: the website's Toybox. The server derives it from platform and app_version for events that lack it."
     },
+    "session_class": {
+      "type": "string",
+      "privacy": "P0",
+      "description": "ai-test on every event of an automated or AI-only run (Froglet Compute's trainer, Mode Smoke, the soaks, the multiplayer auto-pilot, the AI Training window's Learn; AiTestSession). Absent on a person's play: absent means player data. Set by the runner (the -csAiTest launch argument or an editor launcher's mark), never inferred. Docs/Compute/README.md section 21."
+    },
     "device": {
       "type": "string",
       "privacy": "P0",

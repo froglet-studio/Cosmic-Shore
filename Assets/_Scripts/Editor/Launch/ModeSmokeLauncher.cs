@@ -274,6 +274,8 @@ namespace CosmicShore.Editor
             lock (LogLock) PendingLogs.Clear();
             _logPhase = 1;
             EditorSceneManager.OpenScene(BootstrapScene, OpenSceneMode.Single);
+            // AI on every seat: this Play's analytics are tagged ai-test (cleared when the editor is back in Edit mode).
+            CosmicShore.Core.AiTestSession.MarkNextPlayAsAiTest("mode-smoke");
             EditorApplication.isPlaying = true;
         }
 
