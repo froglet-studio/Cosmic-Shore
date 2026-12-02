@@ -88,6 +88,18 @@ raises it; the round setup stays server-only. No Unity editor ran; compiled with
 - [ ] Play Again (the host's replay) on the same pair: the guest reloads and plays; no new app-state warning.
 - [ ] Return to the menu from the scoreboard (host's Main Menu): both land in the menu, and the guest's party stays (`party` marks show no `InParty->HostingParty`).
 
+### 🔴 Match replay recording is off (`claude/replay-recording-off`, 2026-12-02, Yash) — NOT EDITOR-VERIFIED
+
+`ReplayConfigSO` **Record Matches** (new, off by default) stops every match from recording itself; the trainer's copy
+switches it on for itself (`FrogletComputeTraining.cs`). Compiled with Unity 6000.3.17f1's own compiler, 0 errors;
+no editor was open, so nothing was played and the frame time saved was not measured. `Docs/REPLAYS.md`, top note.
+
+1. Play any match to the end screen. **Pass:** no new `.cstheater` or `.replay.json` in `<repo>/Recordings/`.
+2. Open MY REPLAYS. **Pass:** replays saved earlier are still listed, and WATCH still plays one.
+3. The replay checks further down need Record Matches on first.
+
+---
+
 ### 🔴 Swordfish cards: the host can remove the AIs (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED, NOT PLAYED
 
 Spearline, Riposte, Cleave and Palisade open with 4 seats, and the seat floor was that opening count, so their AIs had
