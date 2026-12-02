@@ -11161,7 +11161,25 @@ changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
 
-## 253. Rev 158 boards: the temporary username sign-in, drawn over the current sign-in window and Account tab (2026-12-02, awaiting board approval)
+## 253. Rev 159: the end-of-match scoreboard with no currency (2026-12-02, approved by Shombith, built)
+
+**Asked** (Shombith, 2026-12-02): "I want the UI from the scoreboard at the end of the game shows +200 or some kind of
+currency which it totals up to, I want those removed completely. There is no currency in arcade or arena and we do not
+need to show it through UI." Then: "Show me the scoreboard UIs in frogma to get it approved so I can go ahead with the merge."
+
+**On the canvas** (Menu Redesign A tab, "Rev 159"; copies in `Docs/MenuRedesignB/board/R159*.dc.html`), drawn from the
+built scoreboard (section 49's glass ladder, section 77's team versus, `author_ingame_hud.py`):
+- **Before**: the ladder as built, the "+200" / "+50" crystal on the top two rows and the reward strip ("You earned
+  +200", Balance 1,850 to 2,050) outlined as removed.
+- **After** (recommended): the same match with neither. Rows keep rank, face, name, domain, the pilot's own count and
+  the score; the stats row and the buttons are unchanged.
+- **Versus**: a two-team match after the change; the versus rows had the same "+N" and now show none.
+
+**Differs from the build**: nothing; this is what PR #2448 builds (`ScoreboardRewardStrip` deleted, the row's
+DataPanels crystal gone, `Scoreboard` writes no wallet). The per-pilot "14 Crystals" line is the match's own count of
+crystals collected, not currency, and stays.
+
+## 254. Rev 158 boards: the temporary username sign-in, drawn over the current sign-in window and Account tab (2026-12-02, awaiting board approval)
 
 **Asked** (Shombith): "Draw them in frogma on top of the current UI", after the six-screen preview of the temporary
 username and password sign-in (built and merged in #2462, `PasswordPlatformSignIn`, `PasswordSignInWindow`).
@@ -11182,7 +11200,7 @@ The words are the config asset's (`PasswordSignInConfig`), so a wording change i
 **Differs from the build**: the build draws the window and the confirm as a plain runtime overlay
 (`PasswordSignInWindow`), not the Rev 9 kit; approving these boards would move them onto the kit drawn here.
 
-## 254. Rev 160 boards: the username sign-in, round two (2026-12-02, awaiting board approval; parts built)
+## 255. Rev 160 boards: the username sign-in, round two (2026-12-02, awaiting board approval; parts built)
 
 **Asked** (Shombith, on Rev 158): "in the chooser the sign in with username should stay at the top, and it should be
 highlighted and all others should be locked for now", "show me the screen where we would actually make the account",

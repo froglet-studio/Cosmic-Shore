@@ -297,6 +297,39 @@ namespace CosmicShore.Utility
             return false;
         }
 
+        /// <summary>
+        /// True when <paramref name="rendered"/> (an exception's <c>ToString()</c>, or the log line the SDK
+        /// made from one) is the Lobby SDK's OWN re-read of a lobby refused with HTTP 429
+        /// (Docs/PartySystem/BUGS.md B31, 2026-12-01): a <c>LobbyServiceException</c>
+        /// (<c>request_rate_limited</c>) thrown through <c>LobbyChannel.ProcessEvent</c>.
+        /// <para>
+        /// The SDK reads a lobby itself, outside <see cref="LobbyReadPacer"/>, twice: once right after it
+        /// subscribes to a lobby's events (every create and join), and once whenever a change event's
+        /// version is not the one after its cached lobby. Both land in the same second when somebody
+        /// else joins the lobby we are joining, and UGS allows one GET per second per player. The SDK
+        /// catches the 429 on its event task, logs it as an exception and drops that one event; the read
+        /// it collided with already brought the lobby up to date. No caller of ours can catch it, so
+        /// <c>BenignLobbyLogFilter</c> counts it and reports it as the warning a refused read of ours is.
+        /// </para>
+        /// Narrow on purpose: the rate-limit words AND the SDK's event frame. A 429 on a request of ours
+        /// never passes through LobbyChannel, and the SDK's re-read failing for any other reason (a lobby
+        /// that is gone, a lost connection) stays the error it is.
+        /// </summary>
+        public static bool IsSdkLobbyRereadRateLimited(string rendered)
+        {
+            if (string.IsNullOrEmpty(rendered)) return false;
+            // Both spellings of the frame: "LobbyChannel.ProcessEvent (" in a player build and the raw
+            // async state machine "LobbyChannel+<ProcessEvent>d__N.MoveNext ()" in the editor.
+            return rendered.Contains("LobbyServiceException")
+                && rendered.Contains("LobbyChannel")
+                && rendered.Contains("ProcessEvent")
+                && (rendered.Contains("request_rate_limited") || rendered.Contains("429 Too Many Requests"));
+        }
+
+        /// <summary>The same rule for the exception itself: its <c>ToString()</c> is what the SDK logs.</summary>
+        public static bool IsSdkLobbyRereadRateLimited(Exception e) =>
+            e != null && IsSdkLobbyRereadRateLimited(e.ToString());
+
         private static bool HasLobbyPatcherFrame(Exception e) =>
             e.StackTrace != null && e.StackTrace.Contains("LobbyPatcher");
 

@@ -183,9 +183,9 @@ Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev
 
 #### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
 
-- `R159Before.dc.html` (not copied yet) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
-- `R159After.dc.html` (not copied yet) - Rev 159 After - After: the same match with no currency (recommended)
-- `R159Versus.dc.html` (not copied yet) - Rev 159 Versus - After, a two-team match: the versus layout with no +N
+- [`R159Before.dc.html`](R159Before.dc.html) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
+- [`R159After.dc.html`](R159After.dc.html) - Rev 159 After - After: the same match with no currency (recommended)
+- [`R159Versus.dc.html`](R159Versus.dc.html) - Rev 159 Versus - After, a two-team match: the versus layout with no +N
 
 #### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
 

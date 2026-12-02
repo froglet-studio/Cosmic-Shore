@@ -41,7 +41,7 @@ namespace CosmicShore.UI
 
         protected override void DrawDetails(SO_ArcadeGame game)
         {
-            if (eyebrowText) eyebrowText.SetText(TemplateText.Fill(eyebrowLine, "pilots", Range(game.MinPlayersAllowed, game.MaxPlayersAllowed)));
+            if (eyebrowText) eyebrowText.SetText(TemplateText.Fill(eyebrowLine, "pilots", Range(game.FewestSeats, game.MaxPlayersAllowed)));
             if (taglineText) taglineText.text = game.Description;
             if (domainsText)
             {

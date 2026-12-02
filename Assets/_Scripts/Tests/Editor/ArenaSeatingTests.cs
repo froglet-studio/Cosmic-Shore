@@ -143,6 +143,43 @@ namespace CosmicShore.Tests
             return g;
         }
 
+        // ── the fewest seats a host may reduce a match to (2026-12-01) ─────────────────────
+
+        static SO_ArcadeGame CardNeeding(int minPlayers, int minDomains)
+        {
+            var g = UnityEngine.ScriptableObject.CreateInstance<SO_ArcadeGame>();
+            g.MinPlayersAllowed = minPlayers;
+            g.MaxPlayersAllowed = 4;
+            g.MinDomainsAllowed = minDomains;
+            return g;
+        }
+
+        [Test]
+        public void FewestSeats_IsWhatTheMatchNeeds_NotWhatTheCardOpensWith()
+        {
+            Assert.AreEqual(1, CardNeeding(1, 1).FewestSeats, "a solo card stays solo");
+            Assert.AreEqual(2, CardNeeding(2, 1).FewestSeats, "a card that opens with a rival keeps one");
+            Assert.AreEqual(2, CardNeeding(2, 2).FewestSeats);
+            Assert.AreEqual(2, CardNeeding(4, 2).FewestSeats,
+                "a card that opens with four seats and needs two teams can be brought down to a pilot a team");
+            Assert.AreEqual(3, CardNeeding(4, 3).FewestSeats, "three required teams need three pilots");
+            Assert.AreEqual(2, CardNeeding(2, 3).FewestSeats, "never above the count the card opens with");
+        }
+
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameSpearline.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameRiposte.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameCleave.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGamePalisade.asset")]
+        public void SwordfishCard_OpensWithFourSeats_AndItsAisCanBeRemoved(string path)
+        {
+            var card = AssetDatabase.LoadAssetAtPath<SO_ArcadeGame>(path);
+            Assert.IsNotNull(card, $"{path} is missing");
+            Assert.AreEqual(4, card.MinPlayersAllowed, "every Swordfish card opens with 4 seats (Yash, 2026-11-25)");
+            Assert.Less(card.FewestSeats, 4,
+                "with the opening count as the floor, three people could not play a 3-pilot match: the fourth " +
+                "seat's AI had no remove button (Garrett, 2026-12-01)");
+        }
+
         [Test]
         public void TeamSeatCap_IsThreeATeam()
         {
