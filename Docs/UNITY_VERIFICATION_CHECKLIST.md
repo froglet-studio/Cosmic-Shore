@@ -28729,3 +28729,13 @@ the editor was closed, so nothing was played.
 - [ ] A cell whose Gyroid config spreads elements (Blob, Wildlife Cell 4, Thresher Time I2-I4): let the colony grow for several minutes while fauna graze it. No "INCOHERENT SEED HANDOFF" in the Console.
 - [ ] In the same cell every daughter's lattice lines up with the frame it was seeded into (no twinned, half-scale growth inside a Mass or Space colony).
 - [ ] Lattice cell (one element per config): the colony grows as before.
+
+## Cleanup: 13 unused scripts removed, two metas added (2026-12-02, claude/project-cleanup-c7faae)
+
+Removed scripts no asset or code used (`Docs/Reports/CLEANUP_2026-12-02.md`): the old `Utility/Network` helpers,
+`NetcodeExtensions`, `ProfileManager`, `NotificationUI`, `GuidContainerSO`, `RateLimitCooldown`, `TagSO`,
+`VesselCollider`, `ProjectileCrystalEffectSO`. Added `TesterWhatsNewPanel.cs.meta` and `_Graphics/Video/Ark.meta`.
+Compiled outside the editor with Roslyn and Unity's own response files (0 errors); not compiled in Unity, no tests run.
+- [ ] Open the project after pulling: it compiles with no errors, and no `Missing script` warning appears in Menu_Main or a game scene.
+- [ ] Run `RequireInterfaceAttributeTests` (EditMode): all pass (it now expects five consumers).
+- [ ] `git status` after the import shows no new `TesterWhatsNewPanel.cs.meta` or `Ark.meta` change.
