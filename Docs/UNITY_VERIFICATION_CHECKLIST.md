@@ -29026,3 +29026,15 @@ controllers or the toast enum. Switch on the `ArcadeMatch` log channel (FrogletT
 - [ ] Riposte I3 and I4: each team's four Charge crystals float inside refuel clearings, not in sticks or on the mode's crystals. Only the owning team can take one, and it regrows after 12 s. On a second client they are in the same places.
 - [ ] Riposte: one `[Riposte] record` line at the end, with every pilot and believable numbers. After Play Again the new line counts only the new match. With the channel off there is none.
 - [ ] Spearline: one `[Spearline] record` line at the end. The lap times add up to the winner's finish, the speeds match what you flew, and the host's line includes the AI seats. A client's line has only its own pilot. After Play Again the counts start from zero.
+
+## The Swordfish AI's sword search costs less on the host (2026-12-02)
+
+`SwordfishSwordAutopilot.Look` searches the 1.6x hardened ring only when the blade can charge and pop, reads a
+prism's transform after the domain test, and stops at the first prism that settles an energize. It was compiled
+with Unity's Roslyn (both assemblies, 0 errors, plus a negative control) and not run in Unity: no slot, and free
+commit memory was 12.4 GB.
+
+- [ ] EditMode: `SwordfishSwordSearchTests` passes (old and new search decide the same energize and target on three seeded fields).
+- [ ] Negative control: make `Look` always query `reach` (drop the hardened ring); the test fails on a canEnergize + canPop trial. Revert.
+- [ ] Cleave I4, AI only, 4 AIs, offline host: `SwordfishSwordAutopilot.Update` per frame before (12-19 ms a look, 47-66 ms in frames where three AIs looked) and after.
+- [ ] Fly a Swordfish match with AI Swordfish: they still swing at hostile mass, combo, and energize in crowds and near hardened mass.
