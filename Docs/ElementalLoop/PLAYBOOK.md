@@ -298,6 +298,7 @@ a flagged vessel's Time step 1 reads `redo` on the board.
 
 | Date | What moved |
 |---|---|
+| 2026-12-02 | **Yash's core game rule**: each vessel gets one Time, one Charge and ONE Mass-Space game, the first six first; Party games wait. Still open: Charge and silence, crystal counts and the vessel AI choices: `../ArcadeRestructure/PLAN.md` |
 | 2026-11-17 | **Garrett**: Mass and Space games merge into one Mass-Space category, team games of up to 9 vessels (3 per team); Party is everything else (Scurry, Scarab Scramble, Maelstrom), with no rules but every exception told to the player. Categories landed; plan in `../ArcadeRestructure/PLAN.md` |
 | 2026-11-16 | **Honeyguide Time step 1**, driven by the first fun card (Garrett, Slip Line I1, "almost", weakest Rivals): the recorded race showed the rival's ring uncounted after a ride and a 65 s far-side circle; the mode's AI now flies a rail-safe race line with the Regatta steering and a throttle floor, and `VesselTransformer.SetPose` no longer counts a zero-length pose as a teleport (`SLIP_LINE.md` section 10, `slip_line_ai_sim.py`). I1 unchanged; waits on Garrett's next flight and card |
 | 2026-11-15 | **Garrett**: "make all the missing games you can" (one per element is ideal). Step 0 rostered for the whole fleet in `GAME_KIT_ROSTER.md`: 35 games with reserved `GameModes` ids 91-125 (126-127 for the Jewel Wasp) and hint toasts 166-202; Grizzly, Jacks and Stoat Mass and Urchin Space excused in `no_game_ok` (kits make nothing to score); Starling waits for its kit |

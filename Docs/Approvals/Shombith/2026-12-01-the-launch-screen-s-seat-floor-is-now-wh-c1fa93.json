@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-01-the-launch-screen-s-seat-floor-is-now-wh-c1fa93",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T14:32:03+00:00",
+  "area": "the launch screen (ArcadeGameConfigureModal) and the game cards' pilots line",
+  "summary": "The launch screen's seat floor is now what a card needs (new SO_ArcadeGame.FewestSeats: a pilot per required team, two on a non-solo card), not the count it opens with (MinPlayersAllowed). Only the four Swordfish cards differ today (they open with 4 of 4): their AIs now have a remove button and the stepper goes down to 2, and their card's pilots line reads 2 - 4. No other card changes. A weekly challenge keeps its pinned count.",
+  "why": "Garrett could not remove the AI to play a 3-pilot Swordfish match on 2026-12-01; Yash asked for the fix.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_Scripts/UI/Elements/Arcade/KitArenaGameCard.cs",
+    "Assets/_Scripts/UI/Elements/Arcade/KitGameCard.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ConfigChangeHandlers.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}

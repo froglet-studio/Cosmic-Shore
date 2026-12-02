@@ -204,10 +204,30 @@ namespace CosmicShore.Utility
             s_pendingFrameMarkSeconds = 0;
             s_pendingOfflineLogSeconds = 0;
             LogEveryStall = false;
+            s_rescanScene = 0;
+            s_rescanAt = double.NaN;
             StallFrameMarkers.Stop();
         }
 
         static int s_generation;
+
+        /// <summary>Seconds after a scene opens before the marker set is topped up: long enough for its scripts to
+        /// have run once, so a marker they register late is there to record (StallFrameMarkers.Rescan).</summary>
+        const double RESCAN_DELAY_SECONDS = 3.0;
+        static int s_rescanScene;
+        static double s_rescanAt = double.NaN;
+
+        static void RescanAfterSceneOpens(int sceneHandle)
+        {
+            if (sceneHandle != s_rescanScene)
+            {
+                s_rescanScene = sceneHandle;
+                s_rescanAt = Now() + RESCAN_DELAY_SECONDS;
+            }
+            if (double.IsNaN(s_rescanAt) || Now() < s_rescanAt) return;
+            s_rescanAt = double.NaN;
+            StallFrameMarkers.Rescan();
+        }
 
         /// <summary>One frame boundary per frame, for the whole Play, whatever scene is loaded.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -218,9 +238,14 @@ namespace CosmicShore.Utility
         {
             while (generation == s_generation && Application.isPlaying)
             {
+                var scene = SceneManager.GetActiveScene();
                 // The marker recorders start the first time the game is online: offline play never pays for them.
-                if (SafeOnline()) StallFrameMarkers.EnsureStarted();
-                ObserveFrame(SceneManager.GetActiveScene().name);
+                if (SafeOnline())
+                {
+                    StallFrameMarkers.EnsureStarted();
+                    RescanAfterSceneOpens(scene.handle);
+                }
+                ObserveFrame(scene.name);
                 await UniTask.Yield(PlayerLoopTiming.Update);
             }
             if (generation == s_generation) StallFrameMarkers.Stop();

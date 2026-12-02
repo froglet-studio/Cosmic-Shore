@@ -15,10 +15,10 @@ MonoBehaviour:
   Mode: 61
   IsMultiplayer: 1
   DisplayName: Sirocco
-  Description: Butterflies only, over Rampage's cactus forest. Flip to Dust mode and fly low -
-    your scale dust shreds, shrinks or steals the other colours' plants and fortifies your own.
-    Space lengthens the dust, so every Space crystal is a wider swath. First team to erode the
-    target wins.
+  Description: Tiger Moths only, in the clearing of Rampage's cactus forest. Flip to Dust mode
+    and fly down a flue - your scale dust shreds, shrinks or steals its wall and the other
+    colours' plants, and fortifies your own. Space lengthens the dust, so every Space crystal
+    bites a shell deeper. First team to erode the target wins.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 5a7e36bd76874ee6b5e877f1c0ffeba0, type: 3}
@@ -34,4 +34,4 @@ MonoBehaviour:
   MaxIntensity: 4
   ViewUserAction: 0
   PlayUserAction: 0
-  ComebackRatePerScoreDeficit: 0.015
+  ComebackRatePerScoreDeficit: 0.07

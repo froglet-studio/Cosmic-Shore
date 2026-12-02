@@ -273,6 +273,14 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   render. Shown with numbers outside the editor; not reproduced in the game.
 - Not fixed, cause unknown: the two AppManager "not found at injection time" errors of 11-26 (E-bb0801d0dc,
   E-22344fbacd, edit mode), and the Relay timeouts (E-4d0d17e44b, E-0a098d80df).
+- Gyroid colony "INCOHERENT SEED HANDOFF" (E-0221e91bca, E-faa24ff5b6): the tables the message blames are
+  right. When a site's contributor has died, another plant stands in as donor and the daughter inherited the
+  STAND-IN's variant. With element spread on (11 Gyroid configs) one book holds lattices of several scales, so
+  a Charge or Time stand-in planted an unscaled daughter into a Mass or Space frame: 11.06 = 10.063 x (2.099 - 1)
+  and 22.04 = 10.063 x (3.1902 - 1). A frontier site now carries its contributor's variant and a stand-in
+  plants the daughter with it. Not played.
+- Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
+  message. It now names the missing piece (`442f7e7e52`). Still open.
 
 ### 2026-11-29 (daily sweep)
 

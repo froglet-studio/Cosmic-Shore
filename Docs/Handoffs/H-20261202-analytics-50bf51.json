@@ -1,0 +1,18 @@
+{
+  "id": "H-20261202-analytics-50bf51",
+  "kind": "to",
+  "lane": "analytics",
+  "laneName": "Analytics",
+  "laneKind": "system",
+  "by": "Yash",
+  "to": "Shombith",
+  "on": "2026-12-02T18:35:09+00:00",
+  "branch": "claude/handoff-dusk-theme",
+  "note": "Dusk theme mismatch, found rechecking PR #2504 (not caused by it, not fixed). EditMode test ColorSetUIThemeTests.EveryShippedSet_GivesTheConsolesTheme fails: dusk SurfaceVeryDark is #150100 in the game, #000818 on the console. Origin 653175d94a (2026-11-17): Tools/Analytics/console/make_themes.py moved Dusk's console face to slate Blue so the VM self-update passed; merged in #2165. Next: decide which side is right - the game's Dusk colour set or the console's slate face - then either regenerate themes.css from the set or change the set (and the test if the console is allowed to differ). Untested: any fix; the failure was seen in a Unity batch EditMode run on 2026-12-02.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

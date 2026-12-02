@@ -772,6 +772,7 @@ namespace CosmicShore.UI
             }
 
             WireSeatLineup(_activePanel.SeatLineup);
+            WireSeatCard(_activePanel);
             _activePanelWired = true;
         }
 
@@ -819,6 +820,7 @@ namespace CosmicShore.UI
             }
 
             UnwireSeatLineup(_activePanel.SeatLineup);
+            UnwireSeatCard(_activePanel);
             _activePanelWired = false;
         }
 
@@ -867,11 +869,17 @@ namespace CosmicShore.UI
         /// </summary>
         int BaseSeats => CurrentPartyHumanCount;
 
-        /// <summary>The fewest seats the match may hold: the card's minimum, or the party if it
-        /// is larger. A kick that would drop below it is refused rather than silently re-filled
-        /// with a balanced bot somewhere the host did not choose.</summary>
-        int MinSeats => _selectedGame
-            ? Mathf.Max(_selectedGame.MinPlayersAllowed, CurrentPartyHumanCount)
+        /// <summary>The fewest seats the match may hold: what the card needs
+        /// (<see cref="SO_ArcadeGame.FewestSeats"/>), or the party if it is larger. A kick that would drop below it
+        /// is refused rather than silently re-filled with a balanced bot somewhere the host did not choose.
+        /// <para>NOT the count the card opens with (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>): a Swordfish
+        /// card opens with 4 seats, and with that as the floor its AIs had no ✕ at all, so three people could not
+        /// play a 3-pilot match (Garrett, 2026-12-01). A weekly challenge keeps the opening count: its seats are
+        /// pinned.</para></summary>
+        int MinSeats => MinSeatsFor(_selectedGame);
+
+        int MinSeatsFor(SO_ArcadeGame game) => game
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -1610,8 +1618,9 @@ namespace CosmicShore.UI
             }
 
             // Player count - enforce minimum = party size so host can't select
-            // fewer total players than there are humans in the lobby.
-            int effectiveMin = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            // fewer total players than there are humans in the lobby. The floor is what the card
+            // needs (MinSeatsFor), not the count it opens with.
+            int effectiveMin = MinSeatsFor(game);
             int pcMax = Mathf.Min(game.MaxSeats, MaxSupportedPlayers);
 
             // Pinned for the weekly challenge: min == max, so the stepper renders with both arrows
@@ -2492,13 +2501,14 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Whether this pilot may select AI <paramref name="ordinal"/>'s pedestal: to pick its hull
-        /// (<see cref="MayEditAiSeat"/>), or - on any card with the AI row, Arcade included - for the HOST to set
-        /// that AI's own difficulty. A guest only reads each AI's level off its pedestal.
+        /// (<see cref="MayEditAiSeat"/>), or - on any card, Arcade included - for the HOST to move that AI to another
+        /// team and, where the card offers the AI row, set its own difficulty (the seat card, section 259). A guest
+        /// only reads each AI's level off its pedestal.
         /// </summary>
         bool MaySelectAiSeat(int ordinal)
         {
             if (MayEditAiSeat(ordinal)) return true;
-            if (IsClientMode || !SeatDifficultyAvailable) return false;
+            if (IsClientMode || config == null) return false;
             return ordinal >= 0 && ordinal < config.AIDomains.Count && config.AIDomains[ordinal] != Domains.Blue;
         }
 

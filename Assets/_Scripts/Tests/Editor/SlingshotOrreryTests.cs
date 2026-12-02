@@ -72,10 +72,8 @@ namespace CosmicShore.Tests
         [Test]
         public void APressAtThePressPoint_LaysThePairOnTheMoon()
         {
-            // StoatSlingConfig.asset: the swing's hole is laid swingAhead along the nose. PressSide (45) is the retired catch
-            // pair's side, kept as the course's own number (the swing lays its hole 35 u aside).
-            var sling = File.ReadAllText("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset").Replace("\r\n", "\n");
-            StringAssert.Contains($"  swingAhead: {SlingshotOrrery.PressAhead}\n", sling);
+            // PressAhead (150) and PressSide (45) are the course's own numbers, the retired catch pair's press point. The swing
+            // now lays its hole on the nose line, swingAhead (40) in front (2026-12-03; STOAT_DIPOLE.md D18).
             var moons = new List<OrreryMoon>();
             Lay(Circuit(1, 17), 1, moons);
             foreach (var m in moons)
