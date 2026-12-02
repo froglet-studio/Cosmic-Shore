@@ -28823,3 +28823,15 @@ in Unity: no editor test run, nothing played online.
 - [ ] Host an online game in the editor and launch any arcade game. The frame rate is the same as before (the extra recorders are only read on a stall).
 - [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
 - [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
+
+## The Swordfish AI's sword search costs less on the host (2026-12-02)
+
+`SwordfishSwordAutopilot.Look` searches the 1.6x hardened ring only when the blade can charge and pop, reads a
+prism's transform after the domain test, and stops at the first prism that settles an energize. It was compiled
+with Unity's Roslyn (both assemblies, 0 errors, plus a negative control) and not run in Unity: no slot, and free
+commit memory was 12.4 GB.
+
+- [ ] EditMode: `SwordfishSwordSearchTests` passes (old and new search decide the same energize and target on three seeded fields).
+- [ ] Negative control: make `Look` always query `reach` (drop the hardened ring); the test fails on a canEnergize + canPop trial. Revert.
+- [ ] Cleave I4, AI only, 4 AIs, offline host: `SwordfishSwordAutopilot.Update` per frame before (12-19 ms a look, 47-66 ms in frames where three AIs looked) and after.
+- [ ] Fly a Swordfish match with AI Swordfish: they still swing at hostile mass, combo, and energize in crowds and near hardened mass.
