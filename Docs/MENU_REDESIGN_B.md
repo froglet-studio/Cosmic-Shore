@@ -11478,3 +11478,16 @@ Difficulty (segmented) and Domain tiles; the Games filter moved over the dealt g
 - **Differs from the boards:** no focused poster; no "Fly it now" button (the hub keeps tap to play, whose fault is not
   diagnosed); intensity is the signal sign; the short lines are the table's, not the boards' drafts; no keycap on DEAL
   AGAIN. Not run in Unity; the sheet is an offline simulation.
+
+## 261. Rev 167 mockup: the Pilots tab's Tumult pilots list (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith, 2026-12-02): "In the pilot screen first add a button to show pilots redeemed from tumult and when we
+redeem from that menu it gets added to our pilot list, this way we can confirm if it is working or not". "Show me on frogma tab once".
+
+**On the canvas**: the Ark Pilots tab, Rev 167 (copy `Docs/MenuRedesignB/board/R167A.dc.html`). One interactive board on
+Rev 161 C, the Line-up that was picked and built: a **Tumult pilots** button beside Crew morale at the foot opens "Your pilots from Tumult"
+over the facts. It holds a status line (linked with a count, not linked, not set up with the Secret Manager's words, Tumult
+unreachable, failed), one row for each pilot Tumult sent ("Name · CALLSIGN", **Add to crew** or **In crew**), Refresh and Close.
+
+**Differs from the build**: `ArkCrewScreen` gains the foot button and the panel (`BuildTumult`, `DrawTumult`), and
+`TumultPilotsService` keeps its last answer and its state, with `Refresh` and `Redeem`. Every word is a field.
