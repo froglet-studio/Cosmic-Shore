@@ -65,6 +65,10 @@ namespace CosmicShore.UI
         [SerializeField] private CanvasGroup difficultyRow;
         [Tooltip("The domain row: hidden on a card with one team.")]
         [SerializeField] private CanvasGroup domainRow;
+        [Tooltip("The two rows' rects: the domain row moves up into the difficulty row's place while that row is " +
+                 "hidden (a pilot's own seat), so the card leaves no gap. Optional.")]
+        [SerializeField] private RectTransform difficultyRowRect;
+        [SerializeField] private RectTransform domainRowRect;
         [Tooltip("The team tiles, in the order Jade, Ruby, Gold.")]
         [SerializeField] private DomainTile[] tiles = { };
 
@@ -77,8 +81,12 @@ namespace CosmicShore.UI
         /// <summary>A team's tile was pressed: move the picked seat there.</summary>
         public event Action<Domains> OnDomainPicked;
 
+        float _domainY, _difficultyY;
+
         void Awake()
         {
+            if (domainRowRect) _domainY = domainRowRect.anchoredPosition.y;
+            if (difficultyRowRect) _difficultyY = difficultyRowRect.anchoredPosition.y;
             foreach (var tile in tiles)
             {
                 if (!tile.Button) continue;
@@ -100,6 +108,12 @@ namespace CosmicShore.UI
 
             KitVisibility.SetShown(difficultyRow, state.ShowDifficulty);
             KitVisibility.SetShown(domainRow, state.Teams > 1);
+            if (domainRowRect && difficultyRowRect)
+            {
+                var at = domainRowRect.anchoredPosition;
+                at.y = state.ShowDifficulty ? _domainY : _difficultyY;
+                domainRowRect.anchoredPosition = at;
+            }
 
             for (int i = 0; i < tiles.Length; i++)
             {

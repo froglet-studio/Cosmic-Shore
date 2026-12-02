@@ -434,7 +434,7 @@ namespace CosmicShore.UI
                 if (mainMenuButton)   mainMenuButton.SetActive(false);
                 if (leaveLobbyButton) leaveLobbyButton.SetActive(isClient);
                 StopRematchVoteRoster();
-                ScoreboardBreath.Ensure(playAgainButton)?.Hide();
+                ScoreboardBreath.Ensure(playAgainButton, playAgainLabel)?.Hide();
                 return;   // no rematch vote mid-tournament: the next game is the lineup's, not a replay
             }
 
@@ -454,7 +454,7 @@ namespace CosmicShore.UI
             StartRematchVoteRoster();
 
             // The breath (P5): one offered next step beside Play again, for whoever decides where the party goes.
-            var breath = ScoreboardBreath.Ensure(playAgainButton);
+            var breath = ScoreboardBreath.Ensure(playAgainButton, playAgainLabel);
             if (breath)
             {
                 if (isClient) breath.Hide();
@@ -1105,7 +1105,7 @@ namespace CosmicShore.UI
             if (playAgainButton) playAgainButton.SetActive(false);
             if (mainMenuButton)  mainMenuButton.SetActive(false);
             if (continueButton)  continueButton.SetActive(false);
-            ScoreboardBreath.Ensure(playAgainButton)?.Hide();
+            ScoreboardBreath.Ensure(playAgainButton, playAgainLabel)?.Hide();
         }
 
         /// <summary>
