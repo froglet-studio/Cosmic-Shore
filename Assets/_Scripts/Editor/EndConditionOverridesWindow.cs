@@ -390,6 +390,18 @@ namespace CosmicShore.Editor
             int du  = Mathf.Max(0, EditorGUILayout.IntField("Dustup - Point Target", _config.dustupPointTarget));
             int sg  = Mathf.Max(0, EditorGUILayout.IntField("Hood (Serpent) - Snipe Target", _config.serpentHoodSnipeTarget));
             int js  = Mathf.Max(0, EditorGUILayout.IntField("Jackstraw - Strike Target", _config.jackstrawStrikeTarget));
+            // Per-intensity: from intensity 2 every hull starts with the Magnet, and strikes come far faster. 0 falls
+            // back to the scalar.
+            var jsByIntensity = new List<int>(4);
+            EditorGUI.indentLevel++;
+            for (int i = 0; i < 4; i++)
+            {
+                int authored = _config.jackstrawStrikeTargetByIntensity != null
+                               && i < _config.jackstrawStrikeTargetByIntensity.Count
+                    ? _config.jackstrawStrikeTargetByIntensity[i] : 0;
+                jsByIntensity.Add(Mathf.Max(0, EditorGUILayout.IntField($"Intensity {i + 1}", authored)));
+            }
+            EditorGUI.indentLevel--;
             int rps = Mathf.Max(0, EditorGUILayout.IntField("Riposte - Strike Target", _config.riposteStrikeTarget));
             int brg = Mathf.Max(0, EditorGUILayout.IntField("Bullrush - Gore Target", _config.bullrushGoreTarget));
             int wrs = Mathf.Max(0, EditorGUILayout.IntField("Windrow - Round Seconds", _config.windrowRoundSeconds));
@@ -511,6 +523,7 @@ namespace CosmicShore.Editor
                     _config.dustupPointTarget = du;
                     _config.serpentHoodSnipeTarget = sg;
                     _config.jackstrawStrikeTarget = js;
+                    _config.jackstrawStrikeTargetByIntensity = jsByIntensity;
                     _config.riposteStrikeTarget = rps;
                     _config.bullrushGoreTarget = brg;
                     _config.windrowRoundSeconds = wrs;
@@ -744,7 +757,8 @@ namespace CosmicShore.Editor
                    "Undertow: " + Fmt(_config.undertowPointTargetBuild, "default " + EndConditionOverridesSO.DefaultUndertowPointTarget) + "\n" +
                    "Dustup: " + Fmt(_config.dustupPointTargetBuild, "default " + EndConditionOverridesSO.DefaultDustupPointTarget) + "\n" +
                    "Hood (Serpent): " + Fmt(_config.serpentHoodSnipeTargetBuild, "default " + EndConditionOverridesSO.DefaultSerpentHoodSnipeTarget) + "\n" +
-                   "Jackstraw: " + Fmt(_config.jackstrawStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultJackstrawStrikeTarget) + "\n" +
+                   "Jackstraw: " + Fmt(_config.jackstrawStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultJackstrawStrikeTarget) +
+                   " (per intensity " + string.Join(" / ", _config.jackstrawStrikeTargetByIntensityBuild ?? new List<int>()) + ")\n" +
                    "Riposte: " + Fmt(_config.riposteStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultRiposteStrikeTarget) + "\n" +
                    "Bullrush: " + Fmt(_config.bullrushGoreTargetBuild, "default " + EndConditionOverridesSO.DefaultBullrushGoreTarget) + "\n" +
                    "Windrow (seconds): " + Fmt(_config.windrowRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultWindrowRoundSeconds) + "\n" +

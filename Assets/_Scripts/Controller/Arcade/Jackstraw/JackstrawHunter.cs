@@ -24,6 +24,13 @@ namespace CosmicShore.Gameplay
     /// <item><b>Run through them</b>: aim at their led position, off by the rung's miss radius, and
     /// <see cref="JackstrawSettingsSO.aiOvershoot"/> past them, so the hull passes and the trailing ball crosses
     /// them instead of the hull braking short.</item>
+    /// <item><b>Run out</b>: once the rival is behind the nose inside
+    /// <see cref="JackstrawSettingsSO.aiPassRange"/>, or the charge has run
+    /// <see cref="JackstrawSettingsSO.aiChargeSeconds"/>, fly straight on for the rung's
+    /// <see cref="JackstrawSettingsSO.aiRunOutDistance"/> before turning in again. Without it two hunters turn into
+    /// each other and lock into a chase that trades a strike a second (measured in
+    /// <c>Tools/Build/thresher_arcade_lab</c>; Riposte's first duelist did the same, RIPOSTE.md); with it a fight is
+    /// passes.</item>
     /// <item><b>Refuel when silenced</b>: a silenced Thresher harms nothing (Docs/ElementalAbilitySystem/SILENCE.md),
     /// so on each silence it rolls the rung's chance to break off to the nearest live crystal in a clearing.</item>
     /// </list>
@@ -47,6 +54,10 @@ namespace CosmicShore.Gameplay
 
             public bool WasSilenced;
             public bool Refuelling;
+
+            public bool RunningOut;
+            public Vector3 RunOutTo;
+            public float PhaseEndsAt = -1f;
         }
 
         readonly List<Hunter> _hunters = new();
@@ -126,8 +137,28 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
+                if (h.RunningOut)
+                {
+                    bool there = (self.position - h.RunOutTo).sqrMagnitude <
+                                 _settings.aiRunOutArrive * _settings.aiRunOutArrive;
+                    if (!there && now < h.PhaseEndsAt)
+                    {
+                        h.Steer = h.RunOutTo;
+                        continue;
+                    }
+                    h.RunningOut = false;
+                    h.PhaseEndsAt = now + _settings.aiChargeSeconds;
+                }
+
                 if (now >= h.NextRetargetAt || !IsLiveRival(h.Rival, h.Player))
                     Retarget(h, self, now);
+
+                if (ShouldRunOut(h, self, now))
+                {
+                    BeginRunOut(h, self, now);
+                    h.Steer = h.RunOutTo;
+                    continue;
+                }
                 h.Steer = RunPoint(h, self);
             }
         }
@@ -141,6 +172,31 @@ namespace CosmicShore.Gameplay
                                 (float)(h.Rng.NextDouble() * 2 - 1));
             h.MissAxis = (d.sqrMagnitude > 1e-6f ? d.normalized : Vector3.right) *
                          (JackstrawSettingsSO.Rung(_settings.aiMissRadius, h.Level) * (float)h.Rng.NextDouble());
+        }
+
+        /// <summary>The pass is over (the rival is close and behind the nose) or the charge has run its time.</summary>
+        bool ShouldRunOut(Hunter h, Transform self, float now)
+        {
+            if (JackstrawSettingsSO.Rung(_settings.aiRunOutDistance, h.Level) <= 0f) return false;   // 0 = never
+            var rivalTf = h.Rival?.Vessel?.Transform;
+            if (!rivalTf) return false;
+            if (h.PhaseEndsAt < 0f) h.PhaseEndsAt = now + _settings.aiChargeSeconds;
+            Vector3 to = rivalTf.position - self.position;
+            bool passed = to.sqrMagnitude < _settings.aiPassRange * _settings.aiPassRange &&
+                          Vector3.Dot(self.forward, to) < 0f;
+            return passed || now >= h.PhaseEndsAt;
+        }
+
+        /// <summary>Straight on for the rung's distance, kept inside the heap's ball.</summary>
+        void BeginRunOut(Hunter h, Transform self, float now)
+        {
+            Vector3 to = self.position + self.forward * JackstrawSettingsSO.Rung(_settings.aiRunOutDistance, h.Level);
+            Vector3 fromCentre = to - _centre;
+            if (fromCentre.sqrMagnitude > _settings.aiRunOutArenaRadius * _settings.aiRunOutArenaRadius)
+                to = _centre + fromCentre.normalized * _settings.aiRunOutArenaRadius;
+            h.RunOutTo = to;
+            h.RunningOut = true;
+            h.PhaseEndsAt = now + _settings.aiRunOutSeconds;
         }
 
         IPlayer ChooseRival(Hunter h, Transform self) => ChooseRival(_gameData, _settings, h.Player, self, h.Level);

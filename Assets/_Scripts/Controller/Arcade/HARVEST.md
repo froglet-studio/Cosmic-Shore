@@ -4,6 +4,10 @@ The Thresher's **SPACE** game: a race to destroy hostile prisms in a field of sh
 game for the Thresher on 2026-11-10 (`Docs/MassAndSpaceGames/PLAN.md`) and picked this one, plan A, from three drawn
 plans. The plan, the brief and the plans set aside are in `Docs/MassAndSpaceGames/THRESHER_SPACE.md`.
 
+> **Planned, not done (Garrett, 2026-12-01):** Harvest and Haul are to become ONE Thresher Mass-Space game. The plan,
+> and what of this game carries over, is `Docs/ArcadeRestructure/THRESHER_KIT.md`. Nothing is merged or retired until
+> Yash says so.
+
 > *Mow the stalks with your chain to charge the ball, smash it into the sheaf's heart to blow the whole thing apart;
 > first team to the harvest target wins.*
 
@@ -21,11 +25,12 @@ that is not in its own colour scores (`ScoringMetric.PrismsDestroyed`, so the ca
 | Metric | `ScoringMetric.PrismsDestroyed` (5), reused: `HostilePrismsDestroyed`, your own colour never counts |
 | Rule | `HarvestScoringRuleSO : RampageScoringRuleSO`, every result line an authored template |
 | Turn monitor | `HarvestPrismTurnMonitor` (Wrecking Ball's shape) |
-| Target | `EndConditionOverridesSO.harvestPrismTarget` **750** at every intensity (an estimate, unplayed) |
-| Comeback | rate **0.012**: a quarter behind (187.5 prisms) buys 2.25 element levels (Wrecking Ball's rate scaled) |
+| Target | `EndConditionOverridesSO.harvestPrismTarget` **600** at every intensity (2026-12-01, from the lab below; 750 before; unplayed) |
+| Comeback | rate **0.012**: a quarter behind (150 prisms) buys 1.8 element levels (Wrecking Ball's rate scaled) |
 | Arena | four `Harvest Cell Config`s (IntensityWise) in the standard 1,200 u cell (`CapsuleMembrane`, the Boneyard's) |
 | Environment | `SpawnableHarvest`, one prefab per rung, baked (`Assets/Resources/PrismLayouts/SpawnableHarvest_*.bytes`) |
 | Census | `Tools/Build/harvest_budget.py`, an exact mirror of the C# |
+| Judge | `Tools/Build/thresher_arcade_lab` (`run.py harvest`): the shipped chain solver flying the reaper's plan round one wheel sheaf |
 | Objective arrow | `RampageObjectiveProvider`: the nearest managed omni crystal, in the field's clear centre |
 | Toasts | 83 (every 150 prisms), 128-130 (shared race beats via `DomainRaceToasts`), 163 (the hint, new), 30 (comeback) |
 | Generator | `Tools/Build/author_harvest_assets.py` (`--check`) |
@@ -82,8 +87,8 @@ the roster, one for the lobby). No super-shields at I4 and no starting element l
   far more, and what needs a bound is one blast's reach and the colliders);
 - every sheaf, cloud and bale found room (a skipped one fails the generator);
 - the baked layout the scenes load has exactly the mirror's count;
-- **the field can always be finished**: the sheaves never grow back, so 3 domains x 750 must fit in the smallest
-  hostile pool (everything not in one domain's colour). I3 is the tightest: 3,434 against 2,250. At I4 the grazers
+- **the field can always be finished**: the sheaves never grow back, so 3 domains x 600 must fit in the smallest
+  hostile pool (everything not in one domain's colour). I3 is the tightest: 3,434 against 1,800. At I4 the grazers
   eat sheaf prisms too, which only spends the field faster; I4's pool is 3,507.
 - the domain colours are shared within one sheaf of each other.
 
@@ -117,6 +122,52 @@ per team (30 u clear of every piece). Each is the Space crystal of the scene's `
 `ElementalCrystalImpactor` that answers only that team's vessels (`RestrictTo`); a taken one grows back after 12 s
 (checked every 0.5 s). Every peer lays them from the same draws, so nothing is replicated.
 
+## Fun pass, on paper (PLAYBOOK step 1; 2026-12-01)
+
+The Thresher's Space ability is the **Winch** and the chain's bank (each chain kill banks energy; the ball's next rival
+hit spends it as one blast; Space scales the largest blast, x4 at rest to x8; Space 5 "Breaker" lets a red ball break
+super-shields). Scored 0-10 on the six dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`. Nobody has played it.
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Before this pass | 7 | 6 | 6 | 7 | 2 | 3 | 5.2 | 2 Rivals: the reaper never landed its blast |
+| Now | 7 | 6 | 6 | 7 | 4 | 3 | 5.5 | 3 Fairness: unplayed |
+
+- **Verb 7.** Mow to bank, dive down the axle to spend: the chain and the ball each have a job. It loses points for
+  the first second: every hull spawns in Mass Mode and scores nothing until A is pressed.
+- **Feedback 7.** A core going up in one blast, and the toast every 150 prisms.
+- **Rivals, the floor that was raised.** The lab flew the reaper's own plan (`run.py harvest`) and found the **dive
+  ended before the ball arrived**: the hull dives from 1.4 reaches out and the slack ball trails up to a chain (140 u)
+  behind, so at `aiStrikeSeconds` 2.5 and `aiStrikeOvershoot` 120 the hull had turned for its next sheaf with the bank
+  unspent (blast kills 0 in almost every run). Now 4.5 s and 300 u. The mow was also short of a lap (2 to 5 s of a 9 s
+  lap), so it banked little: now 3 to 9 s, a shallower standoff.
+
+| Reaper, prisms destroyed a minute (lab, one sheaf a cycle + 5 s transit) | Easy | Medium | Hard | Legendary |
+|---|---:|---:|---:|---:|
+| I1, at 70 / 100 / 125 u/s | 96 / 133 / 170 | 158 / 205 / 245 | 212 / 267 / 465 | 243 / 322 / 584 |
+| I2 | 90 / 137 / 130 | 133 / 173 / 241 | 172 / 239 / 516 | 210 / 288 / 305 |
+| I3 | 102 / 112 / 122 | 131 / 184 / 240 | 171 / 266 / 327 | 236 / 285 / 274 |
+| I4 | 88 / 99 / 108 | 150 / 152 / 204 | 164 / 231 / 264 | 202 / 248 / 239 |
+| The first numbers, I1 (mow 2-5 s, dive 2.5 s) | 18 / 45 / 69 | 48 / 104 / 163 | 93 / 167 / 251 | 117 / 208 / 380 |
+
+About half of what a reaper destroys is the hull ramming spoke prisms as it laps inside the tips, a third is chain
+cuts, and the blast lands in the minority of cycles (it needs 125 u/s and an unshielded core: I1's best cycle took 73
+of 150 core blocks; at I2 and up a blast only pops the core's shields).
+
+**The target, from those numbers.** Two Medium reapers together destroy 300 to 490 a minute, so 750 was about two
+minutes for an all-AI side and **600 is about 75 to 120 s**. A person who lands the core blast is faster. Still a
+guess: the lab flies one sheaf, a hull at a set speed, no Windmill (12 s of a red-hot ball, the biggest thing the lab
+leaves out) and no person.
+
+**The ladder.** I1 unshielded cores (the blast clears them). I2 shielded cores and Space 5 from the start (the blast
+cap rises from x4 to x6, so a full bank reaches 135 u). I3 team Space crystals. I4 danger spokes and creatures. The
+lab says a reaper's rate falls 10 to 25 % from I1 to I4, so one target for all four rungs holds for now.
+
+**Risks to look for when it is flown:**
+1. **Ramming may be the best play.** The lab's hull scores as much by flying through spokes as by using the chain.
+   If a pilot who ignores the bank and just flies through sheaves keeps up, the Space card is not the game.
+2. **The opening.** A pilot who misses the "press A" hint scores chain cuts only.
+
 ## AI: the reaper (plan step `space-arcade`)
 
 `HarvestReaper` steers every AI Thresher with `AIPilot.SetExternalTargetProvider`. It presses **one** input of the
@@ -132,12 +183,13 @@ hull's own `ThresherSlingAIPolicySO` keeps planting and winching on the corners.
    trailing chain crosses the spokes), steering 40 degrees ahead, for `aiMowSeconds` once it arrives.
 4. **Climb**: out along the wheel's axle to `aiAxleReachFactor` (1.4) x the reach, on the side it is already on,
    until within 60 u (`aiAxleArrive`) or 3 s (`aiClimbSeconds`).
-5. **Dive**: down the axle through the core and 120 u past it (`aiStrikeOvershoot`), holding the line 2.5 s.
+5. **Dive**: down the axle through the core and 300 u past it (`aiStrikeOvershoot`), holding the line 4.5 s
+   (`aiStrikeSeconds`), so the ball a chain behind the hull goes through the core too.
 
 | Ladder (Easy, Medium, Hard, Legendary) | Values |
 |---|---|
-| `aiMowSeconds` | 2, 3, 4, 5 |
-| `aiMowStandoff` | 0, -10, -20, -25 |
+| `aiMowSeconds` | 3, 5, 7, 9 (2, 3, 4, 5 until 2026-12-01) |
+| `aiMowStandoff` | 0, -5, -10, -15 (0, -10, -20, -25 until then) |
 | `aiCrystalReach` | 250, 400, 550, 700 |
 | `aiRevisitSeconds` | 8, 12, 16, 20 |
 
@@ -171,6 +223,10 @@ would need the controller to know a core is gone, which it does not track.
 
 ## Verification status
 
+**2026-12-01 (the fun pass):** `author_harvest_assets.py --check` OK with the new reaper numbers and the 600 target;
+the game and editor assemblies compiled with Unity's own compiler arguments outside the editor (0 errors; not an
+in-editor compile, no test ran). Still never run in the Unity editor.
+
 **The fuller field (2026-11-10, second pass):** `author_harvest_assets.py --check` OK (and watched it fail on a broken
 bake count), `bake_prism_layouts.py` (4,058 / 4,129 / 4,448 / 4,561, equal to the mirror), the clip audit (0
 clipping, 16 runs), the card re-rendered at I2, `unity_refcompile` 0 errors in project code. Not run: the Unity
@@ -192,7 +248,8 @@ audit (0 clipping; counts equal to the mirror), `bake_prism_layouts.py --check`,
   are now the shipped field and the reaper's plan, but no one has flown them in Unity.
 - The I4 creatures' numbers are Serpentine I4's roster scaled to this field, unplayed. Grazers eat sheaves, so a long
   I4 match ends with less to score on.
-- The target (750) and the comeback rate are unplayed estimates (P-modes-02 asks for about 90 s).
+- The target (600) and the comeback rate are unplayed estimates (P-modes-02 asks for about 90 s); the lab's numbers
+  are in the fun pass above.
 - Kills are credited where the attacker is simulated. The Thresher's ball runs on every peer and names its pilot, which
   is the shape Wrecking Ball relies on; untested in a multiplayer session here.
 - The hint says "Press A", which is the pad's button; a phone pilot's Mass Mode control is the touch map's. The toast is
