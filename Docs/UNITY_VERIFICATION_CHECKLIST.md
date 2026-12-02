@@ -28912,6 +28912,13 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
 - [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.
 
+## Tumult pilots join the crew (2026-12-02, claude/project-thread-6t7q8g)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (the failures it lists are elsewhere, from packages the session could not fetch). `TumultCrewTests` were run outside Unity against the compiled `CosmicShore.Data` (4 of 4 pass). Needs the setup in `Docs/Pilots/TUMULT_PILOTS.md` first.
+- [ ] Sign in with a Cosmic Shore account that signed in to Tumult and made pilots there: the Pilots tab lists them beside the crew, with their callsign, animals and bio.
+- [ ] Delete one in Tumult and make another, relaunch: the deleted one is gone and the new one is there.
+- [ ] An account Tumult does not know: the crew is unchanged and no error shows.
+
 ## Web Toybox analytics and the signed_in event (2026-12-02, #2525 via analytics-and-backend)
 
 The browser Toybox now asks the privacy question and, once the player is old enough and agrees, sends to Froglet
@@ -28923,6 +28930,16 @@ player config's other errors are packages this cloud sandbox cannot fetch). Not 
 - [ ] Editor, guest sign-in: one `signed_in` with provider `anonymous`, account_type `guest`, how `launch`.
 - [ ] Username sign-in, then switch to another account in the same session: a second `signed_in` with how `switch`.
 - [ ] The console's Sign-ins page shows the new rows.
+
+## Stoat: the swing's black hole forms straight ahead on the nose (2026-12-03, claude/stoat-hole-front-f8a582)
+
+Yash: "make the black hole straight on the front, rather than on sides. just at a little offset." The hole is laid on the
+nose line, `swingAhead` 40 u in front (was 150 u ahead and `swingSide` 35 u aside); the pressed trigger now picks the swing's
+side. Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor (0 errors), `stoat_orbit_sim.py --self-test`.
+Not run: the EditMode tests (the open editor is on B:, not this branch).
+- [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.
+- [ ] Toybox, Stoat: press LT, then RT. Each time the hole appears straight ahead of the nose, a little in front, never to a side; flying on, the swing turns you LEFT for LT and RIGHT for RT, and the stick still picks the angle.
+- [ ] Slingshot with an AI Stoat: it still swings at the corners and finishes. The moons were laid for the old hole (D18 in `STOAT_DIPOLE.md`).
 
 ## Lobby: the picked seat's card, soft choices (2026-12-02, claude/project-thread-cmg0g3)
 
@@ -28955,3 +28972,9 @@ Not run in the editor; `unity_refcompile` only.
 - [ ] Maelstrom hub between rounds, solo: nothing counts down; pressing READY launches the round at once (after the arena hand-over, up to 5 s).
 - [ ] Maelstrom hub, two or more pilots: the round does not start until every pilot has pressed READY, however long that takes; "Game starts in" never shows.
 - [ ] Arcade grid: each card's top-left mark is the five-petal flower of its element (two flowers on a two-genre mode), not the shape icon; a mode with no genre shows none.
+
+## Top-bar scores fit their columns (2026-12-02, claude/project-thread-o5q497)
+
+Not run in the editor. Changed: `DomainScorePanel.prefab` only (DomainSum auto-size floor 34 -> 20; the number is still written in full).
+- [ ] A three-team volume game (Starweave, Haul, Glasshouse, Den Builder): five-digit scores like 51166 shrink to fit inside their columns, and still roll and punch on a change.
+- [ ] A count mode (Skim Race crystals, Joust): the columns look exactly as before.
