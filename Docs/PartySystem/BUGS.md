@@ -2199,7 +2199,8 @@ development build that opens Unity's error console over half the screen (Yash's 
   (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
   run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
   editor's Test Runner.
-- **Also in that run: the party create "refused" at boot, explained the same day.** One player in each of the four
+- **Also in that run: the party create "refused" at boot, explained the same day.** (From the 2026-12-01 log and
+  SDK review; not checked again since.) One player in each of the four
   games had `[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in:
   LobbyHandler.CreateLobbyAsync` (retried by the policy after about 0.9 s and created). **The create itself was not
   refused.** The stack under that line ends in `InitLobbyEventsAsync` -> `SubscribeToLobbyEventsAsync`
@@ -2212,7 +2213,8 @@ development build that opens Unity's error console over half the screen (Yash's 
   player in its own account, so it is per player and not the four players behind one address. `join3` of the Skim
   Race and Spearline games show the same collision lost the other way: one refused read of ours 3 to 6 s after the
   presence lobby came up, party create in flight (`Rate limited during refresh - backing off`, a warning, counted,
-  the tick backs off 3 s). So 6 of the 16 boots had it, and the next item removes our half.
+  the tick backs off 3 s). So 6 of the 16 boots had it. Reported, not checked: the next item removes our half (it
+  conflicts with that item's note about boot refusals; needs checking).
   **What a refusal costs (read from the SDK's source, not seen on the server):** `LobbyHandler.CreateLobbyAsync`
   throws after the lobby exists and nothing in `SessionManager.CreateAsync` leaves it, so the policy's retry makes
   a second party lobby and the first stays on the server with this player in it: private, never queried, no
@@ -2242,7 +2244,8 @@ development build that opens Unity's error console over half the screen (Yash's 
   `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it scans the runtime source for an unmarked
   `CreateSessionAsync` / `JoinSessionByIdAsync`; `TheSessionCallGate_FindsAnUnmarkedCall` is its negative
   control). The tick's two lines have no test of their own. This does nothing for the SDK's two own reads
-  colliding (the item above), and nothing for the party creates refused at boot.
+  colliding (the item above). Reported, not checked: it does nothing for the party creates refused at boot (this
+  conflicts with the boot item above; needs checking).
 - **Hand test.** A development build (or the harness), four players started together: no red console for a lobby
   rate limit; if the collision happens the log has the one `[Lobby SDK] Rate-limited` warning and `net_logs.py show`
   counts it (`429s 1 (console 1)`). For the third fix: no `Rate limited during refresh - backing off` in the first
