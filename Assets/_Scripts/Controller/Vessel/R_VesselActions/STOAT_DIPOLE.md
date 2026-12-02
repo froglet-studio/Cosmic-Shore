@@ -28,15 +28,17 @@ controller's axis like before... try a better approach this time... the black ho
 hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`, `StoatSlingMath`, `StoatSlingConfigSO`
 (`_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`).
 
-- **The press** lays a lone BLACK HOLE `swingAhead` 150 u ahead and `swingSide` 35 u to the pressed side (RT right, LT
-  left; `StoatSlingMath.SwingHole`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
+- **The press** lays a lone BLACK HOLE straight ahead on the nose line, `swingAhead` 40 u in front
+  (`StoatSlingMath.SwingHole`; Yash, 2026-12-03: "make the black hole straight on the front, rather than on sides. just at
+  a little offset". Until then it sat 150 u ahead and `swingSide` 35 u to the pressed side, a field now retired). The
+  pressed trigger picks the swing's side (RT right, LT left; `SwingSideDirection`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
   that laid it, so it pulls no vessel (`BlackHoleVesselPull`), and it steals prisms for Space 5 Accretion. One hole per
   Stoat: a press over a live hole collapses it first.
 - **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 40° off your
-  nose (beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about the axis fixed at
-  that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than `swingDegreesPerSecond` 150°/s
+  nose (`SwingStarts`; flying straight at it, the moment you pass it) and it swings you to the pressed side: your heading
+  turns about the axis fixed at that moment, in the plane of the nose and the pressed side (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than `swingDegreesPerSecond` 150°/s
   (`SwingRate`). No radius is held and nothing pulls you: only the heading turns.
-- **The stick picks the angle, live** (`SwingTurnDegrees`, read every frame): the stick's share toward the hole maps
+- **The stick picks the angle, live** (`SwingTurnDegrees`, read every frame): the stick's share toward the pressed side maps
   `swingMinDegrees` 15° (away) .. 52.5° (at rest) .. `swingMaxDegrees` 90° (toward). The moment you have turned that far
   you are let go on that heading. Letting go of the trigger while it swings you lets you go at once; before it, nothing.
 - **One slingshot (Yash, 2026-11-19: "I want only one slingshot, the first one, then player should be able to reach
@@ -199,7 +201,7 @@ the swing; no AI Stoat draws a line").
 | D13 | report | **`BlackHoleWaves` has no caller now**: its only producer was the deleted dipole. Keep it as an opt-in look or retire the pipeline with its studio rows (Garrett's black-hole system). |
 | D14 | walked past | `Tools/Shaders/verify_stoat_ripple.py` fails under glslang 15.1 (its URP mock). |
 | D17 | decision | **Mass scales nothing on the swing** while `swingKickShare` is 0 (Heavy Launch dormant), and **Time 5 is open**. Both are Yash's element-map calls. |
-| D18 | report | `SlingshotOrrery.PressSide` (45 u, the old catch pair's side) still places Slingshot's moons; the swing lays its hole 35 u aside. |
+| D18 | report | `SlingshotOrrery.PressAhead` / `PressSide` (150 / 45 u, the old catch pair's press point) still place Slingshot's moons; since 2026-12-03 the swing lays its hole on the nose line 40 u ahead, so the course's press point no longer puts the hole by the moon. Re-lay the moons for it (the Slingshot course's call). |
 | D19 | report | `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused; remove them with the next protocol bump. |
 | D20 | report | **The four ability cards still picture the orbit** (attractor, repulsor, orbit ring, 90-degree window) and carry a hidden Foresight part. They are the icon kit's (`Tools/Build/icon_kit/specs/stoat.py`): redraw them for the swing with `/ability-icon`. |
 | D21 | report | `StoatPathDots.shader` / `.mat` keep the Stoat's name but only the Angler uses them. |

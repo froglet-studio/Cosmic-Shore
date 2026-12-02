@@ -26,11 +26,9 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 1f)] float autopilotHold01 = 0.5f;
 
         [Header("The SWING (Yash, 2026-11-11: a lone black hole, the angle from the stick)")]
-        [Tooltip("How far ahead of the hull the black hole is laid, world units.")]
-        [SerializeField, Range(40f, 400f)] float swingAhead = 150f;
-
-        [Tooltip("How far to the pressed side of your line the black hole is laid, world units: flying on, you pass it this close.")]
-        [SerializeField, Range(5f, 150f)] float swingSide = 35f;
+        [Tooltip("How far ahead of the nose the black hole is laid, world units: straight on the nose line, a little in front " +
+                 "(Yash, 2026-12-03). The pressed trigger, not the hole, picks the side the swing turns you to.")]
+        [SerializeField, Range(10f, 400f)] float swingAhead = 40f;
 
         [Tooltip("The black hole's horizon, world units: its size on screen.")]
         [SerializeField, Range(0.2f, 10f)] float swingHorizon = 0.8f;
@@ -147,8 +145,7 @@ namespace CosmicShore.ScriptableObjects
 
         public float HoldRampSeconds => Mathf.Clamp(holdRampSeconds, 0.1f, 5f);
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
-        public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
-        public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
+        public float SwingAhead => Mathf.Clamp(swingAhead, 10f, 400f);
         public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
         public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
         public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);
