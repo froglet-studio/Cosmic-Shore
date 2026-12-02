@@ -680,3 +680,10 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
     - **A path inside `python -c "..."` is not converted by Git Bash on Windows.** A `/c/Users/...` path embedded in the
       code string became `C:\c\Users\...` for Blender's render output and `B:\c\...` for `os.makedirs`. Pass paths as
       arguments, or write them as Windows paths.
+    - **Code finds a model's material slots by MATERIAL, never by index** (2026-12-02). Unity orders submeshes by first
+      polygon use, so slot 3 is the engine on some hulls and the glass on others; `VesselAnimation`'s flares lit the
+      glass on ten hulls until they matched `EngineVesselMaterial` and the domain slots `VesselCustomization` resolves.
+      The model side of the same rule: every role (`Engine`, `N`, `N.005` included) is remapped BY NAME in the `.meta`'s
+      `externalObjects`; an unremapped role wears the FBX's embedded colour, and an `m_Materials.Array.data[i]` override
+      copied from another hull lands on whatever that index is there (the Goby's glass wore the engine material).
+      `Tools/Build/author_engine_flare_assets.py --check` holds the engine role.
