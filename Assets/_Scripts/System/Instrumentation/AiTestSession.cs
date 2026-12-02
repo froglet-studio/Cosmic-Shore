@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace CosmicShore.Core
 {
@@ -14,11 +15,12 @@ namespace CosmicShore.Core
     /// <see cref="RunnerArgs"/> are those existing runners already pass and a person never does: Froglet Compute's
     /// trainer (<c>-frogletTrain</c>, Tools/Compute/unity_run.py, which also passes <c>-csAiTest</c>), the multiplayer
     /// auto-pilot (<c>-csMpAutoHost</c> / <c>-csMpAutoJoin</c>), the Thresher Time soak (<c>-ttSoak</c>), the voyage
-    /// smoke, the escort sim and the benchmark build.</item>
-    /// <item>In the editor, a runner started from a menu passes no argument, so it calls
-    /// <see cref="MarkNextPlayAsAiTest"/> right before it enters Play (the Mode Smoke launcher, the two soak launchers,
-    /// the AI Training window's Learn). The mark lasts ONE Play session: it is cleared whenever the editor returns to
-    /// Edit mode, so a run that is stopped by hand cannot tag the person's next Play.</item>
+    /// smoke, the escort sim and the benchmark build. In the editor they count only in batch mode
+    /// (<see cref="ArgumentsApply"/>): a windowed editor's arguments outlive its run.</item>
+    /// <item>In the editor, every launcher calls <see cref="MarkNextPlayAsAiTest"/> right before it enters Play (the
+    /// Mode Smoke launcher, the two soak launchers, the escort sim and voyage smoke launcher, the AI Training window's
+    /// Learn, which Compute's trainer also drives). The mark lasts ONE Play session: it is cleared whenever the editor
+    /// returns to Edit mode, so a run that is stopped by hand cannot tag the person's next Play.</item>
     /// </list>
     ///
     /// <para><c>GameDataSO.IsTraining</c> is deliberately NOT a source: the arcade's Training card sets it for a person
@@ -71,9 +73,17 @@ namespace CosmicShore.Core
                     _argRunner = RunnerFromArgs(SafeArgs());
                     _argsRead = true;
                 }
-                return Classify(_argRunner, EditorRunner());
+                return Classify(_argRunner, EditorRunner(), ArgumentsApply(Application.isEditor, Application.isBatchMode));
             }
         }
+
+        /// <summary>
+        /// Whether the launch line may tag a session. A player's arguments name one run for its whole life. An editor's
+        /// last as long as the editor does, and a windowed editor outlives its run: a soak opened with -ttSoak and no
+        /// quit flag stays open, and the person's next Play would still read as the soak. So in the editor only a
+        /// batch-mode one (no person can press Play) reads them; a windowed run is tagged by its launcher's mark.
+        /// </summary>
+        public static bool ArgumentsApply(bool isEditor, bool isBatchMode) => !isEditor || isBatchMode;
 
         /// <summary>The runner a launch line names, or null. Pure, so the tests hold it.</summary>
         public static string RunnerFromArgs(string[] args)
@@ -85,9 +95,12 @@ namespace CosmicShore.Core
             return null;
         }
 
-        /// <summary>The launch argument wins, then the editor mark; null when neither says this is a test.</summary>
-        public static string Classify(string argRunner, string editorRunner) =>
-            !string.IsNullOrEmpty(argRunner) ? argRunner
+        /// <summary>
+        /// The launch argument wins (when <paramref name="argumentsApply"/>), then the editor mark; null when neither says
+        /// this is a test.
+        /// </summary>
+        public static string Classify(string argRunner, string editorRunner, bool argumentsApply) =>
+            argumentsApply && !string.IsNullOrEmpty(argRunner) ? argRunner
             : !string.IsNullOrEmpty(editorRunner) ? editorRunner
             : null;
 

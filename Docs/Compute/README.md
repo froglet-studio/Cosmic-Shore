@@ -807,10 +807,12 @@ Training card sets it for a person practising).
 | AI Training window's Learn, no human seat | the open editor | `TrainingPlayModeHook` marks the Play |
 | Switchback and Thresher Time soaks | the editor (launchers) or a development player (`-ttSoak`) | the launchers mark the Play; `-ttSoak` is listed |
 | Multiplayer auto-pilot (`Tools/Build/mp_auto.py`) | built development players, each on its own UGS profile | `-csMpAutoHost` / `-csMpAutoJoin` are listed |
-| Escort sim, voyage smoke, benchmark build | the project copy or a development player | `-arkEscortSim`, `-voyageSmoke`, `-csmbench` are listed |
+| Escort sim, voyage smoke, benchmark build | the project copy or a development player | `ArkEscortSimLauncher` marks its Play; `-arkEscortSim`, `-voyageSmoke`, `-csmbench` are listed |
 | AI learning sweep (`Tools/Build/ai_learn.py`) | sends nothing: it reads recorded flights in Python | nothing to tag |
 
-The editor mark (`AiTestSession.MarkNextPlayAsAiTest`) lasts one Play: it is cleared whenever the editor returns to Edit
+In the editor, launch arguments count only in batch mode (`AiTestSession.ArgumentsApply`): a windowed editor's
+arguments last as long as the editor does, so a soak left open would otherwise tag the person's later Plays. A
+windowed run is tagged by its launcher's mark. The editor mark (`AiTestSession.MarkNextPlayAsAiTest`) lasts one Play: it is cleared whenever the editor returns to Edit
 mode, so a run stopped by hand cannot tag the person's next Play. A new runner passes `-csAiTest` (or marks its Play in
 the editor) and adds its row here.
 

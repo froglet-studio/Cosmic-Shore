@@ -24,8 +24,23 @@ namespace CosmicShore.Tests
             Assert.IsNull(AiTestSession.RunnerFromArgs(new[] { "CosmicShore.exe" }));
             Assert.IsNull(AiTestSession.RunnerFromArgs(new[] { "Unity.exe", "-projectPath", "x", "-logFile", "y" }));
             Assert.IsNull(AiTestSession.RunnerFromArgs(null));
-            Assert.IsNull(AiTestSession.Classify(null, ""));
-            Assert.IsNull(AiTestSession.Classify("", null));
+            Assert.IsNull(AiTestSession.Classify(null, "", true));
+            Assert.IsNull(AiTestSession.Classify("", null, true));
+        }
+
+        [Test]
+        public void AWindowedEditorsArgumentsDoNotTagALaterPlay()
+        {
+            // An editor opened with -ttSoak and no quit flag stays open after the soak; the person's next Play has no
+            // mark, and the launch line must not tag it.
+            Assert.IsFalse(AiTestSession.ArgumentsApply(isEditor: true, isBatchMode: false));
+            Assert.IsNull(AiTestSession.Classify("thresher-time-soak", "", AiTestSession.ArgumentsApply(true, false)));
+            // The soak's own Play is still tagged, by its launcher's mark.
+            Assert.AreEqual("thresher-time-soak",
+                AiTestSession.Classify("thresher-time-soak", "thresher-time-soak", AiTestSession.ArgumentsApply(true, false)));
+            // A batch-mode editor (no person can press Play) and a player read their arguments.
+            Assert.IsTrue(AiTestSession.ArgumentsApply(isEditor: true, isBatchMode: true));
+            Assert.IsTrue(AiTestSession.ArgumentsApply(isEditor: false, isBatchMode: false));
         }
 
         [Test]
@@ -49,8 +64,8 @@ namespace CosmicShore.Tests
         [Test]
         public void TheArgumentWinsOverTheEditorMark()
         {
-            Assert.AreEqual("froglet-compute", AiTestSession.Classify("froglet-compute", "mode-smoke"));
-            Assert.AreEqual("mode-smoke", AiTestSession.Classify(null, "mode-smoke"));
+            Assert.AreEqual("froglet-compute", AiTestSession.Classify("froglet-compute", "mode-smoke", true));
+            Assert.AreEqual("mode-smoke", AiTestSession.Classify(null, "mode-smoke", true));
         }
 
         [Test]
