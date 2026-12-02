@@ -47,6 +47,11 @@ namespace CosmicShore.UI
                                  "instead, so the lock state is never silent.")]
         TMP_Text lockedText;
 
+        [Header("Poster")]
+        [SerializeField, Tooltip("OPTIONAL: the game told as a poster (the Rev 166 B board) - its picture, name, " +
+                                 "short line, hull and element flower. A plain row leaves this empty.")]
+        ArcadeGameBrief brief;
+
         [Header("Locked look")]
         [SerializeField, Tooltip("Copy for the locked line. {0} = unlock intensity.")]
         string lockedFormat = "Intensity {0}";
@@ -82,6 +87,8 @@ namespace CosmicShore.UI
                 icon.gameObject.SetActive(sprite);
                 if (sprite) icon.sprite = sprite;
             }
+
+            if (brief) brief.Show(game);
 
             // Anything else the row draws is the row's own art and is left exactly as authored.
 

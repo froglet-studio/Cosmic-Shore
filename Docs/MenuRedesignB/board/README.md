@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev 51 to Rev 164, 313 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796245570-7e91` of **Frogma v2**: Rev 51 to Rev 165, 320 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -497,6 +497,16 @@ Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev
 - [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 ### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)
+
+- [`R165A.dc.html`](R165A.dc.html) - Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game
+- [`R165B.dc.html`](R165B.dc.html) - Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element
+- [`R165C.dc.html`](R165C.dc.html) - Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set
+- [`R165D.dc.html`](R165D.dc.html) - Rev 165 D - Hub, briefing card: description, vessel and element under the live preview
+- [`R165E.dc.html`](R165E.dc.html) - Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)
+- [`R165F.dc.html`](R165F.dc.html) - Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind
+- [`R165Notes.dc.html`](R165Notes.dc.html) - Rev 165 - notes: what each option changes, what is shared, what differs from the build
 
 #### Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways
 
