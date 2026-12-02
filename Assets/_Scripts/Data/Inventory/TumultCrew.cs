@@ -19,6 +19,10 @@ namespace CosmicShore.Data
         public string Domain;
         /// <summary>Cosmic Shore's callsign word (VOLT), one pilot a callsign.</summary>
         public string Callsign;
+        /// <summary>The painting Tumult shows for this pilot, a key of Tumult's <c>PILOT_ART</c> (<c>SIPHON</c>), chosen
+        /// there by the pilot's clade pair; empty when Tumult names none. Cosmic Shore draws the scene of the same word
+        /// (<see cref="PilotRecord.ArtKey"/>).</summary>
+        public string Art;
         public string Bio;
         /// <summary>The pilot's story lines, written in Tumult's play.</summary>
         public List<string> Story = new();
@@ -113,6 +117,7 @@ namespace CosmicShore.Data
                 FactionName = faction,
                 Backstory = t.Bio ?? string.Empty,
                 Origin = Origin,
+                ArtKey = (t.Art ?? string.Empty).Trim(),
                 MintedAtMs = MsOf(t.At, nowMs),
             };
             if (t.Story != null)
@@ -127,6 +132,31 @@ namespace CosmicShore.Data
             DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at)
                 ? at.ToUnixTimeMilliseconds()
                 : fallback;
+
+        /// <summary>Whether the crew already holds <paramref name="t"/> (the crew pilot its id and callsign make).</summary>
+        public static bool Holds(AccountInventory inventory, TumultPilot t)
+        {
+            var record = ToRecord(t, 0);
+            return inventory != null && record != null && inventory.Pilot(record.Id) != null;
+        }
+
+        /// <summary>
+        /// Adds one Tumult pilot to the crew by hand (the Pilots tab's Tumult list; Shombith, 2026-12-02: "when we redeem
+        /// from that menu it gets added to our pilot list"). Invalid for a pilot that cannot be one, DuplicateId when the
+        /// crew holds it already, Full when the crew carries <see cref="Max"/> Tumult pilots.
+        /// </summary>
+        public static AccountInventory.AddResult Redeem(AccountInventory inventory, TumultPilot t, long nowMs)
+        {
+            var record = ToRecord(t, nowMs);
+            if (inventory == null || record == null) return AccountInventory.AddResult.Invalid;
+            inventory.Pilots ??= new List<PilotRecord>();
+            if (inventory.Pilot(record.Id) != null) return AccountInventory.AddResult.DuplicateId;
+            int held = 0;
+            foreach (var p in inventory.Pilots)
+                if (p != null && p.Origin == Origin) held++;
+            if (held >= Max) return AccountInventory.AddResult.Full;
+            return inventory.TryAddPilot(record);
+        }
 
         /// <summary>What <see cref="Reconcile"/> changed.</summary>
         public struct Result
@@ -182,6 +212,7 @@ namespace CosmicShore.Data
                 have.FactionId = r.FactionId;
                 have.FactionName = r.FactionName;
                 have.Backstory = r.Backstory;
+                have.ArtKey = r.ArtKey;
                 have.MintedAtMs = r.MintedAtMs;
                 have.Chronicle = r.Chronicle;
                 result.Updated++;
@@ -192,7 +223,7 @@ namespace CosmicShore.Data
         static bool Same(PilotRecord a, PilotRecord b) =>
             a.GivenName == b.GivenName && a.FamilyName == b.FamilyName && a.SpeciesOne == b.SpeciesOne &&
             a.SpeciesTwo == b.SpeciesTwo && a.FactionType == b.FactionType && a.FactionId == b.FactionId &&
-            a.FactionName == b.FactionName && a.Backstory == b.Backstory && a.MintedAtMs == b.MintedAtMs &&
+            a.FactionName == b.FactionName && a.Backstory == b.Backstory && a.ArtKey == b.ArtKey && a.MintedAtMs == b.MintedAtMs &&
             SameLines(a.Chronicle, b.Chronicle);
 
         static bool SameLines(List<string> a, List<string> b)

@@ -11412,3 +11412,99 @@ board row by row before it is shown.**
 
 **Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 
+
+## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02; menu B (Rev 166) and hub D picked and built, PR 2535)
+
+**Asked** (Shombith, 2026-12-02): "Maelstrom doesnt have a preview so either play a video or something there or lets
+create a new kind of UI for maelstrom in the app shell with variations also in game maelstrom UI the preview game does
+not work at all thats a problem. Pull up frogma create that and also remove the ready timer in maelstrom between
+matches." Then, on a picture of the hub between rounds: "UIs like here should show description of the game which vessel
+is coming etc. In the app shell game mode arcade cards the elemental icon is wrong it should be the petals please fix
+that too".
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 165 - Maelstrom: a menu window with something to watch, and a
+hub that briefs the next game (no timer)". Copies `Docs/MenuRedesignB/board/R165*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r165_maelstrom.py`.
+- **A Menu, the reel:** the picture frame plays a four-second clip of each dealt game with its name, vessel, element
+  and one line. Needs a recorded clip per game.
+- **B Menu, the dealt wall:** no picture frame; the dealt games as posters (art, name, vessel, element petals, one line).
+- **C Menu, how it plays:** no picture frame; the rules in three steps, then the dealt games as a strip.
+- **D Hub, briefing card:** today's layout; under the live preview the next game's name, one line, the vessel that is
+  coming and its element.
+- **E Hub, big preview (recommended):** the arena large, a briefing column beside it (name, one line, vessel, element,
+  what wins the round, who is ready); the round history becomes one row. Recommended because the next game is the only
+  news on this screen.
+- **F Hub, ticket:** the world stays open; one strip along the bottom carries the briefing and the ready seats.
+- **Notes:** what each needs. On every hub board there is no countdown, and an element is the HUD's flower of petals.
+
+**Built with this round, without a board (both asked outright):**
+- **No ready timer between matches.** `MaelstromLobby`: `autoStartSeconds`, `allReadySeconds` and
+  `countdownVisibleSeconds` ship at 0 (off). The round launches when every pilot has readied; nothing counts down and
+  "Game starts in" is never shown. A value above 0 brings each clock back. Cost: a pilot who never readies holds the
+  party in the hub.
+- **Petals on the arcade cards.** `ArcadeGameCard`'s genre mark is the HUD's flower (`KitElementFlower`, five petals, at
+  the level the player has bought), wired to `GameCard.GenreFlower` / `GenreFlowerSecondary` by `author_menu_arcade.py`;
+  it replaces the element's shape icon (2026-10-28).
+
+**Differs from the build:** the hub today names only the next game; no board's briefing exists. The game has no short
+line per game on bleeding-edge (`ShortDescription` is on the unmerged PR 2356): the boards' lines are drafts. The menu
+window's picture frame is empty for Maelstrom because `ModePreviewLibrarySO.IsPreviewable` excludes it. Tap to play in
+the hub preview: not diagnosed, it needs what happens on screen when it is pressed.
+
+**Picked (Shombith, 2026-12-02):** "I like B for menu but where are the player, domain etc selection data there? Also
+remove the test, curated squad from the list, create that player thing and show me once and for hub I like D".
+Menu B and hub D. **Rev 166** (same tab, `R166B.dc.html`, `r165_maelstrom.py <root> 166`) is B with the lobby's pilot
+lineup, the picked seat's Difficulty and Domain (as on the Arena window, Rev 164 C) and no test set in Games; the format
+moved into the line under the title. Shown once; the build waits on his yes. The repo copy holds the two boards; the
+index copy was not pulled (another session published to the canvas the same minutes).
+
+**Rev 166 B changed on his word (2026-12-02):** "Too cramped up make it look like the arcade only bro". The right column
+is now the Arcade window's card (Rev 164 E): intensity, three large seats and the open seat, the picked seat's
+Difficulty (segmented) and Domain tiles; the Games filter moved over the dealt games on the left.
+
+**Approved (Shombith, 2026-12-02):** "Yeah good build it".
+
+**Built (2026-12-02, PR 2535, spec `Docs/UI/specs/maelstrom-menu-and-hub.md`, sheet
+`Docs/Look/maelstrom-menu-and-hub_2026-12-02.jpg`):**
+- **Menu B:** `ConfigureMaelstromView.prefab` and `ConfigurePoolRow.prefab` (`author_menu_configure.py`). The dealt
+  games are a wall of posters (card art, element flower, hull, name, "{hull} · {element}", the short line) under the
+  deal line and DEAL AGAIN; the right column is the Arcade window's card with Games as its first section (All, Time,
+  Mass-Space, Charge; the curated squad test set has no chip). The Rev 4 column, its format block and the empty picture
+  frame are gone.
+- **Hub D:** a briefing under the live preview in `Maelstrom.unity` (`author_maelstrom_ui.py`): "Next round", the
+  game's name, its short line, the hull that is coming and its element. `MaelstromSceneView.roundBrief`.
+- **The short line** is `SO_Game.ShortDescription`, the field and table of the open PR 2356, written into the 86 cards
+  (`author_card_short_lines.py`). `ArcadeGameBrief` tells one game on the poster and in the hub.
+- **Differs from the boards:** no focused poster; no "Fly it now" button (the hub keeps tap to play, whose fault is not
+  diagnosed); intensity is the signal sign; the short lines are the table's, not the boards' drafts; no keycap on DEAL
+  AGAIN. Not run in Unity; the sheet is an offline simulation.
+
+## 261. Rev 167 mockup: the Pilots tab's Tumult pilots list (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith, 2026-12-02): "In the pilot screen first add a button to show pilots redeemed from tumult and when we
+redeem from that menu it gets added to our pilot list, this way we can confirm if it is working or not". "Show me on frogma tab once".
+
+**On the canvas**: the Ark Pilots tab, Rev 167 (copy `Docs/MenuRedesignB/board/R167A.dc.html`). One interactive board on
+Rev 161 C, the Line-up that was picked and built: a **Tumult pilots** button beside Crew morale at the foot opens "Your pilots from Tumult"
+over the facts. It holds a status line (linked with a count, not linked, not set up with the Secret Manager's words, Tumult
+unreachable, failed), one row for each pilot Tumult sent ("Name · CALLSIGN", **Add to crew** or **In crew**), Refresh and Close.
+
+**Differs from the build**: `ArkCrewScreen` gains the foot button and the panel (`BuildTumult`, `DrawTumult`), and
+`TumultPilotsService` keeps its last answer and its state, with `Refresh` and `Redeem`. Every word is a field.
+
+## 262. Rev 168 mockup: full portraits in Jade glowing frames, Tumult pilots marked (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith, 2026-12-02): "When I add the Tumal pilot list, it is not showing up in that stack. And also, if you
+see the pilots, the images inside, they are getting cropped very weirdly ... And they can have glowy borders, of jade ...
+Show me once in Frogma before implementing."
+
+**On the canvas**: Ark Pilots tab, Rev 168 (copy `Docs/MenuRedesignB/board/R168A.dc.html`), one interactive board on Rev 167 A.
+- Every line-up portrait fills its card at the face crop (50% 28%).
+- Every card has a thin Jade line and a soft Jade glow; the shown pilot's glow is stronger.
+- A Tumult pilot's card carries a **From Tumult** tag, and its facts line ends "from Tumult".
+- The Tumult list shows each pilot's face beside its name.
+
+**Differs from the build**: `VoyageKit.ShowCover` fits the whole picture inside its box (`Mathf.Min`, kept on purpose for the
+Voyage screens: `VoyagePagesTests.Cover_ShowsThePictureWhole_InsideTheBox`), so the line-up's square close-ups sat in
+tall cards with bands above and below. The line-up would use a filling crop of its own. A Tumult pilot uses its
+callsign's painted close-up, so without the tag it looked like the dealt pilot on the same callsign.

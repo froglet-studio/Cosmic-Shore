@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Meerkat: the universe wound onto the tube, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
+
+**What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §19. Riding a Soliton Tunnel shows the scene wound onto the tube
+(not the grid wall); the Einstein ring and forming flare are removed and the wall's edge light fades out at each
+opening; the ride camera is held inside the tube; an open tunnel nobody finished riding closes after `unriddenSeconds`.
+
+**What ran:** Unity 6000.3.17f1's Roslyn on the runtime and editor assemblies (0 errors); `fxc` ps_5_0 on both shader
+variants; `author_meerkat_assets.py --check` and `--self-test`; `studio_to_unity.py --vessel meerkat --check` (0 drift);
+`colour_trace.py --check`; `check_console_logging.py`; `check_perf_design.py`; `look_kit/audit.py --check`. A software
+render of the new inside maths over a made-up scene was looked at; it is not the game's picture.
+
+**What did not run (the worktree has no Library, and the open editor was left alone):**
+- [ ] EditMode: `SolitonTunnelThroatTests`, `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` (12 new tests among them).
+- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
+- [ ] Fly it (Toybox, Meerkat, RT): inside, the wall is the world wound round the tube and twisting, never an opaque wall and never the plain world; your hull is whole; the way out grows into the world with no cut.
+- [ ] The camera: no frame from outside the tube while riding, on the way in, riding backward, and in a network channel.
+- [ ] From outside: no ring of light at either mouth, forming or formed; the mouth still reads by its bending and its far view. If rings are still seen, note whether they are the aim reticle (pilot only, before the tunnel forms) or the exit portal's six prisms (Garrett's Mass ability).
+- [ ] Shimmer on the wall toward the way out (one tap, minified about two times).
+- [ ] Comfort at 0 and at 1.
+- [ ] The cost of the ride and of a mouth from outside, by `WORMHOLE_SHADERS.md` §17.3's method, against 0.5 ms.
+- [ ] A tunnel closes 10 s after its maker comes out; a tunnel formed and never entered closes about 20 s + 10 s after it opens; a sentinel-held tunnel stands.
+- [ ] Multiplayer: the unridden rule on a guest's machine agrees with the host's (it reads the same rider list; not tried with two players).
+
 ### 🔴 A broadcast joust skips a hull whose pilot is not paired here yet (`fix/mp-joust-pilotless-hull`, 2026-12-02, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT PLAYED
 
 Yash's guest in the 2026-12-02 test with Caleb (`belac+yskha-20261201_224501`) threw `NullReferenceException` in
@@ -28981,6 +29004,23 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Lose a game: no offer, only Play again and Main menu.
 - [ ] Lobby: a friend joins and readies ("Lion joined", "Lion Ready"): both lines end at the same right edge, and each new line slides in and rests there, never short of it.
 
+## Maelstrom: no ready timer; arcade cards draw petals (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` only.
+- [ ] Maelstrom hub between rounds, solo: nothing counts down; pressing READY launches the round at once (after the arena hand-over, up to 5 s).
+- [ ] Maelstrom hub, two or more pilots: the round does not start until every pilot has pressed READY, however long that takes; "Game starts in" never shows.
+- [ ] Arcade grid: each card's top-left mark is the five-petal flower of its element (two flowers on a two-genre mode), not the shape icon; a mode with no genre shows none.
+
+## Maelstrom: the dealt wall in the menu, the briefing in the hub (2026-12-02, claude/project-thread-cmg0g3)
+
+Not run in the editor; `unity_refcompile` and the generators' checks only. The proof sheet is an offline simulation.
+- [ ] Arcade, open Maelstrom: six posters (art, flower, hull icon, name, hull and element, one line) fill the left; no empty picture frame; no "Curated squad" in Games.
+- [ ] Press Time, Mass-Space, Charge, All: the wall re-deals from that set and the deal line counts it; DEAL AGAIN deals another six.
+- [ ] The card: add an AI, pick its difficulty and domain, change intensity; START launches with those.
+- [ ] Phone upright: the wall is three posters a row above the card; nothing overlaps START.
+- [ ] Hub between rounds: under the live preview the briefing names the next game, its line, "You fly" the hull and the element's flower; it changes when the round does. READY and the pilots sit under it.
+- [ ] Every arcade and arena card still shows its picture and name (the cards gained `ShortDescription`).
+
 ## Top-bar scores fit their columns (2026-12-02, claude/project-thread-o5q497)
 
 Not run in the editor. Changed: `DomainScorePanel.prefab` only (DomainSum auto-size floor 34 -> 20; the number is still written in full).
@@ -29004,6 +29044,15 @@ and everything below (the open editor is on B:, not this branch).
 - [ ] Two holes collapse: two Charge ripples, one from each. With Space 5, each hole's ripple grows from its own steals; the HUD's ripple and Accretion gauges show the fuller one.
 - [ ] Host and client, each watching the other's Stoat: both holes appear and vanish on the other machine with the presses and releases.
 - [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish (the AI now holds its trigger while its hole is up; `aiWarpPressesPair` is off).
+
+## Tumult pilots wear their own Tumult painting (2026-12-02, claude/tumult-pilot-art)
+
+Shombith: "imra has different pictures ... the correct picture should be available in the avatar set which makes 18 to
+23". Verified: `unity_refcompile` (0 errors in changed files; 31 elsewhere predate this), `tumult-pilots.test.cjs`.
+Not run: the EditMode tests and the steps below (no editor here). Needs Tumult 2.148.2 live and the script deployed.
+- [ ] EditMode `TumultCrewTests` (`ATumultPilotWearsItsOwnPaintingAndJoinsTheAvatars`) and `PaintedCrewTests`: all pass.
+- [ ] Sign in with an account linked to Tumult, Pilots tab: Imra (BANDIT) shows the red panda and caracal painting (Siphon), the same as Tumult's Crew grid; her profile has no "Pictured:" caption.
+- [ ] Profile, Avatar: the crew's 18 faces plus each Tumult pilot's painting not already among them; picking one sticks after a restart.
 
 ## Automated runs tag their analytics ai-test (2026-12-02, claude/compute-ai-test-analytics-tag-291304)
 

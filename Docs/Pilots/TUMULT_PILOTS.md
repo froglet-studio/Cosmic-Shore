@@ -29,6 +29,7 @@ An account Tumult does not know, a script not set up, or any failure leaves the 
 | domain (jade, ruby, gold) | a faction of a type in that domain, chosen by the seed (any type when no domain) |
 | bio | backstory |
 | story lines | chronicle |
+| painting (`art`, the key Tumult's `artForPair` picks from the clade pair, e.g. `SIPHON`) | `PilotRecord.ArtKey`: the line-up, profile, morale and Tumult list draw the scene of that word in any case (`PilotSceneCatalogSO.TryGetFor`), and the avatar picker offers it beside the crew's 18 (`CrewAvatars.Faces`, so up to 23). Only the picture: it claims no painted pilot (2026-12-02) |
 
 Tumult's translation rule (which callsigns a kit leans toward) lives in Tumult, `src/engine/cosmicshore.js`.
 
@@ -45,3 +46,12 @@ Until then the script answers `linked: false` and nothing changes.
 
 - A button on the Pilots tab that says where these pilots come from and opens Tumult (Shombith: "later").
 - A fetch when the Pilots tab opens, not only once a run.
+
+## Checking the link in the game (2026-12-02)
+
+The Ark's Pilots tab has a **Tumult pilots** button (Frogma Rev 167, `Docs/MENU_REDESIGN_B.md` section 261). It opens the
+pilots Tumult sent this run and where the link stands. The states are linked, not linked (no Tumult account signs in
+with this account in this UGS environment), not set up (the script could not read `TUMULT_SYNC_SECRET`, with the Secret
+Manager's own words) and Tumult unreachable. **Add to crew** adds one pilot by hand (`TumultCrew.Redeem`, the same cap of
+five). **Refresh** asks again and brings the crew level with the answer. The editor uses UGS development, so the
+secret and the Tumult sign-in must cover development too (TumultTTG 2.148.1 links both environments at sign-in).

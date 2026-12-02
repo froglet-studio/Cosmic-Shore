@@ -38,6 +38,11 @@ namespace CosmicShore.UI
         [Tooltip("Multiplies the arena scale for every intro: raise it if intros fly too close in every mode.")]
         [SerializeField] float scaleMultiplier = 1f;
 
+        [Header("Pace")]
+        [Tooltip("The least time any intro plays, in seconds. A shorter intro is slowed down to last this long " +
+                 "(Shombith, 2026-12-02: no intro under five seconds).")]
+        [SerializeField, Min(0f)] float minimumSeconds = 5f;
+
         [Header("Look")]
         [Tooltip("Height of each letterbox bar as a fraction of the screen.")]
         [SerializeField, Range(0f, 0.2f)] float letterbox = 0.1222f;
@@ -58,6 +63,12 @@ namespace CosmicShore.UI
         public IReadOnlyList<IntroModeWords> ModeWords => modeWords;
         public float ReferenceRadius => referenceRadius;
         public float ScaleMultiplier => scaleMultiplier;
+        public float MinimumSeconds => minimumSeconds;
+
+        /// <summary>How much slower than authored an intro of <paramref name="duration"/> seconds plays so that it
+        /// lasts at least <paramref name="minimum"/> seconds; 1 when it is already long enough.</summary>
+        public static float Stretch(float duration, float minimum) =>
+            duration > 0f && minimum > duration ? minimum / duration : 1f;
         public float Letterbox => letterbox;
         public TMP_FontAsset CaptionFont => captionFont;
         public TMP_FontAsset DetailFont => detailFont;
