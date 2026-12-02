@@ -29044,3 +29044,12 @@ and everything below (the open editor is on B:, not this branch).
 - [ ] Two holes collapse: two Charge ripples, one from each. With Space 5, each hole's ripple grows from its own steals; the HUD's ripple and Accretion gauges show the fuller one.
 - [ ] Host and client, each watching the other's Stoat: both holes appear and vanish on the other machine with the presses and releases.
 - [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish (the AI now holds its trigger while its hole is up; `aiWarpPressesPair` is off).
+
+## Tumult pilots wear their own Tumult painting (2026-12-02, claude/tumult-pilot-art)
+
+Shombith: "imra has different pictures ... the correct picture should be available in the avatar set which makes 18 to
+23". Verified: `unity_refcompile` (0 errors in changed files; 31 elsewhere predate this), `tumult-pilots.test.cjs`.
+Not run: the EditMode tests and the steps below (no editor here). Needs Tumult 2.148.2 live and the script deployed.
+- [ ] EditMode `TumultCrewTests` (`ATumultPilotWearsItsOwnPaintingAndJoinsTheAvatars`) and `PaintedCrewTests`: all pass.
+- [ ] Sign in with an account linked to Tumult, Pilots tab: Imra (BANDIT) shows the red panda and caracal painting (Siphon), the same as Tumult's Crew grid; her profile has no "Pictured:" caption.
+- [ ] Profile, Avatar: the crew's 18 faces plus each Tumult pilot's painting not already among them; picking one sticks after a restart.
