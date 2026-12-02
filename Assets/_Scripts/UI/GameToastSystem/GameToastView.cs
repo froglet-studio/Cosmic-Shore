@@ -51,7 +51,12 @@ namespace CosmicShore.UI
             item.transform.SetAsLastSibling();
             item.Setup(message, textColor, accentColor, baseAlpha);
 
-            // Rebuild BEFORE animating so the item's rest position comes from the layout group.
+            // Rebuild BEFORE animating so the item's rest position comes from the layout group. The item first: it sizes
+            // itself to its text (ContentSizeFitter), and the feed right-aligns its lines by width. Rebuilding the feed
+            // alone placed the new line using the prefab's 300 px width, THEN shrank it to its text from the right, so
+            // its slide-in came to rest short of the right edge and stayed there - each newest line sat further left
+            // than the lines above it (two toasts in a row, staggered).
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)item.transform);
             LayoutRebuilder.ForceRebuildLayoutImmediate(contentContainer);
             item.AnimateIn(settings);
 
