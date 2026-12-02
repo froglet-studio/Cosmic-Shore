@@ -28912,6 +28912,13 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
 - [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.
 
+## Tumult pilots join the crew (2026-12-02, claude/project-thread-6t7q8g)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (the failures it lists are elsewhere, from packages the session could not fetch). `TumultCrewTests` were run outside Unity against the compiled `CosmicShore.Data` (4 of 4 pass). Needs the setup in `Docs/Pilots/TUMULT_PILOTS.md` first.
+- [ ] Sign in with a Cosmic Shore account that signed in to Tumult and made pilots there: the Pilots tab lists them beside the crew, with their callsign, animals and bio.
+- [ ] Delete one in Tumult and make another, relaunch: the deleted one is gone and the new one is there.
+- [ ] An account Tumult does not know: the crew is unchanged and no error shows.
+
 ## Web Toybox analytics and the signed_in event (2026-12-02, #2525 via analytics-and-backend)
 
 The browser Toybox now asks the privacy question and, once the player is old enough and agrees, sends to Froglet

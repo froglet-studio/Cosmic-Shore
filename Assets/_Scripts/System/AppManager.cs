@@ -114,6 +114,8 @@ namespace CosmicShore.Core
         // Eagerly resolved so its sign-in subscription exists from boot: the live flags (the remote kill switches, the
         // minimum version) are fetched once after sign-in (Docs/LAUNCH/LIVE_FLAGS.md).
         [Inject] LaunchFlagsService launchFlagsService;
+        // Eagerly resolved too: the player's Tumult pilots join the crew once per run (Docs/Pilots/TUMULT_PILOTS.md).
+        [Inject] TumultPilotsService tumultPilotsService;
 
         static bool _hasBootstrapped;
         bool _resolved;
@@ -539,6 +541,12 @@ namespace CosmicShore.Core
             // The live flags (Docs/LAUNCH/LIVE_FLAGS.md): one Cloud Code read after sign-in, under the same policy.
             builder.RegisterFactory(
                 c => new LaunchFlagsService(authenticationDataVariable, c.Resolve<UgsRequestPolicy>()),
+                lifetime: Lifetime.Singleton,
+                resolution: Resolution.Lazy
+            );
+            // The player's own Tumult pilots in their crew (Docs/Pilots/TUMULT_PILOTS.md): one Cloud Code read after sign-in.
+            builder.RegisterFactory(
+                c => new TumultPilotsService(authenticationDataVariable, c.Resolve<UgsRequestPolicy>()),
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );
