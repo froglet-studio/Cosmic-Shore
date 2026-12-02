@@ -1,3 +1,11 @@
+> **2026-12-03 - A HOLE PER TRIGGER, AND THE PAIR (Yash: "if we press both LT and RT, then spawn two black holes ...
+> maneuver towards the middle of those two black holes, and that will pull us faster and then shoot us forward more
+> faster").** LT owns the left hole and RT the right; a hole is up while its trigger is held and collapses 0.35 s after it
+> is let go. With both up, flying between them cancels their pulls: no turn, and a throw 30% faster than a single swing
+> through the exact middle; a little left of the middle turns you left, a little right turns you right. No assist
+> (`pairAssist` 0). The hole on the nose line (#2533, 2026-12-02) was dropped the next day: the hole is back on the pressed
+> side. Mechanics: `STOAT_DIPOLE.md` §1b "The pair".
+>
 > **2026-11-21 - THE SWING IS THE ONLY SLINGSHOT, FOR EVERY PILOT (Yash: "make sure all AI uses our latest slingshot
 > mechanics, and delete all other old pathfinding and other mechanics").** A press lays ONE small black hole ahead and to
 > the pressed side (RT right, LT left); passing beside it turns your heading toward it; the stick picks the exit angle
@@ -21,14 +29,15 @@ Its game is **Slingshot** (`GameModes.Slingshot = 64`, `Arcade/SLINGSHOT.md`): a
 the only speed past cruise. The black hole itself — the pull on prisms, the lens, the tides — is documented in
 `Docs/BLACK_HOLE.md` and not repeated here.
 
-## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19)
+## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03)
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 35 u to the LEFT; this hull's previous hole collapses first; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 35 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
 | fly past it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose, it swings your heading toward itself (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward), then lets you go on that heading, keeping the swing's warp as momentum |
-| **LT release** | while it swings you: let go at once; before it: nothing (the hole stays up until passed or 4 s) |
-| **RT** (`RightStickAction`, 1) | the mirror: the hole on the right |
+| **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
+| **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
+| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. Left of the middle you turn left, right of it right, more the further off. The stick only flies the hull here |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
 
 **Nobody else is moved.** An owned hole is skipped by `BlackHoleVesselPull` for every vessel: a vessel may not move an
@@ -39,11 +48,12 @@ the simulating machine; prisms feel the hole.
 The black hole's own look and the Charge ripple are the only things on screen; the HUD's Time card fills through the swing.
 
 **The autopilot swings** (`StoatSlingExecutor.AutopilotSwing`, the only autopilot): it presses toward a turn it wants (or
-for the warp on a long leg) and lets go of the trigger at once; it is let go once it faces its target. Both edges go
+for the warp on a long leg) and holds the trigger while its hole is up; it is let go once it faces its target. With
+`aiWarpPressesPair` on (off today) a press for the warp alone lays both holes and it flies between them. Every edge goes
 through the replicated press path. Never assume an AI can use a human's input.
 
-**Networking.** Press and release replicate, so every peer lays its own copy of the hole at the replicated pose; the
-squeeze and the stick do not.
+**Networking.** Press and release replicate per side, so every peer lays and collapses its own copy of each hole from
+the replicated edges; the squeeze and the stick do not.
 
 ## 2. The numbers (`StoatSlingConfigSO`, asset `_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`)
 
@@ -57,16 +67,22 @@ squeeze and the stick do not.
 | `swingCatchDegrees` | 40° | the hole must be this far off the nose (passing beside it) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 90° | the stick's range: away from the hole .. toward it |
 | `swingDegreesPerSecond` | 150°/s | the fastest the swing turns you |
-| `swingSeconds` | 4 s | how long a hole nobody swings round stays up |
+| `swingSeconds` | 4 s | the longest a hole stays up with its trigger held and nobody swinging round it |
+| `swingReleaseSeconds` | 0.35 s | a hole collapses this long after its trigger is let go |
+| `pairSpeedBonus` | 0.25 | between two holes: the flight clock's extra over the swing's warp, × the share of their pull that cancels |
+| `pairFlingShare` | 0.3 | between two holes: the throw's clock over a single swing's, × the pull that cancelled, never past `speedCapShare` 1.6 |
+| `pairAssist` | **0** | off ("pure raw"). Above 0 the centre widens: a pass cancelling 1 − this or more flies straight with the full push |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
-| `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` | 20° / 0.941 s / 123 u / 0 / 8° | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
+| `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
 
 Pure arithmetic in `StoatSlingMath` (`Hold01`, `Peak`, `AutopilotPress`, `SlingBoost`, `CappedKick`, `WarpCappedKick`,
 `MomentumWarp`, `AccretionBonus`, `SwingHole`, `SwingStarts`, `SwingAxis`, `SwingTurnDegrees`, `SwingRate`,
-`SwingAiLetsGo`, `OnSwingSide`), held by `StoatSlingTests`.
+`SwingAiLetsGo`, `OnSwingSide`; the pair: `SwingWants`, `SwingStep`, `PulledOut`, `PullScale`, `PairBalance01`,
+`PairPullDegrees`, `PairCancel01`, `PairClose01`, `PairPush01`, `PairFlingClock`, `PairCentre01`, `PairTurnScale`,
+`HoleCollapses`), held by `StoatSlingTests`.
 
 ## 2.1 The hull — `Stoat.fbx`, a model (2026-10-18; the procedural placeholder is kept until it is accepted)
 
@@ -141,7 +157,7 @@ through the base class's lerp (the Butterfly lesson: it eats a slow periodic mot
 |---|---|
 | `Data Containers/StoatSlingConfigSO.cs` | the numbers above |
 | `Data Containers/StoatSlingActionSO.cs` | one asset per trigger (`side`), shared and stateless: press → `BeginHold`, release → `Release` |
-| `Executors/StoatSlingExecutor.cs` | the per-vessel state: the two squeezes, the hole, the swing; lays the hole on press, flies the swing, lets go, collapses it; the swing's autopilot |
+| `Executors/StoatSlingExecutor.cs` | the per-vessel state: the two squeezes, a hole per trigger, the swing; lays a hole on press, flies the swing, lets go, collapses it; the swing's autopilot |
 | `StoatSlingMath.cs` | the pure maths |
 | `Executors/StoatPathfinderExecutor.cs` | the flight clock's warp (the swing's speed-up); it draws nothing |
 | `_SO_Assets/VesselActions/Stoat/` | `StoatSlingConfig`, `StoatSlingLeftAction` (side 0), `StoatSlingRightAction` (side 1), `StoatHoldAction` (stationaryMode 1 = Sparrow), `StoatDipoleConfig` (the warp), `StoatRippleConfig`, `StoatModeAction` |
@@ -159,8 +175,9 @@ through the base class's lerp (the Butterfly lesson: it eats a slow periodic mot
 below the deadzone (0.05), so it reads ~0 by the time `Release` runs, and a let-go trigger sweeps back down through
 several frames before it. `StoatSlingMath.Peak` keeps the deepest sample (`StoatSlingTests.Peak_KeepsTheDeepestSqueezeThroughTheLetGo`).
 
-**One hole per Stoat.** A new press collapses THIS hull's previous hole first (never another hull's), so a pilot can chain
-swings without exhausting `BlackHoleConfig.maxBlackHoles` (16). A refused press (no room) is a verbose log on the
+**One hole per trigger, two per Stoat at most.** A press collapses THIS hull's previous hole on the SAME side first (never
+the other side's, never another hull's), so a pilot can chain swings without exhausting `BlackHoleConfig.maxBlackHoles`
+(16). Each press needs one free slot, so a pair needs two. A refused press (no room) is a verbose log on the
 `BlackHole` channel, not an error.
 
 ## 4. The prefab — what the generator changed and what it kept

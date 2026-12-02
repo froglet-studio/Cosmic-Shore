@@ -205,6 +205,32 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void FillCover_FillsTheBox_AboutTheFaceFocus()
+        {
+            // A square 100 x 100 close-up in a 100 x 150 card (the Pilots line-up, Frogma Rev 168): as tall as the card,
+            // the spare width clipped evenly about the middle, no band above or below.
+            var tex = new Texture2D(100, 100);
+            var sprite = Sprite.Create(tex, new Rect(0f, 0f, 100f, 100f), new Vector2(0.5f, 0.5f));
+            var box = new GameObject("Box", typeof(RectTransform));
+            try
+            {
+                var image = VoyageKit.CoverBox((RectTransform)box.transform);
+                VoyageKit.FillCover(image, sprite, new Vector2(100f, 150f), VoyageKit.FaceFocus);
+                var rt = image.rectTransform;
+                Assert.AreEqual(150f, rt.sizeDelta.y, 1e-3f, "as tall as the card");
+                Assert.AreEqual(150f, rt.sizeDelta.x, 1e-3f, "its own shape kept, wider than the card");
+                Assert.AreEqual(-25f, rt.anchoredPosition.x, 1e-3f, "the overflow shared about the middle");
+                Assert.AreEqual(0f, rt.anchoredPosition.y, 1e-3f, "no band above");
+            }
+            finally
+            {
+                Object.DestroyImmediate(box);
+                Object.DestroyImmediate(sprite);
+                Object.DestroyImmediate(tex);
+            }
+        }
+
+        [Test]
         public void Cover_ShowsThePictureWhole_InsideTheBox()
         {
             // A tall 100 x 300 picture in a 100 x 150 box at the board's face focus (50% 28%): never trimmed.

@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-02-riding-a-tunnel-now-shows-the-universe-w-a6b35e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-02T22:23:45+00:00",
+  "area": "the Meerkat's Soliton Tunnel look (the stand-in lens pass and shader) and its ride",
+  "summary": "Riding a tunnel now shows the universe wound onto the tube instead of the opaque grid wall; the Einstein ring and forming flare at the mouths are removed, and the wall's rim, glint fade out at each opening; the ride camera stays inside the tube; a tunnel nobody finished riding closes after 20 s (unriddenSeconds). Your kit is untouched: a sentinel-held tunnel still stands, the exit portal prisms stay.",
+  "why": "Yash's flight feedback, 2026-12-03: the inside was an opaque tunnel, the glowing rings at the openings should go, the distortion itself should show the tunnel",
+  "branch": "meerkat/tunnel-warp-view",
+  "lane": "meerkat",
+  "commit": "856691f92",
+  "paths": [
+    "Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader",
+    "Assets/_Graphics/Materials/Graphs/SolitonTunnelStandin.hlsl",
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MeerkatSolitonExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Meerkat"
+    ]
+  }
+}
