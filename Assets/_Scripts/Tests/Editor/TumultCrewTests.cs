@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 using NUnit.Framework;
 
 namespace CosmicShore.Tests
@@ -116,6 +117,28 @@ namespace CosmicShore.Tests
             Assert.AreEqual(TumultCrew.Max, TumultCount(inv));
             Assert.IsNotNull(inv.Pilot(TumultCrew.IdFor("made_1", PilotVision.Volt)), "the first to name a callsign keeps it");
             Assert.IsNull(inv.Pilot(TumultCrew.IdFor("made_2", PilotVision.Volt)));
+        }
+
+        [Test]
+        public void ATumultPilotWearsItsOwnPaintingAndJoinsTheAvatars()
+        {
+            var imra = Made("made_imra", "BANDIT", "Imra Vell");
+            imra.Art = "SIPHON";
+            var inv = CrewWithPainted();
+            inv.Crew = new List<string> { "VOLT", "Siphon", "Flux" };
+            TumultCrew.Reconcile(inv, new[] { imra, Made("made_lio", "VOLT", "Lio Brand") }, Now);
+            string id = TumultCrew.IdFor("made_imra", PilotVision.Bandit);
+            Assert.AreEqual("SIPHON", inv.Pilot(id).ArtKey, "the painting Tumult shows");
+            Assert.IsTrue(string.IsNullOrEmpty(inv.Pilot(id).PaintedKey), "a picture only: it claims no painted pilot");
+
+            // the avatar set is the crew's faces plus each Tumult pilot's own, each once in any case
+            CollectionAssert.AreEqual(new[] { "VOLT", "Siphon", "Flux" }, CrewAvatars.Faces(inv), "SIPHON is Siphon, already a face");
+            imra.Art = "Joriro";
+            Assert.AreEqual(1, TumultCrew.Reconcile(inv, new[] { imra }, Now).Updated, "a new painting rewrites the pilot");
+            CollectionAssert.AreEqual(new[] { "VOLT", "Siphon", "Flux", "Joriro" }, CrewAvatars.Faces(inv));
+            var icons = new List<ProfileIcon> { new("Flux", 1, null), new("Joriro", 2, null), new("Mason", 3, null) };
+            CollectionAssert.AreEqual(new[] { 1, 2 }, CrewAvatars.Offered(icons, CrewAvatars.Faces(inv)).ConvertAll(i => i.Id));
+            Assert.AreEqual(0, CrewAvatars.Faces(new AccountInventory()).Count, "no crew dealt: no faces, so every avatar");
         }
 
         [Test]

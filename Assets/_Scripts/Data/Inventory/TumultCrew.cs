@@ -19,6 +19,10 @@ namespace CosmicShore.Data
         public string Domain;
         /// <summary>Cosmic Shore's callsign word (VOLT), one pilot a callsign.</summary>
         public string Callsign;
+        /// <summary>The painting Tumult shows for this pilot, a key of Tumult's <c>PILOT_ART</c> (<c>SIPHON</c>), chosen
+        /// there by the pilot's clade pair; empty when Tumult names none. Cosmic Shore draws the scene of the same word
+        /// (<see cref="PilotRecord.ArtKey"/>).</summary>
+        public string Art;
         public string Bio;
         /// <summary>The pilot's story lines, written in Tumult's play.</summary>
         public List<string> Story = new();
@@ -113,6 +117,7 @@ namespace CosmicShore.Data
                 FactionName = faction,
                 Backstory = t.Bio ?? string.Empty,
                 Origin = Origin,
+                ArtKey = (t.Art ?? string.Empty).Trim(),
                 MintedAtMs = MsOf(t.At, nowMs),
             };
             if (t.Story != null)
@@ -207,6 +212,7 @@ namespace CosmicShore.Data
                 have.FactionId = r.FactionId;
                 have.FactionName = r.FactionName;
                 have.Backstory = r.Backstory;
+                have.ArtKey = r.ArtKey;
                 have.MintedAtMs = r.MintedAtMs;
                 have.Chronicle = r.Chronicle;
                 result.Updated++;
@@ -217,7 +223,7 @@ namespace CosmicShore.Data
         static bool Same(PilotRecord a, PilotRecord b) =>
             a.GivenName == b.GivenName && a.FamilyName == b.FamilyName && a.SpeciesOne == b.SpeciesOne &&
             a.SpeciesTwo == b.SpeciesTwo && a.FactionType == b.FactionType && a.FactionId == b.FactionId &&
-            a.FactionName == b.FactionName && a.Backstory == b.Backstory && a.MintedAtMs == b.MintedAtMs &&
+            a.FactionName == b.FactionName && a.Backstory == b.Backstory && a.ArtKey == b.ArtKey && a.MintedAtMs == b.MintedAtMs &&
             SameLines(a.Chronicle, b.Chronicle);
 
         static bool SameLines(List<string> a, List<string> b)

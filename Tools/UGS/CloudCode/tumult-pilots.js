@@ -56,6 +56,8 @@ function clean(answer) {
       clades,
       domain: DOMAINS.includes(p.domain) ? p.domain : "",
       callsign,
+      // the painting Tumult shows for this pilot (a key in Tumult's PILOT_ART, e.g. "SIPHON"); empty when none
+      art: typeof p.art === "string" && /^[A-Za-z0-9_]{1,16}$/.test(p.art) ? p.art : "",
       bio: text(p.bio, RULES.bioMax),
       story: (Array.isArray(p.story) ? p.story : []).map((s) => text(s, RULES.storyMax)).filter(Boolean).slice(0, 3),
     });
