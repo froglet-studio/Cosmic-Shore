@@ -28737,10 +28737,14 @@ window). With menu windows open that cost 60-97 ms of `ThemeManager.Update` a ti
 captures of 2026-11-30 and 12-01), on every PC. The sweep now walks the canvas once instead of seven times and skips
 every graphic whose colour and material are still what the last sweep left; the record is forgotten whenever the theme
 or the colour trace changes. The kit is still asked to paint on every sweep. New markers `UIThemeLive.Sweep`,
-`.Collect`, `.Colours` and `.Kit` show its cost in a Profiler capture. **Compiled outside Unity only** (Unity's Roslyn
-against the project's compiled assemblies), not in the editor; the edit-mode test was not run.
+`.Collect`, `.Colours` and `.Kit` show its cost in a Profiler capture.
 
-- [ ] The project compiles; `ColorSetUIThemeTests` passes (the new `Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing` included).
+**Run in batchmode Unity on 9df939b50c (2026-12-02, Debug code, edit mode):** compiles with 0 errors. One sweep of Menu_Main's
+canvas (5,271 graphics), N=30 per run, two runs each: old 23.9 and 62.4 ms median (minimum 22.5 and 24.5), new 12.3 and
+10.5 ms (minimum 10.4 and 10.0). `ColorSetUIThemeTests`: the new test passes; `EveryShippedSet_GivesTheConsolesTheme`
+fails on the old code and the new code alike (Dusk's SurfaceVeryDark against the console's themes.css; unrelated).
+
+- [x] The project compiles; the new `Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing` passes.
 - [ ] Menu with Dart Frog worn: Home, Arcade with a game's configure window, Hangar, Ark and Settings look as before;
       change the colour set in Settings and every panel and label takes the new colours.
 - [ ] A Release editor capture in the menu with windows open: no `ThemeManager.Update` frame over 20 ms.
