@@ -173,7 +173,56 @@ comparison:
 | Hard | 64 / 77 | 96 / 97 | 152 / 73 | 108 / 125 |
 | Legendary | 97 / 39 | 103 / 26 | 71 / 52 | 179 / 40 |
 
+## 4a. What a strike does, and how the game says it (2026-12-01)
+
+Garrett (from Yash's notes, 2026-12-01): "when hitting a vessel with charge, the vessel looses its charge and space
+abilities momentarily." The fleet's silence rule already does this, and nothing in the kit changed. Read from the code,
+not seen in play:
+
+- A sword hit is a Strike (8 points) and goes through `CombatHitDrain.TryAdmit`, so it silences the victim for 3.2 s
+  (8 s at most). Their sword then scores on nobody, takes no petals and cuts only their own team's prisms. They still
+  fly, swing, lay trail and collect crystals. No ability is switched off; what stops is the harm it does
+  (`SILENCE.md` section 1).
+- The hit also takes petals, x1 to x2.5 across Charge 0-10. At the I2 start (Charge 5) that is about 1.4 levels of each
+  element (0.8 x 1.75, if the scale is linear), enough to take a level-5 pilot below 4, where Sword Steal locks again.
+
+**What the game did not say.** The card, hint and toasts only explained who lands a hit. Now:
+- The card and the opening hint say a strike blunts the rival's sword for a few seconds.
+- The first time the LOCAL pilot is struck in a match, a toast says for how many seconds and where to go
+  (`RiposteStruck`, 403, authored in `GameToastConfig_Riposte`; the seconds are rounded up).
+- **Still missing:** the striker sees nothing on a silenced rival. A cue on the hull would be fleet-wide (silence is
+  fleet-wide), so it is a question for Garrett and was not built.
+
+**The I3 team crystals.** The platform scatters them evenly by volume out to 0.8 of the membrane (960 u); this cell has
+no nucleus. So 76% at I3 (heap 600 u) and 61% at I4 (700 u) landed outside the heap: 1 - (heap / 960)^3. They now float
+in the refuel clearings, in the band from 0.6 to 0.9 of the radius; the mode's own crystals fill the inner half
+(`RiposteController.CollectLadderCrystalPoints`, `RiposteYard.TeamCrystalClearing` / `TeamCrystalPoint`). The count (4
+a team) and the 12 s regrow are unchanged. Lane mouths come first: at I3 all four are at one; at I4, which has three
+lanes, the fourth is in a clearing no lane reaches. Every team uses the same clearings, and only the owning team can
+take a crystal.
+
+**Not changed, for a decision:** the mode's own crystals (3 a clearing, every rung, regrowing after 8 s) are random
+elements, so I1 pilots can gain levels. The standard ladder adds nothing at I1.
+
+**What to measure in a flight.** Switch on the `ArcadeMatch` log channel first. At the end one line,
+`[Riposte] record I<rung> ...`, gives the match length and winner, then for each pilot: strikes, points, hits taken,
+silences, petals lost, crystals, and the Charge and Space levels at the end. Silence counts are per machine, so use the
+host's line. Petals lost count every silencing take that machine settled, not only sword hits.
+
+| Read | Compare with | What it answers |
+|---|---|---|
+| seconds to the 6th strike | AI in Unity, Hard 2v2: 84 / 139 / 48 / 187 s | is 6 strikes the right length for a person? |
+| `silences=` against `hitsTaken=` | close together means separate windows; far apart means one window kept extending | can a struck pilot get away? |
+| `petalsLost=` and the final `charge=` | about 1.4 levels an element a hit from I2 (derived, a guess) | does a strike really cost Sword Steal? |
+| `crystals=` at I3 against I2 | none yet | are the team crystals now worth the trip? |
+
 ## 5. Verification status
+
+- **2026-12-01, section 4a:** `riposte_harness --self-test` passed 34 of 34 (3 new tests for the crystal placement) and
+  14 negative controls fired, outside Unity. It compiles `RiposteYard.cs` but not `RiposteController.cs` or
+  `GameToastSituation.cs`: **no compiler has seen those two changes**, no EditMode test ran in Unity and no match was
+  played. The generator ran once (exit 0). Afterwards the wording was corrected by hand in the generator and both
+  assets, and `--check` has not run since.
 
 - **Headless:** `author_riposte_assets.py --check` (50 files; watched failing on a mutated settings value; the
   arena's placement checks are run against a deliberately broken arena inside the check and must fire);
