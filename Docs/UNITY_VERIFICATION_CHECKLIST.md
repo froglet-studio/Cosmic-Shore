@@ -28801,3 +28801,13 @@ test fails on "a second sweep skips what the first settled" (expected 0, was 2).
 - [ ] Menu with Dart Frog worn: Home, Arcade with a game's configure window, Hangar, Ark and Settings look as before;
       change the colour set in Settings and every panel and label takes the new colours.
 - [ ] A Release editor capture in the menu with windows open: no `ThemeManager.Update` frame over 20 ms.
+
+## Cleanup: 13 unused scripts removed, two metas added (2026-12-02, claude/project-cleanup-c7faae)
+
+Removed scripts no asset or code used (`Docs/Reports/CLEANUP_2026-12-02.md`): the old `Utility/Network` helpers,
+`NetcodeExtensions`, `ProfileManager`, `NotificationUI`, `GuidContainerSO`, `RateLimitCooldown`, `TagSO`,
+`VesselCollider`, `ProjectileCrystalEffectSO`. Added `TesterWhatsNewPanel.cs.meta` and `_Graphics/Video/Ark.meta`.
+Compiled outside the editor with Roslyn and Unity's own response files (0 errors); not compiled in Unity, no tests run.
+- [ ] Open the project after pulling: it compiles with no errors, and no `Missing script` warning appears in Menu_Main or a game scene.
+- [ ] Run `RequireInterfaceAttributeTests` (EditMode): all pass (it now expects five consumers).
+- [ ] `git status` after the import shows no new `TesterWhatsNewPanel.cs.meta` or `Ark.meta` change.
