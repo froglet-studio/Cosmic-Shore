@@ -28924,6 +28924,16 @@ player config's other errors are packages this cloud sandbox cannot fetch). Not 
 - [ ] Username sign-in, then switch to another account in the same session: a second `signed_in` with how `switch`.
 - [ ] The console's Sign-ins page shows the new rows.
 
+## Stoat: the swing's black hole forms straight ahead on the nose (2026-12-03, claude/stoat-hole-front-f8a582)
+
+Yash: "make the black hole straight on the front, rather than on sides. just at a little offset." The hole is laid on the
+nose line, `swingAhead` 40 u in front (was 150 u ahead and `swingSide` 35 u aside); the pressed trigger now picks the swing's
+side. Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor (0 errors), `stoat_orbit_sim.py --self-test`.
+Not run: the EditMode tests (the open editor is on B:, not this branch).
+- [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.
+- [ ] Toybox, Stoat: press LT, then RT. Each time the hole appears straight ahead of the nose, a little in front, never to a side; flying on, the swing turns you LEFT for LT and RIGHT for RT, and the stick still picks the angle.
+- [ ] Slingshot with an AI Stoat: it still swings at the corners and finishes. The moons were laid for the old hole (D18 in `STOAT_DIPOLE.md`).
+
 ## Lobby: the picked seat's card, soft choices (2026-12-02, claude/project-thread-cmg0g3)
 
 Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from missing packages). The look was checked only on a simulation drawn from the prefab files (`Docs/Look/lobby-seat-card_2026-12-02.jpg`).
