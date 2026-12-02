@@ -11413,7 +11413,7 @@ board row by row before it is shown.**
 **Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 
 
-## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02, awaiting a pick)
+## 260. Rev 165 mockups: Maelstrom, a menu window with something to watch and a hub that briefs the next game (2026-12-02; menu B and hub D picked, B redrawn as Rev 166, awaiting his yes)
 
 **Asked** (Shombith, 2026-12-02): "Maelstrom doesnt have a preview so either play a video or something there or lets
 create a new kind of UI for maelstrom in the app shell with variations also in game maelstrom UI the preview game does
@@ -11450,3 +11450,10 @@ hub that briefs the next game (no timer)". Copies `Docs/MenuRedesignB/board/R165
 line per game on bleeding-edge (`ShortDescription` is on the unmerged PR 2356): the boards' lines are drafts. The menu
 window's picture frame is empty for Maelstrom because `ModePreviewLibrarySO.IsPreviewable` excludes it. Tap to play in
 the hub preview: not diagnosed, it needs what happens on screen when it is pressed.
+
+**Picked (Shombith, 2026-12-02):** "I like B for menu but where are the player, domain etc selection data there? Also
+remove the test, curated squad from the list, create that player thing and show me once and for hub I like D".
+Menu B and hub D. **Rev 166** (same tab, `R166B.dc.html`, `r165_maelstrom.py <root> 166`) is B with the lobby's pilot
+lineup, the picked seat's Difficulty and Domain (as on the Arena window, Rev 164 C) and no test set in Games; the format
+moved into the line under the title. Shown once; the build waits on his yes. The repo copy holds the two boards; the
+index copy was not pulled (another session published to the canvas the same minutes).

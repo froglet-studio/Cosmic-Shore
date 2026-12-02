@@ -235,6 +235,63 @@ def menu_c():
     return menu_frame(left)
 
 
+def menu_b2():
+    """Rev 166: B picked, with the lobby's pilot lineup and the picked seat's card (Rev 164 C) in the right column,
+    and without the test set."""
+    cells = "".join(poster(g, 70 + (i % 3) * 372, 250 + (i // 3) * 296, 356, 280, on=(i == 1)) for i, g in enumerate(GAMES))
+    chips = "".join(f'<span class="chip{" on" if on else ""}">{n} <span class="num" style="opacity:.7">{c}</span></span>'
+                    for n, c, on in (("All", 85, True), ("Time", 23, False), ("Mass-Space", 36, False), ("Charge", 22, False)))
+    inten = "".join(f'<div style="width:52px;text-align:center"><div class="num" style="font-size:22px;color:{"#E6E9FF" if on else "#747BAD"}">{i}</div>'
+                    f'<div style="height:3px;margin-top:6px;background:{"#E6E9FF" if on else "#262E66"}"></div></div>'
+                    for i, on in ((1, True), (2, False), (3, False), (4, False)))
+    seats = (("Lion", "You · host", JADE, FACES[0], False), ("Redshirt", "Ready", RUBY, FACES[1], False),
+             ("medium child", "Not ready", GOLD, FACES[2], False), ("AI pilot", "AI · medium", JADE, None, True),
+             ("AI pilot", "AI · hard", RUBY, None, False), ("AI pilot", "AI · medium", GOLD, None, False))
+    def seat(n, s, c, f, on):
+        face = (f'<img class="oct" src="{f}" alt="" style="width:56px;height:56px;object-fit:cover;display:block">' if f else
+                f'<div class="oct" style="width:56px;height:56px;background:{"#00D4FF" if on else "#0B1140"};display:flex;align-items:center;justify-content:center"><span class="lab" style="color:{"#00041F" if on else "#747BAD"}">AI</span></div>')
+        x = '' if f else '<div class="abs" style="right:8px;top:-4px;width:20px;height:20px;border-radius:6px;background:#00041F;box-shadow:inset 0 0 0 1px #747BAD;display:flex;align-items:center;justify-content:center;font-size:12px;color:#B9C0EE">x</div>'
+        return (f'<div style="flex:1;text-align:center;position:relative">{x}<div class="oct" style="width:62px;height:62px;margin:0 auto;background:{c if not on else "#E6E9FF"};display:flex;align-items:center;justify-content:center">{face}</div>'
+                f'<div style="width:70px;height:10px;margin:6px auto 0;border-radius:50%;box-shadow:inset 0 0 0 2px {c};opacity:.9"></div>'
+                f'<div class="sm" style="color:#E6E9FF;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{n}</div><div class="lab" style="font-size:10px">{s}</div></div>')
+    lineup = "".join(seat(*s) for s in seats)
+    diff = "".join(f'<span class="chip{" on" if on else ""}">{n}</span>' for n, on in (("Easy", False), ("Medium", True), ("Hard", False), ("Legendary", False)))
+    doms = "".join(f'<span class="chip{" on" if on else ""}" style="flex:1;height:46px;border-radius:23px;justify-content:space-between;{"box-shadow:inset 0 0 0 2px " + c + ";background:" + c + "2E" if on else ""}"><span class="row" style="gap:10px"><span class="dot" style="background:{c}"></span>{n}</span><span class="num" style="opacity:.7">{k}</span></span>'
+                   for n, c, k, on in (("Jade", JADE, 2, True), ("Ruby", RUBY, 2, False), ("Gold", GOLD, 2, False)))
+    left = f"""
+<div class="abs row" style="{at(70, 204, 1100, 34)};justify-content:space-between">
+  <div class="row" style="gap:14px"><span class="lab w">This Maelstrom deals</span><span class="sm">6 of 85 games, drawn at random</span></div>
+  <div class="btn ghost sl" style="width:180px;height:34px"><span class="key">Y</span>Deal again</div>
+</div>
+{cells}
+<div class="abs h2" style="{at(70, 848)}">A different game every round.</div>
+<div class="abs bd" style="{at(70, 890)}">Win rounds for your domain · first domain to 6 points · 6 pilots, AI fill the open seats</div>
+"""
+    frame = menu_frame(left)
+    i, j = frame.index(f'<div class="abs" style="{at(1230, 200, 620, 690)}">'), frame.index('<div class="abs btn commit sl"')
+    col = f"""<div class="abs" style="{at(1230, 200, 620, 690)}">
+  <div class="abs sl panel" style="inset:0"></div>
+  <div class="abs" style="left:32px;top:26px;right:32px">
+    <div class="lab">Games</div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">{chips}</div>
+    <div class="rule" style="margin:20px 0"></div>
+    <div class="row" style="justify-content:space-between"><div class="lab">Intensity</div><div class="sm">deals 6 games</div></div>
+    <div class="row" style="gap:10px;margin-top:10px"><span class="key" style="color:#747BAD">LB</span>{inten}<span class="key" style="color:#747BAD">RB</span></div>
+    <div class="rule" style="margin:20px 0 22px"></div>
+    <div class="row" style="align-items:flex-start">{lineup}
+      <div style="flex:1;text-align:center"><div class="oct" style="width:62px;height:62px;margin:0 auto;box-shadow:inset 0 0 0 2px #434C89;background:rgba(0,1,10,.5);display:flex;align-items:center;justify-content:center;font-size:26px;color:#E6E9FF">+</div>
+      <div style="height:16px"></div><div class="sm" style="color:#E6E9FF;margin-top:6px">Open</div><div class="lab" style="font-size:10px">Add an AI</div></div>
+    </div>
+    <div class="rule" style="margin:20px 0 16px"></div>
+    <div class="row" style="gap:12px"><span class="dot" style="background:{JADE}"></span><span class="lab w">Seat 4</span><span class="bd" style="color:#E6E9FF">AI pilot</span><span class="lab" style="margin-left:auto">AI · medium</span></div>
+    <div class="row" style="margin-top:16px"><span class="lab" style="width:104px">Difficulty</span><div class="row" style="gap:8px">{diff}</div></div>
+    <div class="row" style="margin-top:12px"><span class="lab" style="width:104px">Domain</span><div class="row" style="gap:8px;flex:1">{doms}</div></div>
+  </div>
+</div>
+"""
+    return frame[:i] + col + frame[j:]
+
+
 # ------------------------------------------------------------------ the hub between rounds (in game)
 def hub_top():
     return f"""
@@ -382,9 +439,24 @@ BOARDS = {
     "Notes": ("notes: what each option changes, what is shared, what differs from the build", notes, 900),
 }
 
+# Rev 166: menu B picked (Shombith, 2026-12-02), drawn once more with the pilots, domains and AI difficulty.
+def notes_166():
+    return f"""
+<div class="abs lab w" style="{at(70, 56)}">Rev {REV} - notes</div>
+<div class="abs" style="{at(70, 96, 1500)}">
+<div class="h2">Picked: menu B (the dealt wall) and hub D (the briefing card).</div>
+<div class="bd" style="margin-top:18px">This board is B with what it lacked: the lobby's pilot lineup (press a seat to pick it, the open seat adds an AI, x removes one), and the picked seat's Difficulty and Domain, as on the Arena window. The test set (curated squad) is gone from Games.</div>
+<div class="bd" style="margin-top:12px">Format moved under the title line: first domain to 6 points, 6 pilots, AI fill the open seats.</div>
+<div class="bd" style="margin-top:12px">The one-line descriptions are drafts; the game needs a short line per game.</div>
+</div>"""
+
+
+BOARDS_166 = {"B": ("Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set", menu_b2, 1080),
+              "Notes": ("notes: what each option changes, what is shared, what differs from the build", notes_166, 900)}
+
 if __name__ == "__main__":
     ROOT.mkdir(parents=True, exist_ok=True)
-    for key, (title, fn, h) in BOARDS.items():
+    for key, (title, fn, h) in (BOARDS_166 if REV == "166" else BOARDS).items():
         name = f"Rev {REV} - {title}" if key == "Notes" else f"Rev {REV} {key} - {title}"
         (ROOT / f"R{REV}{key}.dc.html").write_text(doc(name, fn(), h), encoding="utf-8")
     print(f"wrote {len(BOARDS)} boards to {ROOT}")
