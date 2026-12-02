@@ -65,6 +65,17 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A broadcast joust skips a hull whose pilot is not paired here yet (`fix/mp-joust-pilotless-hull`, 2026-12-02, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT PLAYED
+
+Yash's guest in the 2026-12-02 test with Caleb (`belac+yskha-20261201_224501`) threw `NullReferenceException` in
+`IVesselStatus.IsLocalUser` twice, plus "No Player found to get domain!", from `ExecuteJoust_ClientRpc` while it loaded
+a Maelstrom Skim Race (a Stoat hull with no pilot paired on the guest yet). The joust ClientRpc now keeps the rule both
+crystal ClientRpcs keep (`IsInitializedForImpact`), for both hulls. No Unity editor ran (B: is Yash's); the change
+compiled with Unity's own Roslyn against B:'s `Assembly-CSharp.rsp` (0 errors; a negative control fails).
+- [ ] `unity recompile`: 0 errors.
+- [ ] Two players (editor + editor or build), a Maelstrom launch where the host's hulls (AI included) joust in the first seconds: the guest's console has no `IsLocalUser` NullReferenceException and no "Unhandled RPC exception"; the host's joust count still moves (the server records it).
+- [ ] A joust between two paired hulls mid-match still shows the blast and the toast on both machines.
+
 ### 🔴 Swordfish cards: the host can remove the AIs (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED, NOT PLAYED
 
 Spearline, Riposte, Cleave and Palisade open with 4 seats, and the seat floor was that opening count, so their AIs had
