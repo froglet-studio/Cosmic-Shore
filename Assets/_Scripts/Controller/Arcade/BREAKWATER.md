@@ -1351,7 +1351,91 @@ are unchanged; the legs were not lengthened. The shoals on the same legs are not
 **Tests:** `BreakwaterRuinsTests` (10, also run headless by the harness, whose `--self-test` proves three of them can
 fail). **Not compiled in Unity and not watched in the game.**
 
-## The barriers (2026-11-25, I4 only)
+## The ladder, second pass (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+> **Kit slot (Garrett, 2026-12-01): the Sparrow's Time game.** It teaches the Afterburner and the strafing roll and
+> stays; whether the race is fun is a person's flight to answer. The kit plan is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`.
+
+Read from the code, the recorded flights and the headless harness; nothing here was flown. The 2026-11-23 scores
+(`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`) with the ladder re-read:
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-23 (est.) | 7 | 6 | 7 | 6 | 6 | 7 | 6.5 | 6 Flow / Feedback / Rivals |
+| the ladder re-read with I4's ruins and barriers | 7 | 6 | 5 | 6 | 6 | 7 | 6.2 | 5 Ladder |
+| after this pass (est.) | 7 | 6 | 7 | 6 | 6 | 7 | 6.5 | 6 Flow / Feedback / Rivals |
+
+**The floor.** The port narrows by rung (72 / 60 / 50 / 42 u) and the AI is not slowed by it (above: "AI: pace by
+difficulty"), so the port alone does not say whether a rung is harder for a person. What a pilot met by rung was: I1
+doors; I2 the same doors faster (the Time 5 start); I3 the same again with team crystals; then I4 with seven ruins,
+seven barriers of six kinds, and fauna, all at once. I2 and I3 added nothing to shoot or steer round, and I3 to I4 was
+a cliff (the playbook's step 2: "each rung adds one demand, with no cliff").
+
+**What changed: the barriers come down the ladder in the order a pilot can learn them.**
+
+| Rung | Port | Barriers on the bare legs | Also on the rung | What the pilot meets that the rung below did not ask for |
+|---|---|---|---|---|
+| I1 | 72 u | none | hulls at rest | the three verbs at a wide door: fire, saw or thread |
+| I2 | 60 u | **curtains**, on every second bare leg (legs 1, 5, 9, 13) | Time 5 start: faster afterburner, the snap roll, Elemental Ward while boosting | a wall across the line between two stations: shoot a hole (which is also ammunition), ram it, or fly round |
+| I3 | 50 u | the three kinds that stand still, in turn: **curtain, minefield, lock**, on every bare leg | each team's own Time crystals beside the stations | danger off the line with the thread open (a minefield), and a wall three sheets deep (a lock). The Elemental Ward from I2 is what makes boosting through a minefield's edge safe |
+| I4 | 42 u | all six: curtain, minefield, lock, **turnstile, shutter, flak battery** | garden ruins on the other legs, Time fauna | things that move: time a shutter, thread a turnstile, silence a battery |
+
+- `BreakwaterBarriers.OnRung` is now I2 and up; `KindsOnRung` is 1 / 3 / 6 kinds for I2 / I3 / I4, counted in the
+  order the constants are numbered; `OnBarrierLeg` picks the legs. **I4 is unchanged** (the same kinds on the same
+  legs: the harness measures the same 498 prisms and the same count of each kind as before).
+- A curtain or a lock whose plates on the line itself were cut away by the clearances is now not laid
+  (`CrossesTheLine`). It happens on the closing leg beside the way in, on the wider dishes of I2 and I3; what was
+  left was a ring round an open line.
+- **Measured** (`bash Tools/Build/breakwater_ruins_harness/run.sh --measure`, seeds 1-100): I2 1 to 4 curtains a
+  course (2.8 on average), 231 prisms (64 to 356); I3 6 to 7 barriers, 553 prisms (463 to 609); I4 7 barriers, 498
+  prisms, as before. With the arena that is about 4,030 / 3,280 / 3,630 prisms at I2 / I3 / I4 (I4 with its ruins),
+  all under intensity 1's 4,575. Every clearance test now runs on I2 to I4 with the rung's own, wider station reach.
+- **Tests:** `BreakwaterBarriersTests` (14: "I2 has curtains alone and I3 the three kinds that stand still" is new,
+  and the leg, line, thread and clearance tests cover I2 to I4). All 30 of the harness's tests pass, and its
+  `--self-test` fires 13 negative controls, three of them new (barriers at I1, movers at I3, a curtain on every bare
+  leg at I2). The changed C# compiles with Unity's own compiler against the editor's reference list (0 errors); it
+  was **not compiled inside Unity and not flown**.
+- **Not known** (needs a flown race): whether a curtain at I2 costs a person more than it costs the AI (the AI rams
+  plain prisms at about 0.25 s a clip); whether the AI's station rocket is spent on a curtain; whether I3's six
+  barriers a lap are too many for the "challenging" rung. `layBarriers` on the controller switches every rung's off.
+- Nothing here reads or writes a vessel, and nothing was trained.
+
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | I1 | I2 | I3 | I4 | How it is known |
+|---|---|---|---|---|---|
+| Port radius (u) | 72 | 60 | 50 | 42 | `BreakwaterCourseSettings` |
+| Barriers a lap | 0 | 1 to 4, 2.8 on average | 6 to 7 | 7 | harness `--measure`, seeds 1-100 |
+| Barrier prisms a course | 0 | 231 (64 to 356) | 553 (463 to 609) | 498 (460 to 561) | the same |
+| Kinds over 100 courses | - | 280 curtains | 296 curtains, 200 minefields, 188 locks | 243 / 100 / 100, and 86 turnstiles, 88 shutters, 83 batteries | the same |
+| Arena prisms with them | 4,575 | about 4,030 | about 3,280 | about 3,630 (with 744 of ruins) | the arena table plus the rows above |
+| Medium AI, a race (s), as measured on 2026-11-17 | 112 | 110 | 120 | 111 | Amoebius headless, seeds 1-3, with an OLDER AI, vessel, judge and engine (the note under this table). History, not a "before" |
+| Legendary AI (s), as measured on 2026-11-17 | 99 | 82 | 82 | 81 | the same, with the same limits |
+| Either AI on this commit, with or without the I2 and I3 barriers | not measured | not measured | not measured | not measured | needs `time_ladder_judge.py --mode Breakwater --hull Sparrow` run both ways on one commit (a slot) |
+| People | 14 flights over all four rungs, 9 finished, median 83.8 s | | | | `VESSEL_MODE_CHART.md` section 3; the per-rung split was not read |
+
+**The 2026-11-17 times cannot show what the barriers changed.** They were measured before PR #2109 merged
+(2026-11-17 05:40 UTC), and since then, besides the barriers: the AI itself (`4db1c8b196`, 2.5 hours later, a new
+`SparrowAIBoostPolicy_Breakwater` at the Legendary nose 13.9/s), the vessel (ten commits to `Sparrow.prefab`: the Time
+pace levers, the Time tempo dials of 2026-11-18, the afterburner re-fit x1.75 to x2.15 of 2026-11-19, the barrel
+roll), the pilot code (nine commits under `Controller/AI`), the judge tools (ten commits) and the engine (31 commits
+under `Port/`). Their I4 column also predates I4's ruins and barriers (2026-11-24 and 25). A before and after for
+the barriers has to be the same commit raced twice, with and without them, on the same seeds, levels and judge. That
+has not been run. Until it is, nothing here says how the barriers change the AI's race time.
+
+**Guesses, not measurements:** that a curtain costs a person more than the 0.25 s a clip it cost the AI on 2026-11-17
+(itself measured on the older AI and vessel); one curtain
+every fourth leg at I2 and a barrier every second leg at I3 (chosen, not tuned); that six barriers a lap suit the
+"challenging" rung; the fun scores.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- race time on I1, I2, I3 and I4 against the Medium AI's time, and the two lap splits the heat toasts show;
+- at each barrier, which way you took: shot a hole, rammed it, flew round;
+- at I3, whether a level dropped in a minefield with the afterburner lit (it should not), and without it;
+- rockets in the bay at each station after a barrier (do curtains fund the next door or starve it);
+- whether the AI finishes I2 and I3, and whether it fires its station rocket into a curtain.
+
+## The barriers (2026-11-25; I4 only until 2026-12-01, now I2 and up: see the section above)
 
 Yash, after watching a three-racer I4 race: "pass by obstacles, shoot and make passage if can't pass". The ruins keep a
 clear lane, so a pilot on the line never had to shoot anything but a door. The barriers stand ACROSS the line, on the

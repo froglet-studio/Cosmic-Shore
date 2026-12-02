@@ -12,26 +12,26 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | BrittleStar | `b b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside |
 | Dolphin | `D b b` | `b b .` | `- - -` | `b b b` | - | Regatta, BroodRush |
 | Goby | `D ~ b` | `b b .` | `b b b` | `b b b` | - | Regatta |
-| Grizzly | `b b .` | `b b .` | `- - -` | `b b R` | - | - |
-| Honeyguide | `R b ~` | `b b .` | `b b .` | `b b .` | - | - |
+| Grizzly | `b b .` | `b b .` | `- - -` | `b b R` | - | BroodRush |
+| Honeyguide | `R b ~` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Jacks | `R b b` | `b b .` | `- - -` | `b b .` | - | Broadside |
 | JewelWasp | `b b .` | `b b .` | `x x x` | `b b .` | - | - |
 | Manta | `R b ~` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
-| Meerkat | `R b b` | `b b .` | `b b .` | `b b .` | - | Broadside |
-| Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | - |
+| Meerkat | `R b b` | `b b .` | `b b .` | `b b .` | - | Broadside, BroodRush |
+| Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Rhino | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
-| Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside |
-| Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta, BroodRush |
-| Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta |
+| Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
+| Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta |
+| Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
 | Sparrow | `b b b` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
 | Squirrel | `b b b` | `b b .` | `x x x` | `- - -` | Mass | Regatta, BroodRush |
 | Starling | `x x x` | `x x x` | `x x x` | `x x x` | Time, Charge, Mass or Space | - |
-| Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside |
+| Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside, BroodRush |
 | Swordfish | `b b b` | `b b b` | `b b b` | `b b b` | - | Regatta, BroodRush |
-| Thresher | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta |
-| TigerMoth | `R b .` | `b b .` | `b b b` | `b b b` | - | Regatta |
-| Urchin | `b b ~` | `b b .` | `b b .` | `- - -` | - | Regatta |
-| Wrasse | `R b b` | `b b .` | `b b .` | `b b .` | - | - |
+| Thresher | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
+| TigerMoth | `R b .` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
+| Urchin | `b b ~` | `b b .` | `b b .` | `- - -` | - | Regatta, BroodRush |
+| Wrasse | `R b b` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 
 ## 2. Arena games
 
@@ -39,7 +39,7 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 |---|---|---|---|---|---|
 | Time | Regatta | BrittleStar, Dolphin, Goby, Manta, Rhino, Scarab, Serpent, Shrike, Sparrow, Squirrel, Swordfish, Thresher, TigerMoth, Urchin | no | doing: the course-pool search is the first environment creator: best pool 1.104x against the 1.10x bar in the model (#1825); live in bleeding-edge, waits on Garrett's playtest and on step 3 for every Regatta hull (Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md) | todo |
 | Charge | Broadside | Angler, BrittleStar, Jacks, Meerkat, Scarab, Stoat | no | todo | todo |
-| Mass + Space | BroodRush | Dolphin, Manta, Rhino, Serpent, Sparrow, Squirrel, Swordfish | no | todo | todo |
+| Mass + Space | BroodRush | Dolphin, Grizzly, Honeyguide, Manta, Meerkat, Orca, Rhino, Scarab, Shrike, Sparrow, Squirrel, Stoat, Swordfish, Thresher, TigerMoth, Urchin, Wrasse | no | todo | todo |
 
 ## 3. Each vessel's arcade games (measured from the cards)
 

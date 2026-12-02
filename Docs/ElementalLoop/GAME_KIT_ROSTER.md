@@ -84,6 +84,7 @@ freely before it lands (the generator mints guids from the name), but keep the i
 | Jacks | Mass | its Mass ability (The Call) moves the herd, and a herd is not mass; Trawl is its Space game. |
 | Stoat | Mass | Heavy Launch is a harder kick out of the orbit and touches no mass; Fulmen is its Space game. |
 | Urchin | Space | Track Projector lays trail (mass) and the spikes steal; nothing destroys. Hijack is its Mass game. |
+| Sparrow | Mass | **NOT skipped (Garrett, 2026-12-01, with Yash).** Every vessel's kit is Charge, Time and ONE Mass-Space game, with a Party game later, so the Sparrow needs one Mass-Space game in which Turret Stance (Mass) and the Pulsefire Cannons (Space) both score. The "no new game" entry written here earlier the same day (Yash's working decision) is withdrawn, with its `loop.json` excuse and its `/approve` entry. Yash decided its base the same day: built on Wildlife Liberation's cages, with Salvo as the Party game. Nothing is built yet (Dolphin, Squirrel and Swordfish are restructured first); the plan is [`SPARROW_KIT_PLAN.md`](SPARROW_KIT_PLAN.md). |
 | Starling | every element | its kit is not settled (`element_ability_table.py --gaps` still lists it) and it was left as it is on purpose (2026-11-07, 2026-11-15). Games wait for its kit. |
 
 Each skip is recorded in `loop.json` `no_game_ok` (Mass and Space only; the tool requires a Time and a Charge game).

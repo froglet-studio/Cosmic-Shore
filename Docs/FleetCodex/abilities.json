@@ -522,8 +522,8 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SPARROW_AFTERBURNER.md"
   },
   "Omni": {
-   "ability": "reloads its missiles",
-   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Missiles now reload by shooting prisms, not from crystals.",
+   "ability": "wards its elements for 8 seconds",
+   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Rockets reload by shooting prisms with the guns, not from crystals.",
    "trigger": "Pick up an omni crystal",
    "source": "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/VesselWardByCrystalEffectSO.cs"
   },
