@@ -10,6 +10,12 @@ namespace CosmicShore.Gameplay
     public abstract class VesselAnimation : MonoBehaviour
     {
         [SerializeField] public SkinnedMeshRenderer SkinnedMeshRenderer;
+
+        [Tooltip("The ENGINE material (EngineVesselMaterial). FlareEngine (the boost glow) brightens every slot " +
+                 "wearing it, on every renderer VesselCustomization paints and on the Skinned Mesh Renderer above, " +
+                 "whatever index Unity gave it. Empty: the boost lights nothing. Written into every hull by " +
+                 "Tools/Build/author_engine_flare_assets.py.")]
+        [SerializeField] Material _engineMaterial;
         [SerializeField] bool SaveNewPositions; // TODO: remove after all models have shape keys support
         [SerializeField] protected float brakeThreshold = .65f;
         [SerializeField] protected float lerpAmount = 2f;
@@ -45,6 +51,7 @@ namespace CosmicShore.Gameplay
 
             ResolveParts();
             AssignTransforms();
+            if (!_flareTargetsResolved) ResolveFlareTargets(vesselStatus?.Customization);
 
             _isInitialized = true;
 
@@ -532,35 +539,105 @@ namespace CosmicShore.Gameplay
         // getter clones every material and allocates an array per call, the clones are never destroyed, and
         // VesselTransformer calls FlareBody every frame while a velocity modifier decays. Get-modify-set on the
         // slot composes with the renderer's other per-index writers (VesselVisionShading's band, Echo Sight);
-        // never SetPropertyBlock(null), which erases them. Slots: 3 the engine, 0 the domain (the Squirrel's
-        // order); a renderer with fewer slots is left alone. A hull with its own flare (Scarab) overrides these.
+        // never SetPropertyBlock(null), which erases them. A hull with its own flare (Scarab) overrides these.
+        //
+        // The slots are found by MATERIAL IDENTITY, never by index: Unity orders an FBX's submeshes by the order
+        // its polygons first use each material, not by the FBX's material list (Docs/VesselModels/COLOR.md), so a
+        // fixed "3 is the engine, 0 is the domain" lit the glass or the domain on ten hulls and the whole body on
+        // most. The engine flare goes to every slot wearing _engineMaterial; the body flare to the domain slots
+        // VesselCustomization paints (VesselCustomization.GetDomainSlots), on every renderer it paints.
         static readonly int ColorMultiplierId = Shader.PropertyToID("_ColorMultiplier");
-        const int EngineFlareSlot = 3;
-        const int BodyFlareSlot = 0;
         MaterialPropertyBlock _flareBlock;
-        readonly List<Material> _flareSlots = new();
+        readonly List<FlareTarget> _flareTargets = new();
+        bool _flareTargetsResolved;
         float _engineFlare = 1f, _bodyFlare = 1f;
 
-        public virtual void FlareEngine() => ApplyFlare(EngineFlareSlot, 5f, ref _engineFlare);
-        public virtual void StopFlareEngine() => ApplyFlare(EngineFlareSlot, 1f, ref _engineFlare);
-        public virtual void FlareBody() => ApplyFlare(BodyFlareSlot, 5f, ref _bodyFlare);
-        public virtual void FlareBody(float amount) => ApplyFlare(BodyFlareSlot, 1f + amount * 4f, ref _bodyFlare);
-        public virtual void StopFlareBody() => ApplyFlare(BodyFlareSlot, 1f, ref _bodyFlare);
-
-        void ApplyFlare(int slot, float multiplier, ref float applied)
+        struct FlareTarget
         {
-            if (!SkinnedMeshRenderer) return;
+            public Renderer Renderer;
+            public int[] EngineSlots;
+            public int[] DomainSlots;
+        }
+
+        /// <summary>The engine material this hull's flare looks for. Internal for the tests and the prefab audit.</summary>
+        internal Material EngineMaterial
+        {
+            get => _engineMaterial;
+            set => _engineMaterial = value;
+        }
+
+        public virtual void FlareEngine() => ApplyFlare(engine: true, 5f, ref _engineFlare);
+        public virtual void StopFlareEngine() => ApplyFlare(engine: true, 1f, ref _engineFlare);
+        public virtual void FlareBody() => ApplyFlare(engine: false, 5f, ref _bodyFlare);
+        public virtual void FlareBody(float amount) => ApplyFlare(engine: false, 1f + amount * 4f, ref _bodyFlare);
+        public virtual void StopFlareBody() => ApplyFlare(engine: false, 1f, ref _bodyFlare);
+
+        /// <summary>
+        /// Resolves, once, which slots each flare writes: every renderer <paramref name="customization"/> paints (its
+        /// domain slots and the slots wearing the engine material), plus <see cref="SkinnedMeshRenderer"/> for its
+        /// engine slots when the customization does not paint it. Runs in <see cref="Initialize"/>, before
+        /// VesselCustomization's first paint: a hull on the slot-index paint (no domain identities named) gets its
+        /// materials cloned by <c>renderer.materials</c>, after which no slot is the engine asset any more. Never
+        /// re-run, for the same reason: a vessel swap re-runs Initialize on an already painted hull.
+        /// </summary>
+        internal void ResolveFlareTargets(VesselCustomization customization)
+        {
+            _flareTargetsResolved = true;
+            _flareTargets.Clear();
+
+            var renderers = new List<Renderer>();
+            var domainSlots = new List<int[]>();
+            if (customization) customization.GetDomainSlots(renderers, domainSlots);
+
+            for (int i = 0; i < renderers.Count; i++)
+                _flareTargets.Add(new FlareTarget
+                {
+                    Renderer = renderers[i],
+                    EngineSlots = EngineSlotsOf(renderers[i]),
+                    DomainSlots = domainSlots[i],
+                });
+
+            if (SkinnedMeshRenderer && !renderers.Contains(SkinnedMeshRenderer))
+                _flareTargets.Add(new FlareTarget
+                {
+                    Renderer = SkinnedMeshRenderer,
+                    EngineSlots = EngineSlotsOf(SkinnedMeshRenderer),
+                    DomainSlots = System.Array.Empty<int>(),
+                });
+        }
+
+        int[] EngineSlotsOf(Renderer renderer)
+        {
+            if (!_engineMaterial) return System.Array.Empty<int>();
+            var shared = renderer.sharedMaterials;
+            var slots = new List<int>();
+            for (int slot = 0; slot < shared.Length; slot++)
+                if (shared[slot] == _engineMaterial) slots.Add(slot);
+            return slots.ToArray();
+        }
+
+        void ApplyFlare(bool engine, float multiplier, ref float applied)
+        {
             // Quantized, and written only on a change: FlareBody arrives every frame with a decaying amount,
             // and 1/64 on a 1..5 multiplier is invisible.
             multiplier = Mathf.Round(multiplier * 64f) / 64f;
             if (Mathf.Approximately(multiplier, applied)) return;
-            SkinnedMeshRenderer.GetSharedMaterials(_flareSlots);
-            if (slot >= _flareSlots.Count) return;
+            if (!_flareTargetsResolved) return; // nothing bound yet: Initialize resolves the targets
             applied = multiplier;
             _flareBlock ??= new MaterialPropertyBlock();
-            SkinnedMeshRenderer.GetPropertyBlock(_flareBlock, slot);
-            _flareBlock.SetFloat(ColorMultiplierId, multiplier);
-            SkinnedMeshRenderer.SetPropertyBlock(_flareBlock, slot);
+
+            for (int t = 0; t < _flareTargets.Count; t++)
+            {
+                var target = _flareTargets[t];
+                if (!target.Renderer) continue;
+                var slots = engine ? target.EngineSlots : target.DomainSlots;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    target.Renderer.GetPropertyBlock(_flareBlock, slots[i]);
+                    _flareBlock.SetFloat(ColorMultiplierId, multiplier);
+                    target.Renderer.SetPropertyBlock(_flareBlock, slots[i]);
+                }
+            }
         }
 
 

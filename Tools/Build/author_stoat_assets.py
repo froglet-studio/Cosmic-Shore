@@ -431,6 +431,7 @@ def animation_block() -> str:
         "  m_Name: \n"
         "  m_EditorClassIdentifier: \n"
         "  SkinnedMeshRenderer: {fileID: 0}\n"
+        "  _engineMaterial: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}\n"  # author_engine_flare_assets.py
         "  SaveNewPositions: 1\n"
         "  brakeThreshold: 0.65\n"
         "  lerpAmount: 2\n"

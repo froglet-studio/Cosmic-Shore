@@ -213,9 +213,9 @@ namespace CosmicShore.Editor
 
             var animation = prefab.GetComponent<VesselAnimation>();
             if (animation && !animation.SkinnedMeshRenderer)
-                report.AppendLine("      OPTIONAL: VesselAnimation.SkinnedMeshRenderer is empty, so FlareEngine/"
-                                  + "FlareBody do nothing on this vessel; the rig finally supplies one "
-                                  + "(FlareEngine indexes material slot 3).");
+                report.AppendLine("      OPTIONAL: VesselAnimation.SkinnedMeshRenderer is empty, so FlareEngine "
+                                  + "reaches only the renderers VesselCustomization paints; the rig finally supplies one "
+                                  + "(the flares find their slots by material: the Engine material and the domain slots).");
         }
 
         static string Components(GameObject go) =>

@@ -79,8 +79,19 @@ Not changed:
   (`Grizzly.fbx`, `Docs/VesselModels/Grizzly.md`) replaced the wedge's part renderers: its Engine slot remaps to
   `EngineVesselMaterial`, so no Lime is left on the hull.
 - **Serpent's Lime** sits on the inactive `serpent.fbx` vestige, which nothing draws.
-- **Dolphin, Sparrow and Serpent** have no engine slot (three materials), so they show no ember until their
-  models gain one.
+- ~~**Dolphin, Sparrow and Serpent** have no engine slot (three materials)~~. Corrected 2026-12-02: they have one
+  (1-2 % of the polygons: `N.001`, `Engine`, `Engine`), as do the Goby and the Squirrel, but their `.meta` never
+  remapped it, so it wore the FBX's embedded colour, outside the colour set. All five now remap it by name to
+  `EngineVesselMaterial`, and the Goby's copied `m_Materials.Array.data[3]` override (the Squirrel's index, which is the
+  Goby's Window) is gone, so the Goby's glass is glass again.
+
+### The flares find their slots by material (2026-12-02)
+
+`VesselAnimation.FlareEngine` (the boost glow) brightens every slot wearing `EngineVesselMaterial`, and `FlareBody` (a
+shove's decaying glow) the domain slots `VesselCustomization` paints, on every renderer it paints. They used to brighten
+slot 3 and slot 0, which in Unity's first-use order is the glass or the domain on ten hulls and the body on most.
+`Tools/Build/author_engine_flare_assets.py --check` (a `/ship` gate) keeps every hull's `_engineMaterial` wired and
+every vessel model's engine remapped by name; `VesselFlareSlotTests` holds the runtime half.
 
 ## 4. Cards, hangar previews, advertisements
 

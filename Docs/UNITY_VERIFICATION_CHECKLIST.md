@@ -28741,3 +28741,21 @@ Reference compile: 0 errors in the changed file. Not run in Unity (cloud session
 - [ ] Open a toy without picking a row: Navigate is still lit and does the same.
 - [ ] Spawn Matrix: spawn a creature, press Navigate. You arrive facing the creature with its arrow, as before.
 - [ ] After flying, return to the menu: the Toy Box is not left open over the home screen.
+
+## The boost glow lights the engine, the shove glow the domain stripes (2026-12-02, cece/serene-edison-fl5tz1)
+
+`VesselAnimation` used to flare material slot 3 as the engine and slot 0 as the domain. Unity orders a model's slots by
+first polygon use, so boost lit the glass or the domain on ten hulls, and every decaying velocity modifier brightened the
+whole body on most. The flares now find their slots by material: `FlareEngine` every slot wearing `EngineVesselMaterial`
+(`_engineMaterial`, wired on every hull by `Tools/Build/author_engine_flare_assets.py`), `FlareBody` the domain slots
+`VesselCustomization` paints, on every renderer it paints (the Wrasse's animated mesh is the hidden Sparrow model, so
+before this its glow was never visible). The Goby, Squirrel, Sparrow, Serpent and Dolphin models now remap their engine
+polygons to `EngineVesselMaterial` by name; the Goby's copied `data[3]` override, which put the engine material on its
+glass, is removed. Reference compile: 0 errors in the changed files (31 elsewhere, from UGS packages the cloud proxy
+could not fetch). Not run in Unity (cloud session): `VesselFlareSlotTests` has not been run.
+- [ ] Run the edit-mode tests `VesselFlareSlotTests` (six tests): all pass.
+- [ ] Toy Box, Goby: boost. The engine pods and frames glow (about five times brighter); the canopy glass does not change. At rest the glass reads as glass (Screen), not as the engine colour.
+- [ ] Toy Box, Wrasse: boost. The engine parts of the drawn hull glow; nothing else brightens. Before this, nothing visible glowed.
+- [ ] Either hull: take a shove (a velocity modifier, e.g. a prism hit or a bounce). Only the team-colour stripes flash and fade; the base hull stays dark.
+- [ ] Sparrow, Serpent, Dolphin: boost. A small engine area glows (1-2 % of the hull); it used to glow on the glass or not at all.
+- [ ] Squirrel: boost looks as before (its engine was already slot 3).

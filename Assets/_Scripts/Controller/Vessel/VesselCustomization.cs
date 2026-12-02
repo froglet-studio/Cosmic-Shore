@@ -99,6 +99,46 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Every renderer this component paints, and for each the material slots wearing the DOMAIN colour, by the
+        /// same rule <see cref="ApplyShipMaterial"/> paints them: the slots resolved from
+        /// <see cref="DomainReplacesMaterials"/> when it names any (cached once, so this answers the same before and
+        /// after a paint), otherwise <c>ShipHelper.ApplyShipMaterial</c>'s index rule (a skinned mesh's slot 0, a mesh
+        /// renderer's <see cref="DomainMaterialSlot"/>, clamped). <see cref="VesselAnimation"/>'s body flare brightens
+        /// these slots, so the boost glow lands on the domain stripes and nowhere else. Safe before
+        /// <see cref="Initialize"/>: it resolves the model geometries and the domain slots the way the first paint would.
+        /// Allocates; call it once and keep the answer.
+        /// </summary>
+        public void GetDomainSlots(List<Renderer> renderers, List<int[]> slots)
+        {
+            renderers.Clear();
+            slots.Clear();
+            if (_shipGeometries == null) return;
+
+            ResolveModelGeometries();
+            bool byIdentity = HasDomainMaterialIdentities();
+            if (byIdentity && _domainSlots == null) ResolveDomainSlots();
+
+            for (int i = 0; i < _shipGeometries.Count; i++)
+            {
+                var geometry = _shipGeometries[i];
+                var renderer = geometry ? geometry.GetComponent<Renderer>() : null;
+                if (!renderer) continue;
+
+                int[] domain;
+                if (byIdentity)
+                    domain = i < _domainSlots.Length ? _domainSlots[i] : System.Array.Empty<int>();
+                else
+                {
+                    int count = renderer.sharedMaterials.Length;
+                    domain = count == 0 ? System.Array.Empty<int>()
+                        : new[] { renderer is SkinnedMeshRenderer ? 0 : Mathf.Clamp(_domainMaterialSlot, 0, count - 1) };
+                }
+                renderers.Add(renderer);
+                slots.Add(domain);
+            }
+        }
+
+        /// <summary>
         /// A ship geometry with no Renderer of its own stands for the model nested under it: the
         /// Butterfly's <c>Hull</c> holds Butterfly.fbx, whose SkinnedMeshRenderer cannot be wired
         /// by fileID before Unity imports the model (asset-surgery: FBX sub-object ids are not

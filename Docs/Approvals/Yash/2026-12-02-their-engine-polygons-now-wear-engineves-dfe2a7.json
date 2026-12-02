@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-02-their-engine-polygons-now-wear-engineves-dfe2a7",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-02T17:07:46+00:00",
+  "area": "the Sparrow, Squirrel and Dolphin models",
+  "summary": "Their engine polygons now wear EngineVesselMaterial through a by-name remap in the model .meta (SparrowModel1 'Engine', dolphin 'N.001', Squirrel 'Engine'); they wore the FBX's embedded colour. The Squirrel's m_Materials data[3] engine override is removed as redundant (same look). The boost glow now finds these slots by material, not slot 3.",
+  "why": "Unity orders slots by first polygon use, so the fixed slot-3 flare lit the glass; an embedded colour is outside the colour set (LOCKED). The Sparrow's and Dolphin's 1-2 % engine area now has the fleet's engine look and glows on boost.",
+  "branch": "cece/serene-edison-fl5tz1",
+  "commit": "b6cdfccd6",
+  "paths": [
+    "Assets/_Models/Vessel Models/SparrowModel1.fbx.meta",
+    "Assets/_Models/Vessel Models/SquirrelVessel_CosmicShoresTest1.fbx.meta",
+    "Assets/_Models/Vessel Models/dolphin_shapekey_with_animations.fbx.meta",
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab"
+  ],
+  "loop": {
+    "vessels": [
+      "Sparrow",
+      "Squirrel",
+      "Dolphin"
+    ]
+  }
+}

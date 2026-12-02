@@ -748,6 +748,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkinnedMeshRenderer: {fileID: 7600425915573274353}
+  _engineMaterial: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
   SaveNewPositions: 1
   brakeThreshold: 0.65
   lerpAmount: 2
@@ -2280,11 +2281,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: f5a1f1d453134cc4193ba1adbdd49d7a, type: 2}
-    - target: {fileID: 2144674613060260969, guid: f3abfc0c83d0426a9490ef4874ce9320,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
     - target: {fileID: 2144674613060260969, guid: f3abfc0c83d0426a9490ef4874ce9320,
         type: 3}
       propertyPath: 'm_BlendShapeWeights.Array.data[0]'

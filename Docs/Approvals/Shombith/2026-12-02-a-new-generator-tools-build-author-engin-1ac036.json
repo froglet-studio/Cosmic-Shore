@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-02-a-new-generator-tools-build-author-engin-1ac036",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-02T17:07:46+00:00",
+  "area": "the /ship gates",
+  "summary": "A new generator, Tools/Build/author_engine_flare_assets.py, joins the gates through the author_*_assets.py glob (no edit to ship_gates.py): --check fails when a hull's VesselAnimation does not name EngineVesselMaterial or a vessel model places its engine by index instead of by name. About 3 s; --self-test included.",
+  "why": "The boost glow now finds its slots by material identity, which needs every hull wired; the gate keeps a new hull from shipping with a dark boost.",
+  "branch": "cece/serene-edison-fl5tz1",
+  "commit": "b6cdfccd6",
+  "paths": [
+    "Tools/Build/author_engine_flare_assets.py"
+  ]
+}

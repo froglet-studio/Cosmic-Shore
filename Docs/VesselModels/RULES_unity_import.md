@@ -85,8 +85,11 @@ a 4-decimal match, so the collider was fitted to THIS mesh at THIS import scale)
   Urchin `[GreenAccent]`, slot 1, 13 geometries; Squirrel / Sparrow `[]`, slot 1 (so slot 0 of the SMR); Manta / Serpent /
   Rhino: field absent (default 1), `[]`; Manta's 7 `_shipGeometries` are bone GOs with no renderer → never painted
   (`Manta.md:28`).
-- `VesselAnimation.FlareEngine` = `SkinnedMeshRenderer.materials[3]`, `FlareBody` = `materials[0]`
-  (`VesselAnimation.cs:527-548`): slot 3 must be the engine, slot 0 the domain/accent.
+- `VesselAnimation.FlareEngine` brightens every slot wearing `EngineVesselMaterial` (`_engineMaterial`), `FlareBody` the
+  domain slots `VesselCustomization.GetDomainSlots` resolves, on every renderer the customization paints (2026-12-02; it
+  was `materials[3]` and `materials[0]`, which lit the glass on ten hulls). So the slot ORDER no longer matters to the
+  flares, but the engine-role material (`Engine`, `N`, `N.005`) must be remapped BY NAME in the model's `.meta`, never
+  placed by an `m_Materials.Array.data[i]` override: `Tools/Build/author_engine_flare_assets.py --check` holds both.
 - Measured slot order per file (probe `material slots (ByPolygon)`): Squirrel `Domain 1804, Body 4400, Window 186, Engine 440`;
   SparrowModel1 `Body 11216, Domain 1384, Engine 192, Window 200`; SerpentExport `Body 2032, Engine 144, Window 80, Domain 2030`;
   Dolphin `accent.001 3078, BASE.001 7492, windsheild.001 10, N.001 533`; Manta/mantis `accent 174, BASE 2057, windsheild 38,

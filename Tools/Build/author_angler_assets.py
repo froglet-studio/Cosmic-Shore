@@ -276,6 +276,7 @@ def animation_block() -> str:
     C# initializers, its hullVisual the AnglerHull."""
     return (S.mb_header(ANIMATION_ID, ROOT_GO, SCRIPT["AnglerAnimation"]) +
             "  SkinnedMeshRenderer: {fileID: 0}\n"
+            "  _engineMaterial: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}\n"  # author_engine_flare_assets.py
             "  SaveNewPositions: 1\n"
             "  brakeThreshold: 0.65\n"
             "  lerpAmount: 2\n"
