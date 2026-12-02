@@ -65,6 +65,22 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B54: the lobby read pacer also spaces our reads from the SDK's own (`fix/mp-b54-sdk-reads-paced`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, TESTS RUN OUTSIDE UNITY, NOT PLAYED
+
+One party read was refused (429) on the host 10 s after the guest left in `belac+yskha-20261201_224501`. The Sessions
+SDK reads a session 2 s after each create / join, and re-reads a lobby when a pushed change skips a version; neither
+passed `LobbyReadPacer`. A create / join that returns a session now reserves the slot for the SDK's refresh (our next
+read no sooner than 3.05 s after it), and every `ISession.Changed` of the presence lobby and the party session claims
+the slot. The refresh's two rate-limit warnings name the last SDK lobby activity.
+**Proven without the editor:** compiled with Unity 6000.3.17f1's Roslyn against B:'s `.rsp` (0 errors); the pacer
+tests of `PartyRefreshRecoveryTests` (7) and `EverySessionWeRead_TellsThePacerWhenItChanges` (2) pass under Unity's
+Mono via a reflection runner; with both fixes switched off four fail (negative control). Not run outside Unity:
+`EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it reads `Application.dataPath`). **Not run:** `unity
+recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `PartyRefreshRecoveryTests` all pass.
+- [ ] Two players idle 5 min in the menu (START_HERE §5.2 row 8): `net_logs.py show` gives `429s 0` on both.
+- [ ] A guest leaves the party, re-hosts, and joins again; then a match and a return: `429s 0` on both. If one appears, its warning ends with `(last SDK lobby activity N.Ns ago)`; send the log.
+- [ ] A join still seats the guest in about the time it did (5-7 s after JOIN); the guest's row shows "in party" on the host within a few seconds.
 ### 🔴 B53: the host takes a guest's vessel back before it despawns it at a scene change (`fix/mp-b53-scene-exit-despawn`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, TESTS RUN OUTSIDE UNITY, NOT PLAYED
 
 The host logged `[Deferred OnSpawn] ... NetworkVariableDeltaMessage associated with id (N)` 10 s after every launch and
