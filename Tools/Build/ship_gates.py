@@ -76,6 +76,10 @@ STATIC = [
     ('colour_trace_self_test', 'Tools/Build/colour_trace.py', ['--self-test']),
     ('colour_grade', 'Tools/Build/colour_grade.py', ['--check']),
     ('colour_grade_self_test', 'Tools/Build/colour_grade.py', ['--self-test']),
+    # A vessel is mostly its base material, the domain racing stripes (Garrett, 2026-12-02): every hull's team colour
+    # lands on its domain slot, read in Unity's first-use submesh order, and covers at most 30 % of it.
+    ('domain_share', 'Tools/Build/vessel_model/domain_share.py', ['--check']),
+    ('domain_share_self_test', 'Tools/Build/vessel_model/domain_share.py', ['--self-test']),
     # Every element flower is one petal sprite turned five times about its centre, so the sprite carries the layout:
     # the apex points INTO the centre, full size, matching ElementPetalGeometry's outline (Garrett, 2026-11-22, after
     # mass_petal.png sat flipped and shrunk for four weeks).

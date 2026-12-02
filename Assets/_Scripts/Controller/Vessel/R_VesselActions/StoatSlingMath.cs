@@ -145,6 +145,128 @@ namespace CosmicShore.Gameplay
         public static float SwingRate(float speed, float distance, float maxDegreesPerSecond) =>
             Mathf.Min(Mathf.Max(0f, speed) / Mathf.Max(1f, distance) * Mathf.Rad2Deg, Mathf.Max(0f, maxDegreesPerSecond));
 
+        // ------------------------------------------------------------------ the pair (Yash, 2026-12-03: both triggers, two holes)
+
+        /// <summary>One hole's part in a swing: what <see cref="SwingWants"/> and <see cref="SwingStep"/> read and advance.</summary>
+        public struct SwingPull
+        {
+            /// <summary>This hole is turning the hull (it was passed beside, inside its reach).</summary>
+            public bool Pulling;
+            /// <summary>Its turn axis, fixed when it started (<see cref="SwingAxis"/>).</summary>
+            public Vector3 Axis;
+            /// <summary>The hull's distance from it now, world units.</summary>
+            public float Distance;
+            /// <summary>The angle it would turn the hull with no other hole pulling (the stick's, <see cref="SwingTurnDegrees"/>).</summary>
+            public float AloneDegrees;
+            /// <summary>The angle it pulls for in this pass (<see cref="SwingWants"/> writes it).</summary>
+            public float Want;
+            /// <summary>Its own pull so far, degrees. With one hole this is the angle the hull has turned.</summary>
+            public float Turned;
+        }
+
+        /// <summary>A hole's pull on the heading, degrees a second, before the cap: the hull's speed over its distance from the
+        /// hole (ω = v / d).</summary>
+        public static float SwingPullRate(float speed, float distance) => Mathf.Max(0f, speed) / Mathf.Max(1f, distance) * Mathf.Rad2Deg;
+
+        /// <summary>What every pull is scaled by so the strongest is never past <paramref name="maxDegreesPerSecond"/>. One hole:
+        /// its pull becomes <see cref="SwingRate"/>. Two: both shrink together, so the nearer hole still wins by the same share
+        /// (capping each alone would make every pass between two close holes a dead straight line).</summary>
+        public static float PullScale(float strongestPull, float maxDegreesPerSecond)
+        {
+            float cap = Mathf.Max(0f, maxDegreesPerSecond);
+            return strongestPull > cap && strongestPull > 1e-6f ? cap / strongestPull : 1f;
+        }
+
+        /// <summary>How evenly two pulls match, 0..1: the weaker over the stronger. 0 with one hole pulling.</summary>
+        public static float PairBalance01(float pullA, float pullB)
+        {
+            float strong = Mathf.Max(pullA, pullB);
+            return strong > 1e-6f ? Mathf.Clamp01(Mathf.Min(pullA, pullB) / strong) : 0f;
+        }
+
+        /// <summary>The angle a hole pulls for. Alone it is the stick's (<paramref name="aloneDegrees"/>). As a second hole's
+        /// pull comes to match it (<paramref name="balance01"/>) it goes to the middle of <paramref name="minDegrees"/> and
+        /// <paramref name="maxDegrees"/>: a stick cannot lean toward two holes on opposite sides, so in a pair it only flies
+        /// the hull.</summary>
+        public static float PairPullDegrees(float aloneDegrees, float minDegrees, float maxDegrees, float balance01) =>
+            Mathf.Lerp(aloneDegrees, 0.5f * (minDegrees + maxDegrees), Mathf.Clamp01(balance01));
+
+        /// <summary>The share of the holes' pull that cancelled, 0..1: 1 − the turn the hull actually made over the pull the
+        /// holes spent. One hole: 0. Through the exact middle of two level holes: 1.</summary>
+        public static float PairCancel01(float netDegrees, float pulledDegrees) =>
+            pulledDegrees > 1e-4f ? Mathf.Clamp01(1f - Mathf.Abs(netDegrees) / pulledDegrees) : 0f;
+
+        /// <summary>The ASSIST, off at 0 (Yash, 2026-12-03: "for now, let's try making it pure raw"). It widens the centre: a
+        /// cancelled share of 1 − <paramref name="assist01"/> or more counts as a full one. 0 returns the share unchanged.</summary>
+        public static float PairCentre01(float cancel01, float assist01) =>
+            Mathf.Clamp01(Mathf.Clamp01(cancel01) / (1f - Mathf.Clamp(assist01, 0f, 0.95f)));
+
+        /// <summary>What the assist scales the hull's turn by, so a pass inside the widened centre flies straight. 1 with the
+        /// assist at 0.</summary>
+        public static float PairTurnScale(float cancel01, float assist01)
+        {
+            float c = Mathf.Clamp01(cancel01);
+            return assist01 <= 0f || c >= 0.9999f ? 1f : (1f - PairCentre01(c, assist01)) / (1f - c);
+        }
+
+        /// <summary>How close a pair pass was, 0..1: each hole's mean pull over the cap. A fast pass between two near holes pulls
+        /// at the cap (1); a slow one, or one between holes laid far apart, pulls less.</summary>
+        public static float PairClose01(float pulledDegrees, float seconds, float maxDegreesPerSecond) =>
+            seconds > 1e-5f && maxDegreesPerSecond > 0f ? Mathf.Clamp01(0.5f * pulledDegrees / (maxDegreesPerSecond * seconds)) : 0f;
+
+        /// <summary>The forward push a pass has earned, 0..1: the cancelled share (with the assist's wider centre) × how close
+        /// it was. 0 for one hole.</summary>
+        public static float PairPush01(float cancel01, float close01, float assist01) =>
+            PairCentre01(cancel01, assist01) * Mathf.Clamp01(close01);
+
+        /// <summary>The flight clock a pass throws you at: the swing's <paramref name="clock"/> raised by
+        /// <paramref name="flingShare"/> × the push, never past <paramref name="capShare"/> × it. One hole (push 0): the
+        /// swing's own clock, as before.</summary>
+        public static float PairFlingClock(float clock, float push01, float flingShare, float capShare) =>
+            Mathf.Max(1f, clock) * Mathf.Min(1f + Mathf.Max(0f, flingShare) * Mathf.Clamp01(push01), Mathf.Max(1f, capShare));
+
+        /// <summary>A laid hole that is not turning the hull collapses <paramref name="releaseSeconds"/> after its trigger is let
+        /// go, or at <paramref name="maxSeconds"/> of age with the trigger still held. One that is turning the hull stays until
+        /// it lets the hull go.</summary>
+        public static bool HoleCollapses(bool held, float sinceRelease, float releaseSeconds, float age, float maxSeconds, bool pulling) =>
+            !pulling && (age >= maxSeconds || (!held && sinceRelease >= Mathf.Max(0f, releaseSeconds)));
+
+        /// <summary>The angle each hole pulls for this frame (<see cref="SwingPull.Want"/>), from how evenly the two pull now.</summary>
+        public static void SwingWants(ref SwingPull a, ref SwingPull b, float speed, float minDegrees, float maxDegrees)
+        {
+            float balance = PairBalance01(a.Pulling ? SwingPullRate(speed, a.Distance) : 0f, b.Pulling ? SwingPullRate(speed, b.Distance) : 0f);
+            a.Want = PairPullDegrees(a.AloneDegrees, minDegrees, maxDegrees, balance);
+            b.Want = PairPullDegrees(b.AloneDegrees, minDegrees, maxDegrees, balance);
+        }
+
+        /// <summary>This hole has pulled the angle it pulls for: the pass ends, and every pulling hole lets go with it.</summary>
+        public static bool PulledOut(in SwingPull pull) => pull.Pulling && pull.Turned >= pull.Want;
+
+        /// <summary>
+        /// One frame of a swing. Each pulling hole turns the nose toward itself by its own share (ω = v / d, the strongest
+        /// capped at <paramref name="maxDegreesPerSecond"/>, <see cref="PullScale"/>), up to the angle it pulls for. Returns the
+        /// hull's turn this frame as axis × degrees: the sum. One hole: its step about its axis, exactly the single swing. Two
+        /// on opposite sides: they cancel on the middle line and the nearer wins off it. <paramref name="pulled"/> is the
+        /// degrees the holes spent (the sum of both steps), for <see cref="PairCancel01"/>.
+        /// </summary>
+        public static Vector3 SwingStep(ref SwingPull a, ref SwingPull b, float speed, float maxDegreesPerSecond, float assist01,
+            float dt, out float pulled)
+        {
+            float pa = a.Pulling ? SwingPullRate(speed, a.Distance) : 0f;
+            float pb = b.Pulling ? SwingPullRate(speed, b.Distance) : 0f;
+            float scale = PullScale(Mathf.Max(pa, pb), maxDegreesPerSecond) * Mathf.Max(0f, dt);
+            float sa = a.Pulling ? Mathf.Min(pa * scale, Mathf.Max(0f, a.Want - a.Turned)) : 0f;
+            float sb = b.Pulling ? Mathf.Min(pb * scale, Mathf.Max(0f, b.Want - b.Turned)) : 0f;
+            a.Turned += sa;
+            b.Turned += sb;
+            pulled = sa + sb;
+            var net = a.Axis * sa + b.Axis * sb;
+            if (assist01 > 0f && pulled > 1e-6f) net *= PairTurnScale(PairCancel01(net.magnitude, pulled), assist01);
+            float cap = Mathf.Max(0f, maxDegreesPerSecond) * Mathf.Max(0f, dt);
+            float turn = net.magnitude;
+            return turn > cap && turn > 1e-8f ? net * (cap / turn) : net;
+        }
+
         /// <summary>The autopilot lets the swing throw it once it has turned at least <paramref name="minDegrees"/> and either faces
         /// its target (within <paramref name="faceDegrees"/>) or has its target no longer on the swing's side
         /// (<paramref name="targetOnTurnSide"/> false: turning on would turn it away - a press for the warp alone), or once it has

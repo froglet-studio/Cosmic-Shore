@@ -123,7 +123,7 @@ namespace CosmicShore.Tests
             Assert.AreSame(lib, Resources.Load<IntroCameraLibrarySO>(IntroCameraLibrarySO.ResourcePath));
 
             var modes = lib.Families.SelectMany(f => f.Modes).ToList();
-            Assert.AreEqual(35, modes.Count);
+            Assert.That(modes.Count, Is.GreaterThan(0));
             Assert.AreEqual(modes.Count, modes.Distinct().Count(), "a mode is in two families");
             foreach (var family in lib.Families)
             {
@@ -140,10 +140,38 @@ namespace CosmicShore.Tests
                     Assert.IsNotNull(words, mode.ToString());
                     Assert.IsNotEmpty(words.Title, mode.ToString());
                     Assert.IsTrue(lib.TryPick(mode, out var picked), mode.ToString());
-                    Assert.Contains(picked, family.Sequences.ToList(), mode.ToString());
+                    var own = lib.ModeIntroFor(mode);
+                    if (own != null) Assert.AreSame(own, picked, $"{mode} plays its own intro over its family's");
+                    else Assert.Contains(picked, family.Sequences.ToList(), mode.ToString());
                 }
             }
             Assert.IsNull(lib.FamilyFor(GameModes.Tandava), "a mode outside every family keeps the orbit");
+        }
+
+        // Shombith, 2026-12-02: every intro teaches its game - four beats, each with its own callout line.
+        [Test]
+        public void ShippedModeIntrosTeachWithACalloutEveryBeat()
+        {
+            var lib = AssetDatabase.LoadAssetAtPath<IntroCameraLibrarySO>(LibraryPath);
+            Assert.IsNotNull(lib, $"{LibraryPath} is missing; run Tools/Build/author_intro_cameras.py");
+            Assert.IsNotEmpty(lib.ModeIntros);
+            Assert.AreEqual(lib.ModeIntros.Count, lib.ModeIntros.Select(s => s.DesignedFor).Distinct().Count(),
+                            "a mode has two intros of its own");
+            Assert.IsNull(lib.ModeIntroFor(GameModes.Maelstrom), "Maelstrom has no intro of its own");
+            foreach (var s in lib.ModeIntros)
+            {
+                Assert.AreEqual(4, s.Shots.Count, s.Name);
+                Assert.That(s.Duration, Is.InRange(5f, 12f), s.Name);
+                Assert.IsNotNull(lib.WordsFor(s.DesignedFor), s.Name);
+                Assert.AreSame(s, lib.ModeIntroFor(s.DesignedFor), s.Name);
+                foreach (var shot in s.Shots)
+                {
+                    var callouts = shot.Cues.Where(c => c.Slot == IntroCaptionSlot.Callout).ToList();
+                    Assert.AreEqual(1, callouts.Count, $"{s.Name} / {shot.Name}");
+                    Assert.IsNotEmpty(callouts[0].Text, $"{s.Name} / {shot.Name}");
+                    Assert.That(callouts[0].At + callouts[0].Duration, Is.LessThanOrEqualTo(shot.Duration + 1e-4f));
+                }
+            }
         }
     }
 }

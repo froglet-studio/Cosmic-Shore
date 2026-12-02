@@ -523,6 +523,216 @@ namespace CosmicShore.Tests
                 "Slingshot's Stoat AI copy is missing");
         }
 
+        // ------------------------------------------------------------------ the pair (Yash, 2026-12-03: "if we press both LT and RT,
+        // then spawn two black holes ... maneuver towards the middle of those two black holes, and that will pull us faster and
+        // then shoot us forward more faster"; "for now, let's try making it pure raw")
+
+        struct Pass
+        {
+            public float Yaw;       // the hull's heading change, degrees: + right, - left
+            public float Cancel;    // StoatSlingMath.PairCancel01 over the pass
+            public float Push;      // StoatSlingMath.PairPush01 at the throw
+            public float Clock;     // StoatSlingMath.PairFlingClock from a swing clock of 2
+            public bool Flung;
+        }
+
+        /// <summary>The executor's loop (StepSwing / StepPull) on a hull flying +z at 150 u/s from x = <paramref name="offset"/>:
+        /// LT's hole at (-35, 150), RT's at (+35, 150 + <paramref name="rightLag"/>) - laid that much later. Shipped numbers.</summary>
+        static Pass Fly(float offset, float rightLag = 0f, bool left = true, bool right = true, float assist = 0f, float stickX = 0f)
+        {
+            const float speed = 150f, reach = 55f, catchDeg = 40f, min = 15f, max = 90f, rate = 150f, dt = 1f / 240f;
+            var holes = new[] { new Vector3(-35f, 0f, 150f), new Vector3(35f, 0f, 150f + rightLag) };
+            var up = new[] { left, right };
+            var pulls = new StoatSlingMath.SwingPull[2];
+            var pos = new Vector3(offset, 0f, 0f);
+            var fwd = Vector3.forward;
+            var net = Vector3.zero;
+            float pulled = 0f, seconds = 0f;
+            var pass = new Pass();
+            for (int frame = 0; frame < 2400; frame++)
+            {
+                var hullRight = Vector3.Cross(Vector3.up, fwd).normalized;
+                for (int i = 0; i < 2; i++)
+                {
+                    if (!up[i]) continue;
+                    var toHole = holes[i] - pos;
+                    pulls[i].Distance = toHole.magnitude;
+                    pulls[i].AloneDegrees = StoatSlingMath.SwingTurnDegrees(stickX, 0f, Vector3.Dot(toHole, hullRight), toHole.y, min, max);
+                    if (!pulls[i].Pulling && StoatSlingMath.SwingStarts(pos, fwd, holes[i], reach, catchDeg))
+                    {
+                        pulls[i].Pulling = true;
+                        pulls[i].Axis = StoatSlingMath.SwingAxis(fwd, toHole, Vector3.up);
+                    }
+                }
+                if (pulls[0].Pulling || pulls[1].Pulling)
+                {
+                    StoatSlingMath.SwingWants(ref pulls[0], ref pulls[1], speed, min, max);
+                    if (StoatSlingMath.PulledOut(pulls[0]) || StoatSlingMath.PulledOut(pulls[1])) { pass.Flung = true; break; }
+                    var step = StoatSlingMath.SwingStep(ref pulls[0], ref pulls[1], speed, rate, assist, dt, out float spent);
+                    if (step.sqrMagnitude > 1e-12f) fwd = Quaternion.AngleAxis(step.magnitude, step.normalized) * fwd;
+                    net += step;
+                    pulled += spent;
+                    seconds += dt;
+                }
+                pos += fwd * (speed * dt);
+            }
+            pass.Yaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
+            pass.Cancel = StoatSlingMath.PairCancel01(net.magnitude, pulled);
+            pass.Push = StoatSlingMath.PairPush01(pass.Cancel, StoatSlingMath.PairClose01(pulled, seconds, rate), assist);
+            pass.Clock = StoatSlingMath.PairFlingClock(2f, pass.Push, 0.3f, 1.6f);
+            return pass;
+        }
+
+        [Test]
+        public void OneHole_SwingsExactlyAsBefore()
+        {
+            // One hole pulling: the step is the single swing's (SwingRate x dt about its axis, up to the stick's angle).
+            var hole = new StoatSlingMath.SwingPull { Pulling = true, Axis = Vector3.up, Distance = 35f, AloneDegrees = 52.5f };
+            var none = new StoatSlingMath.SwingPull();
+            StoatSlingMath.SwingWants(ref hole, ref none, 60f, 15f, 90f);
+            Assert.AreEqual(52.5f, hole.Want, 1e-4f, "alone, the stick's angle");
+            var step = StoatSlingMath.SwingStep(ref hole, ref none, 60f, 150f, 0f, 0.02f, out float pulled);
+            float single = StoatSlingMath.SwingRate(60f, 35f, 150f) * 0.02f;
+            Assert.AreEqual(single, step.magnitude, 1e-4f);
+            Assert.AreEqual(single, pulled, 1e-4f);
+            Assert.Less(Vector3.Angle(step, Vector3.up), 0.01f, "about its own axis");
+            hole.Turned = 0f;
+            Assert.AreEqual(150f * 0.02f, StoatSlingMath.SwingStep(ref hole, ref none, 188f, 150f, 0f, 0.02f, out _).magnitude, 1e-4f, "capped");
+            hole.Turned = 52f;
+            Assert.AreEqual(0.5f, StoatSlingMath.SwingStep(ref hole, ref none, 188f, 150f, 0f, 0.02f, out _).magnitude, 1e-3f, "never past its angle");
+            Assert.IsTrue(StoatSlingMath.PulledOut(hole));
+
+            // LT alone turns you left, RT alone right, by the stick's angle at rest; no forward push, the swing's own clock.
+            var lt = Fly(0f, right: false);
+            var rt = Fly(0f, left: false);
+            Assert.IsTrue(lt.Flung && rt.Flung);
+            Assert.AreEqual(-52.5f, lt.Yaw, 1f, "LT: left, the middle angle");
+            Assert.AreEqual(52.5f, rt.Yaw, 1f, "RT: right");
+            Assert.AreEqual(0f, lt.Push, 1e-3f);
+            Assert.AreEqual(2f, lt.Clock, 1e-3f, "one hole: the swing's clock, nothing added");
+            Assert.AreEqual(-90f, Fly(0f, right: false, stickX: -1f).Yaw, 1f, "the stick still picks a single swing's angle");
+        }
+
+        [Test]
+        public void Pair_ThroughTheMiddle_NoTurn_TheFullForwardPush()
+        {
+            var mid = Fly(0f);
+            Assert.IsTrue(mid.Flung);
+            Assert.AreEqual(0f, mid.Yaw, 0.05f, "the two pulls cancel");
+            Assert.AreEqual(1f, mid.Cancel, 0.01f);
+            Assert.AreEqual(1f, mid.Push, 0.02f);
+            Assert.AreEqual(2.6f, mid.Clock, 0.02f, "thrown 30% faster than a single swing's clock");
+            Assert.Greater(mid.Clock, Fly(0f, right: false).Clock);
+            // The stick cannot lean toward both: on the middle line it does not shorten or lengthen the pass.
+            Assert.AreEqual(0f, Fly(0f, stickX: 1f).Yaw, 0.05f);
+            Assert.AreEqual(1f, Fly(0f, stickX: 1f).Push, 0.02f);
+        }
+
+        [Test]
+        public void Pair_LeftOfTheMiddleTurnsLeft_RightTurnsRight_AndItIsContinuous()
+        {
+            Assert.Less(Fly(-5f).Yaw, -1f, "a little left of the middle: turned left");
+            Assert.Greater(Fly(5f).Yaw, 1f, "a little right: turned right");
+            Assert.AreEqual(Fly(-5f).Yaw, -Fly(5f).Yaw, 0.05f, "mirrored");
+            // Raw: no flat band round the middle (the smallest offset already turns), and no jump across it.
+            Assert.Greater(Fly(0.5f).Yaw, 0.05f);
+            Assert.Less(Fly(0.5f).Yaw, 3f);
+            float last = Fly(-16f).Yaw, lastPush = Fly(-16f).Push;
+            for (float x = -15f; x <= 15f; x += 1f)
+            {
+                var pass = Fly(x);
+                Assert.Greater(pass.Yaw, last, $"the turn rises steadily across the middle (x = {x})");
+                Assert.Less(pass.Yaw - last, 12f, $"no jump at x = {x}");
+                Assert.Less(Mathf.Abs(pass.Push - lastPush), 0.25f, $"the push has no jump at x = {x}");
+                last = pass.Yaw;
+                lastPush = pass.Push;
+            }
+            // The further off the middle, the less forward push.
+            Assert.Greater(Fly(0f).Push, Fly(4f).Push);
+            Assert.Greater(Fly(4f).Push, Fly(10f).Push);
+        }
+
+        [Test]
+        public void Pair_HolesLaidAtDifferentMoments_AWeakerSkewedThrow()
+        {
+            var level = Fly(0f);
+            var late = Fly(0f, rightLag: 20f);      // RT pressed ~0.13 s after LT
+            var later = Fly(0f, rightLag: 40f);
+            Assert.Less(late.Push, level.Push - 0.05f, "not on one line: a weaker forward push");
+            Assert.Less(later.Push, late.Push);
+            Assert.Less(late.Yaw, -1f, "skewed toward the hole reached first (LT's, on the left)");
+            Assert.Less(later.Yaw, late.Yaw);
+            Assert.Greater(Fly(0f, rightLag: -20f).Yaw, 1f, "the other way when RT's hole comes first");
+        }
+
+        [Test]
+        public void PairMaths_CancelPushClockAndTheAssistOffAtZero()
+        {
+            Assert.AreEqual(0f, StoatSlingMath.PairBalance01(100f, 0f), 1e-6f, "one hole");
+            Assert.AreEqual(0.5f, StoatSlingMath.PairBalance01(100f, 50f), 1e-6f);
+            Assert.AreEqual(1f, StoatSlingMath.PairBalance01(80f, 80f), 1e-6f);
+            Assert.AreEqual(90f, StoatSlingMath.PairPullDegrees(90f, 15f, 90f, 0f), 1e-4f, "alone: the stick's angle");
+            Assert.AreEqual(52.5f, StoatSlingMath.PairPullDegrees(90f, 15f, 90f, 1f), 1e-4f, "matched: the middle angle");
+            Assert.AreEqual(1f, StoatSlingMath.PullScale(100f, 150f), 1e-6f);
+            Assert.AreEqual(0.5f, StoatSlingMath.PullScale(300f, 150f), 1e-6f, "the strongest is held at the cap, the other shrinks with it");
+            Assert.AreEqual(0f, StoatSlingMath.PairCancel01(50f, 50f), 1e-6f, "one hole: nothing cancelled");
+            Assert.AreEqual(1f, StoatSlingMath.PairCancel01(0f, 100f), 1e-6f);
+            Assert.AreEqual(0.75f, StoatSlingMath.PairCancel01(25f, 100f), 1e-6f);
+            Assert.AreEqual(0f, StoatSlingMath.PairCancel01(0f, 0f), 1e-6f, "no pass, no push");
+            Assert.AreEqual(1f, StoatSlingMath.PairClose01(105f, 0.35f, 150f), 1e-4f, "both holes at the cap all the way");
+            Assert.AreEqual(0.5f, StoatSlingMath.PairClose01(52.5f, 0.35f, 150f), 1e-4f, "a slow or wide pass");
+            Assert.AreEqual(2f, StoatSlingMath.PairFlingClock(2f, 0f, 0.3f, 1.6f), 1e-5f);
+            Assert.AreEqual(2.6f, StoatSlingMath.PairFlingClock(2f, 1f, 0.3f, 1.6f), 1e-5f);
+            Assert.AreEqual(3.2f, StoatSlingMath.PairFlingClock(2f, 1f, 1f, 1.6f), 1e-5f, "never past speedCapShare x the swing's clock");
+
+            // Raw (assist 0): the cancelled share and the turn are untouched.
+            for (float c = 0f; c <= 1f; c += 0.125f)
+            {
+                Assert.AreEqual(c, StoatSlingMath.PairCentre01(c, 0f), 1e-6f);
+                Assert.AreEqual(1f, StoatSlingMath.PairTurnScale(c, 0f), 1e-6f);
+            }
+            // One number adds it later: at 0.2 a pass that cancels 80% or more counts as dead centre and flies straight.
+            Assert.AreEqual(1f, StoatSlingMath.PairCentre01(0.8f, 0.2f), 1e-5f);
+            Assert.AreEqual(0f, StoatSlingMath.PairTurnScale(0.8f, 0.2f), 1e-5f);
+            Assert.AreEqual(0.5f, StoatSlingMath.PairCentre01(0.4f, 0.2f), 1e-5f);
+            Assert.Less(Mathf.Abs(Fly(3f, assist: 0.3f).Yaw), Mathf.Abs(Fly(3f).Yaw), "assisted, the centre is wider");
+            Assert.Greater(Fly(3f, assist: 0.3f).Push, Fly(3f).Push);
+        }
+
+        [Test]
+        public void AHole_LivesWhileItsTriggerIsHeld_AndCollapsesALittleAfterTheRelease()
+        {
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(true, 0f, 0.35f, 2f, 4f, false), "held: it stays");
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(false, 0.2f, 0.35f, 1f, 4f, false), "let go, inside the delay");
+            Assert.IsTrue(StoatSlingMath.HoleCollapses(false, 0.35f, 0.35f, 1f, 4f, false), "let go, the delay over");
+            Assert.IsTrue(StoatSlingMath.HoleCollapses(true, 0f, 0.35f, 4f, 4f, false), "held past swingSeconds: it goes anyway");
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(false, 5f, 0.35f, 9f, 4f, true), "swinging you: it stays until it lets you go");
+        }
+
+        [Test]
+        public void OneHolePerTrigger_BothCanBeUp_NothingSnapsOrAssists()
+        {
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("readonly SwingHoleState[] _swing = new SwingHoleState[2];", exec, "a hole per trigger");
+            StringAssert.Contains("if (_swing[i].Up) EndSwing(side, flung: false);", exec, "a press replaces only its own side's hole");
+            StringAssert.DoesNotContain("One per Stoat", exec);
+            // Each hole is laid from the hull alone: where it is when that trigger is pressed.
+            StringAssert.Contains("StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide)", exec);
+            // The AI's presses and releases go through the replicated path, both sides'.
+            StringAssert.Contains("handler.PerformShipControllerActionsReplicated(other);", exec);
+            string text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "swingReleaseSeconds: 0.35\n", "pairSpeedBonus: 0.25\n", "pairFlingShare: 0.3\n",
+                         // "for now, let's try making it pure raw": no assist.
+                         "pairAssist: 0\n",
+                         // The trained AI rows pressed one side for the warp; the pair is a switch, off until it is measured.
+                         "aiWarpPressesPair: 0\n" })
+                StringAssert.Contains("  " + row, text);
+            // The pass's forward push is paid on the flight clock, by its one writer.
+            string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
+            StringAssert.Contains("sc.OrbitSpeedBonus + _sling.PairSpeedBonus", path);
+        }
+
+
         // ------------------------------------------------------------------ every AI flies the swing; the old kit is gone (2026-11-21)
 
         [Test]
