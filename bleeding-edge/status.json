@@ -5,27 +5,27 @@
       "topGameAllocators": [
         [
           "PoolRefill.Squirrel Prism",
-          19.546
+          18.508
         ],
         [
           "Vessel.Prism.CreateBlock",
-          3.519
+          3.269
         ],
         [
           "VesselImpactor.AcceptImpactee",
-          3.266
+          2.701
         ],
         [
           "PoolActivate.Squirrel Prism",
-          1.509
+          1.413
         ],
         [
           "CrystalChargeArcs.Rebuild",
-          0.954
+          1.112
         ],
         [
-          "Prism.Create.SpatialBind",
-          0.768
+          "CrystalChargeArcs.Rebuild.Upload",
+          0.792
         ]
       ],
       "verdict": "REGRESSION"
@@ -71,14 +71,20 @@
     }
   ],
   "bugs": {
-    "open": 417,
-    "source": "208 branch(es)",
+    "open": 304,
+    "source": "232 branch(es)",
     "top": [
       {
         "id": "E-cdf0c783c1",
         "state": "open",
-        "testers": 7,
+        "testers": 8,
         "title": "[FMODOneShotVolumeHelper] '{59f0cd35-6a01-4476-9879-318f40186599} (event:/SFX/Oneshots/Gameplay sfx/Boost Acti"
+      },
+      {
+        "id": "E-930ca435ca",
+        "state": "open",
+        "testers": 8,
+        "title": "NotFound"
       },
       {
         "id": "E-0a098d80df",
@@ -97,127 +103,122 @@
         "state": "open",
         "testers": 7,
         "title": "Transport failure! Relay allocation needs to be recreated, and NetworkManager restarted. Use NetworkManager.On"
-      },
-      {
-        "id": "E-e6054bc064",
-        "state": "open",
-        "testers": 7,
-        "title": "[Netcode] Host is shutting down due to network transport failure of UnityTransport!"
       }
     ],
-    "validating": 9
+    "validating": 119
   },
   "captures": [
     {
       "branch": "bleeding-edge",
-      "commit": "c054d024e3",
+      "commit": "c9fd7f18bc",
       "contaminated": [
         "frame cap active"
       ],
-      "cpuBusyMs": 92.92778778076172,
-      "gcKB": 556.9141235351562,
-      "key": "Voyage|Voyage-slow",
-      "timestamp": "2026-11-30 00:20:46",
-      "user": "owner",
-      "valid": true,
-      "verdict": "not adopted as a baseline (frame cap active)"
-    },
-    {
-      "branch": null,
-      "commit": null,
-      "contaminated": [
-        "frame cap active"
-      ],
-      "cpuBusyMs": 162.09597778320312,
-      "gcKB": 276.436767578125,
-      "key": "Voyage|Voyage-slower",
-      "timestamp": "2026-11-30 00:22:06",
-      "user": "owner",
+      "cpuBusyMs": 20.646217346191406,
+      "gcKB": 25.643760681152344,
+      "key": "Menu_Main|Garland",
+      "timestamp": "2026-12-01 00:35:54",
+      "user": "shombith",
       "valid": true,
       "verdict": "not adopted as a baseline (frame cap active)"
     },
     {
       "branch": "bleeding-edge",
-      "commit": "c054d024e3",
+      "commit": "c9fd7f18bc",
+      "contaminated": [
+        "frame cap active"
+      ],
+      "cpuBusyMs": 20.80145835876465,
+      "gcKB": 85.15476989746094,
+      "key": "Menu_Main|Menu_Main-slow",
+      "timestamp": "2026-12-01 00:36:35",
+      "user": "shombith",
+      "valid": true,
+      "verdict": "not adopted as a baseline (frame cap active)"
+    },
+    {
+      "branch": "bleeding-edge",
+      "commit": "cc9d654828",
       "contaminated": [
         "frame cap active",
         "Game view unfocused"
       ],
-      "cpuBusyMs": 795.121337890625,
-      "gcKB": 27966.31640625,
-      "key": "Menu_Main|Menu_Main-slow",
-      "timestamp": "2026-11-30 00:41:02",
-      "user": "owner",
+      "cpuBusyMs": 6.978222370147705,
+      "gcKB": 23.43997573852539,
+      "key": "Menu_Main|S2-4min",
+      "timestamp": "2026-12-01 10:55:26",
+      "user": "belac",
       "valid": true,
       "verdict": "not adopted as a baseline (frame cap active, Game view unfocused)"
     },
     {
       "branch": "bleeding-edge",
-      "commit": "9eac2f7a3b",
+      "commit": "cc9d654828",
       "contaminated": [
-        "frame cap active"
+        "frame cap active",
+        "Game view unfocused"
       ],
-      "cpuBusyMs": 30.480623245239258,
-      "gcKB": 49.205081939697266,
-      "key": "Menu_Main|Menu_Main-slow",
-      "timestamp": "2026-11-30 02:27:18",
-      "user": "shombith",
+      "cpuBusyMs": 8.104293823242188,
+      "gcKB": 20.45319366455078,
+      "key": "Menu_Main|Garland",
+      "timestamp": "2026-12-01 10:59:27",
+      "user": "belac",
       "valid": true,
-      "verdict": "not adopted as a baseline (frame cap active)"
+      "verdict": "REGRESSION (WARN contaminated: frame cap active, Game view unfocused)"
     },
     {
-      "branch": "bleeding-edge",
-      "commit": "9eac2f7a3b",
+      "branch": "development",
+      "commit": "f01b4acd7f",
       "contaminated": [
         "frame cap active"
       ],
-      "cpuBusyMs": 12.111515045166016,
-      "gcKB": 20.76373291015625,
-      "key": "Menu_Main|S2-4min",
-      "timestamp": "2026-11-30 02:28:27",
-      "user": "shombith",
-      "valid": true,
-      "verdict": "not adopted as a baseline (frame cap active)"
-    },
-    {
-      "branch": "bleeding-edge",
-      "commit": "6f62f3c7c9",
-      "contaminated": [
-        "frame cap active"
-      ],
-      "cpuBusyMs": 15.514670372009277,
-      "gcKB": 164.4408721923828,
-      "key": "Voyage|S2",
-      "timestamp": "2026-11-30 04:33:32",
-      "user": "shombith",
-      "valid": true,
-      "verdict": "not adopted as a baseline (frame cap active)"
-    },
-    {
-      "branch": "bleeding-edge",
-      "commit": "6f62f3c7c9",
-      "contaminated": [
-        "frame cap active"
-      ],
-      "cpuBusyMs": 28.70798110961914,
-      "gcKB": 83.59891510009766,
+      "cpuBusyMs": 13.962140083312988,
+      "gcKB": 40.114810943603516,
       "key": "Voyage|Voyage",
-      "timestamp": "2026-11-30 04:35:13",
-      "user": "shombith",
+      "timestamp": "2026-12-01 12:12:02",
+      "user": "ashle",
       "valid": true,
       "verdict": "not adopted as a baseline (frame cap active)"
     },
     {
       "branch": "bleeding-edge",
-      "commit": "6f62f3c7c9",
+      "commit": "9df939b50c",
       "contaminated": [
         "frame cap active"
       ],
-      "cpuBusyMs": 72.484375,
-      "gcKB": 766.2791748046875,
-      "key": "Menu_Main|Voyage-slow",
-      "timestamp": "2026-11-30 04:35:54",
-      "user": "shombith",
+      "cpuBusyMs": 4.713067531585693,
+      "gcKB": 56.02071762084961,
+      "key": "MinigameGrizzlyTime|MinigameGrizzlyTime",
+      "timestamp": "2026-12-01 16:00:45",
+      "user": "belac",
+      "valid": true,
+      "verdict": "not adopted as a baseline (frame cap active)"
+    },
+    {
+      "branch": "bleeding-edge",
+      "commit": "9df939b50c",
+      "contaminated": [
+        "frame cap active"
+      ],
+      "cpuBusyMs": 6.197385787963867,
+      "gcKB": 37.50927734375,
+      "key": "MinigameLanternRun|MinigameLanternRun",
+      "timestamp": "2026-12-01 16:04:44",
+      "user": "belac",
+      "valid": true,
+      "verdict": "not adopted as a baseline (frame cap active)"
+    },
+    {
+      "branch": "bleeding-edge",
+      "commit": "9df939b50c",
+      "contaminated": [
+        "frame cap active"
+      ],
+      "cpuBusyMs": 7.003817081451416,
+      "gcKB": 39.1976318359375,
+      "key": "MinigameSerpentHood|MinigameSerpentHood",
+      "timestamp": "2026-12-01 16:12:24",
+      "user": "belac",
       "valid": true,
       "verdict": "not adopted as a baseline (frame cap active)"
     }
@@ -245,7 +246,7 @@
     }
   ],
   "gatesOk": false,
-  "generatedUtc": "2026-11-30T17:28:45Z",
+  "generatedUtc": "2026-12-02T00:22:45Z",
   "next": [
     "Fix the red gate 'mathf params alloc': mathf-params-alloc check: 6 FAILURE(S) (python3 Tools/Build/perf_hunt.py gates)",
     "Resolve: Performance gate 'mathf params alloc' is red: mathf-params-alloc check: 6 FAILURE(S)",
@@ -254,6 +255,7 @@
     "Resolve: Performance regression in MinigameGrizzlyCharge|MinigameGrizzlyCharge (mrglo, 2026-11-26 07:35:31, commit ?..0b161b0e22): gcKB 84.00566864013672 -> 181.32281494140625 (+116%)",
     "Resolve: Performance regression in Menu_Main|Garland (yskha, 2026-11-04 02:46:57, commit ?..4e44579599): gcKB 31.3652400970459 -> 94.15060424804688 (+200%)",
     "Resolve: Performance regression in Menu_Main|Garland (yskha, 2026-11-04 02:46:57, commit ?..4e44579599): marker UGUI.Rendering.UpdateBatches 0.8188 -> 1.2748 ms/frame (+56%)",
+    "Resolve: Performance regression in Menu_Main|Garland (belac, 2026-12-01 10:59:27, commit ?..cc9d654828): gcKB 16.043190002441406 -> 20.45319366455078 (+27%)",
     "Resolve: Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): cpuBusyMs 4.477152347564697 -> 5.779377460479736 (+29%)",
     "Resolve: Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): marker BehaviourUpdate 1.083 -> 1.5775 ms/frame (+46%)",
     "Resolve: Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): marker LateBehaviourUpdate 0.2424 -> 0.4651 ms/frame (+92%)",
@@ -300,24 +302,24 @@
     "Resolve: Performance regression in Menu_Main|S2-4min (will, 2026-11-09 12:18:51, commit 2cf1b6587f..d07176ee34): p95Ms 5.383793830871582 -> 6.65119743347168 (+24%)",
     "Resolve: Performance regression in MinigameSpearline|MinigameSpearline (yskha, 2026-11-24 06:48:56, commit ed56b0e74d..69178b79cd): p95Ms 14.2619047164917 -> 18.525800704956055 (+30%)",
     "Resolve: Performance regression in MinigameSpearline|MinigameSpearline (yskha, 2026-11-24 06:48:56, commit ed56b0e74d..69178b79cd): gcKB 28.736507415771484 -> 54.07609939575195 (+88%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 19.546 KB/frame (+119%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 3.519 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild: 0.954 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.267 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 0.292 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.509 KB/frame (+108%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 18.508 KB/frame (+108%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 3.269 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild: 1.112 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 0.377 KB/frame",
     "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Arcs: 0.32 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.768 KB/frame (+383%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.726 KB/frame (+47%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.523 KB/frame (+88%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.093 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Upload: 0.634 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.147 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.413 KB/frame (+95%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.685 KB/frame (+331%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.735 KB/frame (+49%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.489 KB/frame (+76%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.082 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Upload: 0.792 KB/frame",
     "Capture S2 Lattice in Release (no valid baseline yet): Play Menu_Main in Release, Cell Selector > Lattice, and keep playing 8 minutes: the editor captures S2 by itself",
     "Capture Skim Race I2 in Release (no valid baseline yet): Play Arcade > Skim Race, intensity 2, 2 AI, in Release for 90 s: the editor captures it by itself - also proves the Burst fix",
     "Capture S5 Wildlife Liberation in Release (no valid baseline yet): Play Arcade > Wildlife Liberation in Release for 2 minutes: the editor captures S5 by itself - the L8 go/no-go",
     "Capture Switchback I2 in Release (no valid baseline yet): Play Arcade > Switchback (Dolphin), intensity 2, 2 AI, in Release for 90 s, AI Diagnose camera and overlays off, fps uncapped: the editor captures it by itself",
     "Capture Switchback Blast Run I4 in Release (no valid baseline yet): Play Arcade > Switchback (Dolphin), intensity 4 (densest Blast Run field), 3 AI, in Release for 90 s, AI Diagnose camera and overlays off, fps uncapped",
-    "417 open console bug(s) on the Bug Ledger: /bug-ledger fixes them (top: [FMODOneShotVolumeHelper] '{59f0cd35-6a01-4476-9879-318f40186599} (event:/SFX/Oneshots/Gameplay sfx/Boost Acti)"
+    "304 open console bug(s) on the Bug Ledger: /bug-ledger fixes them (top: [FMODOneShotVolumeHelper] '{59f0cd35-6a01-4476-9879-318f40186599} (event:/SFX/Oneshots/Gameplay sfx/Boost Acti)"
   ],
   "regressions": [
     "Performance gate 'mathf params alloc' is red: mathf-params-alloc check: 6 FAILURE(S)",
@@ -326,6 +328,7 @@
     "Performance regression in MinigameGrizzlyCharge|MinigameGrizzlyCharge (mrglo, 2026-11-26 07:35:31, commit ?..0b161b0e22): gcKB 84.00566864013672 -> 181.32281494140625 (+116%)",
     "Performance regression in Menu_Main|Garland (yskha, 2026-11-04 02:46:57, commit ?..4e44579599): gcKB 31.3652400970459 -> 94.15060424804688 (+200%)",
     "Performance regression in Menu_Main|Garland (yskha, 2026-11-04 02:46:57, commit ?..4e44579599): marker UGUI.Rendering.UpdateBatches 0.8188 -> 1.2748 ms/frame (+56%)",
+    "Performance regression in Menu_Main|Garland (belac, 2026-12-01 10:59:27, commit ?..cc9d654828): gcKB 16.043190002441406 -> 20.45319366455078 (+27%)",
     "Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): cpuBusyMs 4.477152347564697 -> 5.779377460479736 (+29%)",
     "Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): marker BehaviourUpdate 1.083 -> 1.5775 ms/frame (+46%)",
     "Performance regression in MinigameSwitchback|MinigameSwitchback (belac, 2026-10-29 15:11:52): marker LateBehaviourUpdate 0.2424 -> 0.4651 ms/frame (+92%)",
@@ -372,18 +375,18 @@
     "Performance regression in Menu_Main|S2-4min (will, 2026-11-09 12:18:51, commit 2cf1b6587f..d07176ee34): p95Ms 5.383793830871582 -> 6.65119743347168 (+24%)",
     "Performance regression in MinigameSpearline|MinigameSpearline (yskha, 2026-11-24 06:48:56, commit ed56b0e74d..69178b79cd): p95Ms 14.2619047164917 -> 18.525800704956055 (+30%)",
     "Performance regression in MinigameSpearline|MinigameSpearline (yskha, 2026-11-24 06:48:56, commit ed56b0e74d..69178b79cd): gcKB 28.736507415771484 -> 54.07609939575195 (+88%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 19.546 KB/frame (+119%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 3.519 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild: 0.954 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.267 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 0.292 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.509 KB/frame (+108%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 18.508 KB/frame (+108%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 3.269 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild: 1.112 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 0.377 KB/frame",
     "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Arcs: 0.32 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.768 KB/frame (+383%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.726 KB/frame (+47%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.523 KB/frame (+88%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.093 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Upload: 0.634 KB/frame"
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.147 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.413 KB/frame (+95%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.685 KB/frame (+331%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.735 KB/frame (+49%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.489 KB/frame (+76%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.082 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Rebuild.Upload: 0.792 KB/frame"
   ],
   "scenarios": [
     {
