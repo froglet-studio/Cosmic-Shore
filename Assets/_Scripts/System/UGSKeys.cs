@@ -125,6 +125,12 @@ namespace CosmicShore.Core
         public const string EventMatchAbandoned   = "match_abandoned";
         public const string EventClientException  = "client_exception";
 
+        // ── 2026-12-02: signed_in (Froglet Analytics only, the console's Sign-ins page) ──
+        public const string EventSignedIn         = "signed_in";
+        public const string ParamProvider         = "provider";
+        public const string ParamAccountType      = "account_type";
+        public const string ParamHow              = "how";
+
         // session_started / session_ended
         public const string ParamSessionId        = "session_id";
         public const string ParamLaunchKind       = "launch_kind";
