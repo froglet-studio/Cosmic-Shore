@@ -9,26 +9,35 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The Stoat's SLINGSHOT is the SWING (Yash, 2026-11-11, <c>R_VesselActions/STOAT_DIPOLE.md</c> §1b "The swing"): a lone,
+    /// The Stoat's SLINGSHOT is the SWING (Yash, 2026-11-11, <c>R_VesselActions/STOAT_DIPOLE.md</c> §1b "The swing"): a
     /// small BLACK HOLE, no white hole, no orbit. PRESS lays it <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
     /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side. Pass beside it and it SWINGS you toward itself
     /// (ω = v / d, capped) until you have turned the angle the stick asks (<see cref="StoatSlingMath.SwingTurnDegrees"/>, read
     /// every frame: toward the hole the most, away the least), then lets you go on that heading. Nothing is drawn for it
     /// (2026-11-22).
     /// ONE slingshot (2026-11-19): the swing's own speed-up is kept as momentum, with no second push at the exit
-    /// (<see cref="StoatSlingConfigSO.SwingKickShare"/> ships 0). Letting go of the trigger mid-swing lets you go at once; before
-    /// it, it does nothing. Passed or out of time, the hole collapses and throws the Charge ripple
-    /// (<see cref="StoatRippleExecutor"/>).
+    /// (<see cref="StoatSlingConfigSO.SwingKickShare"/> ships 0).
+    ///
+    /// <para><b>One hole per trigger, up while it is held</b> (Yash, 2026-12-03). LT owns the left hole and RT the right; both
+    /// can be up together. A hole collapses <see cref="StoatSlingConfigSO.SwingReleaseSeconds"/> after its trigger is let go,
+    /// or at <see cref="StoatSlingConfigSO.SwingSeconds"/> with the trigger still held; letting go while it swings you lets
+    /// you go at once. Every collapse throws that hole's Charge ripple (<see cref="StoatRippleExecutor"/>).</para>
+    ///
+    /// <para><b>The pair.</b> Each hole in reach turns the nose toward itself by its own share
+    /// (<see cref="StoatSlingMath.SwingStep"/>). Between two holes the pulls cancel on the middle line, so you fly straight
+    /// on; the cancelled pull is paid as flight clock (<see cref="PairSpeedBonus"/> in the pass,
+    /// <see cref="StoatSlingMath.PairFlingClock"/> at the throw). Off the middle the nearer hole wins and you turn its way.
+    /// Each hole is laid where the hull is when its trigger is pressed: nothing snaps the second to the first, and there is
+    /// no assist (<see cref="StoatSlingConfigSO.PairAssist"/> ships 0). The first hole to pull its angle ends the pass and
+    /// every pulling hole lets go with it.</para>
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash: "make sure all AI uses our latest slingshot mechanics, and delete all other old
     /// pathfinding and other mechanics"): the catch orbit and its aimed exit, the skim sling, the trampoline and the crystal
     /// style. Every pilot, human or AI, in every mode, flies the swing; there is no other path.</para>
     ///
-    /// <para><b>Where it runs.</b> The press and release replicate, so every peer lays its own copy of the hole from the
-    /// replicated press. The swing itself is flown on the simulating machine only (an owned hole moves no vessel,
-    /// <see cref="BlackHoleVesselPull"/>); the squeeze and the stick are not replicated.</para>
-    ///
-    /// <para><b>One hole per Stoat.</b> A new press collapses this hull's last hole first; other hulls' holes are left alone.</para>
+    /// <para><b>Where it runs.</b> The press and release replicate per side, so every peer lays and collapses its own copy of
+    /// each hole from the replicated edges. The swing itself is flown on the simulating machine only (an owned hole moves no
+    /// vessel, <see cref="BlackHoleVesselPull"/>); the squeeze and the stick are not replicated.</para>
     /// </summary>
     public sealed class StoatSlingExecutor : ShipActionExecutorBase
     {
@@ -68,26 +77,36 @@ namespace CosmicShore.Gameplay
         StoatModeExecutor _mode;
         StoatRippleExecutor _ripple;
         bool _resolvedSiblings;
-        int _capturedAtLay;     // the hole's CapturedCount when it was laid (Space-5 Accretion counts from it)
-        float _accretion;       // Space-5 Accretion: the next ripple's reach bonus, 0..accretionMax
         float _lastTiming = -1f;
         float _lastLaunchAt = float.NegativeInfinity;
-        float _momentumClock = 1f;       // the flight clock at the last fling
+        float _momentumClock = 1f;       // the flight clock the last fling threw the hull at
         float _momentumAt = float.NegativeInfinity;
         float _launchShieldUntil = float.NegativeInfinity;   // Mass 5: the fling's trail is shielded until
 
-        // The swing: a lone black hole that swings the hull round it.
-        BlackHole _swingHole;
-        bool _swingUp;              // a swing hole is up (every peer)
-        bool _swinging;             // ...and it is swinging the hull (the simulating machine)
-        bool _swingWasNear;         // the hull has been within its reach (every peer: the Mass-5 shield on the collapse)
-        Side _swingSide;
-        Vector3 _swingHolePos;
-        float _swingReach;
-        float _swingAt;
-        Vector3 _swingAxis;         // the turn axis, fixed at the start (toward the hole)
-        float _swingTurned;         // degrees turned so far
-        float _swingWant;           // degrees the stick asks for now
+        /// <summary>One trigger's black hole.</summary>
+        struct SwingHoleState
+        {
+            public BlackHole Hole;
+            public bool Up;             // the hole is up (every peer)
+            public bool WasNear;        // the hull has been within its reach (every peer: the Mass-5 shield on the collapse)
+            public Vector3 Pos;
+            public float Reach;
+            public float LaidAt;
+            public float ReleasedAt;    // when its trigger was let go (read only while the trigger is not held)
+            public int CapturedAtLay;   // the hole's CapturedCount when it was laid (Space-5 Accretion counts from it)
+            public float Accretion;     // Space-5 Accretion: its ripple's reach bonus, 0..accretionMax
+            public StoatSlingMath.SwingPull Pull;   // its part in the swing (the simulating machine)
+        }
+
+        // The swing: a black hole per trigger; each one in reach turns the hull toward itself.
+        readonly SwingHoleState[] _swing = new SwingHoleState[2];
+        bool _swinging;             // a hole is swinging the hull (the simulating machine)
+        Vector3 _passNet;           // the pass so far: the hull's turn, axis × degrees
+        float _passPulled;          // ...the degrees the holes spent on it
+        float _passSeconds;         // ...and its length
+        float _pairPush;            // the forward push the pass has earned so far, 0..1 (0 with one hole)
+
+        bool AnyHoleUp => _swing[0].Up || _swing[1].Up;
 
         public bool IsHolding(Side side) => _holds[(int)side].Holding;
         /// <summary>The deepest squeeze of the current (or last) hold, 0..1.</summary>
@@ -99,23 +118,35 @@ namespace CosmicShore.Gameplay
         /// <summary>How well a release RIGHT NOW would be timed, 0..1: the swing has no window, so 1 while it swings you.</summary>
         public float Timing01 => _swinging ? 1f : 0f;
         /// <summary>How far through the turn the stick asks for the swing is, 0..1 (the HUD's Time card).</summary>
-        public float SweetProgress01 => _swinging ? Mathf.Clamp01(_swingTurned / Mathf.Max(1f, _swingWant)) : 0f;
+        public float SweetProgress01 => _swinging ? Mathf.Max(Progress01(_swing[0].Pull), Progress01(_swing[1].Pull)) : 0f;
         /// <summary>Seconds since the last fling (+infinity before the first). The HUD's Mass and Time cards.</summary>
         public float SinceLaunch => Time.time - _lastLaunchAt;
-        /// <summary>Space-5 Accretion on the swing: how much of the ripple-reach bonus the hole has earned, 0..1.</summary>
-        public float Accretion01 => config && config.AccretionMax > 0f ? Mathf.Clamp01(_accretion / config.AccretionMax) : 0f;
-        /// <summary>The Charge ripple the open hole would throw now, as a share of the largest (Accretion full), 0..1; empty
-        /// with no hole. HUD only.</summary>
-        public float RippleCharge01 => _swingUp && config ? (1f + _accretion) / (1f + config.AccretionMax) : 0f;
+        /// <summary>Space-5 Accretion on the swing: how much of the ripple-reach bonus a hole has earned, 0..1 (the fuller of
+        /// the two when both are up).</summary>
+        public float Accretion01 => config && config.AccretionMax > 0f ? Mathf.Clamp01(TopAccretion / config.AccretionMax) : 0f;
+        /// <summary>The Charge ripple an open hole would throw now, as a share of the largest (Accretion full), 0..1; empty
+        /// with no hole. With both up, the larger of the two. HUD only.</summary>
+        public float RippleCharge01 => AnyHoleUp && config ? (1f + TopAccretion) / (1f + config.AccretionMax) : 0f;
+        float TopAccretion => Mathf.Max(_swing[0].Up ? _swing[0].Accretion : 0f, _swing[1].Up ? _swing[1].Accretion : 0f);
+        static float Progress01(in StoatSlingMath.SwingPull pull) => pull.Pulling ? Mathf.Clamp01(pull.Turned / Mathf.Max(1f, pull.Want)) : 0f;
         /// <summary>The last fling's timing, 0..1, or −1 before the first.</summary>
         public float LastTiming => _lastTiming;
         public StoatSlingConfigSO Config => config;
         /// <summary>The last fling's momentum as a flight-clock warp, fading to 1 (the pathfinder reads it).</summary>
         public float MomentumWarp => config ? StoatSlingMath.MomentumWarp(_momentumClock, 1f, Time.time - _momentumAt, config.MomentumSeconds) : 1f;
 
-        /// <summary>True while a swing's black hole is up (every peer), and while it swings the hull (the simulating machine).</summary>
-        public bool IsSwingUp => _swingUp;
+        /// <summary>True while a swing's black hole is up, either side's (every peer), and while one swings the hull (the
+        /// simulating machine).</summary>
+        public bool IsSwingUp => AnyHoleUp;
         public bool IsSwinging => _swinging;
+        /// <summary>True while this side's hole is up (every peer).</summary>
+        public bool IsHoleUp(Side side) => _swing[(int)side].Up;
+        /// <summary>The forward push the pass between two holes has earned so far, 0..1 (0 with one hole; the simulating
+        /// machine).</summary>
+        public float PairPush01 => _swinging ? _pairPush : 0f;
+        /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
+        /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
+        public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
 
         public override void Initialize(IVesselStatus shipStatus)
         {
@@ -124,7 +155,7 @@ namespace CosmicShore.Gameplay
             _holds[0] = default;
             _holds[1] = default;
             _lastLaunchAt = float.NegativeInfinity;
-            _swingUp = _swinging = false;
+            DropHoles();
             _resolvedSiblings = false;
             _lastTiming = -1f;
             _stance = TryGetComponent<ActionExecutorRegistry>(out var registry) ? registry.Get<ToggleTranslationModeActionExecutor>() : null;
@@ -133,7 +164,7 @@ namespace CosmicShore.Gameplay
                                  "Wire Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset on the prefab.");
         }
 
-        /// <summary>Trigger PRESS: the swing's black hole is laid ahead on the pressed side.</summary>
+        /// <summary>Trigger PRESS: this trigger's black hole is laid ahead on its side. The other trigger's hole is left alone.</summary>
         public void BeginHold(Side side)
         {
             ResolveSiblings();
@@ -149,24 +180,28 @@ namespace CosmicShore.Gameplay
             LaySwing(side);
         }
 
-        /// <summary>Trigger RELEASE: a release while the swing turns you lets you go at once; before it, the hole stays up.</summary>
+        /// <summary>Trigger RELEASE: while its hole swings you, you are let go at once. Otherwise the hole collapses
+        /// <see cref="StoatSlingConfigSO.SwingReleaseSeconds"/> later (<see cref="StepSwing"/>, every peer).</summary>
         public void Release(Side side)
         {
             int i = (int)side;
             if (!_holds[i].Holding) return;
             _holds[i].Holding = false;
             if (config == null || _status == null) return;
-            if (_swingUp && _swinging && side == _swingSide && MantaStingActionExecutor.IsSimAuthority(_status) &&
+            _swing[i].ReleasedAt = Time.time;
+            if (_swing[i].Up && _swing[i].Pull.Pulling && MantaStingActionExecutor.IsSimAuthority(_status) &&
                 _status.VesselTransformer && _status.Transform)
                 Fling(_status.VesselTransformer, _status.Transform);
         }
 
-        /// <summary>A mode switch or a reset: both triggers let go and the hole collapses without a fling. Every peer runs it.</summary>
+        /// <summary>A mode switch or a reset: both triggers let go and both holes collapse without a fling. Every peer runs it.</summary>
         public void ReleaseAll()
         {
-            if (_swingUp) EndSwing(flung: false);
-            _holds[0].Holding = false;
-            _holds[1].Holding = false;
+            for (int i = 0; i < 2; i++)
+            {
+                if (_swing[i].Up) EndSwing((Side)i, flung: false);
+                _holds[i].Holding = false;
+            }
         }
 
         void ResolveSiblings()
@@ -191,154 +226,194 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// True while the swing's hole is up and warps the hull's flight clock: from the press
+        /// True while a swing hole is up and warps the hull's flight clock: from the press
         /// (<see cref="StoatSlingConfigSO.CatchWarpFromPress"/>) or once it swings you. The pathfinder, the one writer of the
         /// clock, reads it.
         /// </summary>
-        public bool WarpsFlight => config && config.CatchWarpShare > 0f && _swingUp && (_swinging || config.CatchWarpFromPress);
-
-        void Detonate(Vector3 at, float separation)
-        {
-            ResolveSiblings();
-            if (_ripple) _ripple.Detonate(at, separation, _accretion);
-            _accretion = 0f;
-        }
+        public bool WarpsFlight => config && config.CatchWarpShare > 0f && AnyHoleUp && (_swinging || config.CatchWarpFromPress);
 
         /// <summary>
-        /// Space 5 — Accretion on the swing: while the hole is up it STEALS what falls in (in your domain), and every capture
-        /// since it was laid adds accretionPerPrism to its ripple's reach, to accretionMax. Every peer runs this on its own
-        /// copy — the upgrade bit, the name and the domain are replicated, and the gravity field counts captures on every peer.
+        /// Space 5 — Accretion on the swing: while a hole is up it STEALS what falls in (in your domain), and every capture
+        /// since it was laid adds accretionPerPrism to ITS ripple's reach, to accretionMax. Each hole counts its own. Every
+        /// peer runs this on its own copy — the upgrade bit, the name and the domain are replicated, and the gravity field
+        /// counts captures on every peer.
         /// </summary>
         void StepAccretion()
         {
-            var black = _swingUp ? _swingHole : null;
-            if (!black) return;
+            if (!AnyHoleUp) return;
             var abilities = _status.ElementalAbilityHandler;
             bool active = _status.Player != null && abilities && abilities.IsUpgradeActive(Element.Space);
-            if (!active)
+            for (int i = 0; i < 2; i++)
             {
-                if (black.PrismCapture == BlackHole.PrismCaptureRule.Steal) black.PrismCapture = BlackHole.PrismCaptureRule.Default;
-                return;
+                var black = _swing[i].Up ? _swing[i].Hole : null;
+                if (!black) continue;
+                if (!active)
+                {
+                    if (black.PrismCapture == BlackHole.PrismCaptureRule.Steal) black.PrismCapture = BlackHole.PrismCaptureRule.Default;
+                    continue;
+                }
+                black.PrismCapture = BlackHole.PrismCaptureRule.Steal;
+                black.CaptureDomain = _status.Domain;
+                black.CaptureOwnerName = _status.PlayerName;
+                float before = _swing[i].Accretion;
+                int stolen = black.CapturedCount - _swing[i].CapturedAtLay;
+                _swing[i].Accretion = StoatSlingMath.AccretionBonus(stolen, config.AccretionPerPrism, config.AccretionMax);
+                if (_swing[i].Accretion > before)
+                    CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] Accretion ({(Side)i}): {stolen} stolen, ripple +{_swing[i].Accretion:P0}");
             }
-            black.PrismCapture = BlackHole.PrismCaptureRule.Steal;
-            black.CaptureDomain = _status.Domain;
-            black.CaptureOwnerName = _status.PlayerName;
-            float before = _accretion;
-            _accretion = StoatSlingMath.AccretionBonus(black.CapturedCount - _capturedAtLay, config.AccretionPerPrism, config.AccretionMax);
-            if (_accretion > before)
-                CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] Accretion: {black.CapturedCount - _capturedAtLay} stolen, ripple +{_accretion:P0}");
         }
 
         // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
         /// <summary>
-        /// The press: a lone, small BLACK HOLE laid <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
-        /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side, held still. Owned by this hull, so it pulls no vessel.
-        /// Every peer lays its own copy from the replicated press.
+        /// The press: a small BLACK HOLE laid <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
+        /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side of where the hull is NOW, held still. Owned by this
+        /// hull, so it pulls no vessel. One per trigger: the other side's hole is left alone, and nothing lines this one up
+        /// with it. Every peer lays its own copy from the replicated press.
         /// </summary>
         void LaySwing(Side side)
         {
             var hull = _status.Transform;
             if (hull == null) return;
-            // One per Stoat: a press over a live hole collapses it first.
-            if (_swingUp) EndSwing(flung: false);
+            int i = (int)side;
+            // One per trigger: a press over this side's live hole (still inside its release delay) collapses it first.
+            if (_swing[i].Up) EndSwing(side, flung: false);
             var bh = BlackHoleRegistry.Config;
             if (!BlackHoleRegistry.CanSpawn(1))
             {
                 CSDebug.LogVerbose(CSLogChannel.BlackHole,
-                    $"[Stoat] swing refused — needs one free of {bh.MaxBlackHoles} wormholes ({BlackHoleRegistry.Count} live).");
+                    $"[Stoat] {side} swing refused — needs one free of {bh.MaxBlackHoles} wormholes ({BlackHoleRegistry.Count} live).");
                 return;
             }
 
             var at = StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
             float strength = config.PoleGM / Mathf.Max(1e-3f, bh.GmPerStrength);
-            _swingHole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
-            if (_swingHole == null) return;
-            _swingHole.OwnerVessel = OwnerTransform();
+            var hole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
+            if (hole == null) return;
+            hole.OwnerVessel = OwnerTransform();
 
-            _swingUp = true;
-            _swinging = false;
-            _swingWasNear = false;
-            _swingSide = side;
-            _swingHolePos = at;
-            // Space is reach: the replicated tier, so every peer starts and ends the swing at the same distance.
-            _swingReach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status));
-            _swingAt = Time.time;
-            _swingTurned = 0f;
-            _accretion = 0f;
-            _capturedAtLay = _swingHole.CapturedCount;
+            _swing[i] = new SwingHoleState
+            {
+                Hole = hole,
+                Up = true,
+                Pos = at,
+                // Space is reach: the replicated tier, so every peer starts and ends the swing at the same distance.
+                Reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status)),
+                LaidAt = Time.time,
+                ReleasedAt = Time.time,
+                CapturedAtLay = hole.CapturedCount,
+            };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();
             CSDebug.LogVerbose(CSLogChannel.BlackHole,
-                $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead, {config.SwingSide:F0} u aside, reach {_swingReach:F0} u");
+                $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead, {config.SwingSide:F0} u aside, reach {_swing[i].Reach:F0} u");
         }
 
         /// <summary>
-        /// A frame with a swing hole up. The simulating machine: passing beside it starts the swing; the heading turns toward
-        /// the hole at ω = v / d (capped) about the axis fixed at the start, until it has turned the angle the stick asks now
-        /// (the autopilot: until it faces its target), then the fling. Every peer: passed untouched (moving away beyond its
-        /// reach) or out of time, it collapses.
+        /// A frame with a swing hole up. The simulating machine: passing beside a hole starts its pull; every pulling hole
+        /// turns the heading toward itself (<see cref="StoatSlingMath.SwingStep"/>: one hole is the single swing, two cancel
+        /// on the middle line) until one has pulled its angle (the autopilot on one hole: until it faces its target), then
+        /// the fling. Every peer: a hole that is not pulling collapses once passed untouched (moving away beyond its reach),
+        /// its release delay after its trigger is let go, or out of time.
         /// </summary>
         void StepSwing(float dt)
         {
             var hull = _status.Transform;
             if (!hull) return;
-            if (!_swingHole || _swingHole.IsDespawning) { EndSwing(flung: false); return; }
-            var toHole = _swingHolePos - hull.position;
-            float d = toHole.magnitude;
-            if (d <= _swingReach) _swingWasNear = true;
-
-            // The angle the stick asks for now, about the hole's side of the nose.
             Stick(out float x, out float y);
-            _swingWant = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(toHole, hull.right), Vector3.Dot(toHole, hull.up),
-                config.SwingMinDegrees, config.SwingMaxDegrees);
+            for (int i = 0; i < 2; i++)
+            {
+                if (!_swing[i].Up) continue;
+                if (!_swing[i].Hole || _swing[i].Hole.IsDespawning) { EndSwing((Side)i, flung: false); continue; }
+                var toHole = _swing[i].Pos - hull.position;
+                _swing[i].Pull.Distance = toHole.magnitude;
+                if (_swing[i].Pull.Distance <= _swing[i].Reach) _swing[i].WasNear = true;
+                // The angle the stick asks of this hole now, about its side of the nose.
+                _swing[i].Pull.AloneDegrees = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(toHole, hull.right),
+                    Vector3.Dot(toHole, hull.up), config.SwingMinDegrees, config.SwingMaxDegrees);
+            }
 
             var transformer = _status.VesselTransformer;
             if (MantaStingActionExecutor.IsSimAuthority(_status) && transformer && !_status.IsTranslationRestricted)
             {
-                if (!_swinging && StoatSlingMath.SwingStarts(hull.position, hull.forward, _swingHolePos, _swingReach, config.SwingCatchDegrees))
+                for (int i = 0; i < 2; i++)
                 {
+                    if (!_swing[i].Up || _swing[i].Pull.Pulling ||
+                        !StoatSlingMath.SwingStarts(hull.position, hull.forward, _swing[i].Pos, _swing[i].Reach, config.SwingCatchDegrees)) continue;
+                    _swing[i].Pull.Pulling = true;
+                    _swing[i].Pull.Axis = StoatSlingMath.SwingAxis(hull.forward, _swing[i].Pos - hull.position, hull.up);
+                    _swing[i].Pull.Turned = 0f;
+                    CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] {(Side)i} hole pulls from {_swing[i].Pull.Distance:F0} u");
+                    if (_swinging) continue;
                     _swinging = true;
-                    _swingAxis = StoatSlingMath.SwingAxis(hull.forward, toHole, hull.up);
-                    _swingTurned = 0f;
+                    _passNet = Vector3.zero;
+                    _passPulled = _passSeconds = _pairPush = 0f;
                     PlayOneShot(config.SwingStartEvent);
                     if (IsLocalHumanPilot) HapticController.PlaySkim(1f);
-                    CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] swing started {d:F0} u from the hole");
                 }
-                if (_swinging)
-                {
-                    bool done;
-                    float want = _swingWant;
-                    if (_status.AutoPilotEnabled)
-                    {
-                        // The AI's stick picks the angle toward its target: it is let go once it faces it.
-                        var ai = _status.AIPilot;
-                        var toTarget = ai ? ai.TargetPosition - hull.position : hull.forward;
-                        float off = Vector3.Angle(hull.forward, toTarget);
-                        want = config.SwingMaxDegrees;
-                        done = StoatSlingMath.SwingAiLetsGo(_swingTurned, off, config.SwingMinDegrees, want, AIConfig.AiSwingFaceDegrees,
-                            StoatSlingMath.OnSwingSide(hull.forward, toTarget, _swingAxis));
-                    }
-                    else done = _swingTurned >= want;
-                    // Swung far out past the hole's reach (a slow turn on a wide pass): let go where it points.
-                    if (done || d > 2f * _swingReach) { Fling(transformer, hull); return; }
-                    float step = Mathf.Min(StoatSlingMath.SwingRate(FlightSpeed(), d, config.SwingDegreesPerSecond) * dt, want - _swingTurned);
-                    var heading = Quaternion.AngleAxis(step, _swingAxis) * hull.forward;
-                    Quaternion.FromToRotation(hull.forward, heading).ToAngleAxis(out float degrees, out var turnAxis);
-                    if (degrees > 1e-4f && turnAxis.sqrMagnitude > 1e-8f) transformer.ApplyRotation(degrees, turnAxis);
-                    transformer.SetCourseVelocity(heading);
-                    _swingTurned += step;
-                    return;
-                }
+                if (_swinging && StepPull(transformer, hull, dt)) return;
             }
-            if (!_swinging && ((Vector3.Dot(hull.forward, toHole) < 0f && d > _swingReach) || Time.time - _swingAt >= config.SwingSeconds))
-                EndSwing(flung: false);
+
+            for (int i = 0; i < 2; i++)
+            {
+                if (!_swing[i].Up || _swing[i].Pull.Pulling) continue;
+                bool passed = Vector3.Dot(hull.forward, _swing[i].Pos - hull.position) < 0f && _swing[i].Pull.Distance > _swing[i].Reach;
+                if (passed || StoatSlingMath.HoleCollapses(_holds[i].Holding, Time.time - _swing[i].ReleasedAt, config.SwingReleaseSeconds,
+                        Time.time - _swing[i].LaidAt, config.SwingSeconds, pulling: false))
+                    EndSwing((Side)i, flung: false);
+            }
+        }
+
+        /// <summary>One frame of the pull (the simulating machine). True when it flung the hull.</summary>
+        bool StepPull(VesselTransformer transformer, Transform hull, float dt)
+        {
+            ref var left = ref _swing[0].Pull;
+            ref var right = ref _swing[1].Pull;
+            bool both = left.Pulling && right.Pulling;
+            bool autopilot = _status.AutoPilotEnabled;
+            // The AI's stick picks the angle toward its target: alone, a hole may turn it the most.
+            if (autopilot) left.AloneDegrees = right.AloneDegrees = config.SwingMaxDegrees;
+            float speed = FlightSpeed();
+            StoatSlingMath.SwingWants(ref left, ref right, speed, config.SwingMinDegrees, config.SwingMaxDegrees);
+
+            bool done;
+            if (autopilot && !both)
+            {
+                // One hole: it is let go once it faces its target.
+                ref var only = ref left.Pulling ? ref left : ref right;
+                var ai = _status.AIPilot;
+                var toTarget = ai ? ai.TargetPosition - hull.position : hull.forward;
+                done = StoatSlingMath.SwingAiLetsGo(only.Turned, Vector3.Angle(hull.forward, toTarget), config.SwingMinDegrees, only.Want,
+                    AIConfig.AiSwingFaceDegrees, StoatSlingMath.OnSwingSide(hull.forward, toTarget, only.Axis));
+            }
+            else done = StoatSlingMath.PulledOut(left) || StoatSlingMath.PulledOut(right);
+            // Swung far out past a hole's reach (a slow turn on a wide pass): let go where it points.
+            bool far = (left.Pulling && left.Distance > 2f * _swing[0].Reach) || (right.Pulling && right.Distance > 2f * _swing[1].Reach);
+            if (done || far) { Fling(transformer, hull); return true; }
+
+            var net = StoatSlingMath.SwingStep(ref left, ref right, speed, config.SwingDegreesPerSecond, config.PairAssist, dt, out float pulled);
+            float degrees = net.magnitude;
+            var heading = hull.forward;
+            if (degrees > 1e-4f)
+            {
+                var axis = net / degrees;
+                heading = Quaternion.AngleAxis(degrees, axis) * hull.forward;
+                transformer.ApplyRotation(degrees, axis);
+            }
+            transformer.SetCourseVelocity(heading);
+            _passNet += net;
+            _passPulled += pulled;
+            _passSeconds += dt;
+            _pairPush = StoatSlingMath.PairPush01(StoatSlingMath.PairCancel01(_passNet.magnitude, _passPulled),
+                StoatSlingMath.PairClose01(_passPulled, _passSeconds, config.SwingDegreesPerSecond), config.PairAssist);
+            return false;
         }
 
         /// <summary>
-        /// Let go by the swing (the simulating machine), on the heading it turned you onto. ONE slingshot (2026-11-19): the
-        /// swing's own speed-up (the warp from its start) is kept as momentum; a second push - the hold's squeeze × Mass's power
-        /// - is paid only as <see cref="StoatSlingConfigSO.SwingKickShare"/> of it (0 ships).
+        /// Let go by the swing (the simulating machine), on the heading it turned you onto; every pulling hole collapses. ONE
+        /// slingshot (2026-11-19): the swing's own speed-up (the warp from its start) is kept as momentum - after a pass
+        /// between two holes, raised by the pull that cancelled (<see cref="StoatSlingMath.PairFlingClock"/>). A second push
+        /// - the hold's squeeze × Mass's power - is paid only as <see cref="StoatSlingConfigSO.SwingKickShare"/> of it (0 ships).
         /// </summary>
         void Fling(VesselTransformer transformer, Transform hull)
         {
@@ -347,11 +422,12 @@ namespace CosmicShore.Gameplay
             if (config.SwingKickShare > 0f)
             {
                 float power = config.LaunchPower.EvaluateLive(_status);
-                float squeeze = StoatSlingMath.SlingBoost(EngineSpeed(), _holds[(int)_swingSide].Peak, config.SlingBoostMin, config.SlingBoostMax);
+                float peak = Mathf.Max(_swing[0].Pull.Pulling ? _holds[0].Peak : 0f, _swing[1].Pull.Pulling ? _holds[1].Peak : 0f);
+                float squeeze = StoatSlingMath.SlingBoost(EngineSpeed(), peak, config.SlingBoostMin, config.SlingBoostMax);
                 kick = config.SwingKickShare * StoatSlingMath.CappedKick(squeeze * power, _status.Speed, config.SpeedCapShare);
                 kick = StoatSlingMath.WarpCappedKick(kick, transformer.FlightTimeScale, EngineSpeed(), config.WarpKickCapCruise);
             }
-            _momentumClock = Mathf.Max(1f, transformer.FlightTimeScale);
+            _momentumClock = StoatSlingMath.PairFlingClock(transformer.FlightTimeScale, _pairPush, config.PairFlingShare, config.SpeedCapShare);
             _momentumAt = Time.time;
             _lastLaunchAt = Time.time;
             _lastTiming = 1f;
@@ -359,23 +435,43 @@ namespace CosmicShore.Gameplay
             // displacement cap for its own life only (vessel §4.ab2).
             if (kick > 0f) transformer.ModifyVelocity(hull.forward * (kick / 1.5f), config.SlingBoostSeconds, false, kick * 1.05f);
             PlayOneShot(config.SwingFlingEvent);
-            CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] flung after {_swingTurned:F0}° of swing: kick {kick:F0}");
-            EndSwing(flung: true);
+            CSDebug.LogVerbose(CSLogChannel.BlackHole,
+                $"[Stoat] flung after {_passNet.magnitude:F0}° of turn ({_passPulled:F0}° pulled, forward push {_pairPush:P0}): " +
+                $"clock {_momentumClock:F2}, kick {kick:F0}");
+            _pairPush = 0f;
+            for (int i = 0; i < 2; i++)
+                if (_swing[i].Up && _swing[i].Pull.Pulling) EndSwing((Side)i, flung: true);
         }
 
-        /// <summary>The swing hole collapses (every peer, its own copy): the black hole goes and the Charge ripple is thrown from
-        /// it. A hull that came within its reach lays its trail shielded for the kick's length (Mass 5).</summary>
-        void EndSwing(bool flung)
+        /// <summary>One side's hole collapses (every peer, its own copy): the black hole goes and ITS Charge ripple is thrown
+        /// from it, with its own Accretion - two holes, two ripples. A hull that came within its reach lays its trail shielded
+        /// for the kick's length (Mass 5).</summary>
+        void EndSwing(Side side, bool flung)
         {
-            if (!_swingUp) return;
-            _swingUp = false;
+            int i = (int)side;
+            if (!_swing[i].Up) return;
+            var ended = _swing[i];
+            _swing[i] = default;
+            _swinging = _swinging && _swing[1 - i].Up && _swing[1 - i].Pull.Pulling;
+            if (ended.Hole && !ended.Hole.IsDespawning) ended.Hole.BeginDespawn(0.25f);
+            if (ended.Hole && ended.Hole.PrismCapture == BlackHole.PrismCaptureRule.Steal) ended.Hole.PrismCapture = BlackHole.PrismCaptureRule.Default;
+            if (flung || ended.WasNear) _launchShieldUntil = Time.time + config.SlingBoostSeconds;
+            ResolveSiblings();
+            if (_ripple) _ripple.Detonate(ended.Pos, config.RippleSeparation, ended.Accretion);
+            CSDebug.LogVerbose(CSLogChannel.BlackHole,
+                $"[Stoat] {side} swing hole collapsed ({(flung ? "flung" : ended.WasNear ? "passed close" : "untouched")})");
+        }
+
+        /// <summary>Both holes go with no ripple and no fling (a vessel swap, a despawn, a fresh Initialize).</summary>
+        void DropHoles()
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                if (_swing[i].Hole && !_swing[i].Hole.IsDespawning) _swing[i].Hole.BeginDespawn(0.25f);
+                _swing[i] = default;
+            }
             _swinging = false;
-            if (_swingHole && !_swingHole.IsDespawning) _swingHole.BeginDespawn(0.25f);
-            if (_swingHole && _swingHole.PrismCapture == BlackHole.PrismCaptureRule.Steal) _swingHole.PrismCapture = BlackHole.PrismCaptureRule.Default;
-            _swingHole = null;
-            if (flung || _swingWasNear) _launchShieldUntil = Time.time + config.SlingBoostSeconds;
-            Detonate(_swingHolePos, config.RippleSeparation);
-            CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] swing hole collapsed ({(flung ? "flung" : _swingWasNear ? "passed close" : "untouched")})");
+            _pairPush = 0f;
         }
 
         // ------------------------------------------------------------------ frame
@@ -405,7 +501,7 @@ namespace CosmicShore.Gameplay
             if (prisms) prisms.ForceShielded = Time.time < _launchShieldUntil && config.ShieldsLaunchTrail(_status);
 
             StepAccretion();
-            if (_swingUp) StepSwing(Time.deltaTime);
+            if (AnyHoleUp) StepSwing(Time.deltaTime);
 
             ResolveSiblings();
             if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit)) AutopilotSwing();
@@ -414,10 +510,12 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The swing an autopilot cannot press (the arcade rule: never assume an AI can use a human's input). It presses toward
         /// a turn it wants (target at least <c>aiSlingMinTurnDegrees</c> off the nose, far enough away, every
-        /// <c>aiSlingIntervalSeconds</c>; or for the warp on a long leg, <c>aiWarpMinDistance</c>) and lets go at once - the
-        /// hole stays up. The hole sits on the turn's side, so steering toward its target it passes beside it and is swung; it
-        /// is let go once it faces its target (<see cref="StepSwing"/>). Both edges through the REPLICATED path, so every peer
-        /// runs the same swing a human's would. Simulating machine only.
+        /// <c>aiSlingIntervalSeconds</c>; or for the warp on a long leg, <c>aiWarpMinDistance</c>) and HOLDS the trigger while
+        /// its hole is up - a hole lives only while its trigger is held - letting go once the hole is gone. The hole sits on
+        /// the turn's side, so steering toward its target it passes beside it and is swung; it is let go once it faces its
+        /// target (<see cref="StepPull"/>). A press for the warp alone lays BOTH holes when
+        /// <see cref="StoatSlingConfigSO.AiWarpPressesPair"/> is on, and it flies between them for the forward slingshot. Every
+        /// edge through the REPLICATED path, so every peer runs the same swing a human's would. Simulating machine only.
         /// </summary>
         void AutopilotSwing()
         {
@@ -426,9 +524,9 @@ namespace CosmicShore.Gameplay
             var hull = _status.Transform;
             if (!handler || !ai || !hull) return;
             for (int i = 0; i < 2; i++)
-                if (_holds[i].Holding && !_swinging && ResolveBoundInput((Side)i, handler, out var held))
+                if (_holds[i].Holding && !_swing[i].Up && ResolveBoundInput((Side)i, handler, out var held))
                     handler.StopShipControllerActionsReplicated(held);
-            if (_swingUp || AIConfig.AiSlingMinTurnDegrees <= 0f || Time.time - _aiLastSlingTime < AIConfig.AiSlingIntervalSeconds) return;
+            if (AnyHoleUp || IsHoldingAny || AIConfig.AiSlingMinTurnDegrees <= 0f || Time.time - _aiLastSlingTime < AIConfig.AiSlingIntervalSeconds) return;
             // Bearing from the steering point, range from the objective: on a race line the steering point sits one look-ahead
             // away, inside AiSlingMinDistance at cruise (StoatDipoleMath.AutopilotGauge).
             var local = StoatDipoleMath.AutopilotGauge(hull.InverseTransformPoint(ai.TargetPosition),
@@ -438,8 +536,12 @@ namespace CosmicShore.Gameplay
             var side = turnLeft ? Side.Left : Side.Right;
             if (!ResolveBoundInput(side, handler, out var ie)) return;
             _aiLastSlingTime = Time.time;
-            handler.PerformShipControllerActionsReplicated(ie);   // the black hole is laid ahead on the turn's side
-            handler.StopShipControllerActionsReplicated(ie);      // and stays up
+            // No turn wanted, only the warp: both holes, and the straight line between them (two free wormholes, or one side).
+            bool pair = AIConfig.AiWarpPressesPair && BlackHoleRegistry.CanSpawn(2) &&
+                        !StoatSlingMath.TryAutopilotSide(local, AIConfig.AiSlingMinTurnDegrees, AIConfig.AiSlingMinDistance, out _);
+            handler.PerformShipControllerActionsReplicated(ie);   // the black hole is laid ahead on the turn's side, and held
+            if (pair && ResolveBoundInput(turnLeft ? Side.Right : Side.Left, handler, out var other))
+                handler.PerformShipControllerActionsReplicated(other);
         }
 
         /// <summary>Which input event this side's sling is bound to on THIS vessel — read off the
@@ -490,12 +592,7 @@ namespace CosmicShore.Gameplay
         // A vessel swap or despawn drops the squeeze and collapses the hole.
         void OnDisable()
         {
-            if (_swingUp)
-            {
-                _swingUp = _swinging = false;
-                if (_swingHole && !_swingHole.IsDespawning) _swingHole.BeginDespawn(0.25f);
-                _swingHole = null;
-            }
+            DropHoles();
             _holds[0] = default;
             _holds[1] = default;
             _boundInput[0] = null;

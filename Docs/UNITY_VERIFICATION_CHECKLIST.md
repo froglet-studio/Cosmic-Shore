@@ -28986,3 +28986,21 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 Not run in the editor. Changed: `DomainScorePanel.prefab` only (DomainSum auto-size floor 34 -> 20; the number is still written in full).
 - [ ] A three-team volume game (Starweave, Haul, Glasshouse, Den Builder): five-digit scores like 51166 shrink to fit inside their columns, and still roll and punch on a change.
 - [ ] A count mode (Skim Race crystals, Joust): the columns look exactly as before.
+
+## Stoat: a hole per trigger, and the pair (2026-12-03, claude/stoat-twin-holes-88ac67)
+
+Yash: "if we press both LT and RT, then spawn two black holes ... maneuver towards the middle of those two black holes, and
+that will pull us faster and then shoot us forward more faster". The hole is back on the pressed side (the nose-line hole
+of #2533 is reverted). Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor (0 errors),
+`stoat_orbit_sim.py --self-test` (it holds the same pair numbers `StoatSlingTests` asserts). Not run: the EditMode tests
+and everything below (the open editor is on B:, not this branch).
+- [ ] EditMode `StoatSlingTests` and `SlingshotOrreryTests`: all pass.
+- [ ] Toybox, Stoat, LT alone then RT alone: the hole appears ahead on that side (LT left, RT right) and stays while the trigger is held; flying on, it swings you toward it and the stick still picks the angle, as before the nose-line change.
+- [ ] Press LT and let go at once, before reaching the hole: the hole vanishes about a third of a second later and throws its ripple. Hold LT and never reach it: it goes after 4 s.
+- [ ] Hold LT and RT together: two holes, one each side. Fly between them through the middle: no turn, and you leave clearly faster than after a single swing. Does the extra speed read (`pairSpeedBonus` 0.25, `pairFlingShare` 0.3)? Is anything jerky?
+- [ ] Same, a little left of the middle, then a little right: you are turned left, then right, more the further off; no snap toward the middle.
+- [ ] Press LT, then RT about a quarter second later (the holes not on one line): the throw is weaker and bends toward the first hole.
+- [ ] Holding both, let go of one trigger before the holes: only that side's hole goes; the other still swings you alone.
+- [ ] Two holes collapse: two Charge ripples, one from each. With Space 5, each hole's ripple grows from its own steals; the HUD's ripple and Accretion gauges show the fuller one.
+- [ ] Host and client, each watching the other's Stoat: both holes appear and vanish on the other machine with the presses and releases.
+- [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish (the AI now holds its trigger while its hole is up; `aiWarpPressesPair` is off).
