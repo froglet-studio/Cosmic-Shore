@@ -11491,3 +11491,20 @@ unreachable, failed), one row for each pilot Tumult sent ("Name · CALLSIGN", **
 
 **Differs from the build**: `ArkCrewScreen` gains the foot button and the panel (`BuildTumult`, `DrawTumult`), and
 `TumultPilotsService` keeps its last answer and its state, with `Refresh` and `Redeem`. Every word is a field.
+
+## 262. Rev 168 mockup: full portraits in Jade glowing frames, Tumult pilots marked (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith, 2026-12-02): "When I add the Tumal pilot list, it is not showing up in that stack. And also, if you
+see the pilots, the images inside, they are getting cropped very weirdly ... And they can have glowy borders, of jade ...
+Show me once in Frogma before implementing."
+
+**On the canvas**: Ark Pilots tab, Rev 168 (copy `Docs/MenuRedesignB/board/R168A.dc.html`), one interactive board on Rev 167 A.
+- Every line-up portrait fills its card at the face crop (50% 28%).
+- Every card has a thin Jade line and a soft Jade glow; the shown pilot's glow is stronger.
+- A Tumult pilot's card carries a **From Tumult** tag, and its facts line ends "from Tumult".
+- The Tumult list shows each pilot's face beside its name.
+
+**Differs from the build**: `VoyageKit.ShowCover` fits the whole picture inside its box (`Mathf.Min`, kept on purpose for the
+Voyage screens: `VoyagePagesTests.Cover_ShowsThePictureWhole_InsideTheBox`), so the line-up's square close-ups sat in
+tall cards with bands above and below. The line-up would use a filling crop of its own. A Tumult pilot uses its
+callsign's painted close-up, so without the tag it looked like the dealt pilot on the same callsign.
