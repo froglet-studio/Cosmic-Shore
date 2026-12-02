@@ -1275,3 +1275,11 @@ the tube collapses (`collapseSeconds`) and is gone. Now held by `SolitonTunnelSh
 - **Sentinel Mode is unchanged.** A tunnel a sentinel holds (`Held`, Garrett's kit, `MEERKAT.md` §10) stands for as
   long as its sentinel does. That is his ability, so the 10 seconds do not apply to it.
 - Riding a tunnel a second time does not restart the clock.
+
+### 19.7 The Meerkat studio page
+
+`Docs/Studios/VesselStudio/meerkat.html` no longer has the Einstein ring (its two sliders, its drawing on the stage
+and in the look card, its field names). Its riding preview is still round 27's stretch toward the way out: the far view
+(§17), and the wound universe of this section (`InsideWarp`, `InsideWaveLength`, `InsideFilm`) are not drawn in the page
+and have no sliders there. Until a studio round adds them, tune those three in the Inspector. The published artifact was
+not rebuilt in this change.
