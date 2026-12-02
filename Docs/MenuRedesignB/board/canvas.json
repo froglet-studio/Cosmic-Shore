@@ -4724,6 +4724,24 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "lobby-and-ai-seats"
+    },
+    "f2u-r164earcade": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arcade window (without the Pilots row), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 17180
+    },
+    "f2u-r164carena": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arena window (without the Pilots row and the team set-ups), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 15920
     }
   },
   "noteOrder": [
@@ -4869,7 +4887,9 @@
     "rev162",
     "rev163",
     "f2u-r161c",
-    "rev164"
+    "rev164",
+    "f2u-r164earcade",
+    "f2u-r164carena"
   ],
   "attachments": {},
   "designSystems": []
