@@ -83,6 +83,14 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   to all of it and `orbitSpeedBonus` (15%) more while the swing turns you (and `pairSpeedBonus` more between two holes),
   and after the fling its momentum. The largest
   wins; they never add. The omni crystal's Overclock (parked) would hold it full.
+- **Steering at speed (Yash, 2026-12-03:** *"the faster the vessels move, the more controlled its orientation should be on
+  the thumbsticks... so we can actually move faster while orienting ourselves to the right direction rather than
+  overshooting it"*). The transformer turns the nose by stick × 48°/s × `FlightDeltaTime`, and that is on the warped clock,
+  so at a ×2.6 throw the same thumb turned the nose 2.6× as fast. With the clock the pathfinder writes
+  `ExternalTurnRateMultiplier` = clock^-`steerSteadiness` (`StoatSlingMath.SteerScale`, never under `steerFloor` 0.3): at
+  1 the stick turns you as many degrees a second at any warp as at cruise, so the turning circle grows with the speed. It
+  eases with the clock (no step), reaches pitch, yaw and roll and the AI's reachability test alike, and is handed back at 1
+  with the clock. The swing's own turn (`ApplyRotation`) does not read it. 0 restores the old feel; above 1 is steadier.
 - **Nothing is drawn (2026-11-22).** Until then the local pilot saw a faint ring at the reach, a dotted EXIT LINE along
   the heading the stick asked for, and a lime ring at each fling. All three are deleted, for every pilot, with the world
   dots that drew them. What shows a swing now: the black hole's own look, the HUD's Time card, and the Charge ripple.
@@ -222,6 +230,9 @@ Tools that modelled the old kit keep running on its last shipped numbers: `Tools
 shipped one). `Docs/Studios/StoatFlightStudio.html`'s `GAME_NAMES` marks the 34 deleted studio keys `lab`.
 
 ## 7. Status
+
+2026-12-03 (later): steering at speed. Both assemblies compile (0 errors); `stoat_orbit_sim.py --self-test` holds
+`steer_scale`. Not run in Unity: the checklist's "Stoat: a hole per trigger, and the pair" lists its hand test.
 
 2026-12-03: a hole per trigger, the release delay and the pair; the hole on the nose line (#2533) reverted. Both
 assemblies compile with Unity's Roslyn (0 errors); `stoat_orbit_sim.py --self-test` holds the pair's numbers, the same

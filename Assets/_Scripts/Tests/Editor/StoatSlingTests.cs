@@ -733,6 +733,36 @@ namespace CosmicShore.Tests
         }
 
 
+        // ------------------------------------------------------------------ steering at speed (Yash, 2026-12-03: "the faster the
+        // vessels move, the more controlled its orientation should be on the thumbsticks")
+
+        [Test]
+        public void SteerScale_HoldsTheSticksTurnSteadyAsTheWarpRunsItFaster()
+        {
+            Assert.AreEqual(1f, StoatSlingMath.SteerScale(1f, 1f, 0.3f), 1e-6f, "at cruise: untouched");
+            Assert.AreEqual(1f, StoatSlingMath.SteerScale(0.5f, 1f, 0.3f), 1e-6f, "a slow clock never speeds the stick up");
+            Assert.AreEqual(1f, StoatSlingMath.SteerScale(2.6f, 0f, 0.3f), 1e-6f, "steadiness 0: the old feel");
+            // Steadiness 1: the transformer's turn is stick x rate x scale x (dt x clock), so clock x scale = 1 - the stick
+            // turns you as many degrees a second at any warp as at cruise.
+            foreach (var clock in new[] { 1.5f, 2f, 2.6f })
+                Assert.AreEqual(1f, clock * StoatSlingMath.SteerScale(clock, 1f, 0.3f), 1e-5f, $"clock {clock}");
+            Assert.Less(StoatSlingMath.SteerScale(2f, 1.5f, 0.1f), StoatSlingMath.SteerScale(2f, 1f, 0.1f), "more steadiness, steadier");
+            Assert.AreEqual(0.3f, StoatSlingMath.SteerScale(9f, 2f, 0.3f), 1e-6f, "never under the floor");
+            // Continuous: no step as the clock rises through cruise.
+            Assert.AreEqual(1f, StoatSlingMath.SteerScale(1.001f, 1f, 0.3f), 1e-3f);
+        }
+
+        [Test]
+        public void ThePathfinder_WritesTheSteadyTurnWithTheClock_AndHandsBothBack()
+        {
+            string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
+            StringAssert.Contains("transformer.ExternalTurnRateMultiplier = sc ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;", path);
+            StringAssert.Contains("transformer.ExternalTurnRateMultiplier = 1f;", path, "handed back at 1 with the clock");
+            string text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  steerSteadiness: 1\n", text);
+            StringAssert.Contains("  steerFloor: 0.3\n", text);
+        }
+
         // ------------------------------------------------------------------ every AI flies the swing; the old kit is gone (2026-11-21)
 
         [Test]

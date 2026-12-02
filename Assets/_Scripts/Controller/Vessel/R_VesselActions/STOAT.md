@@ -44,6 +44,12 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 opposing vessel (`Docs/ELEMENTAL_ECONOMY.md` §9, LOCKED). Its owner's turn is flown by `StoatSlingExecutor.StepSwing` on
 the simulating machine; prisms feel the hole.
 
+**Steering at speed** (2026-12-03, Yash: "the faster the vessels move, the more controlled its orientation should be on
+the thumbsticks"). The warp runs the whole flight faster, and the stick's turn with it, so after a slingshot a normal
+thumb over-rotated the nose. The pathfinder now holds the stick's turn rate to what it is at cruise
+(`StoatSlingMath.SteerScale`, `steerSteadiness` 1): you still fly faster, the curve opens with the speed, and you stop
+overshooting. The swing's own turn is not affected.
+
 **Nothing is drawn** (2026-11-22): the reach ring, the dotted exit line and the fling ring are deleted for every pilot.
 The black hole's own look and the Charge ripple are the only things on screen; the HUD's Time card fills through the swing.
 
@@ -75,6 +81,7 @@ the replicated edges; the squeeze and the stick do not.
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
+| `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
 

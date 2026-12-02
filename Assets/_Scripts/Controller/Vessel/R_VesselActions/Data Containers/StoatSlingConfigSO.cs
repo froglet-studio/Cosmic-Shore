@@ -144,6 +144,14 @@ namespace CosmicShore.ScriptableObjects
                  "hole's warp: the flight runs at the larger of the two.")]
         [SerializeField, Range(0f, 10f)] float momentumSeconds = 6f;
 
+        [Tooltip("Steering at speed (Yash, 2026-12-03: \"the faster the vessels move, the more controlled its orientation should " +
+                 "be\"). The warp runs the stick's turn faster too; the stick keeps clock^-this of its rate. 0 = the warp speeds the " +
+                 "turn up as before; 1 = the stick turns you as many degrees a second at any warp as at cruise; above 1, slower still.")]
+        [SerializeField, Range(0f, 2f)] float steerSteadiness = 1f;
+
+        [Tooltip("The least share of the stick's turn rate steerSteadiness can leave, however fast you fly.")]
+        [SerializeField, Range(0.1f, 1f)] float steerFloor = 0.3f;
+
         [Header("Autopilot swing")]
         [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
                  "turn. 0 disables the AI swing.")]
@@ -203,6 +211,8 @@ namespace CosmicShore.ScriptableObjects
         public float PressWarpShare => Mathf.Clamp01(pressWarpShare);
         public float OrbitSpeedBonus => Mathf.Clamp01(orbitSpeedBonus);
         public float MomentumSeconds => Mathf.Clamp(momentumSeconds, 0f, 10f);
+        public float SteerSteadiness => Mathf.Clamp(steerSteadiness, 0f, 2f);
+        public float SteerFloor => Mathf.Clamp(steerFloor, 0.1f, 1f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);

@@ -95,6 +95,20 @@ namespace CosmicShore.Gameplay
             return 1f + (top - 1f) * (1f - age / seconds);
         }
 
+        /// <summary>
+        /// The share of the stick's turn rate the Stoat keeps at flight clock <paramref name="clock"/> (Yash, 2026-12-03: "the
+        /// faster the vessels move, the more controlled its orientation should be on the thumbsticks"). The warp runs the
+        /// whole flight faster, the stick's turn included, so a thumb that is fine at cruise over-rotates at a slingshot's
+        /// speed. clock^-<paramref name="steadiness"/>: 0 = the warp speeds the turn up as it always did; 1 = the stick turns
+        /// you the same degrees a second at any warp as at cruise (the path's curve opens with the speed); above 1, slower
+        /// still. Never below <paramref name="floor"/>; 1 at or below cruise.
+        /// </summary>
+        public static float SteerScale(float clock, float steadiness, float floor)
+        {
+            if (clock <= 1f || steadiness <= 0f) return 1f;
+            return Mathf.Clamp(Mathf.Pow(clock, -steadiness), Mathf.Clamp01(floor), 1f);
+        }
+
         /// <summary>Space-5 Accretion: <paramref name="captured"/> × <paramref name="perPrism"/>, clamped to 0..<paramref name="max"/>.</summary>
         public static float AccretionBonus(int captured, float perPrism, float max) =>
             Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
