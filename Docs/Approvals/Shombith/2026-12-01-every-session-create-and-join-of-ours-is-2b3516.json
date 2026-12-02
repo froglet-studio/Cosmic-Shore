@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-every-session-create-and-join-of-ours-is-2b3516",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:39:30+00:00",
+  "area": "UGS request handling (LobbyReadPacer and the session create / join call sites)",
+  "summary": "Every session create and join of ours is now marked for LobbyReadPacer (DuringSdkSessionCallAsync): while one is in flight the refresh tick skips its presence read and party session read, and the call's end counts as a lobby read so our next read waits 1.05 s. No request was added or removed and nothing was posted to the backend.",
+  "why": "The Sessions SDK reads the lobby itself inside every create and join, outside our pacer; 2 of 16 harness boots on 2026-12-01 had a refresh read of ours refused (429) while the party create was in flight (B31 in Docs/PartySystem/BUGS.md).",
+  "branch": "claude/lobby-red-errors-f3c760",
+  "commit": "d125c1c3c",
+  "paths": [
+    "Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs",
+    "Assets/_Scripts/Controller/Party/HostConnectionService.cs",
+    "Assets/_Scripts/Controller/Party/Services/PartySessionService.cs",
+    "Assets/_Scripts/Controller/Party/Services/PresenceLobbyService.cs",
+    "Assets/_Scripts/Utility/LobbyReadPacer.cs"
+  ]
+}

@@ -444,9 +444,12 @@ if "spawnerEnabled: 1" not in prefab or "BaseScale: {x: 20, y: 0.75, z: 5.5}" no
 # The garden: a plant's children are its colour, the seeder is gated by SpawnProbability, the cactus is branching
 # flora with the leaf the model assumes.
 flora_cs = g.read(FLORA_CS)
-if "inherit: _variantPick, preInitialize: ConfigureOffspring, domainOverride: domain);" not in flora_cs:
+if "inherit: OffspringVariantPick, preInitialize: ConfigureOffspring, domainOverride: domain);" not in flora_cs:
     errors.append("Flora.SpawnOffspring no longer plants a child in its parent's domain - a garden would spread "
                   "into other colours")
+if "protected virtual LifeformVariantPick<FloraVariantTuning>? OffspringVariantPick => _variantPick;" not in flora_cs:
+    errors.append("Flora.OffspringVariantPick is no longer the plant's own variant by default - the cactus, which "
+                  "does not override it, would stop breeding true")
 if "public float LeafVolume => Mathf.Abs(leafSize.x * leafSize.y * leafSize.z);" not in flora_cs:
     errors.append("Flora.LeafVolume changed - GlasshouseGarden.Measure prices a plant as prisms x leaf")
 if "UnityEngine.Random.value < Mathf.Clamp01(spawnProbability)" not in g.read(SPAWNER_CS):
