@@ -25,8 +25,8 @@ that resembles and can take opportunity from stoat's orbit mechanics." Slingshot
 every corner is a body you whip round (`SlingshotOrrery`, laid by `SlingshotController.OnCourseRaised`).
 
 **The move.** The orrery was laid for the catch pair's press point, 150 u ahead and 45 u to that side
-(`SlingshotOrrery.PressAhead` / `PressSide`). Since 2026-12-03 the swing lays its hole on the nose line 40 u ahead, so the
-press point no longer puts the hole by the moon (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
+(`SlingshotOrrery.PressAhead` / `PressSide`); the swing lays its hole 150 u ahead and 35 u aside, so a press as the moon
+comes up puts the hole just inside it (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
 outside its ring, on the turn's inside (its surface 8 u from the rim). **The moons are only obstacles** (LOCKED: a game
 mode never changes the vessel): they pull nothing.
 
@@ -169,7 +169,7 @@ An AI Stoat flies the course on the platform's gate approach (commit 160 / lead 
 `StoatSlingExecutor.AutopilotSwing`, the Stoat's only autopilot, presses the trigger on the side of its target whenever
 the target is at least `aiSlingMinTurnDegrees` off the nose and `aiSlingMinDistance` away (judged on the race line's
 bearing at the ring's range), or for the warp alone on a leg longer than `aiWarpMinDistance`, at most every
-`aiSlingIntervalSeconds`, and lets go of the trigger at once — the hole stays up. Steering for its target it passes beside
+`aiSlingIntervalSeconds`, and holds the trigger while its hole is up (a hole lives while its trigger is held, 2026-12-03). Steering for its target it passes beside
 the hole and is swung; it is let go once it faces its target within 8°. Both edges go through the **replicated** press
 path. Slingshot's numbers are Stoat run1's, trained in the real game (2026-11-17): it hardly presses to turn (154°) and
 presses for the warp on almost any leg (11.5 u). The AI draws nothing.
@@ -184,7 +184,7 @@ replicated path, the Stoat on the toy roster and a class asset), the course harn
 offline refcompile. What only the editor can say: how the throw FEELS at these numbers — the pull
 was tuned for a black hole spawned ahead of a camera, not for racing — and whether the AI's
 swing helps or hurts it. **The first tuning knobs**, in order: `StoatSlingConfig` (`swingReach`,
-`swingDegreesPerSecond`, `swingAhead`, `catchWarpShare`), then the course's mouths.
+`swingDegreesPerSecond`, `swingSide`, `catchWarpShare`), then the course's mouths.
 
 **Known limits.** The card wears the placeholder background until `/cardart` renders the mode;
 the black hole itself is the placeholder system (`Docs/BLACK_HOLE.md`), so a hole is laid on every peer
