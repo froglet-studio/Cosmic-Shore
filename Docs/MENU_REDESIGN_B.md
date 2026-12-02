@@ -11178,3 +11178,49 @@ built scoreboard (section 49's glass ladder, section 77's team versus, `author_i
 **Differs from the build**: nothing; this is what PR #2448 builds (`ScoreboardRewardStrip` deleted, the row's
 DataPanels crystal gone, `Scoreboard` writes no wallet). The per-pilot "14 Crystals" line is the match's own count of
 crystals collected, not currency, and stays.
+
+## 254. Rev 158 boards: the temporary username sign-in, drawn over the current sign-in window and Account tab (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith): "Draw them in frogma on top of the current UI", after the six-screen preview of the temporary
+username and password sign-in (built and merged in #2462, `PasswordPlatformSignIn`, `PasswordSignInWindow`).
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round "Rev 158 - Temporary username sign-in, drawn over the
+current sign-in window and Account tab", a states round. Copies in `Docs/MenuRedesignB/board/R158*.dc.html`. Each board
+is the Rev 9 board it sits on (`board-v1/R9Chooser`, `board-v1/R9Account`, their images copied into v2), with the new part added:
+- **Chooser**: Sign in with Username, a new row after Steam, Google and Apple (still locked) and before "or".
+- **Window**: the username window over the dimmed chooser: Sign in, Create account, Cancel.
+- **Wrong**: the same window after a wrong password: "The username or password did not match." in Danger.
+- **Account**: a Username row under the providers, "Not saved to a username" and SAVE; Sign out shows for a guest too.
+- **Save**: "Save this pilot to a username" over the Account tab, with the rules line.
+- **SignOut**: "Leave this guest pilot?" with Sign out in the Ruby tone (no way back) and Cancel.
+- **Notes**: what is new and what the build does.
+
+The words are the config asset's (`PasswordSignInConfig`), so a wording change is an asset edit.
+
+**Differs from the build**: the build draws the window and the confirm as a plain runtime overlay
+(`PasswordSignInWindow`), not the Rev 9 kit; approving these boards would move them onto the kit drawn here.
+
+## 255. Rev 160 boards: the username sign-in, round two (2026-12-02, awaiting board approval; parts built)
+
+**Asked** (Shombith, on Rev 158): "in the chooser the sign in with username should stay at the top, and it should be
+highlighted and all others should be locked for now", "show me the screen where we would actually make the account",
+"use the settings UI that is actually in the game", "Link should be in the color of the CTA", "players should be able
+to link their guest account ... and delete the account there is no unlinking".
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round Rev 160 (Rev 159 was taken by another session the
+same minute). Copies in `Docs/MenuRedesignB/board/R160*.dc.html`.
+- **Chooser**: Sign in with Username first and focused; Steam, Google and Apple shown locked (lock, 45 percent).
+- **Create**, **Taken**: proposed create-account screen ("Create your pilot", confirm password, the rules), and its
+  username-taken state. Today Create account runs from the sign-in window with no confirm field.
+- **Account**: drawn as the game's Settings window (`author_menu_settings.py`: six hex tabs, 1600x900), not the Rev 9
+  board: the Username row first with SAVE, the providers with LINK, both Lime; Sign out; Delete account.
+- **Save**, **Delete**: a guest saves to a username or deletes the account; there is no unlink.
+
+**Built on the branch** (not run in the editor): `SignInChooser` puts the username row first and lands the pad on it
+(never on a locked provider); `AccountSettingsView` puts the Username row first and labels its button with the
+config's Save word; `author_menu_settings.py` gives LINK the Cta variant (SettingsView prefab regenerated, `--check`
+clean); `AuthenticationSceneController` waits for a saved session that is still restoring instead of showing the
+chooser after 3 s. **Picked (Shombith, 2026-12-02)**: "Okay cool lets build this in the game". **Create account built**:
+the username window's Create account turns it into the Create face (`PasswordSignInWindow.Mode.Create`: the config's
+create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
+sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).

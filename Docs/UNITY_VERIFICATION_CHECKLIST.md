@@ -28394,6 +28394,36 @@ opened in the Unity editor. Play a voyage from the Voyages quay on bleeding-edge
 - [ ] #2424: the Vessels page's leading vessels stand on the floor and never run past it.
 - [ ] #2433: an empty squad seat on Your Ark names the vessels that would fill it.
 
+## Cloud Save write locks, newer-build guard and roaming device stores (2026-11-29, claude/project-thread-nj555p)
+
+Backend Codex steps 1, 2 and 11. Not run in the Unity editor: the reference compile has 0 errors in the changed files
+(Assembly-CSharp-Editor, where the tests live, is not reached because unfetchable packages fail Assembly-CSharp), and
+`CloudDataRepositoryWriteLockTests` (5) and `RoamingRuleTests` (9) passed under .NET 8 outside Unity, with a negative
+control. Needs a signed-in build; two devices (or two MPPM players on one account) for the roaming checks.
+- [ ] Boot signed in: no new warnings; Cloud Save keys load as before. Toggle a setting, then check the UGS dashboard: PLAYER_SETTINGS updated (with FavoriteModes, ColorSetId and their stamps).
+- [ ] Two devices on one account: save on A, then save a different change on B without reloading B. B's second save conflicts, merges and lands (CloudData verbose channel: "written elsewhere since it was read - merging before saving"); no "Failed to save data" toast.
+- [ ] Edit a record in the dashboard to `"SchemaVersion": 99`, relaunch: the "newer version of Cosmic Shore" toast shows once, and the record is never overwritten while playing.
+- [ ] Favourite two games on A, one different game on a fresh install B: after B signs in, B shows all three; unfavourite one on B, relaunch A: it is gone on A too.
+- [ ] Pick a colour set on A, launch B: B wears it at once (if B may wear it), or on the next launch.
+- [ ] Voyage on A, launch a fresh install B on the same account: B's Voyages quay shows A's galaxy. Paint some strokes on A: B shows the same stroke count.
+- [ ] Theater: record a replay on A, open the replay browser on B: it is listed under the other device; clear A's replay files and reopen A's browser: it is not listed as another device's.
+- [ ] Make a save fail on every retry (block the network after sign-in): the save-failed toast now comes from Resources/CloudSaveNoticeConfig and reads the same as before.
+- [ ] Release-like build (not development): the sign-in window still shows Google and Apple (and Steam's row in Settings > Account), dimmed; pressing one shows the "not available yet" toast and starts nothing; Play as guest works as before. Switching SignInProvidersSO's "Show Unavailable As Locked" off hides them again.
+
+## Temporary username and password sign-in for cross play (2026-11-29, claude/project-thread-nj555p)
+
+UGS Authentication's username/password accounts, offered until Steam, Google and Apple are on
+(`Resources/PasswordSignInConfig`, "Offered" switches it off everywhere). Not run in the Unity editor: the reference
+compile has 0 errors in the changed files, and `PasswordSignInTests` (25 cases) passed under .NET 8 outside Unity, with a
+negative control. Needs Username/Password turned on as an identity provider in the UGS dashboard (Player Authentication).
+- [ ] Fresh install (no session): the sign-in window shows "Sign in with Username" above the "or" rule; it opens the username window. Esc or Cancel goes back to the chooser, not to a "did not finish" face.
+- [ ] Create account with a bad username or password: the rule line shows and nothing is sent. A good pair creates the account and the boot continues to the menu.
+- [ ] On a second device, sign in with the same pair: the same pilot (name, crystals, vessels) loads. A wrong password shows "did not match".
+- [ ] Settings > Account as a guest: a Username row reads "Not saved to a username"; LINK opens the save window; after Save the row shows the username and the guest warning hides.
+- [ ] PC or editor: Sign out shows the guest warning for a guest and the username body otherwise; confirming flushes, signs out and closes the game (the editor leaves Play mode). Relaunch: the chooser shows.
+- [ ] Sign in on that PC as a DIFFERENT pilot than the one it held: none of the old pilot's crystals, unlocks, galaxy or painting counters show (the local Cloud Save snapshots, the galaxy and the painting counters are dropped first).
+- [ ] Phone build: Settings > Account has no Sign out for a guest (signing out closes the game, which a phone app does not do).
+
 ## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
 
 Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the
@@ -28847,3 +28877,11 @@ Reference compile: 0 errors in the changed files. Not run in Unity (cloud sessio
 - [ ] A two-team match (versus layout): same, no "+N" on either side.
 - [ ] The wallet in the Ark is unchanged after the match.
 - [ ] No missing-reference warnings on GameCanvas or ScoreboardPanel in the console.
+
+## Username sign-in round two: chooser order, Lime LINK, no chooser for a signed-in player (2026-12-02, claude/project-thread-nj555p)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from missing packages).
+- [ ] Sign-in scene with the username sign-in on: Sign in with Username is the first row and the pad lands on it; Steam, Google and Apple show locked and only toast.
+- [ ] Settings > Account: Username is the first row with SAVE; every LINK and SAVE is Lime.
+- [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
+- [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.

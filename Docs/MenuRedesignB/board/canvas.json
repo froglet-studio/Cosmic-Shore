@@ -2231,6 +2231,62 @@
       "h": 1080,
       "page": "menu-redesign-c",
       "title": "Rev 159 Versus - After, a two-team match: the versus layout with no +N"
+    },
+    "R160Chooser.dc.html": {
+      "x": 0,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Chooser - Username on top and focused, the providers locked"
+    },
+    "R160Create.dc.html": {
+      "x": 2100,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Create - The create-account screen"
+    },
+    "R160Taken.dc.html": {
+      "x": 4200,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Taken - Create account: the username is taken"
+    },
+    "R160Account.dc.html": {
+      "x": 0,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime"
+    },
+    "R160Save.dc.html": {
+      "x": 2100,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Save - Save this guest pilot to a username"
+    },
+    "R160Delete.dc.html": {
+      "x": 4200,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Delete - Delete account, for a guest too"
+    },
+    "R160Notes.dc.html": {
+      "x": 0,
+      "y": 22280,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 - notes: what changed from Rev 158 and what is built"
     }
   },
   "order": [
@@ -2497,7 +2553,14 @@
     "R158Notes.dc.html",
     "R159Before.dc.html",
     "R159After.dc.html",
-    "R159Versus.dc.html"
+    "R159Versus.dc.html",
+    "R160Chooser.dc.html",
+    "R160Create.dc.html",
+    "R160Taken.dc.html",
+    "R160Account.dc.html",
+    "R160Save.dc.html",
+    "R160Delete.dc.html",
+    "R160Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4116,6 +4179,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "menu-redesign-c"
+    },
+    "rev160": {
+      "kind": "title1",
+      "text": "Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account",
+      "x": 0,
+      "y": 19360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev160": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
     }
   },
   "noteOrder": [
@@ -4190,6 +4277,7 @@
     "sec-rev157",
     "sec-rev158",
     "sec-rev159",
+    "sec-rev160",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4250,7 +4338,8 @@
     "rev156",
     "rev157",
     "rev158",
-    "rev159"
+    "rev159",
+    "rev160"
   ],
   "attachments": {},
   "designSystems": []
