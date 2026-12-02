@@ -11161,7 +11161,7 @@ changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
 
-## 253. Rev 159: the end-of-match scoreboard with no currency (2026-12-02, awaiting approval)
+## 253. Rev 159: the end-of-match scoreboard with no currency (2026-12-02, approved by Shombith, built)
 
 **Asked** (Shombith, 2026-12-02): "I want the UI from the scoreboard at the end of the game shows +200 or some kind of
 currency which it totals up to, I want those removed completely. There is no currency in arcade or arena and we do not
