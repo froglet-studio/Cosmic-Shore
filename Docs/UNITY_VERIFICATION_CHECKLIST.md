@@ -28847,3 +28847,17 @@ Reference compile: 0 errors in the changed files. Not run in Unity (cloud sessio
 - [ ] A two-team match (versus layout): same, no "+N" on either side.
 - [ ] The wallet in the Ark is unchanged after the match.
 - [ ] No missing-reference warnings on GameCanvas or ScoreboardPanel in the console.
+
+## Intros that teach the objective (2026-12-02, claude/project-thread-qehnav)
+
+Shombith: every intro shows what to do in the game. Every Arcade and Arena game except Maelstrom now plays its own
+four-beat intro (set-up, the thing you play with, the vessel's verb, how to win), each beat with a callout line centred
+above the bottom bar (`IntroCaptionSlot.Callout`, `IntroCameraLibrarySO.ModeIntroFor`). Authored by
+`author_intro_cameras.py` from `Docs/IntroCameras/intro_scripts.json` (the Game Intro Board's data). Reference compile:
+0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Scurry: the intro pushes in on a crystal with "Fly through the omni crystals to score" and ends on "Collect 14 first to win".
+- [ ] Skim Race: the callouts read skim trails, crystal hoops, first to finish; the camera frames the hoops and your Squirrel.
+- [ ] A forest or plate game (Rampage, Lancefall): the "Prism" beats frame the forest or plates, not empty space.
+- [ ] A ball game (Scarab Scramble, Wrecking Ball): the ball beats frame a crystal.
+- [ ] Callouts never overlap the lower third or the title; long lines shrink to fit on a phone.
+- [ ] Maelstrom still plays its old family intro; Skip still works on every intro.
