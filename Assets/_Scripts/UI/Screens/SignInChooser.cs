@@ -210,8 +210,8 @@ namespace CosmicShore.UI
 
         // ── CHOOSE ──────────────────────────────────────────────
 
-        /// <summary>Shows the chooser and returns the control the pad should land on (the first provider, else
-        /// <paramref name="fallback"/>, the guest button).</summary>
+        /// <summary>Shows the chooser and returns the control the pad should land on (the username sign-in while it is
+        /// on, else the first usable provider, else <paramref name="fallback"/>, the guest button).</summary>
         public GameObject ShowChoose(GameObject fallback)
         {
             SetFace(chooseGroup);
@@ -231,6 +231,22 @@ namespace CosmicShore.UI
                     y = Place(silentNoteRow, y);
                 }
             }
+            // The temporary username and password sign-in, ABOVE the platform's providers while it is switched on, and
+            // the control the pad lands on: it is the one way in that works until the providers are switched on
+            // (Shombith, 2026-12-02: "sign in with username should stay at the top, and it should be highlighted").
+            bool password = IsUsable(SignInProvider.UsernamePassword);
+            var passwordRow = password ? PasswordRow() : _passwordRow;
+            if (passwordRow)
+            {
+                passwordRow.gameObject.SetActive(password);
+                if (password)
+                {
+                    passwordRow.SetSiblingIndex(sibling++);
+                    y = Place(passwordRow, y);
+                    first = passwordRow.gameObject;
+                }
+            }
+            bool anyShown = first;
             if (order != null)
             {
                 foreach (var provider in order)
@@ -242,31 +258,19 @@ namespace CosmicShore.UI
                     ShowLocked(b.button, !IsUsable(provider));
                     rt.SetSiblingIndex(sibling++);
                     y = Place(rt, y);
-                    if (!first) first = b.button.gameObject;
+                    anyShown = true;
+                    // A locked provider only toasts, so the pad never lands on one.
+                    if (!first && IsUsable(provider)) first = b.button.gameObject;
                 }
             }
             foreach (var b in providerButtons)
                 if (b.button && (order == null || !providers.Shows(b.provider, _service)))
                     b.button.gameObject.SetActive(false);
 
-            // The temporary username and password sign-in, under the platform's providers, while it is switched on.
-            bool password = IsUsable(SignInProvider.UsernamePassword);
-            var passwordRow = password ? PasswordRow() : _passwordRow;
-            if (passwordRow)
-            {
-                passwordRow.gameObject.SetActive(password);
-                if (password)
-                {
-                    passwordRow.SetSiblingIndex(sibling++);
-                    y = Place(passwordRow, y);
-                    if (!first) first = passwordRow.gameObject;
-                }
-            }
-
             if (orRule)
             {
-                orRule.gameObject.SetActive(first);
-                if (first) y = Place(orRule, y);
+                orRule.gameObject.SetActive(anyShown);
+                if (anyShown) y = Place(orRule, y);
             }
             // Play as guest shows on every platform, Steam builds included (the owner, 2026-10-18).
             if (guestRow) y = Place(guestRow, y);

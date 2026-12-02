@@ -324,7 +324,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Adds the TEMPORARY username and password row (PasswordSignInConfigSO) as a copy of the first authored row: its
+        /// Adds the TEMPORARY username and password row (PasswordSignInConfigSO), FIRST, as a copy of the first authored row: its
         /// name, line, LINK button and Linked mark found by the authored child names, its mark hidden (no provider
         /// logo). Returns <paramref name="authored"/> unchanged while the option is off or nothing can be copied.
         /// </summary>
@@ -346,10 +346,17 @@ namespace CosmicShore.UI
             };
             var name = Child<TMP_Text>(root, "Name");
             if (name) name.text = words.ProviderName;
-            if (row.linkButton) row.linkButton.onClick.RemoveAllListeners();
+            if (row.linkButton)
+            {
+                row.linkButton.onClick.RemoveAllListeners();
+                // Its button saves this pilot to a username: the config's Save word, not the providers' LINK (Rev 159).
+                var caption = row.linkButton.GetComponentInChildren<TMP_Text>(true);
+                if (caption) caption.text = words.SaveLabel;
+            }
+            // The one way to keep a guest pilot while the providers are locked, so it is the first row (Rev 159).
             var all = new AccountRow[authored.Length + 1];
-            authored.CopyTo(all, 0);
-            all[authored.Length] = row;
+            all[0] = row;
+            authored.CopyTo(all, 1);
             return all;
         }
 

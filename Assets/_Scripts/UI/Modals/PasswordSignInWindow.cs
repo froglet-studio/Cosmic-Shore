@@ -13,9 +13,10 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// The username-and-password window of the TEMPORARY cross-play sign-in (<see cref="PasswordSignInConfigSO"/>,
-    /// <see cref="PasswordPlatformSignIn"/>). Two modes: <see cref="Mode.SignIn"/> from the sign-in window (sign in, or
-    /// create an account) and <see cref="Mode.SaveToThisPilot"/> from Settings > Account (give the signed-in pilot a
-    /// username). It stays open on a refusal and shows why, so the player can fix a field and try again.
+    /// <see cref="PasswordPlatformSignIn"/>). Three faces: <see cref="Mode.SignIn"/> from the sign-in window, whose Create
+    /// account turns it into <see cref="Mode.Create"/> (a new pilot, the password typed twice, Back returns; Rev 160,
+    /// Docs/MENU_REDESIGN_B.md section 254), and <see cref="Mode.SaveToThisPilot"/> from Settings > Account (give the
+    /// signed-in pilot a username). It stays open on a refusal and shows why, so the player can fix a field and try again.
     ///
     /// <para>It builds its own UI at runtime in the Style-B kit, as <see cref="FairPlayNoticeOverlay"/> does (no scene or
     /// prefab to wire for a temporary feature): sprites from <c>PrivacyConsentConfig</c>, colours from the UI theme's
@@ -23,7 +24,7 @@ namespace CosmicShore.UI
     /// </summary>
     public class PasswordSignInWindow : MonoBehaviour
     {
-        public enum Mode { SignIn = 0, SaveToThisPilot = 1 }
+        public enum Mode { SignIn = 0, SaveToThisPilot = 1, Create = 2 }
 
         /// <summary>Under the fair-play notice (32765) and the privacy overlay (32766), above every scene canvas.</summary>
         const int SortingOrder = 32764;
@@ -42,6 +43,8 @@ namespace CosmicShore.UI
         Action<bool> _closed;
         TMP_InputField _username;
         TMP_InputField _password;
+        TMP_InputField _confirm;
+        RectTransform _panel;
         TMP_Text _status;
         Button _primary;
         bool _busy;
@@ -85,12 +88,12 @@ namespace CosmicShore.UI
         {
             var kb = Keyboard.current;
             bool back = (kb != null && kb.escapeKey.wasPressedThisFrame) || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
-            if (back && !_busy) { Finish(false); return; }
+            if (back && !_busy) { if (_mode == Mode.Create) ShowFace(Mode.SignIn); else Finish(false); return; }
             if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) && !_busy)
-                Run(_mode == Mode.SignIn ? UgsPasswordAccount.Action.SignIn : UgsPasswordAccount.Action.SaveToThisPilot);
+                Primary();
             if (kb != null && kb.tabKey.wasPressedThisFrame && _username && _password)
             {
-                var next = _username.isFocused ? _password : _username;
+                var next = _username.isFocused ? _password : _password.isFocused && _confirm ? _confirm : _username;
                 EventSystem.current?.SetSelectedGameObject(next.gameObject);
                 next.ActivateInputField();
             }
@@ -102,6 +105,31 @@ namespace CosmicShore.UI
             _done = true;
             _closed?.Invoke(succeeded);
             Destroy(gameObject);
+        }
+
+        void Primary()
+        {
+            if (_mode == Mode.SignIn) Run(UgsPasswordAccount.Action.SignIn);
+            else if (_mode == Mode.Create) Create();
+            else Run(UgsPasswordAccount.Action.SaveToThisPilot);
+        }
+
+        void Create()
+        {
+            if (_busy) return;
+            if (_confirm && _confirm.text != _password.text) { SetStatus(_words.PasswordsDifferLine, UIColorToken.Danger); return; }
+            Run(UgsPasswordAccount.Action.Create);
+        }
+
+        /// <summary>Swaps the panel for another face, keeping the username typed so far.</summary>
+        void ShowFace(Mode mode)
+        {
+            if (_busy) return;
+            string name = _username ? _username.text : string.Empty;
+            if (_panel) Destroy(_panel.gameObject);
+            _mode = mode;
+            BuildPanel();
+            _username.text = name;
         }
 
         async void Run(UgsPasswordAccount.Action action)
@@ -145,14 +173,21 @@ namespace CosmicShore.UI
             Stretch(scrim);
             scrim.gameObject.AddComponent<Image>().color = Tint(UIColorToken.SurfaceBlack, 0.72f);
 
-            var panel = NewPanel(transform);
-            bool signIn = _mode == Mode.SignIn;
-            AddText(panel, (signIn ? _words.SignInEyebrow : _words.LinkEyebrow).ToUpperInvariant(), 14f, _labelFont, UIColorToken.NeutralLightest).characterSpacing = 14f;
-            AddText(panel, signIn ? _words.SignInTitle : _words.LinkTitle, 30f, _titleFont, UIColorToken.TextLight);
-            AddText(panel, signIn ? _words.SignInBody : _words.LinkBody, 18f, _labelFont, UIColorToken.NeutralLightest);
+            BuildPanel();
+        }
+
+        void BuildPanel()
+        {
+            var panel = _panel = NewPanel(transform);
+            bool signIn = _mode == Mode.SignIn, create = _mode == Mode.Create;
+            string eyebrow = signIn ? _words.SignInEyebrow : create ? _words.CreateEyebrow : _words.LinkEyebrow;
+            AddText(panel, eyebrow.ToUpperInvariant(), 14f, _labelFont, UIColorToken.NeutralLightest).characterSpacing = 14f;
+            AddText(panel, signIn ? _words.SignInTitle : create ? _words.CreateTitle : _words.LinkTitle, 30f, _titleFont, UIColorToken.TextLight);
+            AddText(panel, signIn ? _words.SignInBody : create ? _words.CreateBody : _words.LinkBody, 18f, _labelFont, UIColorToken.NeutralLightest);
 
             _username = AddInputField(panel, _words.UsernamePlaceholder, false);
             _password = AddInputField(panel, _words.PasswordPlaceholder, true);
+            _confirm = create ? AddInputField(panel, _words.ConfirmPlaceholder, true) : null;
             if (!signIn) AddText(panel, _words.RulesLine, 15f, _labelFont, UIColorToken.NeutralLightest);
             _status = AddText(panel, string.Empty, 16f, _labelFont, UIColorToken.Danger);
 
@@ -160,13 +195,19 @@ namespace CosmicShore.UI
             if (signIn)
             {
                 _primary = AddButton(row, _words.SignInLabel, true, () => Run(UgsPasswordAccount.Action.SignIn));
-                AddButton(row, _words.CreateLabel, false, () => Run(UgsPasswordAccount.Action.Create));
+                AddButton(row, _words.CreateLabel, false, () => ShowFace(Mode.Create));
+                AddButton(row, _words.CancelLabel, false, () => { if (!_busy) Finish(false); });
+            }
+            else if (create)
+            {
+                _primary = AddButton(row, _words.CreateLabel, true, Create);
+                AddButton(row, _words.BackLabel, false, () => ShowFace(Mode.SignIn));
             }
             else
             {
                 _primary = AddButton(row, _words.SaveLabel, true, () => Run(UgsPasswordAccount.Action.SaveToThisPilot));
+                AddButton(row, _words.CancelLabel, false, () => { if (!_busy) Finish(false); });
             }
-            AddButton(row, _words.CancelLabel, false, () => { if (!_busy) Finish(false); });
 
             EventSystem.current?.SetSelectedGameObject(_username.gameObject);
             _username.ActivateInputField();
@@ -275,7 +316,7 @@ namespace CosmicShore.UI
 
         TMP_InputField AddInputField(Transform parent, string placeholder, bool secret)
         {
-            var r = NewRect(secret ? "Password" : "Username", parent);
+            var r = NewRect(secret ? "Password" : "Username", parent);   // the confirm field is a second "Password"
             var element = r.gameObject.AddComponent<LayoutElement>();
             element.minHeight = 58f;
             element.preferredHeight = 58f;

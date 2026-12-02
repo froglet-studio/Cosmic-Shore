@@ -42,6 +42,16 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] string cancelLabel = "Cancel";
         [SerializeField] string workingLine = "One moment...";
 
+        [Header("Create account (Rev 160)")]
+        [Tooltip("The sign-in window's Create account opens this screen: a new pilot, with the password typed twice.")]
+        [SerializeField] string createEyebrow = "Username and password";
+        [SerializeField] string createTitle = "Create your pilot";
+        [TextArea(2, 4)]
+        [SerializeField] string createBody = "A new pilot that starts fresh. Sign in with this username and password on any device to fly it.";
+        [SerializeField] string confirmPlaceholder = "Type the password again";
+        [SerializeField] string backLabel = "Back";
+        [SerializeField] string passwordsDifferLine = "The two passwords are not the same.";
+
         [Header("Errors")]
         [SerializeField] string badUsernameLine = "That username will not work. Use 3 to 20 letters, numbers or . - @ _.";
         [SerializeField] string badPasswordLine = "That password will not work. Use 8 to 30 characters with an upper case and a lower case letter, a number and a symbol.";
@@ -79,6 +89,12 @@ namespace CosmicShore.ScriptableObjects
         public string SaveLabel => saveLabel ?? string.Empty;
         public string CancelLabel => cancelLabel ?? string.Empty;
         public string WorkingLine => workingLine ?? string.Empty;
+        public string CreateEyebrow => createEyebrow ?? string.Empty;
+        public string CreateTitle => createTitle ?? string.Empty;
+        public string CreateBody => createBody ?? string.Empty;
+        public string ConfirmPlaceholder => confirmPlaceholder ?? string.Empty;
+        public string BackLabel => backLabel ?? string.Empty;
+        public string PasswordsDifferLine => passwordsDifferLine ?? string.Empty;
         public string BadUsernameLine => badUsernameLine ?? string.Empty;
         public string BadPasswordLine => badPasswordLine ?? string.Empty;
         public string SignInFailedLine => signInFailedLine ?? string.Empty;
