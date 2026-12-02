@@ -11160,3 +11160,115 @@ the seats' squad tabs and the list rows with it, and the active tab carries "Act
 changed in `SquadBook`. Seen in Amoebius (`/mnt/project-files/ark-squads/active-tab/`): the list with the active row
 solid cyan, the seats with Strike Wing active, and the Starter Squad tab pressed and now active. Not seen in Unity.
 Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Squads: the active squad's tab".
+
+## 253. Rev 159: the end-of-match scoreboard with no currency (2026-12-02, approved by Shombith, built)
+
+**Asked** (Shombith, 2026-12-02): "I want the UI from the scoreboard at the end of the game shows +200 or some kind of
+currency which it totals up to, I want those removed completely. There is no currency in arcade or arena and we do not
+need to show it through UI." Then: "Show me the scoreboard UIs in frogma to get it approved so I can go ahead with the merge."
+
+**On the canvas** (Menu Redesign A tab, "Rev 159"; copies in `Docs/MenuRedesignB/board/R159*.dc.html`), drawn from the
+built scoreboard (section 49's glass ladder, section 77's team versus, `author_ingame_hud.py`):
+- **Before**: the ladder as built, the "+200" / "+50" crystal on the top two rows and the reward strip ("You earned
+  +200", Balance 1,850 to 2,050) outlined as removed.
+- **After** (recommended): the same match with neither. Rows keep rank, face, name, domain, the pilot's own count and
+  the score; the stats row and the buttons are unchanged.
+- **Versus**: a two-team match after the change; the versus rows had the same "+N" and now show none.
+
+**Differs from the build**: nothing; this is what PR #2448 builds (`ScoreboardRewardStrip` deleted, the row's
+DataPanels crystal gone, `Scoreboard` writes no wallet). The per-pilot "14 Crystals" line is the match's own count of
+crystals collected, not currency, and stays.
+
+## 254. Rev 158 boards: the temporary username sign-in, drawn over the current sign-in window and Account tab (2026-12-02, awaiting board approval)
+
+**Asked** (Shombith): "Draw them in frogma on top of the current UI", after the six-screen preview of the temporary
+username and password sign-in (built and merged in #2462, `PasswordPlatformSignIn`, `PasswordSignInWindow`).
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round "Rev 158 - Temporary username sign-in, drawn over the
+current sign-in window and Account tab", a states round. Copies in `Docs/MenuRedesignB/board/R158*.dc.html`. Each board
+is the Rev 9 board it sits on (`board-v1/R9Chooser`, `board-v1/R9Account`, their images copied into v2), with the new part added:
+- **Chooser**: Sign in with Username, a new row after Steam, Google and Apple (still locked) and before "or".
+- **Window**: the username window over the dimmed chooser: Sign in, Create account, Cancel.
+- **Wrong**: the same window after a wrong password: "The username or password did not match." in Danger.
+- **Account**: a Username row under the providers, "Not saved to a username" and SAVE; Sign out shows for a guest too.
+- **Save**: "Save this pilot to a username" over the Account tab, with the rules line.
+- **SignOut**: "Leave this guest pilot?" with Sign out in the Ruby tone (no way back) and Cancel.
+- **Notes**: what is new and what the build does.
+
+The words are the config asset's (`PasswordSignInConfig`), so a wording change is an asset edit.
+
+**Differs from the build**: the build draws the window and the confirm as a plain runtime overlay
+(`PasswordSignInWindow`), not the Rev 9 kit; approving these boards would move them onto the kit drawn here.
+
+## 255. Rev 160 boards: the username sign-in, round two (2026-12-02, awaiting board approval; parts built)
+
+**Asked** (Shombith, on Rev 158): "in the chooser the sign in with username should stay at the top, and it should be
+highlighted and all others should be locked for now", "show me the screen where we would actually make the account",
+"use the settings UI that is actually in the game", "Link should be in the color of the CTA", "players should be able
+to link their guest account ... and delete the account there is no unlinking".
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round Rev 160 (Rev 159 was taken by another session the
+same minute). Copies in `Docs/MenuRedesignB/board/R160*.dc.html`.
+- **Chooser**: Sign in with Username first and focused; Steam, Google and Apple shown locked (lock, 45 percent).
+- **Create**, **Taken**: proposed create-account screen ("Create your pilot", confirm password, the rules), and its
+  username-taken state. Today Create account runs from the sign-in window with no confirm field.
+- **Account**: drawn as the game's Settings window (`author_menu_settings.py`: six hex tabs, 1600x900), not the Rev 9
+  board: the Username row first with SAVE, the providers with LINK, both Lime; Sign out; Delete account.
+- **Save**, **Delete**: a guest saves to a username or deletes the account; there is no unlink.
+
+**Built on the branch** (not run in the editor): `SignInChooser` puts the username row first and lands the pad on it
+(never on a locked provider); `AccountSettingsView` puts the Username row first and labels its button with the
+config's Save word; `author_menu_settings.py` gives LINK the Cta variant (SettingsView prefab regenerated, `--check`
+clean); `AuthenticationSceneController` waits for a saved session that is still restoring instead of showing the
+chooser after 3 s. **Picked (Shombith, 2026-12-02)**: "Okay cool lets build this in the game". **Create account built**:
+the username window's Create account turns it into the Create face (`PasswordSignInWindow.Mode.Create`: the config's
+create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
+sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
+
+## 256. Rev 161 mockups: the Ark's Pilots screen reworked, six ways (2026-12-02, C picked and built)
+
+**Asked** (Shombith, 2026-12-02): "I want to rework on the pilots screen UI inside the ark ... Seperate threads sepearete
+frogma boards and show me like 6 variations of each." The lobby and the AI seat selection are separate rounds on their
+own tabs; this round is the Ark's PILOTS tab only (`ArkCrewScreen`, section 248).
+
+**On the canvas** (Frogma v2, new tab **Ark Pilots**, "Rev 161 - The Ark's Pilots screen reworked, six ways"; copies in
+`Docs/MenuRedesignB/board/R161*.dc.html`, generator `Docs/MenuRedesignB/rounds/r161_ark_pilots_six.py`). Every option
+draws the same eight pilots (Rev 154's crew), TALON picked (Restless, thinking of leaving), two squads (First Light sails
+next, Strike Wing) and two on the bench. Heritage, Class, the squads' hulls and the lore line are sample words.
+- **Compare (Today)**: the tab as built, the pilot's scene behind everything, facts at one weight, the crew cards say only
+  the callsign.
+- **A, Scene and filmstrip**: the built screen tidied: callsign and sight lead, one fact column, the crew a strip of faces
+  with morale ticks and a red dot for trouble. Cheapest.
+- **B, Crew wall**: every pilot a tall card with sight, morale and squad; the picked pilot's file on the right.
+- **C, Line-up**: the crew stand in a row of portraits, LB / RB brings the next one forward; facts under them.
+- **D, Bunks**: the crew quarters from above, each of the 8 bunks a pilot, the mess in the middle; the file beside it.
+- **E, By squad**: pilots under the squad and seat they fly in with the hull beside them, the bench below.
+- **F, Pilot card (recommended)**: the picked pilot as one big collectible card (faction, class, sight as its ability,
+  morale), the crew a list down the left, drive, temper, last voyages and squad on the right. The painted scene stays the hero and each
+  pilot reads as something you own.
+- **Notes**: the ask, the sample data, what each option costs.
+
+`check_mockup.py` passes the one-call-to-action rule on every board and fails its noise budget (60) on all but the
+notes, as Rev 154 A and Rev 155 did: eight pilot cards with morale and the nav chrome come to 74-122 elements.
+
+**Differs from the build**: every option keeps the four actions (Read lore, Give to a seat, Full profile, Crew morale)
+and the data `ArkCrewScreen` already reads; what changes is the layout of the facts and the crew list (and for D, a deck
+plan of the Ark to draw; for E, the squads read from `SquadBook`). Nothing is built until a pick.
+
+Affects: Garrett's pilot profile page (section 92.1) and the section 248 Pilots tab, neither changed by this round.
+
+**Lore (Shombith, 2026-12-02):** "There doesnt need to be a button and a panel for lore, profile already shows that."
+Read lore and every lore panel came off A-F (the Today board keeps it, as built).
+
+**Picked and built (Shombith, 2026-12-02): "lets create C, build it".** `ArkCrewScreen` is now the line-up: the shown
+pilot's scene full screen, dimmed (`sceneDim` 0.78); seven portrait slots (the shown pilot 360 x 470 in the middle,
+then 220 x 320, 170 x 250 and 130 x 190 either side at alpha 0.8, 0.55, 0.35; the row wraps from seven pilots, fewer show
+each pilot once); a press on a side portrait or < / > brings that pilot forward; a red dot marks one thinking of leaving.
+Under it: `identityTemplate` (name · faction · class), the sight, Squad and Morale, the leaving mark, Give to a seat and
+Full profile; the foot holds the leaving and request counts and Crew morale. Removed: Heritage, the faction dot, Read lore
+and its panel, the crew cards and their pages (their words fields are gone from `author_menu_ark.py`). Words are fields;
+the generator writes them. Branch `claude/project-thread-ab2b1d`; not run in Unity (hand test in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Pilots tab as the line-up").
+**Differs from the board**: LB / RB on the board's edges are < and > buttons (LB / RB already switch the Ark's tabs);
+Heritage is not on C's board and is not on the screen (the profile page has it).
+

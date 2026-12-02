@@ -16,6 +16,11 @@ namespace CosmicShore.Core
         //
         // AI training data (HumanFlightRecorder flights): read Docs/AI_SYSTEM/AI_DATA_IN_UGS.md before adding a key for
         // it. Keep it whole (lossless compression only) and check with Yash or Garrett first.
+        //
+        // Reserved, NO WRITER on this build (Backend Codex 2026-11-29; kept for the systems that will own them):
+        // CAPTAIN_PROGRESS (its repository is never constructed), TRAINING_PROGRESS, EPISODE_PROGRESS, LOADOUT_DATA,
+        // QUEST_GRAPH_PROGRESS. A key here is not proof the data reaches the cloud: check UGSDataService for a repository
+        // that loads AND saves it. GAME_MODE_PROGRESSION and DRILL_PROGRESS write only once ProgressionBackendGate is on.
         public const string PlayerProfile         = "PLAYER_PROFILE";
         public const string ModeStats             = "MODE_STATS";
         public const string GameModeProgression   = "GAME_MODE_PROGRESSION";
@@ -34,6 +39,10 @@ namespace CosmicShore.Core
         public const string QuestGraph            = "QUEST_GRAPH_PROGRESS";
         public const string DrillProgress         = "DRILL_PROGRESS";
         public const string ReplayIndex           = "REPLAY_INDEX";
+        /// <summary>A plain copy of the device's galaxy (VoyageStore), newer copy wins (Backend Codex step 11).</summary>
+        public const string VoyageState           = "VOYAGE_STATE";
+        /// <summary>Painting counters: strokes done and times finished (PaintingProgressStore); the prisms stay local.</summary>
+        public const string PaintingProgress      = "PAINTING_PROGRESS";
 
         // ── Analytics Events ──
         // Every event (and its parameters) must also be declared in the UGS

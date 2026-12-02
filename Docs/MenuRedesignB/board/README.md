@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 156, 239 boards on 13 tabs. The canvas opens on the tab `ark`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796237707-955d` of **Frogma v2**: Rev 51 to Rev 161, 279 boards on 14 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -170,6 +170,32 @@ Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 156, 239 bo
 - [`Toasts.dc.html`](Toasts.dc.html) - Item 11 · Menu toasts · interactive, revision 2 (raise any message; lifetime drains)
 
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
+
+#### Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account
+
+- [`R160Chooser.dc.html`](R160Chooser.dc.html) - Rev 160 Chooser - Username on top and focused, the providers locked
+- [`R160Create.dc.html`](R160Create.dc.html) - Rev 160 Create - The create-account screen
+- [`R160Taken.dc.html`](R160Taken.dc.html) - Rev 160 Taken - Create account: the username is taken
+- [`R160Account.dc.html`](R160Account.dc.html) - Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime
+- [`R160Save.dc.html`](R160Save.dc.html) - Rev 160 Save - Save this guest pilot to a username
+- [`R160Delete.dc.html`](R160Delete.dc.html) - Rev 160 Delete - Delete account, for a guest too
+- [`R160Notes.dc.html`](R160Notes.dc.html) - Rev 160 - notes: what changed from Rev 158 and what is built
+
+#### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
+
+- [`R159Before.dc.html`](R159Before.dc.html) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
+- [`R159After.dc.html`](R159After.dc.html) - Rev 159 After - After: the same match with no currency (recommended)
+- [`R159Versus.dc.html`](R159Versus.dc.html) - Rev 159 Versus - After, a two-team match: the versus layout with no +N
+
+#### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
+
+- [`R158Chooser.dc.html`](R158Chooser.dc.html) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
+- [`R158Window.dc.html`](R158Window.dc.html) - Rev 158 Window - Username window over the chooser: sign in or create
+- [`R158Wrong.dc.html`](R158Wrong.dc.html) - Rev 158 Wrong - Username window: the password did not match
+- [`R158Account.dc.html`](R158Account.dc.html) - Rev 158 Account - Settings > Account: the new Username row
+- [`R158Save.dc.html`](R158Save.dc.html) - Rev 158 Save - Save this pilot to a username, over the Account tab
+- [`R158SignOut.dc.html`](R158SignOut.dc.html) - Rev 158 SignOut - Guest sign-out confirm: the game closes
+- [`R158Notes.dc.html`](R158Notes.dc.html) - Rev 158 - notes: what is new against the current UI, and what the build does
 
 #### Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad
 
@@ -366,6 +392,24 @@ Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 156, 239 bo
 
 ### Tab: Voyages playtest  (`voyages-playtest`)
 
+#### Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed
+
+- `R157Compare.dc.html` (not copied yet) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
+- `R157A.dc.html` (not copied yet) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
+- `R157B.dc.html` (not copied yet) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
+- `R157C.dc.html` (not copied yet) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
+- `R157AStart.dc.html` (not copied yet) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
+- `R157AGo.dc.html` (not copied yet) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
+- `R157AGullfold.dc.html` (not copied yet) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
+- `R157AHookwater.dc.html` (not copied yet) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
+- `R157AHit.dc.html` (not copied yet) - Rev 157 AHit - A under attack: your hull low, a rival out
+- `R157ABank.dc.html` (not copied yet) - Rev 157 ABank - A at Gullbone: the bank window
+- `R157APause.dc.html` (not copied yet) - Rev 157 APause - A paused: the race map with every Ark
+- `R157WorldStart.dc.html` (not copied yet) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
+- `R157WorldHoops.dc.html` (not copied yet) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
+- `R157WorldSpeed.dc.html` (not copied yet) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
+- `R157Notes.dc.html` (not copied yet) - Rev 157 - notes: what each option changes and what is fixed in the world
+
 #### Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak
 
 - [`R153Compare.dc.html`](R153Compare.dc.html) - Rev 153 - the pilot's line in each: where it sits, who speaks, how long the camera holds
@@ -438,5 +482,18 @@ Copied on 2026-11-29 from the canvas of **Frogma v2**: Rev 51 to Rev 156, 239 bo
 - [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
 - [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
 - [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
+
+### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 161 - The Ark's Pilots screen reworked, six ways
+
+- [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
+- [`R161A.dc.html`](R161A.dc.html) - Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks
+- [`R161B.dc.html`](R161B.dc.html) - Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right
+- [`R161C.dc.html`](R161C.dc.html) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
+- [`R161D.dc.html`](R161D.dc.html) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
+- [`R161E.dc.html`](R161E.dc.html) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
+- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+- [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 <!-- frogma.py readme: end -->
