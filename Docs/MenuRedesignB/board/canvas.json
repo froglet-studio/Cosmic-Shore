@@ -7,11 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-<<<<<<< HEAD
     "page": "lobby-and-ai-seats"
-=======
-    "page": "ark-pilots"
->>>>>>> origin/bleeding-edge
   },
   "pages": [
     {
@@ -69,13 +65,10 @@
     {
       "id": "ark-pilots",
       "name": "Ark Pilots"
-<<<<<<< HEAD
     },
     {
       "id": "lobby-and-ai-seats",
       "name": "Lobby and AI Seats"
-=======
->>>>>>> origin/bleeding-edge
     }
   ],
   "boards": {
@@ -2366,7 +2359,6 @@
       "h": 900,
       "page": "ark-pilots",
       "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
-<<<<<<< HEAD
     },
     "R162Compare.dc.html": {
       "x": 0,
@@ -2553,8 +2545,122 @@
       "h": 900,
       "page": "lobby-and-ai-seats",
       "title": "Rev 163 - notes: what was asked, the six, what it changes"
-=======
->>>>>>> origin/bleeding-edge
+    },
+    "R164AArcade.dc.html": {
+      "x": 0,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164AArena.dc.html": {
+      "x": 2100,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164BArcade.dc.html": {
+      "x": 4200,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164BArena.dc.html": {
+      "x": 0,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164CArcade.dc.html": {
+      "x": 2100,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164CArena.dc.html": {
+      "x": 4200,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164DArcade.dc.html": {
+      "x": 0,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164DArena.dc.html": {
+      "x": 2100,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164EArcade.dc.html": {
+      "x": 4200,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164EArena.dc.html": {
+      "x": 0,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164FArcade.dc.html": {
+      "x": 2100,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164FArena.dc.html": {
+      "x": 4200,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164Notes.dc.html": {
+      "x": 0,
+      "y": 18580,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 - notes: what was asked, what changed, the style guide"
     }
   },
   "order": [
@@ -2836,7 +2942,6 @@
     "R161D.dc.html",
     "R161E.dc.html",
     "R161F.dc.html",
-<<<<<<< HEAD
     "R161Notes.dc.html",
     "R162Compare.dc.html",
     "R162A.dc.html",
@@ -2858,10 +2963,20 @@
     "R163EArena.dc.html",
     "R163FArcade.dc.html",
     "R163FArena.dc.html",
-    "R163Notes.dc.html"
-=======
-    "R161Notes.dc.html"
->>>>>>> origin/bleeding-edge
+    "R163Notes.dc.html",
+    "R164AArcade.dc.html",
+    "R164AArena.dc.html",
+    "R164BArcade.dc.html",
+    "R164BArena.dc.html",
+    "R164CArcade.dc.html",
+    "R164CArena.dc.html",
+    "R164DArcade.dc.html",
+    "R164DArena.dc.html",
+    "R164EArcade.dc.html",
+    "R164EArena.dc.html",
+    "R164FArcade.dc.html",
+    "R164FArena.dc.html",
+    "R164Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4528,7 +4643,6 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark-pilots"
-<<<<<<< HEAD
     },
     "rev162": {
       "kind": "title1",
@@ -4577,8 +4691,39 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "lobby-and-ai-seats"
-=======
->>>>>>> origin/bleeding-edge
+    },
+    "f2u-r161c": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "ark-pilots",
+      "text": "Built in Unity - the Pilots tab as the line-up, PR #2526, merged into bleeding-edge (2026-12-02); not run in the editor yet",
+      "w": 240,
+      "x": 0,
+      "y": 2380
+    },
+    "rev164": {
+      "kind": "title1",
+      "text": "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways",
+      "x": 0,
+      "y": 13140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev164": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12980,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
     }
   },
   "noteOrder": [
@@ -4655,11 +4800,9 @@
     "sec-rev159",
     "sec-rev160",
     "sec-rev161",
-<<<<<<< HEAD
     "sec-rev162",
     "sec-rev163",
-=======
->>>>>>> origin/bleeding-edge
+    "sec-rev164",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4722,13 +4865,11 @@
     "rev158",
     "rev159",
     "rev160",
-<<<<<<< HEAD
     "rev161",
     "rev162",
-    "rev163"
-=======
-    "rev161"
->>>>>>> origin/bleeding-edge
+    "rev163",
+    "f2u-r161c",
+    "rev164"
   ],
   "attachments": {},
   "designSystems": []
