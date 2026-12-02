@@ -4,7 +4,7 @@
   "by": "Yash",
   "date": "2026-12-02T13:16:27+00:00",
   "area": "UI theme sweep (UIThemeLive)",
-  "summary": "The canvas sweep UIThemeLive.Tick runs when a root canvas's hierarchy changes now walks the canvas once instead of seven times and skips every graphic whose colour and material are still what the last sweep left (forgotten on a new theme or colour trace). Same colours painted; the kit is still asked to paint on every sweep. Why: with menu windows open the sweep cost 60-97 ms of ThemeManager.Update per toast or row (Caleb 11-30, Shombith 12-01 captures).",
+  "summary": "The canvas sweep UIThemeLive.Tick runs when a root canvas's hierarchy changes now walks the canvas once instead of seven times and skips every graphic whose colour and material are still what the last sweep left (forgotten on a new theme or colour trace). Same colours painted; the kit is still asked to paint on every sweep. Why: with menu windows open the sweep cost 60-97 ms of ThemeManager.Update per toast or row (Caleb 11-30, Shombith 12-01 captures). Rechecked before merge (2026-12-02): a text that turns its vertex gradient on after it was settled is swept again, and the record of a destroyed root canvas is dropped.",
   "branch": "claude/perf-checkup-7bdcdf",
   "commit": "9df939b50"
 }

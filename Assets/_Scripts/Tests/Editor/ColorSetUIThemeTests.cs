@@ -144,8 +144,8 @@ namespace CosmicShore.Tests
             Assert.AreEqual(theme.surfaceDark, UITheme.Resolve(theme, UIColorToken.SurfaceDark));
         }
 
-        // A canvas sweep paints what needs it; a second sweep of the unchanged canvas skips what the first settled and
-        // changes nothing; and a settled graphic whose colour code changed since is swept again (the record never hides
+        // A canvas sweep paints what needs it; a second sweep of the unchanged canvas skips what the first settled (it
+        // fails on a sweep that paints everything every time) and changes nothing; and a settled graphic whose colour code changed since is swept again (the record never hides
         // a change). The sweep is what UIThemeLive.Tick runs for a root canvas whose hierarchy changed.
         [Test]
         public void Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing()
@@ -169,6 +169,7 @@ namespace CosmicShore.Tests
 
                 UIThemeLive.Wear(palette, theme);
                 UIThemeLive.Sweep(root);
+                Assert.AreEqual(2, UIThemeLive.LastSweepPainted, "the first sweep paints both graphics");
                 var dark = palette[UIColorToken.SurfaceDark];
                 Assert.AreEqual(new Color(dark.r, dark.g, dark.b, 0.5f), panel.color, "an authored token takes the worn one, alpha kept");
                 Assert.AreEqual(palette[UIColorToken.TextLight], label.color, "an inactive graphic is swept");
@@ -176,10 +177,12 @@ namespace CosmicShore.Tests
                 var panelAfter = panel.color;
                 UIThemeLive.Sweep(root);
                 Assert.AreEqual(panelAfter, panel.color, "a second sweep changes nothing");
+                Assert.AreEqual(0, UIThemeLive.LastSweepPainted, "a second sweep skips what the first settled");
 
                 label.color = theme.surfaceLight;   // code wrote an authored colour after the sweep settled the label
                 UIThemeLive.Sweep(root);
                 Assert.AreEqual(palette[UIColorToken.SurfaceLight], label.color, "a settled graphic whose colour changed is swept again");
+                Assert.AreEqual(1, UIThemeLive.LastSweepPainted, "only the changed graphic is painted");
             }
             finally
             {

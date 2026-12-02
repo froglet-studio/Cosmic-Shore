@@ -44,7 +44,7 @@ Not in this test: a built player, the lava lamp left alone for minutes, four pla
 | # | Item | Measured cost | Size | State |
 |---|---|---|---|---|
 | 1 | **The UI theme sweep with menu windows open.** Each time a window, toast or row comes or goes, the whole menu canvas is re-themed | 60-97 ms of `ThemeManager.Update` per sweep (Caleb, Shombith, Release). With the label re-layout before 58985d4d8c: 370-730 ms frames, up to 18 in 15 s, menu 47-66 fps against 115 bare | S, one file | **PR #2504**: a sweep of the menu canvas 23.9 -> 12.3 ms (Debug, edit mode) |
-| 2 | **Host freeze in Cleave**: 9.4 s (script Update) and 3.8 s (physics), host only, in play | Relay drops a player at about 10 s | M, cause unknown | Cleave is an arcade game (arcade work paused): needs Yash's word to look |
+| 2 | **Host freeze in Cleave**: 9.4 s (script Update) and 3.8 s (physics), host only, in play | Relay drops a player at about 10 s | M, cause unknown | A session started on it 2026-12-02; no cause found yet |
 | 3 | **Return to the menu** | 8.5 s, worst frame 2.4 s (Release editor); built player 10.9-11.2 s with 4 frames over 1 s. Made of: about 1,900 texts generated in the first menu frame (0.8-1.0 s), scene integration 0.8 s, garbage collection 0.4-0.9 s, the menu vessel's 2,048 prisms | M-L | Open |
 | 4 | **Lava lamp itself, built player** | 90.5 fps on `bleeding-edge` (p99 21.8 ms, 4 frames over 50 ms); Release editor 104-115 fps on Caleb's PC (capped at 120); 68.6 on Shombith's (Ryzen 5 2600X) | M | The biggest single term that grows is the light fauna scans (item 6) |
 | 5 | `ControllerButtonPress.Start`: 1.3 s in one frame when the end-of-game screen opens | 1.3 s, one profile | S | Open, not looked at |
@@ -59,5 +59,10 @@ Not in this test: a built player, the lava lamp left alone for minutes, four pla
   one sweep of Menu_Main's canvas (5,271 graphics, 30 sweeps a run, two runs each) took 23.9 and 62.4 ms median before
   (minimum 22.5 and 24.5) and 12.3 and 10.5 ms after (minimum 10.4 and 10.0): about half. Same colours, same objects.
   Not measured: in play with windows open, or in Release.
+- The PR rechecked before merging (2026-12-02): still level with `bleeding-edge` 9df939b50c, and no other branch
+  touches `UIThemeLive`. Three small changes: a text that turns its vertex gradient on after it was settled is swept
+  again; the record of a root canvas that was destroyed is dropped (it stayed until the next theme change); and the
+  test now counts what each sweep painted, so it fails on a sweep that never skips (it only checked colours before,
+  which the old sweep also passed).
 - Found in passing: `ColorSetUIThemeTests.EveryShippedSet_GivesTheConsolesTheme` fails on `bleeding-edge` (Dusk's
   SurfaceVeryDark is #150100 in the game, #000818 in the console's themes.css).

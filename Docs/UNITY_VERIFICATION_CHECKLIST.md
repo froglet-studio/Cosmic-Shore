@@ -28744,7 +28744,13 @@ canvas (5,271 graphics), N=30 per run, two runs each: old 23.9 and 62.4 ms media
 10.5 ms (minimum 10.4 and 10.0). `ColorSetUIThemeTests`: the new test passes; `EveryShippedSet_GivesTheConsolesTheme`
 fails on the old code and the new code alike (Dusk's SurfaceVeryDark against the console's themes.css; unrelated).
 
-- [x] The project compiles; the new `Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing` passes.
+**Rechecked before merge (2026-12-02, batchmode Unity on 9df939b50c, EditMode, the same machine and settings):** a text
+that turns its vertex gradient on after it was settled is swept again; the record of a destroyed root canvas is dropped;
+the test also counts what each sweep painted (`UIThemeLive.LastSweepPainted`: 2, then 0, then 1). Compiles with 0 errors;
+`ColorSetUIThemeTests` 4 tests, 3 passed, 1 failed (the same Dusk failure). Negative control (the skip turned off): the new
+test fails on "a second sweep skips what the first settled" (expected 0, was 2).
+
+- [x] The project compiles; the new `Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing` passes (first run and recheck).
 - [ ] Menu with Dart Frog worn: Home, Arcade with a game's configure window, Hangar, Ark and Settings look as before;
       change the colour set in Settings and every panel and label takes the new colours.
 - [ ] A Release editor capture in the menu with windows open: no `ThemeManager.Update` frame over 20 ms.

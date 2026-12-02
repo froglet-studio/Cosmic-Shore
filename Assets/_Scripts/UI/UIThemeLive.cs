@@ -62,6 +62,8 @@ namespace CosmicShore.UI
         // Forgotten whenever the worn theme or the colour trace changes; rebuilt per canvas on each sweep, so a
         // destroyed graphic is never kept.
         static readonly Dictionary<int, Dictionary<int, Settled>> CanvasSettled = new();
+        static readonly Dictionary<int, GameObject> SettledRoots = new();   // root id -> root, so a gone root's record is dropped
+        static readonly List<int> GoneRoots = new(8);
         static Dictionary<int, Settled> _settledSpare = new(256);
         static int _settledTraceVersion = int.MinValue;
         static ColorSetUITheme.Palette _settledPalette;
@@ -110,6 +112,10 @@ namespace CosmicShore.UI
         const float Tolerance = 0.6f / 255f;
 
         public static bool IsLive => _live != null;
+
+        /// <summary>How many graphics the last canvas sweep painted (the rest it skipped as settled). For tests and
+        /// Profiler reading.</summary>
+        public static int LastSweepPainted { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -218,6 +224,7 @@ namespace CosmicShore.UI
                 RootCanvases.Clear();
                 foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
                     if (canvas.isRootCanvas) RootCanvases.Add(canvas);
+                ForgetGoneRoots();
             }
             foreach (var canvas in RootCanvases)
             {
@@ -271,6 +278,7 @@ namespace CosmicShore.UI
             CanvasSettled.TryGetValue(rootId, out var was);
             var now = _settledSpare;
             now.Clear();
+            LastSweepPainted = 0;
             using (ColoursMarker.Auto())
             {
                 // Each kind paints its own fields, so one pass in hierarchy order is the same as one pass per kind.
@@ -286,6 +294,7 @@ namespace CosmicShore.UI
                 }
             }
             CanvasSettled[rootId] = now;
+            SettledRoots[rootId] = root;
             _settledSpare = was ?? new Dictionary<int, Settled>(256);
 
             // The kit, in the order it was always painted (a selectable last, so it wins over a themed graphic it owns).
@@ -309,13 +318,16 @@ namespace CosmicShore.UI
         {
             if (!g) return;
             int id = g.GetInstanceID();
-            if (was != null && was.TryGetValue(id, out var settled) && settled.Is(g.color, MaterialOf(g)))
+            // Asked every time: a text that turned its gradient on since it was settled has colours the record never saw.
+            bool gradient = g is TMP_Text text && text.enableVertexGradient;
+            if (!gradient && was != null && was.TryGetValue(id, out var settled) && settled.Is(g.color, MaterialOf(g)))
             {
                 now[id] = settled;
                 return;
             }
+            LastSweepPainted++;
             Swap(g, from);
-            if (g is TMP_Text text && text.enableVertexGradient) return;
+            if (gradient) return;
             var m = MaterialOf(g);
             if (m && (SeaCopySet.Contains(m) || m.HasProperty(LineColorId))) return;
             now[id] = new Settled(g.color, m);
@@ -324,9 +336,24 @@ namespace CosmicShore.UI
         // A TMP sub-mesh's `material` getter clones its shared material (see SwapSea); its shared material is the read.
         static Material MaterialOf(Graphic g) => g is TMP_SubMeshUI subMesh ? subMesh.sharedMaterial : g.material;
 
+        // The records of root canvases that were destroyed (a scene unloaded, a window's own canvas gone): without this
+        // each one's few thousand entries stayed until the next theme change. Run with the once-a-second root refresh.
+        static void ForgetGoneRoots()
+        {
+            GoneRoots.Clear();
+            foreach (var pair in SettledRoots)
+                if (!pair.Value) GoneRoots.Add(pair.Key);
+            foreach (var id in GoneRoots)
+            {
+                SettledRoots.Remove(id);
+                CanvasSettled.Remove(id);
+            }
+        }
+
         static void ForgetSettled()
         {
             CanvasSettled.Clear();
+            SettledRoots.Clear();
             _settledSpare.Clear();
             _settledTraceVersion = int.MinValue;
             _settledPalette = null;
