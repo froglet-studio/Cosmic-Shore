@@ -116,10 +116,11 @@ runs left.
 
 The six-vessel view is in [`SIX_VESSEL_MATRIX.md`](SIX_VESSEL_MATRIX.md).
 
-## 6. The kit plan, to Garrett's direction (2026-12-01)
+## 6. The kit plan (2026-12-01)
 
-Garrett, with Yash, 2026-12-01: every kit is Charge, Time, ONE Mass-Space game and, later, a Party game. A core game
-teaches the vessel's ability for its element. The plan was sent to Yash in the session chat. Nothing is merged,
+Yash's account of 2026-12-01 (not confirmed by Garrett): every kit is Charge, Time, ONE Mass-Space game and, later, a
+Party game; the repo's record is Yash's core game rule of 2026-12-02
+([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game rule"). A core game teaches the vessel's ability for its element. The plan was sent to Yash in the session chat. Nothing is merged,
 retired or renamed, and no ability changed. Read from code and assets; nothing was played.
 
 **Time, Spearline.** The fun: slice for ramp fuel, wind up on a straight, stroke into a sealed pane at speed. The seals
@@ -128,7 +129,7 @@ the AI about 50 s near the 125 u/s empty-tank cap, and it peaks near 500 of 840 
 slice fuel (`SPEARLINE.md` 1, corrected). Before Regatta the AI must learn to keep the tank fed from slices, hold a
 straight, read the armour and stroke once.
 
-**Charge, Riposte.** A scored sword hit already silences the victim, so Garrett's rule is in the code. The game did not
+**Charge, Riposte.** A scored sword hit already silences the victim, so the Charge idea in that account is in the code. The game did not
 teach it; now the text does. Still missing: a cue on the silenced hull (`RIPOSTE.md` 4a).
 
 **Mass-Space (waits for a yes).** My read: a destroyer whose cuts leave walls. In Palisade about 90% of what stands is
@@ -154,7 +155,7 @@ afterimage, but the sword lays them only after a lit blade goes out (or in a Sur
 | I4 | as I2 | as I3 | the game's element | Spearline keeps the Thresher's species, with their element pinned |
 
 **Omni crystals** (scene settings, four players): Spearline 5 on every rung; Riposte and Palisade 8 / 4 / 3 / 1; Cleave
-1. *If level 5 were earned from omni crystals (Garrett's idea, not a ruling):* the I2 start would go, and the upgrades
+1. *If level 5 were earned from omni crystals (an idea in Yash's account of 2026-12-01, not a ruling):* the I2 start would go, and the upgrades
 would need another unlock, because today they latch on the element's level. The AIs would have to collect omni
 crystals, and every game would need enough of them. That is a fleet-wide change: about a day for the rule, plus
 placement and AI work per game (a guess).

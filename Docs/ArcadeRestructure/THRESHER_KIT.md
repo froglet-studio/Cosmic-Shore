@@ -1,20 +1,23 @@
-# The Thresher's arcade kit: plan to Garrett's direction of 2026-12-01
+# The Thresher's arcade kit: a plan (2026-12-01)
 
 A plan only. Nothing here is built, nothing is merged or retired, and no `GameModes` id is claimed. Dolphin, Squirrel
 and Swordfish are restructured first; the Thresher waits for Yash's word. What is on
 `claude/thresher-games-c273fc` (the 2026-12-01 fun pass) stands and stays in the merge queue.
 
-## The direction (Garrett to Yash, 2026-12-01, Yash's notes)
+## The direction (Yash's account of 2026-12-01, not confirmed by Garrett)
+
+The repo's record is Yash's core game rule of 2026-12-02 ([`PLAN.md`](PLAN.md), "Yash's core game rule"): one Time, one
+Charge and one Mass-Space game per vessel, Party games later. Yash's account of 2026-12-01 adds, in paraphrase:
 
 - A vessel's kit is **Charge, Time, one Mass-Space game, and a Party game**. The first three come first.
-- A core game **teaches the vessel's ability for its element**. A Party game teaches nothing: "something fun that
-  players can do with the vessels".
-- **Time:** "If racing game of a vessel is not fun (maybe time game), then we understand the movement of the vessel to
-  be fun. We make the time game to ensure that. Then we train the AIs to move effectively, then we have AIs in regatta."
-- **Mass-Space:** "creator or destroyer, but usually a kit stays either creator or destroyer".
-- **Charge:** "when hitting a vessel with charge, the vessel looses its charge and space abilities momentarily"
-  (`Docs/ElementalAbilitySystem/SILENCE.md`).
-- Floated, not ruled: "we might need to collect omni crystals to upgrade L5".
+- A core game **teaches the vessel's ability for its element**. A Party game teaches nothing; it is something fun to do
+  with the vessels.
+- **Time:** if a vessel's race is not fun, the Time game is made so that moving the vessel is fun; then the AI is
+  trained to move well, then it races in Regatta.
+- **Mass-Space:** a kit is usually either a creator or a destroyer.
+- **Charge:** a Charge hit takes away the victim's Charge and Space abilities for a moment
+  (`Docs/ElementalAbilitySystem/SILENCE.md`; `PLAN.md` lists Charge as still open).
+- An idea, not a ruling: level 5 might be earned by collecting omni crystals.
 
 ## The kit at a glance
 
@@ -43,7 +46,7 @@ that element, 4 a team, each grows back in 12 s. I4 fauna of that element in the
   218 s; one lap count serves every rung today).
 - **Ladder:** I1 rest. I2 Time 5: spin x1.375, Anchor Ward on. I3 Time team crystals beside the rings, plus the danger
   mace heads Anchor Ward answers. I4 the Belfry's shutters and ruins, plus Time fauna in the cell's colour.
-- **Then, in Garrett's order:** a person signs the rungs off, the AI is trained to move well on them (it still does
+- **Then, in the elemental loop's order** (`Docs/ElementalLoop/PLAYBOOK.md`): a person signs the rungs off, the AI is trained to move well on them (it still does
   not time the I4 shutters), and that genome is the Thresher's Regatta seat.
 - **Guess:** that one plant corner is enough at I1; a person's time on the Belfry (nobody is recorded on it).
 
@@ -51,7 +54,7 @@ that element, 4 a team, each grows back in 12 s. I4 fauna of that element in the
 
 - **Teaches:** land the ball or chain on a rival hull. A strike is a point, takes 1 petal an element and silences the
   victim for about 3 to 4 s: their ball and chain bounce off rival prisms and take nothing from pilots, and they can
-  still fly, plant and winch. That is Garrett's Charge rule, and it is already how the game plays (`SILENCE.md`
+  still fly, plant and winch. That is the Charge idea above, and it is already how the game plays (`SILENCE.md`
   section 3; no code needed). The heap is the price: a swing through sticks arrives slow, a red ball blasts through.
 - **Where it falls short.** At I2 and up the standard ladder starts every hull at Charge 5, which is the Magnet: the
   ball is pulled to any rival inside 150 u. The lab (`Tools/Build/thresher_arcade_lab`, `JACKSTRAW.md` Fun pass) gives

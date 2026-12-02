@@ -175,8 +175,8 @@ comparison:
 
 ## 4a. What a strike does, and how the game says it (2026-12-01)
 
-Garrett (from Yash's notes, 2026-12-01): "when hitting a vessel with charge, the vessel looses its charge and space
-abilities momentarily." The fleet's silence rule already does this, and nothing in the kit changed. Read from the code,
+The Charge idea in Yash's account of 2026-12-01 (not confirmed by Garrett): a Charge hit takes away the victim's
+Charge and Space abilities for a moment. The fleet's silence rule already does this, and nothing in the kit changed. Read from the code,
 not seen in play:
 
 - A sword hit is a Strike (8 points) and goes through `CombatHitDrain.TryAdmit`, so it silences the victim for 3.2 s

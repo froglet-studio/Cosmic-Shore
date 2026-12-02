@@ -4,7 +4,7 @@ The Thresher's **SPACE** game: a race to destroy hostile prisms in a field of sh
 game for the Thresher on 2026-11-10 (`Docs/MassAndSpaceGames/PLAN.md`) and picked this one, plan A, from three drawn
 plans. The plan, the brief and the plans set aside are in `Docs/MassAndSpaceGames/THRESHER_SPACE.md`.
 
-> **Planned, not done (Garrett, 2026-12-01):** Harvest and Haul are to become ONE Thresher Mass-Space game. The plan,
+> **Planned, not done (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`):** Harvest and Haul are to become ONE Thresher Mass-Space game. The plan,
 > and what of this game carries over, is `Docs/ArcadeRestructure/THRESHER_KIT.md`. Nothing is merged or retired until
 > Yash says so.
 

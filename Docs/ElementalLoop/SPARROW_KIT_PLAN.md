@@ -1,21 +1,25 @@
-# The Sparrow's arcade kit: a plan to Garrett's direction (2026-12-01)
+# The Sparrow's arcade kit: a plan (2026-12-01)
 
-**Decided by Yash, 2026-12-01 ("Yes, as proposed"): the Sparrow's Mass-Space game is built on Wildlife Liberation,
+**Decided by Yash, 2026-12-01, as proposed: the Sparrow's Mass-Space game is built on Wildlife Liberation,
 and Salvo is its Party game.** The order of section 7 is part of what was agreed: Dolphin, Squirrel and Swordfish are
 restructured first and the Sparrow follows their pattern, so **nothing here is built, merged or retired yet**. Written from the code, the assets and each
 game's doc on `claude/sparrow-games-5d1f60`; nothing was flown. Section 6 lists what is a guess.
 
-## 1. The direction (Garrett with Yash, 2026-12-01, in Yash's notes)
+## 1. The direction (Yash's account of 2026-12-01, not confirmed by Garrett)
+
+The repo's record is Yash's core game rule of 2026-12-02 ([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game
+rule"): one Time, one Charge and one Mass-Space game per vessel, Party games later. Yash's account of 2026-12-01 adds,
+in paraphrase:
 
 - Every vessel's kit is **Charge, Time, Mass-Space (ONE game) and a Party game**. The first three come first.
-- A core game teaches the vessel's ability for its element. A Party game teaches nothing: "something fun that players
-  can do with the vessels".
-- Time: "If racing game of a vessel is not fun (maybe time game), then we understand the movement of the vessel to be
-  fun. We make the time game to ensure that. Then we train the AIs to move effectively, then we have AIs in regatta."
-- Mass-Space: "creator or destroyer, but usually a kit stays either creator or destroyer".
-- Charge: "when hitting a vessel with charge, the vessel looses its charge and space abilities momentarily"
-  (`Docs/ElementalAbilitySystem/SILENCE.md`).
-- Floated, not ruled: "we might need to collect omni crystals to upgrade L5".
+- A core game teaches the vessel's ability for its element. A Party game teaches nothing; it is something fun to do
+  with the vessels.
+- Time: if a vessel's race is not fun, the Time game is made so that moving the vessel is fun; then the AI is trained
+  to move well, then it races in Regatta.
+- Mass-Space: a kit is usually either a creator or a destroyer.
+- Charge: a Charge hit takes away the victim's Charge and Space abilities for a moment
+  (`Docs/ElementalAbilitySystem/SILENCE.md`; `PLAN.md` lists Charge as still open).
+- An idea, not a ruling: level 5 might be earned by collecting omni crystals.
 
 This replaces the decision this branch recorded earlier the same day (the Sparrow gets no new game). That entry is
 withdrawn from `GAME_KIT_ROSTER.md`, `SIX_VESSEL_MATRIX.md`, `loop.json` and Garrett's `/approve` queue.
@@ -37,14 +41,14 @@ and a turret round hits like a bullet). It creates only from Turret Stance, wher
 
 **Breakwater.** The Sparrow's movement is the held afterburner and the strafing roll. The course asks for both: a
 station's port is set to the side, "you cannot fly it flat — you have to roll and strafe onto it" (`BREAKWATER.md`),
-and from I2 the Elemental Ward is what carries a boosting pilot down a minefield's thread. Fun 6.5 on paper. Garrett's
-test is whether the race is fun to a person, and no person has flown this ladder, so nothing changes before a flight.
+and from I2 the Elemental Ward is what carries a boosting pilot down a minefield's thread. Fun 6.5 on paper. The test in
+section 1 is whether the race is fun to a person, and no person has flown this ladder, so nothing changes before a flight.
 In the flight: how many ports were entered rolled, and whether the afterburner stayed lit through the I3 thread.
 
 **Dog Fight.** Scored on combat hits, so the rocket is the game, and silence is already in it: a shockwave silences
 the victim 4 s, a blast or a direct hit 8 s, a bullet 0.4 s (`VesselSilenceConfig.asset`). While silenced, the
 victim's guns, rockets and turret rounds deflect and score nothing; it still flies and still lays its own mass. That
-is Garrett's Charge sentence, built. Its floor is the AI (one hand-set pursuit loop on every lobby level), which the
+is the Charge idea of section 1, built. Its floor is the AI (one hand-set pursuit loop on every lobby level), which the
 environment cannot raise.
 
 | Rung | Breakwater (Time) | Dog Fight (Charge) |

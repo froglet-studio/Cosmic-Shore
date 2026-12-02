@@ -1,7 +1,8 @@
 # The Dolphin's arcade kit: three core games now, a Party game later
 
-2026-12-01. Garrett set the shape of every vessel's kit with Yash that day: **Charge, Time and one Mass-Space game**
-first, a **Party game** later. A core game teaches the vessel's ability for its element; a Party game teaches nothing.
+2026-12-01. In Yash's account of that day (not confirmed by Garrett), every vessel's kit is **Charge, Time and one
+Mass-Space game** first, a **Party game** later. The repo's record is Yash's core game rule of 2026-12-02
+([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game rule"). A core game teaches the vessel's ability for its element; a Party game teaches nothing.
 This page is the plan for the Dolphin, what was read to make it, what was built without waiting, and what waits for an
 answer. The Dolphin's Time ladder is [`DOLPHIN_TIME_LADDER.md`](DOLPHIN_TIME_LADDER.md).
 
@@ -14,8 +15,8 @@ answer. The Dolphin's Time ladder is [`DOLPHIN_TIME_LADDER.md`](DOLPHIN_TIME_LAD
 
 ## 1. Time: Switchback
 
-Garrett: "dolphin can kinda slingshot with drifting, so it needs the target placed in good places so its fun to drift
-and race faster."
+The aim, from Yash's account of 2026-12-01 (not confirmed by Garrett): the Dolphin slingshots by drifting, so the
+targets must sit where drifting is fun and carries it faster.
 
 ### What the sling is, from the shipped numbers
 
@@ -62,7 +63,7 @@ is a perfect pilot on paper with no prism hits: a reading of the geometry, not a
 
 Number 5 matters for every time in the ladder doc: at 781 u/s the Dolphin's turning circle without a drift is 407 u,
 so no corner on any rung can be taken at full boost by steering. The drift is the only way to carry speed. That is
-what Garrett asked for, and no test says so (`EveryCornerClearsTheDolphinsTurningCircleAtBoost` checks 180.7 u).
+what the aim above asks for, and no test says so (`EveryCornerClearsTheDolphinsTurningCircleAtBoost` checks 180.7 u).
 
 ### 1.1 Built on this branch (no decision needed) - NOT compiled, tested or flown
 
@@ -87,8 +88,8 @@ slower for it (SWITCHBACK.md "Step 4") and it flies the plain gate steering with
 3. **Bank against leg length**: a short leg banks less; when to ride a discharge out instead.
 4. **Drop a slide** when a prism is on the line, and what a hit costs (half the bank).
 
-Step 1 needs the simulator on the shipped numbers first (number 5 above). Garrett's order then holds: Switchback fun,
-the AI moves well in it, the AI is brought to Regatta.
+Step 1 needs the simulator on the shipped numbers first (number 5 above). The elemental loop's order then holds
+([`PLAYBOOK.md`](PLAYBOOK.md)): Switchback fun, the AI moves well in it, the AI is brought to Regatta.
 
 ### The standard ladder on Switchback
 
@@ -104,8 +105,9 @@ Dolphin also seeds an omni crystal every 15 s on every rung (its Mass ability, n
 
 ## 2. Charge: The Bends
 
-Garrett: "when hitting a vessel with charge, the vessel looses its charge and space abilities momentarily... For dolphin
-it stops the blast ability of dolphin (space-charge)."
+The Charge idea in Yash's account of 2026-12-01 (not confirmed by Garrett; `PLAN.md` lists Charge as still open): a
+Charge hit takes away the victim's Charge and Space abilities for a moment, which on the Dolphin stops its blast
+(Space-Charge).
 
 **Does a Charge hit stop the victim's blast for a moment? Yes, as silence.** A bend is a `CombatHitClass.Debuff` hit
 worth 12 points, admitted through `CombatHitDrain.TryAdmit`, which calls `VesselSilence.OnHitAdmitted`: 12 / 10 x 4
@@ -148,7 +150,7 @@ The card's description now says what a bend does to the rival's blast. Text only
 
 **Creator or destroyer? Destroyer.** Echo Obliteration (Space) removes volume. Crystal Seeding (Mass) makes crystals,
 which are ammunition, not volume: the Dolphin's Mass ability feeds its Space ability. On the volume books
-(`VolumeLedger`) its score is nearly all VD. It is the kit Garrett used as the example of no real mass-making.
+(`VolumeLedger`) its score is nearly all VD. In Yash's account of 2026-12-01 (not confirmed by Garrett) it is the example of a kit with no real mass-making.
 
 **The one game: Rampage rebuilt on Brood Rush's rule**, as `Docs/ArcadeRestructure/PLAN.md` rulings 2, 7 and 10 name
 it (the Dolphin is the pilot vessel): three teams, a brood every 30 s hatches in the colour that holds the nucleus, the
@@ -181,7 +183,8 @@ cards are deleted, not parked). **Not built: this is decision 1.**
 
 ## 4. Omni crystals, and level 5 earned instead of given
 
-Garrett floated it as an idea, not a ruling: "we might need to collect omni crystals to upgrade L5".
+An idea in Yash's account of 2026-12-01, not a ruling and not confirmed by Garrett: level 5 might be earned by
+collecting omni crystals.
 
 Where omni crystals are today in the Dolphin's games:
 

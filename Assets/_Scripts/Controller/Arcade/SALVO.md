@@ -29,7 +29,7 @@
 
 ## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
 
-> **Kit slot (Garrett, 2026-12-01): none of the three core slots.** Every vessel's kit is Charge, Time and ONE
+> **Kit slot (Yash's account of 2026-12-01, not confirmed by Garrett): none of the three core slots.** Every vessel's kit is Charge, Time and ONE
 > Mass-Space game, with a Party game later. Salvo is the Sparrow's Party game (Yash, 2026-12-01), as it stands; the
 > Mass-Space game is built on Wildlife Liberation's cages (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`). The card is
 > marked Party when that game is built, after the Dolphin, Squirrel and Swordfish; until then nothing changes here.

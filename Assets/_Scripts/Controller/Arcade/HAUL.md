@@ -4,7 +4,7 @@ The Thresher's **MASS** game: a timed steal. Row 3 of `Docs/ElementalLoop/GAME_K
 "make all the missing games you can"). It sits beside the Thresher's other cards: Thresher Time, Jackstraw (Charge) and
 Harvest (Space).
 
-> **Planned, not done (Garrett, 2026-12-01):** Haul and Harvest are to become ONE Thresher Mass-Space game. The plan,
+> **Planned, not done (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`):** Haul and Harvest are to become ONE Thresher Mass-Space game. The plan,
 > and what of this game carries over, is `Docs/ArcadeRestructure/THRESHER_KIT.md`. Nothing is merged or retired until
 > Yash says so.
 

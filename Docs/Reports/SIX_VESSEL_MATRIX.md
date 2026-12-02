@@ -88,7 +88,7 @@ min-max teams. Game docs: `Assets/_Scripts/Controller/Arcade/<GAME>.md`. Loop ma
 
 ### Squirrel - loop: Time `b b b`, Charge `b b .`, Mass-Space `b b .` (Treeline, 2026-12-01), Space excused
 
-Kit by Garrett's four slots (2026-12-01): **Charge** Joust, **Time** Skim Race, **Mass-Space** Treeline, **Party** Scurry (later; it is already a Party card). The Squirrel is a **creator**: Boost Ring and trail add volume, Steal changes its owner, nothing destroys. Joust already follows his silence rule through the platform (a joust silences the loser 3.2 s: no joust, no steal, skimming kept). Skim Race already lays a track to skim on every rung; its rings sit up to 35 u off that line, which is the open change. Each game's doc has the section.
+Kit by the four slots of Yash's account of 2026-12-01 (not confirmed by Garrett; Yash's core game rule of 2026-12-02 in [`PLAN.md`](../ArcadeRestructure/PLAN.md) keeps Time, Charge and Mass-Space, Party later): **Charge** Joust, **Time** Skim Race, **Mass-Space** Treeline, **Party** Scurry (later; it is already a Party card). The Squirrel is a **creator**: Boost Ring and trail add volume, Steal changes its owner, nothing destroys. Joust already follows the fleet's silence rule through the platform (a joust silences the loser 3.2 s: no joust, no steal, skimming kept). Skim Race already lays a track to skim on every rung; its rings sit up to 35 u off that line, which is the open change. Each game's doc has the section.
 
 | Element | Game (id) | Seats / domains | Objective and scoring | Environment I1 / I2 / I3 / I4 | AI |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Kit by Garrett's four slots (2026-12-01): **Charge** Joust, **Time** Skim Race, 
 
 ### Sparrow - loop: Time `b b b`, Charge `b b .`, Mass no game, Space `b b .`
 
-**Kit direction (Garrett, 2026-12-01):** Charge, Time and ONE Mass-Space game, a Party game later. The Sparrow has no
+**Kit (Yash's core game rule, 2026-12-02, [`PLAN.md`](../ArcadeRestructure/PLAN.md)):** Charge, Time and ONE Mass-Space game, Party games later. The Sparrow has no
 Mass-Space game yet: Salvo and Wildlife Liberation both score destruction and neither scores Turret Stance. The plan
 is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md` (nothing built; Dolphin, Squirrel and Swordfish go first).
 
@@ -166,7 +166,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 8. Decide: move Joust and Skim Race to the cell-ring start so they seat 9 like the other cards (a scene change).
 
 **Sparrow**
-1. **The Mass-Space game (Garrett, 2026-12-01).** Every vessel's kit is Charge, Time and ONE Mass-Space game, so
+1. **The Mass-Space game (Yash's account of 2026-12-01, not confirmed by Garrett).** Every vessel's kit is Charge, Time and ONE Mass-Space game, so
    the Sparrow needs one where Turret Stance and the Pulsefire Cannons both score. This replaces the "no new game"
    decision recorded here earlier the same day, which is withdrawn (the `loop.json` excuse and the `/approve` entry
    with it). Decided by Yash the same day (`Docs/ElementalLoop/SPARROW_KIT_PLAN.md`): built on Wildlife Liberation's cages with a nucleus in the core; Salvo
@@ -205,7 +205,7 @@ Each list is in order. "Editor" needs Unity (one run at a time, on Yash's go). "
 4. AI for Charge (Dustup) through loop step 3. Time one Sirocco match a rung against the new 60 / 105 / 150 target.
 5. Done 2026-12-01: all four cards say "Tiger Moths".
 6. Person flies abilities and upgrades, fun cards, then I1-I4.
-7. Garrett's kit direction (2026-12-01: Charge, Time, ONE Mass-Space game, a Party game later): the plan for this hull is `Docs/ArcadeRestructure/TIGER_MOTH_KIT.md`. Nothing is built from it; Tapestry and Sirocco stay two cards until Yash says.
+7. The kit (Yash's core game rule, 2026-12-02, [`PLAN.md`](../ArcadeRestructure/PLAN.md): Charge, Time, ONE Mass-Space game, Party games later): the plan for this hull is `Docs/ArcadeRestructure/TIGER_MOTH_KIT.md`. Nothing is built from it; Tapestry and Sirocco stay two cards until Yash says.
 
 ## 4. Gaps and corrections
 

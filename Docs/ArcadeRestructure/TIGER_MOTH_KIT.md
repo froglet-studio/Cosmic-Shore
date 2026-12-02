@@ -1,20 +1,23 @@
-# The Tiger Moth's arcade kit: a plan to Garrett's direction (2026-12-01)
+# The Tiger Moth's arcade kit: a plan (2026-12-01)
 
 **A plan only. Nothing here is built.** Dolphin, Squirrel and Swordfish are restructured first. Tapestry and Sirocco
 are not merged or retired until Yash says so. What was pushed on 2026-12-01 (the petal bank, the Loom, the flues, the
 match-end data lines) stands.
 
-## 1. The direction (Garrett with Yash, 2026-12-01, in Yash's notes)
+## 1. The direction (Yash's account of 2026-12-01, not confirmed by Garrett)
+
+The repo's record is Yash's core game rule of 2026-12-02 ([`PLAN.md`](PLAN.md), "Yash's core game rule"): one Time, one
+Charge and one Mass-Space game per vessel, Party games later. Yash's account of 2026-12-01 adds, in paraphrase:
 
 - Every vessel's kit is **Charge, Time, Mass-Space (ONE game) and a Party game**. The first three come first.
-- A core game teaches the vessel's ability for its element. A Party game teaches nothing: "something fun that players
-  can do with the vessels".
-- Time: "If racing game of a vessel is not fun (maybe time game), then we understand the movement of the vessel to be
-  fun. We make the time game to ensure that. Then we train the AIs to move effectively, then we have AIs in regatta."
-- Mass-Space: "creator or destroyer, but usually a kit stays either creator or destroyer".
-- Charge: "when hitting a vessel with charge, the vessel looses its charge and space abilities momentarily"
-  (`Docs/ElementalAbilitySystem/SILENCE.md`).
-- Floated, not ruled: "we might need to collect omni crystals to upgrade L5".
+- A core game teaches the vessel's ability for its element. A Party game teaches nothing; it is something fun to do
+  with the vessels.
+- Time: if a vessel's race is not fun, the Time game is made so that moving the vessel is fun; then the AI is trained
+  to move well, then it races in Regatta.
+- Mass-Space: a kit is usually either a creator or a destroyer.
+- Charge: a Charge hit takes away the victim's Charge and Space abilities for a moment
+  (`Docs/ElementalAbilitySystem/SILENCE.md`; `PLAN.md` lists Charge as still open).
+- An idea, not a ruling: level 5 might be earned by collecting omni crystals.
 
 ## 2. The kit at a glance
 
@@ -54,7 +57,8 @@ turning each exit gate square to the next cluster, so the next drop needs no tur
 2. **Course, if the race is long or flat**: one cluster fewer at I3 and I4 (named in the fun pass, not applied); then
    chains, where each landing already faces the next drop, so a good pilot never cruises.
 3. **Vessel, only if the course cannot make the Drop fun**: that is Garrett's redesign, made on the vessel.
-4. Then train the AI on the course, then bring the hull to Regatta, in Garrett's order.
+4. Then train the AI on the course, then bring the hull to Regatta, in the elemental loop's order
+   (`Docs/ElementalLoop/PLAYBOOK.md`).
 
 | Rung | Start | Crystals | Environment today |
 |---|---|---|---|
@@ -69,8 +73,8 @@ turning each exit gate square to the next cluster, so the next drop needs no tur
 Charge 5, 10 at Charge 10. Level 5 is Toll Gate: the wormhole strips rivals who thread it.
 
 **Does the game teach it?** Half. The dust is the only way to score (3.2 petals is one dusting, first team to 4), and
-since 2026-12-01 the petal bank gives rivals something to hold at I1. But Garrett's Charge rule is that a Charge hit
-takes the victim's Charge and Space for a moment, and **a dusting silences nobody today**. Read from code, not run: the
+since 2026-12-01 the petal bank gives rivals something to hold at I1. But the Charge idea of section 1 is that a Charge
+hit takes the victim's Charge and Space for a moment, and **a dusting silences nobody today**. Read from code, not run: the
 dust's take goes through `ElementalTransfer.ApplyAuthoritative` (`VesselElementalDebuffBySkimmerEffectSO`), and
 silence is decided only where a hit is admitted (`CombatHitDrain`).
 

@@ -697,9 +697,9 @@ ugsStatsManager.ReportSkimRaceStats(
 
 ## The kit slot, what it teaches, and its ladder (2026-12-01)
 
-**Slot: Time** (Garrett, 2026-12-01). His rule for a Time game: "If racing game of a vessel is not fun (maybe time
-game), then we understand the movement of the vessel to be fun. We make the time game to ensure that." And for this
-hull: "squirrel can skim prisms and move faster, so we add tracks in squirrel".
+**Slot: Time** (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`). The aim for a Time game in Yash's
+account of 2026-12-01 (not confirmed by Garrett): if a vessel's race is not fun, the Time game is made so that moving the
+vessel is fun. For this hull: the Squirrel skims prisms to go faster, so its Time game lays tracks to skim.
 
 **Skim Race already lays a prism track to skim on every rung** (the waypoint ribbon, a prism every 12 u; section 5).
 It teaches Skimming, the Squirrel's Time ability:
@@ -735,7 +735,7 @@ crossing the ribbon and striking it:
   same policy with strikes removed finished in 67 to 69 s against 98 to 110 s.
 - I4: anchors on the ribbon, 35 u jitter; about one ring in five is out of reach from the face the pilot is on.
 
-That is the gap against Garrett's sentence: the track is there, but the rings do not sit where skimming it takes you.
+That is the gap against that aim: the track is there, but the rings do not sit where skimming it takes you.
 **Proposed, not built:** place each ring on the skim line (a fixed lift off the ribbon's face, on the side the lap is
 flown, with little or no random shell), rung by rung, so that I1 is "skim the track and you thread every ring" and the
 higher rungs move rings off the line on purpose. It is a scene value plus a placement rule, no vessel change. It needs
@@ -747,8 +747,8 @@ slower: 150 and 161 s against 146 s.
 any crystal would count toward the ring target. Giving it Time crystals needs a platform change (ladder crystals that
 do not count as collected), which is shared code and is not started.
 
-**If level 5 were earned from omni crystals** (Garrett's open idea: "we might need to collect omni crystals to upgrade
-L5"). Today an omni crystal grants no element level; it runs the hull's own crystal effect (for the Squirrel, the ring
+**If level 5 were earned from omni crystals** (an idea in Yash's account of 2026-12-01, not a ruling and not confirmed
+by Garrett). Today an omni crystal grants no element level; it runs the hull's own crystal effect (for the Squirrel, the ring
 of boost prisms). What it would take, as a platform rule and not a vessel change:
 
 1. a count of omni crystals a pilot has taken this match, mapped to levels in the game's element (for example one

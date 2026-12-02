@@ -321,8 +321,8 @@ on every one after. The Dolphin's charge drive in Switchback uses numbers learne
 
 ## The sling line (2026-12-01) - NOT compiled, tested or flown
 
-Garrett, 2026-12-01: "dolphin can kinda slingshot with drifting, so it needs the target placed in good places so its fun
-to drift and race faster." Plan and numbers: `Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md`.
+The aim, from Yash's account of 2026-12-01 (not confirmed by Garrett): the Dolphin slingshots by drifting, so the
+targets must sit where drifting is fun and carries it faster. Plan and numbers: `Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md`.
 
 - **The ring after a hairpin faces the leg you arrive on**, twisted at most 8 deg
   (`SwitchbackCourseSettings.SlingRingFacesArrival`, `SlingJitterDegrees`). It faced its corner's bisector, up to
