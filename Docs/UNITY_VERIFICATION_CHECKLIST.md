@@ -28776,3 +28776,28 @@ Reference compile: 0 errors in the changed file. Not run in Unity (cloud session
 - [ ] Open a toy without picking a row: Navigate is still lit and does the same.
 - [ ] Spawn Matrix: spawn a creature, press Navigate. You arrive facing the creature with its arrow, as before.
 - [ ] After flying, return to the menu: the Toy Box is not left open over the home screen.
+
+## The UI theme sweep walks a canvas once and skips what it settled (2026-12-02, claude/perf-checkup-7bdcdf)
+
+`UIThemeLive.Tick` sweeps a whole root canvas again whenever that canvas gains or loses a child (a toast, a row, a
+window). With menu windows open that cost 60-97 ms of `ThemeManager.Update` a time (Caleb's and Shombith's Release
+captures of 2026-11-30 and 12-01), on every PC. The sweep now walks the canvas once instead of seven times and skips
+every graphic whose colour and material are still what the last sweep left; the record is forgotten whenever the theme
+or the colour trace changes. The kit is still asked to paint on every sweep. New markers `UIThemeLive.Sweep`,
+`.Collect`, `.Colours` and `.Kit` show its cost in a Profiler capture.
+
+**Run in batchmode Unity on 9df939b50c (2026-12-02, Debug code, edit mode):** compiles with 0 errors. One sweep of Menu_Main's
+canvas (5,271 graphics), N=30 per run, two runs each: old 23.9 and 62.4 ms median (minimum 22.5 and 24.5), new 12.3 and
+10.5 ms (minimum 10.4 and 10.0). `ColorSetUIThemeTests`: the new test passes; `EveryShippedSet_GivesTheConsolesTheme`
+fails on the old code and the new code alike (Dusk's SurfaceVeryDark against the console's themes.css; unrelated).
+
+**Rechecked before merge (2026-12-02, batchmode Unity on 9df939b50c, EditMode, the same machine and settings):** a text
+that turns its vertex gradient on after it was settled is swept again; the record of a destroyed root canvas is dropped;
+the test also counts what each sweep painted (`UIThemeLive.LastSweepPainted`: 2, then 0, then 1). Compiles with 0 errors;
+`ColorSetUIThemeTests` 4 tests, 3 passed, 1 failed (the same Dusk failure). Negative control (the skip turned off): the new
+test fails on "a second sweep skips what the first settled" (expected 0, was 2).
+
+- [x] The project compiles; the new `Sweep_PaintsWhatNeedsIt_AndASecondSweepChangesNothing` passes (first run and recheck).
+- [ ] Menu with Dart Frog worn: Home, Arcade with a game's configure window, Hangar, Ark and Settings look as before;
+      change the colour set in Settings and every panel and label takes the new colours.
+- [ ] A Release editor capture in the menu with windows open: no `ThemeManager.Update` frame over 20 ms.
