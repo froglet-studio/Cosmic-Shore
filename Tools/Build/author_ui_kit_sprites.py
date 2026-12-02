@@ -445,7 +445,7 @@ def build_corner_tri():
 # corner tiles on a rect shorter than two radii, so the capsule stays a capsule at any height.
 ROUNDS = (("round8", 8), ("pill", 24))
 ROUND_WASH = 0.2
-ROUND_KINDS = (("line1", 1.0, 0.0), ("sel1", 1.0, ROUND_WASH), ("sel2", 2.0, ROUND_WASH))
+ROUND_KINDS = (("fill", 0.0, 1.0), ("line1", 1.0, 0.0), ("sel1", 1.0, ROUND_WASH), ("sel2", 2.0, ROUND_WASH))
 
 
 def round_mask(xs, ys, side, radius, inset=0.0):
@@ -589,7 +589,8 @@ def check_sprite(name, alpha, border, meta):
             assert alpha[r, c] == 0, f"{name}: a round corner ({r},{c}) must be empty"
         row = alpha[h // 2]
         band = (row[: w // 2] >= 0.5).sum() / TEXELS_PER_UNIT
-        assert abs(band - width) <= 0.05, f"{name}: band is {band:.3f} units, expected {width}"
+        if wash < 1.0:
+            assert abs(band - width) <= 0.05, f"{name}: band is {band:.3f} units, expected {width}"
         assert abs(row[w // 2] - wash) < 1e-6, f"{name}: the inside is {row[w // 2]:.2f}, expected {wash}"
         assert radius * TEXELS_PER_UNIT < b, f"{name}: the corner does not fit the {b}-texel border"
         assert np.allclose(alpha[b:h - b, :], alpha[b:b + 1, :]), f"{name}: vertical stretch band varies"
