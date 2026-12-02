@@ -9,7 +9,8 @@ namespace CosmicShore.UI
     /// Shared animated integer readout for a score <see cref="TMP_Text"/>:
     /// counter roll + score punch + color flash, driven by
     /// <see cref="HUDAnimationSettingsSO"/>. Owns the displayed value, the rest
-    /// (base) color, and the three tweens.
+    /// (base) color, and the three tweens. The number is written in
+    /// <see cref="ScoreFormat.Compact(int)"/>'s short form ("44.5k" past ten thousand).
     ///
     /// Plain C# helper (no MonoBehaviour / prefab wiring) composed by
     /// <see cref="PlayerScoreEntry"/>, <see cref="PlayerScoreCard"/>, and
@@ -52,7 +53,7 @@ namespace CosmicShore.UI
         {
             _displayed = value;
             if (!_text) return;
-            _text.text = value.ToString();
+            _text.text = ScoreFormat.Compact(value);
             _text.color = _baseColor;
         }
 
@@ -63,7 +64,7 @@ namespace CosmicShore.UI
 
             if (value == _displayed)
             {
-                _text.text = value.ToString();
+                _text.text = ScoreFormat.Compact(value);
                 return;
             }
 
@@ -119,7 +120,7 @@ namespace CosmicShore.UI
             float current = from;
             _rollTween = DOTween.To(() => current, x => current = x, to, duration)
                 .SetEase(ease)
-                .OnUpdate(() => _text.text = Mathf.RoundToInt(current).ToString())
+                .OnUpdate(() => _text.text = ScoreFormat.Compact(Mathf.RoundToInt(current)))
                 .SetUpdate(unscaled);
         }
 

@@ -28948,3 +28948,11 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Host with a client: same as solo on the host; the client sees Rematch? (its vote) and no offer.
 - [ ] Lose a game: no offer, only Play again and Main menu.
 - [ ] Lobby: a friend joins and readies ("Lion joined", "Lion Ready"): both lines end at the same right edge, and each new line slides in and rests there, never short of it.
+
+## Volume scores fit the top bar: "44.5k", not "44460" (2026-12-02, claude/project-thread-o5q497)
+
+Not run in the editor, and `unity_refcompile` could not run in this cloud session (no .NET runtime could be installed). Changed: `ScoreFormat.cs` (new), `ScoreNumberAnimator.cs`, `BroodRushScoringRuleSO.cs` (FormatVolume now calls ScoreFormat, same output), `DomainScorePanel.prefab` (DomainSum auto-size floor 34 -> 20).
+- [ ] A three-team volume game (Starweave, Haul, Glasshouse, Den Builder or any Mass-Space card): past ten thousand each top-bar column reads like "44.5k", sits inside its column and still rolls and punches on a change.
+- [ ] Under ten thousand the column shows the whole number, as before.
+- [ ] A count mode (Skim Race crystals, Joust): the columns look exactly as before.
+- [ ] Brood Rush end board: the VC / VD books read as before ("12.3k").

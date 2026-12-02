@@ -181,14 +181,8 @@ namespace CosmicShore.Gameplay
             return text;
         }
 
-        /// <summary>Whole units under ten thousand, then thousands with one decimal ("12.3k").</summary>
-        public static string FormatVolume(float v)
-        {
-            float a = Mathf.Abs(v);
-            if (a < 10000f) return Mathf.RoundToInt(v).ToString();
-            if (a < 10000000f) return (v / 1000f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "k";
-            return (v / 1000000f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "M";
-        }
+        /// <summary>Whole units under ten thousand, then thousands with one decimal ("12.3k"): <see cref="ScoreFormat.Compact(float)"/>.</summary>
+        public static string FormatVolume(float v) => ScoreFormat.Compact(v);
 
         public override ScoreReveal BuildReveal(GameDataSO gameData, IRoundStats localStats, bool didWin)
         {

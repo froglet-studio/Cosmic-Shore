@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-02-broodrushscoringruleso-formatvolume-now-35f623",
+  "to": "Caleb",
+  "by": "Shombith",
+  "date": "2026-12-02T21:06:45+00:00",
+  "area": "Brood Rush",
+  "summary": "BroodRushScoringRuleSO.FormatVolume now calls the shared ScoreFormat.Compact (same output, the test still holds) so the in-match HUD writes volume the same short way.",
+  "why": "Five-digit volume sums overflowed the top bar's columns.",
+  "branch": "claude/project-thread-o5q497",
+  "lane": "brood-rush",
+  "commit": "f96e8c709",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Scoring/BroodRushScoringRuleSO.cs"
+  ]
+}
