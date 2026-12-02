@@ -26962,6 +26962,7 @@ with Unity's Roslyn outside the editor; no editor compile, no test.
 - [ ] I1: fly over an AI that has banked crystals, in Dust mode: its petals come to you and the score counts a dusting per 3.2 petals. Over an AI holding none, nothing is taken.
 - [ ] The AIs take crystals when nobody holds petals, and come for you once you hold some.
 - [ ] One match a rung: does a team reach 4 dustings, and in how long (aim about 90 s)? If not, the bank's size and regrow time are on `DustupSettings.asset`.
+- [ ] Data: with the `[Arcade]` log channel on (FrogletTools > Toolbox > Logging), keep the `[Dustup] I<n> ended at ...` line of each match (length, dustings by team, bank crystals taken and regrown, petals held at the end). What each number is checked against: `DUSTUP.md` "The numbers".
 - [ ] Two machines: both see the same crystals in the same places at GO.
 
 ## Tapestry: the Loom (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
@@ -26976,6 +26977,7 @@ tests run outside the editor; no editor compile or EditMode run.
 - [ ] I1, Mass mode at Mass 0: the wake is about 5 keys wide (the judge measured the narrow wake's rate at I1).
 - [ ] The AIs fly through the spools (in at one mouth, out at the other) and then paint. If they circle a mouth, `aiTubeArriveDistance` and `aiTubeLegSeconds` are on `TapestrySettings.asset`.
 - [ ] I2 to I4: is a spool run worth leaving the brush for? The model says 1.1 to 1.3 times painting.
+- [ ] Data: with the `[Arcade]` log channel on, keep the `[Tapestry] I<n> ended at ...` line of each match (standing and stolen volume by team, slabs neutral / held / gone, the AI's runs started / through / given up). What each number is checked against: `TAPESTRY.md` "The numbers".
 - [ ] Does the cell change phase at GO (the cloth is 3.5M to 6.1M of neutral volume; Barren's Frenzy threshold is 640k), and does anything visible follow from it?
 - [ ] The card's background still shows the bare cell: re-run `/cardart` once the Loom is seen.
 
@@ -26991,6 +26993,7 @@ EditMode run. The target is a paper model.
 - [ ] I2: the dust reaches the second shell from GO (Space 5). I3: it does not reach the third until one more Space crystal.
 - [ ] Time one match a rung, 1v1 and 2v2: about 90 s? Move `siroccoPrismTarget` in FrogletTools > Game Modes > End Game Conditions if not; the share for each further pilot is `Extra Pilot Share` on the scene's `SiroccoPrismTurnMonitor`.
 - [ ] The AIs fly through the flues and move to the forest when the flues are spent.
+- [ ] Data: with the `[Arcade]` log channel on, keep the `[Sirocco] I<n> ended at ...` line of each match (length, target, prisms by team, slabs neutral / held / gone, the AI's runs started / through / given up). What each number is checked against: `SIROCCO.md` "The numbers".
 - [ ] I4: the single flue (232 u across with its three shells) sits inside the 196 u clearing without touching a plant, and the Space fauna do not sit in it.
 - [ ] I1 frame rate with the flues (720 more prisms on the heaviest arcade cell).
 

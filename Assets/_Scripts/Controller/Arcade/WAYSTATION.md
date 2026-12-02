@@ -73,6 +73,14 @@ were run in the editor, all finished by the AI (214, 245 and 226 s).
   same number in `Tools/Build/race_course_source_harness/Driver.cs` and the sweep. Not applied: this doc records the
   cluster count as Garrett's call, the AI was trained on five clusters, and Yash's decision above keeps the game as
   it is. Nothing in the kit needs to change for it.
+- **The numbers' standing.** The reader's times are **modelled** (`waystation_tower_course.py --sweep`); the AI's
+  headless times are **measured** (seeds 3-4, two races a rung); the editor times are **measured**, I4 only, three
+  races on three different courses. No person's race on the Lantern Towers course is recorded: Caleb's two I1 races
+  (245 s and 205 s, 2026-10-20/21) were on the older clusters-only course.
+- **What to measure in the flight:** your finish time on each rung against the reader's 59 / 86 / 105 / 127 s; rings
+  missed and loops flown (each loop is about 8 s); how many hops you landed Deep (the lanterns light in your
+  colour); and how far behind the first AI finishes. A person's time at I3 and I4 is the number the cluster lever
+  waits on.
 - **For the person who flies it:** I2 is the fun rung (the lanterns' lengths start to matter there). The owed
   checks are the sections "Waystation's Lantern Towers" and "Waystation: garden ruins at I4" of
   `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
