@@ -28987,3 +28987,29 @@ in Unity: no editor test run, nothing played online.
 - [ ] Host an online game in the editor and launch any arcade game. The frame rate is the same as before (the extra recorders are only read on a stall).
 - [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
 - [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
+
+## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
+
+Authored headless on Windows while the editor was in a play test. The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran:
+`author_treeline_assets.py` and its `--check`, and the static gates named in the commit. Treeline's toast rows and
+its `MiniGameHUD` row were applied afterwards on Yash's go (a by-name collision with the in-game HUD lane); those few
+lines (the `TreelineHint` enum member, the hint post, the HUD `case`) were NOT in the type check. Treeline: `Assets/_Scripts/Controller/Arcade/TREELINE.md`. Joust: `JOUST.md` (the last three
+sections).
+- [ ] The project compiles (new: `TreelineController`, `TreelineGrove`, `TreelineScoringRuleSO`, `TreelineSettingsSO`, `TreelineTimeTurnMonitor`, `TreelineTests`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`).
+- [ ] Run `TreelineTests` and `EnumIntegrityTests` (EditMode).
+- [ ] Treeline is on the Arcade grid under Mass-Space, Squirrel only, seats 1-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
+- [ ] Treeline I1: 8 avenues of two rails stand round the core, none in the nucleus, on the spawn ring or in the membrane. Each rail prism is a fin reaching 15 u outward from the bore (8 across, 6 along); no two overlap.
+- [ ] With the ArcadeMatch log channel on, the end of a Treeline match logs one `[Treeline] record` line; copy it into `TREELINE.md` ("What to measure in a flight" says what each number answers). Same for Joust's `[JoustController] Calculating scores` line into `JOUST.md`.
+- [ ] Fly down the middle of an avenue: both rails turn your colour, boost climbs, the hull touches nothing.
+- [ ] The domain boxes on the HUD climb during the pass and after a Boost Ring; a rival's box does not.
+- [ ] Steal a rival's claimed avenue: your box climbs about twice as fast as on a neutral one.
+- [ ] At the start of a Treeline round the hint toast shows once; a lead change after 20 s posts a toast; the objective arrow points at the nearest omni crystal.
+- [ ] The round ends at 90 s; the scoreboard shows each pilot's "total = built + taken" and each team's line; the winner is the team with the higher total.
+- [ ] Treeline I2: three rails; every Squirrel starts at Mass 5 and Space 5 (two rings a press, a bigger skimmer).
+- [ ] Treeline I3: every other avenue is shielded and is taken whole (shield kept) with Space 5; each team's Mass crystals are on the map.
+- [ ] Treeline I4: the avenues bend and can still be flown end to end at boost speed; Mass fauna appear in the cell's colour.
+- [ ] An all-AI Treeline (2 v 2) at each intensity: AIs line up on a mouth and fly the bore without scraping to a stop, lay rings on the run-up, and both teams score.
+- [ ] Joust card text reads as a description; the launch panel offers 2-4 players.
+- [ ] Joust I1, one human and one AI: the AI lays a Boost Ring on a straight chase, flies its bore and lands a joust (before this change it could not reach 90 u/s).
+- [ ] An all-AI Joust at each intensity reaches the joust target; at I3 team Charge crystals are on the map, at I4 Charge fauna.
+- [ ] Skim Race's launch panel offers 1-4 players.

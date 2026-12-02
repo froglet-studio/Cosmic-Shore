@@ -231,7 +231,8 @@ namespace CosmicShore.Tests
             // 115 -> 118 on 2026-11-15: Snap (114), DenBuilder (115), Riptide (116), the Goby & Pistol's Charge, Mass and
             // Space games, on the ids Docs/ElementalLoop/GAME_KIT_ROSTER.md reserved for them.
             // 118 -> 120 on 2026-11-16: Marionette (126) and Gorge (127), the Jewel Wasp's Charge and Space games (rows 36-37).
-            Assert.AreEqual(120, values.Length,
+            // 120 -> 121 on 2026-12-01: Treeline (128), the Squirrel's Mass-Space game.
+            Assert.AreEqual(121, values.Length,
                 "GameModes member count changed. Update tests if a game mode was added/removed.");
         }
 
@@ -301,6 +302,7 @@ namespace CosmicShore.Tests
         [TestCase(GameModes.Standoff, 125)]
         [TestCase(GameModes.Marionette, 126)]
         [TestCase(GameModes.Gorge, 127)]
+        [TestCase(GameModes.Treeline, 128)]
         public void GameModes_KeyValues_AreCorrect(GameModes mode, int expectedValue)
         {
             Assert.AreEqual(expectedValue, (int)mode,

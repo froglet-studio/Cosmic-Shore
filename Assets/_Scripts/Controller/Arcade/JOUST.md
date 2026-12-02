@@ -2,7 +2,7 @@
 
 ## Overview
 
-Joust is a collision-based competitive mode for 2-12 players. Players score joust points by overtaking **opponents** — sweeping their faster vessel's skimmer past a slower enemy. Overtaking a same-domain teammate scores nothing (it buffs the teammate instead). The first domain to reach the collision target wins; losers are ranked by jousts remaining. The mode supports multiplayer with friends, mixed human+AI lobbies, or solo play with AI backfill (minimum **2 players and 2 domains** required, so there is always an opposing team to joust).
+Joust is a collision-based competitive mode for 2-4 players. Players score joust points by overtaking **opponents** — sweeping their faster vessel's skimmer past a slower enemy. Overtaking a same-domain teammate scores nothing (it buffs the teammate instead). The first domain to reach the collision target wins; losers are ranked by jousts remaining. The mode supports multiplayer with friends, mixed human+AI lobbies, or solo play with AI backfill (minimum **2 players and 2 domains** required, so there is always an opposing team to joust).
 
 **Key architectural facts:**
 
@@ -28,7 +28,7 @@ MiniGameControllerBase (MonoBehaviour + NetworkBehaviour)
 
 User selects Joust from the Arcade screen. `ArcadeGameConfigureModal` opens with configuration controls:
 
-- **Player Count** (2-12): Constrained by `SO_ArcadeGame.MinPlayers` (2) and `MaxPlayers` (12)
+- **Player Count** (2-4): Constrained by `SO_ArcadeGame.MinPlayers` (2) and `MaxPlayers` (4, the scene's four fixed start points; see "Seats" below)
 - **Domain (Team) Count** (2-4): Floored at `SO_ArcadeGame.MinDomainsAllowed` (**2** for Joust). The modal computes the default domain count **after** player count is set (commit `22900f8b`), so the stepper defaults to 2 — never 1, which would put every player on one team and leave the AI with no opponent to joust. See Design Note 8.
 - **Intensity** (1-4): Constrained by `SO_ArcadeGame.MinIntensity` (1) and `MaxIntensity` (4)
 - **Vessel Selection**: From `SO_ArcadeGame.Vessels` list
@@ -46,7 +46,6 @@ aiBackfill = max(0, config.PlayerCount - humanCount)
 |---|---|---|---|---|
 | Solo, selects 2 players | 1 | 2 | 1 | 2 |
 | Solo, selects 4 players | 1 | 4 | 3 | 4 |
-| Solo, selects 12 players | 1 | 12 | 11 | 12 |
 | 2 friends in party, selects 4 | 2 | 4 | 2 | 4 |
 | 3 friends in party, selects 3 | 3 | 3 | 0 | 3 |
 
@@ -94,7 +93,7 @@ Scene Load Complete
     └─ Raise OnPlayerNetworkSpawnedUlong(OwnerClientId)
 ```
 
-Like Crystal Capture, Joust has **no deterministic environment generation** — the environment is scene-placed.
+Like Crystal Capture, Joust has **no deterministic environment generation**: the scene's `SegmentSpawner` lays one standing structure, chosen by the intensity (see "The intensity ladder" below).
 
 ### 5. Ready State & Countdown
 
@@ -259,7 +258,7 @@ oldest prism withers and returns to its pool. Every other tier — every PC, eve
 High — sets no budget and adds nothing. This is an owner-authorized exception to the no-trail-cap
 law, recorded in `Docs/ECOSYSTEM.md` §0 with its fence; it is not a precedent. Trail prisms are
 local per peer, so in a phone-vs-PC joust the phone's ribbons are shorter than the PC's. Joust is flown
-in the empty Barren cell, where the rivals' ribbons are the only mass to skim — the cap keeps them,
+in the Barren cell, where the intensity's structure and the rivals' ribbons are the mass to skim — the cap keeps them,
 it only bounds their length.
 
 ## Collision Mechanics
@@ -369,7 +368,7 @@ Also reports vessel telemetry via `ugsStatsManager.ReportVesselTelemetry()`.
 
 | Asset | Type | Key Values |
 |---|---|---|
-| Joust game config | `SO_ArcadeGame` | `Mode=Joust(34)`, `IsMultiplayer=true`, `MinPlayers=2`, `MaxPlayers=12`, `MinDomainsAllowed=2`, `MinIntensity=1`, `MaxIntensity=4` |
+| Joust game config | `SO_ArcadeGame` | `Mode=Joust(34)`, `IsMultiplayer=true`, `MinPlayers=2`, `MaxPlayers=4`, `MinDomainsAllowed=2`, `MinIntensity=1`, `MaxIntensity=4` |
 | Arcade config runtime | `ArcadeGameConfigSO` | `Intensity`, `PlayerCount`, `SelectedShip` (runtime state) |
 
 ## Design Notes
@@ -410,3 +409,130 @@ Also reports vessel telemetry via `ugsStatsManager.ReportVesselTelemetry()`.
 13. **Scoreboard stays on-base across re-shows** (commit `660e4d91`): the shared `Scoreboard.PlayEntranceAnimation` slid the panel in by mutating its own `anchoredPosition` (reading the current pos as the rest target, shoving it down by `offset`, tweening back via `DOAnchorPos`) and never restored it on `HideScoreboard()`. On Joust's stretch-anchored panel a re-entrant/interrupted show captured the already-displaced position as the new rest target, so the board drifted off-base in modes that re-show it (Joust / Crystal Capture). SkimRace was immune (`HasEndGame=false` → shown once then a full scene reload). The slide is now disabled: `ShowScoreboard` calls `ShowScoreboardImmediate()` (authored position, forces full CanvasGroup alpha + unit banner scale). Re-enable the slide once the rest position is captured at `Awake` and restored on hide.
 
 14. **Owner-authoritative joust confirmation** (`Docs/ScoringSystem/BUGS.md` B16): joust physics is observed independently per machine on interpolation-delayed replicas, while `StatsManager` records only on the server — so a joust that only the jouster's own machine observed used to show a toast + explosion locally yet never score anywhere (the turn monitor's "client reports up" branch was unreachable: nothing ever wrote `JoustCollisions` on a client except the server's own sync). Now only the impactee's **owner** confirms a validated joust and it is broadcast through `NetworkVesselImpactor.ReportJoust → ExecuteJoust_ServerRpc → ExecuteJoust_ClientRpc`, with all feedback (explosion, SFX, toast, scoring raise) running in `ExecuteConfirmed` on every machine. A toast therefore appears **iff** the joust was recorded. The owner is the best observer of its own skimmer sweep (true local positions); AI vessels are host-owned so solo play confirms on the host exactly as before. `VesselOvertakeBySkimmerEffectSO` (buff/debuff) still runs per-machine local detection — transient feel only, no score impact.
+
+## The intensity ladder (found in the assets, 2026-12-01)
+
+Joust has a ladder; this doc did not describe it. It is two things added together.
+
+**The scene's structure.** `MinigameJoust_Gameplay.unity` holds a `SegmentSpawner` ("Spawners", radius 250,
+`InitializeOnStart`) whose `spawnableByIntensity` list picks one standing structure at the cell's centre by
+`gameData.SelectedIntensity`. The cell itself is the Barren cell at every intensity (no flora, no authored fauna), so
+this structure and the pilots' own trails are all the mass there is to skim for boost.
+
+**The standard element ladder** (`ElementLadder`, Garrett 2026-11-16), which the platform applies to Joust with no
+authoring: the rule's metric is `Jousts`, so the game's element is Charge, the card authors no `StartingElements`, and
+Joust is not an arena card.
+
+| | Structure to skim | Charge at the start | Least joust speed | Platform adds |
+|---|---|---|---|---|
+| I1 | `SpawnableTorusKnot` | at rest | 90 u/s | |
+| I2 | `SpawnableHopf` | level 5 | 67.5 u/s | |
+| I3 | `SpawnableSchwarzP` | level 5 | 67.5 u/s | each team's own Charge crystals, scattered between the nucleus and the membrane |
+| I4 | `SpawnableGyroid` | level 5 | 67.5 u/s | the same crystals, and Charge fauna in the cell's colour |
+
+The least joust speed is `SquirrelJoustSpeed.asset` (`JoustSpeedConfigSO`: 90 u/s at Charge 0 down to 45 u/s at Charge
+10). The Squirrel cruises at 60 u/s, so at I1 a joust always needs skim boost first, and from I2 a little less. Charge 5
+also opens Shepherd (jousting your own domain's creature nourishes it), which matters from I4, where there are creatures.
+
+Not checked in the editor: how dense each structure is at radius 250, and whether the order (torus knot, Hopf, Schwarz P,
+gyroid) reads as easier to harder for a person. Nothing in the ladder was changed on 2026-12-01.
+
+## The AI seat (2026-12-01)
+
+**What flies an AI seat.** The stock `AIPilot` in player-seek mode (`ServerPlayerVesselInitializerWithAI.
+ConfigureAIPilotForMode` sets `shouldSeekPlayers` for Joust): it chases the nearest opposing pilot's live position and
+falls back to the cell's centre when it has none (Design Note 12). Its skill is `intensity x 0.25`, and the lobby's AI
+difficulty gives Easy to Hard a belief with mistakes. Nothing is trained (loop Charge step 3 is still to do).
+
+**The gap that was there.** A joust needs the jouster to be faster than the rival AND at least the least joust speed
+above. The Squirrel's only speed is skim boost, the stock pilot never flies near mass on purpose, and the hull's own AI
+boost (`SquirrelAIBoostPolicy`: lay the Boost Ring on a straight and fly its bore) listed Joust in `disabledInModes`.
+That list was written on 2026-10-06, before the least joust speed existed. So an AI seat cruised at 60 u/s and could not
+land a joust on any rung unless it brushed mass by accident.
+
+**The fix (hand-set, nothing trained).** Joust is off the base policy's `disabledInModes`, and Joust flies its own
+variant, `Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Joust.asset` (`AIBoostPolicySO.ForMode`): the base
+gates, with `clearanceBeyondRing` 60 -> 20, because the objective is a rival and the joust is the pass right after the
+ring. An AI chasing a rival on a straight now lays a ring, flies its bore (8 danger prisms skimmed, the same launch pad
+a person uses) and arrives boosted. Every other mode's Squirrel AI is unchanged. No vessel file changed.
+
+**Not verified.** No Joust has been run with it. One ring's boost is expected to clear 90 u/s but was not measured; the
+editor check is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. If I1 still starves the AI of jousts, the lever is this
+variant's `ringBelowBoost` and `ringAlignDegrees`, never the joust speed (a vessel number).
+
+## Seats (2026-12-01)
+
+The card said 2-12. The code never seats 12: `SO_ArcadeGame.MaxSeats` caps every card at three a team (9 with three
+teams), and this scene has four fixed start points (`arrangeSpawnPointsAroundCell: 0`), so a fifth pilot is dealt a
+start point another pilot already stands on (`GameDataSO.GetRandomSpawnPose` refills its pool). The card now says 2-4,
+which is what the scene holds. Seating 9 needs the cell-ring start the 86 nine-seat cards use, a scene change to make
+and check in the editor.
+
+## The numbers, and what to measure in a flight (2026-12-01)
+
+Read from the assets. **Nothing here is a measurement of play.**
+
+| Quantity | Value | From |
+|---|---:|---|
+| Jousts a team needs | 2 | `EndConditionOverrides.asset` `joustCount` |
+| Least joust speed | 90 u/s at Charge 0, 67.5 at Charge 5, 45 at Charge 10 | `SquirrelJoustSpeed.asset` |
+| Cruise | 60 u/s | the joust speed config's own note |
+| Boost needed to joust at I1 | 1.5 times cruise | 90 / 60 |
+| Boost needed from I2 | 1.125 times cruise | 67.5 / 60 |
+| A Boost Ring | 8 danger prisms at radius 8, laid 100 u ahead, every 20 s | `SquirrelTubeAction.asset` |
+| The AI lays one when | boost under 3, nose and course within 2.5 degrees of the rival, the rival at least 120 u off | `SquirrelAIBoostPolicy_Joust.asset` (100 + `clearanceBeyondRing` 20) |
+| Comeback | 1 element level for each joust behind | the card's default rate, 1.0 |
+
+Guesses, least trusted first: that one ring's 8 skims lift an AI past 90 u/s (the skim energy per contact was not read
+off the hull); that a chasing AI is ever within 2.5 degrees for long enough to lay one; that 2 jousts is a match and
+not a coin toss (the comeback gives the trailing team one level for the single joust it can be behind).
+
+**In a flight.** Turn on the ArcadeMatch log channel (FrogletTools > Toolbox > Logging): at the end the controller
+logs `[JoustController] Calculating scores. Winner=... Time=... Players=[name(domain):Nj, ...]`. Copy it here under a
+dated heading, with the intensity and who was an AI.
+
+| Question | Read | The number that says it works |
+|---|---|---|
+| Can an AI joust at all? | an AI's `Nj` in the line | above 0 in most matches, at I1 |
+| Does the ring do it? | by eye: an AI lays a ring on a chase, flies it, then jousts | at least one ring a match per AI |
+| Is 2 jousts a match? | `Time` | 45 to 120 s; under 20 s says the target is too low |
+| Does the ladder climb? | `Time` and the human's `Nj` across I1 to I4 against the same AI level | I1 is the slowest to win (it needs the most boost) |
+| Does I4's fauna matter? | by eye: Shepherd nourishing your creatures, creatures in the way | someone uses it |
+
+## The kit slot, and the joust against the silence rule (2026-12-01)
+
+**Slot: Charge** (Garrett, 2026-12-01: every vessel's kit is Charge, Time, one Mass-Space game, and a Party game
+later). Joust teaches the Squirrel's Charge ability, Crystal Joust: a joust needs speed, and Charge lowers the speed it
+needs. It teaches that today: the only score is a joust, and at I1 a joust needs 1.5 times cruise.
+
+**Garrett, the same day:** "when hitting a vessel with charge, the vessel looses its charge and space abilities
+momentarily... for squirrel, when jousted / hit by another vessel or it's charge / space abilities, then the squirrel
+looses it's stealing ability (space), but keeps skimming (time)".
+
+**Checked against the code: Joust already does this, through the platform. Nothing in the mode was changed.**
+
+| Garrett's rule | What the code does | Where |
+|---|---|---|
+| a joust takes the loser's abilities for a moment | a joust is a Strike, 8 points, admitted by `CombatHitDrain.TryAdmit`, which silences the loser for 8 / 10 x 4 x 1 = **3.2 s**; a second joust adds 3.2 s; the ceiling is 8 s | `VesselCombatHitBySkimmerEffectSO`, `VesselSilence.OnHitAdmitted`, `VesselSilenceConfig.asset` (`secondsPerPetal` 1, `maxSeconds` 8, contact is a silencing source) |
+| loses its Charge ability | a silenced Squirrel's overtake scores no joust point and takes no petals; it cannot joust a creature's crystal | `VesselExplosionBySkimmerEffectSO.Execute` (the `IsSilenced` return), `CombatHitDrain.TryAdmit`, `LifeForm.Jousted`, `Fauna.Predated` |
+| loses its stealing (Space) | every prism that is not its own colour deflects its steal, a rival's and a neutral one alike | `Prism.Steal` asks `DeflectsSilenced` first |
+| keeps skimming (Time) | the skim boost is a separate effect with no silence gate, so every prism it passes still pays boost | `SkimmerBoostPrismEffectSO` |
+| (not in Garrett's sentence) the Boost Ring | still laid, but its prisms come out plain, not danger, so at Time 5 it does not pay Live Wire's 10x | `Prism.Initialize`, `suppressDangerProduction` 1 |
+
+So in a Joust match the loser of a joust cannot joust back for 3.2 s and can still fly, skim and build boost. At
+90 u/s that is 288 u of flight; a second joust inside the window makes it 6.4 s.
+
+**The ladder by the standard rule** (`Docs/ElementalLoop/PLAYBOOK.md` step 2; the card authors no starting row, so the
+platform applies it): I1 every hull at rest (joust at 90 u/s); I2 every hull starts at Charge 5 (joust at 67.5 u/s, and
+Shepherd is live); I3 adds team Charge crystals, 4 a team, regrowing in 12 s; I4 adds Charge fauna in the cell's
+colour. No omni crystal is laid by the mode at any rung; an omni crystal grants no element level today
+(`Docs/ELEMENTAL_ECONOMY.md`).
+
+**What to measure in a flight, for silence.** By eye and from the match line: after you are jousted, your own overtake
+inside about 3 s must score nothing (the screen's danger vignette is on for the same time). If the loser regularly
+jousts back the moment the vignette clears, 3.2 s is too short to get away at I2 and up, where a joust needs only
+67.5 u/s. That is a fleet number (`VesselSilenceConfig.asset`), not the mode's.
+
+**What the AI must learn here (loop step 3, not done):** to arrive faster than the rival (skim the structure, lay the
+ring on a straight), to stay out of reach while silenced, and from I2 to stop when a joust would land on a rival who is
+already faster.

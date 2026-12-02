@@ -305,6 +305,10 @@ namespace CosmicShore.ScriptableObjects
         /// reason: the reef is finite and the wild herds eat it too, so a prism target could fall out of reach.</summary>
         public const int DefaultGorgeRoundSeconds = 90;
 
+        /// <summary>Treeline round length in seconds, used when <see cref="treelineRoundSeconds"/> is 0. Treeline is
+        /// TIMED: its score is the volume books (built plus taken), which only ever grow, so only the clock ends it.</summary>
+        public const int DefaultTreelineRoundSeconds = 90;
+
         /// <summary>Sirocco hostile-prism target used when <see cref="siroccoPrismTarget"/> is 0.
         /// Far under Rampage's 2000: the dust takes one prism in three it touches, where a Dolphin
         /// cone takes hundreds at once. What a ONE-pilot team needs: <c>SiroccoPrismTurnMonitor</c> adds a share
@@ -905,6 +909,11 @@ namespace CosmicShore.ScriptableObjects
                  "the clock runs out wins. 0 = default (90).")]
         [Min(0)] public int gorgeRoundSeconds = 90;
 
+        [Tooltip("Treeline: round length in SECONDS, the Squirrel's mass-space game. The mode is timed - the domain " +
+                 "whose pilots built and took the most volume (the volume books, VC + VD) when the clock runs out " +
+                 "wins. 0 = default (90).")]
+        [Min(0)] public int treelineRoundSeconds = 90;
+
         [Tooltip("Sirocco: hostile prisms (Rampage's cactus forest, rival trails, fauna bodies) a " +
                  "DOMAIN must destroy with the Scale Dust to win (race to N); your own team's " +
                  "mass never counts. What a ONE-pilot team needs; each further pilot on the largest team " +
@@ -1008,6 +1017,7 @@ namespace CosmicShore.ScriptableObjects
         [Min(0)] public int longshotRoundSecondsBuild = 90;
         [Min(0)] public int marionetteStrikeTargetBuild = 12;
         [Min(0)] public int gorgeRoundSecondsBuild = 90;
+        [Min(0)] public int treelineRoundSecondsBuild = 90;
         [Min(0)] public int podHuntBlastTargetBuild = 15;
         [Min(0)] public int iceShelfRoundSecondsBuild = 90;
         [Min(0)] public int depthChargePrismTargetBuild = 1500;
@@ -1751,6 +1761,13 @@ namespace CosmicShore.ScriptableObjects
             gorgeRoundSeconds > 0 ? gorgeRoundSeconds : DefaultGorgeRoundSeconds;
 
         /// <summary>
+        /// Treeline round length in seconds: the configured value when &gt; 0, otherwise
+        /// <see cref="DefaultTreelineRoundSeconds"/>. Read by TreelineTimeTurnMonitor at StartMonitor on every peer.
+        /// </summary>
+        public int GetTreelineRoundSeconds() =>
+            treelineRoundSeconds > 0 ? treelineRoundSeconds : DefaultTreelineRoundSeconds;
+
+        /// <summary>
         /// Sirocco prism target ("race to N" hostile prisms destroyed): the configured value when
         /// &gt; 0, otherwise <see cref="DefaultSiroccoPrismTarget"/>. Compared against a DOMAIN's
         /// summed destruction count, so teammates pool.
@@ -2003,6 +2020,7 @@ namespace CosmicShore.ScriptableObjects
             longshotRoundSeconds == longshotRoundSecondsBuild &&
             marionetteStrikeTarget == marionetteStrikeTargetBuild &&
             gorgeRoundSeconds == gorgeRoundSecondsBuild &&
+            treelineRoundSeconds == treelineRoundSecondsBuild &&
             podHuntBlastTarget == podHuntBlastTargetBuild &&
             iceShelfRoundSeconds == iceShelfRoundSecondsBuild &&
             depthChargePrismTarget == depthChargePrismTargetBuild &&
@@ -2104,6 +2122,7 @@ namespace CosmicShore.ScriptableObjects
             longshotRoundSeconds = longshotRoundSecondsBuild;
             marionetteStrikeTarget = marionetteStrikeTargetBuild;
             gorgeRoundSeconds = gorgeRoundSecondsBuild;
+            treelineRoundSeconds = treelineRoundSecondsBuild;
             podHuntBlastTarget = podHuntBlastTargetBuild;
             iceShelfRoundSeconds = iceShelfRoundSecondsBuild;
             depthChargePrismTarget = depthChargePrismTargetBuild;
@@ -2206,6 +2225,7 @@ namespace CosmicShore.ScriptableObjects
             longshotRoundSecondsBuild = longshotRoundSeconds;
             marionetteStrikeTargetBuild = marionetteStrikeTarget;
             gorgeRoundSecondsBuild = gorgeRoundSeconds;
+            treelineRoundSecondsBuild = treelineRoundSeconds;
             podHuntBlastTargetBuild = podHuntBlastTarget;
             iceShelfRoundSecondsBuild = iceShelfRoundSeconds;
             depthChargePrismTargetBuild = depthChargePrismTarget;

@@ -397,6 +397,10 @@ namespace CosmicShore.Data
         WarrenHint = 181,               // once, at the start: every soliton rings its exit with your prisms; raid theirs
         CaveInHint = 182,               // once, at the start: form a soliton beside a plate and fire it into the next
 
+        // Treeline, the Squirrel's mass-space game (_Scripts/Controller/Arcade/TREELINE.md). Its lead change is the shared
+        // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
+        TreelineHint = 210,             // once, at the start: fly down an avenue and your skimmer steals both rails
+
         // END-OF-GAME LOBBY. Shared across every multiplayer mode, so 100+ rather than crowding
         // the per-mode blocks. {0} = player name, {1} = how many have asked so far, {2} = how many
         // humans are in the match.
