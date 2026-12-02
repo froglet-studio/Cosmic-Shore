@@ -42,7 +42,7 @@ section here. The build that follows a pick is verified against the picked board
 | Voyages playtest | `voyages-playtest` | What the first Milestone 1 playtest asked for: four options each for the crew screen, the intro, the objective box, the toasts and the feel in flight (Rev 114), and your Ark with its seat picker five ways (Rev 115) | Shombith, 2026-11-16 (sections 210, 211) |
 | Loading Screens | `loading-screens` | Every loading screen: the loading screen into a game (Rev 91, F picked, section 173) and the boot splash and sign-in scene (Rev 92, section 174) | Shombith, 2026-11-12 (section 173) |
 | Quests | `quests` | The Quests screen, out of the Voyage window and a screen of its own, from Rev 101 | Shombith, 2026-11-13 (section 207) |
-| Lobby and AI Seats | `lobby-and-ai-seats` | The game lobby (the configure window every arcade card opens) and how a seat is filled with an AI, from Rev 162 | Shombith, 2026-12-02 (section 257) |
+| Lobby and AI Seats | `lobby-and-ai-seats` | The game lobby (the configure window every arcade card opens) and how a seat is filled with an AI, from Rev 162; Rev 164 E (Arcade) and C (Arena) built | Shombith, 2026-12-02 (sections 257-259) |
 
 Work goes one item at a time, with three approval gates per item:
 1. **Plan:** the inventory, build order and kit (this document).
@@ -11352,7 +11352,7 @@ the vessel, so the separate vessel strip goes; START is Ruby. Built through `aut
 **Picked (Shombith, 2026-12-02):** "I like F but not the pilots part and the remove button thats weird and why is there
 no gold tab? I still dont know its too hard edges the buttons its too weird." Followed up in section 259.
 
-## 259. Rev 164 mockups: the lobby, F kept, its choices drawn softer six ways, arcade and arena (2026-12-02, awaiting a pick)
+## 259. Rev 164 mockups: the lobby, F kept, its choices drawn softer six ways, arcade and arena (2026-12-02; E picked for the Arcade and C for the Arena, built)
 
 **Asked** (Shombith, 2026-12-02, on Rev 163 F, with a picture of the three team set-up buttons): the words above, then
 "Create 6 more". Read as: keep F (team set-ups, the lineup, the picked seat's card); drop the row that picks an AI's
@@ -11378,4 +11378,31 @@ seat card is Vessel (arena), Difficulty and Domain. The six differ only in how a
 that rule for choice controls (a Design feedback queue item on a pick); B, D and F keep it. START and Back stay the kit's.
 
 **Differs from the build:** as section 258, without the named AI pilot (nothing changes in how the match draws it).
+
+**Picked (Shombith, 2026-12-02):** "Lets build E arcade but remove the pilots tab there please. For arena C is good and
+remove the pilots tab and even teams etc from there as well." Read as: the Arcade window is E (the team set-up cards
+stay, they are what makes it E) without the PILOTS caption row and its count; the Arena window is C (pills) without that
+row and without the team set-ups.
+
+**Built (2026-12-02, spec `Docs/UI/specs/lobby-seat-card.md`, sheet `Docs/Look/lobby-seat-card_2026-12-02.jpg`):** in
+`Tools/Build/author_menu_configure.py`, for the Arcade and Arena windows (the Maelstrom window keeps its column).
+- **The picked seat's card** (`ConfigureSeatCard`): a press on a seat picks it; under the lineup the card names the seat
+  and offers a tile per team (dot, name, how many pilots) that moves the seat in one press, your own or, for the host,
+  an AI's. The `< Ruby >` stepper on every pedestal is gone (`ConfigureTeamStepper` deleted). The AI difficulty row sits
+  on the card and shows for an AI seat; with your own seat picked it is hidden, so it no longer sets every AI at once.
+- **Soft choices:** new kit sprites `kit_round8_*` (Arcade, segmented) and `kit_pill_*` (Arena, capsules), each a
+  hairline outline and a picked plate (`author_ui_kit_sprites.py`).
+- **Team set-ups (Arcade):** `ConfigureTeamPresets` draws three cards with the teams each would make as dots;
+  `TeamPresetDeal` is the rule. A set-up moves the AI seats only (a pilot picks their own team) and is lit while the
+  lobby matches it. Host only.
+- **The lineup** draws the seated pilots and one open seat, sharing the row; nine pedestals, because the modal has
+  seated up to nine on every card while the lineup drew four and six (the generator's `--check` was red on that).
+- **Removed:** the Pilots caption and its "1 of N", the ADD AI PILOT prompt (the open seat adds an AI; gamepad X still
+  does), the 28 px Cancel button on an AI seat (now a 22 px soft x).
+
+**Differs from the board:** Difficulty is the last row (under Domain), so nothing moves when it hides; intensity stays
+the signal sign; an AI seat names no pilot; the Arena's vessel strip is the existing one (CLAIM / CHANGE), only moved;
+the game seats nine, not the board's twelve. Not run in Unity (checklist entry added).
+
+**Style guide:** these choices are rounded, which section 6 forbids; the rule needs its exception written there.
 

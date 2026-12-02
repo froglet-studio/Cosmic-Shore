@@ -439,9 +439,40 @@ def build_corner_tri():
     return downsample(ys >= xs, t, t), 0
 
 
+# The lobby's soft choices (Docs/MENU_REDESIGN_B.md section 259, Rev 164; Shombith, 2026-12-02: the hard edges "look
+# weird" on these buttons): a rounded rect (the segmented look) and a capsule (the pill), each as a hairline outline
+# and as the PICKED plate - the band at full alpha over a faint wash of the same tint. 9-sliced; Unity shrinks the
+# corner tiles on a rect shorter than two radii, so the capsule stays a capsule at any height.
+ROUNDS = (("round8", 8), ("pill", 24))
+ROUND_WASH = 0.2
+ROUND_KINDS = (("line1", 1.0, 0.0), ("sel1", 1.0, ROUND_WASH), ("sel2", 2.0, ROUND_WASH))
+
+
+def round_mask(xs, ys, side, radius, inset=0.0):
+    """Points inside the side x side square with `radius`-unit round corners, shrunk by `inset` units."""
+    r = max(radius - inset, 0.0)
+    lo, hi = inset + r, side - inset - r
+    dx = np.maximum(np.maximum(lo - xs, xs - hi), 0.0)
+    dy = np.maximum(np.maximum(lo - ys, ys - hi), 0.0)
+    return np.sqrt(dx ** 2 + dy ** 2) <= r
+
+
+def build_round(radius, width, wash):
+    side = 2 * radius + 4
+    t = side * TEXELS_PER_UNIT
+    xs, ys = grid(t, t)
+    outer, inner = round_mask(xs, ys, side, radius), round_mask(xs, ys, side, radius, inset=width)
+    alpha = np.where(outer & ~inner, 1.0, np.where(inner, wash, 0.0))
+    return downsample(alpha, t, t), (radius + 1) * TEXELS_PER_UNIT
+
+
 def sprite_set():
     """(name, alpha, 9-slice border in texels as (left, bottom, right, top))."""
     out = []
+    for name, radius in ROUNDS:
+        for kind, width, wash in ROUND_KINDS:
+            a, b = build_round(radius, width, wash)
+            out.append((f"kit_{name}_{kind}", a, (b, b, b, b), dict(round=(radius, width, wash))))
     for cut in SLIVERS:
         for kind in ("fill", "line1", "line2"):
             for flip in (False, True):
@@ -551,6 +582,18 @@ def check_sprite(name, alpha, border, meta):
             assert past < w // 2 and np.all(row[past: w // 2] == 0), f"{name}: the glow runs past {GLOW_U} units"
         else:
             assert alpha[h // 2, w // 2] == 1.0, f"{name}: a fill must be solid inside"
+    elif "round" in meta:
+        radius, width, wash = meta["round"]
+        b = border[0]
+        for r, c in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)):
+            assert alpha[r, c] == 0, f"{name}: a round corner ({r},{c}) must be empty"
+        row = alpha[h // 2]
+        band = (row[: w // 2] >= 0.5).sum() / TEXELS_PER_UNIT
+        assert abs(band - width) <= 0.05, f"{name}: band is {band:.3f} units, expected {width}"
+        assert abs(row[w // 2] - wash) < 1e-6, f"{name}: the inside is {row[w // 2]:.2f}, expected {wash}"
+        assert radius * TEXELS_PER_UNIT < b, f"{name}: the corner does not fit the {b}-texel border"
+        assert np.allclose(alpha[b:h - b, :], alpha[b:b + 1, :]), f"{name}: vertical stretch band varies"
+        assert np.allclose(alpha[:, b:w - b], alpha[:, b:b + 1]), f"{name}: horizontal stretch band varies"
     elif "hex" in meta:
         assert alpha[0, 0] == 0 and alpha[-1, -1] == 0 and alpha[0, -1] == 0, \
             f"{name}: a hexagon's bounding corners must be empty"
