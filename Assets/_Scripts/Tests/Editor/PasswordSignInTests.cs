@@ -1,6 +1,9 @@
 #if UNITY_EDITOR
 using CosmicShore.Core;
+using CosmicShore.ScriptableObjects;
+using CosmicShore.UI;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace CosmicShore.Tests
 {
@@ -49,6 +52,25 @@ namespace CosmicShore.Tests
         [TestCase("player-a", "")]     // not signed in: nothing to compare against
         public void Unknown_owner_or_player_is_not_foreign(string owner, string player) =>
             Assert.That(DeviceDataOwner.IsForeign(owner, player), Is.False);
+
+        [Test]
+        public void The_create_account_screen_has_its_words()
+        {
+            var words = ScriptableObject.CreateInstance<PasswordSignInConfigSO>();
+            Assert.That(words.CreateTitle, Is.Not.Empty);
+            Assert.That(words.ConfirmPlaceholder, Is.Not.Empty);
+            Assert.That(words.BackLabel, Is.Not.Empty);
+            Assert.That(words.PasswordsDifferLine, Is.Not.Empty);
+            Object.DestroyImmediate(words);
+        }
+
+        [Test]
+        public void The_window_modes_keep_their_serialized_values()
+        {
+            Assert.That((int)PasswordSignInWindow.Mode.SignIn, Is.EqualTo(0));
+            Assert.That((int)PasswordSignInWindow.Mode.SaveToThisPilot, Is.EqualTo(1));
+            Assert.That((int)PasswordSignInWindow.Mode.Create, Is.EqualTo(2));
+        }
     }
 }
 #endif

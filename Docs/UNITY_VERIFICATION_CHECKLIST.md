@@ -28630,3 +28630,4 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Sign-in scene with the username sign-in on: Sign in with Username is the first row and the pad lands on it; Steam, Google and Apple show locked and only toast.
 - [ ] Settings > Account: Username is the first row with SAVE; every LINK and SAVE is Lime.
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
+- [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.

@@ -11202,4 +11202,7 @@ same minute). Copies in `Docs/MenuRedesignB/board/R160*.dc.html`.
 (never on a locked provider); `AccountSettingsView` puts the Username row first and labels its button with the
 config's Save word; `author_menu_settings.py` gives LINK the Cta variant (SettingsView prefab regenerated, `--check`
 clean); `AuthenticationSceneController` waits for a saved session that is still restoring instead of showing the
-chooser after 3 s. **Not built until picked**: the create-account screen.
+chooser after 3 s. **Picked (Shombith, 2026-12-02)**: "Okay cool lets build this in the game". **Create account built**:
+the username window's Create account turns it into the Create face (`PasswordSignInWindow.Mode.Create`: the config's
+create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
+sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
