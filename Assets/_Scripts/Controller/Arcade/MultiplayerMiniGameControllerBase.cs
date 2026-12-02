@@ -266,18 +266,23 @@ namespace CosmicShore.Gameplay
                     RevealAfterReplayReload();
                 }
 
+                // Transition ApplicationStateMachine: LoadingGame → InGame, on EVERY peer.
+                // Without this, the loading screen overlay persists because no
+                // scene-placed MultiplayerSetup fires InvokeSessionStarted(). The app state is
+                // local to each machine, so a client needs its own raise: when only the server
+                // raised it, every guest sat in LoadingGame for the whole match and logged
+                // "Invalid transition: LoadingGame → GameOver" at each game's end (Yash's guest,
+                // every match of the 2026-12-02 test with Caleb). The raise's one other listener,
+                // SubscribeToSessionEvents, is subscribed on the server only.
+                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7] [MultiplayerMiniGameBase] InvokeSessionStarted (AppState → InGame), IsServer={IsServer}");
+                gameData.InvokeSessionStarted();
+
                 if (!IsServer)
                 {
-                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping session start + round setup");
+                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping round setup");
                     return;
                 }
-
-                // Transition ApplicationStateMachine: LoadingGame → InGame.
-                // Without this, the loading screen overlay persists because no
-                // scene-placed MultiplayerSetup fires InvokeSessionStarted().
-                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: InvokeSessionStarted (AppState → InGame)");
-                gameData.InvokeSessionStarted();
 
                 CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: SetupNewRound()");
                 SetupNewRound();
