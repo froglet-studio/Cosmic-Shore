@@ -194,6 +194,13 @@
   - 'on': n
     q: 'Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two
       games each.'
+  - 'on': np
+    q: Making and removing count as one pair, but nothing makes sure a raid is worth flying. In Tapestry a raid took under
+      1% of what painting made, so the two teams never met, and Sirocco's 400-prism target was never reached in a 200 s
+      1v1.
+    fill: 'Give every Mass-Space environment a raid target worth seconds of painting (Tapestry''s Loom spools, Sirocco''s
+      flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose
+      volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md.'
   src:
   - Docs/ArcadeRestructure/PLAN.md
   - Docs/MassAndSpaceGames/PLAN.md
