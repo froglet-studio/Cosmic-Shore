@@ -1,0 +1,18 @@
+{
+  "id": "H-20261202-home-toybox-7605d3",
+  "kind": "open",
+  "lane": "home-toybox",
+  "laneName": "Home hub and Toybox",
+  "laneKind": "shell",
+  "by": "Garrett",
+  "on": "2026-12-02T16:51:40+00:00",
+  "branch": "cece/peaceful-galileo-455kdq",
+  "pr": 2510,
+  "note": "Toy Box Navigate now returns the player to freestyle when the selected row has nothing to fly to (still flies to a Spawn Matrix creature). Merged in #2510, not yet run in Unity: the four hand tests are in Docs/UNITY_VERIFICATION_CHECKLIST.md under 'Toy Box: Navigate returns the player to freestyle'. Shombith's /approve has the entry.",
+  "signals": {
+    "laneKind": "shell",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}
