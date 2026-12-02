@@ -42,6 +42,7 @@ section here. The build that follows a pick is verified against the picked board
 | Voyages playtest | `voyages-playtest` | What the first Milestone 1 playtest asked for: four options each for the crew screen, the intro, the objective box, the toasts and the feel in flight (Rev 114), and your Ark with its seat picker five ways (Rev 115) | Shombith, 2026-11-16 (sections 210, 211) |
 | Loading Screens | `loading-screens` | Every loading screen: the loading screen into a game (Rev 91, F picked, section 173) and the boot splash and sign-in scene (Rev 92, section 174) | Shombith, 2026-11-12 (section 173) |
 | Quests | `quests` | The Quests screen, out of the Voyage window and a screen of its own, from Rev 101 | Shombith, 2026-11-13 (section 207) |
+| Lobby and AI Seats | `lobby-and-ai-seats` | The game lobby (the configure window every arcade card opens) and how a seat is filled with an AI, from Rev 162 | Shombith, 2026-12-02 (section 256) |
 
 Work goes one item at a time, with three approval gates per item:
 1. **Plan:** the inventory, build order and kit (this document).
@@ -11224,3 +11225,43 @@ chooser after 3 s. **Picked (Shombith, 2026-12-02)**: "Okay cool lets build this
 the username window's Create account turns it into the Create face (`PasswordSignInWindow.Mode.Create`: the config's
 create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
 sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
+
+## 256. Rev 162 mockups: the lobby and AI seat selection, six ways (2026-12-02, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-02): "rework on the pilots screen UI inside the ark and the lobby and AI seat selection.
+Seperate threads sepearete frogma boards and show me like 6 variations of each"; then "Lobby can AI seat selection can
+use the same thread". The Ark's Pilots screen is its own round on the Ark Pilots tab (Rev 161, another thread).
+
+**The reading drawn:** the lobby is the game configure window every arcade card opens (`ArcadeGameConfigureModal`,
+built as Rev 20 G, section 74: the preview on the left, the pedestal lineup, ADD AI PILOT, one AI difficulty row,
+START). The Voyages crew lobby is not this round. Every board shows the same lobby: Skim Race on Squirrel, four seats in
+two teams (Kestrel, you and host; Marlo, a friend, ready; one AI; one open seat), and every board is live (press a seat,
+add or remove an AI, pick its pilot, difficulty and team, intensity, START).
+
+**On the canvas:** Frogma v2, new tab **Lobby and AI Seats**, "Rev 162 - Lobby and AI seats: who flies, and how you fill
+a seat with an AI, six ways". Copies in `Docs/MenuRedesignB/board/R162*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r162_lobby_ai_seats.py` (writes all eight boards).
+- **R162A Pedestals (recommended):** Rev 20 G kept; pressing a seat opens its card under the lineup in the same panel:
+  the AI's pilot (six roster faces), difficulty and team, Remove. Recommended because it keeps what was picked and built
+  and adds only what an AI seat lacks.
+- **R162B Versus:** Jade and Ruby columns face each other across the game's poster with the score of seats (2 v 1); an
+  AI row opens down in its team column with its pilot, difficulty and team.
+- **R162C Hangar line:** the four vessels stand on their team's pools; press the vessel; a tray rises from the foot with
+  the pilot faces, difficulty, team and Remove, START beside it.
+- **R162D Roster:** application-like numbered rows (the Rev 159 scoreboard's language) and the selected seat's details
+  in a side panel: the pilot's picture, faces, difficulty, team.
+- **R162E Cinema:** the game's picture fills the screen, a slim seat bar and START along the foot; an AI seat's set-up
+  rises over the bar.
+- **R162F Fill rule:** one rule for every open seat (fill with AI or leave open, one AI level for all), AI pilots dealt
+  from the roster with Another pilot, and a seat pressed only to override it.
+- **R162Compare:** the third seat (an AI on Jade) set up in each option. **R162Notes:** the reading, the
+  recommendation, what it changes in the build.
+
+`check_mockup.py` counts 87-101 elements on the option boards (budget 60; the picked Rev 151 D and Rev 144 G count 109
+and 86), most of them the nav band and the sea lines every board carries.
+
+**Differs from the build:** START is Ruby (the style guide's commit colour; the built slab is lime). An AI seat gets a
+named pilot picked from the roster: today the match draws its own pilot at spawn and the seat says "AI pilot", so a pick
+needs the seat's pilot sent to the match. Difficulty moves from one row for every AI to each AI seat (F keeps one level
+for all with a per-seat override). Built through `author_menu_configure.py` after the pick.
+

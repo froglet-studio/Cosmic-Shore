@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev 51 to Rev 160, 271 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796237794-a6bd` of **Frogma v2**: Rev 51 to Rev 162, 287 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -482,5 +482,31 @@ Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev
 - [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
 - [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
 - [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
+
+### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 161 - The Ark's Pilots screen reworked, six ways
+
+- `R161Compare.dc.html` (not copied yet) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
+- `R161A.dc.html` (not copied yet) - Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks
+- `R161B.dc.html` (not copied yet) - Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right
+- `R161C.dc.html` (not copied yet) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
+- `R161D.dc.html` (not copied yet) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
+- `R161E.dc.html` (not copied yet) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
+- `R161F.dc.html` (not copied yet) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+- `R161Notes.dc.html` (not copied yet) - Rev 161 - notes: what each option changes, the sample data, the recommendation
+
+### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways
+
+- [`R162Compare.dc.html`](R162Compare.dc.html) - Rev 162 - the AI seat set-up of all six, side by side
+- [`R162A.dc.html`](R162A.dc.html) - Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive
+- [`R162B.dc.html`](R162B.dc.html) - Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive
+- [`R162C.dc.html`](R162C.dc.html) - Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive
+- [`R162D.dc.html`](R162D.dc.html) - Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive
+- [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
+- [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
+- [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
 
 <!-- frogma.py readme: end -->
