@@ -11181,3 +11181,25 @@ The words are the config asset's (`PasswordSignInConfig`), so a wording change i
 
 **Differs from the build**: the build draws the window and the confirm as a plain runtime overlay
 (`PasswordSignInWindow`), not the Rev 9 kit; approving these boards would move them onto the kit drawn here.
+
+## 254. Rev 160 boards: the username sign-in, round two (2026-12-02, awaiting board approval; parts built)
+
+**Asked** (Shombith, on Rev 158): "in the chooser the sign in with username should stay at the top, and it should be
+highlighted and all others should be locked for now", "show me the screen where we would actually make the account",
+"use the settings UI that is actually in the game", "Link should be in the color of the CTA", "players should be able
+to link their guest account ... and delete the account there is no unlinking".
+
+**On the canvas**: tab Menu Redesign A (`menu-redesign-c`), round Rev 160 (Rev 159 was taken by another session the
+same minute). Copies in `Docs/MenuRedesignB/board/R160*.dc.html`.
+- **Chooser**: Sign in with Username first and focused; Steam, Google and Apple shown locked (lock, 45 percent).
+- **Create**, **Taken**: proposed create-account screen ("Create your pilot", confirm password, the rules), and its
+  username-taken state. Today Create account runs from the sign-in window with no confirm field.
+- **Account**: drawn as the game's Settings window (`author_menu_settings.py`: six hex tabs, 1600x900), not the Rev 9
+  board: the Username row first with SAVE, the providers with LINK, both Lime; Sign out; Delete account.
+- **Save**, **Delete**: a guest saves to a username or deletes the account; there is no unlink.
+
+**Built on the branch** (not run in the editor): `SignInChooser` puts the username row first and lands the pad on it
+(never on a locked provider); `AccountSettingsView` puts the Username row first and labels its button with the
+config's Save word; `author_menu_settings.py` gives LINK the Cta variant (SettingsView prefab regenerated, `--check`
+clean); `AuthenticationSceneController` waits for a saved session that is still restoring instead of showing the
+chooser after 3 s. **Not built until picked**: the create-account screen.

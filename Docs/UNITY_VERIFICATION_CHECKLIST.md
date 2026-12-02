@@ -28623,3 +28623,10 @@ or on a phone (cloud session).
 - [ ] Held upright through the whole boot: the menu arrives upright with no sideways turn in between.
 - [ ] Launch a game from the upright menu: the screen turns to landscape before the game loads, once, and the game stays landscape-left.
 - [ ] Same on iOS; on PC nothing changes.
+
+## Username sign-in round two: chooser order, Lime LINK, no chooser for a signed-in player (2026-12-02, claude/project-thread-nj555p)
+
+Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (31 pre-existing elsewhere from missing packages).
+- [ ] Sign-in scene with the username sign-in on: Sign in with Username is the first row and the pad lands on it; Steam, Google and Apple show locked and only toast.
+- [ ] Settings > Account: Username is the first row with SAVE; every LINK and SAVE is Lime.
+- [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.

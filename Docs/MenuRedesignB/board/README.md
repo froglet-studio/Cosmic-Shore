@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796233941-e543` of **Frogma v2**: Rev 51 to Rev 158, 261 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796234824-52a3` of **Frogma v2**: Rev 51 to Rev 160, 271 boards on 13 tabs. The canvas opens on the tab `menu-redesign-c`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -170,6 +170,22 @@ Copied on 2026-12-02 from canvas version `1796233941-e543` of **Frogma v2**: Rev
 - [`Toasts.dc.html`](Toasts.dc.html) - Item 11 · Menu toasts · interactive, revision 2 (raise any message; lifetime drains)
 
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
+
+#### Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account
+
+- [`R160Chooser.dc.html`](R160Chooser.dc.html) - Rev 160 Chooser - Username on top and focused, the providers locked
+- [`R160Create.dc.html`](R160Create.dc.html) - Rev 160 Create - The create-account screen
+- [`R160Taken.dc.html`](R160Taken.dc.html) - Rev 160 Taken - Create account: the username is taken
+- [`R160Account.dc.html`](R160Account.dc.html) - Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime
+- [`R160Save.dc.html`](R160Save.dc.html) - Rev 160 Save - Save this guest pilot to a username
+- [`R160Delete.dc.html`](R160Delete.dc.html) - Rev 160 Delete - Delete account, for a guest too
+- [`R160Notes.dc.html`](R160Notes.dc.html) - Rev 160 - notes: what changed from Rev 158 and what is built
+
+#### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
+
+- `R159Before.dc.html` (not copied yet) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
+- `R159After.dc.html` (not copied yet) - Rev 159 After - After: the same match with no currency (recommended)
+- `R159Versus.dc.html` (not copied yet) - Rev 159 Versus - After, a two-team match: the versus layout with no +N
 
 #### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
 
