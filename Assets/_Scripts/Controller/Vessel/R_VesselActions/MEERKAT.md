@@ -49,6 +49,15 @@ shimmer and pulses and the spindle bridge over formed tubes are removed; the ret
 tuning tips: `Docs/Shaders/WORMHOLE_SHADERS.md` §16. This supersedes the jelly-look paragraph above and the "jelly lens
 plus the additive spindle bridge" in the next one.
 
+**Bent space only, 2026-12-03 (Yash, after flying it: "It's just like an opaque tunnel ... don't keep those glowy
+rings in the opening. Rather, the distortion itself should be an indication that there is a tunnel"):** riding a tunnel
+shows the universe wound onto the tube's inner surface, twisting and waving, never the plain world, with the way out a
+window that grows into the world. The Einstein ring and the forming flare at a mouth are removed, and the wall's edge
+light and glint fade out at each opening. The ride camera stays inside the tube (`MeerkatSolitonMath.RideCameraAlong`,
+`KeepInsideWall`). A tunnel still closes 10 seconds after its maker comes out (`staySeconds`); one nobody finished riding
+now closes too (`unriddenSeconds`, 20); a sentinel-held tunnel stands as before. Every field, what was removed and how
+to restore it: `Docs/Shaders/WORMHOLE_SHADERS.md` §19. This supersedes "an Einstein ring" in the paragraph above.
+
 **Soliton Tunnels, 2026-10-29 (Yash; supersedes the trunk / root / labyrinth wording below, which is history):** the
 Meerkat's wormhole is a **Soliton Tunnel**, an environmental fundamental (`Assets/_Scripts/Controller/Environment/SolitonTunnel/`,
 `Docs/Shaders/WORMHOLE_SHADERS.md` §15). RT forms a **single tunnel**; an omnicrystal grows a **Soliton Network**. Each
