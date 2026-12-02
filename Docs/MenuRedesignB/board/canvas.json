@@ -2350,7 +2350,7 @@
       "w": 1920,
       "h": 1080,
       "page": "ark-pilots",
-      "title": "Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right"
+      "title": "Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right"
     },
     "R161Notes.dc.html": {
       "x": 0,
@@ -2429,6 +2429,122 @@
       "h": 900,
       "page": "lobby-and-ai-seats",
       "title": "Rev 162 - notes: the reading, the recommendation and what it changes in the build"
+    },
+    "R163AArcade.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163AArena.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163BArcade.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163BArena.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163CArcade.dc.html": {
+      "x": 2100,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163CArena.dc.html": {
+      "x": 4200,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163DArcade.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163DArena.dc.html": {
+      "x": 2100,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163EArcade.dc.html": {
+      "x": 4200,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163EArena.dc.html": {
+      "x": 0,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163FArcade.dc.html": {
+      "x": 2100,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163FArena.dc.html": {
+      "x": 4200,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163Notes.dc.html": {
+      "x": 0,
+      "y": 11180,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 - notes: what was asked, the six, what it changes"
     }
   },
   "order": [
@@ -2718,7 +2834,20 @@
     "R162D.dc.html",
     "R162E.dc.html",
     "R162F.dc.html",
-    "R162Notes.dc.html"
+    "R162Notes.dc.html",
+    "R163AArcade.dc.html",
+    "R163AArena.dc.html",
+    "R163BArcade.dc.html",
+    "R163BArena.dc.html",
+    "R163CArcade.dc.html",
+    "R163CArena.dc.html",
+    "R163DArcade.dc.html",
+    "R163DArena.dc.html",
+    "R163EArcade.dc.html",
+    "R163EArena.dc.html",
+    "R163FArcade.dc.html",
+    "R163FArena.dc.html",
+    "R163Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4409,6 +4538,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "lobby-and-ai-seats"
+    },
+    "rev163": {
+      "kind": "title1",
+      "text": "Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev163": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
     }
   },
   "noteOrder": [
@@ -4486,6 +4639,7 @@
     "sec-rev160",
     "sec-rev161",
     "sec-rev162",
+    "sec-rev163",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -4549,7 +4703,8 @@
     "rev159",
     "rev160",
     "rev161",
-    "rev162"
+    "rev162",
+    "rev163"
   ],
   "attachments": {},
   "designSystems": []

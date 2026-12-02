@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796237794-a6bd` of **Frogma v2**: Rev 51 to Rev 162, 287 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796238461-df91` of **Frogma v2**: Rev 51 to Rev 163, 300 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -493,10 +493,26 @@ Copied on 2026-12-02 from canvas version `1796237794-a6bd` of **Frogma v2**: Rev
 - `R161C.dc.html` (not copied yet) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
 - `R161D.dc.html` (not copied yet) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
 - `R161E.dc.html` (not copied yet) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
-- `R161F.dc.html` (not copied yet) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, the lore on the right
+- `R161F.dc.html` (not copied yet) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right
 - `R161Notes.dc.html` (not copied yet) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 ### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card
+
+- [`R163AArcade.dc.html`](R163AArcade.dc.html) - Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163AArena.dc.html`](R163AArena.dc.html) - Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163BArcade.dc.html`](R163BArcade.dc.html) - Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163BArena.dc.html`](R163BArena.dc.html) - Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163CArcade.dc.html`](R163CArcade.dc.html) - Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163CArena.dc.html`](R163CArena.dc.html) - Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163DArcade.dc.html`](R163DArcade.dc.html) - Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163DArena.dc.html`](R163DArena.dc.html) - Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163EArcade.dc.html`](R163EArcade.dc.html) - Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163EArena.dc.html`](R163EArena.dc.html) - Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163FArcade.dc.html`](R163FArcade.dc.html) - Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163FArena.dc.html`](R163FArena.dc.html) - Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163Notes.dc.html`](R163Notes.dc.html) - Rev 163 - notes: what was asked, the six, what it changes
 
 #### Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways
 

@@ -11226,7 +11226,7 @@ the username window's Create account turns it into the Create face (`PasswordSig
 create title and body, username, password, confirm password, the rules, Create account and Back; Back or Esc returns to
 sign in keeping the username; a mismatched confirm shows `passwordsDifferLine` without calling UGS).
 
-## 256. Rev 162 mockups: the lobby and AI seat selection, six ways (2026-12-02, awaiting a pick)
+## 256. Rev 162 mockups: the lobby and AI seat selection, six ways (2026-12-02; A's layout kept, the others rejected, followed up in section 257)
 
 **Asked** (Shombith, 2026-12-02): "rework on the pilots screen UI inside the ark and the lobby and AI seat selection.
 Seperate threads sepearete frogma boards and show me like 6 variations of each"; then "Lobby can AI seat selection can
@@ -11264,4 +11264,41 @@ and 86), most of them the nav band and the sea lines every board carries.
 named pilot picked from the roster: today the match draws its own pilot at spawn and the seat says "AI pilot", so a pick
 needs the seat's pilot sent to the match. Difficulty moves from one row for every AI to each AI seat (F keeps one level
 for all with a per-seat override). Built through `author_menu_configure.py` after the pick.
+
+**Picked (Shombith, 2026-12-02):** "I like the layout of A ... I do not LIke any other desigsn". B to F are rejected; A's
+layout is the base of section 257.
+
+## 257. Rev 163 mockups: the lobby on A, seat and domain selection six ways, arcade and arena (2026-12-02, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-02, on Rev 162): "Dont use roman numbers I like the layout of A, but improve the seat
+selection in all arcade, arena and show me as well, if it is too small you can provide a rad idea but all the variations
+should build upon A, I want the domain selection to be better than arrows as well".
+
+**On the canvas:** Frogma v2, tab Lobby and AI Seats, "Rev 163 - Lobby on A: seat and domain selection six ways, each for
+an arcade and an arena card", under Rev 162. Every option keeps A's layout (the preview and words on the left; one panel on
+the right with intensity, the pilots, the seat card and a Ruby START). Intensity is 1 - 4, no Roman numerals. Each option is
+drawn twice: `R163<X>Arcade` (Skim Race, four seats, Jade and Ruby) and `R163<X>Arena` (Regatta, six of nine seats, Jade,
+Ruby and Gold, a vessel per seat). All twelve are live. The seat card is rows with a label column: Pilot (six roster
+faces), Vessel (arena only), Difficulty. Copies in `Docs/MenuRedesignB/board/R163*.dc.html`; the round script is
+`Docs/MenuRedesignB/rounds/r163_lobby_seats_on_a.py <root> 163`.
+- **A Domain tiles (recommended):** the card's Domain row is colour tiles, one per domain, each with its pilot count; one
+  press moves the seat. Recommended because it is A unchanged plus one row, and it reads the same at 4 and 9 seats.
+- **B Domain bays:** the pilots stand in their domains (a bay per domain, its seats as small rows); press a bay to move the
+  picked seat, + in a bay adds an AI to that domain.
+- **C Press the light:** the pool a pilot stands in is their domain; press the pilot again and the domains fan out as pools
+  under them.
+- **D Formation (the rad one):** a map of the start with each domain's base where it spawns, the pilots' faces on their
+  base; press a base to send the picked seat there; a strip of seat chips under the map picks a seat.
+- **E Rows by domain:** the lineup becomes rows under each domain's heading, colour chips on every row to move it, + AI per
+  domain.
+- **F Teams in one press:** set-ups above the lineup (Even teams, Friends vs AI, Me and the AI vs friends), then A's domain
+  tiles for one seat.
+- **R163Notes:** the ask, the six, what changes in the build.
+
+The local render (`render_local.cjs`) does not expand a list inside a list, so B's bays and E's rows show raw holes there;
+`frogma.py check` runs their logic and passes, and older boards (R105B, Profile) use the same nesting on the canvas.
+
+**Differs from the build:** the domain is picked by pressing it, not by left / right on a focused seat
+(`ConfigureTeamStepper`); an AI seat names its pilot and keeps its own difficulty; on the arena card the seat card picks
+the vessel, so the separate vessel strip goes; START is Ruby. Built through `author_menu_configure.py` after the pick.
 
