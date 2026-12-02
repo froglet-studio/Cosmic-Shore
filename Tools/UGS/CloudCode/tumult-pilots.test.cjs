@@ -58,6 +58,9 @@ const pilot = (over) => Object.assign({ id: "made_abc1", name: "Tessa Reedward",
   ] });
   assert.deepEqual(many.pilots.map((p) => p.callsign), ["VOLT", "DOE", "TALON", "HORNET", "FLUME"]);
   assert.equal(many.pilots[1].name, "R's pilot");
+  // the painting Tumult shows passes as a plain key; anything else is dropped
+  const art = clean({ linked: true, pilots: [pilot({ id: "made_x", callsign: "BANDIT", art: "SIPHON" }), pilot({ id: "made_y", callsign: "IVY", art: "<img>" }), pilot({ id: "made_z", callsign: "DOE" })] });
+  assert.deepEqual(art.pilots.map((p) => p.art), ["SIPHON", "", ""]);
   assert.deepEqual(clean({ linked: false }), { linked: false, pilots: [] });
   assert.deepEqual(clean(null), { linked: false, pilots: [] });
 

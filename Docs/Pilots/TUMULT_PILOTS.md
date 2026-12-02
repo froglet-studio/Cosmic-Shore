@@ -29,6 +29,7 @@ An account Tumult does not know, a script not set up, or any failure leaves the 
 | domain (jade, ruby, gold) | a faction of a type in that domain, chosen by the seed (any type when no domain) |
 | bio | backstory |
 | story lines | chronicle |
+| painting (`art`, the key Tumult's `artForPair` picks from the clade pair, e.g. `SIPHON`) | `PilotRecord.ArtKey`: the line-up, profile, morale and Tumult list draw the scene of that word in any case (`PilotSceneCatalogSO.TryGetFor`), and the avatar picker offers it beside the crew's 18 (`CrewAvatars.Faces`, so up to 23). Only the picture: it claims no painted pilot (2026-12-02) |
 
 Tumult's translation rule (which callsigns a kit leans toward) lives in Tumult, `src/engine/cosmicshore.js`.
 
