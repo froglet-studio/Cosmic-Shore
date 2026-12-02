@@ -65,6 +65,18 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A party guest's app state reaches InGame (`fix/mp-guest-appstate-ingame`, 2026-12-02, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT PLAYED
+
+Only the server raised `GameDataSO.InvokeSessionStarted` in `MultiplayerMiniGameControllerBase.InitializeAfterDelay`, so
+every guest stayed in `LoadingGame` for the whole match and logged `[AppState] Invalid transition: LoadingGame → GameOver`
+at each game's end (Yash's guest, all 15 matches of `belac+yskha-20261201_224501`; never on the host). Every peer now
+raises it; the round setup stays server-only. No Unity editor ran; compiled with Unity's own Roslyn against B:'s
+`Assembly-CSharp.rsp` (0 errors).
+- [ ] `unity recompile`: 0 errors.
+- [ ] Two players, any arcade match to its end: the guest's console has no `Invalid transition: LoadingGame → GameOver`; F7 `net` or the Bootstrap app-state readout on the guest says InGame during the match.
+- [ ] Play Again (the host's replay) on the same pair: the guest reloads and plays; no new app-state warning.
+- [ ] Return to the menu from the scoreboard (host's Main Menu): both land in the menu, and the guest's party stays (`party` marks show no `InParty->HostingParty`).
+
 ### 🔴 Swordfish cards: the host can remove the AIs (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED, NOT PLAYED
 
 Spearline, Riposte, Cleave and Palisade open with 4 seats, and the seat floor was that opening count, so their AIs had
