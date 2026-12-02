@@ -15,7 +15,7 @@ namespace CosmicShore.UI
     /// The username-and-password window of the TEMPORARY cross-play sign-in (<see cref="PasswordSignInConfigSO"/>,
     /// <see cref="PasswordPlatformSignIn"/>). Three faces: <see cref="Mode.SignIn"/> from the sign-in window, whose Create
     /// account turns it into <see cref="Mode.Create"/> (a new pilot, the password typed twice, Back returns; Rev 160,
-    /// Docs/MENU_REDESIGN_B.md section 254), and <see cref="Mode.SaveToThisPilot"/> from Settings > Account (give the
+    /// Docs/MENU_REDESIGN_B.md section 255), and <see cref="Mode.SaveToThisPilot"/> from Settings > Account (give the
     /// signed-in pilot a username). It stays open on a refusal and shows why, so the player can fix a field and try again.
     ///
     /// <para>It builds its own UI at runtime in the Style-B kit, as <see cref="FairPlayNoticeOverlay"/> does (no scene or
