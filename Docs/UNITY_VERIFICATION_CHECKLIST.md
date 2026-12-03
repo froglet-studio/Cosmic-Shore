@@ -29390,3 +29390,16 @@ compiled or played in Unity. Docs/Compute/README.md section 21.
 - [ ] Press Play by hand with analytics consent granted: no Froglet Analytics event has `session_class` (the queue file `froglet_analytics_queue.json` under persistentDataPath, or the console's live events).
 - [ ] FrogletTools > Build > Mode Smoke Test > Run Quick Set: the run's events carry `session_class: ai-test`, and a Play pressed by hand afterwards carries none.
 - [ ] AI Training window, Learn with no human seat: the events carry `session_class: ai-test`; Learn with "human plays" carries none.
+
+## Slingshot: the gravity field's box pass in Burst (2026-12-03, claude/slingshot-perf-e60dbc)
+
+Yash: Slingshot drops under 80 fps. His 12-03 capture put every spike in `BlackHole.GravityField.BoxContacts` (p95
+16.4 ms, max 31.9). `PrismBoxPass` keeps the rule and runs it in Burst. Verified: Roslyn compile of
+Assembly-CSharp and Assembly-CSharp-Editor (0 errors); EditMode `PrismBoxPassTests` 4/4 in a batchmode editor on
+another checkout (same contacts as the old loop; 3-102x faster a pass). Not run: Play, a race capture.
+- [ ] Settings: raise the frame cap above 75 (it is 75 with VSync on in this editor; the monitor is 143 Hz) and set
+  the editor's code optimization to Release, then play Slingshot I4 to the end with the Stoat's holes full of trail.
+- [ ] The auto-capture: `BlackHole.GravityField.BoxContacts` p95 about 1 ms or less (was 16.4 in Debug, 2.35 in
+  Release), `PrismBoxPass.Candidates / .Boxes / .Narrow` named under it; p95 frame under 12.5 ms (80 fps).
+- [ ] Prisms in a hole still collide and are eaten the same (a body running into a trail prism takes it into the
+  hole; shielded ones bounce), Toybox Stoat and Regatta too.
