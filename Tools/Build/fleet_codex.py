@@ -179,7 +179,7 @@ def classes():
         crew = re.search(r"^  CrewNames:\n((?:  - .*\n)+)", text, re.M)
         preview = re.search(r"^  PreviewImage: \{.*guid: (\w+)", text, re.M)
         out[int(m.group(1))] = {
-            "asset": os.path.relpath(path, REPO),
+            "asset": rel(path),
             "name": yaml_scalar(text, "Name"),
             "description": yaml_scalar(text, "Description"),
             "crew": [c.strip()[2:].strip() for c in crew.group(1).splitlines()] if crew else [],
@@ -257,7 +257,7 @@ def card_facts():
             "description": yaml_scalar(text, "Description"),
             "intensity": [int(yaml_scalar(text, "MinIntensity") or 1), int(yaml_scalar(text, "MaxIntensity") or 4)],
             "golf": yaml_scalar(text, "GolfScoring") == "1",
-            "asset": os.path.relpath(path, REPO),
+            "asset": rel(path),
         }
     # What kind of game each mode is, as the game answers it (ModeGenre.TryElementsFor: the mode's own row, else its
     # scoring metric's element): Joust a Charge game, Scurry a Mass game, Skim Race a Time game. A mode the game has no
@@ -296,6 +296,12 @@ def write_themes(out_dir):
     return hashlib.sha256((css + js).encode()).hexdigest()[:16]
 
 
+def rel(path):
+    """A repo-relative path with forward slashes on every OS: git's file lists, GitHub links and the page all use '/',
+    so a Windows backslash path would match no commit and link nowhere."""
+    return os.path.relpath(path, REPO).replace(os.sep, "/")
+
+
 def norm(s):
     return re.sub(r"[^a-z]", "", s.lower())
 
@@ -309,18 +315,18 @@ def docs_for(key, name, note):
         for p in sorted(glob.glob(os.path.join(REPO, pool), recursive=True)):
             stem = norm(os.path.basename(p)[:-3])
             if any(stem.startswith(w) for w in want if w):
-                found.append(os.path.relpath(p, REPO))
+                found.append(rel(p))
     for ref in re.findall(r"([\w/]+\.md)", note):
         hits = glob.glob(os.path.join(REPO, "**", os.path.basename(ref)), recursive=True)
         for h in hits:
-            rel = os.path.relpath(h, REPO)
-            if rel.endswith(ref) and rel not in found:
-                found.insert(0, rel)
+            rp = rel(h)
+            if rp.endswith(ref) and rp not in found:
+                found.insert(0, rp)
     seen, out = set(), []
-    for rel in found:
-        if rel not in seen and "/Library/" not in rel:
-            seen.add(rel)
-            out.append({"path": rel, "url": GITHUB + rel})
+    for rp in found:
+        if rp not in seen and "/Library/" not in rp:
+            seen.add(rp)
+            out.append({"path": rp, "url": GITHUB + rp})
     return out[:10]
 
 
@@ -328,10 +334,10 @@ def vessel_paths(key):
     paths = [f"Assets/_Prefabs/Spacevessels/{key}.prefab", f"Assets/Resources/ElementalAbilityMaps/{key}.asset",
              f"Assets/_SO_Assets/VesselActions/{key}"]
     for p in glob.glob(os.path.join(REPO, "Assets", "_Scripts", "**", f"*{key}*.cs"), recursive=True):
-        paths.append(os.path.relpath(p, REPO))
+        paths.append(rel(p))
     for p in glob.glob(os.path.join(REPO, "Assets", "_Scripts", "Controller", "Vessel", "**", "*.md"), recursive=True):
         if norm(os.path.basename(p)[:-3]).startswith(norm(key)):
-            paths.append(os.path.relpath(p, REPO))
+            paths.append(rel(p))
     return [p for p in paths if os.path.exists(os.path.join(REPO, p))]
 
 
@@ -347,10 +353,10 @@ def changes(key, class_asset=None, cards=()):
     if class_asset:
         watch.append((class_asset, "its description and card"))
     for p in glob.glob(os.path.join(REPO, "Assets", "_Scripts", "**", f"*{key}*.cs"), recursive=True):
-        watch.append((os.path.relpath(p, REPO), "how it plays"))
+        watch.append((rel(p), "how it plays"))
     for p in glob.glob(os.path.join(REPO, "Assets", "_Models", "Vessel Models", "**", f"*{key}*"), recursive=True):
         if not p.endswith(".meta"):
-            watch.append((os.path.relpath(p, REPO), "its model"))
+            watch.append((rel(p), "its model"))
     games = []
     for c in cards:
         if not c.get("asset"):
@@ -358,7 +364,7 @@ def changes(key, class_asset=None, cards=()):
         games.append((c["asset"], c["name"]))
         scene = yaml_scalar(open(os.path.join(REPO, c["asset"]), encoding="utf-8").read(), "SceneName")
         for sp in glob.glob(os.path.join(REPO, "Assets", "_Scenes", "**", f"{scene}.unity"), recursive=True) if scene else []:
-            games.append((os.path.relpath(sp, REPO), c["name"]))
+            games.append((rel(sp), c["name"]))
     watch = [(w, l) for w, l in watch if os.path.exists(os.path.join(REPO, w))]
     games = [(w, n) for w, n in games if os.path.exists(os.path.join(REPO, w))]
     if not watch and not games:
@@ -781,7 +787,7 @@ def palette():
     lime = re.search(r"limeColor: \{r: ([-\d.e]+), g: ([-\d.e]+), b: ([-\d.e]+)", bars)
     tick = {k: _hex(list(_rgba(bars, k + "Color")[:3])) for k in ("grey", "white")}   # a petal's tick colours (0 and 1)
     return {"domains": out, "default": DOMAINS[0], "omni": _hex([float(x) for x in lime.groups()]), "petal": tick,
-            "sources": [os.path.relpath(COLOR_SET, REPO), os.path.relpath(BARS_CONFIG, REPO)]}
+            "sources": [rel(COLOR_SET), rel(BARS_CONFIG)]}
 
 
 def _rgba(text, field):
@@ -1303,7 +1309,7 @@ def vessel_dynamics(key, art):
 
 
 TIERS = os.path.join(REPO, "Docs", "FleetCodex", "tiers.json")
-CERT_CHECKS = ["Abilities", "Level 5", "Time game", "Mass or Space game", "Charge game", "Party game", "Audio and SFX"]
+CERT_CHECKS = ["Abilities", "Level 5", "Time game", "Mass-Space game", "Charge game", "Party game", "Audio and SFX"]
 CERT_STAGES = ["Arena Ready", "Fleet Ready", "Launch Ready", "In the hangar"]
 
 
@@ -1356,7 +1362,7 @@ def audio_owed():
 def certificate(v):
     """The Flight Certificate of a SOLO vessel: seven checks, equal weight (Shombith 2026-11-28 added Party game and
     Audio and SFX to Rev 84 A's five, section 155). Every element's ability in the map; the level-5 upgrades (a quarter
-    of the check per wired one); a Time game; a Mass or a Space game (either); a Charge game; a Party game; its sounds
+    of the check per wired one); a Time game; a Mass-Space game (a Mass or a Space card fills the one slot, Yash's core game rule 2026-12-02); a Charge game; a Party game; its sounds
     authored (the share of its ledger sounds no longer on a placeholder). Party cards count only as the Party game, never
     as an element game. Launch Ready = the first three with all four upgrades wired, Fleet Ready = and the fourth, Arena
     Ready = the first five; below Launch Ready a vessel is In the hangar. Crews and vessels without a map get none."""
@@ -1450,7 +1456,15 @@ def upgrade_art(key, elements, art, pngs_by_dir, png_index=None, l5_fields=None)
             continue   # the icon kit's level-5 card or the HUD's own level-5 sprite already answered
         label = e["upgrade"]["label"]
         hit = named_icon(key, label, pngs_by_dir) if label else None
-        e["upgrade"]["icon"] = art.png(os.path.relpath(hit, REPO), f"ab/{key}_{el}_L5.png") if hit else None
+        e["upgrade"]["icon"] = art.png(rel(hit), f"ab/{key}_{el}_L5.png") if hit else None
+
+
+def repo_bytes(path):
+    """A file's bytes as the repo stores them: a Windows checkout (core.autocrlf, `* text=auto`) turns a text file's LF
+    into CRLF, which would change every render's hash and drop the whole cache as stale. Like git's text=auto, a file
+    with a NUL byte is binary and left as it is; on Linux and macOS nothing changes."""
+    data = open(path, "rb").read()
+    return data.replace(b"\r\n", b"\n") if os.name == "nt" and b"\0" not in data[:8000] else data
 
 
 def palette_bytes(path):
@@ -1483,7 +1497,7 @@ def domain_images(vessels, preview_by_value, out_dir, render=False):
                 by_guid[g.group(1)] = name
     tool = hashlib.sha256()
     for f in ("render_cards.py", "vessel_colors.py"):
-        tool.update(open(os.path.join(vm, f), "rb").read())
+        tool.update(repo_bytes(os.path.join(vm, f)))
     tool.update(palette_bytes(COLOR_SET))
     dom_dir = os.path.join(out_dir, "img", "dom")
     os.makedirs(dom_dir, exist_ok=True)
@@ -1494,7 +1508,7 @@ def domain_images(vessels, preview_by_value, out_dir, render=False):
         if not v or not name:
             continue
         h = tool.copy()
-        h.update(open(os.path.join(REPO, RC.VESSELS[name]["fbx"]), "rb").read())
+        h.update(repo_bytes(os.path.join(REPO, RC.VESSELS[name]["fbx"])))
         h = h.hexdigest()[:10]
         found = {}
         for d in DOMAINS:
