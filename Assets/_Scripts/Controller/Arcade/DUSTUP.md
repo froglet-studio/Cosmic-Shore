@@ -138,6 +138,27 @@ and the bank adds 6 at a time.
 farther away (`aiEmptyRivalPenalty`), and when its chosen rival holds none it flies for the nearest bank crystal
 within 600 u (`aiCrystalReach`) instead. That is also what puts petals on the bots for a person to take.
 
+## The numbers: measured, modelled, guessed (2026-12-01)
+
+| Number | Value | Standing |
+|---|---|---|
+| The 10-point target was not reached | 211 s without a winner | **Measured** (2026-10-26, `Docs/ARCADE_MATCH_LENGTH.md`); the only measurement this game has |
+| Hulls hold no petal at I1, 5 Charge petals from I2 | 0 / 5 | **Read from code** (`ElementLadder`: I1 at rest, level 5 in the game's element from I2) |
+| Shred rate | 1 petal a second at Charge 0, about 1.8 at Charge 5, 10 at Charge 10 | **Read from the asset** (`shredInterval` 1 s to 0.1 s) |
+| Target | 4 dustings = 12.8 petals | **Guess**, never reached or timed |
+| Bank size and regrow | 18 / 12 / 8 / 6, 10 s | **Guess**, sized so a 1v1 at I1 can supply 13 banked crystals in a match |
+| Match length | about 90 s wanted | **Unknown**: no model. It depends on how often a hull gets above a rival, which nothing here predicts |
+| AI hover, human focus, empty-rival penalty | 30 u, 3x, 4x | **Guess**, hand-set |
+
+**What to measure in the flight.** Switch the `[Arcade]` channel on (FrogletTools > Toolbox > Logging) before the flight: when a match ends the host prints one line (`[Dustup] I<n> ended at <s> s ...`) with: the match length, the
+target, dustings by team, how many bank crystals were taken and regrown, and the petals each pilot ended with.
+One match a rung gives:
+
+- match length against 90 s, per rung (the target's first real number);
+- crystals taken a minute (is the bank used, or ignored?);
+- petals held at the end (a winner on 0 petals and losers on many means the dust is not connecting);
+- by eye: seconds of dust contact it takes to get above an AI and stay there, and whether the AIs bank at all.
+
 ## Verification status
 
 **Type-checked, not run.** The three scripts are in the open editor's `Assembly-CSharp.dll` (2026-12-01), so the

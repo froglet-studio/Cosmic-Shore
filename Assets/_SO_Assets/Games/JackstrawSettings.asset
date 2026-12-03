@@ -47,5 +47,15 @@ MonoBehaviour:
   - 1
   - 1.5
   - 2
+  aiRunOutDistance:
+  - 420
+  - 340
+  - 260
+  - 200
+  aiPassRange: 120
+  aiChargeSeconds: 6
+  aiRunOutSeconds: 6
+  aiRunOutArrive: 60
+  aiRunOutArenaRadius: 700
   aiOvershoot: 60
   aiHumanFocus: 2
