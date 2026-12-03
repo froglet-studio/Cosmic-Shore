@@ -124,6 +124,16 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Kit L5 Boost out: out of every soliton at (× the exit)")]
         [SerializeField, Range(1f, 3f)] float boostOut = 1.5f;
 
+        // PROPOSAL PROTOTYPE (Docs/ElementalLoop/REDESIGN.md § Meerkat, option B "carry the slingshot"). Not Garrett's kit:
+        // a measured option for his call. The defaults reproduce the shipped ride exactly (exit capped at
+        // rideExitMultiplier x cruise, the fleet's 1.5/s ease back to cruise).
+        [Header("Proposal · carry the slingshot (off by default)")]
+        [Tooltip("The fastest way out, as a multiple of cruise. 0 = the shipped cap (rideExitMultiplier x cruise).")]
+        [SerializeField, Range(0f, 10f)] float exitCarryCap = 0f;
+        [Tooltip("After a ride, the speed bleeds back to cruise at this many u/s each second (linear). 0 = the shipped " +
+                 "exponential ease (1.5/s).")]
+        [SerializeField, Range(0f, 400f)] float exitBleedRate = 0f;
+
         [Header("Kit · Charge, Sentinel mode (the artifact's Kit > Sentinel)")]
         [Tooltip("Sentinels at once")]
         [SerializeField, Range(1, 6)] int sentinelPool = 3;
@@ -204,6 +214,8 @@ namespace CosmicShore.ScriptableObjects
         // Garrett's kit (MeerkatSolitonKit reads these)
         public ElementalFloat Rush => rush;
         public float BoostOut => boostOut;
+        public float ExitCarryCap => exitCarryCap;
+        public float ExitBleedRate => exitBleedRate;
         public int SentinelPool => sentinelPool;
         public int SentinelPoolL5 => sentinelPoolL5;
         public float GuardShare => guardShare;

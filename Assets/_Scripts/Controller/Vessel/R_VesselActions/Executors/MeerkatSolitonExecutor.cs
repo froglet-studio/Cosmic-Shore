@@ -207,6 +207,10 @@ namespace CosmicShore.Gameplay
         /// <summary>The way out's speed over the speed inside (the tunnel config's exitMultiplier, with the kit's Boost out, as
         /// <see cref="StepRide"/> applies it).</summary>
         public float RideExitMultiplier => config ? Mathf.Max(0.05f, RideExit(config.RideExitMultiplier)) : 1f;
+        /// <summary>PROPOSAL PROTOTYPE (option B): the way out's cap over cruise (0 = the shipped cap) and its linear bleed
+        /// back to cruise, u/s per second (0 = the shipped ease).</summary>
+        public float ExitCarryCap => config ? config.ExitCarryCap : 0f;
+        public float ExitBleedRate => config ? config.ExitBleedRate : 0f;
         /// <summary>The reticle's growth, 0..1 (RT forms from <see cref="SolitonTunnelShapeMath.FormableEmerge"/>); 0 riding.</summary>
         public float Ready01 => _retLive ? _retEmerge : 0f;
         /// <summary>True while RT would form a tunnel.</summary>
