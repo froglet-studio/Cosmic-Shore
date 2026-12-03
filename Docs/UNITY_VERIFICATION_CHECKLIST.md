@@ -29500,3 +29500,25 @@ screenshot of the party panel on each PC, before anyone stops Play.
 - [ ] **Invite accept and Spectate, the ordinary case.** Caleb invites Yash from a settled menu; Yash accepts and is seated. Yash spectates a match of Caleb's and leaves it. Both exactly as before.
 - [ ] **Own Relay never came up.** With Yash's boot showing the manual Relay retry (offline Relay or a blocked region), Caleb invites him: Accept still seats him in Caleb's party.
 - [ ] A clean session's log has no `createStoodDown` and no `joinNotLanded`. If either appears, send the log: it is the second lock catching something.
+
+## Stoat: the trigger picks the turn, the hole is its centre, and the swing reticle (2026-12-03, claude/stoat-swing-reticle)
+
+Yash: "the black hole need to be the epicenter", "Build it, 180° turn", "left trigger press amount proportional to turn
+degree", and the reticle "visible only to the controlling player". Catch 90°, 15..180° from the trigger's squeeze,
+360°/s, the pair leaned by the triggers (`pairTriggerMargin` 0.2), and design E of the reticle
+(https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe). Verified: Roslyn compile of Assembly-CSharp and
+Assembly-CSharp-Editor against B:'s references (0 errors); `StoatSlingTests` run outside Unity with a reflection runner:
+50 of 53 pass, the swing and forecast tests on a copy with a pure-C# `Quaternion.AngleAxis` (the native one cannot run
+there); the 3 not run create a ScriptableObject or GameObject (`CatchWarp_IsTheFieldsBoostScaledByTheShare`,
+`TheStoatFliesTimeModeOnly`, `ShippedConfig_CarriesAccretionAndTheWarpKickCap`). Not run: anything in the editor, the
+shader and the render pass included.
+- [ ] EditMode `StoatSlingTests`: all pass, the 3 above included.
+- [ ] The shader `CosmicShore/StoatSwingReticle` compiles with no error in the console, on PC and on an Android build.
+- [ ] Toybox, Stoat, gamepad: hold LT all the way and pass the hole: you circle it with the hole at the centre and leave turned round (180°). Half a squeeze: about a right angle (97.5°). A touch: a small turn (15°). Easing LT during the turn ends it earlier.
+- [ ] The reticle shows as you near a hole: a faded grid round it pinched toward the hole, a path from just ahead of your nose round the hole, an exit ray with an arrowhead pointing where you will leave. It is lit faceted tubes in your domain colour (not flat lines), it is NOT bent or doubled by the hole's lens, and it hides behind things in front of it. Does the arrow match where you actually leave?
+- [ ] Move LT while near the hole: a faint fan of exit rays appears (a touch .. all the way in) and fades about a second after the trigger stops.
+- [ ] Hold LT and RT about evenly and fly between the holes: you leave straight, as before. Squeeze LT clearly harder: you bend left, less than LT alone would; ease RT further and the bend grows. The reticle's path shows it before you get there.
+- [ ] Keyboard or touch (no analog trigger): the longer you hold, the bigger the turn (full at 1 s).
+- [ ] Only the pilot sees it: watching an AI Stoat (Slingshot) or another player's Stoat (host and client) shows no reticle; the spectator camera shows none.
+- [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish with catch 90° and 360°/s (the AI's turn is unchanged: it is let go once it faces its target).
+- [ ] Frame time with the reticle up on a phone (`prof`): it builds one mesh a frame (up to ~6 forecasts while the fan shows); note the cost.

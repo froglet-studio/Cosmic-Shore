@@ -14,7 +14,8 @@ namespace CosmicShore.ScriptableObjects
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash): the catch orbit and its aimed exit, the skim sling, the trampoline and the
     /// crystal style, and every row they read. The swing is the only Time-mode slingshot, for every pilot. The drawn reach
-    /// ring and exit line, and their rows, went on 2026-11-22: nothing is drawn.</para>
+    /// ring and exit line, and their rows, went on 2026-11-22. ONE cue came back on purpose on 2026-12-03 (Yash): the swing
+    /// reticle (<see cref="reticle"/>, <c>StoatSwingReticle</c>), drawn for the pilot flying this hull and nobody else.</para>
     /// </summary>
     [CreateAssetMenu(fileName = "StoatSlingConfig", menuName = "ScriptableObjects/Vessel Actions/Stoat Sling Config")]
     public sealed class StoatSlingConfigSO : ScriptableObject
@@ -39,18 +40,22 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The swing starts once you are this close to the hole, world units (× Space's reach)...")]
         [SerializeField, Range(10f, 300f)] float swingReach = 70f;
 
-        [Tooltip("...and the hole is at least this far off your nose, degrees (you are passing beside it, not flying into it).")]
-        [SerializeField, Range(0f, 90f)] float swingCatchDegrees = 40f;
+        [Tooltip("...and the hole is at least this far off your nose, degrees (you are passing beside it, not flying into it). " +
+                 "90 (Yash, 2026-12-03: \"the black hole need to be the epicenter\"): the turn starts when the hole is level with " +
+                 "you, so the swing circles the hole at your closest distance.")]
+        [SerializeField, Range(0f, 90f)] float swingCatchDegrees = 90f;
 
-        [Tooltip("The least a swing turns you, degrees: the stick held away from the hole.")]
+        [Tooltip("The least a swing turns you, degrees: its trigger only just pressed (Yash, 2026-12-03: the trigger's squeeze " +
+                 "picks the turn, StoatSlingMath.SwingTriggerDegrees).")]
         [SerializeField, Range(0f, 180f)] float swingMinDegrees = 15f;
 
-        [Tooltip("The most a swing turns you, degrees: the stick held toward the hole. At rest, the middle.")]
-        [SerializeField, Range(0f, 180f)] float swingMaxDegrees = 90f;
+        [Tooltip("The most a swing turns you, degrees: its trigger all the way in. 180 = a full turn back the way you came.")]
+        [SerializeField, Range(0f, 180f)] float swingMaxDegrees = 180f;
 
         [Tooltip("The fastest a swing turns you, degrees a second (it turns at your speed over your distance from the hole, up " +
-                 "to this): slower is easier to aim with the stick.")]
-        [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 200f;
+                 "to this). Below speed / distance the cap widens the circle past the hole: " +
+                 "360 keeps the hole at the centre down to ~30 u at a swing's ~188 u/s.")]
+        [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 360f;
 
         [Tooltip("The longest a black hole stays up with its trigger held and nobody swinging round it, seconds.")]
         [SerializeField, Range(0.5f, 15f)] float swingSeconds = 4f;
@@ -65,7 +70,7 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 1f)] float swingKickShare = 0f;
 
         [Tooltip("The autopilot lets a swing throw it once it faces its target within this many degrees (after swingMinDegrees), " +
-                 "or at swingMaxDegrees: its stick picks the angle toward its target.")]
+                 "or at swingMaxDegrees.")]
         [SerializeField, Range(1f, 45f)] float aiSwingFaceDegrees = 8f;
 
         [Tooltip("Space is reach: a multiplier on swingReach - more Space, the swing starts from further out.")]
@@ -104,6 +109,11 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("A hole counts toward straightening once the hull is within this × its reach, pulling or not yet: so a hole " +
                  "laid a moment after the other still straightens the approach.")]
         [SerializeField, Range(1f, 4f)] float pairPresenceReach = 2f;
+
+        [Tooltip("TRIGGER LEAN (Yash, 2026-12-03): with both holes up, squeezes this close (0..1 of a trigger's travel) count as " +
+                 "even, so a pass between them flies straight. Past it the harder trigger's hole bends space its way and the " +
+                 "softer one's pull is dampened by the difference (StoatSlingMath.PairLean).")]
+        [SerializeField, Range(0f, 0.6f)] float pairTriggerMargin = 0.2f;
 
         [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power")]
         [Tooltip("MASS's dial on the Stoat: how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
@@ -181,6 +191,11 @@ namespace CosmicShore.ScriptableObjects
                  "the two holes for the forward slingshot. Off: it presses one side, as the trained rows did.")]
         [SerializeField] bool aiWarpPressesPair;
 
+        [Header("The swing reticle (Yash, 2026-12-03) - drawn for the pilot flying this hull only")]
+        [Tooltip("The look of the swing reticle: the faded space-time lattice round each hole, the forecast path, the exit ray " +
+                 "and the fan of exits while the stick moves. Empty = no reticle.")]
+        [SerializeField] StoatSwingReticleConfigSO reticle;
+
         [Header("Audio (FMOD) — slots shipped EMPTY, wire in the inspector")]
         [Tooltip("Played once when a squeeze begins (the wind-up). Empty = silent.")]
         [SerializeField] EventReference holdStartEvent;
@@ -202,6 +217,7 @@ namespace CosmicShore.ScriptableObjects
         public float PairStraighten => Mathf.Clamp01(pairStraighten);
         public float PairFullBalance => Mathf.Clamp(pairFullBalance, 0.05f, 1f);
         public float PairPresenceReach => Mathf.Clamp(pairPresenceReach, 1f, 4f);
+        public float PairTriggerMargin => Mathf.Clamp(pairTriggerMargin, 0f, 0.6f);
         public bool AiWarpPressesPair => aiWarpPressesPair;
         public float SwingKickShare => Mathf.Clamp01(swingKickShare);
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
@@ -230,6 +246,20 @@ namespace CosmicShore.ScriptableObjects
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);
         public float AiWarpMinDistance => Mathf.Max(0f, aiWarpMinDistance);
         public EventReference HoldStartEvent => holdStartEvent;
+        public StoatSwingReticleConfigSO Reticle => reticle;
+
+        /// <summary>The swing's numbers as one value, for <see cref="StoatSlingMath.PredictSwing"/>.</summary>
+        public StoatSlingMath.SwingRules SwingRules => new()
+        {
+            CatchDegrees = SwingCatchDegrees,
+            MinDegrees = SwingMinDegrees,
+            MaxDegrees = SwingMaxDegrees,
+            DegreesPerSecond = SwingDegreesPerSecond,
+            Straighten = PairStraighten,
+            FullBalance = PairFullBalance,
+            PresenceReach = PairPresenceReach,
+            PairMargin = PairTriggerMargin,
+        };
 
         /// <summary>Whether a swing's trail is laid shielded right now (Mass 5, the replicated unlock bit).</summary>
         public bool ShieldsLaunchTrail(IVesselStatus status)
