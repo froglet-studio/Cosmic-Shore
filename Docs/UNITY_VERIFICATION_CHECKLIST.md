@@ -29551,3 +29551,16 @@ Verified: `Tools/Build/unity_refcompile` (0 errors in project code). Not run: an
 - [ ] Step the row to 2 with LB, Start: plays 2. A never-launched card opens on its minimum and plays it.
 - [ ] Party: the host's card shows 3, the host Starts without touching the row; host and guest both play 3.
 - [ ] An arena card (no intensity row), the weekly challenge and the FTUE-pinned card still play their fixed intensity.
+
+## Slingshot I1-I4: the swing reticle's lattice built once per hole (2026-12-04, claude/slingshot-perf-1204)
+
+Yash: good performance at every Slingshot intensity. The reticle's lattice is now built once per hole instead of every
+frame (the same mesh, bit for bit; one Tick 1.83 -> 0.81 ms in Debug code). Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor; EditMode tests in a batchmode editor
+(`StoatSwingReticleCacheTests`, `PrismBoxPassTests` and the Stoat, BlackHole, Fulmen and Slingshot suites); a batchmode
+Slingshot race with three AI Stoats at I1-I4 before and after (`Docs/Reports/SLINGSHOT_PERF_2026-12-04.md`). Not run:
+a human pilot (the AI never builds the reticle), a Release-code capture, a phone.
+- [ ] Settings: frame cap above 75 and the editor's code optimization on Release. Play Slingshot I4 as the Stoat,
+  lay both holes and swing through them with the trail packed into them.
+- [ ] The reticle looks exactly as before: the lattice, its glow toward you, the forecast path and the fan.
+- [ ] The auto-capture: `StoatSwingReticle.Tick` and `.Upload` are named, and `PrismBoxPass.Movers` and `.Boxes` too.
+  Note them and the p95 frame (80 fps is 12.5 ms).
