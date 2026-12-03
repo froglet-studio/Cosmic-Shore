@@ -31,6 +31,7 @@
     social: { title: "Social", build: true, days: DAYS },
     errors: { title: "Errors", build: true, days: DAYS, play: false, era: true, device: true },
     signins: { title: "Sign-ins", build: true, days: DAYS, play: false, era: true, device: true },
+    pairladder: { title: "Coop ladder", build: true, days: null },
     health: { title: "Data health", build: false, days: [14, 30, 90] },
     ask: { title: "Ask Claude", build: false, days: null },
     query: { title: "Query Studio", build: true, days: DAYS, play: true, era: true, admin: true },
@@ -80,7 +81,7 @@
   // builds it never sends.
   const PRIMARY_GAME = "cosmic-shore";
   const GAME_STORE = "froglet-analytics-game";
-  const COSMIC_SHORE_ONLY = ["playtypes", "matches", "balance", "quits", "ftue", "economy", "social"];
+  const COSMIC_SHORE_ONLY = ["playtypes", "matches", "balance", "quits", "ftue", "economy", "social", "pairladder"];
   const OTHER_GAME_BUILDS = ["all", "release", "development"];
   const otherGame = () => state.game !== PRIMARY_GAME;
   const gameName = (id) => ((state.games || []).find((g) => g.id === id) || { name: id }).name;
@@ -2537,6 +2538,51 @@
     ];
   }
 
+  // Coop ladder (Garrett, 2026-12-03): GET /v1/pairladder. The same two people climbing one game's AI levels together:
+  // per game, the pairs on each step (played, finished, beat it) of Easy, Medium, Hard and Legendary, and the first day
+  // any pair reached it. Counts only; the pairs stay on the server.
+  const LADDER_STEP = { played: "Played together", finished: "Finished together", won: "Beat it together" };
+  const LADDER_LEVELS = ["Easy", "Medium", "Hard", "Legendary"];
+  const ladderDay = (iso) => (iso ? `${shortDay(iso)} ${String(iso).slice(0, 4)}` : "–");
+  async function pairLadderPage() {
+    const d = await api(`/v1/pairladder?${filterQuery()}`);
+    setUpdated(d.built_ms);
+    state.unfiltered = d.unfiltered || [];
+    if (d.empty) return [empty("The coop ladder is built from the raw events each night (and when the server first starts with it). Nothing yet.")];
+    const t = d.tiles || {}, top = t.highest;
+    const none = state.build === "all" ? "No coop pair has played yet: two humans on one team against the AI."
+      : "No coop pair in this build. Garrett's ladder counts every build: switch Build to All.";
+    const byStep = (steps) => new Map((steps || []).map((s) => [`${s.ai_level}.${s.step}`, s]));
+    const cell = (s) => (s ? h("span", {}, `${fmt(s.pairs_reached)} `, h("span", { class: "small" },
+      `(${fmt(s.pairs_standing)} here) · ${ladderDay(s.first_day)}`)) : "–");
+    const ladder = (g) => {
+      const at = byStep(g.steps);
+      const reached = LADDER_LEVELS.filter((lv) => at.has(`${lv}.played`));
+      const rows = (reached.length ? reached : ["Easy"]).map((lv) => h("tr", {},
+        h("th", { scope: "row" }, lv), ...["played", "finished", "won"].map((st) => h("td", {}, cell(at.get(`${lv}.${st}`))))));
+      const loose = g.unlevelled;
+      return card(g.game_mode, g.top ? `furthest: ${g.top.ai_level}, ${LADDER_STEP[g.top.step].toLowerCase()}` : "nothing on the ladder yet",
+        table(["Level", ...["played", "finished", "won"].map((st) => LADDER_STEP[st])], rows),
+        loose ? h("p", { class: "small" }, `${fmt(loose.matches)} more match${loose.matches === 1 ? "" : "es"} (${fmt(loose.pairs)} pair${loose.pairs === 1 ? "" : "s"}) named no single AI level.`) : null);
+    };
+    const firsts = (d.firsts || []).map((f) => h("tr", {}, h("th", { scope: "row" }, `${f.ai_level}: ${LADDER_STEP[f.step].toLowerCase()}`),
+      h("td", {}, ladderDay(f.first_day)), h("td", {}, f.game_mode)));
+    return [
+      tileRow([
+        ["Coop pairs", fmt(t.pairs), "two humans, one team, vs AI", !t.pairs],
+        ["Pair matches", fmt(t.matches), t.first_day ? `since ${ladderDay(t.first_day)}` : "none yet"],
+        ["Furthest step", top ? `${top.ai_level}, ${top.step}` : "–", top ? `${top.game_mode}, ${ladderDay(top.first_day)}` : "no pair yet"],
+        ["Games with a pair", fmt(t.games), "on the ladder"],
+        ["No AI level", fmt(t.unlevelled_matches), "pair matches never named one", t.unlevelled_matches > 0],
+      ]),
+      card("First time any pair reached each step", "in ladder order, any game",
+        firsts.length ? table(["Step", "First day", "Game"], firsts) : emptyNote(none)),
+      ...(d.ladders || []).map(ladder),
+      howCounted(h("p", { class: "small" }, "Each cell: pairs that reached the step, (pairs standing on it as their highest), the first day any pair did."),
+        notesBlock(d.notes)),
+    ];
+  }
+
   // Invites, on the Social page: GET /v1/invites (attribution is worked out on the server; only counts arrive).
   async function invitesSection() {
     let v;
@@ -3161,7 +3207,7 @@
 
   const PAGE_FNS = () => ({ overview, players, cohorts, eras: erasPage, playtypes: playtypesPage, retention, matches, health,
     ftue: ftuePage, economy: economyPage, social: socialPage, query: queryPage, dashboards: dashboardsPage,
-    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, ...EXTRA_PAGES });
+    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, pairladder: pairLadderPage, ...EXTRA_PAGES });
   const EXTRA_PAGES = {};                              // pages in their own file register here (FA_CONSOLE.register)
 
   let renderTicket = 0, shownView = null;
