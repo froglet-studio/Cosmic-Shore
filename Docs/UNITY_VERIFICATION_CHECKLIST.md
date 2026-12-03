@@ -28963,6 +28963,8 @@ Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error i
 - [ ] The end board: three Ark cards in finishing order, each with its vessels and what each collected; your card
   outlined and your row lit; Finish and Race again work.
 - [ ] Race again and Finish leave no crew vessels behind.
+- [ ] Party (two machines): the friend's standings show the rival Arks' banked counts rising as the host's crews bank,
+  and the friend's end board lists the rival crews with their hauls.
 
 ## Ark Race play test 5: your own Ark never sails on from Gullfold (2026-12-03, claude/project-thread-1gvsfb)
 
