@@ -1149,7 +1149,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The creature's own feeding reach: the mouthful's cluster, or a predator's attack range.</summary>
         public override float PossessionMouthReach => data
-            ? Mathf.Max(ConsumeRadius, FeedingClusterRadius, AttackRange, 6f)
+            ? Mathf.Max(6f, CosmicShore.Utility.MathfNoAlloc.Max(ConsumeRadius, FeedingClusterRadius, AttackRange))
             : base.PossessionMouthReach;
 
         public override float PossessionTopSpeed => data ? MaxSpeed : base.PossessionTopSpeed;
