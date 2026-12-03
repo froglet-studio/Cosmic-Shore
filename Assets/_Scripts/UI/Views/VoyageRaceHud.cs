@@ -24,11 +24,12 @@ namespace CosmicShore.UI
     /// <item>A tab on each panel's edge: tap it, or press the panels key, and the panel slides off; again and it slides back.</item>
     /// <item>Near Hookwater, the hold prompt: hold the order key (or the prompt) to stop there, or to sail on.</item>
     /// <item>Gullbone's window: its clock under the strip.</item>
+    /// <item>Round 5 (<c>VoyageRaceHud.Feel.cs</c>): the boost bar, the speed lines and the finish card.</item>
     /// </list>
     /// It reads <see cref="VoyageObjective"/> ten times a second; its one action is the pause menu's own race order
     /// (<see cref="PauseMenuAction"/>). Every word is a <see cref="VoyageLines"/> Race* line.
     /// </summary>
-    public sealed class VoyageRaceHud : MonoBehaviour
+    public sealed partial class VoyageRaceHud : MonoBehaviour
     {
         const int SortingOrder = 20002;
         const float RefreshSeconds = 0.1f, FadeSeconds = 0.25f, SlideSeconds = 0.3f;
@@ -102,6 +103,7 @@ namespace CosmicShore.UI
             BuildOrders();
             BuildPrompt();
             BuildBank();
+            BuildFeel();
         }
 
         void BuildStrip()
@@ -272,6 +274,7 @@ namespace CosmicShore.UI
             _group.alpha = _alpha;
             _group.blocksRaycasts = _shown;
             for (int i = 0; i < Panels; i++) Slide(i, dt);
+            TickFeel(dt);
             if (_shown)
             {
                 TickKeys(dt);
@@ -290,6 +293,7 @@ namespace CosmicShore.UI
             DrawOrders();
             DrawPrompt();
             DrawBank();
+            DrawFeel();
         }
 
         void Slide(int i, float dt)

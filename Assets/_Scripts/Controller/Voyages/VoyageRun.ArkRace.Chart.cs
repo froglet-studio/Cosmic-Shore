@@ -88,6 +88,7 @@ namespace CosmicShore.Gameplay
                 c.Hoops[h] = hoop;
                 break;
             }
+            FillRaceChartCrews(c);
             c.Version++;
             return c;
         }

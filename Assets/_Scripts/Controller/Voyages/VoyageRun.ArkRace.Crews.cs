@@ -1,0 +1,252 @@
+using System.Collections.Generic;
+using CosmicShore.Data;
+using CosmicShore.Utility;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CosmicShore.Gameplay
+{
+    /// <summary>
+    /// The other two Arks' crews (Shombith, 2026-12-03: "we need vessels for sure ... use the two selected squads we chose
+    /// earlier (sparrow, squirrel and dolphin - thresher, swordfish, tigermoth). They should collect crystals and bank the AI
+    /// should not get it automatically"). Each rival Ark flies a real AI squad (<see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceCrew"/>)
+    /// with the voyage AI (<see cref="ArkEscortPilot"/> and the hull's own pilot), hosted by its own Ark through a
+    /// <see cref="RaceCrewHost"/>. Its crystals are carried in its own tally and count for its Ark only once a vessel banks
+    /// them beside her; nothing is credited any other way. Loose crystals are spilled along each rival lane every leg
+    /// (the squad's own route has its thicket, predators and kaiju). Hosted on the server; a party friend sees the crews
+    /// as networked vessels.
+    /// </summary>
+    public sealed partial class VoyageRun
+    {
+        /// <summary>One rival Ark as her crew's escort host: her hull, the race cell she is in, and her own context, so the
+        /// escort roles guard her and the hull's pilot hunts the crystals of the cell she sails through.</summary>
+        sealed class RaceCrewHost : IArkEscortHost
+        {
+            readonly VoyageRun _run;
+            readonly int _ark;
+
+            public RaceCrewHost(VoyageRun run, int ark)
+            {
+                _run = run;
+                _ark = ark;
+                Context = new ArkEscortContext(this);
+            }
+
+            public bool IsActive => _run.IsActive && _run.ArkRaceOn;
+            public Ark Ark => _run._raceArks[_ark];
+            public Cell CurrentCell => _run.RaceCellOf(_ark);
+            public float HullHalfLength => _run.HullHalfLength;
+            public ArkEscortContext Context { get; }
+            public int CountThreats(Vector3 at, float radius, List<Fauna> into) => CountThreatsIn(CurrentCell, Ark, at, radius, into);
+            public bool IsPacified(Cell cell) => false;
+            public float PacifyMinVolume => 0f;
+        }
+
+        readonly List<IVessel>[] _raceCrews = { new(), new(), new() };
+        readonly RaceCrewHost[] _raceCrewHosts = new RaceCrewHost[ArkRaceRoutes.Arks];
+        readonly VoyageRaidTally[] _raceCrewTally = { new(), new(), new() };
+        readonly Cell[] _raceCrewCell = new Cell[ArkRaceRoutes.Arks];
+        float _raceCrewCheckAt;
+
+        /// <summary>The race cell Ark <paramref name="i"/> is in or sailing for: the nearer of the cell she last reached and
+        /// the next one.</summary>
+        Cell RaceCellOf(int i)
+        {
+            if (_arkRace == null) return null;
+            var ark = _raceArks[i];
+            int at = Mathf.Clamp(_arkRace.Arks[i].Cell, 0, VoyageArkRace.FinishCell);
+            _raceCells.TryGetValue(at, out var here);
+            if (at >= VoyageArkRace.FinishCell || !ark) return here ? here : null;
+            _raceCells.TryGetValue(at + 1, out var next);
+            if (!here) return next ? next : null;
+            if (!next) return here;
+            return (ark.Position - here.transform.position).sqrMagnitude <= (ark.Position - next.transform.position).sqrMagnitude
+                ? here : next;
+        }
+
+        /// <summary>Rival Ark <paramref name="i"/>'s crew, released beside her once her hull is laid (the server only).</summary>
+        void LaunchRaceCrew(int i, Ark rival)
+        {
+            if (!_def || !rival || _following || i == _raceYou) return;
+            var swapper = _context?.VesselInitializer;
+            if (!swapper || NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
+            int rivalIndex = i < _raceYou ? i : i - 1;
+            var crew = _def.RaceCrew(rivalIndex);
+            if (crew == null) return;
+            _raceCrewHosts[i] ??= new RaceCrewHost(this, i);
+            var domain = _arkRace.Arks[i].Domain;
+            var prefabs = swapper.VesselPrefabContainer;
+            for (int seat = 0; seat < crew.Length; seat++)
+            {
+                var type = crew[seat];
+                if (!VesselRequirement.IsConcrete(type)) continue;
+                if (prefabs && !prefabs.TryGetShipPrefab(type, out _, reportMissing: false))
+                {
+                    CSDebug.LogWarning($"[Voyage] The {domain} Ark's crew names {type}, which has no vessel prefab - that seat sails empty.");
+                    continue;
+                }
+                int seated = seat;
+                var pose = CrewSlot(rival, seat);
+                swapper.RequestSpawnAiCompanion(type, domain, pose, vessel =>
+                {
+                    if (!_active || _arkRace == null || _raceArks[i] != rival) { swapper.DespawnAiCompanion(vessel); return; }
+                    _raceCrews[i].Add(vessel);
+                    ArmRaceCrew(i, vessel, seated);
+                    // Held at the line with everyone else until GO.
+                    if (_arkRace.State is VoyageArkRace.Phase.Held or VoyageArkRace.Phase.Countdown) HoldRaceVessel(vessel.VesselStatus);
+                });
+            }
+        }
+
+        /// <summary>Seat <paramref name="seat"/>'s place beside a rival Ark: abeam of her, clear of her hull.</summary>
+        Pose CrewSlot(Ark ark, int seat)
+        {
+            float abeam = Mathf.Max(WingmateAbeam * 2f, HullHalfLength + EscortGeneRegistry.ArkLaneMargin + 60f);
+            float side = seat % 2 == 0 ? -1f : 1f;
+            var at = ark.Position + ark.transform.right * (side * abeam) - ark.Forward * (WingmateAbeam * (1 + seat));
+            return new Pose(at, Quaternion.LookRotation(ark.Forward, Vector3.up));
+        }
+
+        void ArmRaceCrew(int i, IVessel vessel, int seat)
+        {
+            if (vessel?.VesselStatus is not Component c || !c) return;
+            var pilot = c.GetComponent<ArkEscortPilot>();
+            if (!pilot) pilot = c.gameObject.AddComponent<ArkEscortPilot>();
+            pilot.SeatElement = Element.None;
+            pilot.Arm(_raceCrewHosts[i], seat);
+            pilot.Errand = p => CrewErrand(i, p);
+            pilot.GoalOf = null;
+            pilot.DutyOf = null;
+        }
+
+        /// <summary>A rival crew's errand: bank what it carries at its own Ark, else hunt crystals.</summary>
+        ArkEscortErrand CrewErrand(int i, ArkEscortPilot pilot)
+        {
+            if (!pilot || !ArkRaceOn || !_def) return ArkEscortErrand.None;
+            var name = pilot.Status?.PlayerName;
+            if (string.IsNullOrEmpty(name)) return ArkEscortErrand.None;
+            int carried = _raceCrewTally[i].CarriedBy(name);
+            int bankAt = Mathf.Max(1, _def.WingmateBankAt);
+            if (carried >= bankAt || carried > 0 && _arkRace.Safe(i)) return ArkEscortErrand.Bank;
+            return ArkEscortErrand.Seek;
+        }
+
+        /// <summary>A crystal one of the rival crews picked up: carried in its Ark's tally until banked. True when it was
+        /// a rival's (the squad's tally does not count it).</summary>
+        bool RaceCrewCrystal(string playerName, Element element)
+        {
+            int i = RaceCrewOf(playerName);
+            if (i < 0) return false;
+            if (_arkRace != null && !_arkRace.Arks[i].Out && ArkRaceOn) _raceCrewTally[i].Carry(playerName, element);
+            return true;
+        }
+
+        /// <summary>The rival Ark whose crew <paramref name="playerName"/> flies in, or -1.</summary>
+        int RaceCrewOf(string playerName)
+        {
+            if (string.IsNullOrEmpty(playerName)) return -1;
+            for (int i = 0; i < ArkRaceRoutes.Arks; i++)
+                foreach (var v in _raceCrews[i])
+                    if (Alive(v) is { } s && s.PlayerName == playerName) return i;
+            return -1;
+        }
+
+        /// <summary>Every frame of the race: the crews' contexts, the cell each hunts in, and (a few times a second) their
+        /// banking at their own Ark and the leash that brings a stray back beside her.</summary>
+        void TickRaceCrews()
+        {
+            for (int i = 0; i < ArkRaceRoutes.Arks; i++)
+            {
+                if (i == _raceYou || _raceCrews[i].Count == 0) continue;
+                _raceCrewHosts[i]?.Context.Tick();
+                var cell = RaceCellOf(i);
+                if (cell == _raceCrewCell[i] || !cell) continue;
+                _raceCrewCell[i] = cell;
+                foreach (var v in _raceCrews[i])
+                    if (Alive(v) is Component c && c && c.TryGetComponent(out ArkEscortPilot pilot)) pilot.OnLegChanged(cell);
+            }
+            if (Time.unscaledTime < _raceCrewCheckAt || !_def) return;
+            _raceCrewCheckAt = Time.unscaledTime + BankCheckSeconds;
+            float bank = _def.RaidBankRadius, leash = _def.RaceCrewLeash;
+            for (int i = 0; i < ArkRaceRoutes.Arks; i++)
+            {
+                var ark = _raceArks[i];
+                if (i == _raceYou || !ark) continue;
+                var crew = _raceCrews[i];
+                for (int k = crew.Count - 1; k >= 0; k--)
+                {
+                    var status = Alive(crew[k]);
+                    if (status == null || !status.Transform) { crew.RemoveAt(k); continue; }
+                    float d2 = (status.Transform.position - ark.Position).sqrMagnitude;
+                    if (d2 <= bank * bank && _raceCrewTally[i].Bank(status.PlayerName) > 0 && !_arkRace.Arks[i].Out)
+                        _arkRace.SetHold(i, _raceCrewTally[i].Total);
+                    if (d2 > leash * leash && _arkRace.State != VoyageArkRace.Phase.Held) crew[k].SetPose(CrewSlot(ark, k));
+                }
+            }
+        }
+
+        /// <summary>Loose crystals along a rival Ark's lane for the leg she starts, for her crew to pick up (anyone may).</summary>
+        void SpillRaceCrystals(int i, List<Vector3> course, int leg)
+        {
+            if (!_def || _def.RaceCrewCrystals <= 0 || course.Count == 0 || i == _raceYou) return;
+            var rng = new System.Random(VoyageRules.Hash(_state.Day, _arkRaceJob?.VoyageId ?? string.Empty, "crew" + i + "-" + leg));
+            int per = Mathf.Max(1, _def.RaceCrewCrystals / course.Count);
+            foreach (var at in course) SpillLoose(_root, at, per, HoopRadius * 2f, rng, RaceSeekable(at));
+        }
+
+        /// <summary>The crystals of the race cell nearest <paramref name="at"/>: a crystal spilled on a lane joins them, so
+        /// the AI pilots hunting in that cell (the crews, the squad's wingmates) go after it. Loose crystals were never in a
+        /// cell's list, so no AI ever went for one.</summary>
+        CellRuntimeDataSO RaceSeekable(Vector3 at)
+        {
+            Cell best = null;
+            float bestD = float.MaxValue;
+            foreach (var cell in _raceCells.Values)
+            {
+                if (!cell) continue;
+                float d = (cell.transform.position - at).sqrMagnitude;
+                if (d >= bestD) continue;
+                bestD = d;
+                best = cell;
+            }
+            return best ? best.RuntimeData : null;
+        }
+
+        /// <summary>The scoreboard's rows for rival Ark <paramref name="i"/>: each vessel and what it banked.</summary>
+        void AddRaceCrewRows(int i, List<VoyageScoreboard.RaceSeat> into)
+        {
+            var named = new HashSet<string>();
+            foreach (var v in _raceCrews[i])
+            {
+                var status = Alive(v);
+                if (status == null || string.IsNullOrEmpty(status.PlayerName) || !named.Add(status.PlayerName)) continue;
+                var seat = _raceCrewTally[i].SeatOf(status.PlayerName);
+                into.Add(new VoyageScoreboard.RaceSeat
+                {
+                    Vessel = status.VesselType,
+                    Who = VoyageScoreboard.RaceSeatKind.Ai,
+                    Crystals = (seat?.Total ?? 0) + (seat?.CarriedTotal ?? 0),
+                });
+            }
+        }
+
+        /// <summary>The crews go with the race: their roles disarmed and their vessels taken off the board.</summary>
+        void ClearRaceCrews()
+        {
+            var swapper = _context?.VesselInitializer;
+            for (int i = 0; i < ArkRaceRoutes.Arks; i++)
+            {
+                foreach (var v in _raceCrews[i])
+                {
+                    if (Alive(v) is Component c && c && c.TryGetComponent(out ArkEscortPilot pilot)) pilot.Disarm();
+                    if (swapper && v != null) swapper.DespawnAiCompanion(v);
+                }
+                _raceCrews[i].Clear();
+                _raceCrewTally[i].Clear();
+                _raceCrewCell[i] = null;
+                _raceCrewHosts[i]?.Context.Uninstall();
+                _raceCrewHosts[i] = null;
+            }
+        }
+    }
+}

@@ -77,23 +77,48 @@ vertical ... showing the whole map ... showing where we are and all these can be
   (`ArkRaceAnchorSeconds` decides the stop there).
 - The squad's own route is real: the voyage's raiders on badlands and (slower) thicket legs (`TickRaiders`), the kaiju
   in kaiju water (`TickKaiju`), flora walls and loose crystals planted in the thicket (`PlantThicket`).
-- The other two Arks are real hulls of prisms laid beside the squad's, so a pilot can break them. Their squads are
-  simulated: crystals per minute (`raceAiHaulPerMinute`, `raceAiBankPerMinute` in Gullbone) and the bites their routes
-  take out of their hulls (`raceAiBite`, through `Prism.Damage`).
+- The other two Arks are real hulls of prisms laid beside the squad's, so a pilot can break them. Each flies a real AI
+  crew (round 5, Shombith 2026-12-03, `VoyageRun.ArkRace.Crews.cs`): `raceCrewA` (Sparrow, Squirrel, Dolphin) for the
+  first and `raceCrewB` (Thresher, Swordfish, Tiger Moth) for the second, spawned on the host beside their Ark with the
+  voyage AI (`ArkEscortPilot` on a `RaceCrewHost` per Ark, the hull's own pilot hunting the cell she sails through).
+  `raceCrewCrystals` loose crystals are spilled along each rival lane every leg; a crew vessel carries what it picks up
+  and banks it within `raidBankRadius` of its own Ark; nothing is credited any other way. A crew vessel farther than
+  `raceCrewLeash` is put back beside her. The bites their routes take are still simulated (`raceAiBite`).
+- Loose crystals on the race lanes (the squad's thicket and the rival lanes) join the nearest race cell's crystals
+  (`RaceSeekable`), so AI pilots go after them; before this no AI ever chased a loose crystal.
+- The squad's wingmates seek crystals the whole race and bank at the Ark (`RaceWingmateErrand`).
 - Crystals are carried and banked at the Ark the way a Crystal Run does it (`Raiding`), without a goal and without the
   leaking hold.
+
+## Round 5: the race's feel (Shombith, 2026-12-03, `VoyageRun.ArkRace.Feel.cs`, `VoyageRaceHud.Feel.cs`)
+
+- Boost: every `raceBoostEvery` (10) crystals an Ark banks buy her `raceBoostSeconds` (5) at `raceBoostSpeed`. A boost
+  waits while she is stopped; one runs at a time. The boost bar over the standings fills toward the next one.
+- Pass calls: a few times a second each pair of Arks is compared on the water (`RaceProgress`); getting ahead by
+  `racePassMargin` is a pass, called in a toast (at most one per pair every `racePassSeconds`) and pulsed on the minimap.
+  Every crew vessel is a dot in its Ark's colour on the minimap.
+- Speed: each of the squad's hoops kicks the camera (`raceKick`, `raceKickSeconds`) and plays `raceWhooshSound`; a boost
+  kicks twice as hard. Speed lines (`raceSpeedLines`, 0 draws none) show while the Ark boosts or surges.
+- Finish card: coming into Gullbone shows the cell, the squad's place in (arrival order), when, what it banked and the
+  bank window, for `raceFinishSeconds`, with `raceFinishSound`.
+- The end board (`VoyageRaceBoard`, the plan page's "Play test 5: the end board"): every Ark in finishing order with her
+  crew and what each vessel collected, the race's top haul and your best.
 
 ## Tuning (Voyage.asset, "Ark Race")
 
 `arkRace` (the plan: count, stop, bank window, out line, pace), `raceStart`, `raceLaneSpread`, `raceArkScale`,
-`raceRaiders`, `raceRaidSeconds`, `raceThicketCrystals`, `raceThicketFlora`, `raceAiBite`, `raceAiHaulPerMinute`,
-`raceAiBankPerMinute`, `raceArriveRadius`, `raceHoopMouth`, `raceThicketBend`, `raceBadlandsBend`; "Ark Race helm":
+`raceRaiders`, `raceRaidSeconds`, `raceThicketCrystals`, `raceThicketFlora`, `raceAiBite`, `raceCrewA`, `raceCrewB`,
+`raceCrewCrystals`, `raceCrewLeash`, `raceArriveRadius`, `raceHoopMouth`, `raceThicketBend`, `raceBadlandsBend`; "Ark Race helm":
 `raceSpeed`, `raceLaunch`, `raceSurgeSpeed`, `raceSurgeSeconds`, `raceBank`, `raceTurnRate`, `raceHoopSpin`,
-`raceHoopRetire`, `raceOrderHold`; berths: `raceBerthSpread`, `raceBerthSlow`, `raceBerthSpeed`. Every word is a
+`raceHoopRetire`, `raceOrderHold`; berths: `raceBerthSpread`, `raceBerthSlow`, `raceBerthSpeed`; "Ark Race round 5":
+`raceBoostEvery`, `raceBoostSeconds`, `raceBoostSpeed`, `racePassMargin`, `racePassSeconds`, `raceKick`,
+`raceKickSeconds`, `raceSpeedLines`, `raceWhooshSound`, `raceFinishSound` (both shipped empty), `raceFinishSeconds`. Every word is a
 `VoyageLines` Race* line (`VoyageLines.ArkRace.cs`, authored in `voyage_slice.json` under `hud`).
 
 ## Not done yet
 
 - A friend's Ready in a party (the race starts on the local press).
-- Real AI squads for the other two Arks (they are simulated).
+- The crews' AI trained on how Shombith plays (for now they fly their set voyage actions).
+- A party friend's machine has no rival crews (they are hosted on the host), so its rival holds stay at 0.
+- The whoosh and finish sounds (their slots ship empty).
 - Run in Unity: see `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Race".
