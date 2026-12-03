@@ -3058,6 +3058,10 @@ namespace CosmicShore.Gameplay
                 return null;
             }
 
+            // The scene is closing: its unload takes this world, and a retiring root made now is left behind
+            // (WorldIsClosing, E-c703a8f80b). Every caller already handles "no root".
+            if (WorldIsClosing) return null;
+
             if (_deferredEnvironmentBuild != null)
             {
                 StopCoroutine(_deferredEnvironmentBuild);
@@ -3182,6 +3186,7 @@ namespace CosmicShore.Gameplay
             }
             if (!Application.isPlaying) return false;
             if (_swapping || _retiringForSceneExit) return false;
+            if (WorldIsClosing) return false;   // a swap's first step is the retiring root (E-c703a8f80b)
             if (!runtime)
             {
                 CSDebug.LogWarning($"[Cell {ID}] RequestCellSwap needs a CellRuntimeDataSO - ignored.");
