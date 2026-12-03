@@ -51,7 +51,10 @@ namespace CosmicShore.Gameplay
         {
             if (offset > mouthRadius) return RedlineThreadGrade.Missed;
             if (offset > CleanMouthFraction * mouthRadius) return RedlineThreadGrade.Threaded;
-            return RedlineCourse.SoarLit(timeLevel) && speed >= RedhotSoarFraction * RedlineCourse.SoarTop(timeLevel)
+            // The cast rounds the product to a float before comparing. Without it the runtime may compare at a wider
+            // precision, and a speed of exactly 0.8 x top (already rounded to a float) then grades Clean.
+            float redhotSpeed = (float)(RedhotSoarFraction * RedlineCourse.SoarTop(timeLevel));
+            return RedlineCourse.SoarLit(timeLevel) && speed >= redhotSpeed
                 ? RedlineThreadGrade.Redhot
                 : RedlineThreadGrade.Clean;
         }

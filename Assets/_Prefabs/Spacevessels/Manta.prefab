@@ -737,9 +737,9 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
   - {fileID: 2100000, guid: 54e78ce17120fe641904833c11bc1210, type: 2}
   - {fileID: 2100000, guid: 923d366546007394ea6c8aaff6a06863, type: 2}
+  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
   - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -1539,9 +1539,9 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
   - {fileID: 2100000, guid: 54e78ce17120fe641904833c11bc1210, type: 2}
   - {fileID: 2100000, guid: 923d366546007394ea6c8aaff6a06863, type: 2}
+  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
   - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -2203,6 +2203,8 @@ MonoBehaviour:
   _domainMaterialSlot: 1
   _domainReplacesMaterials:
   - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &4248184753307651523
 MonoBehaviour:
   m_ObjectHideFlags: 0

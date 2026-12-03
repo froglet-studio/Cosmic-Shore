@@ -165,7 +165,6 @@ namespace CosmicShore.UI
 
         // ── Opening ──────────────────────────────────────────────────────────
 
-        /// <summary>Open in the Pilots page's room: the page's own cells and caption are switched off until it closes.</summary>
         /// <summary>Opens the page in its room. <paramref name="under"/> is what the tab drew there (hidden until the
         /// page closes); the tab's own ground stays, so the page stands on it.</summary>
         public void Open(ScreenSwitcher switcher, params GameObject[] under)
@@ -363,7 +362,7 @@ namespace CosmicShore.UI
                             Id = pilot.Id, Name = pilot.DisplayName(), Callsign = pilot.CallsignWord(), Pilot = pilot, Morale = m,
                             House = !string.IsNullOrEmpty(pilot.FactionId) ? FactionCatalog.NameOf(pilot.FactionId) : pilot.FactionName,
                             Seed = string.IsNullOrEmpty(pilot.PaintedKey) ? pilot.Id : pilot.PaintedKey,
-                            Scene = SceneOf(pilot.PaintedKey, pilot.Vision()),
+                            Scene = scenes && scenes.TryGetFor(pilot, out var worn) ? worn : null,
                         });
                     }
                     // Lowest morale first; the crew's order inside a morale (List.Sort is not stable, so the index decides).

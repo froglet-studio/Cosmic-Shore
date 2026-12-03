@@ -5252,6 +5252,41 @@
    "literal": "Color.white",
    "bucket": "FALLBACK",
    "why": "entry tint default (set by the shader feeder)"
+  },
+  {
+   "file": "Assets/_Scripts/UI/Modals/PasswordSignInWindow.cs",
+   "line": 347,
+   "literal": "new Color(1f, 1f, 1f, 0f)",
+   "bucket": "INERT",
+   "why": "alpha-0 initial/hidden state; RGB replaced when shown"
+  },
+  {
+   "file": "Assets/_Scripts/UI/Modals/PasswordSignInWindow.cs",
+   "line": 348,
+   "literal": "Color.white",
+   "bucket": "INERT",
+   "why": "ColorBlock multiplier (ColorTint state): white = identity, grey = darken, alpha = fade; the Graphic's own colour carries the hue"
+  },
+  {
+   "file": "Assets/_Scripts/UI/Modals/PasswordSignInWindow.cs",
+   "line": 349,
+   "literal": "Color.white",
+   "bucket": "INERT",
+   "why": "ColorBlock multiplier (ColorTint state): white = identity, grey = darken, alpha = fade; the Graphic's own colour carries the hue"
+  },
+  {
+   "file": "Assets/_Scripts/UI/Modals/PasswordSignInWindow.cs",
+   "line": 350,
+   "literal": "new Color(0.7f, 0.7f, 0.7f, 1f)",
+   "bucket": "INERT",
+   "why": "ColorBlock multiplier (ColorTint state): white = identity, grey = darken, alpha = fade; the Graphic's own colour carries the hue"
+  },
+  {
+   "file": "Assets/_Scripts/UI/Modals/PasswordSignInWindow.cs",
+   "line": 351,
+   "literal": "new Color(1f, 1f, 1f, 0.25f)",
+   "bucket": "INERT",
+   "why": "ColorBlock multiplier (ColorTint state): white = identity, grey = darken, alpha = fade; the Graphic's own colour carries the hue"
   }
  ],
  "fields": [

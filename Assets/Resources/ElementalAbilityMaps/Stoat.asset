@@ -38,8 +38,8 @@ MonoBehaviour:
     AbilityDescription: 'Passive speed. While your swing''s black hole is up your flight clock warps and you
       fly faster: half of it from the press, all of it and 15% more while the swing turns you,
       and the swing''s warp kept as momentum after it lets you go, fading over 6 s. Time is
-      rate - one dial, the Stoat''s warp: x2.7 at rest -> x5.6 at level 10 (StoatDipoleConfigSO.boost
-      x StoatSlingConfigSO.catchWarpShare).'
+      rate - one dial, the Stoat''s warp: x2.7 at rest -> x3.4 at level 10, before the swing''s
+      15% (1 + (StoatDipoleConfigSO.boost - 1) x StoatSlingConfigSO.catchWarpShare).'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4

@@ -42,6 +42,7 @@ build() {   # $1 = course source, $2 = output name
   for f in "$ROOT/Tools/Build/race_course_source_harness/UnityMath.cs" "$HERE/ShimExtra.cs" "$HERE/NUnitShim.cs" \
     "$HERE/Runner.cs" "$HERE/RaceReplica.cs" \
     "$A/Data/Enums/PrismKind.cs" "$A/Controller/Arcade/Racing/RaceCourseGeometry.cs" \
+    "$A/Utility/Foundation/MathfNoAlloc.cs" \
     "$A/Controller/AI/NoseLeadSteering.cs" "${PLAN:-$A/Controller/Arcade/Thornline/ThornlineAIPlan.cs}" \
     "$1" "$A/Tests/Editor/ThornlineCourseTests.cs" "$A/Tests/Editor/ThornlineAIPlanTests.cs"     "$A/Controller/Arcade/Spearline/SpearlineSeals.cs" "$A/Controller/Arcade/Spearline/SpearlineRuins.cs"     "${RUINS:-$A/Controller/Arcade/Thornline/ThornlineRuins.cs}" "$A/Tests/Editor/ThornlineRuinsTests.cs"; do
     printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"

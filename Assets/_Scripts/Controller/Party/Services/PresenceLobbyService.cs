@@ -326,9 +326,10 @@ namespace CosmicShore.Gameplay
                 // failed every ~22 s for nine minutes on 2026-10-30): StaleLobbyMembership clears it and joins again.
                 var joined = await StaleLobbyMembership.JoinAsync(_policy, canonicalId,
                     () => _policy.ExecuteAsync($"presence:join:{canonicalId}",
-                        async () => await _multiplayerService.JoinSessionByIdAsync(
-                            canonicalId,
-                            new JoinSessionOptions { PlayerProperties = BuildLocalPlayerProperties() }).AsMainThread()),
+                        () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                            async () => await _multiplayerService.JoinSessionByIdAsync(
+                                canonicalId,
+                                new JoinSessionOptions { PlayerProperties = BuildLocalPlayerProperties() }).AsMainThread())),
                     leaveOnFailure: false, tag: "PresenceLobbyService");
 
                 await DeleteOwnLobbyQuietlyAsync();   // releases the previous _activeLobby
@@ -537,9 +538,10 @@ namespace CosmicShore.Gameplay
                     // The previous Play's membership (Stop without a leave) is cleared and the join made again.
                     var joined = await StaleLobbyMembership.JoinAsync(_policy, session.Id,
                         () => _policy.ExecuteAsync($"presence:join:{session.Id}",
-                            async () => await _multiplayerService.JoinSessionByIdAsync(
-                                session.Id,
-                                new JoinSessionOptions { PlayerProperties = BuildLocalPlayerProperties() }).AsMainThread()),
+                            () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                                async () => await _multiplayerService.JoinSessionByIdAsync(
+                                    session.Id,
+                                    new JoinSessionOptions { PlayerProperties = BuildLocalPlayerProperties() }).AsMainThread())),
                         leaveOnFailure: false, tag: "PresenceLobbyService");
                     CSDebug.LogVerbose(CSLogChannel.Party,
                         $"[PresenceLobbyService] Joined existing presence lobby {joined.Id} (capacity {maxPlayers}) in " +
@@ -575,7 +577,8 @@ namespace CosmicShore.Gameplay
                 };
 
                 SetActiveLobby(await _policy.ExecuteAsync("presence:create",
-                    async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread()));
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread())));
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PresenceLobbyService] Created presence lobby {_activeLobby.Id}.");
             }
             catch (Exception e)

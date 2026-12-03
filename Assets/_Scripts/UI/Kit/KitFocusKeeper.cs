@@ -21,6 +21,8 @@ namespace CosmicShore.UI
         // can be told apart from "nothing was selected".
         private GameObject _last;
 
+        static readonly System.Collections.Generic.List<Selectable> s_selectables = new();
+
         private void OnDisable() => _last = null;
 
         private void LateUpdate()
@@ -40,12 +42,19 @@ namespace CosmicShore.UI
             _last = null;
             if (!destroyed) return;
 
-            foreach (var s in GetComponentsInChildren<Selectable>(false))
+            // Reused list (same children, same order as the array overload). Cleared after use so
+            // it never pins destroyed rows (perf hunt 2026-12-01).
+            GetComponentsInChildren(false, s_selectables);
+            GameObject pick = null;
+            for (int i = 0; i < s_selectables.Count; i++)
             {
+                var s = s_selectables[i];
                 if (!s.IsInteractable() || s.navigation.mode == Navigation.Mode.None) continue;
-                events.SetSelectedGameObject(s.gameObject);
-                return;
+                pick = s.gameObject;
+                break;
             }
+            s_selectables.Clear();
+            if (pick) events.SetSelectedGameObject(pick);
         }
     }
 }

@@ -47,7 +47,7 @@ https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9.
 
 ## On screen
 
-Frogma Rev 157 (MENU_REDESIGN_B 253), picked by Shombith 2026-12-01: A's strip, B's race map, orders and the standings
+Frogma Rev 157 (MENU_REDESIGN_B 263), picked by Shombith 2026-12-01: A's strip, B's race map, orders and the standings
 down the left; the map confirmed on the plan page and stood on its side in the game ("this in the game should be
 vertical ... showing the whole map ... showing where we are and all these can be slidden off"). `VoyageRaceHud`:
 
