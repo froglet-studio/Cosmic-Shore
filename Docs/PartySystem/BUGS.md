@@ -62,6 +62,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
 | B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
 | B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
+| B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3161,3 +3162,47 @@ wait covers the last write in flight for round trips 0-0.85 s; its bounds; and b
 **Hand test:** two machines (or two editors), host + guest, three launches and three returns to the menu, and one
 Play Again. Expect: the host's log has no `[Deferred OnSpawn]` line; the load report of each launch has the
 "Guest vessels' last writes landing" wait (about 0.3-1 s); the guest flies normally until the splash.
+## B54 - a read of ours in the same second as one of the SDK's own lobby reads (2026-12-03, fixed, not played; B31 family)
+
+**Seen in:** `belac+yskha-20261201_224501` (2026-12-02; Caleb hosting, Yash the guest, both on `bleeding-edge`
+`9df939b50c`). Host, +2070.9 s: `[HostConnectionService] Party session refresh rate-limited - backing off`, 10.4 s
+after the guest left (`clientLeft 1` at +2060.5 s); the host backed off and the next read went through. The guest's
+record also counts one (`rateLimited 1`). One each in 75 minutes; the B31 pacing otherwise held (922 and 605 reads).
+
+**Symptom:** one refused party read; the host backs off 3 s. Nothing visible, but each one is a read that did not
+happen, and four players make four times the reads.
+
+**Root cause:** `LobbyReadPacer` spaces every lobby GET of OURS and, since 2026-12-01, the read the SDK makes inside a
+session create or join. Two reads of the Sessions SDK (2.3.3) still went out beside it, on the same one-GET-a-second
+budget per player:
+1. `SessionManager.RegisterSession` schedules `session.RefreshAsync()` **2 s after** every create or join returns.
+   The pacer released the slot 1.05 s after the call, so a read of ours from 1.05 s to 3 s after it shared that
+   second.
+2. A pushed change whose version is not the next one makes the SDK read the lobby before it applies the change
+   (`LobbyChannel`), at any time, for every session we hold.
+
+The host made no create or join near +2070.9 s, so its 429 was case 2: the guest was re-hosting then (its own Relay
+host came up at +2070.6 s, `party HostingParty->InParty` at +2071.9 s) and republished its presence, which reached the
+host as pushes to the presence lobby. Which SDK read it was is not in the log (the reads are on a verbose channel); a
+refused read's warning now names how long ago the SDK last did something that reads a lobby.
+
+**Fix:**
+- a create or join that returns a session reserves the read slot for the SDK's refresh 2 s later
+  (`SDK_REFRESH_AFTER_CALL_SECONDS`): our next read goes no sooner than 3.05 s after the call (a refused call
+  registers nothing, so it keeps 1.05 s);
+- every `ISession.Changed` of the presence lobby (`PresencePushChannel`) and the party session
+  (`PartySessionService`) claims the slot (`LobbyReadPacer.NoteSdkSessionChanged`): the SDK's re-read ends in
+  `Changed`, and a read of ours waits a second after it. `Changed` is raised from the SDK's continuation, so it only
+  sets a flag; the main thread claims it the next time it asks for a turn;
+- both rate-limit warnings of the refresh say `(last SDK lobby activity N.Ns ago)`.
+
+**Cost:** the first read after a create or join waits up to 3.05 s instead of 1.05 s (the joined-party write a guest
+makes right after its join, which reads first, included). A read right after a push waits up to 1.05 s.
+
+**Held by** `PartyRefreshRecoveryTests`: `ReadPacer_NoReadOfOursSharesTheSdksRefreshTwoSecondsAfterAJoin`,
+`ReadPacer_ASessionChangeClaimsTheReadSlot_FromAnyThread`, `EverySessionWeRead_TellsThePacerWhenItChanges` (a source
+gate on both services), and the two pacer tests updated for the reservation. Run under Unity's Mono through a
+reflection runner (12 pass); with both fixes switched off, four fail (negative control, 2026-12-03).
+
+**Hand test:** START_HERE §5.2 row 8 (idle 5 min in the menu, two players), then a guest leaves and re-hosts and joins
+again. Expect `429s 0` on both in `net_logs.py show`; if one appears, its warning names the SDK activity next to it.
