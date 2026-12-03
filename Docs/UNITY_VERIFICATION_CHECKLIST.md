@@ -29448,3 +29448,26 @@ another checkout (same contacts as the old loop; 3-102x faster a pass). Not run:
   Release), `PrismBoxPass.Candidates / .Boxes / .Narrow` named under it; p95 frame under 12.5 ms (80 fps).
 - [ ] Prisms in a hole still collide and are eaten the same (a body running into a trail prism takes it into the
   hole; shielded ones bounce), Toybox Stoat and Regatta too.
+
+## B55: a Rejoin or Join pressed while the boot's session create runs (2026-12-03, claude/rejoin-race-b55)
+
+Not run in the editor, and not on two PCs. Verified outside Unity only: a Roslyn compile of Assembly-CSharp and
+Assembly-CSharp-Editor from this commit (0 errors) and the 28 pure `PartyJoinGateTests` cases. Changed:
+`PartyJoinTurns` and `PartyJoinGate` (new), `PartyStateMachine`, `HostConnectionService` (the three joins,
+`EnsurePartySessionAsync`), `PartyInviteController`, `NetworkTransitionService.WaitForClientConnectionAsync`.
+Full entry: `Docs/PartySystem/BUGS.md` B55.
+
+Before the two-PC test, on every PC: the same commit, and FrogletTools > Toolbox > Logging with `Party`,
+`NetworkFlow`, `Boot` and `ArcadeMatch` on. If the screens ever disagree: `net dump` in the F7 console and one
+screenshot of the party panel on each PC, before anyone stops Play.
+
+- [ ] EditMode `PartyJoinGateTests`: all 36 pass (8 of them drive a real `PartyStateMachine` and have never run).
+- [ ] EditMode `PartyInviteSystemTests`, `PartyRecoveryTests`, `PartyRefreshRecoveryTests`, `BootMenuBeforeRelayTests`, `OfflineSessionTests`: as before this change.
+- [ ] **The repro (Yash with Caleb, Will as the third pilot).** Caleb hosts; Yash and Will join; Caleb launches a match. Yash stops Play mid-match, presses Play, and presses **Rejoin** the moment Home offers it (within a second or two of the menu appearing). Expect one of two results, never anything else: the failed-join toast with Yash still on his own Home (his log: `refused rejoin: party layer HostingParty`), and the Rejoin offered again a few seconds later; or a real rejoin (Caleb's log: `clientApproved <id> rejoin`, then `seatReclaimed`). Yash never shows as a host with Caleb under him, and Caleb's party never lists a Yash who is not flying.
+- [ ] Same repro, pressing Rejoin again when it is offered the second time: Yash is back in the match in his old seat, or, if the match has moved to another game, bounces to Home with the failed-join toast. No log has `Illegal transition`.
+- [ ] After any failed Rejoin above, Will leaves and joins Caleb again: he joins on the first try, with no "already a member".
+- [ ] **Join right after boot.** Yash presses Play and, as soon as the friends list shows Caleb, presses Join on him. Either the toast (too early) or a real join; pressing again a few seconds later joins. Caleb's roster shows Yash once.
+- [ ] **A join while an invite of ours is out.** Yash invites Will, then presses Join on Caleb before Will answers: Yash joins Caleb as before this change (`party Inviting->JoiningParty`).
+- [ ] **Invite accept and Spectate, the ordinary case.** Caleb invites Yash from a settled menu; Yash accepts and is seated. Yash spectates a match of Caleb's and leaves it. Both exactly as before.
+- [ ] **Own Relay never came up.** With Yash's boot showing the manual Relay retry (offline Relay or a blocked region), Caleb invites him: Accept still seats him in Caleb's party.
+- [ ] A clean session's log has no `createStoodDown` and no `joinNotLanded`. If either appears, send the log: it is the second lock catching something.
