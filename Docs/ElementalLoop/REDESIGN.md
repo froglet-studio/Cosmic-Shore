@@ -278,6 +278,7 @@ everything ran by hand on one 4-core box. The polished five: 73.5 s card and 64.
 | C. B, with Time raising the carry cap (5.5x at L5) | B + Time | 99.4 s L5 | 1.54x | not run |
 | D. B, with the carry held only within 25° of the tunnel's exit heading | B + 1 field | not run | - | screen 262.3 s |
 | E. B, with an AI that drops the carry while its target is more than 30° off its nose | B + AI | screen 134.4 s | about 1.8x | screen 151.3 s, 0 DNF |
+| E at 15° | B + AI | not run | - | screen 127.7 s, 0 DNF (I1 94 s, I4 194 s) |
 
 How the carry cap and bleed shape B (Ref1-Ref4 screens, exit × 3, shipped tube unless noted; the shipped kit is 282.6 s):
 
@@ -306,8 +307,8 @@ barely matter between 2.5 and 3.
   250 u/s and digging new tunnels in the wrong direction.
 - **Making B turn is the open problem.**
   - D (the carry ends when the hull turns off its exit line) barely helps.
-  - E (an AI that brakes whenever its target is off its nose) rescues Warpline to 151 s with 0 DNF, but it costs
-    Regatta (134 s).
+  - E (an AI that brakes whenever its target is off its nose) rescues Warpline to 151 s at 30° and 128 s at 15°,
+    with 0 DNF, but at 30° it costs Regatta (134 s).
   - So the brake has to know whether the ring can be made at this speed (its turn radius against the distance to the
     ring), not just its angle.
 - **More speed is worse while the AI cannot brake.** A cap at or above 6x, or C (Time raising the cap), is slower.
