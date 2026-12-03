@@ -128,7 +128,12 @@ namespace CosmicShore.Gameplay
             if (!_carrying) return;
             float cone = wormhole ? wormhole.ExitCarryConeDegrees : 0f;
             if (speed <= CruiseSpeed + 0.5f) { _carrying = false; return; }
-            if (cone <= 0f || Vector3.Angle(transform.forward, _carryHeading) <= cone) return;
+            bool offLine = cone > 0f && Vector3.Angle(transform.forward, _carryHeading) > cone;
+            float brake = wormhole ? wormhole.AiCarryBrakeDegrees : 0f;
+            var ai = VesselStatus.AIPilot;
+            bool aiBrakes = brake > 0f && ai && VesselStatus.IsInitializedAsAI &&
+                            Vector3.Angle(transform.forward, ai.TargetPosition - transform.position) > brake;
+            if (!offLine && !aiBrakes) return;
             _carrying = false;
             SetSpeedTrackingRate(0f);   // off the line: back to the shipped ease toward cruise
         }

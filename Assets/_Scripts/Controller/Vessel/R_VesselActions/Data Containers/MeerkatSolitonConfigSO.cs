@@ -136,6 +136,9 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The carry holds only while the nose stays within this many degrees of the heading the tunnel threw it " +
                  "on; past it, the speed eases back to cruise as shipped. 0 = no cone (the carry bleeds on any heading).")]
         [SerializeField, Range(0f, 180f)] float exitCarryConeDegrees = 0f;
+        [Tooltip("AI only (a stand-in for a pilot who brakes): drop the carried speed while the AI's next target is more " +
+                 "than this many degrees off the nose. 0 = off.")]
+        [SerializeField, Range(0f, 180f)] float aiCarryBrakeDegrees = 0f;
 
         [Header("Kit · Charge, Sentinel mode (the artifact's Kit > Sentinel)")]
         [Tooltip("Sentinels at once")]
@@ -220,6 +223,7 @@ namespace CosmicShore.ScriptableObjects
         public float ExitCarryCap => exitCarryCap;
         public float ExitBleedRate => exitBleedRate;
         public float ExitCarryConeDegrees => exitCarryConeDegrees;
+        public float AiCarryBrakeDegrees => aiCarryBrakeDegrees;
         public int SentinelPool => sentinelPool;
         public int SentinelPoolL5 => sentinelPoolL5;
         public float GuardShare => guardShare;

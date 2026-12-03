@@ -212,6 +212,7 @@ namespace CosmicShore.Gameplay
         public float ExitCarryCap => config ? config.ExitCarryCap : 0f;
         public float ExitBleedRate => config ? config.ExitBleedRate : 0f;
         public float ExitCarryConeDegrees => config ? config.ExitCarryConeDegrees : 0f;
+        public float AiCarryBrakeDegrees => config ? config.AiCarryBrakeDegrees : 0f;
         /// <summary>The reticle's growth, 0..1 (RT forms from <see cref="SolitonTunnelShapeMath.FormableEmerge"/>); 0 riding.</summary>
         public float Ready01 => _retLive ? _retEmerge : 0f;
         /// <summary>True while RT would form a tunnel.</summary>
