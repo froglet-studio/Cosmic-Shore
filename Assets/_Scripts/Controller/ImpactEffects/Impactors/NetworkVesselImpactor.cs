@@ -317,6 +317,11 @@ namespace CosmicShore.Gameplay
         {
             // The decider extended its own copy when it admitted the hit.
             if (NetworkManager != null && NetworkManager.LocalClientId == decidedBy) return;
+            // Same rule as the crystal pickups above: a joining client can hold this hull before its
+            // pilot is paired, and the silence window is keyed by that pilot's name and domain, so
+            // it would be recorded under "No-name" in the Jade fallback (Bug Ledger E-6e925c3b8b,
+            // a client 3 s into a party match).
+            if (!vesselImpactor.IsInitializedForImpact) return;
             var status = VesselStatusHere;
             if (status != null) VesselSilence.ExtendBy(status, addSeconds);
         }
