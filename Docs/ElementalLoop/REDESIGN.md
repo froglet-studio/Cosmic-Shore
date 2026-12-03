@@ -269,7 +269,7 @@ everything ran by hand on one 4-core box. The polished five: 73.5 s card and 64.
 
 | Option (what changes) | Kind | Regatta | vs the five | Warpline I1-I4 |
 |---|---|---|---|---|
-| Shipped kit | - | 300.1 s card (1 DNF), 256.2 s L5 | 4.08x / 3.96x | 102.7 s (I1, I3, I4) |
+| Shipped kit | - | 300.1 s card (1 DNF), 256.2 s L5 | 4.08x / 3.96x | 102.5 s (I2 rerun alone: 116 / 87 s) |
 | **A. A faster throat**: tube ceiling 119 -> 240 / 360 u/s (push 25 -> 120 / 180, floor 60) | `SolitonTunnel.asset` numbers only | screen 212.5 / 201.2 s (shipped 282.6) | about 2.7x | not run |
 | A + exit × 3 (the cap follows it to 3x cruise) | numbers only | screen 178.0 s | about 2.4x | not run |
 | Exit × 2 / × 3 alone | numbers only | screen 258.1 / 220.9 s | 3.5x / 3.0x | not run |
@@ -325,7 +325,7 @@ two things first:
    - For a person, a kit decision for Garrett. Candidates: X (the stance, today a hold) drops the carry; releasing RT
      drops it; or a bent tunnel, which already throws you on the heading you aimed, keeps it and nothing else does.
    - For the AI, a turn-radius-aware brake trained in Warpline. That is loop step 3, which must hold Warpline within its
-     shipped 103 s.
+     shipped 102 s.
 2. **Then a re-fit of the cap**, currently 4.5x and probably 4-5x once the AI brakes, against the 1.10x bar at the card
    and at L5, with 15 seeds.
 

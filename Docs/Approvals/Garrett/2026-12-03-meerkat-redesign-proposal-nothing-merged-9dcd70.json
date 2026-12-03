@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-03-meerkat-redesign-proposal-nothing-merged-9dcd70",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T05:08:53+00:00",
+  "area": "the Meerkat kit and the redesign list (REDESIGN.md)",
+  "summary": "Meerkat redesign PROPOSAL (nothing merged into the kit): 'carry the slingshot' (leave a tunnel at 3x the slide speed, keep up to 4.5x cruise, bleed 25 u/s each second) takes Regatta from 4.0x to 1.30x card / 1.33x L5, but breaks Warpline until the hull has a brake; a faster tube alone stops near 2.7x. Your calls: the direction, what a person presses to shed carried speed, and what Time does",
+  "why": "Your 2026-11-18 flag (4.0x slower in Regatta); options measured with the real Regatta judge and Warpline I1-I4, REDESIGN.md § Meerkat redesign",
+  "branch": "claude/meerkat-redesign-proposal",
+  "lane": "meerkat",
+  "commit": "69bb5f491",
+  "paths": [
+    "Docs/ElementalLoop/REDESIGN.md"
+  ],
+  "loop": {
+    "vessels": [
+      "Meerkat"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "1"
+  }
+}
