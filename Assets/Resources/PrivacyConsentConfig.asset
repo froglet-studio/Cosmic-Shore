@@ -17,6 +17,7 @@ MonoBehaviour:
   ageBody: What year were you born?
   consentTitle: Help us improve Cosmic Shore
   consentBody: "We'd like to collect anonymous gameplay data - which modes you play, how long you fly, and how the game performs - to work out what to fix and what to build next.\n\nThis is processed by Unity Gaming Services and by Froglet's own analytics server. It includes your player ID, your display name and the country you connect from (worked out from your connection, which is not stored). It is never sold, and never used for advertising.\n\nYou can change this any time in Settings."
+  webConsentBody: "We'd like to collect anonymous gameplay data - which modes you play, how long you fly, and how the game performs - to work out what to fix and what to build next.\n\nIn the browser this goes only to Froglet's own analytics server. You are not signed in, so it is tied to a random ID made for this browser, with the pilot name shown in the game and the country you connect from (worked out from your connection, which is not stored). It is never sold, and never used for advertising.\n\nYou can change this any time in Settings."
   acceptLabel: I agree
   declineLabel: No thanks
   continueLabel: Continue
