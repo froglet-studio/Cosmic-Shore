@@ -1615,6 +1615,85 @@ def errors(agg_path, build="release", days=90, play="all", era=None, device="all
     return out
 
 
+SIGNIN_NOTES = [
+    "a sign-in is a signed_in event: Cosmic Shore builds after 2026-12-02 send one each time a player signs in (at "
+    "launch, and again when they switch account), naming the identity provider and the kind of account; the browser "
+    "Toybox has no account, so it sends one per visit as browser; Tumult's web version sends one when a page opens "
+    "with a session, a guest account is made, or a player signs in or links Google, Discord or email",
+    "players are counted once each in the range; a player who signed in two ways counts under both",
+    "country comes from the sender's IP at ingest (the IP is never stored); unknown when it could not be read",
+    "every player in the range is counted by device and country from any event, so those two charts go back before "
+    "sign-ins were sent; Not recorded in the account split is the players of the range no sign-in arrived from",
+]
+
+
+def signins(agg_path, build="release", days=90, play="all", era=None, device="all"):
+    """Sign-ins page (Shombith, 2026-12-02: "how much user logged in from what device and which identity provider they
+    used ... location and share between guest accounts and username accounts"): signed_in by day, account type,
+    identity provider, device and country, and every player of the range by device and country."""
+    sc = Scope(build, days, "all", era, device=device)
+    db = _open(agg_path)
+    base = {"build": build, "days": days, "play": play, **sc.describe(), "notes": SIGNIN_NOTES,
+            "unfiltered": ["page"] if play != "all" else []}
+    if db is None:
+        return {**base, "empty": True}
+    w, a = sc.where(play=False)
+
+    def rows(col):
+        return [dict(r) for r in db.execute(
+            f"SELECT {col} AS key, SUM(sign_ins) AS sign_ins FROM sign_ins WHERE {w} GROUP BY 1 "
+            f"ORDER BY sign_ins DESC LIMIT 40", a)]
+
+    def players(dim):
+        table, dx = sc.counted("player_counts")
+        marks = ",".join("?" * len(sc.pc_builds)) or "NULL"
+        return dict(db.execute(
+            f"SELECT key, SUM(players) FROM {table} WHERE span=? AND source=? AND dim=? AND build_kind IN ({marks}){dx} "
+            f"GROUP BY key", (sc.span_none, sc.source, dim, *sc.pc_builds)).fetchall())
+
+    def with_players(found, dim):
+        counted = players(dim)
+        for r in found:
+            r["players"] = counted.get(r["key"], 0)
+        return found
+
+    def everyone(dim):
+        return sorted(({"key": k, "players": v} for k, v in players(dim).items() if v), key=lambda r: -r["players"])
+
+    total = db.execute("SELECT COALESCE(SUM(sign_ins), 0) FROM sign_ins WHERE " + w, a).fetchone()[0]
+    accounts = with_players(rows("account_type"), "account_type")
+    all_players = _player_count(db, sc)
+    signed = _player_count(db, sc, "signin", "any")
+    split = [{"key": r["key"], "players": r["players"]} for r in accounts if r["players"]]
+    # the players of the range no sign-in arrived from (older builds, or a session that never signed in)
+    missing = max(0, all_players - signed)
+    if missing:
+        split.append({"key": "not_recorded", "players": missing})
+    by_day = {}
+    for d, kind, n in db.execute("SELECT day, account_type, SUM(sign_ins) FROM sign_ins WHERE " + w + " GROUP BY 1, 2", a):
+        by_day.setdefault(d, {})[kind] = n
+    kinds = sorted({k for v in by_day.values() for k in v})
+    per_day = [{"day": d, **{k: by_day.get(d, {}).get(k, 0) for k in kinds}} for d in _range_days(sc)]
+    guest = sum(r["players"] for r in split if r["key"] == "guest")
+    named = sum(r["players"] for r in split if r["key"] in ("username", "account", "platform"))
+    out = {**base, "built_ms": _built_ms(db),
+           "tiles": {"sign_ins": total, "players_signed_in": signed, "players": all_players,
+                     "guest_pct": _pct(guest, guest + named) if guest + named else None,
+                     "account_pct": _pct(named, guest + named) if guest + named else None},
+           "kinds": kinds, "per_day": per_day, "account_split": split,
+           "by_account_type": accounts,
+           "by_provider": with_players(rows("provider"), "signin_provider"),
+           "by_device": rows("device"), "by_country": rows("country"), "by_how": rows("how"),
+           "by_platform": rows("platform"), "by_build": [dict(r) for r in db.execute(
+               "SELECT build_kind AS key, SUM(sign_ins) AS sign_ins FROM sign_ins WHERE "
+               + sc.with_builds(BUILD_KINDS).where(play=False)[0] + " GROUP BY 1 ORDER BY 2 DESC",
+               sc.with_builds(BUILD_KINDS).where(play=False)[1])],
+           "players_by_device": everyone("device"), "players_by_country": everyone("country"),
+           "history": {"first_signin_day": db.execute("SELECT MIN(day) FROM sign_ins").fetchone()[0]}}
+    db.close()
+    return out
+
+
 def digest_facts(agg_path):
     """The aggregates Claude's overnight read is written from: totals, last 7 days against the 7 before, health.
     Numbers only, no ids of any kind (match ids included)."""

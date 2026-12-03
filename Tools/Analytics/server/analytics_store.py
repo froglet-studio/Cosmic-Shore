@@ -412,6 +412,18 @@ CREATE TABLE client_errors(      -- client_exception per day; NO message text, o
 CREATE TABLE client_error_signatures(  -- each (type, frame, hash) ever: when it was first and last seen
     exception_type TEXT, top_frame TEXT, message_hash TEXT, first_day TEXT, last_day TEXT, events INTEGER
 );
+CREATE TABLE sign_ins(           -- signed_in per day (Cosmic Shore builds after 2026-12-02, Tumult's web version); NO player id
+    day TEXT, build_kind TEXT, imported INTEGER, platform TEXT,
+    device TEXT,                 -- as plays.device
+    country TEXT,                -- two letters, from the sender's IP at ingest (the IP is never stored)
+    provider TEXT,               -- the identity provider: anonymous | username | steam | apple_game_center |
+                                 -- google_play_games | none (the browser Toybox: no account); Tumult: guest | google |
+                                 -- discord | email
+    account_type TEXT,           -- guest | username | platform | browser (Cosmic Shore); guest | account (Tumult)
+    how TEXT,                    -- launch | switch (Cosmic Shore); session | new_guest | signed_in | linked (Tumult)
+    sign_ins INTEGER,            -- signed_in rows
+    players INTEGER              -- players that day in this row
+);
 CREATE TABLE daily_events(       -- rows received per day, build, event, source (imported 1 = PostHog history) and device
     day TEXT, build_kind TEXT, event TEXT, rows INTEGER, near_dup_rows INTEGER, players INTEGER, imported INTEGER,
     device TEXT                  -- as plays.device; players is distinct within the row (day, build, event, source, device)
@@ -473,6 +485,7 @@ CREATE TABLE player_counts(      -- distinct players per span, counted once each
                                  -- | element | setup (the match setup) | freestyle/'entered' (entered the Toybox)
                                  -- | freestyle_vessel (a vessel flown there) | ai_difficulty (from game_completed)
                                  -- | error/'any' and error_frame (sent a client_exception; its top frame)
+                                 -- | signin/'any', signin_provider and account_type (from signed_in: how they signed in)
     players INTEGER,             -- players active in the span with that key (a player on two platforms counts in both)
     new_players INTEGER          -- of those, players whose first day (in this source) falls inside the span
 );
@@ -1775,6 +1788,7 @@ class Store:
         _rebuild_invites(reader, out, starts, seen_any)
         _rebuild_frustration(reader, out, seen_any)
         _rebuild_errors(reader, out)
+        _rebuild_sign_ins(reader, out)
         out.execute("INSERT INTO meta VALUES('new_events', ?)", (json.dumps(new_event_health(reader)),))
         out.executemany("INSERT INTO rejects VALUES(?,?,?,?)",
                         reader.execute("SELECT day, reason, event, count FROM rejects").fetchall())
@@ -2166,6 +2180,13 @@ def _rebuild_spans(reader, out, starts, eras, table=None, difficulty=None):
             "SELECT distinct_id, build_kind, day, received_ms = ts_ms, json_extract(props, '$.top_frame'), "
             "COALESCE(device, 'other') FROM events WHERE event = 'client_exception' AND near_dup = 0"):
         mark(player, device, build, day, flag, (("error", "any"), ("error_frame", _label(frame, 160) or "unknown")))
+    # signed_in: which identity provider and which kind of account (the Sign-ins page's players)
+    for player, build, day, flag, provider, account, device in reader.execute(
+            "SELECT distinct_id, build_kind, day, received_ms = ts_ms, json_extract(props, '$.provider'), "
+            "json_extract(props, '$.account_type'), COALESCE(device, 'other') FROM events "
+            "WHERE event = 'signed_in' AND near_dup = 0"):
+        mark(player, device, build, day, flag, (("signin", "any"), ("signin_provider", _label(provider) or "unknown"),
+                                                ("account_type", _label(account) or "unknown")))
     # Freestyle (the Toybox): who entered it, and which vessels they flew there (entered in, ended in, switched to)
     for player, build, day, flag, event, vessel, from_vessel, device in reader.execute(
             "SELECT distinct_id, build_kind, day, received_ms = ts_ms, event, json_extract(props, '$.vessel_class'), "
@@ -2305,7 +2326,7 @@ FRUSTRATION_QUIT_MS = 3600 * 1000       # a quit within 1 h of a repeated_game_f
 NEW_EVENTS = (("session_started", None), ("session_ended", "session_id"), ("game_completed", "score"),
               ("game_completed", "ai_difficulty"), ("match_abandoned", None), ("client_exception", None),
               ("party_invite_sent", "invite_id"), ("party_invite_received", "invite_id"), ("party_joined", "invite_id"),
-              ("party_joined", "inviter_id"))
+              ("party_joined", "inviter_id"), ("signed_in", None))
 
 
 def _days_after(day, n):
@@ -2464,6 +2485,23 @@ def _rebuild_errors(reader, out):
                     [k[:-1] + (v[0], v[1], len(players[k]), k[-1]) for k, v in sorted(rows.items())])
     out.executemany("INSERT INTO client_error_signatures VALUES(?,?,?,?,?,?)",
                     [k + tuple(v) for k, v in sorted(sigs.items())])
+
+
+def _rebuild_sign_ins(reader, out):
+    """sign_ins from signed_in: per day, build, device, country, identity provider and account type, the sign-ins and
+    the players (counts only; nothing written carries a player id)."""
+    rows, players = {}, {}
+    for player, day, build, imported, platform, country, device, raw in reader.execute(
+            "SELECT distinct_id, day, build_kind, received_ms = ts_ms, platform, country, COALESCE(device, 'other'), props "
+            "FROM events WHERE event = 'signed_in' AND near_dup = 0 ORDER BY ts_ms"):
+        props = json.loads(raw)
+        key = (day, build, imported, platform or "unknown", device, country or "unknown",
+               _label(props.get("provider")) or "unknown", _label(props.get("account_type")) or "unknown",
+               _label(props.get("how")) or "unknown")
+        _add(rows, key, 1)
+        players.setdefault(key, set()).add(player)
+    out.executemany("INSERT INTO sign_ins VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                    [k + (v[0], len(players[k])) for k, v in sorted(rows.items())])
 
 
 def new_event_health(reader):
