@@ -29011,3 +29011,16 @@ Bleeding-edge replaced the intensity tiers with game sets (Rev 147 A); the brows
 1. Windows / Editor: the Maelstrom launch panel's game sets, counts and Deal Again work exactly as on bleeding-edge.
 2. WebGL Toybox build, Maelstrom: only the sets with games show (All and Time). I1 lists 2 games, I2 4, I3 6, I4 8, all Time games;
    a run plays only those, and no game loads a scene the build does not have.
+
+## Browser build: no Theater text for players, and the privacy link lays out (2026-12-03)
+
+**Branch:** `claude/project-thread-tjqd2r` -> `webtoybox-development`. **Not compiled** (cloud session: the reference compile
+had no .NET runtime and no UGS packages). Live 0.3.0-web build showed "Theater: no .cstheater recordings in /idbfs/..." after a
+stray 8 press, and the consent panel's "Privacy policy" link was laid out 0 wide, so it wrapped one letter per line down the
+panel's left edge.
+
+1. Compile (Editor, WebGL target). No errors in `TheaterGesture.cs` or `PrivacyConsentOverlay.cs`.
+2. Editor / Windows: 9 still records and 8 still plays back the Theater, as before.
+3. WebGL release build (Development Build off): press 8 and 9 in the menu and in a flight. Nothing appears on screen.
+4. First launch (or clear the consent in Settings): the consent panel shows "Privacy policy" as one underlined line under the
+   body text, with no column of letters on the left; clicking it opens the policy page.

@@ -544,6 +544,13 @@ namespace CosmicShore.UI
             tmp.characterSpacing = 4f;
             tmp.color = Tint(UIColorToken.ControlActive);
             tmp.alignment = TextAlignmentOptions.Left;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+
+            // The panel's column controls its children's widths without expanding them, and the
+            // stretched label inside contributes nothing to this rect's layout - so without a
+            // preferred width the link was laid out 0 wide and wrapped one letter per line down
+            // the panel's left edge (live web build, 2026-12-03). Size it to its own label.
+            element.preferredWidth = tmp.GetPreferredValues(label).x + 8f;
 
             var button = r.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
