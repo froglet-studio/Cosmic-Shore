@@ -802,10 +802,14 @@ namespace CosmicShore.Gameplay
         void RetireOldestWake(int count)
         {
             count = Mathf.Min(count, _wake.Count);
+            // ONE cut: the Trail re-indexes its survivors once, not once per retired prism (a corridor
+            // retiring thousands of wake prisms was O(count x wake) dictionary writes in one frame). It
+            // walks the Trail in step with _wake exactly as the per-prism calls did, and still raises
+            // OnOldestRemoved once per prism (perf hunt 2026-12-01).
+            if (count > 0) _wakeTrail?.RemoveOldest(count);
             for (int i = 0; i < count; i++)
             {
                 var prism = _wake[i];
-                _wakeTrail?.RemoveOldest();
                 // Already gone - the food web ate it, which is the whole point of the wake being
                 // ordinary mass. Consumed prisms stay ACTIVE with destroyed = true, so the
                 // aliveness test needs both (Docs/ECOSYSTEM.md - "a devoured prism never
@@ -814,7 +818,7 @@ namespace CosmicShore.Gameplay
                 prism.TargetScale = RetiredScale;
                 _wakeWithering.Add((prism, Time.time + WitherSeconds));
             }
-            // RemoveOldest above walks the Trail in step; the list is the authority on order.
+            // RemoveOldest(count) above walks the Trail in step; the list is the authority on order.
             _wake.RemoveRange(0, count);
         }
 

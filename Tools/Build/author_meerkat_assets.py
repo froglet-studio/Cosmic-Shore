@@ -165,7 +165,7 @@ def script_guid(name: str) -> str:
 # keeps the vessel's own keys.
 CONFIG_KEYS = ["reticleAhead", "bendMaxDegrees", "shaftMin", "shaftMax",
                "keyRampSeconds", "reticleDelaySeconds", "reticleGrowSeconds",
-               "reticleSmoothSeconds", "reticleIdleAlpha", "reticleWhite", "reticleNearLight", "aiWormhole", "aiStraightMinDistance",
+               "reticleSmoothSeconds", "reticleIdleAlpha", "reticleAlpha", "reticleWhite", "reticleNearLight", "aiWormhole", "aiStraightMinDistance",
                "aiBentMinDistance", "aiShapeSeconds", "aiNoise",
                # an omnicrystal's Soliton Network (MEERKAT.md section 7, the artifact's rounds 13-21)
                "omniOn", "omniCount",

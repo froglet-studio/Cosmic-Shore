@@ -58,14 +58,20 @@ const pilot = (over) => Object.assign({ id: "made_abc1", name: "Tessa Reedward",
   ] });
   assert.deepEqual(many.pilots.map((p) => p.callsign), ["VOLT", "DOE", "TALON", "HORNET", "FLUME"]);
   assert.equal(many.pilots[1].name, "R's pilot");
+  // the painting Tumult shows passes as a plain key; anything else is dropped
+  const art = clean({ linked: true, pilots: [pilot({ id: "made_x", callsign: "BANDIT", art: "SIPHON" }), pilot({ id: "made_y", callsign: "IVY", art: "<img>" }), pilot({ id: "made_z", callsign: "DOE" })] });
+  assert.deepEqual(art.pilots.map((p) => p.art), ["SIPHON", "", ""]);
   assert.deepEqual(clean({ linked: false }), { linked: false, pilots: [] });
   assert.deepEqual(clean(null), { linked: false, pilots: [] });
 
   // Tumult down, or the secret missing: not linked, so the game keeps the crew it has
   reply = { status: 503 };
-  assert.deepEqual(await run("ugs-ana"), { linked: false, pilots: [], reason: "unreachable" });
+  assert.deepEqual(await run("ugs-ana"), { linked: false, pilots: [], reason: "unreachable", detail: "Tumult answered 503" });
   const before = calls.length;
-  assert.equal((await run("ugs-ana", { getSecret: async () => { throw new Error("none"); } })).reason, "not_set_up");
+  const missing = await run("ugs-ana", { getSecret: async () => { throw new Error("none"); } });
+  assert.equal(missing.reason, "not_set_up");
+  assert.equal(missing.detail, "none", "the Secret Manager's own words reach the game");
+  assert.equal((await run("ugs-ana", { getSecret: async () => ({ value: "" }) })).detail, "empty secret");
   assert.equal(calls.length, before, "nothing is sent without the secret");
   console.log("tumult-pilots: all tests passed");
 })().catch((e) => {

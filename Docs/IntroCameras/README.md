@@ -9,7 +9,7 @@ approved all 35 intros on 2026-10-26 and asked for them to be shuffled within fa
 
 Shombith, 2026-12-02: an intro should show what the player has to do ("go through the omni crystals, collect 14"),
 and an arcade intro should teach the vessel's element. Every game on the Arcade and Arena lists except Maelstrom
-(no intro of its own, his call) now plays ITS OWN four-beat intro, about 9 s: 1 the set-up (title and "Squirrel
+(no intro of its own, his call) now plays ITS OWN four-beat intro, about 12 s (every intro lasts at least 5 s, `minimumSeconds`): 1 the set-up (title and "Squirrel
 Time training" / "Party game" / "Arena game"), 2 the thing you play with, 3 the vessel's verb, 4 how you win on a
 hero move. Each beat carries a **Callout** cue (`IntroCaptionSlot.Callout`) whose line is authored on the cue and
 drawn centred above the bottom bar in Aldrich. `IntroCameraLibrarySO.TryPick` plays a mode's own intro

@@ -1861,7 +1861,7 @@ namespace CosmicShore.Gameplay
                     // "429s 2" over a console of 69 refresh rate limits (Caleb's MPPM log, 2026-10-16).
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited);
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
-                    CSDebug.LogWarning("[HostConnectionService] Rate limited during refresh - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Rate limited during refresh - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                 }
                 else
                 {
@@ -2539,7 +2539,7 @@ namespace CosmicShore.Gameplay
                 else if (failure == UgsFailureClass.RateLimited)
                 {
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited); // see the presence refresh's catch
-                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
                     return;
                 }
