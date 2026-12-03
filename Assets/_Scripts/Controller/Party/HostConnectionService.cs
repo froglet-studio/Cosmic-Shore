@@ -1085,6 +1085,7 @@ namespace CosmicShore.Gameplay
 
         public async UniTask AcceptInviteAsync(PartyInviteData invite)
         {
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("AcceptInvite"); // B55: binding, before anything is touched
             // Mark resolved up-front so a re-opened FriendsListPanel doesn't
             // re-spawn a row for the invite the user just accepted.
             _lastInviteResolved = true;
@@ -1096,8 +1097,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                // Accepting moves us from browsing to actively connecting.
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 // The invite carries the host's REAL session id (eager per-user Relay), so the
                 // accept is one hop: leave our own session, join theirs. The old three-phase
@@ -1108,6 +1107,7 @@ namespace CosmicShore.Gameplay
                 if (string.IsNullOrEmpty(realSessionId))
                 {
                     CSDebug.LogError("[HostConnectionService] AcceptInvite ABORT - invite has no session ID. The host may not have a Relay session.");
+                    joinTurn.Dispose(); // B55: the join ends here; the recreate below is its own way out, not a create racing it
                     await EnsurePartySessionAsync(); // JoiningParty → HostingParty → InParty
                     return;
                 }
@@ -1207,6 +1207,7 @@ namespace CosmicShore.Gameplay
             if (_gameData != null && _gameData.IsOfflineSession)
                 throw new InvalidOperationException("Offline session - joining a party is unavailable.");
 
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("JoinPartyDirect"); // B55: binding, before any session is left
             // Any invite popup we were looking at is moot: we are leaving for a different party.
             _lastInviteResolved = true;
             _eventBus.RaiseInviteResolved();
@@ -1215,7 +1216,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 // Same ordering as AcceptInviteAsync, for the same reason: release our own host
                 // binding through the SDK BEFORE the client-start inside JoinByIdAsync.
@@ -1263,6 +1263,7 @@ namespace CosmicShore.Gameplay
             if (_gameData != null && _gameData.IsOfflineSession)
                 throw new InvalidOperationException("Offline session - spectating is unavailable.");
 
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("JoinAsSpectator"); // B55: binding, as in JoinPartyDirectAsync
             _lastInviteResolved = true;
             _eventBus.RaiseInviteResolved();
             connectionData.PartyFormedByInvite = false;
@@ -1270,7 +1271,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 await _partySessionService.LeaveAsync();
                 NetworkSceneObjectGuard.Sweep("before spectator session join (client start)");
@@ -1498,15 +1498,15 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Fast path - already hosting, no work to do.
-            if (IsHostingParty) return;
+            // Fast path - already hosting, no work to do. Or a join owns the party layer (B55, PartyJoinTurns).
+            if (IsHostingParty || _stateMachine.Turns.CreateStandsDown("at entry")) return;
 
             await _sessionCreationMutex.WaitAsync();
             try
             {
                 // Post-mutex double-check: catches the race where a concurrent
                 // caller reached IsHostingParty == true while we were waiting.
-                if (IsHostingParty) return;
+                if (IsHostingParty || !_stateMachine.Turns.TryBeginCreate("while session creation waited for its turn")) return;
 
                 // The entry check above is a snapshot. OfflineModeService sets the flag only after
                 // a party-layer reset and a profile load that can take seconds, so a call that
@@ -1558,6 +1558,7 @@ namespace CosmicShore.Gameplay
 
                 await _partySessionService.CreateAsync(connectionData.MaxPartySlots).AsMainThread();
 
+                if (!_stateMachine.Turns.CreateMayClaimHost()) return; // B55: a join began meanwhile; the flag and the roster are its
                 connectionData.IsPartyHost = true;
                 // Hosting a session of one's own is, by definition, not spectating anybody's.
                 connectionData.IsSpectating = false;
@@ -1578,6 +1579,7 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
+                _stateMachine.Turns.EndCreate();
                 _sessionCreationMutex.Release();
             }
         }
@@ -1859,7 +1861,7 @@ namespace CosmicShore.Gameplay
                     // "429s 2" over a console of 69 refresh rate limits (Caleb's MPPM log, 2026-10-16).
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited);
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
-                    CSDebug.LogWarning("[HostConnectionService] Rate limited during refresh - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Rate limited during refresh - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                 }
                 else
                 {
@@ -2537,7 +2539,7 @@ namespace CosmicShore.Gameplay
                 else if (failure == UgsFailureClass.RateLimited)
                 {
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited); // see the presence refresh's catch
-                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
                     return;
                 }

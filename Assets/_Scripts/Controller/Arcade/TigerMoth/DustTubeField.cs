@@ -43,6 +43,37 @@ namespace CosmicShore.Gameplay
         public int TubeCount => _runs.Count;
         public int SlabCount => _prisms.Count;
 
+        /// <summary>AI runs since the tubes were laid: turned down an axis, came out of the far mouth, and given up
+        /// (never lined up, or out of time in the bore). For the match-end line; a person's runs are not counted.</summary>
+        public int RunsStarted { get; private set; }
+        public int RunsThrough { get; private set; }
+        public int RunsGivenUp { get; private set; }
+
+        /// <summary>
+        /// What became of the slabs: still neutral, standing in a team's colour (stolen), and gone (destroyed).
+        /// With <see cref="SlabCount"/> this is a field's yield for a match: gone is what scored in Sirocco, and held
+        /// times the slab's volume is what was stolen in Tapestry.
+        /// </summary>
+        public void Census(out int neutral, out int held, out int gone)
+        {
+            neutral = held = gone = 0;
+            for (int i = 0; i < _prisms.Count; i++)
+            {
+                var prism = _prisms[i];
+                if (!prism || prism.destroyed || !prism.gameObject.activeInHierarchy) gone++;
+                else if (prism.Domain == Domains.Blue) neutral++;
+                else held++;
+            }
+        }
+
+        /// <summary>The census and the AI's runs in a few words, for a mode's match-end line.</summary>
+        public string Summary()
+        {
+            Census(out int neutral, out int held, out int gone);
+            return $"{_runs.Count} tubes, {_prisms.Count} slabs: {neutral} neutral, {held} held by a team, {gone} gone; " +
+                   $"AI runs {RunsStarted} started, {RunsThrough} through, {RunsGivenUp} given up";
+        }
+
         /// <summary>Lay <paramref name="spec"/>'s tubes round <paramref name="centre"/> with <paramref name="prefab"/>.
         /// Peer-local and identical everywhere: the layout is a pure function of the spec.</summary>
         public void Lay(Prism prefab, in DustTubeSpec spec, Vector3 centre)
@@ -84,6 +115,7 @@ namespace CosmicShore.Gameplay
             _runs.Clear();
             _aiRuns.Clear();
             _nextTube.Clear();
+            RunsStarted = RunsThrough = RunsGivenUp = 0;
             if (_root) Object.Destroy(_root.gameObject);
             _root = null;
         }
@@ -153,17 +185,21 @@ namespace CosmicShore.Gameplay
                 {
                     if (Time.time < run.LegEnds) { target = stage; return true; }
                     // Never lined up (a rival's paint in the way, or a wide turn): give this tube up.
+                    RunsGivenUp++;
                     _aiRuns.Remove(pilot);
                     finished = true;
                     return false;
                 }
                 run.Leg = 1;
                 run.LegEnds = Time.time + legSeconds;
+                RunsStarted++;
             }
 
             // Out through the far mouth's plane, or out of time: the run is over.
             if (along > tubeLine.Length || Time.time >= run.LegEnds)
             {
+                if (along > tubeLine.Length) RunsThrough++;
+                else RunsGivenUp++;
                 _aiRuns.Remove(pilot);
                 finished = true;
                 return false;

@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev 51 to Rev 164, 313 boards on 15 tabs. The canvas opens on the tab `lobby-and-ai-seats`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -485,6 +485,14 @@ Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev
 
 ### Tab: Ark Pilots  (`ark-pilots`)
 
+#### Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list
+
+- [`R168A.dc.html`](R168A.dc.html) - Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive
+
+#### Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand
+
+- [`R167A.dc.html`](R167A.dc.html) - Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive
+
 #### Rev 161 - The Ark's Pilots screen reworked, six ways
 
 - [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
@@ -497,6 +505,21 @@ Copied on 2026-12-02 from canvas version `1796240066-f464` of **Frogma v2**: Rev
 - [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
 
 ### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set
+
+- [`R166B.dc.html`](R166B.dc.html) - Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set
+- [`R166Notes.dc.html`](R166Notes.dc.html) - Rev 166 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)
+
+- [`R165A.dc.html`](R165A.dc.html) - Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game
+- [`R165B.dc.html`](R165B.dc.html) - Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element
+- [`R165C.dc.html`](R165C.dc.html) - Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set
+- [`R165D.dc.html`](R165D.dc.html) - Rev 165 D - Hub, briefing card: description, vessel and element under the live preview
+- [`R165E.dc.html`](R165E.dc.html) - Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)
+- [`R165F.dc.html`](R165F.dc.html) - Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind
+- [`R165Notes.dc.html`](R165Notes.dc.html) - Rev 165 - notes: what each option changes, what is shared, what differs from the build
 
 #### Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways
 

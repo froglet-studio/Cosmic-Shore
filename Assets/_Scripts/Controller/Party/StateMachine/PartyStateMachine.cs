@@ -52,6 +52,13 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public event Action<PartyState, PartyState> OnStateChanged;
 
+        /// <summary>
+        /// Who has the party layer right now: a join, this machine's own party session create, or nobody (B55).
+        /// The table below says which moves are legal; this says whose turn it is.
+        /// </summary>
+        public PartyJoinTurns Turns => _turns ??= new PartyJoinTurns(this);
+        private PartyJoinTurns _turns;
+
         // ─────────────────────────────────────────────────────────────────────
         // Transition table (all legal moves, except → Disconnected which is
         // always allowed - see TryTransition below)
@@ -77,6 +84,11 @@ namespace CosmicShore.Gameplay
             (PartyState.Inviting,        PartyState.HostingParty),      // acceptance signal detected (legacy path; session already exists)
             (PartyState.Inviting,        PartyState.InParty),           // all invites cancelled, or joiner NM-connected
             (PartyState.Inviting,        PartyState.Reconnecting),      // lobby connection lost
+            // B55: a join's JoiningParty step is now BINDING (PartyJoinTurns.BeginJoinOrThrow), so the three
+            // starts that used to carry on past a refused transition and work are listed (here, HostingParty and
+            // Reconnecting below). The join abandons the pending invites (the 2026-11-20 test: a join made while an
+            // invite was out).
+            (PartyState.Inviting,        PartyState.JoiningParty),      // joined someone else while our own invite was out
 
             (PartyState.JoiningParty,    PartyState.InParty),           // Relay join + NM connect
             (PartyState.JoiningParty,    PartyState.HostingParty),      // join failed → recreate solo Relay
@@ -84,6 +96,9 @@ namespace CosmicShore.Gameplay
 
             // HostingParty is now also used as the "recreating solo session" transient state.
             (PartyState.HostingParty,    PartyState.InParty),           // session live (solo or first joiner NM-connected)
+            // B55: only with NO create running (our own create failed and the player joins somebody instead).
+            // While a create runs, PartyJoinGate.CanBeginJoin refuses the join before it reaches this table.
+            (PartyState.HostingParty,    PartyState.JoiningParty),      // own session never came up; join another party
 
             // InParty is the persistent baseline - every player has a live Relay session.
             (PartyState.InParty,         PartyState.Inviting),          // sent first invite (no NM change)
@@ -94,6 +109,7 @@ namespace CosmicShore.Gameplay
             // Recovery paths ──────────────────────────────────────────────────
             (PartyState.Reconnecting,    PartyState.HostingParty),      // recovery: recreate solo Relay
             (PartyState.Reconnecting,    PartyState.InParty),           // rejoin succeeded
+            (PartyState.Reconnecting,    PartyState.JoiningParty),      // B55: a join pressed while presence reconnects (it ended Reconnecting -> InParty before)
 
             // Re-entry through the FRONT DOOR. The refresh watchdog can drop us into
             // Reconnecting at any moment (MAX_REFRESH_ERRORS_BEFORE_RECONNECT), including while
@@ -160,5 +176,12 @@ namespace CosmicShore.Gameplay
         /// </summary>
         private static bool IsLegal(PartyState from, PartyState to) =>
             to == PartyState.Disconnected || LegalTransitions.Contains((from, to));
+
+        /// <summary>
+        /// Whether <paramref name="from"/> may move to <paramref name="to"/>, without moving and without a warning:
+        /// the QUESTION form of <see cref="TryTransition"/>, for a pre-flight that must decide before anything is
+        /// torn down (B55: a join pressed while this machine's own party session is still being created).
+        /// </summary>
+        public static bool CanTransition(PartyState from, PartyState to) => IsLegal(from, to);
     }
 }

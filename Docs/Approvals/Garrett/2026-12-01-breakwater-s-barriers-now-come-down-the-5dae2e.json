@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-01-breakwater-s-barriers-now-come-down-the-5dae2e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:31:37+00:00",
+  "area": "Breakwater's intensity ladder",
+  "summary": "Breakwater's barriers now come down the ladder: curtains on every second bare leg at I2, curtain / minefield / lock at I3, I4 unchanged (they were I4 only). A curtain or lock whose on-line plates are cut away is no longer laid.",
+  "why": "I2 and I3 added nothing to shoot or steer round, and I3 to I4 went from no barriers to seven of six kinds (a cliff). Pure rule, 30 of 30 headless tests, 13 negative controls; not compiled in Unity, not flown. layBarriers on the controller switches it off.",
+  "branch": "claude/sparrow-games-5d1f60",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/BREAKWATER.md",
+    "Assets/_Scripts/Controller/Arcade/Breakwater/BreakwaterBarriers.cs"
+  ]
+}

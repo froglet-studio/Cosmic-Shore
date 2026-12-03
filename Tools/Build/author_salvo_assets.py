@@ -4,15 +4,20 @@ Authors every serialized asset the Salvo game mode needs (GameModes.Salvo = 44).
 
 Salvo is the Sparrow-only demolition race in the Boneyard - Dog Fight's inverse: there the
 wreckage is cover and shooting it scores nothing; here tearing it apart IS the score
-(ScoringMetric.PrismsDestroyed, the Rampage/Cleave metric). The arena, the cell configs, the
-spawn profiles and the scavengers are Dog Fight's Boneyard assets REUSED VERBATIM - the cell is
-per-arena, not per-mode, and forking it would be the parallel-system mistake. What this script
-authors is only what is genuinely Salvo's:
+(ScoringMetric.PrismsDestroyed, the Rampage/Cleave metric). The arena SCRIPT, the spawn profiles
+and the scavengers are Dog Fight's Boneyard, reused. Since 2026-12-01 the four YARDS are Salvo's
+own (SALVO_YARDS below): until then Salvo flew the Boneyard's four cell configs, whose cover
+grows 3.8x from I1 to I4 - right for a duel, and upside down for a demolition race, where more
+wreckage is more to score on. Those configs are shared by nine scenes (Broadside's arena among
+them), so Salvo's ladder is its own files and the Boneyard's are not touched. What this script
+authors:
 
   - the arcade card + scoring rule
   - the scene (cloned from MinigameDogFight, mode wiring swapped)
-  - the crystal ABUNDANCE (PlayerCountPlusExtra + 5, Scurry's shape, against Rampage's
-    scarcity) - crystals are the Sparrow's missile economy here
+  - the four yards: SpawnableSalvoYard{1..4}.prefab (the Boneyard recipe, Salvo's counts) and
+    Salvo Cell Config {1..4} (PhaseThresholds from boneyard_budget, the mirror of the C#)
+  - the crystal ladder (IntensityScaled, players + 5 / + 3 / + 1 / + 0) - an omni crystal
+    reloads the whole team's missile bays here
   - the registrations (game list, progression, build settings, end-condition target)
 
 Idempotent and deterministic: every GUID is md5("CosmicShore/<stable name>"), so re-running
@@ -30,6 +35,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcade_mode_lib as aml  # noqa: E402  - card background + retired-key checks
+import boneyard_budget as budget  # noqa: E402  - the yard's prism counts and volume, as the C# lays it
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK_ONLY = "--check" in sys.argv
@@ -52,7 +58,11 @@ G_ASSET = {
     "ArcadeGameSalvo":      guid("asset/ArcadeGameSalvo"),
     "SalvoScoringRule":     guid("asset/SalvoScoringRule"),
     "MinigameSalvo.unity":  guid("asset/MinigameSalvo.unity"),
+    "folder/SalvoCell":     guid("folder/SalvoCell"),
 }
+for _i in (1, 2, 3, 4):
+    G_ASSET[f"SpawnableSalvoYard{_i}.prefab"] = guid(f"asset/SpawnableSalvoYard{_i}.prefab")
+    G_ASSET[f"SalvoCellConfig{_i}"] = guid(f"asset/SalvoCellConfig{_i}")
 
 # ── Existing GUIDs we reference (read from the repo, never invented) ──────────
 EXISTING = {
@@ -89,15 +99,45 @@ SALVO_PRISM_TARGET = 700
 # through its guns, since it stretches the fired prisms AND their hit sphere.
 COMEBACK_RATE = 0.013
 
-# The crystal economy - the mode's whole rhythm, and its reason to play together.
+# The crystal economy - the mode's reason to play together. Every omni crystal collected reloads
+# the missile bays of every pilot on the collector's domain
+# (SalvoController.RefuelDomainMissiles_ClientRpc); the Sparrow's own crystal effect is an 8 s
+# ward since 2026-09, and rockets otherwise come back 1 % of a rack per prism shot with the guns.
 #
-# ABUNDANCE, not Rampage's scarcity: CrystalCountMode.PlayerCountPlusExtra (1) with +5, the
-# Scurry shape - 7 crystals in a 2-player lobby, 9 in a full one. Every omni crystal collected
-# fully reloads the collector's missile tank (the platform crystal effect the Sparrow already
-# carries) AND - the mode's own rule - the missile bays of every pilot on the collector's
-# domain (SalvoController.RefuelDomainMissiles_ClientRpc). A wingman flying the crystal line
-# keeps the strikers firing.
-EXTRA_CRYSTALS_BEYOND_PLAYERS = 5
+# A LADDER since 2026-12-01 (it was players + 5 on every rung): CrystalCountMode.IntensityScaled
+# (2), the mode Rampage's ladder uses, `max(1, round(players x CrystalsPerPlayer) + ExtraCrystals)`.
+# Abundant on the intro rung, where a full rack every few seconds teaches the rocket; one a pilot
+# at the top, where a reload is a thing two teams race for and the guns have to earn the rest.
+#   (CrystalsPerPlayer, ExtraCrystals) for I1..I4
+CRYSTALS_BY_INTENSITY = [(1, 5), (1, 3), (1, 1), (1, 0)]
+EXTRA_CRYSTALS_BEYOND_PLAYERS = CRYSTALS_BY_INTENSITY[0][1]   # the legacy field, kept at I1's value
+
+# ── The four yards (Salvo's intensity ladder, 2026-12-01) ────────────────────────────────────
+# (name, density, hulks, spires, frames, overpasses) - the same five dials the Boneyard's four
+# variants set, on the same SpawnableBoneyard script, seed and scatter. What changes by rung is
+# WHAT THERE IS TO SHOOT, and it runs the other way from Dog Fight's cover:
+#
+#   I1 Stockpile  hull-heavy. A hulk is 594 prisms in one place, so a rocket into one is a big
+#                 number on the board: the rung that teaches "rockets level hulks, guns restock".
+#   I2 Yard       the Boneyard's own intensity-2 counts, the level that arena was tuned at.
+#   I3 Lattice    girders and broken spans. Thin, see-through targets: a blast finds less in its
+#                 sphere, so aim and the level-5 piercing rounds do the work. Three hulks are the
+#                 prizes.
+#   I4 Pickings   under half the Yard. Two hulks in the whole arena, so every domain converges on
+#                 the same wreck, and the scavengers (most at this rung) are a real share of what
+#                 is left to shoot.
+#
+# Each rung must hold several targets' worth of wreckage (checked below), and the hulk count - the
+# easy points - must fall rung by rung, or the ladder has no direction.
+SALVO_YARDS = [
+    ("Stockpile", 0.90, 12, 8, 3, 2),
+    ("Yard",      0.90, 8, 12, 5, 4),
+    ("Lattice",   0.70, 3, 12, 14, 9),
+    ("Pickings",  0.45, 2, 5, 4, 3),
+]
+# A rung holds at least this many times the prism target: three domains can each reach it, with
+# what the scavengers eat and the rubble nobody aims at left over.
+MIN_YARD_TARGETS = 8
 
 # The donor's authored anchorless spawn ball (the Boneyard has no nucleus); kept verbatim so
 # the crystals hide among the hulks instead of stacking on the arena centre.
@@ -238,10 +278,43 @@ NEW_FIELDS = f"""  rule: {{fileID: 11400000, guid: {G_ASSET['SalvoScoringRule']}
   crystalScatterSeed: 42
 """
 OLD_CRYSTALS = ("  noNucleusSpawnRadius: 420\n  crystalCountMode: 0\n"
-                "  fixedCrystalCount: 4\n  extraCrystalsToSpawnBeyondPlayerCount: 0\n")
-NEW_CRYSTALS = (f"  noNucleusSpawnRadius: {OMNI_SPAWN_RADIUS}\n  crystalCountMode: 1\n"
+                "  fixedCrystalCount: 4\n  extraCrystalsToSpawnBeyondPlayerCount: 0\n"
+                "  crystalCountByIntensity: []\n")
+# What the scene carried until 2026-12-01 (players + 5 on every rung): migrate_scene swaps it.
+LEGACY_CRYSTALS = (f"  noNucleusSpawnRadius: {OMNI_SPAWN_RADIUS}\n  crystalCountMode: 1\n"
+                   f"  fixedCrystalCount: 4\n"
+                   f"  extraCrystalsToSpawnBeyondPlayerCount: {EXTRA_CRYSTALS_BEYOND_PLAYERS}\n"
+                   "  crystalCountByIntensity: []\n")
+NEW_CRYSTALS = (f"  noNucleusSpawnRadius: {OMNI_SPAWN_RADIUS}\n  crystalCountMode: 2\n"
                 f"  fixedCrystalCount: 4\n"
-                f"  extraCrystalsToSpawnBeyondPlayerCount: {EXTRA_CRYSTALS_BEYOND_PLAYERS}\n")
+                f"  extraCrystalsToSpawnBeyondPlayerCount: {EXTRA_CRYSTALS_BEYOND_PLAYERS}\n"
+                "  crystalCountByIntensity:\n"
+                + "".join(f"  - CrystalsPerPlayer: {per}\n    ExtraCrystals: {extra}\n"
+                          for per, extra in CRYSTALS_BY_INTENSITY))
+
+# The Cell's four configs. The clone inherits the Boneyard's; Salvo's own replace them.
+BONEYARD_CELL_DIR = "Assets/_SO_Assets/Cell Configs/Boneyard Cell"
+BONEYARD_CONFIG_GUIDS = [aml.existing_guid(f"{BONEYARD_CELL_DIR}/Boneyard Cell Config {i}.asset")
+                         for i in (1, 2, 3, 4)]
+
+
+def _cell_list(guids) -> str:
+    return "  CellConfigs:\n" + "".join(f"  - {{fileID: 11400000, guid: {g}, type: 2}}\n" for g in guids)
+
+
+OLD_CELLS = _cell_list(BONEYARD_CONFIG_GUIDS)
+NEW_CELLS = _cell_list([G_ASSET[f"SalvoCellConfig{i}"] for i in (1, 2, 3, 4)])
+
+
+def migrate_scene(scene: str) -> str:
+    """The 2026-12-01 ladder, applied to a scene authored before it: Salvo's own four cell configs
+    in place of the Boneyard's, and the crystal ladder in place of players + 5. Each swap stands
+    down once it is in the scene, so this is idempotent and never aborts (the spent one-shot
+    rule); the blocks are then held by `authored_blocks`-style checks below."""
+    for old, new in ((OLD_CELLS, NEW_CELLS), (LEGACY_CRYSTALS, NEW_CRYSTALS)):
+        if new not in scene and old in scene:
+            scene = scene.replace(old, new, 1)
+    return scene
 
 
 def clone_scene() -> str:
@@ -268,6 +341,10 @@ def clone_scene() -> str:
     # fallback every crystal stacks on the arena's exact centre).
     assert OLD_CRYSTALS in scene, "donor crystal-count block not found"
     scene = scene.replace(OLD_CRYSTALS, NEW_CRYSTALS, 1)
+
+    # 4d. THE YARDS - Salvo's own four cell configs in place of the Boneyard's.
+    assert OLD_CELLS in scene, "donor Cell does not list the four Boneyard configs"
+    scene = scene.replace(OLD_CELLS, NEW_CELLS, 1)
     return scene
 
 
@@ -277,10 +354,72 @@ def clone_scene() -> str:
 # be in it, and the checks below run on it. See aml.committed_scene.
 scene, _scene_errors = aml.committed_scene(
     "Assets/_Scenes/Multiplayer Scenes/MinigameSalvo.unity", clone_scene,
-    authored_blocks=(NEW_FIELDS, NEW_CRYSTALS))
+    authored_blocks=(NEW_FIELDS,))
+scene = migrate_scene(scene)
+for _block in (NEW_CRYSTALS, NEW_CELLS):
+    if _block not in scene:
+        _scene_errors.append("MinigameSalvo.unity: authored block no longer in the committed scene:\n" + _block)
 emit("Assets/_Scenes/Multiplayer Scenes/MinigameSalvo.unity", scene)
 emit("Assets/_Scenes/Multiplayer Scenes/MinigameSalvo.unity.meta",
      scene_meta(G_ASSET["MinigameSalvo.unity"]))
+
+
+# ── 4e. The four yards: an arena prefab and a cell config per intensity ──────────────────────
+# Each is the Boneyard's own file for that intensity with Salvo's numbers written over its dials,
+# so everything else (the script, seed, prism, radius, scatter, membrane, cytoplasm, the spawn
+# profile and its scavengers, the sense radius) is the Boneyard's by construction and follows it.
+SALVO_CELL_DIR = "Assets/_SO_Assets/Cell Configs/Salvo Cell"
+
+
+def _set(text: str, key: str, value, indent: str = "  ") -> str:
+    out, n = re.subn(rf"^{indent}{key}: .*$", f"{indent}{key}: {value}", text, count=1, flags=re.M)
+    assert n == 1, f"key {key} not found in the Boneyard template"
+    return out
+
+
+def prefab_meta(g: str) -> str:
+    return (f"fileFormatVersion: 2\nguid: {g}\nPrefabImporter:\n  externalObjects: {{}}\n"
+            f"  userData:\n  assetBundleName:\n  assetBundleVariant:\n")
+
+
+def folder_meta(g: str) -> str:
+    return (f"fileFormatVersion: 2\nguid: {g}\nfolderAsset: yes\nDefaultImporter:\n"
+            f"  externalObjects: {{}}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n")
+
+
+emit(SALVO_CELL_DIR + ".meta", folder_meta(G_ASSET["folder/SalvoCell"]))
+yard_rows = []
+for i, (yard_name, density, hulks, spires, frames, overpasses) in enumerate(SALVO_YARDS, start=1):
+    row = budget.budget(density, hulks, spires, frames, overpasses)
+    yard_rows.append(row)
+
+    prefab = read(f"Assets/_Prefabs/Spawnables/SpawnableBoneyard{i}.prefab")
+    for key, value in (("m_Name", "SpawnableSalvoYard"), ("density", density), ("hulkCount", hulks),
+                       ("spireCount", spires), ("frameCount", frames), ("overpassCount", overpasses)):
+        prefab = _set(prefab, key, value)
+    emit(f"Assets/_Prefabs/Spawnables/SpawnableSalvoYard{i}.prefab", prefab)
+    emit(f"Assets/_Prefabs/Spawnables/SpawnableSalvoYard{i}.prefab.meta",
+         prefab_meta(G_ASSET[f"SpawnableSalvoYard{i}.prefab"]))
+
+    config = read(f"{BONEYARD_CELL_DIR}/Boneyard Cell Config {i}.asset")
+    description = aml.wrap_yaml_scalar(
+        f"Salvo's yard at intensity {i}, the {yard_name} - {row['total']} prisms of wreckage inside "
+        f"r={budget.ARENA_RADIUS:.0f}: {hulks} hulks, {spires} spires, {frames} girder cages and "
+        f"{overpasses} broken overpasses. The wreckage is the score here, and the hulks (the easy "
+        "points) thin out as the rungs climb. The Boneyard's recipe with Salvo's counts; the "
+        "Boneyard's own four configs are shared by other modes and are not Salvo's to change. "
+        "Regenerate with Tools/Build/author_salvo_assets.py rather than hand-editing.")
+    config, n = re.subn(r"^  Description: '.*?'\n(?=  Icon:)", f"  Description: {description}\n", config,
+                        count=1, flags=re.M | re.S)
+    assert n == 1, "Description not found in the Boneyard cell config template"
+    config = _set(config, "m_Name", f"Salvo Cell Config {i}")
+    config = _set(config, "CellName", "Salvo Yard")
+    config = _set(config, "EnvironmentPrefab",
+                  f"{{fileID: 5260000000000503, guid: {G_ASSET[f'SpawnableSalvoYard{i}.prefab']}, type: 3}}")
+    for key, value in budget.phase_thresholds(row["total"], row["volume"]).items():
+        config = _set(config, key, value, indent="    ")
+    emit(f"{SALVO_CELL_DIR}/Salvo Cell Config {i}.asset", config)
+    emit(f"{SALVO_CELL_DIR}/Salvo Cell Config {i}.asset.meta", asset_meta(G_ASSET[f"SalvoCellConfig{i}"]))
 
 
 # ── 5. Register the card in the party-games list ────────────────────────────
@@ -386,11 +525,33 @@ if "  cellTypeChoiceOptions: 1\n" not in sc:
     errors.append("scene Cell is not on CellTypeChoiceOptions.IntensityWise")
 if sc.count("vesselClass: 11") != 4:
     errors.append("scene does not author 4 Sparrow AI templates")
-if "  crystalCountMode: 1\n" not in sc:
-    errors.append("scene is not on CrystalCountMode.PlayerCountPlusExtra - the crystal "
-                  "abundance IS the missile economy here")
-if f"  extraCrystalsToSpawnBeyondPlayerCount: {EXTRA_CRYSTALS_BEYOND_PLAYERS}\n" not in sc:
-    errors.append("scene does not author the extra-crystal abundance")
+if "  crystalCountMode: 2\n" not in sc:
+    errors.append("scene is not on CrystalCountMode.IntensityScaled - the crystal ladder "
+                  "(players + 5 / + 3 / + 1 / + 0) would not apply")
+# The crystal ladder: never more crystals on a higher rung, and never none (a team with no
+# reload in reach and an empty rack has only the guns' 1 % a prism).
+_two_player = [max(1, round(2 * per) + extra) for per, extra in CRYSTALS_BY_INTENSITY]
+if any(b > a for a, b in zip(_two_player, _two_player[1:])):
+    errors.append(f"the crystal ladder rises with intensity: {_two_player} in a 2-pilot lobby")
+if len(CRYSTALS_BY_INTENSITY) != 4:
+    errors.append("the crystal ladder needs one row per intensity")
+# The yards: Salvo's own four, each with several targets' worth to shoot, the easy points (hulks)
+# falling rung by rung, and the Boneyard's shared configs no longer in this scene.
+for _g in BONEYARD_CONFIG_GUIDS:
+    if _g in sc:
+        errors.append("scene still lists a Boneyard cell config - Salvo flies its own yards")
+_hulks = [y[2] for y in SALVO_YARDS]
+if any(b >= a for a, b in zip(_hulks, _hulks[1:])):
+    errors.append(f"the hulk count must fall rung by rung (the ladder's direction): {_hulks}")
+for _i, _row in enumerate(yard_rows, start=1):
+    if _row["total"] < MIN_YARD_TARGETS * SALVO_PRISM_TARGET:
+        errors.append(f"yard {_i} holds {_row['total']} prisms: under {MIN_YARD_TARGETS}x the "
+                      f"{SALVO_PRISM_TARGET}-prism target")
+    if _row["total"] > 34654:
+        errors.append(f"yard {_i} holds {_row['total']} prisms: more than the heaviest Boneyard "
+                      "variant (34,654), which is the most this arena has been asked to carry")
+if yard_rows[1]["total"] != budget.all_intensities()[1]["total"]:
+    errors.append("the Yard (I2) no longer matches the Boneyard's intensity 2, the level the arena was tuned at")
 if f"  noNucleusSpawnRadius: {OMNI_SPAWN_RADIUS}\n" not in sc:
     errors.append("scene lost noNucleusSpawnRadius - this cell has no nucleus, so every omni "
                   "crystal would stack on the arena's exact centre")

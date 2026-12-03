@@ -13,16 +13,17 @@ MonoBehaviour:
   m_Name: ModePreview_Salvo
   m_EditorClassIdentifier:
   Mode: 44
-  Notes: 'Dog Fight''s Boneyard referenced outright - the cell is per-arena, not per-mode, so the
-    four intensities are Dog Fight''s four. Prisms destroyed fires solo, so the objective
-    COUNTS: the guns and the skyburst both pay here, and every hostile prism refills the
-    missile bay. No nucleus, so SpawnRingRadiusFloor carries the whole standoff.'
-  PreviewCell: {fileID: 11400000, guid: cc21823da49bd38535c54796c4a1c168, type: 2}
+  Notes: 'The Boneyard''s arena script on Salvo''s own four yards (Stockpile, Yard, Lattice,
+    Pickings: author_salvo_assets.py SALVO_YARDS), so the preview shows the yard the rung
+    flies. Prisms destroyed fires solo, so the objective COUNTS: the guns and the skyburst
+    both pay here, and every hostile prism refills the missile bay. No nucleus, so
+    SpawnRingRadiusFloor carries the whole standoff.'
+  PreviewCell: {fileID: 11400000, guid: c5c5da3d079641feaa846e577b91fc55, type: 2}
   PreviewCellsByIntensity:
-  - {fileID: 11400000, guid: cc21823da49bd38535c54796c4a1c168, type: 2}
-  - {fileID: 11400000, guid: 64160342670283d2a0c5088f1951295c, type: 2}
-  - {fileID: 11400000, guid: 7dc0173b8f31a743221e8f0bd3ec2d40, type: 2}
-  - {fileID: 11400000, guid: 5511269da8da60affaf693e51b8a60a1, type: 2}
+  - {fileID: 11400000, guid: c5c5da3d079641feaa846e577b91fc55, type: 2}
+  - {fileID: 11400000, guid: 842449971b798d9eea4a26e5dcd5e180, type: 2}
+  - {fileID: 11400000, guid: 073e4cde5f684bf2ee54d3ea3f6b8d56, type: 2}
+  - {fileID: 11400000, guid: 644c6a18de3e283bbc6602faf9f52c0e, type: 2}
   StructurePrefab: {fileID: 0}
   TrackSpawnablesByIntensity: []
   CourseStructurePrefab: {fileID: 0}

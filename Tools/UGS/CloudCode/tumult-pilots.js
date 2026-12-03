@@ -56,6 +56,8 @@ function clean(answer) {
       clades,
       domain: DOMAINS.includes(p.domain) ? p.domain : "",
       callsign,
+      // the painting Tumult shows for this pilot (a key in Tumult's PILOT_ART, e.g. "SIPHON"); empty when none
+      art: typeof p.art === "string" && /^[A-Za-z0-9_]{1,16}$/.test(p.art) ? p.art : "",
       bio: text(p.bio, RULES.bioMax),
       story: (Array.isArray(p.story) ? p.story : []).map((s) => text(s, RULES.storyMax)).filter(Boolean).slice(0, 3),
     });
@@ -68,8 +70,14 @@ module.exports = async ({ context, logger, secretManager }) => {
   try {
     secret = (await secretManager.getSecret(SECRET_KEY)).value;
   } catch (e) {
-    logger.warning(`tumult-pilots: no ${SECRET_KEY} in the Secret Manager; the link is not set up.`);
-    return { linked: false, pilots: [], reason: "not_set_up" };
+    // the Secret Manager's own words (never the value), so a person can tell a missing secret from a refused read
+    const detail = String((e && (e.message || e.status)) || "no secret").slice(0, 200);
+    logger.warning(`tumult-pilots: could not read ${SECRET_KEY} from the Secret Manager (${detail}); the link is not set up.`);
+    return { linked: false, pilots: [], reason: "not_set_up", detail };
+  }
+  if (!secret) {
+    logger.warning(`tumult-pilots: ${SECRET_KEY} is empty; the link is not set up.`);
+    return { linked: false, pilots: [], reason: "not_set_up", detail: "empty secret" };
   }
   try {
     const res = await axios.get(`${TUMULT_API}/api/cosmicshore/pilots`, {
@@ -82,7 +90,7 @@ module.exports = async ({ context, logger, secretManager }) => {
     const status = e && e.response ? e.response.status : 0;
     logger.warning(`tumult-pilots: Tumult answered ${status || "nothing"}.`);
     // the game keeps the crew it has when this fails, so a Tumult outage never removes a pilot
-    return { linked: false, pilots: [], reason: "unreachable" };
+    return { linked: false, pilots: [], reason: "unreachable", detail: status ? "Tumult answered " + status : "no answer" };
   }
 };
 

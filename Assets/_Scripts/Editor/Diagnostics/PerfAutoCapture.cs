@@ -34,10 +34,11 @@ namespace CosmicShore.Editor
     /// to send nothing (one collaborator's branch held 498 load reports and no capture), so nobody could say what
     /// its stuck frames were made of. Docs/DIAGNOSTICS.md § "The machine block".</para>
     ///
-    /// <para>A scene whose record time is longer than <see cref="EarlySeconds"/> (Menu_Main's S2 waits 8 minutes) is also
-    /// captured at <see cref="EarlySeconds"/> under its own label (<c>S2-4min</c>), so a shorter play test still sends
-    /// something (Yash, 2026-10-18). The sweep keys baselines by scene and label, so the early capture never stands in for
-    /// the record's.</para>
+    /// <para>A scene whose record time is longer than four minutes (Menu_Main's S2 waits 8 minutes) is also captured at
+    /// one and four minutes under their own labels (<c>S2-1min</c>, <c>S2-4min</c>), so a shorter play test still sends
+    /// something (Yash, 2026-10-18; the 1-minute one 2026-12-03). <see cref="PerfCaptureSchedule"/> holds the times, shared
+    /// with a development build's own auto-capture (<see cref="PlayerPerfAutoCapture"/>). The sweep keys baselines by
+    /// scene and label, so an early capture never stands in for the record's.</para>
     ///
     /// <para><b>Slow captures</b> (Shombith, 2026-11-17: the voyage fell to 10 FPS by its fourth cell and 2 FPS on the
     /// way home, and "I am not typing anything"): whenever a gameplay scene's frame rate stays under
@@ -49,10 +50,8 @@ namespace CosmicShore.Editor
     public static class PerfAutoCapture
     {
         public const string OffKey = "CosmicShore.PerfAutoCapture.Off";
-        const float DefaultAfterSeconds = 90f;
-        const int CaptureSeconds = 15;
-        const float EarlySeconds = 240f;
-        const string EarlySuffix = "-4min";
+        const float DefaultAfterSeconds = PerfCaptureSchedule.DefaultAfterSeconds;
+        const int CaptureSeconds = PerfCaptureSchedule.CaptureSeconds;
         const string DebugSuffix = "-debug";
         static readonly HashSet<string> SkippedScenes = new(StringComparer.OrdinalIgnoreCase) { "Bootstrap", "Authentication" };
 
@@ -112,11 +111,13 @@ namespace CosmicShore.Editor
                 // In Debug every label carries the suffix, so a switch to Release mid-session still gets its capture.
                 bool debug = DebugCode;
                 string suffix = debug ? DebugSuffix : "";
-                // The early capture first (when the record waits longer than it), then the record's own.
-                bool early = recordAfter > EarlySeconds && !s_captured.Contains(scene + "|" + recordLabel + EarlySuffix + suffix);
-                string label = (early ? recordLabel + EarlySuffix : recordLabel) + suffix;
-                float after = early ? EarlySeconds : recordAfter;
-                if (s_captured.Contains(scene + "|" + label)) { StatusLine = $"Auto-capture: {label} done this session."; return; }
+                // The early captures first (when the record waits longer than them), then the record's own.
+                if (!PerfCaptureSchedule.Next(s_captured, scene, recordLabel, recordAfter, suffix, out string label, out float after))
+                {
+                    StatusLine = $"Auto-capture: {label} done this session.";
+                    return;
+                }
+                bool early = PerfCaptureSchedule.IsEarly(label, recordLabel, suffix);
                 if (EditorApplication.isPaused || DiagnosticsHUD.CaptureRunning || DiagnosticsHUD.DiagRunning) return;
 
                 double left = after - (now - s_sceneSince);
@@ -129,7 +130,7 @@ namespace CosmicShore.Editor
                 }
 
                 if (!StartCapture(label, debug)) return;
-                s_captured.Add(scene + "|" + label);
+                s_captured.Add(PerfCaptureSchedule.Key(scene, label));
                 StatusLine = debug
                     ? $"Auto-capture: {label} running (15 s, a light record in Debug). Stop Play and it goes to Claude by itself."
                     : early

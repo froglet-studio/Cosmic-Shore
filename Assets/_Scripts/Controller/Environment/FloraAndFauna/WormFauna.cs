@@ -124,7 +124,7 @@ namespace CosmicShore.Gameplay
         public override Vector3 PossessionForward => segments.Count > 0 && segments[0] ? segments[0].transform.forward : transform.forward;
         public override Transform PossessionMouth => _mouth ? _mouth : transform;
         public override float PossessionMouthReach => config
-            ? Mathf.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
+            ? CosmicShore.Utility.MathfNoAlloc.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
         public override float PossessionTopSpeed => config ? config.CruiseSpeed * Mathf.Max(1f, config.PursuitSpeedMultiplier) : base.PossessionTopSpeed;
         public override float PossessionBodyRadius => segments.Count > 0 && segments[0]
             ? Mathf.Max(2f, segments[0].PossessionBodyRadius * 1.5f) : base.PossessionBodyRadius;

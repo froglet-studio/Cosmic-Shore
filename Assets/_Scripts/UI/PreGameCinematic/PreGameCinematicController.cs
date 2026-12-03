@@ -342,10 +342,12 @@ namespace CosmicShore.UI
             float total = sequence.Duration;
             float lowerFrom = shots.Count > 0 ? total - Mathf.Max(0f, shots[shots.Count - 1].Duration) : total;
             float t = 0f;
+            // Slowed when it is shorter than the library's minimum, so no intro flashes past.
+            float pace = 1f / IntroCameraLibrarySO.Stretch(total, introLibrary ? introLibrary.MinimumSeconds : 0f);
 
             while (t < total && !_skipped)
             {
-                t = Mathf.Min(total, t + ClockStep);
+                t = Mathf.Min(total, t + ClockStep * pace);
                 ApplyPose(PoseAt(shots, t, scene));
                 DrawOverlay(shots, words, t, BarsIn(t), lowerFrom);
                 yield return null;

@@ -173,6 +173,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            += OnSessionPlayerJoined;
             session.PlayerHasLeft           += OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
+            session.Changed                 += LobbyReadPacer.NoteSdkSessionChanged;   // B54: the SDK may have just read it
         }
 
         internal void Detach(ISession session)
@@ -181,6 +182,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            -= OnSessionPlayerJoined;
             session.PlayerHasLeft           -= OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
+            session.Changed                 -= LobbyReadPacer.NoteSdkSessionChanged;
         }
 
         // ─────────────────────────────────────────────────────────────────────

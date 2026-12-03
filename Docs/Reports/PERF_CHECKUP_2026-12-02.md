@@ -44,8 +44,8 @@ Not in this test: a built player, the lava lamp left alone for minutes, four pla
 | # | Item | Measured cost | Size | State |
 |---|---|---|---|---|
 | 1 | **The UI theme sweep with menu windows open.** Each time a window, toast or row comes or goes, the whole menu canvas is re-themed | 60-97 ms of `ThemeManager.Update` per sweep (Caleb, Shombith, Release). With the label re-layout before 58985d4d8c: 370-730 ms frames, up to 18 in 15 s, menu 47-66 fps against 115 bare | S, one file | **PR #2504**: a sweep of the menu canvas 23.9 -> 12.3 ms (Debug, edit mode) |
-| 2 | **Host freeze in Cleave**: 9.4 s (script Update) and 3.8 s (physics), host only, in play | Relay drops a player at about 10 s | M, cause unknown | A session started on it 2026-12-02; no cause found yet |
-| 3 | **Return to the menu** | 8.5 s, worst frame 2.4 s (Release editor); built player 10.9-11.2 s with 4 frames over 1 s. Made of: about 1,900 texts generated in the first menu frame (0.8-1.0 s), scene integration 0.8 s, garbage collection 0.4-0.9 s, the menu vessel's 2,048 prisms | M-L | Open |
+| 2 | **Host freeze in Cleave**: 9.4 s (script Update) and 3.8 s (physics), host only, in play | Relay drops a player at about 10 s | M, cause unknown | Looked into (#2509, merged): cause not found; an AI-only rerun did not freeze. An online editor freeze now names its script: read the host's `stallFrame` line after the next two-machine Cleave test. #2511 (merged) cut the Swordfish AI's sword search, 45-55 ms a frame on the host |
+| 3 | **Return to the menu** | 8.5 s, worst frame 2.4 s (Release editor); built player 10.9-11.2 s with 4 frames over 1 s. Made of: about 1,900 texts generated in the first menu frame (0.8-1.0 s), scene integration 0.8 s, garbage collection 0.4-0.9 s, the menu vessel's 2,048 prisms | M-L | Part fixed in the 2026-12-03 PR (the menu vessel's 2,048 contacts, below); the texts, the scene integration and the garbage collection are open |
 | 4 | **Lava lamp itself, built player** | 90.5 fps on `bleeding-edge` (p99 21.8 ms, 4 frames over 50 ms); Release editor 104-115 fps on Caleb's PC (capped at 120); 68.6 on Shombith's (Ryzen 5 2600X) | M | The biggest single term that grows is the light fauna scans (item 6) |
 | 5 | `ControllerButtonPress.Start`: 1.3 s in one frame when the end-of-game screen opens | 1.3 s, one profile | S | Open, not looked at |
 | 6 | Light fauna scans grow with the prisms in the cell | 12-16 ms at 20,000 prisms (Release editor), 27 ms at 24,000 (built player) | M | Open (ecology area) |
@@ -66,3 +66,40 @@ Not in this test: a built player, the lava lamp left alone for minutes, four pla
   which the old sweep also passed).
 - Found in passing: `ColorSetUIThemeTests.EveryShippedSet_GivesTheConsolesTheme` fails on `bleeding-edge` (Dusk's
   SurfaceVeryDark is #150100 in the game, #000818 in the console's themes.css).
+
+## 4. 2026-12-03: the menu vessel's 2,048 prism contacts (part of item 3)
+
+The 2026-11-27 capture's frame 3 (535 ms) is explained. A batch of 2,048 cloned prisms stood at its parent's origin with
+colliders on for the physics steps between being cloned and being laid, and the menu vessel is at that origin: 7,684
+trigger callbacks, 2,048 prisms "destroyed" (effect request, stat raise, sound each) and then reset by the lay. 255 ms
+of physics and 37 ms of collision drain in that frame, at every start and every return to the menu.
+
+Fix: batch prisms wait far below the world until the lay poses them (`EnvironmentPrismPool.LayWaitPosition`). The laid
+world is unchanged. Compiled offline with 0 errors; not run in Unity and the saving not measured yet.
+
+Still open in item 3, in order of cost: about 1,900 texts generated in the menu's first frame (0.8-1.0 s; 1,760 of
+them auto-sized, most in windows that are not on screen), scene integration 0.8 s, garbage collection 0.4-0.9 s.
+
+## 5. 2026-12-03: the lava lamp after the day's merges
+
+Every lava-lamp record sent since the checkup (Release editors; Yash's editor runs Debug code and sent none):
+
+| Who, commit | Vessel | fps | CPU busy | GPU | Worst frames |
+|---|---|---|---|---|---|
+| Caleb, 45bc6a36cf (every merge to 12-03 05:54 IST but #2552) | Squirrel | **118.3** (cap 120) | 6.5 ms | 2.5 ms | none over 14 ms |
+| Caleb, 0dc90af274 (12-03 00:57 IST), two records | **Meerkat** | 87.3 / 82.8 | 10.2 / 10.8 ms | 6.4 / 8.8 ms | a 0.4 s run of 34-39 ms frames, CPU and GPU both |
+| Gradi, 607eec5a0b and 68c4924c5e, four records (RTX 3080, capped at 60) | Squirrel | 56.5-58.8 (cap 60) | 6.5-8.6 ms | 4.7-6.4 ms | one 150-357 ms frame in three of the four (held in the game; outside the Profiler's 180 frames) |
+
+- **With the Squirrel there is no drop**: Caleb's 118.3 fps on today's merges is the best his PC has recorded (106-115
+  before). Gradi's CPU time, 6.5-8.6 ms, is above 100 fps; his records are capped at 60.
+- **With the Meerkat the lava lamp loses about 30 fps** on Caleb's PC, and that was before the two tunnel-look merges of
+  12-03 (#2541, #2549), which are not measured. Where it goes: the GPU doubles (the tunnel lens is a full-screen scene copy
+  and a full-screen shell march whenever any tunnel is live, on screen or not), `SolitonTunnelView.Draw` 1.26 ms of CPU
+  (the reticle mesh, rebuilt each frame), `Meerkat.Swallow.Move` 0.31 ms.
+- Gradi's long frames: the Profiler window caught `LightFauna.Tick.PrismScan` at 11.6 ms in one frame (item 6) and an
+  Entities `ResolveSceneReferenceSystem` at 21 ms in another; the 150-357 ms frames themselves were not caught.
+
+Fixed now: the reticle (PR from `claude/lavalamp-perf-1203`), 1.22 -> 0.44 ms per reticle offline, same vertices.
+Not touched: the tunnel lens, because Yash's `meerkat/tunnel-spacetime-view` is changing that pass and its shader
+right now. The lens could skip its two full-screen passes when no tunnel's bounding sphere is in view and the camera
+is in none, if the shader leaves a pixel whose ray misses every tube unchanged: to be checked on that branch.
