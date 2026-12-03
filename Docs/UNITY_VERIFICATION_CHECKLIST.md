@@ -134,6 +134,60 @@ cards). No Unity was free when this was committed (another session's player buil
 - [ ] A card that opens with 2 (Switchback, two people): no change, no remove button on a seat the match needs.
 - [ ] The Swordfish cards' pilots line reads "2 - 4".
 
+### 🔴 Breakwater: barriers on I2 and I3 (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOT COMPILED IN UNITY, NOT FLOWN
+
+`BREAKWATER.md` "The ladder, second pass". What ran: the pure rule and its tests headless
+(`bash Tools/Build/breakwater_ruins_harness/run.sh --self-test`: 30 of 30, 13 negative controls fire); the changed C#
+with Unity's own compiler against the editor's reference list (0 errors, game and editor assemblies).
+- [ ] `unity recompile`: 0 errors. EditMode `BreakwaterBarriersTests`: 14 of 14.
+- [ ] I1: no barrier anywhere on the course.
+- [ ] I2: one to four curtain walls a lap, each across the line between two stations, never touching a station's dish. A burst of gunfire opens a hole and the missile gauge rises as the plates break. Ramming one costs speed; flying round is possible. Nothing moves and nothing on a leg is a danger prism.
+- [ ] I3: a curtain, a minefield and a lock take turns, on every second leg. A minefield's thread (18 u) is open down the line: hold the line with the afterburner lit and no element level drops (Elemental Ward, from the Time 5 start).
+- [ ] I4: as before this change (ruins, all six barrier kinds, movers posed alike on host and client).
+- [ ] Each rung: a broken wall has grown back by the second lap; the AI finishes; say whether the rung felt harder than the one below (the fun card's rung answer).
+- [ ] Inspector: the controller's header reads "Barriers (I2 curtains, I3 the kinds that stand still, I4 all)"; `layBarriers` off removes them on every rung.
+
+### 🔴 Salvo: its own four yards and a crystal ladder (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOT OPENED IN THE EDITOR, NOT FLOWN
+
+`SALVO.md` top section. Authored by `Tools/Build/author_salvo_assets.py` (`--check` passes); the scene edit is two
+blocks (the Cell's four configs, the crystal manager's count mode). The changed C# compiles with Unity's own compiler
+(0 errors); nothing was opened in Unity.
+- [ ] Open `MinigameSalvo.unity`: no missing reference; the Cell lists `Salvo Cell Config 1..4`; the crystal manager shows Intensity Scaled with four rows (1 a player + 5 / + 3 / + 1 / + 0).
+- [ ] The four `SpawnableSalvoYard{1..4}` prefabs import with the Boneyard script and build an arena (FrogletTools > Ecology > Measure Cell Environment Baselines: 16,698 / 16,100 / 15,424 / 7,404 prisms).
+- [ ] I1 Stockpile: twelve hulks; a rocket into a hulk moves the score by a large number; seven omni crystals with two pilots.
+- [ ] I2 Yard: the arena looks like Dog Fight's intensity 2; rounds pierce from the start (Space 5).
+- [ ] I3 Lattice: mostly girder cages and broken spans, three hulks; each team's four Space crystals stand INSIDE the yard (within 400 u of the centre), not out past the spawn shell.
+- [ ] I4 Pickings: two hulks in the whole arena; two omni crystals with two pilots; a match still ends (time it: if 700 runs long here, the target is one field in End Game Conditions).
+- [ ] Dog Fight, Dustup and Broadside still fly the Boneyard unchanged (their scenes list `Boneyard Cell Config 1..4`).
+- [ ] The configure screen's preview of Salvo shows the rung's own yard.
+
+### 🔴 Dog Fight: I3's team crystals inside the yard (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOT COMPILED IN UNITY, NOT FLOWN
+
+`DOGFIGHT.md` top section. One override (`DogFightController.CollectLadderCrystalPoints`); it compiles with Unity's
+own compiler (0 errors).
+- [ ] `unity recompile`: 0 errors.
+- [ ] I3 and I4: each team's four Charge crystals stand among the wreckage, between 120 and 400 u from the arena's centre; a rival cannot take them; one taken regrows after 12 s; host and client see them in the same places.
+- [ ] I1 and I2: no team crystals (the 14 free elemental pickups and the four omni crystals are as before).
+- [ ] One match a rung, timed, with the bullet and rocket split noted: does 40 land near 90 s, and does the Medium AI score at all.
+
+### 🔴 Wildlife Liberation: read, not changed (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOTHING TO VERIFY FROM THIS PASS
+
+`WILDLIFE_LIBERATION.md` top section. No file of this mode changed. What a flight should answer, since the fun pass
+could not:
+- [ ] On each rung, can 30 kills be reached from the spawn ring without passing a cage bar? (The paper answer is yes on all four.)
+- [ ] Does the objective arrow point at the nearest living creature?
+- [ ] Is the one omni crystal always at the exact centre of the core cage?
+- [ ] At I3 and I4, is most of the wildlife outside the outer box (the paper answer: about three quarters of it)?
+- [ ] Which is wanted: a kill paid by size, a kill paid by place (inside a cage), the wildlife moved, or the pilots spawned inside?
+
+### 🔴 Sparrow map text: Space and the omni crystal (`claude/sparrow-games-5d1f60`, 2026-12-01, Yash) — NOT OPENED IN THE EDITOR
+
+`Assets/Resources/ElementalAbilityMaps/Sparrow.asset`: the Space description now says the guns' range is fixed and
+Space widens the skimmer; `omniAbilityLabel` is "wards its elements for 8 seconds" (it was "reloads its missiles").
+- [ ] Configure any Sparrow card: the controls list ends with "Omni crystal: wards its elements for 8 seconds".
+- [ ] Hangar or Codex, the Sparrow's Space card: the new description fits its box.
+- [ ] In a match, fly into an omni crystal: for 8 s a danger prism lowers no element; the missile gauge does not refill (except in Salvo, by the wingman reload).
+
 ### 🔴 Captures record the machine, and an editor in Debug still sends a light record (`Ys-bleeding-edge`, 2026-12-01, Yash) — NOT COMPILED IN UNITY, NOT RUN IN EDITOR
 
 `Docs/DIAGNOSTICS.md` § "The machine block". No Unity compile ran (the editor slot was taken). What did run: the
@@ -1662,6 +1716,93 @@ card render, `unity_refcompile` player and editor. No Unity editor ran.
 the seed land within the wall's 40 u reach of the hedge when the AI stops 22 u short, and does flying (laying trail)
 out-score stopping? If trail wins, the hedges need to be bigger or the round longer.
 
+### 🔴 Thresher fun pass: Haul's hoops and Winch-holding hauler (`claude/thresher-games-c273fc`, 2026-12-01, Yash) — NOT EDITOR-VERIFIED
+
+**What landed:** `Controller/Arcade/HAUL.md` (Why hoops). The bales are replaced by HOOPS (`HaulField`: 8 / 12 / 12 /
+16 hoops of 2 / 2 / 3 / 3 rings, the inner ring shielded at I3-I4), and the AI is `HaulHauler`: it laps inside each
+ring with the hull's Winch held, so its ball rides the ring. Why: the lab (`Tools/Build/thresher_arcade_lab`, the
+shipped chain solver) had the first field's AI steal 0 prisms a bale. Affects: Garrett's Haul. This entry replaces
+steps 3-8 of the entry below.
+
+**Ran outside the editor:** game and editor assemblies compiled with Unity's compiler arguments (0 errors, not an
+in-editor compile); `author_haul_assets.py --check`; the lab. **Not run:** Unity, `HaulTests`, any match. The card
+picture is NOT re-rendered (the renderer does not run on Windows): it still shows bales.
+
+**Verify in editor:**
+1. Compile, then run `HaulTests` (the hoop geometry, ring spacing, `LapPoint`).
+2. Haul I1, solo: eight blue hoops of two rings face the core; you spawn in Mass Mode; the hint names the Winch.
+3. Hold the Winch (RT) and lap just inside a ring. **Pass:** the ring turns your colour behind the ball, about 9 in
+   10 of it; your Hold volume climbs 343 a prism. Then lap the second ring: the first one shields.
+4. Fly the same lap with the Winch released. **Expected:** the chain cuts the hoop and you steal almost nothing. If
+   a slack lap steals well, the lab is wrong and the doc's "why" needs redoing.
+5. Add AI Threshers. **Pass:** each flies into a hoop, laps inside it ring by ring with its chain short, and the
+   rings turn its colour. **Fail to look for:** it circles too wide or too tight and cuts the hoop instead (the
+   lap's numbers are the lab's: `HaulSettings` `aiLapLeadDegrees`, `HaulField.WinchReach`), or it never enters.
+6. I3: the inner ring is shielded; the first lap pops it, the second steals it.
+7. A full 90 s match at I1 and I4 with AI rivals: note each domain's volume, whether the field runs out before the
+   whistle, and whether the round turns into cutting each other's hoops.
+8. Frame time at I4 (2,512 field prisms) against the old field (3,186).
+9. Re-render the card on a machine where `/cardart` runs: `render_card_backgrounds.py Haul` (its recipe is ported to
+   hoops, unrun).
+
+### 🔴 Thresher fun pass: Jackstraw's run-out and per-intensity strike target (`claude/thresher-games-c273fc`, 2026-12-01, Yash) — NOT EDITOR-VERIFIED
+
+**What landed:** `Controller/Arcade/JACKSTRAW.md` (Fun pass). `JackstrawHunter` runs out after each pass (the lab had
+two hunters lock into a chase and trade a strike a second). The strike target is per intensity, **3 / 9 / 12 / 15**
+(`EndConditionOverridesSO.jackstrawStrikeTargetByIntensity`, a row in the End Game Conditions window), because from
+I2 every hull starts at Charge 5 and the Magnet draws the ball onto rivals. Affects: Shombith's "3 for all
+intensities" and his End Game Conditions window.
+
+**Ran outside the editor:** both assemblies compiled with Unity's compiler arguments (0 errors);
+`author_jackstraw_assets.py --check`; the lab. **Not run:** Unity, `JackstrawTests`, any match. Jackstraw itself has
+never been run in the editor.
+
+**Verify in editor:**
+1. Compile, then run `JackstrawTests`. End Game Conditions window: Jackstraw shows 3 and four indented rows 3 / 9 /
+   12 / 15; change one, Save, re-open: it holds.
+2. Jackstraw I1, 2v2 with Medium AI: the goal row counts to 3. **Pass:** AI pilots charge through a rival, fly on,
+   and turn back in (passes, not a tight chase). Time the match: the lab says about 90 s.
+3. Jackstraw I2: the goal row counts to 9. **The question:** how long does it last, and does it feel like the ball
+   homes by itself? The lab says a strike every 2 to 3 s once two pilots are inside 150 u. If it ends inside a
+   minute, raise the I2-I4 rows; if the homing reads as unfair, that is the Magnet (`ThresherConfig.asset`
+   `magnetRange` / `magnetAcceleration`), a vessel call for Garrett.
+4. I2: get struck twice. **Look for:** your Charge drops under 4 and your own Magnet stops, while your rival's goes on.
+5. I3, I4: counts to 12 and 15; danger tips and ironwood as before.
+6. Riposte (it shares the controller and the settings class): one match still plays as before.
+
+### 🔴 Thresher fun pass: Harvest's reaper numbers and the 600 target (`claude/thresher-games-c273fc`, 2026-12-01, Yash) — NOT EDITOR-VERIFIED
+
+**What landed:** `Controller/Arcade/HARVEST.md` (Fun pass). The reaper mows longer and shallower (`aiMowSeconds` 3 /
+5 / 7 / 9, `aiMowStandoff` 0 / -5 / -10 / -15) and holds its dive 4.5 s, 300 u past the core (2.5 s and 120 u before:
+the lab had the hull turn away before the ball, a chain behind, reached the core). The target is **600** (750
+before). Affects: Shombith's Harvest numbers.
+
+**Ran outside the editor:** both assemblies compiled (0 errors); `author_harvest_assets.py --check`; the lab. **Not
+run:** Unity, `HarvestTests`, any match. Harvest has never been run in the editor.
+
+**Verify in editor:**
+1. Harvest I1 with AI Threshers: each presses A once (leaves Mass Mode), laps a wheel inside its tips, climbs to the
+   axle and dives through the core. **Pass:** on some dives the core goes up in one blast. **Fail to look for:** it
+   turns away before the ball reaches the core, or mows with its hull outside the tips and cuts nothing.
+2. Time an I1 and an I3 match, two pilots a side, Medium AI: the lab says 75 to 120 s to 600.
+3. Fly it yourself: mow a lap, dive the axle. Then try only ramming through spokes and cores with no thought for the
+   bank. **The question:** does ramming keep up? If it does, the Space card is not what wins.
+4. Take an omni crystal: the Windmill's 12 s. Note how many prisms it takes (the lab does not fly it).
+5. End Game Conditions window: Harvest - Prism Target reads 600.
+
+### 🔴 Thresher fun pass: Thresher Time, scored only (`claude/thresher-games-c273fc`, 2026-12-01, Yash) — NOTHING CHANGED, FLY IT
+
+**What landed:** `Controller/Arcade/THRESHERTIME.md` section 0c: the fun-pass scoring and what to look for. No code,
+asset or number changed. The doc's table of numbers now says 16 gates and 2 laps (it still said 24 and 3).
+
+**Fly it:**
+1. I1: does a first lap read (the lime ring, the arrow, the gentle swing)? Time two laps (the AI: 89 s).
+2. I2 (every hull starts at Time 5): is a sling worth it against a ring moving at 55 u/s?
+3. I3: plant beside a danger mace. **Pass:** planted, the danger does not drain you (Anchor Ward).
+4. I4: is the shutter gap threadable on its beat, and is the race nearer two minutes or four (the AI: 218 s)? If it
+   is long for a person too, the levers are the lap count and `ThresherBelfry.ShutterMinOpen` (0.15).
+5. I4 frame time with the ruins (never measured).
+
 ### 🔴 Haul, the Thresher's Mass game (GameModes 93) (`claude/thresher-mass-haul`, 2026-11-15, Garrett) — NOT EDITOR-VERIFIED
 
 **What landed:** `Controller/Arcade/HAUL.md`. A timed steal in a bare nucleus cell: bales of neutral (Blue) prisms laid
@@ -2639,6 +2780,26 @@ all green. No editor run: another session had Unity open on this checkout; `unit
    way in and you slide it to its way out; it collapses about 45 s after it was laid, with Sentinel mode on or off.
    `MeerkatSolitonConfig` > Omnicrystal · the Rift > `omniMode` Network brings round 27's network back. Run
    `MeerkatRiftTests`. Known gaps: no swallow, exit portal or sentinel on a rift yet; other players do not see rifts.
+
+### 🔴 Dolphin kit, first pieces: Switchback's sling line and The Bends' card (2026-12-01)
+
+Branch `claude/dolphin-games-351a94`. The C# has NOT been compiled, in Unity or outside it, and no new test has run.
+Plan: `Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md`.
+
+- [ ] The project compiles with no `error CS` (new file `Switchback/SwitchbackSling.cs`).
+- [ ] EditMode: all of `SwitchbackCourseTests` (three new: `TheRingAfterAHairpinFacesTheSling`,
+      `FacingTheSlingMovesNoGateAndTurnsNoOtherRing`, `TeamCrystalsStandOnTheSlingLine`), `SwitchbackBlastRunTests`,
+      `SwitchbackBlastPlannerTests`, `SwitchbackRuinsTests`, `SwitchbackSpeedOverBreakingTests`, `ScarabRallyCourseTests`.
+- [ ] **Fly Switchback again at I2, I3 and I4.** Garrett signed off its fun pass on 2026-11-13 with the old rings and
+      crystal places, so that sign-off does not cover this version. `loop.json` is unchanged.
+- [ ] Switchback I2-I4, fixed seed: coming out of a hairpin, the next ring stands face-on, and its door sits square behind it.
+- [ ] Switchback I3 and I4: each team's four Time crystals stand on the line out of a hairpin. None is inside a prism
+      (no test checks this; I4 is the risk), and one can be taken mid-slide. A taken crystal returns after 12 s.
+- [ ] With two players, both machines show the team crystals in the same places.
+- [ ] AI seats still finish I2-I4 without circling the rings after hairpins.
+- [ ] Scarab Rally I3 and I4: rings and team crystals are as before.
+- [ ] The Bends card reads correctly. In a match, a pilot who was just hit fires at a rival prism within 4.8 s: the prism
+      wobbles and stays.
 
 ### 🔴 Switchback I4 gauntlet: 1.5x the prisms, zig-zag keys, plugged tunnels, sealed eyes, path rays (`claude/dreamy-dijkstra-iv7i0k`, 2026-11-03) — NOT EDITOR-VERIFIED
 
@@ -22934,7 +23095,7 @@ compile. Run `FactionChatTests` (edit mode).
 6. **UPGRADES tab.** **Pass:** the line reads "CHARGE CRYSTALS 0 HELD - 0 SPENT" and follows the focused element.
 7. **Cloud data.** Call `PlayerDataService.Instance.AddElementalCrystals(Element.Mass, 3)` from the console or a test,
    then reopen the Hangar. **Pass:** "3 HELD". Reload the profile from the cloud. **Pass:** still 3.
-8. **Omni row.** Configure any Sparrow card. **Pass:** the controls list ends with "Omni crystal: reloads its missiles"
+8. **Omni row.** Configure any Sparrow card. **Pass:** the controls list ends with "Omni crystal: wards its elements for 8 seconds" (the label until 2026-12-01 was "reloads its missiles")
    with the Omni icon. A hull with no line reads "Omni crystal: fly into it".
 
 ## 🔴 2026-10-27 — Codex Orbit (Rev 30 board C) (unverified: no Unity editor in the session)
@@ -26922,6 +27083,7 @@ with Unity's Roslyn outside the editor; no editor compile, no test.
 - [ ] I1: fly over an AI that has banked crystals, in Dust mode: its petals come to you and the score counts a dusting per 3.2 petals. Over an AI holding none, nothing is taken.
 - [ ] The AIs take crystals when nobody holds petals, and come for you once you hold some.
 - [ ] One match a rung: does a team reach 4 dustings, and in how long (aim about 90 s)? If not, the bank's size and regrow time are on `DustupSettings.asset`.
+- [ ] Data: with the `[Arcade]` log channel on (FrogletTools > Toolbox > Logging), keep the `[Dustup] I<n> ended at ...` line of each match (length, dustings by team, bank crystals taken and regrown, petals held at the end). What each number is checked against: `DUSTUP.md` "The numbers".
 - [ ] Two machines: both see the same crystals in the same places at GO.
 
 ## Tapestry: the Loom (2026-12-01, `claude/tigermoth-games-f50212`, Yash) - NOT RUN IN UNITY
@@ -26936,6 +27098,7 @@ tests run outside the editor; no editor compile or EditMode run.
 - [ ] I1, Mass mode at Mass 0: the wake is about 5 keys wide (the judge measured the narrow wake's rate at I1).
 - [ ] The AIs fly through the spools (in at one mouth, out at the other) and then paint. If they circle a mouth, `aiTubeArriveDistance` and `aiTubeLegSeconds` are on `TapestrySettings.asset`.
 - [ ] I2 to I4: is a spool run worth leaving the brush for? The model says 1.1 to 1.3 times painting.
+- [ ] Data: with the `[Arcade]` log channel on, keep the `[Tapestry] I<n> ended at ...` line of each match (standing and stolen volume by team, slabs neutral / held / gone, the AI's runs started / through / given up). What each number is checked against: `TAPESTRY.md` "The numbers".
 - [ ] Does the cell change phase at GO (the cloth is 3.5M to 6.1M of neutral volume; Barren's Frenzy threshold is 640k), and does anything visible follow from it?
 - [ ] The card's background still shows the bare cell: re-run `/cardart` once the Loom is seen.
 
@@ -26951,6 +27114,7 @@ EditMode run. The target is a paper model.
 - [ ] I2: the dust reaches the second shell from GO (Space 5). I3: it does not reach the third until one more Space crystal.
 - [ ] Time one match a rung, 1v1 and 2v2: about 90 s? Move `siroccoPrismTarget` in FrogletTools > Game Modes > End Game Conditions if not; the share for each further pilot is `Extra Pilot Share` on the scene's `SiroccoPrismTurnMonitor`.
 - [ ] The AIs fly through the flues and move to the forest when the flues are spent.
+- [ ] Data: with the `[Arcade]` log channel on, keep the `[Sirocco] I<n> ended at ...` line of each match (length, target, prisms by team, slabs neutral / held / gone, the AI's runs started / through / given up). What each number is checked against: `SIROCCO.md` "The numbers".
 - [ ] I4: the single flue (232 u across with its three shells) sits inside the 196 u clearing without touching a plant, and the Space fauna do not sit in it.
 - [ ] I1 frame rate with the flues (720 more prisms on the heaviest arcade cell).
 
@@ -28939,6 +29103,45 @@ in Unity: no editor test run, nothing played online. Merged as #2509 on 2026-12-
 - [ ] Host an online game in the editor and launch any arcade game. The frame rate is the same as before (the extra recorders are only read on a stall).
 - [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
 - [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
+
+## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
+
+Authored headless on Windows while the editor was in a play test. The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran:
+`author_treeline_assets.py` and its `--check`, and the static gates named in the commit. Treeline's toast rows and
+its `MiniGameHUD` row were applied afterwards on Yash's go (a by-name collision with the in-game HUD lane); those few
+lines (the `TreelineHint` enum member, the hint post, the HUD `case`) were NOT in the type check. Treeline: `Assets/_Scripts/Controller/Arcade/TREELINE.md`. Joust: `JOUST.md` (the last three
+sections).
+- [ ] The project compiles (new: `TreelineController`, `TreelineGrove`, `TreelineScoringRuleSO`, `TreelineSettingsSO`, `TreelineTimeTurnMonitor`, `TreelineTests`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`).
+- [ ] Run `TreelineTests` and `EnumIntegrityTests` (EditMode).
+- [ ] Treeline is on the Arcade grid under Mass-Space, Squirrel only, seats 1-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
+- [ ] Treeline I1: 8 avenues of two rails stand round the core, none in the nucleus, on the spawn ring or in the membrane. Each rail prism is a fin reaching 15 u outward from the bore (8 across, 6 along); no two overlap.
+- [ ] With the ArcadeMatch log channel on, the end of a Treeline match logs one `[Treeline] record` line; copy it into `TREELINE.md` ("What to measure in a flight" says what each number answers). Same for Joust's `[JoustController] Calculating scores` line into `JOUST.md`.
+- [ ] Fly down the middle of an avenue: both rails turn your colour, boost climbs, the hull touches nothing.
+- [ ] The domain boxes on the HUD climb during the pass and after a Boost Ring; a rival's box does not.
+- [ ] Steal a rival's claimed avenue: your box climbs about twice as fast as on a neutral one.
+- [ ] At the start of a Treeline round the hint toast shows once; a lead change after 20 s posts a toast; the objective arrow points at the nearest omni crystal.
+- [ ] The round ends at 90 s; the scoreboard shows each pilot's "total = built + taken" and each team's line; the winner is the team with the higher total.
+- [ ] Treeline I2: three rails; every Squirrel starts at Mass 5 and Space 5 (two rings a press, a bigger skimmer).
+- [ ] Treeline I3: every other avenue is shielded and is taken whole (shield kept) with Space 5; each team's Mass crystals are on the map.
+- [ ] Treeline I4: the avenues bend and can still be flown end to end at boost speed; Mass fauna appear in the cell's colour.
+- [ ] An all-AI Treeline (2 v 2) at each intensity: AIs line up on a mouth and fly the bore without scraping to a stop, lay rings on the run-up, and both teams score.
+- [ ] Joust card text reads as a description; the launch panel offers 2-4 players.
+- [ ] Joust I1, one human and one AI: the AI lays a Boost Ring on a straight chase, flies its bore and lands a joust (before this change it could not reach 90 u/s).
+- [ ] An all-AI Joust at each intensity reaches the joust target; at I3 team Charge crystals are on the map, at I4 Charge fauna.
+- [ ] Skim Race's launch panel offers 1-4 players.
+
+## Swordfish kit pass: Riposte's strike lesson and team crystals, match records (2026-12-01, `claude/swordfish-games-acb941`)
+
+Not compiled or run in Unity. Outside Unity, `riposte_harness` passes 34 of 34, but it does not compile the two
+controllers or the toast enum. Switch on the `ArcadeMatch` log channel (FrogletTools > Toolbox > Logging) first.
+
+- [ ] The project compiles. `RiposteYardTests` (3 new), `RiposteLanesTests`, `RiposteDuelTests` and the Spearline suites pass in the Test Runner.
+- [ ] Both generators pass `--check`: `author_riposte_assets.py` and `author_spearline_assets.py`. Neither has run since the last edits.
+- [ ] Riposte I1: the card and the opening hint mention the blunted sword and fit their boxes.
+- [ ] Riposte: the first time you are struck, one toast gives the seconds and says where to go. It does not repeat in that match, comes back after Play Again, and never shows for an AI seat or a hull the AI flies. While silenced your sword cuts no neutral stick.
+- [ ] Riposte I3 and I4: each team's four Charge crystals float inside refuel clearings, not in sticks or on the mode's crystals. Only the owning team can take one, and it regrows after 12 s. On a second client they are in the same places.
+- [ ] Riposte: one `[Riposte] record` line at the end, with every pilot and believable numbers. After Play Again the new line counts only the new match. With the channel off there is none.
+- [ ] Spearline: one `[Spearline] record` line at the end. The lap times add up to the winner's finish, the speeds match what you flew, and the host's line includes the AI seats. A client's line has only its own pilot. After Play Again the counts start from zero.
 
 ## The Swordfish AI's sword search costs less on the host (2026-12-02)
 

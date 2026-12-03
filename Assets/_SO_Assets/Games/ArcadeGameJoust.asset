@@ -15,7 +15,12 @@ MonoBehaviour:
   Mode: 34
   IsMultiplayer: 1
   DisplayName: Joust
-  Description: Joust joust joust
+  Description: Squirrels only - a duel of speed. Skim trails and prisms to build
+    boost, then sweep past a slower rival to joust them. Every joust is a point
+    and steals their petals. A joust needs speed - skim first, or raise your Charge
+    to joust slower. The first team to the joust target wins. Higher intensities
+    raise a different structure to skim, start every Squirrel at Charge 5, then
+    add team Charge crystals and Charge creatures.
   ShortDescription: Ram rivals for jousts. Most jousts wins.
   IconActive: {fileID: 21300000, guid: ff915aad644c07144a1d02cc4723b015, type: 3}
   IconInactive: {fileID: 21300000, guid: 1917088452678c8449563992f4132c7e, type: 3}
@@ -25,7 +30,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: 6fbeef29c9430b94aabea2934640dc5a, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 12
+  MaxPlayersAllowed: 4
   MinDomainsAllowed: 2
   MinIntensity: 1
   MaxIntensity: 4
