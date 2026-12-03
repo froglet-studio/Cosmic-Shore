@@ -21,7 +21,7 @@ five run 68.5-74.3 s on the card and 63.5-66.9 s at L5. Sweeps: `/mnt/project-fi
 | Manta (L5) | 86.1 (card, in the field without its -5 row) | 27.9 | 0.42x at L5 | Soar, its Time level-5 upgrade: a held boost that turns 60 s laps into ~20-30 s | Soar's BoostSpeedMultiplier (Time, acts only once Soar unlocks) at x0.375: L5 43.5 s, about 0.66x |
 | TigerMoth | 152.4 | 122.0 | 2.1x / 1.8x slower | One Drop per ring, each after a 90-degree line-up (heading square to the ring, belly rolled onto it), at a 67 u/s cruise between drops. Not the recharge: from 2x cheaper on, the Drop is back before the next line-up ends | Drop recharge (the Drop's own parameter; Garrett's 2026-11-18 pick, cruise kept): 2x / 2.5x / 3x / 4x / 5x cheaper than design all run card 152.4 s and L5 122 s, so 2x (shipped, #2207) is the knee and nothing past it moves. Time throttle slot, knee x2.0: card 104 s, L5 84 s (1.55x / 1.27x), and Waystation breaks (I4 2 of 3 DNF). Patch held: `step5/tigermoth/time-throttle-x1.9-2.1.patch` |
 | Jacks | 158.3 | 153.6 | 2.15x / 2.37x slower | One herd-and-travel cycle per ring: the hull holds while the jacks run out at 208 u/s, lay the decoy past the ring and meet behind it, then the hull travels through. Between cycles it flies at the rig's 50 u/s. Time 5's second decoy rarely finds a second ring on the board, so L5 is no faster | No Time lever acts on race pace (Time scales the herd's speed, `herdSpeed`, not the jacks). Jack run speed (`dogSpeed`, kit) at the 37.5% lever cap: Ref1-Ref4 geo mean 162 -> 118 s, about 1.6x. Flagged |
-| Meerkat | 294.3 | 256.7 | 4.0x / 4.0x slower | A 60 u/s cruise; its only speed past that is the wormhole ride (2.5x the entry speed at the throat, out at the speed it went in). Most of each Regatta leg is cruise | Time is the ride's rush (x1 at rest to x2 at level 10). At the 37.5% lever cap (x1.375 -> x2.75) Ref1-Ref4 go 285 -> 248 s (3.4x); doubling it (x2 -> x4) gives 224 s (3.0x). The trained wormhole autopilot is already at its optimum (Burrow Run search flat). Flagged |
+| Meerkat | 294.3 | 256.7 | 4.0x / 4.0x slower | A 60 u/s cruise; its only speed past that is the wormhole ride (2.5x the entry speed at the throat, out at the speed it went in). Most of each Regatta leg is cruise | Time is the ride's rush (x1 at rest to x2 at level 10). At the 37.5% lever cap (x1.375 -> x2.75) Ref1-Ref4 go 285 -> 248 s (3.4x); doubling it (x2 -> x4) gives 224 s (3.0x). The trained wormhole autopilot is already at its optimum (Burrow Run search flat). Flagged. Proposal 2026-12-03 (§ Meerkat redesign): carry the slingshot, 1.30x card / 1.33x L5, needs a brake for Warpline |
 | Orca | 386 | 359 (3 of 8 courses DNF at 400 s) | 5.3x / 5.5x slower | A 21 u/s cruise and a x5 burn (about 106 u/s) on a 3 s tank refilling 0.25 to 0.35 a second, with a burning hull's wide turn | Time is the tank's refill (0.25 at rest, 0.35 at level 10). Its ceiling, an endless tank with an AI that burns on every leg (any distance, nose within 45 degrees): 185 s against 366 s on Ref2, still about 2.5x. No Time value or burn rule reaches the field |
 | Wrasse (pilot seat) | 144.2 | 124.0 | 2.0x / 1.9x slower | The Grouper hull cruises at 60 u/s and its only pace is the saved boosts (x5 for 1.5 s each) that the kite's Time loops bank; the AI pilot already spends one whenever the next ring is 180 u off and ahead. In Regatta it ran about 900 prism contacts a race | Time banks the boosts (`timeBankScale` x1 at rest, x2 at level 10, #2225). x2 at rest: 133.3 s. Boosts last 2x: 133.3 s. The ceiling, 4x the bank, 2x the length and 4x the cap together: 120.4 s (1.65x). The kite AI valuing Time loops 10x (with twice the race Time motes): 136.6 s. Its Wrasse Run nose pair (run1, 4.37/s, lead 0.69) in Regatta: 142.2 s |
 | Angler | 323 | 312 | 4.4x / 4.8x slower | A 40 u/s cruise (the fleet's slowest); its pace is the leapfrog: throw a group of its school ahead at 150 u/s (x2 with Time), then dash 75% of the way to it in 0.35 s. Regatta has no prism mass clusters on the line to paint, so every throw is a plain sling along the nose | AI trained in Lantern Run (loop step 3, 2026-11-19): Regatta 358 -> 323 s card, 349 -> 312 s L5. Its pace levers at the 37.5% cap together (throw speed 150 -> 206, Time's throw scaling x2 -> x2.75, dash 0.35 -> 0.255 s): 308 / 301 s, about 5% more. Flagged |
@@ -242,6 +242,103 @@ tunnel, how long to shape it) in Burrow Run I1-I4 plus I1 at Time 5 and a wide c
 shipped values (best loss 2.252 against 2.25 for the shipped AI, 12 candidates). What limits the hull is the 60 u/s cruise. The
 ride is the only speed past it, and it comes out at the speed it went in, so a Regatta leg is mostly cruise. Raw races:
 `/mnt/project-files/regatta-flywheel/train/Meerkat/`.
+
+### Meerkat redesign: a proposal for Garrett (Yash, 2026-12-03)
+
+A measured PROPOSAL, not a change: the kit is Garrett's, nothing here is merged, and every option is prototyped on
+`claude/meerkat-redesign-proposal` behind fields whose defaults reproduce the shipped ride exactly. Each option keeps the
+Meerkat a wormhole vessel whose pace is the tunnel. A game mode changes nothing: each option is a change to the vessel,
+so it would apply in every mode.
+
+**How it was measured.** The real Regatta judge (`regatta_judge.py`, Amoebius headless, the shipped AI: the gate race's
+steering plus the wormhole autopilot), solo, start "card" (rest) or "L5". The screens use Ref1-Ref4 with seed 1. The full
+runs use the shipped 8-course shuffle with seeds 1-2, scored by `balance_score` (geometric mean of the per-course mean;
+a DNF counts as 400 s). Warpline (the Meerkat's Time game) was run at I1-I4. Every option is an in-memory override, so
+nothing is written. Built from bleeding-edge b7383b0a. The engine needed six offline stand-ins to build, because the
+port no longer compiled on trunk; they are on `claude/amoebius-auth-cloudsave-shims`, Port only. Compute is paused, so
+everything ran by hand on one 4-core box. The polished five: 73.5 s card and 64.7 s L5, so the 1.10x bar is 80.9 s and
+71.2 s.
+
+**Why the shipped ride cannot reach the field.**
+- The slide inside a tube is clamped to 30-119 u/s (× the Time rush). The way out is the slide speed × `exitMultiplier`
+  1.2, but `MeerkatVesselTransformer.TrackedExitSpeed` caps it at 1.2 × cruise (72 u/s). The fleet's 1.5/s ease then
+  takes the hull back to 60 u/s within about a second.
+- A speed trace on Ref2 (finished in 255 s): the hull averages 81 u/s over a 19.7k u path. It spends 94 s at cruise and
+  never goes above 150 u/s. To finish near 73 s on that path, it would need to average about 250 u/s.
+- So a faster tube alone is not enough. The speed has to last **between** tunnels.
+
+| Option (what changes) | Kind | Regatta | vs the five | Warpline I1-I4 |
+|---|---|---|---|---|
+| Shipped kit | - | 300.1 s card (1 DNF), 256.2 s L5 | 4.08x / 3.96x | 102.7 s (I1, I3, I4) |
+| **A. A faster throat**: tube ceiling 119 -> 240 / 360 u/s (push 25 -> 120 / 180, floor 60) | `SolitonTunnel.asset` numbers only | screen 212.5 / 201.2 s (shipped 282.6) | about 2.7x | not run |
+| A + exit × 3 (the cap follows it to 3x cruise) | numbers only | screen 178.0 s | about 2.4x | not run |
+| Exit × 2 / × 3 alone | numbers only | screen 258.1 / 220.9 s | 3.5x / 3.0x | not run |
+| Longer tunnels (`shaftMax` 600 -> 1200) | numbers only | screen 276.5 s | no gain | not run |
+| **B. Carry the slingshot**: leave at 3 × the slide speed, carried up to 4.5 × cruise (270 u/s), bled back at 25 u/s each second | 2 fields + 1 line (`exitCarryCap`, `exitBleedRate`) | **95.4 s card, 86.1 s L5, 0 DNF** | **1.30x / 1.33x** | **330.4 s, 5 of 8 DNF** |
+| C. B, with Time raising the carry cap (5.5x at L5) | B + Time | 99.4 s L5 | 1.54x | not run |
+| D. B, with the carry held only within 25° of the tunnel's exit heading | B + 1 field | not run | - | screen 262.3 s |
+| E. B, with an AI that drops the carry while its target is more than 30° off its nose | B + AI | screen 134.4 s | about 1.8x | screen 151.3 s, 0 DNF |
+
+How the carry cap and bleed shape B (Ref1-Ref4 screens, exit × 3, shipped tube unless noted; the shipped kit is 282.6 s):
+
+| Cap (× cruise) | Bleed (u/s each second) | Ref1-Ref4 |
+|---|---|---|
+| 3 | 20 | 124.2 s |
+| 4 | 10 / 20 / 30 | 88.0 / 95.4 / 87.4 s |
+| 4, with exit × 2.5 | 20 | 86.2 s |
+| 5 | 20 | 84.9 s |
+| 6, with a 360 u/s tube | 10 / 20 | 105.9 / 120.4 s |
+| 8, with a 480 u/s tube | 10 | 172.2 s |
+
+A single-seed screen moves a few percent from seed to seed. The cap is the knob that matters; the bleed and the exit
+barely matter between 2.5 and 3.
+
+**What the numbers say.**
+- **A (a faster tube)** is the cheapest change, numbers only. It tops out near 2.7x: past about 240 u/s the ride is no
+  longer the limit, because the time between tunnels is still spent at cruise.
+- **B (carry the slingshot)** is the only option near the field: 4.0x to 1.3x, 0 DNF in Regatta. It is the Meerkat's
+  identity sharpened: you leave a tunnel faster than you entered it and keep that speed, so a chain of tunnels is the
+  pace.
+  - Ref1-Ref3 and Course5 already run 67-89 s, in the field.
+  - Ref4 and Courses 2, 4 and 6 (100-156 s) are where the AI carries 270 u/s into a turn and overshoots.
+- **B breaks Warpline** with today's AI. Its five rings on a 600 u circle need a turn radius of about 29 u at cruise;
+  at a carried 250 u/s and 120°/s of turn, the radius is about 120 u. The trace shows the AI circling ring 0 for 50 s at
+  250 u/s and digging new tunnels in the wrong direction.
+- **Making B turn is the open problem.**
+  - D (the carry ends when the hull turns off its exit line) barely helps.
+  - E (an AI that brakes whenever its target is off its nose) rescues Warpline to 151 s with 0 DNF, but it costs
+    Regatta (134 s).
+  - So the brake has to know whether the ring can be made at this speed (its turn radius against the distance to the
+    ring), not just its angle.
+- **More speed is worse while the AI cannot brake.** A cap at or above 6x, or C (Time raising the cap), is slower.
+- **Time under B.** The Time rush still raises the slide and so the exit: card 95.4 s to L5 86.1 s, about 10%. The cap
+  binds first, so above Time 5 Time does little. What Time should do once the AI brakes (raise the cap, shorten the
+  bleed, or keep the rush) is Garrett's call.
+- **Two levers that do nothing:** longer tunnels (`shaftMax` 1200), and exit × 2 kept under the shipped 1.2 × cruise
+  cap (most of that speed is clipped).
+
+**Recommendation.** Take **B, carry the slingshot**, as the redesign direction. It is the one option that brings the
+Meerkat from 4.0x to about 1.3x in Regatta while keeping "the pace is the tunnel". Do not ship it on its own. It needs
+two things first:
+1. **A way to shed carried speed, for a person and for the AI.**
+   - For a person, a kit decision for Garrett. Candidates: X (the stance, today a hold) drops the carry; releasing RT
+     drops it; or a bent tunnel, which already throws you on the heading you aimed, keeps it and nothing else does.
+   - For the AI, a turn-radius-aware brake trained in Warpline. That is loop step 3, which must hold Warpline within its
+     shipped 103 s.
+2. **Then a re-fit of the cap**, currently 4.5x and probably 4-5x once the AI brakes, against the 1.10x bar at the card
+   and at L5, with 15 seeds.
+
+Not measured here:
+- the Meerkat's Charge, Mass and Space games (Sentry, Warren, Cave-in);
+- Broadside and Brood Rush (B changes the vessel everywhere);
+- multiplayer, where the carry runs on the simulating machine like the rest of the ride;
+- a person flying it (the feel of a 270 u/s carry, the camera, the dolly zoom);
+- the AI planning gap in `Docs/Reports/MEERKAT.md` item 3: the planner assumes it slides at `MaxSpeed`, but it measured
+  about 80% of that. B makes the slide matter less, because the exit is what carries.
+
+Prototype: `MeerkatSolitonConfigSO` "Proposal" header (`exitCarryCap`, `exitBleedRate`, `exitCarryConeDegrees`,
+`aiCarryBrakeDegrees`, all off by default), `MeerkatVesselTransformer.LeaveRide` / `TrackedExitSpeed` /
+`DropCarryOffLine`. Raw results (`results.jsonl`) and the runner are in the PR.
 
 ## Not flagged (levered into the field instead)
 
