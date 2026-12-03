@@ -26,7 +26,10 @@
   now:
     s: part
     note: 'The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless
-      and never flown. One step is signed off by a person: Dolphin Time, fun.'
+      and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals,
+      so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own
+      four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can
+      remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53).'
   plan:
     note: Every vessel has at least a Time game, a Charge game and a Mass-Space game. Time trains for Regatta, Charge for
       Broadside, Mass-Space for Brood Rush. Party games train for nothing.
@@ -236,5 +239,12 @@
       for nothing, and its rounds count toward no vessel''s ladder or flower.'
     fill: 'Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would
       (the result names what it trained), and only the All and curated sets stay Party.'
+  - 'on': npx
+    q: 'Since 2026-12-02 Maelstrom has no timer between matches: the 30 s auto-start and the countdown ship at 0 and the
+      next game launches only when every pilot has readied (3b0821297, Shombith''s ask). A pilot who never readies (away,
+      or a phone that went to sleep) now holds the whole party between games, and nothing tells the others who they are
+      waiting on.'
+    fill: 'Name the pilots not yet ready on every seat card, and after a long wait let the host start without them, an AI
+      flying their seat for that game.'
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 4 and 5

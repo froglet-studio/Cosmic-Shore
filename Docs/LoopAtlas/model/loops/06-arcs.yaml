@@ -103,8 +103,10 @@
   repsOf: wins per vessel (200 a win, 4000 a vessel)
   now:
     s: part
-    note: 'The economy is live: the winner is paid 200, everyone else nothing; five vessels cost 4000 each. Twenty-three
-      hulls exist; most are not priced or in the shipping list.'
+    note: 'Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since
+      2026-12-02 the scoreboard''s crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage
+      docks (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist;
+      most are not priced or in the shipping list.'
   prop:
     s: change
     note: Crystals get a second sink so the loop does not end with the last vessel.
@@ -140,6 +142,14 @@
       leads nowhere.'
     fill: 'The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the
       player cannot fill becomes the next vessel to buy.'
+  - 'on': npx
+    q: 'Since 2026-12-02 winning a round pays nothing (the scoreboard''s crystal pay is deleted; RetentionPay.PayDomain
+      is kept). The loop''s first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade
+      or arena games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that
+      is gone. Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?'
+    fill: 'Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a
+      winning team, a little for finishing), or the loop''s first phase becomes Dock a voyage and the arcade feeds the
+      fleet through what it trains, not through crystals.'
   src:
   - Docs/ECONOMY_AND_PRICING.md
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2c

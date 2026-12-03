@@ -416,7 +416,14 @@
    "now": {
     "s": "built",
     "note": "Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off."
-   }
+   },
+   "holes": [
+    {
+     "on": "np",
+     "q": "The second phase, See what it paid, has nothing to show since 2026-12-02: the end-of-game scoreboard shows no currency and pays none (abca67a8e). With no payout the pause between rounds loses its reward beat, and the next step is offered without anything landing first.",
+     "fill": "Fill the beat with progress the round really made: the rung reached, the petal lit on the vessel's flower, or the daily job's step, so the breath still pays something before it offers the next step."
+    }
+   ]
   },
   {
    "id": "toybox",
@@ -791,7 +798,7 @@
    "repsOf": "rounds per arcade run",
    "now": {
     "s": "part",
-    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun."
+    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals, so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53)."
    },
    "plan": {
     "note": "Every vessel has at least a Time game, a Charge game and a Mass-Space game. Time trains for Regatta, Charge for Broadside, Mass-Space for Brood Rush. Party games train for nothing."
@@ -1102,6 +1109,11 @@
      "on": "npx",
      "q": "A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so it trains for that element's arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains for nothing, and its rounds count toward no vessel's ladder or flower.",
      "fill": "Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would (the result names what it trained), and only the All and curated sets stay Party."
+    },
+    {
+     "on": "npx",
+     "q": "Since 2026-12-02 Maelstrom has no timer between matches: the 30 s auto-start and the countdown ship at 0 and the next game launches only when every pilot has readied (3b0821297, Shombith's ask). A pilot who never readies (away, or a phone that went to sleep) now holds the whole party between games, and nothing tells the others who they are waiting on.",
+     "fill": "Name the pilots not yet ready on every seat card, and after a long wait let the host start without them, an AI flying their seat for that game."
     }
    ],
    "src": [
@@ -1999,7 +2011,7 @@
    "repsOf": "wins per vessel (200 a win, 4000 a vessel)",
    "now": {
     "s": "part",
-    "note": "The economy is live: the winner is paid 200, everyone else nothing; five vessels cost 4000 each. Twenty-three hulls exist; most are not priced or in the shipping list."
+    "note": "Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since 2026-12-02 the scoreboard's crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most are not priced or in the shipping list."
    },
    "prop": {
     "s": "change",
@@ -2035,6 +2047,11 @@
      "on": "np",
      "q": "Since 2026-11-28 a voyage's Vessels page lists every vessel of the archetype a seat asks for, and dims the ones not in the hangar (\"Not in your hangar yet.\", 0d1e0c988, Shombith's pick). It is the first place the game shows a vessel the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need leads nowhere.",
      "fill": "The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the player cannot fill becomes the next vessel to buy."
+    },
+    {
+     "on": "npx",
+     "q": "Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that is gone. Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?",
+     "fill": "Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a winning team, a little for finishing), or the loop's first phase becomes Dock a voyage and the arcade feeds the fleet through what it trains, not through crystals."
     }
    ],
    "src": [
@@ -3204,7 +3221,7 @@
    "from": "arcade",
    "to": "arc.fleet",
    "kind": "feed",
-   "why": "The winner is paid crystals.",
+   "why": "A new vessel is bought with crystals. Rounds paid the winner until 2026-11-29 and pay nothing now (abca67a8e), so this feed is cut until match pay returns.",
    "handoff": "spend"
   },
   {
