@@ -26553,6 +26553,16 @@ Measured in `Docs/Multiplayer/BUGS.md` (the 41% row).
 - [ ] A development build: the line carries markers. A release build: it reads "no profiler markers on this build".
 - [ ] No frame-rate change from the recorders (about 120, started once online): compare a menu's fps online and offline.
 
+## 🔴 A broadcast RPC reads no pilot on a peer still loading (E-6e925c3b8b, 2026-12-03, NOT COMPILED IN UNITY, NOT PLAYED)
+
+`NetworkVesselImpactor` (`PilotPairedHere`, now also on the silence publish) and the new
+`NetworkVesselImpactorRpcTests` (4 tests, which read the impactor's source files).
+
+- [ ] A full Unity compile: 0 errors.
+- [ ] `NetworkVesselImpactorRpcTests` all pass in Unity.
+- [ ] Two players, one hits the other while the second is still loading a match: no "No Player found to get
+      domain!" and no silence under "No-name" (the `silence` console command) on the loading player.
+
 ## 🔴 A Relay drop names the longest freeze since the previous drop (B36, 2026-12-02, NOT COMPILED, NOT PLAYED)
 
 `FrameStallWatch`, `FrameStallWatchTests`, one call in `MultiplayerSetup`. It changes which freeze the `relayDrop` mark
