@@ -181,7 +181,7 @@ namespace CosmicShore.UI
 
             AddEyebrow(panel, _config != null ? _config.ConsentEyebrow : "Privacy");
             AddTitle(panel, _config != null ? _config.ConsentTitle : "Help us improve Cosmic Shore");
-            AddBody(panel, _config != null ? _config.ConsentBody : "");
+            AddBody(panel, _config == null ? "" : WebToybox.IsBuild ? _config.WebConsentBody : _config.ConsentBody);
 
             if (_config != null && _config.HasPrivacyPolicyUrl)
                 AddLinkButton(panel, _config.PolicyLabel, () => Application.OpenURL(_config.PrivacyPolicyUrl));

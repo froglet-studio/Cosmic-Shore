@@ -43,6 +43,13 @@ namespace CosmicShore.ScriptableObjects
             "advertising.\n\n" +
             "You can change this any time in Settings.";
 
+        [TextArea(4, 12)]
+        [Tooltip("The consent body the browser Toybox shows instead of Consent Body. The browser build has " +
+                 "no UGS sign-in: its analytics go only to Froglet's own server, as an anonymous " +
+                 "web_<install id>. Same rule: name the processor and the categories sent.")]
+        [SerializeField] string webConsentBody =
+            "We'd like to collect anonymous gameplay data — which modes you play, how long you fly, and how the game performs — to work out what to fix and what to build next.\n\nIn the browser this goes only to Froglet's own analytics server. You are not signed in, so it is tied to a random ID made for this browser, with the pilot name shown in the game and the country you connect from (worked out from your connection, which is not stored). It is never sold, and never used for advertising.\n\nYou can change this any time in Settings.";
+
         [Header("Buttons")]
         [SerializeField] string acceptLabel = "I agree";
         [SerializeField] string declineLabel = "No thanks";
@@ -76,6 +83,7 @@ namespace CosmicShore.ScriptableObjects
         public string AgeBody => ageBody;
         public string ConsentTitle => consentTitle;
         public string ConsentBody => consentBody;
+        public string WebConsentBody => webConsentBody;
         public string AcceptLabel => acceptLabel;
         public string DeclineLabel => declineLabel;
         public string ContinueLabel => continueLabel;

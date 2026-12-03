@@ -29024,3 +29024,5 @@ panel's left edge.
 3. WebGL release build (Development Build off): press 8 and 9 in the menu and in a flight. Nothing appears on screen.
 4. First launch (or clear the consent in Settings): the consent panel shows "Privacy policy" as one underlined line under the
    body text, with no column of letters on the left; clicking it opens the policy page.
+5. WebGL build: the consent body reads "In the browser this goes only to Froglet's own analytics server..." (the
+   `webConsentBody` field on `Resources/PrivacyConsentConfig`). Editor / Windows / phones still show the Unity Gaming Services text.
