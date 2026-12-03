@@ -165,13 +165,12 @@
 - **Daily sweep, 2026-12-03 (217 branches): 310 open, 4 being checked after a fix** (314 issues). The drop from 423
   is the editors closing what they validated: 115 of the 119 issues being checked yesterday stayed silent for two
   clean play tests and were removed from their senders' branches. Thirteen issues were seen since the 12-02 sweep;
-  six are new to this report. None is a fault the sweep can fix safely, so nothing was fixed. New: "No Player found
-  to get domain!" (E-6e925c3b8b, Caleb's machine, 12-02 20:31 UTC): a client that had just joined a party match
-  (MinigameSlingshot loaded 3 s before) received `NetworkVesselImpactor.PublishSilence_ClientRpc` for a vessel whose
-  `Player` was not bound on that copy yet, so `VesselSilence.Record` keyed the silence window under "No-name" with
-  the Jade default. The line numbers match today's files. A guard that skips the RPC would only hide the race; the
-  real fix is for the publish to carry the victim's identity (an RPC signature change), so it is for the multiplayer
-  work and the silence design (`Docs/ElementalAbilitySystem/SILENCE.md`), not edited here. "SessionConflict" on a
+  six are new to this report. One was code and is fixed (`2ba10b2bf3`, section 3): "No Player found to get domain!"
+  (E-6e925c3b8b, Caleb's machine 12-02 20:31 UTC and Yash's 12-01): a client that had just joined a party match
+  received `NetworkVesselImpactor.PublishSilence_ClientRpc` for a hull whose pilot was not paired on that copy yet,
+  so `VesselSilence.Record` keyed the window under "No-name" in the Jade fallback. The silence RPC now skips a hull
+  not initialized for impact, the rule the crystal RPCs keep since `fb2466b822` (queued for Garrett's `/approve`);
+  marked on both branches. "SessionConflict" on a
   direct party join (E-9a3e719250, E-cb21d2ebc1 on Garrett's machine, E-d75fe6a25e on Will's) and Relay "There is no
   allocation" (E-56cc81fb44, Yash's) are for the multiplayer work. Seen again: the wormhole's "Screen position out
   of view frustum" (E-fcf50f15ac) fired three times in one Waystation run on Caleb's machine (12-02 21:08-21:09 UTC,
@@ -257,6 +256,12 @@ games the daily challenge should offer is its owner's call.
    player: a machine condition, never a code fix.
 
 ## 3. Fixed
+
+### 2026-12-03 (daily sweep; `unity_refcompile` 0 errors in project code, not run in an editor)
+
+- **E-6e925c3b8b** "No Player found to get domain!" from `VesselSilence.Record` via
+  `NetworkVesselImpactor.PublishSilence_ClientRpc` (Caleb, Yash): fixed in `2ba10b2bf3`, validating on both branches.
+  Pull `Ys-bleeding-edge`; a party match joined as a client then closes it after two clean play tests.
 
 ### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
 
@@ -453,7 +458,7 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
 ## 4. Left, and for whom
 
 - **Left on 2026-12-03:**
-  - Multiplayer: the silence publish reaching a client before the vessel's `Player` is bound (E-6e925c3b8b), the
+  - Multiplayer: the
     party direct-join `SessionConflict` (E-9a3e719250, E-cb21d2ebc1, E-d75fe6a25e), Relay "no allocation" (E-56cc81fb44).
   - Yash: the wormhole frustum error past `fde492f525` (E-fcf50f15ac) needs the failing frame's projection matrix.
 
@@ -600,8 +605,9 @@ This block is refreshed by `python3 Tools/Build/team_report.py area bug-hunt --w
 _Generated 2026-12-03 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
 
 ### Recent changes (25+)
+- 2026-12-03 `c5ea73b69` bugledger: E-6e925c3b8b fixed in 2ba10b2bf3 — on another branch
+- 2026-12-03 `c0d35089c` bugledger: 69 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-12-03 `7508526cf` feat(diagnostics): every hand test leaves a comparable record, editor and build — on bleeding-edge
-- 2026-12-03 `6d25e0a64` bugledger: 69 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-12-03 `efa66b252` bugledger: 68 open error(s) from yskha's play tests, 12 report file(s) — on another branch
 - 2026-12-03 `a0615d4bd` bugledger: 131 open error(s) from gradi's play tests, 12 report file(s) — on another branch
 - 2026-12-03 `4e0df8892` bugledger: 29 open error(s) from belac's play tests, 12 report file(s) — on another branch
@@ -624,12 +630,11 @@ _Generated 2026-12-03 from git (last 14 days), who_works_where.py: `python3 Tool
 - 2026-11-30 `5eee3b524` bugledger: E-f7eea0fbbd fixed in d656cbf966 — on another branch
 - 2026-11-30 `151d0a889` bugledger: E-f46b6735b2 fixed in d656cbf966 — on another branch
 - 2026-11-30 `0954ca8e7` bugledger: E-f127d8f532 fixed in d656cbf966 — on another branch
-- 2026-11-30 `af25aa73b` bugledger: E-ed4206b1f4 fixed in d656cbf966 — on another branch
 
 ### Also in flight on other branches
-- `bugledger/yskha` (Yash, 2026-12-03): bugledger: 69 open error(s) from yskha's play tests, 12 report file(s)
+- `bugledger/yskha` (Yash, 2026-12-03): bugledger: E-6e925c3b8b fixed in 2ba10b2bf3
+- `bugledger/belac` (Caleb, Yash, 2026-12-03): bugledger: E-6e925c3b8b fixed in 2ba10b2bf3
 - `bugledger/gradi` (Yash, Garrett, 2026-12-02): bugledger: 131 open error(s) from gradi's play tests, 12 report file(s)
-- `bugledger/belac` (Caleb, Yash, 2026-12-02): bugledger: 29 open error(s) from belac's play tests, 12 report file(s)
 - `bugledger/shombith` (Shombith, Yash, 2026-12-03): bugledger: 126 open error(s) from Shombith's play tests, 8 report file(s)
 - `bugledger/will` (Yash, ownerbynight, 2026-12-02): bugledger: 40 open error(s) from Will's play tests, 12 report file(s)
 - `bugledger/owner` (Andrew, Yash, 2026-12-02): bugledger: 66 open error(s) from Owner's play tests, 12 report file(s)
