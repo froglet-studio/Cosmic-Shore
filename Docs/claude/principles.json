@@ -3081,8 +3081,8 @@
    "words": "All player-facing text has a human-facing control (LOCKED rule, every branch). Every word the player can read is a serialized field on an SO, prefab or component, or in an authored table.",
    "rule": "Every word a player can read is an authored field a human can add, edit, blank or delete without code; computed facts fill tokens in an authored template; an empty field shows nothing, never a hardcoded default.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 154
+    "file": "Docs/claude/CODE_STYLE.md",
+    "line": 15
    },
    "kind": "LOCKED",
    "area": "ui",

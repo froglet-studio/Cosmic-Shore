@@ -6,7 +6,7 @@
 
 WHY. CLAUDE.md is loaded into every session's context and re-read on every turn, so each byte is paid for by every
 collaborator, every turn, and long instruction files are followed less reliably. It had grown to 74 KB by 2026-12-03,
-when its long sections moved word for word into topic files under Docs/claude/ and it came down to about 17 KB.
+when its long sections moved word for word into topic files under Docs/claude/ and it came down to about 15.6 KB (budget 17 KB).
 
 THE RULE. A new rule goes in its topic file under Docs/claude/ (or its skill), with at most one line in CLAUDE.md.
 When this gate fails, move the longest passage out rather than raising the budget. Raise BUDGET_BYTES only with the
@@ -19,7 +19,7 @@ import sys
 import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-BUDGET_BYTES = 20_000
+BUDGET_BYTES = 17_000
 
 
 def check(path: str, budget: int = BUDGET_BYTES) -> list[str]:
