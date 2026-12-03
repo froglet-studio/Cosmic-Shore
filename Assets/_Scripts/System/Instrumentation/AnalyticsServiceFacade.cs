@@ -633,18 +633,26 @@ namespace CosmicShore.Core
         /// has. So the envelope is a Froglet Analytics concern and lives in the Froglet Analytics sink.
         /// See Docs/Analytics/DATA_ARCHITECTURE.md §7.1.
         /// </summary>
-        public IDictionary<string, object> BuildSinkEnvelope() => new Dictionary<string, object>
+        public IDictionary<string, object> BuildSinkEnvelope()
         {
-            ["player_id"] = ResolveDistinctId(),
-            ["app_version"] = Application.version,
-            ["platform"] = Application.platform.ToString(),
-            ["schema_version"] = EventSchemaVersion,
-            // The Web build and the per-device views (AnalyticsDevice): Froglet Analytics only, like the rest.
-            ["build_kind"] = AnalyticsDevice.Current.BuildKind,
-            ["device"] = AnalyticsDevice.Current.Device,
-            ["os"] = AnalyticsDevice.Current.Os,
-            ["device_model"] = AnalyticsDevice.Current.DeviceModel
-        };
+            var envelope = new Dictionary<string, object>
+            {
+                ["player_id"] = ResolveDistinctId(),
+                ["app_version"] = Application.version,
+                ["platform"] = Application.platform.ToString(),
+                ["schema_version"] = EventSchemaVersion,
+                // The Web build and the per-device views (AnalyticsDevice): Froglet Analytics only, like the rest.
+                ["build_kind"] = AnalyticsDevice.Current.BuildKind,
+                ["device"] = AnalyticsDevice.Current.Device,
+                ["os"] = AnalyticsDevice.Current.Os,
+                ["device_model"] = AnalyticsDevice.Current.DeviceModel
+            };
+            // An automated or AI-only run (AiTestSession: set by the runner, never guessed). A person's play carries
+            // no session_class at all, so its events are exactly what they were.
+            if (AiTestSession.IsAiTest)
+                envelope[AiTestSession.Field] = AiTestSession.AiTest;
+            return envelope;
+        }
 
         /// <summary>
         /// The canonical identity: the UGS player id. Immutable, and the same key as Cloud

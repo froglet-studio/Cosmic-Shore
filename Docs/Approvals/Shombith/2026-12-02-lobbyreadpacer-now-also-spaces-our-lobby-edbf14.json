@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-02-lobbyreadpacer-now-also-spaces-our-lobby-edbf14",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T19:13:09+00:00",
+  "area": "UGS request discipline (LobbyReadPacer)",
+  "summary": "LobbyReadPacer now also spaces our lobby reads from two SDK reads it missed: the Sessions SDK's own refresh 2 s after each create/join (reserved at the call's end), and its re-read on a pushed change that skips a version (every ISession.Changed of the presence lobby and party session claims the read slot). One 429 on each side of belac+yskha-20261201_224501 (B54).",
+  "why": "B31 family; the first read after a create/join now waits up to 3.05 s instead of 1.05 s",
+  "branch": "fix/mp-b54-sdk-reads-paced",
+  "commit": "a6afd59f4",
+  "paths": [
+    "Assets/_Scripts/Controller/Party/Services/PartySessionService.cs",
+    "Assets/_Scripts/Controller/Party/Services/PresencePushChannel.cs",
+    "Assets/_Scripts/Utility/LobbyReadPacer.cs"
+  ]
+}
