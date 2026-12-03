@@ -9,13 +9,13 @@ namespace CosmicShore.Gameplay
     /// in the opening. Rather, the distortion itself should be an indication that there is a tunnel"). From outside its
     /// wall is clear bent space (the contour lens, breathing slowly) and each live mouth is a gravitational lens that
     /// shows the place round its other mouth (<see cref="FarView"/>); no ring of light is drawn. Riding it (Yash,
-    /// 2026-12-03, after the first try: "It's too distorted inside the tunnel, we can make it more transparent ... like an
-    /// underwater aquarium tunnel, just a refraction of tunnel's glass surface (can be little more jelly like)"): the
-    /// camera looks out through clear glass (<see cref="InsideRefraction"/> and the fields beside it), the world shifted
-    /// a little where you look along the wall, rippling slowly; the riders in the tube stay as they are. Leaving throws one ripple
+    /// 2026-12-03, third try: "check our old effects, we had created before some cool transparent like space-time
+    /// deformation, try something good looking, subtle effect, but looks nice"): the universe stays clear and the middle
+    /// of the view still, while toward its edges space is gently bent (<see cref="InsideLens"/> and the fields beside
+    /// it), swelling slowly out from the way ahead; the riders in the tube stay as they are. Leaving throws one ripple
     /// (<see cref="ExitPop"/>). One copy per <see cref="SolitonTunnelConfigSO"/>. Drawn by
     /// <see cref="SolitonTunnelLensPass"/> with <c>SolitonTunnel.shader</c> in one full-screen pass.
-    /// Every field: <c>Docs/Shaders/WORMHOLE_SHADERS.md</c> §16, §17 and §19.
+    /// Every field: <c>Docs/Shaders/WORMHOLE_SHADERS.md</c> §16, §17, §19 and §21.
     /// </summary>
     [Serializable]
     public struct SolitonTunnelLook
@@ -58,26 +58,30 @@ namespace CosmicShore.Gameplay
                  "second camera.")]
         [Range(0f, 1f)] public float FarView;
 
-        [Header("Throat: a clear glass tube, like an aquarium tunnel (from inside)")]
-        [Tooltip("Riding: how far the tube's glass shifts the world behind it, where you look along the wall (× the " +
-                 "tube's radius on screen; where the wall faces you it hardly shifts at all). 0 = no glass, the plain " +
-                 "world. Scaled by Comfort.")]
-        [Range(0f, 0.5f)] public float InsideRefraction;
-        [Tooltip("Riding: the jelly - how deep the slow ripples in the glass are (× the tube's radius on screen; 0 = " +
-                 "still glass). Scaled by Comfort.")]
-        [Range(0f, 0.5f)] public float InsideStretch;
-        [Tooltip("...the length of one ripple along the tube (u). They stand still in the tube, so they stream past as " +
-                 "you ride: shorter reads as faster, and is harder on the eyes.")]
-        [Range(10f, 200f)] public float InsideWaveLength;
-        [Tooltip("...and they also drift along the tube at this many waves per second (capped by Comfort's Max flow speed).")]
+        [Header("Throat: the universe through gently bent space-time (from inside)")]
+        [Tooltip("Riding: the throat's lens - toward the edges of the view space is drawn this share of the way toward " +
+                 "the tube's line, so the world there stretches out toward you a little (the middle of the view never " +
+                 "moves: Ride > Steady centre). 0 = the plain world. Scaled by Comfort.")]
+        [Range(0f, 0.3f)] public float InsideLens;
+        [Tooltip("Riding: how deep the slow swells of bent space are (share of the way toward the tube's line; 0 = no " +
+                 "swells). They run out from the way ahead. Scaled by Comfort.")]
+        [Range(0f, 0.2f)] public float InsideStretch;
+        [Tooltip("...how close together they are (swells per e-fold of distance from the way ahead; fewer = broader, calmer).")]
+        [Range(0.5f, 3f)] public float InsideWaves;
+        [Tooltip("...and how fast they run out from the way ahead (swells per second; capped by Comfort's Max flow speed). " +
+                 "Their speed does not follow your speed, so a fast ride is no busier.")]
         [Range(0f, 2f)] public float InsideFlow;
-        [Tooltip("Riding: how far the glass turns the world round the tube half way down it (0 = straight). Scaled by Comfort.")]
-        [Range(0f, 0.5f)] public float InsideSwirl;
-        [Tooltip("Riding: over this distance ahead (u) the glass comes to look thick where you look along it, so the far " +
-                 "wall dims a little and takes the tube's tint. Shorter is a thicker-looking tube.")]
+        [Tooltip("Riding: how far space is turned round the tube's line at the edges of the view (radians; 0 = straight). " +
+                 "Scaled by Comfort.")]
+        [Range(0f, 0.3f)] public float InsideSwirl;
+        [Tooltip("Riding: the bent light splits a touch by colour, red bent more and blue less (× the bend; 0 = none, and " +
+                 "two fewer reads of the scene per pixel). Scaled by Comfort.")]
+        [Range(0f, 0.5f)] public float InsideDispersion;
+        [Tooltip("Riding: over this distance ahead (u) the film of tint below comes to full strength where you look along " +
+                 "the wall.")]
         [Range(20f, 600f)] public float InsideFog;
-        [Tooltip("Riding: a faint film of the tube's tint where the glass looks thick (0 = clear). It gives the tube a " +
-                 "shape where the world behind it is empty.")]
+        [Tooltip("Riding: a faint film of the tube's tint where you look along its wall far ahead (0 = clear, shipped). It " +
+                 "gives the tube a shape where the world behind it is empty.")]
         [Range(0f, 0.3f)] public float InsideFilm;
         [Tooltip("Riding: a rider in the tube stays in sight, as it is, inside a sphere of this radius round its hull " +
                  "(u). Too small clips the hull's tail; too large keeps a patch of plain world round it.")]
@@ -89,18 +93,18 @@ namespace CosmicShore.Gameplay
         /// throat, or light on the wall.</summary>
         public bool Visible(float intensity) =>
             intensity > 0f && (Bend > 0f || Lens > 0f || MouthLens > 0f) ||
-            Rim > 0f || Glint > 0f || Glow > 0f || FarView > 0f || InsideRefraction > 0f || InsideFilm > 0f;
+            Rim > 0f || Glint > 0f || Glow > 0f || FarView > 0f || InsideLens > 0f || InsideStretch > 0f || InsideFilm > 0f;
 
         /// <summary>A formed tunnel's look: the clear contour lens on its wall (bend 3°, glass 0.139), a strong
-        /// gravitational lens at its flared mouths with the far side in it, and clear jelly glass to ride through.</summary>
+        /// gravitational lens at its flared mouths with the far side in it, and gently bent space-time to ride through.</summary>
         public static readonly SolitonTunnelLook TunnelDefault = new()
         {
             Bend = 3f, Lens = 0.139f, WallInside = 0.1f, WallOutside = 0.2f,
             Wobble = 0.15f, WobbleWaves = 1.5f, WobbleSpeed = 0.12f,
             Rim = 0.04f, RimTightness = 4f, Glint = 0.2f, Glow = 0.01f,
             MouthLens = 0.6f, MouthFlare = 2f, MouthShadow = 0.35f, FarView = 0.9f,
-            InsideRefraction = 0.12f, InsideStretch = 0.04f, InsideWaveLength = 45f, InsideFlow = 0.4f, InsideSwirl = 0.02f,
-            InsideFog = 300f, InsideFilm = 0.03f, InsideHullRadius = 8f, ExitPop = 0.08f,
+            InsideLens = 0.07f, InsideStretch = 0.03f, InsideWaves = 1.2f, InsideFlow = 0.15f, InsideSwirl = 0.05f,
+            InsideDispersion = 0.15f, InsideFog = 300f, InsideFilm = 0f, InsideHullRadius = 8f, ExitPop = 0.08f,
         };
 
         /// <summary>A Soliton Network channel's look: the same wormhole, its many mouths a little softer.</summary>
@@ -110,8 +114,8 @@ namespace CosmicShore.Gameplay
             Wobble = 0.15f, WobbleWaves = 1.5f, WobbleSpeed = 0.12f,
             Rim = 0.04f, RimTightness = 4f, Glint = 0.2f, Glow = 0.01f,
             MouthLens = 0.45f, MouthFlare = 1.8f, MouthShadow = 0.3f, FarView = 0.75f,
-            InsideRefraction = 0.1f, InsideStretch = 0.035f, InsideWaveLength = 36f, InsideFlow = 0.4f, InsideSwirl = 0.015f,
-            InsideFog = 240f, InsideFilm = 0.03f, InsideHullRadius = 8f, ExitPop = 0.06f,
+            InsideLens = 0.06f, InsideStretch = 0.025f, InsideWaves = 1.2f, InsideFlow = 0.15f, InsideSwirl = 0.04f,
+            InsideDispersion = 0.12f, InsideFog = 240f, InsideFilm = 0f, InsideHullRadius = 8f, ExitPop = 0.06f,
         };
     }
 

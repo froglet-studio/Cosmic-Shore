@@ -597,17 +597,18 @@ namespace CosmicShore.Gameplay
             hasGhost = false;
             if (!config || _status == null || _status.Player == null || _status.IsInitializedAsAI || !_status.IsLocalUser)
                 return false;
+            float overall = SolitonTunnelShapeMath.Clamp01(config.ReticleAlpha);   // reticleAlpha: x every brightness below
             if (_ghostAlpha > 0f)
             {
                 ghost = _ghost;
-                ghost.Alpha = Mathf.Max(0f, _ghostAlpha) * 0.8f;
+                ghost.Alpha = Mathf.Max(0f, _ghostAlpha) * 0.8f * overall;
                 hasGhost = true;
             }
             if (!_retLive || _retEmerge <= 0.001f) return hasGhost;
             // the page's updateWormholes: faint at rest, full while the right stick or LT shapes it, rippling out of its centre
             float rest = SolitonTunnelShapeMath.Clamp01(config.ReticleIdleAlpha), e = _retEmerge;
             float alpha = (rest + (1f - rest) * SolitonTunnelShapeMath.Clamp01(Mathf.Max(_retShape.Stick / 0.3f, _easedLq * 2f))) *
-                          (0.35f + 0.65f * e);
+                          (0.35f + 0.65f * e) * overall;
             reticle = new Reticle
             {
                 A = _retA, T0 = _retT0, Side = _retSide, Shape = _retShape, Path = _retPath, Alpha = alpha,

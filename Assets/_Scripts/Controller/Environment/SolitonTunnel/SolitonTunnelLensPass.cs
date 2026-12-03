@@ -17,8 +17,8 @@ namespace CosmicShore.Gameplay
     /// <see cref="MaxTubes"/> tubes nearest the camera, bent along them and refracted a little at the wall (a clear jelly),
     /// the bend breathing slowly, in its config's domain tint (<c>_MWTubeTint</c>). Each live mouth of those tubes
     /// (<see cref="ScreenWells"/>, up to <see cref="MaxWells"/>) is a gravitational lens that shows the place round its
-    /// other mouth; no ring of light is drawn at a mouth (Yash, 2026-12-03). A camera inside a tube looks out through
-    /// clear, slightly jelly glass, like an aquarium tunnel (<see cref="Throat"/>). Each tube draws with its own config's
+    /// other mouth; no ring of light is drawn at a mouth (Yash, 2026-12-03). A camera inside a tube sees the universe
+    /// clear through gently bent space-time (<see cref="Throat"/>). Each tube draws with its own config's
     /// <see cref="SolitonTunnelLook"/>; <see cref="SolitonTunnelComfort"/> scales every motion and caps its speed.
     /// Tunnels are <c>Shape.y</c> 0; network channels 1, a 3D polyline (<see cref="PathPoints"/> points at even steps of
     /// s, each its radius, and the channel's carried normal).
@@ -387,10 +387,10 @@ namespace CosmicShore.Gameplay
         static readonly Dictionary<int, RideState> s_rides = new();
 
         /// <summary>
-        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-12-03, after the first try: "It's too distorted inside
-        /// the tunnel, we can make it more transparent ... like an underwater aquarium tunnel, just a refraction of
-        /// tunnel's glass surface (can be little more jelly like)"): the world through the tube's clear glass, shifted a
-        /// little where you look along the wall, with slow jelly ripples that stream past.
+        /// THE THROAT, what a camera inside a tube sees (Yash, 2026-12-03, third try: "check our old effects, we had
+        /// created before some cool transparent like space-time deformation, try something good looking, subtle effect,
+        /// but looks nice"): the universe, clear, its middle still, gently bent toward the edges of the view in slow
+        /// swells that run out from the way ahead (<c>WORMHOLE_SHADERS.md</c> section 21).
         /// The shader reads the scene copy per pixel from where that pixel meets the tube's wall,
         /// which it finds from <see cref="Rings"/> rings of the wall: the centreline from just ahead of the eye to the
         /// tube's end, at distances that grow geometrically (<see cref="RingAhead"/>), each as its place and radius on
@@ -439,7 +439,6 @@ namespace CosmicShore.Gameplay
                 var eye = cam.transform.position;
                 // where the eye is along the tube, which way it is going, and how far its end is
                 float se, s0, s1;
-                bool mouthAhead;
                 if (near.Tunnel != null)
                 {
                     var t = near.Tunnel;
@@ -456,12 +455,6 @@ namespace CosmicShore.Gameplay
                 SampleTube(near, se, out _, out float rHere, out var tangent);
                 bool forward = Vector3.Dot(cam.transform.forward, tangent) >= 0f;
                 float end = forward ? s1 : s0, remaining = Mathf.Abs(end - se);
-                if (near.Tunnel != null) mouthAhead = true;
-                else
-                {
-                    var c = near.Net.Channels[near.Channel];
-                    mouthAhead = forward ? c.MouthOut && s1 >= c.L - 0.5 : c.MouthIn && s0 <= 0.5;
-                }
                 float d0 = Mathf.Max(0.5f, 0.3f * rHere);
                 for (int k = 0; k < Rings; k++)
                 {
@@ -483,11 +476,13 @@ namespace CosmicShore.Gameplay
                     if (on.w > 0f) bank.Hull[h++] = on;
                 }
                 bank.Hole.z = s_phase[near.Tunnel != null ? 1 : 3];
-                bank.Throat = new Vector4(Mathf.Clamp(look.InsideFog, 20f, 600f), Mathf.Clamp(look.InsideWaveLength, 10f, 200f),
+                bank.Throat = new Vector4(Mathf.Clamp(look.InsideFog, 20f, 600f), Mathf.Clamp(look.InsideWaves, 0.5f, 3f),
                     Mathf.Clamp(look.InsideFilm, 0f, 0.3f), ride.Amount);
-                bank.Throat2 = new Vector4(Mathf.Clamp(look.InsideRefraction, 0f, 0.5f) * intensity, 0f, 0f, 0f);
-                bank.Throat3 = new Vector4(Mathf.Clamp(look.InsideStretch, 0f, 0.5f) * intensity,
-                    Mathf.Clamp(look.InsideSwirl, 0f, 0.5f) * intensity * SwirlTurn * (forward ? 1f : -1f), mouthAhead ? 1f : 0f, f);
+                bank.Throat2 = new Vector4(Mathf.Clamp(look.InsideLens, 0f, 0.3f) * intensity,
+                    Mathf.Clamp(look.InsideDispersion, 0f, 0.5f) * intensity, 0f, 0f);
+                bank.Throat3 = new Vector4(Mathf.Clamp(look.InsideStretch, 0f, 0.2f) * intensity,
+                    Mathf.Clamp(look.InsideSwirl, 0f, 0.3f) * intensity * (forward ? 1f : -1f),
+                    Mathf.Clamp(near.Config.Ride.SteadyCentre, 0f, 0.5f), f);
                 bank.ThroatTint = bank.Tint[tubeAt];
                 if (inside) ride.PopStrength = Mathf.Clamp(look.ExitPop, 0f, 0.3f) * intensity;
             }
@@ -497,7 +492,7 @@ namespace CosmicShore.Gameplay
                 for (int k = 0; k < Rings; k++) { bank.RingC[k] = new Vector4(0f, 0f, WholeView, 0f); bank.RingS[k] = Vector4.zero; }
                 bank.Throat = new Vector4(100f, 40f, 0f, ride.Amount);
                 bank.Throat2 = Vector4.zero;
-                bank.Throat3 = new Vector4(0f, 0f, 1f, f);
+                bank.Throat3 = new Vector4(0f, 0f, 0f, f);
                 bank.ThroatTint = Vector4.zero;
             }
             float pop = ride.Pop < 1f ? ride.PopStrength * (1f - ride.Pop) * (1f - ride.Pop) : 0f;
@@ -555,8 +550,6 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A ring's radius on screen (screen heights) once it is at the eye or behind it: it holds the whole view.</summary>
         public const float WholeView = 8f;
-        /// <summary>The wall's twist half way down the tube per unit of <see cref="SolitonTunnelLook.InsideSwirl"/> (radians).</summary>
-        public const float SwirlTurn = 6f;
 
         /// <summary>
         /// How far ahead of the eye ring <paramref name="k"/> of <paramref name="n"/> is (u): from <paramref name="d0"/>
