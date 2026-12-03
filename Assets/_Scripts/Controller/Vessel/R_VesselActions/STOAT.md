@@ -8,10 +8,20 @@
 >
 > **2026-11-21 - THE SWING IS THE ONLY SLINGSHOT, FOR EVERY PILOT (Yash: "make sure all AI uses our latest slingshot
 > mechanics, and delete all other old pathfinding and other mechanics").** A press lays ONE small black hole ahead and to
-> the pressed side (RT right, LT left); passing beside it turns your heading toward it; the stick picks the exit angle
-> live; the swing's own speed-up is the one slingshot, kept as momentum (`swingKickShare` 0). Every AI Stoat flies the same
-> swing in every mode. **Nothing is drawn for any pilot (2026-11-22, Yash: "I dont need to see the drawing line either"):**
-> no reach ring, no exit line, no path. The field dipole and its predicted path, Time 5's
+>
+> **2026-12-03 - THE TRIGGER PICKS THE TURN, THE HOLE IS ITS CENTRE, AND THE PILOT SEES WHERE IT THROWS THEM (Yash).** A
+> trigger's squeeze is its hole's turn ("left trigger press amount proportional to turn degree"): a touch 15°, all the
+> way 180°. The swing starts level with the hole (`swingCatchDegrees` 90) and turns up to 360°/s, so it circles the hole at
+> your closest distance ("the black hole need to be the epicenter"). With both holes up, squeeze one harder and space bends
+> its way, the other hole dampening the bend; about even (within `pairTriggerMargin` 0.2) the pass flies straight. The
+> stick only flies the hull. The SWING RETICLE (`StoatSwingReticle`, design E of
+> https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe) shows the pilot flying the hull, and nobody else, a faded space-time
+> lattice round each hole, the path the swing will fly and its exit, and a fan of the exits a moving trigger offers.
+>
+> 2026-11-21 (kept below as it was written): the pressed side (RT right, LT left); passing beside it turns your heading
+> toward it; the stick picked the exit angle live (the trigger does since 2026-12-03); the swing's own speed-up is the one slingshot, kept as momentum (`swingKickShare` 0). Every AI Stoat flies the same
+> swing in every mode. **Nothing was drawn for any pilot (2026-11-22, Yash: "I dont need to see the drawing line either"):**
+> no reach ring, no exit line, no path; the swing reticle of 2026-12-03 is the one thing drawn since, for the local pilot. The field dipole and its predicted path, Time 5's
 > Foresight, the catch orbit and its aimed exit, the skim sling, the trampoline and the crystal style are DELETED from the
 > code, the assets, the tests and the tools; their record is in git (`STOAT_DIPOLE.md` §6). The omni crystal's ability is
 > Fulmen. The mechanics are `STOAT_DIPOLE.md` §1b-§1e; this file is the hull, the prefab and the phone.
@@ -34,10 +44,10 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 | Input | What happens |
 |---|---|
 | **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 35 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
-| fly past it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose, it swings your heading toward itself (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward), then lets you go on that heading, keeping the swing's warp as momentum |
+| fly past it | within `swingReach` (55 u × Space) and once the hole is level with you (90° off the nose), it swings your heading toward itself (ω = v / d, ≤ 360°/s: a circle round the hole) until you have turned the angle LT's squeeze asks (a touch 15° .. half way 97.5° .. all the way 180°, read every frame), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
-| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The stick only flies the hull here |
+| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The TRIGGERS lean it: squeezed within `pairTriggerMargin` 0.2 of each other they count as even; squeeze one harder and space bends its way, the softer trigger's hole dampening the bend by the difference (`PairLean`). The stick only flies the hull here |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
 
 **Nobody else is moved.** An owned hole is skipped by `BlackHoleVesselPull` for every vessel: a vessel may not move an
@@ -52,8 +62,14 @@ overshooting. The swing's own turn is not affected. It is a person's thumb feel 
 an AI's stick is exact, and steadied it flew Slingshot's corners far worse (`stoat_orbit_sim.py --swing`), so an AI keeps
 the warped turn.
 
-**Nothing is drawn** (2026-11-22): the reach ring, the dotted exit line and the fling ring are deleted for every pilot.
-The black hole's own look and the Charge ripple are the only things on screen; the HUD's Time card fills through the swing.
+**The swing reticle** (Yash, 2026-12-03, design E "Fan in the lattice"; the 2026-11-22 drawings stay deleted): for the
+pilot flying the hull on this machine only (`IsLocalHumanPilot`; an AI seat, a remote peer or a spectator builds
+nothing), a faded space-time lattice round each hole (two grid discs pinched toward it, brightest where your path passes
+nearest), the path the swing will fly from where you are with both triggers where they are
+(`StoatSlingMath.PredictSwing`, the executor's own loop flown forward) with an exit ray and an arrowhead, and while a
+trigger moves, a fan of the exits that trigger offers. Lit, faceted tubes in the pilot's domain signal colour from the worn
+colour set, drawn by `StoatSwingReticlePass` after the black-hole lens so the lens never bends or doubles it. Every look
+number is `StoatSwingReticleConfig.asset`'s; empty its material and nothing is drawn.
 
 **The autopilot swings** (`StoatSlingExecutor.AutopilotSwing`, the only autopilot): it presses toward a turn it wants (or
 for the warp on a long leg) and holds the trigger while its hole is up; it is let go once it faces its target. With
@@ -61,7 +77,7 @@ for the warp on a long leg) and holds the trigger while its hole is up; it is le
 through the replicated press path. Never assume an AI can use a human's input.
 
 **Networking.** Press and release replicate per side, so every peer lays and collapses its own copy of each hole from
-the replicated edges; the squeeze and the stick do not.
+the replicated edges; the squeeze does not, and the reticle is local to the pilot's machine.
 
 ## 2. The numbers (`StoatSlingConfigSO`, asset `_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`)
 
@@ -72,14 +88,16 @@ the replicated edges; the squeeze and the stick do not.
 | `swingAhead` / `swingSide` | 150 / 35 u | where the hole is laid |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms |
 | `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
-| `swingCatchDegrees` | 40° | the hole must be this far off the nose (passing beside it) |
-| `swingMinDegrees` / `swingMaxDegrees` | 15° / 90° | the stick's range: away from the hole .. toward it |
-| `swingDegreesPerSecond` | 150°/s | the fastest the swing turns you |
+| `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
+| `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
+| `swingDegreesPerSecond` | 360°/s | the fastest the swing turns you; at a swing's ~188 u/s it keeps the hole the centre down to ~30 u (2026-12-03; was 150°/s) |
 | `swingSeconds` | 4 s | the longest a hole stays up with its trigger held and nobody swinging round it |
 | `swingReleaseSeconds` | 0.35 s | a hole collapses this long after its trigger is let go |
 | `pairSpeedBonus` | 0.25 | between two holes: the flight clock's extra over the swing's warp, × the share of their pull that cancels |
 | `pairFlingShare` | 0.3 | between two holes: the throw's clock over a single swing's, × the pull that cancelled, never past `speedCapShare` 1.6 |
 | `pairStraighten` / `pairFullBalance` / `pairPresenceReach` | 0.9 / 0.5 / 2 | the pair straightens the pass: with both holes up and within 2 × their reach, the turn is cut by up to 90%, in full once the weaker would pull at least half as hard as the stronger, fading smoothly to none beside one hole |
+| `pairTriggerMargin` | 0.2 | two squeezes this close count as even (the pass flies straight); past it the harder trigger bends the pair its way |
+| `reticle` | `StoatSwingReticleConfig` | the swing reticle's look (material, fades, the forecast's step and length, path, fan, lattice) |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
@@ -88,10 +106,11 @@ the replicated edges; the squeeze and the stick do not.
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
 
 Pure arithmetic in `StoatSlingMath` (`Hold01`, `Peak`, `AutopilotPress`, `SlingBoost`, `CappedKick`, `WarpCappedKick`,
-`MomentumWarp`, `AccretionBonus`, `SwingHole`, `SwingStarts`, `SwingAxis`, `SwingTurnDegrees`, `SwingRate`,
-`SwingAiLetsGo`, `OnSwingSide`; the pair: `SwingWants`, `SwingStep`, `PulledOut`, `PullScale`, `PairBalance01`,
+`MomentumWarp`, `AccretionBonus`, `SwingHole`, `SwingStarts`, `SwingAxis`, `SwingTriggerDegrees`, `SwingRate`,
+`SwingAiLetsGo`, `OnSwingSide`; the pair: `SwingTriggers`, `PairLean`, `SwingWants`, `SwingStep`, `PulledOut`,
+`PassEnds`, `PullScale`, `PairBalance01`,
 `PairPullDegrees`, `PresenceBalance01`, `PairStraighten`, `PairCancel01`, `PairClose01`, `PairPush01`, `PairFlingClock`,
-`HoleCollapses`), held by `StoatSlingTests`.
+`HoleCollapses`; the reticle's forecast: `PredictSwing`), held by `StoatSlingTests`.
 
 ## 2.1 The hull — `Stoat.fbx`, a model (2026-10-18; the procedural placeholder is kept until it is accepted)
 
@@ -169,6 +188,7 @@ through the base class's lerp (the Butterfly lesson: it eats a slow periodic mot
 | `Executors/StoatSlingExecutor.cs` | the per-vessel state: the two squeezes, a hole per trigger, the swing; lays a hole on press, flies the swing, lets go, collapses it; the swing's autopilot |
 | `StoatSlingMath.cs` | the pure maths |
 | `Executors/StoatPathfinderExecutor.cs` | the flight clock's warp (the swing's speed-up); it draws nothing |
+| `StoatSwingReticle.cs`, `StoatSwingReticlePass.cs`, `Data Containers/StoatSwingReticleConfigSO.cs` | the swing reticle (§1): built for the local pilot by the sling executor, drawn after the black-hole lens; its look in `_SO_Assets/VesselActions/Stoat/StoatSwingReticleConfig.asset`, its shader `_Graphics/Materials/Graphs/StoatSwingReticle.shader` |
 | `_SO_Assets/VesselActions/Stoat/` | `StoatSlingConfig`, `StoatSlingLeftAction` (side 0), `StoatSlingRightAction` (side 1), `StoatHoldAction` (stationaryMode 1 = Sparrow), `StoatDipoleConfig` (the warp), `StoatRippleConfig`, `StoatModeAction` |
 | `Resources/ElementalAbilityMaps/Stoat.asset` | Space = Catch Orbit (the swing), Time = Timed Slingshot (the warp; Time 5 open), Charge = Ripple, Mass = Heavy Launch (`STOAT_DIPOLE.md` §5) |
 | `_Prefabs/Spacevessels/Stoat.prefab` | authored by `Tools/Build/author_stoat_assets.py`: cloned once from `Squirrel.prefab` (§4), its own vessel since stage 6 |

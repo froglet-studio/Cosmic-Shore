@@ -37,13 +37,22 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   (`StoatSlingMath.HoleCollapses`); if it has started swinging you inside that time it stays until it lets you go. Held,
   it still collapses at `swingSeconds` 4 s (kept as the upper lifetime, so a held trigger cannot park a hole for good) or
   once passed.
-- **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 40° off your
-  nose (beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about the axis fixed at
-  that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than `swingDegreesPerSecond` 150°/s
-  (`SwingRate`). No radius is held and nothing pulls you: only the heading turns.
-- **The stick picks the angle, live** (`SwingTurnDegrees`, read every frame): the stick's share toward the hole maps
-  `swingMinDegrees` 15° (away) .. 52.5° (at rest) .. `swingMaxDegrees` 90° (toward). The moment you have turned that far
-  you are let go on that heading. Letting go of the trigger while it swings you lets you go at once.
+- **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 90° off your
+  nose (level with you, beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about
+  the axis fixed at that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than
+  `swingDegreesPerSecond` 360°/s (`SwingRate`). No radius is held and nothing pulls you: only the heading turns. Started
+  level with the hole, ω = v / d is a circle round it at your closest distance: **the hole is the centre of the turn**
+  (Yash, 2026-12-03: "the black hole need to be the epicenter of the elipse, so that it can rotate more sharply"; it was
+  catch 40° and 150°/s, which started the turn early and swung a wide loop beside the hole). 360°/s holds the circle down
+  to ~30 u at a swing's ~188 u/s. `StoatSlingTests.ShippedSwing_CirclesTheHole_AndAFullSqueezeTurnsYouRound`: 35 u off, the
+  path stays 35 ± 1 u from the hole through the turn.
+- **The trigger picks the angle, live** (Yash, 2026-12-03: *"let's make the left trigger amount decide the turn degree"*;
+  `SwingTriggerDegrees`, read every frame): its squeeze maps `swingMinDegrees` 15° (a touch) .. 97.5° (half way) ..
+  `swingMaxDegrees` 180° (all the way in: turned round). The moment you have turned that far you are let go on that
+  heading. Letting go of the trigger while it swings you lets you go at once. A device with no analog trigger ramps the
+  squeeze over `holdRampSeconds` 1 s of hold. The stick no longer picks the angle (it did, 2026-11-11 to 12-03: away 15°
+  .. at rest 52.5° .. toward 90°); it only flies the hull. *"So default turn takes larger radius to turn, hence we take
+  advantage of black holes to morph space-time for faster movement."*
 - **The pair (Yash, 2026-12-03).** *"if we press both LT and RT, then spawn two black holes ... maneuver towards the
   middle of those two black holes, and that will pull us faster and then shoot us forward more faster ... if the vessel
   pass from little bit towards left side of the two black holes midpoint, then it will get turned leftwards, and if it
@@ -55,8 +64,17 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
     swing. The cap (`swingDegreesPerSecond`) is on the STRONGEST pull and the other shrinks with it (`PullScale`):
     capping each alone would make every fast pass between two near holes a dead straight line by accident; the straightening
     below does that on purpose, and only while two holes are near.
-  - **The pass ends** when either hole has pulled its angle (`PulledOut`); every pulling hole lets go and collapses with
-    it. A hole that never pulled stays up on its own rules.
+  - **The pass ends** when a hole has pulled its angle (`PassEnds`); every pulling hole lets go and collapses with it. A
+    dampened hole (below) ends it only once it is the one hole still pulling. A hole that never pulled stays up on its own
+    rules.
+  - **The triggers lean the pair (Yash, 2026-12-03:** *"Pressing both trigger equally (assisted with larger margin of
+    error so enhance precision targeting towards forward like now), but if one trigger is pressed more than other, then
+    the space time bends in that direction, but also gets dampened by the other trigger's black hole"*). `PairLean` of the
+    two squeezes: within `pairTriggerMargin` 0.2 of each other they count as even (lean 0), and the pass is the
+    straightened pair below. Past it the lean grows to 1 at one trigger full and the other let go: the softer trigger's
+    hole pulls × (1 − lean) (`SwingPull.Dampen`, `SwingTriggers`) and the straightening is taken off by as much, so the
+    harder hole bends the pass its way and the softer one eases the bend. `StoatSlingTests` holds it: LT 1 / RT 0.4 bends
+    left, less than LT alone; easing RT bends it further; mirrored.
   - **The forward push.** `PairCancel01` = 1 − the turn the hull made / the pull the holes spent: 0 for one hole, 1 through
     the exact middle. `PairClose01` = each hole's mean pull over the cap: 1 on a fast close pass, less on a slow or wide
     one. Their product, 0..1, is paid on the flight clock and nowhere else: `pairSpeedBonus` 25% × it on top of
@@ -76,12 +94,20 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   - **Skill is still paid.** Each hole is laid from where the hull is when ITS trigger is pressed; nothing snaps the second
     to the first. The forward push reads the RAW pulls (before straightening), so a clean line still earns the most:
     100% through the middle of level holes, 83% at 4 u off, 51% with the holes 20 u apart, 15% at 40 u.
-  - **The stick in a pair** only flies the hull (that is how you aim for the middle). It cannot lean toward two holes on
-    opposite sides, so each hole's angle goes from the stick's (alone) to the middle of the range, 52.5°, as the second
-    hole's pull comes to match it (`PairPullDegrees` by `PairBalance01`).
+  - **The stick in a pair** only flies the hull (that is how you aim for the middle). Each hole's angle goes from its
+    trigger's (alone) to the middle of the range as the second hole's (dampened) pull comes to match it
+    (`PairPullDegrees` by `PairBalance01`).
   - **Straightening replaced "no assist".** The first version shipped raw (Yash's "for now, let's try making it pure raw");
     play showed the pair swerving off target, so the assist he left room for is now the straightening above. 0 restores
     the raw sum.
+- **The swing reticle (Yash, 2026-12-03:** *"show the player in the least minimal way possible the trajectory of his
+  path ... a very faded wireframe space-time curvature reticle"*; *"this reticle will be visible only to the controlling
+  player, not to others"*). Design E of https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe: a faded lattice round each hole,
+  the path the swing will fly with its exit ray and arrowhead, and a fan of the exits the trigger you are moving offers.
+  The path is `StoatSlingMath.PredictSwing`: the executor's own frame (`SwingTriggers`, `SwingStarts`, `SwingWants`,
+  `PassEnds`, `SwingStep`, the passed collapse) flown forward on copies of its two pulls, so it is the swing you will fly
+  (`StoatSlingTests.TheForecast_FliesTheExecutorsOwnLoop` holds it to 0.5°); the stick's own steering on top is not in it.
+  Built by `StoatSwingReticle` for the local human pilot only, drawn by `StoatSwingReticlePass` after the black-hole lens.
 - **Steering at speed (Yash, 2026-12-03:** *"the faster the vessels move, the more controlled its orientation should be on
   the thumbsticks... so we can actually move faster while orienting ourselves to the right direction rather than
   overshooting it"*). The transformer turns the nose by stick × 48°/s × `FlightDeltaTime`, and that is on the warped clock,

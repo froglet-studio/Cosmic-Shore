@@ -36,10 +36,10 @@ MonoBehaviour:
   swingSide: 35
   swingHorizon: 0.8
   swingReach: 55
-  swingCatchDegrees: 40
+  swingCatchDegrees: 90
   swingMinDegrees: 15
-  swingMaxDegrees: 90
-  swingDegreesPerSecond: 150
+  swingMaxDegrees: 180
+  swingDegreesPerSecond: 360
   swingSeconds: 4
   swingReleaseSeconds: 0.35
   pairSpeedBonus: 0.25
@@ -47,6 +47,7 @@ MonoBehaviour:
   pairStraighten: 0.9
   pairFullBalance: 0.5
   pairPresenceReach: 2
+  pairTriggerMargin: 0.2
   swingKickShare: 0
   aiSwingFaceDegrees: 8
   swingStartEvent:
@@ -83,6 +84,7 @@ MonoBehaviour:
   aiSlingMinDistance: 123.282
   aiWarpMinDistance: 0
   aiWarpPressesPair: 0
+  reticle: {fileID: 11400000, guid: b2dc375d981c413b8f3db47f1b00ce3f, type: 2}
   holdStartEvent:
     Guid:
       Data1: -922617308
