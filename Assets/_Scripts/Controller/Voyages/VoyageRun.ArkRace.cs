@@ -339,7 +339,8 @@ namespace CosmicShore.Gameplay
             float speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
             // The run in to Tollmoor (the other two sail theirs at the same speed), and the cell she lies in once a leg is
             // done: straight for the centre.
-            if (targetIndex <= 0 || leg <= _ownLegDone || leg >= ArkRaceRoutes.Legs) return (target, speed);
+            if (targetIndex <= 0 || leg <= _ownLegDone || leg >= ArkRaceRoutes.Legs)
+                return (target, targetIndex > 0 && StopsAt(targetIndex) ? IntoBerth(arkAt, target, speed) : speed);
             if (leg != _ownHoopLeg) BeginOwnLeg(leg, RaceCentre(leg), target);
             while (_ownHoopNext < _ownHoops.Count)
             {
@@ -350,7 +351,21 @@ namespace CosmicShore.Gameplay
                 _ownHoopNext++;
             }
             speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
-            return (_ownHoopNext < _ownHoops.Count ? _ownHoops[_ownHoopNext] : target, speed);
+            if (_ownHoopNext < _ownHoops.Count) return (_ownHoops[_ownHoopNext], speed);
+            return (target, StopsAt(targetIndex) ? IntoBerth(arkAt, target, speed) : speed);
+        }
+
+        /// <summary>The squad's Ark stops in cell <paramref name="index"/>: Gullfold, Gullbone, and Hookwater when the squad
+        /// ordered it.</summary>
+        bool StopsAt(int index) => index == VoyageArkRace.StopCell || index == VoyageArkRace.FinishCell
+                                   || index == VoyageArkRace.ChoiceCell && _raceHookOrder;
+
+        /// <summary>The squad's Ark slows into a stop as the other two slow into their berths, instead of coming in flat out
+        /// and coasting on past the cell's centre.</summary>
+        float IntoBerth(Vector3 arkAt, Vector3 berth, float speed)
+        {
+            float t = Mathf.Clamp01(Vector3.Distance(arkAt, berth) / Mathf.Max(1f, _def.RaceBerthSlow));
+            return Mathf.Lerp(Mathf.Min(speed, _def.RaceBerthSpeed), speed, t * t * (3f - 2f * t));
         }
 
         /// <summary>The squad's Ark leaves for its next cell: its route's three hoops are raised on the line from the cell

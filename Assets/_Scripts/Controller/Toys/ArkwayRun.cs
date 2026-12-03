@@ -773,8 +773,14 @@ namespace CosmicShore.Gameplay
             _conveyor.QueueDepartedOnceClear(_ark.Position);
 
             if (_holdingAtRouteEnd) return;
-            if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
-            if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            // Once anchored, the window runs out wherever the Ark lies: an Ark that came in fast coasts on past the
+            // arrival distance while it sheds its way, and the window must still end (the Ark Race's own Ark sat in
+            // Gullfold for good when its anchor was only ticked within the arrival distance; Shombith, 2026-12-03).
+            if (!IsAnchored)
+            {
+                if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
+                if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            }
             if (TickAnchor()) return;
 
             if (_conveyor.AdvancePastTarget())
