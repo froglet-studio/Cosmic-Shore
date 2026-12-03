@@ -2103,3 +2103,17 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Do instead: when a control scheme shares a hand between two inputs (a face button and a stick, a trigger and a bumper), write the conflict into the AI's INPUTS, not into the model, and give the cost its own dial with 0 as the control. Otherwise the scorecard rates the scheme as if the player had a third thumb.
 - Evidence: `PumpRiderLab.html` `aiInput` (`thumbUntil`), `simStep` (`mix`); `PUMP_RIDER_LAB.md` round 2.
 - Promoted: no
+
+### L-STU-202 — An AI that keeps steering at its target after laying a swing hole turns inside the hole and never swings
+- Lab: Stoat Swing Lab (`Docs/Studios/StoatSwingLab.html`) · Branch: `claude/stoat-swing-lab` · Date: 2026-12-04
+- What happened: the input-only AI pressed a trigger toward the next gate and kept steering at it. At the press warp (clock 1.84) its own turn circle (~36 u) was tighter than the hole's 150 u ahead / 35 u aside, so the hull turned before reaching the hole and passed it outside the 55 u reach: 8 holes laid on one run, 0 swings, and the whole scorecard read "no difference between rules". Holding the stick still from the press to the let-go gave 6-12 swings a run and 29-34 s against 54-63 s without the swing.
+- Do instead: when an ability does the turning (a hole, a rail, a grapple), the AI's stick lets it: hands off from the press to the let-go. Before reading a scorecard of a mechanic, print the count of times the mechanic actually fired per variant; a column of zeros is a pilot bug, not a result.
+- Evidence: `StoatSwingLab.html` `aiInput` (mode 'swing' zeroes xs / ys); the scorecard's swings columns.
+- Promoted: no
+
+### L-GEN-20 — On a Windows machine without Playwright, serve the lab on localhost and drive it in the browser pane
+- Lab: Stoat Swing Lab (`Docs/Studios/StoatSwingLab.html`) · Branch: `claude/stoat-swing-lab` · Date: 2026-12-04
+- What happened: `verify_lab.cjs` needs `require('playwright')`, which that machine lacked, and the desktop app's browser pane shows a `file://` page as a static snapshot that page tools cannot drive. A `.claude/launch.json` entry running `py -3 -m http.server` on the scratch folder, opened with `preview_start`, let the session check the console, the layout at 1600x900 and 375x812 (`resize_window`), the scorecard button and the keyboard path (dispatched `KeyboardEvent`s), and the pure model block ran in Node (`new Function` over the `<script id="model">` text) for 20 behaviour checks and determinism.
+- Do instead: keep the model in its own script block with no DOM so Node can test it, serve the page on localhost for the pane, delete the launch entry afterwards, and say in the write-up that `verify_lab.cjs` did not run.
+- Evidence: this session; `StoatSwingLab.html` `<script id="model">`.
+- Promoted: no

@@ -1,0 +1,911 @@
+<!doctype html>
+<!--
+  Stoat swing lab, round 1 (Yash, 2026-12-04: "try the mechanics with those different options in the artifact itself ...
+  make sure the mechanics and inputs need to be same so we can transfer it to our game").
+  Fly the Stoat with the game's own input mix and flight clock, and try every way of choosing where the LT / RT holes go.
+  The model block below is pure (no DOM): StoatSlingMath, StoatSlingExecutor's swing, StoatPathfinderExecutor's clock and
+  VesselTransformer's turn, ported from bleeding-edge 2026-12-04. Verify: node .claude/skills/labmaker/verify_lab.cjs <file>
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stoat swing lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Froglet Deep Sea (Docs/UI/froglet-tokens.json): ground, surface, line, ink; selection cyan for what is picked; lime only for the call to action. */
+:root{--bg:#00041F;--panel:#070b2c;--surface:#222645;--line:#434C89;--ink:#E6E9FF;--muted:#a3a9d6;--soft:#747BAD;--sel:#00D4FF;--jade:#0EC0B6;--cta:#99FF80;--warn:#ffb36b;--stage:#00010A;--lt:#B79BFF;--rt:#00D4FF}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Aldrich",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,button,label,.seg,th{font-family:"Chakra Petch",system-ui,sans-serif}
+#app{display:grid;height:100vh;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) 230px;grid-template-areas:"head head" "stage dock" "bottom dock"}
+header{grid-area:head;display:flex;gap:10px 14px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--surface);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700}
+.meta{color:var(--muted);font-size:13px}
+#diff{color:var(--sel);font-size:13px}
+.spacer{flex:1}
+#stageWrap{grid-area:stage;position:relative;min-height:0;background:var(--stage);overflow:hidden;touch-action:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;left:12px;top:10px;font:600 15px/1.45 "Chakra Petch",sans-serif;text-shadow:0 1px 3px #000;pointer-events:none}
+#hud .soft{color:var(--muted);font-size:13px;font-weight:500}
+#trig{position:absolute;right:12px;top:10px;display:grid;grid-template-columns:auto 120px;gap:4px 8px;align-items:center;font:600 13px "Chakra Petch",sans-serif;pointer-events:none;text-shadow:0 1px 3px #000}
+.bar{height:10px;background:#ffffff1a;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0}
+#ring{position:absolute;left:10px;bottom:10px;width:190px;height:206px;pointer-events:none}
+#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:700 26px "Chakra Petch",sans-serif;text-align:center;text-shadow:0 2px 6px #000;pointer-events:none}
+#banner small{display:block;font-size:15px;color:var(--muted);font-weight:500}
+.touchBtn{position:absolute;top:56px;width:76px;height:56px;border-radius:8px;border:1px solid var(--line);background:#222645cc;color:var(--ink);font:700 18px "Chakra Petch";touch-action:none}
+#tLT{left:12px}#tRT{right:12px}
+#dock{grid-area:dock;border-left:1px solid var(--surface);background:var(--panel);overflow:auto;padding:8px 14px 16px}
+#bottom{grid-area:bottom;border-top:1px solid var(--surface);background:var(--panel);overflow:auto;padding:8px 14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:5px 10px;cursor:pointer;font-size:14px;min-height:34px}
+.tabs button[aria-selected=true]{background:var(--sel);color:var(--bg);border-color:var(--sel);font-weight:700}
+.btn.cta{background:var(--cta);color:var(--bg);border-color:var(--cta);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:5px 8px;cursor:pointer;font-size:14px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--bg);font-weight:700}
+.opt{margin:10px 0 12px}
+.opt h3{font-size:15px;margin:0;font-weight:700}
+.opt p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tag{font-size:11px;color:var(--bg);background:var(--soft);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.row{display:grid;grid-template-columns:1fr 64px;gap:2px 8px;margin:8px 0}
+.row label{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.row .key{color:var(--soft);font:11px ui-monospace,monospace}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--jade)}
+.row output{text-align:right;font-variant-numeric:tabular-nums}
+.row output.changed{color:var(--sel);text-decoration:underline}
+.row .tip{grid-column:1/-1;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--surface)}
+th{color:var(--muted);font-weight:600}
+.best{font-weight:700;color:var(--cta)}
+.ok{color:var(--jade)}.warn{color:var(--warn)}
+.hint{color:var(--muted);font-size:13px}
+textarea,select,input[type=text],input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--jade)}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:3px;padding:0 4px;background:var(--surface)}
+.cols{columns:2 320px;column-gap:28px}.cols p{margin:0 0 8px;break-inside:avoid}
+a{color:var(--sel)}
+@media (max-width:900px){
+  body{overflow:auto}
+  #app{display:block;height:auto}
+  #stageWrap{height:62vh;min-height:320px}
+  #dock,#bottom{border:0;border-top:1px solid var(--surface)}
+  #ring{transform:scale(.8);transform-origin:left bottom}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Stoat swing lab</h1>
+    <span class="meta" id="meta"></span>
+    <span id="diff"></span>
+    <span class="spacer"></span>
+    <div class="seg" id="gMode" style="margin:0"><button type="button" data-v="fly" aria-pressed="true">You fly</button><button type="button" data-v="ai" aria-pressed="false">Watch the AI</button></div>
+    <button class="btn cta" id="restart" title="Enter">Restart run</button>
+    <button class="btn" id="pause">Pause</button>
+    <button class="btn" id="resetAll" title="Every slider back to the shipped number">Shipped numbers</button>
+    <span class="meta" id="device"></span>
+    <span class="meta" id="platform"></span>
+  </header>
+  <div id="stageWrap">
+    <canvas id="stage"></canvas>
+    <div id="hud"></div>
+    <div id="trig"><span style="color:var(--lt)">LT</span><div class="bar"><i id="barL" style="background:var(--lt)"></i></div><span style="color:var(--rt)">RT</span><div class="bar"><i id="barR" style="background:var(--rt)"></i></div></div>
+    <canvas id="ring" width="380" height="412"></canvas>
+    <div id="banner"></div>
+    <button class="touchBtn" id="tLT" hidden>LT</button><button class="touchBtn" id="tRT" hidden>RT</button>
+  </div>
+  <aside id="dock"><div class="tabs" id="dockTabs" role="tablist"></div><div id="dockBody"></div></aside>
+  <section id="bottom"><div class="tabs" id="bottomTabs" role="tablist"></div><div id="bottomBody"></div></section>
+</div>
+
+<script id="model">
+// ===================================================================== THE MODEL (pure: no DOM, no devices, no Math.random)
+(function (G) {
+  'use strict';
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clamp01 = (x) => clamp(x, 0, 1), lerp = (a, b, t) => a + (b - a) * t;
+  const v3 = (x, y, z) => ({ x, y, z });
+  const add = (a, b) => v3(a.x + b.x, a.y + b.y, a.z + b.z), sub = (a, b) => v3(a.x - b.x, a.y - b.y, a.z - b.z);
+  const scl = (a, s) => v3(a.x * s, a.y * s, a.z * s), addS = (a, b, s) => v3(a.x + b.x * s, a.y + b.y * s, a.z + b.z * s);
+  const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const cross = (a, b) => v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+  const len = (a) => Math.sqrt(dot(a, a));
+  const norm = (a, fb) => { const l = len(a); return l > 1e-9 ? scl(a, 1 / l) : (fb || v3(0, 0, 1)); };
+  const angDeg = (a, b) => { const la = len(a), lb = len(b); return la < 1e-9 || lb < 1e-9 ? 0 : Math.acos(clamp(dot(a, b) / (la * lb), -1, 1)) * R2D; };
+  const rotAbout = (v, k, rad) => { const c = Math.cos(rad), s = Math.sin(rad), kv = cross(k, v), kd = dot(k, v) * (1 - c);
+    return v3(v.x * c + kv.x * s + k.x * kd, v.y * c + kv.y * s + k.y * kd, v.z * c + kv.z * s + k.z * kd); };
+  const wrapPi = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+  function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // ---------------------------------------------------------------- the shipped numbers (bleeding-edge, 2026-12-04)
+  const SHIPPED = {
+    // StoatSlingConfig.asset (StoatSlingConfigSO)
+    swingAhead: 150, swingSide: 35, swingReach: 55, swingCatchDegrees: 90, swingMinDegrees: 15, swingMaxDegrees: 180,
+    swingDegreesPerSecond: 360, swingSeconds: 4, swingReleaseSeconds: 0.35, holdRampSeconds: 1,
+    pairTriggerMargin: 0.2, pairStraighten: 0.9, pairFullBalance: 0.5, pairPresenceReach: 2, pairFlingShare: 0.3,
+    pairSpeedBonus: 0.25, speedCapShare: 1.6, catchWarpShare: 1.15, pressWarpShare: 0.5, orbitSpeedBonus: 0.15,
+    momentumSeconds: 6, steerSteadiness: 1, steerFloor: 0.3,
+    // StoatDipoleConfig.asset: boost (ElementalFloat, base value), boostRise, boostFadeSeconds
+    boost: 2.5, boostRise: 20, boostFadeSeconds: 0.6,
+    // Stoat.prefab VesselTransformer: PitchScaler, YawScaler, RollScaler, DefaultThrottleScaler, DefaultMinimumSpeed; LERP_AMOUNT
+    pitchScaler: 48, yawScaler: 48, rollScaler: 52, throttleScaler: 60, minimumSpeed: 0, speedLerp: 1.5,
+    // lab: PROPOSED fields, not in the game yet (the any-direction swing plan)
+    swingDeadZone: 0.25, noseSampleSeconds: 0.15,
+  };
+  const TRIGGER_EDGE = 0.05;   // TriggerEdges.Deadzone: a trigger past this is a press
+  const GATE_RADIUS = 30;      // lab: the course's rings
+  const P = Object.assign({}, SHIPPED);
+  // The options this lab exists to decide. 'today' is what the game ships.
+  const OPT = { rule: 'A', source: 'stick', pair: 'shared', centred: 'today', course: 'mixed', seed: 1 };
+
+  // ---------------------------------------------------------------- StoatSlingMath, ported line for line
+  const trigDeg = (s) => lerp(P.swingMinDegrees, P.swingMaxDegrees, clamp01(s));
+  function pairLean(a, b) { const d = clamp01(a) - clamp01(b), m = clamp(P.pairTriggerMargin, 0, 0.95), e = clamp01((Math.abs(d) - m) / (1 - m)); return d >= 0 ? e : -e; }
+  function swingTriggers(a, b, sa, sb) { a.alone = trigDeg(sa); b.alone = trigDeg(sb); const lean = a.up && b.up ? pairLean(sa, sb) : 0; a.dampen = Math.max(0, -lean); b.dampen = Math.max(0, lean); }
+  const pullRate = (speed, d) => Math.max(0, speed) / Math.max(1, d) * R2D;
+  const dampedRate = (p, speed) => pullRate(speed, p.distance) * (1 - clamp01(p.dampen));
+  const pullScale = (strong, cap) => { cap = Math.max(0, cap); return strong > cap && strong > 1e-6 ? cap / strong : 1; };
+  const pairBalance = (a, b) => { const s = Math.max(a, b); return s > 1e-6 ? clamp01(Math.min(a, b) / s) : 0; };
+  const pairPullDegrees = (alone, bal) => lerp(alone, 0.5 * (P.swingMinDegrees + P.swingMaxDegrees), clamp01(bal));
+  const pairCancel01 = (net, pulled) => pulled > 1e-4 ? clamp01(1 - Math.abs(net) / pulled) : 0;
+  const presenceBalance = (a, b, speed) => pairBalance(a.up && a.distance <= P.pairPresenceReach * a.reach ? pullRate(speed, a.distance) : 0,
+    b.up && b.distance <= P.pairPresenceReach * b.reach ? pullRate(speed, b.distance) : 0);
+  function pairStraighten(bal) { if (P.pairStraighten <= 0) return 0; const f = P.pairFullBalance, x = f > 1e-4 ? clamp01(bal / f) : (bal > 0 ? 1 : 0); return clamp01(P.pairStraighten) * x * x * (3 - 2 * x); }
+  const pairClose01 = (pulled, sec, rate) => sec > 1e-5 && rate > 0 ? clamp01(0.5 * pulled / (rate * sec)) : 0;
+  const pairPush01 = (c, k) => clamp01(c) * clamp01(k);
+  const pairFlingClock = (clock, push) => Math.max(1, clock) * Math.min(1 + Math.max(0, P.pairFlingShare) * clamp01(push), Math.max(1, P.speedCapShare));
+  const holeCollapses = (held, since, age) => age >= P.swingSeconds || (!held && since >= Math.max(0, P.swingReleaseSeconds));
+  function swingWants(a, b, speed) { const bal = pairBalance(a.pulling ? dampedRate(a, speed) : 0, b.pulling ? dampedRate(b, speed) : 0); a.want = pairPullDegrees(a.alone, bal); b.want = pairPullDegrees(b.alone, bal); }
+  const pulledOut = (p) => p.pulling && p.turned >= p.want;
+  const passEnds = (a, b) => (pulledOut(a) && (a.dampen <= 0 || !b.pulling)) || (pulledOut(b) && (b.dampen <= 0 || !a.pulling));
+  const swingStarts = (hull, f, hole, reach) => { const to = sub(hole, hull); return dot(to, to) <= reach * reach && angDeg(f, to) >= P.swingCatchDegrees; };
+  const swingAxis = (f, to, up) => { const ax = cross(f, to); return len(ax) > 1e-6 ? norm(ax) : norm(up); };
+  function swingStep(a, b, speed, dt) {
+    const pa = a.pulling ? dampedRate(a, speed) : 0, pb = b.pulling ? dampedRate(b, speed) : 0;
+    const scale = pullScale(Math.max(pa, pb), P.swingDegreesPerSecond) * Math.max(0, dt);
+    const sa = a.pulling ? Math.min(pa * scale, Math.max(0, a.want - a.turned)) : 0;
+    const sb = b.pulling ? Math.min(pb * scale, Math.max(0, b.want - b.turned)) : 0;
+    a.turned += sa; b.turned += sb;
+    const raw = add(scl(a.axis, sa), scl(b.axis, sb));
+    const lean = clamp01(Math.max(a.dampen, b.dampen));
+    let net = scl(raw, 1 - (1 - lean) * pairStraighten(presenceBalance(a, b, speed)));
+    const cap = Math.max(0, P.swingDegreesPerSecond) * Math.max(0, dt), turn = len(net);
+    if (turn > cap && turn > 1e-8) net = scl(net, cap / turn);
+    return { net, pulled: sa + sb, raw };
+  }
+  const steerScale = (clock) => clock <= 1 || P.steerSteadiness <= 0 ? 1 : clamp(Math.pow(clock, -P.steerSteadiness), clamp01(P.steerFloor), 1);
+  const stepBoost = (cur, warped, boost, dt) => { cur = Math.max(1, cur);
+    return warped ? cur + (Math.max(1, boost) - cur) * (1 - Math.exp(-Math.max(0.1, P.boostRise) * dt)) : 1 + (cur - 1) * Math.exp(-dt / Math.max(0.01, P.boostFadeSeconds)); };
+
+  // ---------------------------------------------------------------- the PROPOSAL: which way round the nose a hole goes
+  // The steer, as a 2D vector in the nose's frame (x = the hull's right, y = its up), size 0..1.
+  function stickSteer(inp) { const x = inp.xs, y = -inp.ys, m = Math.min(1, Math.hypot(x, y)); const l = Math.hypot(x, y); return l > 1e-9 ? { x: x / l * m, y: y / l * m, m } : { x: 0, y: 0, m: 0 }; }
+  function noseSteer() {
+    const w = W, span = Math.max(0.02, P.noseSampleSeconds); let old = null;
+    for (let i = w.nose.length - 1; i >= 0; i--) if (w.t - w.nose[i].t >= span) { old = w.nose[i]; break; }
+    if (!old) old = w.nose[0];
+    if (!old || w.t - old.t < 1e-4) return { x: 0, y: 0, m: 0 };
+    const d = sub(w.f, old.f), x = dot(d, w.r), y = dot(d, w.u), l = Math.hypot(x, y);
+    const m = clamp(angDeg(old.f, w.f) / (w.t - old.t) / Math.max(1, P.yawScaler), 0, 1);   // full stick at cruise = 1
+    return l > 1e-9 && m > 0 ? { x: x / l * m, y: y / l * m, m } : { x: 0, y: 0, m: 0 };
+  }
+  const steerNow = (inp) => OPT.source === 'nose' ? noseSteer() : stickSteer(inp);
+  // RT's direction round the nose, radians from the hull's right toward its up. LT is always the opposite end of the line.
+  function lineAngle(inp) {
+    if (OPT.rule === 'today') return 0;
+    let s = steerNow(inp);
+    if (s.m < P.swingDeadZone) { if (OPT.centred === 'last' && W.lastSteer[OPT.source]) s = W.lastSteer[OPT.source]; else return 0; }
+    return OPT.rule === 'A' ? Math.atan2(s.y, s.x) : Math.atan2(s.y, Math.abs(s.x));
+  }
+  // Where side i's hole goes (0 = LT, 1 = RT): a unit vector across the nose. With the other hole up and the "shared line"
+  // option, the second hole sits on the first one's line, opposite it.
+  function holeDir(i, inp, sharing) {
+    const w = W, other = w.slot[1 - i];
+    if (sharing && OPT.pair === 'shared' && other.up) { const d = sub(other.dir, scl(w.f, dot(other.dir, w.f))); if (len(d) > 1e-3) return scl(norm(d), -1); }
+    const a = lineAngle(inp), rt = add(scl(w.r, Math.cos(a)), scl(w.u, Math.sin(a)));
+    return i === 1 ? rt : scl(rt, -1);
+  }
+
+  // ---------------------------------------------------------------- the world
+  let W = null;
+  const newPull = () => ({ up: false, reach: 0, pulling: false, axis: v3(0, 1, 0), distance: 1e9, alone: 0, dampen: 0, want: 0, turned: 0 });
+  const emptySlot = () => ({ up: false, p: v3(0, 0, 0), dir: v3(1, 0, 0), layF: v3(0, 0, 1), reach: 0, laidAt: 0, releasedAt: 0, wasNear: false, pull: newPull() });
+  function makeCourse(kind, seed) {
+    if (kind === 'open') return [];
+    const rnd = mulberry32((seed >>> 0) * 7919 + ({ mixed: 1, climb: 2, flat: 3 }[kind] || 9));
+    let d = v3(0, 0, 1), up = v3(0, 1, 0), p = v3(0, 0, 240);
+    const gates = [{ c: p, n: d, R: GATE_RADIUS }];
+    for (let i = 1; i < 9; i++) {
+      const turn = (45 + rnd() * 95) * D2R;
+      const phi = kind === 'flat' ? (rnd() < 0.5 ? 0 : Math.PI) : kind === 'climb' ? (rnd() < 0.5 ? 0.5 : -0.5) * Math.PI + (rnd() - 0.5) * 0.35 : rnd() * 2 * Math.PI;
+      const right = norm(cross(d, up)); up = norm(cross(right, d));
+      const lat = add(scl(right, Math.cos(phi)), scl(up, Math.sin(phi)));
+      const nd = norm(add(scl(d, Math.cos(turn)), scl(lat, Math.sin(turn))));
+      p = addS(p, nd, 270 + rnd() * 110);
+      gates.push({ c: p, n: nd, R: GATE_RADIUS });
+      d = nd;
+    }
+    return gates;
+  }
+  function reset(o) {
+    o = o || {};
+    if (o.seed != null) OPT.seed = o.seed >>> 0;
+    if (o.course) OPT.course = o.course;
+    W = {
+      t: 0, pos: v3(0, 0, 0), f: v3(0, 0, 1), u: v3(0, 1, 0), r: v3(-1, 0, 0),   // r = cross(f, u): the hull's right
+      eng: 30, clock: 1, momClock: 1, momAt: -1e9,
+      holds: [0, 1].map(() => ({ holding: false, heldFor: 0, now: 0, peak: 0 })),
+      slot: [emptySlot(), emptySlot()], swinging: false, passNet: v3(0, 0, 0), passPulled: 0, passSeconds: 0, pairPush: 0,
+      gates: makeCourse(OPT.course, OPT.seed), gi: 0, done: false, runTime: 0,
+      lays: 0, flings: 0, lastFling: null, fx: [], nose: [], lastSteer: { stick: null, nose: null }, inp: null,
+      ai: { mode: 'none', side: 1, at: -9, lastAt: -9 },
+    };
+  }
+  const anyUp = () => W.slot[0].up || W.slot[1].up;
+  const flightSpeed = () => Math.max(W.eng * W.clock, 1);   // IVesselStatus.Speed: the engine's speed run at the clock
+
+  // ---------------------------------------------------------------- StoatSlingExecutor, ported
+  function laySwing(i) {
+    const w = W;
+    if (w.slot[i].up) endSwing(i, false);
+    const dir = holeDir(i, w.inp, true);
+    w.slot[i] = { up: true, p: addS(addS(w.pos, w.f, Math.max(0, P.swingAhead)), dir, Math.max(0, P.swingSide)), dir, layF: w.f,
+      reach: P.swingReach, laidAt: w.t, releasedAt: w.t, wasNear: false, pull: newPull() };
+    w.lays++;
+  }
+  function beginHold(i) { const h = W.holds[i]; h.holding = true; h.heldFor = 0; h.peak = 0; laySwing(i); }
+  function release(i) { const w = W; w.holds[i].holding = false; w.slot[i].releasedAt = w.t; if (w.slot[i].up && w.slot[i].pull.pulling) fling(); }
+  function endSwing(i, flung) {
+    const w = W, s = w.slot[i]; if (!s.up) return;
+    w.fx.push({ p: s.p, t: w.t, i, flung }); if (w.fx.length > 12) w.fx.shift();
+    w.slot[i] = emptySlot();
+    w.swinging = w.swinging && w.slot[1 - i].up && w.slot[1 - i].pull.pulling;
+  }
+  function fling() {
+    const w = W; w.swinging = false;
+    w.momClock = pairFlingClock(w.clock, w.pairPush); w.momAt = w.t;
+    w.flings++; w.lastFling = { t: w.t, push: w.pairPush, clock: w.momClock };
+    w.pairPush = 0;
+    for (let i = 0; i < 2; i++) if (w.slot[i].up && w.slot[i].pull.pulling) endSwing(i, true);
+  }
+  function rotateFrame(axis, rad) { W.f = rotAbout(W.f, axis, rad); W.u = rotAbout(W.u, axis, rad); orthonormal(); }
+  function orthonormal() { const w = W; w.f = norm(w.f); w.r = norm(cross(w.f, w.u), w.r); w.u = norm(cross(w.r, w.f)); }
+  function stepPull(dt) {
+    const w = W, a = w.slot[0].pull, b = w.slot[1].pull, speed = flightSpeed();
+    swingWants(a, b, speed);
+    const far = (a.pulling && a.distance > 2 * w.slot[0].reach) || (b.pulling && b.distance > 2 * w.slot[1].reach);
+    if (passEnds(a, b) || far) { fling(); return true; }
+    const s = swingStep(a, b, speed, dt), deg = len(s.net);
+    if (deg > 1e-4) rotateFrame(scl(s.net, 1 / deg), deg * D2R);
+    w.passNet = add(w.passNet, s.raw); w.passPulled += s.pulled; w.passSeconds += dt;
+    w.pairPush = pairPush01(pairCancel01(len(w.passNet), w.passPulled), pairClose01(w.passPulled, w.passSeconds, P.swingDegreesPerSecond));
+    return false;
+  }
+  function stepSwing(dt) {
+    const w = W;
+    for (let i = 0; i < 2; i++) { const s = w.slot[i]; if (!s.up) continue; s.pull.distance = len(sub(s.p, w.pos)); s.pull.up = true; s.pull.reach = s.reach; if (s.pull.distance <= s.reach) s.wasNear = true; }
+    swingTriggers(w.slot[0].pull, w.slot[1].pull, w.holds[0].now, w.holds[1].now);
+    for (let i = 0; i < 2; i++) {
+      const s = w.slot[i];
+      if (!s.up || s.pull.pulling || !swingStarts(w.pos, w.f, s.p, s.reach)) continue;
+      s.pull.pulling = true; s.pull.axis = swingAxis(w.f, sub(s.p, w.pos), w.u); s.pull.turned = 0;
+      if (w.swinging) continue;
+      w.swinging = true; w.passNet = v3(0, 0, 0); w.passPulled = w.passSeconds = w.pairPush = 0;
+    }
+    if (w.swinging && stepPull(dt)) return;
+    for (let i = 0; i < 2; i++) {
+      const s = w.slot[i]; if (!s.up || s.pull.pulling) continue;
+      const passed = dot(w.f, sub(s.p, w.pos)) < 0 && s.pull.distance > s.reach;
+      if (passed || holeCollapses(w.holds[i].holding, w.t - s.releasedAt, w.t - s.laidAt)) endSwing(i, false);
+    }
+  }
+  function momentumWarp() { const age = W.t - W.momAt, s = P.momentumSeconds; if (s <= 0 || age >= s || age < 0) return 1; return 1 + (Math.max(1, W.momClock) - 1) * (1 - age / s); }
+  const swingTop = () => 1 + (Math.max(1, P.boost) - 1) * P.catchWarpShare;
+
+  // ---------------------------------------------------------------- one frame
+  // inp: what a device (or the AI) writes, as the game's InputStatus after the dual-stick mix:
+  //   xs = XSum (yaw), ys = YSum (pitch, negative = nose up), yd = YDiff (roll), xd = XDiff (throttle 0..1),
+  //   lt / rt = trigger travel 0..1, analog = the device has analog triggers (else the squeeze ramps with hold time), ai.
+  function step(dt, inp) {
+    const w = W; w.inp = inp;
+    for (let i = 0; i < 2; i++) { const down = (i ? inp.rt : inp.lt) > TRIGGER_EDGE; if (down && !w.holds[i].holding) beginHold(i); else if (!down && w.holds[i].holding) release(i); }
+    for (let i = 0; i < 2; i++) {
+      const h = w.holds[i]; if (!h.holding) { h.now = 0; continue; }
+      h.heldFor += dt;
+      const s = inp.analog ? clamp01(i ? inp.rt : inp.lt) : (P.holdRampSeconds > 0 ? clamp01(h.heldFor / P.holdRampSeconds) : 1);
+      h.now = s; h.peak = Math.max(h.peak, s);
+    }
+    if (anyUp()) stepSwing(dt);
+    // StoatPathfinderExecutor: the flight clock (the warp)
+    const top = swingTop();
+    let held = 1;
+    if (w.swinging) held = top * (1 + P.orbitSpeedBonus + P.pairSpeedBonus * w.pairPush);
+    else if (P.catchWarpShare > 0 && anyUp()) held = 1 + (top - 1) * P.pressWarpShare;
+    const target = Math.max(held, momentumWarp());
+    w.clock = stepBoost(w.clock, target > 1.001, target, dt);
+    // VesselTransformer: the stick's turn at the clock, held steady for a person (SteerScale), then the move
+    const k = (inp.ai ? 1 : steerScale(w.clock)) * dt * w.clock * D2R;
+    const pitch = inp.ys * P.pitchScaler * k, yaw = inp.xs * P.yawScaler * k, roll = inp.yd * P.rollScaler * k;
+    if (pitch) { const f = w.f, u = w.u; w.f = addS(scl(f, Math.cos(pitch)), u, -Math.sin(pitch)); w.u = addS(scl(u, Math.cos(pitch)), f, Math.sin(pitch)); }   // + = nose down
+    if (yaw) { const f = w.f, r = w.r; w.f = addS(scl(f, Math.cos(yaw)), r, Math.sin(yaw)); w.r = addS(scl(r, Math.cos(yaw)), f, -Math.sin(yaw)); }           // + = nose right
+    if (roll) { const r = w.r, u = w.u; w.r = addS(scl(r, Math.cos(roll)), u, Math.sin(roll)); w.u = addS(scl(u, Math.cos(roll)), r, -Math.sin(roll)); }     // + = right wing up
+    orthonormal();
+    w.eng += (inp.xd * P.throttleScaler + P.minimumSpeed - w.eng) * Math.min(1, P.speedLerp * dt);
+    const prev = w.pos;
+    w.pos = addS(w.pos, w.f, w.eng * w.clock * dt);
+    w.t += dt;
+    // the gates
+    const g = w.gates[w.gi];
+    if (g && !w.done) {
+      const a = dot(sub(prev, g.c), g.n), b = dot(sub(w.pos, g.c), g.n);
+      if (a < 0 && b >= 0) { const hit = addS(prev, sub(w.pos, prev), a / (a - b)); if (len(sub(hit, g.c)) <= g.R) { w.gi++; if (w.gi >= w.gates.length) { w.done = true; w.runTime = w.t; } } }
+    }
+    // what the nose source and "last steer" read next frame
+    w.nose.push({ t: w.t, f: w.f }); while (w.nose.length > 2 && w.t - w.nose[0].t > 1) w.nose.shift();
+    for (const src of ['stick', 'nose']) { const s = src === 'nose' ? noseSteer() : stickSteer(inp); if (s.m >= P.swingDeadZone) w.lastSteer[src] = { x: s.x / s.m, y: s.y / s.m, m: 1 }; }
+  }
+
+  // ---------------------------------------------------------------- the lab's AI pilot: INPUT ONLY (it writes the mix and the triggers)
+  // It steers at the next gate and, for a turn of more than 35 degrees, presses the trigger whose hole lands nearest the
+  // gate's side, rolling first when no hole lands within 25 degrees of it (what "today" asks of a pilot). It lets go when
+  // it faces the gate, and holds the stick still between the press and the let-go. With pairs on, a far gate dead ahead gets both triggers for the forward fling.
+  function aiInput(w, cfg) {
+    const inp = { xs: 0, ys: 0, yd: 0, xd: 1, lt: 0, rt: 0, analog: true, ai: true };
+    const g = w.gates[w.gi], m = w.ai;
+    if (!g) return inp;
+    const to = sub(g.c, w.pos), x = dot(to, w.r), y = dot(to, w.u), dist = len(to), bearing = angDeg(w.f, to);
+    const lat = Math.hypot(x, y) || 1, mag = clamp(bearing * D2R * 2.5, 0, 1);
+    inp.xs = x / lat * mag; inp.ys = -y / lat * mag;
+    if (!cfg.swing) return inp;
+    const phi = Math.atan2(y / lat, x / lat);
+    if (m.mode === 'swing') {
+      const s = w.slot[m.side];
+      let letGo = !s.up;
+      if (s.up && s.pull.pulling) letGo = bearing < 8 || dot(cross(w.f, to), s.pull.axis) <= 0;
+      // hands off the stick while the hole is up: the hole does the turn (steering into it turns you inside it and past it)
+      if (letGo) { m.mode = 'none'; m.lastAt = w.t; } else { inp[m.side ? 'rt' : 'lt'] = 1; inp.xs = inp.ys = 0; }
+    } else if (m.mode === 'pair') {
+      inp.lt = 1; if (w.t - m.at > 0.12) inp.rt = 1;
+      if ((w.t - m.at > 0.3 && !anyUp()) || w.t - m.at > P.swingSeconds + 0.5) { m.mode = 'none'; m.lastAt = w.t; inp.lt = inp.rt = 0; }
+    } else if (w.t - m.lastAt > 0.4 && !anyUp()) {
+      if (bearing > 35 && dist > 170) {
+        const saved = w.inp; w.inp = inp;
+        const rt = holeDir(1, inp, false); w.inp = saved;
+        const cR = Math.atan2(dot(rt, w.u), dot(rt, w.r)), eR = wrapPi(phi - cR), eL = wrapPi(phi - cR - Math.PI);
+        const side = Math.abs(eR) <= Math.abs(eL) ? 1 : 0, err = side ? eR : eL;
+        if (Math.abs(err) < 25 * D2R) { m.mode = 'swing'; m.side = side; m.at = w.t; inp[side ? 'rt' : 'lt'] = 1; }
+        else inp.yd = clamp(err * 2, -1, 1);
+      } else if (cfg.pairs && bearing < 6 && dist > 320) { m.mode = 'pair'; m.at = w.t; inp.lt = 1; }
+    }
+    return inp;
+  }
+
+  // ---------------------------------------------------------------- the scorecard (headless)
+  const VARIANTS = [
+    { name: 'No swing (baseline)', ai: { swing: false }, opt: { rule: 'today' } },
+    { name: 'Today: LT left, RT right (shipped)', ai: { swing: true, pairs: true }, opt: { rule: 'today' } },
+    { name: 'A · stick · shared line', ai: { swing: true, pairs: true }, opt: { rule: 'A', source: 'stick', pair: 'shared' } },
+    { name: 'A · stick · own line', ai: { swing: true, pairs: true }, opt: { rule: 'A', source: 'stick', pair: 'own' } },
+    { name: 'A · nose · shared line', ai: { swing: true, pairs: true }, opt: { rule: 'A', source: 'nose', pair: 'shared' } },
+    { name: 'B · stick · shared line', ai: { swing: true, pairs: true }, opt: { rule: 'B', source: 'stick', pair: 'shared' } },
+    { name: 'B · nose · shared line', ai: { swing: true, pairs: true }, opt: { rule: 'B', source: 'nose', pair: 'shared' } },
+  ];
+  const COURSES = [['mixed', 'Mixed 3D'], ['climb', 'Climb and dive'], ['flat', 'Flat (control)']];
+  function score() { return { t: +W.t.toFixed(3), gate: W.gi, gates: W.gates.length, done: W.done, runTime: +W.runTime.toFixed(2), lays: W.lays, flings: W.flings }; }
+  function runBatch(opts) {
+    opts = opts || {};
+    const seeds = opts.seeds || [1, 2], cap = opts.cap || 150, dt = 1 / 60, courses = opts.courses || COURSES.map((c) => c[0]);
+    const savedOpt = Object.assign({}, OPT), savedW = W, rows = [];
+    for (const va of VARIANTS) {
+      const row = { variant: va.name };
+      for (const course of courses) {
+        let sum = 0, fin = 0, flings = 0;
+        for (const s of seeds) {
+          Object.assign(OPT, savedOpt, { source: 'stick', pair: 'shared', centred: 'today' }, va.opt);
+          reset({ seed: s, course });
+          while (!W.done && W.t < cap) step(dt, aiInput(W, va.ai));
+          sum += W.done ? W.runTime : cap; fin += W.done ? 1 : 0; flings += W.flings;
+        }
+        row[course] = +(sum / seeds.length).toFixed(1); row[course + 'Fin'] = fin + '/' + seeds.length; row[course + 'Swings'] = +(flings / seeds.length).toFixed(1);
+      }
+      rows.push(row);
+    }
+    Object.assign(OPT, savedOpt); W = savedW;
+    return rows;
+  }
+
+  reset();
+  G.StoatModel = { SHIPPED, P, OPT, VARIANTS, COURSES, TRIGGER_EDGE, reset, step, aiInput, score, runBatch, mulberry32,
+    world: () => W, holeDir: (i, inp) => holeDir(i, inp, true), lineAngle, steerNow, swingTop, momentumWarp, steerScale, trigDeg, pairLean };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===================================================================== THE PAGE (devices, drawing, panels, the decision log)
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const M = window.StoatModel, P = M.P, OPT = M.OPT, SHIPPED = M.SHIPPED;
+  const LAB = { name: 'Stoat swing lab', round: 1, branch: 'claude/stoat-swing-lab', plan: 'https://claude.ai/artifact/L3y4XgTKYPa5U5xDjFxuaL' };
+  const D2R = Math.PI / 180;
+
+  // ---------------------------------------------------------------- SPEC: one row per slider
+  const SPEC = [
+    ['Direction', 'swingDeadZone', 0, 0.8, 0.01, 'Dead zone', 'Proposed swingDeadZone. A steer smaller than this (stick or nose turn, 0..1) counts as centred: the holes go left and right as today, or on your last steer.'],
+    ['Direction', 'noseSampleSeconds', 0.03, 0.6, 0.01, 'Nose sample (s)', 'Lab only. With "the nose\'s turn" as the source, how far back the page looks to see which way the nose is turning.'],
+    ['Swing', 'swingAhead', 0, 300, 5, 'Hole ahead (u)', 'swingAhead: how far in front of the nose the hole is laid.'],
+    ['Swing', 'swingSide', 0, 120, 1, 'Hole aside (u)', 'swingSide: how far off the nose line, toward the hole\'s direction. About the radius of the turn round it.'],
+    ['Swing', 'swingReach', 10, 150, 1, 'Reach (u)', 'swingReach: the swing starts inside this distance of the hole.'],
+    ['Swing', 'swingCatchDegrees', 0, 180, 1, 'Catch angle (°)', 'swingCatchDegrees: the hole must be at least this far off the nose (beside you, not ahead) for the swing to start.'],
+    ['Swing', 'swingMinDegrees', 0, 180, 1, 'Turn at a touch (°)', 'swingMinDegrees: the turn a barely squeezed trigger asks for.'],
+    ['Swing', 'swingMaxDegrees', 0, 360, 5, 'Turn at full (°)', 'swingMaxDegrees: the turn a fully squeezed trigger asks for.'],
+    ['Swing', 'swingDegreesPerSecond', 30, 720, 10, 'Turn cap (°/s)', 'swingDegreesPerSecond: the fastest a swing turns the hull.'],
+    ['Swing', 'swingSeconds', 0.5, 10, 0.1, 'Hole life (s)', 'swingSeconds: a hole that is not swinging you collapses at this age even with the trigger held.'],
+    ['Swing', 'swingReleaseSeconds', 0, 2, 0.05, 'Release delay (s)', 'swingReleaseSeconds: a hole collapses this long after its trigger is let go.'],
+    ['Swing', 'holdRampSeconds', 0, 3, 0.05, 'Key ramp (s)', 'holdRampSeconds: keyboard and touch have no analog trigger; the squeeze grows to full over this hold.'],
+    ['Pair', 'pairTriggerMargin', 0, 0.95, 0.01, 'Even margin', 'pairTriggerMargin: squeezes this close count as even, and the pair pass flies straight.'],
+    ['Pair', 'pairStraighten', 0, 1, 0.01, 'Straighten', 'pairStraighten: how much of an even pair\'s turn is taken away.'],
+    ['Pair', 'pairFullBalance', 0, 1, 0.01, 'Full balance', 'pairFullBalance: how even the two pulls must be for the full straightening.'],
+    ['Pair', 'pairPresenceReach', 0, 5, 0.1, 'Presence (× reach)', 'pairPresenceReach: a hole within this many reaches counts toward straightening before it pulls.'],
+    ['Pair', 'pairFlingShare', 0, 2, 0.05, 'Fling share', 'pairFlingShare: a clean middle pass throws you at the clock × (1 + this × push).'],
+    ['Pair', 'pairSpeedBonus', 0, 1, 0.01, 'Pass speed bonus', 'pairSpeedBonus: extra clock during a pair pass, × its push.'],
+    ['Pair', 'speedCapShare', 1, 3, 0.05, 'Fling cap', 'speedCapShare: the fling never raises the clock past this share.'],
+    ['Warp', 'boost', 1, 5, 0.05, 'Warp boost', 'StoatDipoleConfig.boost (base level): the field\'s clock.'],
+    ['Warp', 'catchWarpShare', 0, 2, 0.05, 'Swing warp share', 'catchWarpShare: a swing runs at 1 + (boost − 1) × this.'],
+    ['Warp', 'pressWarpShare', 0, 1, 0.05, 'Press warp share', 'pressWarpShare: with a hole up, before the swing, the clock runs at this share of the swing\'s.'],
+    ['Warp', 'orbitSpeedBonus', 0, 1, 0.01, 'Swing speed bonus', 'orbitSpeedBonus: the swing\'s clock × (1 + this).'],
+    ['Warp', 'momentumSeconds', 0, 15, 0.5, 'Momentum (s)', 'momentumSeconds: after a fling the clock fades back to cruise over this long.'],
+    ['Warp', 'boostRise', 0.1, 60, 0.5, 'Clock rise', 'StoatDipoleConfig.boostRise: how fast the clock climbs to its target.'],
+    ['Warp', 'boostFadeSeconds', 0.01, 3, 0.01, 'Clock fade (s)', 'StoatDipoleConfig.boostFadeSeconds: how fast it falls back.'],
+    ['Flight', 'pitchScaler', 0, 150, 1, 'Pitch (°/s)', 'VesselTransformer.PitchScaler: full stick pitch rate at cruise.'],
+    ['Flight', 'yawScaler', 0, 150, 1, 'Yaw (°/s)', 'VesselTransformer.YawScaler.'],
+    ['Flight', 'rollScaler', 0, 150, 1, 'Roll (°/s)', 'VesselTransformer.RollScaler.'],
+    ['Flight', 'throttleScaler', 0, 150, 1, 'Throttle (u/s)', 'VesselTransformer.DefaultThrottleScaler: speed at full throttle (XDiff 1).'],
+    ['Flight', 'minimumSpeed', 0, 60, 1, 'Minimum speed', 'VesselTransformer.DefaultMinimumSpeed.'],
+    ['Flight', 'speedLerp', 0.1, 10, 0.1, 'Speed ease', 'VesselTransformer.LERP_AMOUNT: how fast the speed follows the throttle.'],
+    ['Flight', 'steerSteadiness', 0, 2, 0.05, 'Steady at speed', 'steerSteadiness: at clock c the stick turns × c^−this, so warp does not over-rotate your thumb.'],
+    ['Flight', 'steerFloor', 0, 1, 0.01, 'Steady floor', 'steerFloor: the stick never drops below this share.'],
+  ];
+
+  // ---------------------------------------------------------------- saved settings: only the diff from SHIPPED
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
+  const LS = 'stoatSwingLab:';
+  Object.assign(P, lsGet(LS + 'P', {})); for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
+  const savedOpt = lsGet(LS + 'opt', {}); for (const k of Object.keys(OPT)) if (k in savedOpt) OPT[k] = savedOpt[k];
+  const VIEW = Object.assign({ cam: 'chase', invertY: false, aiPairs: true }, lsGet(LS + 'view', {}));
+  const diffOnly = () => { const o = {}; for (const k of Object.keys(SHIPPED)) if (Math.abs(P[k] - SHIPPED[k]) > 1e-9) o[k] = P[k]; return o; };
+  const saveOpt = () => lsSet(LS + 'opt', OPT);
+
+  // ---------------------------------------------------------------- platform, answered once
+  function detectPlatform() {
+    const host = window.__labHost || {}, ua = navigator.userAgent || '';
+    const mobileUA = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const coarseOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+    return { shell: host.shell || 'web', device: host.device || ((mobileUA || coarseOnly) ? 'phone' : 'pc') };
+  }
+  const PLATFORM = detectPlatform();
+  $('platform').textContent = (PLATFORM.device === 'phone' ? 'Phone' : 'PC');
+
+  // ---------------------------------------------------------------- devices -> the game's InputStatus mix
+  // GamepadInputStrategy.Reparameterize: XSum = Ease(rx + lx), YSum = −Ease(ry + ly), XDiff = (rx − lx + 2) / 4, YDiff = Ease(ry − ly),
+  // then Invert Y flips YSum and YDiff. Keyboard: WASD = left stick, L / ' = right stick x, ; / P = right stick y,
+  // Left Shift = LT, Right Shift = RT (binary: the squeeze ramps). Gamepad sticks: Unity's stick deadzone 0.125 .. 0.925.
+  const ease = (x) => x < 0 ? Math.cos(x * 0.785) - 1 : -(Math.cos(x * 0.785) - 1);
+  const keys = new Set();
+  const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyL', 'Quote', 'KeyP', 'Semicolon', 'ShiftLeft', 'ShiftRight'];
+  const typing = (e) => e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox';
+  addEventListener('keydown', (e) => {
+    if (typing(e)) return;
+    if (KEYS.includes(e.code)) { keys.add(e.code); active = 'keyboard'; e.preventDefault(); }
+    if (e.code === 'Enter') { restart(); e.preventDefault(); }
+  });
+  addEventListener('keyup', (e) => keys.delete(e.code));
+  addEventListener('blur', () => keys.clear());
+  const touch = { l: null, r: null, lt: false, rt: false };
+  let active = PLATFORM.device === 'phone' ? 'touch' : 'keyboard', padName = '';
+  function stickDZ(x, y) { const m = Math.hypot(x, y); if (m < 0.125) return [0, 0]; const k = Math.min(1, (m - 0.125) / 0.8) / m; return [x * k, y * k]; }
+  function readDevices() {
+    let pad = null;
+    try { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const p of ps) if (p && p.connected) { pad = p; break; } } catch (e) { pad = null; }
+    let lx = 0, ly = 0, rx = 0, ry = 0, lt = 0, rt = 0;
+    if (pad) {
+      padName = (pad.id || 'gamepad').split('(')[0].trim();
+      const [a, b] = stickDZ(pad.axes[0] || 0, -(pad.axes[1] || 0)), [c, d] = stickDZ(pad.axes[2] || 0, -(pad.axes[3] || 0));
+      const t6 = pad.buttons[6] ? pad.buttons[6].value : 0, t7 = pad.buttons[7] ? pad.buttons[7].value : 0;
+      if (Math.abs(a) + Math.abs(b) + Math.abs(c) + Math.abs(d) + t6 + t7 > 0.02) active = 'gamepad';
+      if (active === 'gamepad') { lx = a; ly = b; rx = c; ry = d; lt = t6; rt = t7; }
+    } else if (active === 'gamepad') active = 'keyboard';
+    if (active === 'keyboard') {
+      const k = (c) => keys.has(c) ? 1 : 0;
+      lx = k('KeyD') - k('KeyA'); ly = k('KeyW') - k('KeyS'); rx = k('Quote') - k('KeyL'); ry = k('KeyP') - k('Semicolon');
+      lt = k('ShiftLeft'); rt = k('ShiftRight');
+    } else if (active === 'touch') {
+      if (touch.l) { lx = touch.l.x; ly = touch.l.y; } if (touch.r) { rx = touch.r.x; ry = touch.r.y; }
+      lt = touch.lt ? 1 : 0; rt = touch.rt ? 1 : 0;
+    }
+    let ys = -ease(ry + ly), yd = ease(ry - ly);
+    if (VIEW.invertY) { ys = -ys; yd = -yd; }
+    return { xs: ease(rx + lx), ys, yd, xd: (rx - lx + 2) / 4, lt, rt, analog: active === 'gamepad', ai: false };
+  }
+  // touch: drag on the left half = left stick, right half = right stick (70 px = full); LT / RT buttons
+  const stageWrap = $('stageWrap');
+  stageWrap.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch' || e.target.classList.contains('touchBtn')) return;
+    active = 'touch'; showTouch(true);
+    const rect = stageWrap.getBoundingClientRect(), side = e.clientX - rect.left < rect.width / 2 ? 'l' : 'r';
+    touch[side] = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 };
+    try { stageWrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (PLATFORM.device === 'phone' && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  });
+  stageWrap.addEventListener('pointermove', (e) => { for (const s of ['l', 'r']) { const t = touch[s]; if (t && t.id === e.pointerId) { const dx = (e.clientX - t.x0) / 70, dy = -(e.clientY - t.y0) / 70, m = Math.hypot(dx, dy), k = m > 1 ? 1 / m : 1; t.x = dx * k; t.y = dy * k; } } });
+  const endTouch = (e) => { for (const s of ['l', 'r']) if (touch[s] && touch[s].id === e.pointerId) touch[s] = null; };
+  stageWrap.addEventListener('pointerup', endTouch); stageWrap.addEventListener('pointercancel', endTouch);
+  for (const [id, key] of [['tLT', 'lt'], ['tRT', 'rt']]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', (e) => { touch[key] = true; active = 'touch'; e.preventDefault(); });
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { touch[key] = false; });
+  }
+  function showTouch(on) { $('tLT').hidden = $('tRT').hidden = !on; }
+  showTouch(PLATFORM.device === 'phone');
+
+  // ---------------------------------------------------------------- runs (your laps), per option set
+  let runs = lsGet(LS + 'runs', []);
+  const comboKey = () => OPT.rule === 'today' ? 'Today (shipped)' :
+    `${OPT.rule} · ${OPT.source === 'stick' ? 'stick' : 'nose'} · ${OPT.pair === 'shared' ? 'shared line' : 'own line'} · centred ${OPT.centred === 'today' ? 'L/R' : 'last'} · dz ${P.swingDeadZone.toFixed(2)}`;
+  const courseName = (c) => ({ mixed: 'Mixed 3D', climb: 'Climb and dive', flat: 'Flat (control)', open: 'Open space' }[c] || c);
+
+  // ---------------------------------------------------------------- the loop
+  let mode = 'fly', paused = false, manualClock = false, acc = 0, last = performance.now(), recorded = false, doneAt = -1, inp = null;
+  const FIX = 1 / 120;
+  function restart() { M.reset({ seed: OPT.seed, course: OPT.course }); recorded = false; doneAt = -1; trail.length = 0; rebuildCourse(); }
+  function tickOnce(dt) {
+    const w = M.world();
+    const input = mode === 'ai' ? M.aiInput(w, { swing: true, pairs: VIEW.aiPairs }) : (inp || readDevices());
+    M.step(dt, input);
+    const w2 = M.world();
+    if (w2.done && !recorded) {
+      recorded = true; doneAt = performance.now();
+      if (mode === 'fly') { runs.push({ combo: comboKey(), opt: Object.assign({}, OPT), course: OPT.course, seed: OPT.seed, time: w2.runTime, swings: w2.flings, lays: w2.lays, when: Date.now(), changed: diffOnly() }); lsSet(LS + 'runs', runs.slice(-400)); refreshRuns(); }
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    if (!manualClock) {
+      if (!paused) {
+        inp = mode === 'fly' ? readDevices() : null; acc += dt;
+        while (acc >= FIX) { acc -= FIX; tickOnce(FIX); }
+        if (mode === 'ai' && doneAt > 0 && now - doneAt > 2500) restart();
+      }
+      render(dt);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------- drawing (three.js r128)
+  const canvas = $('stage'), hud = $('hud'), banner = $('banner');
+  const THREE = window.THREE, V = THREE && THREE.Vector3;
+  let R3 = null, scene, cam, hull, stars, gateGroup, courseLine, trailLine, holes = [], ghosts = [], puffs = [];
+  const trail = [];
+  const tv = (p) => new V(p.x, p.y, p.z);
+  const COL = { lt: 0xB79BFF, rt: 0x00D4FF, next: 0x99FF80, gate: 0x434C89, jade: 0x0EC0B6 };
+  if (THREE) {
+    try {
+      R3 = new THREE.WebGLRenderer({ canvas, antialias: true }); R3.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R3.setClearColor(0x00010A);
+      scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(62, 1, 0.5, 8000);
+      scene.add(new THREE.HemisphereLight(0xE6E9FF, 0x222645, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(0.4, 1, -0.3); scene.add(dl);
+      const rnd = M.mulberry32(4242), sp = [];
+      for (let i = 0; i < 1600; i++) { const v = new V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize().multiplyScalar(3000 + rnd() * 1500); sp.push(v.x, v.y, v.z); }
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+      stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x747BAD, size: 1.6, sizeAttenuation: false })); scene.add(stars);
+      const hm = new THREE.MeshStandardMaterial({ color: 0xb7bce0, flatShading: true, roughness: 0.45, metalness: 0.3 });
+      hull = new THREE.Group(); const hg = new THREE.OctahedronGeometry(1, 0); hg.scale(1.4, 0.7, 4.8); hull.add(new THREE.Mesh(hg, hm));
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.25, 1.6), hm); fin.position.set(0, 0, -1.2); hull.add(fin);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.8, 1.2), hm); tail.position.set(0, 0.9, -3.2); hull.add(tail);   // the up side, so a roll reads
+      hull.matrixAutoUpdate = false; scene.add(hull);
+      gateGroup = new THREE.Group(); scene.add(gateGroup);
+      const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(600 * 3), 3));
+      trailLine = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: COL.jade, transparent: true, opacity: 0.7 })); trailLine.frustumCulled = false; scene.add(trailLine);
+      for (let i = 0; i < 2; i++) {
+        const c = i ? COL.rt : COL.lt, g = new THREE.Group();
+        g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 1), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(6.5, 0.7, 4, 32), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.6, flatShading: true }));
+        g.add(rim); g.userData.rim = rim;
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 3, 96), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.45 }));
+        g.add(orbit); g.userData.orbit = orbit;
+        const reach = new THREE.Mesh(new THREE.TorusGeometry(1, 0.006, 3, 96), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.22 }));   // the reach, on the turn's plane
+        g.add(reach); g.userData.reach = reach;
+        g.visible = false; g.matrixAutoUpdate = false; scene.add(g); holes.push(g);
+        const gh = new THREE.Mesh(new THREE.TorusGeometry(4, 0.35, 3, 24), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55 }));
+        gh.visible = false; scene.add(gh); ghosts.push(gh);
+      }
+      for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.08, 3, 40), new THREE.MeshBasicMaterial({ color: 0xE6E9FF, transparent: true, opacity: 0 })); m.visible = false; scene.add(m); puffs.push(m); }
+    } catch (e) { R3 = null; }
+  }
+  if (!R3) { hud.innerHTML = '<span class="warn">3D did not start (three.js or WebGL is missing). The model and the scorecard still run.</span>'; }
+  const Z = THREE ? new V(0, 0, 1) : null;
+  function rebuildCourse() {
+    if (!R3) return;
+    while (gateGroup.children.length) { const c = gateGroup.children.pop(); c.geometry && c.geometry.dispose(); }
+    const w = M.world(), pts = [new V(0, 0, 0)];
+    for (const g of w.gates) {
+      const m = new THREE.Mesh(new THREE.TorusGeometry(g.R, 1.3, 6, 48), new THREE.MeshStandardMaterial({ color: COL.gate, emissive: COL.gate, emissiveIntensity: 0.4, flatShading: true, transparent: true, opacity: 0.9 }));
+      m.position.copy(tv(g.c)); m.quaternion.setFromUnitVectors(Z, tv(g.n)); gateGroup.add(m); pts.push(tv(g.c));
+    }
+    if (pts.length > 1) { const lg = new THREE.BufferGeometry().setFromPoints(pts); courseLine = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0x434C89, transparent: true, opacity: 0.35 })); gateGroup.add(courseLine); }
+  }
+  const camPos = THREE ? new V(0, 8, -30) : null, camUp = THREE ? new V(0, 1, 0) : null;
+  function basis(m, r, u, f, p) { m.makeBasis(tv(r).negate(), tv(u), tv(f)); m.setPosition(tv(p)); }
+  function render(dtReal) {
+    const w = M.world();
+    if (R3) {
+      const rect = canvas.getBoundingClientRect(), dpr = R3.getPixelRatio();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) R3.setSize(rect.width, rect.height, false);
+      cam.aspect = Math.max(0.1, rect.width / Math.max(1, rect.height)); cam.updateProjectionMatrix();
+      basis(hull.matrix, w.r, w.u, w.f, w.pos);
+      trail.push(w.pos); if (trail.length > 600) trail.shift();
+      const ta = trailLine.geometry.attributes.position; for (let i = 0; i < trail.length; i++) ta.setXYZ(i, trail[i].x, trail[i].y, trail[i].z);
+      ta.needsUpdate = true; trailLine.geometry.setDrawRange(0, trail.length);
+      gateGroup.children.forEach((m, i) => { if (m === courseLine) return; m.visible = i >= w.gi; const nx = i === w.gi; m.material.color.setHex(nx ? COL.next : COL.gate); m.material.emissive.setHex(nx ? COL.next : COL.gate); });
+      for (let i = 0; i < 2; i++) {
+        const s = w.slot[i], g = holes[i];
+        g.visible = s.up;
+        if (s.up) {
+          const n = new V().crossVectors(tv(s.layF), tv(s.dir)).normalize();   // the turn's plane: the ring the hull swings round
+          const q = new THREE.Quaternion().setFromUnitVectors(Z, n.lengthSq() > 0.5 ? n : Z);
+          g.matrix.compose(tv(s.p), q, new V(1, 1, 1));
+          g.userData.orbit.scale.setScalar(Math.max(1, P.swingSide)); g.userData.reach.scale.setScalar(s.reach);
+          g.userData.rim.material.emissiveIntensity = s.pull.pulling ? 1.4 : 0.5;
+        }
+        const gh = ghosts[i];
+        gh.visible = !s.up && w.gates[w.gi] !== undefined || (!s.up && OPT.course === 'open');
+        if (gh.visible && w.inp) { const d = M.holeDir(i, w.inp), p = { x: w.pos.x + w.f.x * P.swingAhead + d.x * P.swingSide, y: w.pos.y + w.f.y * P.swingAhead + d.y * P.swingSide, z: w.pos.z + w.f.z * P.swingAhead + d.z * P.swingSide }; gh.position.copy(tv(p)); gh.quaternion.setFromUnitVectors(Z, tv(w.f)); }
+      }
+      puffs.forEach((m, k) => { const fx = w.fx[w.fx.length - 1 - k]; const age = fx ? w.t - fx.t : 9; m.visible = age < 0.5; if (m.visible) { m.position.copy(tv(fx.p)); m.scale.setScalar(6 + age * 60); m.material.opacity = 0.7 * (1 - age / 0.5); m.quaternion.copy(cam.quaternion); } });
+      const back = VIEW.cam === 'far' ? 80 : 30, high = VIEW.cam === 'far' ? 30 : 9;
+      const want = tv(w.pos).addScaledVector(tv(w.f), -back).addScaledVector(tv(w.u), high);
+      const k = 1 - Math.exp(-10 * Math.max(0.001, dtReal || 0.016));
+      camPos.lerp(want, k); camUp.lerp(tv(w.u), k).normalize();
+      cam.position.copy(camPos); cam.up.copy(camUp); cam.lookAt(tv(w.pos).addScaledVector(tv(w.f), 45));
+      stars.position.copy(cam.position);
+      R3.render(scene, cam);
+    }
+    drawHud(w); drawRing(w);
+  }
+  function drawHud(w) {
+    if (!R3 && !hud.dataset.warned) { hud.dataset.warned = 1; return; }
+    if (!R3) return;
+    const sp = Math.max(w.eng * w.clock, 0);
+    const gates = w.gates.length ? (w.done ? `Finished in <b>${w.runTime.toFixed(2)} s</b>` : `Run ${w.t.toFixed(1)} s · gate ${w.gi + 1}/${w.gates.length}`) : `Open space · ${w.t.toFixed(0)} s`;
+    hud.innerHTML = `${gates}<br>${sp.toFixed(0)} u/s · clock ×${w.clock.toFixed(2)} · swings ${w.flings}` +
+      `<br><span class="soft">${mode === 'ai' ? 'The AI flies · ' : ''}${comboKey()}</span>` +
+      (w.lastFling && w.t - w.lastFling.t < 2 ? `<br><span class="soft">fling: push ${(w.lastFling.push * 100).toFixed(0)}%, clock ×${w.lastFling.clock.toFixed(2)}</span>` : '');
+    $('barL').style.width = (w.holds[0].now * 100).toFixed(0) + '%'; $('barR').style.width = (w.holds[1].now * 100).toFixed(0) + '%';
+    banner.innerHTML = w.done ? `${w.runTime.toFixed(2)} s<small>${mode === 'fly' ? 'Enter or Restart run to fly it again' : 'the AI starts again'}</small>` : (paused ? 'Paused' : '');
+    $('device').textContent = mode === 'ai' ? 'AI pilot' : active === 'gamepad' ? 'Gamepad: ' + padName : active === 'touch' ? 'Touch' : 'Keyboard';
+  }
+  // The nose view: you look down the nose; right is the hull's right, up its up. The dot is your steer (the chosen source),
+  // the ring markers are where LT and RT would lay their holes now (or where they are, while up).
+  const ring = $('ring'), rc = ring.getContext('2d');
+  function drawRing(w) {
+    const W2 = ring.width, H2 = ring.height, cx = W2 / 2, cy = 190, R = 140;
+    rc.clearRect(0, 0, W2, H2);
+    rc.fillStyle = '#00041Fcc'; rc.beginPath(); rc.arc(cx, cy, R + 30, 0, 7); rc.fill();
+    rc.strokeStyle = '#434C89'; rc.lineWidth = 3; rc.beginPath(); rc.arc(cx, cy, R, 0, 7); rc.stroke();
+    rc.setLineDash([6, 6]); rc.beginPath(); rc.arc(cx, cy, R * P.swingDeadZone, 0, 7); rc.stroke(); rc.setLineDash([]);
+    rc.strokeStyle = '#222645'; rc.beginPath(); rc.moveTo(cx - R, cy); rc.lineTo(cx + R, cy); rc.moveTo(cx, cy - R); rc.lineTo(cx, cy + R); rc.stroke();
+    const I = w.inp || { xs: 0, ys: 0 };
+    const s = M.steerNow(I);
+    rc.fillStyle = '#E6E9FF'; rc.beginPath(); rc.arc(cx + s.x * R, cy - s.y * R, 9, 0, 7); rc.fill();
+    for (let i = 0; i < 2; i++) {
+      const sl = w.slot[i], d = sl.up ? sl.dir : M.holeDir(i, I);
+      const x = d.x * w.r.x + d.y * w.r.y + d.z * w.r.z, y = d.x * w.u.x + d.y * w.u.y + d.z * w.u.z, l = Math.hypot(x, y) || 1;
+      const px = cx + x / l * R, py = cy - y / l * R;
+      rc.fillStyle = i ? '#00D4FF' : '#B79BFF'; rc.beginPath(); rc.arc(px, py, sl.up ? 20 : 15, 0, 7); rc.fill();
+      if (sl.up) { rc.fillStyle = '#000'; rc.beginPath(); rc.arc(px, py, 10, 0, 7); rc.fill(); }
+      rc.fillStyle = '#00041F'; rc.font = '700 15px "Chakra Petch",sans-serif'; rc.textAlign = 'center'; rc.textBaseline = 'middle';
+      if (!sl.up) rc.fillText(i ? 'RT' : 'LT', px, py + 1);
+    }
+    rc.fillStyle = '#a3a9d6'; rc.font = '600 22px "Chakra Petch",sans-serif'; rc.textAlign = 'center'; rc.textBaseline = 'alphabetic';
+    rc.fillText('nose view: where LT / RT go', cx, 22);
+  }
+
+  // ---------------------------------------------------------------- panels
+  const outputs = {};
+  const fmt = (v, step) => { const dec = step < 1 ? Math.min(3, String(step).split('.')[1].length) : 0; return Number(v).toFixed(dec); };
+  function refreshDiff() {
+    const changed = Object.keys(diffOnly());
+    $('diff').textContent = changed.length ? changed.length + ' number' + (changed.length > 1 ? 's differ' : ' differs') + ' from shipped' : 'shipped numbers';
+    for (const [, key, , , step] of SPEC) { const o = outputs[key]; if (!o || !o.out.isConnected) continue; o.out.textContent = fmt(P[key], step); o.out.classList.toggle('changed', Math.abs(P[key] - SHIPPED[key]) > 1e-9); o.out.title = 'shipped ' + SHIPPED[key] + ' · yours ' + P[key]; }
+  }
+  function setParam(key, v) { P[key] = v; lsSet(LS + 'P', diffOnly()); refreshDiff(); }
+  function makeTabs(barId, bodyId, tabs, storeKey) {
+    const bar = $(barId), body = $(bodyId), sel = lsGet(storeKey, tabs[0].name);
+    function show(name) { for (const b of bar.children) b.setAttribute('aria-selected', String(b.dataset.name === name)); body.replaceChildren(tabs.find((t) => t.name === name).build()); lsSet(storeKey, name); }
+    for (const t of tabs) { const b = document.createElement('button'); b.textContent = t.name; b.dataset.name = t.name; b.setAttribute('role', 'tab'); b.onclick = () => show(t.name); bar.appendChild(b); }
+    show(tabs.some((t) => t.name === sel) ? sel : tabs[0].name);
+    return show;
+  }
+  function sliders(group, box) {
+    for (const [g, key, lo, hi, step, label, tip] of SPEC) {
+      if (g !== group) continue;
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<label><span></span><span class="key"></span></label><output></output><input type="range"><div class="tip"></div>';
+      row.querySelector('label span').textContent = label; row.querySelector('.key').textContent = key; row.querySelector('.tip').textContent = tip;
+      const inp = row.querySelector('input'); Object.assign(inp, { min: lo, max: hi, step, value: P[key] }); inp.setAttribute('aria-label', label);
+      inp.oninput = () => setParam(key, parseFloat(inp.value));
+      outputs[key] = { out: row.querySelector('output'), inp }; box.appendChild(row);
+    }
+    queueMicrotask(refreshDiff); return box;
+  }
+  function segOpt(box, title, note, key, choices, store) {
+    const d = document.createElement('div'); d.className = 'opt';
+    d.innerHTML = '<h3></h3><div class="seg"></div><p></p>';
+    d.querySelector('h3').textContent = title; d.querySelector('p').textContent = note;
+    const seg = d.querySelector('.seg'), obj = store || OPT;
+    for (const [v, label, tag] of choices) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.v = v; b.setAttribute('aria-pressed', String(obj[key] === v));
+      if (tag) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = tag; b.appendChild(t); }
+      b.onclick = () => { obj[key] = v; for (const x of seg.children) x.setAttribute('aria-pressed', String(x.dataset.v === v)); saveOpt(); lsSet(LS + 'view', VIEW); if (key === 'course') restart(); };
+      seg.appendChild(b);
+    }
+    box.appendChild(d); return d;
+  }
+  function directionPanel() {
+    const box = document.createElement('div');
+    segOpt(box, 'Where the holes go', 'Today: LT left, RT right, always. A: RT goes toward the way you steer, LT away from it. B: RT stays the right-hand hole; steering up or down tilts the pair up to vertical.',
+      'rule', [['today', 'Today', 'shipped'], ['A', 'A · RT toward the steer'], ['B', 'B · tilt the pair']]);
+    segOpt(box, 'Which way you steer, read from', 'The stick at the press: exact, needs one byte on the network. The nose\'s actual turn: no network change, but lags the stick and reads nothing while flying straight.',
+      'source', [['stick', 'Stick at the press'], ['nose', 'The nose\'s turn']]);
+    segOpt(box, 'The second hole of a pair', 'Shared: the second hole sits opposite the first, on its line. Own: it takes its own direction, so a stick that moved between the presses tilts the pair.',
+      'pair', [['shared', 'Uses the first one\'s line'], ['own', 'Its own direction']]);
+    segOpt(box, 'Stick centred', 'Inside the dead zone the line is today\'s left / right, or the last way you steered.',
+      'centred', [['today', 'Left and right'], ['last', 'Last steer']]);
+    sliders('Direction', box);
+    segOpt(box, 'Course', 'Fly the rings in order; the next is lime. Climb and dive turns mostly up and down. Flat turns only left and right (the control: today should do as well as any rule there).',
+      'course', [['mixed', 'Mixed 3D'], ['climb', 'Climb and dive'], ['flat', 'Flat'], ['open', 'Open space']]);
+    const sd = document.createElement('div'); sd.className = 'opt';
+    sd.innerHTML = '<h3>Course seed</h3><div class="seg"><input type="number" min="1" max="9999" step="1" style="flex:1" aria-label="Course seed"><button type="button">New course</button></div><p>Same seed, same rings: compare options on one seed.</p>';
+    const si = sd.querySelector('input'); si.value = OPT.seed;
+    si.onchange = () => { OPT.seed = Math.max(1, Math.round(+si.value || 1)); saveOpt(); restart(); };
+    sd.querySelector('button').onclick = () => { OPT.seed = 1 + ((OPT.seed * 48271) % 9973); si.value = OPT.seed; saveOpt(); restart(); };
+    box.appendChild(sd);
+    segOpt(box, 'Camera', '', 'cam', [['chase', 'Chase'], ['far', 'Far chase']], VIEW);
+    const ck = document.createElement('div'); ck.className = 'opt';
+    ck.innerHTML = '<label class="ck"><input type="checkbox" id="invY"> Invert Y (the game\'s setting)</label><label class="ck"><input type="checkbox" id="aiPairs"> The AI uses pairs on long straights</label>';
+    ck.querySelector('#invY').checked = VIEW.invertY; ck.querySelector('#invY').onchange = (e) => { VIEW.invertY = e.target.checked; lsSet(LS + 'view', VIEW); };
+    ck.querySelector('#aiPairs').checked = VIEW.aiPairs; ck.querySelector('#aiPairs').onchange = (e) => { VIEW.aiPairs = e.target.checked; lsSet(LS + 'view', VIEW); };
+    box.appendChild(ck);
+    return box;
+  }
+  makeTabs('dockTabs', 'dockBody', [{ name: 'Direction', build: directionPanel }, ...['Swing', 'Pair', 'Warp', 'Flight'].map((g) => ({ name: g, build: () => sliders(g, document.createElement('div')) }))], LS + 'dock');
+
+  let runsBox = null;
+  function refreshRuns() {
+    if (!runsBox || !runsBox.isConnected) return;
+    const t = runsBox.querySelector('table'), groups = new Map();
+    for (const r of runs) { const k = r.combo + '|' + r.course + '|' + r.seed; const g = groups.get(k) || { combo: r.combo, course: r.course, seed: r.seed, n: 0, best: Infinity, last: 0, swings: 0 }; g.n++; g.best = Math.min(g.best, r.time); g.last = r.time; g.swings += r.swings; groups.set(k, g); }
+    const rows = [...groups.values()].sort((a, b) => a.course.localeCompare(b.course) || a.seed - b.seed || a.best - b.best);
+    t.innerHTML = '<tr><th>Option set</th><th>Course</th><th>Seed</th><th>Best (s)</th><th>Last (s)</th><th>Runs</th><th>Swings / run</th></tr>';
+    const bestOf = {}; for (const g of rows) { const k = g.course + g.seed; bestOf[k] = Math.min(bestOf[k] ?? Infinity, g.best); }
+    for (const g of rows) {
+      const tr = document.createElement('tr');
+      for (const [v, cls] of [[g.combo], [courseName(g.course)], [g.seed], [g.best.toFixed(2), g.best === bestOf[g.course + g.seed] ? 'best' : ''], [g.last.toFixed(2)], [g.n], [(g.swings / g.n).toFixed(1)]]) { const td = document.createElement('td'); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td); }
+      t.appendChild(tr);
+    }
+    if (!rows.length) t.innerHTML = '<tr><td class="hint">No runs yet. Fly the rings in order; each finished run lands here under the option set you flew it with.</td></tr>';
+  }
+  function runsPanel() {
+    runsBox = document.createElement('div');
+    runsBox.innerHTML = '<p class="hint">Your finished runs, grouped by the option set, course and seed (best per course and seed in lime). Kept in this browser. <button class="btn" id="clearRuns">Clear runs</button></p><table></table>';
+    runsBox.querySelector('#clearRuns').onclick = () => { runs = []; lsSet(LS + 'runs', runs); refreshRuns(); };
+    refreshRuns(); return runsBox;
+  }
+  function scorecardPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p><button class="btn cta" id="runBatch">Score every option with the AI</button> <span class="hint">headless: the lab\'s AI pilot flies each course on seeds 1 and 2 (capped at 150 s). Mean run time in seconds, lower is better; finished runs and swings per run beside it.</span></p><table></table><p class="hint" id="batchNote"></p>';
+    box.querySelector('#runBatch').onclick = () => {
+      const t0 = performance.now(), rows = M.runBatch(), ms = performance.now() - t0, t = box.querySelector('table');
+      const cs = M.COURSES;
+      t.innerHTML = '<tr><th>Option set</th>' + cs.map((c) => `<th>${c[1]} (s)</th><th>done</th><th>swings</th>`).join('') + '</tr>';
+      const best = {}; for (const [c] of cs) best[c] = Math.min(...rows.map((r) => r[c]));
+      for (const r of rows) {
+        const tr = document.createElement('tr'), td0 = document.createElement('td'); td0.textContent = r.variant; tr.appendChild(td0);
+        for (const [c] of cs) for (const [v, cls] of [[r[c], r[c] === best[c] ? 'best' : ''], [r[c + 'Fin']], [r[c + 'Swings']]]) { const td = document.createElement('td'); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td); }
+        t.appendChild(tr);
+      }
+      box.querySelector('#batchNote').textContent = `${rows.length * cs.length * 2} runs in ${(ms / 1000).toFixed(1)} s. The AI is the lab's simple pilot, not the game's: read this as "can a pilot use this rule", and fly the options yourself to decide.`;
+    };
+    return box;
+  }
+
+  // the decision log: the artifact's db "decisions" when the viewer gives one, else this browser + Copy log
+  let logSeq = 0, db = null, me = '', remote = [], localLog = lsGet(LS + 'log', []);
+  async function record(topic, choice, note) {
+    const doc = { topic, choice, note: note || '', createdAt: Date.now(), by: me, settings: { round: LAB.round, opt: Object.assign({}, OPT), changed: diffOnly() } };
+    if (db) { try { await db.collection('decisions').doc('d' + doc.createdAt.toString(36) + (++logSeq)).set(doc); return 'shared'; } catch (e) { /* fall through */ } }
+    localLog.push(doc); lsSet(LS + 'log', localLog); return 'local';
+  }
+  function bestSummary() {
+    const g = new Map(); for (const r of runs) { const k = r.combo + ' / ' + courseName(r.course) + ' #' + r.seed; g.set(k, Math.min(g.get(k) ?? Infinity, r.time)); }
+    return [...g.entries()].map(([k, v]) => k + ': ' + v.toFixed(2) + ' s').join('; ');
+  }
+  function logPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p class="hint" id="logStatus"></p><input type="text" id="logTopic" placeholder="Topic" value="Swing direction"><textarea id="logChoice" rows="3"></textarea><p><button class="btn cta" id="logSave">Record decision</button> <button class="btn" id="logCopy">Copy log</button></p><table id="logTable"></table>';
+    const status = box.querySelector('#logStatus');
+    status.textContent = db ? 'Shared log: saved with the lab, Claude reads it next round.' : 'Kept in this browser. Use Copy log and paste it to Claude.';
+    status.className = db ? 'ok' : 'warn';
+    box.querySelector('#logChoice').value = 'I pick: ' + comboKey() + (runs.length ? '\nMy best runs: ' + bestSummary() : '');
+    box.querySelector('#logSave').onclick = async () => { const where = await record(box.querySelector('#logTopic').value || 'Swing direction', box.querySelector('#logChoice').value); status.textContent = where === 'shared' ? 'Recorded in the shared log.' : 'Recorded in this browser.'; renderLog(box); };
+    box.querySelector('#logCopy').onclick = () => { const t = remote.concat(localLog).map((d) => new Date(d.createdAt).toISOString() + ' · ' + d.topic + ': ' + d.choice + ' ' + JSON.stringify(d.settings)).join('\n') + (runs.length ? '\nRuns: ' + bestSummary() : ''); try { navigator.clipboard.writeText(t); status.textContent = 'Copied.'; } catch (e) { status.textContent = 'Copy failed: select the table instead.'; } };
+    renderLog(box); return box;
+  }
+  function renderLog(box) {
+    const t = (box || document).querySelector('#logTable'); if (!t) return;
+    const rows = remote.concat(localLog).sort((a, b) => b.createdAt - a.createdAt).slice(0, 50);
+    t.innerHTML = '<tr><th>When</th><th>Topic</th><th>Decision</th></tr>';
+    for (const d of rows) { const tr = document.createElement('tr'); for (const v of [new Date(d.createdAt).toLocaleString(), d.topic, d.choice]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); } t.appendChild(tr); }
+  }
+  (async function connect() {
+    const c = window.claude; if (!c || typeof c.use !== 'function') return;
+    try { db = await c.use('db'); } catch (e) { db = null; }
+    try { const u = await c.use('user'); if (u) me = (await u.id()) || ''; } catch (e) { me = ''; }
+    if (!db) return;
+    try { db.collection('decisions').orderBy('createdAt', 'desc').limit(300).onSnapshot((snap) => { remote = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderLog(); }, () => { db = null; }); } catch (e) { db = null; }
+  })();
+  function controlsPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="cols">
+      <p><b>Gamepad</b> (the game's mix, dual stick): both sticks together steer. Both up = nose up, both right = turn right, sticks apart = roll, left stick left and right stick right = throttle up. <b>LT</b> and <b>RT</b> lay a hole each; how far you squeeze is the turn (15° to 180°).</p>
+      <p><b>Keyboard</b> (the game's keys): <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> left stick, <kbd>P</kbd><kbd>;</kbd> right stick up/down, <kbd>L</kbd><kbd>'</kbd> right stick left/right. <kbd>W</kbd>+<kbd>P</kbd> is a full pitch up, one key alone a gentle one. <kbd>Left Shift</kbd> = LT, <kbd>Right Shift</kbd> = RT; the squeeze grows over 1 s of hold. <kbd>Enter</kbd> restarts the run (lab only).</p>
+      <p><b>Touch</b>: drag on the left half for the left stick, the right half for the right stick; the LT / RT buttons are the triggers.</p>
+      <p><b>What to try</b>: on <i>Climb and dive</i>, steer up and press RT under each rule; then pull both triggers on a straight. The ring at the bottom left shows where LT and RT would go right now.</p>
+      <p>The claude.ai viewer may block gamepads. If the pad does nothing, open the page from the repo file in Chrome.</p></div>`;
+    return box;
+  }
+  function aboutPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="cols">
+      <p><b>What this is.</b> A flyable copy of the Stoat's swing, to choose how the holes follow your steering before the game changes. The swing, the pair, the release delay, the flight clock and the stick are ported from bleeding-edge (StoatSlingMath, StoatSlingExecutor, StoatPathfinderExecutor, VesselTransformer, GamepadInputStrategy) at the shipped numbers; a changed slider is underlined. The direction options are the plan's proposal: <a target="_blank" rel="noopener" href="${LAB.plan}">Stoat swing, any direction</a>.</p>
+      <p><b>What carries to the game.</b> The pick becomes StoatSlingMath.SwingDirection plus the line on the press, a swingDeadZone field on the Stoat's config, and, for "stick at the press", one byte on the press RPC with a protocol bump. Everything else here is already the game's.</p>
+      <p class="warn"><b>What this does NOT model.</b> The course is the lab's rings, not a game mode. No element levels (Space's reach, the boost's range), no Ripple, Accretion or launch shield, no hold-still stance (Space / X), no prisms, crystals or collisions. The swing reticle (design E) is not drawn; the holes are a black core, the turn's ring (radius = hole aside) and a faint reach circle. The chase camera is the lab's. The AI is a simple pilot written for this page, not the game's AIPilot. Frame rate, audio and haptics are not measured. Nothing here has been played in Unity.</p>
+      <p>Round ${LAB.round} · ${LAB.branch}. Your settings are kept in this browser as a diff from the shipped numbers.</p></div>`;
+    return box;
+  }
+  makeTabs('bottomTabs', 'bottomBody', [{ name: 'Your runs', build: runsPanel }, { name: 'AI scorecard', build: scorecardPanel }, { name: 'Decisions', build: logPanel }, { name: 'Controls', build: controlsPanel }, { name: 'About', build: aboutPanel }], LS + 'bottom');
+
+  // ---------------------------------------------------------------- header
+  $('meta').textContent = 'round ' + LAB.round + ' · the game\'s swing, inputs and clock';
+  const gm = $('gMode');
+  gm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.v; for (const x of gm.children) x.setAttribute('aria-pressed', String(x === b)); restart(); });
+  $('restart').onclick = restart;
+  $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause'; };
+  $('resetAll').onclick = () => { Object.assign(P, SHIPPED); lsSet(LS + 'P', {}); for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; refreshDiff(); };
+
+  restart(); refreshDiff(); render(0.016); requestAnimationFrame((t) => { last = t; frame(t); });
+
+  // ---------------------------------------------------------------- the test surface
+  const neutral = () => ({ xs: 0, ys: 0, yd: 0, xd: 0.5, lt: 0, rt: 0, analog: true, ai: false });
+  window.__lab = {
+    LAB, SHIPPED, SPEC, P, OPT, PLATFORM, VARIANTS: M.VARIANTS,
+    set manualClock(v) { manualClock = !!v; }, get manualClock() { return manualClock; },
+    tick(dt, n, input) { dt = dt || 1 / 60; n = n || 1; for (let i = 0; i < n; i++) M.step(dt, input || (mode === 'ai' ? M.aiInput(M.world(), { swing: true, pairs: VIEW.aiPairs }) : neutral())); render(dt); },
+    reset(seed) { if (seed != null) OPT.seed = seed >>> 0 || 1; restart(); },
+    score: () => M.score(), runBatch: (o) => M.runBatch(o), setParam, record,
+    state: () => { const w = M.world(); return { t: w.t, pos: w.pos, f: w.f, u: w.u, clock: w.clock, gate: w.gi, swinging: w.swinging, holes: w.slot.map((s) => s.up ? { p: s.p, dir: s.dir, pulling: s.pull.pulling } : null) }; },
+    model: M,
+  };
+})();
+</script>
+</body>
+</html>
