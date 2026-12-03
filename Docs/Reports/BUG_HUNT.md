@@ -228,6 +228,13 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
+### 2026-12-02 (log text only; no issue marked; not compiled, no Unity tests run)
+
+- Relay timeouts (E-4d0d17e44b, E-0a098d80df) are B36: many follow a freeze of 10 s or more, and the freezes have
+  several causes. Both stay open. A `relayDrop` mark now names the longest freeze in the last 30 s that ended after the
+  previous recorded drop, not the latest one. This changes which freeze is named, not whether Relay drops anyone;
+  after a reconnect with no drop recorded it can still name an older freeze (`Docs/PartySystem/BUGS.md` B36).
+
 ### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
 
 Ledger after it: 198 open that were seen since 11-01, 26 being checked. The month's open errors by cause are on
@@ -281,6 +288,15 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   plants the daughter with it. Not played.
 - Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
   message. It now names the missing piece (`442f7e7e52`). Still open.
+- AppManager "not found at injection time" (E-bb0801d0dc, E-22344fbacd, E-99d4d23e58, E-4445f3521c): Play was
+  stopped during startup. In the three crash-detector logs that hold it (one on Yash's machine, two on
+  gradi's) and in belac's ledger times, the errors come 0.6 to 2.6 s after "leaving play mode". Play had been
+  running 1 to 14 s (Yash's 328 s run was about 316 s of a stuck main thread). No full stack survives, so the
+  late scene load is inferred, and why the managers are already gone is not known. While the editor is leaving
+  Play mode the lookup now returns null without the error; during play and in a build it still reports it. It
+  reads the editor's state, not `Application.quitting`: Reflex unhooks scene injection on that event, so an
+  injection that still runs may come before it. Not reproduced, not played. E-9fce069a8c and E-9fe3e1b54c
+  (September, same message) have no log, so they are not counted as this.
 
 ### 2026-11-29 (daily sweep)
 
