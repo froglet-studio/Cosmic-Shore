@@ -40,9 +40,9 @@ is on `bleeding-edge` until Yash has played it in the editor.
   Einstein ring):
   - a mouth shows the place round its other mouth, so it reads as a way through;
   - no ring of light at a mouth (removed 2026-12-03, §19): the bending itself shows where a tunnel is;
-  - riding, you see the universe wound onto the tube's inner surface (2026-12-03, §19), twisting and waving as you go,
-    your hull, and the way out as a window that grows into the world. The plain world is not drawn while you are
-    inside, and the camera stays in the tube. Leaving throws one ripple.
+  - riding, you look out through the tube's clear glass, like an aquarium tunnel (2026-12-03, §20): the world shifted a
+    little where you look along the wall, slow jelly ripples, a faint tint; your hull as it is. The camera stays in the
+    tube. Leaving throws one ripple.
 - **A tunnel closes 10 seconds after its maker comes out** (`staySeconds`; already so before 2026-12-03). One nobody
   finished riding closes after 20 seconds (`unriddenSeconds`, new). A tunnel a sentinel holds stands as long as the
   sentinel does (Garrett's kit).
@@ -105,7 +105,7 @@ The design is in `Docs/Studios/MEERKAT.md` (its "Where it stands now", then the 
 | 2026-11-20 | A real wormhole: the far view, the throat, the forming flare, the exit ripple; the ridden tube is no longer marched | `WORMHOLE_SHADERS.md` §17, `SolitonTunnelLensPass.Throat` |
 | 2026-11-20 | Nothing inside a tube touches anything outside it, on every machine; carried prisms and crystals are sealed | MEERKAT.md §11, `SolitonIsolation`, `MeerkatSolitonExecutor.InsideTube` |
 | 2026-11-22 | Riding shows only the tube's inner wall, never the outer world | `WORMHOLE_SHADERS.md` §18, `SolitonTunnelLensPass.Throat`, `MWInside` |
-| 2026-12-03 | Riding shows the universe wound onto the tube; no rings of light at the mouths; the camera stays inside; an unridden tunnel closes | `WORMHOLE_SHADERS.md` §19 |
+| 2026-12-03 | Riding through clear jelly glass (§20, after the wound universe of §19 was too distorted); no rings of light at the mouths; the camera stays inside; an unridden tunnel closes | `WORMHOLE_SHADERS.md` §19 |
 
 **Shared code touched (the trail):**
 - `OmniCrystalImpactor.CollectedByVessel`: an additive event in Garrett's area.

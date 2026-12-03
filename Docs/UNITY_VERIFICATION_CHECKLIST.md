@@ -65,10 +65,10 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Meerkat: the universe wound onto the tube, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
+### 🔴 Meerkat: a clear glass tube to ride, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
-**What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §19. Riding a Soliton Tunnel shows the scene wound onto the tube
-(not the grid wall); the Einstein ring and forming flare are removed and the wall's edge light fades out at each
+**What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §19 and §20. Riding a Soliton Tunnel looks out through clear,
+slightly jelly glass, like an aquarium tunnel (not the grid wall); the Einstein ring and forming flare are removed and the wall's edge light fades out at each
 opening; the ride camera is held inside the tube; an open tunnel nobody finished riding closes after `unriddenSeconds`.
 
 **What ran:** Unity 6000.3.17f1's Roslyn on the runtime and editor assemblies (0 errors); `fxc` ps_5_0 on both shader
@@ -79,10 +79,9 @@ render of the new inside maths over a made-up scene was looked at; it is not the
 **What did not run (the worktree has no Library, and the open editor was left alone):**
 - [ ] EditMode: `SolitonTunnelThroatTests`, `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` (12 new tests among them).
 - [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
-- [ ] Fly it (Toybox, Meerkat, RT): inside, the wall is the world wound round the tube and twisting, never an opaque wall and never the plain world; your hull is whole; the way out grows into the world with no cut.
+- [ ] Fly it (Toybox, Meerkat, RT): inside, the world shows through the glass, only a little shifted and rippling, never an opaque wall; your hull is whole and nothing smears toward it; the way out has no visible edge. Too subtle or too strong: `WORMHOLE_SHADERS.md` §20.3.
 - [ ] The camera: no frame from outside the tube while riding, on the way in, riding backward, and in a network channel.
 - [ ] From outside: no ring of light at either mouth, forming or formed; the mouth still reads by its bending and its far view. If rings are still seen, note whether they are the aim reticle (pilot only, before the tunnel forms) or the exit portal's six prisms (Garrett's Mass ability).
-- [ ] Shimmer on the wall toward the way out (one tap, minified about two times).
 - [ ] Comfort at 0 and at 1.
 - [ ] The cost of the ride and of a mouth from outside, by `WORMHOLE_SHADERS.md` §17.3's method, against 0.5 ms.
 - [ ] A tunnel closes 10 s after its maker comes out; a tunnel formed and never entered closes about 20 s + 10 s after it opens; a sentinel-held tunnel stands.

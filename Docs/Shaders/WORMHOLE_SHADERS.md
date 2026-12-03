@@ -18,8 +18,8 @@ the "watery glass" family is in `WATERY_GLASS.md`.
 **What ships since 2026-11-20: §17, a real wormhole** (on top of §16's plain wormhole, the same one pass): a mouth
 shows the place round its other mouth, and the tube you ride is no longer marched. §17 has what fell short, every new
 field, the measured cost and what was traded away. **The ride changed again on 2026-11-22 (§18):** a camera inside a
-tube sees only the tube's inner wall, never the outer world. **And again on 2026-12-03 (§19):** riding shows the
-universe wound onto the tube, the rings of light at the mouths are gone, and §18's grid wall is history.
+tube sees only the tube's inner wall, never the outer world. **And again on 2026-12-03 (§19, §20):** the rings of light at the
+mouths are gone, and riding you look out through clear, slightly jelly glass, like an aquarium tunnel (§20).
 
 **What ships today (`feat/wormhole-pc-unified`, PR #1624, from the calm-jelly round, 2026-10-29):** ONE look, the
 same for the trunk (a formed tunnel) and the root (an omnicrystal network's channel), each with its own numbers: a clear,
@@ -1169,7 +1169,11 @@ Fragment stage of the same full-screen pass (after transparents); no Shader Grap
 `git show 7a009af64b^:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with `SolitonTunnelLensPass.cs` and
 `SolitonTunnelLook.cs` from the same parent, and `InsideStreak` / `InsideDim` back on the two assets.
 
-## 19. Bent space only: the universe wound onto the tube, no rings of light (from 2026-12-03)
+## 19. Bent space only: the universe wound onto the tube, no rings of light (from 2026-12-03; the inside REPLACED the same day by §20)
+
+**The inside of this section is history**: Yash found it too distorted and §20 made the ride a clear glass tube. The
+mouths without rings, the camera kept inside the tube and the tunnel's life (19.6) still hold.
+
 
 Yash, 2026-12-03, after flying it: *"I saw that from inside. It's just like an opaque tunnel. That's not good. We should
 have a realistic or space-time warping effect ... we should only watch the entire universe from inside the tunnel. We
@@ -1283,3 +1287,48 @@ and in the look card, its field names). Its riding preview is still round 27's s
 (§17), and the wound universe of this section (`InsideWarp`, `InsideWaveLength`, `InsideFilm`) are not drawn in the page
 and have no sliders there. Until a studio round adds them, tune those three in the Inspector. The published artifact was
 not rebuilt in this change.
+
+## 20. Riding: a clear glass tube, like an aquarium tunnel (from 2026-12-03, replaces §19's inside)
+
+Yash flew §19 the same day: *"It's too distorted inside the tunnel, we can make it more transparent, so it dont feel
+that different, it should be like an underwater aquarium tunnel like, just a refraction of tunnel's glass surface (can
+be little more jelly like to create a aesthetic if thats better)"*. This takes back §19's wound universe and the "never
+the plain world" rule of §18 and §19: riding, you see the world through the tube's glass. Everything else in §19 stays
+(no rings of light at the mouths, the camera kept inside the tube, the tunnel's life).
+
+### 20.1 What you see
+
+| What | How | Fields (tunnel / network) |
+|---|---|---|
+| The world through the glass | Each pixel sees the world just behind where it meets the wall, shifted outward by the glass: hardly at all where the wall faces you, most where you look along it (the far wall). | `InsideRefraction` 0.12 / 0.1 (× the tube's radius on screen) |
+| Jelly | Slow ripples in the glass that stand in the tube, so they stream past, and drift a little on their own. Each brightens and dims the glass slightly, as a lens does. | `InsideStretch` 0.04 / 0.035 (depth, × the radius), `InsideWaveLength` 45 / 36 u, `InsideFlow` 0.4 / 0.4 |
+| A slight turn | The world through the glass turns a little round the tube, most half way down it. | `InsideSwirl` 0.02 / 0.015 |
+| Thick glass | Where you look along the wall the glass looks thick: it keeps 75% of the light (`MW_DEEP`) and takes the tube's tint, reached over `InsideFog`. Where the wall faces you, 30% of the tint shows (`MW_TINT_NEAR`). Both fade out over the tube's last fifth, so the way out has no edge. | `InsideFog` 300 / 240 u, `InsideFilm` 0.03 / 0.03, the config's `tintStrength` |
+| The way out | The world as it is, its rim drawn out a touch by the glass's edge (`InsideRefraction`). | |
+| Riders | As they are. Where the glass would read inside a rider's disc it reads the world unbent, so no hull is copied or smeared and nothing is dragged toward it. | `InsideHullRadius` |
+
+Comfort scales the refraction, the jelly and the turn; at 0 the glass is perfectly clear (only its tint and dimming).
+
+### 20.2 How it draws
+
+The ring search of §18 and §19 is unchanged (16 rings, no march). For the place found (ring centre `c`, its radius on
+screen `r`, `lam`, `s`, `d`), with `graze = 1 / sqrt(1 + (r / focal)^2)`:
+
+`src = c + e' * (rho + r * (InsideRefraction * graze^2 + amp * sin(phase)))`
+
+where `e'` is the direction from `c` turned by the swirl and `amp` is the jelly's depth, calmer with distance and toward
+the way out. `thick = (1 - exp(-d / InsideFog)) * graze * edge` (edge fades over `lam` 0.8 to 1) dims the sample to
+`lerp(1, 0.75, thick)` and adds the film `tint * InsideFilm * thick`. `InsideWarp` is gone; `_MWThroat2.x` is now the
+refraction. `fxc` (ps_5_0): 912 and 792 instruction slots. Cost not measured (one scene tap, as §19).
+
+### 20.3 Tuning
+
+- More jelly: raise `InsideStretch` (0.08 is clearly wobbly), lower `InsideWaveLength` for quicker ripples.
+- More glass: raise `InsideRefraction`. 0 is no glass at all.
+- Greener or clearer: `InsideFilm`, and the config's `tintStrength`. Darker far wall: lower `InsideFog`.
+
+### 20.4 Restore §19's wound universe
+
+`git show 55b63f70e5:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with `SolitonTunnelLensPass.cs` and
+`SolitonTunnelLook.cs` from the same commit, and on the assets `InsideWarp: 1`, `InsideStretch` 0.12 / 0.1, `InsideFlow`
+0.6, `InsideSwirl` 0.08 / 0.06, `InsideFog` 160 / 120, `InsideFilm` 0.08.
