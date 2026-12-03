@@ -200,6 +200,7 @@ namespace CosmicShore.Gameplay
             _active = true;
             _underway = _fallen = _fallTaken = _docked = _stickHanded = false;
             _seeded.Clear();
+            _seatSwaps.Clear();
             _voyageRaid.Clear();
             EnsureSea();
             // The escort's roles, at their defaults (an escort sim's overrides never leak into a voyage).
@@ -437,6 +438,8 @@ namespace CosmicShore.Gameplay
                     if (!_active) { swapper.DespawnAiCompanion(vessel); return; }
                     _wingmates.Add(vessel);
                     SquadDeployment.Seat(vessel.VesselStatus, seated);
+                    // The seat stays with the hull through a seat swap (VoyageRun.Seats.cs).
+                    _seatSwaps.Note(vessel.VesselStatus, seated);
                     Escort(vessel, seated);
                     // Released after the voyage opened: beside the Ark with the squad (or in the hangar, mid-intro).
                     FormUpLate(vessel.VesselStatus, seated);
@@ -881,9 +884,11 @@ namespace CosmicShore.Gameplay
             {
                 // Not sailing yet (the leg is being laid): leaving freestyle ends the voyage.
                 if (_context?.IsFreestyleActive != null && !_context.IsFreestyleActive()) GiveUp("left freestyle");
+                TickSeatSwaps();
                 SeedSeats();
                 return;
             }
+            TickSeatSwaps();
             SeedSeats();
             TickParty();
             TickEscort();
@@ -1311,6 +1316,7 @@ namespace CosmicShore.Gameplay
                 if (swapper && Alive(w) != null) swapper.DespawnAiCompanion(w);
             _wingmates.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _holdMirror.Clear();
             EndAssaults();
             EndRaid();
