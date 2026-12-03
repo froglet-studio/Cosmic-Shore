@@ -53,6 +53,23 @@ namespace CosmicShore.Tests
         string[] FrameMarks() => NetSessionRecorder.BuildRecord().lifecycle
             .Where(e => e.e == "stallFrame").Select(e => e.detail).ToArray();
 
+        // Cleave, 2026-12-02: a 9.4 s editor-host frame was named only "Update.ScriptRunBehaviourUpdate 9340 ms". With
+        // script markers on, each script's Update (and FixedUpdate, trigger callbacks) is recorded too.
+        [TestCase("Update.ScriptRunBehaviourUpdate", false, true)]
+        [TestCase("GC.Collect", false, true)]
+        [TestCase("SwordfishSwordAutopilot.Update()", false, false)]
+        [TestCase("SwordfishSwordAutopilot.Update()", true, true)]
+        [TestCase("DOTweenComponent.Update()", true, true)]
+        [TestCase("Skimmer.FixedUpdate()", true, true)]
+        [TestCase("SkimmerImpactor.OnTriggerEnter()", true, true)]
+        [TestCase("PrismRenderService.LateUpdate()", true, true)]
+        [TestCase("Prism.Create.Visibility", true, false)]
+        [TestCase("", true, false)]
+        public void ScriptMarkers_AreRecordedOnlyWhenAskedFor(string marker, bool includeScripts, bool wanted)
+        {
+            Assert.AreEqual(wanted, StallFrameMarkers.Wanted(marker, includeScripts));
+        }
+
         [Test]
         public void AStall_IsNamedByTheMarkersItSpentItsTimeIn_OneFrameLater()
         {
@@ -166,6 +183,167 @@ namespace CosmicShore.Tests
                 "the owner's drops came ~3 s after the teardown");
             _clock += 40;
             Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.DescribeRecentStall(), "an old freeze is not blamed");
+        }
+
+        [Test]
+        public void ADrop_NamesTheLongestRecentFreeze_NotTheLatest()
+        {
+            // A recorded drop read "after a 3.2 s freeze" and hid the 21.1 s one (B36).
+            Frame(0);
+            Frame(21.1);
+            Frame(7.6);
+            Frame(3.2);
+            _clock += 3.5;
+            Assert.AreEqual("after a 21.1 s freeze 14.3 s earlier", FrameStallWatch.DescribeRecentStall());
+
+            _clock += 17;
+            Assert.AreEqual("after a 7.6 s freeze 23.7 s earlier", FrameStallWatch.DescribeRecentStall(),
+                "the 21.1 s freeze ended more than 30 s ago, so the longest one left is named");
+        }
+
+        [Test]
+        public void EqualFreezes_NameTheLaterOne()
+        {
+            Frame(0);
+            Frame(11.0);
+            Frame(11.0);
+            _clock += 2.0;
+            Assert.AreEqual("after a 11.0 s freeze 2.0 s earlier", FrameStallWatch.DescribeRecentStall());
+        }
+
+        /// <summary>Ordinary half-second frames, so time passes without a stall.</summary>
+        void Wait(double seconds)
+        {
+            for (double t = 0; t < seconds; t += 0.5) Frame(0.5);
+        }
+
+        [TestCase(40.0, 12.0, 1.0, "after a 12.0 s freeze 1.0 s earlier")]
+        [TestCase(35.0, 15.0, 0.0, "after a 15.0 s freeze 0.0 s earlier")]
+        public void ASecondDrop_NamesItsOwnFreeze_NotTheLongerOneBeforeTheFirstDrop(
+            double first, double second, double beforeDrop, string expected)
+        {
+            Frame(0);
+            Frame(first);
+            Wait(2);
+            StringAssert.StartsWith($"after a {(int)first}.0 s freeze", FrameStallWatch.RecordRelayDrop());
+
+            Wait(8); // hosted again
+            Frame(second);
+            Wait(beforeDrop);
+            Assert.Less(2 + 8 + second + beforeDrop, FrameStallWatch.BLAME_WINDOW_SECONDS,
+                "the first freeze is still in the window, so only the first drop rules it out");
+            Assert.AreEqual(expected, FrameStallWatch.RecordRelayDrop());
+        }
+
+        [Test]
+        public void RepeatedReports_AreOneDrop_MeasuredFromTheFirst()
+        {
+            Frame(0);
+            Frame(20);
+            Wait(1);
+            const string answer = "after a 20.0 s freeze 1.0 s earlier";
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop());
+            Wait(2);
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop(), "2 s after the first report");
+            Wait(2);
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop(), "4 s after the first report");
+            Wait(2);
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.RecordRelayDrop(),
+                "6 s after the first report is a new drop, though only 2 s after the last repeat");
+        }
+
+        [Test]
+        public void AReportExactlyFiveSecondsAfterTheFirst_IsTheSameDrop()
+        {
+            Frame(0);
+            Frame(20);
+            string answer = FrameStallWatch.RecordRelayDrop();
+            Assert.AreEqual("after a 20.0 s freeze 0.0 s earlier", answer);
+            Wait(FrameStallWatch.SAME_DROP_SECONDS);
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop());
+            Wait(0.5);
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.RecordRelayDrop(), "past 5 s it is a new drop");
+        }
+
+        [Test]
+        public void AFreezeThatEndsExactlyAtADrop_BelongsToThatDropOnly()
+        {
+            Frame(0);
+            Frame(20);
+            Assert.AreEqual("after a 20.0 s freeze 0.0 s earlier", FrameStallWatch.RecordRelayDrop());
+            Wait(10);
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.RecordRelayDrop());
+        }
+
+        [Test]
+        public void AFreezeThatEndsAfterTheFirstReport_IsLeftForTheNextDrop()
+        {
+            Frame(0);
+            Wait(1);
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.RecordRelayDrop());
+            Frame(4); // under way at the first report, over 4 s after it
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.RecordRelayDrop(), "a repeat keeps the first answer");
+            Wait(2);
+            Assert.AreEqual("after a 4.0 s freeze 2.0 s earlier", FrameStallWatch.RecordRelayDrop());
+        }
+
+        [Test]
+        public void ARepeat_KeepsAFreezeThatHasSinceLeftTheWindow()
+        {
+            Frame(0);
+            Frame(10);
+            Wait(28);
+            const string answer = "after a 10.0 s freeze 28.0 s earlier";
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop());
+            Frame(4.5); // ends 32.5 s after the first freeze, and its record clears out old ones
+            Assert.AreEqual(answer, FrameStallWatch.RecordRelayDrop());
+        }
+
+        [Test]
+        public void AFreezeThatEndedExactlyThirtySecondsAgo_StillCounts()
+        {
+            Frame(0);
+            Frame(10);
+            Wait(FrameStallWatch.BLAME_WINDOW_SECONDS);
+            Assert.AreEqual("after a 10.0 s freeze 30.0 s earlier", FrameStallWatch.DescribeRecentStall());
+            Wait(0.5);
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.DescribeRecentStall());
+        }
+
+        [Test]
+        public void ReadingTheAnswer_RecordsNoDrop()
+        {
+            Frame(0);
+            Frame(20);
+            Wait(1);
+            for (int i = 0; i < 3; i++)
+                Assert.AreEqual("after a 20.0 s freeze 1.0 s earlier", FrameStallWatch.DescribeRecentStall());
+            Wait(10);
+            Assert.AreEqual("after a 20.0 s freeze 11.0 s earlier", FrameStallWatch.RecordRelayDrop(),
+                "the reads were not drops");
+            Assert.AreEqual("after a 20.0 s freeze 11.0 s earlier", FrameStallWatch.DescribeRecentStall(),
+                "a read just after the drop gives its answer");
+        }
+
+        [Test]
+        public void ANewPlay_ForgetsTheLastPlaysDrop()
+        {
+            Frame(0);
+            Frame(11.0);
+            FrameStallWatch.RecordRelayDrop();
+            FrameStallWatch.Reset();
+            Frame(0);
+            Frame(4.0); // 4 s after the old drop: if it were remembered, this would be its repeat
+            Assert.AreEqual("after a 4.0 s freeze 0.0 s earlier", FrameStallWatch.RecordRelayDrop());
+        }
+
+        [Test]
+        public void ANewPlay_ForgetsTheLastPlaysFreezes()
+        {
+            Frame(0);
+            Frame(11.0);
+            FrameStallWatch.Reset();
+            Assert.AreEqual("no freeze in the last 30 s", FrameStallWatch.DescribeRecentStall(), "statics outlive a Play here");
         }
 
         [Test]

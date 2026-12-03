@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-02-proposed-for-removal-nothing-removed-yet-5edf9a",
+  "to": "Iggy",
+  "by": "Yash",
+  "date": "2026-12-02T13:20:11+00:00",
+  "area": "UserActionTrigger, the shape FX pack window, ImpactProperties",
+  "summary": "Proposed for removal, nothing removed yet: 3 scripts no asset uses and no code names (UserActionTrigger, ShapeFxPackUI, ImpactProperties).",
+  "why": "Yash's project-management checkup; evidence in Docs/Reports/CLEANUP_2026-12-02.md",
+  "branch": "claude/project-cleanup-c7faae",
+  "commit": "9df939b50",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/ImpactProperties.cs",
+    "Assets/_Scripts/Editor/ShapeFxPackUI.cs",
+    "Assets/_Scripts/System/UserAction/UserActionTrigger.cs"
+  ]
+}

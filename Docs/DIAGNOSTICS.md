@@ -449,8 +449,17 @@ the bottom-left corner of every Scene view. It opens expanded once per editor st
 - **No Capture button** (Yash, 2026-10-15: "captures should happen automatic"). `PerfAutoCapture` runs
   `capture <label> 15` by itself in Play, once per scene per session, after the scene's time from the status file
   (S2 8 min, Skim Race 90 s, S5 2 min; any other gameplay scene 90 s under its own name). A scene whose time is
-  over 4 minutes (today only S2) also gets an early capture at 4 minutes, labelled `S2-4min`, so a shorter play test
-  still sends data (Yash, 2026-10-18); the sweep keeps its baseline apart from S2's. It skips a paused editor and
+  over 4 minutes (today only S2) also gets early captures at 1 and 4 minutes, labelled `S2-1min` and `S2-4min`, so a
+  shorter play test still sends data (Yash, 2026-10-18; the 1-minute one 2026-12-03); the sweep keeps their baselines
+  apart from S2's. The times live in `PerfCaptureSchedule`, shared with a development build's own auto-capture
+  (`PlayerPerfAutoCapture`, 2026-12-03): a development build records each scene the same way with labels ending
+  `-build` (the lava lamp as S2 at 1, 4 and 8 minutes; no Profiler hierarchy in a build), into the same
+  `Documents/CosmicShore Diagnostics` folder, where the editor's next after-play send carries them; the launch argument
+  `-noperfcapture` turns it off for one run (a timed bench). Every record names the local pilot's **vessel** and the
+  **commit** it ran on (`RunEnvironment`), because the same lava lamp runs 118 fps with the Squirrel and 83 with the
+  Meerkat. **`py Tools/Build/perf_hunt.py trend [--scene Menu_Main]`** reads them and puts each record against the one
+  before it of the same kind (scene, label, vessel, editor or build, Debug or Release, GPU), Debug ones included, with
+  the frame work against the 10 ms 100 fps allows; `--shared` adds every `bugledger/<user>` branch. It skips a paused editor and
   the boot scenes. **In Debug code optimization it writes a light record instead of standing down** (Yash,
   2026-12-01): `diag <label>-debug 15`, which is the frame statistics, the per-system timings, the stuck frames and
   the machine block below, with no Profiler recording and no renderer census. The sweep never compares a Debug

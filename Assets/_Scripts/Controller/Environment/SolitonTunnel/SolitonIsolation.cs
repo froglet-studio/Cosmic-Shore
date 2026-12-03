@@ -76,6 +76,15 @@ namespace CosmicShore.Gameplay
             return null;
         }
 
+        /// <summary>Whether any hull is inside <paramref name="tube"/> now (its maker or anyone else riding it).</summary>
+        public static bool AnyoneIn(object tube)
+        {
+            if (tube == null) return false;
+            for (int i = 0; i < s_occupants.Count; i++)
+                if (ReferenceEquals(s_occupants[i].Tube, tube)) return true;
+            return false;
+        }
+
         /// <summary>The tube carrying <paramref name="cargo"/>, or null.</summary>
         public static object TubeOf(Object cargo) =>
             s_cargo.Count > 0 && cargo && s_cargo.TryGetValue(cargo.GetInstanceID(), out var tube) ? tube : null;

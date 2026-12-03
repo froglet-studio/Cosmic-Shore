@@ -33,6 +33,8 @@ namespace CosmicShore.Editor
         public static void Run()
         {
             EditorSceneManager.OpenScene("Assets/_Scenes/Bootstrap.unity", OpenSceneMode.Single);
+            // AI-flown: this Play's analytics are tagged ai-test (a windowed editor's arguments do not count, AiTestSession).
+            CosmicShore.Core.AiTestSession.MarkNextPlayAsAiTest("ark-escort-sim");
             EditorApplication.isPlaying = true;
         }
 

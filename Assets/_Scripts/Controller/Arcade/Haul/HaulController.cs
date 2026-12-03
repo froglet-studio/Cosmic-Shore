@@ -12,26 +12,29 @@ using CosmicShore.Utility;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Haul - the Thresher's MASS game: a timed steal. Bales of neutral prisms hang in the cell (laid by this controller on
-    /// every peer, <see cref="HaulField"/>). Every Thresher spawns in Mass Mode, where its ball STEALS every prism it
+    /// Haul - the Thresher's MASS game: a timed steal. HOOPS of neutral prisms hang in the cell (laid by this controller
+    /// on every peer, <see cref="HaulField"/>). Every Thresher spawns in Mass Mode, where its ball STEALS every prism it
     /// touches that is not its colour, SHIELDS every one that is, and lays a trail of its own behind it (THRESHER.md 2b).
     /// The score is the volume a domain has STANDING in its colour when the clock runs out
-    /// (<see cref="ScoringMetric.VolumeRemaining"/>): swing your ball through the bales to haul them home, sweep your
-    /// hoard to armour it, and swing through a rival's hoard to steal it back. Press A and the ball smashes instead.
+    /// (<see cref="ScoringMetric.VolumeRemaining"/>).
+    ///
+    /// <para><b>The move is a lap INSIDE a hoop with the Winch held</b>: in a turn the ball rides outside the hull, so
+    /// it rides the ring and steals it, and the chain behind it armours what the ball has just turned. The chain cuts
+    /// whatever is not its pilot's colour, in Mass Mode too, so a slack chain or a pass through a hoop destroys loot
+    /// that nobody then scores (<see cref="HaulField"/> has the measurements).</para>
     ///
     /// <para><b>The platform keeps the score.</b> A stolen prism is credited to its thief by <c>StatsManager</c> (+ on
-    /// steal, - from the victim), so this controller only lays the field, zeroes the counters, feeds the lead toast, steers
-    /// the AI and snapshots the whistle.</para>
+    /// steal, - from the victim), so this controller only lays the field, counts it for the AI, zeroes the counters,
+    /// feeds the lead toast and snapshots the whistle.</para>
     ///
-    /// <para><b>The arena is a bare nucleus cell, with no food web</b> (Tapestry's reasoning: grazers eat the colour a cell
-    /// does not hold, the trailing team's fresh mass). Omni crystals respawn inside the nucleus: each one spins the ball
-    /// round the ship for 12 s (the Windmill, THRESHER.md 2c), which in Mass Mode steals everything it sweeps.</para>
+    /// <para><b>The arena is a bare nucleus cell, with no food web of its own</b> (Tapestry's reasoning: grazers eat the
+    /// colour a cell does not hold, the trailing team's fresh mass). Omni crystals respawn inside the nucleus: each one
+    /// spins the ball round the ship for 12 s (the Windmill, THRESHER.md 2c).</para>
     ///
-    /// <para><b>The AI only steers.</b> An autopiloted Thresher never presses A, so it stays in Mass Mode (THRESHER.md 2b);
-    /// circling a bale at the chain's reach swings the ball through it. Nothing about the Thresher changes (the LOCKED
-    /// vessel rule).</para>
+    /// <para><b>The AI</b> is <see cref="HaulHauler"/>: it steers, and holds the hull's own Winch while it laps. It
+    /// never presses A, so it stays in Mass Mode. Nothing about the Thresher changes (the LOCKED vessel rule).</para>
     /// </summary>
-    public class HaulController : MultiplayerDomainGamesController
+    public class HaulController : MultiplayerDomainGamesController, HaulHauler.IFieldCensus
     {
         const string FieldOwnerId = "HaulField";
 
@@ -44,32 +47,37 @@ namespace CosmicShore.Gameplay
         [SerializeField] ScoringRuleSO rule;
 
         [Header("Arena")]
-        [Tooltip("The scene's cell. Read-only to this controller: its centre places the bales, and its targeting " +
-                 "grids answer 'where is the densest opposing mass' for a raiding AI.")]
+        [Tooltip("The scene's cell. Read-only to this controller: its centre places the hoops.")]
         [SerializeField] Cell arenaCell;
 
-        [Tooltip("The environment prism every bale prism is laid from (SpawnablePrism.prefab).")]
+        [Tooltip("The environment prism every hoop prism is laid from (SpawnablePrism.prefab).")]
         [SerializeField] Prism balePrefab;
 
-        [Tooltip("The nucleus radius (u) the bales keep clear of. Authored to the cell's nucleus by the generator.")]
+        [Tooltip("The nucleus radius (u) the hoops keep clear of. Authored to the cell's nucleus by the generator.")]
         [SerializeField, Min(0f)] float nucleusRadius = 392f;
 
-        [Tooltip("The membrane radius (u) the bales keep inside. Authored to the cell's membrane by the generator.")]
+        [Tooltip("The membrane radius (u) the hoops keep inside. Authored to the cell's membrane by the generator.")]
         [SerializeField, Min(1f)] float membraneRadius = 1200f;
 
-        struct BalePrism
+        struct FieldPrism
         {
             public Prism Prism;
-            public int Bale;
+            public Vector3 Position;
+            public int Hoop;
+            public int Ring;
         }
 
-        readonly List<ChumReef.Piece> _pieces = new();
-        readonly List<BalePrism> _unclaimed = new();
-        Vector3[] _baleCentres = System.Array.Empty<Vector3>();
-        int[] _baleUnclaimed = System.Array.Empty<int>();
-        Transform _fieldRoot;
+        /// <summary>Census slots a ring's prisms are counted into: unclaimed, then the three teams.</summary>
+        const int CensusSlots = ChumReef.DomainSlots + 1;
 
-        readonly Dictionary<IPlayer, bool> _aiRaiding = new();
+        readonly List<HaulField.Piece> _pieces = new();
+        readonly List<FieldPrism> _field = new();
+        readonly List<HaulField.Hoop> _hoops = new();
+        readonly HaulHauler _hauler = new();
+        int[] _census = System.Array.Empty<int>();
+        int _rings = 1;
+        float _nextCensusAt;
+        Transform _fieldRoot;
 
         bool _finalResultsSent;
         bool _hintPosted;
@@ -142,73 +150,98 @@ namespace CosmicShore.Gameplay
             _fieldRoot = new GameObject("HaulField").transform;
             _fieldRoot.position = Centre;
             var trail = new Trail();
-            var scale = Vector3.one * ChumReef.PrismSize;
+            var scale = Vector3.one * HaulField.PrismSize;
 
-            _baleCentres = new Vector3[rung.ShoalCount];
-            _baleUnclaimed = new int[rung.ShoalCount];
-            for (int b = 0; b < rung.ShoalCount; b++)
-                _baleCentres[b] = Centre + ChumReef.ShoalCentre(rung, b, nucleusRadius, membraneRadius);
+            _rings = rung.Rings;
+            _census = new int[rung.HoopCount * _rings * CensusSlots];
+            for (int h = 0; h < rung.HoopCount; h++)
+            {
+                var hoop = HaulField.HoopAt(rung, h, nucleusRadius, membraneRadius);
+                _hoops.Add(new HaulField.Hoop(Centre + hoop.Centre, hoop.Axis));
+            }
 
             for (int i = 0; i < _pieces.Count; i++)
             {
                 var piece = _pieces[i];
                 var prism = PrismTrailBuilder.LayOne(balePrefab,
-                    new PrismLay(new SpawnPoint(piece.Position, Quaternion.identity, scale), Domains.Blue,
+                    new PrismLay(new SpawnPoint(piece.Position, piece.Rotation, scale), Domains.Blue,
                                  piece.Shielded ? PrismKind.Shielded : PrismKind.Plain),
                     _fieldRoot, trail, FieldOwnerId, watchForReveal: true);
                 if (!prism) continue;
-                _unclaimed.Add(new BalePrism { Prism = prism, Bale = piece.Shoal });
-                _baleUnclaimed[piece.Shoal]++;
+                _field.Add(new FieldPrism
+                    { Prism = prism, Position = Centre + piece.Position, Hoop = piece.Hoop, Ring = piece.Ring });
             }
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
-                $"[Haul] intensity {Intensity}: {rung.ShoalCount} bales, {_unclaimed.Count} prisms" +
-                (rung.Crusted ? ", crusted" : string.Empty) + ".");
+                $"[Haul] intensity {Intensity}: {rung.HoopCount} hoops of {_rings} rings, {_field.Count} prisms" +
+                (rung.Rind ? ", the inner ring shielded" : string.Empty) + ".");
         }
 
-        /// <summary>Still an unclaimed bale prism: alive, not re-issued by the pool, and still no team's.</summary>
-        static bool Unclaimed(Prism prism) =>
-            prism && !prism.destroyed && prism.Domain == Domains.Blue && prism.ownerID == FieldOwnerId;
+        /// <summary>Still the prism this piece was laid as: alive and where it was laid (the pool re-issues a destroyed
+        /// prism somewhere else, under the same reference).</summary>
+        static bool Standing(in FieldPrism piece) =>
+            piece.Prism && !piece.Prism.destroyed &&
+            (piece.Prism.transform.position - piece.Position).sqrMagnitude < 4f;
 
         void ClearField()
         {
-            for (int i = 0; i < _unclaimed.Count; i++)
+            for (int i = 0; i < _field.Count; i++)
             {
-                var prism = _unclaimed[i].Prism;
-                if (Unclaimed(prism)) prism.Damage(Vector3.zero, Domains.Blue, string.Empty, devastate: true);
+                var piece = _field[i];
+                // Only what nobody took: a stolen prism is its thief's mass now, and the scene reload takes it.
+                if (Standing(piece) && piece.Prism.Domain == Domains.Blue && piece.Prism.ownerID == FieldOwnerId)
+                    piece.Prism.Damage(Vector3.zero, Domains.Blue, string.Empty, devastate: true);
             }
-            _unclaimed.Clear();
+            _field.Clear();
+            _hoops.Clear();
             if (_fieldRoot) Destroy(_fieldRoot.gameObject);
             _fieldRoot = null;
         }
 
-        /// <summary>Counts each bale's unclaimed prisms down (only the AI reads it). Swap-remove keeps it O(unclaimed).
-        /// A stolen prism stays in the cell in its thief's colour; it simply leaves this list.</summary>
-        void SettleField()
+        // ── The census (server, for the AI only) ──────────────────────────────
+
+        int CensusIndex(int hoop, int ring, int slot) => (hoop * _rings + ring) * CensusSlots + slot;
+
+        /// <summary>Counts every standing field prism into its hoop, ring and holder. On the AI's slow clock, never
+        /// per frame: a few thousand reads.</summary>
+        void TakeCensus()
         {
-            for (int i = _unclaimed.Count - 1; i >= 0; i--)
+            System.Array.Clear(_census, 0, _census.Length);
+            for (int i = 0; i < _field.Count; i++)
             {
-                var entry = _unclaimed[i];
-                if (Unclaimed(entry.Prism)) continue;
-                if (entry.Bale >= 0 && entry.Bale < _baleUnclaimed.Length) _baleUnclaimed[entry.Bale]--;
-                int last = _unclaimed.Count - 1;
-                _unclaimed[i] = _unclaimed[last];
-                _unclaimed.RemoveAt(last);
+                var piece = _field[i];
+                if (!Standing(piece)) continue;
+                int index = CensusIndex(piece.Hoop, piece.Ring, ChumReef.Slot(piece.Prism.Domain) + 1);
+                if (index >= 0 && index < _census.Length) _census[index]++;
             }
         }
 
-        int NearestBale(Vector3 from)
+        /// <summary>Live prisms on a ring that are not <paramref name="team"/>'s: what its ball can still take.</summary>
+        public int Takeable(int hoop, int ring, Domains team)
         {
-            int best = -1;
-            float bestSqr = float.MaxValue;
-            for (int b = 0; b < _baleCentres.Length; b++)
+            if (hoop < 0 || ring < 0 || ring >= _rings) return 0;
+            int own = ChumReef.Slot(team) + 1, n = 0;
+            for (int slot = 0; slot < CensusSlots; slot++)
             {
-                if (_baleUnclaimed[b] <= 0) continue;
-                float d = (_baleCentres[b] - from).sqrMagnitude;
-                if (d >= bestSqr) continue;
-                bestSqr = d;
-                best = b;
+                if (slot == own) continue;
+                int index = CensusIndex(hoop, ring, slot);
+                if (index < _census.Length) n += _census[index];
             }
-            return best;
+            return n;
+        }
+
+        /// <summary>Live prisms of a hoop held by a team other than <paramref name="team"/> (never the unclaimed).</summary>
+        public int RivalHeld(int hoop, Domains team)
+        {
+            if (hoop < 0) return 0;
+            int own = ChumReef.Slot(team) + 1, n = 0;
+            for (int ring = 0; ring < _rings; ring++)
+                for (int slot = 1; slot < CensusSlots; slot++)
+                {
+                    if (slot == own) continue;
+                    int index = CensusIndex(hoop, ring, slot);
+                    if (index < _census.Length) n += _census[index];
+                }
+            return n;
         }
 
         protected override void OnCountdownTimerEnded()
@@ -225,7 +258,16 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
-            SettleField();
+            if (IsServer && _hauler.IsArmed && !_finalResultsSent && settings != null)
+            {
+                if (Time.time >= _nextCensusAt)
+                {
+                    _nextCensusAt = Time.time + settings.aiCensusSeconds;
+                    TakeCensus();
+                }
+                _hauler.Tick();
+            }
+
             if (_hintPosted || _finalResultsSent || gameData == null || !gameData.IsTurnRunning) return;
             _hintPosted = true;
             var local = gameData.LocalPlayer;
@@ -281,20 +323,7 @@ namespace CosmicShore.Gameplay
 
         // ── AI (server): haul while ahead, raid while behind ───────────────────
 
-        /// <summary>
-        /// Every AI Thresher decides, on a slow clock (<see cref="HaulSettingsSO.aiDecisionSeconds"/>), whether to HAUL or
-        /// RAID, and only STEERS (<see cref="AIPilot.SetExternalTargetProvider"/>). It never presses A, so its ball stays in
-        /// Mass Mode and steals whatever it touches that is not its colour:
-        /// <list type="bullet">
-        /// <item><b>Haul</b> while its domain is not trailing the best rival by more than its rung of
-        /// <see cref="HaulSettingsSO.aiRaidDeficitFraction"/>: the nearest bale with prisms unclaimed (kept until hauled,
-        /// re-picked every <see cref="HaulSettingsSO.aiRetargetSeconds"/>), circled at
-        /// <see cref="HaulSettingsSO.aiOrbitRadius"/> so the ball on its chain swings through it.</item>
-        /// <item><b>Raid</b> while it trails: circling the densest opposing mass (<see cref="Cell.GetExplosionTarget"/>),
-        /// where the ball steals the rival's hoard back.</item>
-        /// </list>
-        /// Difficulty is the seat's AI level, never the intensity. Cleared on the whistle, despawn and replay.
-        /// </summary>
+        /// <summary>Hands every AI Thresher to <see cref="HaulHauler"/>. Cleared on the whistle, despawn and replay.</summary>
         void ArmHaulers()
         {
             if (settings == null)
@@ -302,63 +331,13 @@ namespace CosmicShore.Gameplay
                 CSDebug.LogWarning("[HaulController] no settings asset wired; AI haulers not armed.");
                 return;
             }
-
-            Vector3 centre = Centre;
-            _aiRaiding.Clear();
-
-            foreach (var p in gameData.Players)
-            {
-                if (p == null || !p.IsInitializedAsAI) continue;
-                var status = p.Vessel?.VesselStatus;
-                // TryGetComponent, not VesselStatus.AIPilot: that getter ADDS an autopilot to a hull without one.
-                var pilot = status is Component c && c && c.TryGetComponent(out AIPilot ai) ? ai : null;
-                if (pilot == null) continue;
-
-                var captured = p;
-                int level = (int)gameData.AIDifficultyFor(p);
-                float nextDecision = 0f;
-                float retargetAt = 0f;
-                int bale = -1;
-
-                pilot.SetExternalTargetProvider(() =>
-                {
-                    var selfTf = captured.Vessel?.Transform;
-                    if (selfTf == null) return centre;
-                    if (_finalResultsSent) return centre;
-
-                    float now = Time.time;
-                    if (now >= nextDecision)
-                    {
-                        nextDecision = now + settings.aiDecisionSeconds;
-                        _aiRaiding[captured] = ShouldRaid(captured.Domain, level);
-                    }
-                    bool raid = _aiRaiding.TryGetValue(captured, out var r) && r;
-                    Vector3 at = selfTf.position;
-
-                    Vector3 hub;
-                    if (raid && arenaCell)
-                        hub = arenaCell.GetExplosionTarget(captured.Domain);
-                    else
-                    {
-                        if (bale < 0 || now >= retargetAt || bale >= _baleUnclaimed.Length || _baleUnclaimed[bale] <= 0)
-                        {
-                            bale = NearestBale(at);
-                            retargetAt = now + HaulSettingsSO.Rung(settings.aiRetargetSeconds, level);
-                        }
-                        if (bale < 0) return centre;
-                        hub = _baleCentres[bale];
-                    }
-
-                    // Circle the hub at the orbit radius: far off, fly at it; close in, aim along the tangent, so the
-                    // ball trailing on its chain swings through what the hull is circling.
-                    Vector3 to = hub - at;
-                    float orbit = settings.aiOrbitRadius;
-                    if (to.sqrMagnitude > orbit * orbit * 4f) return hub;
-                    return hub + Vector3.Cross(to.normalized, selfTf.up) * orbit;
-                });
-            }
+            TakeCensus();
+            _nextCensusAt = Time.time + settings.aiCensusSeconds;
+            _hauler.Arm(gameData, settings, Centre, _hoops, _rings, this, ShouldRaid);
         }
 
+        /// <summary>An AI raids (works a hoop a rival holds) while its domain trails the best rival by more than its
+        /// level's fraction, or once the clock is inside its level's last seconds.</summary>
         bool ShouldRaid(Domains own, int level)
         {
             if (rule == null) return false;
@@ -393,18 +372,7 @@ namespace CosmicShore.Gameplay
 
         TimeBasedTurnMonitor _clock;
 
-        void DisarmHaulers()
-        {
-            _aiRaiding.Clear();
-            var players = gameData != null ? gameData.Players : null;
-            if (players == null) return;
-            foreach (var p in players)
-            {
-                if (p == null || !p.IsInitializedAsAI) continue;
-                var status = p.Vessel?.VesselStatus;
-                if (status is Component c && c && c.TryGetComponent(out AIPilot ai)) ai.ClearExternalTargetProvider();
-            }
-        }
+        void DisarmHaulers() => _hauler.Disarm();
 
         // ── Server-authoritative game end at time-out ────────────────────────
 
