@@ -87,6 +87,24 @@ render of the new inside maths over a made-up scene was looked at; it is not the
 - [ ] A tunnel closes 10 s after its maker comes out; a tunnel formed and never entered closes about 20 s + 10 s after it opens; a sentinel-held tunnel stands.
 - [ ] Multiplayer: the unridden rule on a guest's machine agrees with the host's (it reads the same rider list; not tried with two players).
 
+### 🔴 B53: the host takes a guest's vessel back before it despawns it at a scene change (`fix/mp-b53-scene-exit-despawn`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, TESTS RUN OUTSIDE UNITY, NOT PLAYED
+
+The host logged `[Deferred OnSpawn] ... NetworkVariableDeltaMessage associated with id (N)` 10 s after every launch and
+return while a guest was in the party (16 in `belac+yskha-20261201_224501`): it despawned the guest's vessel while the
+guest was still writing to it. `SceneExitDespawn` now hands a guest-owned vessel to the server first and despawns it
+after twice the guest's round trip plus 0.2 s (0.3-2 s); `SceneLoader.LoadSceneAsync` and the Play Again reload await
+it before the load. No wire change.
+**Proven without the editor:** Assembly-CSharp and Assembly-CSharp-Editor compiled with Unity 6000.3.17f1's Roslyn
+against B:'s `.rsp` (0 errors); `SceneExitDespawnTests` 11/11 run under Unity's Mono through a reflection runner; the
+source test fails on the old `SceneLoader` and `MultiplayerMiniGameControllerBase` (negative control);
+`check_console_logging.py` and `check_conditional_compilation.py` pass. **Not run:** `unity recompile`, the edit-mode
+suite in Unity, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `SceneExitDespawnTests` 11/11.
+- [ ] Two players (host + guest), three launches and three returns to the menu: the host's console has no `[Deferred OnSpawn]` line (`net_logs.py show` lists none); each launch's load report has the wait "Guest vessels' last writes landing before their despawn" (0.3-1 s).
+- [ ] During those, the guest flies normally until its splash, and lands in the game and the menu with its own vessel (no lost camera, no AI flying it).
+- [ ] Play Again (the host's replay): both reload and play; no `[Deferred OnSpawn]`.
+- [ ] Solo (no guest): launches and returns take no extra time (the wait is 0 with no guest vessel).
+
 ### 🔴 A broadcast joust skips a hull whose pilot is not paired here yet (`fix/mp-joust-pilotless-hull`, 2026-12-02, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT PLAYED
 
 Yash's guest in the 2026-12-02 test with Caleb (`belac+yskha-20261201_224501`) threw `NullReferenceException` in
