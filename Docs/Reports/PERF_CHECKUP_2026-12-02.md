@@ -79,3 +79,27 @@ world is unchanged. Compiled offline with 0 errors; not run in Unity and the sav
 
 Still open in item 3, in order of cost: about 1,900 texts generated in the menu's first frame (0.8-1.0 s; 1,760 of
 them auto-sized, most in windows that are not on screen), scene integration 0.8 s, garbage collection 0.4-0.9 s.
+
+## 5. 2026-12-03: the lava lamp after the day's merges
+
+Every lava-lamp record sent since the checkup (Release editors; Yash's editor runs Debug code and sent none):
+
+| Who, commit | Vessel | fps | CPU busy | GPU | Worst frames |
+|---|---|---|---|---|---|
+| Caleb, 45bc6a36cf (every merge to 12-03 05:54 IST but #2552) | Squirrel | **118.3** (cap 120) | 6.5 ms | 2.5 ms | none over 14 ms |
+| Caleb, 0dc90af274 (12-03 00:57 IST), two records | **Meerkat** | 87.3 / 82.8 | 10.2 / 10.8 ms | 6.4 / 8.8 ms | a 0.4 s run of 34-39 ms frames, CPU and GPU both |
+| Gradi, 607eec5a0b and 68c4924c5e, four records (RTX 3080, capped at 60) | Squirrel | 56.5-58.8 (cap 60) | 6.5-8.6 ms | 4.7-6.4 ms | one 150-357 ms frame in three of the four (held in the game; outside the Profiler's 180 frames) |
+
+- **With the Squirrel there is no drop**: Caleb's 118.3 fps on today's merges is the best his PC has recorded (106-115
+  before). Gradi's CPU time, 6.5-8.6 ms, is above 100 fps; his records are capped at 60.
+- **With the Meerkat the lava lamp loses about 30 fps** on Caleb's PC, and that was before the two tunnel-look merges of
+  12-03 (#2541, #2549), which are not measured. Where it goes: the GPU doubles (the tunnel lens is a full-screen scene copy
+  and a full-screen shell march whenever any tunnel is live, on screen or not), `SolitonTunnelView.Draw` 1.26 ms of CPU
+  (the reticle mesh, rebuilt each frame), `Meerkat.Swallow.Move` 0.31 ms.
+- Gradi's long frames: the Profiler window caught `LightFauna.Tick.PrismScan` at 11.6 ms in one frame (item 6) and an
+  Entities `ResolveSceneReferenceSystem` at 21 ms in another; the 150-357 ms frames themselves were not caught.
+
+Fixed now: the reticle (PR from `claude/lavalamp-perf-1203`), 1.22 -> 0.44 ms per reticle offline, same vertices.
+Not touched: the tunnel lens, because Yash's `meerkat/tunnel-spacetime-view` is changing that pass and its shader
+right now. The lens could skip its two full-screen passes when no tunnel's bounding sphere is in view and the camera
+is in none, if the shader leaves a pixel whose ray misses every tube unchanged: to be checked on that branch.
