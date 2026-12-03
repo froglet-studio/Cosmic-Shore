@@ -1,0 +1,384 @@
+{
+    "schemaVersion": 1,
+    "reportId": "1f1c08e5a7a6",
+    "timestamp": "2026-12-02T20:53:32.6607569Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "X570S AORUS MASTER (Gigabyte Technology Co., Ltd.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "f9d6591120",
+    "trigger": "Cell swap -> Boneyard",
+    "loadKind": "launch",
+    "completionReason": "Cell swap: the new world is laid and grown, the veil lifts",
+    "interrupted": false,
+    "sceneFrom": "Maelstrom",
+    "sceneTo": "Maelstrom",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Host",
+    "connectedClients": 3,
+    "totalMs": 1592.06396484375,
+    "visualReadyMs": -1.0,
+    "waitMs": 51.19660186767578,
+    "humanWaitMs": 0.0,
+    "workMs": 1540.8673095703125,
+    "unattributedMs": 22.91230583190918,
+    "framesDuringLoad": 92,
+    "avgFpsDuringLoad": 57.78662109375,
+    "worstFrameMs": 416.00750732421877,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: the retiring world suctions away (1.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1.513700008392334,
+            "endMs": 52.71030044555664,
+            "durationMs": 51.19660186767578,
+            "exclusiveMs": 51.19660186767578,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: 0 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 52.72050094604492,
+            "endMs": 73.10320281982422,
+            "durationMs": 20.382701873779298,
+            "exclusiveMs": 20.382701873779298,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: the retired world is released (500 prisms a frame)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 73.1072006225586,
+            "endMs": 122.3655014038086,
+            "durationMs": 49.25830078125,
+            "exclusiveMs": 49.25830078125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 123.10299682617188,
+            "endMs": 123.15080261230469,
+            "durationMs": 0.0478057861328125,
+            "exclusiveMs": 0.0478057861328125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell environment spawn (cell 0, SpawnableBoneyard1)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 123.16239929199219,
+            "endMs": 135.118896484375,
+            "durationMs": 11.956497192382813,
+            "exclusiveMs": 3.2677001953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 4,
+            "depth": 1,
+            "label": "Spawnable node: SpawnableBoneyard1 (SpawnableBoneyard)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 126.43009948730469,
+            "endMs": 135.1020965576172,
+            "durationMs": 8.6719970703125,
+            "exclusiveMs": 1.3325958251953126,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 2,
+            "label": "Prism layout bake: SpawnableBoneyard",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 127.36419677734375,
+            "endMs": 134.58779907226563,
+            "durationMs": 7.223602294921875,
+            "exclusiveMs": 7.223602294921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 5,
+            "depth": 2,
+            "label": "Streamed prism lay (SpawnableBoneyard1::BLOCK, 9043 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 134.98629760742188,
+            "endMs": 1003.3651123046875,
+            "durationMs": 868.3787841796875,
+            "exclusiveMs": 868.3787841796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1023.8297729492188,
+            "endMs": 1591.893310546875,
+            "durationMs": 568.0635375976563,
+            "exclusiveMs": 568.0635375976563,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 1517.955078125,
+            "percent": 95.34510803222656,
+            "spanCount": 8,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 51.19660186767578,
+            "percent": 3.215737819671631,
+            "spanCount": 1,
+            "waitMs": 51.19660186767578
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 22.91230583190918,
+            "percent": 1.4391573667526246,
+            "spanCount": 0,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Streamed prism lay (SpawnableBoneyard1::BLOCK, 9043 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 868.3787841796875,
+            "exclusiveMs": 868.3787841796875,
+            "maxSingleMs": 868.3787841796875,
+            "isWait": false
+        },
+        {
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 568.0635375976563,
+            "exclusiveMs": 568.0635375976563,
+            "maxSingleMs": 568.0635375976563,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: the retiring world suctions away (1.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 51.19660186767578,
+            "exclusiveMs": 51.19660186767578,
+            "maxSingleMs": 51.19660186767578,
+            "isWait": true
+        },
+        {
+            "label": "Cell swap: the retired world is released (500 prisms a frame)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 49.25830078125,
+            "exclusiveMs": 49.25830078125,
+            "maxSingleMs": 49.25830078125,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: 0 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 20.382701873779298,
+            "exclusiveMs": 20.382701873779298,
+            "maxSingleMs": 20.382701873779298,
+            "isWait": false
+        },
+        {
+            "label": "Prism layout bake: SpawnableBoneyard",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 7.223602294921875,
+            "exclusiveMs": 7.223602294921875,
+            "maxSingleMs": 7.223602294921875,
+            "isWait": false
+        },
+        {
+            "label": "Cell environment spawn (cell 0, SpawnableBoneyard1)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 11.956497192382813,
+            "exclusiveMs": 3.2677001953125,
+            "maxSingleMs": 11.956497192382813,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SpawnableBoneyard1 (SpawnableBoneyard)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 8.6719970703125,
+            "exclusiveMs": 1.3325958251953126,
+            "maxSingleMs": 8.6719970703125,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.0478057861328125,
+            "exclusiveMs": 0.0478057861328125,
+            "maxSingleMs": 0.0478057861328125,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 52.259498596191409,
+            "durationMs": 416.00750732421877,
+            "during": "Cell swap: the retiring world suctions away (1.1s)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Cell swap -> Boneyard"
+        },
+        {
+            "atMs": 1023.917724609375,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        },
+        {
+            "atMs": 1420.551025390625,
+            "label": "Netcode scene load complete: Maelstrom (client 2)"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Prisms reused from the environment pool",
+            "value": 0
+        },
+        {
+            "name": "Prisms cloned by InstantiateAsync",
+            "value": 9043
+        },
+        {
+            "name": "Frames an async clone batch waited to integrate",
+            "value": 26
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 9043
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 9057
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism clone: InstantiateAsync batch, call to integrated (wall time)",
+            "count": 5,
+            "totalMs": 762.922607421875,
+            "maxSingleMs": 183.25450134277345
+        },
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 9057,
+            "totalMs": 191.49879455566407,
+            "maxSingleMs": 0.6396999955177307
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 9043,
+            "totalMs": 39.86470031738281,
+            "maxSingleMs": 0.051899999380111697
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 9043,
+            "totalMs": 23.92060089111328,
+            "maxSingleMs": 0.014800000004470349
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 9043,
+            "totalMs": 3.418299913406372,
+            "maxSingleMs": 0.11050000041723252
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 9043,
+            "totalMs": 2.914099931716919,
+            "maxSingleMs": 0.0012000000569969416
+        }
+    ],
+    "errors": [],
+    "hints": []
+}
