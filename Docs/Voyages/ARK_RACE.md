@@ -87,6 +87,9 @@ vertical ... showing the whole map ... showing where we are and all these can be
 - Loose crystals on the race lanes (the squad's thicket and the rival lanes) join the nearest race cell's crystals
   (`RaceSeekable`), so AI pilots go after them; before this no AI ever chased a loose crystal.
 - The squad's wingmates seek crystals the whole race and bank at the Ark (`RaceWingmateErrand`).
+- The crews fly only on the host. Its tally course to the party (`VoyageCourse.RaceHolds`, `RaceCrewTally`,
+  `RaceCrewArk`) carries every Ark's hold and each crew vessel's take, so a friend's race, boosts, pass calls and end
+  board show the same rival counts (`SendRaceCrews`, `TakeRaceCrews`).
 - Crystals are carried and banked at the Ark the way a Crystal Run does it (`Raiding`), without a goal and without the
   leaking hold.
 
@@ -119,6 +122,5 @@ vertical ... showing the whole map ... showing where we are and all these can be
 
 - A friend's Ready in a party (the race starts on the local press).
 - The crews' AI trained on how Shombith plays (for now they fly their set voyage actions).
-- A party friend's machine has no rival crews (they are hosted on the host), so its rival holds stay at 0.
 - The whoosh and finish sounds (their slots ship empty).
 - Run in Unity: see `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Race".
