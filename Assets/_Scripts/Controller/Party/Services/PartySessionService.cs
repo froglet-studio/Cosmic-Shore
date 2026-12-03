@@ -287,7 +287,7 @@ namespace CosmicShore.Gameplay
             // Through StaleLobbyMembership: a failed join (most often a Relay allocation that died with a frozen
             // host, "join code not found") left us listed in the lobby, and every later join into it was refused
             // "already a member" (the four-player test of 2026-10-30). Now a failure removes us, and a stale
-            // membership is cleared and the join made once more.
+            // membership is cleared and the join made again (up to twice, B40 again 2026-12-03).
             // Under a time limit (B51): the SDK's join can stay pending for good - three simultaneous joins did, for
             // 5.5 minutes, with the host already listing all three. At the limit the join fails like any other
             // (UgsCallTimedOutException, not retried), StaleLobbyMembership removes us from the lobby the SDK did
@@ -377,10 +377,11 @@ namespace CosmicShore.Gameplay
         {
             if (ActiveSession == null) return;
             var session = ActiveSession;
+            bool wasHost = session.IsHost;
             ClearSession();
             try
             {
-                if (session.IsHost)
+                if (wasHost)
                     await session.AsHost().DeleteAsync().AsMainThread();
                 else
                     await session.LeaveAsync().AsMainThread();
@@ -390,6 +391,14 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leave error (session already gone?): {e.Message}");
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] NetDiag: class={CosmicShore.Utility.NetworkDiagnostics.ClassifyException(e)} | {CosmicShore.Utility.NetworkDiagnostics.GetSnapshot()}");
+                // A client whose leave failed may still be listed in that party's lobby, and its next join there would
+                // be refused "already a member" (B40: Will's join 44 s after leaving Caleb's party, 2026-12-02). Remove
+                // ourselves now; a 404 (not listed, or the lobby is gone) is swallowed. One request, only on a failed leave.
+                if (!wasHost)
+                {
+                    bool removed = await StaleLobbyMembership.TryRemoveSelfAsync(_policy, session.Id, "PartySessionService");
+                    NetSessionRecorder.Mark("staleMembership", $"PartySessionService: client leave failed, removed={removed}");
+                }
             }
         }
 
