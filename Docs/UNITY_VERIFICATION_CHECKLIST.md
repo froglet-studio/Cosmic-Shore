@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B40 again: the first party join after a stale lobby membership no longer goes red (`claude/b40-first-join-clean`, 2026-12-03, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+On 2026-12-02 Garrett's and Will's first direct join was refused "already a member", cleared, refused again and went
+red; the second press joined. Now `StaleLobbyMembership` clears and rejoins up to twice (1.5 s settle before the
+second clear), a refusal that outlives both removes us so the next press starts clean, the request policy no longer
+spends a retry on "already a member", and a client leave that fails removes us from that lobby. Each clear marks
+`staleMembership` in the test log. Full entry: `Docs/PartySystem/BUGS.md` "B40 again".
+**Proven without the editor:** nothing compiled or run here; the coordinating session compiles the commit's tree with
+Unity's Roslyn. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `PartyRecoveryTests` (the five `StaleJoin_*` cases) and `UgsRequestPolicyTests` all pass.
+- [ ] Two PCs, B joins A's party, leaves to its own menu, and presses Join on A again within a minute: B is seated on the first press; no red `JoinPartyDirect error ... already a member`. In `net_logs.py show`: any `staleMembership` mark says `removed=True`, and at most one `clear 2/2`.
+- [ ] Stop Play on B while in A's party (no leave), press Play, Join A: seated on the first press, at most a yellow `Still listed in ...` warning.
+- [ ] An ordinary Join, Accept and Spectate still seat in the usual 5-7 s; `429s` stays where it was.
+- [ ] If a join still fails red with "already a member": send the log; the `staleMembership` marks say whether the removal or the rejoin did not take.
+
 ### 🔴 The host can remove every AI; a mode that needs an opponent holds Start (`claude/remove-every-ai`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT PLAYED
 
 A solo host could not remove the last AI on the 63 listed cards that open with two seats: the floor was
