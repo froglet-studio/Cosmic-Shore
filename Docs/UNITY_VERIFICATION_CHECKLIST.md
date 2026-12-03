@@ -29212,6 +29212,24 @@ four tubes give the same vertices, every one bit for bit (0 differ of 3,704-7,44
       the shimmer, the ghost reticle).
 - [ ] A Release capture of the lava lamp with the Meerkat: `SolitonTunnelView.Draw` well under its 1.26 ms.
 
+## Every hand test leaves a comparable record, editor and build (2026-12-03, claude/perf-record-every-test)
+
+Yash asked that his manual tests in the editor or a build leave records that are compared with the earlier ones. The
+lava lamp is now recorded at 1 minute too (`S2-1min`, `PerfCaptureSchedule`); a development build records itself the
+same way (`PlayerPerfAutoCapture`, labels ending `-build`, off with `-noperfcapture`); every record names the vessel
+and commit (`RunEnvironment.vessel`, `.commit`); `perf_hunt.py trend` compares each record with the one before it of
+the same kind, and finds a OneDrive-moved Documents folder. Verified: offline compile with Unity's compiler, 0 errors
+(CosmicShore.Data, Assembly-CSharp, Assembly-CSharp-Editor, and Assembly-CSharp with the development-player defines);
+the schedule's logic run offline (all cases pass, a negative control fails); `perf_hunt.py --self-test` and `trend` on
+this machine's records. NOT run in Unity.
+
+- [ ] The project compiles; `PerfCaptureScheduleTests` passes (4 tests).
+- [ ] Play the lava lamp 1 minute: the badge counts down to `S2-1min` (`S2-1min-debug` in Debug), and the record's
+      `environment` names the vessel you fly and the commit.
+- [ ] A development build: play the lava lamp past 1 minute; `capture_Menu_Main_S2-1min-build_*.json` appears in
+      Documents/CosmicShore Diagnostics, and the game does not hitch more than one census frame.
+- [ ] `py Tools/Build/perf_hunt.py trend --scene Menu_Main` lists the new records under their vessel.
+
 ## Cleanup: 13 unused scripts removed, two metas added (2026-12-02, claude/project-cleanup-c7faae)
 
 Removed scripts no asset or code used (`Docs/Reports/CLEANUP_2026-12-02.md`): the old `Utility/Network` helpers,
