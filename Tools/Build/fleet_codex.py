@@ -189,13 +189,26 @@ def classes():
     return out
 
 
+PATH_KEYS = ("script", "asset", "authored_on")
+
+
+def slashes(node):
+    """element_ability_table.py writes its provenance paths (script, asset, authored_on) with the OS separator; the page
+    takes the file name after the last '/', so a Windows build would show the whole path. Normalised here, on read."""
+    if isinstance(node, dict):
+        return {k: (v.replace("\\", "/") if k in PATH_KEYS and isinstance(v, str) else slashes(v)) for k, v in node.items()}
+    if isinstance(node, list):
+        return [slashes(x) for x in node]
+    return node
+
+
 def ability_rows():
     r = subprocess.run([sys.executable, os.path.join(HERE, "element_ability_table.py"), "--json", "--verbose"],
                        capture_output=True, text=True, cwd=REPO)
     if r.returncode != 0:
         sys.exit(f"element_ability_table.py failed:\n{r.stderr}")
     out = {}
-    data = json.loads(r.stdout)
+    data = slashes(json.loads(r.stdout))
     for row in (data.get("rows", []) if isinstance(data, dict) else data):  # {"rows", "kits"} since 2026-11-25
         out.setdefault(row["vessel"], {})[row["element"]] = row
     return out
