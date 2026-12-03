@@ -162,7 +162,7 @@ PRIMARY_GAME = "cosmic-shore"
 GAMES = {
     "tumult": {"name": "Tumult", "repo": "froglet-studio/TumultTTG", "branch": "bleeding-edge",
                "schema": "docs/analytics/EVENT_SCHEMA.json", "key": "docs/analytics/ingest_key.public",
-               "ingest_origins": ["https://tumult.froglet.games"]},
+               "ingest_origins": ["https://tumult.froglet.games", "https://www.froglet.games", "https://tumult.pages.dev"]},
 }
 GAME_FILES = ("EVENT_SCHEMA.json", "ingest_key.public")
 

@@ -448,7 +448,7 @@ Froglet's browser tabletop game (`froglet-studio/TumultTTG`); its web version se
   the files there were). The game list is `GAMES` in `analytics_server.py`; `"games": []` in config.json keeps
   Cosmic Shore only.
 - **A batch goes to the game whose key it carries**, so a build of one game can never write into the other's data, and
-  an event the game's list does not name is refused. `https://tumult.froglet.games` may send (CORS on the ingest
+  an event the game's list does not name is refused. `https://tumult.froglet.games`, `https://www.froglet.games` (the live page at `/tumult/play/`) and `https://tumult.pages.dev` (previews) may send (CORS on the ingest
   routes only), never read.
 - **A read names its game**: `?game=tumult` on any read or admin route; none is Cosmic Shore. `GET /v1/me` lists the
   games (`games: [{id, name, ready}]`); a game whose files could not be had yet is `ready: false`, its reads answer 503
