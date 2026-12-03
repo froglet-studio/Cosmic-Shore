@@ -1,0 +1,651 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "client 1 approved",
+  "user": "yskha",
+  "unityVersion": "6000.3.17f1",
+  "branch": "bleeding-edge",
+  "commit": "3d48ffdc67",
+  "playStartedUtc": "2026-12-02T22:53:32.0727484Z",
+  "playEndedUtc": "2026-12-02T23:52:19.2224450Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-02T22:53:54.9521690Z",
+    "durationSeconds": 3503.943359375,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 238,
+        "lobbyReads": 450,
+        "retries": 1,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 1,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 7,
+        "presencePush": 41,
+        "lobbyReadsPerSecond": 0.12842673063278199
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 1
+    },
+    "lifecycle": [
+        {
+            "t": 0.00009800000407267362,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 0.0019392999820411206,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 7.654305934906006,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 7.816361904144287,
+            "e": "netConfig",
+            "detail": "hash=ee9828d8c3d768bb prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 9.998629570007325,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 25.684736251831056,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 95.86549377441406,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 164.8719024658203,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 488.40130615234377,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 555.4318237304688,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 624.2604370117188,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 703.3953857421875,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 776.9775390625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 880.49560546875,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 953.4091186523438,
+            "e": "sceneExitDrain",
+            "detail": "99 destroyed, 0 parked in 0.2s"
+        },
+        {
+            "t": 953.5977783203125,
+            "e": "trailRelease",
+            "detail": "1862 still out when the cover ended, back in 0.2s"
+        },
+        {
+            "t": 957.7175903320313,
+            "e": "stall",
+            "detail": "3.1s in MinigameSlingshot, ending in Menu_Main"
+        },
+        {
+            "t": 957.7181396484375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 2499 MB, managed 1795 MB, of 32697 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 959.6092529296875,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4510 ms; EarlyUpdate.UpdatePreloading 2181 ms; Loading.UpdatePreloading 2181 ms; Application.Integrate Assets in Background 2181 ms; Application.LoadLevelAsync Integrate 2080 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 1317 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 877 ms; Loading.AwakeFromLoad 867 ms"
+        },
+        {
+            "t": 1014.4779663085938,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1098.6458740234375,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1171.3475341796875,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1240.247314453125,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1325.3677978515625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1390.9166259765625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1462.748291015625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1542.490478515625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1607.68359375,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1681.6041259765625,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1758.1318359375,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1830.5264892578125,
+            "e": "readyGate",
+            "detail": "SlingshotController: Lion pressed Ready"
+        },
+        {
+            "t": 1901.0904541015625,
+            "e": "sceneExitDrain",
+            "detail": "90 destroyed, 0 parked in 0.2s"
+        },
+        {
+            "t": 1901.1669921875,
+            "e": "trailRelease",
+            "detail": "1523 still out when the cover ended, back in 0.1s"
+        },
+        {
+            "t": 1905.5723876953125,
+            "e": "stall",
+            "detail": "3.3s in MinigameSlingshot, ending in Menu_Main"
+        },
+        {
+            "t": 1905.5723876953125,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 2501 MB, managed 2022 MB, of 32697 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 1907.917236328125,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4959 ms; EarlyUpdate.UpdatePreloading 2331 ms; Loading.UpdatePreloading 2331 ms; Application.Integrate Assets in Background 2331 ms; Application.LoadLevelAsync Integrate 2246 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 1579 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 896 ms; GC.Collect 886 ms"
+        },
+        {
+            "t": 1982.4620361328125,
+            "e": "readyGate",
+            "detail": "ThresherTimeController: Lion pressed Ready"
+        },
+        {
+            "t": 1991.3756103515625,
+            "e": "clientApproved",
+            "detail": "1 spectator"
+        },
+        {
+            "t": 2075.6396484375,
+            "e": "clientLeft",
+            "detail": "1"
+        },
+        {
+            "t": 2122.866943359375,
+            "e": "stall",
+            "detail": "3.6s in MinigameThresherTime"
+        },
+        {
+            "t": 2122.866943359375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 2558 MB, managed 2166 MB, of 32697 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 2124.25927734375,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4101 ms; EarlyUpdate.UpdatePreloading 3372 ms; Loading.UpdatePreloading 3372 ms; Application.Integrate Assets in Background 3372 ms; Application.LoadLevelAsync Integrate 2532 ms; GC.Collect 1053 ms; Destroy 649 ms; Update.ScriptRunDelayedDynamicFrameRate 494 ms"
+        },
+        {
+            "t": 2127.5126953125,
+            "e": "readyGate",
+            "detail": "ThresherTimeController: Lion pressed Ready"
+        },
+        {
+            "t": 2225.52490234375,
+            "e": "sceneExitDrain",
+            "detail": "481 destroyed, 0 parked in 0.4s"
+        },
+        {
+            "t": 2226.309326171875,
+            "e": "trailRelease",
+            "detail": "14419 still out when the cover ended, back in 0.8s"
+        },
+        {
+            "t": 2232.766845703125,
+            "e": "readyGate",
+            "detail": "ThresherTimeController: Lion pressed Ready"
+        },
+        {
+            "t": 2365.93310546875,
+            "e": "sceneExitDrain",
+            "detail": "866 destroyed, 0 parked in 0.5s"
+        },
+        {
+            "t": 2366.949951171875,
+            "e": "trailRelease",
+            "detail": "19852 still out when the cover ended, back in 1.0s"
+        },
+        {
+            "t": 2944.78759765625,
+            "e": "trailRelease",
+            "detail": "13042 still out when the cover ended, back in 1.1s"
+        },
+        {
+            "t": 2962.09423828125,
+            "e": "readyGate",
+            "detail": "SerpentHoodController: Lion pressed Ready"
+        },
+        {
+            "t": 2978.847900390625,
+            "e": "sceneExitDrain",
+            "detail": "0 destroyed, 0 parked in 0.3s"
+        },
+        {
+            "t": 2983.72802734375,
+            "e": "stall",
+            "detail": "3.4s in MinigameSerpentHood, ending in Menu_Main"
+        },
+        {
+            "t": 2983.728271484375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 2555 MB, managed 2231 MB, of 32697 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 2985.478515625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4087 ms; EarlyUpdate.UpdatePreloading 2799 ms; Loading.UpdatePreloading 2799 ms; Application.Integrate Assets in Background 2799 ms; Application.LoadLevelAsync Integrate 2682 ms; GC.Collect 1061 ms; Loading.AwakeFromLoad 989 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 585 ms"
+        },
+        {
+            "t": 3027.43115234375,
+            "e": "readyGate",
+            "detail": "WarplineController: Lion pressed Ready"
+        },
+        {
+            "t": 3143.8486328125,
+            "e": "readyGate",
+            "detail": "WarplineController: Lion pressed Ready"
+        },
+        {
+            "t": 3273.342041015625,
+            "e": "readyGate",
+            "detail": "WarplineController: Lion pressed Ready"
+        },
+        {
+            "t": 3350.620849609375,
+            "e": "sceneExitDrain",
+            "detail": "140 destroyed, 0 parked in 0.3s"
+        },
+        {
+            "t": 3350.678466796875,
+            "e": "trailRelease",
+            "detail": "791 still out when the cover ended, back in 0.1s"
+        },
+        {
+            "t": 3355.529052734375,
+            "e": "stall",
+            "detail": "3.3s in MinigameWarpline, ending in Menu_Main"
+        },
+        {
+            "t": 3355.529296875,
+            "e": "stallContext",
+            "detail": "focused no; Unity reserved 2556 MB, managed 2245 MB, of 32697 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 3357.10595703125,
+            "e": "clientApproved",
+            "detail": "2 spectator"
+        },
+        {
+            "t": 3357.10693359375,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 3916 ms; EarlyUpdate.UpdatePreloading 2695 ms; Loading.UpdatePreloading 2695 ms; Application.Integrate Assets in Background 2695 ms; Application.LoadLevelAsync Integrate 2593 ms; GC.Collect 1086 ms; Loading.AwakeFromLoad 893 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 550 ms"
+        },
+        {
+            "t": 3371.428466796875,
+            "e": "clientLeft",
+            "detail": "2"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 0,
+    "warnings": 149,
+    "dropped": 0,
+    "lines": [
+      {"t": 2.201, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 2.841, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 2.93, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:147)"},
+      {"t": 2.975, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 2.98, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 2.984, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 4.476, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 4.836, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:146)"},
+      {"t": 4.843, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 5.603, "type": "log", "msg": "Container Bootstrap (-1651111859) disposed"},
+      {"t": 5.609, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 6.15, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 6.757, "type": "log", "msg": "[UGSDataService] Backend gate closed — vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 14.388, "type": "log", "msg": "Container Authentication (1005928870) disposed"},
+      {"t": 14.928, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.929, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.929, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.93, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.931, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.932, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.934, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.935, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 14.936, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 17.817, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 21.263, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__8:MoveNext () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:138)"},
+      {"t": 28.95, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 28.954, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 2ms"},
+      {"t": 28.958, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 3ms"},
+      {"t": 28.959, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 28.96, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 2ms"},
+      {"t": 28.961, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 28.961, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 0ms"},
+      {"t": 28.961, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 28.963, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 3ms"},
+      {"t": 28.964, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 28.966, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 3ms"},
+      {"t": 28.967, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 1ms"},
+      {"t": 29.334, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 366ms waiting avg 7ms per response"},
+      {"t": 29.334, "type": "log", "msg": "QosJob: took 384ms to process 11 servers"},
+      {"t": 32.844, "type": "warning", "msg": "[AuthScene] Relay session not ready (attempt 1/3) - retrying HCS init...", "at": "CosmicShore.Core.AuthenticationSceneController/<LoadMainMenuNetworkedAsync>d__71:MoveNext () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/System/AuthenticationSceneController.cs:987)"},
+      {"t": 39.987, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — Slingshot → MinigameSlingshot"},
+      {"t": 42.512, "type": "log", "msg": "Container Menu_Main (679647700) disposed"},
+      {"t": 42.578, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 43.451, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Stoat/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 43.491, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Stoat/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 43.493, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Stoat/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 43.495, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Stoat/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 45.523, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 5.52s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSlingshot_20261202_225417_b572487c99dc.json"},
+      {"t": 49.517, "type": "warning", "msg": "[NetworkSceneObjectGuard] Stripped the NetworkObject from 'TadPoleFauna(Clone)' (fauna species is not network-synced). It is a prefab instance that is never network-spawned, and Netcode would have adopted it as an in-scene object at the next host start - a second instance of the same prefab then collides in the scene-object index and breaks synchronization for every joining player. If this object is MEANT to replicate, spawn it (NetworkObject.Spawn); if it is not, remove the NetworkObject from its prefab. See Docs/PartySystem/BUGS.md B16.", "at": "CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (Unity.Netcode.NetworkObject,string,bool) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:117)"},
+      {"t": 112.047, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 112.421, "type": "log", "msg": "Container MinigameSlingshot (1293616269) disposed"},
+      {"t": 112.491, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 134.971, "type": "log", "msg": "[DiagnosticsHUD] diag MinigameSlingshot-debug 15 → recording 15s as 'MinigameSlingshot-debug' · 51 markers timed · path ON · ents=2947 meshes=6 mats=12"},
+      {"t": 150.083, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\yskha\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_MinigameSlingshot_MinigameSlingshot-debug_20261203_042602.json"},
+      {"t": 181.948, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 182.146, "type": "log", "msg": "Container MinigameSlingshot (735583225) disposed"},
+      {"t": 182.221, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 183.981, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 208.414, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the vessel (Stoat) is a TWO-stick hull — IsSingleStickControls is false, so it reads the dual-stick mix the mouse cannot drive without cross-talk. If this is a Sparrow, Serpent, Grizzly, Termite, Falcon, Shrike or Scarab, its VesselTransformer is not the SingleStick/Scarab one, or Initialize never ran on it. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:75)"},
+      {"t": 501.246, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 501.447, "type": "log", "msg": "Container MinigameSlingshot (725655690) disposed"},
+      {"t": 501.517, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 503.156, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 572.586, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 572.783, "type": "log", "msg": "Container MinigameSlingshot (-1204144208) disposed"},
+      {"t": 572.854, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 574.501, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 640.05, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 640.258, "type": "log", "msg": "Container MinigameSlingshot (2104300130) disposed"},
+      {"t": 640.336, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 642.123, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 718.341, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 718.578, "type": "log", "msg": "Container MinigameSlingshot (-1677726370) disposed"},
+      {"t": 718.658, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 720.622, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 791.426, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 791.63, "type": "log", "msg": "Container MinigameSlingshot (-1924763878) disposed"},
+      {"t": 791.716, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 793.637, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 896.774, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 897.081, "type": "log", "msg": "Container MinigameSlingshot (-1969958036) disposed"},
+      {"t": 897.166, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 899.174, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 956.721, "type": "log", "msg": "[Screenshot] Rear Three-Quarter → B:\\FrogletGames\\Cosmic-Shore\\Recordings\\Rear-Three-Quarter_2026-12-03_04-39.png"},
+      {"t": 976.088, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameSlingshot → Menu_Main"},
+      {"t": 976.151, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 977.613, "type": "log", "msg": "Container MinigameSlingshot (1492163252) disposed"},
+      {"t": 978.118, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.119, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.12, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.121, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.121, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.122, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.124, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.125, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 978.126, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 987.796, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 11.70s · Menu shown - the splash faded → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261202_230959_4b22fb90eab7.json"},
+      {"t": 1027.754, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — Slingshot → MinigameSlingshot"},
+      {"t": 1028.903, "type": "warning", "msg": "[ArcadeConfigModal] gameData.LocalPlayer was null/stale - resolved local Player via NetworkManager.LocalClient instead.", "at": "CosmicShore.UI.ArcadeGameConfigureModal:ResolveLocalOwnedPlayer () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs:2118)"},
+      {"t": 1029.67, "type": "log", "msg": "Container Menu_Main (-476015705) disposed"},
+      {"t": 1029.742, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1031.177, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1031.2, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1032.226, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 4.47s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSlingshot_20261202_231044_5d05569435a3.json"},
+      {"t": 1104.519, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1104.744, "type": "log", "msg": "Container MinigameSlingshot (-730121552) disposed"},
+      {"t": 1104.822, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1106.603, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1106.626, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1187.573, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1187.778, "type": "log", "msg": "Container MinigameSlingshot (-1448788537) disposed"},
+      {"t": 1187.865, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1189.636, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1189.658, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1257.497, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1257.69, "type": "log", "msg": "Container MinigameSlingshot (-94798022) disposed"},
+      {"t": 1257.772, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1259.56, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1259.582, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1341.302, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1341.517, "type": "log", "msg": "Container MinigameSlingshot (-1344637532) disposed"},
+      {"t": 1341.599, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1343.648, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1343.671, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1407.815, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1408.042, "type": "log", "msg": "Container MinigameSlingshot (-2093617393) disposed"},
+      {"t": 1408.13, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1409.964, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1409.985, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1479.194, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1479.379, "type": "log", "msg": "Container MinigameSlingshot (2122284579) disposed"},
+      {"t": 1479.46, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1481.284, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1481.307, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1557.029, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1557.238, "type": "log", "msg": "Container MinigameSlingshot (80116168) disposed"},
+      {"t": 1557.318, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1559.23, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1559.264, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1624.77, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1624.962, "type": "log", "msg": "Container MinigameSlingshot (2027617992) disposed"},
+      {"t": 1625.033, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1626.91, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1626.932, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1694.797, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1694.995, "type": "log", "msg": "Container MinigameSlingshot (990031918) disposed"},
+      {"t": 1695.071, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1698.11, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1698.153, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1775.219, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1775.402, "type": "log", "msg": "Container MinigameSlingshot (-300362793) disposed"},
+      {"t": 1775.475, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1777.408, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1777.43, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1847.566, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1847.762, "type": "log", "msg": "Container MinigameSlingshot (1351935731) disposed"},
+      {"t": 1847.845, "type": "log", "msg": "Scene (MinigameSlingshot) Bindings Installed"},
+      {"t": 1849.792, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Slingshot does not allow Dolphin (player Lion); spawning Stoat instead.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:ResolveSpawnVesselType (CosmicShore.Gameplay.Player) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:843)"},
+      {"t": 1849.814, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 1923.775, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameSlingshot → Menu_Main"},
+      {"t": 1923.829, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 1925.225, "type": "log", "msg": "Container MinigameSlingshot (-1700375795) disposed"},
+      {"t": 1925.72, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.721, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.722, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.723, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.724, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.725, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.728, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.729, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 1925.73, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 1936.33, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 12.55s · Menu shown - the splash faded → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261202_232548_b4566c1b730a.json"},
+      {"t": 1995.835, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — ThresherTime → MinigameThresherTime"},
+      {"t": 1997.599, "type": "log", "msg": "Container Menu_Main (374150344) disposed"},
+      {"t": 1997.667, "type": "log", "msg": "Scene (MinigameThresherTime) Bindings Installed"},
+      {"t": 1998.644, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 1998.805, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 1998.807, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 1998.809, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 1998.811, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 1999.73, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 1999.757, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 2000.59, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 4.75s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameThresherTime_20261202_232652_99b5e16f6231.json"},
+      {"t": 2024.194, "type": "warning", "msg": "[ScopePipView] No Camera.main when the scope window was built, so it could not adopt the game's post-processing volume. The picture will render flat until the scope is re-raised.", "at": "CosmicShore.Utility.ScopePipView:EnsureCamera () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Utility/ScopePipView.cs:285)"},
+      {"t": 2089.816, "type": "log", "msg": "[DiagnosticsHUD] diag MinigameThresherTime-debug 15 → recording 15s as 'MinigameThresherTime-debug' · 51 markers timed · path ON · ents=15308 meshes=12 mats=16"},
+      {"t": 2104.906, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\yskha\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_MinigameThresherTime_MinigameThresherTime-debug_20261203_045836.json"},
+      {"t": 2142.173, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 2142.971, "type": "log", "msg": "Container MinigameThresherTime (924517767) disposed"},
+      {"t": 2143.109, "type": "log", "msg": "Scene (MinigameThresherTime) Bindings Installed"},
+      {"t": 2145.414, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 2147.139, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 2147.164, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 2159.196, "type": "warning", "msg": "[ScopePipView] No Camera.main when the scope window was built, so it could not adopt the game's post-processing volume. The picture will render flat until the scope is re-raised.", "at": "CosmicShore.Utility.ScopePipView:EnsureCamera () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Utility/ScopePipView.cs:285)"},
+      {"t": 2248.033, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — ThresherTime → MinigameThresherTime"},
+      {"t": 2248.17, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 2250.273, "type": "log", "msg": "Container MinigameThresherTime (-1311384579) disposed"},
+      {"t": 2250.339, "type": "log", "msg": "Scene (MinigameThresherTime) Bindings Installed"},
+      {"t": 2251.355, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 2252.314, "type": "warning", "msg": "[ServerPlayerVesselInitializer] Arrange Spawn Points Around Cell is on but the cell nucleus radius is unavailable (cell=Cell, configAssigned=False) - using authored spawn points for now; will retry on the next spawn.", "at": "CosmicShore.Gameplay.ServerPlayerVesselInitializer:EnsureSpawnPosesReady () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs:565)"},
+      {"t": 2252.34, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 2253.117, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 5.08s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameThresherTime_20261202_233105_8e64dfecc89b.json"},
+      {"t": 2253.525, "type": "warning", "msg": "[NetworkSceneObjectGuard] Stripped the NetworkObject from 'MassSharkFauna(Clone)' (fauna species is not network-synced). It is a prefab instance that is never network-spawned, and Netcode would have adopted it as an in-scene object at the next host start - a second instance of the same prefab then collides in the scene-object index and breaks synchronization for every joining player. If this object is MEANT to replicate, spawn it (NetworkObject.Spawn); if it is not, remove the NetworkObject from its prefab. See Docs/PartySystem/BUGS.md B16.", "at": "CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (Unity.Netcode.NetworkObject,string,bool) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:117)"},
+      {"t": 2261.24, "type": "warning", "msg": "[ScopePipView] No Camera.main when the scope window was built, so it could not adopt the game's post-processing volume. The picture will render flat until the scope is re-raised.", "at": "CosmicShore.Utility.ScopePipView:EnsureCamera () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Utility/ScopePipView.cs:285)"},
+      {"t": 2388.379, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameThresherTime → Menu_Main"},
+      {"t": 2388.51, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 2391.174, "type": "log", "msg": "Container MinigameThresherTime (1816397359) disposed"},
+      {"t": 2391.686, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.687, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.688, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.688, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.689, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.69, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.692, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.693, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 2391.695, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 2400.832, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 12.45s · Menu shown - the splash faded → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261202_233332_d83324613c5e.json"},
+      {"t": 2634.87, "type": "log", "msg": "[DiagnosticsHUD] diag S2-4min-debug 15 → recording 15s as 'S2-4min-debug' · 51 markers timed · path ON · ents=13704 meshes=13 mats=16"},
+      {"t": 2649.968, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\yskha\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-4min-debug_20261203_050742.json"},
+      {"t": 2875.581, "type": "log", "msg": "[DiagnosticsHUD] diag S2-debug 15 → recording 15s as 'S2-debug' · 51 markers timed · path ON · ents=18896 meshes=13 mats=16"},
+      {"t": 2890.785, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\yskha\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-debug_20261203_051142.json"},
+      {"t": 2966.299, "type": "warning", "msg": "MenuAudio on 'Watch' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:63)"},
+      {"t": 2966.442, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SerpentHood → MinigameSerpentHood"},
+      {"t": 2969.548, "type": "log", "msg": "Container Menu_Main (1203353715) disposed"},
+      {"t": 2969.626, "type": "log", "msg": "Scene (MinigameSerpentHood) Bindings Installed"},
+      {"t": 2972.763, "type": "warning", "msg": "CapsuleMembrane 'CleaveMembrane(Clone)': baked preset is stale or invalid - running the expensive per-frame fallback. Re-bake via the inspector's 'Bake Animation Preset' button.", "at": "CosmicShore.Game.CapsuleMembrane:Awake () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Game/Environment/CapsuleMembrane.cs:204)"},
+      {"t": 2972.806, "type": "warning", "msg": "[IntensityWiseLifeSpawner] 'Serpent Hood Cell Config 1' SpawnProfile has no SupportedFaunas wired; cell-spawned fauna will never appear in this biome (LightFaunaManager populations are unaffected).", "at": "CosmicShore.Gameplay.IntensityWiseLifeSpawner/<SpawnInitialFauna>d__5:MoveNext () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/IntensityWiseLifeSpawner.cs:143)"},
+      {"t": 2973.945, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 7.50s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSerpentHood_20261202_234306_a5193de56e3f.json"},
+      {"t": 2989.116, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: unknown reason. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:75)"},
+      {"t": 2989.152, "type": "warning", "msg": "[ScopePipView] No Camera.main when the scope window was built, so it could not adopt the game's post-processing volume. The picture will render flat until the scope is re-raised.", "at": "CosmicShore.Utility.ScopePipView:EnsureCamera () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Utility/ScopePipView.cs:285)"},
+      {"t": 2989.385, "type": "warning", "msg": "[SerpentScope] The scope window is NOT being drawn: this vessel is an AI or a remote replica. Expected — but if it is YOUR ship, IPlayer.IsLocalPilot is answering false, and no HUD of any kind will draw. See _Scripts/Controller/Vessel/R_VesselActions/SERPENT_SNIPER_SCOPE.md.", "at": "CosmicShore.Gameplay.SniperScopeDiagnostics:Decline (CosmicShore.Gameplay.SniperScopeDiagnostics/Reason,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/SniperScopeDiagnostics.cs:95)"},
+      {"t": 3001.523, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameSerpentHood → Menu_Main"},
+      {"t": 3001.672, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the player has no vessel yet (or it was despawned). If this is the only message you see, the player-vessel pair never resolved on this machine. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:75)"},
+      {"t": 3003.339, "type": "log", "msg": "Container MinigameSerpentHood (-121846010) disposed"},
+      {"t": 3003.884, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.885, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.886, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.887, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.888, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.889, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.891, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.892, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3003.894, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 3014.876, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 13.35s · Menu shown - the splash faded → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261202_234346_1c8f0864f16e.json"},
+      {"t": 3042.316, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — Warpline → MinigameWarpline"},
+      {"t": 3044.183, "type": "log", "msg": "Container Menu_Main (1604976095) disposed"},
+      {"t": 3044.26, "type": "log", "msg": "Scene (MinigameWarpline) Bindings Installed"},
+      {"t": 3045.51, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Meerkat/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 3045.515, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Meerkat/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 3045.518, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Meerkat/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 3045.521, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Meerkat/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1457)"},
+      {"t": 3047.822, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 5.50s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameWarpline_20261202_234419_bcb68e73063a.json"},
+      {"t": 3136.183, "type": "log", "msg": "[DiagnosticsHUD] diag MinigameWarpline-debug 15 → recording 15s as 'MinigameWarpline-debug' · 51 markers timed · path ON · ents=5654 meshes=15 mats=17"},
+      {"t": 3151.262, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\yskha\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_MinigameWarpline_MinigameWarpline-debug_20261203_051603.json"},
+      {"t": 3158.842, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 3159.106, "type": "log", "msg": "Container MinigameWarpline (1531990660) disposed"},
+      {"t": 3159.188, "type": "log", "msg": "Scene (MinigameWarpline) Bindings Installed"},
+      {"t": 3162.227, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 3288.979, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 3289.244, "type": "log", "msg": "Container MinigameWarpline (2132569770) disposed"},
+      {"t": 3289.323, "type": "log", "msg": "Scene (MinigameWarpline) Bindings Installed"},
+      {"t": 3292.058, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2193)"},
+      {"t": 3373.229, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameWarpline → Menu_Main"},
+      {"t": 3373.376, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1079)"},
+      {"t": 3375.22, "type": "log", "msg": "Container MinigameWarpline (2004712479) disposed"},
+      {"t": 3375.766, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.767, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.768, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.769, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.77, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.771, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.773, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.774, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at B:/FrogletGames/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:178)"},
+      {"t": 3375.775, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 3385.264, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 12.03s · Menu shown - the splash faded → C:/Users/yskha/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261202_234957_f7211d769b31.json"}
+    ]
+  }
+}
