@@ -65,6 +65,32 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Meerkat: riding shows the universe through gently bent space-time; the aim reticle at half alpha (`meerkat/tunnel-spacetime-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
+
+**What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §21 and §22. The inside of a Soliton Tunnel replaces the aquarium
+glass of the entry below: the world clear (no tint, no dimming), the middle still, and toward the edges space drawn a
+little toward the tube's line, swelling slowly out from the way ahead, turned a touch, with a faint colour split. The
+new key `reticleAlpha` (0.5) halves every brightness of the aim reticle, at rest and while shaping.
+
+**What ran:** Unity 6000.3.17f1's Roslyn on the runtime and editor assemblies (0 errors); `fxc` ps_5_0 on both shader
+variants (898 / 771 slots); `author_meerkat_assets.py --check`; `studio_to_unity.py --vessel meerkat --check` (82
+mapped, 0 drift); `colour_trace.py --check`; `check_console_logging.py`; `check_perf_design.py`; the Meerkat page's
+scripts parse. A numpy render of the new inside maths over two real game frames (`README-images/`), with a 3 s clip,
+was looked at; it is not the Unity renderer.
+
+**What did not run (the open editor was left alone):**
+- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
+- [ ] EditMode: `SolitonTunnelThroatTests` and the other Soliton tests still pass (no test names a changed field).
+- [ ] Fly it (Toybox, Meerkat, RT, ride): the world is clear the whole way, the middle of the view still; at the edges
+  prisms bow gently in slow swells; your hull is never bent or smeared; coming out has no edge. Too subtle or too
+  strong: `WORMHOLE_SHADERS.md` §21.5.
+- [ ] Ride at full speed and riding backward: the swells do not get busier with speed; the turn goes the right way.
+- [ ] A network channel: the same look, a little softer; nearing a junction space unbends.
+- [ ] Comfort `DistortionIntensity` 0 (the plain world) and 1.
+- [ ] The cost of the ride by §17.3's method, against §17's 0.5 ms; and with `InsideDispersion` 0 (two fewer reads).
+- [ ] The reticle: about half as bright at rest and while shaping; it still reads as your aim. `reticleAlpha` 1 brings
+  the old brightness back.
+
 ### 🔴 Meerkat: a clear glass tube to ride, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
 **What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §19 and §20. Riding a Soliton Tunnel looks out through clear,
@@ -79,7 +105,7 @@ render of the new inside maths over a made-up scene was looked at; it is not the
 **What did not run (the worktree has no Library, and the open editor was left alone):**
 - [ ] EditMode: `SolitonTunnelThroatTests`, `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` (12 new tests among them).
 - [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
-- [ ] Fly it (Toybox, Meerkat, RT): inside, the world shows through the glass, only a little shifted and rippling, never an opaque wall; your hull is whole and nothing smears toward it; the way out has no visible edge. Too subtle or too strong: `WORMHOLE_SHADERS.md` §20.3.
+- [x] ~~Fly it (Toybox, Meerkat, RT): inside, the world shows through the glass ...~~ Yash flew it on 2026-12-03: "still awful". The inside view was replaced by §21 (the entry above).
 - [ ] The camera: no frame from outside the tube while riding, on the way in, riding backward, and in a network channel.
 - [ ] From outside: no ring of light at either mouth, forming or formed; the mouth still reads by its bending and its far view. If rings are still seen, note whether they are the aim reticle (pilot only, before the tunnel forms) or the exit portal's six prisms (Garrett's Mass ability).
 - [ ] Comfort at 0 and at 1.

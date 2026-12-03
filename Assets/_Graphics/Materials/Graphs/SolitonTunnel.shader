@@ -10,20 +10,19 @@
 //     tube's OTHER mouth (FAR VIEW, the same scene copy), the rim dark as a sphere's limb. No ring of light: the bending
 //     is what says a tunnel is there (Yash, 2026-12-03: "don't keep those glowy rings in the opening. Rather, the
 //     distortion itself should be an indication that there is a tunnel").
-//   - THE THROAT (riding, _MWThroat*, _MWRing*, _MWHull; Yash, 2026-12-03, after flying the first try: "It's too
-//     distorted inside the tunnel, we can make it more transparent ... like an underwater aquarium tunnel, just a
-//     refraction of tunnel's glass surface (can be little more jelly like)"): a camera inside a tube looks out through
-//     CLEAR GLASS. Each pixel finds where it meets the tube's wall (a loop over 16 rings of the wall, no march) and sees
-//     the world just behind that place, shifted a little by the glass: hardly at all where the wall faces you, more where
-//     you look along it (the far wall), with slow jelly ripples standing in the tube so they stream past, a slight
-//     twist, and the glass's tint and a little dimming growing with how thick the glass looks there. The way out is the
-//     world, as it is. The riders in the tube are kept as they are. One read of the scene copy per pixel. An eye diving
-//     at a mouth is eased into this view before it crosses (the approach). Leaving throws one ripple out from the
-//     centre (the POP).
+//   - THE THROAT (riding, _MWThroat*, _MWRing*, _MWHull; Yash, 2026-12-03, after the wound universe and the aquarium
+//     glass: "check our old effects, we had created before some cool transparent like space-time deformation, try
+//     something good looking, subtle effect, but looks nice"): a camera inside a tube sees the universe CLEAR, through
+//     gently bent space-time. The middle of the view is still; toward its edges space is drawn a little toward the
+//     tube's line and swells in slow waves that run out from the way ahead (the throat stretch of 2026-11-01, made
+//     calmer), turned a touch round the line, the bent light split a touch by colour. Nothing is tinted, dimmed or
+//     ringed, and the bend eases away as the way out grows, so leaving has no edge. The riders in the tube are never
+//     bent. One read of the scene copy per pixel (three with the colour split). An eye diving at a mouth is eased into
+//     this view before it crosses (the approach). Leaving throws one ripple out from the centre (the POP).
 //   - its DOMAIN TINT (_MWTubeTint): a faint wash through the wall. No fog.
 // Comfort's Distortion intensity and every speed cap are folded in on the C# side. A vessel in front of a tube or a mouth
 // is not bent. History and how to restore each earlier look: Docs/Shaders/WORMHOLE_SHADERS.md (the grid wall of
-// 2026-11-22, the Einstein ring / forming flare and the wound universe: sections 19 and 20).
+// 2026-11-22, the Einstein ring / forming flare and the wound universe: section 19; the aquarium glass: 20; this: 21).
 Shader "CosmicShore/SolitonTunnel"
 {
     Properties
@@ -70,11 +69,13 @@ Shader "CosmicShore/SolitonTunnel"
             #define MW_RIDE_SKIP 0.5
             #endif
             #define MW_RINGS 16
-            // RIDING (the glass tube): where you look along the wall its glass is thickest; there it keeps this share of the
-            // world's light (the rest is lost over _MWThroat.x)
-            #define MW_DEEP 0.75
-            // ...and the glass's own tint shows this much where the wall faces you, rising to all of it along the wall
-            #define MW_TINT_NEAR 0.3
+            // RIDING (the space-time bend): space bends from the steady middle out to the steady centre + this (screen
+            // heights) and fully beyond; it unbends as the way out grows on screen from MW_EXIT_FROM to MW_EXIT_TO
+            // (screen heights of its radius); and it is calm out to this many times a rider's disc
+            #define MW_BEND_REACH 0.45
+            #define MW_EXIT_FROM 0.15
+            #define MW_EXIT_TO 0.9
+            #define MW_HULL_CALM 1.6
             // the wall's rim and glint (from outside) fade out over this share of the tube at each opening
             #define MW_LIP_CLEAR 0.18
             #define MW_HULLS 4
@@ -120,13 +121,13 @@ Shader "CosmicShore/SolitonTunnel"
             float4 _MWHole;
             // F per mouth: xy its tube's OTHER mouth on screen (screen heights), z how much of the far side it shows (0: none)
             float4 _MWWellF[MEERKAT_LENS_MAX_WELLS];
-            // Riding (SolitonTunnelLensPass.Throat): x the distance over which the glass looks thick (u), y the length of
-            // one jelly ripple along the tube (u), z the glass's film of tint, w how far into the tube's view the eye is
+            // Riding (SolitonTunnelLensPass.Throat): x the distance over which the film reaches full (u), y the swells per
+            // e-fold of distance from the way ahead, z the film of tint, w how far into the tube's view the eye is
             // (0..1: 1 inside; rising on the dive at a mouth);
-            // 2: x the glass's refraction (x the ring's radius, where you look along the wall), y unused, z the exit
-            // pop's strength now, w its radius now;
-            // 3: x the ripples' depth, y the glass's twist at its middle (rad, signed by the way you ride), z 1 when the
-            // tube's end ahead is a mouth, w the camera's focal length (screen heights); Tint: the ridden tube's.
+            // 2: x the throat's lens (share of the way toward the tube's line at the edges), y the colour split (x the
+            // bend), z the exit pop's strength now, w its radius now;
+            // 3: x the swells' depth, y the twist at the edges (rad, signed by the way you ride), z the steady centre
+            // (screen heights), w the camera's focal length (screen heights); Tint: the ridden tube's.
             float4 _MWThroat;
             float4 _MWThroat2;
             float4 _MWThroat3;
@@ -428,21 +429,24 @@ Shader "CosmicShore/SolitonTunnel"
                 return p / max(r, 1e-4) * (-_MWThroat2.z * exp(-k * k));
             }
 
-            // RIDING: what a camera inside a tube sees - the world through clear glass (an aquarium tunnel).
+            // RIDING: what a camera inside a tube sees - the universe, clear, through gently bent space-time (section 21 of
+            // Docs/Shaders/WORMHOLE_SHADERS.md; Yash, 2026-12-03: "try something good looking, subtle effect, but looks nice").
             // The wall is given as MW_RINGS rings ahead of the eye (_MWRingC / _MWRingS), each a circle on screen; they
             // shrink with distance and slide sideways where the tube bends. This pixel's ray meets the wall between the last
-            // ring it is inside and the first it is outside: lam (0 at the eye, 1 at the tube's end), s along the tube, d
-            // ahead and the ring's radius on screen r. A pixel inside every ring looks straight out of the tube's end.
-            //   - graze: how much the eye looks ALONG the wall there rather than through it (0 facing it, 1 along it),
-            //     from the ring's apparent size: 1 / sqrt(1 + (r / focal)^2).
-            //   - the wall shows the scene copy just behind that place, pushed out from the ring's centre by the glass,
-            //     (_MWThroat2.x) x r x graze^2, rippled by the jelly (waves _MWThroat.y u long, _MWThroat3.x deep, standing
-            //     in the tube so they stream past; each brightens and dims the glass a little, as a lens does) and turned a
-            //     little round the tube (_MWThroat3.y). Thicker-looking glass dims (MW_DEEP over _MWThroat.x) and tints.
-            //   - the way out: the world as it is, its rim drawn out a touch by the glass's edge.
-            //   - riders: a scene pixel inside a rider's disc AND within its sphere's depths is that rider (or its cargo
-            //     beside it): it is shown as it is. Where the glass would read inside a rider's disc it reads the world
-            //     unbent instead (a rider is inside the glass, so it is never refracted).
+            // ring it is inside and the first it is outside: there the tube's line is at c on screen, d u ahead, r wide.
+            // A pixel inside every ring takes the last ring (the way out).
+            //   - reach: how bent space is here. None in the steady middle (_MWThroat3.z), all of it toward the edges of
+            //     the view; none round a rider's disc (a rider is inside the bent space with you, so it is never smeared);
+            //     and all of it eases off as the way out grows on screen (one number a frame, so no edge can show where a
+            //     flaring mouth makes the rings overlap).
+            //   - the pixel reads the scene a little closer to the tube's line (_MWThroat2.x, the throat's lens: the edges
+            //     of the view drawn out toward you), swelling and easing in slow waves that run out from the way ahead
+            //     (log-polar, _MWThroat.y waves per e-fold, drifting at the capped flow phase), and turned a little round
+            //     the line (_MWThroat3.y). Light gathers a few per cent where a swell squeezes space (a lens's caustic).
+            //   - the bent light splits a touch by colour (_MWThroat2.y x the bend): red bent more, blue less.
+            //   - the faintest film of the tube's tint where you look along its wall far ahead (_MWThroat.z, 0 shipped).
+            //   - riders: a scene pixel inside a rider's disc AND within its sphere's depths is that rider: shown as it is.
+            // No ring, no rim, no glass edge: the world is never covered or dimmed.
             float3 MWInside(float2 p, float sceneZ, float aspect)
             {
                 float gPrev = length(p - _MWRingC[0].xy) - _MWRingC[0].z;
@@ -457,67 +461,46 @@ Shader "CosmicShore/SolitonTunnel"
                         else gPrev = g;
                     }
                 }
-                float refr = _MWThroat2.x;
-                float2 E = _MWRingC[MW_RINGS - 1].xy;
-                float Re = max(_MWRingC[MW_RINGS - 1].z, 1e-4);
-                float2 src;
-                float shade = 1.0, film = 0.0, wall = 0.0;
-                if (hit == MW_RINGS && _MWThroat3.z > 0.5)
+                int k1 = min(hit, MW_RINGS - 1);
+                float tt = hit == MW_RINGS ? 1.0 : t;
+                float2 c = lerp(_MWRingC[k1 - 1].xy, _MWRingC[k1].xy, tt);
+                float r = lerp(_MWRingC[k1 - 1].z, _MWRingC[k1].z, tt);
+                float d = lerp(_MWRingS[k1 - 1].y, _MWRingS[k1].y, tt);
+                float2 q = p - c;
+                float rho = length(q);
+                float steady = _MWThroat3.z;
+                float unbend = 1.0 - smoothstep(MW_EXIT_FROM, MW_EXIT_TO, _MWRingC[MW_RINGS - 1].z);
+                float free = 1.0;
+                for (int j = 0; j < MW_HULLS; j++)
                 {
-                    // out of the tube's end: the world as it is, its rim drawn out a touch by the glass's edge
-                    float2 v = p - E;
-                    float x = saturate(length(v) / Re); x *= x;
-                    src = E + v * (1.0 + refr * x * x);
+                    float4 Hj = _MWHull[j];
+                    if (Hj.w > 0.0) free *= smoothstep(Hj.z, MW_HULL_CALM * Hj.z, length(p - Hj.xy));
                 }
-                else
+                float reach = smoothstep(0.5 * steady, steady + MW_BEND_REACH, rho) * unbend * free;
+                float ph = 2.0 * MW_PI * (log(max(rho, 1e-3)) * _MWThroat.y - _MWHole.z);
+                float swell = _MWThroat3.x;
+                float pull = reach * (_MWThroat2.x + swell * sin(ph));
+                float tw = _MWThroat3.y * reach;
+                float cs = cos(tw), sn = sin(tw);
+                float2 bend = c + float2(q.x * cs - q.y * sn, q.x * sn + q.y * cs) * (1.0 - pull) - p;
+                float3 col = MWScene(p + bend, aspect);
+                float split = _MWThroat2.y;
+                if (split > 0.0)
                 {
-                    int k1 = min(hit, MW_RINGS - 1);
-                    float tt = hit == MW_RINGS ? 1.0 : t;
-                    float4 A = _MWRingS[k1 - 1], B = _MWRingS[k1];
-                    float2 c = lerp(_MWRingC[k1 - 1].xy, _MWRingC[k1].xy, tt);
-                    float r = lerp(_MWRingC[k1 - 1].z, _MWRingC[k1].z, tt);
-                    float2 q = p - c;
-                    float rho = length(q);
-                    float lam = (k1 - 1 + tt) / (MW_RINGS - 1);
-                    float s = lerp(A.x, B.x, tt), d = lerp(A.y, B.y, tt);
-                    float rf = r / max(_MWThroat3.w, 1e-3);
-                    float graze = rsqrt(1.0 + rf * rf);
-                    // the jelly: still in the tube, calmer with distance (far ones would shimmer) and toward the way out
-                    float len = max(_MWThroat.y, 4.0);
-                    float ph = 2.0 * MW_PI * (s / len - _MWHole.z);
-                    float amp = _MWThroat3.x * (1.0 - lam) / (1.0 + d * d / (9.0 * len * len));
-                    // the twist: none at the eye, none at the way out, most half way
-                    float tw = _MWThroat3.y * sin(MW_PI * lam);
-                    float cs = cos(tw), sn = sin(tw);
-                    float2 e = rho > 1e-5 ? q / rho : float2(1.0, 0.0);
-                    e = float2(e.x * cs - e.y * sn, e.x * sn + e.y * cs);
-                    src = c + e * (rho + r * (refr * graze * graze + amp * sin(ph)));
-                    // a rider is inside the glass, not behind it: round a rider the world is read unbent, so no
-                    // copy of its hull is refracted and nothing is dragged toward it
-                    for (int j = 0; j < MW_HULLS; j++)
-                    {
-                        float4 Hj = _MWHull[j];
-                        if (Hj.w > 0.0 && length(src - Hj.xy) < Hj.z) src = p;
-                    }
-                    // the glass's tint and dimming give way to the clear way out over the tube's last stretch
-                    float edge = 1.0 - smoothstep(0.8, 1.0, lam);
-                    float thick = (1.0 - exp(-d / max(_MWThroat.x, 1.0))) * graze * edge;
-                    shade = lerp(1.0, MW_DEEP, thick) * (1.0 + 2.0 * amp * cos(ph));
-                    film = _MWThroat.z * thick * (1.0 + 3.0 * amp * cos(ph));
-                    wall = lerp(MW_TINT_NEAR, 1.0, graze) * edge;
+                    col.r = MWScene(p + bend * (1.0 + split), aspect).r;
+                    col.b = MWScene(p + bend * (1.0 - split), aspect).b;
                 }
-                float3 col = MWScene(src, aspect) * shade;
-                // the glass's tint, as a wall gives it from outside, and its film
-                float3 tint = _MWThroatTint.rgb;
-                col = lerp(col, col * lerp(float3(1.0, 1.0, 1.0), tint * 1.25, 0.6) + tint * 0.03, saturate(_MWThroatTint.a) * wall);
-                col += tint * film;
+                col *= 1.0 + 2.0 * swell * reach * cos(ph);
+                float rf = r / max(_MWThroat3.w, 1e-3);
+                float thick = (1.0 - exp(-d / max(_MWThroat.x, 1.0))) * rsqrt(1.0 + rf * rf) * unbend * free;
+                col += _MWThroatTint.rgb * (_MWThroat.z * thick);
                 float rider = 0.0;
                 for (int h = 0; h < MW_HULLS; h++)
                 {
                     float4 H = _MWHull[h];
                     if (H.w <= 0.0) continue;
-                    float reach = H.z * H.w / max(_MWThroat3.w, 1e-3);   // the sphere's radius (u)
-                    rider = max(rider, (1.0 - smoothstep(0.85 * H.z, H.z, length(p - H.xy))) * step(abs(sceneZ - H.w), reach));
+                    float hold = H.z * H.w / max(_MWThroat3.w, 1e-3);   // the sphere's radius (u)
+                    rider = max(rider, (1.0 - smoothstep(0.85 * H.z, H.z, length(p - H.xy))) * step(abs(sceneZ - H.w), hold));
                 }
                 if (rider > 0.0) col = lerp(col, MWScene(p, aspect), rider);
                 return col;

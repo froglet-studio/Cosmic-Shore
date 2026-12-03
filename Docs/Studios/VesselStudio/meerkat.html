@@ -588,6 +588,9 @@
     // Round 11 (Yash: "less lit in the front side and more lit back, so I can see the bending of the other end"): the
     // reticle's brightness runs from reticleNearLight x at its way in (by your nose) to full at its far end
     reticleSmoothSeconds: 0.123, reticleIdleAlpha: 0.053, reticleWhite: 0.45, reticleNearLight: 0.25,
+    // 2026-12-03 (Yash: "make the wireframe tunnel making marker less visible, decrease it's alpha by 50percent, it should
+    // not obstruct our view that much"): reticleAlpha x every brightness of the reticle, at rest, shaping and fading
+    reticleAlpha: 0.5,
     // the bridge (Yash, 2026-10-27): a formed tunnel's geometry, shown to everyone - rings of spindles round the throat and
     // ribs of spindles along it (the game will build it from its Spindle prefabs), and a glass surface under them; the
     // spindles condense out of the tunnel's centre as it forms, evaporate back as it collapses, and a shimmer runs through
@@ -802,6 +805,7 @@
     ['space', 'rippleSeconds', '...for (s)', 0.2, 4, 0.1],
     ['reticle', 'reticleSmoothSeconds', 'Your reticle follows the sticks over (s, 0 = at once)', 0, 1, 0.01],
     ['reticle', 'reticleIdleAlpha', 'Your reticle, right stick centred (brightness)', 0, 1, 0.05],
+    ['reticle', 'reticleAlpha', 'Your reticle\'s alpha overall (x at rest and while shaping; 1 = full)', 0, 1, 0.05],
     ['reticle', 'reticleWhite', 'Your reticle\'s colour: your domain colour toward white', 0, 1, 0.05],
     ['reticle', 'reticleNearLight', '...its brightness at the way in, against its far end (1 = even)', 0, 1, 0.05],
     ['reticle', 'bridgeRings', 'Its frame: rings of spindles along it', 2, 40, 1],
@@ -4186,11 +4190,11 @@
     const you = mode === 'fly' ? liveOf(0) : null;
     if (you && you.ret && you.ret.emerge > 0.001) {
       const lt = you.ret.flq || 0, rest = clamp01(P.reticleIdleAlpha), e = you.ret.emerge;
-      const ra = (rest + (1 - rest) * clamp01(Math.max(you.ret.m / 0.3, lt * 2))) * (0.35 + 0.65 * e);
+      const ra = (rest + (1 - rest) * clamp01(Math.max(you.ret.m / 0.3, lt * 2))) * (0.35 + 0.65 * e) * clamp01(P.reticleAlpha);
       const v = e >= 1 ? you.ret : Object.assign({}, you.ret, { s0: 0.5 * you.ret.L * (1 - e), s1: 0.5 * you.ret.L * (1 + e) });
       if (you.ret.net) labDraw.push([you.ret, Math.max(0.85, ra) * (0.35 + 0.65 * e), e]); else retDraw.push([v, ra]);
     }
-    if (you && you.retGhost) { if (you.retGhost.view.net) labDraw.push([you.retGhost.view, Math.max(0, you.retGhost.a) * 0.8, 1]); else retDraw.push([you.retGhost.view, Math.max(0, you.retGhost.a) * 0.8]); }
+    if (you && you.retGhost) { const ga = Math.max(0, you.retGhost.a) * 0.8 * clamp01(P.reticleAlpha); if (you.retGhost.view.net) labDraw.push([you.retGhost.view, ga, 1]); else retDraw.push([you.retGhost.view, ga]); }
     brN = 0;
     for (const [v, a] of retDraw) drawReticle(v, a);
     for (const [v, a, e] of labDraw) drawLab(v, a, e);
@@ -5755,7 +5759,7 @@
   };
   // ---------- what the screen shows: the tube's warp, a mouth's dent, the collapse's edge ripple, your reticle ----------
   SCENES.tunnelLook = {
-    make(Pv, cfg) { return { warp: Pv.warpStrength, dent: Pv.dentStrength, rip: Pv.rippleStrength, edge: Pv.rippleEdge, ripT: Pv.rippleSeconds, idle: Pv.reticleIdleAlpha, glass: 0, rings: Math.round(Pv.bridgeRings), per: Math.round(Pv.bridgeSpindlesPerRing), ribs: Math.max(0, Math.round(Pv.bridgeRibs)), th: Pv.bridgeSpindleThickness, smooth: Math.max(0, Pv.reticleSmoothSeconds), what: cfg.what || 'warp' }; },
+    make(Pv, cfg) { return { warp: Pv.warpStrength, dent: Pv.dentStrength, rip: Pv.rippleStrength, edge: Pv.rippleEdge, ripT: Pv.rippleSeconds, idle: Pv.reticleIdleAlpha * clamp01(Pv.reticleAlpha == null ? 1 : Pv.reticleAlpha), glass: 0, rings: Math.round(Pv.bridgeRings), per: Math.round(Pv.bridgeSpindlesPerRing), ribs: Math.max(0, Math.round(Pv.bridgeRibs)), th: Pv.bridgeSpindleThickness, smooth: Math.max(0, Pv.reticleSmoothSeconds), what: cfg.what || 'warp' }; },
     period: (st) => (st.what === 'ripple' ? Math.max(1.2, st.ripT + 0.4) : 3),
     draw(c, W, H, tt, st) {
       c.fillStyle = PREV_BG; c.fillRect(0, 0, W, H);
@@ -6170,6 +6174,7 @@
     rippleSeconds: { scene: 'tunnelLook', cfg: { what: 'ripple' }, d: 'How long the ripple takes to run out past the screen\'s edges and fade.', lo: 'A quick shimmer.', hi: 'A slow, rolling ripple.' },
     reticleSmoothSeconds: { scene: 'tunnelLook', cfg: { what: 'reticle' }, d: 'Your reticle eases toward what the right stick and LT ask for over about this long, so it glides rather than snaps. RT forms the tunnel you see. 0 = it follows the sticks at once. The AI waits for its reticle to catch up before it pulls RT.', lo: 'Snappy.', hi: 'Floaty.' },
     reticleIdleAlpha: { scene: 'tunnelLook', cfg: { what: 'reticle' }, d: 'Your reticle is always on your nose: the tunnel RT would form now. This is how bright its grid is with the right stick centred (bending it lights it up). Only you see it.', lo: 'Faint at rest.', hi: 'Always bright.' },
+    reticleAlpha: { scene: 'tunnelLook', cfg: { what: 'reticle' }, d: 'Your reticle\'s alpha overall: it multiplies how bright it is at rest, while you shape it and as it fades when a tunnel forms. Yash halved it (0.5) so it does not block the view.', lo: 'Hardly there.', hi: 'Full brightness.' },
     bridgeVisibility: { scene: 'bridge', d: 'A formed tunnel shows its geometry to everyone: a bridge of spindles (rings round the throat, ribs along it) over a glass surface, in its maker\'s domain colour. The game will build it from its Spindle prefabs; the bent space round it stays the shader\'s. 0 hides the bridge and leaves only the bent space.', lo: 'A ghost of a bridge.', hi: 'The full structure.' },
     formedLook: { scene: 'bridge', d: 'What every formed tube draws after RT, a tunnel\'s and each channel of the network\'s (round 26). 1, the water pipe: no spindles. The game ships it (formedLook ContourField, the Inspector\'s GARRETT\'S LOOK) as bent space only; this page has no contour field, so it draws the bridge\'s glass and the calm inner wall (tubeInner) in its place. 0, the bridge: its spindle frame over the glass too (YASH\'S LOOK). The reticle is the spindle frame either way. The game keeps this switch in the config\'s own Inspector, so it is not cloned.', lo: 'The bridge.', hi: 'The water pipe.' },
     bridgeGlass: { scene: 'bridge', d: 'The old bridge\'s glass surface (rounds 2-26). Off since round 27: in the game a formed tube draws no bridge any more, only the plain wormhole (Wormhole · look). Raise it to bring the glass back in the studio.', lo: 'Off.', hi: 'A glass skin.' },
@@ -6568,6 +6573,7 @@
     rippleEdge: ['lab: retired 2026-10-29 - one clear jelly look, set in Unity (SolitonTunnelConfigSO Look / Spindle Bridge / Domain Tint)', 'lab'],
     rippleSeconds: ['lab: retired 2026-10-29 - one clear jelly look, set in Unity (SolitonTunnelConfigSO Look / Spindle Bridge / Domain Tint)', 'lab'],
     reticleIdleAlpha: ['MeerkatSolitonConfig.reticleIdleAlpha', 'linked'],
+    reticleAlpha: ['MeerkatSolitonConfig.reticleAlpha', 'linked'],
     reticleSmoothSeconds: ['MeerkatSolitonConfig.reticleSmoothSeconds', 'linked'],
     bridgeVisibility: ['lab: retired 2026-11-01 - the game draws no bridge over a formed tube (the plain wormhole, round 27)', 'lab'],
     formedLook: ['lab: retired 2026-10-29 - the game has one look, the plain wormhole (round 27)', 'lab'],

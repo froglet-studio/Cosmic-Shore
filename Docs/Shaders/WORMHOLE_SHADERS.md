@@ -18,8 +18,9 @@ the "watery glass" family is in `WATERY_GLASS.md`.
 **What ships since 2026-11-20: §17, a real wormhole** (on top of §16's plain wormhole, the same one pass): a mouth
 shows the place round its other mouth, and the tube you ride is no longer marched. §17 has what fell short, every new
 field, the measured cost and what was traded away. **The ride changed again on 2026-11-22 (§18):** a camera inside a
-tube sees only the tube's inner wall, never the outer world. **And again on 2026-12-03 (§19, §20):** the rings of light at the
-mouths are gone, and riding you look out through clear, slightly jelly glass, like an aquarium tunnel (§20).
+tube sees only the tube's inner wall, never the outer world. **And again on 2026-12-03 (§19, §20, §21):** the rings of light at
+the mouths are gone, and riding you see the universe clear through gently bent space-time (§21; §19's wound universe and
+§20's aquarium glass came first the same day). The aim reticle is drawn at half alpha (§22).
 
 **What ships today (`feat/wormhole-pc-unified`, PR #1624, from the calm-jelly round, 2026-10-29):** ONE look, the
 same for the trunk (a formed tunnel) and the root (an omnicrystal network's channel), each with its own numbers: a clear,
@@ -1288,7 +1289,11 @@ and in the look card, its field names). Its riding preview is still round 27's s
 and have no sliders there. Until a studio round adds them, tune those three in the Inspector. The published artifact was
 not rebuilt in this change.
 
-## 20. Riding: a clear glass tube, like an aquarium tunnel (from 2026-12-03, replaces §19's inside)
+## 20. Riding: a clear glass tube, like an aquarium tunnel (from 2026-12-03, replaces §19's inside; REPLACED the same day by §21)
+
+**History.** Yash flew it the same day: *"the effect of looking outside from inside the tunnel is still awful"*. §21
+replaced it. Seen over a real game frame, its tint wash and dimming greyed the whole view except the rider's disc,
+which read as a dark circle in a grey fog.
 
 Yash flew §19 the same day: *"It's too distorted inside the tunnel, we can make it more transparent, so it dont feel
 that different, it should be like an underwater aquarium tunnel like, just a refraction of tunnel's glass surface (can
@@ -1332,3 +1337,92 @@ refraction. `fxc` (ps_5_0): 912 and 792 instruction slots. Cost not measured (on
 `git show 55b63f70e5:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with `SolitonTunnelLensPass.cs` and
 `SolitonTunnelLook.cs` from the same commit, and on the assets `InsideWarp: 1`, `InsideStretch` 0.12 / 0.1, `InsideFlow`
 0.6, `InsideSwirl` 0.08 / 0.06, `InsideFog` 160 / 120, `InsideFilm` 0.08.
+
+## 21. Riding: the universe through gently bent space-time (from 2026-12-03, replaces §20)
+
+Yash, 2026-12-03: *"the effect of looking outside from inside the tunnel is still awful, check our old effects, we had
+created before some cool transparent like space-time deformation, try something good looking, subtle effect, but looks
+nice"*.
+
+**What it draws on.** Of the looks Yash liked, two were transparent space-time bends: §14's calm jelly hollow (the world
+clear, nothing tinted, a slow breath, the middle of the screen held still) and §16's throat stretch (the view drawn out
+from where you head in slow log-polar waves, a slight twist). This is §16's stretch rebuilt on §18-§20's rings, so it
+follows the tube's real bends, made calmer by §14's rules: no tint, no dimming, a still middle, slow motion. The rings of
+light (§19), the camera kept inside the tube (§19.2) and the tunnel's life (§19.6) are unchanged.
+
+### 21.1 What you see
+
+| What | How | Fields (tunnel / network) |
+|---|---|---|
+| The universe | Clear. Never tinted, dimmed, covered or ringed. | none |
+| A still middle | The middle of the view does not move, out to the Ride's `SteadyCentre` (0.2 screen heights). | `ride.SteadyCentre` |
+| The throat's lens | Toward the edges of the view, space is drawn a little toward the tube's line, so the world there stretches out toward you. Where the tube bends, the line bends with it. | `InsideLens` 0.07 / 0.06 (share of the way to the line, at the edges) |
+| Swells | Slow swells of bent space run out from the way ahead: prisms at the edges bow and straighten as one passes. Light gathers a few per cent where a swell squeezes space. Their speed does not follow your speed, so a fast ride is no busier. | `InsideStretch` 0.03 / 0.025 (depth), `InsideWaves` 1.2 (per e-fold of distance from the way ahead), `InsideFlow` 0.15 / s (capped by Comfort's `MaxFlowSpeed`) |
+| A slight turn | Space at the edges is turned a little round the tube's line, signed by the way you ride. | `InsideSwirl` 0.05 / 0.04 rad |
+| A colour sheen | The bent light splits a touch by colour, red bent more, blue less: a thin prismatic edge on bright things near the edges of the view. | `InsideDispersion` 0.15 / 0.12 (× the bend) |
+| The way out | As it grows on screen (its radius from 0.15 to 0.9 screen heights), space unbends, so you come out into the plain world with no edge. | none |
+| Riders | You and anyone riding with you are never bent: space is calm out to 1.6 times each rider's disc, and the rider is kept by §18's disc-and-depth test. | `InsideHullRadius` 8 |
+| Film (off) | A faint film of the tube's tint where you look along its wall far ahead, for a tube that needs a shape over empty space. | `InsideFilm` 0 (shipped), `InsideFog` 300 / 240 |
+
+Comfort's `DistortionIntensity` scales the lens, the swells, the turn and the colour split together; at 0 the ride is the
+plain world.
+
+### 21.2 How it draws (`MWInside` in `SolitonTunnel.shader`, `SolitonTunnelLensPass.Throat`)
+
+Fragment stage of the one full-screen pass, after transparents; no Shader Graph, no march, no second camera. The ring
+search of §18 is unchanged and gives, for the place the pixel's ray meets the wall, the tube's line on screen `c`, its
+radius on screen `r` and the distance ahead `d`. A pixel inside every ring takes the last ring (the way out). With
+`q = p - c`, `rho = |q|`:
+
+- `reach = smoothstep(0.5 * steady, steady + 0.45, rho) * unbend * free`, where `unbend = 1 - smoothstep(0.15, 0.9, R_out)`
+  (`R_out` the way out's radius on screen: one number a frame, so no edge can show where a flaring mouth makes far rings
+  look larger than near ones, which an earlier per-pixel fade did) and `free` is 1 except within 1.6 of a rider's disc;
+- `phase = 2 pi (ln(rho) * InsideWaves - flow)`, `pull = reach * (InsideLens + InsideStretch * sin(phase))`,
+  `turn = InsideSwirl * reach`;
+- the pixel reads the scene copy at `c + rotate(q, turn) * (1 - pull)`, red at `1 + InsideDispersion` times that shift
+  and blue at `1 - InsideDispersion`, then `× (1 + 2 * InsideStretch * reach * cos(phase))`.
+
+Every read is pulled inward, toward the view's middle, so the scene copy is never read past the screen's edge. Packing:
+`_MWThroat` = (fog, waves, film, ride amount), `_MWThroat2` = (lens, colour split, pop, pop radius), `_MWThroat3` =
+(swell depth, turn, steady centre, focal length). Constants: `MW_BEND_REACH` 0.45, `MW_EXIT_FROM` 0.15, `MW_EXIT_TO` 0.9,
+`MW_HULL_CALM` 1.6. `SwirlTurn` (the ×6 on the old twist) is gone: `InsideSwirl` is in radians.
+
+### 21.3 The cost
+
+**Not measured.** Per pixel, fully inside: the 16-ring search §18-§20 already did, one `log`, one `sin`/`cos` pair for
+the swell and one for the turn, and three bilinear reads of the scene copy (one with `InsideDispersion` 0), against §20's
+one. No march. `fxc` (ps_5_0): 898 and 771 instruction slots for the two variants (§20: 912 and 792). Expect it near
+§17's measured 0.5 ms ride (RTX 4070 Ti, 1080p); measure it by §17.3's method before quoting a number. If the two extra
+reads matter on a phone, `InsideDispersion` 0 removes them; that is a look change and needs Yash's yes (CLAUDE.md,
+performance never changes the design).
+
+### 21.4 How it was judged
+
+A software render of these maths (the ring search, `RingOnScreen`, `HullOnScreen` and `MWInside`, line for line in
+numpy) over two real game frames from `README-images/` (cropped from their slanted panels), along a 220 u tunnel with
+a 3.55 u throat and 22 u mouths, side by side with §20 and the plain frame, plus a 3 s clip of a ride. It is not the
+Unity renderer: the final look, the feel in motion at speed and the comfort need a flight.
+
+### 21.5 Tuning
+
+- Too subtle: raise `InsideStretch` (0.05 is clearly wavy) or `InsideLens`. Too much: lower them, or Comfort.
+- The swells feel busy: lower `InsideFlow` or `InsideWaves`.
+- The colour edges distract: lower `InsideDispersion` (0 is none, and two fewer reads).
+- The middle moves: raise the Ride's `SteadyCentre`.
+
+### 21.6 Restore §20's aquarium glass
+
+`git show 45bc6a36cf:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with
+`Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs` and `SolitonTunnelLook.cs` from the same
+commit, and on the two assets `InsideRefraction` 0.12 / 0.1, `InsideStretch` 0.04 / 0.035, `InsideWaveLength` 45 / 36,
+`InsideFlow` 0.4, `InsideSwirl` 0.02 / 0.015, `InsideFilm` 0.03 (remove `InsideLens`, `InsideWaves`,
+`InsideDispersion`).
+
+## 22. The aim reticle at half alpha (2026-12-03)
+
+Yash: *"make the wireframe tunnel making marker less visible, decrease it's alpha by 50percent, it should not obstruct
+our view that much"*. A new key, `reticleAlpha` (`MeerkatSolitonConfigSO`, Miscellaneous · the reticle), multiplies
+every brightness the reticle is drawn with: at rest (`reticleIdleAlpha`), while the right stick or LT shapes it (full
+before), as it emerges, and the ghost fading while its tunnel forms (`MeerkatSolitonExecutor.TryGetReticle`). Shipped
+0.5. It is on the Vessel Studio page (`meerkat.html`: the slider, the page's own reticle and its preview) and mapped in
+`Tools/Build/studio_to_unity/meerkat.json`; `author_meerkat_assets.py` carries it. 1 restores the old brightness.

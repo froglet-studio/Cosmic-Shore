@@ -31,14 +31,15 @@ MonoBehaviour:
     MouthLens: 0.6
     MouthFlare: 2
     MouthShadow: 0.35
-    InsideRefraction: 0.12
-    InsideStretch: 0.04
-    InsideWaveLength: 45
-    InsideFlow: 0.4
-    InsideSwirl: 0.02
+    InsideLens: 0.07
+    InsideStretch: 0.03
+    InsideWaves: 1.2
+    InsideFlow: 0.15
+    InsideSwirl: 0.05
+    InsideDispersion: 0.15
     FarView: 0.9
     InsideFog: 300
-    InsideFilm: 0.03
+    InsideFilm: 0
     InsideHullRadius: 8
     ExitPop: 0.08
   ride:
