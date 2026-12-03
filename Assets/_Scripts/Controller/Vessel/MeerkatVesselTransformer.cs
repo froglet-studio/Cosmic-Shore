@@ -115,7 +115,22 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (_rodeLastFrame) LeaveRide(speed);
+            DropCarryOffLine(wormhole);
             base.MoveShip();
+        }
+
+        // proposal option D: the carried speed holds only along the line the tunnel threw the hull on
+        Vector3 _carryHeading;
+        bool _carrying;
+
+        void DropCarryOffLine(MeerkatSolitonExecutor wormhole)
+        {
+            if (!_carrying) return;
+            float cone = wormhole ? wormhole.ExitCarryConeDegrees : 0f;
+            if (speed <= CruiseSpeed + 0.5f) { _carrying = false; return; }
+            if (cone <= 0f || Vector3.Angle(transform.forward, _carryHeading) <= cone) return;
+            _carrying = false;
+            SetSpeedTrackingRate(0f);   // off the line: back to the shipped ease toward cruise
         }
 
         /// <summary>Out of the tunnel: fly on from where it left the hull, at the speed it went in with.
@@ -126,6 +141,8 @@ namespace CosmicShore.Gameplay
             AdoptCurrentMotion();   // the facing (and the vector model) from where the tunnel left the hull
             SetInitialSpeed(trackedSpeed);
             if (bleedRate > 0f) SetSpeedTrackingRate(bleedRate);   // proposal option B: carry the slingshot
+            _carrying = bleedRate > 0f;
+            _carryHeading = transform.forward;
         }
 
         /// <summary>
