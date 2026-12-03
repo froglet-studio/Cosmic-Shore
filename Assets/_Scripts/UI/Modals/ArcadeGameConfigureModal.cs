@@ -772,6 +772,7 @@ namespace CosmicShore.UI
             }
 
             WireSeatLineup(_activePanel.SeatLineup);
+            WireSeatCard(_activePanel);
             _activePanelWired = true;
         }
 
@@ -819,6 +820,7 @@ namespace CosmicShore.UI
             }
 
             UnwireSeatLineup(_activePanel.SeatLineup);
+            UnwireSeatCard(_activePanel);
             _activePanelWired = false;
         }
 
@@ -827,17 +829,16 @@ namespace CosmicShore.UI
         /// game scene from <c>GameDataSO.RequestedAIDomains</c> - so kicking one is removing its
         /// entry from the placement list, which is both what the player means and the only
         /// representation that cannot go out of step with what actually spawns. The seat count
-        /// then re-derives. A seat the card's minimum still needs is not kickable (see
-        /// <see cref="CanKickAi"/>).
+        /// then re-derives. Every AI is kickable (<see cref="CanKickAi"/>) except under a weekly challenge, whose
+        /// seats are pinned; a mode that needs a second team then holds Start (<see cref="IsOneTeamLobby"/>).
         /// </summary>
         void HandleKickAIRequested(int aiOrdinal)
         {
             if (IsClientMode || config == null || _selectedGame == null) return;
             if (aiOrdinal < 0 || aiOrdinal >= config.AIDomains.Count) return;
 
-            // A seat the match still needs cannot be kicked: removing it would only have it
-            // re-placed balanced, i.e. moved somewhere the host did not choose. To MOVE a
-            // required bot, place its replacement first (Add AI) and then kick the old one.
+            // A seat the match still needs cannot be kicked (only a weekly challenge's pinned seats, now):
+            // removing it would only have it re-placed balanced, somewhere the host did not choose.
             if (!CanKickAi)
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
@@ -867,13 +868,14 @@ namespace CosmicShore.UI
         /// </summary>
         int BaseSeats => CurrentPartyHumanCount;
 
-        /// <summary>The fewest seats the match may hold: what the card needs
-        /// (<see cref="SO_ArcadeGame.FewestSeats"/>), or the party if it is larger. A kick that would drop below it
-        /// is refused rather than silently re-filled with a balanced bot somewhere the host did not choose.
+        /// <summary>The fewest seats the match may hold: the party's humans (<see cref="SO_ArcadeGame.FewestSeats"/>
+        /// is one), so the host can remove every AI. A kick that would drop below it is refused rather than silently
+        /// re-filled with a balanced bot somewhere the host did not choose.
         /// <para>NOT the count the card opens with (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>): a Swordfish
         /// card opens with 4 seats, and with that as the floor its AIs had no ✕ at all, so three people could not
-        /// play a 3-pilot match (Garrett, 2026-12-01). A weekly challenge keeps the opening count: its seats are
-        /// pinned.</para></summary>
+        /// play a 3-pilot match (Garrett, 2026-12-01); and a solo host could not remove the last AI on a card that
+        /// opens with two (Yash, 2026-12-03). A weekly challenge keeps the opening count: its seats are pinned. A
+        /// mode that cannot end with one team holds Start instead (<see cref="NeedsTwoTeams"/>).</para></summary>
         int MinSeats => MinSeatsFor(_selectedGame);
 
         int MinSeatsFor(SO_ArcadeGame game) => game
@@ -2499,13 +2501,14 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Whether this pilot may select AI <paramref name="ordinal"/>'s pedestal: to pick its hull
-        /// (<see cref="MayEditAiSeat"/>), or - on any card with the AI row, Arcade included - for the HOST to set
-        /// that AI's own difficulty. A guest only reads each AI's level off its pedestal.
+        /// (<see cref="MayEditAiSeat"/>), or - on any card, Arcade included - for the HOST to move that AI to another
+        /// team and, where the card offers the AI row, set its own difficulty (the seat card, section 259). A guest
+        /// only reads each AI's level off its pedestal.
         /// </summary>
         bool MaySelectAiSeat(int ordinal)
         {
             if (MayEditAiSeat(ordinal)) return true;
-            if (IsClientMode || !SeatDifficultyAvailable) return false;
+            if (IsClientMode || config == null) return false;
             return ordinal >= 0 && ordinal < config.AIDomains.Count && config.AIDomains[ordinal] != Domains.Blue;
         }
 

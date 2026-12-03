@@ -151,6 +151,23 @@ namespace CosmicShore.Gameplay
         /// <summary>With the blast planner on, the planner decides which key an AI takes (and when not to): no blind detour.</summary>
         protected override float AICrystalDetourSlack => aiBlastPlanner && _blastAI != null ? 0f : base.AICrystalDetourSlack;
 
+        /// <summary>The layout on the course: where the team crystals' sling lines end (<see cref="SwitchbackSling"/>).</summary>
+        SwitchbackFeatureLayout _blastRunLayout;
+
+        /// <summary>I3-I4's team Time crystals stand on the line slung out of a hairpin, not beside a random ring: a
+        /// Dolphin's drift cannot detour. A mode on this controller without the Dolphin's kit (Scarab Rally turns
+        /// <see cref="BlastRunGauntlet"/> off) keeps the gate-race placement.</summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng, List<Vector3> into)
+        {
+            if (BlastRunGauntlet && _blastRunLayout != null)
+            {
+                var settings = SwitchbackCourseSettings.ForIntensity(Intensity);
+                settings.GateCount = _course.Count;
+                if (SwitchbackSling.CrystalPoints(_course, settings, _blastRunLayout.Stations, team, count, into)) return;
+            }
+            base.CollectLadderCrystalPoints(team, count, rng, into);
+        }
+
         protected override bool TryOverrideAim(IPlayer pilot, out Vector3 target)
         {
             target = default;
@@ -369,6 +386,7 @@ namespace CosmicShore.Gameplay
             var layout = LaysBlastRun(intensity)
                 ? SwitchbackBlastRun.Layout(_course, intensity, centre, clearRadius, BlastRunGauntlet)
                 : new SwitchbackFeatureLayout();
+            _blastRunLayout = layout;
             RaiseBlastRun(layout);
             ApplyFaunaCorridor(intensity);
             // The I4 gauntlet's rays light the way through every blocked gate (empty below I4).

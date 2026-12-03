@@ -146,12 +146,19 @@ namespace CosmicShore.ScriptableObjects
     }
 
     /// <summary>
-    /// The player's picked colour set, kept on this device. A colour set changes how this player sees the game
-    /// and nothing anyone else sees, so it is local (PlayerPrefs), like the other per-device view settings.
+    /// The player's picked colour set. A colour set changes how this player sees the game and nothing anyone else
+    /// sees. It is kept on this device (PlayerPrefs) and roams with the account through PLAYER_SETTINGS
+    /// (RoamingPreferences, Backend Codex step 11), so a new device or a fresh PC build wears the same set.
     /// </summary>
     public static class ColorSetPreference
     {
         const string Key = "CosmicShore.ColorSet";
+
+        /// <summary>Raised after every save with the saved id (empty: the authored palette).</summary>
+        public static event Action<string> Saved;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => Saved = null;
 
         public static string Load() => PlayerPrefs.GetString(Key, string.Empty);
 
@@ -160,6 +167,7 @@ namespace CosmicShore.ScriptableObjects
             if (string.IsNullOrEmpty(id)) PlayerPrefs.DeleteKey(Key);
             else PlayerPrefs.SetString(Key, id);
             PlayerPrefs.Save();
+            Saved?.Invoke(id ?? string.Empty);
         }
     }
 }

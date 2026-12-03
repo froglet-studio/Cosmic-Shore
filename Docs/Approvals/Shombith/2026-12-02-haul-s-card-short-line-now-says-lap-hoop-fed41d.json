@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-02-haul-s-card-short-line-now-says-lap-hoop-fed41d",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T22:37:39+00:00",
+  "area": "the arcade card short lines (card_short_lines.json)",
+  "summary": "Haul's card short line now says 'Lap hoops to steal their prisms.' (the Thresher fun pass replaced bales with hoops), and the new Treeline card gets 'Fly down avenues to steal their prisms.'",
+  "why": "The merge of bleeding-edge into the kit PR left Haul's line describing the old game and Treeline with no line, which fails author_card_short_lines.py --check.",
+  "branch": "claude/ys-kits-1202",
+  "pr": 2513,
+  "commit": "e5826483b",
+  "paths": [
+    "Assets/_SO_Assets/Games/ArcadeGameHaul.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameTreeline.asset",
+    "Tools/Build/card_short_lines.json"
+  ]
+}

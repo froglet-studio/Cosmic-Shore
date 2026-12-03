@@ -610,6 +610,9 @@ namespace CosmicShore.Core
             var nm = NetworkManager.Singleton;
             bool isServer = nm != null && nm.IsServer;
 
+            // A guest's vessel is taken back now and despawned once its last writes have landed (B53); awaited
+            // before the load below, which would otherwise destroy it under those writes.
+            UniTask vesselDespawn = UniTask.CompletedTask;
             if (isServer)
             {
                 // Fail OPEN: the fade-to-black is already up. If a despawn throws here
@@ -617,7 +620,7 @@ namespace CosmicShore.Core
                 // run or the player is stranded on a black screen.
                 try
                 {
-                    ClearPlayerVesselReferences();
+                    vesselDespawn = ClearPlayerVesselReferences();
                 }
                 catch (Exception e)
                 {
@@ -656,6 +659,20 @@ namespace CosmicShore.Core
                        "Trail release behind the splash", isWait: true))
             {
                 await WaitForTrailReleaseAsync();
+            }
+
+            using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay,
+                       "Guest vessels' last writes landing before their despawn", isWait: true))
+            {
+                try
+                {
+                    await vesselDespawn;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    Debug.LogError("[SceneLoader] The guest vessels' despawn threw — continuing the scene load anyway.");
+                }
             }
 
             _sceneLoadSpan = LoadInsights.Begin(LoadInsightCategory.SceneLoad,
@@ -780,7 +797,9 @@ namespace CosmicShore.Core
                 : $"{destroyed} destroyed, {parked} parked in {took:0.0}s");
         }
 
-        void ClearPlayerVesselReferences()
+        /// <returns>The despawn of the vessels a guest owns, which waits for their writes in flight
+        /// (<see cref="SceneExitDespawn"/>); every other vessel is gone when this returns.</returns>
+        UniTask ClearPlayerVesselReferences()
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[DESPAWN] ClearPlayerVesselReferences - Players={gameData.Players.Count}, Vessels={gameData.Vessels.Count}");
 
@@ -808,15 +827,24 @@ namespace CosmicShore.Core
 
             // Despawn all vessels and destroy their GameObjects. Using destroy=true
             // ensures VesselAnimation.Update() cannot run with stale Player references
-            // during the scene transition.
-            for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
-            {
-                var vessel = gameData.Vessels[i];
-                if (vessel is VesselController vc && vc.IsSpawned)
-                    vc.NetworkObject.Despawn(true);
-            }
+            // during the scene transition. A vessel a guest owns is taken back first and
+            // goes a round trip later, once the guest's writes to it have landed (B53).
+            var despawn = SceneExitDespawn.DespawnAsync(VesselNetworkObjects(gameData.Vessels));
 
             gameData.Vessels.Clear();
+            return despawn;
+        }
+
+        /// <summary>The spawned network objects of <paramref name="vessels"/>, last first (the order the
+        /// despawn has always run in).</summary>
+        static System.Collections.Generic.List<NetworkObject> VesselNetworkObjects(
+            System.Collections.Generic.IReadOnlyList<IVessel> vessels)
+        {
+            var objects = new System.Collections.Generic.List<NetworkObject>(vessels.Count);
+            for (int i = vessels.Count - 1; i >= 0; i--)
+                if (vessels[i] is VesselController vc && vc.IsSpawned)
+                    objects.Add(vc.NetworkObject);
+            return objects;
         }
 
         #endregion

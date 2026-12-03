@@ -319,6 +319,18 @@ on every one after. The Dolphin's charge drive in Switchback uses numbers learne
 (`DolphinAIBoostPolicy_Switchback`, `Docs/AI_SYSTEM/LEARNED_DRIVES_Switchback.md`); the plan is
 `Docs/AI_SYSTEM/MINIGAME_TRAINING_PLAN.md`. Garrett's other gate races keep their scene switch.
 
+## The sling line (2026-12-01) - NOT compiled, tested or flown
+
+The aim, from Yash's account of 2026-12-01 (not confirmed by Garrett): the Dolphin slingshots by drifting, so the
+targets must sit where drifting is fun and carries it faster. Plan and numbers: `Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md`.
+
+- **The ring after a hairpin faces the leg you arrive on**, twisted at most 8 deg
+  (`SwitchbackCourseSettings.SlingRingFacesArrival`, `SlingJitterDegrees`). It faced its corner's bisector, up to
+  47 / 55 / 60 deg off that line at I2 / I3 / I4. No gate moves and no other ring turns, on any seed. Its door turns with it.
+- **I3-I4's team Time crystals stand on the line out of a hairpin** (`SwitchbackSling.CrystalPoints`), not 1.5-3 ring
+  radii beside a random ring. Still four a team, regrowing after 12 s.
+- Scarab Rally keeps its own course settings and the old crystal placement.
+
 ## Crystals, and the interference they buy
 
 The mode authors no crystal behaviour. Two shipped systems put some on the course anyway, and both

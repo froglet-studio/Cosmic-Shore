@@ -53,14 +53,17 @@ other WebGL or low-end build.
 | Step | Ordinary build | Browser Toybox |
 |---|---|---|
 | `AppManager.Start` | network monitor, UGS sign-in, disconnect notice | all skipped |
-| First-run privacy overlay | age question + consent | not shown: nothing is collected |
+| First-run privacy overlay | age question + consent | the same (2026-12-02): Froglet Analytics only, after consent |
 | Authentication scene | cached / anonymous sign-in, username, Relay attempts | straight to the local host (`RunAuthFlowAsync`) |
 | `PlanBootNetwork` | may attempt Relay; counts an unwanted fallback | `webToybox: true`: never attempts Relay, never counts |
 | Offline host | `UnityTransport` on 127.0.0.1 | **`SinglePlayerTransport`** (NGO 2.13.3), in memory |
 | Menu_Main | menu, then the player taps to fly | the same: the menu, then the player taps to fly |
 
 Because UGS never signs in, nothing that starts from `OnSignedIn` runs: Cloud Save, the presence lobby,
-Friends, party, leaderboards, UGS Analytics and Froglet Analytics. The local data layer still initialises from
+Friends, party, leaderboards and UGS Analytics. **Froglet Analytics does run** (Shombith, 2026-12-02: web play has
+to reach the analytics console): the same age question and consent as every build, then events go to our own server
+only, as `web_<install id>` (no account), with `build_kind` `web` and a `signed_in` of `browser` per visit. Until
+then the Toybox sent nothing at all, which is why no web visit ever reached the console. The local data layer still initialises from
 `LocalCloudDataCache` (IndexedDB in a browser) through `OfflineModeService.InitializeLocalDataAsync`,
 so unlocks and painting progress persist per browser.
 
