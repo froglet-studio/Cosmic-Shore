@@ -177,6 +177,20 @@ namespace CosmicShore.Core
             {
                 ShowLoading(WebToyboxLoadingText);
                 if (!await WaitForWebAudioBanksAsync(ct)) return;
+
+                // The browser player still picks their own name (Shombith, 2026-12-03): with no
+                // sign-in there was no username step, so every browser pilot flew as Pilot####.
+                // The same panel and the same rules as the full game; the name is kept in the
+                // browser's local save, which is all the browser has.
+                await WaitForPrivacyFlowAsync(ct);
+                ShowLoading(WebToyboxLoadingText);
+                await LoadBrowserProfileAsync(ct);
+                if (CheckIfUsernameNeeded())
+                {
+                    ShowUsernameSetup();
+                    return;
+                }
+
                 NavigateToMainMenu();
                 return;
             }
@@ -260,6 +274,37 @@ namespace CosmicShore.Core
 
             CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] Privacy flow resolved - resuming sign-in.");
             ShowLoading(IsOffline ? offlineLine : signingInLine, BootStep.SigningIn);
+        }
+
+        /// <summary>
+        /// The browser Toybox's profile comes from the local save (IndexedDB) through the same
+        /// offline load <see cref="OfflineModeService"/> runs when the session starts, run here a
+        /// step earlier so the username check can read the saved name. Idempotent: the session's
+        /// own call then finds the data already loaded. Bounded by <see cref="playerDataTimeout"/>
+        /// so a stuck load still reaches the menu, as the online path does.
+        /// </summary>
+        async UniTask LoadBrowserProfileAsync(CancellationToken ct)
+        {
+            if (_playerDataService == null || _playerDataService.IsInitialized) return;
+
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(playerDataTimeout));
+            try
+            {
+                var data = UGSDataService.Instance;
+                if (data != null && !data.IsInitialized)
+                    await data.InitializeOfflineAsync(timeoutCts.Token).AsUniTask();
+                await UniTask.WaitUntil(() => _playerDataService.IsInitialized, cancellationToken: timeoutCts.Token);
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                CSDebug.LogWarning("[AuthScene] Browser profile load timed out. Continuing to the menu.");
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                CSDebug.LogWarning($"[AuthScene] Browser profile load failed: {e.Message}. Continuing to the menu.");
+            }
+            await MainThreadDispatcher.SwitchToMainThreadAsync();
         }
 
         async UniTask RunAuthFlowCoreAsync(CancellationToken ct)

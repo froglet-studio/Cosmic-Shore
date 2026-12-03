@@ -29026,3 +29026,14 @@ panel's left edge.
    body text, with no column of letters on the left; clicking it opens the policy page.
 5. WebGL build: the consent body reads "In the browser this goes only to Froglet's own analytics server..." (the
    `webConsentBody` field on `Resources/PrivacyConsentConfig`). Editor / Windows / phones still show the Unity Gaming Services text.
+
+## Browser build: the player picks their own name (2026-12-03)
+
+**Branch:** `claude/project-thread-tjqd2r` (PR #2568) -> `webtoybox-development`. **Not compiled** (cloud session).
+The browser Toybox skipped the username step (no sign-in), so every browser pilot flew as Pilot####. It now loads the local
+profile after the privacy screens and shows the Authentication scene's username panel when the name is still Pilot####.
+
+1. WebGL build, fresh browser profile (or clear site data): after the age and consent screens, the username panel shows. A name
+   that breaks the rules shows the same message as the full game; a good name goes to the menu, and Profile shows it.
+2. Reload the page: the panel does not show again and the chosen name is kept.
+3. Editor / Windows / phones: sign-in and the username step behave as before.
