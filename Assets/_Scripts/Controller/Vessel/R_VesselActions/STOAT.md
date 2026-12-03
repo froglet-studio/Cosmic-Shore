@@ -2,8 +2,8 @@
 > maneuver towards the middle of those two black holes, and that will pull us faster and then shoot us forward more
 > faster").** LT owns the left hole and RT the right; a hole is up while its trigger is held and collapses 0.35 s after it
 > is let go. With both up, flying between them cancels their pulls: no turn, and a throw 30% faster than a single swing
-> through the exact middle; a little left of the middle turns you left, a little right turns you right. No assist
-> (`pairAssist` 0). The hole on the nose line (#2533, 2026-12-02) was dropped the next day: the hole is back on the pressed
+> through the exact middle. Later that day Yash asked for the pair to be the ACCURATE option: a pass about the middle now
+> flies straight (`pairStraighten` 0.9) and only one close by a hole bends; a lone hole still bends in full. The hole on the nose line (#2533, 2026-12-02) was dropped the next day: the hole is back on the pressed
 > side. Mechanics: `STOAT_DIPOLE.md` §1b "The pair".
 >
 > **2026-11-21 - THE SWING IS THE ONLY SLINGSHOT, FOR EVERY PILOT (Yash: "make sure all AI uses our latest slingshot
@@ -37,12 +37,20 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 | fly past it | within `swingReach` (55 u × Space) and with the hole ≥ 40° off the nose, it swings your heading toward itself (ω = v / d, ≤ 150°/s) until you have turned the angle the stick asks (15° away .. 52.5° at rest .. 90° toward), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
-| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. Left of the middle you turn left, right of it right, more the further off. The stick only flies the hull here |
+| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The stick only flies the hull here |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
 
 **Nobody else is moved.** An owned hole is skipped by `BlackHoleVesselPull` for every vessel: a vessel may not move an
 opposing vessel (`Docs/ELEMENTAL_ECONOMY.md` §9, LOCKED). Its owner's turn is flown by `StoatSlingExecutor.StepSwing` on
 the simulating machine; prisms feel the hole.
+
+**Steering at speed** (2026-12-03, Yash: "the faster the vessels move, the more controlled its orientation should be on
+the thumbsticks"). The warp runs the whole flight faster, and the stick's turn with it, so after a slingshot a normal
+thumb over-rotated the nose. The pathfinder now holds the stick's turn rate to what it is at cruise
+(`StoatSlingMath.SteerScale`, `steerSteadiness` 1): you still fly faster, the curve opens with the speed, and you stop
+overshooting. The swing's own turn is not affected. It is a person's thumb feel only, like the human-only "no nose lag":
+an AI's stick is exact, and steadied it flew Slingshot's corners far worse (`stoat_orbit_sim.py --swing`), so an AI keeps
+the warped turn.
 
 **Nothing is drawn** (2026-11-22): the reach ring, the dotted exit line and the fling ring are deleted for every pilot.
 The black hole's own look and the Charge ripple are the only things on screen; the HUD's Time card fills through the swing.
@@ -71,17 +79,18 @@ the replicated edges; the squeeze and the stick do not.
 | `swingReleaseSeconds` | 0.35 s | a hole collapses this long after its trigger is let go |
 | `pairSpeedBonus` | 0.25 | between two holes: the flight clock's extra over the swing's warp, × the share of their pull that cancels |
 | `pairFlingShare` | 0.3 | between two holes: the throw's clock over a single swing's, × the pull that cancelled, never past `speedCapShare` 1.6 |
-| `pairAssist` | **0** | off ("pure raw"). Above 0 the centre widens: a pass cancelling 1 − this or more flies straight with the full push |
+| `pairStraighten` / `pairFullBalance` / `pairPresenceReach` | 0.9 / 0.5 / 2 | the pair straightens the pass: with both holes up and within 2 × their reach, the turn is cut by up to 90%, in full once the weaker would pull at least half as hard as the stronger, fading smoothly to none beside one hole |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
+| `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
 
 Pure arithmetic in `StoatSlingMath` (`Hold01`, `Peak`, `AutopilotPress`, `SlingBoost`, `CappedKick`, `WarpCappedKick`,
 `MomentumWarp`, `AccretionBonus`, `SwingHole`, `SwingStarts`, `SwingAxis`, `SwingTurnDegrees`, `SwingRate`,
 `SwingAiLetsGo`, `OnSwingSide`; the pair: `SwingWants`, `SwingStep`, `PulledOut`, `PullScale`, `PairBalance01`,
-`PairPullDegrees`, `PairCancel01`, `PairClose01`, `PairPush01`, `PairFlingClock`, `PairCentre01`, `PairTurnScale`,
+`PairPullDegrees`, `PresenceBalance01`, `PairStraighten`, `PairCancel01`, `PairClose01`, `PairPush01`, `PairFlingClock`,
 `HoleCollapses`), held by `StoatSlingTests`.
 
 ## 2.1 The hull — `Stoat.fbx`, a model (2026-10-18; the procedural placeholder is kept until it is accepted)

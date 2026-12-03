@@ -95,6 +95,20 @@ namespace CosmicShore.Gameplay
             return 1f + (top - 1f) * (1f - age / seconds);
         }
 
+        /// <summary>
+        /// The share of the stick's turn rate the Stoat keeps at flight clock <paramref name="clock"/> (Yash, 2026-12-03: "the
+        /// faster the vessels move, the more controlled its orientation should be on the thumbsticks"). The warp runs the
+        /// whole flight faster, the stick's turn included, so a thumb that is fine at cruise over-rotates at a slingshot's
+        /// speed. clock^-<paramref name="steadiness"/>: 0 = the warp speeds the turn up as it always did; 1 = the stick turns
+        /// you the same degrees a second at any warp as at cruise (the path's curve opens with the speed); above 1, slower
+        /// still. Never below <paramref name="floor"/>; 1 at or below cruise.
+        /// </summary>
+        public static float SteerScale(float clock, float steadiness, float floor)
+        {
+            if (clock <= 1f || steadiness <= 0f) return 1f;
+            return Mathf.Clamp(Mathf.Pow(clock, -steadiness), Mathf.Clamp01(floor), 1f);
+        }
+
         /// <summary>Space-5 Accretion: <paramref name="captured"/> × <paramref name="perPrism"/>, clamped to 0..<paramref name="max"/>.</summary>
         public static float AccretionBonus(int captured, float perPrism, float max) =>
             Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
@@ -150,6 +164,11 @@ namespace CosmicShore.Gameplay
         /// <summary>One hole's part in a swing: what <see cref="SwingWants"/> and <see cref="SwingStep"/> read and advance.</summary>
         public struct SwingPull
         {
+            /// <summary>This hole is up (laid and not yet collapsed). An up hole near the hull straightens a pair pass
+            /// (<see cref="PresenceBalance01"/>) before it pulls.</summary>
+            public bool Up;
+            /// <summary>Its reach, world units (the swing starts inside it).</summary>
+            public float Reach;
             /// <summary>This hole is turning the hull (it was passed beside, inside its reach).</summary>
             public bool Pulling;
             /// <summary>Its turn axis, fixed when it started (<see cref="SwingAxis"/>).</summary>
@@ -196,17 +215,28 @@ namespace CosmicShore.Gameplay
         public static float PairCancel01(float netDegrees, float pulledDegrees) =>
             pulledDegrees > 1e-4f ? Mathf.Clamp01(1f - Mathf.Abs(netDegrees) / pulledDegrees) : 0f;
 
-        /// <summary>The ASSIST, off at 0 (Yash, 2026-12-03: "for now, let's try making it pure raw"). It widens the centre: a
-        /// cancelled share of 1 − <paramref name="assist01"/> or more counts as a full one. 0 returns the share unchanged.</summary>
-        public static float PairCentre01(float cancel01, float assist01) =>
-            Mathf.Clamp01(Mathf.Clamp01(cancel01) / (1f - Mathf.Clamp(assist01, 0f, 0.95f)));
-
-        /// <summary>What the assist scales the hull's turn by, so a pass inside the widened centre flies straight. 1 with the
-        /// assist at 0.</summary>
-        public static float PairTurnScale(float cancel01, float assist01)
+        /// <summary>How evenly two UP holes near the hull would pull it, 0..1: each counted once it is within
+        /// <paramref name="presenceReach"/> × its reach, pulling or not yet (so a hole laid a moment later still counts on the
+        /// approach). 0 with fewer than two.</summary>
+        public static float PresenceBalance01(in SwingPull a, in SwingPull b, float speed, float presenceReach)
         {
-            float c = Mathf.Clamp01(cancel01);
-            return assist01 <= 0f || c >= 0.9999f ? 1f : (1f - PairCentre01(c, assist01)) / (1f - c);
+            float pa = a.Up && a.Distance <= presenceReach * a.Reach ? SwingPullRate(speed, a.Distance) : 0f;
+            float pb = b.Up && b.Distance <= presenceReach * b.Reach ? SwingPullRate(speed, b.Distance) : 0f;
+            return PairBalance01(pa, pb);
+        }
+
+        /// <summary>
+        /// The share of the hull's turn a PAIR takes away, 0..<paramref name="straighten"/> (Yash, 2026-12-03: "passing through
+        /// them from an approximate middle position should always slingshot straight ... using one black hole should give a
+        /// more bending effect"). Smoothstep of <paramref name="balance01"/> over <paramref name="fullBalance"/>: between two
+        /// holes pulling about evenly the pass flies straight; close by one of them its bend comes back; one hole alone
+        /// (balance 0) is untouched. 0 straighten = the raw sum of the two pulls.
+        /// </summary>
+        public static float PairStraighten(float balance01, float straighten, float fullBalance)
+        {
+            if (straighten <= 0f) return 0f;
+            float x = fullBalance > 1e-4f ? Mathf.Clamp01(balance01 / fullBalance) : (balance01 > 0f ? 1f : 0f);
+            return Mathf.Clamp01(straighten) * x * x * (3f - 2f * x);
         }
 
         /// <summary>How close a pair pass was, 0..1: each hole's mean pull over the cap. A fast pass between two near holes pulls
@@ -214,10 +244,9 @@ namespace CosmicShore.Gameplay
         public static float PairClose01(float pulledDegrees, float seconds, float maxDegreesPerSecond) =>
             seconds > 1e-5f && maxDegreesPerSecond > 0f ? Mathf.Clamp01(0.5f * pulledDegrees / (maxDegreesPerSecond * seconds)) : 0f;
 
-        /// <summary>The forward push a pass has earned, 0..1: the cancelled share (with the assist's wider centre) × how close
-        /// it was. 0 for one hole.</summary>
-        public static float PairPush01(float cancel01, float close01, float assist01) =>
-            PairCentre01(cancel01, assist01) * Mathf.Clamp01(close01);
+        /// <summary>The forward push a pass has earned, 0..1: the cancelled share × how close it was. Read from the RAW pulls
+        /// (before the pair straightens the turn), so a clean line still earns more than a sloppy one. 0 for one hole.</summary>
+        public static float PairPush01(float cancel01, float close01) => Mathf.Clamp01(cancel01) * Mathf.Clamp01(close01);
 
         /// <summary>The flight clock a pass throws you at: the swing's <paramref name="clock"/> raised by
         /// <paramref name="flingShare"/> × the push, never past <paramref name="capShare"/> × it. One hole (push 0): the
@@ -244,13 +273,14 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// One frame of a swing. Each pulling hole turns the nose toward itself by its own share (ω = v / d, the strongest
-        /// capped at <paramref name="maxDegreesPerSecond"/>, <see cref="PullScale"/>), up to the angle it pulls for. Returns the
-        /// hull's turn this frame as axis × degrees: the sum. One hole: its step about its axis, exactly the single swing. Two
-        /// on opposite sides: they cancel on the middle line and the nearer wins off it. <paramref name="pulled"/> is the
-        /// degrees the holes spent (the sum of both steps), for <see cref="PairCancel01"/>.
+        /// capped at <paramref name="maxDegreesPerSecond"/>, <see cref="PullScale"/>), up to the angle it pulls for: that sum is
+        /// <paramref name="raw"/>. With two holes up and near, the turn is then cut by <see cref="PairStraighten"/> of how evenly
+        /// they would pull (<see cref="PresenceBalance01"/>). Returns the hull's turn this frame as axis × degrees. One hole:
+        /// its step about its axis, exactly the single swing. <paramref name="pulled"/> is the degrees the holes spent (the
+        /// sum of both steps), for <see cref="PairCancel01"/> with <paramref name="raw"/>.
         /// </summary>
-        public static Vector3 SwingStep(ref SwingPull a, ref SwingPull b, float speed, float maxDegreesPerSecond, float assist01,
-            float dt, out float pulled)
+        public static Vector3 SwingStep(ref SwingPull a, ref SwingPull b, float speed, float maxDegreesPerSecond, float straighten,
+            float fullBalance, float presenceReach, float dt, out float pulled, out Vector3 raw)
         {
             float pa = a.Pulling ? SwingPullRate(speed, a.Distance) : 0f;
             float pb = b.Pulling ? SwingPullRate(speed, b.Distance) : 0f;
@@ -260,8 +290,8 @@ namespace CosmicShore.Gameplay
             a.Turned += sa;
             b.Turned += sb;
             pulled = sa + sb;
-            var net = a.Axis * sa + b.Axis * sb;
-            if (assist01 > 0f && pulled > 1e-6f) net *= PairTurnScale(PairCancel01(net.magnitude, pulled), assist01);
+            raw = a.Axis * sa + b.Axis * sb;
+            var net = raw * (1f - PairStraighten(PresenceBalance01(a, b, speed, presenceReach), straighten, fullBalance));
             float cap = Mathf.Max(0f, maxDegreesPerSecond) * Mathf.Max(0f, dt);
             float turn = net.magnitude;
             return turn > cap && turn > 1e-8f ? net * (cap / turn) : net;

@@ -44,7 +44,9 @@ MonoBehaviour:
   swingReleaseSeconds: 0.35
   pairSpeedBonus: 0.25
   pairFlingShare: 0.3
-  pairAssist: 0
+  pairStraighten: 0.9
+  pairFullBalance: 0.5
+  pairPresenceReach: 2
   swingKickShare: 0
   aiSwingFaceDegrees: 8
   swingStartEvent:
@@ -65,6 +67,8 @@ MonoBehaviour:
   accretionMax: 0.4
   pressWarpShare: 0.5
   momentumSeconds: 6
+  steerSteadiness: 1
+  steerFloor: 0.3
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000

@@ -66,8 +66,17 @@ SWING_AHEAD, SWING_SIDE, SWING_REACH, SWING_CATCH, SWING_MIN, SWING_MAX, SWING_R
     150.0, 35.0, 70.0, 40.0, 15.0, 90.0, 200.0, 4.0
 # The pair (Yash, 2026-12-03: "if we press both LT and RT, then spawn two black holes"): a hole per trigger, up while it is
 # held (it collapses SWING_RELEASE s after the release, SWING_LIFE at most); each pulling hole turns the nose toward itself,
-# so between two the pulls cancel and the cancelled pull is paid as flight clock. No assist ("pure raw"): PAIR_ASSIST 0.
-SWING_RELEASE, PAIR_SPEED_BONUS, PAIR_FLING, PAIR_ASSIST, SPEED_CAP_SHARE = 0.35, 0.25, 0.3, 0.0, 1.6
+# so between two the pulls cancel and the cancelled pull is paid as flight clock.
+# STRAIGHTENED (Yash, 2026-12-03, later: "passing through them from an approximate middle position should always slingshot
+# straight ... using one black hole should give a more bending effect"): while both holes are up and near (within
+# PAIR_PRESENCE x their reach), the hull's turn is cut by PAIR_STRAIGHTEN x smoothstep(balance / PAIR_FULL_BALANCE), where
+# balance is how evenly the two would pull. One hole alone, or a pass beside one, keeps the full bend.
+SWING_RELEASE, PAIR_SPEED_BONUS, PAIR_FLING, SPEED_CAP_SHARE = 0.35, 0.25, 0.3, 1.6
+PAIR_STRAIGHTEN, PAIR_FULL_BALANCE, PAIR_PRESENCE = 0.9, 0.5, 2.0
+# Steering at speed (Yash, 2026-12-03: "the faster the vessels move, the more controlled its orientation should be"): the
+# stick's turn keeps clock^-STEER_STEADINESS of its rate (StoatSlingMath.SteerScale), never under STEER_FLOOR. A PERSON's
+# thumb only: every row here is an AI, which keeps the warped turn (steady 0); a row's "steady" shows what it would cost.
+STEER_STEADINESS, STEER_FLOOR = 1.0, 0.3
 # the turn a graze of the 30 u shell gives at 150 u/s: 0.5 -> 49, 0.75 -> 23, 0.9 -> 8 deg, head-on 180 (about (1 - line) x 100)
 TRAMP_TURN_SCALE, TRAMP_LINE_MIN, TRAMP_LINE_MAX = 140.0, 0.3, 0.92
 
@@ -141,6 +150,10 @@ def rotate_about(v, axis, rad):
 
 # ---- the pair's arithmetic (StoatSlingMath, the same names in snake case; angles in degrees as there)
 
+def steer_scale(clock, steadiness=STEER_STEADINESS, floor=STEER_FLOOR):
+    return 1.0 if clock <= 1 or steadiness <= 0 else min(1.0, max(min(1.0, max(0.0, floor)), clock ** -steadiness))
+
+
 def swing_pull_rate(speed, distance): return max(0.0, speed) / max(1.0, distance) * 180 / math.pi
 
 
@@ -156,18 +169,20 @@ def pair_pull_degrees(alone, lo, hi, balance): return alone + (0.5 * (lo + hi) -
 def pair_cancel(net, pulled): return min(1.0, max(0.0, 1 - abs(net) / pulled)) if pulled > 1e-4 else 0.0
 
 
-def pair_centre(cancel, assist): return min(1.0, max(0.0, min(1.0, max(0.0, cancel)) / (1 - min(0.95, max(0.0, assist)))))
+def smoothstep01(x):
+    x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 
 
-def pair_turn_scale(cancel, assist):
-    c = min(1.0, max(0.0, cancel))
-    return 1.0 if assist <= 0 or c >= 0.9999 else (1 - pair_centre(c, assist)) / (1 - c)
+def pair_straighten(balance, straighten=PAIR_STRAIGHTEN, full=PAIR_FULL_BALANCE):
+    """StoatSlingMath.PairStraighten: the share of the turn a pair takes away, 0..straighten."""
+    if straighten <= 0: return 0.0
+    return min(1.0, max(0.0, straighten)) * smoothstep01(balance / full if full > 1e-4 else (1.0 if balance > 0 else 0.0))
 
 
 def pair_close(pulled, seconds, cap): return min(1.0, max(0.0, 0.5 * pulled / (cap * seconds))) if seconds > 1e-5 and cap > 0 else 0.0
 
 
-def pair_push(cancel, close, assist): return pair_centre(cancel, assist) * min(1.0, max(0.0, close))
+def pair_push(cancel, close): return min(1.0, max(0.0, cancel)) * min(1.0, max(0.0, close))
 
 
 def pair_fling_clock(clock, push, share, cap_share):
@@ -178,19 +193,26 @@ def hole_collapses(held, since_release, release_s, age, max_s, pulling):
     return not pulling and (age >= max_s or (not held and since_release >= max(0.0, release_s)))
 
 
-def swing_step(pulls, speed, cap, assist, dt):
-    """StoatSlingMath.SwingStep: pulls = dicts (pulling, axis, d, want, turned). Returns (the hull's turn this frame as
-    axis x degrees, the degrees the holes spent)."""
-    rates = [swing_pull_rate(speed, h["d"]) if h["pulling"] else 0.0 for h in pulls]
+def presence_balance(holes, speed, presence=PAIR_PRESENCE):
+    """StoatSlingMath.PresenceBalance01: how evenly two UP holes near the hull (within presence x reach, pulling or not)
+    would pull it. 0 with fewer than two."""
+    r = [swing_pull_rate(speed, h["d"]) for h in holes if h["d"] <= presence * h.get("reach", SWING_REACH)] + [0.0, 0.0]
+    return pair_balance(r[0], r[1])
+
+
+def swing_step(holes, speed, cap, dt, straighten=PAIR_STRAIGHTEN, full=PAIR_FULL_BALANCE, presence=PAIR_PRESENCE):
+    """StoatSlingMath.SwingStep: holes = dicts (pulling, axis, d, reach, want, turned), every hole that is up. Returns (the
+    hull's turn this frame as axis x degrees, the degrees the holes spent, the raw turn before the pair straightened it)."""
+    rates = [swing_pull_rate(speed, h["d"]) if h["pulling"] else 0.0 for h in holes]
     scale = pull_scale(max(rates + [0.0]), cap) * max(0.0, dt)
-    net = [0.0, 0.0, 0.0]; pulled = 0.0
-    for h, r in zip(pulls, rates):
+    raw = [0.0, 0.0, 0.0]; pulled = 0.0
+    for h, r in zip(holes, rates):
         if not h["pulling"]: continue
         s = min(r * scale, max(0.0, h["want"] - h["turned"]))
-        h["turned"] += s; pulled += s; net = add(net, mul(h["axis"], s))
-    if assist > 0 and pulled > 1e-6: net = mul(net, pair_turn_scale(pair_cancel(norm(net), pulled), assist))
+        h["turned"] += s; pulled += s; raw = add(raw, mul(h["axis"], s))
+    net = mul(raw, 1 - pair_straighten(presence_balance(holes, speed, presence), straighten, full))
     top = max(0.0, cap) * max(0.0, dt); turn = norm(net)
-    return (mul(net, top / turn) if turn > top and turn > 1e-8 else net), pulled
+    return (mul(net, top / turn) if turn > top and turn > 1e-8 else net), pulled, raw
 
 
 def swing_wants(pulls, speed, alone, lo, hi):
@@ -205,13 +227,13 @@ def stick_degrees(stick_x, hole_x, lo, hi):
     return lo + (hi - lo) * (0.5 + 0.5 * max(-1.0, min(1.0, toward)))
 
 
-def pair_pass(offset=0.0, right_lag=0.0, left=True, right=True, assist=PAIR_ASSIST, stick_x=0.0, speed=150.0, reach=55.0,
+def pair_pass(offset=0.0, right_lag=0.0, left=True, right=True, straighten=PAIR_STRAIGHTEN, stick_x=0.0, speed=150.0, reach=55.0,
               rate=150.0, dt=1 / 240, clock=2.0):
     """StoatSlingTests.Fly: a hull flying +z from x = offset; LT's hole at (-SWING_SIDE, SWING_AHEAD), RT's at
     (+SWING_SIDE, SWING_AHEAD + right_lag) - laid that much later. Returns the yaw (deg, + right), the cancelled share, the
     forward push and the flight clock it is thrown at from a swing clock of `clock`."""
     holes = [h for h, on in (({"p": [-SWING_SIDE, 0.0, SWING_AHEAD]}, left), ({"p": [SWING_SIDE, 0.0, SWING_AHEAD + right_lag]}, right)) if on]
-    for h in holes: h.update(pulling=False, axis=[0.0, 1.0, 0.0], d=0.0, want=0.0, turned=0.0)
+    for h in holes: h.update(pulling=False, axis=[0.0, 1.0, 0.0], d=0.0, reach=reach, want=0.0, turned=0.0)
     pos, fwd = [offset, 0.0, 0.0], [0.0, 0.0, 1.0]
     net = [0.0, 0.0, 0.0]; pulled = seconds = 0.0; flung = False
     for _ in range(2400):
@@ -224,12 +246,12 @@ def pair_pass(offset=0.0, right_lag=0.0, left=True, right=True, assist=PAIR_ASSI
         if any(h["pulling"] for h in holes):
             swing_wants(holes, speed, alone, SWING_MIN, SWING_MAX)
             if any(h["pulling"] and h["turned"] >= h["want"] for h in holes): flung = True; break
-            step, spent = swing_step(holes, speed, rate, assist, dt)
+            step, spent, raw = swing_step(holes, speed, rate, dt, straighten)
             if norm(step) > 1e-9: fwd = unit(rotate_about(fwd, unit(step), math.radians(norm(step))))
-            net = add(net, step); pulled += spent; seconds += dt
+            net = add(net, raw); pulled += spent; seconds += dt
         pos = add(pos, mul(fwd, speed * dt))
     cancel = pair_cancel(norm(net), pulled)
-    push = pair_push(cancel, pair_close(pulled, seconds, rate), assist)
+    push = pair_push(cancel, pair_close(pulled, seconds, rate))
     return {"yaw": math.degrees(math.atan2(fwd[0], fwd[2])), "cancel": cancel, "push": push, "flung": flung,
             "clock": pair_fling_clock(clock, push, PAIR_FLING, SPEED_CAP_SHARE)}
 
@@ -447,7 +469,8 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
                         sides = (True, False) if row.get("warp_pair") and warp_press and not turn else (left,)
                         ahead_p = add(pos, mul(f, row.get("ahead", SWING_AHEAD)))
                         holes = [{"p": add(ahead_p, mul(right, -row.get("side", SWING_SIDE) if lft else row.get("side", SWING_SIDE))),
-                                  "pulling": False, "axis": [0.0, 1.0, 0.0], "d": 0.0, "want": 0.0, "turned": 0.0} for lft in sides]
+                                  "pulling": False, "axis": [0.0, 1.0, 0.0], "d": 0.0, "reach": row.get("reach", SWING_REACH), "want": 0.0, "turned": 0.0}
+                                 for lft in sides]
                     if tramp:
                         tramp_c = tramp_centre(pos, f, right, left, omega if row.get("predict") else None, CRUISE * clock,
                                                t_line, t_r, t_ahead)
@@ -525,12 +548,12 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
                 else:
                     done = any(h["turned"] >= h["want"] for h in pulling)
                 if not done and all(h["d"] <= 2 * reach for h in pulling):
-                    step, spent = swing_step(pulling, v, cap_deg, PAIR_ASSIST, dt)
+                    step, spent, raw = swing_step(holes, v, cap_deg, dt)
                     if norm(step) > 1e-9:
                         axis, rad_step = unit(step), math.radians(norm(step))
                         fwd = unit(rotate_about(fwd, axis, rad_step)); cmd = rotate_about(cmd, axis, rad_step)
-                    pass_net = add(pass_net, step); pass_pulled += spent; pass_s += dt
-                    pair_now = pair_push(pair_cancel(norm(pass_net), pass_pulled), pair_close(pass_pulled, pass_s, cap_deg), PAIR_ASSIST)
+                    pass_net = add(pass_net, raw); pass_pulled += spent; pass_s += dt
+                    pair_now = pair_push(pair_cancel(norm(pass_net), pass_pulled), pair_close(pass_pulled, pass_s, cap_deg))
                 else:
                     # StoatSlingExecutor.Fling: swingKickShare of the old kick (0 since 2026-11-19: one slingshot, the swing's
                     # warp), the momentum raised by the pull that cancelled (StoatSlingMath.PairFlingClock)
@@ -599,7 +622,8 @@ def race(gates, row, laps=LAPS, warp=True, T=300.0, dt=1 / 60, orrery=None, nose
         else:
             judge, want = fwd, steer
         s = ai_stick(ang(judge, want))
-        fwd, cmd = L.turn_with_lag(fwd, cmd, want, math.radians(TURN * s) * dtf, dtf, True)
+        # StoatPathfinderExecutor writes ExternalTurnRateMultiplier = SteerScale(clock) with the clock
+        fwd, cmd = L.turn_with_lag(fwd, cmd, want, math.radians(TURN * s) * dtf * steer_scale(clock, row.get("steady", 0.0)), dtf, True)
         shift = [0.0, 0.0, 0.0]
         if kick is not None:
             age = (t - kick[2]) / BOOST_SECONDS
@@ -757,15 +781,17 @@ def self_test():
     if abs(pair_pass(right=False, stick_x=-1.0)["yaw"] + 90) > 1: bad.append("the stick no longer picks a single swing's angle")
     if abs(mid["yaw"]) > 0.05 or abs(mid["push"] - 1) > 0.02 or abs(mid["clock"] - 2.6) > 0.02: bad.append(f"the middle: {mid}")
     if abs(pair_pass(stick_x=1.0)["yaw"]) > 0.05: bad.append("the stick turned a pass through the middle")
-    if not (pair_pass(-5.0)["yaw"] < -1 and pair_pass(5.0)["yaw"] > 1 and 0.05 < pair_pass(0.5)["yaw"] < 3): bad.append("off the middle")
+    if not (-1.5 < pair_pass(-5.0)["yaw"] < 0 < pair_pass(5.0)["yaw"] < 1.5 and abs(pair_pass(12.0)["yaw"]) < 3
+            and pair_pass(-20.0)["yaw"] < -10 and abs(abs(pair_pass(-5.0, straighten=0.0)["yaw"]) - 11.5) < 0.5): bad.append("the pair does not fly straight about the middle")
     sweep = [pair_pass(float(x)) for x in range(-16, 16)]
-    if any(not 0 < b["yaw"] - a["yaw"] < 12 or abs(b["push"] - a["push"]) >= 0.25 for a, b in zip(sweep, sweep[1:])):
+    if any(not 0 < b["yaw"] - a["yaw"] < 3 or abs(b["push"] - a["push"]) >= 0.1 for a, b in zip(sweep, sweep[1:])):
         bad.append("the pair is not continuous across the middle: " + " ".join(f"{s['yaw']:.1f}" for s in sweep))
     if not mid["push"] > pair_pass(4.0)["push"] > pair_pass(10.0)["push"]: bad.append("the push does not fall off the middle")
     late, later = pair_pass(right_lag=20.0), pair_pass(right_lag=40.0)
-    if not (later["push"] < late["push"] < mid["push"] - 0.05 and later["yaw"] < late["yaw"] < -1 and pair_pass(right_lag=-20.0)["yaw"] > 1):
+    if not (abs(late["yaw"]) < 4 and abs(later["yaw"]) < 6 and late["yaw"] < 0 < pair_pass(right_lag=-20.0)["yaw"]
+            and abs(pair_pass(right_lag=20.0, straighten=0.0)["yaw"]) > 35 and later["push"] < late["push"] < mid["push"] - 0.2):
         bad.append(f"holes laid at different moments: {late} {later}")
-    if not abs(pair_pass(3.0, assist=0.3)["yaw"]) < abs(pair_pass(3.0)["yaw"]): bad.append("the assist does not widen the centre")
+    if abs(pair_straighten(0.25) - 0.45) > 1e-9 or pair_straighten(0.0) != 0 or pair_straighten(1.0, 0.0) != 0: bad.append("pair_straighten")
     if hole_collapses(True, 0, SWING_RELEASE, 2, SWING_LIFE, False) or hole_collapses(False, 0.2, SWING_RELEASE, 1, SWING_LIFE, False) \
             or not hole_collapses(False, SWING_RELEASE, SWING_RELEASE, 1, SWING_LIFE, False) or not hole_collapses(True, 0, SWING_RELEASE, SWING_LIFE, SWING_LIFE, False) \
             or hole_collapses(False, 5, SWING_RELEASE, 9, SWING_LIFE, True): bad.append("a hole's life")
@@ -774,6 +800,9 @@ def self_test():
     one, two = race(wide, swing_row, laps=1), race(wide, dict(swing_row, warp_pair=True), laps=1)
     if one["pair_flings"] != 0 or two["pair_flings"] == 0 or not (two["time"] and one["time"] and two["time"] < one["time"]):
         bad.append(f"the AI's pair on a straight: one side {one}, both {two}")
+    # steering at speed: 1 at cruise, the cruise rate in real time at steadiness 1, never under the floor, off at 0
+    if steer_scale(1.0) != 1.0 or abs(steer_scale(2.5) - 0.4) > 1e-9 or steer_scale(2.5, 0.0) != 1.0 or steer_scale(9.0, 2.0) != STEER_FLOOR:
+        bad.append("steer_scale")
     print("stoat_orbit_sim self-test:", "FAIL " + "; ".join(bad) if bad else "ok")
     return 1 if bad else 0
 
@@ -800,13 +829,14 @@ if __name__ == "__main__":
         if lead is not None: print(fmt(f"  + nose lead {lead.gain:g}", scored(lead)))
         return s
     if a.pair:
-        print("a pass at 150 u/s, LT's hole at (-35, 150), RT's at (+35, 150 + lag); swing clock 2.0; no assist")
+        print(f"a pass at 150 u/s, LT's hole at (-35, 150), RT's at (+35, 150 + lag); swing clock 2.0; straighten {PAIR_STRAIGHTEN} (raw in brackets)")
         print(f"  LT alone: {pair_pass(right=False)['yaw']:+.1f} deg   RT alone: {pair_pass(left=False)['yaw']:+.1f} deg   clock 2.00")
         for lag in (0.0, 20.0, 40.0):
             print(f"  RT's hole laid {lag:.0f} u later:")
             for x in (-20, -15, -10, -5, -2, -1, 0, 1, 2, 5, 10, 15, 20):
                 s = pair_pass(float(x), right_lag=lag)
-                print(f"    x {x:+3d} u: turn {s['yaw']:+6.1f} deg  cancelled {s['cancel']:4.0%}  forward push {s['push']:4.0%}  clock {s['clock']:.2f}")
+                r = pair_pass(float(x), right_lag=lag, straighten=0.0)
+                print(f"    x {x:+3d} u: turn {s['yaw']:+6.1f} deg ({r['yaw']:+6.1f})  cancelled {s['cancel']:4.0%}  forward push {s['push']:4.0%}  clock {s['clock']:.2f}")
         sys.exit(0)
     if a.swing:
         print(line("floor: no press, cruise only", score(HULL_ROW, seeds=a.seeds, warp=False)))
@@ -820,6 +850,8 @@ if __name__ == "__main__":
                                                                           min_turn=20.0, swing_kick=0.0), seeds=a.seeds, dt=1 / 60)), flush=True)
         print(line("SWING rate 150 reach 55, turn>=20, hold 1", score(dict(SHIPPED_ROW, aimed=False, swing=True, rate=150.0, reach=55.0,
                                                                            min_turn=20.0), seeds=a.seeds, dt=1 / 60)), flush=True)
+        print(line("  if the AI were steadied too (steady 1), trained rows",
+                   score(dict(trained, swing_kick=0.0, steady=STEER_STEADINESS), seeds=a.seeds, dt=1 / 60)), flush=True)
         print(line("  + the AI's pair on warp presses, trained rows", score(dict(trained, swing_kick=0.0, warp_pair=True), seeds=a.seeds, dt=1 / 60)), flush=True)
         if not a.swing_grid:
             sys.exit(0)
