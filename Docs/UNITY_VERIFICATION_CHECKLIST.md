@@ -65,6 +65,28 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The host can remove every AI; a mode that needs an opponent holds Start (`claude/remove-every-ai`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT PLAYED
+
+A solo host could not remove the last AI on the 63 listed cards that open with two seats: the floor was
+`min(MinPlayersAllowed, max(2, MinDomainsAllowed))`. `SO_ArcadeGame.FewestSeats` is now 1, so the floor is the party's
+humans; every card still opens with its `MinPlayersAllowed` seats. The one-team rule that holds Start
+(`ArcadeGameConfigureModal.NeedsTwoTeams`) grew from Maelstrom and Riposte to the 26 modes that cannot end with one
+team: Maelstrom, Joust and the 24 modes on `CombatPointTurnMonitorBase` (the vessel-vs-vessel score, no clock). Before
+this, two humans on one team in Dog Fight already started a match that never ends. The other half of the report (AIs
+past the fourth seat had no ✕) was fixed by #2530: the Arcade and Arena lineups have nine pedestals now.
+**Proven without the editor:** Assembly-CSharp and Assembly-CSharp-Editor compiled with Unity 6000.3.17f1's Roslyn
+against B:'s `.rsp` (0 errors, the same as the unchanged branch). `OneTeamStartRuleTests`' pure cases (18) pass under
+Unity's Mono through a reflection runner; against the old game code 5 of them fail (negative control). A script
+reading every listed card's scene found 25 modes on an opponent-only end condition, all on the list. **Not run:** the
+scene test `EveryModeThatEndsOnlyAgainstAnOpponent_HoldsAOneTeamStart` and the `ArenaSeatingTests` seat cases (they
+need the AssetDatabase), `unity recompile`, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `OneTeamStartRuleTests` and `ArenaSeatingTests` pass.
+- [ ] Solo, Breakwater (opens with you + 1 AI): the AI's ✕ removes it, the lineup shows you alone, Start is on, the race starts and ends at the finish.
+- [ ] Solo, Dog Fight: remove the AI. Start goes off with "Put a pilot on a second team to start."; Add AI on the other team turns it back on.
+- [ ] Solo, Spearline (opens with 4): remove all three AIs one by one; Start stays on; the match plays and ends.
+- [ ] With a guest: the guest's lineup follows each removal; a guest has no ✕.
+- [ ] A weekly challenge still has no ✕ (its seats are pinned).
+
 ### 🔴 Meerkat: riding shows the universe through gently bent space-time; the aim reticle at half alpha (`meerkat/tunnel-spacetime-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
 **What landed:** `Docs/Shaders/WORMHOLE_SHADERS.md` §21 and §22. The inside of a Soliton Tunnel replaces the aquarium
@@ -29394,3 +29416,16 @@ compiled or played in Unity. Docs/Compute/README.md section 21.
 - [ ] Press Play by hand with analytics consent granted: no Froglet Analytics event has `session_class` (the queue file `froglet_analytics_queue.json` under persistentDataPath, or the console's live events).
 - [ ] FrogletTools > Build > Mode Smoke Test > Run Quick Set: the run's events carry `session_class: ai-test`, and a Play pressed by hand afterwards carries none.
 - [ ] AI Training window, Learn with no human seat: the events carry `session_class: ai-test`; Learn with "human plays" carries none.
+
+## Slingshot: the gravity field's box pass in Burst (2026-12-03, claude/slingshot-perf-e60dbc)
+
+Yash: Slingshot drops under 80 fps. His 12-03 capture put every spike in `BlackHole.GravityField.BoxContacts` (p95
+16.4 ms, max 31.9). `PrismBoxPass` keeps the rule and runs it in Burst. Verified: Roslyn compile of
+Assembly-CSharp and Assembly-CSharp-Editor (0 errors); EditMode `PrismBoxPassTests` 4/4 in a batchmode editor on
+another checkout (same contacts as the old loop; 3-102x faster a pass). Not run: Play, a race capture.
+- [ ] Settings: raise the frame cap above 75 (it is 75 with VSync on in this editor; the monitor is 143 Hz) and set
+  the editor's code optimization to Release, then play Slingshot I4 to the end with the Stoat's holes full of trail.
+- [ ] The auto-capture: `BlackHole.GravityField.BoxContacts` p95 about 1 ms or less (was 16.4 in Debug, 2.35 in
+  Release), `PrismBoxPass.Candidates / .Boxes / .Narrow` named under it; p95 frame under 12.5 ms (80 fps).
+- [ ] Prisms in a hole still collide and are eaten the same (a body running into a trail prism takes it into the
+  hole; shielded ones bounce), Toybox Stoat and Regatta too.
