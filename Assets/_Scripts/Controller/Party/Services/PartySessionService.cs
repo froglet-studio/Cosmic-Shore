@@ -173,6 +173,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            += OnSessionPlayerJoined;
             session.PlayerHasLeft           += OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
+            session.Changed                 += LobbyReadPacer.NoteSdkSessionChanged;   // B54: the SDK may have just read it
         }
 
         internal void Detach(ISession session)
@@ -181,6 +182,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            -= OnSessionPlayerJoined;
             session.PlayerHasLeft           -= OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
+            session.Changed                 -= LobbyReadPacer.NoteSdkSessionChanged;
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -250,7 +252,8 @@ namespace CosmicShore.Gameplay
                     },
                 }.WithRelayNetwork(r);
                 return _policy.ExecuteAsync("party:create",
-                    async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread());
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread()));
             }, "party:create");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
             RelayRegionPreference.MarkHostedSession(region);
@@ -284,10 +287,19 @@ namespace CosmicShore.Gameplay
             // Through StaleLobbyMembership: a failed join (most often a Relay allocation that died with a frozen
             // host, "join code not found") left us listed in the lobby, and every later join into it was refused
             // "already a member" (the four-player test of 2026-10-30). Now a failure removes us, and a stale
-            // membership is cleared and the join made once more.
+            // membership is cleared and the join made again (up to twice, B40 again 2026-12-03).
+            // Under a time limit (B51): the SDK's join can stay pending for good - three simultaneous joins did, for
+            // 5.5 minutes, with the host already listing all three. At the limit the join fails like any other
+            // (UgsCallTimedOutException, not retried), StaleLobbyMembership removes us from the lobby the SDK did
+            // join, and the caller's recovery returns the pilot to a solo party.
+            string joinKey     = $"party:join:{sessionId}";
+            int    joinLimitMs = Math.Max(0, _policy.Settings.joinTimeoutSeconds) * 1000;
             var session = await StaleLobbyMembership.JoinAsync(_policy, sessionId,
-                () => _policy.ExecuteAsync($"party:join:{sessionId}",
-                    async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
+                () => _policy.ExecuteAsync(joinKey,
+                    () => _policy.WithDeadlineAsync(joinKey,
+                        () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                            async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
+                        joinLimitMs, LeaveLateJoin)),
                 leaveOnFailure: true, tag: "PartySessionService");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
             // Launch blocker 6: a party session made by a build that speaks another Netcode protocol (or by an old build
@@ -298,6 +310,25 @@ namespace CosmicShore.Gameplay
             ActiveSession = session;
             Attach(ActiveSession);
             CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Joined party session {ActiveSession.Id}.");
+        }
+
+        /// <summary>
+        /// A join given up at its time limit answered after all: nobody holds this session, so leave it.
+        /// </summary>
+        private void LeaveLateJoin(ISession late)
+        {
+            if (late == null || ReferenceEquals(late, ActiveSession)) return;
+            CSDebug.LogWarning($"[PartySessionService] A join given up at its time limit finished late (session {late.Id}) - leaving it.");
+            LeaveQuietlyAsync(late).Forget();
+        }
+
+        private static async UniTaskVoid LeaveQuietlyAsync(ISession session)
+        {
+            try { await session.LeaveAsync().AsMainThread(); }
+            catch (Exception e)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leaving the late session did not go through ({e.GetType().Name}): {e.Message}");
+            }
         }
 
         /// <summary>
@@ -346,10 +377,11 @@ namespace CosmicShore.Gameplay
         {
             if (ActiveSession == null) return;
             var session = ActiveSession;
+            bool wasHost = session.IsHost;
             ClearSession();
             try
             {
-                if (session.IsHost)
+                if (wasHost)
                     await session.AsHost().DeleteAsync().AsMainThread();
                 else
                     await session.LeaveAsync().AsMainThread();
@@ -359,6 +391,14 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leave error (session already gone?): {e.Message}");
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] NetDiag: class={CosmicShore.Utility.NetworkDiagnostics.ClassifyException(e)} | {CosmicShore.Utility.NetworkDiagnostics.GetSnapshot()}");
+                // A client whose leave failed may still be listed in that party's lobby, and its next join there would
+                // be refused "already a member" (B40: Will's join 44 s after leaving Caleb's party, 2026-12-02). Remove
+                // ourselves now; a 404 (not listed, or the lobby is gone) is swallowed. One request, only on a failed leave.
+                if (!wasHost)
+                {
+                    bool removed = await StaleLobbyMembership.TryRemoveSelfAsync(_policy, session.Id, "PartySessionService");
+                    NetSessionRecorder.Mark("staleMembership", $"PartySessionService: client leave failed, removed={removed}");
+                }
             }
         }
 

@@ -30,6 +30,7 @@
     economy: { title: "Economy", build: true, days: DAYS },
     social: { title: "Social", build: true, days: DAYS },
     errors: { title: "Errors", build: true, days: DAYS, play: false, era: true, device: true },
+    signins: { title: "Sign-ins", build: true, days: DAYS, play: false, era: true, device: true },
     health: { title: "Data health", build: false, days: [14, 30, 90] },
     ask: { title: "Ask Claude", build: false, days: null },
     query: { title: "Query Studio", build: true, days: DAYS, play: true, era: true, admin: true },
@@ -73,7 +74,18 @@
     "How many players came back the day after their first match, by play type?",
   ];
 
-  const state = { page: "overview", build: "release", days: 90, healthDays: 30, play: "all", era: "", device: "all", ask: null, asking: false,
+  // The game switch (Shombith, 2026-12-03): the server keeps Cosmic Shore and Tumult apart, and every read names its
+  // game (?game=, none is Cosmic Shore). /v1/me lists the games. The pages that read Cosmic Shore's own events (matches,
+  // play types, balance, quits, FTUE, economy, social) are hidden for another game, as are the Play filter and the
+  // builds it never sends.
+  const PRIMARY_GAME = "cosmic-shore";
+  const GAME_STORE = "froglet-analytics-game";
+  const COSMIC_SHORE_ONLY = ["playtypes", "matches", "balance", "quits", "ftue", "economy", "social"];
+  const OTHER_GAME_BUILDS = ["all", "release", "development"];
+  const otherGame = () => state.game !== PRIMARY_GAME;
+  const gameName = (id) => ((state.games || []).find((g) => g.id === id) || { name: id }).name;
+
+  const state = { game: PRIMARY_GAME, games: [], page: "overview", build: "release", days: 90, healthDays: 30, play: "all", era: "", device: "all", ask: null, asking: false,
                   profiles: false, admin: false, me: "", person: null, eras: null, milestones: [], unfiltered: [], presets: [] };
   let countryNames = null;
   try { countryNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
@@ -153,6 +165,7 @@
 
   async function api(path, body, method) {
     if (SNAPSHOT) return snapshotAnswer(path, body, method);
+    if (otherGame() && path !== "/v1/me") path += (path.includes("?") ? "&" : "?") + "game=" + encodeURIComponent(state.game);
     const verb = method || (body ? "POST" : "GET");
     const res = await fetch(API + path, {
       method: verb,
@@ -803,7 +816,9 @@
     "overview.setups.series": "Match setups over time",
     "sessions.active": "Daily, weekly and monthly players", "sessions.per_day": "Sessions per day", "sessions.length": "Session length",
     "balance.split": "Score, placement and wins", "balance.difficulty": "Won against each AI difficulty", "balance.grid": "Intensity by AI difficulty",
-    "quits.split": "Quit rate", "quits.series": "Quits over time", "errors.split": "Errors by", "social.invites": "Invite funnel",
+    "quits.split": "Quit rate", "quits.series": "Quits over time", "errors.split": "Errors by", "signins.per_day": "Sign-ins per day",
+    "signins.accounts": "Guest and username accounts", "signins.provider": "Identity provider", "signins.where": "Sign-ins by",
+    "signins.players": "Every player by", "social.invites": "Invite funnel",
   };
   const chartTitle = (id) => CHART_TITLES[id] || String(id || "").replace(/[._]/g, " ");
   const presetable = (cfg) => !cfg.compact && cfg.views !== false && !/^(profile|dash|query)\./.test(cfg.id) && !(state.page === "players" && state.person);
@@ -2465,6 +2480,63 @@
     ];
   }
 
+  // Sign-ins (Shombith, 2026-12-02): GET /v1/signins. signed_in by identity provider, account type, device and
+  // country; every player of the range by device and country. Counts only.
+  const ACCOUNT_LABEL = { guest: "Guest", username: "Username", platform: "Platform account", browser: "Browser (no account)",
+                          account: "Account", not_recorded: "Not recorded", unknown: "Not sent" };
+  const PROVIDER_LABEL = { anonymous: "Anonymous (guest)", username: "Username and password", steam: "Steam",
+                           apple_game_center: "Game Center", google_play_games: "Google Play Games", none: "None (browser)",
+                           guest: "Guest", google: "Google", discord: "Discord", email: "Email code", other: "Other", unknown: "Not sent" };
+  const HOW_LABEL = { launch: "At launch", switch: "Switched account", session: "Page opened signed in", new_guest: "New guest",
+                      signed_in: "Signed in", linked: "Linked to a guest", unknown: "Not sent" };
+  async function signinsPage() {
+    const d = await api(`/v1/signins?${filterQuery()}`);
+    setUpdated(d.built_ms);
+    state.unfiltered = d.unfiltered || [];
+    if (d.empty) return [empty(NOTHING_YET)];
+    const t = d.tiles || {}, first = (d.history || {}).first_signin_day;
+    const none = "No sign-ins in this range: builds from 2 Dec send signed_in.";
+    const where = [["by_device", "Device"], ["by_country", "Country"], ["by_how", "How"], ["by_platform", "Platform"], ["by_build", "Build"]];
+    return [
+      tileRow([
+        ["Sign-ins", fmt(t.sign_ins), rangeLabel(), t.sign_ins > 0],
+        ["Players signed in", fmt(t.players_signed_in), "each once"],
+        ["Guest share", pct(t.guest_pct), "of guest and account players"],
+        ["Account share", pct(t.account_pct), "username or platform"],
+        ["Every player", fmt(t.players), "any event in range"],
+      ]),
+      sinceLine(first, "Sign-ins"),
+      chartPanel({ id: "signins.per_day", title: "Sign-ins per day", note: "by kind of account", forms: ["bars", "line", "table"],
+        defaults: { form: "bars" }, emptyText: none,
+        load: staticLoad(() => {
+          const rows = fromFirst(d.per_day || [], first), keys = d.kinds || [], v = new Map();
+          for (const r of rows) for (const k of keys) v.set(String(r.day) + SEP + k, r[k]);
+          return makeFrame({ time: true, xs: rows.map((r) => r.day), keys, v, kind: "count", label: (k) => ACCOUNT_LABEL[k] || k });
+        }) }),
+      h("div", { class: "grid2" },
+        chartPanel({ id: "signins.accounts", title: "Guest and username accounts", note: "players, each once; Not recorded: no sign-in sent",
+          forms: ["bars", "pie", "table"], defaults: { form: "bars" }, emptyText: "Nobody in this range.",
+          load: staticLoad(() => catFrame(d.account_split || [], "key", "players", { kname: "Account", vname: "Players", label: (k) => ACCOUNT_LABEL[k] || k })) }),
+        chartPanel({ id: "signins.provider", title: "Identity provider", measures: [["sign_ins", "Sign-ins"], ["players", "Players"]],
+          forms: ["bars", "pie", "table"], emptyText: none,
+          load: staticLoad(({ measure }) => catFrame(d.by_provider || [], "key", measure,
+            { kname: "Provider", vname: measure === "players" ? "Players" : "Sign-ins", label: (k) => PROVIDER_LABEL[k] || k })) })),
+      chartPanel({ id: "signins.where", title: "Sign-ins by", measureLabel: "By", measures: where, forms: ["bars", "pie", "table"],
+        emptyText: none,
+        load: staticLoad(({ measure }) => catFrame(d[measure] || [], "key", "sign_ins", {
+          by: measure === "by_country" ? "country" : undefined, kname: (where.find((x) => x[0] === measure) || [, ""])[1], vname: "Sign-ins",
+          label: measure === "by_device" ? deviceLabel : measure === "by_build" ? buildLabel : measure === "by_how" ? (k) => HOW_LABEL[k] || k : null,
+          colours: measure === "by_build" ? BUILD_COLOURS : null })) }),
+      chartPanel({ id: "signins.players", title: "Every player by", note: "any event in range, so from before sign-ins were sent", measureLabel: "By",
+        measures: [["players_by_device", "Device"], ["players_by_country", "Country"]], forms: ["bars", "pie", "table"],
+        emptyText: "Nobody in this range.",
+        load: staticLoad(({ measure }) => catFrame(d[measure] || [], "key", "players", {
+          by: measure === "players_by_country" ? "country" : undefined, kname: measure === "players_by_country" ? "Country" : "Device",
+          vname: "Players", label: measure === "players_by_device" ? deviceLabel : null })) }),
+      howCounted(notesBlock(d.notes)),
+    ];
+  }
+
   // Invites, on the Social page: GET /v1/invites (attribution is worked out on the server; only counts arrive).
   async function invitesSection() {
     let v;
@@ -3062,23 +3134,52 @@
     box.replaceChildren(h("label", { class: "era-lab", for: "device-select" }, "Device"), sel);
   }
 
+  // The game switch: Cosmic Shore / Tumult, shown when the server keeps more than one game.
+  function gameSwitch() {
+    const box = $("seg-game");
+    box.hidden = (state.games || []).length < 2;
+    if (box.hidden) return;
+    segment(box, state.games.map((g) => [g.id, g.name]), state.game, pickGame);
+    for (const b of box.querySelectorAll("button")) {
+      const g = state.games.find((x) => x.name === b.textContent);
+      if (g && !g.ready) b.title = `${g.name}'s data is not open on the server yet`;
+    }
+  }
+
+  async function pickGame(game) {
+    if (game === state.game) return;
+    state.game = game;
+    store.set(GAME_STORE, game);
+    getCache.clear();
+    state.era = ""; state.eras = null; state.milestones = []; state.person = null; state.play = "all";
+    if (otherGame() && !OTHER_GAME_BUILDS.includes(state.build)) state.build = "release";
+    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) { location.hash = "#overview"; return; }
+    await loadEras();
+    await loadPresets();
+    render();
+  }
+
   const PAGE_FNS = () => ({ overview, players, cohorts, eras: erasPage, playtypes: playtypesPage, retention, matches, health,
     ftue: ftuePage, economy: economyPage, social: socialPage, query: queryPage, dashboards: dashboardsPage,
-    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, ...EXTRA_PAGES });
+    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, ...EXTRA_PAGES });
   const EXTRA_PAGES = {};                              // pages in their own file register here (FA_CONSOLE.register)
 
   let renderTicket = 0, shownView = null;
   async function render() {
     const ticket = ++renderTicket;
+    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) state.page = "overview";
     const meta = PAGES[state.page];
-    document.title = `${meta.title} · Froglet Analytics`;
+    document.title = `${meta.title} · ${state.games.length > 1 ? gameName(state.game) + " · " : ""}Froglet Analytics`;
     $("page-title").textContent = state.page === "players" && state.person ? "Player profile" : meta.title;
     const era = state.era && meta.era && eraById(state.era);
-    const eyebrow = [meta.admin ? "admin" : null, meta.build ? `${state.build} builds` : null,
+    const eyebrow = [state.games.length > 1 ? gameName(state.game) : null, meta.admin ? "admin" : null, meta.build ? `${state.build} builds` : null,
       meta.days ? (era ? era.name : `last ${state.page === "health" ? state.healthDays : state.days} days`) : null,
       meta.play && state.play !== "all" ? GROUP_LABEL[state.play] : null,
       meta.device && state.device !== "all" ? deviceFilterLabel(state.device) : null].filter(Boolean);
     $("eyebrow").textContent = eyebrow.length ? eyebrow.join(" · ") : "Froglet Analytics";
+    gameSwitch();
+    for (const a of document.querySelectorAll(".nav")) a.hidden = otherGame() && COSMIC_SHORE_ONLY.includes(a.dataset.page);
+    for (const g of document.querySelectorAll(".nav-group")) if (g.id !== "admin-nav") g.hidden = ![...g.querySelectorAll(".nav")].some((a) => !a.hidden);
     for (const a of document.querySelectorAll(".nav")) {
       if (a.dataset.page === state.page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -3091,8 +3192,8 @@
     deviceFilter(meta);
     $("seg-build").hidden = !meta.build;
     $("seg-days").hidden = !meta.days;
-    $("seg-play").hidden = !meta.play;
-    segment($("seg-build"), BUILDS, state.build, (b) => { state.build = b; getCache.clear(); render(); });
+    $("seg-play").hidden = !meta.play || otherGame();
+    segment($("seg-build"), otherGame() ? BUILDS.filter(([b]) => OTHER_GAME_BUILDS.includes(b)) : BUILDS, state.build, (b) => { state.build = b; getCache.clear(); render(); });
     if (meta.days && era) {
       // an era REPLACES the range: show its dates where the range was, and a way back to the range
       $("seg-days").replaceChildren(h("span", { class: "era-dates num", title: "The era sets the dates; pick All time in Era to use the range again" },
@@ -3104,7 +3205,7 @@
         if (state.page === "health") state.healthDays = d; else state.days = d; getCache.clear(); render();
       });
     }
-    if (meta.play) segment($("seg-play"), PLAYS, state.play, (p) => { state.play = p; getCache.clear(); render(); });
+    if (meta.play && !otherGame()) segment($("seg-play"), PLAYS, state.play, (p) => { state.play = p; getCache.clear(); render(); });
     $("filters").hidden = ["seg-era", "seg-build", "seg-days", "seg-play", "seg-device"].every((id) => $(id).hidden);
     if (["ask", "erasure", "eras", "query", "dashboards"].includes(state.page)) setUpdated(null);
     const page = $("page");
@@ -3207,6 +3308,9 @@
       state.profiles = !!me.profiles;
       state.admin = !!me.admin;
       state.me = me.name || "";
+      state.games = me.games || [];
+      const saved = store.get(GAME_STORE, PRIMARY_GAME);
+      state.game = state.games.some((g) => g.id === saved) ? saved : PRIMARY_GAME;
       // Say the key's kind in words: a read key that happens to be named "admin" once read as an admin (2026-11-06).
       $("who-name").textContent = `${me.name} · ${me.admin ? "admin key" : me.profiles ? "read key, profiles" : "read key"}`;
     } catch (e) {}

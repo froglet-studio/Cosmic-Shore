@@ -200,3 +200,18 @@ fun card.
 | Vessel | Game | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun (est.) | Floor |
 |---|---|---|---|---|---|---|---|---|---|
 | Sparrow | Breakwater (50) | **7** (was 6) | 6 | 7 | **6** (was 4) | **6** (was 4) | 7 | **6.5** est. (was 5.7) | 6 Flow/Feedback/Rivals |
+
+## 2026-12-01: Breakwater, the ladder (elemental loop step 2, on paper)
+
+The 2026-11-23 Ladder score (7) was written before the ruins and barriers landed on I4 alone. Re-read with them, I2
+and I3 added nothing to shoot or steer round and I3 to I4 went from no barriers to seven of six kinds: Ladder 5, the
+floor. The barriers now come down the ladder (I2 curtains on every second bare leg, I3 the three kinds that stand
+still, I4 unchanged; `BREAKWATER.md` "The ladder, second pass"). Not compiled in Unity and not flown.
+
+| Vessel | Game | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun (est.) | Floor |
+|---|---|---|---|---|---|---|---|---|---|
+| Sparrow | Breakwater (50) | 7 | 6 | **7** (5 as re-read) | 6 | 6 | 7 | **6.5** est. | 6 Flow/Feedback/Rivals |
+
+The Sparrow's other three games were scored the same day in their own docs: Dog Fight 5.3 (floor 3 Rivals), Salvo 4.8
+(floor 3 Rivals and Fairness; its Ladder went 3 to 6 with its own yards), Wildlife Liberation 4.7 (floor 3 Rivals,
+then 4 Ladder, unchanged and waiting on a decision).

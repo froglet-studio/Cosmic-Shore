@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-01-shockfront-s-card-hint-toast-and-preview-13fe57",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T13:48:33+00:00",
+  "area": "Shockfront",
+  "summary": "Shockfront's card, hint toast and preview notes now describe the Stoat's swing (one black hole you fly past) instead of the deleted orbit and pair; words only, no rule or number changed.",
+  "why": "Yash asked for the Stoat's outdated text to be corrected (STOAT_STATUS_2026-12-01.md #1). Wording: ArcadeGameShockfront.asset and GameToastConfig_Shockfront.asset, with author_shockfront_assets.py.",
+  "branch": "Ys-bleeding-edge",
+  "lane": "shockfront",
+  "commit": "132b60e07",
+  "paths": [
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Shockfront.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameShockfront.asset",
+    "Tools/Build/author_shockfront_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Charge"
+    ]
+  }
+}

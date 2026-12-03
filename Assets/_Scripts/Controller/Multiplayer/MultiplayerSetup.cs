@@ -453,7 +453,8 @@ namespace CosmicShore.Gameplay
                     SessionProperties = sessionProperties
                 }.WithRelayNetwork(region);
                 return Policy.ExecuteAsync("match:create",
-                    async () => await MultiplayerService.Instance.CreateSessionAsync(sessionOpts).AsMainThread());
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await MultiplayerService.Instance.CreateSessionAsync(sessionOpts).AsMainThread()));
             }, "match:create");
             gameData.ActiveSession = session;
 
@@ -472,7 +473,8 @@ namespace CosmicShore.Gameplay
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[MultiplayerSetup] Joining session {sessionId}");
             gameData.ActiveSession = await Policy.ExecuteAsync($"match:join:{sessionId}",
-                async () => await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, joinOpts).AsMainThread());
+                () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                    async () => await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, joinOpts).AsMainThread()));
         }
 
         // --------------------------
@@ -636,7 +638,7 @@ namespace CosmicShore.Gameplay
                 CSDebug.LogWarning("[Net] Transport failure - bouncing to solo menu.");
                 // B36: Relay drops a player it has not heard from for ~10 s, and the transport only pings
                 // from the main thread. Name the freeze this drop most likely followed, if any.
-                NetSessionRecorder.Mark("relayDrop", FrameStallWatch.DescribeRecentStall());
+                NetSessionRecorder.Mark("relayDrop", FrameStallWatch.RecordRelayDrop());
 
                 // Same self-rescue as host-loss: tear down, shut down NM, reload Menu_Main,
                 // and recreate our OWN solo host (EnsurePartySessionAsync). The legacy path

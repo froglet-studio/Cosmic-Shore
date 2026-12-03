@@ -143,6 +143,60 @@ namespace CosmicShore.Tests
             return g;
         }
 
+        // ── the fewest seats a host may reduce a match to (2026-12-01, every AI 2026-12-03) ──
+
+        static SO_ArcadeGame CardNeeding(int minPlayers, int minDomains)
+        {
+            var g = UnityEngine.ScriptableObject.CreateInstance<SO_ArcadeGame>();
+            g.MinPlayersAllowed = minPlayers;
+            g.MaxPlayersAllowed = 4;
+            g.MinDomainsAllowed = minDomains;
+            return g;
+        }
+
+        [TestCase(1, 1)]
+        [TestCase(2, 1)]
+        [TestCase(2, 2)]
+        [TestCase(4, 2)]
+        [TestCase(4, 3)]
+        public void FewestSeats_IsOne_SoTheHostCanRemoveEveryAI(int opensWith, int teamsNeeded)
+        {
+            Assert.AreEqual(1, CardNeeding(opensWith, teamsNeeded).FewestSeats,
+                "whatever a card opens with, the host may remove every AI; the party's humans are the floor, and a " +
+                "mode that cannot end with one team holds Start instead (Yash, 2026-12-03: a solo host could not " +
+                "remove the last AI on the 63 cards that open with two seats)");
+        }
+
+        [Test]
+        public void EveryListedCard_LetsTheHostRemoveEveryAI()
+        {
+            foreach (var listPath in new[] { "Assets/_SO_Assets/Games/GameLists/ArcadeGames.asset", ArenaGamesPath })
+            {
+                var list = AssetDatabase.LoadAssetAtPath<SO_GameList>(listPath);
+                Assert.IsNotNull(list, $"{listPath} is missing");
+                foreach (var card in list.Games)
+                {
+                    if (!card) continue;
+                    Assert.AreEqual(1, card.FewestSeats, $"'{card.DisplayName}': the host cannot remove every AI");
+                }
+            }
+        }
+
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameSpearline.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameRiposte.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGameCleave.asset")]
+        [TestCase("Assets/_SO_Assets/Games/ArcadeGamePalisade.asset")]
+        public void SwordfishCard_OpensWithFourSeats_AndItsAisCanBeRemoved(string path)
+        {
+            var card = AssetDatabase.LoadAssetAtPath<SO_ArcadeGame>(path);
+            Assert.IsNotNull(card, $"{path} is missing");
+            Assert.AreEqual(4, card.MinPlayersAllowed, "every Swordfish card opens with 4 seats (Yash, 2026-11-25)");
+            Assert.Less(card.FewestSeats, 4,
+                "with the opening count as the floor, three people could not play a 3-pilot match: the fourth " +
+                "seat's AI had no remove button (Garrett, 2026-12-01)");
+            Assert.AreEqual(1, card.FewestSeats, "a solo host can remove every AI too (Yash, 2026-12-03)");
+        }
+
         [Test]
         public void TeamSeatCap_IsThreeATeam()
         {

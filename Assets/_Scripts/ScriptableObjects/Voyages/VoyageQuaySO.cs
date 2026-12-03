@@ -264,10 +264,10 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>How dangerous the sea is at <paramref name="difficulty"/> (1-9), 1 (calm) to 4 (deadly).</summary>
         public static int DangerLevel(int difficulty) => difficulty <= 2 ? 1 : difficulty <= 4 ? 2 : difficulty <= 7 ? 3 : 4;
 
-        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         /// <summary>{rank}: the word for a vessel's archetype at <paramref name="rank"/> (1 second, 2 third), or empty.</summary>
         public string Rank(int rank) => rank == 1 ? Second : rank == 2 ? Third : string.Empty;
 
+        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         public string Danger(int difficulty) => DangerLevel(difficulty) switch
         {
             1 => DangerCalm,

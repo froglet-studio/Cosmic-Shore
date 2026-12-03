@@ -138,9 +138,10 @@ namespace CosmicShore.Gameplay
         public float StanceCenterEpsilon => stanceCenterEpsilon;
         public float SwipeCooldownSeconds => Mathf.Max(0f, swipeCooldownSeconds);
 
-        /// <summary>The swipe recovery at this vessel's live Time level (Quickdraw).</summary>
+        /// <summary>The swipe recovery at the owner's Time level (Quickdraw): live for the pilot, published for
+        /// every remote copy, because each machine holds the blade centred for this long.</summary>
         public float SwipeCooldownSecondsFor(IVesselStatus status) =>
-            SwipeCooldownSeconds / Mathf.Max(0.05f, timeSwipeRateMultiplier.EvaluateLive(status));
+            SwipeCooldownSeconds / Mathf.Max(0.05f, timeSwipeRateMultiplier.EvaluateAsOwner(status));
 
         /// <summary>TIME level-5, Flurry: no swipe recovery at all. Through the replicated unlock bit.</summary>
         public bool FlurryActive(IVesselStatus status)

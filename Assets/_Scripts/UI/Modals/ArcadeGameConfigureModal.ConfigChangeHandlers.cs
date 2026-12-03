@@ -207,7 +207,7 @@ namespace CosmicShore.UI
             if (_selectedGame == null || config == null) return;
             if (IsClientMode) return;
 
-            int effectiveMin = Mathf.Max(_selectedGame.MinPlayersAllowed, CurrentPartyHumanCount);
+            int effectiveMin = MinSeats;   // what the card needs, not the count it opens with
             int pcMax = Mathf.Min(_selectedGame.MaxSeats, MaxSupportedPlayers);
             if (config.DomainCount > 0) pcMax = Mathf.Min(pcMax, SO_ArcadeGame.TeamSeatCap(config.DomainCount));
             // A party can be LARGER than the card allows (four humans on a 3-player card), and

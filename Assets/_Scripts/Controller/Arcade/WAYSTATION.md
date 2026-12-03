@@ -37,6 +37,54 @@ every gap but the last, and one long drop to finish. Every pilot flies the same 
 | Compile harnesses | `Tools/Build/waystation_tower_harness/` (towers; `run_tests.sh` runs the shipped `WaystationTowerTests` and `WaystationHopPlanTests` without Unity), `Tools/Build/waystation_harness/` (clusters) |
 | Generator | `Tools/Build/author_waystation_assets.py` (`--check`; it also retires the prototype's assets and registrations) |
 
+## Fun pass (2026-12-01, elemental loop step 1, on paper, on the current Time kit)
+
+Yash, 2026-12-01: the Tiger Moth's Time kit and this game stay as they are for now; the redesign Garrett flagged on
+2026-11-18 is about fitting the vessel into Regatta and is his. So this pass scores what stands and changes nothing.
+
+Scored on the six dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`. The row of 2026-11-11
+(`Docs/Studios/TIGER_MOTH_TIME.md` section 6) re-read against what has happened since: the AI was trained
+(2026-11-17, 29% less time), the garden ruins and the AI's way round them landed (2026-11-24/25), and three I4 races
+were run in the editor, all finished by the AI (214, 245 and 226 s).
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| Lantern Towers (est. 2026-11-11) | 9 | 8 | 8 | 6 | 4 | 4 | **6.5** | 4 Rivals / Fairness |
+| Today (est. 2026-12-01) | 9 | 8 | 8 | 6 | 5 | 4 | **6.7** | 4 Fairness |
+
+- **The abilities and the game together.** Time on the Tiger Moth is the Drop: hold to fall through everything,
+  let go to land, and the recharge is paid by distance. The course asks for exactly that, hop by hop: every tower
+  hop is a hold whose depth the lanterns show, and Time's dial (the recharge) is what a tight hop prices. Verb 9
+  stands; it is the best-fitted of this hull's four games.
+- **Rivals 4 to 5.** The trained AI finishes on every rung and reads the same lanterns. It is still slow against the
+  model of a person who reads them (below), so a good pilot races the clock more than the bots.
+- **The lowest floor is Fairness, and it is race length.** Against the 90 s target (`Docs/ARCADE_MATCH_LENGTH.md`):
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | A lantern reader (the offline sweep) | 59 s | 86 s | 105 s | 127 s |
+  | The trained AI (headless, seeds 3-4) | 151 / 130 s | 191 / 159 s | 190 / 210 s | 259 / 323 s |
+  | The AI in the editor | | | | 214 / 245 / 226 s |
+
+  I3 and I4 run long even for the model's reader, a missed ring still costs a loop of about 8 s, and from I2 a tight
+  hop adds a way to miss.
+- **The environment lever, named and not pulled:** one cluster fewer at I3 and I4 (5 to 4). By proportion that is
+  about 84 s and 102 s for a reader. It is one number a rung in `WaystationCourseSource.ClusterTarget`, with the
+  same number in `Tools/Build/race_course_source_harness/Driver.cs` and the sweep. Not applied: this doc records the
+  cluster count as Garrett's call, the AI was trained on five clusters, and Yash's decision above keeps the game as
+  it is. Nothing in the kit needs to change for it.
+- **The numbers' standing.** The reader's times are **modelled** (`waystation_tower_course.py --sweep`); the AI's
+  headless times are **measured** (seeds 3-4, two races a rung); the editor times are **measured**, I4 only, three
+  races on three different courses. No person's race on the Lantern Towers course is recorded: Caleb's two I1 races
+  (245 s and 205 s, 2026-10-20/21) were on the older clusters-only course.
+- **What to measure in the flight:** your finish time on each rung against the reader's 59 / 86 / 105 / 127 s; rings
+  missed and loops flown (each loop is about 8 s); how many hops you landed Deep (the lanterns light in your
+  colour); and how far behind the first AI finishes. A person's time at I3 and I4 is the number the cluster lever
+  waits on.
+- **For the person who flies it:** I2 is the fun rung (the lanterns' lengths start to matter there). The owed
+  checks are the sections "Waystation's Lantern Towers" and "Waystation: garden ruins at I4" of
+  `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## Garden ruins (I4, 2026-11-24)
 
 Yash asked for the environment update Spearline got (`SPEARLINE.md` §2a): the ruins of old flora gardens round the

@@ -132,7 +132,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// This hull's BASE element levels, normalized (x Charge, y Mass, z Space, w Time): the petals it holds, at a
-        /// hundredth of a petal. Owner-write. It is not for peers' outcomes (they read <see cref="NetElementLevels"/>); it is
+        /// hundredth of a petal. Owner-write. Peers' outcomes read <see cref="NetElementLevels"/>, and this only for a level
+        /// below zero, which that count cannot hold (<see cref="ElementHandover.RemoteLevel"/>). It is also
         /// what a machine that takes the hull over adopts, so the levels travel with the hull (<see cref="ElementHandover"/>,
         /// <c>R_VesselElementalAbilityHandler</c>). Protocol version 21.
         /// </summary>
