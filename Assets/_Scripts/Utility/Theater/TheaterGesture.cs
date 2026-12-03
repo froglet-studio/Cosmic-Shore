@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace CosmicShore.Utility
@@ -21,9 +22,19 @@ namespace CosmicShore.Utility
     /// </summary>
     public static class TheaterGesture
     {
+        /// <summary>
+        /// Whether the 8 / 9 director keys are live. Off in a release (non-development) browser
+        /// build: there the keys are a player's stray number-row press, and 8 printed
+        /// "Theater: no .cstheater recordings in /idbfs/..." over the live web Toybox
+        /// (2026-12-03). Match replays drive the director directly and are not affected.
+        /// </summary>
+        static bool DirectorKeysLive =>
+            Debug.isDebugBuild || Application.platform != RuntimePlatform.WebGLPlayer;
+
         /// <summary>Start, or stop and write, a recording.</summary>
         public static bool ToggleRecordRequestedThisFrame()
         {
+            if (!DirectorKeysLive) return false;
             var keyboard = Keyboard.current;
             return keyboard != null && keyboard.digit9Key.wasPressedThisFrame;
         }
@@ -31,6 +42,7 @@ namespace CosmicShore.Utility
         /// <summary>Enter the recording area with the most recent recording, or leave it.</summary>
         public static bool TogglePlaybackRequestedThisFrame()
         {
+            if (!DirectorKeysLive) return false;
             var keyboard = Keyboard.current;
             return keyboard != null && keyboard.digit8Key.wasPressedThisFrame;
         }
