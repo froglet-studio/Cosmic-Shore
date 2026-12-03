@@ -45,6 +45,7 @@ namespace CosmicShore.Engine.Networking
         /// <summary>Raised when another player's properties changed (UGS surface subset; never for
         /// this player's own write).</summary>
         event System.Action PlayerPropertiesChanged;
+        event System.Action Changed { add { } remove { } }
 
         /// <summary>Raised when this player was removed from the session (kicked, or the service dropped
         /// the membership); UGS surface subset, the party layer rejoins on it (Block 5).</summary>

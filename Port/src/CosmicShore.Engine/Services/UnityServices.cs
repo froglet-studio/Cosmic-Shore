@@ -113,6 +113,12 @@ namespace CosmicShore.Engine.Services
             : base(reason, errorCode, message, innerException) { }
     }
 
+    public class CloudSaveConflictException : CloudSaveException
+    {
+        public CloudSaveConflictException(CloudSaveExceptionReason reason, int errorCode, string message, System.Exception innerException = null)
+            : base(reason, errorCode, message, innerException) { }
+    }
+
     /// <summary>Raised when the service rate-limited the caller (original contract).</summary>
     public class CloudSaveRateLimitedException : CloudSaveException
     {

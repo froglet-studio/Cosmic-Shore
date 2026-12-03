@@ -47,6 +47,9 @@ namespace CosmicShore.Engine.Services
         // starts and these are not reached; they exist so the shared source compiles.
         PlayerInfo PlayerInfo { get; }
         System.Threading.Tasks.Task<PlayerInfo> GetPlayerInfoAsync();
+        System.Threading.Tasks.Task SignInWithUsernamePasswordAsync(string username, string password) => throw new System.NotSupportedException();
+        System.Threading.Tasks.Task SignUpWithUsernamePasswordAsync(string username, string password) => throw new System.NotSupportedException();
+        System.Threading.Tasks.Task AddUsernamePasswordAsync(string username, string password) => throw new System.NotSupportedException();
         System.Threading.Tasks.Task SignInWithSteamAsync(string sessionTicket, string identity, SignInOptions options = null);
         System.Threading.Tasks.Task LinkWithSteamAsync(string sessionTicket, string identity, LinkOptions options = null);
 
@@ -68,6 +71,7 @@ namespace CosmicShore.Engine.Services
     {
         public string Id { get; set; } = string.Empty;
         public string SteamId { get; set; } = string.Empty;
+        public string Username { get; set; }
         public string GetSteamId() => SteamId;
 
         /// <summary>Original contract: every external identity linked to the account.</summary>
@@ -98,6 +102,7 @@ namespace CosmicShore.Engine.Services
     public static class AuthenticationErrorCodes
     {
         public static readonly int AccountAlreadyLinked = 10003;
+        public static readonly int InvalidParameters = 10002;
     }
 
     public class AuthenticationService : IAuthenticationService
@@ -241,4 +246,9 @@ namespace CosmicShore.Engine.Services
         /// <summary>Restore the benign signed-out defaults (test isolation helper).</summary>
         public static void Reset() => Instance = new AuthenticationService();
     }
+}
+
+namespace CosmicShore.Engine.Services
+{
+    public static class CommonErrorCodes { public const int TransportError = 1; }
 }
