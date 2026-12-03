@@ -28998,8 +28998,8 @@ and everything below (the open editor is on B:, not this branch).
 - [ ] Toybox, Stoat, LT alone then RT alone: the hole appears ahead on that side (LT left, RT right) and stays while the trigger is held; flying on, it swings you toward it and the stick still picks the angle, as before the nose-line change.
 - [ ] Press LT and let go at once, before reaching the hole: the hole vanishes about a third of a second later and throws its ripple. Hold LT and never reach it: it goes after 4 s.
 - [ ] Hold LT and RT together: two holes, one each side. Fly between them through the middle: no turn, and you leave clearly faster than after a single swing. Does the extra speed read (`pairSpeedBonus` 0.25, `pairFlingShare` 0.3)? Is anything jerky?
-- [ ] Same, a little left of the middle, then a little right: you are turned left, then right, more the further off; no snap toward the middle.
-- [ ] Press LT, then RT about a quarter second later (the holes not on one line): the throw is weaker and bends toward the first hole.
+- [ ] Same, roughly through the middle (not exactly): you leave nearly straight, on target (`pairStraighten` 0.9). Pass close by one of the two holes: it bends you its way. One hole alone still bends you fully.
+- [ ] Press LT, then RT about a quarter second later (the holes not on one line): you still leave nearly straight, but the speed-up is weaker than with both pressed together.
 - [ ] Holding both, let go of one trigger before the holes: only that side's hole goes; the other still swings you alone.
 - [ ] Two holes collapse: two Charge ripples, one from each. With Space 5, each hole's ripple grows from its own steals; the HUD's ripple and Accretion gauges show the fuller one.
 - [ ] Host and client, each watching the other's Stoat: both holes appear and vanish on the other machine with the presses and releases.

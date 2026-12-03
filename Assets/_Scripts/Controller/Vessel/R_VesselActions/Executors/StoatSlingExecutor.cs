@@ -27,9 +27,11 @@ namespace CosmicShore.Gameplay
     /// (<see cref="StoatSlingMath.SwingStep"/>). Between two holes the pulls cancel on the middle line, so you fly straight
     /// on; the cancelled pull is paid as flight clock (<see cref="PairSpeedBonus"/> in the pass,
     /// <see cref="StoatSlingMath.PairFlingClock"/> at the throw). Off the middle the nearer hole wins and you turn its way.
-    /// Each hole is laid where the hull is when its trigger is pressed: nothing snaps the second to the first, and there is
-    /// no assist (<see cref="StoatSlingConfigSO.PairAssist"/> ships 0). The first hole to pull its angle ends the pass and
-    /// every pulling hole lets go with it.</para>
+    /// Each hole is laid where the hull is when its trigger is pressed: nothing snaps the second to the first. A pair
+    /// STRAIGHTENS the pass (<see cref="StoatSlingConfigSO.PairStraighten"/>, Yash 2026-12-03): with both holes up and near,
+    /// the turn is cut by how evenly they would pull, so a pass about the middle flies straight and only one close by a hole
+    /// bends; a lone hole bends in full. The first hole to pull its angle ends the pass and every pulling hole lets go with
+    /// it.</para>
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash: "make sure all AI uses our latest slingshot mechanics, and delete all other old
     /// pathfinding and other mechanics"): the catch orbit and its aimed exit, the skim sling, the trampoline and the crystal
@@ -327,6 +329,8 @@ namespace CosmicShore.Gameplay
                 if (!_swing[i].Hole || _swing[i].Hole.IsDespawning) { EndSwing((Side)i, flung: false); continue; }
                 var toHole = _swing[i].Pos - hull.position;
                 _swing[i].Pull.Distance = toHole.magnitude;
+                _swing[i].Pull.Up = true;
+                _swing[i].Pull.Reach = _swing[i].Reach;
                 if (_swing[i].Pull.Distance <= _swing[i].Reach) _swing[i].WasNear = true;
                 // The angle the stick asks of this hole now, about its side of the nose.
                 _swing[i].Pull.AloneDegrees = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(toHole, hull.right),
@@ -391,7 +395,8 @@ namespace CosmicShore.Gameplay
             bool far = (left.Pulling && left.Distance > 2f * _swing[0].Reach) || (right.Pulling && right.Distance > 2f * _swing[1].Reach);
             if (done || far) { Fling(transformer, hull); return true; }
 
-            var net = StoatSlingMath.SwingStep(ref left, ref right, speed, config.SwingDegreesPerSecond, config.PairAssist, dt, out float pulled);
+            var net = StoatSlingMath.SwingStep(ref left, ref right, speed, config.SwingDegreesPerSecond, config.PairStraighten,
+                config.PairFullBalance, config.PairPresenceReach, dt, out float pulled, out var raw);
             float degrees = net.magnitude;
             var heading = hull.forward;
             if (degrees > 1e-4f)
@@ -401,11 +406,11 @@ namespace CosmicShore.Gameplay
                 transformer.ApplyRotation(degrees, axis);
             }
             transformer.SetCourseVelocity(heading);
-            _passNet += net;
+            _passNet += raw;       // the push reads the raw pulls: a clean line still earns more
             _passPulled += pulled;
             _passSeconds += dt;
             _pairPush = StoatSlingMath.PairPush01(StoatSlingMath.PairCancel01(_passNet.magnitude, _passPulled),
-                StoatSlingMath.PairClose01(_passPulled, _passSeconds, config.SwingDegreesPerSecond), config.PairAssist);
+                StoatSlingMath.PairClose01(_passPulled, _passSeconds, config.SwingDegreesPerSecond));
             return false;
         }
 
@@ -436,7 +441,7 @@ namespace CosmicShore.Gameplay
             if (kick > 0f) transformer.ModifyVelocity(hull.forward * (kick / 1.5f), config.SlingBoostSeconds, false, kick * 1.05f);
             PlayOneShot(config.SwingFlingEvent);
             CSDebug.LogVerbose(CSLogChannel.BlackHole,
-                $"[Stoat] flung after {_passNet.magnitude:F0}° of turn ({_passPulled:F0}° pulled, forward push {_pairPush:P0}): " +
+                $"[Stoat] flung after {_passNet.magnitude:F0}° of raw turn ({_passPulled:F0}° pulled, forward push {_pairPush:P0}): " +
                 $"clock {_momentumClock:F2}, kick {kick:F0}");
             _pairPush = 0f;
             for (int i = 0; i < 2; i++)

@@ -53,7 +53,8 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
     two are equal and opposite: no turn. Off it the nearer hole pulls harder (1 / d) and you turn its way, smoothly more
     the further off; there is no flat band round the middle and no jump across it. One hole pulling is exactly the single
     swing. The cap (`swingDegreesPerSecond`) is on the STRONGEST pull and the other shrinks with it (`PullScale`):
-    capping each alone would make every fast pass between two near holes a dead straight line, an assist nobody asked for.
+    capping each alone would make every fast pass between two near holes a dead straight line by accident; the straightening
+    below does that on purpose, and only while two holes are near.
   - **The pass ends** when either hole has pulled its angle (`PulledOut`); every pulling hole lets go and collapses with
     it. A hole that never pulled stays up on its own rules.
   - **The forward push.** `PairCancel01` = 1 − the turn the hull made / the pull the holes spent: 0 for one hole, 1 through
@@ -62,27 +63,25 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
     `orbitSpeedBonus` while the holes pull ("pull us faster"), and the momentum you leave with is the swing's clock ×
     (1 + `pairFlingShare` 0.3 × it), never past `speedCapShare` 1.6 × the clock ("shoot us forward more faster",
     `PairFlingClock`). No velocity is added.
-  - **Skill is the timing.** Each hole is laid from where the hull is when ITS trigger is pressed; nothing snaps the second
-    hole to mirror the first. Holes off one line pull at different moments, so less cancels and the throw is weaker and
-    skewed toward the hole reached first (`stoat_orbit_sim.py --pair`: laid 20 u apart, a pass on the old middle turns
-    40° with a 24% push; the clean line has moved 10 u toward the later hole and is worth 85%).
+  - **The pair flies straight (Yash, later on 2026-12-03:** *"the slingshot is actually making the vessel off target most
+    of the time... passing through them from an approximate middle position should always slingshot straight rather than
+    giving them too much of curves reorientation. Whereas using one black hole should give a more bending effect"*). Raw,
+    the sum of two pulls swerved a lot: 11.5° at 5 u off the middle, and 40° when the second trigger came 0.13 s late (the
+    holes 20 u apart along the path), because the first hole pulled alone before the second was in reach. Now, with both
+    holes up and within `pairPresenceReach` 2 × their reach (pulling or not yet), the turn is cut by
+    `PairStraighten` = `pairStraighten` 0.9 × smoothstep(balance / `pairFullBalance` 0.5), balance being how evenly the two
+    would pull (`PresenceBalance01`, the weaker over the stronger). `stoat_orbit_sim.py --pair`, holes level: 0.9° at 5 u
+    off, 2.3° at 12 u, 19° at 15 u from a hole (raw 52.5° there), and a lone hole 52.5° as before; laid 20 u apart, 2.6°
+    instead of 40°. It is continuous and monotone across the middle.
+  - **Skill is still paid.** Each hole is laid from where the hull is when ITS trigger is pressed; nothing snaps the second
+    to the first. The forward push reads the RAW pulls (before straightening), so a clean line still earns the most:
+    100% through the middle of level holes, 83% at 4 u off, 51% with the holes 20 u apart, 15% at 40 u.
   - **The stick in a pair** only flies the hull (that is how you aim for the middle). It cannot lean toward two holes on
     opposite sides, so each hole's angle goes from the stick's (alone) to the middle of the range, 52.5°, as the second
     hole's pull comes to match it (`PairPullDegrees` by `PairBalance01`).
-  - **No assist** (Yash: "for now, let's try making it pure raw"). `pairAssist` ships 0. It is the one number that would
-    add one: above 0, a pass that cancels 1 − `pairAssist` or more counts as dead centre (`PairCentre01`) and its turn is
-    scaled away (`PairTurnScale`).
-- **One slingshot (Yash, 2026-11-19: "I want only one slingshot, the first one, then player should be able to reach
-  their target destinations more accurately and comfortably").** The swing's own speed-up (the flight clock at the swing's
-  warp from its start) is kept as momentum, fading over `momentumSeconds` 6 s; you leave on the heading the swing turned you to, with
-  nothing more added. The second push (the hold's deepest squeeze × Mass's `launchPower`, under `speedCapShare` and
-  `warpKickCapCruise`) is paid only as `swingKickShare` of itself, shipped **0**. So Mass scales nothing on the swing today
-  (Heavy Launch is dormant; Armoured Wake still acts) — a decision for the element map.
-- **The warp** (`StoatPathfinderExecutor`, the one writer of `VesselTransformer.FlightTimeScale`): from the press the clock
-  rises to `pressWarpShare` (0.5) of the swing's warp (`catchWarpShare` 1.15 × `StoatDipoleConfig.boost`, ×2.7 at rest),
-  to all of it and `orbitSpeedBonus` (15%) more while the swing turns you (and `pairSpeedBonus` more between two holes),
-  and after the fling its momentum. The largest
-  wins; they never add. The omni crystal's Overclock (parked) would hold it full.
+  - **Straightening replaced "no assist".** The first version shipped raw (Yash's "for now, let's try making it pure raw");
+    play showed the pair swerving off target, so the assist he left room for is now the straightening above. 0 restores
+    the raw sum.
 - **Steering at speed (Yash, 2026-12-03:** *"the faster the vessels move, the more controlled its orientation should be on
   the thumbsticks... so we can actually move faster while orienting ourselves to the right direction rather than
   overshooting it"*). The transformer turns the nose by stick × 48°/s × `FlightDeltaTime`, and that is on the warped clock,
@@ -234,6 +233,9 @@ Tools that modelled the old kit keep running on its last shipped numbers: `Tools
 shipped one). `Docs/Studios/StoatFlightStudio.html`'s `GAME_NAMES` marks the 34 deleted studio keys `lab`.
 
 ## 7. Status
+
+2026-12-03 (later still): the pair straightens the pass. Both assemblies compile (0 errors); `stoat_orbit_sim.py
+--self-test` holds the straightened numbers `StoatSlingTests` asserts. Not run in Unity.
 
 2026-12-03 (later): steering at speed. Both assemblies compile (0 errors); `stoat_orbit_sim.py --self-test` holds
 `steer_scale`. Not run in Unity: the checklist's "Stoat: a hole per trigger, and the pair" lists its hand test.

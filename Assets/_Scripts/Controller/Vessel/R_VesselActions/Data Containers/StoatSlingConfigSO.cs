@@ -92,9 +92,18 @@ namespace CosmicShore.ScriptableObjects
                  "cancelled (0.3 = 30% faster than a single swing through the exact middle), never past speedCapShare × it.")]
         [SerializeField, Range(0f, 1f)] float pairFlingShare = 0.3f;
 
-        [Tooltip("ASSIST, off at 0 (Yash: \"for now, let's try making it pure raw\"). Above 0 it widens the centre: a pass " +
-                 "whose pulls cancel by 1 - this or more flies straight and earns the full forward push.")]
-        [SerializeField, Range(0f, 0.9f)] float pairAssist = 0f;
+        [Tooltip("STRAIGHTEN (Yash, 2026-12-03: \"passing through them from an approximate middle position should always slingshot " +
+                 "straight\"). With both holes up and near, the share of the turn taken away when they pull evenly: 0 = the raw sum " +
+                 "of the two pulls, 1 = dead straight. One hole alone always bends in full.")]
+        [SerializeField, Range(0f, 1f)] float pairStraighten = 0.9f;
+
+        [Tooltip("How evenly the two holes must pull (the weaker over the stronger) for the full straightening; less fades it " +
+                 "smoothly. 0.5 = within about a sixth of the gap either side of the middle.")]
+        [SerializeField, Range(0.05f, 1f)] float pairFullBalance = 0.5f;
+
+        [Tooltip("A hole counts toward straightening once the hull is within this × its reach, pulling or not yet: so a hole " +
+                 "laid a moment after the other still straightens the approach.")]
+        [SerializeField, Range(1f, 4f)] float pairPresenceReach = 2f;
 
         [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power")]
         [Tooltip("MASS's dial on the Stoat: how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
@@ -190,7 +199,9 @@ namespace CosmicShore.ScriptableObjects
         public float SwingReleaseSeconds => Mathf.Clamp(swingReleaseSeconds, 0f, 3f);
         public float PairSpeedBonus => Mathf.Clamp01(pairSpeedBonus);
         public float PairFlingShare => Mathf.Clamp01(pairFlingShare);
-        public float PairAssist => Mathf.Clamp(pairAssist, 0f, 0.9f);
+        public float PairStraighten => Mathf.Clamp01(pairStraighten);
+        public float PairFullBalance => Mathf.Clamp(pairFullBalance, 0.05f, 1f);
+        public float PairPresenceReach => Mathf.Clamp(pairPresenceReach, 1f, 4f);
         public bool AiWarpPressesPair => aiWarpPressesPair;
         public float SwingKickShare => Mathf.Clamp01(swingKickShare);
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
