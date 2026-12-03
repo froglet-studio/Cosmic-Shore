@@ -554,10 +554,19 @@ namespace CosmicShore.ScriptableObjects
                                                "(the Ark weaves round them).")]
         int raceThicketFlora = 4;
 
-        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute while it races.")]
-        float raceAiHaulPerMinute = 8f;
-        [SerializeField, Range(0f, 60f), Tooltip("Crystals an AI Ark's simulated squad banks a minute in Gullbone's window.")]
-        float raceAiBankPerMinute = 12f;
+        [SerializeField, Tooltip("The squad that flies for the first of the other two Arks (Shombith, 2026-12-03: \"use the two " +
+                                 "selected squads\"): real AI vessels with the voyage AI, which pick up crystals and bank them at " +
+                                 "their own Ark. Nothing is credited to an Ark any other way.")]
+        VesselClassType[] raceCrewA = { VesselClassType.Sparrow, VesselClassType.Squirrel, VesselClassType.Dolphin };
+        [SerializeField, Tooltip("The squad that flies for the second of the other two Arks.")]
+        VesselClassType[] raceCrewB = { VesselClassType.Thresher, VesselClassType.Swordfish, VesselClassType.TigerMoth };
+        [SerializeField, Range(0, 60), Tooltip("Loose crystals spilled along each of the other two Arks' lanes every leg, for " +
+                                               "their crews to pick up (the squad's own route has its thicket, predators " +
+                                               "and kaiju).")]
+        int raceCrewCrystals = 12;
+        [SerializeField, Range(500f, 8000f), Tooltip("A rival crew's vessel further than this from its own Ark is brought back " +
+                                                     "beside her, u.")]
+        float raceCrewLeash = 3200f;
 
         [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
         float raceArriveRadius = 260f;
@@ -595,6 +604,34 @@ namespace CosmicShore.ScriptableObjects
         float raceHoopRetire = 0.5f;
         [SerializeField, Range(0.2f, 3f), Tooltip("Seconds the race's order key (Stop at Hookwater, Sail on) is held to give it.")]
         float raceOrderHold = 1f;
+
+        [Header("Voyage - Ark Race round 5 (Shombith, 2026-12-03)")]
+        [SerializeField, Range(0, 50), Tooltip("Every this many crystals an Ark's squad banks, the Ark boosts (\"Maybe 10 " +
+                                               "crystals banked gives it a boost for 5 seconds\"). 0: no boost.")]
+        int raceBoostEvery = 10;
+        [SerializeField, Range(0f, 20f), Tooltip("Seconds an Ark boost lasts.")]
+        float raceBoostSeconds = 5f;
+        [SerializeField, Range(0f, 500f), Tooltip("An Ark's speed while she boosts, u/s at full pace.")]
+        float raceBoostSpeed = 300f;
+        [SerializeField, Range(0f, 0.2f), Tooltip("How far ahead along the course (a share of it) an Ark must get before a pass " +
+                                                  "is called, so two Arks side by side do not trade the call back and forth.")]
+        float racePassMargin = 0.01f;
+        [SerializeField, Range(0f, 30f), Tooltip("Seconds before the same two Arks' pass can be called again.")]
+        float racePassSeconds = 8f;
+        [SerializeField, Range(0f, 2f), Tooltip("The camera kick when your Ark threads a hoop (a boost kicks twice as hard); " +
+                                                "0 = none.")]
+        float raceKick = 0.35f;
+        [SerializeField, Range(0f, 1f), Tooltip("Seconds the camera kick lasts.")]
+        float raceKickSeconds = 0.3f;
+        [SerializeField, Range(0f, 1f), Tooltip("How strong the speed lines are at the edge of the screen while your Ark " +
+                                                "surges or boosts (0 = none).")]
+        float raceSpeedLines = 0.5f;
+        [SerializeField, Tooltip("The whoosh as your Ark threads a hoop or boosts. Ships empty: wire it in FMOD.")]
+        FMODUnity.EventReference raceWhooshSound;
+        [SerializeField, Tooltip("The sting as your Ark comes in at Gullbone (the finish card). Ships empty: wire it in FMOD.")]
+        FMODUnity.EventReference raceFinishSound;
+        [SerializeField, Range(1f, 10f), Tooltip("Seconds the finish card stays up at Gullbone.")]
+        float raceFinishSeconds = 4f;
 
         [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
         [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
@@ -851,8 +888,21 @@ namespace CosmicShore.ScriptableObjects
         public float RaceAiBite => raceAiBite;
         public float RaceHoopMouth => raceHoopMouth;
         public int RaceThicketFlora => raceThicketFlora;
-        public float RaceAiHaulPerMinute => raceAiHaulPerMinute;
-        public float RaceAiBankPerMinute => raceAiBankPerMinute;
+        /// <summary>The squad that flies for the other Ark <paramref name="rival"/> (0 or 1).</summary>
+        public VesselClassType[] RaceCrew(int rival) => rival == 0 ? raceCrewA : raceCrewB;
+        public int RaceCrewCrystals => raceCrewCrystals;
+        public float RaceCrewLeash => raceCrewLeash;
+        public int RaceBoostEvery => raceBoostEvery;
+        public float RaceBoostSeconds => raceBoostSeconds;
+        public float RaceBoostSpeed => raceBoostSpeed;
+        public float RacePassMargin => racePassMargin;
+        public float RacePassSeconds => racePassSeconds;
+        public float RaceKick => raceKick;
+        public float RaceKickSeconds => raceKickSeconds;
+        public float RaceSpeedLines => raceSpeedLines;
+        public FMODUnity.EventReference RaceWhooshSound => raceWhooshSound;
+        public FMODUnity.EventReference RaceFinishSound => raceFinishSound;
+        public float RaceFinishSeconds => raceFinishSeconds;
         public float RaceArriveRadius => raceArriveRadius;
         public float RaceBerthSpread => raceBerthSpread;
         public float RaceBerthSlow => raceBerthSlow;

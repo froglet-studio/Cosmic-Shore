@@ -7,8 +7,9 @@ namespace CosmicShore.UI
     /// <summary>
     /// The Ark Race's map drawn as one mesh, at one scale both ways so every cell is round: the cells (a faint disc and a
     /// ring at their real size), each Ark's lane in her colour from berth to berth through her hoops, the hoops still to
-    /// sail (the squad's next one lime and larger, the squad's own white, the other Arks' faint) and every Ark a ring in
-    /// her colour with her heading. <see cref="Radar"/> draws it for the race HUD's round minimap (Shombith, 2026-12-01:
+    /// sail (the squad's next one lime and larger, the squad's own white, the other Arks' faint), every crew vessel a dot
+    /// in its Ark's colour, and every Ark a ring in her colour with her heading (a ring spreading from her as she passes
+    /// another). <see cref="Radar"/> draws it for the race HUD's round minimap (Shombith, 2026-12-01:
     /// "the map should be inside a circular thing lets say like GTA"): Gullbone up, Tollmoor's centre at this rect's pivot,
     /// <see cref="PixelsPerUnit"/> a race unit, for the owner to move and turn under a round mask; otherwise the whole
     /// course across its rect (the pause menu). Names are the owner's text (<see cref="ToLocal"/> places them). Every colour
@@ -90,6 +91,19 @@ namespace CosmicShore.UI
                 bool mine = c.ArkYou[h.Ark];
                 float r = (mine ? 5.5f : 4f) * k;
                 Ring(vh, at, r, r, (mine ? 2f : 1.5f) * k, mine ? Fade(Ink, 0.9f) : Fade(c.ArkColor[h.Ark], 0.55f));
+            }
+
+            // Every crew vessel: a small dot in its Ark's colour.
+            foreach (var cr in c.Crews)
+                Disc(vh, ToLocal(cr.At), 3f * k, 3f * k, Fade(c.ArkColor[cr.Ark], c.ArkOut[cr.Ark] ? 0.3f : 0.9f));
+
+            // An Ark that just passed another: a ring spreading from her and fading.
+            for (int i = 0; i < VoyageRaceChart.Arks; i++)
+            {
+                float p = c.ArkPulse[i];
+                if (p <= 0f) continue;
+                float r = (c.ArkYou[i] ? 10f : 8.5f) * k * (1f + 2.2f * (1f - p));
+                Ring(vh, ToLocal(c.ArkAt[i]), r, r, 2.5f * k, Fade(c.ArkColor[i], p));
             }
 
             // Every Ark: a ring in her colour round the ground, an arrow the way she heads (the squad's a little larger).

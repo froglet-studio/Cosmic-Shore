@@ -127,11 +127,12 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Live hostile creatures (another domain than the Ark's) within <paramref name="radius"/> of
         /// <paramref name="at"/> in the world the Ark is in, nearest first into <paramref name="into"/> when given.</summary>
-        public int CountThreats(Vector3 at, float radius, List<Fauna> into)
+        public int CountThreats(Vector3 at, float radius, List<Fauna> into) => CountThreatsIn(CurrentCell, Ark, at, radius, into);
+
+        /// <summary><see cref="CountThreats"/> for any Ark in any cell (a rival Ark's crew counts its own).</summary>
+        static int CountThreatsIn(Cell cell, Ark ark, Vector3 at, float radius, List<Fauna> into)
         {
             into?.Clear();
-            var ark = Ark;
-            var cell = CurrentCell;
             if (!ark || !cell) return 0;
             int n = 0;
             float r2 = radius * radius;

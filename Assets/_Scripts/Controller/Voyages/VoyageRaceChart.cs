@@ -43,6 +43,19 @@ namespace CosmicShore.Gameplay
         public readonly bool[] ArkOut = new bool[Arks];
         /// <summary>Each Ark's place in the standings, from 1 (0: out).</summary>
         public readonly int[] ArkPlace = new int[Arks];
+        /// <summary>Each Ark's pass pulse, 1 as she passes another and falling to 0 (Shombith, 2026-12-03: "announce the
+        /// passing etc in the toast and in the map").</summary>
+        public readonly float[] ArkPulse = new float[Arks];
+        /// <summary>Every crew vessel the run knows of (the squad's wingmates, the other Arks' crews): where, and whose.</summary>
+        public readonly List<Crew> Crews = new();
+
+        /// <summary>One vessel of an Ark's crew on the chart.</summary>
+        public struct Crew
+        {
+            public Vector2 At;
+            public int Ark;
+        }
+
         /// <summary>The cell the squad's Ark makes for next (its stop), 0-3.</summary>
         public int NextCell;
 
@@ -80,6 +93,7 @@ namespace CosmicShore.Gameplay
         {
             foreach (var lane in Lanes) lane.Clear();
             Hoops.Clear();
+            Crews.Clear();
         }
 
         /// <summary>

@@ -205,5 +205,73 @@ namespace CosmicShore.ScriptableObjects
         public string RaceLegendHoops = "Hoops still to sail";
         [Tooltip("Ark Race: the pause menu's race map legend, the hoops behind.")]
         public string RaceLegendPassed = "Passed hoops are gone";
+
+        // Round 5 (Shombith, 2026-12-03): the boost, the pass calls, the finish card and the race end board.
+        [Tooltip("Ark Race round 5: the toast as banked crystals give your Ark a boost.")]
+        public string ToastRaceBoost = "ARK BOOST";
+        [Tooltip("Under the boost toast ({count} crystals banked, {seconds} of the boost).")]
+        public string ToastRaceBoostSub = "{count} crystals banked - {seconds} seconds of speed";
+        [Tooltip("Ark Race: the boost bar under the strip, crystals still to bank for the next boost ({left}).")]
+        public string RaceBoostIn = "Boost in {left}";
+        [Tooltip("Ark Race: the boost bar while your Ark boosts.")]
+        public string RaceBoostOn = "Boost";
+        [Tooltip("Ark Race: the toast as another Ark passes yours ({ark}).")]
+        public string ToastRacePassYou = "{ark} PASSES YOU";
+        [Tooltip("Ark Race: the toast as your Ark passes another ({ark}).")]
+        public string ToastRaceYouPass = "YOU PASS {ark}";
+        [Tooltip("Ark Race: the toast as one of the other Arks passes the other ({ark} passes {other}).")]
+        public string ToastRacePass = "{ark} PASSES {other}";
+        [Tooltip("Under every pass toast: your place on the water now ({place}, a RacePlace word).")]
+        public string ToastRacePassSub = "You are {place} on the water";
+        [Tooltip("Ark Race: the word for first place.")]
+        public string RacePlace1 = "1st";
+        [Tooltip("Ark Race: the word for second place.")]
+        public string RacePlace2 = "2nd";
+        [Tooltip("Ark Race: the word for third place.")]
+        public string RacePlace3 = "3rd";
+        [Tooltip("Ark Race: the word for an Ark out of the race, where a place would be.")]
+        public string RacePlaceOut = "Out";
+        [Tooltip("Ark Race: over the finish card as your Ark comes into the last cell ({cell}, upper case).")]
+        public string RaceFinishKicker = "{cell}";
+        [Tooltip("Ark Race: the finish card's big line ({place}, a RacePlace word).")]
+        public string RaceFinishTitle = "{place}";
+        [Tooltip("Ark Race: under the finish card ({time} the race clock she came in at, {hold} your banked crystals, {left} the bank window).")]
+        public string RaceFinishLine = "In at {time} - {hold} crystals banked - the bank shuts in {left}";
+        [Tooltip("Ark Race end board: over the title ({name} the voyage, {time} the race clock).")]
+        public string RaceEndKicker = "{name} - {time}";
+        [Tooltip("Ark Race end board: the title when your Ark won.")]
+        public string RaceEndTitleWon = "1st - you won the race";
+        [Tooltip("Ark Race end board: the title when another Ark won ({place} yours, {ark} the winner).")]
+        public string RaceEndTitle = "{place} - {ark} won the race";
+        [Tooltip("Ark Race end board: the title when your Ark went out ({ark} the winner).")]
+        public string RaceEndTitleOut = "Out of the race - {ark} won";
+        [Tooltip("Ark Race end board: beside an Ark's banked count.")]
+        public string RaceEndBanked = "crystals banked";
+        [Tooltip("Ark Race end board: beside an out Ark's banked count.")]
+        public string RaceEndBankedOut = "crystals banked - scores 0";
+        [Tooltip("Ark Race end board: under an Ark's name, when she came in ({place} the last cell, {time}).")]
+        public string RaceEndIn = "In at {place} {time}";
+        [Tooltip("Ark Race end board: under your Ark's name, when she came in.")]
+        public string RaceEndInYou = "In at {place} {time} - you";
+        [Tooltip("Ark Race end board: under an out Ark's name ({leg}, {hull} percent).")]
+        public string RaceEndOut = "Out on leg {leg} (hull {hull}%)";
+        [Tooltip("Ark Race end board: under an Ark still sailing when the window shut.")]
+        public string RaceEndSailing = "Still sailing";
+        [Tooltip("Ark Race end board: the crew column's head.")]
+        public string RaceEndCrew = "Crew";
+        [Tooltip("Ark Race end board: the collected column's head.")]
+        public string RaceEndCollected = "Collected";
+        [Tooltip("Ark Race end board: under your own vessel.")]
+        public string RaceEndYou = "You";
+        [Tooltip("Ark Race end board: under a wingmate's vessel.")]
+        public string RaceEndWingmate = "Wingmate";
+        [Tooltip("Ark Race end board: under an AI crew vessel of another Ark.")]
+        public string RaceEndAi = "AI";
+        [Tooltip("Ark Race end board: under a party friend's vessel.")]
+        public string RaceEndFriend = "Friend";
+        [Tooltip("Ark Race end board: the top haul of the race, on its Ark's card ({vessel}, {count}).")]
+        public string RaceEndTop = "Top haul of the race: {vessel}, {count}";
+        [Tooltip("Ark Race end board: your own best vessel, on your Ark's card ({vessel}, {count}).")]
+        public string RaceEndBest = "Your best: {vessel}, {count}";
     }
 }

@@ -23,8 +23,12 @@ namespace CosmicShore.Gameplay
     /// whole); the route's shape makes the thicket the longest way and kaiju water the shortest.</item>
     /// <item>The squad's own route is real: predators on the badlands and the thicket, the kaiju in kaiju water (the
     /// voyage's own raiders and kaiju, <see cref="TickRaiders"/> and <see cref="TickKaiju"/>), flora walls and loose
-    /// crystals in the thicket. The other two Arks' squads are simulated: their hauls and the bites their routes take out
-    /// of their hulls. Their hulls are real prisms, so a pilot can still break them.</item>
+    /// crystals in the thicket. The other two Arks fly real AI crews (<see cref="LaunchRaceCrew"/>) that collect loose
+    /// crystals along their lanes and bank them at their own Ark; their routes' bites on their hulls are simulated. Their
+    /// hulls are real prisms, so a pilot can still break them.</item>
+    /// <item>Every ten crystals an Ark banks buy her five seconds of boost; every pass is called in a toast and pulsed on
+    /// the minimap; the squad's hoops and boosts kick the camera, and Gullbone opens on a finish card
+    /// (<c>VoyageRun.ArkRace.Feel.cs</c>).</item>
     /// <item>Gullfold stops every Ark for a minute, safe (every live plate super-shielded); Hookwater stops the squad's
     /// Ark only when ordered from the pause menu; Gullbone is safe, and the bank window opens at the first arrival.</item>
     /// <item>Below the out line an Ark stops dead and scores nothing; the squad's own going out ends its race.</item>
@@ -51,7 +55,6 @@ namespace CosmicShore.Gameplay
         readonly int[] _raceNext = new int[ArkRaceRoutes.Arks];
         // Each Ark's hoops standing now: raised as it leaves a cell, struck as it reaches the next.
         readonly List<RaceGateRing>[] _raceRingsOf = { new(), new(), new() };
-        readonly float[] _raceHaul = new float[ArkRaceRoutes.Arks];
         readonly float[] _raceNextBite = new float[ArkRaceRoutes.Arks];
         readonly bool[] _raceKaijuBit = new bool[ArkRaceRoutes.Arks];
         readonly bool[] _raceWalled = new bool[ArkRaceRoutes.Arks];
@@ -158,7 +161,9 @@ namespace CosmicShore.Gameplay
             {
                 return;
             }
-            if (rival) rival.SetUnderway(false);
+            if (!rival) return;
+            rival.SetUnderway(false);
+            LaunchRaceCrew(index, rival);
         }
 
         /// <summary>
@@ -180,12 +185,15 @@ namespace CosmicShore.Gameplay
             ark.Helm.Use(s);
         }
 
-        /// <summary>The speed for an Ark at <paramref name="pace"/>: the race's, or the surge's for a while after a hoop.</summary>
+        /// <summary>The speed for an Ark at <paramref name="pace"/>: the race's, the surge's for a while after a hoop, or the
+        /// boost's while her banked crystals have bought one (<see cref="TickRaceBoosts"/>).</summary>
         float RaceSpeedFor(int ark, float pace)
         {
             float v = RaceSpeed * Mathf.Max(0.1f, pace);
             if (_def && _def.RaceSurgeSpeed > 0f && Time.time < _raceSurgeUntil[ark])
                 v = Mathf.Max(v, _def.RaceSurgeSpeed * Mathf.Max(0.1f, pace));
+            if (_def && _def.RaceBoostSpeed > 0f && Time.time < _raceBoostUntil[ark])
+                v = Mathf.Max(v, _def.RaceBoostSpeed * Mathf.Max(0.1f, pace));
             return Mathf.Max(1f, v);
         }
 
@@ -196,7 +204,10 @@ namespace CosmicShore.Gameplay
             var rings = _raceRingsOf[ark];
             if (index >= 0 && index < rings.Count && rings[index]) rings[index].Retire(_def ? _def.RaceHoopRetire : 0.5f);
             if (_def && _def.RaceSurgeSeconds > 0f) _raceSurgeUntil[ark] = Time.time + _def.RaceSurgeSeconds;
-            if (ark == _raceYou) LightNextHoop(index + 1);
+            if (ark != _raceYou) return;
+            LightNextHoop(index + 1);
+            RaceKick(1f);
+            if (_def) VoyageToasts.PlayUi(_def.RaceWhooshSound);
         }
 
         /// <summary>The squad's hoop <paramref name="index"/> goes lime (Regatta's next ring), every other one its colour.</summary>
@@ -408,7 +419,7 @@ namespace CosmicShore.Gameplay
             {
                 int per = Mathf.Max(1, _def.RaceThicketCrystals / hoops.Count);
                 foreach (var h in hoops)
-                    SpillLoose(_root, h, per, HoopRadius * 2f, rng);
+                    SpillLoose(_root, h, per, HoopRadius * 2f, rng, RaceSeekable(h));
             }
         }
 
@@ -472,6 +483,8 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
                 if (i != _raceYou) TickRaceArk(i, dt);
             for (int i = 0; i < ArkRaceRoutes.Arks; i++) WallRaceArk(i);
+            TickRaceCrews();
+            TickRaceFeel();
 
             if (_arkRace.State == VoyageArkRace.Phase.Done)
             {
@@ -542,6 +555,8 @@ namespace CosmicShore.Gameplay
         {
             HoldRaceVessel(LocalVessel());
             foreach (var w in _wingmates) HoldRaceVessel(Alive(w));
+            foreach (var crew in _raceCrews)
+                foreach (var v in crew) HoldRaceVessel(Alive(v));
         }
 
         void HoldRaceVessel(IVesselStatus status)
@@ -588,7 +603,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>One of the other two Arks: its hull, its course through its route's hoops to its stop in each cell, the
-        /// bites its route takes and the crystals its squad banks.</summary>
+        /// bites its route takes (its crew banks its crystals: <see cref="TickRaceCrews"/>).</summary>
         void TickRaceArk(int i, float dt)
         {
             var ark = _raceArks[i];
@@ -598,20 +613,6 @@ namespace CosmicShore.Gameplay
             {
                 if (ark && ark.IsUnderway) ark.SetUnderway(false);
                 return;
-            }
-
-            // The simulated squad banks while the race runs, faster in Gullbone's window.
-            if (_arkRace.Moving)
-            {
-                float rate = e.Finished ? _def.RaceAiBankPerMinute : e.StopLeft > 0f ? _def.RaceAiHaulPerMinute * 0.5f
-                    : _def.RaceAiHaulPerMinute;
-                _raceHaul[i] += rate / 60f * dt;
-                if (_raceHaul[i] >= 1f)
-                {
-                    int whole = Mathf.FloorToInt(_raceHaul[i]);
-                    _raceHaul[i] -= whole;
-                    _arkRace.SetHold(i, e.Hold + whole);
-                }
             }
 
             float pace = _arkRace.Pace(i);
@@ -638,6 +639,7 @@ namespace CosmicShore.Gameplay
                 _raceCourse[i].Add(to);
                 if (e.Leg == 0) _raceCourse[i].Insert(0, from);
                 _raceNext[i] = 0;
+                if (!_following) SpillRaceCrystals(i, _raceCourse[i], e.Leg);
                 _raceKaijuBit[i] = false;
                 _raceNextBite[i] = Time.time + BitePeriod(route) * Random.Range(0.5f, 1f);
             }
@@ -822,6 +824,7 @@ namespace CosmicShore.Gameplay
                 default:
                     if (opened) BankOpened(_raceYou);
                     else ArkIn(_raceYou);
+                    RaceFinishCard();
                     return 0f;
             }
         }
@@ -933,6 +936,7 @@ namespace CosmicShore.Gameplay
             };
             foreach (var e in VoyageRaid.Elements) board.Crystals[(int)e] = _raid.Of(e);
             AddRows(board);
+            AddRaceArks(board, standings);
             if (job != null) TellScreens(board, job);
             if (!_following)
             {
@@ -957,6 +961,8 @@ namespace CosmicShore.Gameplay
             if (_raceGun) _raceGun.Close();
             _raceGun = null;
             ReleaseRaceVessels();
+            ClearRaceCrews();
+            ClearRaceFeel();
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
             {
                 foreach (var ring in _raceRingsOf[i])
@@ -967,7 +973,6 @@ namespace CosmicShore.Gameplay
                 _raceLeg[i] = -1;
                 _raceCourse[i].Clear();
                 _raceNext[i] = 0;
-                _raceHaul[i] = 0f;
                 _raceKaijuBit[i] = false;
                 _raceWalled[i] = false;
                 _raceOutToasted[i] = false;
@@ -1076,6 +1081,7 @@ namespace CosmicShore.Gameplay
             }
             objective.RaceStandings = _raceFixes;
             FillRaceStrip(ref objective);
+            FillRaceFeel(ref objective);
             var e = _arkRace.Arks[_raceYou];
             string hold = _raid.Total.ToString();
             objective.RaceThreat = false;
