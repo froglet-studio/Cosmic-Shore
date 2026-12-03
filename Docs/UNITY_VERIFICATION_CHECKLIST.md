@@ -29554,3 +29554,17 @@ Not run: anything in the editor, no tests (none cover these paths).
 - [ ] Return from a match to the menu (host and guest): the old world drains behind the splash as before (no new freeze).
 - [ ] Party of two. The guest picked Ruby on a card last time. The host opens that card: the guest's Ruby tile lights within a couple of seconds (no red "Domain pick 'Ruby' DROPPED"), and the guest flies Ruby.
 - [ ] The same right after the guest joins the party, and right after a return from a match.
+
+## Arcade card: the intensity on the row is the intensity that plays (2026-12-03, claude/determined-fermat-l5m228)
+
+Yash: the configure window showed Intensity 4 (the card's remembered last launch) but Start, without touching LB / RB,
+played Intensity 1; stepping to 4 by hand played 4. The launch (`SyncAllGameDataForLaunch`) never wrote the intensity:
+it trusted the value written when the card opened, and the menu re-seeds `GameDataSO.SelectedIntensity` on its own
+schedule (`MainMenuController.ConfigureMenuGameData` writes `menuIntensity` = 1; the reset paths write 1). It now
+writes `config.Intensity` at the launch too (`SyncLaunchTermsFromRow`, `ArcadeGameConfigureModal.GameDataSync.cs`).
+Verified: `Tools/Build/unity_refcompile` (0 errors in project code). Not run: anything in the editor.
+- [ ] Launch any arcade card at Intensity 4 and finish or quit to the menu. The card re-opens showing 4: press Start without touching LB / RB. The match plays at 4 (the pause menu's "Intensity 4", the scoreboard's intensity, the arena's look).
+- [ ] Same from HOME: open the card fresh (it opens on the remembered 4), Start straight away: plays 4.
+- [ ] Step the row to 2 with LB, Start: plays 2. A never-launched card opens on its minimum and plays it.
+- [ ] Party: the host's card shows 3, the host Starts without touching the row; host and guest both play 3.
+- [ ] An arena card (no intensity row), the weekly challenge and the FTUE-pinned card still play their fixed intensity.
