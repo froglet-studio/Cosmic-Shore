@@ -148,7 +148,59 @@ DEFAULTS = {
     # Set it false in config.json to bring the read / admin split back; profile_readers then applies again.
     "all_keys_admin": True,
     "geo_csv": "",                     # DB-IP country lite file; default <data_dir>/dbip-country-lite.csv.gz
+    # The other games this server also keeps (GAMES below), each in its own store under <data_dir>/games/<id>. Set []
+    # in config.json to keep Cosmic Shore only.
+    "games": ["tumult"],
 }
+
+# Shombith, 2026-12-03: one console for both games, with a Cosmic Shore / Tumult switch. A game besides Cosmic Shore
+# has its own database (its own events, eras, saved queries, notebooks), its own event list and its own public ingest
+# key, both read from the game's repository and refreshed nightly. A batch goes to the game whose key it carries, so a
+# build of one game can never write into the other's data; a read names the game (?game=tumult, none is Cosmic Shore).
+# Every read and admin key opens both games.
+PRIMARY_GAME = "cosmic-shore"
+GAMES = {
+    "tumult": {"name": "Tumult", "repo": "froglet-studio/TumultTTG", "branch": "bleeding-edge",
+               "schema": "docs/analytics/EVENT_SCHEMA.json", "key": "docs/analytics/ingest_key.public",
+               "ingest_origins": ["https://tumult.froglet.games"]},
+}
+GAME_FILES = ("EVENT_SCHEMA.json", "ingest_key.public")
+
+
+def _http_get(url, timeout=20):
+    import urllib.request
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return response.read()
+
+
+def refresh_game_files(spec, folder, fetch=_http_get):
+    """Download a game's event list and public ingest key from its repository into `folder`. Both are checked before
+    either is written (a schema with no events, or an empty key, keeps the files there were). Returns (changed, error)."""
+    base = f"https://raw.githubusercontent.com/{spec['repo']}/{spec['branch']}/"
+    try:
+        schema, key = fetch(base + spec["schema"]), fetch(base + spec["key"])
+        events = json.loads(schema)["events"]
+        if not events or not isinstance(events, dict):
+            raise ValueError("the schema names no events")
+        if not key.strip() or len(key) > 200:
+            raise ValueError("the ingest key file is empty")
+    except Exception as exc:                       # no network, a moved file, a bad commit: keep what we have
+        return False, f"{type(exc).__name__}: {str(exc)[:160]}"
+    os.makedirs(folder, exist_ok=True)
+    changed = False
+    for name, body in zip(GAME_FILES, (schema, key)):
+        path = os.path.join(folder, name)
+        try:
+            with open(path, "rb") as handle:
+                if handle.read() == body:
+                    continue
+        except OSError:
+            pass
+        with open(path + ".tmp", "wb") as handle:
+            handle.write(body)
+        os.replace(path + ".tmp", path)
+        changed = True
+    return changed, None
 
 
 def load_config(path=CONFIG_PATH):
@@ -221,20 +273,102 @@ LIVE_FIELDS = ("read_keys", "admin_keys", "profile_readers", "ingest_keys", "all
 
 
 class App:
-    def __init__(self, config, config_path=None):
+    def __init__(self, config, config_path=None, game=None):
+        """Cosmic Shore's app, or (game = a GAMES id) another game's, beside it: its own store under
+        <data_dir>/games/<id>, its own event list and public key; the config (keys, origins, limits) is the same dict."""
         self.config = config
         self.config_path = config_path       # given: keys made after start work without a restart (reload_keys)
         self._config_stamp = self._stamp()
-        self.store = S.Store(config["data_dir"], schema_events(config["schema_path"]), config["extra_events"])
+        self.game = game or PRIMARY_GAME
+        self.games = {self.game: self}       # Cosmic Shore's app holds every game's (add_games)
+        self.games_waiting = {}              # a game whose files could not be read yet: id -> why
+        if game:
+            self.game_dir = os.path.join(config["data_dir"], "games", game)
+            data_dir, schema_path = os.path.join(self.game_dir, "data"), os.path.join(self.game_dir, GAME_FILES[0])
+        else:
+            self.game_dir, data_dir, schema_path = None, config["data_dir"], config["schema_path"]
+        self.store = S.Store(data_dir, schema_events(schema_path), config["extra_events"])
+        if game:
+            self._clear_launch_plan_once()
         self.limit = RateLimit(config["ingest_per_minute"])
-        self.ingest_keys = {f"ingest{i}": k for i, k in enumerate(config["ingest_keys"])}
-        public = public_ingest_key()
-        if public:                           # the key every build ships with (FrogletAnalyticsConfig.asset)
-            self.ingest_keys["public"] = public
+        if game:                             # another game takes its own public key only
+            public = public_ingest_key(os.path.join(self.game_dir, GAME_FILES[1]))
+            self.ingest_keys = {"public": public} if public else {}
+        else:
+            self.ingest_keys = {f"ingest{i}": k for i, k in enumerate(config["ingest_keys"])}
+            public = public_ingest_key()
+            if public:                       # the key every build ships with (FrogletAnalyticsConfig.asset)
+                self.ingest_keys["public"] = public
         self.geo_path = config["geo_csv"] or os.path.join(config["data_dir"], "dbip-country-lite.csv.gz")
         self.geo = G.CountryLookup(self.geo_path)
         self.stop = threading.Event()
         self.rebuild_lock = threading.Lock()
+
+    def _clear_launch_plan_once(self):
+        """A new store starts with Cosmic Shore's launch-plan eras and milestones (PostHog, the betas, Steam). Another
+        game starts with none, once; eras its admins set later stay."""
+        db = self.store.db
+        with self.store.lock:
+            if db.execute("SELECT 1 FROM store_meta WHERE key='game_eras_cleared'").fetchone():
+                return
+            self.store._write_eras([], [], "default")
+            db.execute("INSERT INTO store_meta(key, value) VALUES('game_eras_cleared', ?)", (str(S.now_ms()),))
+            db.commit()
+
+    # ------------------------------------------------ the other games (Shombith, 2026-12-03)
+
+    def add_games(self, fetch=_http_get):
+        """Open every game the config names besides Cosmic Shore. Its files come from its repository the first time;
+        a game whose files cannot be had yet is listed as waiting and tried again by the nightly job."""
+        for game in self.config.get("games") or []:
+            if game not in GAMES or game in self.games:
+                continue
+            folder = os.path.join(self.config["data_dir"], "games", game)
+            if not os.path.exists(os.path.join(folder, GAME_FILES[0])):
+                _, error = refresh_game_files(GAMES[game], folder, fetch)
+                if error:
+                    self.games_waiting[game] = error
+                    continue
+            try:
+                self.games[game] = App(self.config, None, game)
+                self.games_waiting.pop(game, None)
+            except Exception as exc:
+                self.games_waiting[game] = f"{type(exc).__name__}: {str(exc)[:160]}"
+        return self.games
+
+    def refresh_own_files(self, fetch=_http_get):
+        """Another game's nightly: its event list and key again from its repository; a change applies at once."""
+        if not self.game_dir:
+            return None
+        changed, error = refresh_game_files(GAMES[self.game], self.game_dir, fetch)
+        if changed:
+            self.store.allowed_events = set(schema_events(os.path.join(self.game_dir, GAME_FILES[0]))) | \
+                {"$identify"} | set(self.config["extra_events"])
+            public = public_ingest_key(os.path.join(self.game_dir, GAME_FILES[1]))
+            self.ingest_keys = {"public": public} if public else {}
+        self.store.mark_job("game_files", error or ("updated" if changed else "unchanged"))
+        return error
+
+    def game_list(self):
+        """The games the console's switch offers: Cosmic Shore first, then each other game, ready or waiting."""
+        out = [{"id": PRIMARY_GAME, "name": "Cosmic Shore", "ready": True}]
+        for game in self.config.get("games") or []:
+            if game in GAMES:
+                out.append({"id": game, "name": GAMES[game]["name"], "ready": game in self.games})
+        return out
+
+    def game_for_key(self, key):
+        """The app whose ingest keys hold this key, or None."""
+        for app in self.games.values():
+            if _match_key(key, app.ingest_keys) is not None:
+                return app
+        return None
+
+    def ingest_origins(self):
+        origins = list(self.config.get("ingest_origins") or [])
+        for game in self.games:
+            origins += GAMES.get(game, {}).get("ingest_origins", [])
+        return origins
 
     def _stamp(self):
         try:
@@ -273,6 +407,8 @@ class App:
         return plays
 
     def refresh_geo(self):
+        if self.game_dir:                    # another game: Cosmic Shore's app keeps the one country file fresh
+            return
         if not self.config.get("geo_csv") and G.stale(self.geo_path):
             try:
                 G.refresh(self.geo_path)
@@ -303,6 +439,9 @@ class App:
 
     def nightly(self):
         self.refresh_geo()
+        self.refresh_own_files()
+        if not self.game_dir and self.games_waiting:
+            self.add_games()                       # a game that could not be opened at start: try again
         gone = self.store.apply_retention(self.config["retention_days"])
         last = self.store.job("backup")
         if last and S.now_ms() - last["last_ms"] < 20 * 3600 * 1000:
@@ -310,6 +449,9 @@ class App:
         else:
             target = self.backup()                 # no timer on this machine (a local run): back up here
         self.rebuild()
+        if self.game_dir:                          # Claude's overnight read is written for Cosmic Shore's aggregates
+            self.store.mark_job("nightly", f"retention removed {gone}")
+            return {"retention_removed": gone, "backup": target, "digest": None}
         try:                                       # Claude's read never costs the night its retention, backup or rebuild
             digest = C.write_digest(self.store, self.agg, self.config["claude_model"], self.config["claude_effort"])
         except Exception as exc:
@@ -712,7 +854,20 @@ INGEST_PATHS = ("/batch", "/v1/batch", "/capture", "/e")
 def make_handler(app):
     class Handler(BaseHTTPRequestHandler):
         server_version = "FrogletAnalytics/1"
+        # The game this request reads (?game=<id>; none is Cosmic Shore). `app` (the closure) is Cosmic Shore's: the
+        # keys, origins and limits every game shares; app_ref is the game's own store and aggregates.
         app_ref = app
+
+        def _pick_game(self):
+            """Set app_ref from ?game=. An unknown game is a 400; a known one still waiting for its files, a 503."""
+            game = self._params().get("game") or PRIMARY_GAME
+            found = app.games.get(game)
+            if found is not None:
+                self.app_ref = found
+                return None
+            if game in GAMES:
+                return 503, {"error": f"{GAMES[game]['name']}'s data is not open yet: {app.games_waiting.get(game) or 'not set up'}."}
+            return 400, {"error": f"game must be one of {[g['id'] for g in app.game_list()]}"}
 
         def log_message(self, fmt, *args):  # one short line per request, no bodies, no keys
             sys.stderr.write("%s %s\n" % (self.command, self.path.split("?")[0]))
@@ -730,7 +885,7 @@ def make_handler(app):
                 self.send_header("Vary", "Origin")
                 self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
                 self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-            elif origin in (app.config.get("ingest_origins") or []) and self._is_ingest():
+            elif origin in app.ingest_origins() and self._is_ingest():
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Vary", "Origin")
                 self.send_header("Access-Control-Allow-Headers", "Content-Type, Content-Encoding")
@@ -806,7 +961,7 @@ def make_handler(app):
         def _era_param(self, q, name="era"):
             if not q.get(name):
                 return None
-            era = app.store.era(q[name])
+            era = self.app_ref.store.era(q[name])
             if era is None:
                 raise S.Invalid(f"no era with id {q[name]}")
             return era
@@ -854,7 +1009,11 @@ def make_handler(app):
             if path == "/v1/me":
                 admin = self._admin()
                 return self._send(200, {"name": admin or self._reader(), "admin": bool(admin),
-                                        "profiles": self._profiles_allowed()})
+                                        "profiles": self._profiles_allowed(), "games": app.game_list()})
+            refused = self._pick_game()
+            if refused:
+                return self._send(*refused)
+            game = self.app_ref
             if path in REV65_GET:
                 return self._guarded(REV65_GET[path], self)
             if path in ("/v1/people", "/v1/person"):
@@ -862,7 +1021,7 @@ def make_handler(app):
                     return self._send(403, {"error": "Player profiles need an admin key or a profile reader's key."})
                 q = parse_qs(urlparse(self.path).query)
                 if path == "/v1/person":
-                    found = app.store.person((q.get("id") or [""])[0])
+                    found = game.store.person((q.get("id") or [""])[0])
                     return self._send(200, found) if found else self._send(404, {"error": "No player with that id."})
                 return self._guarded(_people, self)
             build, days = self._query()
@@ -880,26 +1039,26 @@ def make_handler(app):
                 return self._send(400, {"error": str(exc)})
             try:
                 if path == "/v1/overview":
-                    page = V.overview(app.agg, build, days, play, era, device)
-                    page["digest"] = app.store.latest_digest()
+                    page = V.overview(game.agg, build, days, play, era, device)
+                    page["digest"] = game.store.latest_digest()
                     return self._send(200, page)
                 if path == "/v1/retention":
-                    return self._send(200, V.retention(app.agg, build, days, play, era, device))
+                    return self._send(200, V.retention(game.agg, build, days, play, era, device))
                 if path == "/v1/matches":
-                    return self._send(200, V.matches(app.agg, build, days, play, era, device))
+                    return self._send(200, V.matches(game.agg, build, days, play, era, device))
                 if path == "/v1/health":
-                    page = V.health(app.agg, app.store.health_facts(), days)
+                    page = V.health(game.agg, game.store.health_facts(), days)
                     page["unfiltered"] = ["page"] if (play != "all" or era or device != "all") else []
                     return self._send(200, page)
                 if path in ("/v1/audience", "/v1/ftue", "/v1/economy", "/v1/social"):
                     view = {"/v1/audience": V.audience, "/v1/ftue": V.ftue, "/v1/economy": V.economy,
                             "/v1/social": V.social}[path]
-                    page = view(app.agg, build, days)
+                    page = view(game.agg, build, days)
                     # these pages read no play type, era or device
                     page["unfiltered"] = ["page"] if (play != "all" or era or device != "all") else []
                     return self._send(200, page)
                 if path == "/v1/digest":
-                    return self._send(200, app.store.latest_digest() or {})
+                    return self._send(200, game.store.latest_digest() or {})
             except Exception:
                 traceback.print_exc()
                 return self._send(500, {"error": "The server failed to build that page; see its log."})
@@ -910,6 +1069,9 @@ def make_handler(app):
             path = urlparse(self.path).path.rstrip("/")
             if path in INGEST_PATHS:
                 return self._ingest()
+            refused = self._pick_game()
+            if refused:
+                return self._send(*refused)
             if path == "/v1/ask":
                 return self._ask()
             if path == "/v1/erase":
@@ -933,6 +1095,9 @@ def make_handler(app):
                 return self._send(404, {"error": "No such endpoint."})
             if self._reader() is None:
                 return self._send(401, {"error": "A read key is needed (Authorization: Bearer <key>)."})
+            refused = self._pick_game()
+            if refused:
+                return self._send(*refused)
             return self._guarded(routes[path], self)
 
         def _guarded(self, route, handler):
@@ -954,7 +1119,8 @@ def make_handler(app):
             if not isinstance(body, dict):
                 return self._send(400, {"error": "Send a JSON object: {api_key, batch: [...]}."})
             key = body.get("api_key") or self._bearer()
-            if _match_key(key, app.ingest_keys) is None:
+            game = app.game_for_key(key)            # the batch goes to the game whose key it carries
+            if game is None:
                 return self._send(401, {"error": "Unknown ingest key."})
             batch = body.get("batch")
             if batch is None and "event" in body:
@@ -963,17 +1129,18 @@ def make_handler(app):
                 return self._send(400, {"error": f"batch must be a list of at most {MAX_BATCH} events."})
             if not app.limit.allow(client, cost=max(1, len(batch) // 20)):
                 return self._send(429, {"error": "Too many requests; the client will retry."})
-            return self._send(200, {"status": 1, **app.store.ingest(batch, country=app.geo.country(client))})
+            return self._send(200, {"status": 1, **game.store.ingest(batch, country=app.geo.country(client))})
 
         def _ask(self):
             reader = self._reader()
             if reader is None:
                 return self._send(401, {"error": "A read key is needed."})
             body = self._body() or {}
-            if app.store.asks_today(reader) >= app.config["ask_daily_limit"]:
+            game = self.app_ref
+            if game.store.asks_today(reader) >= app.config["ask_daily_limit"]:
                 return self._send(429, {"error": "Today's questions are used up; the limit resets at 00:00 UTC."})
-            result = C.ask(app.agg, body.get("question"), app.config["claude_model"], app.config["claude_effort"])
-            app.store.log_ask(reader, str(body.get("question") or "")[:500], result.get("sql"), "error" not in result)
+            result = C.ask(game.agg, body.get("question"), app.config["claude_model"], app.config["claude_effort"])
+            game.store.log_ask(reader, str(body.get("question") or "")[:500], result.get("sql"), "error" not in result)
             return self._send(200, result)
 
         def _erase(self):
@@ -983,8 +1150,8 @@ def make_handler(app):
             player = body.get("player_id")
             if not isinstance(player, str) or not player:
                 return self._send(400, {"error": "Send {\"player_id\": \"...\"}."})
-            deleted = app.store.erase(player, "admin")
-            app.rebuild()
+            deleted = self.app_ref.store.erase(player, "admin")
+            self.app_ref.rebuild()
             return self._send(200, {"rows_deleted": deleted})
 
     return Handler
@@ -1069,7 +1236,9 @@ def restore_command(config, archive, force=False):
 
 def serve(config):
     app = App(config, CONFIG_PATH)
-    threading.Thread(target=app.background, daemon=True).start()
+    app.add_games()
+    for game in app.games.values():          # each game rebuilds its own aggregates and runs its own night
+        threading.Thread(target=game.background, daemon=True).start()
     server = ThreadingHTTPServer((config["listen"], config["port"]), make_handler(app))
     print(f"Froglet Analytics on http://{config['listen']}:{config['port']} (data in {config['data_dir']})")
     try:
