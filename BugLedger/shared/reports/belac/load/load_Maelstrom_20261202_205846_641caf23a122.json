@@ -1,0 +1,554 @@
+{
+    "schemaVersion": 1,
+    "reportId": "641caf23a122",
+    "timestamp": "2026-12-02T20:58:46.1032716Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "X570S AORUS MASTER (Gigabyte Technology Co., Ltd.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "f9d6591120",
+    "trigger": "Game launch — Maelstrom → Maelstrom",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Hedgerow)",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "Maelstrom",
+    "gameMode": "Maelstrom",
+    "intensity": 1,
+    "totalPlayers": 3,
+    "humanPlayers": 3,
+    "aiBackfill": 0,
+    "isMultiplayer": true,
+    "networkRole": "Host",
+    "connectedClients": 3,
+    "totalMs": 2734.449951171875,
+    "visualReadyMs": 2163.47412109375,
+    "waitMs": 499.8880615234375,
+    "humanWaitMs": 0.0,
+    "workMs": 2234.56201171875,
+    "unattributedMs": 23.283916473388673,
+    "framesDuringLoad": 6,
+    "avgFpsDuringLoad": 2.194225549697876,
+    "worstFrameMs": 1183.8848876953125,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 16.28030014038086,
+            "endMs": 120.7302017211914,
+            "durationMs": 104.44990539550781,
+            "exclusiveMs": 104.44990539550781,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 120.73159790039063,
+            "endMs": 120.7322998046875,
+            "durationMs": 0.000701904296875,
+            "exclusiveMs": 0.000701904296875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 120.73249816894531,
+            "endMs": 120.7343978881836,
+            "durationMs": 0.00189971923828125,
+            "exclusiveMs": 0.00189971923828125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 120.73519897460938,
+            "endMs": 2155.322265625,
+            "durationMs": 2034.5870361328125,
+            "exclusiveMs": 2034.5870361328125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2162.323486328125,
+            "endMs": 2538.415283203125,
+            "durationMs": 376.091796875,
+            "exclusiveMs": 0.010009765625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 4,
+            "depth": 1,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2162.33349609375,
+            "endMs": 2712.0498046875,
+            "durationMs": 549.71630859375,
+            "exclusiveMs": 0.002685546875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 2,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2162.336181640625,
+            "endMs": 2697.944091796875,
+            "durationMs": 535.60791015625,
+            "exclusiveMs": 384.626953125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 6,
+            "depth": 3,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2163.0,
+            "endMs": 2163.339111328125,
+            "durationMs": 0.339111328125,
+            "exclusiveMs": 0.339111328125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 6,
+            "depth": 3,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2163.341796875,
+            "endMs": 2163.4716796875,
+            "durationMs": 0.1298828125,
+            "exclusiveMs": 0.1298828125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 6,
+            "depth": 3,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2547.400390625,
+            "endMs": 2652.3876953125,
+            "durationMs": 104.9873046875,
+            "exclusiveMs": 104.9873046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 6,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2652.39501953125,
+            "endMs": 2697.90185546875,
+            "durationMs": 45.5068359375,
+            "exclusiveMs": 45.5068359375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 6,
+            "depth": 3,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2697.92626953125,
+            "endMs": 2734.449951171875,
+            "durationMs": 36.523681640625,
+            "exclusiveMs": 0.134033203125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 11,
+            "depth": 4,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2698.05126953125,
+            "endMs": 2702.670654296875,
+            "durationMs": 4.619384765625,
+            "exclusiveMs": 4.619384765625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 11,
+            "depth": 4,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2702.676025390625,
+            "endMs": 2712.033447265625,
+            "durationMs": 9.357421875,
+            "exclusiveMs": 9.357421875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 11,
+            "depth": 4,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2712.037109375,
+            "endMs": 2734.449951171875,
+            "durationMs": 22.412841796875,
+            "exclusiveMs": 0.119873046875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 14,
+            "depth": 5,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2712.14697265625,
+            "endMs": 2715.98095703125,
+            "durationMs": 3.833984375,
+            "exclusiveMs": 3.833984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 14,
+            "depth": 5,
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2715.985595703125,
+            "endMs": 2723.902587890625,
+            "durationMs": 7.9169921875,
+            "exclusiveMs": 7.9169921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 14,
+            "depth": 5,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2723.907958984375,
+            "endMs": 2734.449951171875,
+            "durationMs": 10.5419921875,
+            "exclusiveMs": 10.5419921875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 2034.5870361328125,
+            "percent": 74.40571594238281,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 499.8880615234375,
+            "percent": 18.28112030029297,
+            "spanCount": 9,
+            "waitMs": 499.8880615234375
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 176.221923828125,
+            "percent": 6.4445109367370609,
+            "spanCount": 6,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 23.283916473388673,
+            "percent": 0.8515027761459351,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 0.468994140625,
+            "percent": 0.01715131476521492,
+            "spanCount": 2,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 2034.5870361328125,
+            "exclusiveMs": 2034.5870361328125,
+            "maxSingleMs": 2034.5870361328125,
+            "isWait": false
+        },
+        {
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 1461.416015625,
+            "exclusiveMs": 384.6396484375,
+            "maxSingleMs": 549.71630859375,
+            "isWait": true
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 3,
+            "totalMs": 113.440673828125,
+            "exclusiveMs": 113.440673828125,
+            "maxSingleMs": 104.9873046875,
+            "isWait": false
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 104.44990539550781,
+            "exclusiveMs": 104.44990539550781,
+            "maxSingleMs": 104.44990539550781,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 45.5068359375,
+            "exclusiveMs": 45.5068359375,
+            "maxSingleMs": 45.5068359375,
+            "isWait": false
+        },
+        {
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 69.478515625,
+            "exclusiveMs": 10.7958984375,
+            "maxSingleMs": 36.523681640625,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 9.357421875,
+            "exclusiveMs": 9.357421875,
+            "maxSingleMs": 9.357421875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.9169921875,
+            "exclusiveMs": 7.9169921875,
+            "maxSingleMs": 7.9169921875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.339111328125,
+            "exclusiveMs": 0.339111328125,
+            "maxSingleMs": 0.339111328125,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.1298828125,
+            "exclusiveMs": 0.1298828125,
+            "maxSingleMs": 0.1298828125,
+            "isWait": false
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.00189971923828125,
+            "exclusiveMs": 0.00189971923828125,
+            "maxSingleMs": 0.00189971923828125,
+            "isWait": true
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.000701904296875,
+            "exclusiveMs": 0.000701904296875,
+            "maxSingleMs": 0.000701904296875,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 2724.94091796875,
+            "durationMs": 1183.8848876953125,
+            "during": "Scene load → activation (Maelstrom)"
+        },
+        {
+            "atMs": 957.0181884765625,
+            "durationMs": 834.9384155273438,
+            "during": "Scene load → activation (Maelstrom)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — Maelstrom → Maelstrom"
+        },
+        {
+            "atMs": 924.2265014648438,
+            "label": "Netcode scene load begins: Maelstrom"
+        },
+        {
+            "atMs": 2155.6962890625,
+            "label": "Unity scene loaded: Maelstrom (Single)"
+        },
+        {
+            "atMs": 2162.63134765625,
+            "label": "Netcode scene load complete: Maelstrom (client 0)"
+        },
+        {
+            "atMs": 2163.474609375,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2697.903564453125,
+            "label": "Client ready — splash cleared, vessel visible"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Vessels spawned during load",
+            "value": 3
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 3,
+            "totalMs": 0.1923999935388565,
+            "maxSingleMs": 0.11060000211000443
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.2s during \"Scene load → activation (Maelstrom)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
