@@ -29490,3 +29490,18 @@ screenshot of the party panel on each PC, before anyone stops Play.
 - [ ] **Invite accept and Spectate, the ordinary case.** Caleb invites Yash from a settled menu; Yash accepts and is seated. Yash spectates a match of Caleb's and leaves it. Both exactly as before.
 - [ ] **Own Relay never came up.** With Yash's boot showing the manual Relay retry (offline Relay or a blocked region), Caleb invites him: Accept still seats him in Caleb's party.
 - [ ] A clean session's log has no `createStoodDown` and no `joinNotLanded`. If either appears, send the log: it is the second lock catching something.
+
+## Sentry: the AI wardens trained, Legendary holds the heart (2026-12-03, claude/meerkat-sentry-ai)
+
+Elemental loop step 3 for the Meerkat's Charge (`Assets/_Scripts/Controller/Arcade/SENTRY.md` "AI (step 3)"). Not run in
+the editor. Verified outside Unity only: `unity_refcompile` (no errors in project code), `author_sentry_assets.py
+--check` (and watched failing on a drifted C# ladder and a non-monotone one), and the real-game judge in Amoebius
+headless (four Meerkat AIs 2v2). Changed: `SentrySettingsSO` (`aiHeartAimRadius` is now a per-level ladder;
+`aiHoldHeartChance` rises with level; Legendary aim error 0), `SentryController.PickGuardPost` (reads the radius rung),
+`SentrySettings.asset`.
+
+- [ ] The project compiles; `SentrySettings.asset` loads with four rungs on `aiHeartAimRadius` (400 / 250 / 190 / 150).
+- [ ] Sentry I2, four Legendary AI seats 2v2 (ModeSmokeLauncher, clock x4): every seat flies into the shells and orbits the heart (not parked on it), sentinels stand round the heart, and the match ends at 40 zaps. The judge's Legendary I2 took 102 s (two matches); within about 10% is the model confirmed.
+- [ ] Same at I1 (three sentinels each): the judge had one of two Legendary matches end, at 177 s.
+- [ ] One Easy seat against one Legendary: the Legendary side scores clearly more (judge: about 0.25 against 4.7 zaps a seat a minute).
+- [ ] A person plays one match against Legendary wardens: is 40 zaps too long (the judge's Legendary mirrors took 102-212 s; SENTRY.md proposes about 24)?

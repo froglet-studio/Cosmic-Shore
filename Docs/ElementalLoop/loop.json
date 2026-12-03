@@ -425,6 +425,14 @@
      "date": "2026-11-19",
      "evidence": "REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta 4.0x card / 4.0x L5; Time rush at the 37.5% lever cap 3.4x, doubled 3.0x; Docs/ElementalLoop/REDESIGN.md"
     }
+   },
+   "Charge": {
+    "3": {
+     "state": "built",
+     "by": "Claude",
+     "date": "2026-12-03",
+     "evidence": "Sentry AI wardens trained in the real game (Amoebius headless, sentry_judge.py / sentry_search.py, 4 Meerkat AIs 2v2, ~21 candidates on I1-I4): hold the heart always at Legendary, points within 150 u, aim error 0; aiHeartAimRadius now a ladder 400/250/190/150, aiHoldHeartChance 0.4/0.6/0.8/1. Fresh seeds 3-4, zaps a seat a minute Easy/Medium/Hard/Legendary 0.25/0.78/1.50/4.66 (shipped ladder same seeds 2.71/1.19/0.53/0.76, it ran upside down). Legendary mirrors reach 40 zaps in 102-212 s: target 40 -> ~24 proposed, not applied. Not flown in the Unity editor; plateau not proven. SENTRY.md 'AI (step 3)'"
+    }
    }
   },
   "Angler": {
