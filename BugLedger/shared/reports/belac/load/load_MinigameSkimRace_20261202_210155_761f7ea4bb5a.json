@@ -1,0 +1,843 @@
+{
+    "schemaVersion": 1,
+    "reportId": "761f7ea4bb5a",
+    "timestamp": "2026-12-02T21:01:55.4205796Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "X570S AORUS MASTER (Gigabyte Technology Co., Ltd.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "f9d6591120",
+    "trigger": "Game launch — SkimRace → MinigameSkimRace",
+    "loadKind": "launch",
+    "completionReason": "Loaded — arena complete (laid + grown), connecting screen done",
+    "interrupted": false,
+    "sceneFrom": "Maelstrom",
+    "sceneTo": "MinigameSkimRace",
+    "gameMode": "SkimRace",
+    "intensity": 1,
+    "totalPlayers": 3,
+    "humanPlayers": 3,
+    "aiBackfill": 0,
+    "isMultiplayer": true,
+    "networkRole": "Host",
+    "connectedClients": 3,
+    "totalMs": 4869.6513671875,
+    "visualReadyMs": 2342.51220703125,
+    "waitMs": 660.0449829101563,
+    "humanWaitMs": 0.0,
+    "workMs": 4209.6064453125,
+    "unattributedMs": 2382.931640625,
+    "framesDuringLoad": 290,
+    "avgFpsDuringLoad": 59.55251693725586,
+    "worstFrameMs": 956.1907958984375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 11.602700233459473,
+            "endMs": 94.16459655761719,
+            "durationMs": 82.56189727783203,
+            "exclusiveMs": 82.56189727783203,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 94.16670227050781,
+            "endMs": 94.1697006225586,
+            "durationMs": 0.00299835205078125,
+            "exclusiveMs": 0.00299835205078125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 94.1698989868164,
+            "endMs": 94.17160034179688,
+            "durationMs": 0.00170135498046875,
+            "exclusiveMs": 0.00170135498046875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (MinigameSkimRace)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 94.17250061035156,
+            "endMs": 1830.5965576171875,
+            "durationMs": 1736.424072265625,
+            "exclusiveMs": 1736.424072265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1838.8226318359375,
+            "endMs": 2320.07470703125,
+            "durationMs": 481.2520751953125,
+            "exclusiveMs": 0.0078125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 4,
+            "depth": 1,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1838.8304443359375,
+            "endMs": 2348.223388671875,
+            "durationMs": 509.3929443359375,
+            "exclusiveMs": 0.0030517578125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 2,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1838.83349609375,
+            "endMs": 2361.958740234375,
+            "durationMs": 523.125244140625,
+            "exclusiveMs": 9.0841064453125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 6,
+            "depth": 3,
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1847.9176025390625,
+            "endMs": 2506.03564453125,
+            "durationMs": 658.1180419921875,
+            "exclusiveMs": 483.7430419921875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2329.368896484375,
+            "endMs": 2335.011962890625,
+            "durationMs": 5.64306640625,
+            "exclusiveMs": 5.223876953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 8,
+            "depth": 5,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2334.114990234375,
+            "endMs": 2334.5341796875,
+            "durationMs": 0.419189453125,
+            "exclusiveMs": 0.419189453125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2335.017333984375,
+            "endMs": 2342.511962890625,
+            "durationMs": 7.49462890625,
+            "exclusiveMs": 7.49462890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 2342.808837890625,
+            "endMs": 2344.1708984375,
+            "durationMs": 1.362060546875,
+            "exclusiveMs": 1.362060546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2345.147705078125,
+            "endMs": 2345.435791015625,
+            "durationMs": 0.2880859375,
+            "exclusiveMs": 0.2880859375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2345.437255859375,
+            "endMs": 2345.555419921875,
+            "durationMs": 0.1181640625,
+            "exclusiveMs": 0.1181640625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2345.55908203125,
+            "endMs": 2347.230712890625,
+            "durationMs": 1.671630859375,
+            "exclusiveMs": 1.671630859375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 7,
+            "depth": 4,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2348.216552734375,
+            "endMs": 2506.013916015625,
+            "durationMs": 157.79736328125,
+            "exclusiveMs": 0.800537109375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 15,
+            "depth": 5,
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2348.999755859375,
+            "endMs": 2353.996826171875,
+            "durationMs": 4.9970703125,
+            "exclusiveMs": 4.584228515625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 16,
+            "depth": 6,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2353.152587890625,
+            "endMs": 2353.5654296875,
+            "durationMs": 0.412841796875,
+            "exclusiveMs": 0.412841796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 18,
+            "parentId": 15,
+            "depth": 5,
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2354.001220703125,
+            "endMs": 2361.950439453125,
+            "durationMs": 7.94921875,
+            "exclusiveMs": 7.241455078125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 19,
+            "parentId": 18,
+            "depth": 6,
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 2360.74072265625,
+            "endMs": 2361.448486328125,
+            "durationMs": 0.707763671875,
+            "exclusiveMs": 0.707763671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 20,
+            "parentId": 15,
+            "depth": 5,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2361.952880859375,
+            "endMs": 2506.00341796875,
+            "durationMs": 144.050537109375,
+            "exclusiveMs": 0.785888671875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 21,
+            "parentId": 20,
+            "depth": 6,
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2362.69970703125,
+            "endMs": 2368.1025390625,
+            "durationMs": 5.40283203125,
+            "exclusiveMs": 4.98291015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 22,
+            "parentId": 21,
+            "depth": 7,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2367.0810546875,
+            "endMs": 2367.5009765625,
+            "durationMs": 0.419921875,
+            "exclusiveMs": 0.419921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 23,
+            "parentId": 20,
+            "depth": 6,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2368.10791015625,
+            "endMs": 2376.697509765625,
+            "durationMs": 8.589599609375,
+            "exclusiveMs": 7.838134765625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 24,
+            "parentId": 23,
+            "depth": 7,
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 2375.400390625,
+            "endMs": 2376.15185546875,
+            "durationMs": 0.75146484375,
+            "exclusiveMs": 0.75146484375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 25,
+            "parentId": 20,
+            "depth": 6,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2376.7001953125,
+            "endMs": 2505.972412109375,
+            "durationMs": 129.272216796875,
+            "exclusiveMs": 83.053955078125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 26,
+            "parentId": 25,
+            "depth": 7,
+            "label": "Environment segment spawn (SpawnableTrack, intensity 1)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2451.0947265625,
+            "endMs": 2497.31298828125,
+            "durationMs": 46.21826171875,
+            "exclusiveMs": 46.21826171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 27,
+            "parentId": -1,
+            "depth": 0,
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "startMs": 2506.03759765625,
+            "endMs": 2506.5537109375,
+            "durationMs": 0.51611328125,
+            "exclusiveMs": 0.51611328125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 2382.931640625,
+            "percent": 48.9343376159668,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 1736.424072265625,
+            "percent": 35.658077239990237,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 660.0449829101563,
+            "percent": 13.554255485534668,
+            "spanCount": 10,
+            "waitMs": 660.0449829101563
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 48.296142578125,
+            "percent": 0.9917782545089722,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 37.365234375,
+            "percent": 0.7673081755638123,
+            "spanCount": 6,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 2.8212890625,
+            "percent": 0.0579361617565155,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": 10,
+            "name": "Pooling & Prewarm",
+            "attributedMs": 1.251953125,
+            "percent": 0.025709297508001329,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": 12,
+            "name": "Game Flow & Countdown",
+            "attributedMs": 0.51611328125,
+            "percent": 0.010598567314445973,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (MinigameSkimRace)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 1736.424072265625,
+            "exclusiveMs": 1736.424072265625,
+            "maxSingleMs": 1736.424072265625,
+            "isWait": false
+        },
+        {
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 658.1180419921875,
+            "exclusiveMs": 483.7430419921875,
+            "maxSingleMs": 658.1180419921875,
+            "isWait": true
+        },
+        {
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 431.1201171875,
+            "exclusiveMs": 84.640380859375,
+            "maxSingleMs": 157.79736328125,
+            "isWait": true
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 82.56189727783203,
+            "exclusiveMs": 82.56189727783203,
+            "maxSingleMs": 82.56189727783203,
+            "isWait": true
+        },
+        {
+            "label": "Environment segment spawn (SpawnableTrack, intensity 1)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 46.21826171875,
+            "exclusiveMs": 46.21826171875,
+            "maxSingleMs": 46.21826171875,
+            "isWait": false
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 3,
+            "totalMs": 16.04296875,
+            "exclusiveMs": 14.791015625,
+            "maxSingleMs": 5.64306640625,
+            "isWait": false
+        },
+        {
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 1513.770263671875,
+            "exclusiveMs": 9.094970703125,
+            "maxSingleMs": 523.125244140625,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 8.589599609375,
+            "exclusiveMs": 7.838134765625,
+            "maxSingleMs": 8.589599609375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.49462890625,
+            "exclusiveMs": 7.49462890625,
+            "maxSingleMs": 7.49462890625,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.94921875,
+            "exclusiveMs": 7.241455078125,
+            "maxSingleMs": 7.94921875,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 3,
+            "totalMs": 2.8212890625,
+            "exclusiveMs": 2.8212890625,
+            "maxSingleMs": 1.362060546875,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 1.671630859375,
+            "exclusiveMs": 1.671630859375,
+            "maxSingleMs": 1.671630859375,
+            "isWait": false
+        },
+        {
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 3,
+            "totalMs": 1.251953125,
+            "exclusiveMs": 1.251953125,
+            "maxSingleMs": 0.419921875,
+            "isWait": false
+        },
+        {
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "count": 1,
+            "totalMs": 0.51611328125,
+            "exclusiveMs": 0.51611328125,
+            "maxSingleMs": 0.51611328125,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.2880859375,
+            "exclusiveMs": 0.2880859375,
+            "maxSingleMs": 0.2880859375,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.1181640625,
+            "exclusiveMs": 0.1181640625,
+            "maxSingleMs": 0.1181640625,
+            "isWait": false
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.00299835205078125,
+            "exclusiveMs": 0.00299835205078125,
+            "maxSingleMs": 0.00299835205078125,
+            "isWait": true
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.00170135498046875,
+            "exclusiveMs": 0.00170135498046875,
+            "maxSingleMs": 0.00170135498046875,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 2378.252685546875,
+            "durationMs": 956.1907958984375,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        },
+        {
+            "atMs": 923.8317260742188,
+            "durationMs": 828.5706176757813,
+            "during": "Scene load → activation (MinigameSkimRace)"
+        },
+        {
+            "atMs": 2530.049072265625,
+            "durationMs": 560.7510986328125,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — SkimRace → MinigameSkimRace"
+        },
+        {
+            "atMs": 884.8441772460938,
+            "label": "Netcode scene load begins: MinigameSkimRace"
+        },
+        {
+            "atMs": 1832.4395751953125,
+            "label": "Unity scene loaded: MinigameSkimRace (Single)"
+        },
+        {
+            "atMs": 1839.1949462890625,
+            "label": "Game controller spawned (SkimRaceController, IsServer=True)"
+        },
+        {
+            "atMs": 1850.9814453125,
+            "label": "Netcode scene load complete: MinigameSkimRace (client 0)"
+        },
+        {
+            "atMs": 2342.5126953125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2347.252685546875,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        },
+        {
+            "atMs": 2347.752197265625,
+            "label": "Connecting panel shown (holding for arena build)"
+        },
+        {
+            "atMs": 2506.556396484375,
+            "label": "Session started (app state → InGame)"
+        },
+        {
+            "atMs": 2797.8310546875,
+            "label": "Netcode scene load complete: MinigameSkimRace (client 5)"
+        },
+        {
+            "atMs": 3372.55517578125,
+            "label": "Netcode scene load complete: MinigameSkimRace (client 6)"
+        },
+        {
+            "atMs": 3372.657958984375,
+            "label": "Netcode scene load completed on ALL clients: MinigameSkimRace"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Pool objects prewarmed during load",
+            "value": 30
+        },
+        {
+            "name": "Vessels spawned during load",
+            "value": 3
+        },
+        {
+            "name": "Crystals spawned during load",
+            "value": 3
+        },
+        {
+            "name": "Environment segments spawned during load",
+            "value": 1
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 360
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 360,
+            "totalMs": 8.642200469970704,
+            "maxSingleMs": 0.21320000290870667
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "0.7s (14%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        }
+    ]
+}
