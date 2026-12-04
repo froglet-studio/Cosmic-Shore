@@ -39,16 +39,43 @@ Its game is **Slingshot** (`GameModes.Slingshot = 64`, `Arcade/SLINGSHOT.md`): a
 the only speed past cruise. The black hole itself — the pull on prisms, the lens, the tides — is documented in
 `Docs/BLACK_HOLE.md` and not repeated here.
 
-## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03)
+## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming strokes and the smooth feel 2026-12-04)
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 35 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
-| fly past it | within `swingReach` (55 u × Space) and once the hole is level with you (90° off the nose), it swings your heading toward itself (ω = v / d, ≤ 360°/s: a circle round the hole) until you have turned the angle LT's squeeze asks (a touch 15° .. half way 97.5° .. all the way 180°, read every frame), then lets you go on that heading, keeping the swing's warp as momentum |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 75 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| fly past it | within `swingReach` (100 u × Space) and once the hole is level with you (90° off the nose), it swings your heading toward itself (ω = v / d, ≤ 180°/s: a circle round the hole, eased in and out, see "The smooth feel" below) until you have turned the angle LT's squeeze asks (a touch 15° .. half way 97.5° .. all the way 180°, read every frame), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
+| **the other trigger, mid-swing** | a SWIMMING STROKE (below): the new hole is the swinging one mirrored across your up-forward plane, a little forward, at the same distance |
 | **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The TRIGGERS lean it: squeezed within `pairTriggerMargin` 0.2 of each other they count as even; squeeze one harder and space bends its way, the softer trigger's hole dampening the bend by the difference (`PairLean`). The stick only flies the hull here |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
+
+**Swimming strokes** (Yash, 2026-12-04: "swim into the space time by spawning left right left right ... like swimming
+with both hands"). Press the other trigger while a hole is up, has had you within its reach and is within 2 × its reach
+(`StoatSlingMath.Strokes`), and its hole is not laid ahead: it is the other hole MIRRORED across the hull's current
+up-forward plane, leaned `swimLeanDegrees` 20° toward the nose and never past it, at the same distance, capped at
+`swimMirrorReachShare` 0.9 × the reach so it always catches (`StrokeHole`). Every peer lays the same hole from the replicated
+press, because "within reach" is tracked on every peer. What happens to the old hole when the stroke catches is
+`swimRule`, and both are built:
+- **Hand-over** (default): the stroke's catch collapses the old hole (no throw; its Charge ripple goes off) and the swing
+  goes on round the new one. Left, right, left, right.
+- **Both pull**: the old hole keeps pulling and its turn counts again from the catch, so the two are a pair and the pair
+  rules decide (the harder trigger bends space its way; even squeezes fly on between them: fast strokes swim straighter).
+  Letting go of one trigger while the other swings you collapses only that hole, with no throw, and a stroke's old hole
+  left 2 × its reach behind collapses alone (`StrokeDropsFar`).
+The rules touch only stroke holes: an ordinary pair laid ahead flies exactly as before.
+
+**The smooth feel** (Yash, 2026-12-04: "gradual slurping ... buttery"). The hull's turn rate is no longer the holes' rate
+applied at once: it eases toward it (`EaseTurn`, exponential with `swingEaseSeconds` 0.2 s, the same at any frame rate)
+and after the throw it eases out (`StepTurnTail`), so the nose never jumps. Because easing lags, a hull drifting off the
+circle is held on it (`HoldCircle`: a hole fallen behind 90° pulls up to 3 × harder, one ahead down to 0.25 ×,
+`swingHoldGain` 3), and the swing is wider and slower: holes 75 u out, reach 100 u, at most 180°/s (about 145°/s at a
+swing's 188 u/s, so the hole stays the centre). The forecast flies the same eased loop and reports the heading the turn
+SETTLES on (`Settled`); the autopilot lets go early by the turn still to come (`EaseTail`). Measured in the artifact's
+30 s auto-swim: peak jolt 711°/s² on one swing (37 608 before) and 1 256°/s² swimming (47 520), peak rate ~155°/s, no
+throw at strokes of 30–150° under either rule. The artifact (https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj) is
+the reference for both rules and the feel.
 
 **Nobody else is moved.** An owned hole is skipped by `BlackHoleVesselPull` for every vessel: a vessel may not move an
 opposing vessel (`Docs/ELEMENTAL_ECONOMY.md` §9, LOCKED). Its owner's turn is flown by `StoatSlingExecutor.StepSwing` on
@@ -85,13 +112,17 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 |---|---|---|
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
-| `swingAhead` / `swingSide` | 150 / 35 u | where the hole is laid |
+| `swingAhead` / `swingSide` | 150 / 75 u | where the hole is laid (side 35 u before 2026-12-04) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
-| `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
+| `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
-| `swingDegreesPerSecond` | 360°/s | the fastest the swing turns you; at a swing's ~188 u/s it keeps the hole the centre down to ~30 u (2026-12-03; was 150°/s) |
+| `swingDegreesPerSecond` | 180°/s | the fastest the swing turns you; holes 75 u out at ~188 u/s turn ~145°/s, under it, so the hole stays the centre with room for the hold (2026-12-04; 360°/s on 2026-12-03, 150°/s before) |
+| `swimRule` | Hand-over | what a swimming stroke's catch does to the old hole: Hand-over collapses it, Both pull keeps it pulling as a pair |
+| `swimLeanDegrees` / `swimMirrorReachShare` | 20° / 0.9 | the stroke hole: the mirror leaned this far toward the nose (never past it), no further than this share of the reach |
+| `swingEaseSeconds` | 0.2 s | the turn eases in and out over this (exponential; 0 = the instant turn before 2026-12-04) |
+| `swingHoldGain` | 3 | holds the eased hull on the circle: a hole behind 90° pulls harder, one ahead softer (0.25 × .. 3 ×) |
 | `swingSeconds` | 4 s | the longest a hole stays up with its trigger held and nobody swinging round it |
 | `swingReleaseSeconds` | 0.35 s | a hole collapses this long after its trigger is let go |
 | `pairSpeedBonus` | 0.25 | between two holes: the flight clock's extra over the swing's warp, × the share of their pull that cancels |
@@ -112,7 +143,8 @@ Pure arithmetic in `StoatSlingMath` (`Hold01`, `Peak`, `AutopilotPress`, `SlingB
 `SwingAiLetsGo`, `OnSwingSide`; the pair: `SwingTriggers`, `PairLean`, `SwingWants`, `SwingStep`, `PulledOut`,
 `PassEnds`, `PullScale`, `PairBalance01`,
 `PairPullDegrees`, `PresenceBalance01`, `PairStraighten`, `PairCancel01`, `PairClose01`, `PairPush01`, `PairFlingClock`,
-`HoleCollapses`; the reticle's forecast: `PredictSwing`), held by `StoatSlingTests`.
+`HoleCollapses`; swimming and the feel: `Strokes`, `StrokeHole`, `StrokeCatch`, `StrokeDropsFar`, `EaseTurn`, `EaseTail`,
+`HoldCircle`, `Settled`; the reticle's forecast: `PredictSwing`), held by `StoatSlingTests`.
 
 ## 2.1 The hull — `Stoat.fbx`, a model (2026-10-18; the procedural placeholder is kept until it is accepted)
 

@@ -33,15 +33,20 @@ MonoBehaviour:
     Floor: 0.5
   massUpgradeShieldsLaunchTrail: 1
   swingAhead: 150
-  swingSide: 35
+  swingSide: 75
   swingHorizon: 0.8
-  swingReach: 55
+  swingReach: 100
   swingCatchDegrees: 90
   swingMinDegrees: 15
   swingMaxDegrees: 180
-  swingDegreesPerSecond: 360
+  swingDegreesPerSecond: 180
   swingSeconds: 4
   swingReleaseSeconds: 0.35
+  swimRule: 0
+  swimLeanDegrees: 20
+  swimMirrorReachShare: 0.9
+  swingEaseSeconds: 0.2
+  swingHoldGain: 3
   pairSpeedBonus: 0.25
   pairFlingShare: 0.3
   pairStraighten: 0.9
