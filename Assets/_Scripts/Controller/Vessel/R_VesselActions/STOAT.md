@@ -43,7 +43,7 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 75 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 120 u ahead and `swingSide` 60 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
 | fly past it | within `swingReach` (100 u × Space) and once the hole is level with you (90° off the nose), it swings your heading toward itself (ω = v / d, ≤ 180°/s: a circle round the hole, eased in and out, see "The smooth feel" below) until you have turned the angle LT's squeeze asks (a touch 15° .. half way 97.5° .. all the way 180°, read every frame), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
@@ -112,7 +112,7 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 |---|---|---|
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
-| `swingAhead` / `swingSide` | 150 / 75 u | where the hole is laid (side 35 u before 2026-12-04) |
+| `swingAhead` / `swingSide` | 120 / 60 u | where the hole is laid (20 % closer on 2026-12-05, Yash: "spawning way far"; 150 / 75 before, side 35 u before 2026-12-04) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
 | `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |

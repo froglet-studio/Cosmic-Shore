@@ -570,7 +570,7 @@ namespace CosmicShore.Tests
         public void SlingConfig_ShipsTheSwing()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingAhead: 150\n", "swingSide: 75\n", "swingHorizon: 0.8\n", "swingReach: 100\n",
+            foreach (var row in new[] { "swingAhead: 120\n", "swingSide: 60\n", "swingHorizon: 0.8\n", "swingReach: 100\n",
                          // Yash, 2026-12-03: "the black hole need to be the epicenter" and "180° turn": the swing starts
                          // level with the hole and circles it; a full squeeze turns you round. 2026-12-04, "I don't want super
                          // fast movement ... gradual slurping": wider and slower (75 u aside turns ~145 deg/s under a 180 cap),

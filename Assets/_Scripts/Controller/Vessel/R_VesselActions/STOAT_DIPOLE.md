@@ -28,7 +28,7 @@ controller's axis like before... try a better approach this time... the black ho
 hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`, `StoatSlingMath`, `StoatSlingConfigSO`
 (`_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`).
 
-- **The press** lays a lone BLACK HOLE `swingAhead` 150 u ahead and `swingSide` 75 u (35 u before 2026-12-04) to the pressed side (RT right, LT
+- **The press** lays a lone BLACK HOLE `swingAhead` 120 u ahead and `swingSide` 60 u (20 % closer on 2026-12-05; 150 / 75 before, side 35 u before 2026-12-04) to the pressed side (RT right, LT
   left; `StoatSlingMath.SwingHole`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
   that laid it, so it pulls no vessel (`BlackHoleVesselPull`), and it steals prisms for Space 5 Accretion. One hole per
   TRIGGER (2026-12-03): LT's and RT's can be up together; a press over that side's live hole collapses it first.
