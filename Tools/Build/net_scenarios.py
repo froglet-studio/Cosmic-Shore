@@ -99,6 +99,8 @@ MARKS = {
     "partyAdd": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", "<name>, '<name> (you)' for this player"),
     "partyRemove": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", "<name>"),
     "partyCleared": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", ""),
+    "testPurpose": ("Utility/Diagnostics/TestPurposeRun.cs Begin, from the editor's Play-time picker (2026-12-04)",
+                    "multiplayer | performance | gamemodes | vessels | ai | play: what the tester said the run was for"),
     "stall": ("Utility/FrameStallWatch.cs", "<seconds>s in <scene>"),
     "stallContext": ("Utility/FrameStallWatch.cs", "what was loading"),
     "stallFrame": ("Utility/FrameStallWatch.cs + StallFrameMarkers.cs, one frame after the stall",
