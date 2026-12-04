@@ -151,6 +151,14 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Accretion's ceiling on the ripple's reach bonus (0.4 = +40%).")]
         [SerializeField, Range(0f, 1f)] float accretionMax = 0.4f;
 
+        [Header("The feed (Yash, 2026-12-04)")]
+        [Tooltip("Every this many RIVAL prisms the swing holes swallow (not your own domain's), the Stoat gains one whole " +
+                 "level of feedElement, straight into its flower - no crystal. The count carries from hole to hole. 0 = off. " +
+                 "Granted only on the machine that simulates the hull; levels travel to the other peers from there.")]
+        [SerializeField, Range(0, 100)] int prismsPerFeedLevel = 10;
+        [Tooltip("The element the feed pays. Mass: a fed hole makes the next hole heavier (holePull).")]
+        [SerializeField] Element feedElement = Element.Mass;
+
         [Header("Time 5 - Chain (Yash, 2026-12-04)")]
         [Tooltip("TIME level 5, Chain: a swing that starts while the last throw's speed is still fading (momentumSeconds) gets " +
                  "that speed back, and throws at the larger of its own throw and the kept one - never more than one swing gives. " +
@@ -247,6 +255,8 @@ namespace CosmicShore.ScriptableObjects
         public float WarpKickCapCruise => Mathf.Clamp(warpKickCapCruise, 1f, 6f);
         public float AccretionPerPrism => Mathf.Clamp(accretionPerPrism, 0f, 0.2f);
         public float AccretionMax => Mathf.Clamp01(accretionMax);
+        public int PrismsPerFeedLevel => Mathf.Max(0, prismsPerFeedLevel);
+        public Element FeedElement => feedElement;
         public float CatchWarpShare => Mathf.Clamp(catchWarpShare, 0f, 1.5f);
         public bool CatchWarpFromPress => catchWarpFromPress;
         public float PressWarpShare => Mathf.Clamp01(pressWarpShare);

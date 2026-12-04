@@ -29633,3 +29633,17 @@ Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy
 - [ ] A run of single swings with Time 5 feels the same as without it.
 - [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
 - [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.
+
+## Stoat: the hole feeds you, one Mass level per 10 rival prisms (2026-12-04, claude/stoat-mass-chain)
+
+Yash chose a direct grant, Mass, 10 per level, after the preview (https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot).
+Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s references (0 errors);
+`StoatSlingTests` outside Unity: the two feed tests pass (the 12 that need the engine's native calls not run there);
+`check_elemental_economy.py`, `author_stoat_assets.py --check`. Not run: anything in the editor, multiplayer included.
+- [ ] EditMode `StoatSlingTests` and the BlackHole suites: all pass.
+- [ ] Toybox or Slingshot, Stoat at Mass 0: lay a swing hole in a crowd of rival trails. The Mass flower gains a petal for every 10 prisms it swallows (about 3 for a good crowd); a hole in open space gains none, and the count carries to the next hole.
+- [ ] Lay holes in your OWN trail only: no Mass is gained.
+- [ ] Mass 10 holes reach further and fill the flower faster; the flower stops at 10.
+- [ ] Two machines (host and client), the client's Stoat feeds: its Mass petals rise once on its own HUD and the same on the host's view of it (no double grant).
+- [ ] A silenced Stoat (just hit) gains nothing from what its hole swallows during the silence.
+- [ ] Slingshot with AI Stoats: their Mass rises as their holes eat, and nothing in the console.

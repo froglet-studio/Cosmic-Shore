@@ -208,6 +208,15 @@ part stays hidden since Foresight was deleted.
   further out and swallows more, which Accretion counts. No vessel feels it: an owned non-smooth hole is skipped by
   `BlackHoleVesselPull`, and the swing's turn (ω = v / d) has no GM in it. The preview measured, on sample fields, about
   2.8× the prisms pulled and 2× the prisms swallowed at ×3; frame time in Slingshot I4 is in §8 D23.
+- **The feed** (Yash, 2026-12-04, preview https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot). Every 10 RIVAL prisms the
+  swing holes swallow is one whole Mass level, straight into the flower (`prismsPerFeedLevel` 10, `feedElement` Mass,
+  `StoatSlingMath.FeedLevels`; the count carries from hole to hole and through a hole's 0.25 s fade). A hole counts only
+  prisms not of its `OwnerDomain` as they fall in (`BlackHole.RivalCapturedCount`, read before a steal recolours them),
+  so laying holes in your own trail farms nothing. Every peer counts its own copy; only the machine that simulates the
+  hull grants (`GrantPetals`; its levels travel from there), and a silenced Stoat takes nothing. With Mass it is a loop:
+  a fed hole makes the next one heavier. On the preview's fields a hole in a crowd swallowed about 34 rival prisms at
+  Mass 0 (69 at Mass 10), a hole at a random spot about 7 (15). It is a new way into the element economy
+  (`Docs/ELEMENTAL_ECONOMY.md` §2.1).
 - **Charge 5 — Siphon**, §1c. **Mass 5 — Armoured Wake**, §1b "The end".
 - **The omni crystal is FULMEN** (Yash, 2026-10-29; kept 2026-11-20): one bolt from the cell's centre burns every prism on
   its path (`Controller/Environment/Fulmen/README.md`). Overclock (`StoatOverclockByCrystalEffectSO`) is parked: in no

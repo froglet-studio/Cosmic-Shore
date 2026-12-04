@@ -88,6 +88,7 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `swingAhead` / `swingSide` | 150 / 35 u | where the hole is laid |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
+| `prismsPerFeedLevel`, `feedElement` | 10, Mass | THE FEED (2026-12-04): every 10 rival prisms the swing holes swallow is one whole Mass level (`BlackHole.RivalCapturedCount`, granted on the simulating machine; `STOAT_DIPOLE.md` §1b). 0 is off |
 | `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |

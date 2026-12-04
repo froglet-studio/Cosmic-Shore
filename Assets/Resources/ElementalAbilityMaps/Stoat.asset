@@ -74,7 +74,9 @@ MonoBehaviour:
     AbilityDescription: 'Passive. Mass is the weight of your swing''s black hole: it pulls prisms
       harder and from further out, and swallows more of them - x1 at rest -> x3 at
       level 10, read when you lay it (StoatSlingConfigSO.holePull). It never pulls a
-      vessel and never changes your swing. Mass also powers a second push as the swing
+      vessel and never changes your swing. The hole feeds you: every 10 rival prisms it
+      swallows is one Mass level (your own trail pays nothing), so a hole laid in a
+      crowd makes the next one heavier (StoatSlingConfigSO.prismsPerFeedLevel). Mass also powers a second push as the swing
       lets you go (x1 -> x2.5, StoatSlingConfigSO.launchPower), which ships off
       (swingKickShare 0).'
     Input: 0

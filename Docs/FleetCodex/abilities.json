@@ -616,7 +616,7 @@
   },
   "Mass": {
    "ability": "Heavy Hole",
-   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
+   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. Every 10 rival prisms your holes swallow is one Mass level, so a hole laid in a crowd makes the next one heavier; your own trail pays nothing. It never pulls a vessel and never changes your swing.",
    "trigger": "Passive - while your swing hole is up",
    "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"

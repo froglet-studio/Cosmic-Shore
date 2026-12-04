@@ -147,6 +147,20 @@ namespace CosmicShore.Gameplay
         public static float AccretionBonus(int captured, float perPrism, float max) =>
             Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
 
+        /// <summary>
+        /// The feed: <paramref name="banked"/> rival prisms already counted toward the next level plus <paramref name="fresh"/>
+        /// new ones, paid out at <paramref name="perLevel"/> a level. Returns the whole levels earned and leaves the
+        /// remainder banked for the next hole. <paramref name="perLevel"/> 0 is off: nothing is paid or banked.
+        /// </summary>
+        public static int FeedLevels(ref int banked, int fresh, int perLevel)
+        {
+            if (perLevel <= 0) { banked = 0; return 0; }
+            banked = Mathf.Max(0, banked) + Mathf.Max(0, fresh);
+            int levels = banked / perLevel;
+            banked -= levels * perLevel;
+            return levels;
+        }
+
         // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
         /// <summary>Where the swing's black hole is laid: <paramref name="ahead"/> along the nose and <paramref name="side"/> to

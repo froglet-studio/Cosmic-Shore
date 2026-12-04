@@ -390,6 +390,41 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Feed_PaysOneLevelPerTenRivalPrisms_AndCarriesTheRest()
+        {
+            int banked = 0;
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 7, 10), "seven swallowed: nothing yet");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(1, StoatSlingMath.FeedLevels(ref banked, 6, 10), "the next hole carries the seven: 13 is one level");
+            Assert.AreEqual(3, banked, "three carried to the next level");
+            Assert.AreEqual(3, StoatSlingMath.FeedLevels(ref banked, 34, 10), "a hole in a crowd: 37 is three levels");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, -5, 10), "a negative count pays nothing");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 50, 0), "0 per level is off");
+            Assert.AreEqual(0, banked, "off banks nothing");
+        }
+
+        [Test]
+        public void Feed_PaysMassAtTen_CountsRivalsOnly_AndGrantsOnTheSimulatingMachine()
+        {
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  prismsPerFeedLevel: 10\n", asset);
+            StringAssert.Contains("  feedElement: 2\n", asset, "Mass");
+            string field = Read("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs");
+            StringAssert.Contains("bool rival = hole != null && p.Domain != hole.OwnerDomain;", field,
+                "read before a steal recolours the prism");
+            Assert.AreEqual(3, field.Split(new[] { "hole.RivalCapturedCount++;" }, System.StringSplitOptions.None).Length - 1,
+                "every capture path (vanish, throat, consume) counts a rival's prism");
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("hole.OwnerDomain = _status.Domain;", exec, "your own trail pays nothing");
+            StringAssert.Contains("if (!MantaStingActionExecutor.IsSimAuthority(_status) || VesselSilence.IsSilenced(_status)) return;", exec,
+                "only the machine that owns the levels grants, and a silenced Stoat takes nothing");
+            StringAssert.Contains("resources.GrantPetals(config.FeedElement, levels);", exec);
+            StringAssert.Contains("StepFeed();", exec);
+        }
+
+        [Test]
         public void SecondPush_NeverPassesTheCap()
         {
             Assert.AreEqual(50f, StoatSlingMath.CappedKick(50f, 160f, 1.6f), 1e-4f, "under the cap: all of it");

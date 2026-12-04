@@ -110,9 +110,22 @@ namespace CosmicShore.Gameplay
             public float ReleasedAt;    // when its trigger was let go (read only while the trigger is not held)
             public int CapturedAtLay;   // the hole's CapturedCount when it was laid (Space-5 Accretion counts from it)
             public float Accretion;     // Space-5 Accretion: its ripple's reach bonus, 0..accretionMax
+            public int RivalSeen;       // the feed: the hole's RivalCapturedCount already paid toward a level
             public Quaternion Laid;     // the hull's rotation at the press (the reticle's lattice frame)
             public StoatSlingMath.SwingPull Pull;   // its part in the swing (the simulating machine)
         }
+
+        /// <summary>A hole that has collapsed but still swallows for its fade: the feed keeps counting it a moment.</summary>
+        struct FeedTail
+        {
+            public BlackHole Hole;
+            public int Seen;
+            public float Until;
+        }
+
+        // The feed: rival prisms swallowed toward the next level (carried from hole to hole), and each side's fading hole.
+        int _feedBanked;
+        readonly FeedTail[] _feedTail = new FeedTail[2];
 
         // The swing: a black hole per trigger; each one in reach turns the hull toward itself.
         readonly SwingHoleState[] _swing = new SwingHoleState[2];
@@ -316,6 +329,8 @@ namespace CosmicShore.Gameplay
             var hole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
             if (hole == null) return;
             hole.OwnerVessel = OwnerTransform();
+            // The feed counts what the hole swallows of everyone but its owner (BlackHole.RivalCapturedCount).
+            hole.OwnerDomain = _status.Domain;
 
             _swing[i] = new SwingHoleState
             {
@@ -328,6 +343,7 @@ namespace CosmicShore.Gameplay
                 ReleasedAt = Time.time,
                 Laid = hull.rotation,
                 CapturedAtLay = hole.CapturedCount,
+                RivalSeen = hole.RivalCapturedCount,
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();
@@ -493,6 +509,8 @@ namespace CosmicShore.Gameplay
             if (!_swing[i].Up) return;
             var ended = _swing[i];
             _swing[i] = default;
+            // It goes on swallowing through its fade: the feed keeps counting it until it is gone.
+            _feedTail[i] = new FeedTail { Hole = ended.Hole, Seen = ended.RivalSeen, Until = Time.time + FeedTailSeconds };
             _swinging = _swinging && _swing[1 - i].Up && _swing[1 - i].Pull.Pulling;
             if (ended.Hole && !ended.Hole.IsDespawning) ended.Hole.BeginDespawn(0.25f);
             if (ended.Hole && ended.Hole.PrismCapture == BlackHole.PrismCaptureRule.Steal) ended.Hole.PrismCapture = BlackHole.PrismCaptureRule.Default;
@@ -503,6 +521,44 @@ namespace CosmicShore.Gameplay
                 $"[Stoat] {side} swing hole collapsed ({(flung ? "flung" : ended.WasNear ? "passed close" : "untouched")})");
         }
 
+        /// <summary>How long a collapsed hole is still counted for the feed: its 0.25 s fade and a margin.</summary>
+        const float FeedTailSeconds = 0.5f;
+
+        /// <summary>
+        /// The feed (Yash, 2026-12-04): every <see cref="StoatSlingConfigSO.PrismsPerFeedLevel"/> RIVAL prisms the swing
+        /// holes swallow (<see cref="BlackHole.RivalCapturedCount"/>, so a hole in your own trail pays nothing) is one whole
+        /// level of <see cref="StoatSlingConfigSO.FeedElement"/> (Mass), granted to the base like a collected crystal. The
+        /// count carries from hole to hole. Every peer counts its own copy, but only the machine that simulates the hull
+        /// grants (its levels travel to the others from there), and a silenced Stoat takes nothing (SILENCE.md §3).
+        /// </summary>
+        void StepFeed()
+        {
+            int perLevel = config.PrismsPerFeedLevel;
+            if (perLevel <= 0) return;
+            int fresh = 0;
+            for (int i = 0; i < 2; i++)
+            {
+                if (_swing[i].Up && _swing[i].Hole) fresh += TakeFresh(_swing[i].Hole, ref _swing[i].RivalSeen);
+                if (!_feedTail[i].Hole) { _feedTail[i] = default; continue; }
+                fresh += TakeFresh(_feedTail[i].Hole, ref _feedTail[i].Seen);
+                if (Time.time >= _feedTail[i].Until) _feedTail[i] = default;
+            }
+            if (fresh <= 0) return;
+            if (!MantaStingActionExecutor.IsSimAuthority(_status) || VesselSilence.IsSilenced(_status)) return;
+            int levels = StoatSlingMath.FeedLevels(ref _feedBanked, fresh, perLevel);
+            var resources = _status.ResourceSystem;
+            if (levels <= 0 || !resources) return;
+            resources.GrantPetals(config.FeedElement, levels);
+            CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] fed: +{levels} {config.FeedElement} ({_feedBanked}/{perLevel} toward the next)");
+        }
+
+        static int TakeFresh(BlackHole hole, ref int seen)
+        {
+            int now = hole.RivalCapturedCount, fresh = now - seen;
+            seen = now;
+            return Mathf.Max(0, fresh);
+        }
+
         /// <summary>Both holes go with no ripple and no fling (a vessel swap, a despawn, a fresh Initialize).</summary>
         void DropHoles()
         {
@@ -510,6 +566,7 @@ namespace CosmicShore.Gameplay
             {
                 if (_swing[i].Hole && !_swing[i].Hole.IsDespawning) _swing[i].Hole.BeginDespawn(0.25f);
                 _swing[i] = default;
+                _feedTail[i] = default;
             }
             _swinging = false;
             _chained = false;
@@ -537,6 +594,7 @@ namespace CosmicShore.Gameplay
             if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
             StepAccretion();
+            StepFeed();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
             TickReticle();
 
@@ -680,6 +738,7 @@ namespace CosmicShore.Gameplay
             _launchShieldUntil = float.NegativeInfinity;
             _momentumAge = float.PositiveInfinity;
             _chained = false;
+            _feedBanked = 0;
             var prisms = _status?.VesselPrismController;
             if (prisms) prisms.ForceShielded = false;
         }
