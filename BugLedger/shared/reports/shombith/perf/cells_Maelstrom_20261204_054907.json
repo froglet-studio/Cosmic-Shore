@@ -1,0 +1,91 @@
+{
+    "scene": "Maelstrom",
+    "timestamp": "2026-12-04 05:49:07",
+    "label": "",
+    "secondsSinceSceneLoad": 15.023480415344239,
+    "floraObjectsInScene": 12,
+    "faunaObjectsInScene": 11,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Thresher Time Cell Config 2",
+            "spawnProfile": "Thresher Time Spawn Profile 2",
+            "configChoice": "Random",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": false,
+            "postInitDeferred": false,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 12074.2958984375,
+            "liveEnvironmentVolume": 11940.91015625,
+            "livePrismCount": 1732,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 128000.0,
+            "frenzyEnterVolume": 240000.0,
+            "frenzyExitVolume": 224000.0,
+            "frenzyEnterCount": 2000,
+            "frenzyExitCount": 1600,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Gold",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 12,
+            "faunaLiveTotal": 11,
+            "flora": [
+                {
+                    "config": "Thresher Time I2 Spire Flora",
+                    "prefab": "SpireFlora",
+                    "live": 8,
+                    "initialBatch": 8,
+                    "seedFloor": 8,
+                    "cap": 8,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Thresher Time I2 Gyroid Flora",
+                    "prefab": "GyroidFlora",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "seedFloor": 4,
+                    "cap": 4,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Thresher Time I2 Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 8,
+                    "initialBatch": 8,
+                    "cap": 14,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Thresher Time I2 Brittlestar Fauna Config Data",
+                    "prefab": "MassBrittlestarFauna",
+                    "live": 3,
+                    "initialBatch": 3,
+                    "cap": 6,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": [
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
+    ]
+}
