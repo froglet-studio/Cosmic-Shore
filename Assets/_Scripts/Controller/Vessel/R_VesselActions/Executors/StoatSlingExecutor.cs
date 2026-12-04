@@ -12,9 +12,10 @@ namespace CosmicShore.Gameplay
     /// The Stoat's SLINGSHOT is the SWING (Yash, 2026-11-11, <c>R_VesselActions/STOAT_DIPOLE.md</c> §1b "The swing"): a
     /// small BLACK HOLE, no white hole, no orbit. PRESS lays it <see cref="StoatSlingConfigSO.SwingAhead"/> ahead and
     /// <see cref="StoatSlingConfigSO.SwingSide"/> to the pressed side. Pass beside it and it SWINGS you toward itself
-    /// (ω = v / d, capped) until you have turned the angle the stick asks (<see cref="StoatSlingMath.SwingTurnDegrees"/>, read
-    /// every frame: toward the hole the most, away the least), then lets you go on that heading. Nothing is drawn for it
-    /// (2026-11-22).
+    /// (ω = v / d, capped; from level with it, so the hole is the centre of the turn) until you have turned the angle its
+    /// TRIGGER asks (Yash, 2026-12-03, <see cref="StoatSlingMath.SwingTriggerDegrees"/>, read every frame: a touch the least,
+    /// all the way in a full 180), then lets you go on that heading. The pilot flying the hull sees where it will throw them
+    /// (<see cref="StoatSwingReticle"/>, 2026-12-03); nobody else sees anything.
     /// ONE slingshot (2026-11-19): the swing's own speed-up is kept as momentum, with no second push at the exit
     /// (<see cref="StoatSlingConfigSO.SwingKickShare"/> ships 0).
     ///
@@ -27,11 +28,20 @@ namespace CosmicShore.Gameplay
     /// (<see cref="StoatSlingMath.SwingStep"/>). Between two holes the pulls cancel on the middle line, so you fly straight
     /// on; the cancelled pull is paid as flight clock (<see cref="PairSpeedBonus"/> in the pass,
     /// <see cref="StoatSlingMath.PairFlingClock"/> at the throw). Off the middle the nearer hole wins and you turn its way.
+    /// The TRIGGERS lean the pair (Yash, 2026-12-03, <see cref="StoatSlingMath.PairLean"/>): squeezed about evenly (within
+    /// <see cref="StoatSlingConfigSO.PairTriggerMargin"/>) the pass flies straight; squeeze one harder and space bends its
+    /// way, the softer trigger's hole dampening the bend by the difference.
     /// Each hole is laid where the hull is when its trigger is pressed: nothing snaps the second to the first. A pair
     /// STRAIGHTENS the pass (<see cref="StoatSlingConfigSO.PairStraighten"/>, Yash 2026-12-03): with both holes up and near,
     /// the turn is cut by how evenly they would pull, so a pass about the middle flies straight and only one close by a hole
     /// bends; a lone hole bends in full. The first hole to pull its angle ends the pass and every pulling hole lets go with
     /// it.</para>
+    ///
+    /// <para><b>Mass and Time 5</b> (Yash, 2026-12-04: "Use the proposals"). MASS makes the hole heavier: its GM is
+    /// <see cref="StoatSlingConfigSO.PoleGM"/> × <see cref="StoatSlingConfigSO.HolePull"/>, so it pulls more prisms from
+    /// further out and swallows more (Space-5 Accretion counts them); no vessel feels it. TIME 5, Chain: a swing that starts
+    /// while the last throw's speed is still fading gets that speed back and throws at the larger of the two
+    /// (<see cref="StoatSlingMath.ChainFlingClock"/>), never more than one swing gives.</para>
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash: "make sure all AI uses our latest slingshot mechanics, and delete all other old
     /// pathfinding and other mechanics"): the catch orbit and its aimed exit, the skim sling, the trampoline and the crystal
@@ -39,7 +49,7 @@ namespace CosmicShore.Gameplay
     ///
     /// <para><b>Where it runs.</b> The press and release replicate per side, so every peer lays and collapses its own copy of
     /// each hole from the replicated edges. The swing itself is flown on the simulating machine only (an owned hole moves no
-    /// vessel, <see cref="BlackHoleVesselPull"/>); the squeeze and the stick are not replicated.</para>
+    /// vessel, <see cref="BlackHoleVesselPull"/>); the squeeze is not replicated.</para>
     /// </summary>
     public sealed class StoatSlingExecutor : ShipActionExecutorBase
     {
@@ -67,6 +77,7 @@ namespace CosmicShore.Gameplay
             public bool Holding;
             public float HeldFor;   // seconds, for devices with no analog trigger
             public float Peak;      // the deepest squeeze of the hold - the (optional) fling kick
+            public float Now;       // the squeeze this frame - its hole's turn (0 once let go)
         }
 
         readonly Hold[] _holds = new Hold[2];
@@ -78,11 +89,13 @@ namespace CosmicShore.Gameplay
 
         StoatModeExecutor _mode;
         StoatRippleExecutor _ripple;
+        StoatPathfinderExecutor _pathfinder;
         bool _resolvedSiblings;
         float _lastTiming = -1f;
         float _lastLaunchAt = float.NegativeInfinity;
         float _momentumClock = 1f;       // the flight clock the last fling threw the hull at
-        float _momentumAt = float.NegativeInfinity;
+        float _momentumAge = float.PositiveInfinity;   // seconds the last fling's momentum has faded (Time 5 holds it in a chained swing)
+        bool _chained;                   // Time 5: this pass got the last throw's speed back
         float _launchShieldUntil = float.NegativeInfinity;   // Mass 5: the fling's trail is shielded until
 
         /// <summary>One trigger's black hole.</summary>
@@ -97,6 +110,7 @@ namespace CosmicShore.Gameplay
             public float ReleasedAt;    // when its trigger was let go (read only while the trigger is not held)
             public int CapturedAtLay;   // the hole's CapturedCount when it was laid (Space-5 Accretion counts from it)
             public float Accretion;     // Space-5 Accretion: its ripple's reach bonus, 0..accretionMax
+            public Quaternion Laid;     // the hull's rotation at the press (the reticle's lattice frame)
             public StoatSlingMath.SwingPull Pull;   // its part in the swing (the simulating machine)
         }
 
@@ -110,16 +124,20 @@ namespace CosmicShore.Gameplay
 
         bool AnyHoleUp => _swing[0].Up || _swing[1].Up;
 
+        StoatSwingReticle _reticle;  // the pilot flying this hull on this machine only (Yash, 2026-12-03)
+
         public bool IsHolding(Side side) => _holds[(int)side].Holding;
         /// <summary>The deepest squeeze of the current (or last) hold, 0..1.</summary>
         public float Hold01(Side side) => _holds[(int)side].Peak;
+        /// <summary>This trigger's squeeze this frame, 0..1 (0 once let go): its hole's turn.</summary>
+        public float Squeeze01(Side side) => _holds[(int)side].Now;
         /// <summary>True while either trigger is held.</summary>
         public bool IsHoldingAny => _holds[0].Holding || _holds[1].Holding;
         /// <summary>True while the swing turns the hull (the simulating machine). The warp and the HUD's Time card read it.</summary>
         public bool IsOrbiting => _swinging;
         /// <summary>How well a release RIGHT NOW would be timed, 0..1: the swing has no window, so 1 while it swings you.</summary>
         public float Timing01 => _swinging ? 1f : 0f;
-        /// <summary>How far through the turn the stick asks for the swing is, 0..1 (the HUD's Time card).</summary>
+        /// <summary>How far through the turn its trigger asks for the swing is, 0..1 (the HUD's Time card).</summary>
         public float SweetProgress01 => _swinging ? Mathf.Max(Progress01(_swing[0].Pull), Progress01(_swing[1].Pull)) : 0f;
         /// <summary>Seconds since the last fling (+infinity before the first). The HUD's Mass and Time cards.</summary>
         public float SinceLaunch => Time.time - _lastLaunchAt;
@@ -135,7 +153,9 @@ namespace CosmicShore.Gameplay
         public float LastTiming => _lastTiming;
         public StoatSlingConfigSO Config => config;
         /// <summary>The last fling's momentum as a flight-clock warp, fading to 1 (the pathfinder reads it).</summary>
-        public float MomentumWarp => config ? StoatSlingMath.MomentumWarp(_momentumClock, 1f, Time.time - _momentumAt, config.MomentumSeconds) : 1f;
+        public float MomentumWarp => config ? StoatSlingMath.MomentumWarp(_momentumClock, 1f, _momentumAge, config.MomentumSeconds) : 1f;
+        /// <summary>True while this pass is a chained swing (Time 5): it got the last throw's speed back.</summary>
+        public bool IsChained => _swinging && _chained;
 
         /// <summary>True while a swing's black hole is up, either side's (every peer), and while one swings the hull (the
         /// simulating machine).</summary>
@@ -161,6 +181,7 @@ namespace CosmicShore.Gameplay
             _resolvedSiblings = false;
             _lastTiming = -1f;
             _stance = TryGetComponent<ActionExecutorRegistry>(out var registry) ? registry.Get<ToggleTranslationModeActionExecutor>() : null;
+            if (_reticle == null && config != null && config.Reticle && config.Reticle.Material) _reticle = new StoatSwingReticle(config.Reticle);
             if (config == null)
                 CSDebug.LogError($"[Stoat] {name}: StoatSlingExecutor has no StoatSlingConfig — the triggers will sling nothing. " +
                                  "Wire Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset on the prefab.");
@@ -213,6 +234,7 @@ namespace CosmicShore.Gameplay
             if (!TryGetComponent<ActionExecutorRegistry>(out var registry)) return;
             _mode = registry.Get<StoatModeExecutor>();
             _ripple = registry.Get<StoatRippleExecutor>();
+            _pathfinder = registry.Get<StoatPathfinderExecutor>();
         }
 
         /// <summary>The speed the hull is actually flying: the swing's turn ω = v / d comes from it.</summary>
@@ -289,7 +311,8 @@ namespace CosmicShore.Gameplay
             }
 
             var at = StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
-            float strength = config.PoleGM / Mathf.Max(1e-3f, bh.GmPerStrength);
+            // Mass is the hole's weight (what prisms feel), from the replicated level so every peer lays the same hole.
+            float strength = StoatSlingMath.HoleStrength(config.PoleGM, config.HolePull.EvaluateReplicated(_status), bh.GmPerStrength);
             var hole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
             if (hole == null) return;
             hole.OwnerVessel = OwnerTransform();
@@ -303,6 +326,7 @@ namespace CosmicShore.Gameplay
                 Reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status)),
                 LaidAt = Time.time,
                 ReleasedAt = Time.time,
+                Laid = hull.rotation,
                 CapturedAtLay = hole.CapturedCount,
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
@@ -322,7 +346,6 @@ namespace CosmicShore.Gameplay
         {
             var hull = _status.Transform;
             if (!hull) return;
-            Stick(out float x, out float y);
             for (int i = 0; i < 2; i++)
             {
                 if (!_swing[i].Up) continue;
@@ -332,10 +355,10 @@ namespace CosmicShore.Gameplay
                 _swing[i].Pull.Up = true;
                 _swing[i].Pull.Reach = _swing[i].Reach;
                 if (_swing[i].Pull.Distance <= _swing[i].Reach) _swing[i].WasNear = true;
-                // The angle the stick asks of this hole now, about its side of the nose.
-                _swing[i].Pull.AloneDegrees = StoatSlingMath.SwingTurnDegrees(x, y, Vector3.Dot(toHole, hull.right),
-                    Vector3.Dot(toHole, hull.up), config.SwingMinDegrees, config.SwingMaxDegrees);
             }
+            // The angle each trigger asks of its hole now, and the pair's lean from the two squeezes.
+            StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, _holds[0].Now, _holds[1].Now,
+                config.SwingMinDegrees, config.SwingMaxDegrees, config.PairTriggerMargin);
 
             var transformer = _status.VesselTransformer;
             if (MantaStingActionExecutor.IsSimAuthority(_status) && transformer && !_status.IsTranslationRestricted)
@@ -352,6 +375,9 @@ namespace CosmicShore.Gameplay
                     _swinging = true;
                     _passNet = Vector3.zero;
                     _passPulled = _passSeconds = _pairPush = 0f;
+                    // Time 5, Chain: a swing started while the last throw is still fading gets that throw's speed back.
+                    _chained = config.ChainsSwings(_status) && StoatSlingMath.ChainKeeps(_momentumAge, config.MomentumSeconds);
+                    if (_chained) _momentumAge = 0f;
                     PlayOneShot(config.SwingStartEvent);
                     if (IsLocalHumanPilot) HapticController.PlaySkim(1f);
                 }
@@ -375,7 +401,7 @@ namespace CosmicShore.Gameplay
             ref var right = ref _swing[1].Pull;
             bool both = left.Pulling && right.Pulling;
             bool autopilot = _status.AutoPilotEnabled;
-            // The AI's stick picks the angle toward its target: alone, a hole may turn it the most.
+            // The AI is let go once it faces its target: alone, a hole may turn it the most.
             if (autopilot) left.AloneDegrees = right.AloneDegrees = config.SwingMaxDegrees;
             float speed = FlightSpeed();
             StoatSlingMath.SwingWants(ref left, ref right, speed, config.SwingMinDegrees, config.SwingMaxDegrees);
@@ -390,7 +416,7 @@ namespace CosmicShore.Gameplay
                 done = StoatSlingMath.SwingAiLetsGo(only.Turned, Vector3.Angle(hull.forward, toTarget), config.SwingMinDegrees, only.Want,
                     AIConfig.AiSwingFaceDegrees, StoatSlingMath.OnSwingSide(hull.forward, toTarget, only.Axis));
             }
-            else done = StoatSlingMath.PulledOut(left) || StoatSlingMath.PulledOut(right);
+            else done = StoatSlingMath.PassEnds(left, right);
             // Swung far out past a hole's reach (a slow turn on a wide pass): let go where it points.
             bool far = (left.Pulling && left.Distance > 2f * _swing[0].Reach) || (right.Pulling && right.Distance > 2f * _swing[1].Reach);
             if (done || far) { Fling(transformer, hull); return true; }
@@ -432,8 +458,18 @@ namespace CosmicShore.Gameplay
                 kick = config.SwingKickShare * StoatSlingMath.CappedKick(squeeze * power, _status.Speed, config.SpeedCapShare);
                 kick = StoatSlingMath.WarpCappedKick(kick, transformer.FlightTimeScale, EngineSpeed(), config.WarpKickCapCruise);
             }
-            _momentumClock = StoatSlingMath.PairFlingClock(transformer.FlightTimeScale, _pairPush, config.PairFlingShare, config.SpeedCapShare);
-            _momentumAt = Time.time;
+            if (config.ChainsSwings(_status))
+            {
+                // Time 5, Chain: its own throw is read without the kept speed, then it flies at the larger of the two.
+                ResolveSiblings();
+                float own = StoatSlingMath.PairFlingClock(
+                    StoatSlingMath.ChainOwnClock(transformer.FlightTimeScale, _pathfinder ? _pathfinder.SwingClock : 0f),
+                    _pairPush, config.PairFlingShare, config.SpeedCapShare);
+                _momentumClock = StoatSlingMath.ChainFlingClock(own, MomentumWarp);
+            }
+            else _momentumClock = StoatSlingMath.PairFlingClock(transformer.FlightTimeScale, _pairPush, config.PairFlingShare, config.SpeedCapShare);
+            _momentumAge = 0f;
+            _chained = false;
             _lastLaunchAt = Time.time;
             _lastTiming = 1f;
             // The modifier starts at 1.5× its amount and fades over the duration (VesselTransformer); the kick raises the
@@ -476,6 +512,7 @@ namespace CosmicShore.Gameplay
                 _swing[i] = default;
             }
             _swinging = false;
+            _chained = false;
             _pairPush = 0f;
         }
 
@@ -485,14 +522,6 @@ namespace CosmicShore.Gameplay
         /// haptics.</summary>
         bool IsLocalHumanPilot => _status != null && _status.Player != null && _status.IsLocalUser &&
                                   !_status.IsInitializedAsAI && !_status.AutoPilotEnabled;
-
-        /// <summary>The stick this frame, each axis clamped to a full deflection.</summary>
-        void Stick(out float x, out float y)
-        {
-            var input = _status.InputStatus;
-            x = input != null ? Mathf.Clamp(input.XSum, -1f, 1f) : 0f;
-            y = input != null ? Mathf.Clamp(input.YSum, -1f, 1f) : 0f;
-        }
 
         void Update()
         {
@@ -504,9 +533,12 @@ namespace CosmicShore.Gameplay
             Track(Side.Right, input != null ? input.RightTriggerAnalog : 0f, analog, autopilot);
             var prisms = _status.VesselPrismController;
             if (prisms) prisms.ForceShielded = Time.time < _launchShieldUntil && config.ShieldsLaunchTrail(_status);
+            // The last throw's momentum fades - except through a chained swing (Time 5), which keeps it until it throws.
+            if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
             StepAccretion();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
+            TickReticle();
 
             ResolveSiblings();
             if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit)) AutopilotSwing();
@@ -574,12 +606,54 @@ namespace CosmicShore.Gameplay
             return false;
         }
 
+        /// <summary>
+        /// The swing reticle (Yash, 2026-12-03): built and shown for the person flying this hull on this machine only, while
+        /// the mode flies the swing; an AI seat, a remote peer or a spectator builds nothing. In the pilot's domain signal
+        /// colour from the worn colour set.
+        /// </summary>
+        void TickReticle()
+        {
+            if (_reticle == null) return;
+            var hull = _status.Transform;
+            if (!hull || !IsLocalHumanPilot || (_mode && !_mode.UsesOrbit))
+            {
+                _reticle.Hide();
+                return;
+            }
+            var set = PrismLit.ColorSet;
+            var pilot = new StoatSwingReticle.Pilot
+            {
+                Show = true,
+                Position = hull.position,
+                Forward = hull.forward,
+                Up = hull.up,
+                Speed = FlightSpeed(),
+                SqueezeA = _holds[0].Now,
+                SqueezeB = _holds[1].Now,
+                Colour = set ? set.GetDomainSignalColor(_status.Domain) : Color.white,
+            };
+            _reticle.Tick(pilot, ReticleHole(0), ReticleHole(1), config.SwingRules, Time.time, Time.deltaTime);
+        }
+
+        StoatSwingReticle.Hole ReticleHole(int i) => new()
+        {
+            Up = _swing[i].Up,
+            Position = _swing[i].Pos,
+            Laid = _swing[i].Laid,
+            Pull = _swing[i].Pull,
+        };
+
         void Track(Side side, float rawAnalog, bool analog, bool autopilot)
         {
             int i = (int)side;
-            if (!_holds[i].Holding) return;
+            if (!_holds[i].Holding)
+            {
+                _holds[i].Now = 0f;
+                return;
+            }
             _holds[i].HeldFor += Time.deltaTime;
             float sample = StoatSlingMath.Hold01(rawAnalog, _holds[i].HeldFor, analog, config.HoldRampSeconds, autopilot, AIConfig.AutopilotHold01);
+            _holds[i].Now = sample;
             _holds[i].Peak = StoatSlingMath.Peak(_holds[i].Peak, sample);
         }
 
@@ -597,15 +671,23 @@ namespace CosmicShore.Gameplay
         // A vessel swap or despawn drops the squeeze and collapses the hole.
         void OnDisable()
         {
+            _reticle?.Hide();
             DropHoles();
             _holds[0] = default;
             _holds[1] = default;
             _boundInput[0] = null;
             _boundInput[1] = null;
             _launchShieldUntil = float.NegativeInfinity;
-            _momentumAt = float.NegativeInfinity;
+            _momentumAge = float.PositiveInfinity;
+            _chained = false;
             var prisms = _status?.VesselPrismController;
             if (prisms) prisms.ForceShielded = false;
+        }
+
+        void OnDestroy()
+        {
+            _reticle?.Dispose();
+            _reticle = null;
         }
     }
 }
