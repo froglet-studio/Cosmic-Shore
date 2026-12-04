@@ -21,14 +21,14 @@ hold; §1b is still the swing's section number.
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
-## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03)
+## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming and the smooth feel 2026-12-04)
 
 Yash, 2026-11-11: *"change it to a black hole only as before, then make the slingshot angle dynamic based on our
 controller's axis like before... try a better approach this time... the black hole looks more better than the white
 hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`, `StoatSlingMath`, `StoatSlingConfigSO`
 (`_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`).
 
-- **The press** lays a lone BLACK HOLE `swingAhead` 150 u ahead and `swingSide` 35 u to the pressed side (RT right, LT
+- **The press** lays a lone BLACK HOLE `swingAhead` 150 u ahead and `swingSide` 75 u (35 u before 2026-12-04) to the pressed side (RT right, LT
   left; `StoatSlingMath.SwingHole`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
   that laid it, so it pulls no vessel (`BlackHoleVesselPull`), and it steals prisms for Space 5 Accretion. One hole per
   TRIGGER (2026-12-03): LT's and RT's can be up together; a press over that side's live hole collapses it first.
@@ -37,10 +37,10 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   (`StoatSlingMath.HoleCollapses`); if it has started swinging you inside that time it stays until it lets you go. Held,
   it still collapses at `swingSeconds` 4 s (kept as the upper lifetime, so a held trigger cannot park a hole for good) or
   once passed.
-- **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 90° off your
+- **The swing.** Pass within `swingReach` 100 u (55 u before 2026-12-04; × Space's reach) with the hole at least `swingCatchDegrees` 90° off your
   nose (level with you, beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about
   the axis fixed at that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than
-  `swingDegreesPerSecond` 360°/s (`SwingRate`). No radius is held and nothing pulls you: only the heading turns. Started
+  `swingDegreesPerSecond` 180°/s (360°/s on 2026-12-03; `SwingRate`). No radius is held and nothing pulls you: only the heading turns. Started
   level with the hole, ω = v / d is a circle round it at your closest distance: **the hole is the centre of the turn**
   (Yash, 2026-12-03: "the black hole need to be the epicenter of the elipse, so that it can rotate more sharply"; it was
   catch 40° and 150°/s, which started the turn early and swung a wide loop beside the hole). 360°/s holds the circle down
@@ -100,6 +100,23 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   - **Straightening replaced "no assist".** The first version shipped raw (Yash's "for now, let's try making it pure raw");
     play showed the pair swerving off target, so the assist he left room for is now the straightening above. 0 restores
     the raw sum.
+- **Swimming strokes (Yash, 2026-12-04:** *"swim into the space time by spawning left right left right ... like
+  swimming with both hands"*; the placement: *"mirrored from ... the plane of the up axis and the forward axis ... a little
+  bit forward ... Equidistant"*). The other trigger pressed while a hole is up, has had you within its reach and is within
+  2 × it (`Strokes`) lays the STROKE hole: that hole reflected across the hull's up-forward plane, leaned `swimLeanDegrees`
+  20° toward the nose (never past it), at the same distance capped at `swimMirrorReachShare` 0.9 × reach (`StrokeHole`).
+  `swimRule` picks what its catch does to the old hole (`StrokeCatch`): **Hand-over** (default) collapses it, no throw, and
+  the swing goes on round the new one; **Both pull** keeps it pulling with its turn counted from the catch, so the pair
+  rules decide (the harder trigger wins; even squeezes fly on between them, which is why fast strokes swim straighter),
+  a released trigger collapses only its own hole, and a stroke's old hole 2 × reach behind collapses alone
+  (`StrokeDropsFar`). Ordinary pairs laid ahead are untouched. The artifact
+  (https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj) is the reference for both rules.
+- **The smooth feel (Yash, 2026-12-04:** *"gradual slurping ... buttery"*). The hull's turn rate eases toward what the
+  holes ask (`EaseTurn`, exponential, `swingEaseSeconds` 0.2 s, frame-rate independent) and eases out after the throw
+  (`StepTurnTail`). `HoldCircle` (`swingHoldGain` 3) keeps the lagging hull on the circle, and the swing is wider and
+  slower (75 u, reach 100 u, ≤ 180°/s) so there is room for that hold. The forecast flies the same eased loop and
+  reports the SETTLED heading (`Settled`); the autopilot lets go early by the turn still to come (`EaseTail`). Measured in
+  the artifact: peak jolt 711°/s² on one swing (37 608 before), 1 256°/s² swimming (47 520), peak rate ~155°/s.
 - **The swing reticle (Yash, 2026-12-03:** *"show the player in the least minimal way possible the trajectory of his
   path ... a very faded wireframe space-time curvature reticle"*; *"this reticle will be visible only to the controlling
   player, not to others"*). Design E of https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe: a faded lattice round each hole,

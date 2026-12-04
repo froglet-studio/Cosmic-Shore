@@ -121,6 +121,7 @@ namespace CosmicShore.Gameplay
         float _passPulled;          // ...the degrees the holes spent on it
         float _passSeconds;         // ...and its length
         float _pairPush;            // the forward push the pass has earned so far, 0..1 (0 with one hole)
+        Vector3 _turnRate;          // the hull's eased turn, axis × degrees a second (the simulating machine; Turn)
 
         bool AnyHoleUp => _swing[0].Up || _swing[1].Up;
 
@@ -212,9 +213,14 @@ namespace CosmicShore.Gameplay
             _holds[i].Holding = false;
             if (config == null || _status == null) return;
             _swing[i].ReleasedAt = Time.time;
-            if (_swing[i].Up && _swing[i].Pull.Pulling && MantaStingActionExecutor.IsSimAuthority(_status) &&
-                _status.VesselTransformer && _status.Transform)
-                Fling(_status.VesselTransformer, _status.Transform);
+            if (!_swing[i].Up || !_swing[i].Pull.Pulling || !MantaStingActionExecutor.IsSimAuthority(_status) ||
+                !_status.VesselTransformer || !_status.Transform) return;
+            // Both pull: letting go of one hole of a stroke while the other still swings you collapses only that one.
+            ref var other = ref _swing[1 - i];
+            if (config.SwimRule == StoatSlingMath.SwimRule.BothPull && (_swing[i].Pull.Stroke || other.Pull.Stroke) &&
+                other.Up && other.Pull.Pulling)
+                EndSwing(side, flung: false);
+            else Fling(_status.VesselTransformer, _status.Transform);
         }
 
         /// <summary>A mode switch or a reset: both triggers let go and both holes collapse without a fling. Every peer runs it.</summary>
@@ -225,6 +231,7 @@ namespace CosmicShore.Gameplay
                 if (_swing[i].Up) EndSwing((Side)i, flung: false);
                 _holds[i].Holding = false;
             }
+            _turnRate = Vector3.zero;
         }
 
         void ResolveSiblings()
@@ -310,7 +317,16 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            var at = StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
+            // Space is reach: the replicated tier, so every peer starts and ends the swing at the same distance.
+            float reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status));
+            // A STROKE (Yash, 2026-12-04): the other hole is near, so this one is laid as its mirror beside you and catches
+            // you; otherwise ahead on the pressed side. Every peer decides it from what every peer has.
+            ref var other = ref _swing[1 - i];
+            bool stroke = StoatSlingMath.Strokes(other.Up, other.WasNear, (other.Pos - hull.position).magnitude, other.Reach);
+            var at = stroke
+                ? StoatSlingMath.StrokeHole(hull.position, hull.forward, hull.right, other.Pos, config.SwimLeanDegrees,
+                    config.SwimMirrorReachShare * reach)
+                : StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
             // Mass is the hole's weight (what prisms feel), from the replicated level so every peer lays the same hole.
             float strength = StoatSlingMath.HoleStrength(config.PoleGM, config.HolePull.EvaluateReplicated(_status), bh.GmPerStrength);
             var hole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
@@ -322,17 +338,18 @@ namespace CosmicShore.Gameplay
                 Hole = hole,
                 Up = true,
                 Pos = at,
-                // Space is reach: the replicated tier, so every peer starts and ends the swing at the same distance.
-                Reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status)),
+                Reach = reach,
                 LaidAt = Time.time,
                 ReleasedAt = Time.time,
                 Laid = hull.rotation,
                 CapturedAtLay = hole.CapturedCount,
+                Pull = new StoatSlingMath.SwingPull { Stroke = stroke },
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();
-            CSDebug.LogVerbose(CSLogChannel.BlackHole,
-                $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead, {config.SwingSide:F0} u aside, reach {_swing[i].Reach:F0} u");
+            CSDebug.LogVerbose(CSLogChannel.BlackHole, stroke
+                ? $"[Stoat] {side} stroke hole laid {(at - hull.position).magnitude:F0} u away, mirrored, reach {reach:F0} u"
+                : $"[Stoat] {side} swing hole laid {config.SwingAhead:F0} u ahead, {config.SwingSide:F0} u aside, reach {reach:F0} u");
         }
 
         /// <summary>
@@ -371,6 +388,10 @@ namespace CosmicShore.Gameplay
                     _swing[i].Pull.Axis = StoatSlingMath.SwingAxis(hull.forward, _swing[i].Pos - hull.position, hull.up);
                     _swing[i].Pull.Turned = 0f;
                     CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] {(Side)i} hole pulls from {_swing[i].Pull.Distance:F0} u");
+                    // A stroke caught: Hand-over lets the old hole go now (the swing goes on round this one); Both pull keeps
+                    // it and counts the pair's turn from here.
+                    if (_swing[i].Pull.Stroke && StoatSlingMath.StrokeCatch(ref _swing[1 - i].Pull, config.SwimRule))
+                        EndSwing((Side)(1 - i), flung: false);
                     if (_swinging) continue;
                     _swinging = true;
                     _passNet = Vector3.zero;
@@ -381,6 +402,10 @@ namespace CosmicShore.Gameplay
                     PlayOneShot(config.SwingStartEvent);
                     if (IsLocalHumanPilot) HapticController.PlaySkim(1f);
                 }
+                for (int i = 0; i < 2; i++)
+                    _swing[i].Pull.CircleHold = _swing[i].Up && _swing[i].Pull.Pulling
+                        ? StoatSlingMath.HoldCircle(hull.forward, _swing[i].Pos - hull.position, config.SwingCatchDegrees, config.SwingHoldGain)
+                        : 0f;
                 if (_swinging && StepPull(transformer, hull, dt)) return;
             }
 
@@ -397,6 +422,11 @@ namespace CosmicShore.Gameplay
         /// <summary>One frame of the pull (the simulating machine). True when it flung the hull.</summary>
         bool StepPull(VesselTransformer transformer, Transform hull, float dt)
         {
+            // Both pull: a stroke's hole left 2 × its reach behind while the other still swings you collapses alone.
+            for (int i = 0; i < 2; i++)
+                if (_swing[i].Up && StoatSlingMath.StrokeDropsFar(_swing[i].Pull, _swing[1 - i].Pull, config.SwimRule))
+                    EndSwing((Side)i, flung: false);
+            if (!_swinging) return false;
             ref var left = ref _swing[0].Pull;
             ref var right = ref _swing[1].Pull;
             bool both = left.Pulling && right.Pulling;
@@ -413,7 +443,9 @@ namespace CosmicShore.Gameplay
                 ref var only = ref left.Pulling ? ref left : ref right;
                 var ai = _status.AIPilot;
                 var toTarget = ai ? ai.TargetPosition - hull.position : hull.forward;
-                done = StoatSlingMath.SwingAiLetsGo(only.Turned, Vector3.Angle(hull.forward, toTarget), config.SwingMinDegrees, only.Want,
+                // The eased turn goes on after the throw (StoatSlingMath.EaseTail): let go that much early.
+                float off = Mathf.Max(0f, Vector3.Angle(hull.forward, toTarget) - StoatSlingMath.EaseTail(_turnRate, config.SwingEaseSeconds));
+                done = StoatSlingMath.SwingAiLetsGo(only.Turned, off, config.SwingMinDegrees, only.Want,
                     AIConfig.AiSwingFaceDegrees, StoatSlingMath.OnSwingSide(hull.forward, toTarget, only.Axis));
             }
             else done = StoatSlingMath.PassEnds(left, right);
@@ -423,21 +455,48 @@ namespace CosmicShore.Gameplay
 
             var net = StoatSlingMath.SwingStep(ref left, ref right, speed, config.SwingDegreesPerSecond, config.PairStraighten,
                 config.PairFullBalance, config.PairPresenceReach, dt, out float pulled, out var raw);
-            float degrees = net.magnitude;
-            var heading = hull.forward;
-            if (degrees > 1e-4f)
-            {
-                var axis = net / degrees;
-                heading = Quaternion.AngleAxis(degrees, axis) * hull.forward;
-                transformer.ApplyRotation(degrees, axis);
-            }
-            transformer.SetCourseVelocity(heading);
+            // The hull follows the holes' turn smoothly (Yash, 2026-12-04: "gradual slurping").
+            Turn(transformer, hull, dt > 1e-6f ? net / dt : Vector3.zero, dt);
             _passNet += raw;       // the push reads the raw pulls: a clean line still earns more
             _passPulled += pulled;
             _passSeconds += dt;
             _pairPush = StoatSlingMath.PairPush01(StoatSlingMath.PairCancel01(_passNet.magnitude, _passPulled),
                 StoatSlingMath.PairClose01(_passPulled, _passSeconds, config.SwingDegreesPerSecond));
             return false;
+        }
+
+        /// <summary>
+        /// One frame of the hull's turn (the simulating machine): its rate eases toward <paramref name="target"/> (axis × degrees
+        /// a second; <see cref="StoatSlingMath.EaseTurn"/>) and the hull turns by it, its course with it. Zero target: the turn
+        /// dies away after a throw, so the hull settles onto its heading instead of stopping dead.
+        /// </summary>
+        void Turn(VesselTransformer transformer, Transform hull, Vector3 target, float dt)
+        {
+            _turnRate = StoatSlingMath.EaseTurn(_turnRate, target, dt, config.SwingEaseSeconds);
+            float degrees = _turnRate.magnitude * dt;
+            var heading = hull.forward;
+            if (degrees > 1e-4f)
+            {
+                var axis = _turnRate.normalized;
+                heading = Quaternion.AngleAxis(degrees, axis) * hull.forward;
+                transformer.ApplyRotation(degrees, axis);
+            }
+            transformer.SetCourseVelocity(heading);
+        }
+
+        /// <summary>After a throw, or with a hole up and nothing pulling: the eased turn dies away (the simulating machine).</summary>
+        void StepTurnTail(float dt)
+        {
+            if (_swinging || _turnRate.sqrMagnitude < 1e-4f) return;
+            var transformer = _status.VesselTransformer;
+            var hull = _status.Transform;
+            if (!MantaStingActionExecutor.IsSimAuthority(_status) || !transformer || !hull || _status.IsTranslationRestricted)
+            {
+                _turnRate = Vector3.zero;
+                return;
+            }
+            Turn(transformer, hull, Vector3.zero, dt);
+            if (_turnRate.sqrMagnitude < 1e-2f) _turnRate = Vector3.zero;
         }
 
         /// <summary>
@@ -514,6 +573,7 @@ namespace CosmicShore.Gameplay
             _swinging = false;
             _chained = false;
             _pairPush = 0f;
+            _turnRate = Vector3.zero;
         }
 
         // ------------------------------------------------------------------ frame
@@ -538,6 +598,7 @@ namespace CosmicShore.Gameplay
 
             StepAccretion();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
+            StepTurnTail(Time.deltaTime);
             TickReticle();
 
             ResolveSiblings();
@@ -627,6 +688,7 @@ namespace CosmicShore.Gameplay
                 Position = hull.position,
                 Forward = hull.forward,
                 Up = hull.up,
+                TurnRate = _turnRate,
                 Speed = FlightSpeed(),
                 SqueezeA = _holds[0].Now,
                 SqueezeB = _holds[1].Now,
