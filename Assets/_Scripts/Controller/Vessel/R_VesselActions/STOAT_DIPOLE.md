@@ -1,4 +1,4 @@
-# Stoat — the Swing (Space), the Warp (Time), Heavy Launch (Mass) and the Ripple (Charge)
+# Stoat — the Swing (Space), the Warp (Time), the Heavy Hole (Mass) and the Ripple (Charge)
 
 The Stoat's kit as it ships. The file keeps its old name (it began as the round-15 field dipole) so the links into it
 hold; §1b is still the swing's section number.
@@ -17,9 +17,9 @@ hold; §1b is still the swing's section number.
 | Element | Ability (map label) | Input | What the element scales | Level 5 |
 |---|---|---|---|---|
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
-| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | — open since Foresight was deleted |
+| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
-| **Mass** | Heavy Launch | passive | a second push at the fling ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
+| **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
 ## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03)
 
@@ -193,8 +193,21 @@ part stays hidden since Foresight was deleted.
 - **Space 5 — Accretion on the swing.** While the swing's hole is up its `PrismCapture` is `Steal` in the owner's domain
   (every peer), so a rival prism that falls in comes out yours; every capture since the hole was laid adds
   `accretionPerPrism` (4%) to its ripple's reach, to `accretionMax` (+40%).
-- **Time 5 — open.** Foresight (the nearest rivals' predicted paths, drawn with the old field pathfinder) was deleted on
-  2026-11-21: it was the dotted line Yash saw on the AI Stoats. The map's Time `UpgradeLabel` is empty until one is designed.
+- **Time 5 — Chain** (Yash, 2026-12-04; the audit's proposal, previewed at
+  https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD). When a hole catches the hull (the swing STARTS) while the last
+  throw's momentum is still fading (`momentumSeconds`, 6 s), the momentum is restored to that throw and held through the
+  swing; the throw is then the larger of its own and the kept one (`StoatSlingMath.ChainFlingClock`). Its own throw is read
+  from the pathfinder's `SwingClock`, the swing's target without the kept speed (`ChainOwnClock`), so a pair after a pair
+  does not multiply the kept speed again. What it changes: after a pair pass (≈290 u/s at Time 5) the linked single swings
+  keep ≈290 instead of falling back to ≈213; a run of single swings is unchanged, as each already gives the full speed.
+  Gated on `IsUpgradeActive(Time)` (`StoatSlingConfigSO.ChainsSwings`, `timeUpgradeChains`), on the simulating machine.
+  Foresight, the earlier Time 5, was deleted on 2026-11-21.
+- **Mass — the heavier hole** (Yash, 2026-12-04). The swing hole's strength is `poleGM × holePull / gmPerStrength`
+  (`StoatSlingMath.HoleStrength`): ×1 at rest (GM 20 000, its pull reaching 184 u) → ×3 at level 10 (60 000, 317 u),
+  floored at ×0.5, read at the press from the replicated level so every peer lays the same hole. It pulls more prisms from
+  further out and swallows more, which Accretion counts. No vessel feels it: an owned non-smooth hole is skipped by
+  `BlackHoleVesselPull`, and the swing's turn (ω = v / d) has no GM in it. The preview measured, on sample fields, about
+  2.8× the prisms pulled and 2× the prisms swallowed at ×3; frame time in Slingshot I4 is in §8 D23.
 - **Charge 5 — Siphon**, §1c. **Mass 5 — Armoured Wake**, §1b "The end".
 - **The omni crystal is FULMEN** (Yash, 2026-10-29; kept 2026-11-20): one bolt from the cell's centre burns every prism on
   its path (`Controller/Environment/Fulmen/README.md`). Overclock (`StoatOverclockByCrystalEffectSO`) is parked: in no
@@ -229,15 +242,15 @@ Audio slots: `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` (sling confi
 
 ## 5. Element map
 
-`Assets/Resources/ElementalAbilityMaps/Stoat.asset` (labels kept: Catch Orbit, Timed Slingshot, Ripple, Heavy Launch; the
+`Assets/Resources/ElementalAbilityMaps/Stoat.asset` (labels: Catch Orbit, Timed Slingshot, Ripple, Heavy Hole (Heavy Launch until 2026-12-04); the
 descriptions say the swing):
 
 | Element | Input | Scales | L5 upgrade (gate) |
 |---|---|---|---|
 | **Space** | LT / RT | the swing's reach ×1 → ×1.4 (`StoatSlingConfigSO.orbitReach`) | **Accretion** — `StoatSlingExecutor.StepAccretion`, `IsUpgradeActive(Space)` |
-| **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | none (open) |
+| **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
 | **Charge** | passive | the ripple's reach ×1 → ×2 | **Siphon** — `StoatRippleConfigSO.Siphons`, `IsUpgradeActive(Charge)` |
-| **Mass** | passive | the second push ×1 → ×2.5 (`launchPower`), shipped off | **Armoured Wake** — `StoatSlingConfigSO.ShieldsLaunchTrail`, `IsUpgradeActive(Mass)` |
+| **Mass** | passive | the swing hole's pull on prisms ×1 → ×3 (`StoatSlingConfigSO.holePull`); the second push ×1 → ×2.5 (`launchPower`), shipped off | **Armoured Wake** — `StoatSlingConfigSO.ShieldsLaunchTrail`, `IsUpgradeActive(Mass)` |
 
 ## 6. What was deleted on 2026-11-21, and where its record is
 
@@ -285,7 +298,7 @@ the swing; no AI Stoat draws a line").
 | D10 | debt | **The Stoat's sim-authority test lives on the Manta's executor** (`MantaStingActionExecutor.IsSimAuthority`). Move it to a vessel-level home. |
 | D13 | report | **`BlackHoleWaves` has no caller now**: its only producer was the deleted dipole. Keep it as an opt-in look or retire the pipeline with its studio rows (Garrett's black-hole system). |
 | D14 | walked past | `Tools/Shaders/verify_stoat_ripple.py` fails under glslang 15.1 (its URP mock). |
-| D17 | decision | **Mass scales nothing on the swing** while `swingKickShare` is 0 (Heavy Launch dormant), and **Time 5 is open**. Both are Yash's element-map calls. |
+| D17 | closed 2026-12-04 | ~~Mass scales nothing on the swing, and Time 5 is open.~~ Yash chose the audit's proposals: Mass is the heavier hole, Time 5 is Chain (§1b). |
 | D22 | decision | **`aiWarpPressesPair` is off.** The AI can lay the pair for a warp press, but the Slingshot and Regatta copies were trained pressing one side. Turn it on per copy once it is measured in the game (AI plan step permitting). |
 | D18 | report | `SlingshotOrrery.PressSide` (45 u, the old catch pair's side) still places Slingshot's moons; the swing lays its hole 35 u aside. |
 | D19 | report | `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused; remove them with the next protocol bump. |

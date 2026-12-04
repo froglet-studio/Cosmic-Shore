@@ -37,6 +37,12 @@ namespace CosmicShore.Gameplay
     /// bends; a lone hole bends in full. The first hole to pull its angle ends the pass and every pulling hole lets go with
     /// it.</para>
     ///
+    /// <para><b>Mass and Time 5</b> (Yash, 2026-12-04: "Use the proposals"). MASS makes the hole heavier: its GM is
+    /// <see cref="StoatSlingConfigSO.PoleGM"/> × <see cref="StoatSlingConfigSO.HolePull"/>, so it pulls more prisms from
+    /// further out and swallows more (Space-5 Accretion counts them); no vessel feels it. TIME 5, Chain: a swing that starts
+    /// while the last throw's speed is still fading gets that speed back and throws at the larger of the two
+    /// (<see cref="StoatSlingMath.ChainFlingClock"/>), never more than one swing gives.</para>
+    ///
     /// <para><b>Retired 2026-11-21</b> (Yash: "make sure all AI uses our latest slingshot mechanics, and delete all other old
     /// pathfinding and other mechanics"): the catch orbit and its aimed exit, the skim sling, the trampoline and the crystal
     /// style. Every pilot, human or AI, in every mode, flies the swing; there is no other path.</para>
@@ -83,11 +89,13 @@ namespace CosmicShore.Gameplay
 
         StoatModeExecutor _mode;
         StoatRippleExecutor _ripple;
+        StoatPathfinderExecutor _pathfinder;
         bool _resolvedSiblings;
         float _lastTiming = -1f;
         float _lastLaunchAt = float.NegativeInfinity;
         float _momentumClock = 1f;       // the flight clock the last fling threw the hull at
-        float _momentumAt = float.NegativeInfinity;
+        float _momentumAge = float.PositiveInfinity;   // seconds the last fling's momentum has faded (Time 5 holds it in a chained swing)
+        bool _chained;                   // Time 5: this pass got the last throw's speed back
         float _launchShieldUntil = float.NegativeInfinity;   // Mass 5: the fling's trail is shielded until
 
         /// <summary>One trigger's black hole.</summary>
@@ -145,7 +153,9 @@ namespace CosmicShore.Gameplay
         public float LastTiming => _lastTiming;
         public StoatSlingConfigSO Config => config;
         /// <summary>The last fling's momentum as a flight-clock warp, fading to 1 (the pathfinder reads it).</summary>
-        public float MomentumWarp => config ? StoatSlingMath.MomentumWarp(_momentumClock, 1f, Time.time - _momentumAt, config.MomentumSeconds) : 1f;
+        public float MomentumWarp => config ? StoatSlingMath.MomentumWarp(_momentumClock, 1f, _momentumAge, config.MomentumSeconds) : 1f;
+        /// <summary>True while this pass is a chained swing (Time 5): it got the last throw's speed back.</summary>
+        public bool IsChained => _swinging && _chained;
 
         /// <summary>True while a swing's black hole is up, either side's (every peer), and while one swings the hull (the
         /// simulating machine).</summary>
@@ -224,6 +234,7 @@ namespace CosmicShore.Gameplay
             if (!TryGetComponent<ActionExecutorRegistry>(out var registry)) return;
             _mode = registry.Get<StoatModeExecutor>();
             _ripple = registry.Get<StoatRippleExecutor>();
+            _pathfinder = registry.Get<StoatPathfinderExecutor>();
         }
 
         /// <summary>The speed the hull is actually flying: the swing's turn ω = v / d comes from it.</summary>
@@ -300,7 +311,8 @@ namespace CosmicShore.Gameplay
             }
 
             var at = StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide);
-            float strength = config.PoleGM / Mathf.Max(1e-3f, bh.GmPerStrength);
+            // Mass is the hole's weight (what prisms feel), from the replicated level so every peer lays the same hole.
+            float strength = StoatSlingMath.HoleStrength(config.PoleGM, config.HolePull.EvaluateReplicated(_status), bh.GmPerStrength);
             var hole = BlackHoleRegistry.Spawn(at, strength, Vector3.zero, hull.up, config.SwingHorizon, HolePolarity.Sink);
             if (hole == null) return;
             hole.OwnerVessel = OwnerTransform();
@@ -363,6 +375,9 @@ namespace CosmicShore.Gameplay
                     _swinging = true;
                     _passNet = Vector3.zero;
                     _passPulled = _passSeconds = _pairPush = 0f;
+                    // Time 5, Chain: a swing started while the last throw is still fading gets that throw's speed back.
+                    _chained = config.ChainsSwings(_status) && StoatSlingMath.ChainKeeps(_momentumAge, config.MomentumSeconds);
+                    if (_chained) _momentumAge = 0f;
                     PlayOneShot(config.SwingStartEvent);
                     if (IsLocalHumanPilot) HapticController.PlaySkim(1f);
                 }
@@ -443,8 +458,18 @@ namespace CosmicShore.Gameplay
                 kick = config.SwingKickShare * StoatSlingMath.CappedKick(squeeze * power, _status.Speed, config.SpeedCapShare);
                 kick = StoatSlingMath.WarpCappedKick(kick, transformer.FlightTimeScale, EngineSpeed(), config.WarpKickCapCruise);
             }
-            _momentumClock = StoatSlingMath.PairFlingClock(transformer.FlightTimeScale, _pairPush, config.PairFlingShare, config.SpeedCapShare);
-            _momentumAt = Time.time;
+            if (config.ChainsSwings(_status))
+            {
+                // Time 5, Chain: its own throw is read without the kept speed, then it flies at the larger of the two.
+                ResolveSiblings();
+                float own = StoatSlingMath.PairFlingClock(
+                    StoatSlingMath.ChainOwnClock(transformer.FlightTimeScale, _pathfinder ? _pathfinder.SwingClock : 0f),
+                    _pairPush, config.PairFlingShare, config.SpeedCapShare);
+                _momentumClock = StoatSlingMath.ChainFlingClock(own, MomentumWarp);
+            }
+            else _momentumClock = StoatSlingMath.PairFlingClock(transformer.FlightTimeScale, _pairPush, config.PairFlingShare, config.SpeedCapShare);
+            _momentumAge = 0f;
+            _chained = false;
             _lastLaunchAt = Time.time;
             _lastTiming = 1f;
             // The modifier starts at 1.5× its amount and fades over the duration (VesselTransformer); the kick raises the
@@ -487,6 +512,7 @@ namespace CosmicShore.Gameplay
                 _swing[i] = default;
             }
             _swinging = false;
+            _chained = false;
             _pairPush = 0f;
         }
 
@@ -507,6 +533,8 @@ namespace CosmicShore.Gameplay
             Track(Side.Right, input != null ? input.RightTriggerAnalog : 0f, analog, autopilot);
             var prisms = _status.VesselPrismController;
             if (prisms) prisms.ForceShielded = Time.time < _launchShieldUntil && config.ShieldsLaunchTrail(_status);
+            // The last throw's momentum fades - except through a chained swing (Time 5), which keeps it until it throws.
+            if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
             StepAccretion();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
@@ -650,7 +678,8 @@ namespace CosmicShore.Gameplay
             _boundInput[0] = null;
             _boundInput[1] = null;
             _launchShieldUntil = float.NegativeInfinity;
-            _momentumAt = float.NegativeInfinity;
+            _momentumAge = float.PositiveInfinity;
+            _chained = false;
             var prisms = _status?.VesselPrismController;
             if (prisms) prisms.ForceShielded = false;
         }

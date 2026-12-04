@@ -109,6 +109,40 @@ namespace CosmicShore.Gameplay
             return Mathf.Clamp(Mathf.Pow(clock, -steadiness), Mathf.Clamp01(floor), 1f);
         }
 
+        // ------------------------------------------------------------------ Mass and Time 5 (Yash, 2026-12-04: "Use the proposals")
+
+        /// <summary>
+        /// Mass, the heavier hole: the swing hole's strength (what <c>BlackHoleRegistry.Spawn</c> takes) for its gravitational
+        /// parameter <paramref name="poleGM"/> × Mass's <paramref name="pull"/> (<c>StoatSlingConfigSO.holePull</c>).
+        /// The GM is what PRISMS feel; no vessel feels a hole it does not own the pull of, and the swing's own turn
+        /// (ω = v / d, <see cref="SwingRate"/>) has no GM in it, so Mass never changes how a vessel moves.
+        /// </summary>
+        public static float HoleStrength(float poleGM, float pull, float gmPerStrength) =>
+            Mathf.Max(0f, poleGM) * Mathf.Max(0f, pull) / Mathf.Max(1e-3f, gmPerStrength);
+
+        /// <summary>
+        /// Time 5, Chain: a swing that STARTS (a hole catches the hull) while the last throw's momentum is still fading
+        /// (<paramref name="momentumAge"/> under <paramref name="momentumSeconds"/>) gets that throw's speed back.
+        /// </summary>
+        public static bool ChainKeeps(float momentumAge, float momentumSeconds) =>
+            momentumSeconds > 0f && momentumAge >= 0f && momentumAge < momentumSeconds;
+
+        /// <summary>
+        /// Time 5, Chain: what a throw's own speed is read from - the flight clock with the KEPT speed taken out (the swing's
+        /// own clock, <paramref name="swingClock"/>, the pathfinder's target without the momentum), so a chained throw never
+        /// multiplies a kept speed again. A <paramref name="swingClock"/> of 0 or less (no pathfinder) reads the clock.
+        /// </summary>
+        public static float ChainOwnClock(float flightClock, float swingClock) =>
+            swingClock > 0f ? Mathf.Min(Mathf.Max(1f, flightClock), Mathf.Max(1f, swingClock)) : Mathf.Max(1f, flightClock);
+
+        /// <summary>
+        /// Time 5, Chain: a throw flies at the larger of its own (<paramref name="ownClock"/>, from
+        /// <see cref="PairFlingClock"/> on <see cref="ChainOwnClock"/>) and the speed kept from the last
+        /// (<paramref name="keptWarp"/>, <see cref="MomentumWarp"/>) - never their sum or product, so a run of linked swings
+        /// is never faster than the fastest one swing in it.
+        /// </summary>
+        public static float ChainFlingClock(float ownClock, float keptWarp) => Mathf.Max(1f, Mathf.Max(ownClock, keptWarp));
+
         /// <summary>Space-5 Accretion: <paramref name="captured"/> × <paramref name="perPrism"/>, clamped to 0..<paramref name="max"/>.</summary>
         public static float AccretionBonus(int captured, float perPrism, float max) =>
             Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
