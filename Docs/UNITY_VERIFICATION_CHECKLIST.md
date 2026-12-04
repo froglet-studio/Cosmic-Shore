@@ -28744,3 +28744,6 @@ Same game, cheaper: compiled headless and the targeted EditMode tests pass, but 
 - [ ] Starling (Garrett): the swarm still finds rival vessels and fauna; a LightFaunaManager still spawns its group on phase change.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
+
+## 2026-12-04 HangarUpgradeStore.GetLevel adoption loop (E-7ce2c75c91)
+- [ ] Not compiled (the sweep's cloud box has no .NET runtime for `unity_refcompile`). Open Menu_Main with a legacy `hangar.upgrade.*` PlayerPrefs level above 5 and check the Arcade grid draws without a StackOverflow.
