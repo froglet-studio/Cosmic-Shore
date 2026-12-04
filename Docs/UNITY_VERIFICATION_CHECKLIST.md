@@ -65,6 +65,57 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The test-purpose picker asks what a play test is for and switches on its logs (`claude/test-purpose-picker`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+On the Play press a modal asks Multiplayer / Performance / Game modes / Vessels / AIs / Just playing. The choice sets
+the run's verbose log channels, opens the multiplayer overlay or the AI Diagnose panel, can switch to Release first,
+and marks `testPurpose` on the run's records. Full description: `Docs/DIAGNOSTICS.md` "The test-purpose picker".
+**Proven without the editor:** `net_logs.py --self-test` and `net_scenarios.py --self-test` pass. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `TestPurposePickerTests` (8) passes.
+- [ ] Press Play from Menu_Main (SceneBootstrapper restarts from Bootstrap): the window shows ONCE. Press 1 then Enter: Play starts, the multiplayer overlay is open, and FrogletTools > Toolbox > Logging shows Party, NetworkFlow, ArcadeMatch and Boot on. Stop: the Logging window is back to what it was.
+- [ ] Press Play, Esc: no Play. Press Play, Enter: the last choice plays.
+- [ ] In a Debug editor pick Performance (Release ticks itself), Enter: Play is cancelled, the scripts recompile, then Play starts by itself in Release with every channel off. The editor stays in Release.
+- [ ] Pick AIs and start an arcade match: the AI Diagnose panel is open as if F2 was pressed.
+- [ ] MPPM with a virtual player: only the main editor asks; the virtual player's net log also begins with `testPurpose`.
+- [ ] A soak or smoke launcher (Thresher Time soak, mode smoke) enters Play with no question.
+- [ ] After a multiplayer run, `net_logs.py show 1` prints `for multiplayer` on each player's line.
+
+### 🔴 Roster marks: the test log says what each screen's Online list and party tree showed, and when (`claude/party-save-flood`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+The four-player tries reported "the UI updates very late". `RosterMarks` (attached by `PartySessionService` in Play)
+marks every change to the Online list (`onlineAdd`, `onlineRow`, `onlineRemove`, `onlineCleared`) and the party tree
+(`partyAdd`, `partyRemove`, `partyCleared`) on the test log, a frame after it happens. Names only, no ids.
+**Proven without the editor:** `net_scenarios.py --self-test` and `net_logs.py --self-test` pass. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `RosterMarksTests` (5) passes.
+- [ ] Two PCs: B joins A's party, then leaves. `net_logs.py show` has, on A, `partyAdd <B>` within a few seconds of B's `JoiningParty->InParty` and `partyRemove <B>` after B's leave; on both, `onlineRow` lines as the party size changes. No mark repeats every poll for a row that did not change.
+
+### 🔴 B56: crystals no longer flood UGS with party player-record saves (`claude/party-save-flood`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+Every crystal and spend changed the profile, and each change saved name and avatar to the party session and the
+presence lobby. Dragun's machine sent hundreds of saves a minute, all refused (429), which left their Online row stale
+("PARTY FULL", no JOIN). Now a repeat is skipped, saves made while one runs are merged, a refused save waits 15 s, and
+the presence republish runs only on a real rename or avatar change. Full entry: `Docs/PartySystem/BUGS.md` "B56".
+**Proven without the editor:** nothing compiled or run here. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `IdentitySaveCoalescerTests` (5) passes.
+- [ ] Two PCs in one party, both play a crystal-heavy arcade game for 3 minutes and return to the menu: `net_logs.py show` gives each player `429s` 0-5 and no `UpdateLocalPlayerProperties failed` lines.
+- [ ] Rename or change avatar in the menu while in a party: the other PC's party slot and Online row show the new name within about 10 s.
+- [ ] Four players: each one's Online row on the others reads the right party count and offers JOIN while seats are open.
+
+### 🔴 B40 again: the first party join after a stale lobby membership no longer goes red (`claude/b40-first-join-clean`, 2026-12-03, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+On 2026-12-02 Garrett's and Will's first direct join was refused "already a member", cleared, refused again and went
+red; the second press joined. Now `StaleLobbyMembership` clears and rejoins up to twice (1.5 s settle before the
+second clear), a refusal that outlives both removes us so the next press starts clean, the request policy no longer
+spends a retry on "already a member", and a client leave that fails removes us from that lobby. Each clear marks
+`staleMembership` in the test log. Full entry: `Docs/PartySystem/BUGS.md` "B40 again".
+**Proven without the editor:** nothing compiled or run here; the coordinating session compiles the commit's tree with
+Unity's Roslyn. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `PartyRecoveryTests` (the five `StaleJoin_*` cases) and `UgsRequestPolicyTests` all pass.
+- [ ] Two PCs, B joins A's party, leaves to its own menu, and presses Join on A again within a minute: B is seated on the first press; no red `JoinPartyDirect error ... already a member`. In `net_logs.py show`: any `staleMembership` mark says `removed=True`, and at most one `clear 2/2`.
+- [ ] Stop Play on B while in A's party (no leave), press Play, Join A: seated on the first press, at most a yellow `Still listed in ...` warning.
+- [ ] An ordinary Join, Accept and Spectate still seat in the usual 5-7 s; `429s` stays where it was.
+- [ ] If a join still fails red with "already a member": send the log; the `staleMembership` marks say whether the removal or the rejoin did not take.
+
 ### 🔴 The host can remove every AI; a mode that needs an opponent holds Start (`claude/remove-every-ai`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT PLAYED
 
 A solo host could not remove the last AI on the 63 listed cards that open with two seats: the floor was
@@ -29198,6 +29249,19 @@ files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the
 - [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
 - [ ] Scarab: boost still lights its whole hull, as before.
 
+**Goby and Squirrel: materials by NAME (cece/dazzling-babbage-mg6erg, 2026-12-02).** Both hulls now get every material from
+their model `.meta`'s by-name remap (Domain -> GreenAccent placeholder, Body -> BlueBaseOpaque, Engine -> Engine, Window
+-> Screen), with no `m_Materials.Array.data[N]` override left on the prefab, and the domain repaint finds GreenAccent by
+identity. The Goby's first-use order is Body, Domain, Engine, Window, and the Squirrel's is Domain, Body, Window, Engine,
+so the index overrides the Goby copied from the Squirrel painted the Goby's whole body. Offline: `domain_share.py --check`
+passes, and it fails on bleeding-edge's Goby and Squirrel wiring (negative control). No C#. Not run: a Unity re-import
+or a flight.
+
+- [ ] Reimport `Goby.fbx` and `SquirrelVessel_CosmicShoresTest1.fbx`: the model Inspector's Materials tab lists Body, Domain, Engine and Window remapped, none Embedded.
+- [ ] Toybox Vessel Changer, Ruby then Gold then Jade, Goby: a dark blue body (68 % of the hull), the team colour only on its Domain stripes (29 %), the ember engine and the screen canopy. The hull is NOT team colour all over.
+- [ ] Same for the Squirrel: it looks exactly as before (team-coloured Domain panels, dark blue body).
+- [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning for either.
+
 ## Toy Box: Navigate returns the player to freestyle (2026-12-01, cece/peaceful-galileo-455kdq)
 
 Garrett: the greyed-out Navigate button in a toy's window used to take the player to the toy's world version, and
@@ -29558,3 +29622,100 @@ screenshot of the party panel on each PC, before anyone stops Play.
 - [ ] **Invite accept and Spectate, the ordinary case.** Caleb invites Yash from a settled menu; Yash accepts and is seated. Yash spectates a match of Caleb's and leaves it. Both exactly as before.
 - [ ] **Own Relay never came up.** With Yash's boot showing the manual Relay retry (offline Relay or a blocked region), Caleb invites him: Accept still seats him in Caleb's party.
 - [ ] A clean session's log has no `createStoodDown` and no `joinNotLanded`. If either appears, send the log: it is the second lock catching something.
+
+## Stoat: the trigger picks the turn, the hole is its centre, and the swing reticle (2026-12-03, claude/stoat-swing-reticle)
+
+Yash: "the black hole need to be the epicenter", "Build it, 180° turn", "left trigger press amount proportional to turn
+degree", and the reticle "visible only to the controlling player". Catch 90°, 15..180° from the trigger's squeeze,
+360°/s, the pair leaned by the triggers (`pairTriggerMargin` 0.2), and design E of the reticle
+(https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe). Verified: Roslyn compile of Assembly-CSharp and
+Assembly-CSharp-Editor against B:'s references (0 errors); `StoatSlingTests` run outside Unity with a reflection runner:
+50 of 53 pass, the swing and forecast tests on a copy with a pure-C# `Quaternion.AngleAxis` (the native one cannot run
+there); the 3 not run create a ScriptableObject or GameObject (`CatchWarp_IsTheFieldsBoostScaledByTheShare`,
+`TheStoatFliesTimeModeOnly`, `ShippedConfig_CarriesAccretionAndTheWarpKickCap`). Not run: anything in the editor, the
+shader and the render pass included.
+- [ ] EditMode `StoatSlingTests`: all pass, the 3 above included.
+- [ ] The shader `CosmicShore/StoatSwingReticle` compiles with no error in the console, on PC and on an Android build.
+- [ ] Toybox, Stoat, gamepad: hold LT all the way and pass the hole: you circle it with the hole at the centre and leave turned round (180°). Half a squeeze: about a right angle (97.5°). A touch: a small turn (15°). Easing LT during the turn ends it earlier.
+- [ ] The reticle shows as you near a hole: a faded grid round it pinched toward the hole, a path from just ahead of your nose round the hole, an exit ray with an arrowhead pointing where you will leave. It is lit faceted tubes in your domain colour (not flat lines), it is NOT bent or doubled by the hole's lens, and it hides behind things in front of it. Does the arrow match where you actually leave?
+- [ ] Move LT while near the hole: a faint fan of exit rays appears (a touch .. all the way in) and fades about a second after the trigger stops.
+- [ ] Hold LT and RT about evenly and fly between the holes: you leave straight, as before. Squeeze LT clearly harder: you bend left, less than LT alone would; ease RT further and the bend grows. The reticle's path shows it before you get there.
+- [ ] Keyboard or touch (no analog trigger): the longer you hold, the bigger the turn (full at 1 s).
+- [ ] Only the pilot sees it: watching an AI Stoat (Slingshot) or another player's Stoat (host and client) shows no reticle; the spectator camera shows none.
+- [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish with catch 90° and 360°/s (the AI's turn is unchanged: it is let go once it faces its target).
+- [ ] Frame time with the reticle up on a phone (`prof`): it builds one mesh a frame (up to ~6 forecasts while the fan shows); note the cost.
+
+## Bug ledger: no Cell0_RetiringWorld at Play exit; a guest's remembered domain is not dropped (2026-12-04, claude/bug-ledger-top-fixes-1204)
+
+E-c703a8f80b ("Some objects were not cleaned up when closing the scene", Cell0_RetiringWorld, six machines) came back on
+2026-12-03 after a Menu_Main session on a checkout that had both conveyor fixes. `Cell` now refuses to build a retiring
+root (swap, satellite strike, scene-exit drain) while Play mode, the app or the cell's scene is ending
+(`Cell.WorldIsClosing`). E-9befe1d612: a domain pick made before the local Player resolves (a guest's remembered domain,
+restored when the host opens a card) waits up to 10 s and is sent then, instead of being dropped.
+Verified: Roslyn compile of Assembly-CSharp from this branch against B:'s references (0 errors);
+`check_conditional_compilation.py`, `check_console_logging.py` clean, `check_agent_first.py` names none of these files.
+Not run: anything in the editor, no tests (none cover these paths).
+- [ ] Menu_Main, fly the lava lamp, open and leave a mode preview, then stop Play: no "Some objects were not cleaned up" error.
+- [ ] A Voyage (Arkway conveyor) and a Maelstrom round, stop Play mid-run: no "Some objects were not cleaned up" error.
+- [ ] Toybox: switch cells with the Cell Selector, Arkway and Wanderway runs, the Maelstrom hub preview: the world still eases away and the next stands, as before.
+- [ ] Return from a match to the menu (host and guest): the old world drains behind the splash as before (no new freeze).
+- [ ] Party of two. The guest picked Ruby on a card last time. The host opens that card: the guest's Ruby tile lights within a couple of seconds (no red "Domain pick 'Ruby' DROPPED"), and the guest flies Ruby.
+- [ ] The same right after the guest joins the party, and right after a return from a match.
+
+## Arcade card: the intensity on the row is the intensity that plays (2026-12-03, claude/determined-fermat-l5m228)
+
+Yash: the configure window showed Intensity 4 (the card's remembered last launch) but Start, without touching LB / RB,
+played Intensity 1; stepping to 4 by hand played 4. The launch (`SyncAllGameDataForLaunch`) never wrote the intensity:
+it trusted the value written when the card opened, and the menu re-seeds `GameDataSO.SelectedIntensity` on its own
+schedule (`MainMenuController.ConfigureMenuGameData` writes `menuIntensity` = 1; the reset paths write 1). It now
+writes `config.Intensity` at the launch too (`SyncLaunchTermsFromRow`, `ArcadeGameConfigureModal.GameDataSync.cs`).
+Verified: `Tools/Build/unity_refcompile` (0 errors in project code). Not run: anything in the editor.
+- [ ] Launch any arcade card at Intensity 4 and finish or quit to the menu. The card re-opens showing 4: press Start without touching LB / RB. The match plays at 4 (the pause menu's "Intensity 4", the scoreboard's intensity, the arena's look).
+- [ ] Same from HOME: open the card fresh (it opens on the remembered 4), Start straight away: plays 4.
+- [ ] Step the row to 2 with LB, Start: plays 2. A never-launched card opens on its minimum and plays it.
+- [ ] Party: the host's card shows 3, the host Starts without touching the row; host and guest both play 3.
+- [ ] An arena card (no intensity row), the weekly challenge and the FTUE-pinned card still play their fixed intensity.
+
+## Coop guests send the AI level they played (2026-12-03, claude/project-thread-sxquo2)
+
+Garrett's coop pair ladder needs `ai_difficulty` on a guest's `game_completed` / `match_abandoned`; only the machine
+that seated the bots sent it. The server now stamps each AI pilot's level on `Player.NetAIDifficulty` (protocol 43) and
+a guest reads it (`AnalyticsServiceFacade.ResolveOpponentAiDifficulty`, `MatchStanding.StampedAiDifficultyLabel`).
+Verified: `Tools/Build/unity_refcompile` (0 errors in files this change touches; the run's other errors come from
+packages this cloud session could not fetch). Not run: the Unity editor or a two-machine match.
+- [ ] EditMode: `AnalyticsRound3Tests.AGuestNamesTheReplicatedLevelOnlyWhenEveryOpponentCarriesOne` passes.
+- [ ] Host and guest (two builds of this branch) play a Teams vs AI card on Easy and finish: both `game_completed`
+      events on the Froglet Analytics server carry `ai_difficulty: "Easy"` (the guest's too). Quit one to the menu:
+      its `match_abandoned` carries it.
+- [ ] Per-seat levels (one bot Hard, one Easy): both send `Mixed`.
+- [ ] A build of protocol 42 cannot join this build's party (the host's console names `NetworkConfig mismatch`).
+
+## Slingshot I1-I4: the swing reticle's lattice built once per hole (2026-12-04, claude/slingshot-perf-1204)
+
+Yash: good performance at every Slingshot intensity. The reticle's lattice is now built once per hole instead of every
+frame (the same mesh, bit for bit; one Tick 1.83 -> 0.81 ms in Debug code). Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor; EditMode tests in a batchmode editor
+(`StoatSwingReticleCacheTests`, `PrismBoxPassTests` and the Stoat, BlackHole, Fulmen and Slingshot suites); a batchmode
+Slingshot race with three AI Stoats at I1-I4 before and after (`Docs/Reports/SLINGSHOT_PERF_2026-12-04.md`). Not run:
+a human pilot (the AI never builds the reticle), a Release-code capture, a phone.
+- [ ] Settings: frame cap above 75 and the editor's code optimization on Release. Play Slingshot I4 as the Stoat,
+  lay both holes and swing through them with the trail packed into them.
+- [ ] The reticle looks exactly as before: the lattice, its glow toward you, the forecast path and the fan.
+- [ ] The auto-capture: `StoatSwingReticle.Tick` and `.Upload` are named, and `PrismBoxPass.Movers` and `.Boxes` too.
+  Note them and the p95 frame (80 fps is 12.5 ms).
+
+## Stoat: Mass is the hole's weight, Time 5 is Chain (2026-12-04, claude/stoat-mass-chain)
+
+Yash approved the Stoat audit's two proposals on 2026-12-04 after the preview
+(https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD). Mass scales the hole's pull on prisms (`holePull` x1 at Mass 0 to x3 at
+Mass 10), never on a vessel; Time 5 Chain keeps a fading swing speed through the next swing, never faster than the
+fastest single swing. Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s references
+(0 errors); `StoatSlingTests` outside Unity with a reflection runner: every new and changed test passes (the 12 that
+need the engine's native calls not run there); a batchmode Slingshot I4 race with three AI Stoats, shipped hole against
+Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy +0.2 ms; STOAT_DIPOLE.md D23). Not run: anything in the editor by hand.
+- [ ] EditMode `StoatSlingTests` and the BlackHole suites: all pass.
+- [ ] Toybox, Stoat, Mass 0 then Mass 10 (the Vessel Changer's element levels): lay the holes in a packed trail. At Mass 10 the holes reach further (about 317 u against 184 u) and pull and swallow clearly more prisms. Your own Stoat and any other vessel near the hole feel no pull either way.
+- [ ] Space 5 Accretion with Mass 10: the hole grows faster than at Mass 0 (more captures).
+- [ ] Time 5 on (Time level 5): swing the pair, then catch another hole while the throw still fades: the next throw leaves at least as fast as the first, and never faster than one swing alone gives. With Time below 5 the second throw is slower, as before.
+- [ ] A run of single swings with Time 5 feels the same as without it.
+- [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
+- [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.

@@ -607,6 +607,26 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Execute_AlreadyAMember_IsNotRetried()
+        {
+            // B40: the lobby lists us until someone removes us, so the Conflict retry was a second refused join
+            // request. StaleLobbyMembership retries it after the removal; the policy throws it at once.
+            var policy = NewPolicy();
+            int calls = 0;
+            Assert.Throws<SessionException>(() =>
+                Run(policy.ExecuteAsync<int>("t:member", () =>
+                {
+                    calls++;
+                    throw Session(SessionError.SessionConflict, "[Error: SessionConflict] [Message: player is already a member of the lobby]");
+                })));
+            Assert.AreEqual(1, calls);
+            Assert.IsEmpty(_delays);
+            Assert.AreEqual(UgsFailureClass.Conflict,
+                UgsRequestPolicy.Classify(Session(SessionError.SessionConflict, "player is already a member of the lobby")),
+                "still a Conflict for every reader of the class; only the retry is withheld");
+        }
+
+        [Test]
         public void Execute_ZeroMaxRetries_ThrowsOnFirstFailure()
         {
             var policy = NewPolicy(new UgsRequestPolicySettings { maxRetries = 0, jitterFloor = 1f });

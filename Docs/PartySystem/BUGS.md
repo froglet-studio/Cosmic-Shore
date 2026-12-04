@@ -49,7 +49,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B37 | "Could not create presence lobby: Object reference not set..." then "[INVITE-SEND] ABORT - presence lobby is null" (Bug Ledger E-6b79cd07f1, E-ca3bc5cbe1; Gradi and Shombith, 2-11 Sep) | Fixed 2026-10-25 (cause likely, not proven: the log kept only the message): the join waits for Unity Services and a sign-in; a create failure the rejoin recovers from is a warning, anything else is logged with its stack; an invite with no presence lobby tells the player. The lobby-less session itself was fixed 2026-10-08 (the boot-time rejoin) | 🟡 |
 | B38 | "[PartyInviteController] Recovery failed" after Play stops: "This can only be used during play mode" or "Value cannot be null. Parameter name: asyncOperation" (Bug Ledger E-41b7610878, belac 19 Oct; E-0de9ec6c70, Gradi, Sep) | Root-caused & fixed 2026-10-25: the recovery and the leave-lobby flow awaited the party leave and the Netcode shutdown, and loaded Menu_Main after Play had stopped. Each step after an await now stops once Play has ended or the controller is gone | 🟡 |
 | B39 | The ONLINE list shows a player who has only pressed Play: they sit in the presence lobby 7-24 s before their menu is up (the four-player test of 2026-10-30), and an invite or join sent then goes nowhere | Fixed 2026-10-31: a player publishes `ready` the first time their lava lamp is shown (`LavaLampPresence`), and only players with it are listed. Needs a two-machine retest | 🟡 |
-| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). Needs a two-machine retest | 🟡 |
+| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). **Did not hold on the first press (2026-12-02, Garrett and Will):** the rejoin after the clear was refused "already a member" again, went red, and left the membership for the next press. Fixed again 2026-12-03 (section "B40 again" below): up to two clears with a 1.5 s settle, a final refusal removes us, the policy no longer retries this refusal itself, and a client leave that fails removes us. Not played | 🟡 |
 | B41 | Every machine keeps offering JOIN / SPECTATE / REJOIN into a host that froze past Relay's limit: five joins into Garrett's dead session over 4.5 min each tore down the joiner's party and bounced | Fixed 2026-10-31: "join code not found" / "allocation ID not found" classify as Gone ("That party has ended."), and a session a join found Gone is offered to nobody on that machine for 5 min (`DeadPartySessions`), the Rejoin offer included | 🟡 |
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
@@ -64,6 +64,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
 | B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
+| B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3304,3 +3305,84 @@ Held by: `PartyJoinGateTests` (36 cases). Outside Unity, against a Roslyn build 
 cases pass. The 8 that drive a real `PartyStateMachine` need the editor and have not run. Marks to read in the next
 test: `refused <flow>: party layer ...`, `createStoodDown`, `joinNotLanded`; a good run has no `Illegal transition`
 line. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "B55". Stays 🟡 until that two-PC run.
+
+## B40 again - the first party join after a stale membership still went red (2026-12-03, fixed, not played)
+
+**Seen in.** `net_logs.py show` of `yskha+gradi-20261202_225332` (Garrett's join into Yash's party, +1984.7 s) and
+`belac+yskha+will-20261202_195146` (Will's join into Caleb's party, +3905.2 s). Bug Ledger E-9a3e719250, E-cb21d2ebc1,
+E-d75fe6a25e.
+
+**What happened, the same both times.** Press 1: `InParty->JoiningParty`; the join was refused "already a member";
+`Still listed in ... leaving it and joining again`; the rejoin, about 3 s later, was refused "already a member" again;
+`[HostConnectionService] JoinPartyDirect error` and `[PartyInviteController] direct-join ... failed` (red); back to a
+solo host. Press 2, about 20 s later: refused, cleared, joined. So the first clear did not take before its rejoin, and
+the failure path left the membership in place: the second try's catch skipped "already a member" on purpose.
+
+**Where the memberships came from.** Will had left Caleb's party 44 s before (`InParty->HostingParty` at 3860.9 s);
+his next join into it was refused, so that leave had not removed him from the lobby. `PartySessionService.LeaveAsync`
+logs a failed leave only on the Party channel, which was off, so the cause of the failure is not in the log. Garrett's
+was from before his Play (Yash's session had run since 22:53); the earlier Play is not in the logs.
+
+**Why the first clear did not take is not proven.** The removal logs only on the Party channel. Two shapes fit: the
+removal itself did not go through, or the rejoin's first attempt joined the lobby and failed later in the SDK's setup
+(the join starts while this machine's own host is still stopping: `NetworkManagerSession.StopAsync: Called after
+dispose`), and the policy's Conflict retry was then refused "already a member". The fix covers both.
+
+**Fix (2026-12-03, `claude/b40-first-join-clean`).**
+- `StaleLobbyMembership.JoinAsync`: on "already a member", clear and rejoin up to `MaxClears` (2) times; a clear after
+  the first waits `SettleMs` (1.5 s, unscaled) first. A refusal that outlives both clears, on a party join
+  (`leaveOnFailure`), removes us before it is thrown, so the next press starts clean. Each clear is marked
+  `staleMembership <tag>: clear n/2, removed=<bool>` in the test log, and a final refusal
+  `staleMembership <tag>: still listed after 2 clears, removed=<bool>`, so the next test shows which step did not take
+  with every channel off.
+- `UgsRequestPolicy`: "already a member" stays a Conflict for every reader of the class, but the policy no longer
+  spends its one Conflict retry on it (`IsAlreadyLobbyMember`): no wait cures it, and `StaleLobbyMembership` retries it
+  after the removal. A join round now costs one join request, not two.
+- `PartySessionService.LeaveAsync`: a client whose leave fails removes itself from that lobby (one request, only on a
+  failed leave) and marks `staleMembership PartySessionService: client leave failed, removed=<bool>`.
+- The red errors in `HostConnectionService.LogJoinFailure` and `PartyInviteController` are unchanged: they now fire
+  only when a join fails after both clears, which is a real failure.
+
+**Rate limits.** At worst a press makes three join requests and three removals in about 5 s, where it made four joins
+and one removal before; a refused (429) request is backed off by the policy as before.
+
+**Held by.** `PartyRecoveryTests` `StaleJoin_*` (5 cases; the 2026-12-02 shape,
+`StaleJoin_StillListedAfterTheFirstClear_ClearsAgainAfterASettle_AndJoins`, threw before the fix) and
+`UgsRequestPolicyTests.Execute_AlreadyAMember_IsNotRetried` (2 calls before the fix). Not run in Unity. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` "B40 again". Marks to read: `staleMembership`; a good run has no
+`JoinPartyDirect error ... already a member`.
+
+## B56 - one pilot's game floods UGS with player-record saves, and their presence row goes stale (2026-12-04, fixed, not played)
+
+**Seen in.** `net_logs.py show` of `yskha+belac+gradi+shombith-20261203_235353` (Dragun: 2,754 refused requests, 336
+`UpdateLocalPlayerProperties failed ... request_rate_limited`, 821 errors) and `shombith-20261204_002244` (2,701
+refused, 456 refused saves bursting at +500-520 s). Another of Dragun's logs in the same test: 6,894 refused. Every
+other player of those tests: 0-4.
+
+**Symptom.** In a four-player try, Dragun's row on the others' Online lists read "PARTY FULL" with no JOIN while Dragun
+was in nobody's party, and was missing from the party tree; Dragun's own joins into Caleb's party were approved and then
+bounced "Couldn't join" about 30 s later.
+
+**Root cause.** `PlayerDataService.OnProfileChanged` fires on every crystal picked up and every spend.
+`HostConnectionService.HandleProfileChanged` answered each one with two UGS saves: a republish of name and avatar to the
+presence lobby, and `PartySessionService.UpdateLocalPlayerPropertiesAsync` to the party session. Neither checked whether
+anything had changed. A crystal-heavy minute is hundreds of saves; UGS refused them (429), the 10/min retry budget was
+spent, and the presence state writes that carry `partyCount` and the party session id had no budget left, so the
+others kept reading an old value. The flood fell in the same seconds as Dragun's long freezes (15-16 s), after which the
+Relay dropped.
+
+**Fix (2026-12-04, `claude/party-save-flood`).**
+- `IdentitySaveCoalescer` (new, `Controller/Party/Services/`): the party player record is saved only when the name,
+  avatar or session differs from the last save that landed; one save at a time, with requests made meanwhile merged so
+  only the latest follows; a refused save of the same values waits `RetryAfterFailure` (15 s) before a profile change
+  may try it again. A rename is never held back.
+- `HostConnectionService.HandleProfileChanged`: the presence republish runs only when `IdentityDiffersFromLobby` (the
+  check the post-join path already used); the per-tick reconciler stays the fallback.
+
+**Not yet explained.** Whether Dragun's "never became ready within budget" joins were caused by this flood or by the
+freezes: the Party and NetworkFlow channels were off on that machine. The next four-player test with those channels on
+answers it.
+
+**Held by.** `IdentitySaveCoalescerTests` (5 cases; `ACrystalBurst_WithTheSameIdentity_SavesOnce` sent 300 saves before
+the fix). Not run in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B56". Read in the next test: `429s` near
+0 on every player, and no `UpdateLocalPlayerProperties failed` burst.

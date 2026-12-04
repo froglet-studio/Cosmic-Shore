@@ -3124,12 +3124,10 @@ namespace CosmicShore.Gameplay
         {
             if (profile == null) return;
             SyncLocalIdentity();
-            // Presence lobby (online lists on every peer) - immediate push; the
-            // per-tick reconciler in PublishPartyStateIfChangedAsync is the
-            // guaranteed fallback if this no-ops or its save fails.
-            RepublishLocalIdentityAsync().Forget();
-            // Party session player record (party slot names on every peer) -
-            // session properties are otherwise only written at create/join.
+            // Presence lobby - push only a real rename or avatar change: this fires on every crystal and spend, and one
+            // save each flooded UGS into 429s (B56). The per-tick reconciler is the fallback if a save fails.
+            if (IdentityDiffersFromLobby(_lobbyService.ActiveLobby)) RepublishLocalIdentityAsync().Forget();
+            // Party session player record (party slot names on every peer); PartySessionService skips a repeat.
             _partySessionService.UpdateLocalPlayerPropertiesAsync(
                 connectionData.LocalDisplayName, connectionData.LocalAvatarId).Forget();
             // Own row in the local PartyMembers list (slot UI repaints via the
