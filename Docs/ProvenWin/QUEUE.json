@@ -345,6 +345,33 @@
    },
    "outcomeReason": "viability probe (Angler.fbx, 8 hulls behind the camera, 4 in view): MeshSkinning.Update 0.075 -> 0.050 ms, about 3 us per off-screen hull, GPU unchanged (2.09 vs 2.11 ms); not worth a per-vessel bound proof for 15 vessels",
    "finished": "2026-11-18"
+  },
+  {
+   "id": "soliton-lens-unseen-skip",
+   "title": "Soliton Tunnel lens skips its scene copy and full-screen pass when no tube or mouth can reach the view",
+   "where": [
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs:209-216"
+   ],
+   "runtimeWriters": "RecordRenderGraph (SolitonTunnelLensPass.cs:209-292) records the full-screen copy and lens pass whenever ContourTubesFor finds any drawable tube; the shader discards a pixel (SolitonTunnel.shader:515) whose ray misses every _MWTubeBound sphere, with no well within 3 Einstein angles, _MWThroat.w 0 and _MWThroat2.z 0; all written by ContourTubesFor/ScreenWells/Throat before the skip test",
+   "inUse": "every base camera while a SolitonTunnel or SolitonNetwork is live (Meerkat tunnels in the lava lamp and Meerkat games, SolitonTunnelPlacer); all tiers",
+   "waste": "a full-screen scene copy plus a full-screen fragment pass (depth read, 4 ray-sphere tests, wells loop, discard) every frame a tunnel exists but is out of view",
+   "change": "one inserted early return after `if (tubes == 0) return;` calling CanBendAnyPixel (frustum side planes + eye plane vs the bank's bounding spheres, wells' 3-Einstein-angle disks vs the screen rect, ride and exit ripple)",
+   "exactness": "bit-identical",
+   "bench": "scene",
+   "probes": "change state: tunnel behind the camera (the pass is skipped); inview state: tunnel ahead (the pass runs, must cost nothing)",
+   "negativeControl": "UnseenReachScale=0: a centre-point test that ignores wells, with the tube's near end in view and its centre outside",
+   "otherStates": "tunnel in view (inview)",
+   "owner": "Yash",
+   "lane": "ecology",
+   "gain": "the copy + lens pass cost when no tube is in view; desktop likely 0.1-0.3 ms at 1440p, more on phones (bandwidth)",
+   "confidence": "high",
+   "lens": "unseen-work",
+   "status": "queued",
+   "added": "2026-12-03",
+   "baseCommit": "09ed8f78af",
+   "fileHashes": {
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs": "19a8b3576ee667ca00be104a6cf4adfba8fb4183"
+   }
   }
  ]
 }

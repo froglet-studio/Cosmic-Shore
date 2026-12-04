@@ -1,0 +1,46 @@
+{
+ "id": "soliton-lens-unseen-skip",
+ "title": "The Soliton Tunnel lens skips its scene copy and full-screen pass when no tube or mouth can bend a pixel of the view",
+ "owner": "Yash",
+ "lane": "ecology",
+ "kind": "scene",
+ "metricCounter": "GPU (FrameTimingManager)",
+ "runtimeWriters": "SolitonTunnelLensPass.OnBeginCameraRendering (SolitonTunnelLensPass.cs:189-207) enqueues the pass on every base game camera while any SolitonTunnel or SolitonNetwork is live; RecordRenderGraph (209-292) returns only when ContourTubesFor finds no tube with anything to draw, otherwise it ALWAYS records 'Meerkat scene copy' (a full-screen blit) and 'Soliton Tunnel lens' (a full-screen triangle). In SolitonTunnel.shader a pixel discards (MWShade, line 515) when its ray misses every _MWTubeBound sphere (MWContour 287-292 and MWContourStandin 103-105 return no bend), no well is within 3 Einstein angles (MWWells 405-407), the exit ripple _MWThroat2.z is 0 (MWPop 427) and the ride _MWThroat.w is 0. Bound, WellC/WellP, Throat.w and Throat2.z are written by ContourTubesFor/ScreenWells/Throat (SolitonTunnelLensPass.cs:300-560) before the skip test reads them.",
+ "exposure": "Every camera of every scene while a Soliton Tunnel or Network is live: the Meerkat's tunnels (MeerkatSolitonExecutor) in the freestyle lava lamp and the Meerkat's games, and SolitonTunnelPlacer tunnels. The perf checkup of 2026-12-03 measured the lava lamp's GPU doubling with the Meerkat (2.5 -> 6.4-8.8 ms on Caleb's PC), 'whenever any tunnel is live, on screen or not'.",
+ "scene": {
+  "common": {
+   "prefab": "Assets/_Scripts/Editor/Diagnostics/ProvenWin/SolitonTunnelBench.prefab",
+   "ownerType": "none",
+   "setupMethod": "none",
+   "staticToggle": "CosmicShore.Gameplay.SolitonTunnelLensPass.SkipWhenUnseen",
+   "cameraFar": 12000,
+   "extraCounters": "SolitonTunnel.Maintain",
+   "cameraPos": "0,0,-300",
+   "cameraEuler": "0,180,0"
+  },
+  "change": {},
+  "neg": {
+   "staticSet": "CosmicShore.Gameplay.SolitonTunnelLensPass.UnseenReachScale=0",
+   "cameraPos": "200,0,300",
+   "cameraEuler": "0,-70,0"
+  },
+  "states": {
+   "inview": {
+    "cameraPos": "0,0,-300",
+    "cameraEuler": "0,0,0"
+   }
+  }
+ },
+ "machine": "an RTX 3080 (Gbox), editor Play mode",
+ "signoff": {
+  "heading": "Tunnel lens sign-off",
+  "subject": "the bent space round a Meerkat's Soliton Tunnel",
+  "whatChanged": "While a tunnel exists anywhere, every frame the game copied the whole screen and ran the tunnel's bending effect over every pixel, even when the tunnel was behind you and nothing on screen could bend. Now, when no tunnel or tunnel mouth can reach the view, those two full-screen steps are skipped. When a tunnel is in view nothing changes.",
+  "changeName": "tunnel lens skip",
+  "frameNote": "One placed tunnel, the camera looking away from it (and, in the second state, straight at it).",
+  "notMeasured": [
+   "A phone GPU, where a full-screen copy costs more than on a desktop.",
+   "Several tunnels and networks at once."
+  ]
+ }
+}

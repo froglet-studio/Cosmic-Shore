@@ -1,19 +1,17 @@
 {
- "verdict": "FAIL",
- "reasons": [
-  "editor: 'GPU (FrameTimingManager)' not categorically lower (B lower in 87 % of frames)"
- ],
+ "verdict": "PASS",
+ "reasons": [],
  "rows": {
   "editor": {
-   "a": 1.851392,
-   "b": 1.6471040000000001,
-   "share": 0.8690248565965584,
+   "a": 1.26976,
+   "b": 1.07008,
+   "share": 0.9610027855153204,
    "screen": 0
   },
   "editor state_centre": {
-   "a": 1.440768,
-   "b": 1.267712,
-   "share": 0.8723809523809524,
+   "a": 1.23136,
+   "b": 1.055744,
+   "share": 0.9302325581395349,
    "screen": 0
   }
  }
