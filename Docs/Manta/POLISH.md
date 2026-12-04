@@ -382,3 +382,13 @@ drift ends is then clear. The slide is full whenever the nose is not turned back
 past broadside (nose.course 0 to -0.25), where a backward-flying hull would meet it. The F7 Trail row shows
 "drift keeps nose clear ON/OFF". The A/B clips (Movie_003, Movie_005) both ran the withdrawn along-course fix, which
 was on in both. Neither packed, and the drift trail ended cleanly on every LT release.
+
+**Fly test, Dolphin after the nose-clear change (Caleb, 2026-12-04, keyboard).** The drift bars lay well. After a spell of
+drifting and fast flying, then slowing down, the hull breaks its own fresh trail prisms, maybe worse while skimming, and
+the trail it lays afterwards shows long overlapping bars again. The F7 row at the moment of a hit read: DRIFTING, LT 1.00
+(left Shift is the keyboard's LT, so a Win+Shift+S screenshot reads as a drift), nose.course 1.00, 34 u/s, z scaler 1,
+nearest own prism 0.5 u behind with a box of 1.2 x 1.8 x 50.2: a bar laid in a near-broadside drift (z scaler about 5.2
+under a warp of 1.2), not a straight-flight prism. Not reproduced from the code. **Tool:** the Trail section's new row
+"own prisms hit" records every hull contact with the vessel's own prism that gets past the 1 s self-trail grace: its
+age, its size, where along it the hull was (-1 tail, +1 nose end), the speed and drift state now, and the drift state,
+nose.course, speed and size it was laid with. One screenshot after a hit (taken without Shift) names the prism.

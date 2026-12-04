@@ -42,6 +42,15 @@ namespace CosmicShore.Gameplay
         float _windowStart;
         float _shownMinGap = float.NaN, _shownMinBehind = float.NaN;
 
+        // What each recent prism was laid under, by instance id, so a hull hit on one of them can say how it was made
+        // (Caleb, 2026-12-04: the Dolphin breaks its own trail after a drift; which prisms, and laid how?).
+        struct LayFact { public int Id; public float At, NoseOnCourse, Speed; public bool Drifting; public Vector3 Size; }
+        const int LayFacts = 512;
+        readonly LayFact[] _layFacts = new LayFact[LayFacts];
+        int _layFactNext;
+        string _lastOwnHit = "-";
+        int _ownHits;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Bootstrap()
         {
@@ -122,6 +131,34 @@ namespace CosmicShore.Gameplay
                 $"rail A {Show(_gapA, _hasA)}  rail B {Show(_gapB, _hasB)}  min/2s {Show(_shownMinGap, true)}");
             DiagnosticsHUD.SetStat(Section, "laid behind hull", $"min/2s {Show(_shownMinBehind, true)} (negative = ahead)");
             DiagnosticsHUD.SetStat(Section, "nearest own prism", NearestOwnPrism(hull));
+            DiagnosticsHUD.SetStat(Section, "own prisms hit", $"{_ownHits}  last: {_lastOwnHit}");
+        }
+
+        // A hull contact that got past the self-trail grace. Only the local vessel hitting its OWN prism is recorded:
+        // the prism's age, size, where on it the hull was, and the drift and speed it was laid under.
+        void OnHullContact(IVesselStatus vessel, Prism prism)
+        {
+            if (!_vessel || !prism || !ReferenceEquals(vessel, (IVesselStatus)_vessel)) return;
+            if (prism.ownerID != vessel.PlayerName) return;
+            _ownHits++;
+
+            var t = prism.transform;
+            Vector3 size = prism.TargetScale;
+            Vector3 local = Quaternion.Inverse(t.rotation) * (_vessel.transform.position - t.position);
+            float age = Time.time - (prism.prismProperties?.TimeCreated ?? Time.time);
+            string laid = "laid: not in the last " + LayFacts + " lays";
+            int id = prism.GetInstanceID();
+            for (int i = 0; i < LayFacts; i++)
+            {
+                ref var f = ref _layFacts[i];
+                if (f.Id != id || f.At <= 0f) continue;
+                laid = $"laid {(f.Drifting ? $"DRIFTING nose.course {f.NoseOnCourse:0.00}" : "straight")} at {f.Speed:0} u/s, " +
+                       $"box then {f.Size.x:0.0} x {f.Size.y:0.0} x {f.Size.z:0.0}";
+                break;
+            }
+            _lastOwnHit = $"age {age:0.0} s  box {size.x:0.0} x {size.y:0.0} x {size.z:0.0}  " +
+                          $"hull at {local.z / Mathf.Max(size.z * 0.5f, 1e-3f):+0.00;-0.00} of half-length  " +
+                          $"speed now {vessel.Speed:0} u/s  drifting now {(vessel.IsDrifting ? "yes" : "no")}  {laid}";
         }
 
         static string Show(float value, bool has) =>
@@ -185,12 +222,14 @@ namespace CosmicShore.Gameplay
             _prisms = iv.VesselPrismController;
             _driftTrail = vessel.GetComponentInChildren<DriftTrailActionExecutor>(true);
             if (_prisms) _prisms.OnBlockSpawned += OnPrismLaid;
+            VesselImpactor.PrismHullContact += OnHullContact;
             _hasA = _hasB = false;
         }
 
         void Unbind()
         {
             if (_prisms) _prisms.OnBlockSpawned -= OnPrismLaid;
+            VesselImpactor.PrismHullContact -= OnHullContact;
             _vessel = null;
             _prisms = null;
             _driftTrail = null;
@@ -220,6 +259,13 @@ namespace CosmicShore.Gameplay
             Transform hull = _vessel.transform;
             float behind = Vector3.Dot(hull.position - p, v.Course);
             if (behind < _minBehind) _minBehind = behind;
+
+            _layFacts[_layFactNext] = new LayFact
+            {
+                Id = prism.GetInstanceID(), At = Time.time, Drifting = v.IsDrifting,
+                NoseOnCourse = Vector3.Dot(hull.forward, v.Course), Speed = v.Speed, Size = prism.TargetScale,
+            };
+            _layFactNext = (_layFactNext + 1) % LayFacts;
         }
 
         void Record(ref float gap, float value)
