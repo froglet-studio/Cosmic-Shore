@@ -29176,6 +29176,19 @@ files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the
 - [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
 - [ ] Scarab: boost still lights its whole hull, as before.
 
+**Goby and Squirrel: materials by NAME (cece/dazzling-babbage-mg6erg, 2026-12-02).** Both hulls now get every material from
+their model `.meta`'s by-name remap (Domain -> GreenAccent placeholder, Body -> BlueBaseOpaque, Engine -> Engine, Window
+-> Screen), with no `m_Materials.Array.data[N]` override left on the prefab, and the domain repaint finds GreenAccent by
+identity. The Goby's first-use order is Body, Domain, Engine, Window, and the Squirrel's is Domain, Body, Window, Engine,
+so the index overrides the Goby copied from the Squirrel painted the Goby's whole body. Offline: `domain_share.py --check`
+passes, and it fails on bleeding-edge's Goby and Squirrel wiring (negative control). No C#. Not run: a Unity re-import
+or a flight.
+
+- [ ] Reimport `Goby.fbx` and `SquirrelVessel_CosmicShoresTest1.fbx`: the model Inspector's Materials tab lists Body, Domain, Engine and Window remapped, none Embedded.
+- [ ] Toybox Vessel Changer, Ruby then Gold then Jade, Goby: a dark blue body (68 % of the hull), the team colour only on its Domain stripes (29 %), the ember engine and the screen canopy. The hull is NOT team colour all over.
+- [ ] Same for the Squirrel: it looks exactly as before (team-coloured Domain panels, dark blue body).
+- [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning for either.
+
 ## Toy Box: Navigate returns the player to freestyle (2026-12-01, cece/peaceful-galileo-455kdq)
 
 Garrett: the greyed-out Navigate button in a toy's window used to take the player to the toy's world version, and

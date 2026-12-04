@@ -1238,3 +1238,13 @@ pointing at a parent that no longer exists. `author_voyage_window.py`'s `subtree
 kinds. Its `validate` then proves that no local `{fileID: N}` dangles anywhere in the file; that check is what makes the
 delete trustworthy. A copy that keeps the instance (QuestsView from MissionView, 2026-11-08) needs nothing special,
 because fileIDs are local to the file.
+
+### Trap: a prefab modification's `propertyPath` may be single-quoted, and a regex without the quote misses it
+
+Unity writes `propertyPath: 'm_Materials.Array.data[3]'` (quoted, because of the brackets) in some prefabs and the
+bare form in others; Goby.prefab and Squirrel.prefab carry the quoted one. A reader written against the bare form
+reports "no override" and every later check describes the wrong materials: the domain-share gate on
+`cece/affectionate-ritchie-sekkmk` (2026-12-02) read the Goby and Squirrel as wearing `GreenAccent` on the Domain slot,
+which their quoted overrides had replaced with `BlueBaseOpaque`. Match `'?m_Materials\.Array\.data\[(\d+)\]'?`, and
+the `target:` line may wrap (`guid: <g>,\n        type: 3}`), so use `\s+` there. `author_engine_flare_assets.py`'s
+`MODIFICATION` regex is a worked example; its `--self-test` feeds it the quoted, wrapped shape.
