@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The test-purpose picker asks what a play test is for and switches on its logs (`claude/test-purpose-picker`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+On the Play press a modal asks Multiplayer / Performance / Game modes / Vessels / AIs / Just playing. The choice sets
+the run's verbose log channels, opens the multiplayer overlay or the AI Diagnose panel, can switch to Release first,
+and marks `testPurpose` on the run's records. Full description: `Docs/DIAGNOSTICS.md` "The test-purpose picker".
+**Proven without the editor:** `net_logs.py --self-test` and `net_scenarios.py --self-test` pass. **Not run:** `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `TestPurposePickerTests` (8) passes.
+- [ ] Press Play from Menu_Main (SceneBootstrapper restarts from Bootstrap): the window shows ONCE. Press 1 then Enter: Play starts, the multiplayer overlay is open, and FrogletTools > Toolbox > Logging shows Party, NetworkFlow, ArcadeMatch and Boot on. Stop: the Logging window is back to what it was.
+- [ ] Press Play, Esc: no Play. Press Play, Enter: the last choice plays.
+- [ ] In a Debug editor pick Performance (Release ticks itself), Enter: Play is cancelled, the scripts recompile, then Play starts by itself in Release with every channel off. The editor stays in Release.
+- [ ] Pick AIs and start an arcade match: the AI Diagnose panel is open as if F2 was pressed.
+- [ ] MPPM with a virtual player: only the main editor asks; the virtual player's net log also begins with `testPurpose`.
+- [ ] A soak or smoke launcher (Thresher Time soak, mode smoke) enters Play with no question.
+- [ ] After a multiplayer run, `net_logs.py show 1` prints `for multiplayer` on each player's line.
+
 ### 🔴 Roster marks: the test log says what each screen's Online list and party tree showed, and when (`claude/party-save-flood`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
 The four-player tries reported "the UI updates very late". `RosterMarks` (attached by `PartySessionService` in Play)
@@ -29175,6 +29190,19 @@ files), `domain_share.py --check` and `--self-test`, `/ship` gates. Not run: the
 - [ ] A shove or speed pad (velocity modifier) on Manta, Goby, Honeyguide: only the team-coloured stripes brighten and fade, not the whole hull.
 - [ ] Jewel Wasp inside a host: the nested glow breathes on its stripes in its own colours.
 - [ ] Scarab: boost still lights its whole hull, as before.
+
+**Goby and Squirrel: materials by NAME (cece/dazzling-babbage-mg6erg, 2026-12-02).** Both hulls now get every material from
+their model `.meta`'s by-name remap (Domain -> GreenAccent placeholder, Body -> BlueBaseOpaque, Engine -> Engine, Window
+-> Screen), with no `m_Materials.Array.data[N]` override left on the prefab, and the domain repaint finds GreenAccent by
+identity. The Goby's first-use order is Body, Domain, Engine, Window, and the Squirrel's is Domain, Body, Window, Engine,
+so the index overrides the Goby copied from the Squirrel painted the Goby's whole body. Offline: `domain_share.py --check`
+passes, and it fails on bleeding-edge's Goby and Squirrel wiring (negative control). No C#. Not run: a Unity re-import
+or a flight.
+
+- [ ] Reimport `Goby.fbx` and `SquirrelVessel_CosmicShoresTest1.fbx`: the model Inspector's Materials tab lists Body, Domain, Engine and Window remapped, none Embedded.
+- [ ] Toybox Vessel Changer, Ruby then Gold then Jade, Goby: a dark blue body (68 % of the hull), the team colour only on its Domain stripes (29 %), the ember engine and the screen canopy. The hull is NOT team colour all over.
+- [ ] Same for the Squirrel: it looks exactly as before (team-coloured Domain panels, dark blue body).
+- [ ] Console: no "[VesselCustomization] ... wears none of the vessel's domain materials" warning for either.
 
 ## Toy Box: Navigate returns the player to freestyle (2026-12-01, cece/peaceful-galileo-455kdq)
 
