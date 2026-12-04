@@ -710,6 +710,10 @@ namespace CosmicShore.UI
                     // Rampage's provider: the nearest managed omni crystal, which hatches a predator the wasp rides at
                     // once. The reef's shoals hang in plain sight.
                     return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Gorge");
+                case GameModes.Treeline:
+                    // Rampage's provider: the nearest managed omni crystal (the Squirrel's bursts into a ring of shielded
+                    // blocks, mass on the books). The avenues stand in plain sight.
+                    return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Treeline");
                 case GameModes.Stingherd:
                     // The Bends' provider: the nearest pilot this player may sting. The herd is driven, not flown, so
                     // the question is which rival hull to drive it at.

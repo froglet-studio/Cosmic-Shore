@@ -65,6 +65,11 @@ SCRIPT_PATHS = {
     # check_ai_no_state_writes.py walks it.
     "ThresherBelfryAI":        f"{MODE_DIR}/AI/ThresherBelfryAI.cs",
     "ThresherBelfryAITests":   "Assets/_Scripts/Tests/Editor/ThresherBelfryAITests.cs",
+    # The garden ruins at I4 (2026-11-24, Yash): Spearline's generator called with this course's gates and the
+    # Belfry's clearances. ruinDomains is a field of the partial, outside this generator's block of the scene.
+    "ThresherTimeRuins":       f"{MODE_DIR}/ThresherTimeRuins.cs",
+    "ThresherTimeControllerRuins": f"{MODE_DIR}/ThresherTimeController.Ruins.cs",
+    "ThresherTimeRuinsTests":  "Assets/_Scripts/Tests/Editor/ThresherTimeRuinsTests.cs",
 }
 DOC = "Assets/_Scripts/Controller/Arcade/THRESHERTIME.md"
 CARD = "Assets/_SO_Assets/Games/ArcadeGameThresherTime.asset"
@@ -302,7 +307,7 @@ g.emit_asset(CARD, G_CARD, header(EXISTING["SO_ArcadeGame"], "ArcadeGameThresher
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Thresher']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

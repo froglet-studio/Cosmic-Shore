@@ -100,6 +100,7 @@ PAGES = [
         ("dd", "Resolution", "Native follows your monitor.", "resolutionDropdown"),
         ("dd", "Frame rate limit", "Caps how many frames are drawn each second.", "frameCapDropdown"),
         ("tg", "V-Sync", "Syncs frames to the monitor to stop tearing.", "vsync"),
+        ("tg", "Show FPS", "Shows how many frames are drawn each second in a corner of the screen.", "showFps"),
         ("sl", "Field of view", "Wider shows more around your vessel.", "fovSlider"),
     ]),
     ("Performance", "chrome_gauge", [
@@ -143,6 +144,7 @@ READOUTS = {"fovSlider": "fovValueText", "musicSlider": "musicValueText", "sfxSl
 GO_BUTTONS = {"colourSetsButton": ("ColourSets", "COLOUR SETS")}   # field: (instance key, caption)
 LINKS = (("BugReport", "BUG REPORT", "Default", "bugReportButton"), ("Privacy", "PRIVACY POLICY", "Default", "privacyPolicyButton"),
          ("DeleteData", "DELETE MY DATA", "Danger", "deleteDataButton"), ("Credits", "CREDITS", "Default", "creditsButton"),
+         ("WhatsNew", "WHAT'S NEW", "Default", "whatsNewButton"),
          ("Quit", "QUIT GAME", "Cancel", "quitGameButton"))
 PERF_BUTTONS = (("AutoDetect", "AUTO DETECT", "autoDetectButton"), ("Benchmark", "RUN BENCHMARK", "benchmarkButton"))
 WIN_W, WIN_H, PAD, ROW_H, CTRL_X = 1600, 900, 48, 84, 970
@@ -353,7 +355,7 @@ def account_page(page, pk):
         w, h = K.button_size("LINK", small=True)
         holder = r.child(N(f"{rk}/Link", "Link", R((1, 0.5), None, (0, 0), (w, h), (1, 0.5))))
         holder.children.append(P.Inst(f"Account{name}LinkButton", "KitButtonSmall", "LinkButton", STRETCH,
-                                      K.button_mods("KitButtonSmall", "Default", False, "LINK", small=True)))
+                                      K.button_mods("KitButtonSmall", "Cta", False, "LINK", small=True)))
         label(r.child(N(f"{rk}/Linked", "Linked", R((1, 0.5), None, (0, 0), (200, 24), (1, 0.5)), active=False)),
               "Linked", "Label", "Cta", align="right")
     act = rows.child(N(f"{pk}/Rows/Actions", "Actions",
@@ -555,9 +557,10 @@ def controller_body(ctx, wiring):
             + btn("colourSetsButton", GO_BUTTONS["colourSetsButton"][0]) + onoff("subtitles") + dd("subtitleScaleDropdown") + onoff("analyticsConsent")
             + btn("bugReportButton", links["bugReportButton"]) + btn("privacyPolicyButton", links["privacyPolicyButton"])
             + btn("deleteDataButton", links["deleteDataButton"]) + btn("creditsButton", links["creditsButton"])
+            + btn("whatsNewButton", links["whatsNewButton"])
             + "  screenSwitcher: {fileID: 0}\n" + btn("quitGameButton", links["quitGameButton"])
             + f"  versionText: {ref(ctx.c('Window/Version', 'tmp'))}\n"
-            + dd("displayModeDropdown") + dd("resolutionDropdown") + dd("frameCapDropdown") + onoff("vsync")
+            + dd("displayModeDropdown") + dd("resolutionDropdown") + dd("frameCapDropdown") + onoff("vsync") + onoff("showFps")
             + sl("fovSlider") + "  fovMin: 60\n  fovMax: 90\n"
             + dd("qualityDropdown") + dd("antiAliasingDropdown") + dd("textureQualityDropdown") + dd("upscalingDropdown")
             + dd("adaptivePerformanceDropdown") + dd("physicsDetailDropdown")

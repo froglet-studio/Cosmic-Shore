@@ -59,12 +59,16 @@ namespace CosmicShore.Core
         CanvasGroup _fadeCanvasGroup;
         Canvas _fadeCanvas;
         bool _isTransitioning;
+        bool _holdingOrientation;
         CancellationTokenSource _cts;
 
         /// <summary>
         /// True while a scene transition is in progress.
         /// </summary>
         public bool IsTransitioning => _isTransitioning;
+
+        /// <summary>True while the overlay covers any of the screen (the splash is up or fading).</summary>
+        public bool IsCovering => _fadeCanvasGroup != null && _fadeCanvasGroup.alpha > 0.01f;
 
         /// <summary>
         /// Fired after a scene finishes loading and the fade-in begins.
@@ -81,10 +85,29 @@ namespace CosmicShore.Core
                 AdoptSplashOverlay();
             else
                 CreateFadeOverlay();
+            HoldOrientationWhileCovering();
+        }
+
+        // Whatever raised or lowered the cover (a fade, SetFadeImmediate, the boot's own splash), the screen follows it.
+        void LateUpdate() => HoldOrientationWhileCovering();
+
+        /// <summary>
+        /// While the cover is up something heavy is loading under it, so the screen keeps the orientation it has
+        /// (<see cref="CosmicShore.Gameplay.ScreenOrientationPolicy.HoldForLoading"/>): turning the phone mid-load
+        /// rebuilt the surface and every canvas while the load held the main thread, and the phone froze. The turn waits
+        /// and happens once, when the cover has fully lifted.
+        /// </summary>
+        void HoldOrientationWhileCovering()
+        {
+            if (_holdingOrientation == IsCovering) return;
+            _holdingOrientation = IsCovering;
+            CosmicShore.Gameplay.ScreenOrientationPolicy.HoldForLoading(_holdingOrientation);
         }
 
         void OnDestroy()
         {
+            // only the instance that holds lets go (a stale duplicate going away must not lift a live cover's hold)
+            if (_holdingOrientation) CosmicShore.Gameplay.ScreenOrientationPolicy.HoldForLoading(false);
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = null;

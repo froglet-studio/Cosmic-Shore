@@ -18,7 +18,7 @@ using CosmicShore.Utility;
 
 namespace CosmicShore.UI
 {
-    public class ScreenSwitcher : MonoBehaviour
+    public partial class ScreenSwitcher : MonoBehaviour
     {
         public enum MenuScreens
         {
@@ -125,6 +125,12 @@ namespace CosmicShore.UI
             // it. Built in code beside the Voyage window (EnsureQuestsModal). 20 was this window's once before
             // (section 151, reverted in section 159) and nothing took it since.
             QUESTS = 20,
+
+            // The What's new window (Docs/MENU_REDESIGN_B.md section 216, Frogma Rev 121 C; Shombith, 2026-11-21): every
+            // update and what it brought. Opened from Settings and once by itself after an update, so its own modal
+            // TYPE: gamepad B out of it lands back on Settings. Built in code beside the Quests window
+            // (EnsureWhatsNewModal).
+            WHATS_NEW = 22,
         }
 
         [System.Serializable]
@@ -191,6 +197,15 @@ namespace CosmicShore.UI
         [Tooltip("Reason a disabled screen's nav link gives when pressed. Empty leaves the refusal sting to " +
                  "speak alone. Deliberately generic: MenuScreens names (ARK, PORT) are internal.")]
         [SerializeField] private string disabledScreenMessage = "Not open yet.";
+
+        [Header("Quests (locked)")]
+        [Tooltip("While on, the Quests window cannot be opened: Home's quest card reads Locked and a press refuses " +
+                 "with the message below (Shombith, 2026-11-29: the quest system is outdated and stays shut until it " +
+                 "is redesigned). Turn it off when the new quest system is ready - nothing else has to change.")]
+        [SerializeField] private bool questsLocked = true;
+
+        [Tooltip("Toast a press on the locked quest card gives. Empty leaves the refusal sting to speak alone.")]
+        [SerializeField] private string questsLockedMessage = "Quests are coming soon.";
 
         [Header("Arcade Panel")]
         [Tooltip("Arcade modal window. Opens as overlay when Arcade nav is clicked.")]
@@ -709,6 +724,7 @@ namespace CosmicShore.UI
             // Before the first layout: the page's ground is found there as a background that bleeds to the screen's edges.
             EnsurePilotProfileModal();
             EnsureQuestsModal();
+            EnsureWhatsNewModal();
             LayoutScreensToViewport();
             MarkDisabledNavLinks();
             UpdateHubButtonsVisibility();
@@ -749,8 +765,17 @@ namespace CosmicShore.UI
             }
 
             // Back from a match launched off a card: land on that card's launch panel, not on HOME.
-            if (MenuReturnCard.TryTake(out var returnCard))
+            bool returningToCard = MenuReturnCard.TryTake(out var returnCard);
+            if (returningToCard)
                 StartCoroutine(ReturnToLaunchedCardCoroutine(returnCard));
+
+            // After an update, the What's new window once (WhatsNewRules), when the menu is at rest.
+            if (!returningToCard && !PlayerPrefs.HasKey(ReturnToModalPrefKey))
+                StartCoroutine(OpenWhatsNewAfterUpdateCoroutine());
+
+            // A party's voyage lobby: the host tells its friends where its Voyage window stands, a friend follows
+            // (ScreenSwitcher.VoyageLobby.cs).
+            StartCoroutine(VoyageLobbyCoroutine());
         }
 
         /// <summary>
@@ -1945,9 +1970,24 @@ namespace CosmicShore.UI
         /// <summary>The home hub's Mission entry.</summary>
         public void OnClickMissionNav() => OpenModal(ModalWindows.MISSION);
 
-        /// <summary>The Quests window (Home's quest card); the Voyage window when this build has no Quests window.</summary>
+        /// <summary>True while the quest system is shut (<see cref="questsLocked"/>): nothing opens the Quests window.</summary>
+        public bool QuestsLocked => questsLocked;
+
+        /// <summary>The reason a press on the locked quest card gives.</summary>
+        public string QuestsLockedMessage => questsLockedMessage;
+
+        /// <summary>
+        /// The Quests window (Home's quest card); the Voyage window when this build has no Quests window.
+        /// Refuses with the denied sting while <see cref="QuestsLocked"/>; Home's card refuses first, with its toast.
+        /// </summary>
         public void OnClickQuests()
         {
+            if (questsLocked)
+            {
+                var system = AudioSystem.Instance;
+                if (system) system.PlayMenuAudio(MenuAudioCategory.Denied);
+                return;
+            }
             if (FindModal(ModalWindows.QUESTS)) OpenModal(ModalWindows.QUESTS);
             else OnClickMissionNav();
         }

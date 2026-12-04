@@ -265,13 +265,14 @@ S.update(kitbutton=K.kit_script("KitButton"), button=A.BUTTON, cbp=script_guid(n
 
 def ready_nodes():
     """FocusRing, Fill, Border, KeycapSlot, Label, Caption - under the Ready button's own RT."""
-    border, fillc, content = K.button_palette("Play", True)
+    # READY is Play / Ready on Frogma's Style Guide 5: the commit Ruby, no way back (Docs/UI/specs/sg5-play-ready.md Q2).
+    border, fillc, content = K.button_palette("Commit", True)
     ring = N("Ready/FocusRing", "FocusRing", R((0, 0), (1, 1), (0, 0), (10, 10)))
     ring.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Cta", 0.0), K.kit_sprite("kit_sliver10_line2"), True)) \
         .add("le", 114, H.le(ignore=True))
     fill = N("Ready/Fill", "Fill", STRETCH)
     fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(fillc, K.kit_sprite("kit_sliver10_fill"), True, raycast=True)) \
-        .add("grad", 114, lambda ctx, go: K.mono(go, K.kit_script("KitGradient"), "  lightenRight: 0.5\n")) \
+        .add("grad", 114, lambda ctx, go: K.mono(go, K.kit_script("KitGradient"), "  lightenRight: 0.5\n", enabled=False)) \
         .add("le", 114, H.le(ignore=True))
     bord = N("Ready/Border", "Border", STRETCH)
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(border, K.kit_sprite("kit_sliver10_line1"), True)) \
@@ -297,7 +298,7 @@ def ready_button_doc(old, ctx):
     doc = re.sub(r"\n  theme: .*\Z", "\n", doc, flags=re.S)          # re-run: drop the KitButton tail
     return (doc.rstrip("\n") + "\n"
             + f"  theme: {K.ref(11400000, K.THEME, 2)}\n  focusRing: {{fileID: {ctx.c('Ready/FocusRing', 'img')}}}\n"
-            + f"  variant: {K.VARIANTS['Play']}\n  fill: 1\n"
+            + f"  variant: {K.VARIANTS['Commit']}\n  fill: 1\n"
             + f"  fillGraphic: {{fileID: {ctx.c('Ready/Fill', 'img')}}}\n"
             + f"  borderGraphic: {{fileID: {ctx.c('Ready/Border', 'img')}}}\n"
             + K.refs_list("contentGraphics", [ctx.c("Ready/Label", "tmp")])
@@ -514,7 +515,8 @@ def kit_button(k, name, r, variant, opaque, caption, cap, pad, group_key=None, k
         .add("le", 114, H.le(ignore=True))
     fill = n.child(N(f"{k}/Fill", "Fill", STRETCH))
     fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(fillc, K.kit_sprite("kit_sliver10_fill"), True, raycast=True)) \
-        .add("grad", 114, lambda ctx, go: K.mono(go, K.kit_script("KitGradient"), "  lightenRight: 0.5\n", enabled=opaque)) \
+        .add("grad", 114, lambda ctx, go: K.mono(go, K.kit_script("KitGradient"), "  lightenRight: 0.5\n",
+                                                   enabled=opaque and variant != "Commit")) \
         .add("le", 114, H.le(ignore=True))
     bord = n.child(N(f"{k}/Border", "Border", STRETCH))
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(border, K.kit_sprite("kit_sliver10_line1"), True)) \
@@ -1239,7 +1241,7 @@ ANIM_SETTINGS = "e1e99ce577ae9be408463160f475ed8d"
 LIST_W, ROW_HT, LIST_H = 1400, 84, 500
 HEAD_HT = 30
 SB_BUTTONS = [  # key, caption, variant, keycap, pad (South 6 = A, East 5 = B), width
-    ("PlayAgain", "Play again", "Play", "A", 6, 300),
+    ("PlayAgain", "Play again", "Commit", "A", 6, 300),   # launches a game: the commit Ruby (sg5-play-ready Q2)
     ("Continue", "Continue", "Play", "A", 6, 300),
     ("MainMenu", "Main menu", "Default", "B", 5, 260),
     ("LeaveLobby", "Leave lobby", "Default", "B", 5, 260),
@@ -1251,11 +1253,11 @@ VS_ROW_W, VS_COL_GAP = 660, 80             # two columns of 660 and the VS betwe
 VS_HEAD_H = 92                             # the team's head above its rows: name, status, score and its rule
 S.update(header=script_guid("Assets/_Scripts/UI/ScoreboardTeamHeader.cs"),
          versus=script_guid("Assets/_Scripts/UI/ScoreboardVersusView.cs"),
-         strip=script_guid("Assets/_Scripts/UI/ScoreboardRewardStrip.cs"),
          roster=script_guid("Assets/_Scripts/UI/Elements/RematchVoteRoster.cs"))
 # Docs/UI_COLOR_RULES.md (Garrett, 2026-10-24): no element colours and no element rims anywhere in the UI, and the
 # selection blue only on what is actually selected. A row's border is a still hairline (TextLight for you, SurfaceDark
-# for the rest), PLAY AGAIN is the lime call to action, MAIN MENU / LEAVE LOBBY are neutral, the reward strip is plain.
+# for the rest), PLAY AGAIN is the lime call to action, MAIN MENU / LEAVE LOBBY are neutral.
+# Arcade and arena pay no currency (Shombith, 2026-12-02): no reward strip, no +N crystal on a row.
 NO_ROW_RIM = "{fileID: 0}"
 
 
@@ -1297,13 +1299,6 @@ def build_row():
     sec.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("", "Data", tok("TextLight")))
     score = root.child(N("Score", "Score", HM.TR(210, 21, 300, 42)))
     score.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("0", "H2", tok("TextLight"), align="right"))
-    data = root.child(N("Data", "DataPanels", HM.TR(26, 21, 170, 42)))
-    data.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 8, 5, (0, 0), (0, 0)))
-    glyph = data.child(N("Data/Glyph", "Glyph", R(size=(20, 20))))
-    glyph.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Purchase"), K.chrome_sprite("chrome_crystal"), preserve=True)) \
-        .add("th", 114, H.themed("Purchase")).add("le", 114, H.le(pw=20, ph=20))
-    amt = data.child(N("Data/Amount", "Amount", R(size=(110, 36))))
-    amt.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("+200", "H3", tok("TextLight"), align="right")).add("le", 114, H.le(pw=110, ph=36))
     root.add("card", 114, card_body)
     return root
 
@@ -1316,8 +1311,7 @@ def card_body(ctx, go):
         "  backgroundImage: {fileID: 0}\n"
         f"  domainIndicatorImage: {{fileID: {ctx.c('Ring', 'img')}}}\n"
         "  backgroundTintAlpha: 0\n"
-        f"  dataPanelsRoot: {{fileID: {ctx.go('Data')}}}\n  secondaryStatText: {{fileID: {ctx.c('Secondary', 'tmp')}}}\n"
-        f"  crystalRewardRoot: {{fileID: {ctx.go('Data')}}}\n  crystalRewardText: {{fileID: {ctx.c('Data/Amount', 'tmp')}}}\n"
+        f"  dataPanelsRoot: {{fileID: 0}}\n  secondaryStatText: {{fileID: {ctx.c('Secondary', 'tmp')}}}\n"
         f"  rankText: {{fileID: {ctx.c('Rank', 'tmp')}}}\n  domainText: {{fileID: {ctx.c('Domain', 'tmp')}}}\n"
         f"  borderImage: {{fileID: {ctx.c('Border', 'img')}}}\n"
         f"  localBorderToken: {K.TOKEN_INDEX['TextLight']}\n  otherBorderToken: {K.TOKEN_INDEX['SurfaceDark']}\n"
@@ -1332,7 +1326,7 @@ def card_body(ctx, go):
 
 def build_versus_row():
     """Rev 23 D: a team's row in the versus layout - the ladder row's parts at half its width: rank, face, the name with
-    the pilot's line and counts stacked under it, the score, the reward."""
+    the pilot's line and counts stacked under it, the score."""
     w = VS_ROW_W
     root = N("root", SB_VSROW, R(size=(w, ROW_HT)))
     root.add("cg", 225, H.canvas_group(True)).add("le", 114, H.le(ph=ROW_HT, pw=w))
@@ -1361,13 +1355,6 @@ def build_versus_row():
     sec.add("cr", 222, K.canvas_renderer()).add("tmp", 114, A.ellipsis(H.text("", "BodySmall", tok("TextLight"))))
     score = root.child(N("Score", "Score", HM.TR(118, 21, 150, 42)))
     score.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("0", "H2", tok("TextLight"), align="right"))
-    data = root.child(N("Data", "DataPanels", HM.TR(16, 21, 96, 42)))
-    data.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 6, 5, (0, 0), (0, 0)))
-    glyph = data.child(N("Data/Glyph", "Glyph", R(size=(18, 18))))
-    glyph.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Purchase"), K.chrome_sprite("chrome_crystal"), preserve=True)) \
-        .add("th", 114, H.themed("Purchase")).add("le", 114, H.le(pw=18, ph=18))
-    amt = data.child(N("Data/Amount", "Amount", R(size=(70, 36))))
-    amt.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("+200", "H3", tok("TextLight"), align="right")).add("le", 114, H.le(pw=70, ph=36))
     root.add("card", 114, card_body)
     return root
 
@@ -1403,32 +1390,6 @@ def build_stat():
         f"  iconImage: {{fileID: {ctx.c('Icon', 'img')}}}\n  labelText: {{fileID: {ctx.c('Label', 'tmp')}}}\n"
         f"  valueText: {{fileID: {ctx.c('Value', 'tmp')}}}\n"))
     return root
-
-
-def reward_strip(root):
-    """What you earned and the wallet counting up, in a plain glass panel bottom right (the amount in the lime of a
-    good outcome, the crystal in gold)."""
-    w, h = 560, 92
-    strip = root.child(N("Reward", "RewardStrip", R((0.5, 1), (0.5, 1), (LIST_W / 2 - w / 2, -770), (w, h), (0.5, 1))))
-    strip.add("cg", 225, H.canvas_group(True)).add("in", 114, HM.M.entrance("Rise", delay=0.7))
-    _, bord = H.framed(strip, "Reward", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.86)
-    glyph = strip.child(N("Reward/Glyph", "Glyph", HM.TL(24, 30, 32, 32)))
-    glyph.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Purchase"), K.chrome_sprite("chrome_crystal"), preserve=True)) \
-        .add("th", 114, H.themed("Purchase"))
-    H.label(strip.child(N("Reward/Earned", "Earned", HM.TL(72, 18, 200, 16))), "You earned", "Label", "NeutralLightest")
-    amt = strip.child(N("Reward/Amount", "Amount", HM.TL(72, 36, 180, 42)))
-    amt.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("+200", "H1", tok("Cta")))
-    H.label(strip.child(N("Reward/Balance", "Balance", HM.TR(24, 20, 200, 16))), "Balance", "Label", "NeutralLightest", align="right")
-    to = strip.child(N("Reward/To", "To", HM.TR(24, 42, 120, 32)))
-    to.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("0", "H3", tok("TextLight"), align="right"))
-    chev = strip.child(N("Reward/Arrow", "Arrow", HM.TR(152, 50, 16, 16)))
-    chev.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_chevron"), preserve=True))
-    frm = strip.child(N("Reward/From", "From", HM.TR(176, 42, 120, 32)))
-    frm.add("cr", 222, K.canvas_renderer()).add("tmp", 114, H.text("0", "H3", tok("NeutralLightest"), align="right"))
-    strip.add("strip", 114, lambda ctx, go: K.mono(go, S["strip"],
-        f"  amountText: {{fileID: {ctx.c('Reward/Amount', 'tmp')}}}\n  fromText: {{fileID: {ctx.c('Reward/From', 'tmp')}}}\n"
-        f"  toText: {{fileID: {ctx.c('Reward/To', 'tmp')}}}\n  amountTemplate: +{{amount}}\n  countSeconds: 0.8\n"))
-    return strip
 
 
 def versus_side(vs, key, right):
@@ -1527,7 +1488,6 @@ def build_panel():
                 f"  countText: {{fileID: {ctx.c('Sb/PlayAgain/Avatars/Count', 'tmp')}}}\n"
                 "  oneVoteLine: '{count} wants a rematch'\n  manyVotesLine: '{count} want a rematch'\n"))
         row.children.append(b)
-    reward_strip(root)
     return root
 
 
@@ -1582,7 +1542,6 @@ def patch_scoreboard(p):
     out = []
     K.emit_instance(p.ctx, K.Instance("Score", SB_PANEL, guid, "ScoreboardPanel", STRETCH, ()), host_rt, out)
     retired = set()
-    C.STUB_KIND.setdefault("strip", (114, S["strip"]))
     C.STUB_KIND.setdefault("versus", (114, S["versus"]))
 
     def stub(key, kind):
@@ -1607,7 +1566,7 @@ def patch_scoreboard(p):
                              ("playAgainButton", "Sb/PlayAgain#go", "go"), ("playAgainLabel", "Sb/PlayAgain/Label#tmp", "tmp"),
                              ("mainMenuButton", "Sb/MainMenu#go", "go"), ("leaveLobbyButton", "Sb/LeaveLobby#go", "go"),
                              ("continueButton", "Sb/Continue#go", "go"), ("modeText", "Header/Mode#tmp", "tmp"),
-                             ("rewardStrip", "Reward#strip", "strip"), ("versusView", "Versus#versus", "versus")):
+                             ("versusView", "Versus#versus", "versus")):
         fid, doc = stub(key, kind)
         refs[field] = fid
         if doc not in out:
@@ -1629,6 +1588,8 @@ def patch_scoreboard(p):
     d = set_field(d, "teamHeaderPrefab", sb_ref(SB_HEADER, "root#header"))
     d = set_field(d, "versusRowPrefab", sb_ref(SB_VSROW, "root#card"))
     d = set_field(d, "wireButtonsInCode", "1")
+    for gone in ("rewardStrip", "payPlacementCrystals", "placementCrystalRewards"):   # no currency in a match
+        d = drop_field(d, gone)
     p.replace(sb, d)
 
 
@@ -1976,7 +1937,7 @@ def validate(files):
     view = next(f for f, d in docs.items() if f"guid: {S['hudview']}" in d)
     btn = re.search(r"  readyButton: \{fileID: (-?\d+)\}", docs[view]).group(1)
     assert f"guid: {S['kitbutton']}" in docs[btn], "the Ready button is not a KitButton"
-    assert f"  variant: {K.VARIANTS['Play']}\n" in docs[btn], "the Ready button is not the Play variant"
+    assert f"  variant: {K.VARIANTS['Commit']}\n" in docs[btn], "the Ready button is not the Ruby Commit variant (Play / Ready)"
     assert "propertyPath: m_text\n      value: A\n" in cv, "the Ready button has no A keycap"
     cbp = [d for d in docs.values() if f"guid: {S['cbp']}" in d and f"m_GameObject: {{fileID: {re.search(r'm_GameObject: {fileID: (-?[0-9]+)}', docs[btn]).group(1)}}}" in d]
     assert len(cbp) == 1 and "  activationButton: 6\n" in cbp[0], "the Ready button no longer answers the pad's A (South)"
@@ -2194,7 +2155,7 @@ def validate(files):
            {b[4] for b in SB_BUTTONS if b[0] in ("MainMenu", "LeaveLobby")} == {5}, "A and B share an end-of-match button"
     row = docs_of(files[sb_path(SB_ROW)])[str(K.FileIds(SB_ROW)("root#card"))]
     for f in ("playerAvatarImage", "playerNameText", "playerScoreText", "rankText", "domainText", "borderImage",
-              "crystalRewardRoot", "crystalRewardText", "dataPanelsRoot", "secondaryStatText", "teamStripe", "shareBar", "glassFill"):
+              "secondaryStatText", "teamStripe", "shareBar", "glassFill"):
         assert re.search(r"^  %s: \{fileID: [1-9-]" % f, row, re.M), f"ScoreboardRow: {f} is not wired"
     # Option B: dark glass and a thin stripe - never a slab of team colour again.
     assert "  backgroundImage: {fileID: 0}\n" in row, "the scoreboard row is a full team fill again (backgroundImage wired)"
@@ -2207,14 +2168,14 @@ def validate(files):
     hd = docs_of(files[sb_path(SB_HEADER)])[str(K.FileIds(SB_HEADER)("root#header"))]
     for f in ("domainText", "rule", "summaryText"):
         assert re.search(r"^  %s: \{fileID: [1-9-]" % f, hd, re.M), f"ScoreboardTeamHeader: {f} is not wired"
-    stripd = spd[str(fk("Reward#strip"))]
-    for f in ("amountText", "fromText", "toText"):
-        assert re.search(r"^  %s: \{fileID: [1-9-]" % f, stripd, re.M), f"ScoreboardRewardStrip: {f} is not wired"
     roster = spd[str(fk("Sb/PlayAgain#roster"))]
     assert re.search(r"^  countText: \{fileID: [1-9-]", roster, re.M), "the rematch count line is not wired"
     sbd = next(d for d in docs.values() if f"guid: {S['scoreboard']}" in d)
     assert f"  teamHeaderPrefab: {sb_ref(SB_HEADER, 'root#header')}" in sbd, "Scoreboard.teamHeaderPrefab is not the team header"
-    assert re.search(r"^  rewardStrip: \{fileID: [1-9-]", sbd, re.M), "Scoreboard.rewardStrip is not wired"
+    # No currency in arcade or arena (Shombith, 2026-12-02): nothing on the board says what was earned.
+    assert "rewardStrip:" not in sbd and "placementCrystalRewards:" not in sbd, "the scoreboard pays crystals again"
+    assert "Reward" not in "".join(re.findall(r"^  m_Name: (.*)$", files[sb_path(SB_PANEL)], re.M)), "the reward strip is back"
+    assert "crystalReward" not in row and "chrome_crystal" not in files[sb_path(SB_ROW)], "the +N crystal is back on the row"
     # Rev 23 D: the team-versus layout - the view reached from the Scoreboard, its two sides wired, the ladder's list it
     # steps aside for, and the half-width row it spawns.
     m = re.search(r"^  versusView: \{fileID: (-?\d+)\}", sbd, re.M)
@@ -2411,7 +2372,10 @@ def self_test(files):
             r"(  ladderGroup: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[sb_path(SB_PANEL)]))),
         ("a versus side with nowhere for its rows", lambda f: f.__setitem__(sb_path(SB_PANEL), re.sub(
             r"(    rows: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[sb_path(SB_PANEL)], count=1))),
-        ("the reward strip unwired", lambda f: f.__setitem__(CANVAS, re.sub(r"(  rewardStrip: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[CANVAS]))),
+        ("the +N crystal back on the row", lambda f: f.__setitem__(sb_path(SB_ROW), f[sb_path(SB_ROW)].replace(
+            "  dataPanelsRoot: {fileID: 0}\n", "  dataPanelsRoot: {fileID: 0}\n  crystalRewardRoot: {fileID: 1}\n", 1))),
+        ("the scoreboard paying crystals again", lambda f: f.__setitem__(CANVAS, f[CANVAS].replace(
+            "  versusView: ", "  placementCrystalRewards: c8000000\n  versusView: ", 1))),
         ("the local scoreboard row lit with the selection rim", lambda f: f.__setitem__(sb_path(SB_ROW), f[sb_path(SB_ROW)].replace(
             f"  localBorderMaterial: {NO_ROW_RIM}\n", f"  localBorderMaterial: {mat_ref(HM.M._lattice_guid('selection_rim_mat'))}\n"))),
         ("the match feed back bottom-left", sub(CANVAS, "      propertyPath: m_AnchoredPosition.x\n      value: -40\n", "      propertyPath: m_AnchoredPosition.x\n      value: 316.80005\n")),

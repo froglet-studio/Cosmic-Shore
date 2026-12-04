@@ -23,6 +23,7 @@ Idempotent and deterministic (arcade_mode_lib). Run from the repo root:
     python3 Tools/Build/author_jackstraw_assets.py [--check]
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +42,7 @@ SCRIPT_PATHS = {
     "JackstrawHunter":            f"{AR}/Jackstraw/JackstrawHunter.cs",
     "JackstrawStrikeTurnMonitor": f"{AR}/TurnMonitors/JackstrawStrikeTurnMonitor.cs",
     "SpawnableJackstraw":         "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableJackstraw.cs",
+    "JackstrawTests":             "Assets/_Scripts/Tests/Editor/JackstrawTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
 CELL_DIR = "Assets/_SO_Assets/Cell Configs/Jackstraw Cell"
@@ -86,6 +88,11 @@ CYTOPLASM_FILEID = 639495419069806261
 SPAWNABLE_GO, SPAWNABLE_TR, SPAWNABLE_MB = 8400000000000201, 8400000000000202, 8400000000000203
 
 # ── The brawl ────────────────────────────────────────────────────────────────
+# Per intensity (2026-12-01, Yash's fun pass; Affects: Shombith's "3 for all intensities"): I1 keeps his 3. From I2 the
+# standard element ladder starts every hull at Charge 5, whose Magnet draws the ball onto any rival inside 150 u; the
+# lab (thresher_arcade_lab jackstraw) has two such pilots trading a strike every 2-3 s, so 3 would be a 10 s match.
+# 9 / 12 / 15 is a hedge between that and the unplayed game: raise them if a match still ends inside a minute.
+STRIKE_TARGET_BY_INTENSITY = [3, 9, 12, 15]
 STRIKE_TARGET = 3         # Shombith, 2026-11-09: "make the score to win at 3 for all intensities"; kept in sync with EndConditionOverridesSO.DefaultJackstrawStrikeTarget
 STRIKE_POINTS = 1
 STRIKE_CLASS = 5          # CombatHitClass.Strike - what ThresherExecutor.TryHitVessel reports
@@ -148,7 +155,13 @@ LADDERS = {
     "aiMissRadius":               ([45, 30, 15, 5], "down"),
     "aiRefuelWhenSilencedChance": ([0, 0.5, 1, 1], "up"),
     "aiSilencedPreyFocus":        ([1, 1, 1.5, 2], "up"),
+    # 2026-12-01: the run-out after a pass (thresher_arcade_lab jackstraw: without it two hunters lock into a chase
+    # and trade a strike a second). A shorter run-out is more passes a minute.
+    "aiRunOutDistance":           ([420, 340, 260, 200], "down"),
 }
+# The run-out's shared numbers (the SO's field order).
+RUN_OUT = {"aiPassRange": 120, "aiChargeSeconds": 6, "aiRunOutSeconds": 6, "aiRunOutArrive": 60,
+           "aiRunOutArenaRadius": 700}
 
 
 def ladder_yaml(name):
@@ -162,7 +175,8 @@ g.emit_asset("Assets/_SO_Assets/Games/JackstrawSettings.asset", G_ASSET["Jackstr
   clearingFill: 0.5
   crystalRegrowSeconds: 8
   crystalSeed: 84
-""" + "".join(ladder_yaml(n) for n in LADDERS) + """  aiOvershoot: 60
+""" + "".join(ladder_yaml(n) for n in LADDERS) +
+             "".join(f"  {k}: {lib.num(float(v))}\n" for k, v in RUN_OUT.items()) + """  aiOvershoot: 60
   aiHumanFocus: 2
 """)
 
@@ -187,7 +201,7 @@ g.emit_asset(CARD_REL, G_ASSET["ArcadeGameJackstraw"],
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Thresher']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
@@ -412,6 +426,22 @@ g.register_always_unlocked()
 g.register_build_scene("MinigameSerpentHood", "MinigameJackstraw", G_ASSET["MinigameJackstraw.unity"])
 g.set_end_condition("jackstrawStrikeTarget", after="serpentHoodSnipeTarget", value=STRIKE_TARGET)
 
+# The per-intensity list rides beside each scalar (Cleave's and Shatterplane's shape; set_end_condition authors scalars
+# only).
+endcond = g.read_current(lib.END_CONDITIONS)
+_target_list = "".join(f"  - {t}\n" for t in STRIKE_TARGET_BY_INTENSITY)
+for scalar_key, list_key in (("jackstrawStrikeTarget", "jackstrawStrikeTargetByIntensity"),
+                             ("jackstrawStrikeTargetBuild", "jackstrawStrikeTargetByIntensityBuild")):
+    endcond, n = re.subn(rf"  {list_key}:(?: \[\]\n|\n(?:  - \d+\n)+)", f"  {list_key}:\n{_target_list}",
+                         endcond, count=1)
+    if n == 0:
+        m = re.search(rf"^  {scalar_key}: \d+\n", endcond, re.M)
+        if not m:
+            errors.append(f"{scalar_key} not found in {lib.END_CONDITIONS}")
+            continue
+        endcond = endcond.replace(m.group(0), m.group(0) + f"  {list_key}:\n{_target_list}", 1)
+g.emit(lib.END_CONDITIONS, endcond)
+
 # ══ VALIDATE EVERYTHING BEFORE WRITING ANYTHING ═════════════════════════════
 if 0.25 * STRIKE_TARGET * COMEBACK_RATE < 1.0:
     errors.append(f"comeback rate {COMEBACK_RATE} is dead against target {STRIKE_TARGET}: a quarter-of-target "
@@ -435,6 +465,16 @@ if not g.read("Assets/_Scripts/Data/Enums/CombatHitClass.cs").count(f"Strike = {
 eco = g.read("Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs")
 if f"DefaultJackstrawStrikeTarget = {STRIKE_TARGET};" not in eco:
     errors.append("EndConditionOverridesSO.DefaultJackstrawStrikeTarget differs from STRIKE_TARGET")
+_init = "new() { " + ", ".join(str(t) for t in STRIKE_TARGET_BY_INTENSITY) + " }"
+if eco.count(f"jackstrawStrikeTargetByIntensity = {_init};") != 1 or \
+        eco.count(f"jackstrawStrikeTargetByIntensityBuild = {_init};") != 1:
+    errors.append(f"EndConditionOverridesSO's jackstrawStrikeTargetByIntensity initializers are not {_init}")
+if STRIKE_TARGET_BY_INTENSITY[0] != STRIKE_TARGET or \
+        any(b < a for a, b in zip(STRIKE_TARGET_BY_INTENSITY, STRIKE_TARGET_BY_INTENSITY[1:])):
+    errors.append(f"the strike ladder {STRIKE_TARGET_BY_INTENSITY} must start at the scalar and never fall")
+if "GetJackstrawStrikeTarget(intensity)" not in g.read(
+        "Assets/_Scripts/Controller/Arcade/TurnMonitors/JackstrawStrikeTurnMonitor.cs"):
+    errors.append("JackstrawStrikeTurnMonitor no longer resolves its target per intensity")
 
 # The ladders: each monotone toward harder; C# initializers agree.
 settings_cs = g.read(SCRIPT_PATHS["JackstrawSettingsSO"])
@@ -447,7 +487,8 @@ for name, (values, harder) in LADDERS.items():
     init = "{ " + ", ".join(lib.num(float(v)) + "f" for v in values) + " }"
     if f"{name} = {init};" not in settings_cs:
         errors.append(f"{name}: the C# initializer does not match {init}")
-for field, value in (("crystalsPerClearing", CRYSTALS_PER_CLEARING), ("aiOvershoot", "60f"), ("aiHumanFocus", "2f")):
+for field, value in (("crystalsPerClearing", CRYSTALS_PER_CLEARING), ("aiOvershoot", "60f"), ("aiHumanFocus", "2f"),
+                     *((k, lib.num(float(v)) + "f") for k, v in RUN_OUT.items())):
     if f"{field} = {value};" not in settings_cs:
         errors.append(f"JackstrawSettingsSO.{field} initializer differs from the authored {value}")
 # The hunter reads the seat's difficulty, never the intensity (AIDifficulty.cs), and presses nothing of the vessel's.

@@ -1,0 +1,14 @@
+{
+  "id": "2026-11-30-bugledger-no-longer-files-errors-raised-38a391",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-30T20:03:09+00:00",
+  "area": "the Bug Ledger's capture (editor tooling)",
+  "summary": "BugLedger no longer files errors raised from code a session runs through the unity CLI's eval",
+  "why": "a session invoked OfflineSessionTests by reflection through eval; its expected 'port in use' errors were filed as game bugs (16 open issues from eval by 2026-11-30)",
+  "branch": "Ys-bleeding-edge",
+  "commit": "6d2774a9b",
+  "paths": [
+    "Assets/_Scripts/Editor/Diagnostics/BugLedger.cs"
+  ]
+}

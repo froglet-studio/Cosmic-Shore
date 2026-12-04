@@ -51,11 +51,45 @@ Output of `trunk_doctor.py history --pages 9 --diagnose`, 2026-11-12 16:50 UTC:
 | 2026-10-28 23:28 | 2026-11-01 22:15 | 3d 22h 46m | #1630 | Yash (YsKhan61) | 48 | generator: author_meerkat_assets.py (drift); at the end: author_regatta_assets.py (drift) (#1631, #1681; Docs/Reports/CI.md) |
 | 2026-11-06 19:28 | 2026-11-06 19:55 | 0h 27m | #1766 | Shombith (Shombith03) | 0 | generator: author_payload_assets.py (drift); author_thresher_assets.py (drift) (#1767) |
 | 2026-11-09 23:38 | still red | 2d 17h 1m | #1863 | Shombith (Shombith03) | 31 | generator: author_flatline_assets.py (crash: numpy missing); at the end: + author_corona_assets.py, author_shatterplane_assets.py (crash: numpy missing) (#1867, #1872, #1889, #1897) |
+| 2026-11-21 12:19 | still red | 1d 16h | #2309 | Shombith (Shombith03) | 8 | infra, misclassified static: the Unity licence never activates (sign-in only; licensing 404 "com.unity.editor.headless was not found", the account has no headless entitlement), and the "Compile with Unity" step ran under GitHub's implicit `bash -e`, so it failed the job before the reference-compile fallback (which passed, exit 0, from run 1145) could stand in. Fix forward on `claude/charming-fermi-0l7h1x`: explicit `set +e`, fail only when the exit is not a licence failure. The licence itself still needs a UNITY_LICENSE (.ulf) or UNITY_SERIAL in the unity-ci environment (#2311) |
 
 ## Incidents
 
 One entry per incident `/trunk-doctor` handled, newest first. Shape: went red, cause, introduced by, red for, fix,
 pushes while red, notes.
+
+### 2026-12-01 17:40 UTC: the Glasshouse check compares a line the Gyroid fix rewrote
+
+- **Went red:** guard run 46705081913 on `6423177d83` (#2496). Static validation failed at 17:40:21. A newer push then
+  cancelled the run, so it has no verdict and the measured table has no row for it. Last green: `33e67613bd`.
+- **It was red before the merge.** #2496's own Static validation (run 46703803459) failed at 17:32:39, and it was merged
+  at 17:36:14. The `/ship` gates had not been run on that commit.
+- **Cause (class: generator):** `author_glasshouse_assets.py --check` said "Flora.SpawnOffspring no longer plants a
+  child in its parent's domain". The code still does. `cdafa38aa8` changed `inherit: _variantPick` to
+  `inherit: OffspringVariantPick`, and the check compares the whole line. Both logs show only this error, and on
+  `6423177d83` every later Static validation step passed.
+- **Fix:** #2498 (`455789392b`). The check expects the new line and also requires the default variant to be the plant's
+  own. Its Static validation passed at 17:43:57 (116 generator checks, 0 errors), 50 seconds after it was merged at
+  17:43:07 as `cc9d654828`. The guard on that commit (run 46706414484) passed at 17:59:43.
+- **Not a Unity compile.** On `6423177d83`, the Unity compile was cancelled with no result. On `cc9d654828`, the licence
+  did not activate in four attempts, so the 2026-11-21 fallback below ran the reference compile on player code only:
+  0 errors in project code and 4 missing-type errors it could not verify. `Unity.Cinemachine`,
+  `Unity.InputSystem.ForUI` and `Unity.RenderPipelines.Universal.2D.Runtime` did not compile there, so the game code
+  was compiled without them. It compiled no editor code and ran no edit-mode tests. `33e67613bd` used the same fallback.
+- **Watch for:** `trunk_doctor.py --gate` skips cancelled and unfinished runs, so it can say GREEN for an older commit.
+  Check that the commit it names is the tip.
+
+### 2026-11-21 12:32 UTC: the first hosted Unity compile cannot activate a licence
+
+- **Went red:** run 44903288768, `9ea0a6396`, #2309 (`launch-check`: every open launch PR, #1695's hosted compile among
+  them), merged with Shombith's go. Last green: `8289353c07`.
+- **Cause (class: infra, licence):** the `unity-ci` environment holds only `UNITY_EMAIL` and `UNITY_PASSWORD`, and that
+  account has no headless editor entitlement (`'com.unity.editor.headless' was not found`, four attempts). The compile
+  never ran, so nothing about the code was learned. Before #1695 the job was skipped, so this was the first try.
+- **Fix:** Shombith chose a fallback (2026-11-21): when activation fails, the guard runs the reference compile
+  (`Tools/Build/unity_refcompile`) and says it was not a Unity compile. A serial or a `.ulf` in `unity-ci` turns the
+  real compile on with no further change.
+- **Tracking issue:** #2311.
 
 ### 2026-11-09 23:38 UTC: three generators crash on the runner (numpy missing)
 

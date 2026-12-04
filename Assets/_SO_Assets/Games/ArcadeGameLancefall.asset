@@ -20,6 +20,7 @@ MonoBehaviour:
     lay the lance along the plate and it breaks a whole strip. Crystals widen the beam.
     Higher intensities turn and stack the plates and rib them with shields. First team to
     break the target wins.'
+  ShortDescription: Lay your lance along the plates.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: e9dc22b5e9fb4d24b5c978e66a91c862, type: 3}
@@ -28,7 +29,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: bbb0b0e8c8f85ba69d31e63fe9e05d77, type: 2}
   MinPlayersAllowed: 1
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

@@ -157,7 +157,7 @@ namespace CosmicShore.Utility
                  "immediate repeat), so serialized order is display order only (the hub's pool " +
                  "string), never play order. EVERY arcade card (ArcadeGames.asset minus Maelstrom " +
                  "itself), written by Tools/Build/maelstrom_tiers.py --write. Which of them a given " +
-                 "run can draw is IntensityTiers, not this list.\n\n" +
+                 "run can draw is the game set dealt from it (GameSetSizes), not this list.\n\n" +
                  "Adding a mode: it must be a domain-scored multiplayer mode whose ScoringRuleSO " +
                  "can ResolvePlacementOrder, its scene must be in Build Settings, and its card's " +
                  "player/domain range must contain the Maelstrom card's (2-4 players, 2+ domains). " +
@@ -166,17 +166,25 @@ namespace CosmicShore.Utility
                  "so the round forces its own hull.")]
         public List<SO_ArcadeGame> GameQueue = new();
 
-        [Tooltip("The four game BUCKETS over that pool, one per Maelstrom intensity: 1 Beginner, " +
-                 "2 Great, 3 Good, 4 Floor (everything else). A run at intensity N draws ONLY " +
-                 "tier N's modes - tiers do not accumulate. The lobby intensity still caps each " +
-                 "game's own intensity roll at [1..N].\n\n" +
+        [Tooltip("The four game BUCKETS over that pool, one per intensity: 1 Beginner, 2 Great, 3 Good, 4 Floor " +
+                 "(Garrett, 2026-11-16). Since 2026-11-28 the draw no longer reads them: a Maelstrom deals from the " +
+                 "game set the host picks (GameSetSizes). They are kept as the measured verdict on each game " +
+                 "(GamesInTier, the pool rows' tier line).\n\n" +
                  "Written by Tools/Build/maelstrom_tiers.py --write (Docs/MaelstromSystem/" +
-                 "INTENSITY_TIERS.md); `--check` fails when this list drifts from it.\n\n" +
-                 "LEAVE EMPTY for the legacy behaviour - every mode in GameQueue is drawable at " +
-                 "every intensity. A tier with no modes falls back the same way. That fallback is " +
-                 "what keeps an un-authored asset playable rather than pool-less, which would be a " +
-                 "mode that cannot start.")]
+                 "INTENSITY_TIERS.md); `--check` fails when this list drifts from it.")]
         public List<MaelstromIntensityTier> IntensityTiers = new();
+
+        [Header("Game sets")]
+        [Tooltip("How many games a Maelstrom deals at each intensity, from the game set the host picks in the launch " +
+                 "panel (All, Time, Mass-Space, Charge, Curated squad): element 0 is intensity 1. 0 deals every game of " +
+                 "the set. The deal is random, made when the set or intensity is picked (or Deal again is pressed); the " +
+                 "rounds are then drawn from it by the bag, and each round still rolls its own intensity in [1..N].\n\n" +
+                 "Shombith, 2026-11-28 (the Rev 147 A board, Docs/MENU_REDESIGN_B.md section 236): 6, 8, 9, all.")]
+        public List<int> GameSetSizes = new() { 6, 8, 9, 0 };
+
+        [Tooltip("The curated squad (a TEST set): a Maelstrom on it deals only the Time, Mass-Space and Charge games " +
+                 "of these vessels. Shombith, 2026-11-28: Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth, Dolphin.")]
+        public List<SO_Vessel> CuratedSquad = new();
 
         [Tooltip("Scene loaded as the tournament lobby/intro (the SO_ArcadeGame card for " +
                  "the tournament points here). Its load is the per-peer 'tournament started' signal.")]
@@ -253,6 +261,28 @@ namespace CosmicShore.Utility
         [System.NonSerialized] public int IntensityCeiling;
 
         /// <summary>
+        /// The game set the host picked in the launch panel. Like <see cref="IntensityCeiling"/> it survives
+        /// <see cref="ResetRuntime"/>, so Play Again plays the same set.
+        /// </summary>
+        [System.NonSerialized] public MaelstromGameSet GameSet;
+
+        /// <summary>
+        /// The games this Maelstrom deals: a random <see cref="GameSetSizes"/>-sized pick of <see cref="GameSet"/>,
+        /// made by <see cref="Deal"/>. The rounds are drawn from it (<see cref="GamesForIntensity"/>). Host-only, like
+        /// the bag; it survives <see cref="ResetRuntime"/> so Play Again keeps the set it was dealt.
+        /// </summary>
+        [System.NonSerialized] public List<SO_ArcadeGame> DealtGames = new();
+
+        [System.NonSerialized] MaelstromGameSet _dealtSet;
+        [System.NonSerialized] int _dealtIntensity;
+
+        /// <summary>
+        /// Answers a card's arcade category. Null reads <see cref="ModePreviewLibrarySO.CategoryOf"/>, the game's own
+        /// answer; a test sets it so no Resources library is needed.
+        /// </summary>
+        [System.NonSerialized] public System.Func<SO_ArcadeGame, ArcadeCategory> CategoryResolver;
+
+        /// <summary>
         /// The tournament's AI opponents, seeded the first time a round backfills and reused for
         /// every round after it (see <c>ServerPlayerVesselInitializerWithAI</c>).
         ///
@@ -273,16 +303,41 @@ namespace CosmicShore.Utility
 
         [Header("Roster")]
         [SerializeField, Range(1, 4), Tooltip(
-            "How many pilots a Maelstrom round seats, ALWAYS. A tournament is a fixed field: the " +
-            "same faces for every round, with AI filling whatever the party does not. A party of " +
-            "four brings no AI at all; a solo player brings three. This is deliberately NOT the " +
-            "launch modal's player stepper - that number is a lobby preference for one match, and " +
-            "a tournament whose field size changed between rounds would be scoring a different " +
-            "game each time.")]
+            "The MOST pilots a Maelstrom round seats. The field itself is the lobby the host " +
+            "built (humans plus the AI they placed, captured once at the start - FieldSize), so a " +
+            "1v1 stays a 1v1 for the whole tournament; this caps it. It is fixed across rounds " +
+            "either way: a tournament whose field size changed between rounds would be scoring a " +
+            "different game each time.")]
         int seatCount = 4;
 
-        /// <summary>The fixed number of pilots every round of a Maelstrom seats (humans + AI).</summary>
+        /// <summary>The most pilots a round of a Maelstrom seats (humans + AI).</summary>
         public int SeatCount => Mathf.Clamp(seatCount, 1, 4);
+
+        /// <summary>
+        /// The lobby's seat count (humans + the AI the host placed), captured once at a fresh start
+        /// from the launch. 0 means none was captured. Like <see cref="IntensityCeiling"/> it survives
+        /// <see cref="ResetRuntime"/>, so Play Again keeps the same field.
+        ///
+        /// <para>It used to be ignored: every round seated <see cref="SeatCount"/> and padded the seats
+        /// the host left empty with balanced AI, whose Jade-Ruby-Gold tie-break turned the default solo
+        /// 1v1 (you on Jade, an AI on Ruby) into Jade, Ruby, Gold, Ruby - "two on Ruby whatever teams I
+        /// make" (Shombith, 2026-11-26).</para>
+        /// </summary>
+        [System.NonSerialized] public int FieldSize;
+
+        /// <summary>
+        /// The pilots every round of this tournament seats: <see cref="FieldSize"/>, kept between the
+        /// card's minimum and <see cref="SeatCount"/>; <see cref="SeatCount"/> when nothing was captured.
+        /// </summary>
+        public int EffectiveSeatCount
+        {
+            get
+            {
+                if (FieldSize <= 0) return SeatCount;
+                int min = ModeCard != null ? Mathf.Clamp(ModeCard.MinPlayersAllowed, 1, SeatCount) : 1;
+                return Mathf.Clamp(FieldSize, min, SeatCount);
+            }
+        }
 
         [SerializeField, Tooltip(
             "The profile list AI seats are named and faced from. Held HERE rather than read off " +
@@ -423,15 +478,117 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
-        /// The modes drawable at <paramref name="intensity"/> — exactly the <see cref="IntensityTiers"/>
-        /// bucket for that intensity (tiers are EXCLUSIVE: 1 Beginner, 2 Great, 3 Good, 4 Floor), in
-        /// pool order, with anything not in <see cref="GameQueue"/> dropped (the queue is the roster;
-        /// a tier naming a card that is not on it is an authoring slip, not a way to smuggle one in).
-        ///
-        /// <para>With no tiers authored, or an EMPTY bucket for this intensity, this returns the whole
-        /// queue — the legacy pool — so the mode is never left unable to draw.</para>
+        /// The modes a Maelstrom at <paramref name="intensity"/> draws its rounds from: the games dealt from
+        /// <see cref="GameSet"/> (<see cref="DealtGames"/>), dealt now when nothing was dealt for this set and
+        /// intensity yet. Replaced the intensity tiers as the draw's pool on 2026-11-28 (Shombith, Rev 147 A);
+        /// <see cref="GamesInTier"/> still answers what the tiers say.
         /// </summary>
         public List<SO_ArcadeGame> GamesForIntensity(int intensity)
+        {
+            if (!HasDealFor(GameSet, intensity))
+                Deal(GameSet, intensity, new System.Random(Random.Range(int.MinValue, int.MaxValue)));
+            return new List<SO_ArcadeGame>(DealtGames);
+        }
+
+        /// <summary>The arcade category of <paramref name="game"/> (<see cref="CategoryResolver"/>).</summary>
+        public ArcadeCategory CategoryOf(SO_ArcadeGame game)
+        {
+            if (game == null) return ArcadeCategory.None;
+            return CategoryResolver != null ? CategoryResolver(game) : ModePreviewLibrarySO.CategoryOf(game.Mode);
+        }
+
+        /// <summary>True when <paramref name="game"/> flies one of the <see cref="CuratedSquad"/>'s vessels.</summary>
+        public bool FliesSquadVessel(SO_ArcadeGame game)
+        {
+            if (game?.Vessels == null || CuratedSquad == null) return false;
+            foreach (var vessel in game.Vessels)
+                if (vessel != null && CuratedSquad.Contains(vessel)) return true;
+            return false;
+        }
+
+        /// <summary>True when <paramref name="game"/> belongs to <paramref name="set"/>.</summary>
+        public bool IsInSet(SO_ArcadeGame game, MaelstromGameSet set) =>
+            game != null && MaelstromGameSets.Takes(set, CategoryOf(game), FliesSquadVessel(game));
+
+        /// <summary>Every game of <paramref name="set"/> on the <see cref="GameQueue"/>, in queue order.</summary>
+        public List<SO_ArcadeGame> GamesInSet(MaelstromGameSet set)
+        {
+            var result = new List<SO_ArcadeGame>();
+            if (GameQueue == null) return result;
+            foreach (var game in GameQueue)
+                if (IsInSet(game, set)) result.Add(game);
+            return result;
+        }
+
+        /// <summary>How many games <paramref name="set"/> deals at <paramref name="intensity"/>.</summary>
+        public int SetSizeAt(MaelstromGameSet set, int intensity) =>
+            MaelstromGameSets.SizeAt(GameSetSizes, intensity, GamesInSet(set).Count);
+
+        /// <summary>True when <see cref="DealtGames"/> was dealt from <paramref name="set"/> at <paramref name="intensity"/>.</summary>
+        public bool HasDealFor(MaelstromGameSet set, int intensity) =>
+            DealtGames.Count > 0 && _dealtSet == set && _dealtIntensity == Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+
+        /// <summary>
+        /// Deal a fresh random set: <see cref="SetSizeAt"/> games of <paramref name="set"/>, picked by
+        /// <paramref name="rng"/>. It becomes <see cref="GameSet"/> and <see cref="DealtGames"/>, and empties the bag,
+        /// so the next round is drawn from the new set.
+        /// </summary>
+        public List<SO_ArcadeGame> Deal(MaelstromGameSet set, int intensity, System.Random rng)
+        {
+            int level = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+            var pool = GamesInSet(set);
+            GameSet = set;
+            _dealtSet = set;
+            _dealtIntensity = level;
+            DealtGames = MaelstromGameSets.Deal(pool, MaelstromGameSets.SizeAt(GameSetSizes, level, pool.Count), rng);
+            DrawnGames.Clear();
+            return new List<SO_ArcadeGame>(DealtGames);
+        }
+
+        /// <summary>
+        /// The dealt set as a mask over <see cref="GameQueue"/> positions, for the host to replicate
+        /// (<c>ArcadeConfigSyncManager.LobbySnapshot</c>). False when a dealt game is missing from the queue or sits past
+        /// <see cref="MaelstromGameSets.MaskCapacity"/>.
+        /// </summary>
+        public bool DealtMask(out ulong lo, out ulong hi)
+        {
+            var indices = new List<int>(DealtGames.Count);
+            bool all = true;
+            foreach (var game in DealtGames)
+            {
+                int index = GameQueue != null ? GameQueue.IndexOf(game) : -1;
+                if (index < 0) { all = false; continue; }
+                indices.Add(index);
+            }
+            return MaelstromGameSets.ToMask(indices, out lo, out hi) && all;
+        }
+
+        /// <summary>
+        /// A guest takes the host's deal: <paramref name="set"/> at <paramref name="intensity"/>, the games the mask
+        /// names (<see cref="DealtMask"/>). Nothing is rolled here, so every peer lists the same games; positions past the
+        /// queue are skipped. Empties the bag, as <see cref="Deal"/> does.
+        /// </summary>
+        public void ApplyDeal(MaelstromGameSet set, int intensity, ulong lo, ulong hi)
+        {
+            GameSet = set;
+            _dealtSet = set;
+            _dealtIntensity = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
+            DealtGames = new List<SO_ArcadeGame>();
+            foreach (int index in MaelstromGameSets.FromMask(lo, hi))
+                if (GameQueue != null && index < GameQueue.Count && GameQueue[index] != null)
+                    DealtGames.Add(GameQueue[index]);
+            DrawnGames.Clear();
+        }
+
+        /// <summary>
+        /// The modes the <see cref="IntensityTiers"/> bucket for <paramref name="intensity"/> lists (tiers are
+        /// EXCLUSIVE: 1 Beginner, 2 Great, 3 Good, 4 Floor), in pool order, with anything not in
+        /// <see cref="GameQueue"/> dropped. No longer the draw's pool (that is the game set, since 2026-11-28).
+        ///
+        /// <para>With no tiers authored, or an EMPTY bucket for this intensity, this returns the whole
+        /// queue — the legacy pool.</para>
+        /// </summary>
+        public List<SO_ArcadeGame> GamesInTier(int intensity)
         {
             var result = new List<SO_ArcadeGame>();
             if (GameQueue == null) return result;
@@ -439,9 +596,6 @@ namespace CosmicShore.Utility
             if (IntensityTiers != null && IntensityTiers.Count > 0)
             {
                 int level = Mathf.Clamp(intensity <= 0 ? 1 : intensity, 1, 4);
-
-                // Walk the QUEUE, not the tiers: pool order is the queue's order, so the hub's pool
-                // string and the launch panel's list read the same way at every intensity.
                 foreach (var game in GameQueue)
                     if (game != null && IsInTier(game, level)) result.Add(game);
 
@@ -543,6 +697,7 @@ namespace CosmicShore.Utility
             MaelstromAISeats.Clear();
             // IntensityCeiling is intentionally NOT cleared - it is a config value captured at the
             // fresh start (lobby load) and must survive Play Again's reset (which routes through here).
+            // GameSet and DealtGames are kept for the same reason: Play Again plays the set it was dealt.
         }
 
         /// <summary>

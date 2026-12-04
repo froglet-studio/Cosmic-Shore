@@ -151,6 +151,9 @@ namespace CosmicShore.Gameplay
         [SerializeField] MaelstromReadySeat[] readySeats = { };
         [Tooltip("\"Next round\" / \"Last arena\" over the preview's mode name.")]
         [SerializeField] TMP_Text previewEyebrowText;
+        [Tooltip("The briefing under the preview (the Rev 165 D board): the round's short line, the hull it is flown " +
+                 "in and its element's flower. Empty draws no briefing.")]
+        [SerializeField] ArcadeGameBrief roundBrief;
         [Tooltip("The line under READY / NEXT.")]
         [SerializeField] TMP_Text captionText;
         [Tooltip("The pad hints along the bottom.")]
@@ -168,7 +171,7 @@ namespace CosmicShore.Gameplay
         [SerializeField] string standingsLabel = "Race to {target}";
         [SerializeField] string previewNextLabel = "Next round";
         [SerializeField] string previewLastLabel = "Last arena";
-        [SerializeField] string hubCaption = "When every pilot is ready, the countdown drops to 3.";
+        [SerializeField] string hubCaption = "The round starts as soon as every pilot is ready. No timer.";
         [SerializeField] string statsCaptionWinner = "{domain} takes the {mode}. Next shows the trophy.";
         [SerializeField] string statsCaptionNoWinner = "The tournament is decided. Next shows the trophy.";
         [Tooltip("Pad hints. Shown only where controls are named (a phone with no pad shows none).")]
@@ -339,6 +342,7 @@ namespace CosmicShore.Gameplay
             if (game == _revealedGame) return;
 
             _revealedGame = game;
+            if (roundBrief) roundBrief.Show(game);
             if (game == null) return;
 
             if (_upcomingCard) _upcomingCard.SetUpcomingRound(game.DisplayName, game.CardBackground);
@@ -448,7 +452,10 @@ namespace CosmicShore.Gameplay
             if (!_launched && lobby.Ticket.IsArmed && secs <= 0)
             {
                 _launched = true;
-                previewHost?.Hide();
+                // Hides the preview, then hands the arena it showed to the prism pool so the round
+                // re-issues those prisms instead of cloning the arena again (every peer lays its own;
+                // the host's lobby makes the same call and waits on it - see MaelstromLobby).
+                if (previewHost) previewHost.ParkArenaForRound();
                 MaelstromTransitions.LaunchFlourish(_configureGroup, launchFlashSheet);
             }
         }
@@ -568,6 +575,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            if (roundBrief) roundBrief.Show(game);
             previewHost.ShowRound(game, Mathf.Max(1, last.Intensity), allowFlight: false);
         }
 

@@ -4224,17 +4224,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &791538742016910032 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 650305313407931897, guid: 13fb065d94c88093a0dbf037d514fb47, type: 3}
-  m_PrefabInstance: {fileID: 286617901393917737}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac967228630d47cfa9f5ce09d1b174d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &600757750825074460 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 841069820784379957, guid: 13fb065d94c88093a0dbf037d514fb47, type: 3}
@@ -4272,7 +4261,6 @@ MonoBehaviour:
   playerCardPrefab: {fileID: 48113510094413269, guid: 75c47d5c58060555758a00a121ac193c, type: 3}
   profileIconList: {fileID: 11400000, guid: 3e6cb5b838253c7468480627fd86af5f, type: 2}
   aiProfileList: {fileID: 11400000, guid: 32e9d97079547024991d0d39d1417f69, type: 2}
-  placementCrystalRewards: c80000003200000000000000
   playAgainButton: {fileID: 826852637234812898}
   playAgainLabel: {fileID: 198946772613289893}
   mainMenuButton: {fileID: 787150034305992310}
@@ -4282,7 +4270,6 @@ MonoBehaviour:
   animSettings: {fileID: 11400000, guid: e1e99ce577ae9be408463160f475ed8d, type: 2}
   modeText: {fileID: 1152919525390980492}
   wireButtonsInCode: 1
-  rewardStrip: {fileID: 791538742016910032}
   teamHeaderPrefab: {fileID: 720616461796896060, guid: e4f87618a9ea623539403219746b83c8, type: 3}
   versusView: {fileID: 600757750825074460}
   versusRowPrefab: {fileID: 613143190166236277, guid: cd41ba37e82d30f6201f8468e3ba1847, type: 3}
@@ -7290,7 +7277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6, g: 1, b: 0.5019608, a: 1}
+  m_Color: {r: 0.6509804, g: 0, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7314,7 +7301,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 558238559317592186}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f2be64bbecfb76a4103c4318a42087f, type: 3}
   m_Name: 
@@ -7399,7 +7386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8, g: 1, b: 0.7509804, a: 1}
+  m_Color: {r: 0.6509804, g: 0, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7678,8 +7665,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278845696
-  m_fontColor: {r: 0, g: 0.003921569, b: 0.039215688, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9453,7 +9440,7 @@ MonoBehaviour:
       m_Calls: []
   theme: {fileID: 11400000, guid: 0aef6398681c4ec98118cc9b9740060a, type: 2}
   focusRing: {fileID: 713336985363506087}
-  variant: 5
+  variant: 10
   fill: 1
   fillGraphic: {fileID: 385060872716991541}
   borderGraphic: {fileID: 918324417742730858}

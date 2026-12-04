@@ -109,6 +109,20 @@ namespace CosmicShore.Utility
 
         [Tooltip("Retries this client may spend per rolling minute across ALL UGS calls. When the budget is spent a failure is thrown on its first occurrence instead of retried - the layer degrades, it never hammers. 0 disables retries entirely.")]
         [Min(0)] public int retryBudgetPerMinute = 10;
+
+        [Tooltip("Longest (s) one party join may stay pending before it is given up and the player goes back to their own menu. A join normally takes about 5 s. 0 = no limit.")]
+        [Min(0)] public int joinTimeoutSeconds = 30;
+    }
+
+    /// <summary>
+    /// A UGS call that <see cref="UgsRequestPolicy.WithDeadlineAsync{T}"/> gave up on at its time limit. The call
+    /// itself may still be pending inside the SDK. Classified <see cref="UgsFailureClass.Fatal"/>: never retried,
+    /// because a second call would run beside the first one.
+    /// </summary>
+    public sealed class UgsCallTimedOutException : TimeoutException
+    {
+        public UgsCallTimedOutException(string label, int timeoutMs)
+            : base($"{label}: no answer within {timeoutMs / 1000f:0.#} s - given up.") { }
     }
 
     /// <summary>
@@ -172,6 +186,20 @@ namespace CosmicShore.Utility
                 or UgsFailureClass.Conflict;
 
         /// <summary>
+        /// True when a lobby refused a join because it already lists this player ("player is already a member of
+        /// the lobby", a <see cref="SessionError.SessionConflict"/>). It classifies as a Conflict, but no wait cures
+        /// it: the lobby lists us until someone removes us. <c>StaleLobbyMembership</c> owns that retry, after the
+        /// removal, so the policy throws it at once instead of spending a second join request on it (B40).
+        /// </summary>
+        public static bool IsAlreadyLobbyMember(Exception e)
+        {
+            for (var current = e; current != null; current = current.InnerException)
+                if (current.Message != null && Has(current.Message, "already a member"))
+                    return true;
+            return false;
+        }
+
+        /// <summary>
         /// Maps a thrown exception to a <see cref="UgsFailureClass"/>. Structured first - the
         /// SDK's own <see cref="SessionError"/>, then <see cref="RequestFailedException.ErrorCode"/>,
         /// then the exception's type - walking the <see cref="Exception.InnerException"/> chain
@@ -191,6 +219,11 @@ namespace CosmicShore.Utility
                 {
                     case OperationCanceledException:
                         return UgsFailureClass.Cancelled;
+
+                    // Our own time limit (WithDeadlineAsync). Decided here, before the words are read: the
+                    // abandoned call may still be running, so a retry would put a second one beside it.
+                    case UgsCallTimedOutException:
+                        return UgsFailureClass.Fatal;
 
                     case SessionException se:
                     {
@@ -277,6 +310,39 @@ namespace CosmicShore.Utility
                     return true;
             return false;
         }
+
+        /// <summary>
+        /// True when <paramref name="rendered"/> (an exception's <c>ToString()</c>, or the log line the SDK
+        /// made from one) is the Lobby SDK's OWN re-read of a lobby refused with HTTP 429
+        /// (Docs/PartySystem/BUGS.md B31, 2026-12-01): a <c>LobbyServiceException</c>
+        /// (<c>request_rate_limited</c>) thrown through <c>LobbyChannel.ProcessEvent</c>.
+        /// <para>
+        /// The SDK reads a lobby itself, outside <see cref="LobbyReadPacer"/>, twice: once right after it
+        /// subscribes to a lobby's events (every create and join), and once whenever a change event's
+        /// version is not the one after its cached lobby. Both land in the same second when somebody
+        /// else joins the lobby we are joining, and UGS allows one GET per second per player. The SDK
+        /// catches the 429 on its event task, logs it as an exception and drops that one event; the read
+        /// it collided with already brought the lobby up to date. No caller of ours can catch it, so
+        /// <c>BenignLobbyLogFilter</c> counts it and reports it as the warning a refused read of ours is.
+        /// </para>
+        /// Narrow on purpose: the rate-limit words AND the SDK's event frame. A 429 on a request of ours
+        /// never passes through LobbyChannel, and the SDK's re-read failing for any other reason (a lobby
+        /// that is gone, a lost connection) stays the error it is.
+        /// </summary>
+        public static bool IsSdkLobbyRereadRateLimited(string rendered)
+        {
+            if (string.IsNullOrEmpty(rendered)) return false;
+            // Both spellings of the frame: "LobbyChannel.ProcessEvent (" in a player build and the raw
+            // async state machine "LobbyChannel+<ProcessEvent>d__N.MoveNext ()" in the editor.
+            return rendered.Contains("LobbyServiceException")
+                && rendered.Contains("LobbyChannel")
+                && rendered.Contains("ProcessEvent")
+                && (rendered.Contains("request_rate_limited") || rendered.Contains("429 Too Many Requests"));
+        }
+
+        /// <summary>The same rule for the exception itself: its <c>ToString()</c> is what the SDK logs.</summary>
+        public static bool IsSdkLobbyRereadRateLimited(Exception e) =>
+            e != null && IsSdkLobbyRereadRateLimited(e.ToString());
 
         private static bool HasLobbyPatcherFrame(Exception e) =>
             e.StackTrace != null && e.StackTrace.Contains("LobbyPatcher");
@@ -511,11 +577,93 @@ namespace CosmicShore.Utility
             return completion.Task;
         }
 
+        /// <summary>
+        /// Runs <paramref name="call"/> once with a time limit. Within the limit the result or the exception is the
+        /// call's own. At the limit the returned task fails with <see cref="UgsCallTimedOutException"/> and the call
+        /// is left to finish on its own: a result that arrives later goes to <paramref name="onLateResult"/> (to
+        /// undo it), a late failure is dropped. <paramref name="timeoutMs"/> of 0 or less means no limit.
+        /// <para>
+        /// Why (B51, 2026-12-01): three pilots joined one party together and the SDK's join never answered on any of
+        /// them. Nothing failed, so nothing recovered, and each sat on "joining" for 5.5 minutes.
+        /// </para>
+        /// Put it INSIDE the delegate handed to <see cref="ExecuteAsync{T}"/>, so each attempt has its own limit.
+        /// </summary>
+        public UniTask<T> WithDeadlineAsync<T>(string label, Func<UniTask<T>> call, int timeoutMs, Action<T> onLateResult = null)
+        {
+            if (call == null) throw new ArgumentNullException(nameof(call));
+            if (timeoutMs <= 0) return call();
+
+            var completion = new UniTaskCompletionSource<T>();
+            // Never disposed: it has no timer and nobody reads its wait handle, and the call may cancel it long
+            // after the limit has passed.
+            var timerCancel = new CancellationTokenSource();
+            bool finished = false, abandoned = false;
+
+            async UniTaskVoid RunCall()
+            {
+                try
+                {
+                    T result = await call();
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) { completion.TrySetResult(result); return; }
+                    try { onLateResult?.Invoke(result); }
+                    catch (Exception e) { CSDebug.LogWarning($"[UgsRequestPolicy] {label}: undoing a late result failed ({e.GetType().Name}): {e.Message}"); }
+                }
+                catch (OperationCanceledException oce)
+                {
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) completion.TrySetCanceled(oce.CancellationToken);
+                }
+                catch (Exception e)
+                {
+                    finished = true;
+                    timerCancel.Cancel();
+                    if (!abandoned) completion.TrySetException(e);
+                    else CSDebug.LogVerbose(CSLogChannel.Party, $"[UgsRequestPolicy] {label}: the call given up at its time limit failed later ({e.GetType().Name}: {e.Message}).");
+                }
+            }
+
+            async UniTaskVoid RunTimer()
+            {
+                try { await _delay(timeoutMs, timerCancel.Token); }
+                catch (OperationCanceledException) { return; }
+                if (finished) return;
+                abandoned = true;
+                CSDebug.LogWarning($"[UgsRequestPolicy] {label}: no answer within {timeoutMs / 1000f:0.#} s - giving up on this call.");
+                completion.TrySetException(new UgsCallTimedOutException(label, timeoutMs));
+            }
+
+            RunCall().Forget();
+            if (!finished) RunTimer().Forget();
+            return completion.Task;
+        }
+
         /// <summary>Result-less form of <see cref="ExecuteAsync{T}"/>.</summary>
         public async UniTask ExecuteAsync(string operationKey, Func<UniTask> call, CancellationToken ct = default)
         {
             if (call == null) throw new ArgumentNullException(nameof(call));
             await ExecuteAsync<bool>(operationKey, async () => { await call(); return true; }, ct);
+        }
+
+        /// <summary>
+        /// The innermost UGS SDK method in <paramref name="e"/>'s stack, for the verbose retry line: which call inside
+        /// an SDK operation was refused (a session create is a lobby create, a Relay allocation and lobby updates).
+        /// </summary>
+        internal static string ServiceCallSite(Exception e)
+        {
+            string trace = e?.StackTrace;
+            if (string.IsNullOrEmpty(trace)) return "(no stack)";
+            foreach (var raw in trace.Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("at ", StringComparison.Ordinal)) line = line.Substring(3);
+                if (line.IndexOf("Unity.Services.", StringComparison.Ordinal) < 0) continue;
+                int paren = line.IndexOf('(');
+                return paren > 0 ? line.Substring(0, paren) : line;
+            }
+            return "(no SDK frame)";
         }
 
         private async UniTaskVoid RunAsync<T>(string key, Func<UniTask<T>> call, CancellationToken ct, UniTaskCompletionSource<T> completion)
@@ -538,7 +686,9 @@ namespace CosmicShore.Utility
                         UgsRequestTelemetry.CountFailure(cls);
 
                         int retriesForClass = cls == UgsFailureClass.Conflict ? 1 : Math.Max(0, _settings.maxRetries);
-                        if (!IsRetryable(cls) || attempt >= retriesForClass)
+                        // An "already a member" refusal is retried one layer up, after the stale membership is
+                        // removed (StaleLobbyMembership); a retry here would only be refused the same way (B40).
+                        if (!IsRetryable(cls) || attempt >= retriesForClass || IsAlreadyLobbyMember(e))
                             throw;
 
                         if (!TryConsumeRetryBudget())
@@ -555,7 +705,7 @@ namespace CosmicShore.Utility
                         if (CSDebug.IsVerbose(CSLogChannel.Party))
                             CSDebug.LogVerbose(CSLogChannel.Party,
                                 $"[UgsRequestPolicy] {label}: attempt {attempt + 1} failed ({cls}: {e.GetType().Name}: {e.Message}) - " +
-                                $"retry {attempt + 1}/{retriesForClass} in {delayMs} ms");
+                                $"retry {attempt + 1}/{retriesForClass} in {delayMs} ms. Refused in: {ServiceCallSite(e)}");
                         await _delay(delayMs, ct);
                     }
                 }

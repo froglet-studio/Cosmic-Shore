@@ -568,7 +568,7 @@ MonoBehaviour:
     Max: 0
     element: 0
   BoostSpeedMultiplier:
-    Enabled: 1
+    Enabled: 0
     Value: 1
     Min: 1
     Max: 1.5
@@ -606,7 +606,7 @@ MonoBehaviour:
   shielded: 0
   trailVolume:
     Enabled: 0
-    Value: 1
+    Value: 0.4869
     Min: 0
     Max: 0
     element: 0
@@ -803,7 +803,10 @@ MonoBehaviour:
   _shipGeometries:
   - {fileID: 7319000000000000003}
   _domainMaterialSlot: 1
-  _domainReplacesMaterials: []
+  _domainReplacesMaterials:
+  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &1427785718439944555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1099,6 +1102,8 @@ MonoBehaviour:
     Min: 20
     Max: 40
     element: 3
+    UseFloor: 1
+    Floor: 10
   elongateYOnly: 0
   nudgeShardPoolManager: {fileID: 0}
   markerDistance: 70

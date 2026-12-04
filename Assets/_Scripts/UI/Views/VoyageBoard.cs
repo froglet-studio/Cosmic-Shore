@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using TMPro;
@@ -15,8 +16,8 @@ namespace CosmicShore.UI
     /// <list type="number">
     /// <item><b>The HyperSea</b> (<see cref="VoyageSeaPage"/>, Rev 111 Full on Rev 108's table): the live map lying back as a
     /// 50 degree table on the moving sea lines, its side view joined to its front edge and sliding with it, the zoom row
-    /// and + / - above it, Full screen (the table animates flat to a borderless full-screen map whose zoom goes down to
-    /// Neighbourhood and Cell), the crew's portraits down the right with a sliding Crew / Hide toggle, and the picked
+    /// and + / - above it, Full screen (the table animates flat to a borderless full-screen map; both zoom down to Neighbourhood
+    /// and Cell), the crew's portraits down the right with a sliding Crew / Hide toggle, and the picked
     /// voyage with Open voyage.</item>
     /// <item><b>The voyage</b> (<see cref="VoyageBriefPage"/>, Rev 100 P2A Briefing): the offering pilot's portrait and
     /// story, the route drawing itself stop by stop, the difficulty 1-9 with the pilot's recommendation marked, the
@@ -48,12 +49,27 @@ namespace CosmicShore.UI
         /// <summary>A voyage on offer: a job a pilot of the crew recommends (or the Ark escort, or a voyage under way).</summary>
         public sealed class Offer
         {
+            /// <summary>The voyage's key for the seats it sails with (<see cref="VoyageSeatRecord"/>).</summary>
+            public string Key;
+            /// <summary>The named voyage it sails (<c>NamedVoyage.Id</c>), or empty for unnamed work: a named voyage may ask
+            /// for its own archetypes (<c>VoyageArchetypesSO.AskOf</c>).</summary>
+            public string VoyageId;
             /// <summary>The job's kind in words (Bounty hunt, Piracy...).</summary>
             public string Kind;
+            /// <summary>The faction type of the pilot who brings it (the crew popup groups by it); None for the escort.</summary>
+            public FactionType House;
+            /// <summary>The card's picture when it has no pilot (the Ark for the escort).</summary>
+            public Sprite Picture;
             public string Title, Place;
+            /// <summary>The place it sails from (the quay's chart draws the lane from it).</summary>
+            public string From;
+            /// <summary>The cells it crosses (a named voyage's own; else its stops).</summary>
+            public int Cells;
             /// <summary>Who recommends it, their house and their portrait; empty for the escort.</summary>
             public string Pilot, Faction, Story;
             public Sprite Portrait;
+            /// <summary>The callsign id of the pilot who brings it (their scene on the crew screen); empty for the escort.</summary>
+            public string Callsign;
             /// <summary>Its numbers: light years and minutes (empty when the course is not charted).</summary>
             public string Ly, Minutes;
             /// <summary>The squad's role on it, already in words.</summary>
@@ -74,6 +90,9 @@ namespace CosmicShore.UI
             /// <summary>Pilots (callsign ids) and vessels the seat popup suggests for it.</summary>
             public readonly List<string> SuggestedPilots = new();
             public readonly List<VesselClassType> SuggestedVessels = new();
+
+            /// <summary>True when it is shown but cannot sail (Milestone 1's lock: no Set sail and not under way).</summary>
+            public bool Locked => SetSail == null && string.IsNullOrEmpty(SailLabel);
         }
 
         /// <summary>The squad changed (another squad picked, a seat changed): the pilots bring the voyages, so the window
@@ -89,11 +108,13 @@ namespace CosmicShore.UI
         /// <summary>True on the Ark page (the map behind is the course alone).</summary>
         public bool OnSquadScreen => _page == Page.Ark;
 
-        /// <summary>True while the locked Saga and Episodes strip belongs at the page's foot: the HyperSea page, not full
-        /// screen.</summary>
-        public bool ShowsStrip => _page == Page.Sea && !_sea.IsFull;
+        /// <summary>True while the locked Saga and Episodes strip belongs at the page's foot. Never in the Milestone 2 shell:
+        /// Rev 138 Board gives the quay the whole page (Docs/MENU_REDESIGN_B.md section 231).</summary>
+        public bool ShowsStrip => false;
 
-        /// <summary>The difficulty picked for the open voyage (its pilot's recommendation until another is picked).</summary>
+        /// <summary>The difficulty the open voyage sails at: its pilot's recommendation, which nobody changes (Shombith,
+        /// 2026-11-29: "the recommended difficulty will only take effect, we cannot change it"). A friend holds the
+        /// host's (<see cref="Follow"/>).</summary>
         public int Difficulty => _difficulty;
 
         /// <summary>The voyage open now, or null.</summary>
@@ -102,6 +123,21 @@ namespace CosmicShore.UI
         public VoyageSeaPage Sea => _sea;
         public VoyageBriefPage Brief => _brief;
         public VoyageArkPage Ark => _ark;
+
+        /// <summary>The voyages on offer, in the board's order.</summary>
+        public IReadOnlyList<Offer> Offers => _offers;
+
+        /// <summary>The galaxy as the crew knows it (rival crews, wrecks, blooms for the full screen's map); may be null.</summary>
+        public VoyageState State { get; set; }
+
+        /// <summary>The port the Ark is docked at (the quay's first line names it); may be empty.</summary>
+        public string Here { get; set; }
+
+        /// <summary>The lock the window's tabs use (the crew popup marks locked voyages with it); may be null.</summary>
+        public Sprite LockSprite { get; set; }
+
+        /// <summary>True while the crew popup is open over the HyperSea page.</summary>
+        public bool CrewOpen => _crew != null && _crew.IsOpen;
 
         public const float HeaderHeight = 64f;
 
@@ -112,6 +148,7 @@ namespace CosmicShore.UI
         VoyageSeaPage _sea;
         VoyageBriefPage _brief;
         VoyageArkPage _ark;
+        VoyageCrewPopup _crew;
         Page _page;
         readonly List<Offer> _offers = new();
         int _open = -1;
@@ -144,9 +181,10 @@ namespace CosmicShore.UI
             board._pages = VoyageKit.Node("Pages", rt);
             VoyageKit.Stretch(board._pages);
             board._pages.offsetMax = new Vector2(0f, -HeaderHeight);
-            board._sea = new VoyageSeaPage(board, board._kit, board._pages);
+            board._sea = new VoyageSeaPage(board, board._kit, board._rules, board._pages);
             board._brief = new VoyageBriefPage(board, board._kit, board._pages);
             board._ark = new VoyageArkPage(board, board._kit, board._rules, board._pages, party);
+            board._crew = new VoyageCrewPopup(board, board._kit, board._pages);
             board.ShowPage(Page.Sea);
             return board;
         }
@@ -195,10 +233,16 @@ namespace CosmicShore.UI
         /// <summary>Show <paramref name="page"/>. The voyage and Ark pages need an open voyage.</summary>
         public void ShowPage(Page page)
         {
-            if (page != Page.Sea && Open == null) page = Page.Sea;
+            // A locked voyage (no Set sail and not under way) stays on the HyperSea page: it shows but never opens.
+            if (page != Page.Sea && (Open == null || Open.Locked)) page = Page.Sea;
             bool changed = _page != page;
             _page = page;
             if (page != Page.Sea) _sea.ExitFull(instant: true);
+            // The voyage page borrows the live map (Frogma Rev 152 B); any other page gives it back to the table.
+            if (page != Page.Voyage) _sea.Reclaim();
+            // Its LB / RB step the stops, so the hub leaves the shoulders to it there.
+            if (page == Page.Voyage) HubShoulders.Claim(this);
+            else HubShoulders.Release(this);
             _sea.Root.gameObject.SetActive(page == Page.Sea);
             _brief.Root.gameObject.SetActive(page == Page.Voyage);
             _ark.Root.gameObject.SetActive(page == Page.Ark);
@@ -217,13 +261,46 @@ namespace CosmicShore.UI
         /// <summary>One step back: a picker open on the Ark page closes first.</summary>
         public void StepBack()
         {
+            if (CrewOpen)
+            {
+                _crew.Close();
+                return;
+            }
             if (_ark.PickerOpen)
             {
                 _ark.ClosePicker();
                 return;
             }
+            // Each page steps back to the one before it: Your Ark to The voyage, The voyage to the quay.
             if (_page > Page.Sea) ShowPage(_page - 1);
         }
+
+        /// <summary>Take the job (A) on the quay or the full screen: the open voyage goes to The voyage (02), whose call
+        /// to action goes on to Your Ark (Shombith, 2026-11-26: "not straight to the ark screen").</summary>
+        public void TakeJob() => ShowPage(Page.Voyage);
+
+        /// <summary>See every class (Y) on the quay: Vessels over the quay, on your seat of the open voyage.</summary>
+        public void BrowseVessels()
+        {
+            if (Open == null) return;
+            _ark.BrowseVessels(Open, _difficulty);
+        }
+
+        /// <summary>Open Every archetype over the quay (See every archetype) for your seat of the open voyage.</summary>
+        public void BrowseArchetypes()
+        {
+            if (Open == null) return;
+            _ark.BrowseArchetypes(Open, _difficulty);
+        }
+
+        /// <summary>The words the board's pages share.</summary>
+        internal VoyageLines Lines => _lines;
+
+        /// <summary>Open Crew recommends over the HyperSea page (Rev 113 Crew).</summary>
+        public void OpenCrew() => _crew.Open(_offers, LockSprite);
+
+        /// <summary>Open the picked voyage on the voyage page (Open voyage, or Open on the crew popup).</summary>
+        public void OpenPicked() => ShowPage(Page.Voyage);
 
         /// <summary>Take the window's map column (the map over its edge view, built by <see cref="VoyageJobsView"/>) into
         /// the HyperSea page's table.</summary>
@@ -243,7 +320,7 @@ namespace CosmicShore.UI
             _open = open >= 0 && open < _offers.Count ? open : -1;
             _pick = pick;
             var shown = Open;
-            // The difficulty is the pilot's until the crew picks another; a new voyage starts on its own.
+            // The difficulty is the pilot's recommendation; a friend following a host keeps the host's until another opens.
             string key = shown == null ? null : shown.Title + "|" + shown.Pilot;
             if (key != _difficultyFor)
             {
@@ -251,28 +328,87 @@ namespace CosmicShore.UI
                 _difficulty = shown?.Recommended ?? 5;
             }
             _sea.Show(_offers, _open, map, message);
+            if (CrewOpen) _crew.Show(_offers);
             if (_page != Page.Sea && shown == null) ShowPage(Page.Sea);
             else if (_page == Page.Voyage) _brief.Show(shown, _difficulty, replay: false);
             else if (_page == Page.Ark) _ark.Show(shown, _difficulty);
         }
 
+        /// <summary>
+        /// A friend's menu follows the host into its voyage (<see cref="CosmicShore.Gameplay.VoyageLobbyLink"/>; Shombith, 2026-11-21: "just like
+        /// arcade the client should be pulled inside that screen"): open the offer with the host's seat key, else this
+        /// board's offer of the same job template (a friend's board can send the same job somewhere else), on the host's
+        /// page at the host's difficulty. False when this board offers nothing like it.
+        /// </summary>
+        public bool Follow(string key, Page page, int difficulty)
+        {
+            int index = IndexOfKey(_offers, key);
+            if (index < 0) return false;
+            if (index != _open) Pick(index);
+            if (_open != index) return false;
+            HoldDifficulty(difficulty);
+            ShowPage(page);
+            return true;
+        }
+
+        /// <summary>The offer whose seat key is <paramref name="key"/>, else the first of the same job template (the key's
+        /// part before its first '|', <see cref="VoyageSeatRecord.JobKey"/>); -1 for none.</summary>
+        public static int IndexOfKey(IReadOnlyList<Offer> offers, string key)
+        {
+            if (offers == null || string.IsNullOrEmpty(key)) return -1;
+            for (int i = 0; i < offers.Count; i++)
+                if (offers[i] != null && offers[i].Key == key) return i;
+            int bar = key.IndexOf('|');
+            if (bar <= 0) return -1;
+            string template = key.Substring(0, bar + 1);
+            for (int i = 0; i < offers.Count; i++)
+                if (offers[i]?.Key != null && offers[i].Key.StartsWith(template, StringComparison.Ordinal)) return i;
+            return -1;
+        }
+
         /// <summary>Pick offer <paramref name="index"/> (a portrait, a crew card, a place on the map).</summary>
         public void Pick(int index) => _pick?.Invoke(index);
 
-        /// <summary>The crew picked another difficulty for the open voyage (1-9).</summary>
-        public void SetDifficulty(int difficulty)
+        /// <summary>Sail the open voyage at the host's difficulty (1-9): a friend's board follows the host's, which is the
+        /// host's recommendation. Nobody picks one.</summary>
+        void HoldDifficulty(int difficulty)
         {
             _difficulty = VoyageDifficulty.Clamp(difficulty);
             if (_page == Page.Voyage) _brief.Show(Open, _difficulty, replay: false);
             _sea.Redraw();
         }
 
-        /// <summary>Set sail with the open voyage at the picked difficulty.</summary>
+        /// <summary>Set sail with the open voyage at its recommended difficulty.</summary>
         public void SetSail()
         {
             var open = Open;
             if (open?.SetSail == null) return;
             _ark.RememberSeat();
+            open.SetSail(_difficulty);
+        }
+
+        /// <summary>
+        /// The squad "Fly with squad" sails <paramref name="offer"/> with: the Ark's active squad (Your Ark builds it), or
+        /// null when it cannot: no voyage picked, the voyage cannot sail (locked or under way), no squad, or the player is a
+        /// friend in someone else's lobby (the host sails for them).
+        /// </summary>
+        public static SavedSquad FlyWithSquadOf(Offer offer)
+        {
+            if (offer?.SetSail == null || string.IsNullOrEmpty(offer.Key) || VoyageLaunch.IsPartyGuest) return null;
+            return VoyageSeats.Active;
+        }
+
+        /// <summary>
+        /// Fly with squad (Shombith, 2026-11-29, Milestone 3's first step: "voyages respect the Ark and its squads"): set
+        /// sail with the open voyage at once, its seats a copy of the Ark's active squad exactly as Your Ark built it. No
+        /// seat picking, and the line-up the voyage page remembers is left alone.
+        /// </summary>
+        public void FlyWithSquad()
+        {
+            var open = Open;
+            var squad = FlyWithSquadOf(open);
+            if (squad == null) return;
+            VoyageSeatRecord.Set(open.Key, SquadMembership.Copy(squad));
             open.SetSail(_difficulty);
         }
 
@@ -290,7 +426,13 @@ namespace CosmicShore.UI
         void Update()
         {
             float dt = Time.unscaledDeltaTime;
-            if (_page == Page.Sea) _sea.Tick(dt);
+            _crew.Tick(dt);
+            if (_page == Page.Sea)
+            {
+                _sea.Tick(dt);
+                // Vessels opened from the quay (See every class) still fits and takes the shoulders.
+                _ark.TickOverlays(dt);
+            }
             else if (_page == Page.Voyage) _brief.Tick(dt);
             else _ark.Tick(dt);
             StepRise(dt);
@@ -338,17 +480,25 @@ namespace CosmicShore.UI
             _riseT = 1f;
         }
 
+        void OnEnable()
+        {
+            if (_page == Page.Voyage) HubShoulders.Claim(this);
+        }
+
         void OnDisable()
         {
             // The window closed: a full-screen map comes home at once, and a picker closes.
             if (_sea != null) _sea.ExitFull(instant: true);
             if (_ark != null && _ark.PickerOpen) _ark.ClosePicker();
+            if (CrewOpen) _crew.Close();
+            HubShoulders.Release(this);
         }
 
         void OnDestroy()
         {
             _sea?.Dispose();
             _ark?.Dispose();
+            _crew?.Dispose();
         }
 
         internal void RaiseScreenChanged() => ScreenChanged?.Invoke();

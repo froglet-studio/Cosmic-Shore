@@ -37,6 +37,116 @@ every gap but the last, and one long drop to finish. Every pilot flies the same 
 | Compile harnesses | `Tools/Build/waystation_tower_harness/` (towers; `run_tests.sh` runs the shipped `WaystationTowerTests` and `WaystationHopPlanTests` without Unity), `Tools/Build/waystation_harness/` (clusters) |
 | Generator | `Tools/Build/author_waystation_assets.py` (`--check`; it also retires the prototype's assets and registrations) |
 
+## Fun pass (2026-12-01, elemental loop step 1, on paper, on the current Time kit)
+
+Yash, 2026-12-01: the Tiger Moth's Time kit and this game stay as they are for now; the redesign Garrett flagged on
+2026-11-18 is about fitting the vessel into Regatta and is his. So this pass scores what stands and changes nothing.
+
+Scored on the six dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`. The row of 2026-11-11
+(`Docs/Studios/TIGER_MOTH_TIME.md` section 6) re-read against what has happened since: the AI was trained
+(2026-11-17, 29% less time), the garden ruins and the AI's way round them landed (2026-11-24/25), and three I4 races
+were run in the editor, all finished by the AI (214, 245 and 226 s).
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| Lantern Towers (est. 2026-11-11) | 9 | 8 | 8 | 6 | 4 | 4 | **6.5** | 4 Rivals / Fairness |
+| Today (est. 2026-12-01) | 9 | 8 | 8 | 6 | 5 | 4 | **6.7** | 4 Fairness |
+
+- **The abilities and the game together.** Time on the Tiger Moth is the Drop: hold to fall through everything,
+  let go to land, and the recharge is paid by distance. The course asks for exactly that, hop by hop: every tower
+  hop is a hold whose depth the lanterns show, and Time's dial (the recharge) is what a tight hop prices. Verb 9
+  stands; it is the best-fitted of this hull's four games.
+- **Rivals 4 to 5.** The trained AI finishes on every rung and reads the same lanterns. It is still slow against the
+  model of a person who reads them (below), so a good pilot races the clock more than the bots.
+- **The lowest floor is Fairness, and it is race length.** Against the 90 s target (`Docs/ARCADE_MATCH_LENGTH.md`):
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | A lantern reader (the offline sweep) | 59 s | 86 s | 105 s | 127 s |
+  | The trained AI (headless, seeds 3-4) | 151 / 130 s | 191 / 159 s | 190 / 210 s | 259 / 323 s |
+  | The AI in the editor | | | | 214 / 245 / 226 s |
+
+  I3 and I4 run long even for the model's reader, a missed ring still costs a loop of about 8 s, and from I2 a tight
+  hop adds a way to miss.
+- **The environment lever, named and not pulled:** one cluster fewer at I3 and I4 (5 to 4). By proportion that is
+  about 84 s and 102 s for a reader. It is one number a rung in `WaystationCourseSource.ClusterTarget`, with the
+  same number in `Tools/Build/race_course_source_harness/Driver.cs` and the sweep. Not applied: this doc records the
+  cluster count as Garrett's call, the AI was trained on five clusters, and Yash's decision above keeps the game as
+  it is. Nothing in the kit needs to change for it.
+- **The numbers' standing.** The reader's times are **modelled** (`waystation_tower_course.py --sweep`); the AI's
+  headless times are **measured** (seeds 3-4, two races a rung); the editor times are **measured**, I4 only, three
+  races on three different courses. No person's race on the Lantern Towers course is recorded: Caleb's two I1 races
+  (245 s and 205 s, 2026-10-20/21) were on the older clusters-only course.
+- **What to measure in the flight:** your finish time on each rung against the reader's 59 / 86 / 105 / 127 s; rings
+  missed and loops flown (each loop is about 8 s); how many hops you landed Deep (the lanterns light in your
+  colour); and how far behind the first AI finishes. A person's time at I3 and I4 is the number the cluster lever
+  waits on.
+- **For the person who flies it:** I2 is the fun rung (the lanterns' lengths start to matter there). The owed
+  checks are the sections "Waystation's Lantern Towers" and "Waystation: garden ruins at I4" of
+  `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+## Garden ruins (I4, 2026-11-24)
+
+Yash asked for the environment update Spearline got (`SPEARLINE.md` §2a): the ruins of old flora gardens round the
+racing line on the hardest rung. Decoration only: plain prisms with the game's own rules. Nothing reads or writes a
+vessel, and I1-I3 are unchanged.
+
+**The generator is Spearline's, called and not copied.** `WaystationRuins.Lay` (pure) calls `SpearlineRuins.Lay` with
+Spearline's own numbers: a 60 u clear lane, nothing within 120 u of a gate, only on legs of 380 u or more, the seven
+kinds (pergola, flower head, vines, wall with a doorway, tunnel, 3D maze, turning wheel at 25 deg/s). Three things are
+Waystation's own, in `Waystation/WaystationRuins.cs`:
+
+- **The racing line.** A tower ring is not flown to. The pilot cruises level to the press point and falls along the
+  ring's axis. `RacingLine` states that as gates: the press point twice (once on the arriving heading, once on the fall
+  line), then the ring. Both tower legs are then straight, so the clear lane lies where the hull goes, and every press
+  point gets the 120 u margin a ring has.
+- **The towers.** No ruin prism stands within 14 u (`WallClear`) of a wall tile or a lantern segment, and a wheel
+  turns only where its whole sweep is clear of them. On the ten test seeds the lane and the margins already keep every
+  ruin off the towers, so this filter removes nothing there; it is a guard for other seeds.
+- **Which legs.** The generator lays the first legs it meets, which on a chain is all at the start. Waystation lays
+  every leg with room and keeps at most seven, each kind once, the longest leg (the long last drop) first, then the
+  legs farthest along the chain from those already picked. A ruin cut to under 12 prisms is dropped.
+
+**How many (measured, 20 seeds at I4, 5 clusters):** one to three ruins a course, 34 to 418 prisms, not Spearline's
+seven. A Drop Tower's legs are mostly shorter than 380 u (a course has 1 to 6 legs that long), so most ruins stand on
+the long last drop and on a tower's longer cruise legs. A wheel stood on 2 of the 20 seeds, on the long drop. More
+ruins would need a shorter minimum leg and gate margin in `SpearlineRuins`' settings; those are not changed here.
+
+**In the world** (`WaystationController.Ruins.cs`): every peer lays the ruins from the broadcast course in the walls'
+prism (`wallPrefab`), under the controller like the walls, before the walls. Each ruin is one domain colour,
+`ruinDomains` in turn (Jade, Ruby, Gold; empty = Blue), which reads apart from the Blue walls and lanterns. A wheel's
+prisms are posed every frame from the network clock. Ruins do not regrow and are released with the walls. The scene
+needs no new field: `ruinDomains` takes its default.
+
+**The drop gaps are straight (2026-11-25).** A gap of 700 u or more between two rings (`DropGap`, the controller's
+`aiFoldMinDistance`) is crossed by the Drop, a straight fall. The generator's lane between two rings is a curve that
+leaves and arrives along the rings' axes, so on such a gap the ruins stood on the chord the hull falls down. `RacingLine`
+now gives each end of a drop gap twice (radius 0, on the chord), and the lane there is the chord. This moved the ruins;
+the "how many" numbers above were measured before it and have not been measured again.
+
+**The AI and the ruins (2026-11-25, Yash: "AI is hitting prisms on the way a lot").** Measured in the editor before the
+fix (one I4 race, three Legendary bots, a sampler on every hull): the hulls struck a ruin twice and fell from 67 to
+23 u/s, both times 90 to 160 u off the straight line, after drifting while they lined the belly up. Inputs only, in
+`WaystationController.Ruins.cs` (`aiRuinClearance` 24 u, `aiRuinLookahead` 240 u; clearance 0 = off): a bot does not
+start or press a Drop while a ruin prism is within the clearance of its fall line (`RuinOnFallLine`), and with a ruin on
+the next 240 u of its way it steers at the first point of its leg's clear lane it can reach in a straight line, else
+round the prism (`WaystationRuins.TrySteerRound`, pure). A person's controls, the Drop and every vessel number are
+untouched; I1-I3 lay no ruins, so nothing there changes. After the fix, one I4 race in the editor: no hull came within
+12 u of a ruin prism, none was broken, the winner finished in 226 s (214 s and 245 s in the two races before it; each
+race is a different course, so the three times do not rank the fix).
+
+**Gates:** `WaystationRuinsTests` (11 tests: none below I4, one to seven ruins numbered along the chain, the lane, the
+straight tower legs and drop gaps, the ring and press-point margin, the walls and lanterns, a wheel's own prisms,
+purity, and three for the AI: the flown line is never blocked, what blocks a path, the steer-round target), run without
+Unity by `Tools/Build/waystation_tower_harness/run_tests.sh`; `--self-test` adds four negative controls that fire
+(the ring-to-ring line instead of the cruise and the fall, a drop gap left curved, a path check that sees nothing,
+ruins on every rung). The control "a kind standing twice" stopped firing when the ruins moved and was removed: no test
+seed now offers two legs of one kind, so that rule has no failing check.
+
+**Not done:** one race is not a measure of the AI's I4 times, and the hop miss recovery (600 u past a press point and
+round) was not seen crossing a ruin but is not ruled out. `author_waystation_assets.py --check` was not run (no Python
+on the machine this was written on); the generator needed no change.
+
 ## Lantern Towers (2026-11-11)
 
 **The problem it solves.** A Drop Tower hop was a timing test with one right answer per rung: hold for the window's
@@ -448,6 +558,42 @@ the fold's resolved reach, and lined up within `aiFoldAimDegrees` (12°) — eac
 pressing, and a bot that never presses flies the course exactly as it did before the drive existed.
 That is deliberate: pitch and yaw are dead for the fold's duration, so a bot that presses off-line
 lands off-line with no way to correct, and no amount of folding is worth one wrong jump.
+
+### The tower hop finishes (2026-11-17)
+
+The race judge (the real game code, headless) had the TigerMoth's AI finishing 0 of the 16 rungs (Easy to
+Legendary, I1-I4). The first tower hop never pressed. The trace showed two causes, both in this controller:
+
+- **The press was judged in two windows that never met.** It needed the belly within `aiHopBellyDegrees` (8) of
+  the drop line AND the hull over the ring within `aiHopLineShare` (0.45) of its radius. The bot's belly swung
+  through the line while the hull was 30-200 u off it, and the two were never true together. The press is now
+  judged where the FALL will cross the ring's plane: the line the belly points along, from where the hull is
+  (the drop follows the belly, `TigerMothDropMath.DropDirection`). It fires when that crossing is within 0.7 of
+  the radius, with the belly at most 20 degrees off as a cap. The hold is sized along the belly.
+- **The miss recovery turned back inside the turning circle.** `aiHopMissMargin` was 60 u past the press, which
+  is less than the hull's turn at 67 u/s. The bot reversed before it was round, so it looped over the ring
+  without ever flying the line level (I2 timed out at 16 of 27 rings). At 400 u it flies out, comes round and
+  returns on the line.
+
+After the change, all 16 rungs finish (seed 1). Legendary runs 160 / 188 / 414 / 345 s, Hard 177 / 259 / 289 /
+365 s, Medium 151 / 275 / 368 / 407 s and Easy 211 / 287 / 447 / 385 s. These are long against the other Time
+games (90-180 s), and that is the next problem for this game.
+
+### The trained AI (2026-11-17)
+
+`time_ai_search.py --hull TigerMoth` (run1, 2 generations of 6, seeds 1-2, I1-I4 plus I1 and I4 at a Time-10
+start) searched the hop and drop gates and the AI nose rate. The winner, now the defaults: `aiHopLineShare`
+0.85, `aiHopMissMargin` 600, `aiHopLookahead` 155, `aiDropAimDegrees` 6.6, and the TigerMoth's nose at 6.41/s
+(`aiNoseLead`, no lead). Confirmed on fresh seeds 3-4, the shipped AI against the trained one:
+
+| Rung | Before (s) | Trained (s) |
+|---|---|---|
+| I1 | 189 / 123 | 151 / 130 |
+| I2 | 232 / 213 | 191 / 159 |
+| I3 | 334 / 302 | 190 / 210 |
+| I4 | 389 / 493 | 259 / 323 |
+
+29% less time in all. I4 still runs past 200 s; that rung is the course's (the plates), not the drive's.
 
 ### `OnServerTick` — a seam added so the drive could not break the platform
 

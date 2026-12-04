@@ -69,6 +69,7 @@ MonoBehaviour:
   driftFullSlipDegrees: 35
   driftFullSpeed: 4
   driftRumble: 0.15
+  driftGShare: 0.1
   breathAngle: 0.1
   breathFrequency: 0.15
   vessels:
@@ -89,7 +90,8 @@ MonoBehaviour:
     weight: 1
   - vessel: 3
     gForce: 0.85
-    weight: 0.42
+    weight: 0
+    noShake: 1
   - vessel: 5
     gForce: 0.85
     weight: 1.25

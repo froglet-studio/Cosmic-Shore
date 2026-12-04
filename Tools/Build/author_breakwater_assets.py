@@ -126,7 +126,7 @@ folded_blocks: "list[tuple[str, str, str]]" = []
 
 
 def emit(rel: str, content: str):
-    files[rel] = content
+    files[rel] = aml.card_short_line(rel, content)  # the card's short line, card_short_lines.json
 
 
 def read(rel: str) -> str:
@@ -681,7 +681,7 @@ emit("Assets/_SO_Assets/Games/ArcadeGameBreakwater.asset",
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Sparrow']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

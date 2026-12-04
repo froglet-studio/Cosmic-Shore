@@ -344,10 +344,10 @@ namespace CosmicShore.Data
         // itself moves on without it (Garrett, 2026-10-26). See _Scripts/Controller/Arcade/TandavaSevering/TANDAVA_SEVERING.md.
         TandavaSevering = 70,
 
-        // BurrowRun (71): the Meerkat's TIME race - Warpline's shape (a lapped gate circuit on the shared HeadlongCircuit
-        // solver, Slingshot's cut) with eight rings a lap, two laps: the Vessel Studio's Meerkat race. The Meerkat digs its
-        // own way - bend the reticle with the right stick, RT dives you through the tunnel it forms, out the far end with
-        // the speed you went in with. See _Scripts/Controller/Arcade/BURROWRUN.md.
+        // BurrowRun (71): the Jewel Wasp's TIME race - Warpline's shape (a lapped gate circuit on the shared HeadlongCircuit
+        // solver, Slingshot's cut) with eight rings a lap, two laps. Built as the Meerkat's race (the Vessel Studio's
+        // Meerkat race) and re-seated on the Jewel Wasp on 2026-11-22 (Yash: the Meerkat keeps one Time game, Warpline).
+        // See _Scripts/Controller/Arcade/BURROWRUN.md.
         BurrowRun = 71,
 
         // ScarabRally (72): the Scarab's TIME race - Switchback's walk (an open chain of rings flown in order,
@@ -594,6 +594,12 @@ namespace CosmicShore.Data
         // prisms and hold RT: its suction pulls them in (Space widens the reach; every shield is food to a possessed
         // creature). Most prisms taken off the board when the clock runs out wins. 127, the roster's (rows 36-37).
         Gorge = 127,
+
+        // The Squirrel's MASS-SPACE game (TREELINE.md): a timed team race on the volume books. Avenues of neutral prisms
+        // stand in the cell; fly an avenue's bore and the skimmer steals every rail, lay Boost Rings for mass of your
+        // own. A pilot scores the volume they added to their domain plus the volume they took from the others. 128 was
+        // the highest id + 1 on every branch on 2026-12-01 (244 refs scanned).
+        Treeline = 128,
 
         // The Grizzly's CHARGE game (STANDOFF.md): square posts of prism tiles stand on a sphere round an open centre.
         // A trigger bomb that touches a rival hull freezes on it; pull and release again to blow it. Every rival a blast

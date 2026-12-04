@@ -50,14 +50,17 @@ TOY = "Assets/Resources/Voyages/Voyage.asset"
 TOYBOX = "Assets/Resources/Toybox.asset"
 ARKWAY_SETTINGS_META = "Assets/_SO_Assets/Toys/Wander_WithArk.asset.meta"
 ARK_ESCORT_META = "Assets/_SO_Assets/Toys/ArkEscort.asset.meta"
+# The Missions cell rules (Frenzy on one domain, the fauna cadence, the nucleus read; Garrett, 2026-12-01): a reference the
+# generator writes from the asset's own meta, as it does withArk.
+CELL_RULES_META = "Assets/_SO_Assets/Toys/MissionCellRules.asset.meta"
 ENUMS_CS = "Assets/_Scripts/Data/Voyages/VoyageEnums.cs"
 DOMAINS_CS = "Assets/_Scripts/Data/Enums/Domains.cs"
 ELEMENT_CS = "Assets/_Scripts/Data/Enums/Element.cs"
 
 # Every line the voyage HUD and the Voyage window show (VoyageLines in VoyageContentSO.cs). A missing key is a typo.
 LINES_FIELDS = [
-    "VoyageName", "Depart", "Arrived", "Vaults", "Wreck", "Hold", "HoldProgress", "Done", "Failed", "Stowed", "Extracted",
-    "ArkLost", "NoWork", "Following", "ChooseNext",
+    "VoyageName", "Depart", "Arrived", "Vaults", "Wreck", "Hold", "HoldProgress", "Done", "Failed", "WaypointSaved", "WaypointResumed", "Stowed", "Extracted",
+    "ArkLost", "NoWork", "Following", "FollowerArkLost", "EscortHoldFallen", "EscortHoldThrough", "GuestStays", "ChooseNext",
     "Lair", "Hoard", "Nursery", "Derelict", "Pen", "Shrine", "KaijuHere", "HostileWater", "RivalHere", "RivalOpened",
     "Charted", "Relic", "Delivered", "Convoy", "ProgressStow", "ProgressHold", "ProgressGather", "ProgressCull",
     "ProgressLay", "ProgressRaze", "ProgressObserve", "ProgressMeet",
@@ -88,8 +91,65 @@ LINES_FIELDS = [
     "BoardKicker", "BoardKickerAlone", "BoardStats", "BoardStepBack", "BoardStepOn", "BoardZoomIn", "BoardZoomOut", "BoardConfigure", "BoardConfigureKey", "BoardBack", "BoardBackKey", "BoardSavePreset", "BoardSavePresetKey", "BoardHangarNote", "BoardPresetWho", "BoardSwapsWith", "SlabChip", "SlabSagaPart", "SlabSagaKicker", "SlabSagaForm", "SlabQuestsKicker", "SlabQuestsName", "SlabQuestsProgress", "SlabQuestKicker", "SlabQuestClaimed", "SlabQuestReady", "SlabQuestNext", "SlabQuestLocked", "SlabQuestClaim", "SlabQuestPlay", "SlabEpisodesKicker", "SlabEpisodesName", "SlabEpisodesSoon", "SlabEpisodesLine", "SlabEpisodesFace", "SlabEpisodesBack", "SlabEpisodesBackKey", "SlabSagaLockedKicker", "SlabSagaLockedLine", "SlabSagaLockedFace",
     "QuestsTitle", "QuestsBack", "QuestsBackKey", "QuestsReady", "QuestsOpen", "QuestsTier3", "QuestsTier4", "QuestsTierFeature", "QuestsGoalDone", "QuestsGoalNext", "QuestsClaimStep", "QuestsClaimUnlocks", "QuestsClaimReady", "QuestsRewardKicker", "QuestsRewardKickerYours", "QuestsRewardKind", "QuestsRewardYours", "QuestsRewardReady", "QuestsRewardLater", "QuestsDomainJade", "QuestsDomainRuby", "QuestsDomainGold", "QuestsDomainBlue", "QuestsAlsoOpens", "QuestsOpened", "QuestsPlayNote",
     "StripSagaKicker", "StripSagaName", "StripEpisodesKicker", "StripEpisodesName", "StripSoon", "StripNotOpen",
-    "StepSea", "StepVoyage", "StepArk", "PageBack", "PageBackKey", "SeaFullScreen", "SeaFullScreenBack", "SeaCrew", "SeaCrewHide", "SeaTierWidth", "SeaOpenVoyage", "SeaOfferKicker", "SeaOfferPay", "SeaCrewRecommends", "SeaCrewDrawer", "BriefKicker", "BriefStats", "BriefDifficulty", "BriefRecommended", "BriefRewards", "BriefCrystals", "BriefCrystalsBy", "BriefStanding", "BriefStandingBy", "BriefRole", "BriefStop", "BriefReady", "ArkLobby", "ArkLobbyWith", "ArkSquadHead", "ArkSquadLine", "ArkSquadLineLobby", "ArkYou", "ArkWingmate", "ArkInLobby", "ArkFriendLine", "ArkArtifact", "ArkFlySquad", "ArkFlySquadKey", "ArkBackToLobby", "ArkVoyageLine", "ArkSeatAiShort", "ArkSquadSeparator", "ArkNoSquad", "ArkAiFor", "ArkAiLine", "PickTitle", "PickTitleSeat", "PickKits", "PickKitVoyage", "PickKitLast", "PickKitWho", "PickSees", "PickSeesAll", "PickSeesCrystals", "PickSeesPrisms", "PickSeesLife", "PickSeesVessels", "PickSeesPaths", "PickCount", "PickForVoyage", "PickNote", "PickClose", "KindCourier", "KindHunt", "KindSalvage", "KindDefence", "KindSurvey", "KindHarvest", "KindStudy", "KindRescue", "KindLiberate", "KindBuild", "KindLift", "KindBounty", "KindRite", "KindParley", "KindRaid", "KindTend", "KindExhibition", "KindConvoy", "KindCull", "KindHome", "KindEscort",
+    "StepSea", "StepVoyage", "StepArk", "PageBack", "PageBackKey", "SeaFullScreen", "SeaFullScreenBack", "SeaCrew", "SeaCrewHide", "SeaTierWidth", "SeaOpenVoyage", "SeaOfferKicker", "SeaOfferPay", "SeaCrewRecommends", "SeaCrewDrawer", "BriefKicker", "BriefStats", "BriefDifficulty", "BriefRecommended", "BriefRewards", "BriefCrystals", "BriefCrystalsBy", "BriefStanding", "BriefStandingBy", "BriefRole", "BriefStop", "BriefReady", "ArkLobby", "ArkLobbyWith", "ArkSquadHead", "ArkSquadLine", "ArkSquadLineLobby", "ArkYou", "ArkWingmate", "ArkInLobby", "ArkFriendLine", "ArkArtifact", "ArkFlySquad", "ArkFlySquadKey", "ArkBackToLobby", "ArkVoyageLine", "ArkSeatAiShort", "ArkSquadSeparator", "ArkNoSquad", "ArkAiFor", "ArkAiLine", "PickTitle", "PickTitleSeat", "PickKits", "PickKitVoyage", "PickKitLast", "PickKitWho", "PickSees", "PickSeesAll", "PickSeesCrystals", "PickSeesPrisms", "PickSeesLife", "PickSeesVessels", "PickSeesPaths", "PickCount", "PickForVoyage", "PickNote", "PickClose", "SeaOpenNow", "SeaCrewButton", "SeaCrewKey", "SeaLockedLine", "CrewTitle", "CrewLine", "CrewAll", "CrewLeftOut", "CrewOpenNow", "CrewVoyages", "CrewLocked", "CrewOpen", "CrewStops", "CrewLockedPress", "CrewArk", "CrewArkAsks", "CrewAsks", "CrewQuote", "CrewWorlds", "CrewRewards", "CrewTake", "CrewInstead", "CrewInsteadKey", "FactionNone", "FactionMerchant", "FactionHunter", "FactionAristocrat", "FactionPirate", "FactionBountyHunter", "FactionExplorer", "FactionActivist", "FactionThief", "FactionGatherer", "FactionContractor", "FactionSport", "FactionResearcher", "FactionPreservationist", "FactionFirstResponder", "FactionPriest", "FactionDiplomat", "ArkLobbyLine", "ArkFlies", "ArkInvite", "ArkChangeWingmate", "ArkFillSquad", "ArkFillKey", "ArkFillNone", "ArkSailAs", "ArkLobbyLineGuest", "ArkHostSails", "ArkDomainHead", "ArkDomainHeadGuest", "ArkDomainJade", "ArkDomainRuby", "ArkDomainGold", "ArkDomainVotes", "ArkChangeSeat", "ArkChangeSeatKey", "PickSavedHere", "PickSeatNow", "PickSeatLine", "PickSaved", "PickSavedSeat", "PickWordVessel", "PickWordPilot", "PickWordElement", "PickWordArtifact", "KindCourier", "KindHunt", "KindSalvage", "KindDefence", "KindSurvey", "KindHarvest", "KindStudy", "KindRescue", "KindLiberate", "KindBuild", "KindLift", "KindBounty", "KindRite", "KindParley", "KindRaid", "KindTend", "KindExhibition", "KindConvoy", "KindCull", "KindHome", "KindEscort",
 ]
+
+# The Milestone 2 run screens (Frogma Rev 134 / Rev 137): pause chart, detour vote, rival plate, feed, awards.
+LINES_FIELDS += [
+    "PauseKicker", "PauseCount", "PauseGoal", "PauseWhere", "PauseWhereCalm", "PauseResume", "PauseResumeKey", "PauseSettings", "PauseLeave", "PauseLeaveParty", "PauseParty", "ChartYou", "ChartYouNext", "ChartStop", "ChartTimer", "ChartWreck", "ChartBloom", "ChartDistress", "ChartPredators", "ChartRivalCrew", "ChartRivalArk", "ChartRunaway", "ChartRivalArkLine", "ChartRunawayLine", "ChartRivalRacing", "ChartRivalAttacking", "ChartRivalRouted", "ChartRivalBroken", "ChartLegendArk", "ChartLegendEvent", "ChartLegendRival", "ChartLegendSquad", "ChartSquadYou", "ChartSquadFriend", "ChartSquadWingmate", "SeaDifficulty", "ToastCoreAnchor", "ToastCoreAnchorSub", "ToastCoreYours", "ToastCoreYoursSub", "ToastCoreWave", "ToastCoreWaveSub", "ToastCoreRetake", "ToastCoreRetakeSub", "ToastCoreTurning", "ToastCoreTurningSub", "ObjectiveCoreGoal", "ObjectiveCoreFigure", "ObjectiveCoreReach", "ObjectiveCoreBuild", "ObjectiveCoreYours", "ObjectiveCoreTurning", "ScoreCoreTitle", "ScoreCoreLostTitle", "ScoreCoreStats", "ScoreVentureCore", "ToastRivalEscaped", "ToastRivalEscapedSub", "ToastRivalTurnBack", "ToastRivalTurnBackSub", "ObjectiveBountyGoal", "ObjectiveBountyReach", "ObjectiveBountyRunaway", "ObjectiveBountyArk", "ObjectiveBountyOpen", "ObjectiveBountyFigure", "ObjectiveBountyArkFigure", "ScoreBountyTitle", "ScoreBountyLostTitle", "ScoreBountyStats", "ScoreBountyRouted", "ScoreBountyBroken", "ScoreBountyEscaped", "ScoreVentureBounty", "SidePort", "SideStarboard", "VerbArrive", "VerbStow", "VerbHold", "VerbGather", "VerbCull", "VerbLay", "VerbRaze", "VerbObserve", "VerbMeet", "VoteAsker", "VoteAskerYours", "VoteAskerFriend", "VoteAskerWingmate", "VoteQuoteWreck", "VoteQuoteBloom", "VoteQuoteDistress", "VoteQuotePredators", "VoteQuoteRival", "VoteQuoteSolo", "VoteCost", "VoteGainWreck", "VoteGainBloom", "VoteGainDistress", "VoteGainPredators", "VoteGainRival", "VoteDetour", "VotePressOn", "VoteDetourWord", "VotePressOnWord", "VoteNoBallot", "VoteBallotHost", "VoteRuleParty", "VoteRuleSolo", "VoteEndChosen", "VoteEndTie", "VoteEndNoPress", "RivalTemper", "TemperCareful", "TemperBold", "TemperGreedy", "RivalHold", "RivalCarrying", "RivalHull", "RivalHullValue", "RivalGuarding", "RivalSilenced", "RivalSilencedFor", "RivalRunning", "RivalTurningBack", "RivalNoteArk", "RivalNoteArkOpen", "RivalNoteBroken", "RivalNoteRunaway", "RivalNoteRunawayPart", "RivalNoteRouted", "ToastCellNamed", "ToastCellNamedSub", "ToastCellNamedSubCalm", "ToastEventNext", "ToastEventNextSub", "ToastDetour", "ToastDetourSub", "ToastJoins", "ToastJoinsSub", "ToastRivalHere", "ToastRivalHereSub", "ToastRivalAttack", "ToastRivalAttackSub", "ToastRivalArk", "ToastRivalArkSub", "ToastRivalOpen", "ToastRivalOpenSub", "ToastRivalBurst", "ToastRivalBurstSub", "ToastRunaway", "ToastRunawaySub", "ToastRout", "ToastRoutSub", "AwardsKicker", "AwardsTitleDone", "AwardsTitleMissed", "AwardsYou", "AwardsSeat", "AwardsPay", "AwardTopSalvager", "AwardTopSalvagerLine", "AwardWall", "AwardWallLine", "AwardRivalBreaker", "AwardRivalBreakerLine", "AwardHunter", "AwardHunterLine", "AwardCrew", "AwardCrewLine", "AwardsLostKicker", "AwardsLostTitle", "AwardsLostLine",
+]
+
+# Crystal Run (Docs/Voyages/CRYSTAL_RUN.md): the objective box, the toasts and the end-of-voyage scoreboard.
+LINES_FIELDS += [
+    "ObjectiveRaidKicker", "ObjectiveVoyageKicker", "ObjectiveRaidGoal", "ObjectiveCrystals", "ObjectiveCount", "ObjectiveElement",
+    "ObjectiveElementSeparator", "ObjectiveHull", "ObjectiveBreach", "ObjectiveCell", "ObjectiveCalm", "ObjectiveHostile",
+    "ObjectiveGoalMet", "ObjectiveHomeKicker", "ObjectiveHomeGoal", "ObjectiveAtStake",
+    "ToastCellCalm", "ToastCellHostile", "ToastFinalCell", "ToastGoalReached",
+    "ScoreKickerDone", "ScoreKickerFailed", "ScoreKickerLost", "ScoreKickerDocked", "ScoreRaidTitle", "ScoreRaidStats", "ScoreVoyageStats",
+    "ScoreEscortTitle", "ScoreEscortStats", "ScoreEscortVoyageStats", "ScoreLostTitle", "ScoreDockedTitle", "ScoreDockedStats", "ScoreHull",
+    "ScoreHullValue", "ScoreColSeat", "ScoreColCrystals", "ScoreColKills", "ScoreRowSeat", "ScoreRowYou", "ScoreRewards",
+    "ScoreStolen", "ScoreStolenBy", "ScoreStolenSeparator", "ScorePay", "ScoreEscortPay", "ScoreRewardValue",
+    "ScoreAtStake", "ScoreBanked", "ScoreFinish", "ScoreFinishLine", "ScoreVenture", "ScoreVentureRaid",
+    "ScoreVentureEscort", "ScoreDone", "ScoreDoneLine", "ScoreHostChooses", "ScoreKeepFlying", "ScoreFinishKey", "ScoreVentureKey",
+    "ToastCellHostileSub", "ToastCellCalmSub", "ToastSetOff", "ToastSetOffSub", "ToastHome",
+    "ToastHomeSub", "ObjectiveDestinationTag", "ObjectiveCalmTag", "ObjectiveHostileTag", "ObjectiveCellName",
+    "ToastArkUnderAttack", "ToastArkUnderAttackSub", "ToastBreachClose", "ToastBreachCloseSub", "ObjectiveEscortKicker", "ObjectiveEscortGoal", "ObjectiveEscortGoalNoBreach", "ObjectiveArkBound", "ObjectiveArkInside", "ObjectiveActionAssault", "ObjectiveActionIncoming", "ObjectiveActionUnderAttack", "ObjectiveActionHealing", "ObjectiveEscortHostile", "ObjectiveEscortCalm", "ObjectiveStripEscort", "ObjectiveStripHull", "ObjectiveStripPlace", "ObjectiveStripHostile", "ObjectiveStripCalm", "ObjectiveStripElement", "ScoreColGuarded", "ScoreColScore", "ScoreTryAgain", "ScoreTryAgainLine",
+    "ToastAnchored", "ToastAnchoredSub", "ToastAnchorClosing", "ToastAnchorClosingSub", "ToastWeighed", "ToastBanked", "ToastBankedSub", "ToastCrystal", "ToastCrystalCarrySub", "ToastSpilled", "ToastSpilledSub", "ObjectiveStripAnchor", "ObjectiveStripCarried", "ToastGoalReachedSub", "PauseCompleteAndSail", "ObjectiveStripComplete", "ObjectiveStripArkHull", "ObjectiveRailLabel", "ObjectiveStripLeaking", "PlateCount", "PlateGoal", "PlateAboard", "PlateHull", "PlateHullTag", "PlateCarried", "PlateSails", "PlateUnderAttack", "PlateLeaking", "PlateAssault", "PlateIncoming", "PlateGoalMet", "PlateHome", "PlatePlace", "ChipCount", "ChipCarried", "ChipHull", "ChipClock", "ToastHullLeaking", "ToastHullLeakingSub", "ToastRaiders", "ToastRaidersSub", "ToastKaiju", "ToastKaijuSub", "PilotBriefTitle", "PilotBrief", "ScoreQuoteMet", "ScoreQuoteMissed", "ScoreQuoteDocked", "ScoreQuoteLost", "ToastGoalMissed", "ToastGoalMissedSub", "ScoreRetryRaid", "ToastStray", "ToastStraySub", "ToastStrayCarrySub", "ToastRecalled", "ToastRecalledSub", "ToastRecalledLostSub", "ScoreFinishHere", "ScoreFinishHereLine", "ScoreFinishHereKey", "ScoreSailHome", "ScoreSailHomeLine",
+]
+
+# The Heist and the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md; Shombith 2026-11-29): toasts, objective box, end board.
+LINES_FIELDS += [
+    "ToastHeistArk", "ToastHeistArkSub", "ToastHeistTaken", "ToastHeistTakenSub", "ToastHeistDropped", "ToastHeistDroppedSub", "ToastHeistReturned", "ToastHeistReturnedSub", "ToastHeistBanked", "ToastHeistBankedSub", "ToastHeistEscaped", "ToastHeistEscapedSub", "ObjectiveHeistGoal", "ObjectiveHeistReach", "ObjectiveHeistGuarded", "ObjectiveHeistCarried", "ObjectiveHeistCarriedYou", "ObjectiveHeistLoose", "ObjectiveHeistFigure", "ObjectiveHeistFigureOut", "ScoreHeistTitle", "ScoreHeistLostTitle", "ScoreHeistStats", "ScoreVentureHeist", "ToastLeviathanWakes", "ToastLeviathanWakesSub", "ToastLeviathanGrows", "ToastLeviathanGrowsSub", "ToastLeviathanCornered", "ToastLeviathanCorneredSub", "ToastLeviathanFelled", "ToastLeviathanFelledSub", "ToastLeviathanEscaped", "ToastLeviathanEscapedSub", "ObjectiveLeviathanGoal", "ObjectiveLeviathanWaking", "ObjectiveLeviathanLured", "ObjectiveLeviathanHull", "ObjectiveLeviathanCornered", "ObjectiveLeviathanFigure", "ScoreLeviathanTitle", "ScoreLeviathanLostTitle", "ScoreLeviathanStats", "ScoreVentureLeviathan",
+]
+
+# The Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30): start panel, toasts, pause orders, objective box, end board.
+LINES_FIELDS += [
+    "KindRace", "RaceArkJade", "RaceArkRuby", "RaceArkGold", "RaceRouteThicket", "RaceRouteBadlands", "RaceRouteKaiju", "RaceCellStop", "RaceCellStopLine", "RaceCellChoice", "RaceCellChoiceLine", "RaceReady", "RaceReadyKey", "RaceReadyWaiting", "RaceGo", "RaceReadyHint", "RaceBoardKicker", "RaceBoardYou", "RaceBoardHold", "RaceBoardHull", "RaceBoardHeld", "RaceBoardRunIn", "RaceBoardLeg", "RaceBoardStop", "RaceBoardAnchored", "RaceBoardIn", "RaceBoardOut", "ToastRaceLeg", "ToastRaceThicketSub", "ToastRaceBadlandsSub", "ToastRaceKaijuSub", "ToastRaceStop", "ToastRaceStopSub", "ToastRaceSailOn", "ToastRaceSailOnSub", "ToastRaceHookwater", "ToastRaceHookwaterSub", "ToastRaceAnchored", "ToastRaceAnchoredSub", "PauseRaceStop", "PauseRaceStopCancel", "PauseRaceSailOn", "ToastRaceBank", "ToastRaceBankSub", "ToastRaceArkIn", "ToastRaceArkInSub", "ToastRaceArkOut", "ToastRaceArkOutSub", "ToastRaceHullLow", "ToastRaceHullLowSub", "ObjectiveRaceGoal", "ObjectiveRaceFigure", "ObjectiveRaceHeld", "ObjectiveRaceCount", "ObjectiveRaceRoute", "ObjectiveRaceStop", "ObjectiveRaceAnchored", "ObjectiveRaceBank", "ObjectiveRaceWaitBank", "ObjectiveRaceHull", "ScoreRaceTitle", "ScoreRaceLostTitle", "ScoreRaceOutTitle", "ScoreRaceNoneTitle", "ScoreRaceStats", "ScoreRaceStanding", "ScoreRaceStandingOut", "ScoreRaceStandingSeparator", "ScoreRaceFinish", "ScoreRaceFinishLine", "ScoreRaceAgain", "ScoreRaceAgainLine",
+]
+
+# Crystal Run's job keys (JobTemplate in VoyageContent.cs): an always-offered job counted from the moment the Ark sails.
+def crystal_run_fields(j):
+    return {"Always": bool(j.get("always", False)), "CountsUnderway": bool(j.get("countsUnderway", False)),
+            "Cells": int(j.get("cells", 0)), "VentureGoal": j.get("ventureGoal", 0), "VentureCells": int(j.get("ventureCells", 0)),
+            "GoalPerCell": j.get("goalPerCell", 0)}
+
+
+def crystal_run_errors(j):
+    errors = []
+    if int(j.get("cells", 0)) < 0 or int(j.get("ventureCells", 0)) < 0 or float(j.get("ventureGoal", 0)) < 0:
+        errors.append(f"{j['id']}: cells, ventureCells and ventureGoal are 0 or more")
+    if j.get("countsUnderway") and j.get("verb", "Arrive") != "Gather":
+        errors.append(f"{j['id']}: countsUnderway counts crystals, so its verb is Gather")
+    for key, kind in (("cellWorlds", str), ("cellAnchorSeconds", (int, float)), ("cellLife", (int, float))):
+        vals = j.get(key, [])
+        if not isinstance(vals, list) or any(isinstance(v, bool) or not isinstance(v, kind) for v in vals):
+            errors.append(f"{j['id']}: {key} must be a list, one entry per cell of the leg")
+        elif kind is not str and any(v < 0 for v in vals):
+            errors.append(f"{j['id']}: {key} entries are 0 or more")
+    if j.get("always") and j["id"] == "job.return":
+        errors.append("job.return is the way home, never an always-offered job")
+    return errors
+
 
 # The world's rates (VoyageWorldRules in VoyageContent.cs): spec key -> (C# field, kind). Every one is written.
 WORLD_FIELDS = [
@@ -133,6 +193,9 @@ TOY_COLORS = ("routeColor", "hereColor", "portColor", "vaultColor", "coreColor",
 TOKENS = {"from", "to", "about", "pilot", "rival", "n", "kaiju", "relic", "saga", "faction", "tier", "holder", "home",
           "count", "seconds", "done", "goal", "percent"}
 SEALED = ("VaultField", "Hoard")
+# A voyage type's own name is never a voyage's title (Docs/Voyages/MILESTONE_2.md section 2).
+TYPE_NAMES = {"salvage", "escort", "escort the ark", "bounty", "hold the core", "piracy", "crystal run", "heist", "leviathan",
+              "lure the leviathan", "race", "ark race"}
 PORTS = ("Port", "Harbour")
 
 
@@ -305,7 +368,7 @@ def validate(spec):
         jobs[j["id"]] = j
         if j["kind"] not in e["kinds"]:
             errors.append(f"{j['id']}: unknown kind {j['kind']}")
-        if j["faction"] not in e["fac"] or (j["faction"] == "None" and j["id"] != "job.return"):
+        if j["faction"] not in e["fac"] or (j["faction"] == "None" and j["id"] != "job.return" and not j.get("always")):
             errors.append(f"{j['id']}: unknown faction type {j['faction']}")
         if j["needs"] not in e["tags"]:
             errors.append(f"{j['id']}: unknown news tag {j['needs']}")
@@ -322,8 +385,14 @@ def validate(spec):
             errors.append(f"{j['id']}: {verb} needs a goal above 0")
         if not 0 <= float(j.get("hullFloor", 0)) <= 1:
             errors.append(f"{j['id']}: hullFloor must be 0 to 1")
+        if not 0 <= float(j.get("breachHull", 0)) <= 0.95:
+            errors.append(f"{j['id']}: breachHull must be 0 to 0.95")
+        cells = j.get("hostileCells", [])
+        if not isinstance(cells, list) or any(not isinstance(c, bool) for c in cells):
+            errors.append(f"{j['id']}: hostileCells must be a list of true/false, one per cell of the leg")
         if not 0 <= int(j.get("tier", 0)) <= 2:
             errors.append(f"{j['id']}: tier must be 0 to 2")
+        errors.extend(crystal_run_errors(j))
         for k in ("onSuccess", "onFail"):
             if j[k] and j[k] not in events:
                 errors.append(f"{j['id']}: {k} names unknown event {j[k]}")
@@ -487,6 +556,67 @@ def validate(spec):
     for key in ("cullRadius", "observeRadius", "rivalAbeam") + TOY_COLORS:
         if key not in toy:
             errors.append(f"toy.{key} is missing")
+
+    # The named voyages (Milestone 2): a type is a job template or the escort card; a voyage's name is its own, never a
+    # type's (Shombith 2026-11-24: "Bounty, salvage, piracy are voyage types they cannot be names").
+    job_ids = {j["id"] for j in spec["jobs"]}
+    voyage_ids = set()
+    for v in spec.get("voyages", []):
+        vid = v.get("id", "")
+        if not vid or vid in voyage_ids:
+            errors.append(f"voyage id {vid!r} is empty or used twice")
+        voyage_ids.add(vid)
+        if v.get("type") != "escort" and v.get("type") not in job_ids:
+            errors.append(f"voyage {vid}: type {v.get('type')} is no job and not 'escort'")
+        if v.get("type") == "job.return":
+            errors.append(f"voyage {vid}: the way home is never a named voyage")
+        if v.get("to") not in locs:
+            errors.append(f"voyage {vid}: unknown destination {v.get('to')}")
+        if v.get("from") and v["from"] not in locs:
+            errors.append(f"voyage {vid}: unknown start {v['from']}")
+        if v.get("from") and v.get("from") == v.get("to"):
+            errors.append(f"voyage {vid}: starts where it ends")
+        if v.get("type") == "escort" and not v.get("from"):
+            errors.append(f"voyage {vid}: an escort names where it sets out from")
+        if not 1 <= int(v.get("difficulty", 0)) <= 9:
+            errors.append(f"voyage {vid}: difficulty must be 1 to 9")
+        if not 1 <= int(v.get("cells", 0)) <= 6:
+            errors.append(f"voyage {vid}: cells must be 1 to 6")
+        name = v.get("name", "")
+        if not name.strip():
+            errors.append(f"voyage {vid}: no name")
+        elif name.strip().lower() in TYPE_NAMES:
+            errors.append(f"voyage {vid}: '{name}' is a voyage type, not a name")
+
+    # Each voyage type's giver: a crew pilot gives it, known faction types, and every type a named voyage sails has one
+    # (the archetypes it asks for are VoyageArchetypesSO's, Tools/Build/author_voyage_archetypes.py).
+    crew_ids = {p["pilot"] for p in spec["crew"]}
+    typed = set()
+    for t in spec.get("voyageTypes", []):
+        ty = t.get("type", "")
+        if ty in typed:
+            errors.append(f"voyage type {ty}: described twice")
+        typed.add(ty)
+        if ty != "escort" and ty not in job_ids:
+            errors.append(f"voyage type {ty}: no job and not 'escort'")
+        if t.get("giver") not in crew_ids:
+            errors.append(f"voyage type {ty}: giver {t.get('giver')} is no crew pilot")
+        sides = {}
+        for side in ("keen", "reluctant", "refuse"):
+            for f in t.get(side, []):
+                if f not in e["fac"] or f == "None":
+                    errors.append(f"voyage type {ty}: unknown faction type {f} in {side}")
+                if f in sides:
+                    errors.append(f"voyage type {ty}: {f} is both {sides[f]} and {side}")
+                sides[f] = side
+        for k in ("say", "lore"):
+            if not t.get(k, "").strip():
+                errors.append(f"voyage type {ty}: no {k}")
+    for v in spec.get("voyages", []):
+        if v.get("type") not in typed:
+            errors.append(f"voyage {v.get('id')}: its type {v.get('type')} has no giver")
+        text(f"voyage {vid}", name, tokens=False)
+        text(f"voyage {vid}", v.get("line", ""), tokens=False)
     return errors
 
 
@@ -530,6 +660,20 @@ def to_model(spec):
             "AvoidsOwnDomain": bool(j.get("avoidsOwnDomain", False)), "RivalsMayTake": bool(j.get("rivalsMayTake", True)),
             "ChronicleLine": j.get("chronicle", ""),
         })
+        # The leg's hostile cells and breach line (Milestone 1): written only when the job names them, so the jobs that
+        # do not keep their serialized shape (Unity reads an absent field as its default: no pattern, no breach line).
+        if j.get("hostileCells"):
+            m["Jobs"][-1]["HostileCells"] = [1 if c else 0 for c in j["hostileCells"]]
+        if float(j.get("breachHull", 0)) > 0:
+            m["Jobs"][-1]["BreachHull"] = j["breachHull"]
+        # The leg cell by cell (Shombith's storyboard, 2026-11-17): written only when the job names them.
+        if j.get("cellWorlds"):
+            m["Jobs"][-1]["CellWorlds"] = list(j["cellWorlds"])
+        if j.get("cellAnchorSeconds"):
+            m["Jobs"][-1]["CellAnchorSeconds"] = list(j["cellAnchorSeconds"])
+        if j.get("cellLife"):
+            m["Jobs"][-1]["CellLife"] = list(j["cellLife"])
+        m["Jobs"][-1].update(crystal_run_fields(j))
     for ev in spec["events"]:
         writes = []
         for w in ev["writes"]:
@@ -553,7 +697,7 @@ def to_model(spec):
         "Id": r["id"], "Name": r["name"], "Faction": e["fac"][r["faction"]], "Domain": e["domains"][r["domain"]],
         "Home": r["home"], "Strength": r.get("strength", 1), "Temper": e["tempers"][r.get("temper", "Careful")],
         "Hulls": list(r.get("hulls", [])), "Story": r.get("story", ""), "ArriveLine": r.get("arrive", ""),
-        "FallLine": r.get("fall", ""), "WinLine": r.get("win", ""),
+        "FallLine": r.get("fall", ""), "WinLine": r.get("win", ""), "ArkName": r.get("ark", ""),
     } for r in spec.get("rivals", [])]
     m["Sagas"] = [{
         "Id": s["id"], "Name": s.get("name", ""), "StartPort": s.get("startPort", ""), "StartTier": s.get("startTier", 0),
@@ -569,8 +713,20 @@ def to_model(spec):
     m["World"] = {field: (list(world[key]) if kind is list else world[key]) for key, field, kind in WORLD_FIELDS}
     kaiju = spec.get("kaiju", {})
     m["Kaiju"] = {field: (bool(kaiju[key]) if kind is bool else kaiju[key]) for key, field, kind in KAIJU_FIELDS}
+    # Who gives each voyage type and what it wants (Milestone 2, the Voyage Codex: the quay's givers).
+    m["VoyageTypes"] = [{"Type": t["type"], "Giver": t["giver"], "Say": t.get("say", ""), "Lore": t.get("lore", ""),
+                         "Keen": [e["fac"][f] for f in t.get("keen", [])],
+                         "Reluctant": [e["fac"][f] for f in t.get("reluctant", [])],
+                         "Refuse": [e["fac"][f] for f in t.get("refuse", [])],
+                         "OnBoard": bool(t.get("onBoard", False))}
+                        for t in spec.get("voyageTypes", [])]
     words = spec.get("words", {})
     m["Words"] = {field: words.get(key, "") for key, field in WORDS_FIELDS}
+    # The named voyages (Milestone 2, Docs/Voyages/MILESTONE_2.md section 2).
+    m["Voyages"] = [{"Id": v["id"], "Type": v["type"], "Name": v["name"], "From": v.get("from", ""), "To": v["to"],
+                     "Difficulty": int(v.get("difficulty", 2)), "Cells": int(v.get("cells", 1)), "Line": v.get("line", ""),
+                     "Rival": v.get("rival", "")}
+                    for v in spec.get("voyages", [])]
     return m
 
 
@@ -656,11 +812,16 @@ def emit_toy(spec):
             f"  withArk: {{fileID: 11400000, guid: {meta_guid(ARKWAY_SETTINGS_META)}, type: 2}}\n"
             f"  content: {{fileID: 11400000, guid: {guid_for('VoyageContent.asset')}, type: 2}}\n")
     out += current_ark_escort()
+    out += f"  cellRules: {{fileID: 11400000, guid: {meta_guid(CELL_RULES_META)}, type: 2}}\n"
     out += f"  seedElementLevel: {fnum(t['seedElementLevel'])}\n  wingmateLeash: {fnum(t['wingmateLeash'])}\n"
+    out += (f"  strayRadiusCells: {fnum(t.get('strayRadiusCells', 1.25))}\n"
+            f"  strayCountdownSeconds: {fnum(t.get('strayCountdownSeconds', 5))}\n")
     out += f"  findDistance: {fnum(t['findDistance'])}\n  vaultRadius: {fnum(t['vaultRadius'])}\n"
     out += f"  vaultPrisms: {int(t['vaultPrisms'])}\n  vaultPrismScale: {vec3(t['vaultPrismScale'])}\n"
     out += f"  vaultOpenShare: {fnum(t['vaultOpenShare'])}\n  holdRadius: {fnum(t['holdRadius'])}\n"
     out += f"  cullRadius: {fnum(t['cullRadius'])}\n  observeRadius: {fnum(t['observeRadius'])}\n  rivalAbeam: {fnum(t['rivalAbeam'])}\n"
+    out += (f"  escortCrystalsPerDifficulty: {int(t.get('escortCrystalsPerDifficulty', 30))}\n"
+            f"  escortRewardElement: {enums()['elements'][t.get('escortRewardElement', 'Omni')]}\n")
     for k in TOY_COLORS:
         out += f"  {k}: {color(t[k])}\n"
     return out
@@ -712,6 +873,10 @@ def drift(files):
             if not os.path.exists(os.path.join(ROOT, rel)) or read(rel) != text]
 
 
+def crystal_run(spec):
+    return next(j for j in spec["jobs"] if j.get("countsUnderway"))
+
+
 def self_test():
     failures = []
     spec = load(SPEC)
@@ -750,11 +915,23 @@ def self_test():
         "a verb with no goal": lambda s: next(j for j in s["jobs"] if j.get("verb") == "Gather").update(goal=0),
         "a hull floor past 1": lambda s: s["jobs"][2].update(hullFloor=2),
         "a tier past 2": lambda s: s["jobs"][2].update(tier=5),
+        "a crystal run that counts a verb other than Gather": lambda s: crystal_run(s).update(verb="Hold"),
+        "a crystal run of negative cells": lambda s: crystal_run(s).update(cells=-1),
+        "a factionless job that is not always offered": lambda s: crystal_run(s).update(always=False),
         "a crew type with no work": lambda s: [s["jobs"].remove(j) for j in list(s["jobs"]) if j["faction"] == "Sport"],
         "a news write with no line": lambda s: s["events"][0]["writes"][0].update(line=""),
         "a rival at an unknown home": lambda s: s["rivals"][0].update(home="loc.nowhere"),
         "a rival of strength 4": lambda s: s["rivals"][0].update(strength=4),
         "a rival with no hulls": lambda s: s["rivals"][0].update(hulls=[]),
+        "a voyage named for its type": lambda s: s["voyages"][0].update(name="Salvage"),
+        "a voyage of seven cells": lambda s: s["voyages"][0].update(cells=7),
+        "a voyage type given by a stranger": lambda s: s["voyageTypes"][0].update(giver="pilot.nobody"),
+        "a faction both keen and reluctant": lambda s: s["voyageTypes"][0].update(keen=["Pirate"], reluctant=["Pirate"]),
+        "a voyage type with no giver": lambda s: s["voyageTypes"].pop(0),
+        "a voyage at difficulty 10": lambda s: s["voyages"][0].update(difficulty=10),
+        "a voyage of an unknown type": lambda s: s["voyages"][0].update(type="job.nope"),
+        "a voyage to nowhere": lambda s: s["voyages"][0].update(to="loc.nowhere"),
+        "an escort from nowhere": lambda s: next(v for v in s["voyages"] if v["type"] == "escort").update(**{"from": ""}),
         "a rival with an unknown temper": lambda s: s["rivals"][0].update(temper="Sleepy"),
         "a saga chapter whose job is another type's work": lambda s: s["sagas"][0]["chapters"][0].update(job="job.courier.dispatch"),
         "a saga chapter opening an unknown chapter": lambda s: s["sagas"][0]["chapters"][0].update(opens="ch.nope"),
@@ -796,7 +973,7 @@ def self_test():
     # The twin is the model: every top-level C# field, enums as numbers, and it round-trips.
     twin = json.loads(emit_twin(spec))
     for field in ("Locations", "Lanes", "Crew", "Jobs", "Events", "Seeds", "SeedWrecks", "WreckLine", "WreckNewsLine",
-                  "Rivals", "Sagas", "World", "Kaiju", "Words"):
+                  "Rivals", "Sagas", "World", "Kaiju", "Words", "Voyages", "VoyageTypes"):
         if field not in twin:
             failures.append(f"the twin lacks {field}")
     if twin["Jobs"] and not isinstance(twin["Jobs"][0]["Verb"], int):

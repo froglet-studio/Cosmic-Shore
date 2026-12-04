@@ -318,6 +318,13 @@ namespace CosmicShore.Gameplay
         /// </summary>
         static void LogJoinFailure(string what, Exception e)
         {
+            if (e is ProtocolMismatchException)
+            {
+                // Not a fault: the other build speaks another Netcode protocol (NetProtocol, launch blocker 6). The player
+                // is told to update by PartyInviteController's authored toast.
+                CSDebug.LogWarning($"[HostConnectionService] {what}: {e.Message}");
+                return;
+            }
             var failure = UgsRequestPolicy.Classify(e);
             if (failure == UgsFailureClass.Full)
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[HostConnectionService] {what}: the party is full ({e.Message}).");
@@ -830,14 +837,20 @@ namespace CosmicShore.Gameplay
                 SubscribeToPartySessionEvents();
                 SubscribeToFairPlayGuard();
 
+                float initStart = UnityEngine.Time.realtimeSinceStartup;
                 await WaitForProfileInitAsync(PROFILE_INIT_TIMEOUT_MS);
                 SyncLocalIdentity();
+                float profileAt = UnityEngine.Time.realtimeSinceStartup;
 
                 // Fair play (phase B): which presence lobby this account joins. A no-op while the trust gate is
                 // off; on failure it keeps the last answer, so it never blocks the join.
                 await CosmicShore.Core.FairPlayTrust.RefreshAsync();
+                float trustAt = UnityEngine.Time.realtimeSinceStartup;
 
                 await _lobbyService.JoinOrCreateAsync(presenceLobbyMaxPlayers);
+                CSDebug.LogVerbose(CSLogChannel.Party,
+                    $"[HostConnectionService] Boot party start: profile {profileAt - initStart:0.0}s, fair-play trust " +
+                    $"{trustAt - profileAt:0.0}s, presence lobby {UnityEngine.Time.realtimeSinceStartup - trustAt:0.0}s.");
 
                 // Apply post-join state now that the lobby reference is live.
                 ApplyPostLobbyJoinState();
@@ -845,8 +858,12 @@ namespace CosmicShore.Gameplay
                 // Catch the case where the cloud profile resolved during
                 // JoinOrCreateAsync - HandleProfileChanged's republish
                 // would have been a no-op (lobby was still null at that moment).
+                // Only then: the join itself carried the name and avatar, and an unneeded republish is a lobby
+                // read and a write landing on the party session's create, which UGS then refused as rate-limited
+                // on most measured boots (2026-11-21).
                 SyncLocalIdentity();
-                RepublishLocalIdentityAsync().Forget();
+                if (IdentityDiffersFromLobby(_lobbyService.ActiveLobby))
+                    RepublishLocalIdentityAsync().Forget();
 
                 // Presence lobby joined - transient state, immediately creates solo Relay session.
                 // Transition flips IsInitialized to true (replaces the old _initialized boolean).
@@ -1068,6 +1085,7 @@ namespace CosmicShore.Gameplay
 
         public async UniTask AcceptInviteAsync(PartyInviteData invite)
         {
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("AcceptInvite"); // B55: binding, before anything is touched
             // Mark resolved up-front so a re-opened FriendsListPanel doesn't
             // re-spawn a row for the invite the user just accepted.
             _lastInviteResolved = true;
@@ -1079,8 +1097,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                // Accepting moves us from browsing to actively connecting.
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 // The invite carries the host's REAL session id (eager per-user Relay), so the
                 // accept is one hop: leave our own session, join theirs. The old three-phase
@@ -1091,6 +1107,7 @@ namespace CosmicShore.Gameplay
                 if (string.IsNullOrEmpty(realSessionId))
                 {
                     CSDebug.LogError("[HostConnectionService] AcceptInvite ABORT - invite has no session ID. The host may not have a Relay session.");
+                    joinTurn.Dispose(); // B55: the join ends here; the recreate below is its own way out, not a create racing it
                     await EnsurePartySessionAsync(); // JoiningParty → HostingParty → InParty
                     return;
                 }
@@ -1190,6 +1207,7 @@ namespace CosmicShore.Gameplay
             if (_gameData != null && _gameData.IsOfflineSession)
                 throw new InvalidOperationException("Offline session - joining a party is unavailable.");
 
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("JoinPartyDirect"); // B55: binding, before any session is left
             // Any invite popup we were looking at is moot: we are leaving for a different party.
             _lastInviteResolved = true;
             _eventBus.RaiseInviteResolved();
@@ -1198,7 +1216,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 // Same ordering as AcceptInviteAsync, for the same reason: release our own host
                 // binding through the SDK BEFORE the client-start inside JoinByIdAsync.
@@ -1246,6 +1263,7 @@ namespace CosmicShore.Gameplay
             if (_gameData != null && _gameData.IsOfflineSession)
                 throw new InvalidOperationException("Offline session - spectating is unavailable.");
 
+            using var joinTurn = _stateMachine.Turns.BeginJoinOrThrow("JoinAsSpectator"); // B55: binding, as in JoinPartyDirectAsync
             _lastInviteResolved = true;
             _eventBus.RaiseInviteResolved();
             connectionData.PartyFormedByInvite = false;
@@ -1253,7 +1271,6 @@ namespace CosmicShore.Gameplay
             try
             {
                 SyncLocalIdentity();
-                _stateMachine.TryTransition(PartyState.JoiningParty);
 
                 await _partySessionService.LeaveAsync();
                 NetworkSceneObjectGuard.Sweep("before spectator session join (client start)");
@@ -1481,15 +1498,15 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Fast path - already hosting, no work to do.
-            if (IsHostingParty) return;
+            // Fast path - already hosting, no work to do. Or a join owns the party layer (B55, PartyJoinTurns).
+            if (IsHostingParty || _stateMachine.Turns.CreateStandsDown("at entry")) return;
 
             await _sessionCreationMutex.WaitAsync();
             try
             {
                 // Post-mutex double-check: catches the race where a concurrent
                 // caller reached IsHostingParty == true while we were waiting.
-                if (IsHostingParty) return;
+                if (IsHostingParty || !_stateMachine.Turns.TryBeginCreate("while session creation waited for its turn")) return;
 
                 // The entry check above is a snapshot. OfflineModeService sets the flag only after
                 // a party-layer reset and a profile load that can take seconds, so a call that
@@ -1541,6 +1558,7 @@ namespace CosmicShore.Gameplay
 
                 await _partySessionService.CreateAsync(connectionData.MaxPartySlots).AsMainThread();
 
+                if (!_stateMachine.Turns.CreateMayClaimHost()) return; // B55: a join began meanwhile; the flag and the roster are its
                 connectionData.IsPartyHost = true;
                 // Hosting a session of one's own is, by definition, not spectating anybody's.
                 connectionData.IsSpectating = false;
@@ -1561,6 +1579,7 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
+                _stateMachine.Turns.EndCreate();
                 _sessionCreationMutex.Release();
             }
         }
@@ -1743,9 +1762,9 @@ namespace CosmicShore.Gameplay
                 try
                 {
                     // A safety-poll tick reads the presence lobby and, below, the party session: two GETs that
-                    // LobbyReadPacer holds a second apart (B31), once per tick (Block 5 step 8). A push tick
-                    // reads neither.
-                    bool presenceRead = fetchFromServer;
+                    // LobbyReadPacer holds a second apart (B31), once per tick (Block 5 step 8). A push tick reads
+                    // neither, nor does a tick during a session create / join of ours: the SDK is reading (B31).
+                    bool presenceRead = fetchFromServer && !LobbyReadPacer.IsSdkSessionCallInFlight;
                     if (presenceRead)
                         await _lobbyService.RefreshAsync();
 
@@ -1813,7 +1832,7 @@ namespace CosmicShore.Gameplay
                 // fill PartyMembers with the whole match and publish "IN PARTY 4/4" for a viewer).
                 // Fetch ticks only: the party session is another lobby, with its own push (step 4).
                 if (fetchFromServer && _partySessionService.ActiveSession != null && !connectionData.IsSpectating)
-                    await RefreshPartyMembersAsync(readFromServer: true);
+                    await RefreshPartyMembersAsync(readFromServer: !LobbyReadPacer.IsSdkSessionCallInFlight);
 
                 await PublishPartyStateIfChangedAsync();
 
@@ -1842,7 +1861,7 @@ namespace CosmicShore.Gameplay
                     // "429s 2" over a console of 69 refresh rate limits (Caleb's MPPM log, 2026-10-16).
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited);
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
-                    CSDebug.LogWarning("[HostConnectionService] Rate limited during refresh - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Rate limited during refresh - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                 }
                 else
                 {
@@ -2520,7 +2539,7 @@ namespace CosmicShore.Gameplay
                 else if (failure == UgsFailureClass.RateLimited)
                 {
                     UgsRequestTelemetry.Count(UgsRequestCounter.RateLimited); // see the presence refresh's catch
-                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off");
+                    CSDebug.LogWarning($"[HostConnectionService] Party session refresh rate-limited - backing off ({LobbyReadPacer.DescribeLastSdkActivity()})");
                     _rateLimitBackoffUntil = Time.unscaledTime + refreshIntervalSeconds * 2;
                     return;
                 }
@@ -2834,6 +2853,30 @@ namespace CosmicShore.Gameplay
                 "ClearJoinedParty");
         }
 
+        /// <summary>
+        /// Whether this player's name or avatar in <paramref name="lobby"/> differs from what it should show now (a
+        /// lobby we cannot read counts as different, so it is republished as before).
+        /// </summary>
+        private bool IdentityDiffersFromLobby(ISession lobby)
+        {
+            var props = lobby?.CurrentPlayer?.Properties;
+            if (props == null) return true;
+            props.TryGetValue(DISPLAY_NAME_KEY, out var shownName);
+            props.TryGetValue(AVATAR_ID_KEY, out var shownAvatar);
+            return IdentityDiffers(shownName?.Value, shownAvatar?.Value,
+                connectionData.LocalDisplayName, connectionData.LocalAvatarId);
+        }
+
+        /// <summary>
+        /// The rule behind <see cref="IdentityDiffersFromLobby"/>: the shown name against the local one (an empty local
+        /// name shows as "Pilot", as the join writes it) and the shown avatar id against the local one.
+        /// </summary>
+        internal static bool IdentityDiffers(string shownName, string shownAvatar, string localName, int localAvatar)
+        {
+            string expectedName = string.IsNullOrEmpty(localName) ? "Pilot" : localName;
+            return shownName != expectedName || shownAvatar != localAvatar.ToString();
+        }
+
         private async UniTaskVoid RepublishLocalIdentityAsync()
         {
             var lobby = _lobbyService.ActiveLobby;
@@ -3081,12 +3124,10 @@ namespace CosmicShore.Gameplay
         {
             if (profile == null) return;
             SyncLocalIdentity();
-            // Presence lobby (online lists on every peer) - immediate push; the
-            // per-tick reconciler in PublishPartyStateIfChangedAsync is the
-            // guaranteed fallback if this no-ops or its save fails.
-            RepublishLocalIdentityAsync().Forget();
-            // Party session player record (party slot names on every peer) -
-            // session properties are otherwise only written at create/join.
+            // Presence lobby - push only a real rename or avatar change: this fires on every crystal and spend, and one
+            // save each flooded UGS into 429s (B56). The per-tick reconciler is the fallback if a save fails.
+            if (IdentityDiffersFromLobby(_lobbyService.ActiveLobby)) RepublishLocalIdentityAsync().Forget();
+            // Party session player record (party slot names on every peer); PartySessionService skips a repeat.
             _partySessionService.UpdateLocalPlayerPropertiesAsync(
                 connectionData.LocalDisplayName, connectionData.LocalAvatarId).Forget();
             // Own row in the local PartyMembers list (slot UI repaints via the
@@ -3164,7 +3205,7 @@ namespace CosmicShore.Gameplay
 
         private void SubscribeToFairPlayGuard()
         {
-            if (_fairPlayGuardSubscribed || !CosmicShore.Core.FairPlayTrustGate.Enabled) return;
+            if (_fairPlayGuardSubscribed || !CosmicShore.Core.FairPlayTrustGate.IsActive) return;
             connectionData.OnPartyMemberJoined.OnRaised += HandleMemberJoinedFairPlay;
             _fairPlayGuardSubscribed = true;
         }

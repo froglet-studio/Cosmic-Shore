@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
     ///
     /// LENGTH — SPACE ALONE (Garrett, 2026-10-26: "Space alone can grow the sword, but move the camera
     /// accordingly"). The blade's world length is the Skimmer's live Space scale
-    /// (<c>Skimmer.LiveElementalScale</c>, 24 at rest → 40 at Space 10, on Rhino.prefab), eased at
+    /// (<c>Skimmer.OwnerElementalScale</c>, 24 at rest → 40 at Space 10, on Rhino.prefab), eased at
     /// <c>SpaceLengthEaseSpeed</c>, along local Y only so the authored X/Z silhouette holds. Nothing
     /// else resizes it - no energy, no surge burst. The driver sets <c>Skimmer.HasExternalScaleDriver</c>
     /// so the Skimmer's own (un-eased) write stands down: one writer. The local human pilot's camera
@@ -212,6 +212,8 @@ namespace CosmicShore.Gameplay
         public void NotifyPrismDestroyed(bool superShielded, Vector3 prismWorldPosition)
         {
             Fx?.NotifyKill(superShielded, prismWorldPosition);
+            if (superShielded && config && !config.ShieldBreakEvent.IsNull && Core.AudioSystem.Instance)
+                Core.AudioSystem.Instance.PlaySFXEvent(config.ShieldBreakEvent, prismWorldPosition);
         }
 
         public void NotifyPopDenied(Vector3 prismWorldPosition)
@@ -221,7 +223,18 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The surge's opening beat: a full flash, a whole-blade crackle and a camera shake.
         /// The ring itself fans out from <see cref="LateUpdate"/>.</summary>
-        void PlaySurgeStart() => Fx?.NotifySurge();
+        void PlaySurgeStart()
+        {
+            Fx?.NotifySurge();
+            PlayAttached(config ? config.SurgeEvent : default);
+        }
+
+        /// <summary>Plays one of the config's sword sounds on the blade. An empty slot is silent.</summary>
+        void PlayAttached(FMODUnity.EventReference sound)
+        {
+            if (sound.IsNull || !Core.AudioSystem.Instance) return;
+            Core.AudioSystem.Instance.PlaySFXEventAttached(sound, skimmerRoot ? skimmerRoot.gameObject : gameObject);
+        }
 
         SwordfishSwordFXController Fx
         {
@@ -332,7 +345,7 @@ namespace CosmicShore.Gameplay
         void UpdateLength(float dt)
         {
             if (!_skimmer || !_skimmer.IsInitialized) return;
-            float target = Mathf.Max(0.01f, _skimmer.LiveElementalScale);
+            float target = Mathf.Max(0.01f, _skimmer.OwnerElementalScale);
             _lengthWorld = _lengthWorld < 0f
                 ? target
                 : Mathf.MoveTowards(_lengthWorld, target, config.SpaceLengthEaseSpeed * dt);
@@ -434,6 +447,7 @@ namespace CosmicShore.Gameplay
                     // so the ignition edge re-runs the standing contacts through the same
                     // effect chains — the pop the player just paid for lands immediately.
                     RedispatchStandingBladeContacts();
+                    PlayAttached(config ? config.EnergizeEvent : default);
                     break;
             }
 

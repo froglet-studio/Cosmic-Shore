@@ -1,5 +1,8 @@
 # The game kit roster: every missing elemental arcade game (2026-11-15)
 
+> **2026-11-17 (Garrett):** each vessel's Mass and Space games are being merged into one Mass-Space game
+> ([`../ArcadeRestructure/PLAN.md`](../ArcadeRestructure/PLAN.md)). The ids below stay reserved; no new Mass or Space game is built.
+
 Garrett, 2026-11-15, after the vessel polish pass (#1994): *"Ok now build any missing games. it is ok if we have a
 game like the dolphin mass game missing because with its kit a mass game doesn't make sence. but it has a space game
 so that is fine. similarly if a vessel has a great mass game then it is ok if we decide that we don't need to struggle
@@ -76,11 +79,12 @@ freely before it lands (the generator mints guids from the name), but keep the i
 | Vessel | Element | Why no game |
 |---|---|---|
 | Dolphin | Mass | no mass-making ability (Garrett's own example); Rampage is its Space game. Already excused in `loop.json`. |
-| Squirrel | Space | already excused in `loop.json`; Scurry is its Mass game. |
+| Squirrel | Space | already excused in `loop.json`. Scurry was its Mass game until 2026-11-17, when it became a Party game (`PLAYBOOK.md`); the Squirrel has no Mass game now (`STATUS.md`). |
 | Grizzly | Mass | Weapon Systems only destroys; there is nothing the Grizzly makes to score. Its Space game is Grizzly Charge (scores as Space). |
 | Jacks | Mass | its Mass ability (The Call) moves the herd, and a herd is not mass; Trawl is its Space game. |
 | Stoat | Mass | Heavy Launch is a harder kick out of the orbit and touches no mass; Fulmen is its Space game. |
 | Urchin | Space | Track Projector lays trail (mass) and the spikes steal; nothing destroys. Hijack is its Mass game. |
+| Sparrow | Mass | **NOT skipped (Yash's account of 2026-12-01, not confirmed by Garrett; Yash's core game rule of 2026-12-02, [`PLAN.md`](../ArcadeRestructure/PLAN.md), keeps it).** Every vessel's kit is Charge, Time and ONE Mass-Space game, with a Party game later, so the Sparrow needs one Mass-Space game in which Turret Stance (Mass) and the Pulsefire Cannons (Space) both score. The "no new game" entry written here earlier the same day (Yash's working decision) is withdrawn, with its `loop.json` excuse and its `/approve` entry. Yash decided its base the same day: built on Wildlife Liberation's cages, with Salvo as the Party game. That base is replaced by Yash's core game rule of 2026-12-02: one Mass-Space game made by merging Salvo and Wildlife Liberation. Nothing is built yet (Dolphin, Squirrel and Swordfish are restructured first); the plan is [`SPARROW_KIT_PLAN.md`](SPARROW_KIT_PLAN.md). |
 | Starling | every element | its kit is not settled (`element_ability_table.py --gaps` still lists it) and it was left as it is on purpose (2026-11-07, 2026-11-15). Games wait for its kit. |
 
 Each skip is recorded in `loop.json` `no_game_ok` (Mass and Space only; the tool requires a Time and a Charge game).
@@ -100,7 +104,7 @@ Unity is claimed: every one of these is authored headless until a person flies i
 |---|---|---|---|
 | 1 | Chum (Angler Space) | `claude/angler-space-chum` | built headless, not run in Unity (2026-11-15) |
 | 35 | Standoff (Grizzly Charge) | PR #1998, merged | built headless, not run in Unity (2026-11-15) |
-| 36-37 | Marionette, Gorge (Jewel Wasp Charge, Space) | `claude/jewel-wasp-games` | built headless, not run in Unity (2026-11-15). The wasp has no Time or Mass game yet: a Time game would take id 128+ after a collision check, and its Mass verb (the plant host) is left for its own pass |
+| 36-37 | Marionette, Gorge (Jewel Wasp Charge, Space) | `claude/jewel-wasp-games` | built headless, not run in Unity (2026-11-15). The wasp's Time game is Burrow Run (71) since 2026-11-22 (re-seated from the Meerkat, `BURROWRUN.md`); it has no Mass game yet. When this row was written it had neither: a Time game would take id 128+ after a collision check, and its Mass verb (the plant host) is left for its own pass |
 | 2 | Starweave (Brittle Star Mass) | `claude/brittlestar-mass` | built headless, not run in Unity (2026-11-15) |
 | 3 | Haul (Thresher Mass) | `claude/thresher-mass-haul` | built headless, not run in Unity (2026-11-15) |
 | 4 | Hedgerow (Serpent Mass) | `claude/serpent-mass-hedgerow` | built headless, not run in Unity (2026-11-15) |

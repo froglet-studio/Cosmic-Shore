@@ -21,6 +21,7 @@ MonoBehaviour:
     them; every missile that reaches them is a point. The wreckage is cover - a missile that
     meets a block blows on it. Higher intensities pile up more wreckage and thin the
     crystals. First team to the target wins.'
+  ShortDescription: Paint a rival, every plant fires.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 92679aecdef849bfbb3b3aaad371929b, type: 3}
@@ -29,7 +30,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: bbb0b0e8c8f85ba69d31e63fe9e05d77, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

@@ -47,11 +47,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("The AI's nose lead (AIPilot.NoseLeadGain) by its seat's difficulty. With none, the stick's cubic law closes " +
                  "the last degree onto the 12 u the sling catches at 1,000 u so slowly that 14 of 20 I1 races finish " +
                  "(run.sh --ai). 2.5 / 3 / 8 / 16 race 64 / 56 / 49 / 49 s at I1, every seat finishing every rung.")]
-        [SerializeField] float[] aiNoseLeadByDifficulty = { 2.5f, 3f, 8f, 16f };
+        [SerializeField] float[] aiNoseLeadByDifficulty = { 2.5f, 3f, 8f, 9.2f };
 
         [Tooltip("The AI's nose follow rate (VesselTransformer.AINoseFollowPerSecond) by difficulty; below 0 = the fleet lag " +
                  "the nose lead is stated at. Set on every arming, so no other mode's rate carries into this race.")]
-        [SerializeField] float[] aiNoseFollowByDifficulty = { -1f, -1f, -1f, -1f };
+        [SerializeField] float[] aiNoseFollowByDifficulty = { -1f, -1f, -1f, 1.6f };
 
         [Tooltip("How far past the aim the nose lead may put the command, degrees. Tight, so the lead sharpens the last few " +
                  "degrees (at 40 the replica's Hard lost its lead over Medium at I2, run.sh --ai).")]
@@ -98,6 +98,11 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("How bright the thorn a rival sits on glows in that rival's colour (0 = off).")]
         [SerializeField, Range(0f, 1f)] float rivalThornGlow = 0.35f;
+
+        [Header("Thornline - ruins (I4)")]
+        [Tooltip("The domain colours the ruins are laid in, one ruin after another down the course, so they read apart " +
+                 "from the thorns (Blue). Decoration (Yash, 2026-11-24). Empty = Blue, as the thorns.")]
+        [SerializeField] Domains[] ruinDomains = { Domains.Jade, Domains.Ruby, Domains.Gold };
 
 
         const string ThornOwnerId = "Thornline";
@@ -178,6 +183,7 @@ namespace CosmicShore.Gameplay
                 CSDebug.LogWarning("[Thornline] no thorn prefab on the controller - the race has nothing to sling to.");
             }
             RebuildPlanLists();
+            LayRuins(_thornScratch);   // before the chain is moved back to the cell below: the ruins are laid in the world
 
             // The crystals are measured cell-relative like the walk, so the chain is moved back to the cell first.
             Vector3 centre = ResolveCellCentre();
@@ -201,7 +207,7 @@ namespace CosmicShore.Gameplay
             RebuildPlanLists();
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Thornline] intensity {Intensity}: {_thorns.Count} thorns ({settings.ThornSize:F0} u), " +
-                $"{settings.SkipBends} snipes, {_crystals.Count} Time crystals.");
+                $"{settings.SkipBends} snipes, {_crystals.Count} Time crystals, {_ruinPrisms.Count} ruin prisms.");
         }
 
         static int NearestLeg(List<Vector3> thorns, Vector3 p)
@@ -236,6 +242,7 @@ namespace CosmicShore.Gameplay
         void LateUpdate()
         {
             TickFeedback();
+            TickRuins();
 
             float now = Time.time;
             if (now < _nextCheck) return;
@@ -317,6 +324,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < _crystals.Count; i++)
                 if (_crystals[i].Crystal) Destroy(_crystals[i].Crystal.gameObject);
             _crystals.Clear();
+            ClearRuins();
             RebuildPlanLists();
         }
     }

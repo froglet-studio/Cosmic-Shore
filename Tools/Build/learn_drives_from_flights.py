@@ -340,6 +340,12 @@ RANGES = {
 FLOORS = {("Sparrow", "Breakwater"): {"releaseRunwaySeconds": 1.25}}
 
 
+# What --check holds an existing asset to, where the C# bound is wider than the learner's write clamp above: a
+# hand-authored mode tuning may sit outside what the learner would write (SwordfishAIBoostPolicy_Riposte flies
+# cornerSpeed 2000 so the duel never brakes for a corner; RampBoostAIPolicySO.cornerSpeed is [Min(1f)], no maximum).
+CHECK_RANGES = {**RANGES, "cornerSpeed": (1.0, float("inf"))}
+
+
 def apply_floors(hull, mode, learned):
     for field, floor in FLOORS.get((hull, mode), {}).items():
         if field in learned and learned[field] < floor:
@@ -1115,6 +1121,11 @@ def base_asset_of(variant_file):
     return stem[:stem.rfind("_")] + ".asset"
 
 
+# A mode variant whose engage runway is this never engages: the mode stands the hull's own boost policy down because
+# something else drives Speed (BrittleStarAIBoostPolicy_BrittleStarTime, whose BrittleStarTimeCoach is the only writer).
+STAND_DOWN_RUNWAY_S = 999.0
+
+
 def check():
     """The written variants: each policy variant has its base's script and fields, every value inside its range."""
     problems = []
@@ -1137,8 +1148,10 @@ def check():
             if extra:
                 problems.append(f"{fn}: fields its base does not have: {sorted(extra)}")
         for k, v in re.findall(r"(?m)^  (\w+): ([-0-9.eE]+)$", text):
-            if k in RANGES and not RANGES[k][0] <= float(v) <= RANGES[k][1]:
-                problems.append(f"{fn}: {k} {v} outside {RANGES[k]}")
+            if k == "engageRunwaySeconds" and float(v) == STAND_DOWN_RUNWAY_S:
+                continue                       # a mode that stands the hull's boost down (BrittleStarTime: its coach drives)
+            if k in CHECK_RANGES and not CHECK_RANGES[k][0] <= float(v) <= CHECK_RANGES[k][1]:
+                problems.append(f"{fn}: {k} {v} outside {CHECK_RANGES[k]}")
     for p in problems:
         print("check:", p)
     print(f"check: {'OK' if not problems else 'FAILED'}")

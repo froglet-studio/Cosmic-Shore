@@ -1459,6 +1459,19 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
+        /// Makes a NON-elemental card a hold button for an ability no input event names
+        /// (<see cref="AbilityCardPress.SetHoldTarget"/>): the Sparrow's barrel roll on a phone. Null undoes it.
+        /// </summary>
+        public void SetCoreAbilityHold(CoreAbility ability, System.Action<bool> hold)
+        {
+            if (!_coreSlots.TryGetValue(ability, out var slot) || !slot.Press) return;
+            slot.Press.SetHoldTarget(hold);
+            if (hold == null) return;
+            if (slot.AbilityPlate) slot.AbilityPlate.raycastTarget = true;
+            if (slot.ElementPlate) slot.ElementPlate.raycastTarget = true;
+        }
+
+        /// <summary>
         /// Arms the card's tap to press <paramref name="input"/>. A locked card or the passive sentinel
         /// is not pressable. A pressable card's plates take hits, so a finger anywhere on the totem counts.
         /// </summary>

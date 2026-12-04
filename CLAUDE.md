@@ -15,7 +15,8 @@ Mass or Space arcade game), 1 fun (abilities and game together, one intensity), 
 challenging, very hard), 3 one AI on all four rungs; then per arena game (Regatta for Time, Broadside for Charge,
 Brood Rush for Mass and Space together, balanced on net control of space): 4 an environment creator trained against
 the fixed AI pool, 5 the plateau's vessel imbalance tuned and sent back to steps 2-4 until no step 5 is needed. Each
-loop needs fewer people. Process: [`Docs/ElementalLoop/PLAYBOOK.md`](Docs/ElementalLoop/PLAYBOOK.md); board:
+loop needs fewer people. **2026-11-17: each vessel's Mass and Space games merge into one Mass-Space game (team play, up to 9
+vessels, 3 per team); games that teach no element are Party** ([`Docs/ArcadeRestructure/PLAN.md`](Docs/ArcadeRestructure/PLAN.md)). Process: [`Docs/ElementalLoop/PLAYBOOK.md`](Docs/ElementalLoop/PLAYBOOK.md); board:
 `Docs/ElementalLoop/STATUS.md` (generated); sign-offs: `loop.json`, written by `elemental_loop.py set`.
 
 ## Where everything else lives (read the topic file before touching its area)
@@ -24,9 +25,7 @@ This file holds only the rules every session needs. Everything else moved verbat
 
 - [`Docs/ElementalLoop/PLAYBOOK.md`](Docs/ElementalLoop/PLAYBOOK.md): **The elemental vessel loop, the top priority** (`/elemental-loop`, Garrett 2026-11-12): steps 0-5 with each step's start, work, exit and sign-off, the game kit rule, the three arena games, how the loop needs fewer people each round, the missing scaffolding and Garrett's open decisions. Board `STATUS.md` and sign-offs `loop.json`, both through `Tools/Build/elemental_loop.py` (`next`, `vessel`, `set`, `--check`).
   Sections: Garrett's words; The loop at a glance; Step 0 the game kit; The steps; Running the loop; What the loop pays for; How this maps onto what exists; Missing scaffolding; Rules this loop keeps; Decisions for Garrett; Log
-- [`Docs/TEAM_TASKS.md`](Docs/TEAM_TASKS.md): **Froglet Tasks, the team's hand-off tickets** - tests, playtests, setup, content and decisions one collaborator's session leaves for another: GitHub issues labelled `team-task`, read on the Froglet Tasks page, written only through the `/team-tasks` skill (`Tools/Build/team_tasks.py`). Tickets are nobody's until someone takes one.
-  Sections: a pointer to the tickets (the board moved to GitHub Issues)
-- [`.claude/skills/swimlanes/SKILL.md`](.claude/skills/swimlanes/SKILL.md): **Swim lanes** (`/swimlanes`, Garrett 2026-11-08) - which vessels, games, app-shell sections and systems are occupied right now and which open ones to pick up next (open with work, occupied, needs polish, polished), from git, the tickets, the checklist and the Bug Ledger (`swimlanes.py`; catalog and verdicts in `lanes.json`). **Hand-offs** (Shombith 2026-11-13): `/handoff-to-<person>` (NEW on their board), `/handoff-open`, `/handoff-for-test` (to Andrew, who answers with `/handoff-feedback`); `Tools/Build/handoff.py`, files in `Docs/Handoffs/`, procedure `HANDOFF.md`. **The Swim Lanes page** (https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf): the board, claim, hand off, test feedback and every approval queue in a browser, synced by `/swimlanes` section 6.
+- [`.claude/skills/swimlanes/SKILL.md`](.claude/skills/swimlanes/SKILL.md): **Swim lanes** (`/swimlanes`, Garrett 2026-11-08) - which vessels, games, app-shell sections and systems are occupied right now and which open ones to pick up next (open with work, occupied, needs polish, polished), from git, the hand-offs, the checklist and the Bug Ledger (`swimlanes.py`; catalog and verdicts in `lanes.json`). **Hand-offs** (Shombith 2026-11-13): `/handoff-to-<person>` (NEW on their board), `/handoff-open`, `/handoff-for-test` (to Andrew, who answers with `/handoff-feedback`); `Tools/Build/handoff.py`, files in `Docs/Handoffs/`, procedure `HANDOFF.md`. **The Swim Lanes page** (https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf): the board, claim, hand off, test feedback and every approval queue in a browser, synced by `/swimlanes` section 6.
   Sections: Run it; How occupancy is read; Answer the person; Polished or rough is a person's call; 4.5 Hand-offs; Adding, fixing or archiving a lane; 6 The Swim Lanes page
 - [`.claude/skills/approve/SKILL.md`](.claude/skills/approve/SKILL.md): **Approve after the fact** (`/approve`, Garrett 2026-11-10) - changes to someone else's work go through unless they collide with an occupied swim lane (`Tools/Build/approvals.py check`), and land in that person's queue (`Docs/Approvals/<Person>/`, [`Docs/Approvals/README.md`](Docs/Approvals/README.md)); `/approve` retrieves the list and records approve / discuss / resolve.
   Sections: Who you are; Retrieve the list; Walk through it; Record the answers; Commit the answers; What your own changes queued; Filing entries
@@ -70,7 +69,7 @@ This file holds only the rules every session needs. Everything else moved verbat
   Sections: What "done" looks like; Rules that keep it simple and safe; The building blocks; Status and order; Who does what; What each step taught
 - [`Docs/Studios/VESSEL_TEST_RANGE_PLAN.md`](Docs/Studios/VESSEL_TEST_RANGE_PLAN.md): Plan for testing any vessel and its AI in the REAL game: one dev-only harness in the real mode scenes (AI on any seat, free-fly camera, intensity maps, time scale, Full / Mobile-low / Block look), opened from Unity and Amoebius. The `/vessel-studio` skill builds the web studios and owns the one Vessel Studio artifact.
   Sections: Three tiers, one catalog; What the game already has; The Test Range harness; Opening it; Phases; Decisions for the user
-- [`Docs/LAUNCH/READINESS.md`](Docs/LAUNCH/READINESS.md): **Read before any launch, release-pipeline, store or live-ops work.** The launch: mobile (iOS, Android, with the web Toybox) as soon as activation is ready, Steam with keys by March 2027 before GDC (Shombith, 2026-11-06). The readiness audit per platform, the ranked blockers, the decisions, and which PR carries each blocker; beside it `RUNBOOK.md` (launch day, rollback per platform), `LIVE_UPDATES.md` (what changes without a store release), `STATUS_CONTRACT.md` (the `launch-status` records every pipeline publishes). The Launch Console (https://claude.ai/artifact/XwF8FQrHhUTvNv1gE8kws2; FrogletTools > Launch > Launch Console) shows it live; `/launch-flow-<platform>` (android, ios, windows, web, liveops, backend, launch-wide) works one platform in its own chat.
+- [`Docs/LAUNCH/READINESS.md`](Docs/LAUNCH/READINESS.md): **Read before any launch, release-pipeline, store or live-ops work.** The launch: mobile (iOS, Android, with the web Toybox) as soon as activation is ready, Steam with keys by March 2027 before GDC (Shombith, 2026-11-06). The launch runs in six stages with four gates (Beta Phase 1-3, Early access, Full release, Game 2; Shombith, 2026-11-17): `.claude/skills/launch-flow/references/STAGES.md`. The readiness audit per platform, the ranked blockers, the decisions, and which PR carries each blocker; beside it `RUNBOOK.md` (launch day, rollback per platform), `LIVE_UPDATES.md` (what changes without a store release), `STATUS_CONTRACT.md` (the `launch-status` records every pipeline publishes). The Launch Console (https://claude.ai/artifact/XwF8FQrHhUTvNv1gE8kws2; FrogletTools > Launch > Launch Console) shows it live; `/launch-flow-<platform>` (android, ios, windows, web, liveops, backend, launch-wide) works one platform in its own chat.
   Sections: Go/no-go per platform; one section per platform; live updates, backend, CI, quality, legal, store assets, analytics, support, security; Ranked blocker list; Decisions; Where each blocker stands
 - [`Docs/AI_SYSTEM/README.md`](Docs/AI_SYSTEM/README.md): Home for EVERY vessel AI, worked on `Ys-bleeding-edge` (the `ai-system` branch was merged there and retired 2026-10-09) — the branch workflow (bleeding-edge, Ys-bleeding-edge, perf/performance-optimization, claude/peaceful-rubin-hhw49n), the AI roster and layers, the per-AI diagnosis playbook and intake checklist. Run `python3 Tools/Build/ai_branch_sync.py` first in any AI session. **The one AI plan every AI effort serves is [`Docs/AI_SYSTEM/AI_PLAN.md`](Docs/AI_SYSTEM/AI_PLAN.md)** (LOCKED, Garrett 2026-11-02).
   Sections: Branch Workflow; Architecture (layers, roster, target); Diagnosis Playbook (tiers, intake, status board); Sync Log
@@ -93,8 +92,9 @@ This file holds only the rules every session needs. Everything else moved verbat
   `Assets/_Scripts/UI/` answers the template's **UI checklist** (`ui-checklist.yml`, `check_ui_pr.py`); Shombith is code owner.
   Sections: 1-10 the rules; 11 the UI checklist; 12 the five worst screens; 13 open decisions; 14 outside the game
 - [`Docs/MENU_REDESIGN_B.md`](Docs/MENU_REDESIGN_B.md): **The UI redesign and its design board, Frogma.** Every menu, HUD, start-flow and
-  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma"
-  (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2; "Froglet Design Board" on 2026-11-02, "Menu Redesign B" before) before it is built.
+  loading screen, and every variation of one, is drawn, compared and picked on the ONE Design canvas "Frogma v2"
+  (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq, since 2026-11-28; the first canvas, full at 511 files, is the read-only
+  archive of every round to Rev 147, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2) before it is built.
   The canvas is in tabs ("Menu Redesign" is the master tab of every earlier round, "Compute Console", "Menu Redesign C", ...), each round
   a section (a tinted frame under its boards) and sets of boards in groups (dashed outlines): **`/frogma-new`** opens a
   new tab and asks its name; the **`/frogma`** skill (was `/design-board`) brings the board into a
@@ -139,6 +139,8 @@ This file holds only the rules every session needs. Everything else moved verbat
   Sections: Namespace Convention; Key Systems & Classes; Async Pattern
 - [`Docs/claude/ANTI_PATTERNS.md`](Docs/claude/ANTI_PATTERNS.md): Read before writing or reviewing C#.
   Sections: Anti-Patterns to Avoid
+- [`Docs/claude/AGENT_FIRST_ARCHITECTURE.md`](Docs/claude/AGENT_FIRST_ARCHITECTURE.md): **Code is designed for the session that writes it** (Yash, 2026-11-10; proposed to the other three): seven rules for a codebase a cold-start session can change safely, and `Tools/Build/check_agent_first.py`, the ratchet gate for three of them (file size, asset-bound script names, string-named lookups). Read before designing or restructuring code.
+  Sections: Who "the session" is; The rules; What this drops; The gate; Not machine-checked yet
 - [`Docs/claude/SHADERS_AND_PERFORMANCE.md`](Docs/claude/SHADERS_AND_PERFORMANCE.md): orthographic views (no Panini on any orthographic camera, `OrthographicLens`; 2D marks skip post through `UnprocessedOverlay`, gate `check_orthographic_views.py`) and the one picture-in-picture frame (`PipViewFrame`, style-guide tokens); the LOCKED rule that nothing in the world looks flat (flat is the UI's look: world effects are lit, faceted volumes scaled with their size); the LOCKED rule to show a world fact in the world, in 3D (light or shape the thing), never as 2D text or a ring on the screen (Garrett 2026-10-21); HLSL / Shader Graph, performance standards, prism performance — Performance Standards now routes to the perf record (`Docs/PERFORMANCE_OPTIMIZATION.md` first, `MEMORY_AUDIT.md`, `PLATFORM_UNIFICATION.md`), the in-game instruments (`diag`, `prof`, `freeze`/`ab`, `renderers`), the allocation gates and the editor-vs-build measurement rules. Read before any perf work.
   Sections: Shader & Visual Development; Orthographic views and picture-in-picture frames; HLSL / Shader Graph; Performance Standards; Prism System Performance
 - [`Docs/claude/SESSION_DECK.md`](Docs/claude/SESSION_DECK.md): The session deck plugin: `/deck` pane of buttons (team activity, gates, reference compile, sync, ship), band, status line.
@@ -184,22 +186,16 @@ the engine renamed twice, retired tools brought back. **Every session:**
 - **Report on request**: when anyone asks for a report on a shared area or another person's work, build it with
   `python3 Tools/Build/team_report.py area <key>` (or `person <name>` / `paths <paths>`) plus the area's report in
   `Docs/Reports/`, never from memory (`Docs/TEAM.md` rule 10; the `report_request.py` hook reminds you).
-- **Hand-offs are tickets on Froglet Tasks**: GitHub issues labelled `team-task`, read on the Froglet Tasks page
-  (https://claude.ai/artifact/E7pkoypRXCTXiSM4ZxZe8f). An editor test, playtest, setup step, content gap or decision your work leaves for
-  someone else goes on one, **through the `/team-tasks` skill, and only once the person approves**: a session may
-  *suggest* a ticket (it waits on the page until that person or an approver approves it), never file one on its own;
-  no hook, no end-of-session filing, no re-ranking on your own (Shombith, 2026-10-25). People sign in to the page with
-  claude.ai; the approvers (the core four and Iggy, `Docs/TEAM.json`) are its Editors and let others in. Opening the
-  page at the start of a day is recommended, not required; the skill does everything it does. **Never assign one**: never a
-  person, never a volunteer (Shombith, 2026-10-23). A ticket is nobody's until someone takes it; then it shows as theirs.
-  Naming a branch starts it (not started in 14 days, it goes back to open), and it closes when that branch merges (`.github/workflows/team-tasks.yml`). **One ticket per branch**: every
-  hand test your branch leaves is a checklist line on its one ticket (49 branches had filed 242 open tasks in 9 days).
-  A ticket nobody takes in 14 days is archived.
+- **Hand-offs go on the swim lanes board** (Shombith, 2026-11-20: Froglet Tasks, the `team-task` GitHub issues and
+  the `/team-tasks` skill, were retired for Swim Lanes). An editor test your work leaves goes in
+  `Docs/UNITY_VERIFICATION_CHECKLIST.md`; a lane you leave for someone goes through `/handoff-to-<person>`,
+  `/handoff-open` or `/handoff-for-test` (`.claude/skills/swimlanes/HANDOFF.md`), **only once your person says yes**.
+  **Never assign one**: a hand-off is a heads-up with a brief, and the recipient can hand it straight back to open.
 - **No favourites among the core four.** Garrett, Caleb, Shombith and Yash carry equal weight. Never assign a task
   to anyone, and do not let one person's request override another's area silently: whoever decides there hears of it
   in their `/approve` queue. **Shombith heads tooling** (the Amoebius engine, editor tools, the Claude skills such as `/ship`, and the
   hooks; Shombith, 2026-10-23): changes to those go into his queue.
-- **Areas have owners; tickets do not.** An owner is who you TELL when you change an area, and whose `/approve` queue
+- **Areas have owners; hand-offs are not assignments.** An owner is who you TELL when you change an area, and whose `/approve` queue
   the change goes into: `who_works_where.py query` prints the owner `Docs/TEAM.json` declares (`owners`) above the merge
   counts, which credit whoever merged. **Anything on UGS or the backend is Shombith's**: code there goes into his
   queue like any other change, but anything POSTED to the live backend (a deploy, a policy, production data) still
@@ -208,8 +204,8 @@ the engine renamed twice, retired tools brought back. **Every session:**
 Who is who, the measured map and the full rules: [`Docs/TEAM.md`](Docs/TEAM.md) (identities in `Docs/TEAM.json`).
 The per-prompt team hooks (`team_context.py`, `team_activity.py`, `team_tasks_nudge.py`, deleted 2026-10-25) were switched off on
 2026-10-23 (Shombith: too noisy, and they slowed every chat). Ask for what the others pushed when you need it:
-`python3 .claude/hooks/team_activity.py --peek 12`. The Froglet Tasks page (https://claude.ai/artifact/E7pkoypRXCTXiSM4ZxZe8f)
-is the board people read; the `/team-tasks` skill syncs it with the issues.
+`python3 .claude/hooks/team_activity.py --peek 12`. The Swim Lanes page (https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf)
+is the board people read; `/swimlanes` section 6 syncs it.
 
 ## Amoebius and the Vessel Studio (DECIDED 2026-10-19, `Docs/TOOLING_DECISIONS.md` §6)
 
@@ -311,6 +307,25 @@ speed), no per-mode rescaling, no edits to vessel code or assets for one mode. B
 and retired for this. A kit change is a vessel change, made on the vessel (its owner hears of it through `/approve`), never through
 a mode. `/arcadegame` §6.
 
+## Performance never changes the design (LOCKED rule, Yash, 2026-11-27)
+
+"If we stop spawning prisms, we can never stop spawning prisms." A performance change makes the SAME game cheaper.
+One that buys frames by giving the player less is a design change and lands only with a person's yes:
+- fewer, paused or held prisms or trails, a cap, an earlier wither;
+- fewer creatures or crystals, a removed or thinned effect;
+- a feature switched off on a device tier, or a changed rule.
+
+Ask Yash and the area's owner with the measured numbers. Then write `Design-approved-by: <name> (<where they said it>)`
+in the commit. Everything else in performance work is automatic: measure, fix, prove, commit, no questions.
+
+Run `py Tools/Build/check_perf_design.py` before committing performance work (`--self-test` proves it fires). It fails
+on a changed content lever (the `PlatformProfileSO` content fields, `SetTierHold`, trail caps) without that line.
+
+Why: a performance commit (2fadca9772, 2026-11-21) made the menu trail wait at 20,000 cell prisms through a field the
+Toy Box shares, so every vessel's trail stopped for good in freestyle (Caleb found it; #2417 fixed it). A second
+(5c5affcecf) lowered the lava lamp's wait to 13,000 and was reverted. Both were measured wins, and nobody had asked
+for either design change.
+
 ## Every colour comes from the colour set (LOCKED rule, Garrett, 2026-11-10)
 
 "All colors come from a color set. If that rule is broken then it is a sign of incompleteness or a bug, not something
@@ -338,13 +353,12 @@ Workflows in `.github/workflows/` (2026-10-29):
 
 - `unity-ci.yml` (Unity CI): compile / mono / il2cpp / static tiers. **No Unity runner has been attached since 2026-10-13**, so the `unity` job is skipped while `UNITY_RUNNER_LABEL` is unset; only the static tier does real work. A green run here is not a Unity compile.
 - `amoebius-parity-ci.yml` (Amoebius parity CI): nightly (11:17 UTC, on bleeding-edge) and by hand from the Actions tab, compiles the port, runs the engine tests and smoke-runs scenes. It stopped running on every bleeding-edge push on 2026-11-13 (Shombith): it had never passed and mailed every merger a failure.
-- `bleeding-edge-guard.yml` (Bleeding-edge guard): verifies every commit landing on `bleeding-edge` / `development` and attempts a repair.
+- `bleeding-edge-guard.yml` (Bleeding-edge guard): verifies every commit landing on `bleeding-edge` / `development` and attempts a repair. **Its compile job runs on every push that touches code (since 2026-11-01)**, on GitHub-hosted runners in GameCI's Unity image (no self-hosted runner), and fails on any `error CS`. It is a real Unity compile plus the edit-mode suite once the `unity-ci` environment holds a Unity licence; until then it runs `Tools/Build/unity_refcompile`, which catches `error CS` in project code but is not a Unity compile; the run says which (`Docs/BUILD_AND_DELIVERY.md` §10.1).
 - `build-branch-ci.yml` (Build branch CI): verifies `build/android` and `build/windows`.
 - `ios-testflight.yml` (iOS TestFlight): Xcode sign + upload, no Unity step.
 - `perf-daily.yml` (perf-daily): daily perf gates plus Amoebius allocations.
 - `sync-build-branches.yml` (Promote test build): every third Wednesday, `development` → build branches.
 - `tag-internal-build.yml` (Tag internal build): Friday tag of `bleeding-edge`.
-- `team-tasks.yml` (team-tasks): the ticket sweep.
 - `toybox-publish.yml` (Publish browser Toybox): manual, publishes WebGL to R2.
 
 Player builds themselves are still made by hand from the build profiles in `Assets/Settings/Build Profiles/`.
@@ -360,6 +374,10 @@ or from another machine.
 
 - **The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. `/verify-unity` is not required until that skill merges.
 - **Headless real-editor check: `bash Tools/Build/verify_unity.sh --project <full worktree> [--commit <sha>]`** compiles with the real Unity editor in batchmode and runs the EditMode tests; it prints compile errors as `file:line` and exits non-zero (1 compile, 2 tests, 3 setup, 4 no verdict). This is the runnable `/verify-unity` until that skill merges. It needs a full (non-sparse, imported) checkout, refuses when another Unity has the project open, and restores the previous HEAD after `--commit`. `--no-tests` compiles only; `--filter` narrows the tests.
+- **Never run `eval` in a loop against the open editor** (measured 2026-11-26): each call compiles on the editor's main
+  thread and freezes it 1.2 to 1.6 s with 114 MB of garbage, so a probe polled every 2 s is a stuck picture every 3.6 s
+  for the person playing. Install a probe once and read its file, wait with `editor_status`, and never switch the
+  Profiler on from an `eval` in Play (it ended the editor). `Docs/unity-cli-setup.md` § "`eval` freezes the editor".
 - **`[CliCommand]` wrappers** are the editor methods exposed to the CLI's `unity command` surface —
   the sanctioned way to give the CLI a repo-specific operation. They are editor tooling: they live
   under an `Editor/` folder (Assembly-CSharp-Editor), never in runtime code.
@@ -558,6 +576,20 @@ Do not guess at performance problems. Profile first.
 - Leave TODO comments as a substitute for completing the work
 - Generate code that compiles but ignores the established architecture patterns above
 - Add if-null guards on SOAP ScriptableEvent serialized fields — fail loud
-- Plug a placeholder/temp FMOD event into a new sound, or hardcode an event path in code. Add the `[SerializeField] EventReference` (per ability, per trigger, per emitter), ship it **empty**, and say so — an unwired slot is a visible TODO; a temp event is one nobody ever finds
+- Plug a placeholder/temp FMOD event into a new sound by hand, or hardcode an event path in code. Add the `[SerializeField] EventReference` (per ability, per trigger, per emitter), ship it **empty**, and say so — an unwired slot is a visible TODO; a temp event is one nobody ever finds. The one exception is a LISTED placeholder (Garrett, 2026-11-16): a recycled banked event the ledger `Docs/AudioSystem/sound_placeholders.json` names together with the target that replaces it, written by `Tools/Build/sound_placeholders.py --apply` and swapped by `--promote` (`Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md` § Audio)
 - **Leave a spent one-shot `assert` sitting ABOVE a generator's validation section.** A `Tools/Build/author_*.py` script typically performs a one-time migration (clone a donor scene, patch its wiring) and *then* validates everything it built. When the donor moves on, the migration's `assert` fires — and takes every check below it with it, while `--check` is still wired into the workflow and still looks like a gate. `author_dogfight_assets.py` validated **nothing** for as long as that was true, including four checks added specifically to guard the missile-tier scoring; `author_ribcage_assets.py` and `author_wildlife_liberation_assets.py` sat in that state on the identical `controller field block not found in donor scene` assertion. **Measured across the family on 2026-09-09, SIX of the eight mode generators then checked were red and nobody was reading them**, in two distinct classes: those two plus `author_drumfire_assets.py` (`donor crystal block not found`) aborted on a spent one-shot, while `author_salvo_assets.py`, `author_dogfight_assets.py` and `author_hijack_assets.py` failed their asset-key validation because they still emitted `CallToActionTargetType`, a field the call-to-action retirement deleted from `SO_ArcadeGame` — that retirement swept the 42 shipped assets and left the generators that author them untouched, so re-running any of them re-introduced the retired key. (`author_switchback_assets.py` was a third shape: its asserts passed and it reported drift from its own output.) A fourth class surfaced when the whole family was measured again: twelve generators re-emitted the legacy `CardBackground` placeholder over the `/cardart` render. **Fixed, measured 2026-10-06:** #969 moved the shared pieces into `arcade_mode_lib.py` — `card_background()` (the guid comes from the mode's render, so a card that drifts back to the placeholder fails), `card_errors`/`check_cards` (retired keys), `drift()` (Dog Fight, Hijack and Salvo used to print "no files written" and exit 0 without diffing) and `committed_scene()` (the clone stands down once the scene is committed), all held by `arcade_mode_lib.py --self-test`; #967 guarded Wildlife Liberation's spent clone and fixed Tollway. All 25 `author_*_assets.py` scripts (21 mode generators plus four flora/vessel kits) now pass `--check`, and the Ribcage and Drumfire modes have been retired with their generators. `author_urchin_assets.py --check` still validates without diffing against disk. The general lesson restated: **a generator that owns an asset's content is a second place every schema change has to land, and it does not fail at the time of the change — it fails the next time somebody runs the generator, which may be months later and on somebody else's branch.** **A spent one-shot must STAND DOWN, not abort** — guard it (`if not DONOR_STILL_MATCHES: skip`), register the already-committed output so the downstream checks describe the shipped artifact, and prove the checks fire with a negative control. Corollary worth stating separately: **a gate that aborts looks exactly like a gate that passes if nobody reads its output**, so a green `--check` in a commit message is only evidence if you can name a failure it produced.
 - Use `renderer.material` when `renderer.sharedMaterial` + MaterialPropertyBlock works
+
+## Code is designed for the session that writes it (Yash, 2026-11-10; proposed to the other three)
+
+"we want you to design architectures that benefits you 100percent" A session starts cold every time, so the codebase
+must explain itself to a newcomer and a wrong change must fail a check before it reaches a person. Read
+[`Docs/claude/AGENT_FIRST_ARCHITECTURE.md`](Docs/claude/AGENT_FIRST_ARCHITECTURE.md) before designing or restructuring
+code. Its seven rules, in order of cost when broken: a rule that matters has a machine check (shown to fail once);
+a change is possible by reading one folder (a new file stays under 1,500 lines); one way to do each thing; no hidden
+links (no member looked up by a string, no scene lookup where a reference or injection works); names say what they
+are (file name equals type name); behaviour you can repeat (seeded, stable serialized names, drift checks); an
+abstraction arrives with its second case. **Before committing C#, run `python3 Tools/Build/check_agent_first.py`**:
+it fails on a new file over the limit, a new asset-bound script whose file names no type, and a new string-named
+lookup; what broke the rules before is in its baseline, which only shrinks. It changes no LOCKED rule and no owner's
+design, and it keeps the tooltips, headers and authored text a person uses in the Inspector.

@@ -3,20 +3,25 @@
 Authors every serialized asset the Haul game mode needs (GameModes.Haul = 93, row 3 of
 Docs/ElementalLoop/GAME_KIT_ROSTER.md, whose reserved ids it takes).
 
-Haul is the Thresher's MASS game: a timed steal. Bales of neutral (Blue, no-team) prisms hang in a bare nucleus cell,
-laid by HaulController on every peer from the intensity (HaulField, on ChumReef's geometry). Every Thresher spawns in
-Mass Mode, where the ball STEALS what it touches that is not its colour, SHIELDS what is and lays a trail (THRESHER.md
-2b). The score is the volume standing in your colour at the whistle (VolumeRemaining): the platform credits every steal
-to its thief, so the mode adds nothing to the score.
+Haul is the Thresher's MASS game: a timed steal. HOOPS of neutral (Blue, no-team) prisms hang in a bare nucleus cell,
+laid by HaulController on every peer from the intensity (HaulField). Every Thresher spawns in Mass Mode, where the ball
+STEALS what it touches that is not its colour, SHIELDS what is and lays a trail (THRESHER.md 2b). The score is the
+volume standing in your colour at the whistle (VolumeRemaining): the platform credits every steal to its thief, so the
+mode adds nothing to the score.
+
+WHY HOOPS (2026-12-01, Tools/Build/thresher_arcade_lab, the shipped chain solver): in a turn the ball rides OUTSIDE the
+hull's lap, and the chain cuts whatever is not its pilot's colour, in Mass Mode too. Round a bale (the field as first
+built) the ball stole 0 prisms and hull and chain destroyed about 20. A hoop is loot on the outside of a lap: lap
+inside it with the Winch held and the ball rides the ring.
 
 THE LADDER (HaulField.ForIntensity; mirrored in RUNGS and checked against the C# below):
-  I1 Hayfield   - ten small bales close to the core, four omni crystals (each a 12 s Windmill).
-  I2 Harvest    - fourteen bales, farther out.
-  I3 Granary    - fourteen bigger bales under a SHIELDED crust: a steal only sheds a shield, so two passes.
-  I4 Stronghold - eighteen crusted bales out by the membrane, two omni crystals.
+  I1 Hayfield   - eight hoops of two rings close to the core, four omni crystals (each a 12 s Windmill).
+  I2 Harvest    - twelve hoops, farther out.
+  I3 Granary    - twelve hoops of three rings, the INNER ring shielded: a steal only sheds a shield, so two laps.
+  I4 Stronghold - sixteen such hoops out by the membrane, two omni crystals.
 
-NOTHING ABOUT THE THRESHER CHANGES (the LOCKED vessel rule). The AI only steers: an autopiloted Thresher never presses A,
-so it stays in Mass Mode (THRESHER.md 2b), and circling a bale swings the ball through it.
+NOTHING ABOUT THE THRESHER CHANGES (the LOCKED vessel rule). The AI (HaulHauler) steers and holds the hull's own Winch
+while it laps; it never presses A, so it stays in Mass Mode (THRESHER.md 2b).
 
 The scene is cloned from Glasshouse's (a timed monitor, a controller declaring settings / rule / arenaCell, a nucleus
 cell), with its identity, monitor, cells, the controller's field fields and the AI hulls swapped.
@@ -45,6 +50,7 @@ SCRIPT_PATHS = {
     "HaulSettingsSO":      f"{AR}/Haul/HaulSettingsSO.cs",
     "HaulScoringRuleSO":   f"{AR}/Haul/HaulScoringRuleSO.cs",
     "HaulField":           f"{AR}/Haul/HaulField.cs",
+    "HaulHauler":          f"{AR}/Haul/HaulHauler.cs",
     "HaulTimeTurnMonitor": f"{AR}/TurnMonitors/HaulTimeTurnMonitor.cs",
     "HaulTests":           "Assets/_Scripts/Tests/Editor/HaulTests.cs",
 }
@@ -96,22 +102,30 @@ NUCLEUS_RADIUS = 392.0
 SPAWN_RING = 450
 PILOTS = 4
 
-PRISM_SIZE = 7.0                 # ChumReef.PrismSize - the bales are laid on Chum's reef geometry
-SPACING = 15.0                   # ChumReef.Spacing
+PRISM_SIZE = 7.0                 # HaulField.PrismSize
+RING_SPACING = 15.0              # HaulField.RingSpacing
+INNER_RADIUS = 110.0             # HaulField.InnerRadius
+WINCH_REACH = 21.0               # HaulField.WinchReach
+NUCLEUS_CLEARANCE = 60.0         # HaulField.NucleusClearance
+MEMBRANE_CLEARANCE = 40.0        # HaulField.MembraneClearance
 RUNGS = [
-    dict(i=1, label="Hayfield", bales=10, shells=2, band=0.30, crusted=False, omni=4,
-         blurb="ten small bales close to the core - room to learn the swing"),
-    dict(i=2, label="Harvest", bales=14, shells=2, band=0.45, crusted=False, omni=3,
-         blurb="fourteen bales farther out, and every rival's ball stealing too"),
-    dict(i=3, label="Granary", bales=14, shells=3, band=0.45, crusted=True, omni=3,
-         blurb="bigger bales under a shielded crust - a steal only sheds a shield, so two passes"),
-    dict(i=4, label="Stronghold", bales=18, shells=3, band=0.60, crusted=True, omni=2,
-         blurb="eighteen crusted bales out by the membrane, and two Windmills"),
+    dict(i=1, label="Hayfield", hoops=8, rings=2, band=0.30, rind=False, omni=4,
+         blurb="eight hoops of two rings close to the core - room to learn the lap"),
+    dict(i=2, label="Harvest", hoops=12, rings=2, band=0.45, rind=False, omni=3,
+         blurb="twelve hoops farther out, and every rival's ball stealing too"),
+    dict(i=3, label="Granary", hoops=12, rings=3, band=0.45, rind=True, omni=3,
+         blurb="hoops of three rings, the inner one shielded - a steal only sheds a shield, so two laps"),
+    dict(i=4, label="Stronghold", hoops=16, rings=3, band=0.60, rind=True, omni=2,
+         blurb="sixteen shielded hoops out by the membrane, and two Windmills"),
 ]
 
 
-def shell_count(sh):
-    return 1 if sh <= 0 else max(6, int(math.floor(4 * math.pi * sh * sh + 0.5)))
+def ring_radius(ring):
+    return INNER_RADIUS + ring * RING_SPACING
+
+
+def ring_count(ring):
+    return int(math.floor(2 * math.pi * ring_radius(ring) / RING_SPACING + 0.5))
 
 
 def spiral(i, n):
@@ -122,15 +136,17 @@ def spiral(i, n):
 
 
 for r in RUNGS:
-    reach = r["shells"] * SPACING + PRISM_SIZE
-    inner = NUCLEUS_RADIUS + reach
-    outer = max(inner, MEMBRANE_RADIUS - reach)
+    outer_ring = ring_radius(r["rings"] - 1) + PRISM_SIZE
+    inner = NUCLEUS_RADIUS + NUCLEUS_CLEARANCE
+    farthest = max(outer_ring + 1, MEMBRANE_RADIUS - MEMBRANE_CLEARANCE)
+    outer = max(inner, math.sqrt(farthest * farthest - outer_ring * outer_ring))
     rad = inner + (outer - inner) * r["band"]
-    r["centres"] = [tuple(c * rad for c in spiral(b, r["bales"])) for b in range(r["bales"])]
-    r["per"] = 1 + sum(shell_count(sh) for sh in range(1, r["shells"] + 1))
-    r["prisms"] = r["bales"] * r["per"]
-    r["crust"] = r["bales"] * shell_count(r["shells"]) if r["crusted"] else 0
-    r["reach"] = reach
+    r["centres"] = [tuple(c * rad for c in spiral(b, r["hoops"])) for b in range(r["hoops"])]
+    r["per"] = sum(ring_count(k) for k in range(r["rings"]))
+    r["prisms"] = r["hoops"] * r["per"]
+    r["shielded"] = r["hoops"] * ring_count(0) if r["rind"] else 0
+    r["reach"] = outer_ring
+    r["shell"] = rad
 
 BALE_PRISM = PRISM_SIZE ** 3
 # A reference domain holds a quarter of the I2 field (three domains and the leftovers) - what a comeback is measured
@@ -182,7 +198,13 @@ LADDERS = {
     "aiRaidDeficitFraction": ([1, 0.3, 0.15, 0.05], "down"),
     "aiLateRaidSeconds":     ([0, 15, 25, 35], "up"),
     "aiRetargetSeconds":     ([12, 9, 7, 5], "down"),
+    # How far off the true lap a level may hold a ring. The ball takes a ring within about 9 u of it; past that the
+    # chain cuts it instead (thresher_arcade_lab haul: 12 u of error loses a quarter of a hoop).
+    "aiLapError":            ([12, 8, 4, 0], "down"),
 }
+# The lap's shared numbers (the SO's field order).
+LAP = {"aiRingLaps": 1.4, "aiLapLeadDegrees": 40, "aiEnterPlaneBand": 50, "aiWinchCheckSeconds": 0.5,
+       "aiCensusSeconds": 0.5}
 
 
 def ladder_yaml(name):
@@ -194,15 +216,15 @@ g.emit_asset("Assets/_SO_Assets/Games/HaulSettings.asset", G_ASSET["HaulSettings
              + "  leadAnnounceAfterSeconds: 20\n  leadAnnounceMinGapSeconds: 10\n  progressSampleSeconds: 1\n"
              + "  aiDecisionSeconds: 5\n"
              + "".join(ladder_yaml(n) for n in LADDERS)
-             + "  aiOrbitRadius: 160\n")
+             + "".join(f"  {k}: {lib.num(float(v))}\n" for k, v in LAP.items()))
 
 # ── 4. Arcade card ───────────────────────────────────────────────────────────
 # MinPlayers 1 / MinDomains 1: a haul against the clock is still a game (the field is finite).
-DESCRIPTION = ("Threshers only - a timed steal. Bales of loose prisms hang round the core. Your ball is in Mass Mode: "
-               "swing it through a bale and every prism it touches turns your colour, sweep it through your own and "
-               "they armour, and it lays your trail as it flies. Swing through a rival's hoard to steal it back. An omni "
-               "crystal spins the ball round you for twelve seconds. The most volume standing in your colour when the "
-               "clock runs out wins. Higher intensities put the bales farther out under a shielded crust.")
+DESCRIPTION = ("Threshers only - a timed steal. Hoops of loose prisms hang round the core. Your ball is in Mass Mode: "
+               "hold the Winch and lap inside a hoop, and the ball rides the ring and turns it your colour. Work from "
+               "the inner ring out. Your chain armours what is yours and cuts what is not, so a slack chain shreds the "
+               "loot. Lap a rival's hoop to steal it back. The most volume standing in your colour when the clock runs "
+               "out wins. Higher intensities hang more hoops farther out, with a third ring and a shielded inner ring.")
 g.emit_asset(CARD_REL, G_ASSET["ArcadeGameHaul"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHaul") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
@@ -216,7 +238,7 @@ g.emit_asset(CARD_REL, G_ASSET["ArcadeGameHaul"],
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Thresher']}, type: 2}}
   MinPlayersAllowed: 1
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 1
   MaxDomainsAllowed: 3
   MinIntensity: 1
@@ -231,8 +253,8 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Haul.asset", G_ASSET
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Haul") +
              f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(TOAST_LEAD, "{0} takes the lead - {1} standing", tint_domain=1, domain_names=0) +
-             lib.toast(TOAST_HINT, "Swing your ball through a bale - every prism it touches turns your colour, and "
-                       "everything standing at the whistle is score", domain_names=0) +
+             lib.toast(TOAST_HINT, "Hold the Winch and lap inside a hoop - your ball rides the ring and turns it your "
+                       "colour", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHaul"])
 
@@ -265,8 +287,9 @@ for r in RUNGS:
   SupportedFaunas: []
 """)
     desc = (f"{r['label']} - intensity {i} of Haul: {r['blurb']}. The standard {int(MEMBRANE_RADIUS)} u cell with "
-            f"its nucleus (~{int(NUCLEUS_RADIUS)} u), no environment, no flora and no fauna. The field ({r['bales']} "
-            f"bales, {r['prisms']:,} prisms of {int(PRISM_SIZE)} u, {r['crust']:,} of them shielded crust) is laid by "
+            f"its nucleus (~{int(NUCLEUS_RADIUS)} u), no environment, no flora and no fauna. The field ({r['hoops']} "
+            f"hoops of {r['rings']} rings, {r['prisms']:,} prisms of {int(PRISM_SIZE)} u, {r['shielded']:,} of them a "
+            f"shielded inner ring) is laid by "
             f"HaulController. {r['omni']} omni crystals respawn inside the nucleus (the scene's CrystalManager). Frenzy "
             f"sits 25% above the full arena ({TH['maxCount']:,} prisms, {TH['maxVolume']:,} volume). Authored by "
             f"Tools/Build/author_haul_assets.py - re-run it rather than hand-editing.")
@@ -336,7 +359,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Haul.asset", G_ASSET["
   PreviewFauna: {{fileID: 0}}
   PreviewFaunaCount: 4
   Vessel: {THRESHER_ID}
-  ObjectiveText: Swing your ball through the bales - everything standing in your colour at the whistle is score
+  ObjectiveText: Hold the Winch and lap inside the hoops - everything standing in your colour at the whistle is score
   ObjectiveMetric: 12
   ObjectiveTarget: 0
   DurationSeconds: 60
@@ -394,56 +417,92 @@ if any(b <= a for a, b in zip(prisms, prisms[1:])):
     errors.append(f"the field must grow every rung: {prisms}")
 for r in RUNGS:
     if r["prisms"] > 3500:
-        errors.append(f"I{r['i']}: {r['prisms']} bale prisms - keep the field under the collider budget")
+        errors.append(f"I{r['i']}: {r['prisms']} hoop prisms - keep the field under the collider budget")
     worst = min(math.dist(a, b) for k, a in enumerate(r["centres"]) for b in r["centres"][k + 1:])
-    if worst < 2 * r["reach"] + 40:
-        errors.append(f"I{r['i']}: two bales sit {worst:.0f} u apart - closer than two bales and a ball's pass")
+    if worst < 2 * r["reach"] + 60:
+        errors.append(f"I{r['i']}: two hoops sit {worst:.0f} u apart - closer than two hoops and a lap between them")
+    # A hull laps inside the first ring: the Thresher's tightest lap at cruise (125 u/s at 120 deg/s) is 60 u.
+    if ring_radius(0) - WINCH_REACH < 60 * 1.3:
+        errors.append(f"the first ring's lap ({ring_radius(0) - WINCH_REACH:.0f} u) is too tight for the hull")
+    # The lap stays clear of the nucleus, and the outer ring inside the membrane.
+    if r["shell"] < NUCLEUS_RADIUS + NUCLEUS_CLEARANCE - 1e-6:
+        errors.append(f"I{r['i']}: the hoops hang inside the nucleus clearance")
+    if math.hypot(r["shell"], r["reach"]) > MEMBRANE_RADIUS - MEMBRANE_CLEARANCE + 1e-3:
+        errors.append(f"I{r['i']}: a hoop's outer ring reaches the membrane")
+# The ball's reach on a prism (its radius + half the cube's diagonal) is under the ring spacing: a ball on one ring
+# never touches the next.
+BALL_REACH = 3.1 + 0.5 * PRISM_SIZE * math.sqrt(3)
+if BALL_REACH >= RING_SPACING:
+    errors.append(f"rings {RING_SPACING} u apart are inside the ball's reach ({BALL_REACH:.1f} u)")
 for name, (values, way) in LADDERS.items():
     pairs = list(zip(values, values[1:]))
     if any((b < a) if way == "up" else (b > a) for a, b in pairs):
         errors.append(f"AI ladder {name} must run {way} from Easy to Legendary")
 
-# The twin and the C# agree: the ladder table, and the reef geometry it borrows.
+# The twin and the C# agree: the ladder table and every constant of the hoop.
 field_cs = g.read(SCRIPT_PATHS["HaulField"])
 for r in RUNGS:
-    row = (f"{r['i'] if r['i'] < 4 else '_'} => new ChumReef.Rung({r['bales']}, {r['shells']}, {r['band']:.2f}f, "
-           f"{'true' if r['crusted'] else 'false'}),")
+    row = (f"{r['i'] if r['i'] < 4 else '_'} => new Rung({r['hoops']}, {r['rings']}, {r['band']:.2f}f, "
+           f"{'true' if r['rind'] else 'false'}),")
     if row not in field_cs:
         errors.append(f"HaulField.ForIntensity no longer has '{row}' - the generator's RUNGS and the C# disagree")
-reef_cs = g.read(REEF_CS)
-for needle in (f"PrismSize = {lib.num(PRISM_SIZE)}f;", f"Spacing = {lib.num(SPACING)}f;",
-               "Mathf.Max(6, Mathf.RoundToInt(4f * Mathf.PI * shell * shell))", "const float golden = 2.39996323f;"):
-    if needle not in reef_cs:
-        errors.append(f"ChumReef no longer has '{needle}' - Haul lays its bales on that geometry; re-derive the twin")
+for needle in (f"PrismSize = {lib.num(PRISM_SIZE)}f;", f"RingSpacing = {lib.num(RING_SPACING)}f;",
+               f"InnerRadius = {lib.num(INNER_RADIUS)}f;", f"WinchReach = {lib.num(WINCH_REACH)}f;",
+               f"NucleusClearance = {lib.num(NUCLEUS_CLEARANCE)}f, MembraneClearance = {lib.num(MEMBRANE_CLEARANCE)}f;",
+               "Mathf.RoundToInt(2f * Mathf.PI * RingRadius(ring) / RingSpacing)",
+               "ChumReef.SpiralDirection(index, rung.HoopCount)"):
+    if needle not in field_cs:
+        errors.append(f"HaulField no longer has '{needle}' - re-derive the generator's twin")
+if "const float golden = 2.39996323f;" not in g.read(REEF_CS):
+    errors.append("ChumReef.SpiralDirection no longer turns by the golden angle - Haul places its hoops with it")
 
 # The settings asset and the C# agree on every field the generator writes.
 settings_cs = g.read(SCRIPT_PATHS["HaulSettingsSO"])
 for field in ["leadAnnounceAfterSeconds", "leadAnnounceMinGapSeconds", "progressSampleSeconds", "aiDecisionSeconds",
-              "aiOrbitRadius", *LADDERS]:
+              *LAP, *LADDERS]:
     if not re.search(rf"public (?:int|float)(?:\[\])? {field} = ", settings_cs):
         errors.append(f"HaulSettingsSO has no public field '{field}' - the asset and the C# disagree")
 for name, (values, _) in LADDERS.items():
     init = "{ " + ", ".join(lib.num(float(v)) + "f" for v in values) + " }"
     if f"public float[] {name} = {init};" not in settings_cs:
         errors.append(f"HaulSettingsSO.{name}'s initializer is not {init} - the asset and the C# disagree")
+for field, value in LAP.items():
+    if f"public float {field} = {lib.num(float(value))}f;" not in settings_cs:
+        errors.append(f"HaulSettingsSO.{field}'s initializer differs from the authored {value}")
 
 # The load-bearing assumptions about the Thresher. A retune that breaks any of these breaks the mode.
 executor = g.read(EXECUTOR)
 for needle in ("prism.Steal(_status.PlayerName, _status.Domain);", "else prism.ActivateShield();",
-               "void MassModeTouch(Prism prism, bool ownDomain, Vector3 at)"):
+               "void MassModeTouch(Prism prism, bool ownDomain, Vector3 at)",
+               # The two facts the hoops are cut to: the ball is swept before the chain cuts, and the chain cuts
+               # every prism that is not its pilot's, with no Mass Mode exception.
+               "void CutWithChain(float dt)", "if (prism.Domain == own)",
+               "public void BeginPayOut() { _payOut = true;"):
     if needle not in executor:
         errors.append(f"ThresherExecutor no longer has '{needle}' - Haul's whole economy is the Mass Mode ball stealing "
-                      f"the neutral bales and shielding its own; re-check THRESHER.md 2b")
-if "internal static void CreditPrismSteal(IRoundStats thief, float volume)" not in g.read(
+                      f"the neutral hoops, its chain cutting what is not its own, and the Winch a held press; "
+                      f"re-check THRESHER.md 2-2b")
+if "internal static void CreditPrismSteal(IRoundStats thief, float volume" not in g.read(
         "Assets/_Scripts/Controller/Managers/StatsManager.cs"):
     errors.append("StatsManager.CreditPrismSteal is gone - Haul relies on the platform crediting every steal")
 controller = g.read(SCRIPT_PATHS["HaulController"])
-if "PerformShipControllerActionsReplicated" in controller:
-    errors.append("HaulController presses an input - its AI only steers (an autopiloted Thresher stays in Mass Mode)")
-for needle in ("SetExternalTargetProvider", "ClearExternalTargetProvider", "AIDifficultyFor", "HaulField.Lay(",
-               "GameToastSituation.HaulHint", "GameToastSituation.DomainRaceLeadChanged", "Domains.Blue"):
+for needle in ("_hauler.Arm(", "_hauler.Disarm()", "HaulField.Lay(", "GameToastSituation.HaulHint",
+               "GameToastSituation.DomainRaceLeadChanged", "Domains.Blue"):
     if needle not in controller:
         errors.append(f"HaulController no longer has '{needle}'")
+# The hauler reads the seat's difficulty, never the intensity (AIDifficulty.cs), and presses exactly one thing of the
+# hull's: the Winch, through the replicated path. It never presses Mass Mode (an AI Thresher stays in it) or Plant.
+hauler = g.read(SCRIPT_PATHS["HaulHauler"])
+if "SelectedIntensity" in hauler or "AIDifficultyFor(" not in hauler:
+    errors.append("HaulHauler must key its ladders on gameData.AIDifficultyFor(seat), not the intensity")
+for needle in ("SetExternalTargetProvider", "ClearExternalTargetProvider", "ThresherActionSO.ThresherControl.Winch",
+               "PerformShipControllerActionsReplicated", "StopShipControllerActionsReplicated",
+               "HaulField.LapRadius("):
+    if needle not in hauler:
+        errors.append(f"HaulHauler no longer has '{needle}'")
+for banned in ("ThresherControl.MassMode", "ThresherControl.Plant", "ToggleMassMode"):
+    if banned in hauler or banned in controller:
+        errors.append(f"Haul's AI touches '{banned}' - it holds the Winch and nothing else")
 enum_src = g.read("Assets/_Scripts/Data/Enums/GameModes.cs")
 if f"Haul = {MODE_ID}," not in enum_src:
     errors.append(f"GameModes.Haul is not {MODE_ID}")
@@ -466,9 +525,10 @@ if scene is not None:
         errors.append("scene's monitor carries no duration")
 
 for r in RUNGS:
-    print(f"  I{r['i']} {r['label']}: {r['bales']} bales, {r['prisms']} prisms ({r['crust']} crust)")
+    print(f"  I{r['i']} {r['label']}: {r['hoops']} hoops of {r['rings']} rings, {r['prisms']} prisms "
+          f"({r['shielded']} shielded), on a {r['shell']:.0f} u shell")
 print(f"comeback {COMEBACK_RATE} against a reference domain of {REFERENCE_DOMAIN_VOLUME:.0f} volume "
-      f"({at_quarter:.2f} levels a quarter behind); a bale prism is {BALE_PRISM:.0f} volume, a trail prism "
+      f"({at_quarter:.2f} levels a quarter behind); a hoop prism is {BALE_PRISM:.0f} volume, a trail prism "
       f"{TRAIL_PRISM:.0f}")
 
 g.finish(errors, referenced=EXISTING,

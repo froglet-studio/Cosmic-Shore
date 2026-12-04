@@ -40,8 +40,34 @@ namespace CosmicShore.Data
         public KaijuSpec Kaiju = new();
         /// <summary>The lines the rules themselves write into news, the story and the warnings.</summary>
         public VoyageWords Words = new();
+        /// <summary>The named voyages players sail (Milestone 2, Shombith 2026-11-24): a job template is a voyage TYPE
+        /// (the rules a run plays by); each of these is one voyage of a type, with its own name, place, danger and
+        /// length. A type's name is never a title (Docs/Voyages/MILESTONE_2.md §2).</summary>
+        public List<NamedVoyage> Voyages = new();
+
+        /// <summary>Who gives each voyage type (Milestone 2: the quay's givers, what they say, the pilots keen, reluctant
+        /// or refusing to sail it). The archetypes a type asks for are <c>VoyageArchetypesSO</c>'s.</summary>
+        public List<VoyageTypeInfo> VoyageTypes = new();
 
         [NonSerialized] Dictionary<string, VoyageLocation> _byId;
+
+        /// <summary>The giver and wants of voyage type <paramref name="type"/>, or null (a probe).</summary>
+        public VoyageTypeInfo VoyageType(string type)
+        {
+            if (string.IsNullOrEmpty(type) || VoyageTypes == null) return null;
+            foreach (var t in VoyageTypes)
+                if (t != null && t.Type == type) return t;
+            return null;
+        }
+
+        /// <summary>The named voyage with this id, or null (a probe).</summary>
+        public NamedVoyage Voyage(string id)
+        {
+            if (string.IsNullOrEmpty(id) || Voyages == null) return null;
+            foreach (var v in Voyages)
+                if (v != null && v.Id == id) return v;
+            return null;
+        }
 
         /// <summary>The location with this id, or null. A probe: a stale id in a saved record is a miss, not a fault.</summary>
         public VoyageLocation Location(string id)
@@ -179,7 +205,7 @@ namespace CosmicShore.Data
             {
                 if (j == null || string.IsNullOrEmpty(j.Id)) { errors.Add("a job template has no id"); continue; }
                 if (!jobIds.Add(j.Id)) errors.Add($"job id '{j.Id}' is used twice");
-                if (j.Faction == FactionType.None && j.Id != VoyageRules.ReturnJobId) errors.Add($"job '{j.Id}' names no faction type");
+                if (j.Faction == FactionType.None && j.Id != VoyageRules.ReturnJobId && !j.Always) errors.Add($"job '{j.Id}' names no faction type");
                 if (!string.IsNullOrEmpty(j.OnSuccess) && Event(j.OnSuccess) == null)
                     errors.Add($"job '{j.Id}' names unknown success event '{j.OnSuccess}'");
                 if (!string.IsNullOrEmpty(j.OnFail) && Event(j.OnFail) == null)
@@ -187,6 +213,7 @@ namespace CosmicShore.Data
                 if (j.Verb != WorkVerb.Arrive && j.Verb != WorkVerb.Meet && j.Verb != WorkVerb.Hold && j.Goal <= 0f)
                     errors.Add($"job '{j.Id}' asks {j.Verb} with no goal");
                 if (j.HullFloor < 0f || j.HullFloor > 1f) errors.Add($"job '{j.Id}' has a hull floor of {j.HullFloor}; 0 to 1");
+                if (j.BreachHull < 0f || j.BreachHull > 0.95f) errors.Add($"job '{j.Id}' has a breach line of {j.BreachHull}; 0 to 0.95");
                 if (j.Tier < 0 || j.Tier > 2) errors.Add($"job '{j.Id}' asks tier {j.Tier}; 0 to 2");
             }
             foreach (var s in Seeds ?? new List<SeedNews>())
@@ -354,6 +381,13 @@ namespace CosmicShore.Data
         public float Goal = 1f;
         /// <summary>A convoy must arrive with the hull above this share (0 = any).</summary>
         public float HullFloor;
+        /// <summary>Which cells of the leg start hostile, in order (Milestone 1, Crystal Run): a hostile cell is held by a
+        /// domain opposing the squad's, so its fauna attack the Ark in assaults. Cells past the end take the last entry.
+        /// Empty keeps the old rule: only the destination, when its place is hostile (<see cref="VoyageRules.HostileWorld"/>).</summary>
+        public List<bool> HostileCells = new();
+        /// <summary>The breach line: the Ark falls when its hull drops below this share during the job (0 = only the last
+        /// plate).</summary>
+        public float BreachHull;
         /// <summary>A kill undoes the work (a preservationist's tend).</summary>
         public bool NoKill;
         /// <summary>The squad role the job suits.</summary>
@@ -372,6 +406,88 @@ namespace CosmicShore.Data
         public bool RivalsMayTake = true;
         /// <summary>The line written into the pilot's chronicle on success ({to}, {about}).</summary>
         public string ChronicleLine;
+
+        // ── Crystal Run (Docs/Voyages/CRYSTAL_RUN.md, Shombith 2026-11-16) ──────────────────────────────────────
+
+        /// <summary>Offered on every board, whoever is seated, credited to the first seated pilot (any pilot can bring
+        /// it). Such a job may name no faction.</summary>
+        public bool Always;
+        /// <summary>The work counts from the moment the Ark sets sail, through every cell of the leg, not only at the
+        /// stop; the job resolves on arrival.</summary>
+        public bool CountsUnderway;
+        /// <summary>The leg is exactly this many cells, the destination's own world last (0: the lanes decide).</summary>
+        public int Cells;
+        /// <summary>Venture further: what each further run adds to the goal and to the leg's cells.</summary>
+        public float VentureGoal;
+        public int VentureCells;
+
+        // ── The leg cell by cell (Shombith's storyboard, 2026-11-17) ──────────────────────────────────────────────
+
+        /// <summary>The world each cell of the leg stands, by the cell config's name, in order (cell 1 first). A name the
+        /// corridor's pool does not have, and every cell past the end, keeps the world the day drew. Empty: all drawn.</summary>
+        public List<string> CellWorlds = new();
+        /// <summary>How long the Ark anchors in each cell, in order; cells past the end take the last entry. Empty: the
+        /// voyage's calm and hostile windows (VoyageToyDefinitionSO).</summary>
+        public List<float> CellAnchorSeconds = new();
+        /// <summary>Each cell's life (its fauna and flora populations before the voyage's own life scale), in order; cells
+        /// past the end take the lane's pacing. Empty: the lanes decide.</summary>
+        public List<float> CellLife = new();
+        /// <summary>A named voyage's goal per cell of its leg (Salvage: about 12 crystals a cell). 0: <see cref="Goal"/>.</summary>
+        public float GoalPerCell;
+    }
+
+    /// <summary>A voyage type's giver (Docs/Voyages/MILESTONE_2.md §2, the Voyage Codex); its wanted classes live in
+    /// <c>VoyageArchetypesSO</c>.</summary>
+    [Serializable]
+    public class VoyageTypeInfo
+    {
+        /// <summary>The voyage type: a job template id, or <see cref="NamedVoyage.EscortType"/>.</summary>
+        public string Type;
+        /// <summary>The crew pilot who gives this work on the quay (<see cref="CrewPerson.PilotId"/>).</summary>
+        public string Giver;
+        /// <summary>What the giver says when offering it (the Codex's line).</summary>
+        public string Say;
+        /// <summary>The type's lore, a few sentences.</summary>
+        public string Lore;
+        /// <summary>Pilots of these faction types are keen to sail it.</summary>
+        public List<FactionType> Keen = new();
+        /// <summary>Pilots of these faction types sail it reluctantly.</summary>
+        public List<FactionType> Reluctant = new();
+        /// <summary>Pilots of these faction types refuse it.</summary>
+        public List<FactionType> Refuse = new();
+        /// <summary>The type is built: every port offers one of its named voyages on the board, picked by the day, even
+        /// when its job template is not offered everywhere (Hold the Core). False: its named voyages wait.</summary>
+        public bool OnBoard;
+    }
+
+    /// <summary>
+    /// One named voyage (Docs/Voyages/MILESTONE_2.md §2): a voyage of <see cref="Type"/> (a job template id, or
+    /// <see cref="EscortType"/> for the Ark escort card) to <see cref="To"/>, offered at <see cref="Difficulty"/> (1-9, how
+    /// dangerous the water is) over exactly <see cref="Cells"/> cells. A new voyage is a new entry, not new code.
+    /// </summary>
+    [Serializable]
+    public class NamedVoyage
+    {
+        /// <summary>The type of the Ark escort card, which is not a job template.</summary>
+        public const string EscortType = "escort";
+
+        public string Id;
+        /// <summary>The voyage type: a job template id (<see cref="JobTemplate.Id"/>) or <see cref="EscortType"/>.</summary>
+        public string Type;
+        /// <summary>The title players read (never the type's own name).</summary>
+        public string Name;
+        /// <summary>Where it sets out from (an escort's start), or empty: wherever the Ark lies.</summary>
+        public string From;
+        /// <summary>Where it ends (a location id).</summary>
+        public string To;
+        /// <summary>The difficulty it sails at, 1-9 (nobody picks another since 2026-11-29; the sea's danger follows it).</summary>
+        public int Difficulty = 2;
+        /// <summary>The cells the leg flies, 1-6.</summary>
+        public int Cells = 1;
+        /// <summary>The voyage's own line on its card.</summary>
+        public string Line;
+        /// <summary>The rival crew a Bounty voyage hunts (<see cref="RivalCrew.Id"/>), or empty.</summary>
+        public string Rival;
     }
 
     /// <summary>What an outcome writes into the galaxy's news and state (VOYAGES.md §6.3, DEPTH.md §2): the chain.</summary>
@@ -451,6 +567,13 @@ namespace CosmicShore.Data
         public string FallLine;
         /// <summary>The story when they beat the squad to a find ({rival}, {to}).</summary>
         public string WinLine;
+        /// <summary>The Ark the crew sails (Frogma Rev 137): a named rival Ark its hulls escort; empty for a runaway crew,
+        /// three hulls with no Ark and nothing to lose. Rival Arks sail The Crossing and Aurum Banks, runaways roam Carmine
+        /// Drift and The Deep.</summary>
+        public string ArkName;
+
+        /// <summary>True when the crew sails its own Ark (<see cref="ArkName"/>); false for a runaway crew.</summary>
+        public bool SailsArk => !string.IsNullOrEmpty(ArkName);
 
         /// <summary>The crew as a person on a board: it draws jobs by the same rules a pilot does.</summary>
         public CrewPerson AsPerson() => new() { PilotId = Id, Name = Name, Faction = Faction, Story = Story };

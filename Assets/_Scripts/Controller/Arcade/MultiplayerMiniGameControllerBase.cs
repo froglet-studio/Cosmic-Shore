@@ -72,7 +72,7 @@ namespace CosmicShore.Gameplay
             RearmGameStartStatsReset();   // fresh scene = fresh game
 
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
-            if (CosmicShore.Core.MatchReportGate.Enabled) MatchReporter.Attach(gameObject, gameData);
+            if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);
 
             LoadInsights.Mark($"Game controller spawned ({GetType().Name}, IsServer={IsServer})");
 
@@ -266,18 +266,23 @@ namespace CosmicShore.Gameplay
                     RevealAfterReplayReload();
                 }
 
+                // Transition ApplicationStateMachine: LoadingGame → InGame, on EVERY peer.
+                // Without this, the loading screen overlay persists because no
+                // scene-placed MultiplayerSetup fires InvokeSessionStarted(). The app state is
+                // local to each machine, so a client needs its own raise: when only the server
+                // raised it, every guest sat in LoadingGame for the whole match and logged
+                // "Invalid transition: LoadingGame → GameOver" at each game's end (Yash's guest,
+                // every match of the 2026-12-02 test with Caleb). The raise's one other listener,
+                // SubscribeToSessionEvents, is subscribed on the server only.
+                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7] [MultiplayerMiniGameBase] InvokeSessionStarted (AppState → InGame), IsServer={IsServer}");
+                gameData.InvokeSessionStarted();
+
                 if (!IsServer)
                 {
-                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping session start + round setup");
+                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping round setup");
                     return;
                 }
-
-                // Transition ApplicationStateMachine: LoadingGame → InGame.
-                // Without this, the loading screen overlay persists because no
-                // scene-placed MultiplayerSetup fires InvokeSessionStarted().
-                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: InvokeSessionStarted (AppState → InGame)");
-                gameData.InvokeSessionStarted();
 
                 CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: SetupNewRound()");
                 SetupNewRound();
@@ -777,8 +782,15 @@ namespace CosmicShore.Gameplay
                 // Fade to black on all clients before scene reload
                 PrepareForSceneReload_ClientRpc();
 
-                // Wait for fade to complete
-                await UniTask.Delay(500, DelayType.UnscaledDeltaTime);
+                // Wait for fade to complete. Bound to this controller: destroyed inside the wait
+                // (a quit, a host loss), the reload never happens, so the replay flag is put back
+                // rather than left set for the next session to read.
+                if (await UniTask.Delay(500, DelayType.UnscaledDeltaTime, cancellationToken: this.GetCancellationTokenOnDestroy())
+                                 .SuppressCancellationThrow())
+                {
+                    gameData.IsReplayReload = false;
+                    return;
+                }
 
                 foreach (var player in gameData.Players)
                 {
@@ -799,11 +811,19 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
+                // A vessel a guest owns is taken back first and goes once the guest's writes to it have
+                // landed, so none of them reaches a host that no longer has it (B53, SceneExitDespawn).
+                var vesselObjects = new List<NetworkObject>(gameData.Vessels.Count);
                 for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
                 {
-                    var vessel = gameData.Vessels[i];
-                    if (vessel is VesselController vc && vc.IsSpawned)
-                        vc.NetworkObject.Despawn(true);
+                    if (gameData.Vessels[i] is VesselController vc && vc.IsSpawned)
+                        vesselObjects.Add(vc.NetworkObject);
+                }
+                await SceneExitDespawn.DespawnAsync(vesselObjects, this.GetCancellationTokenOnDestroy());
+                if (!this)
+                {
+                    gameData.IsReplayReload = false;
+                    return;
                 }
                 gameData.Vessels.Clear();
 
@@ -868,7 +888,12 @@ namespace CosmicShore.Gameplay
             // The host is excluded because it DRIVES the load - it cannot be waiting on itself, and
             // bouncing it would tear down the party it is trying to move.
             if (!IsServer)
+            {
                 _sceneLoader?.ArmClientMenuReturnWatchdog("Return to menu (host-driven)");
+                // Behind the veil now: take this machine's copy of the world down in slices while the host
+                // does the same and holds the load for it (SceneLoader.DrainSceneForExitAsync).
+                _sceneLoader?.BeginSceneExitDrain();
+            }
         }
 
         // Play Again (scene reload): OnClientReady can arrive before InitializeGame has run, and
@@ -940,7 +965,7 @@ namespace CosmicShore.Gameplay
 
         async UniTaskVoid ResetServerRoundAfterDelay()
         {
-            await UniTask.Delay(100); 
+            if (await UniTask.Delay(100, cancellationToken: this.GetCancellationTokenOnDestroy()).SuppressCancellationThrow()) return;
             SetupNewRound();
         }
 

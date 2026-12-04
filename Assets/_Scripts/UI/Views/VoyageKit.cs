@@ -46,9 +46,22 @@ namespace CosmicShore.UI
         public Color CtaFill => ColorTrace.Retrace(ColorTrace.Ui, Style.CtaFill);
         public Color CtaText => ColorTrace.Retrace(ColorTrace.Ui, Style.CtaText);
         public Color Disabled => ColorTrace.Retrace(ColorTrace.Ui, DisabledAuthored);
+        /// <summary>Set sail, Open voyage and Ready: the style guide's <c>commit</c> Ruby (no way back), the worn colour
+        /// set's UI theme while one is live, the same token <see cref="KitButtonVariant.Commit"/> draws.</summary>
+        public Color CommitFill => UITheme.Resolve(null, UIColorToken.Tooltip);
+        /// <summary>The words on <see cref="CommitFill"/>: the style guide's <c>on-commit</c> white.</summary>
+        public Color CommitText => UITheme.OnCommit;
 
         /// <summary><paramref name="c"/> at <paramref name="alpha"/> of its own opacity.</summary>
         public static Color Fade(Color c, float alpha) => new(c.r, c.g, c.b, c.a * alpha);
+
+        /// <summary>Squad fit segment <paramref name="i"/> (0-2) for a fit of 0-3 in halves: Light when the seat is met fully,
+        /// half Light when met half, the muted outline when not.</summary>
+        public static Color FitSegment(VoyageKit kit, float fit, int i)
+        {
+            float fill = Mathf.Clamp01(fit - i);
+            return fill >= 1f ? kit.Light : fill > 0f ? Fade(kit.Light, 0.5f) : Fade(kit.Outline, 0.6f);
+        }
 
         public static RectTransform Node(string name, Transform parent)
         {
@@ -199,6 +212,22 @@ namespace CosmicShore.UI
             rt.anchoredPosition = new Vector2((box.x - size.x) * focus.x, -(box.y - size.y) * focus.y);
         }
 
+        /// <summary>Like <see cref="ShowCover"/>, but the picture FILLS the box (CSS <c>object-fit: cover</c>): scaled until
+        /// both sides reach the box, the overflow clipped by <see cref="CoverBox"/>'s mask about <paramref name="focus"/>.
+        /// The Pilots line-up's portraits (Frogma Rev 168: "the images inside, they are getting cropped very weirdly").</summary>
+        public static void FillCover(Image image, Sprite sprite, Vector2 box, Vector2 focus)
+        {
+            Show(image, sprite);
+            if (!sprite) return;
+            var src = sprite.rect.size;
+            float k = Mathf.Max(box.x / Mathf.Max(1f, src.x), box.y / Mathf.Max(1f, src.y));
+            var size = src * k;
+            var rt = image.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
+            rt.sizeDelta = size;
+            rt.anchoredPosition = new Vector2((box.x - size.x) * focus.x, -(box.y - size.y) * focus.y);
+        }
+
         /// <summary>A box that clips the picture inside it (for <see cref="ShowCover"/>); returns the picture.</summary>
         public static Image CoverBox(RectTransform box)
         {
@@ -328,16 +357,25 @@ namespace CosmicShore.UI
 
         /// <summary>The screen's one call to action (style guide section 5, Lime): as wide as <paramref name="rt"/>, its
         /// keycap before its words.</summary>
-        public (Button button, TMP_Text words) Cta(RectTransform rt, string key, string words, Action onClick)
+        public (Button button, TMP_Text words) Cta(RectTransform rt, string key, string words, Action onClick) =>
+            Primary(rt, key, words, onClick, CtaFill, CtaText);
+
+        /// <summary>A commitment the player cannot take back (style guide section 5, Ruby: Set sail, Open voyage,
+        /// Ready): the same band as <see cref="Cta"/> in the commit Ruby under the on-commit white.</summary>
+        public (Button button, TMP_Text words) Commit(RectTransform rt, string key, string words, Action onClick) =>
+            Primary(rt, key, words, onClick, CommitFill, CommitText);
+
+        (Button button, TMP_Text words) Primary(RectTransform rt, string key, string words, Action onClick,
+            Color fillColor, Color textColor)
         {
             // Soft hard soft: solid across the middle, fading out to both ends; no box and no cut corners.
-            var fill = Band(rt, CtaFill, 0.2f, hit: true);
+            var fill = Band(rt, fillColor, 0.2f, hit: true);
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = fill;
             var colors = b.colors;
             colors.disabledColor = Disabled;
             b.colors = colors;
-            var t = KeyedLabel(rt, key, words, CtaText);
+            var t = KeyedLabel(rt, key, words, textColor);
             b.onClick.AddListener(() => onClick?.Invoke());
             return (b, t);
         }

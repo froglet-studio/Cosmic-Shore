@@ -274,12 +274,15 @@ namespace CosmicShore.Data
         // The Swordfish's three games (SPEARLINE.md, RIPOSTE.md, PALISADE.md), ids reserved in
         // Docs/ElementalLoop/GAME_KIT_ROSTER.md. Posted to the LOCAL pilot only, once, at the start.
         SpearlineHint = 171,            // a sealed ring counts only through a hole: swing the bill on the way through
-        // Spearline's fun pass (SPEARLINE.md §4, 2026-11-16; ids 400-409 reserved for it, 403-409 spare). Posted to
+        // Spearline's fun pass (SPEARLINE.md §4, 2026-11-16; ids 400-409 reserved for it, 404-409 spare; 403 is Riposte's). Posted to
         // the LOCAL pilot only.
         SpearlineSealHeld = 400,        // once a race, the first closed pass: cut a hole of your own, then come back through it
         SpearlineCleanStreak = 401,     // a run of seals threaded on the first pass is called (3, 6, 12): {0} = the run
         SpearlineArmourHint = 402,      // once, the first armoured seal: cross the bright face and swing into it
         RiposteHint = 172,              // a sword hit lands only while you are faster: cut a straight lane, ramp, strike
+        // Riposte's strike lesson (RIPOSTE.md section 4a, 2026-12-01), on the Swordfish games' spare band (403-409).
+        // Posted to the LOCAL pilot only.
+        RiposteStruck = 403,            // once a match, the first time you are struck: {0} = seconds your sword is blunt
         PalisadeHint = 173,             // light the blade and let go to lay afterimages; cut the rivals' walls down
         // The Shrike's games (Docs/ElementalLoop/GAME_KIT_ROSTER.md rows 12-14 reserved 177-179). Posted to the LOCAL
         // pilot only. Larder's race beats are the shared 128-130 and a missile hit is 81 (MissileHitsLanded rose);
@@ -360,8 +363,9 @@ namespace CosmicShore.Data
         // Grizzly Time, the Grizzly's Time race (_Scripts/Controller/Arcade/GRIZZLYTIME.md, Docs/GrizzlyTime/
         // POWDER_KEGS_SPEC.md). Its race beats are the shared 129-132 + 30 (DomainRaceToasts). Posted to the LOCAL pilot
         // only. 300-309 are reserved for Grizzly Time (2026-11-11: parallel Time-game sessions hold 310-429).
-        GrizzlyTimeHint = 300,          // once, at the start: freeze a bomb in the keg, get on its far side, blow it
-        GrizzlyTimeBankShot = 301,      // a keg blown from its exit side threw you down the lane; {0} = how many so far
+        GrizzlyTimeHint = 300,          // once, at the start: bomb a keg or Rush through it; blow a bomb from its exit side
+        GrizzlyTimeBankShot = 301,      // a keg broke beside you and a bomb threw you down its lane; {0} = how many so far
+        GrizzlyTimeRamKey = 302,        // the local pilot's own Rush rammed a keg open; {0} = how many so far
 
         // Brittle Star Time, the Brittle Star's Time race (_Scripts/Controller/Arcade/BRITTLESTARTIME.md section 0, the
         // Shift Line; Docs/BrittleStarTime/SHIFT_LINE_SPEC.md). Its race beats are the shared 129-132 + 30
@@ -378,12 +382,27 @@ namespace CosmicShore.Data
         BrittleStarTimeRollHint = 418,      // once, at the start of I4: roll and pull to hold Speed through the coil
         BrittleStarTimeSpeedDark = 419,     // once, a dark start (no Speed Mode, no ring, 6 s in): light Speed Mode
 
+        // Breakwater, the Sparrow's Time game (_Scripts/Controller/Arcade/BREAKWATER.md, "The heat"). Its race beats are
+        // the shared 129-132 + 30. Posted to the LOCAL pilot only (BreakwaterController.Heat). 430-439 are its band
+        // (2026-11-23); 437-439 are free.
+        BreakwaterHint = 430,           // once, at the start: thread the eye, or fire and open a door
+        BreakwaterEyeThread = 431,      // once, the first thread through the eye
+        BreakwaterHotThread = 432,      // once, the first thread through the eye with the afterburner lit
+        BreakwaterStreak = 433,         // a streak of eyes is called (3, 7, 14, then every 14): {0} = the streak
+        BreakwaterLapSplit = 434,       // a lap completed: {0} = the lap, {1} = its time in seconds
+        BreakwaterBestLap = 435,        // a lap beat this race's best: {0} = the lap, {1} = its time in seconds
+        BreakwaterCleanLap = 436,       // every station of a lap threaded through the eye: {0} = the lap
+
         // The Meerkat's games (Docs/ElementalLoop/GAME_KIT_ROSTER.md rows 15-17). Their race beats are the shared 128-130
         // (DomainRaceToasts; Warren samples its own lead change, 130, because a timed mode has no target). Posted to the
         // LOCAL pilot only.
         SentryHint = 180,               // once, at the start: Y for Sentinel Mode, form solitons where rivals pass
         WarrenHint = 181,               // once, at the start: every soliton rings its exit with your prisms; raid theirs
         CaveInHint = 182,               // once, at the start: form a soliton beside a plate and fire it into the next
+
+        // Treeline, the Squirrel's mass-space game (_Scripts/Controller/Arcade/TREELINE.md). Its lead change is the shared
+        // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
+        TreelineHint = 210,             // once, at the start: fly down an avenue and your skimmer steals both rails
 
         // END-OF-GAME LOBBY. Shared across every multiplayer mode, so 100+ rather than crowding
         // the per-mode blocks. {0} = player name, {1} = how many have asked so far, {2} = how many

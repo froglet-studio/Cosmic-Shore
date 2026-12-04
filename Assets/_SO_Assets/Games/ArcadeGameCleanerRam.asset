@@ -20,6 +20,7 @@ MonoBehaviour:
     board, and a charged ram knocks their petals loose. Gather Charge crystals and more
     Charge motes come to the board. Every ram is a point. Higher intensities thin the
     crystals. First team to the target wins.'
+  ShortDescription: Charge your ram, knock their petals loose.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: ee91395f35b94246bbe745e498bc6422, type: 3}
@@ -28,7 +29,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: db96e34a6c3b4cb1b498f0529f765db1, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using Unity.Services.Multiplayer;
 using UnityEngine;
@@ -80,6 +81,77 @@ namespace CosmicShore.Tests
                 "the lobby took us, the Relay did not: we are still listed");
             Assert.IsFalse(StaleLobbyMembership.MayHaveLeftAMembership(new SessionException("lobby is full", SessionError.Unknown, null)));
             Assert.IsFalse(StaleLobbyMembership.MayHaveLeftAMembership(new OperationCanceledException()));
+        }
+
+        // The join rule itself, with the removal and the wait recorded (B40 again, 2026-12-02: Garrett's and Will's first
+        // press cleared the membership, was refused "already a member" again and went red; the second press joined).
+
+        static SessionException AlreadyMember() =>
+            new SessionException("[Error: SessionConflict] [Message: player is already a member of the lobby]",
+                SessionError.SessionConflict, null);
+
+        int _joins, _removes;
+        readonly List<int> _waits = new();
+
+        int RunJoin(int alreadyMemberRefusals, bool leaveOnFailure = true, Exception otherFailure = null)
+        {
+            _joins = 0; _removes = 0; _waits.Clear();
+            return StaleLobbyMembership.JoinAsync("lobby-1", () =>
+                {
+                    _joins++;
+                    if (_joins <= alreadyMemberRefusals) throw AlreadyMember();
+                    if (otherFailure != null) throw otherFailure;
+                    return UniTask.FromResult(5);
+                },
+                leaveOnFailure, "Test",
+                () => { _removes++; return UniTask.FromResult(true); },
+                ms => { _waits.Add(ms); return UniTask.CompletedTask; }).GetAwaiter().GetResult();
+        }
+
+        [Test]
+        public void StaleJoin_ClearedOnce_JoinsOnTheSecondTry()
+        {
+            Assert.AreEqual(5, RunJoin(alreadyMemberRefusals: 1));
+            Assert.AreEqual(2, _joins);
+            Assert.AreEqual(1, _removes);
+            Assert.IsEmpty(_waits, "the first clear does not wait");
+        }
+
+        [Test]
+        public void StaleJoin_StillListedAfterTheFirstClear_ClearsAgainAfterASettle_AndJoins()
+        {
+            // The 2026-12-02 shape. Before the fix this threw on the second refusal and left the membership in place.
+            Assert.AreEqual(5, RunJoin(alreadyMemberRefusals: 2));
+            Assert.AreEqual(3, _joins);
+            Assert.AreEqual(2, _removes);
+            CollectionAssert.AreEqual(new[] { StaleLobbyMembership.SettleMs }, _waits);
+        }
+
+        [Test]
+        public void StaleJoin_ListedThroughEveryClear_LeavesNothingBehind()
+        {
+            Assert.Throws<SessionException>(() => RunJoin(alreadyMemberRefusals: 99));
+            Assert.AreEqual(StaleLobbyMembership.MaxClears + 1, _joins, "one join per clear, plus the first");
+            Assert.AreEqual(StaleLobbyMembership.MaxClears + 1, _removes, "every clear, and one more so the next press starts clean");
+        }
+
+        [Test]
+        public void StaleJoin_PresenceJoin_DoesNotRemoveAfterItsLastClear()
+        {
+            Assert.Throws<SessionException>(() => RunJoin(alreadyMemberRefusals: 99, leaveOnFailure: false));
+            Assert.AreEqual(StaleLobbyMembership.MaxClears, _removes);
+        }
+
+        [Test]
+        public void StaleJoin_OtherFailure_RemovesOnce_FullDoesNot()
+        {
+            var deadRelay = new SessionException("Failed to join allocation", SessionError.Unknown, new Exception("Not Found: join code not found"));
+            Assert.Throws<SessionException>(() => RunJoin(alreadyMemberRefusals: 0, otherFailure: deadRelay));
+            Assert.AreEqual(1, _joins);
+            Assert.AreEqual(1, _removes);
+
+            Assert.Throws<SessionException>(() => RunJoin(alreadyMemberRefusals: 0, otherFailure: new SessionException("lobby is full", SessionError.Unknown, null)));
+            Assert.AreEqual(0, _removes, "a full party never took us");
         }
 
         // ── A host's own party ─────────────────────────────────────────────────────────────────

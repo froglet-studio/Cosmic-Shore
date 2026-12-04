@@ -3,10 +3,11 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The pure arithmetic of the Stoat's slingshot (<c>R_VesselActions/STOAT.md</c> §2): what a
-    /// squeeze is worth and where the pair goes. No scene, no time, no input device — every method
-    /// is a function of its arguments, so <c>StoatSlingTests</c> hold it directly and the executor
-    /// only applies it.
+    /// The pure arithmetic of the Stoat's slingshot, the SWING (<c>R_VesselActions/STOAT.md</c> §2, <c>STOAT_DIPOLE.md</c> §1b):
+    /// what a squeeze is worth, where the hole goes, how far and how fast it turns you, and when the autopilot presses and lets
+    /// go. No scene, no time, no input device — every method is a function of its arguments, so <c>StoatSlingTests</c> hold it
+    /// directly and the executor only applies it. The catch orbit's, the aimed exit's, the trampoline's and the crystal
+    /// style's arithmetic was deleted with them (2026-11-21).
     /// </summary>
     public static class StoatSlingMath
     {
@@ -28,39 +29,21 @@ namespace CosmicShore.Gameplay
         /// The squeeze a hold has reached: the DEEPEST sample so far, never the latest. A real trigger
         /// is let go over several frames — its travel sweeps back down through the samples before
         /// it crosses the deadzone and the release edge fires — so the latest sample at release is
-        /// ~the deadzone, and slinging on it would throw every gamepad pair at minimum size. The
-        /// keyboard ramp and the autopilot's fixed squeeze never fall, so for them peak == latest.
+        /// ~the deadzone. The keyboard ramp and the autopilot's fixed squeeze never fall, so for them peak == latest.
         /// </summary>
         public static float Peak(float peakSoFar, float sample) => Mathf.Max(Mathf.Clamp01(peakSoFar), Mathf.Clamp01(sample));
 
-        /// <summary>
-        /// The attractor's strength for a squeeze: <paramref name="minStrength"/> at a touch,
-        /// <paramref name="maxStrength"/> fully buried, along <c>hold^exponent</c> so a light press
-        /// stays a nudge.
-        /// </summary>
-        public static float Strength(float hold01, float minStrength, float maxStrength, float exponent)
-        {
-            float t = Mathf.Pow(Mathf.Clamp01(hold01), Mathf.Max(0.01f, exponent));
-            return Mathf.Lerp(minStrength, Mathf.Max(minStrength, maxStrength), t);
-        }
+        // ------------------------------------------------------------------ the autopilot's press
 
         /// <summary>
-        /// The pair's axis, which runs black → white (<c>BlackHolePairMath.Positions</c> puts the
-        /// attractor at −axis). The attractor lands on the PRESSED side: the left trigger wants
-        /// it on the left, so the axis points right; the right trigger mirrors it.
-        /// </summary>
-        public static Vector3 PairAxis(bool blackOnLeft, Vector3 hullRight) => blackOnLeft ? hullRight : -hullRight;
-
-        /// <summary>
-        /// The autopilot's choice: given its target in the HULL's local frame, sling when the target
+        /// The autopilot's turn: given its target in the HULL's local frame, press when the target
         /// is at least <paramref name="minTurnDegrees"/> off the nose on the hull's horizontal and
-        /// <paramref name="minDistance"/> away, with the ATTRACTOR on the side it wants to turn
-        /// (target to the left, x &lt; 0, → black on the left). A target behind the hull counts as
-        /// a full turn toward its side.
+        /// <paramref name="minDistance"/> away, on the side it wants to turn (target to the left,
+        /// x &lt; 0, → the left trigger). A target behind the hull counts as a full turn toward its side.
         /// </summary>
-        public static bool TryAutopilotSide(Vector3 targetLocal, float minTurnDegrees, float minDistance, out bool blackOnLeft)
+        public static bool TryAutopilotSide(Vector3 targetLocal, float minTurnDegrees, float minDistance, out bool turnLeft)
         {
-            blackOnLeft = targetLocal.x < 0f;
+            turnLeft = targetLocal.x < 0f;
             var flat = new Vector2(targetLocal.x, targetLocal.z);
             if (flat.sqrMagnitude < 1e-6f || targetLocal.magnitude < minDistance) return false;
             float offNose = Mathf.Abs(Mathf.Atan2(targetLocal.x, targetLocal.z)) * Mathf.Rad2Deg;
@@ -68,125 +51,41 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Whether an autopilot presses for the warp alone: its ring at least <paramref name="warpDistance"/> away, at any
-        /// bearing (0 = never). A held pair is the orbit-only Stoat's only speed, and <see cref="TryAutopilotSide"/> never
-        /// fires with the target dead ahead, so without this a lined-up AI crawls down a straight at cruise.
+        /// Whether an autopilot presses for the warp alone: its target at least <paramref name="warpDistance"/> away, at any
+        /// bearing (0 = never). <see cref="TryAutopilotSide"/> never fires with the target dead ahead, so without this a
+        /// lined-up AI never earns the swing's warp down a straight.
         /// </summary>
         public static bool WantsWarp(Vector3 targetLocal, float warpDistance) =>
             warpDistance > 0f && targetLocal.magnitude >= warpDistance;
 
         /// <summary>
-        /// Whether the trampoline's autopilot presses, and on which side it bounces: for a turn it wants
-        /// (<see cref="TryAutopilotSide"/>), or for the warp alone on a long leg (<see cref="WantsWarp"/>; 0 = never). A laid
-        /// shell warps the flight while it is up and its bounce keeps the warp as momentum, so on a straight the AI lays one
-        /// and grazes it as shallow as its turn allows (<see cref="TrampolineLineFor"/> of a small turn is the 0.92 cap).
-        /// <c>Tools/Build/slingshot_stoat_sim.py</c>, 2026-11-06: on Slingshot's courses no turn rule alone beats cruising.
+        /// Whether the autopilot presses, and on which side the hole goes: for a turn it wants (<see cref="TryAutopilotSide"/>),
+        /// or for the warp alone on a long leg (<see cref="WantsWarp"/>; 0 = never).
         /// </summary>
-        public static bool TrampolinePress(Vector3 targetLocal, float minTurnDegrees, float minDistance, float warpDistance,
+        public static bool AutopilotPress(Vector3 targetLocal, float minTurnDegrees, float minDistance, float warpDistance,
             out bool turnLeft) =>
             TryAutopilotSide(targetLocal, minTurnDegrees, minDistance, out turnLeft) | WantsWarp(targetLocal, warpDistance);
 
-        // ------------------------------------------------------------------ the orbit's spin and exit (2026-11-02)
+        // ------------------------------------------------------------------ the fling's (optional) push and its momentum
+
+        /// <summary>The push at a fling: <paramref name="speed"/> × lerp(min, max, the deepest squeeze), u/s.</summary>
+        public static float SlingBoost(float speed, float peak01, float minFraction, float maxFraction) =>
+            Mathf.Max(0f, speed) * Mathf.Lerp(Mathf.Max(0f, minFraction), Mathf.Max(0f, maxFraction), Mathf.Clamp01(peak01));
+
+        /// <summary>The push a fling may add: <paramref name="kick"/>, but never past <paramref name="capShare"/> × the speed at
+        /// the fling.</summary>
+        public static float CappedKick(float kick, float releaseSpeed, float capShare) =>
+            Mathf.Clamp(kick, 0f, Mathf.Max(0f, (capShare - 1f) * releaseSpeed));
 
         /// <summary>
-        /// The pair's spin: the RIGHT orbit spins clockwise seen from above the hull, the LEFT anti-clockwise. A hole's frame
-        /// drags matter along cross(spin axis, offset) (<c>BlackHolePhysics</c>), so +up turns what is ahead of it to the right.
-        /// </summary>
-        public static Vector3 SpinAxis(bool attractorLeft, Vector3 up) => attractorLeft ? -up : up;
-
-        /// <summary>
-        /// Whether the attractor sits on its own side of the hull - the right orbit's to the right of the nose. Only then is a
-        /// catch the orbit's own spin (right = clockwise); a hull that flies past it on the other side is not caught.
-        /// </summary>
-        public static bool OnSpinSide(Vector3 hull, Vector3 right, Vector3 attractor, bool attractorLeft)
-        {
-            float lateral = Vector3.Dot(attractor - hull, right);
-            return attractorLeft ? lateral < 0f : lateral > 0f;
-        }
-
-        /// <summary>
-        /// The way the stick turns the nose, in world space: yaw (<paramref name="x"/>) toward <paramref name="right"/>, and
-        /// pitch (<paramref name="y"/>) down, as <c>VesselTransformer.Pitch</c> / <c>Yaw</c> rotate the command.
-        /// </summary>
-        public static Vector3 SteerDirection(Vector3 right, Vector3 up, float x, float y) => right * x - up * y;
-
-        /// <summary>
-        /// Where a release launches the hull: <paramref name="forward"/> (the orbit's tangent) turned toward the stick's turn by
-        /// up to <paramref name="coneDegrees"/>, in proportion to the stick; along the tangent below <paramref name="minStick"/>.
-        /// </summary>
-        public static Vector3 LaunchAim(Vector3 forward, Vector3 right, Vector3 up, float x, float y, float minStick, float coneDegrees)
-        {
-            x = Mathf.Clamp(x, -1f, 1f);
-            y = Mathf.Clamp(y, -1f, 1f);
-            float stick = Mathf.Clamp01(new Vector2(x, y).magnitude);
-            var turn = SteerDirection(right, up, x, y);
-            if (stick < Mathf.Max(1e-3f, minStick) || coneDegrees <= 0f || turn.sqrMagnitude < 1e-8f) return forward;
-            return Vector3.RotateTowards(forward, turn.normalized, stick * coneDegrees * Mathf.Deg2Rad, 0f).normalized;
-        }
-
-        /// <summary>
-        /// The aimed exit (2026-11-03): the heading the hull came in on (<paramref name="entryHeading"/>), turned
-        /// <paramref name="degrees"/> the way the orbit turns. The orbit's own axis is <paramref name="radial"/> (centre to hull)
-        /// × <paramref name="tangent"/> (the hull's heading round it), so a right orbit turns it right and a left one left, in
-        /// whatever plane the orbit flies. A degenerate orbit keeps the entry heading.
-        /// </summary>
-        public static Vector3 AimedExit(Vector3 entryHeading, Vector3 radial, Vector3 tangent, float degrees)
-        {
-            var axis = Vector3.Cross(radial, tangent);
-            if (axis.sqrMagnitude < 1e-8f || entryHeading.sqrMagnitude < 1e-8f) return entryHeading.normalized;
-            return (Quaternion.AngleAxis(degrees, axis.normalized) * entryHeading).normalized;
-        }
-
-        /// <summary>
-        /// How far the aimed exit turns, from the stick's sideways throw <paramref name="stickX"/> (right positive): at rest
-        /// the middle of <paramref name="min"/>..<paramref name="max"/>, a full throw toward the orbit's turn
-        /// (<paramref name="turnsRight"/>) the most, away from it the least.
-        /// </summary>
-        public static float ExitDegrees(float stickX, bool turnsRight, float min, float max)
-        {
-            float toward = Mathf.Clamp(turnsRight ? stickX : -stickX, -1f, 1f);
-            return Mathf.Lerp(min, max, 0.5f + 0.5f * toward);
-        }
-
-        /// <summary>
-        /// Whether the stick has been FLICKED: it reached <paramref name="flickStick"/> within <paramref name="flickSeconds"/> of
-        /// last being at rest (<paramref name="secondsSinceRest"/>). A slower push is steering.
-        /// </summary>
-        public static bool IsFlick(float stick, float secondsSinceRest, float flickStick, float flickSeconds) =>
-            stick >= flickStick && secondsSinceRest <= flickSeconds;
-
-        /// <summary>
-        /// The kick, capped so <paramref name="flightClock"/> × the kick (the speed the world sees it add) is never past
+        /// The push, capped so <paramref name="flightClock"/> × the push (the speed the world sees it add) is never past
         /// <paramref name="capCruise"/> × <paramref name="cruiseSpeed"/>. A clock below 1 does not raise the cap.
         /// </summary>
         public static float WarpCappedKick(float kick, float flightClock, float cruiseSpeed, float capCruise) =>
             Mathf.Clamp(kick, 0f, Mathf.Max(0f, capCruise) * Mathf.Max(0f, cruiseSpeed) / Mathf.Max(1f, flightClock));
 
-        /// <summary>Space-5 Accretion: <paramref name="captured"/> × <paramref name="perPrism"/>, clamped to 0..<paramref name="max"/>.</summary>
-        public static float AccretionBonus(int captured, float perPrism, float max) =>
-            Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
-
-        /// <summary>Space's reach as the pair's gap scale: never below 1 (a broken tier must not shrink the gap).</summary>
-        public static float GapScale(float reach) => Mathf.Max(1f, reach);
-
         /// <summary>
-        /// The separation the Charge ripple reads: the pair's, back at the base gap — Space widens the gap, but the
-        /// ripple's reach is Charge's, so the Space scale is taken back out.
-        /// </summary>
-        public static float RippleSeparation(float separation, float gapScale) => Mathf.Max(0f, separation) / Mathf.Max(1f, gapScale);
-
-        /// <summary>
-        /// The kick a launch may add: <paramref name="kick"/>, but never past <paramref name="capShare"/> × the speed at the
-        /// release, and nothing for a release before <paramref name="minSweepDegrees"/> of orbit.
-        /// </summary>
-        public static float CappedKick(float kick, float releaseSpeed, float capShare, float sweptDegrees, float minSweepDegrees)
-        {
-            if (sweptDegrees < minSweepDegrees) return 0f;
-            return Mathf.Clamp(kick, 0f, Mathf.Max(0f, (capShare - 1f) * releaseSpeed));
-        }
-
-        /// <summary>
-        /// A launch's momentum as a flight-clock warp: the orbit's <paramref name="releaseClock"/> × the
+        /// A fling's momentum as a flight-clock warp: the swing's <paramref name="releaseClock"/> × the
         /// <paramref name="timing01"/>, fading linearly to 1 over <paramref name="seconds"/>.
         /// </summary>
         public static float MomentumWarp(float releaseClock, float timing01, float age, float seconds)
@@ -196,160 +95,25 @@ namespace CosmicShore.Gameplay
             return 1f + (top - 1f) * (1f - age / seconds);
         }
 
-        // ------------------------------------------------------------------ the orbit (drift pair)
-
         /// <summary>
-        /// The orbit radius a squeeze asks for: <paramref name="wide"/> at a touch, <paramref name="tight"/>
-        /// fully buried, along <c>hold^exponent</c> — squeeze harder, turn tighter.
+        /// The share of the stick's turn rate the Stoat keeps at flight clock <paramref name="clock"/> (Yash, 2026-12-03: "the
+        /// faster the vessels move, the more controlled its orientation should be on the thumbsticks"). The warp runs the
+        /// whole flight faster, the stick's turn included, so a thumb that is fine at cruise over-rotates at a slingshot's
+        /// speed. clock^-<paramref name="steadiness"/>: 0 = the warp speeds the turn up as it always did; 1 = the stick turns
+        /// you the same degrees a second at any warp as at cruise (the path's curve opens with the speed); above 1, slower
+        /// still. Never below <paramref name="floor"/>; 1 at or below cruise.
         /// </summary>
-        public static float OrbitRadius(float hold01, float wide, float tight, float exponent)
+        public static float SteerScale(float clock, float steadiness, float floor)
         {
-            float t = Mathf.Pow(Mathf.Clamp01(hold01), Mathf.Max(0.01f, exponent));
-            float w = Mathf.Max(1f, wide);
-            return Mathf.Lerp(w, Mathf.Clamp(tight, 1f, w), t);
+            if (clock <= 1f || steadiness <= 0f) return 1f;
+            return Mathf.Clamp(Mathf.Pow(clock, -steadiness), Mathf.Clamp01(floor), 1f);
         }
 
-        /// <summary>
-        /// The next heading on the orbit: <paramref name="forward"/> with its radial part removed (the
-        /// tangent), turned toward the centre (along <paramref name="toCentre"/>) by
-        /// <paramref name="angleRadians"/>. A nose pointed straight at or away from the centre has no
-        /// tangent and is returned as is.
-        /// </summary>
-        public static Vector3 OrbitHeading(Vector3 forward, Vector3 toCentre, float angleRadians)
-        {
-            if (toCentre.sqrMagnitude < 1e-8f) return forward;
-            var u = toCentre.normalized;
-            var t = forward - Vector3.Dot(forward, u) * u;
-            if (t.sqrMagnitude < 1e-8f) return forward;
-            t.Normalize();
-            return Quaternion.AngleAxis(angleRadians * Mathf.Rad2Deg, Vector3.Cross(t, u)) * t;
-        }
+        /// <summary>Space-5 Accretion: <paramref name="captured"/> × <paramref name="perPrism"/>, clamped to 0..<paramref name="max"/>.</summary>
+        public static float AccretionBonus(int captured, float perPrism, float max) =>
+            Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
 
-        /// <summary>
-        /// How far to move the hull toward the centre this step to settle on <paramref name="targetRadius"/>
-        /// at <paramref name="rate"/> per second (negative = outward).
-        /// </summary>
-        public static float RadialCorrection(float distance, float targetRadius, float rate, float dt) =>
-            (distance - targetRadius) * (1f - Mathf.Exp(-Mathf.Max(0f, rate) * Mathf.Max(0f, dt)));
-
-        /// <summary>The slingshot on release: <paramref name="speed"/> × lerp(min, max, the deepest squeeze), u/s.</summary>
-        public static float SlingBoost(float speed, float peak01, float minFraction, float maxFraction) =>
-            Mathf.Max(0f, speed) * Mathf.Lerp(Mathf.Max(0f, minFraction), Mathf.Max(0f, maxFraction), Mathf.Clamp01(peak01));
-
-        /// <summary>
-        /// How well a slingshot was TIMED (Time mode, <c>STOAT_DIPOLE.md</c> §1b): 1 inside the window
-        /// <paramref name="fullHalfWidth"/> degrees either side of <paramref name="centreDegrees"/> of orbit swept, easing
-        /// (smoothstep) to 0 over the next <paramref name="falloff"/> degrees on both sides. The playtest's sling paid best
-        /// for a release a quarter-turn round the attractor — out on a tangent square to the heading you came in on.
-        /// </summary>
-        public static float SweetSpot(float sweptDegrees, float centreDegrees, float fullHalfWidth, float falloff)
-        {
-            float off = Mathf.Abs(Mathf.Abs(sweptDegrees) - centreDegrees);
-            float full = Mathf.Max(0f, fullHalfWidth);
-            if (off <= full) return 1f;
-            float fall = Mathf.Max(1e-3f, falloff);
-            float t = Mathf.Clamp01((off - full) / fall);
-            return 1f - t * t * (3f - 2f * t);
-        }
-
-        /// <summary>
-        /// The slingshot's kick for a release: the squeeze's boost (<see cref="SlingBoost"/>) scaled by the timing —
-        /// <paramref name="missShare"/> of it for a release outside the window, all of it inside — and by Time's
-        /// <paramref name="rate"/> (the Stoat's boost ratio, ≥ 1).
-        /// </summary>
-        public static float TimedKick(float squeezeBoost, float sweetSpot01, float missShare, float rate) =>
-            Mathf.Max(0f, squeezeBoost) * Mathf.Lerp(Mathf.Clamp01(missShare), 1f, Mathf.Clamp01(sweetSpot01)) * Mathf.Max(1f, rate);
-
-        // ------------------------------------------------------------------ Time mode: the catch (STOAT_DIPOLE.md §1b)
-
-        /// <summary>
-        /// The orbit radius kept clear of the repulsor: at most <paramref name="share"/> of the distance between the poles
-        /// (0 = no limit). A circle wider than the pair reaches round the repulsor and swings the hull past its side - the
-        /// "pulled toward the white hole, I cannot get to the middle" of the 2026-10-27 playtest.
-        /// </summary>
-        public static float ClearOfRepulsor(float radius, float poleDistance, float share) =>
-            share > 0f ? Mathf.Min(radius, Mathf.Max(1f, share * Mathf.Max(0f, poleDistance))) : radius;
-
-        /// <summary>
-        /// Where a Time-mode press lays its pair: the ATTRACTOR <paramref name="ahead"/> along the nose and
-        /// <paramref name="side"/> to the pressed side, the repulsor mirrored on the other side (the studio's dipole sling,
-        /// <c>dpAhead</c> / <c>dpSide</c>) — out in front of the hull, where the camera sees it.
-        /// </summary>
-        public static void CatchPair(Vector3 hull, Vector3 forward, Vector3 right, bool attractorLeft, float ahead, float side,
-            out Vector3 attractor, out Vector3 repulsor)
-        {
-            var mid = hull + forward * Mathf.Max(0f, ahead);
-            var toAttractor = (attractorLeft ? -right : right) * Mathf.Max(0f, side);
-            attractor = mid + toAttractor;
-            repulsor = mid - toAttractor;
-        }
-
-        /// <summary>
-        /// Whether the attractor CATCHES the hull this frame (the studio's dipole sling): as the hull passes it — within
-        /// the <paramref name="detectionRadius"/> and with the attractor at least <paramref name="catchDegrees"/> off the
-        /// nose — or as soon as the hull is inside the <paramref name="orbitRadius"/>. The second rule is what makes it
-        /// ALWAYS catch before the hull can reach the hole: the orbit radius is many horizons wide, so nothing flown at it
-        /// gets near enough to fall in.
-        /// </summary>
-        public static bool Catches(Vector3 hull, Vector3 forward, Vector3 attractor, float orbitRadius, float detectionRadius,
-            float catchDegrees)
-        {
-            var to = attractor - hull;
-            float d = to.magnitude;
-            if (d <= Mathf.Max(0f, orbitRadius)) return true;
-            if (d > Mathf.Max(0f, detectionRadius)) return false;
-            return Vector3.Angle(forward, to) >= Mathf.Clamp(catchDegrees, 0f, 180f);
-        }
-
-        /// <summary>
-        /// The plane a ring round <paramref name="centre"/> is drawn in: the plane of the hull's pass (its offset from the
-        /// centre and its heading), or <paramref name="fallbackUp"/>'s plane when the hull flies straight at the centre.
-        /// Returns the unit normal.
-        /// </summary>
-        public static Vector3 RingNormal(Vector3 hull, Vector3 forward, Vector3 centre, Vector3 fallbackUp)
-        {
-            var n = Vector3.Cross(hull - centre, forward);
-            if (n.sqrMagnitude < 1e-6f) n = fallbackUp;
-            return n.sqrMagnitude > 1e-8f ? n.normalized : Vector3.up;
-        }
-
-        /// <summary>
-        /// A closed ring of <paramref name="radius"/> round <paramref name="centre"/> in the plane normal to
-        /// <paramref name="normal"/>, as up to <paramref name="segments"/> points (the drawn detection and orbit radii).
-        /// Returns the count written.
-        /// </summary>
-        public static int Ring(Vector3 centre, Vector3 normal, float radius, int segments, Vector3[] points)
-        {
-            if (points == null || radius <= 0f || normal.sqrMagnitude < 1e-8f) return 0;
-            int n = Mathf.Min(points.Length, Mathf.Max(3, segments));
-            var axis = normal.normalized;
-            var u = Vector3.Cross(axis, Mathf.Abs(axis.y) < 0.9f ? Vector3.up : Vector3.right).normalized * radius;
-            for (int i = 0; i < n; i++) points[i] = centre + Quaternion.AngleAxis(360f * i / n, axis) * u;
-            return n;
-        }
-
-        /// <summary>
-        /// The nose a caught hull flies this step: <paramref name="forward"/> turned toward the orbit's
-        /// <paramref name="tangent"/> by at least <paramref name="orbitStepDegrees"/> (the circle's own turn) and by
-        /// <paramref name="settle01"/> of what is left — so a catch from off the tangent eases onto it instead of snapping.
-        /// </summary>
-        public static Vector3 SettleHeading(Vector3 forward, Vector3 tangent, float orbitStepDegrees, float settle01)
-        {
-            float miss = Vector3.Angle(forward, tangent);
-            if (miss <= 1e-4f) return tangent;
-            float step = Mathf.Min(miss, Mathf.Max(Mathf.Max(0f, orbitStepDegrees), miss * Mathf.Clamp01(settle01)));
-            if (step >= miss) return tangent;
-            var axis = Vector3.Cross(forward, tangent);
-            // Antiparallel: no unique plane, so turn about any axis square to the nose.
-            if (axis.sqrMagnitude < 1e-10f) axis = Vector3.Cross(forward, Mathf.Abs(forward.y) < 0.9f ? Vector3.up : Vector3.right);
-            return Quaternion.AngleAxis(step, axis.normalized) * forward;
-        }
-
-        /// <summary>The pair's midpoint: <paramref name="aheadHorizons"/> horizon radii ahead of the hull.</summary>
-        public static Vector3 Midpoint(Vector3 hullPosition, Vector3 hullForward, float horizonRadius, float aheadHorizons)
-            => hullPosition + hullForward * (Mathf.Max(0f, horizonRadius) * Mathf.Max(0f, aheadHorizons));
-
-        // ------------------------------------------------------------------ Time mode: the swing (STOAT_DIPOLE.md §1b)
+        // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
         /// <summary>Where the swing's black hole is laid: <paramref name="ahead"/> along the nose and <paramref name="side"/> to
         /// the pressed side (RT right, LT left), so flying on you pass beside it on that side.</summary>
@@ -378,16 +142,43 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The angle a swing turns the hull, read from the stick: the stick's share toward the hole (the stick
-        /// <paramref name="stickX"/> right / <paramref name="stickY"/> up against the hole's direction in the hull's frame,
-        /// <paramref name="holeX"/> / <paramref name="holeY"/>) maps <paramref name="minDegrees"/> (away) .. the middle (at rest)
-        /// .. <paramref name="maxDegrees"/> (toward). Read every frame, so moving the stick moves the exit.
+        /// The angle a swing turns the hull, read from ITS trigger (Yash, 2026-12-03: "left trigger press amount proportional
+        /// to turn degree"): the trigger's squeeze <paramref name="squeeze01"/> (<see cref="Hold01"/>, live) maps
+        /// <paramref name="minDegrees"/> (a touch) .. <paramref name="maxDegrees"/> (all the way). Read every frame, so easing
+        /// the trigger moves the exit. The stick no longer picks the angle; it only flies the hull.
         /// </summary>
-        public static float SwingTurnDegrees(float stickX, float stickY, float holeX, float holeY, float minDegrees, float maxDegrees)
+        public static float SwingTriggerDegrees(float squeeze01, float minDegrees, float maxDegrees) =>
+            Mathf.Lerp(minDegrees, maxDegrees, Mathf.Clamp01(squeeze01));
+
+        /// <summary>
+        /// The pair's lean from the two squeezes, −1..1 (Yash, 2026-12-03: "if one trigger is pressed more than other, then the
+        /// space time bends in that direction, but also gets dampened by the other trigger's black hole"). Positive: hole A's
+        /// trigger is the harder one. Inside <paramref name="margin"/> of each other the two count as even (0): "pressing both
+        /// trigger equally (assisted with larger margin of error ...)", so a pass between them still flies straight. Past it the
+        /// lean grows to ±1 at one trigger full and the other let go.
+        /// </summary>
+        public static float PairLean(float squeezeA, float squeezeB, float margin)
         {
-            var hole = new Vector2(holeX, holeY);
-            float toward = hole.sqrMagnitude > 1e-8f ? Vector2.Dot(new Vector2(stickX, stickY), hole.normalized) : 0f;
-            return Mathf.Lerp(minDegrees, maxDegrees, 0.5f + 0.5f * Mathf.Clamp(toward, -1f, 1f));
+            float d = Mathf.Clamp01(squeezeA) - Mathf.Clamp01(squeezeB);
+            float m = Mathf.Clamp(margin, 0f, 0.95f);
+            float e = Mathf.Clamp01((Mathf.Abs(d) - m) / (1f - m));
+            return d >= 0f ? e : -e;
+        }
+
+        /// <summary>
+        /// Each up hole's part of a frame, from its trigger: its angle (<see cref="SwingTriggerDegrees"/>) and, with both holes
+        /// up, the lean (<see cref="PairLean"/>): the softer trigger's hole is DAMPENED by the lean (its pull × (1 − lean),
+        /// <see cref="SwingPull.Dampen"/>), so the harder one bends space its way and the softer one only eases the bend. One
+        /// hole up: nothing is dampened, and the hole stays the centre of the turn.
+        /// </summary>
+        public static void SwingTriggers(ref SwingPull a, ref SwingPull b, float squeezeA, float squeezeB, float minDegrees,
+            float maxDegrees, float margin)
+        {
+            a.AloneDegrees = SwingTriggerDegrees(squeezeA, minDegrees, maxDegrees);
+            b.AloneDegrees = SwingTriggerDegrees(squeezeB, minDegrees, maxDegrees);
+            float lean = a.Up && b.Up ? PairLean(squeezeA, squeezeB, margin) : 0f;
+            a.Dampen = Mathf.Max(0f, -lean);
+            b.Dampen = Mathf.Max(0f, lean);
         }
 
         /// <summary>How fast a swing turns the hull, degrees a second: its speed over its distance from the hole (ω = v / d, as a
@@ -395,10 +186,156 @@ namespace CosmicShore.Gameplay
         public static float SwingRate(float speed, float distance, float maxDegreesPerSecond) =>
             Mathf.Min(Mathf.Max(0f, speed) / Mathf.Max(1f, distance) * Mathf.Rad2Deg, Mathf.Max(0f, maxDegreesPerSecond));
 
-        /// <summary>The heading a swing throws the hull on: its <paramref name="entry"/> heading turned
-        /// <paramref name="degrees"/> about <paramref name="axis"/> (the dotted exit line).</summary>
-        public static Vector3 SwingExit(Vector3 entry, Vector3 axis, float degrees) =>
-            (Quaternion.AngleAxis(degrees, axis.sqrMagnitude > 1e-8f ? axis.normalized : Vector3.up) * entry).normalized;
+        // ------------------------------------------------------------------ the pair (Yash, 2026-12-03: both triggers, two holes)
+
+        /// <summary>One hole's part in a swing: what <see cref="SwingWants"/> and <see cref="SwingStep"/> read and advance.</summary>
+        public struct SwingPull
+        {
+            /// <summary>This hole is up (laid and not yet collapsed). An up hole near the hull straightens a pair pass
+            /// (<see cref="PresenceBalance01"/>) before it pulls.</summary>
+            public bool Up;
+            /// <summary>Its reach, world units (the swing starts inside it).</summary>
+            public float Reach;
+            /// <summary>This hole is turning the hull (it was passed beside, inside its reach).</summary>
+            public bool Pulling;
+            /// <summary>Its turn axis, fixed when it started (<see cref="SwingAxis"/>).</summary>
+            public Vector3 Axis;
+            /// <summary>The hull's distance from it now, world units.</summary>
+            public float Distance;
+            /// <summary>The angle it would turn the hull with no other hole pulling (its trigger's, <see cref="SwingTriggerDegrees"/>).</summary>
+            public float AloneDegrees;
+            /// <summary>How much of its pull the other trigger's harder squeeze takes away, 0..1 (<see cref="SwingTriggers"/>).
+            /// A dampened hole pulls × (1 − Dampen), takes the pair's straightening off by as much, and never ends the pass.</summary>
+            public float Dampen;
+            /// <summary>The angle it pulls for in this pass (<see cref="SwingWants"/> writes it).</summary>
+            public float Want;
+            /// <summary>Its own pull so far, degrees. With one hole this is the angle the hull has turned.</summary>
+            public float Turned;
+        }
+
+        /// <summary>A hole's pull on the heading, degrees a second, before the cap: the hull's speed over its distance from the
+        /// hole (ω = v / d).</summary>
+        public static float SwingPullRate(float speed, float distance) => Mathf.Max(0f, speed) / Mathf.Max(1f, distance) * Mathf.Rad2Deg;
+
+        /// <summary>What every pull is scaled by so the strongest is never past <paramref name="maxDegreesPerSecond"/>. One hole:
+        /// its pull becomes <see cref="SwingRate"/>. Two: both shrink together, so the nearer hole still wins by the same share
+        /// (capping each alone would make every pass between two close holes a dead straight line).</summary>
+        public static float PullScale(float strongestPull, float maxDegreesPerSecond)
+        {
+            float cap = Mathf.Max(0f, maxDegreesPerSecond);
+            return strongestPull > cap && strongestPull > 1e-6f ? cap / strongestPull : 1f;
+        }
+
+        /// <summary>How evenly two pulls match, 0..1: the weaker over the stronger. 0 with one hole pulling.</summary>
+        public static float PairBalance01(float pullA, float pullB)
+        {
+            float strong = Mathf.Max(pullA, pullB);
+            return strong > 1e-6f ? Mathf.Clamp01(Mathf.Min(pullA, pullB) / strong) : 0f;
+        }
+
+        /// <summary>The angle a hole pulls for. Alone it is its trigger's (<paramref name="aloneDegrees"/>). As a second hole's
+        /// (dampened) pull comes to match it (<paramref name="balance01"/>) it goes to the middle of <paramref name="minDegrees"/>
+        /// and <paramref name="maxDegrees"/>: an even pair cancels on the middle line, and its pass is as long as an even
+        /// pass.</summary>
+        public static float PairPullDegrees(float aloneDegrees, float minDegrees, float maxDegrees, float balance01) =>
+            Mathf.Lerp(aloneDegrees, 0.5f * (minDegrees + maxDegrees), Mathf.Clamp01(balance01));
+
+        /// <summary>The share of the holes' pull that cancelled, 0..1: 1 − the turn the hull actually made over the pull the
+        /// holes spent. One hole: 0. Through the exact middle of two level holes: 1.</summary>
+        public static float PairCancel01(float netDegrees, float pulledDegrees) =>
+            pulledDegrees > 1e-4f ? Mathf.Clamp01(1f - Mathf.Abs(netDegrees) / pulledDegrees) : 0f;
+
+        /// <summary>How evenly two UP holes near the hull would pull it, 0..1: each counted once it is within
+        /// <paramref name="presenceReach"/> × its reach, pulling or not yet (so a hole laid a moment later still counts on the
+        /// approach). 0 with fewer than two.</summary>
+        public static float PresenceBalance01(in SwingPull a, in SwingPull b, float speed, float presenceReach)
+        {
+            float pa = a.Up && a.Distance <= presenceReach * a.Reach ? SwingPullRate(speed, a.Distance) : 0f;
+            float pb = b.Up && b.Distance <= presenceReach * b.Reach ? SwingPullRate(speed, b.Distance) : 0f;
+            return PairBalance01(pa, pb);
+        }
+
+        /// <summary>
+        /// The share of the hull's turn a PAIR takes away, 0..<paramref name="straighten"/> (Yash, 2026-12-03: "passing through
+        /// them from an approximate middle position should always slingshot straight ... using one black hole should give a
+        /// more bending effect"). Smoothstep of <paramref name="balance01"/> over <paramref name="fullBalance"/>: between two
+        /// holes pulling about evenly the pass flies straight; close by one of them its bend comes back; one hole alone
+        /// (balance 0) is untouched. 0 straighten = the raw sum of the two pulls.
+        /// </summary>
+        public static float PairStraighten(float balance01, float straighten, float fullBalance)
+        {
+            if (straighten <= 0f) return 0f;
+            float x = fullBalance > 1e-4f ? Mathf.Clamp01(balance01 / fullBalance) : (balance01 > 0f ? 1f : 0f);
+            return Mathf.Clamp01(straighten) * x * x * (3f - 2f * x);
+        }
+
+        /// <summary>How close a pair pass was, 0..1: each hole's mean pull over the cap. A fast pass between two near holes pulls
+        /// at the cap (1); a slow one, or one between holes laid far apart, pulls less.</summary>
+        public static float PairClose01(float pulledDegrees, float seconds, float maxDegreesPerSecond) =>
+            seconds > 1e-5f && maxDegreesPerSecond > 0f ? Mathf.Clamp01(0.5f * pulledDegrees / (maxDegreesPerSecond * seconds)) : 0f;
+
+        /// <summary>The forward push a pass has earned, 0..1: the cancelled share × how close it was. Read from the RAW pulls
+        /// (before the pair straightens the turn), so a clean line still earns more than a sloppy one. 0 for one hole.</summary>
+        public static float PairPush01(float cancel01, float close01) => Mathf.Clamp01(cancel01) * Mathf.Clamp01(close01);
+
+        /// <summary>The flight clock a pass throws you at: the swing's <paramref name="clock"/> raised by
+        /// <paramref name="flingShare"/> × the push, never past <paramref name="capShare"/> × it. One hole (push 0): the
+        /// swing's own clock, as before.</summary>
+        public static float PairFlingClock(float clock, float push01, float flingShare, float capShare) =>
+            Mathf.Max(1f, clock) * Mathf.Min(1f + Mathf.Max(0f, flingShare) * Mathf.Clamp01(push01), Mathf.Max(1f, capShare));
+
+        /// <summary>A laid hole that is not turning the hull collapses <paramref name="releaseSeconds"/> after its trigger is let
+        /// go, or at <paramref name="maxSeconds"/> of age with the trigger still held. One that is turning the hull stays until
+        /// it lets the hull go.</summary>
+        public static bool HoleCollapses(bool held, float sinceRelease, float releaseSeconds, float age, float maxSeconds, bool pulling) =>
+            !pulling && (age >= maxSeconds || (!held && sinceRelease >= Mathf.Max(0f, releaseSeconds)));
+
+        /// <summary>The angle each hole pulls for this frame (<see cref="SwingPull.Want"/>), from how evenly the two pull now.</summary>
+        public static void SwingWants(ref SwingPull a, ref SwingPull b, float speed, float minDegrees, float maxDegrees)
+        {
+            float balance = PairBalance01(a.Pulling ? DampedPullRate(a, speed) : 0f, b.Pulling ? DampedPullRate(b, speed) : 0f);
+            a.Want = PairPullDegrees(a.AloneDegrees, minDegrees, maxDegrees, balance);
+            b.Want = PairPullDegrees(b.AloneDegrees, minDegrees, maxDegrees, balance);
+        }
+
+        // A hole's pull after the other trigger's lean takes its share (SwingPull.Dampen).
+        static float DampedPullRate(in SwingPull pull, float speed) => SwingPullRate(speed, pull.Distance) * (1f - Mathf.Clamp01(pull.Dampen));
+
+        /// <summary>This hole has pulled the angle it pulls for: the pass ends, and every pulling hole lets go with it.</summary>
+        public static bool PulledOut(in SwingPull pull) => pull.Pulling && pull.Turned >= pull.Want;
+
+        /// <summary>The pass ends: a hole has pulled its angle (<see cref="PulledOut"/>). A DAMPENED hole (the softer trigger of
+        /// a leaning pair) only eases the harder one's bend, so it ends the pass only once it is the one hole still pulling.</summary>
+        public static bool PassEnds(in SwingPull a, in SwingPull b) =>
+            (PulledOut(a) && (a.Dampen <= 0f || !b.Pulling)) || (PulledOut(b) && (b.Dampen <= 0f || !a.Pulling));
+
+        /// <summary>
+        /// One frame of a swing. Each pulling hole turns the nose toward itself by its own share (ω = v / d, the strongest
+        /// capped at <paramref name="maxDegreesPerSecond"/>, <see cref="PullScale"/>), up to the angle it pulls for: that sum is
+        /// <paramref name="raw"/>. With two holes up and near, the turn is then cut by <see cref="PairStraighten"/> of how evenly
+        /// they would pull (<see cref="PresenceBalance01"/>). Returns the hull's turn this frame as axis × degrees. One hole:
+        /// its step about its axis, exactly the single swing. <paramref name="pulled"/> is the degrees the holes spent (the
+        /// sum of both steps), for <see cref="PairCancel01"/> with <paramref name="raw"/>.
+        /// </summary>
+        public static Vector3 SwingStep(ref SwingPull a, ref SwingPull b, float speed, float maxDegreesPerSecond, float straighten,
+            float fullBalance, float presenceReach, float dt, out float pulled, out Vector3 raw)
+        {
+            float pa = a.Pulling ? DampedPullRate(a, speed) : 0f;
+            float pb = b.Pulling ? DampedPullRate(b, speed) : 0f;
+            float scale = PullScale(Mathf.Max(pa, pb), maxDegreesPerSecond) * Mathf.Max(0f, dt);
+            float sa = a.Pulling ? Mathf.Min(pa * scale, Mathf.Max(0f, a.Want - a.Turned)) : 0f;
+            float sb = b.Pulling ? Mathf.Min(pb * scale, Mathf.Max(0f, b.Want - b.Turned)) : 0f;
+            a.Turned += sa;
+            b.Turned += sb;
+            pulled = sa + sb;
+            raw = a.Axis * sa + b.Axis * sb;
+            // A leaning pair bends: the straightening goes as the lean grows (the softer hole's Dampen).
+            float lean = Mathf.Clamp01(Mathf.Max(a.Dampen, b.Dampen));
+            var net = raw * (1f - (1f - lean) * PairStraighten(PresenceBalance01(a, b, speed, presenceReach), straighten, fullBalance));
+            float cap = Mathf.Max(0f, maxDegreesPerSecond) * Mathf.Max(0f, dt);
+            float turn = net.magnitude;
+            return turn > cap && turn > 1e-8f ? net * (cap / turn) : net;
+        }
 
         /// <summary>The autopilot lets the swing throw it once it has turned at least <paramref name="minDegrees"/> and either faces
         /// its target (within <paramref name="faceDegrees"/>) or has its target no longer on the swing's side
@@ -413,85 +350,139 @@ namespace CosmicShore.Gameplay
         public static bool OnSwingSide(Vector3 forward, Vector3 toTarget, Vector3 axis) =>
             Vector3.Dot(Vector3.Cross(forward, toTarget), axis) > 0f;
 
-        // ------------------------------------------------------------------ Time mode: the trampoline (STOAT_DIPOLE.md §1b)
+        // ------------------------------------------------------------------ the forecast (the swing reticle, Yash 2026-12-03)
+
+        /// <summary>The swing's numbers, as <see cref="StoatSlingConfigSO.SwingRules"/> reads them: what
+        /// <see cref="PredictSwing"/> flies by.</summary>
+        public struct SwingRules
+        {
+            public float CatchDegrees;
+            public float MinDegrees;
+            public float MaxDegrees;
+            public float DegreesPerSecond;
+            public float Straighten;
+            public float FullBalance;
+            public float PresenceReach;
+            /// <summary>How far apart the two squeezes may be and still count as even (<see cref="PairLean"/>).</summary>
+            public float PairMargin;
+        }
+
+        /// <summary>What <see cref="PredictSwing"/> found: the path's length in the caller's buffer, where the swing takes the
+        /// hull and where it lets go, and each hole's nearest point on the path.</summary>
+        public struct SwingForecast
+        {
+            /// <summary>Points written to the buffer (the hull's position first).</summary>
+            public int Count;
+            /// <summary>The point where a hole starts pulling, or -1 (the pass misses every hole).</summary>
+            public int CatchIndex;
+            /// <summary>The point where the swing lets go, or -1 (it never lets go inside the forecast).</summary>
+            public int ReleaseIndex;
+            public Vector3 ReleasePosition;
+            /// <summary>The heading the swing throws you on (the heading at the end when it never lets go).</summary>
+            public Vector3 ReleaseForward;
+            /// <summary>The path's nearest point to hole A / hole B.</summary>
+            public Vector3 ClosestA, ClosestB;
+        }
 
         /// <summary>
-        /// Where the trampoline's white hole is laid: <paramref name="ahead"/> along the line the hull is flying - its turn
-        /// (<paramref name="turnAxis"/> at <paramref name="turnRate"/> rad/s) carried on, at most
-        /// <paramref name="predictMaxDegrees"/> - then <paramref name="line"/> × <paramref name="radius"/> to the side AWAY from
-        /// the bounce, so a hull flying on grazes the shell's near flank and is thrown toward the bounce.
+        /// The swing flown forward from now, with both triggers held where they are (Yash, 2026-12-03: "a path calculation
+        /// trajectory kind of reticle ... where actually I will get slingshotted based on my current direction"). The
+        /// executor's own frame (<c>StoatSlingExecutor.StepSwing</c> / <c>StepPull</c>) at a fixed <paramref name="dt"/>, on
+        /// COPIES of its two <see cref="SwingPull"/>s, so a swing already turning goes on from where it is: each up hole's
+        /// trigger angle and the pair's lean (<see cref="SwingTriggers"/>, from <paramref name="squeezeA"/> /
+        /// <paramref name="squeezeB"/>), the start beside it (<see cref="SwingStarts"/>, <see cref="SwingAxis"/>), the angles it
+        /// pulls for (<see cref="SwingWants"/>), the let-go (<see cref="PassEnds"/>, or swung out past 2 × its reach), the
+        /// turn (<see cref="SwingStep"/>), and a hole passed without a swing collapsing. Then
+        /// <paramref name="tailSeconds"/> of straight flight on the heading it throws you on. The hull flies at
+        /// <paramref name="speed"/> throughout (ω = v / d is in the same speed, so the shape does not depend on it). The
+        /// stick's own steering on top of the swing is not in the forecast. Writes into <paramref name="points"/> (no
+        /// allocation) and stops when it is full.
         /// </summary>
-        public static Vector3 TrampolineCentre(Vector3 position, Vector3 forward, Vector3 right, bool bounceRight, float ahead,
-            float radius, float line, Vector3 turnAxis, float turnRate, float speed, float predictMaxDegrees)
+        public static void PredictSwing(Vector3 position, Vector3 forward, Vector3 up, Vector3 holeA, SwingPull a, Vector3 holeB,
+            SwingPull b, float squeezeA, float squeezeB, float speed, in SwingRules rules, float dt, float seconds, float tailSeconds,
+            Vector3[] points, out SwingForecast forecast)
         {
-            var p = position;
-            var f = forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward;
-            ahead = Mathf.Max(0f, ahead);
-            float turn = Mathf.Min(Mathf.Max(0f, predictMaxDegrees) * Mathf.Deg2Rad, Mathf.Max(0f, turnRate) * ahead / Mathf.Max(1f, speed));
-            if (turn > 1e-4f && turnAxis.sqrMagnitude > 1e-8f)
+            forecast = new SwingForecast { CatchIndex = -1, ReleaseIndex = -1, ClosestA = holeA, ClosestB = holeB };
+            if (points == null || points.Length == 0) return;
+            var fwd = forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward;
+            var hullUp = up.sqrMagnitude > 1e-8f ? up.normalized : Vector3.up;
+            var pos = position;
+            float step = Mathf.Max(1e-3f, dt), v = Mathf.Max(0f, speed);
+            float bestA = float.MaxValue, bestB = float.MaxValue, tail = -1f;
+            int n = 0;
+            points[n++] = pos;
+            int frames = Mathf.CeilToInt(Mathf.Max(0f, seconds) / step);
+            for (int f = 0; f < frames && n < points.Length; f++)
             {
-                const int steps = 12;
-                var step = Quaternion.AngleAxis(turn * Mathf.Rad2Deg / steps, turnAxis.normalized);
-                for (int i = 0; i < steps; i++) { p += f * (ahead / steps); f = step * f; }
+                if (tail < 0f)
+                {
+                    bool caught = false;
+                    SwingTriggers(ref a, ref b, squeezeA, squeezeB, rules.MinDegrees, rules.MaxDegrees, rules.PairMargin);
+                    Look(ref a, holeA, pos, fwd, hullUp, rules.CatchDegrees, ref caught);
+                    Look(ref b, holeB, pos, fwd, hullUp, rules.CatchDegrees, ref caught);
+                    if (caught && forecast.CatchIndex < 0) forecast.CatchIndex = n - 1;
+                    if (a.Pulling || b.Pulling)
+                    {
+                        SwingWants(ref a, ref b, v, rules.MinDegrees, rules.MaxDegrees);
+                        bool far = (a.Pulling && a.Distance > 2f * a.Reach) || (b.Pulling && b.Distance > 2f * b.Reach);
+                        if (PassEnds(a, b) || far)
+                        {
+                            forecast.ReleaseIndex = n - 1;
+                            forecast.ReleasePosition = pos;
+                            if (a.Pulling) a.Up = false;
+                            if (b.Pulling) b.Up = false;
+                            tail = 0f;
+                        }
+                        else
+                        {
+                            var net = SwingStep(ref a, ref b, v, rules.DegreesPerSecond, rules.Straighten, rules.FullBalance,
+                                rules.PresenceReach, step, out _, out _);
+                            float degrees = net.magnitude;
+                            if (degrees > 1e-5f)
+                            {
+                                var turn = Quaternion.AngleAxis(degrees, net / degrees);
+                                fwd = (turn * fwd).normalized;
+                                hullUp = (turn * hullUp).normalized;
+                            }
+                        }
+                    }
+                    Passed(ref a, holeA, pos, fwd);
+                    Passed(ref b, holeB, pos, fwd);
+                    // Nothing left to swing round: the rest is the tail.
+                    if (tail < 0f && !a.Up && !b.Up) tail = 0f;
+                }
+                else if ((tail += step) > tailSeconds) break;
+
+                pos += fwd * (v * step);
+                points[n++] = pos;
+                float da = (holeA - pos).sqrMagnitude, db = (holeB - pos).sqrMagnitude;
+                if (da < bestA) { bestA = da; forecast.ClosestA = pos; }
+                if (db < bestB) { bestB = db; forecast.ClosestB = pos; }
             }
-            else p += f * ahead;
-            var side = Vector3.ProjectOnPlane(right, f);
-            side = side.sqrMagnitude > 1e-8f ? side.normalized : right;
-            return p + side * ((bounceRight ? -1f : 1f) * Mathf.Max(0f, line) * Mathf.Max(0f, radius));
+            forecast.Count = n;
+            forecast.ReleaseForward = fwd;
+            if (forecast.ReleaseIndex < 0) forecast.ReleasePosition = pos;
         }
 
-        /// <summary>
-        /// The point on the shell's flank to fly at for a graze <paramref name="line"/> × <paramref name="radius"/> off the
-        /// centre, toward the bounce side, square to the line from <paramref name="position"/>: a hull steering at it touches
-        /// the near flank and is thrown toward the bounce. The autopilot's aim (it picks the line from the turn it wants).
-        /// </summary>
-        public static Vector3 TrampolineFlank(Vector3 position, Vector3 centre, Vector3 right, bool bounceRight, float line, float radius)
+        // PredictSwing's start of a frame for one hole: StoatSlingExecutor.StepSwing's.
+        static void Look(ref SwingPull pull, Vector3 hole, Vector3 pos, Vector3 fwd, Vector3 hullUp, float catchDegrees, ref bool caught)
         {
-            var to = centre - position;
-            var side = to.sqrMagnitude > 1e-8f ? Vector3.ProjectOnPlane(right, to.normalized) : right;
-            side = side.sqrMagnitude > 1e-8f ? side.normalized : right;
-            return centre + side * ((bounceRight ? 1f : -1f) * Mathf.Max(0f, line) * Mathf.Max(0f, radius));
+            if (!pull.Up) return;
+            var toHole = hole - pos;
+            pull.Distance = toHole.magnitude;
+            if (pull.Pulling || !SwingStarts(pos, fwd, hole, pull.Reach, catchDegrees)) return;
+            pull.Pulling = true;
+            pull.Axis = SwingAxis(fwd, toHole, hullUp);
+            pull.Turned = 0f;
+            caught = true;
         }
 
-        /// <summary>The graze that gives a bounce of <paramref name="turnDegrees"/>, as a share of the radius off the centre:
-        /// 1 − turn / <paramref name="turnScale"/>, within 0.3..0.92 (deeper turns more; the shipped 30 u shell at 150 u/s turns
-        /// a 0.5 graze about 49°, 0.75 about 23°, 0.9 about 8°, head-on 180°: <c>stoat_orbit_sim.py</c>).</summary>
-        public static float TrampolineLineFor(float turnDegrees, float turnScale) =>
-            Mathf.Clamp(1f - Mathf.Max(0f, turnDegrees) / Mathf.Max(1f, turnScale), 0.3f, 0.92f);
-
-        /// <summary>The shell's spring, 1/s²: (π / <paramref name="softSeconds"/>)², so a head-on bounce lasts about
-        /// <paramref name="softSeconds"/>.</summary>
-        public static float TrampolineStiffness(float softSeconds) => Mathf.Pow(Mathf.PI / Mathf.Max(0.05f, softSeconds), 2f);
-
-        /// <summary>The shell's hard core, as a share of its radius from the centre out: a hull still moving in when it reaches
-        /// it is thrown straight back out, so a fast head-on hull never passes through (on the 30 u shell the spring alone let
-        /// a 190 u/s hull through the centre).</summary>
-        public const float TrampolineCoreShare = 0.2f;
-
-        /// <summary>
-        /// One step inside the soft shell: the spring pushes <paramref name="velocity"/> out along the shell's normal by
-        /// stiffness × depth × <paramref name="dt"/>. The velocity is carried from the touch through the bounce, so a hull
-        /// flying straight in is slowed, stopped and sent back out (a head-on bounce); the hull flies its direction at its own
-        /// engine's speed. At the hard core (<see cref="TrampolineCoreShare"/> of the radius from the centre) the inward part
-        /// is reflected. Outside the shell, <paramref name="velocity"/> unchanged.
-        /// </summary>
-        public static Vector3 TrampolineStep(Vector3 velocity, Vector3 radial, float radius, float softSeconds, float dt)
+        // A hole flown past without a swing collapses (StoatSlingExecutor.StepSwing's "passed").
+        static void Passed(ref SwingPull pull, Vector3 hole, Vector3 pos, Vector3 fwd)
         {
-            float d = radial.magnitude;
-            float depth = radius - d;
-            if (depth <= 0f || d < 1e-6f) return velocity;
-            var normal = radial / d;
-            velocity += normal * (TrampolineStiffness(softSeconds) * depth * Mathf.Max(0f, dt));
-            float inward = Vector3.Dot(velocity, normal);
-            if (d <= TrampolineCoreShare * radius && inward < 0f) velocity -= 2f * inward * normal;
-            return velocity;
-        }
-
-        /// <summary>The hull TOUCHES the shell: inside its radius and moving in (a hull already moving out passes free).</summary>
-        public static bool TrampolineTouches(Vector3 hull, Vector3 forward, Vector3 centre, float radius)
-        {
-            var radial = hull - centre;
-            return radial.sqrMagnitude < radius * radius && Vector3.Dot(forward, radial) < 0f;
+            if (!pull.Up || pull.Pulling) return;
+            var toHole = hole - pos;
+            if (Vector3.Dot(fwd, toHole) < 0f && toHole.magnitude > pull.Reach) pull.Up = false;
         }
     }
 }

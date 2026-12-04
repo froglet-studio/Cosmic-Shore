@@ -798,6 +798,12 @@ namespace CosmicShore.Gameplay
         /// sibling can't race it between placement and spawn) - the daughter adopts it here.
         /// Call before <see cref="Flora.Initialize"/>.
         /// </summary>
+        // Set only around a stand-in donor's frontier birth (TrySpawnFrontierDaughter).
+        LifeformVariantPick<FloraVariantTuning>? _pendingOffspringVariant;
+
+        protected override LifeformVariantPick<FloraVariantTuning>? OffspringVariantPick =>
+            _pendingOffspringVariant ?? base.OffspringVariantPick;
+
         public void AdoptOctagonCenter(Vector3 center)
         {
             _octagonCenter = center;
@@ -1678,7 +1684,10 @@ namespace CosmicShore.Gameplay
                 // offered this site, the site is still real lattice - the ticking plant
                 // stands in as donor ("the chosen one can seed off ANY complete plant").
                 var donor = entry.Contributor ? entry.Contributor : this;
-                if (donor.TrySpawnFrontierDaughter(entry.Center, entry.Seed)) break;
+                // A stand-in plants the daughter with the SITE's variant, not its own: the seed
+                // pose is in the contributor's lattice, and its scale is part of the variant.
+                if (donor.TrySpawnFrontierDaughter(entry.Center, entry.Seed,
+                        entry.Contributor ? null : entry.Variant)) break;
             }
         }
 
@@ -1709,7 +1718,7 @@ namespace CosmicShore.Gameplay
                         BlockType = neighbors[n].SeedType,
                         IsDangerous = true,
                         Depth = depth,
-                    }, this);
+                    }, this, VariantPick);
                 }
             }
 
@@ -1726,7 +1735,8 @@ namespace CosmicShore.Gameplay
         /// permanent holes, see the decline path in Grow). Returns false so the cycle may try
         /// another candidate.
         /// </summary>
-        public bool TrySpawnFrontierDaughter(Vector3 center, GyroidGrowthInfo seed)
+        public bool TrySpawnFrontierDaughter(Vector3 center, GyroidGrowthInfo seed,
+            LifeformVariantPick<FloraVariantTuning>? siteVariant = null)
         {
             if (seed == null) return false;
 
@@ -1772,7 +1782,9 @@ namespace CosmicShore.Gameplay
                 Depth = depth,
             };
 
+            _pendingOffspringVariant = siteVariant;
             bool born = TrySpawnOneOffspring();
+            _pendingOffspringVariant = null;
             if (born)
             {
                 GyroidColonyDiagnostics.Births++;

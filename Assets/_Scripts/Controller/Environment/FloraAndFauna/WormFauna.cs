@@ -124,7 +124,7 @@ namespace CosmicShore.Gameplay
         public override Vector3 PossessionForward => segments.Count > 0 && segments[0] ? segments[0].transform.forward : transform.forward;
         public override Transform PossessionMouth => _mouth ? _mouth : transform;
         public override float PossessionMouthReach => config
-            ? Mathf.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
+            ? CosmicShore.Utility.MathfNoAlloc.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
         public override float PossessionTopSpeed => config ? config.CruiseSpeed * Mathf.Max(1f, config.PursuitSpeedMultiplier) : base.PossessionTopSpeed;
         public override float PossessionBodyRadius => segments.Count > 0 && segments[0]
             ? Mathf.Max(2f, segments[0].PossessionBodyRadius * 1.5f) : base.PossessionBodyRadius;
@@ -136,6 +136,16 @@ namespace CosmicShore.Gameplay
             _threat = null;
             _lungePoint = at;
             SetState(AttackState.Lunge);
+        }
+
+        /// <summary>A colony is its segments: a steal (the Jewel Wasp riding it, the Jacks' net) takes every one of them,
+        /// and a segment it adopts later takes the colony's domain then (<c>AdoptChain</c>).</summary>
+        public override bool CanBeStolen => true;
+
+        protected override void OnTeamChanged()
+        {
+            for (int i = 0; i < segments.Count; i++)
+                if (segments[i]) segments[i].SetTeam(domain);
         }
 
         protected override void OnPossessionChanged(bool possessed)

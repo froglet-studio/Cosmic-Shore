@@ -22,6 +22,10 @@ MaelstromSummary boards).
         the live preview window on the right with "Next round" / "Last arena", LIVE PREVIEW and the
         mode name; "Race to N" with a bar per domain; "Pilots ready" with a face per human pilot; READY /
         NEXT as kit buttons, the countdown number with its caption, a line under them, pad hints.
+        Rev 165 D (Docs/MENU_REDESIGN_B.md section 260, Shombith 2026-12-02: "for hub I like D"): the preview is
+        the picture alone, and a briefing under it tells the round - "Next round", the game's name, its short
+        line, the hull it is flown in and its element's flower (ArcadeGameBrief); then the pilots, and READY the
+        width of the column with "No timer" under it.
     The summary panel: mode eyebrow, GAME WON / GAME OVER, "RUBY WINS" in the winner's colour over a
         rule, the domain ranking as chips, the pilot cards side by side, and PLAY AGAIN (A) / STATS (Y)
         / MAIN MENU (B) as kit buttons.
@@ -71,6 +75,7 @@ S = dict(
     standing=HUD.script_guid("Assets/_Scripts/UI/MaelstromStandingRow.cs"),
     seat=HUD.script_guid("Assets/_Scripts/UI/MaelstromReadySeat.cs"),
     cover=K.kit_script("KitCoverImage"),
+    brief=HUD.script_guid("Assets/_Scripts/UI/View/ArcadeLaunch/ArcadeGameBrief.cs"),
     kitbutton=HUD.S["kitbutton"],
     cbp=HUD.S["cbp"],
 )
@@ -326,7 +331,7 @@ def seat_node(parent, i):
 
 
 def pilots_node():
-    n = N("Pilots", "Pilots", TL(1280, 560, 580, 130))
+    n = N("Pilots", "Pilots", TL(COL_X, PILOTS_TOP, COL_W, 130))
     n.add("cg", 225, H.canvas_group(True)).add("in", 114, M.entrance("Rise", delay=0.16))
     H.label(n.child(N("Pilots/Label", "Label", TL(0, 0, 300, 18))), "Pilots ready", "Label", "NeutralLightest")
     seats = n.child(N("Pilots/Seats", "Seats", TL(0, 28, 580, 100)))
@@ -336,9 +341,55 @@ def pilots_node():
     return n
 
 
+# Rev 165 D: the right column, top to bottom (the 1920 x 1080 reference).
+COL_X, COL_W = 1280, 580
+PV_TOP, PV_H = 200, 300
+BRIEF_GAP, BRIEF_H, BRIEF_PAD = 14, 216, 22
+PILOTS_TOP = PV_TOP + PV_H + BRIEF_GAP + BRIEF_H + 14        # 744
+READY_TOP = PILOTS_TOP + 130 + 10                             # 884
+CAPTION_TOP = READY_TOP + 60 + 8                              # 952
+
+
+def brief_node():
+    """The briefing under the preview (Rev 165 D): a panel hanging under GameView. "Next round" and the game's name
+    are GameView's own PreviewEyebrow and Game Name, moved down onto it (hub_text); this adds the short line, a rule,
+    and the hull and the element side by side. ArcadeGameBrief fills it (MaelstromSceneView.roundBrief)."""
+    inner = COL_W - 2 * BRIEF_PAD
+    n = N("Brief", "RoundBrief", R((0, 0), (1, 0), (0, -BRIEF_GAP), (0, BRIEF_H), (0.5, 1)))
+    n.add("cg", 225, H.canvas_group(True)).add("in", 114, M.entrance("Rise", delay=0.08))
+    H.framed(n, "Brief", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.9)
+    text_node(n, "Brief/Short", "Short", TL(BRIEF_PAD, 96, inner, 26), "", "Body", "TextLight", ellipsis=True)
+    rule = n.child(N("Brief/Rule", "Rule", TL(BRIEF_PAD, 134, inner, 1)))
+    rule.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+    hull = n.child(N("Brief/Hull", "Hull", TL(BRIEF_PAD, 148, 96, 54)))
+    hull.add("cr", 222, K.canvas_renderer()).add("img", 114, HM.img_body(K.WHITE, preserve=True, enabled=False))
+    # The hull and the element as a caption over a value (the board's YOU FLY / Squirrel, ELEMENT / Time).
+    text_node(n, "Brief/HullCaption", "HullCaption", TL(BRIEF_PAD + 108, 152, 190, 18), "You fly", "Label", "NeutralLightest")
+    text_node(n, "Brief/HullName", "HullName", TL(BRIEF_PAD + 108, 172, 190, 26), "", "Body", "TextLight", ellipsis=True)
+    div = n.child(N("Brief/Divider", "Divider", TL(BRIEF_PAD + 298, 150, 1, 50)))
+    div.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+    H.element_flower(n, "Brief/Flower", "Flower", TL(BRIEF_PAD + 318, 151, 48, 48), "Charge", active=False)
+    text_node(n, "Brief/ElementCaption", "ElementCaption", TL(BRIEF_PAD + 378, 152, inner - 378, 18), "Element", "Label",
+              "NeutralLightest")
+    text_node(n, "Brief/Element", "Element", TL(BRIEF_PAD + 378, 172, inner - 378, 26), "", "Body", "TextLight", ellipsis=True)
+    n.add("brief", 114, lambda ctx, go: K.mono(go, S["brief"],
+        "  art: {fileID: 0}\n  nameText: {fileID: 0}\n"
+        f"  shortText: {{fileID: {ctx.c('Brief/Short', 'tmp')}}}\n"
+        "  detailText: {fileID: 0}\n  detailLine: \n  detailNoElementLine: \n"
+        f"  hullImage: {{fileID: {ctx.c('Brief/Hull', 'img')}}}\n"
+        f"  hullText: {{fileID: {ctx.c('Brief/HullName', 'tmp')}}}\n"
+        "  hullLine: '{hull}'\n  anyHullName: Any vessel\n"
+        f"  flower: {{fileID: {ctx.c('Brief/Flower', 'flower')}}}\n"
+        f"  elementText: {{fileID: {ctx.c('Brief/Element', 'tmp')}}}\n"
+        "  elementLine: '{element}'\n"
+        "  elementNames:\n  - Charge\n  - Mass\n  - Space\n  - Time\n  elementJoin: '-'\n"))
+    return n
+
+
 def preview_parts():
-    """Over the preview, inside GameView: the bottom fade, the frame, LIVE PREVIEW and the eyebrow."""
-    fade = N("Preview/Fade", "Fade", R((0, 0), (1, 0), (0, 90), (0, 180)))
+    """Over the preview, inside GameView: the bottom fade, the frame, LIVE PREVIEW, the briefing hanging under it and
+    the eyebrow (which, with the game's name, sits on the briefing)."""
+    fade = N("Preview/Fade", "Fade", R((0, 0), (1, 0), (0, 45), (0, 90)))
     fade.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack", 0.9), K.kit_sprite("kit_fade_v"))) \
         .add("th", 114, H.themed("SurfaceBlack", 0.9))
     frame = N("Preview/Frame", "Frame", STRETCH)
@@ -352,9 +403,10 @@ def preview_parts():
     # A still, neutral dot: fire is for danger only and a live view is not a problem (Docs/UI_COLOR_RULES.md).
     dot.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("ControlActive"), K.kit_sprite("kit_oct_fill"), preserve=True)) \
         .add("th", 114, H.themed("ControlActive"))
-    eyebrow = N("Preview/Eyebrow", "PreviewEyebrow", R((0, 0), None, (22, 62), (400, 18), (0, 0)))
+    eyebrow = N("Preview/Eyebrow", "PreviewEyebrow",
+                R((0, 0), None, (BRIEF_PAD, -(BRIEF_GAP + 20 + 18)), (400, 18), (0, 0)))
     H.label(eyebrow, "Next round", "Label", "NeutralLightest")
-    return [fade, frame, live, eyebrow]
+    return [fade, frame, live, brief_node(), eyebrow]
 
 
 def hub_text(p):
@@ -381,9 +433,10 @@ def hub_text(p):
     p.body(I["list_csf"], K.fitter(2, 0), I["list_go"])
 
     # The preview window, right.
-    p.rect(I["gameview_rt"], TL(1280, 200, 580, 330))
+    p.rect(I["gameview_rt"], TL(COL_X, PV_TOP, COL_W, PV_H))
     p.rect(I["preview_rt"], STRETCH)
-    p.rect(I["name_rt"], R((0, 0), None, (22, 18), (536, 40), (0, 0)))
+    # The game's name sits on the briefing under the preview (Rev 165 D), below "Next round".
+    p.rect(I["name_rt"], R((0, 0), None, (BRIEF_PAD, -(BRIEF_GAP + 44 + 40)), (COL_W - 2 * BRIEF_PAD, 40), (0, 0)))
     p.replace(I["name_tmp"], tmp_restyle(p.doc(I["name_tmp"]), "Aldrich", 30, False, 0, "left", "TextLight"))
     SF.set_active(p, I["desc_go"], False)
     parts = preview_parts()
@@ -394,12 +447,14 @@ def hub_text(p):
     # New blocks on Content.
     eyebrow = N("ModeEyebrow", "ModeEyebrow", TL(60, 44, 800, 20))
     H.label(eyebrow, "Maelstrom", "Label", "NeutralLightest")
-    caption = N("Caption", "Caption", TL(1280, 876, 580, 22))
+    caption = N("Caption", "Caption", TL(COL_X, CAPTION_TOP, COL_W, 22))
     H.label(caption, "", "BodySmall", "NeutralLightest")
     hints = N("KeyHints", "KeyHints", TL(60, 1030, 900, 20))
     H.label(hints, "", "Label", "NeutralLightest")
-    ready = kit_button("Hub/Ready", "ReadyButton", TL(1280, 800, 300, 60), 300, "Play", True, "Ready 4/4", "A")
-    nxt = kit_button("Hub/Next", "NextButton", TL(1280, 800, 260, 60), 260, "Play", True, "Next", "A", active=False)
+    # Ready and Play again are Play / Ready on Frogma's Style Guide 5: the commit Ruby, no way back
+    # (Docs/UI/specs/sg5-play-ready.md). Next stays the lime Play until Q3 there is answered.
+    ready = kit_button("Hub/Ready", "ReadyButton", TL(COL_X, READY_TOP, COL_W, 60), COL_W, "Commit", True, "Ready 4/4", "A")
+    nxt = kit_button("Hub/Next", "NextButton", TL(COL_X, READY_TOP, 260, 60), 260, "Play", True, "Next", "A", active=False)
     new = [eyebrow, chips_node(), standings_node(), pilots_node(), ready, nxt, caption, hints]
     added = SF.emit_under(p, I["content_rt"], new, I["content_cr"], lambda rts: [k for k in p.kids(I["content_rt"]) if k not in rts] + rts)
 
@@ -415,7 +470,9 @@ def hub_text(p):
         p.children(parent, [k for k in p.kids(parent) if k != rt] + [rt])
 
     # The countdown: the number, with its caption as a child so they show and hide together.
-    p.rect(I["start_rt"], TL(1610, 822, 220, 56))
+    # Off since 2026-12-02 (no timer between rounds; MaelstromLobby.countdownVisibleSeconds 0). Kept for a lobby that
+    # switches it back on: beside the standings, clear of the briefing column.
+    p.rect(I["start_rt"], TL(800, 838, 220, 56))
     p.replace(I["start_tmp"], tmp_restyle(p.doc(I["start_tmp"]), "Aldrich", 48, False, 0, "left", "TextLight"))
     cap = N("Countdown/Caption", "Caption", R((0, 1), None, (0, 6), (220, 18), (0, 0)))
     H.label(cap, "Game starts in", "Label", "NeutralLightest")
@@ -443,7 +500,7 @@ def summary_text(p):
     buttons = N("Summary/Buttons", "Buttons", R((0.5, 0), None, (0, 80), (1000, 64)))
     buttons.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 18, 4, (0, 0), (0, 0))) \
         .add("cg", 225, H.canvas_group(True)).add("in", 114, M.entrance("Rise", delay=0.6))
-    buttons.child(kit_button("Sum/Again", "PlayAgain Button", None, 280, "Play", True, "Play again", "A"))
+    buttons.child(kit_button("Sum/Again", "PlayAgain Button", None, 280, "Commit", True, "Play again", "A"))
     buttons.child(kit_button("Sum/Stats", "StatsScreenButton", None, 200, "Default", False, "Stats", "Y", pad=PAD_NORTH))
     buttons.child(kit_button("Sum/Menu", "Main Menu Button", None, 260, "Cancel", False, "Main menu", "B", pad=PAD_EAST))
     added = SF.emit_under(p, I["sum_rt"], [dim, rule, rank, buttons], I["sum_rt"],
@@ -489,6 +546,7 @@ def scene_text(text_):
                  ("leadingPillBackground", ref(c("Chips/Lead/Pill", "img"))), ("leadingPillMark", ref(c("Chips/Lead/Pill/Mark", "img"))),
                  ("standingsLabelText", ref(c("Standings/Label", "tmp"))), ("readySeatsGroup", ref(c("Pilots", "cg"))),
                  ("previewEyebrowText", ref(c("Preview/Eyebrow", "tmp"))), ("captionText", ref(c("Caption", "tmp"))),
+                 ("roundBrief", ref(c("Brief", "brief"))),
                  ("keyHintText", ref(c("KeyHints", "tmp"))), ("summaryWinnerRule", ref(c("Summary/Rule", "img")))):
         d = set_field(d, f, v)
     d = set_list(d, "standingRows", [c(f"Standings/Row{i}", "row") for i in range(DOMAINS)])
@@ -549,8 +607,13 @@ def validate(files):
     check_prefab_ref(files, re.search(r"  summaryCardPrefab: (.*)", view).group(1), SUMMARY, "MaelstromSceneView.summaryCardPrefab")
     for f in ("readyButton", "readyButtonLabel", "nextButton", "statsScreenButton", "playAgainButton", "mainMenuButton",
               "modeEyebrowText", "leadingPillBackground", "standingsLabelText", "readySeatsGroup", "previewEyebrowText",
-              "captionText", "keyHintText", "summaryWinnerRule"):
+              "captionText", "keyHintText", "summaryWinnerRule", "roundBrief"):
         assert field_ref(view, f) != "0" and sc.has(field_ref(view, f)), f"MaelstromSceneView.{f} is not wired"
+    brief = sc.docs[field_ref(view, "roundBrief")]
+    assert f"guid: {S['brief']}" in brief, "MaelstromSceneView.roundBrief is not an ArcadeGameBrief"
+    for f in ("shortText", "hullImage", "hullText", "flower", "elementText"):
+        assert field_ref(brief, f) != "0" and sc.has(field_ref(brief, f)), f"the round briefing's {f} is not wired"
+    assert COL_X + COL_W <= 1920 - 60 and CAPTION_TOP + 22 <= 1030 - 8, "the briefing column runs off the hub"
     for f, n in (("standingRows", DOMAINS), ("readySeats", SEATS), ("rankChips", DOMAINS)):
         got = re.search(r"^  %s:\n((?:  - .*\n)*)" % f, view, re.M)
         assert got and got.group(1).count("{fileID: ") == n and "{fileID: 0}" not in got.group(1), f"MaelstromSceneView.{f} needs {n} entries"
@@ -607,6 +670,8 @@ def self_test(files):
     cases = [
         ("the hub's motion stripped", lambda f: f.__setitem__(SCENE, M.strip_entrances(f[SCENE]))),
         ("the standings unwired", sub(SCENE, r"^(  standingRows:\n  - )\{fileID: -?\d+\}", r"\1{fileID: 0}")),
+        ("the round briefing unwired", sub(SCENE, r"^(  roundBrief: )\{fileID: -?\d+\}", r"\1{fileID: 0}")),
+        ("the briefing's short line unwired", sub(SCENE, r"^(  shortText: )\{fileID: -?\d+\}", r"\1{fileID: 0}")),
         ("PLAY AGAIN also polls the pad", again_polls),
         ("the round scroll left vertical", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
             "  m_Horizontal: 1\n  m_Vertical: 0\n", "  m_Horizontal: 0\n  m_Vertical: 1\n", 1))),

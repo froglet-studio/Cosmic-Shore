@@ -92,17 +92,19 @@ namespace CosmicShore.Gameplay
         /// The host's open lobby as one value: which card, at what intensity, how many seats,
         /// how many domains, and which domains the host has placed an AI on. <c>Generation</c>
         /// climbs on every OPEN so a close-and-reopen of the same card still reads as a new
-        /// open on a peer that never saw the close. AI placements ride as six fixed slots
+        /// open on a peer that never saw the close. AI placements ride as eight fixed slots
         /// rather than an array so the struct stays unmanaged (a NetworkVariable compares and
         /// copies it by value): a match seats at most <c>ArcadeGameConfigureModal.MaxArenaSeats</c>
         /// (6, an arena card; every other card stops at <c>MaxMatchSeats</c>, 4), and one of those
-        /// is always the host, so six slots is one more than can ever be used. It was four until
+        /// is always the host, so six slots is one more than can ever be used. Eight since 2026-11-17, when every
+        /// game opened to nine vessels (Garrett: at most three a team, Docs/ArcadeRestructure/PLAN.md): one host and
+        /// eight AI. It was four until
         /// the arena went to six seats - and a fifth placement was then TRUNCATED here, so the
         /// guests' roster silently disagreed with the host's.
         /// </summary>
         public struct LobbySnapshot : INetworkSerializable, System.IEquatable<LobbySnapshot>
         {
-            public const int MaxAiSlots = 6;
+            public const int MaxAiSlots = 8;
 
             public int  Generation;
             public bool IsOpen;
@@ -129,15 +131,15 @@ namespace CosmicShore.Gameplay
             /// </summary>
             public int  AIDifficulty;
             public int  AiCount;
-            public int  Ai0, Ai1, Ai2, Ai3, Ai4, Ai5;
+            public int  Ai0, Ai1, Ai2, Ai3, Ai4, Ai5, Ai6, Ai7;
             /// <summary>The hull picked for each placed AI (VesselClassType as int; 0 = Random,
             /// no pick), parallel to the domain slots - so every peer's chips show the hull a
             /// teammate picked for an ally.</summary>
-            public int  AiV0, AiV1, AiV2, AiV3, AiV4, AiV5;
+            public int  AiV0, AiV1, AiV2, AiV3, AiV4, AiV5, AiV6, AiV7;
             /// <summary>Each placed AI's own difficulty (<c>CosmicShore.Data.AIDifficulty</c> as int; 0 = none of its
             /// own, it flies <see cref="AIDifficulty"/>), parallel to the domain slots - so every peer's pedestals
             /// show the level each bot will race at. Protocol version 19.</summary>
-            public int  AiD0, AiD1, AiD2, AiD3, AiD4, AiD5;
+            public int  AiD0, AiD1, AiD2, AiD3, AiD4, AiD5, AiD6, AiD7;
             /// <summary>How an ARENA card's seats get their hulls (<c>CosmicShore.Data.VesselSelectionMode</c> as an
             /// int; 0 = unset, read as Pick through <c>VesselSelectionRules.Resolve</c>). The host's pick on the
             /// Vessels row, which replaced the arena cards' intensity row. Protocol version 27.</summary>
@@ -154,6 +156,20 @@ namespace CosmicShore.Gameplay
             /// <summary>Server time (<c>NetworkManager.ServerTime.Time</c>) at which the turn runs out and the seat is
             /// given a random free hull.</summary>
             public double DraftTurnEndsAt;
+            /// <summary>The Maelstrom's game set (<c>CosmicShore.Data.MaelstromGameSet</c> as an int), the host's pick on
+            /// the Games row. Only meaningful on the Maelstrom card. Protocol version 42.</summary>
+            public int  MaelstromGameSet;
+            /// <summary>The intensity the host dealt <see cref="MaelstromGameSet"/> at, 1..4; 0 while nothing is dealt.</summary>
+            public int  MaelstromDealIntensity;
+            /// <summary>The host's dealt games as a mask over <c>MaelstromDataSO.GameQueue</c> positions: 0-63 here,
+            /// 64-127 in <see cref="MaelstromDealtHi"/> (<c>MaelstromGameSets.ToMask</c>). The games themselves travel,
+            /// not a seed, so every guest lists exactly what the host will draw from.</summary>
+            public ulong MaelstromDealtLo;
+            /// <summary>Queue positions 64-127 of the host's dealt games.</summary>
+            public ulong MaelstromDealtHi;
+
+            /// <summary>True once the host has dealt a Maelstrom set into this lobby.</summary>
+            public bool HasMaelstromDeal => MaelstromDealIntensity > 0;
 
             /// <summary>True while a draft turn is being picked.</summary>
             public bool DraftRunning => DraftTurn > 0;
@@ -176,31 +192,46 @@ namespace CosmicShore.Gameplay
                 serializer.SerializeValue(ref Ai3);
                 serializer.SerializeValue(ref Ai4);
                 serializer.SerializeValue(ref Ai5);
+                serializer.SerializeValue(ref Ai6);
+                serializer.SerializeValue(ref Ai7);
                 serializer.SerializeValue(ref AiV0);
                 serializer.SerializeValue(ref AiV1);
                 serializer.SerializeValue(ref AiV2);
                 serializer.SerializeValue(ref AiV3);
                 serializer.SerializeValue(ref AiV4);
                 serializer.SerializeValue(ref AiV5);
+                serializer.SerializeValue(ref AiV6);
+                serializer.SerializeValue(ref AiV7);
                 serializer.SerializeValue(ref AiD0);
                 serializer.SerializeValue(ref AiD1);
                 serializer.SerializeValue(ref AiD2);
                 serializer.SerializeValue(ref AiD3);
                 serializer.SerializeValue(ref AiD4);
                 serializer.SerializeValue(ref AiD5);
+                serializer.SerializeValue(ref AiD6);
+                serializer.SerializeValue(ref AiD7);
                 serializer.SerializeValue(ref VesselSelection);
                 serializer.SerializeValue(ref DraftTurn);
                 serializer.SerializeValue(ref DraftSeatIsAi);
                 serializer.SerializeValue(ref DraftClient);
                 serializer.SerializeValue(ref DraftAiOrdinal);
                 serializer.SerializeValue(ref DraftTurnEndsAt);
+                serializer.SerializeValue(ref MaelstromGameSet);
+                serializer.SerializeValue(ref MaelstromDealIntensity);
+                serializer.SerializeValue(ref MaelstromDealtLo);
+                serializer.SerializeValue(ref MaelstromDealtHi);
             }
 
             public bool Equals(LobbySnapshot o) =>
                 Generation == o.Generation && IsOpen == o.IsOpen && GameMode == o.GameMode &&
                 Intensity == o.Intensity && PlayerCount == o.PlayerCount && MaxPlayers == o.MaxPlayers &&
                 DomainCount == o.DomainCount && HumanCount == o.HumanCount &&
-                AIDifficulty == o.AIDifficulty && SameAi(o) && SameSelection(o);
+                AIDifficulty == o.AIDifficulty && SameAi(o) && SameSelection(o) && SameMaelstromDeal(o);
+
+            /// <summary>The Maelstrom's game set and dealt games are the same on both.</summary>
+            public bool SameMaelstromDeal(LobbySnapshot o) =>
+                MaelstromGameSet == o.MaelstromGameSet && MaelstromDealIntensity == o.MaelstromDealIntensity &&
+                MaelstromDealtLo == o.MaelstromDealtLo && MaelstromDealtHi == o.MaelstromDealtHi;
 
             /// <summary>The Vessels row and the draft's turn are the same on both.</summary>
             public bool SameSelection(LobbySnapshot o) =>
@@ -210,11 +241,11 @@ namespace CosmicShore.Gameplay
 
             public bool SameAi(LobbySnapshot o) =>
                 AiCount == o.AiCount && Ai0 == o.Ai0 && Ai1 == o.Ai1 && Ai2 == o.Ai2 && Ai3 == o.Ai3 &&
-                Ai4 == o.Ai4 && Ai5 == o.Ai5 &&
+                Ai4 == o.Ai4 && Ai5 == o.Ai5 && Ai6 == o.Ai6 && Ai7 == o.Ai7 &&
                 AiV0 == o.AiV0 && AiV1 == o.AiV1 && AiV2 == o.AiV2 && AiV3 == o.AiV3 &&
-                AiV4 == o.AiV4 && AiV5 == o.AiV5 &&
+                AiV4 == o.AiV4 && AiV5 == o.AiV5 && AiV6 == o.AiV6 && AiV7 == o.AiV7 &&
                 AiD0 == o.AiD0 && AiD1 == o.AiD1 && AiD2 == o.AiD2 && AiD3 == o.AiD3 &&
-                AiD4 == o.AiD4 && AiD5 == o.AiD5;
+                AiD4 == o.AiD4 && AiD5 == o.AiD5 && AiD6 == o.AiD6 && AiD7 == o.AiD7;
 
             /// <summary>One-line summary for logs and the multiplayer debug overlay.</summary>
             public override string ToString() =>
@@ -242,9 +273,11 @@ namespace CosmicShore.Gameplay
                 Ai3 = n > 3 ? placed[3] : 0;
                 Ai4 = n > 4 ? placed[4] : 0;
                 Ai5 = n > 5 ? placed[5] : 0;
+                Ai6 = n > 6 ? placed[6] : 0;
+                Ai7 = n > 7 ? placed[7] : 0;
             }
 
-            int Slot(int i) => i switch { 0 => Ai0, 1 => Ai1, 2 => Ai2, 3 => Ai3, 4 => Ai4, _ => Ai5 };
+            int Slot(int i) => i switch { 0 => Ai0, 1 => Ai1, 2 => Ai2, 3 => Ai3, 4 => Ai4, 5 => Ai5, 6 => Ai6, _ => Ai7 };
 
             /// <summary>The ally-hull picks, one per placed AI (VesselClassType as ints).</summary>
             public int[] PlacedAiVessels()
@@ -266,9 +299,11 @@ namespace CosmicShore.Gameplay
                 AiV3 = n > 3 ? vessels[3] : 0;
                 AiV4 = n > 4 ? vessels[4] : 0;
                 AiV5 = n > 5 ? vessels[5] : 0;
+                AiV6 = n > 6 ? vessels[6] : 0;
+                AiV7 = n > 7 ? vessels[7] : 0;
             }
 
-            int VesselSlot(int i) => i switch { 0 => AiV0, 1 => AiV1, 2 => AiV2, 3 => AiV3, 4 => AiV4, _ => AiV5 };
+            int VesselSlot(int i) => i switch { 0 => AiV0, 1 => AiV1, 2 => AiV2, 3 => AiV3, 4 => AiV4, 5 => AiV5, 6 => AiV6, _ => AiV7 };
 
             /// <summary>Each placed AI's own difficulty (AIDifficulty as ints, 0 = the card's).</summary>
             public int[] PlacedAiDifficulties()
@@ -290,9 +325,11 @@ namespace CosmicShore.Gameplay
                 AiD3 = n > 3 ? difficulties[3] : 0;
                 AiD4 = n > 4 ? difficulties[4] : 0;
                 AiD5 = n > 5 ? difficulties[5] : 0;
+                AiD6 = n > 6 ? difficulties[6] : 0;
+                AiD7 = n > 7 ? difficulties[7] : 0;
             }
 
-            int DifficultySlot(int i) => i switch { 0 => AiD0, 1 => AiD1, 2 => AiD2, 3 => AiD3, 4 => AiD4, _ => AiD5 };
+            int DifficultySlot(int i) => i switch { 0 => AiD0, 1 => AiD1, 2 => AiD2, 3 => AiD3, 4 => AiD4, 5 => AiD5, 6 => AiD6, _ => AiD7 };
         }
 
         /// <summary>Server-written; every peer reads. See the class summary for why this is state.</summary>
@@ -374,6 +411,20 @@ namespace CosmicShore.Gameplay
         /// the mode and the turn off <see cref="CurrentLobby"/>.
         /// </summary>
         public event System.Action OnVesselSelectionChangedOnClient;
+
+        /// <summary>
+        /// Raised on clients when the lobby opens with a Maelstrom deal, or the host picks another game set, deals again
+        /// or moves the intensity (each intensity deals its own size). The Maelstrom panel reads the set and the games off
+        /// <see cref="CurrentLobby"/> and lists exactly the host's deal.
+        /// </summary>
+        public event System.Action OnMaelstromDealChangedOnClient;
+
+        /// <summary>
+        /// The host's latest Maelstrom deal, kept even while no lobby is open: the panel deals when the card is bound,
+        /// which can be before <see cref="CommitConfiguration"/> opens the lobby, and the open must carry it.
+        /// </summary>
+        int _hostMaelstromGameSet, _hostMaelstromDealIntensity;
+        ulong _hostMaelstromDealtLo, _hostMaelstromDealtHi;
 
         /// <summary>
         /// Raised on clients when the host reshapes the roster mid-lobby - an AI placed on a
@@ -722,6 +773,7 @@ namespace CosmicShore.Gameplay
                 HumanCount  = Mathf.Max(1, SpectatorSession.CountHumanClients(NetworkManager.Singleton)),
                 AIDifficulty = aiDifficulty,
             };
+            if (gameMode == (int)GameModes.Maelstrom) WriteHostMaelstromDeal();
         }
 
         /// <summary>
@@ -780,6 +832,9 @@ namespace CosmicShore.Gameplay
             if (!previous.SameSelection(next))
                 OnVesselSelectionChangedOnClient?.Invoke();
 
+            if (!previous.SameMaelstromDeal(next))
+                OnMaelstromDealChangedOnClient?.Invoke();
+
             // HumanCount is not carried by the event - a client reads it off CurrentLobby - but a
             // change to it still reshapes the roster (seats minus humans is the AI count), so it
             // has to be one of the things that asks for a redraw.
@@ -805,6 +860,9 @@ namespace CosmicShore.Gameplay
                                                 lobby.PlacedAiDifficulties());
 
             OnVesselSelectionChangedOnClient?.Invoke();
+
+            if (lobby.HasMaelstromDeal)
+                OnMaelstromDealChangedOnClient?.Invoke();
         }
 
         /// <summary>
@@ -862,6 +920,32 @@ namespace CosmicShore.Gameplay
             snapshot.DraftAiOrdinal = draftAiOrdinal;
             snapshot.DraftTurnEndsAt = draftTurnEndsAt;
             if (snapshot.SameSelection(_lobby.Value)) return;
+            _lobby.Value = snapshot;
+        }
+
+        /// <summary>
+        /// Called by the Maelstrom launch panel on the host whenever it deals (a set picked, Deal again, a new intensity),
+        /// so every guest lists the same games. Remembered while no lobby is open, and written into the lobby when it
+        /// opens on the Maelstrom card.
+        /// </summary>
+        public void NotifyMaelstromDeal(int gameSet, int intensity, ulong dealtLo, ulong dealtHi)
+        {
+            if (!IsServer) return;
+            _hostMaelstromGameSet = gameSet;
+            _hostMaelstromDealIntensity = intensity;
+            _hostMaelstromDealtLo = dealtLo;
+            _hostMaelstromDealtHi = dealtHi;
+            if (_lobby.Value.IsOpen && _lobby.Value.GameMode == (int)GameModes.Maelstrom) WriteHostMaelstromDeal();
+        }
+
+        void WriteHostMaelstromDeal()
+        {
+            var snapshot = _lobby.Value;
+            snapshot.MaelstromGameSet = _hostMaelstromGameSet;
+            snapshot.MaelstromDealIntensity = _hostMaelstromDealIntensity;
+            snapshot.MaelstromDealtLo = _hostMaelstromDealtLo;
+            snapshot.MaelstromDealtHi = _hostMaelstromDealtHi;
+            if (snapshot.SameMaelstromDeal(_lobby.Value)) return;
             _lobby.Value = snapshot;
         }
 

@@ -24,8 +24,11 @@ namespace CosmicShore.Gameplay
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain), set as it is armed. The Rhino's 2.5 on Headlong's " +
-                 "circuit: the same airframe.")]
-        [SerializeField] AINoseLeadRow[] aiNoseLead = { new AINoseLeadRow(VesselClassType.Swordfish, 2.5f) };
+                 "circuit: the same airframe. The lead may put the command at most 10 degrees past the aim (Thornline's cap): at " +
+                 "the default 40 the AI locked into an 11 u circle hundreds of units from its ring for up to 185 s, which the " +
+                 "orbit break never sees (the bearing to the ring barely turns), and timed out at I3-I4 (race judge, 2026-11-17). " +
+                 "Lead 2.82 at nose 8.28/s: the Swordfish's own Spearline search with the slice-fuelled ramp (fuel1, 2026-11-18).")]
+        [SerializeField] AINoseLeadRow[] aiNoseLead = { new AINoseLeadRow(VesselClassType.Swordfish, 2.82f, 10f, noseFollow: 8.28f) };
 
         protected override AINoseLeadRow[] AINoseLeadTable => aiNoseLead;
 
@@ -136,6 +139,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            gameData.OnMiniGameEnd.OnRaised -= LogRaceRecord;
             ClearSeals();
             base.OnNetworkDespawn();
         }
@@ -146,6 +150,7 @@ namespace CosmicShore.Gameplay
         {
             ClearSeals();
             ResetFeedback();
+            ResetRecord();
             _hintPosted = false;
             if (!sealPrefab)
             {
@@ -192,8 +197,10 @@ namespace CosmicShore.Gameplay
                     _bufCutNow = new bool[seal.Count];
                 }
             }
+            LayRuins();
+            LayGarden();
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
-                $"[Spearline] intensity {Intensity}: {_course.Count} rings, {_sealOf.Count} sealed, {_sealPrisms.Count} seal prisms.");
+                $"[Spearline] intensity {Intensity}: {_course.Count} rings, {_sealOf.Count} sealed, {_sealPrisms.Count} seal prisms, {_ruinPrisms.Count} ruin prisms, {_gardenPrisms.Count} garden prisms.");
         }
 
         Prism LaySealPrism(int i, bool forReveal)
@@ -245,6 +252,7 @@ namespace CosmicShore.Gameplay
             {
                 if (opens) _closedPasses.Remove((pilot, ringIndex));
                 else _closedPasses[(pilot, ringIndex)] = passes + 1;
+                RecordSeal(pilot, opens, passes == 0);
                 if (pilot == gameData.LocalPlayer) OnLocalSealCrossed(ringIndex, seal, opens, passes == 0);
             }
             return opens;
@@ -290,6 +298,9 @@ namespace CosmicShore.Gameplay
             }
 
             TickFeedback();
+            TickRecord();
+            TickRuins();
+            TickGarden();
 
             if (_sealPrisms.Count == 0 || !sealPrefab) return;
             float now = Time.time;
@@ -350,6 +361,8 @@ namespace CosmicShore.Gameplay
             _sealOf.Clear();
             _closedPasses.Clear();
             _regrowCursor = 0;
+            ClearRuins();
+            ClearGarden();
             if (_sealRoot) Destroy(_sealRoot.gameObject);
             _sealRoot = null;
         }

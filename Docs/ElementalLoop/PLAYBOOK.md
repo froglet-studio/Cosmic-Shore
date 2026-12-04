@@ -65,6 +65,11 @@ What the element of a game is comes from the game itself (`ModeGenre.TryElements
 
 ## 2. Step 0: the game kit
 
+**2026-11-17 (Garrett): Mass and Space are one arcade category, and each vessel's Mass and Space games become one
+Mass-Space game** (Brood Rush's rule in the vessel's own environment, in teams; `../ArcadeRestructure/PLAN.md`). Games
+that teach no element are **Party** (Scurry, Scarab Scramble, Maelstrom) and count for no vessel's kit. Until every
+vessel's games are merged, the board below still shows Mass and Space as two columns; one Mass-Space game fills either.
+
 **Rule.** Every vessel has at least three arcade games: a Time game, a Charge game, and a Mass or a Space game. A
 vessel whose kit has no real mass-making is excused from Mass (the Dolphin); one with no destroyer verb is excused from
 Space (the Squirrel, which may get a stealing game, and stealing scores as Mass). Excuses are in `loop.json`
@@ -129,7 +134,7 @@ model number (standing rule).
   | I1 | nothing: every hull starts at rest | no row (`ElementLadder`) |
   | I2 | every hull starts at level 5 in the game's element | `GameDataSO.SyncFromArcadeGame` publishes `ElementLadder`'s rows for a card that authors no `StartingElements` |
   | I3 | team crystals of the game's element on the map, each taken only by its team | `ElementLadderCrystals` (4 a team, regrow 12 s, on the mode controller's inspector): beside the rings in a gate race, through the cell otherwise; Harvest and Shatterplane lay their own; a mode scored on crystals stands down |
-  | I4 | fauna of the game's element, in the cell's colour | `Cell.FaunaRoster`: a cell whose I4 profile has no fauna gets `Resources/ElementLadderFauna` (Harvest's I4 four: shark, piranha, brittle star, tadpole, 23 live at most), each cloned at runtime with its element pinned; a cell that authors fauna keeps its own |
+  | I4 | fauna of the game's element, in the cell's colour | `Cell.FaunaRoster`: a cell whose I4 profile has no fauna gets `Resources/ElementLadderFauna` (Harvest's I4 four: shark, piranha, brittle star, tadpole, 23 live at most), each cloned at runtime with its element pinned; a cell that authors fauna keeps its species, pinned to the element the same way |
 
   Garrett's three rulings: (1) the harder I1 is right: "it is less intense at level I1. winning is relative to other
   players, and they will be slower too. faster is not easier. it is harder to control which is harder." (2) Racing AIs
@@ -255,6 +260,8 @@ model number (standing rule).
    and I2 fail their finish-rate bar, and most rungs have too few flights for a verdict. In score games (Grizzly
    Charge, Scarab Scramble) "finished" may not mean a finish; give them a game override or let the card learn them.
 3. **Charge AIs need the per-attacker petal ledger** (`SILENCE.md` §6) before `charge-arcade` can be scored.
+   **Built 2026-11-23** (`PetalLedger`, `IRoundStats.PetalsTaken`, `ScoringMetric.PetalsTaken`; `SILENCE.md` §6). What is left: point the Charge AI's fitness and, where its owner
+   agrees, a Charge card's or Broadside's scoring at it, and see it count in the editor.
 4. **No Mass or Space AI model or learner exists for any game**, and Brood Rush has no net-control-of-space measure and
    no cultivator/destroyer readout. Both are needed before Brood Rush's step 4.
 5. **Environment creators for Broadside and Brood Rush do not exist**; Regatta's is a fixed pool searched in a model,
@@ -283,10 +290,16 @@ model number (standing rule).
 5. **Vessels with no arena seat** (Angler, Brittle Star, Goby, Grizzly, Honeyguide, Jacks, Meerkat, Orca, Shrike,
    Starling, Thresher, Tiger Moth, Wrasse): they still run steps 0-3 for the Toybox, the arcade and voyages; which arena games seat them is yours.
 
+Step 5's redesign flags (Garrett, 2026-11-18: "if the tuning levers aren't working then flag the vessel for a
+redesign", too fast or too slow alike) are in [`REDESIGN.md`](REDESIGN.md), each with its measured gap and mechanism;
+a flagged vessel's Time step 1 reads `redo` on the board.
+
 ## 10. Log
 
 | Date | What moved |
 |---|---|
+| 2026-12-02 | **Yash's core game rule**: each vessel gets one Time, one Charge and ONE Mass-Space game, the first six first; Party games wait. Still open: Charge and silence, crystal counts and the vessel AI choices: `../ArcadeRestructure/PLAN.md` |
+| 2026-11-17 | **Garrett**: Mass and Space games merge into one Mass-Space category, team games of up to 9 vessels (3 per team); Party is everything else (Scurry, Scarab Scramble, Maelstrom), with no rules but every exception told to the player. Categories landed; plan in `../ArcadeRestructure/PLAN.md` |
 | 2026-11-16 | **Honeyguide Time step 1**, driven by the first fun card (Garrett, Slip Line I1, "almost", weakest Rivals): the recorded race showed the rival's ring uncounted after a ride and a 65 s far-side circle; the mode's AI now flies a rail-safe race line with the Regatta steering and a throttle floor, and `VesselTransformer.SetPose` no longer counts a zero-length pose as a teleport (`SLIP_LINE.md` section 10, `slip_line_ai_sim.py`). I1 unchanged; waits on Garrett's next flight and card |
 | 2026-11-15 | **Garrett**: "make all the missing games you can" (one per element is ideal). Step 0 rostered for the whole fleet in `GAME_KIT_ROSTER.md`: 35 games with reserved `GameModes` ids 91-125 (126-127 for the Jewel Wasp) and hint toasts 166-202; Grizzly, Jacks and Stoat Mass and Urchin Space excused in `no_game_ok` (kits make nothing to score); Starling waits for its kit |
 | 2026-11-12 | **Garrett**: the loop dominates `/swimlanes` and `/approve`. The swim lanes board now opens with every unoccupied vessel as its own loop lane (progress and next step, `elemental_loop.vessel_lanes`); the approval queues rank entries by loop impact, the rework a late "against the vessel's spirit" catch would cause (`elemental_loop.rework`) |

@@ -18,9 +18,13 @@
 // Editor) had focus, the memory Unity and the managed heap held against the machine's RAM (paging freezes
 // everything), and how many async prism-clone batches were waiting on the engine (B45).
 //
+// WHAT THE FRAME WAS DOING (2026-11-21): a "stallFrame" mark follows one frame later, naming the engine work the
+// frozen frame was made of (StallFrameMarkers: the scene load steps, destroys, GC, the player-loop phase).
+//
 // THREAD SAFETY: main-thread only. The clock is a settable delegate so tests drive it.
 // ─────────────────────────────────────────────────────────────────────────────
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Cysharp.Threading.Tasks;
 using Unity.Netcode;
@@ -43,17 +47,40 @@ namespace CosmicShore.Utility
         /// <summary>How long (seconds) after a stall a transport failure is still blamed on it.</summary>
         public const double BLAME_WINDOW_SECONDS = 30.0;
 
+        /// <summary>Reports this soon (seconds) after a drop's first report are that same drop: the handler can fire twice.</summary>
+        public const double SAME_DROP_SECONDS = 5.0;
+
         /// <summary>Seconds source. Defaults to <see cref="Time.realtimeSinceStartupAsDouble"/>; tests substitute a manual clock.</summary>
         public static Func<double> Now { get; set; } = () => Time.realtimeSinceStartupAsDouble;
 
-        /// <summary>Whether a stall matters now: the NetworkManager is listening. Tests substitute it.</summary>
-        public static Func<bool> OnlineProvider { get; set; } = () =>
-            NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        /// <summary>Whether a stall matters now: <see cref="NetworkIsListening"/>. Tests substitute it, and put this back.</summary>
+        public static Func<bool> OnlineProvider { get; set; } = NetworkIsListening;
+
+        /// <summary>The real answer: the NetworkManager is listening.</summary>
+        public static bool NetworkIsListening() => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
         static double s_lastFrameAt = double.NaN;
+
+        /// <summary>
+        /// Log every frame of <see cref="STALL_SECONDS"/> or more with the work that held it, online or not. Off
+        /// by default: the record carries those. A built player writes no record, so the automatic multiplayer
+        /// run switches this on (<c>MultiplayerAutoPilot</c>, development builds and the editor only).
+        /// </summary>
+        public static bool LogEveryStall;
+        static double s_pendingOfflineLogSeconds;
         static string s_lastScene;
-        static double s_lastStallSeconds;
-        static double s_lastStallEndedAt = double.NegativeInfinity;
+
+        /// <summary>The stalls a drop can still be blamed on, oldest first. A stall lasts 3 s or more, so this stays short.</summary>
+        static readonly List<(double Seconds, double EndedAt)> s_recentStalls = new();
+
+        /// <summary>When the current drop was first reported. Its repeats never move this.</summary>
+        static double s_dropFirstReportedAt = double.NegativeInfinity;
+
+        /// <summary>When the drop before the current one was first reported.</summary>
+        static double s_previousDropAt = double.NegativeInfinity;
+
+        /// <summary>A stall whose "stallFrame" mark waits for the next frame's marker values (0 when none).</summary>
+        static double s_pendingFrameMarkSeconds;
 
         /// <summary>What a stall's "stallContext" mark says. Tests substitute it; <see cref="DescribeContext"/> otherwise.</summary>
         public static Func<string> ContextProvider { get; set; } = DescribeContext;
@@ -82,16 +109,55 @@ namespace CosmicShore.Utility
             // being torn down, not to the one active when the frame finally ends.
             string startedIn = s_lastScene ?? sceneName;
             s_lastScene = sceneName;
-            if (frame < STALL_SECONDS || !SafeOnline()) return 0;
-            string where = startedIn == sceneName ? sceneName : $"{startedIn}, ending in {sceneName}";
 
-            s_lastStallSeconds = frame;
-            s_lastStallEndedAt = now;
+            // The previous stall's work may run into the frame that just completed: fold it in, then name it.
+            if (s_pendingFrameMarkSeconds > 0)
+            {
+                StallFrameMarkers.Fold();
+                string held = StallFrameMarkers.Describe(s_pendingFrameMarkSeconds);
+                NetSessionRecorder.Mark("stallFrame", held);
+                // A built player writes no net record, so a freeze long enough to cost the Relay connection also
+                // names its work in the log (one line a freeze; B45 on the return to the menu, 2026-11-22).
+                if (s_pendingFrameMarkSeconds >= RELAY_RISK_SECONDS || LogEveryStall)
+                    CSDebug.LogWarning($"[Net] What held that frozen frame: {held}");
+                s_pendingFrameMarkSeconds = 0;
+            }
+            if (s_pendingOfflineLogSeconds > 0)
+            {
+                StallFrameMarkers.Fold();
+                CSDebug.LogWarning($"[Net] What held that frame: {StallFrameMarkers.Describe(s_pendingOfflineLogSeconds)}");
+                s_pendingOfflineLogSeconds = 0;
+            }
+
+            if (frame < STALL_SECONDS) return 0;
+            string where = startedIn == sceneName ? sceneName : $"{startedIn}, ending in {sceneName}";
+            if (!SafeOnline())
+            {
+                // Not a stall for the record (nothing online to lose). A test harness still wants it in the log:
+                // a player bounced to its own menu is offline for the frames that follow.
+                if (LogEveryStall)
+                {
+                    CSDebug.LogWarning($"[Net] A frame of {frame.ToString("0.0", CultureInfo.InvariantCulture)} s in {where} (not online).");
+                    StallFrameMarkers.Fold();
+                    s_pendingOfflineLogSeconds = frame;
+                }
+                return 0;
+            }
+
+            // A loop, not RemoveAll: a lambda over 'now' would allocate on every frame, stall or not.
+            // Kept SAME_DROP_SECONDS past the window: a repeated report still looks back from its first report.
+            while (s_recentStalls.Count > 0 && now - s_recentStalls[0].EndedAt > BLAME_WINDOW_SECONDS + SAME_DROP_SECONDS)
+                s_recentStalls.RemoveAt(0);
+            s_recentStalls.Add((frame, now));
             if (frame > LongestStallSeconds) LongestStallSeconds = frame;
 
             string seconds = frame.ToString("0.0", CultureInfo.InvariantCulture);
             NetSessionRecorder.Mark("stall", $"{seconds}s in {where}");
             NetSessionRecorder.Mark("stallContext", SafeContext());
+            StallFrameMarkers.Fold();
+            s_pendingFrameMarkSeconds = frame;
+            if (LogEveryStall && frame < RELAY_RISK_SECONDS)
+                CSDebug.LogWarning($"[Net] A frame of {seconds} s in {where} while online.");
             if (frame >= RELAY_RISK_SECONDS)
                 CSDebug.LogWarning($"[Net] The game froze for {seconds} s in {where} while online. Unity Relay drops a " +
                                    "connection after about 10 s without traffic, so this session may end with 'player timed out " +
@@ -100,15 +166,53 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
-        /// The <c>relayDrop</c> detail for a transport failure now: the stall it most likely followed, or
-        /// that none was seen in the last <see cref="BLAME_WINDOW_SECONDS"/>.
+        /// Records a transport failure now and returns its <c>relayDrop</c> detail
+        /// (<see cref="DescribeRecentStall"/>). Only the failure handler calls this: it moves the line before
+        /// which a stall belongs to an earlier drop. A repeated report of the same drop moves nothing.
         /// </summary>
-        public static string DescribeRecentStall()
+        public static string RecordRelayDrop()
         {
-            double since = Now() - s_lastStallEndedAt;
-            if (since > BLAME_WINDOW_SECONDS || s_lastStallSeconds <= 0)
-                return "no freeze in the last 30 s";
-            return $"after a {s_lastStallSeconds.ToString("0.0", CultureInfo.InvariantCulture)} s freeze " +
+            double now = Now();
+            string detail = Describe(now);
+            if (!IsSameDrop(now))
+            {
+                s_previousDropAt = s_dropFirstReportedAt;
+                s_dropFirstReportedAt = now;
+            }
+            return detail;
+        }
+
+        /// <summary>
+        /// What a drop reported now would say: the longest stall that ended in the last
+        /// <see cref="BLAME_WINDOW_SECONDS"/> and after the previous drop, or that there was none. Equal stalls
+        /// name the later one. Reading it changes nothing. Why the longest and not the latest: a 3.2 s stall
+        /// once hid the 21.1 s one that ended 15 s before the drop (B36).
+        /// <para>A stall that ended exactly when a drop was first reported belongs to that drop, not the next.
+        /// A repeat of the same drop answers as of its first report, so it ignores any stall recorded since.</para>
+        /// <para>Limits. This follows recorded drops, not connections: after a reconnect with no drop recorded,
+        /// an older stall can still be named. Netcode reports a drop in EarlyUpdate and a stall is recorded in
+        /// Update, so a stall just before a drop can be recorded as ending just after it. Its real order cannot
+        /// be told, and it counts toward the next drop.</para>
+        /// </summary>
+        public static string DescribeRecentStall() => Describe(Now());
+
+        static bool IsSameDrop(double now) => now - s_dropFirstReportedAt <= SAME_DROP_SECONDS;
+
+        static string Describe(double now)
+        {
+            bool repeat = IsSameDrop(now);
+            double reportedAt = repeat ? s_dropFirstReportedAt : now;
+            double previousDropAt = repeat ? s_previousDropAt : s_dropFirstReportedAt;
+            double longest = 0, since = 0;
+            foreach (var (seconds, endedAt) in s_recentStalls)
+            {
+                if (endedAt <= previousDropAt || endedAt > reportedAt) continue;
+                if (reportedAt - endedAt > BLAME_WINDOW_SECONDS || seconds < longest) continue;
+                longest = seconds;
+                since = reportedAt - endedAt;
+            }
+            if (longest <= 0) return "no freeze in the last 30 s";
+            return $"after a {longest.ToString("0.0", CultureInfo.InvariantCulture)} s freeze " +
                    $"{since.ToString("0.0", CultureInfo.InvariantCulture)} s earlier";
         }
 
@@ -145,13 +249,38 @@ namespace CosmicShore.Utility
         {
             s_lastFrameAt = double.NaN;
             s_lastScene = null;
-            s_lastStallSeconds = 0;
-            s_lastStallEndedAt = double.NegativeInfinity;
+            s_recentStalls.Clear();
+            s_dropFirstReportedAt = double.NegativeInfinity;
+            s_previousDropAt = double.NegativeInfinity;
             LongestStallSeconds = 0;
             s_asyncClonesInFlight = 0;
+            s_pendingFrameMarkSeconds = 0;
+            s_pendingOfflineLogSeconds = 0;
+            LogEveryStall = false;
+            s_rescanScene = 0;
+            s_rescanAt = double.NaN;
+            StallFrameMarkers.Stop();
         }
 
         static int s_generation;
+
+        /// <summary>Seconds after a scene opens before the marker set is topped up: long enough for its scripts to
+        /// have run once, so a marker they register late is there to record (StallFrameMarkers.Rescan).</summary>
+        const double RESCAN_DELAY_SECONDS = 3.0;
+        static int s_rescanScene;
+        static double s_rescanAt = double.NaN;
+
+        static void RescanAfterSceneOpens(int sceneHandle)
+        {
+            if (sceneHandle != s_rescanScene)
+            {
+                s_rescanScene = sceneHandle;
+                s_rescanAt = Now() + RESCAN_DELAY_SECONDS;
+            }
+            if (double.IsNaN(s_rescanAt) || Now() < s_rescanAt) return;
+            s_rescanAt = double.NaN;
+            StallFrameMarkers.Rescan();
+        }
 
         /// <summary>One frame boundary per frame, for the whole Play, whatever scene is loaded.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -162,9 +291,17 @@ namespace CosmicShore.Utility
         {
             while (generation == s_generation && Application.isPlaying)
             {
-                ObserveFrame(SceneManager.GetActiveScene().name);
+                var scene = SceneManager.GetActiveScene();
+                // The marker recorders start the first time the game is online: offline play never pays for them.
+                if (SafeOnline())
+                {
+                    StallFrameMarkers.EnsureStarted();
+                    RescanAfterSceneOpens(scene.handle);
+                }
+                ObserveFrame(scene.name);
                 await UniTask.Yield(PlayerLoopTiming.Update);
             }
+            if (generation == s_generation) StallFrameMarkers.Stop();
         }
     }
 }

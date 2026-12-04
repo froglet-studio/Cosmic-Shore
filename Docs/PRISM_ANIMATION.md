@@ -48,7 +48,7 @@ A prism visual change has exactly three CPU touchpoints, ever:
 
 Everything in the visual between touchpoints 1 and 3 is `f(clock, initial conditions)`.
 The end time is **analytic** — computable at stamp time — so the swap is scheduled
-through a flat timer list (`PrismTimerManager`-class), never discovered by per-frame
+through a timer queue (`PrismTimerManager`-class), never discovered by per-frame
 progress polling.
 
 ### What conforms and what does not
@@ -57,7 +57,7 @@ progress polling.
 |---|---|
 | One-shot `sharedMaterial` swap + `SyncRenderMaterial()` | ✅ conforming (this IS the end-swap primitive) |
 | One-shot per-instance override stamp (`[MaterialProperty]` IComponentData / one MPB write) | ✅ conforming (this IS the start-stamp primitive) |
-| Flat timer list executing one callback at a known future time (`PrismTimerManager`) | ✅ conforming (this IS the swap scheduler; an O(active timers) due-check per frame is bookkeeping, not animation) |
+| Timer queue executing one callback at a known future time (`PrismTimerManager`: two min-heaps on the end time) | ✅ conforming (this IS the swap scheduler; its per-frame due-check, which takes only due entries off the heap, is bookkeeping, not animation) |
 | A single O(1) global uniform write per frame (a clock publisher) | ✅ conforming (it is not per-prism) |
 | Per-frame/per-tick writes of transform scale, colors, shader params, or positions to animate a visual | ❌ violation |
 | Per-frame mesh rebuild for a morph | ❌ violation |
@@ -131,7 +131,7 @@ re-plumbing, not invention:
 | One-structural-op pooled entity creation | `PrismRenderService.Create` (prototype instantiate + non-structural `SetComponentData`) |
 | The end-state material swap | `MaterialPropertyAnimator.UpdateMaterial`'s `OnAnimationComplete` — already ends every color transition with a `sharedMaterial` swap + `SyncRenderMaterial()` |
 | The end-state mesh swap (pool-equivalent exchange) | The shields' settled handoff: `OctahedronMeshGenerator.GetSharedShieldMesh` + `Prism.SetRenderMeshOverride` + `SetExoticVisualActive(false)` — a per-prism-unique animation settling into a cache-shared batched end state. **This is the reference implementation of "swap to a prism in the end state."** |
-| The swap scheduler | `PrismTimerManager` — flat timer list, one callback at a known future time, already used for shield deactivation |
+| The swap scheduler | `PrismTimerManager` — two min-heaps on the end time, one callback at a known future time, already used for shield deactivation |
 | The clock | The **`_PrismClock` global uniform**, published once per frame by `PrismClock`'s publisher from the SAME value the stamps use (`Time.time`) — CPU and GPU read the same number BY CONSTRUCTION (O(1) per frame, the law's allowed clock publisher). Do NOT use the shader Time node: URP feeds `_Time` from a different clock domain than naive CPU stamps (scaled time since startup, not since level load), which made every bloom evaluate as already finished — prisms popped in fully grown, silently. `Time.time` is scaled, so hitstop/pause freeze prism animation for free — desired. |
 | GPU-driven animation precedent | Blend shapes are already converted to textures for shader-driven animation with no controller scripts (CLAUDE.md ▸ Shader & Visual Development); the explosion/implosion shaders are already parametric in an "amount" — the CPU merely feeds them per frame today. |
 
@@ -713,7 +713,7 @@ the prompter's direction.** `ClockAnimationEnabled` is constant `true`; the form
   global uniform every frame (the graphs' Clock input — never the Time node),
   plus `SettledPast` for behind-the-veil instant settling.
 - **`PrismTimerManager.ScheduleAction` / `CancelScheduledActions`** — the generalized
-  touchpoint-3 scheduler (flat list, one delegate per animation event).
+  touchpoint-3 scheduler (a min-heap on the end time; one delegate per animation event, or a cached static one).
 - No MPB stamp twins, by decision (§4.1): the clock path rides the instanced
   renderer; GameObject-fallback prisms keep the legacy CPU managers until those
   retire.
@@ -903,6 +903,13 @@ A shield engaged **later**, on live mass — a skim, a steal, an ability — sti
 its faces exactly as before. `SegmentSpawner.SuperShieldSpawnedPrisms`, which pokes the
 shield component directly rather than going through `PrismStateManager`, honours the
 same rule explicitly.
+
+**Corollary: a recycled prism re-themes AFTER `Initialize`, never before.** The birth window
+opens when `Initialize` clears `IsCreationComplete`. A prism re-posed from the pool is still
+`IsCreationComplete` from its previous life until then, so a kind wipe run before `Initialize`
+is a live disengage: shatter debris and a `ShieldDeactivate` SFX on every recycled shielded
+prism. `Microscene.RearrangeIntoAsync` (the Wanderway conveyor) calls `PrismKinds.Retheme`
+once, after `Initialize` (2026-10-26, salvaged from `claude/prism-clock-followup-prompts-two-mhvad9`).
 
 ### 4.6 The batched pure-entity debris carrier (both death visuals, shipped 2026-08-02/04)
 
@@ -2487,13 +2494,14 @@ The under-covered prism frustum-culls away mid-wobble at the screen edge, which 
 mass blinking out. The four rows are pinned by `PrismSuperShieldJiggleTests` so the formula
 cannot quietly regress to the uniform one.
 
-**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` is a linear
-scan of the shared list, so cancelling per stamp would make one blast over N super-shielded
-prisms O(N²) — exactly the case that stamps N prisms in a frame. Instead the callback carries the
-stamp time it was scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches,
-which is O(1) and also invalidates a settle left over from a previous life (a pooled prism is
-deactivated, not destroyed, so the scheduler's own null-owner sweep never drops it —
-`Prism.ResetState` clears the stamp time).
+**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` was once a
+linear scan of a shared list, so cancelling per stamp would have made one blast over N
+super-shielded prisms O(N²). It now marks an owner's entries stale without scanning them, apart
+from an occasional heap compaction. The guard stays: the callback carries the stamp time it was
+scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches. That check is O(1)
+and also invalidates a settle left over from a previous life (a pooled prism is deactivated, not
+destroyed, so the scheduler's destroyed-owner check does not skip it — `Prism.ResetState` clears
+the stamp time).
 
 **Tuning** is `PrismSuperShieldJiggleConfigSO` (`Resources/PrismSuperShieldJiggleConfig`): duration,
 the tilt floor/ceiling and the impact speed that reaches the ceiling, both wobble rates, and the
@@ -3060,6 +3068,7 @@ Phase C — rogue paths & ecosystem visuals (each is standalone):
 | C20 | Prism-movement collisions die as the ordinary explosion at every load | ✅ SHIPPED 2026-10-14 (§4.12) — at ladder level 1 a collision death is a COLLISION BURST: one pure render entity per prism on the unwelded `HighPolyPrismMesh` (s10), four kinds (shatter / bloom / unravel / glitter) off one stamp on the slice's carrier, sharing the explosion's flight, life, palette, size and linear fade (the Collision Burst Lab measured that this does NOT yet squint as the explosion — 0.33–0.47 against a 0.08 band; decision open, `Docs/Studios/COLLISION_BURST_LAB.md`); **round 2 (same day): game-wide DETAIL LEVELS** — destruction explosion → shatter → glitter and stealing grade → bloom / unravel / flake shed, by size on screen, no white accents (§4.12, `PrismInteractionLod`); explosion fallback on any refusal, budget 57,600 triangles / zero colliders. Proven offline by `verify_prism_collision_burst.py` (execution, 4 negative controls, glslang) and `PrismCollisionBurstTests`; **not run in the editor** |
 | C21 | The five lab-only burst kinds (shatter, bloom, unravel, glitter, flake) still ship in the burst shader's every-kind program | ⬜ OPEN (decision) — since round 11 the game draws destructions with the fragment-only program and steals with the roll-only one (`multi_compile_local _ _BURST_FRAGMENT _BURST_ROLL`); the every-kind program is reached in the game only if a shed weight other than `rollWeight` is raised above 0 (all 0 in `PrismInteractionLodConfig.asset`). The kinds' code (~400 HLSL lines, `PrismBurstShatter` / `Bloom` / `Unravel` / `Flake` and the glitter tiling) stays for the Collision Burst Lab's Archive comparisons. Decide: keep them reachable (design options) or strip them from the game shader and keep them lab-only. Measure first: the every-kind program's register count against the fragment-only one (a shader compile report in the editor). |
 | C22 | The destruction cut's meshes still carry the explosion's UV0 (`HighPolyPrismMesh.PopulateCut`, `PrismSierpinskiTiling.WedgeUV`) | ⬜ OPEN (debt this branch created) — no shader reads it since round 9 (the fragments shrink instead of eroding), but `EveryFragmentWearsItsWedgesExplosionUV` and the lab parity check `uv_vs_prism` pin it. Remove the channel, the test and the check together, or keep it as a layout invariant and say why in the mesh's doc. |
+| C23 | A settled prism kept paying for its bloom and its (absent) sway: the entity path never cleared the grow stamp (`ClearGrowStamp` ran only on the §4.11 twin and pool reuse), so every prism that ever bloomed evaluated `PrismGrowScale`'s exp() and three per-instance loads per vertex for life, and `PrismSway_float` ran two sines on every prism with a zero span | ✅ BUILT 2026-11-10, not yet compiled in the Unity editor — every `PrismRenderService.StampGrow` pushes ONE entry `(fireTime, handle, stampTime)` on a single shared due-queue, `PrismGrowStampClearQueue` (a preallocated min-heap of structs, 1024 doubling to a 2^18 cap, no per-entry allocation), at `t0 + (ln max\|1-s0\| + 27 ln2)/k`, the first time the shader's float32 factor is exactly 1.0f (threshold 25 ln2, measured; `PrismGrowStampClearTests`). The render service's existing LateUpdate flush host drains it after visibility and transforms: O(1) when nothing is due, O(log n) per pop, at most 1024 clears a frame. Entries are never cancelled: each pop re-reads the entity's current stamp (`Decide`), so a retarget, restore or pool reuse makes an old entry a no-op and a same-instant re-stamp with a later end pushes itself again. No `PrismTimerManager` entry, no delegate. `PrismSway_float` returns `PositionOS` when both spans are exactly zero (`verify_prism_sway.py` T2b: equal to the full path, only a -0 coordinate can come back +0). Offline estimate (unity-standins prism worker, DOTS-modelled SPIR-V): resting-prism vertex path ≈ 415 → ≈ 270 executed instructions. |
 
 Phase D — lock-in:
 

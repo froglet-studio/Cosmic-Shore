@@ -41,8 +41,8 @@ way by reading and writing the SAME records, in this order, at the start and the
    test in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, `studio_to_unity/clones.json`. Say in the commit who else works there
    (`Affects:`; `python3 Tools/Build/who_works_where.py query <paths>`), and build on their pattern rather than a new one
    (the Flea and the Omega crews are Stoat clones; the crews use the Orca's seat plumbing).
-5. **Hand-offs**: a test, a decision or content for someone else goes on Froglet Tasks through `/team-tasks suggest`
-   (it waits for the person's approval; never filed on its own, never assigned). One ticket per branch.
+5. **Hand-offs**: a test, a decision or content for someone else goes on the swim lanes board (`/handoff-open`,
+   `/handoff-for-test`; only with the person's approval, never assigned).
 
 ### The vessel id ledger (VesselClassType; re-check the branches before claiming)
 
@@ -292,6 +292,14 @@ additions, auto-anchors, the spin limit, the blade, and the search plane, each a
 field name; (4) re-run §4.1's row and §2's reading; (5) when the owner records Keep, `/artifact-to-unity` writes the
 decided values into `TetherConfig.asset`, never into the C#. The AI note stands from both sides: nothing drives the
 long tether in Unity yet, and the studio's pilot swings for turns only.
+
+**A first mode for the Gibbon, if it is kept: Canopy Run.** A brachiation race (swing hand over hand along a track of
+anchors) was built for the original rigid-rope Gibbon on `claude/spider-momentum-physics-8jlit2`, the only copy:
+`CANOPYRUN.md`, `CanopyRunController`, `SpawnableCanopyTrack`, `MinigameCanopyRun.unity`,
+`author_canopy_run_assets.py`, plus that vessel's `GIBBON.md`. Read it for the race, not the code: its
+`VesselClassType` 13 and `GameModes` 45 are now the Butterfly and Switchback, and its hull is C# (the `/vessel-model`
+rule). Under the artifact-first pipeline the mode is prototyped with the vessel in the studio, then
+`/artifact-to-unity` + `/arcadegame`. (Recorded 2026-10-26 when that branch's session was archived.)
 
 ## 9. Garrett's review (2026-10-17, The Lounge; Garrett, Yash, Joseph Zhou)
 

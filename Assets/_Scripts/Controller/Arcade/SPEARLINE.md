@@ -50,30 +50,134 @@ Headlong's question (hold the line and keep the ramp, or turn and lose it).
 The vessel is untouched (the LOCKED mode rule): the bill, the ram, the shields' two hits, Quickdraw and Flurry are the
 shipped kit. The mode's levers are the seals, their armour, their regrowth, the circuit and the AI.
 
-**What the race does not ask: Time.** Quickdraw shortens the swipe recovery, which starts when a trigger is released;
-a pilot holds the stroke through the pane and never re-presses at one seal, so the recovery never binds. The fun pass
-measured it and did not invent a use (a kit proposal is in §6).
+**What the race asks of Time (corrected 2026-12-01).** The slice fuel. Since 2026-11-18 Time multiplies the ramp fuel
+each slice pays, x1 at rest to x4.5 at level 10 (`SwordfishSliceFuelByPrismEffect`; about x2.75 at level 5 if the scale
+is linear). So from I2, where every hull starts at Time 5, cutting on the way refills the ramp faster. Quickdraw's swipe
+recovery still never binds: a pilot holds one stroke through the pane and never re-presses at one seal (a kit proposal
+is in §6). Nobody has measured what the fuel is worth to a person here; section 8 says what to read.
 
 ## 2. The ladder (`SpearlineSeals.ForIntensity`, held by `SpearlineSealsTests`)
 
 | | I1 | I2 | I3 | I4 |
 |---|---|---|---|---|
 | Mouth (u; Headlong's was 96 / 72 / 58 / 46) | 96 | 84 | 74 | 66 |
-| Sealed rings a lap (the gentlest) | 2 | 3 | 3 | 4 |
+| Sealed rings a lap (the gentlest) | 2 | 3 | 4 | 5 |
 | Armour on every seal | none | 120 deg | 180 deg | 240 deg |
 | Hole needed / wear per closed pass | 8 / 2 | 8 / 2 | 8 / 2 | 8 / 2 |
 | A cut prism (or cracked shield) grows back after | 4 s | 3.5 s | 3 s | 2.5 s |
-| Seal prisms a lap | 734 | 813 | 633 | 652 |
-| The question | swing into the pane | read the armour | a smaller face | a third of the pane, a small mouth |
+| Seal prisms a lap | 734 | 813 | about 844 | about 815 |
+| The question | swing into the pane | read the armour | a smaller face, one more seal | a third of the pane, a small mouth, one more seal |
+
+**One more seal at I3 and I4 (2026-11-17).** With the AI's ramp fixed (#2173), the race judge found I1-I3 nearly
+level: 141 / 150 / 155 s at Legendary. The AI's pace is a ramp-and-coast cycle per ring that barely depends on the
+corners (Spearline's own gentler and sharper corner rows left I1 at 141 s and I3 at 157 s, so they were dropped).
+What does climb is the work at the seals, so I3 and I4 each seal one more ring a lap: 2 / 3 / 4 / 5. Legendary now
+runs 141 / 150 / 159 / 208 s and Medium 174 / 182 / 185 / 220 s (seeds 1-2). Every rung climbs, but I2 to I3 only by
+1-6%. The bigger I2-I3 demand is reading the armour, which a perfect-reading Legendary AI does not pay and a person
+does. Garrett's playtest is the judge of that step.
 
 **Regrowth.** A cut seal prism grows back once its time is up AND the field has passed: no hull is within the ring's
 radius + 60 u of it, and no pilot's next ring is this one. So the leader cuts, and the pack close behind flies through
 the leader's holes (a comeback current); a pilot who comes round keeps what they already cut. The dead prism is released
 to its pool before the new one is laid (Spearline owns its seal prisms' exit).
 
-**Measured** (`spearline_race_model.py`, 40 courses a rung, a MODEL): reading saves 0 / 36 / 37 / 57% of race time
-against the best fixed habit; a human reader (one factor fitted to the recorded Headlong I1 race) takes about 85 / 88 /
-96 / 109 s; the best fixed habit 85 / 138 / 150 / 253 s; 4 laps would fall to 69-71 s at I1-I2.
+**Measured** (`spearline_race_model.py`, 40 courses a rung, a MODEL; re-run 2026-11-23 with the 2 / 3 / 4 / 5 seals):
+reading saves 0 / 36 / 51 / 64% of race time against the best fixed habit; a human reader (one factor fitted to the
+recorded Headlong I1 race) takes about 85 / 88 / 96 / 110 s; the best fixed habit 85 / 138 / 194 / 300 s; 4 laps would
+fall to 69-71 s at I1-I2. **Open, for the ladder's sign-off:** the fifth seal took I4 past the fun pass's own bar
+(reading saves at most 60%): a pilot who does not read closes 3.65 passes a lap there and takes about 300 s, 2.7x a
+reader. The model's self-test fails on that bar and is left failing until a person decides (four seals at I4, or
+the bar moves). The model flies the ramp without its fuel tank, so its absolute times run fast; the real-game times
+are in section 3.
+
+## 2a. Garden ruins at I4 (`SpearlineRuins`, `SpearlineController.Ruins.cs`; Yash, 2026-11-24)
+
+"In intensity 4, we need more environmental shapes with prisms, like going through a ruins of old flora gardens", then
+"make obstacles more thicker and wall / tunnel / 3d maze grid, moving obstacles". Only I4 has them. Seven legs of the
+lap carry one ruin each (the leg into ring 0, where the field starts, has none), and seven kinds take turns round the
+lap, so a lap has each once:
+
+- **Pergola:** a row of 5 broken arches round the line, each with a fallen sector and a few stones gone.
+- **Flower head:** a phyllotactic dish of flat petals facing down the line, its eye open, a bite out of the rim.
+- **Vines:** 3 strands wound round the line, broken into runs.
+- **Wall:** a thick wall across the leg, 340 u wide with a broken skyline; the lane is its doorway.
+- **Tunnel:** a 220 u tube of plates round the lane, stones fallen out, more of them toward its two mouths.
+- **Maze:** a 3D lattice of 62 u bars (cell 64, 5 x 5 x 4 nodes), a third of the bars gone.
+- **Wheel (it turns):** 3 spokes and a rim in one plane across the line, turning at 25 degrees a second.
+
+Each ruin stands round the leg's flown line (a Hermite curve through the two rings along their axes). The six
+standing kinds keep a clear lane of 60 u radius, a little under the I4 mouth (66), so a pilot on the line flies
+through and one who strays meets prisms at the game's own cost. **The wheel alone crosses the lane:** its spokes sweep
+it, and only its 30 u hub and the three gaps between spokes are open. A wheel is laid only where no other leg's lane
+passes through its sweep (a pergola stands there otherwise). No ruin prism stands within 120 u of a ring's mouth.
+
+Every ruin prism is at least 8 u across (the first cut's were 4.5-5). The ruins are the seals' prism, laid by every
+peer from the broadcast rings, each ruin in one domain colour, Jade, Ruby and Gold in turn round the lap, so they read
+apart from the Blue seals (Yash, 2026-11-24: "a different colour from the seals, we can use domain colors also, its
+just for decoration"; `ruinDomains` on the controller, empty = Blue). **Open:** a ruin in a pilot's own domain is that
+pilot's own colour, and the game treats own-domain prisms as allied in places, so the three pilots may not meet every
+ruin alike; not measured.
+A hull or a bill breaks them and they do not grow back, so
+they wear down over the five laps. The wheel's prisms are posed each frame from the network clock, so every peer sees
+the same angle; they are the shape of their owner, not moving prisms (`Docs/PRISM_MOTION.md` 1). Nothing about the
+vessel changes.
+
+About 730-810 prisms a lap. Held by `SpearlineRuinsTests` (12) and six negative controls in `spearline_harness`.
+
+## 2b. The race garden by intensity (`SpearlineGarden`, `SpearlineController.Garden.cs`; Yash, 2026-11-25)
+
+"Shape the environment by intensity, easier at I1 to harder at I4, so the Swordfish can take advantage of it." Every
+piece has a reason in the Swordfish's own kit, and the rungs trade help for cost. Blue (no pilot's domain), so every
+pilot meets them alike; laid by every peer from the broadcast rings; a cut prism grows back 4 s later once no hull is
+within 80 u. `SpearlineRuins` (the other Time games' generator) is untouched.
+
+| Rung | Stands | Helps the Swordfish | Costs it |
+|---|---|---|---|
+| I1 | Fuel hedges both sides, 200 u, on every leg into an unsealed ring. No pillars. | Every slice of the bill refills the ramp tank (Spearline lays no other mass on the line). | Nothing. |
+| I2 | Hedges one side (alternating), 160 u. 1 plain pillar. | Less fuel. | One forced dodge before a seal; the plain pillar can be cut through. |
+| I3 | Hedges one side, 140 u, the line-facing row shielded. 2 shielded pillars. | Fuel, slower to earn (a stroke cracks first). | Two dodges. |
+| I4 | Hedges one side, 100 u, shielded, danger columns capping both ends. 3 pillars with danger bands. The ruins (2a). | A little fuel. | Three dodges, a hard danger slow if clipped. |
+
+- **Fuel hedge:** plain prisms in three tiers, centres 22-34 u from the flown line: outside the hull (reach about 10 u,
+  plus an Easy AI's 10 u lane error), inside a stroke. Only on legs into UNSEALED rings: the coach owns the AI's hand
+  within 500 u of a sealed ring, so there the AI's own hand swings at them (it strikes the nearest hostile prism).
+- **Pillar:** a column of rings (radius 16 u, 100 u long) standing across the line at 40% of a leg into a SEALED ring,
+  leaning by a seeded angle. A sidestep of about 25 u clears it; prisms are not walls, so it costs time, never traps.
+- No garden prism within 120 u of a ring's mouth, in another leg's lane (60 u), or on a ruin.
+
+Held by `SpearlineGardenTests` (8, one per placement rule) and five negative controls in `spearline_harness`.
+
+**Measured** (`time_ladder_judge.py --mode Spearline --hull Swordfish`, Amoebius headless, seeds 101-103, at fd5145d403;
+before = the same judge at fb540a46df, 2026-11-23). 24 of 24 finished, worst gate 21.6 s (Legendary I2), no stall.
+
+| Median (s) | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Legendary, before | 148.5 | 142.3 | 135.2 | 143.6 |
+| Legendary, garden | 141.4 | 143.2 | 138.8 | 153.6 |
+| Medium, before | 194.7 | 159.5 | 161.0 | 165.4 |
+| Medium, garden | 184.8 | 164.3 | 166.1 | 170.9 |
+
+The garden opened the ends: I1 got faster (fuel) and I4 slower (pillars, danger), so Legendary I4 is now 1.11x I3.
+**Still flat:** I1-I3 sit within 4% for Legendary, and Medium I1 is still its slowest rung (a pre-existing oddity, not
+explained). Three seeds a rung; the spread inside a rung (up to 30 s) is as large as most steps.
+
+**Why the garden cannot steepen the ladder** (2026-11-27, same judge, Amoebius headless; not committed, patch kept in
+the session notes). Three changes were flown, each against the shipped AI at Medium and Legendary:
+
+| Change | Medium I1-I4 (s) | Legendary I1-I4 (s) | Seeds |
+|---|---|---|---|
+| I1 hedge 200 -> 360 u (I1 only) | 171.3 | 146.3 | 101-103 |
+| + two plain rows a side at I1; pillars 0 / 2 / 4 / 6 (late ones past the hedge) | 177.7 / 165.7 / 165.3 / 165.8 | 138.8 / 147.7 / 134.1 / 149.1 | 101-103 |
+| + pillar danger every 3rd / 2nd / 2nd / every band (I2-I4) | 159.5 / 169.3 / 158.9 / 167.0 | 141.6 / 138.7 / 145.8 / 146.9 | 101-106 |
+
+No change moved a rung by more than the spread inside it (up to 40 s). The reason is in the kit: the AI's sword hand
+swings at the nearest hostile prism in reach, so a prism near the line is cut before the hull meets it, and every
+cut is ramp fuel. A pillar, armoured or danger, is fuel to a Swordfish, not a cost. More fuel at I1 helped Medium
+(184.8 -> 159.5-171 s) and not Legendary, which fuels from the seals. The race time is set by the first lap (about
+50 s on every rung, the tank filling at the 125 u/s cap) and by the course. The lap is Headlong's (`HeadlongCircuitSettings.ForIntensity`),
+cut for the Rhino: its I4 has five straight corners in eight, which a ramp likes. A steeper ladder needs Spearline's
+own corner profile per rung (the track, which a mode may change) or fewer seals to fuel from at the lower rungs. Both
+move the seals, ruins and their golden counts, so they wait for Yash's call.
 
 ## 3. The AI (`SpearlineController.Coach.cs`)
 
@@ -86,6 +190,30 @@ against the best fixed habit; a human reader (one factor fitted to the recorded 
   `ISwordfishSwordCoach`) inside 500 u of a sealed ring: triggers at rest while closing (so the hand never stands the
   bill up to energize in front of a pane - its crowd rule fires on any seal), the read's trigger from 0.35 s before the
   plane until 30 u past it. The hand writes the trigger mirrors as a pilot's fingers do: input only.
+- **The ramp** (2026-11-17). Spearline had no ramp tuning of its own, so `AIBoostPolicySO.ForMode` gave the
+  Swordfish the Rhino's untuned default (`RhinoAIBoostPolicy`: align 12 degrees, stick 0.35, corner speed 600). Under
+  it the AI seldom pressed the ramp, coasted back to the hull's 50 u/s floor after every ring and crawled 300-500 u
+  to the next one: 247-384 s a race in the real game (race judge, Medium and Legendary, seeds 1-2), one I4 timeout,
+  against the model's 31-40 s. `Resources/AIBoostPolicies/RhinoAIBoostPolicy_Spearline` is Headlong's trained ramp
+  (the same airframe on the same circuit): 141 / 150 / 155 / 191 s Legendary and 174 / 182 / 174 / 212 s Medium at
+  I1-I4, every race finished. Still open: I1-I3 barely climb (0.95-1.06x a rung), and a 650 u leg never lets the
+  ramp reach 840 u/s (it peaks near 500).
+  **2026-11-18:** the Swordfish has its own policy, `SwordfishAIBoostPolicy` (the prefab named the Rhino's), with its own
+  `SwordfishAIBoostPolicy_Spearline` and `_Regatta` variants; `RhinoAIBoostPolicy_Spearline` is gone. The Spearline
+  variant is trained here by `time_ai_search.py --hull Swordfish` with the ramp's slice fuel (#2233) and the refuel gene
+  (`RaceAIRefuelGenes`, row 1), and promoted by `promote_trained_drives.py`.
+  **2026-11-23, re-flown (loop step 3 recorded as built, Plan step: time-arcade).** After the sword hand's Mass/Space
+  retrain changed the hull prefab (reach 1.1 -> 6, energize crowd 6 -> 1, hardened search 1.6 -> 9; f03a47b575), the
+  shipped drive was flown again alone: `time_ladder_judge.py --mode Spearline --hull Swordfish`, Amoebius headless,
+  seeds 101-103, commit fb540a46df. 24 of 24 finished, worst gate 14.2 s (no stall). Medians of 3:
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | Legendary (s) | 148.5 | 142.3 | 135.2 | 143.6 |
+  | Medium (s) | 194.7 | 159.5 | 161.0 | 165.4 |
+
+  No drive or coach change was needed. Not flown in the Unity editor. The ladder is still flat for the AI (Legendary
+  within 10%, Medium I1 the slowest rung): that is step 2's question, not the AI's.
 - **By difficulty** (Easy / Medium / Hard / Legendary): the chance it does not read a seal and crosses the centre with
   a right-hand stroke 30 / 15 / 5 / 0%, and a fixed lane error up to 10 / 7 / 4 / 2 u.
 - **A closed pass** is the gate race's own: the AI comes round to the same approach. The worn seal and its own cut
@@ -109,6 +237,7 @@ against the best fixed habit; a human reader (one factor fitted to the recorded 
 |---|---|
 | Controller | `Spearline/SpearlineController.cs : GateRaceController` (seals, regrowth, the hole rule, the worn seal), `.Coach.cs` (the AI), `.Feedback.cs` |
 | Course | `Spearline/SpearlineCourseSource.cs` (Headlong's `BuildCircuit` with Spearline's mouths, 5 laps) |
+| Ruins | `Spearline/SpearlineRuins.cs` (pure: the three kinds, the lane, the clearances), `SpearlineController.Ruins.cs` (laying) |
 | Seals | `Spearline/SpearlineSeals.cs` (pure: ladder, sealed rings, armour, laying, the hole, the stroke model, the read) |
 | The AI's hand | `Controller/AI/Rhino/SwordfishSwordAutopilot.cs` (`ISwordfishSwordCoach`, the `Coach` seam) |
 | Tests | `Tests/Editor/SpearlineSealsTests.cs`; headless: `bash Tools/Build/spearline_harness/run.sh [--self-test]` |
@@ -121,7 +250,7 @@ against the best fixed habit; a human reader (one factor fitted to the recorded 
 
 - **Give Quickdraw something to do in a race.** Its recovery starts on release, so a held stroke never meets it. If
   Time also sped the bill's swing-out (`analogSmoothing`, 0.04 s) or let a stroke re-press mid-pane, a Time race could
-  ask for two strokes at one seal. Today Spearline is a sword race, not a Time race.
+  ask for two strokes at one seal. (Time already pays more ramp fuel a slice, section 1; this is about the swing.)
 - **The sword hand's crowd rule** (`SwordfishSwordAutopilot`, energize when 6 hostile prisms are in reach) stands the
   bill up in front of any pane. Spearline's coach covers it in this mode; other prism-dense modes may want the same.
 - **A death cause on `Prism`** (cut by a bill vs rammed) would let the feedback name a clean cut.
@@ -137,6 +266,51 @@ against the best fixed habit; a human reader (one factor fitted to the recorded 
   guard, and the regrow clock now runs from when the field passed (as documented).
 - **Watch item:** the stood-up stroke holds both triggers, the energize stance; at a Time rate of about x2.6 (Time ~10)
   the 0.39 s hold would ignite the blade. Spearline seeds no Time, so it should not arise.
-- **Not run in Unity, not flown, no card art rendered yet.** Hand test (`Docs/UNITY_VERIFICATION_CHECKLIST.md`): fly I1
+- **2026-11-23, Unity 6000.3.17f1 (the open editor):** the project compiles with the three controller partials and the
+  autopilot seam, and `SpearlineSealsTests` pass, 11 of 11. Still not flown by a person.
+- **2026-11-24, the same editor, AI only** (the mode smoke test, three Legendary Swordfish AI, clock 4x, one seed
+  each): every race finished with a winner and no error or exception in the match. I1 136.9 / 135.5 / 150.5 / 143.0 s,
+  I2 146.3 s, I3 163.4 s, I4 195.9 s. The smoke test still marks the runs failed for errors at boot only (a Cloud Code
+  `404 Script could not be found`), not Spearline's. I4 took 52 s longer than the headless judge's 143.6 s.
+  **Explained the same day: the 4x clock.** I4 again with the same three AIs at clock 1x: 130.9 s (one seed), within
+  10% of the judge's 143.6 s. At 4x a frame covers four times the game time, so the AI's read and stroke at a seal are
+  timed coarsely and it closes more passes; the loss grew with the seals a lap (I1 none, I2 +4 s, I3 +28 s, I4 +52 s).
+  So the 4x times above are not race times for I2-I4: time Spearline's AI at 1x. No Spearline change was made.
+  I2 and I3 at 1x, same seats, one seed each: 133.3 s and 132.7 s (judge 142.3 and 135.2 s). So at 1x the winner of
+  three takes 133.3 / 132.7 / 130.9 s at I2 / I3 / I4: the ladder is flat for the AI in the editor too. I1 at 1x not run.
+- **2026-11-24, the I4 garden ruins, same editor, clock 1x, three Legendary AI:** 723 ruin prisms laid on that course,
+  the race finished with a winner in 136.4 s and no error in the match. Without ruins the same setup ran 130.9, 149.2
+  and 152.7 s on three other courses, so the ruins cost the AI nothing that one race can show. Seen through a plain
+  camera placed at each ruin (no post effects). Not measured: the frame rate with ruins. Not judged: the look in the
+  real camera, and whether a person reads the lane.
+- **2026-11-24, the seven kinds (wall, tunnel, maze, wheel added; all thicker), same setup:** 729 ruin prisms, the race
+  finished with a winner in 146.0 s and no error in the match (the run of times without ruins is 130.9-152.7 s). Frame
+  rate sampled five times in the race under the 75 fps cap: 75, 69, 73, 73, 55. Each kind was seen through a plain
+  camera at race start. Not seen: the wheel turning (stills only), what the wheel costs a pilot or an AI that meets a
+  spoke, and the frame rate with the cap off.
+- **2026-11-24, the ruins in Jade, Ruby and Gold, same setup:** 814 ruin prisms, the race finished with a winner in
+  158.1 s and no error in the match. That is 5 s over the slowest race without ruins (152.7 s); one race cannot say
+  whether the colours cost the AI time.
+- **Frame rate, I2, clock 1x, 1920x1080 Ultra, 15 s `capture`** (i7-8700K, RTX 4070 Ti, editor): Debug code mode with
+  the 75 fps cap, 49 fps (game work 12.8 ms a frame, capped, so not a measurement); Release code mode with VSync and the
+  target off, 111 fps average, median 8.6 ms, p95 12.4 ms, p99 15.6 ms, GPU 2.8 ms, CPU-bound. The controller's
+  `LateUpdate` and `SwordfishSwordAutopilot.Update` cost about 0.1 ms each. Not measured: I1, I3, I4 at 1x, or a build.
+- **Not flown.** Hand test (`Docs/UNITY_VERIFICATION_CHECKLIST.md`): fly I1
   and I3 in the Toybox; confirm a straight ram does not count a seal and a stroke into it does; the armour reads; the
   worn seal lets a ram through by the fifth pass; an AI strokes through a seal.
+
+## 8. What to measure in a flight (2026-12-01)
+
+Switch on the `ArcadeMatch` log channel (FrogletTools > Toolbox > Logging) before the race. At the end
+`SpearlineController.Record.cs` logs one line, `[Spearline] record I<rung> ...`. It has only the pilots that machine
+flies, so the host's line covers the AI seats. Not compiled or run yet.
+
+| Read | Compare with | What it answers |
+|---|---|---|
+| `laps=` (seconds a lap) | the AI's first lap, about 50 s on every rung (section 2b) | does a slow first lap spoil the start? |
+| `meanSpeed=` / `topSpeed=` | 125 u/s on an empty tank; the AI peaks near 500; the ramp's top is 840 | does cutting keep the tank fed, and is the course long enough for the ramp? |
+| `sealsFirstPass=` / `sealsLater=` / `closedPasses=` | the model: a pilot who does not read closes 3.65 passes a lap at I4 | does a person read the armour? |
+
+**Inherited, not chosen:** the scene's four cells are the Thresher's (`Thresher Time Cell Config 1-4`), each with a
+Thresher spawn profile. The standard ladder adds fauna only at I4 and keeps the species a cell already has. Giving
+Spearline its own cells is a decision for Yash, like the corner profile (section 2b). Neither was changed.

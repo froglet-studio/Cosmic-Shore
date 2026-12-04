@@ -21,6 +21,7 @@ MonoBehaviour:
     it bursts flat along it - get off a pane when a ring comes spinning at you. A round on a
     rival is one point and a cord strike is eight; the ring scores nothing. Crystals inside
     the rooms give you spare rings. First team to 90 wins.'
+  ShortDescription: A duel through panes your cords cut.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 543b9f7634624276b7a624d47b5b5533, type: 3}
@@ -29,7 +30,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: d8ebb29f2d63ad7eb488fdcb97145cfe, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
