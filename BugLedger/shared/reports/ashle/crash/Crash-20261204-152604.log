@@ -1,0 +1,604 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-04 15:26:04 (next editor launch after the abnormal exit)
+session:          (pid -1, Unity )
+started:         UTC
+last heartbeat:  UTC
+last state:     unknown
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261204-205354426
+started: 2026-12-04T20:53:54.426Z UTC
+unity:   6000.3.17f1
+pid:     20552
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[14:54:26.904] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff85b12587f (Unity) DebugStringToFile
+        0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[14:54:27.218] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff85b12587f (Unity) DebugStringToFile
+        0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[14:55:50.373] ---- entering play mode ----
+[14:55:54.426] [EditMode] Exception: [Vivox]: System.ArgumentException: 'server' is null or empty
+Parameter name: server
+        0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff85b12587f (Unity) DebugStringToFile
+        0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[14:55:55.007] ---- play mode running ----
+[15:06:45.518] [PlayMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff85b12587f (Unity) DebugStringToFile
+        0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[15:08:41.223] [PlayMode] Error: connection.state_change
+oldState=Connecting newState=Failed error=Relay process exited (exit code 1073807364)
+        0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff85b12587f (Unity) DebugStringToFile
+        0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+Scene (Menu_Main) Bindings Installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Injectors.UnityInjector/<>c__DisplayClass6_0:<CreateSceneContainer>b__0 (Reflex.Core.ContainerBuilder) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:99)
+Reflex.Core.Container:Scope (System.Action`1<Reflex.Core.ContainerBuilder>) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:69)
+Reflex.Injectors.UnityInjector:CreateSceneContainer (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:94)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__InjectScene|4_0 (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:31)
+Reflex.Core.ContainerScope:Awake () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/ContainerScope.cs:19)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs Line: 99)
+
+Loaded scene 'Assets/_Scenes/Menu_Main.unity'
+	Deserialize:            193.095 ms
+	Integration:            1654.641 ms
+	Integration of assets:  1.137 ms
+	Thread Wait Time:       22.839 ms
+	Total Operation Time:   1871.711 ms
+Unloading 120 unused Assets / (47.6 KB). Loaded Objects now: 163949.
+Memory consumption went from 1.18 GB to 1.18 GB.
+Total: 258.633900 ms (FindLiveObjects: 12.440400 ms CreateObjectMapping: 11.709800 ms MarkObjects: 234.018300 ms  DeleteObjects: 0.464200 ms)
+
+[LoadInsights] ■ Load report ready — 9.13s · Menu shown - the splash faded → C:/Users/ashle/AppData/LocalLow/Froglet Games/Cosmic Shore\Benchmarks/LoadInsights\load_Menu_Main_20261204_205947_efbc5b9a6dd6.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:CompleteInternal (string,bool) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:571)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:CompleteLoad (string) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:228)
+CosmicShore.Core.SceneLoader/<FadeFromSplashWhenSettled>d__42:MoveNext () (at Assets/_Scripts/System/SceneLoader.cs:414)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.Core.SceneLoader/<FadeFromSplashWhenSettled>d__42>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:104)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetResult (Cysharp.Threading.Tasks.AsyncUnit) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Core.SceneTransitionManager/<RevealAsync>d__26>:SetResult () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:204)
+CosmicShore.Core.SceneTransitionManager/<RevealAsync>d__26:MoveNext () (at Assets/_Scripts/System/Bootstrap/SceneTransitionManager.cs:297)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Core.SceneTransitionManager/<RevealAsync>d__26>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetResult (Cysharp.Threading.Tasks.AsyncUnit) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Core.SceneTransitionManager/<FadeAsync>d__35>:SetResult () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:204)
+CosmicShore.Core.SceneTransitionManager/<FadeAsync>d__35:MoveNext () (at Assets/_Scripts/System/Bootstrap/SceneTransitionManager.cs:382)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Core.SceneTransitionManager/<FadeAsync>d__35>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<object>:TrySetResult (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.UniTask/YieldPromise:MoveNext () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.Delay.cs:292)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:175)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:145)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:104)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs Line: 571)
+
+[DiagnosticsHUD] Diagnostic saved: C:\Users\ashle\OneDrive\Documents\CosmicShore Diagnostics\diag_Menu_Main_MinigameScarabScramble_20261204_145949.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:FinishDiagnostic () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs:1233)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:SampleRecording (single) (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs:1222)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:Update () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs:811)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs Line: 1233)
+
+[DiagnosticsHUD] prof: 180 frames - main thread 20.9 ms avg (p99 39.8, max 70.3), PlayerLoop 17.4 (max 67.0) - top self: ClipperRegistry.Cull 3.36, KitRectMask2D.Clip 3.14, BehaviourUpdate 0.89 - top alloc: Assembly-CSharp.dll!CosmicShore.Utility.PerformanceBenchmark::DiagnosticsHUD.Update() [Invoke] 1.7 KB/f - saved C:\Users\ashle\OneDrive\Documents\CosmicShore Diagnostics\prof_Menu_Main_MinigameScarabScramble_20261204_145955.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD/<RunProf>d__161:MoveNext () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs:689)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs Line: 689)
+
+[DiagnosticsHUD] cells: 1 | flora objects 13, fauna objects 0 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 13 fauna 0 planting on
+  saved C:\Users\ashle\OneDrive\Documents\CosmicShore Diagnostics\cells_Menu_Main_20261204_145955.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.CellStateReport:Handle (string[]) (at Assets/_Scripts/Utility/PerformanceBenchmark/CellStateReport.cs:129)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD/<>c:<RunCapture>b__19_1 () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs:137)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD:Safe (System.Func`1<string>,System.Collections.Generic.List`1<string>,string) (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs:168)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD/<RunCapture>d__19:MoveNext () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs:137)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/CellStateReport.cs Line: 129)
+
+[DiagnosticsHUD] capture saved: C:\Users\ashle\OneDrive\Documents\CosmicShore Diagnostics\capture_Menu_Main_MinigameScarabScramble_20261204_145955.json — type 'capture copy' and paste it
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD/<RunCapture>d__19:MoveNext () (at Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs:152)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.Capture.cs Line: 152)
+
+[LoadInsights] ● Recording load — Game launch — ScarabScramble → MinigameScarabScramble
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:Begin (string,string) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:221)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:BeginLoad (string,bool) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:181)
+CosmicShore.Utility.GameDataSO:InvokeGameLaunch () (at Assets/_Scripts/Utility/DataContainers/GameDataSO.cs:908)
+CosmicShore.UI.ArcadeGameConfigureModal:HandleAllPlayersReady () (at Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs:3085)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:AllPlayersReady_ClientRpc () (at Assets/_Scripts/Controller/Multiplayer/ArcadeConfigSyncManager.cs:1068)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:__rpc_handler_4009682738 (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+Unity.Netcode.RpcMessageHelpers:Handle (Unity.Netcode.NetworkContext&,Unity.Netcode.RpcMetadata&,Unity.Netcode.FastBufferReader&,Unity.Netcode.__RpcParams&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:80)
+Unity.Netcode.ClientRpcMessage:Handle (Unity.Netcode.NetworkContext&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:170)
+Unity.Netcode.NetworkBehaviour:__endSendClientRpc (Unity.Netcode.FastBufferWriter&,uint,Unity.Netcode.ClientRpcParams,Unity.Netcode.RpcDelivery) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Core/NetworkBehaviour.cs:268)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:AllPlayersReady_ClientRpc () (at Assets/_Scripts/Controller/Multiplayer/ArcadeConfigSyncManager.cs:1068)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:EvaluateLobbyReadyGate (string) (at Assets/_Scripts/Controller/Multiplayer/ArcadeConfigSyncManager.cs:649)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:HandlePlayerReady (ulong) (at Assets/_Scripts/Controller/Multiplayer/ArcadeConfigSyncManager.cs:1056)
+CosmicShore.Gameplay.ArcadeConfigSyncManager:ConfirmLocalPlayerReady () (at Assets/_Scripts/Controller/Multiplayer/ArcadeConfigSyncManager.cs:1031)
+CosmicShore.UI.ArcadeGameConfigureModal:OnStartGameClicked () (at Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs:2988)
+UnityEngine.Events.InvokableCall:Invoke ()
+UnityEngine.Events.UnityEvent:Invoke ()
+UnityEngine.UI.Button:Press () (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Button.cs:70)
+UnityEngine.UI.Button:OnPointerClick (UnityEngine.EventSystems.PointerEventData) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/UI/Core/Button.cs:114)
+UnityEngine.EventSystems.ExecuteEvents:Execute (UnityEngine.EventSystems.IPointerClickHandler,UnityEngine.EventSystems.BaseEventData) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/EventSystem/ExecuteEvents.cs:57)
+UnityEngine.EventSystems.ExecuteEvents:Execute<UnityEngine.EventSystems.IPointerClickHandler> (UnityEngine.GameObject,UnityEngine.EventSystems.BaseEventData,UnityEngine.EventSystems.ExecuteEvents/EventFunction`1<UnityEngine.EventSystems.IPointerClickHandler>) (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/EventSystem/ExecuteEvents.cs:272)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule:ProcessPointerButton (UnityEngine.InputSystem.UI.PointerModel/ButtonState&,UnityEngine.EventSystems.PointerEventData) (at ./Library/PackageCache/com.unity.inputsystem@be6c4fd0abf5/InputSystem/Plugins/UI/InputSystemUIInputModule.cs:744)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule:ProcessPointer (UnityEngine.InputSystem.UI.PointerModel&) (at ./Library/PackageCache/com.unity.inputsystem@be6c4fd0abf5/InputSystem/Plugins/UI/InputSystemUIInputModule.cs:489)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule:Process () (at ./Library/PackageCache/com.unity.inputsystem@be6c4fd0abf5/InputSystem/Plugins/UI/InputSystemUIInputModule.cs:2438)
+UnityEngine.EventSystems.EventSystem:Update () (at ./Library/PackageCache/com.unity.ugui@05e8dec4ac02/Runtime/UGUI/EventSystem/EventSystem.cs:514)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs Line: 221)
+
+Unloading 17 Unused Serialized files (Serialized files now loaded: 0)
+Container Menu_Main (1355080098) disposed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Core.Container:Dispose () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:63)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__DisposeScene|4_1 (UnityEngine.SceneManagement.Scene) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:49)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneUnloaded (UnityEngine.SceneManagement.Scene)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs Line: 63)
+
+UnloadTime: 335.304900 ms
+Scene (MinigameScarabScramble) Bindings Installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Injectors.UnityInjector/<>c__DisplayClass6_0:<CreateSceneContainer>b__0 (Reflex.Core.ContainerBuilder) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:99)
+Reflex.Core.Container:Scope (System.Action`1<Reflex.Core.ContainerBuilder>) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:69)
+Reflex.Injectors.UnityInjector:CreateSceneContainer (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:94)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__InjectScene|4_0 (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:31)
+Reflex.Core.ContainerScope:Awake () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/ContainerScope.cs:19)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs Line: 99)
+
+Loaded scene 'Assets/_Scenes/Multiplayer Scenes/MinigameScarabScramble.unity'
+	Deserialize:            2.012 ms
+	Integration:            981.369 ms
+	Integration of assets:  0.014 ms
+	Thread Wait Time:       129.131 ms
+	Total Operation Time:   1112.525 ms
+Unloading 171 unused Assets / (97.8 KB). Loaded Objects now: 119771.
+Memory consumption went from 1.57 GB to 1.57 GB.
+Total: 322.811300 ms (FindLiveObjects: 15.616900 ms CreateObjectMapping: 14.175500 ms MarkObjects: 292.444000 ms  DeleteObjects: 0.573800 ms)
+
+[LoadInsights] ■ Load report ready — 3.38s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/ashle/AppData/LocalLow/Froglet Games/Cosmic Shore\Benchmarks/LoadInsights\load_MinigameScarabScramble_20261204_210014_3b742956a14e.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:95)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:CompleteInternal (string,bool) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:571)
+CosmicShore.Utility.PerformanceBenchmark.LoadInsights:CompleteLoad (string) (at Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs:228)
+CosmicShore.UI.MiniGameHUD/<HandleClientReady>d__50:MoveNext () (at Assets/_Scripts/UI/MiniGameHUD.cs:918)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.UI.MiniGameHUD/<HandleClientReady>d__50>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:104)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetResult (Cysharp.Threading.Tasks.AsyncUnit) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.UI.ConnectingPanelController/<ShowAsync>d__29>:SetResult () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:204)
+CosmicShore.UI.ConnectingPanelController/<ShowAsync>d__29:MoveNext () (at Assets/_Scripts/UI/ConnectingPanelController.cs:207)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.UI.ConnectingPanelController/<ShowAsync>d__29>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<object>:TrySetResult (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.UniTask/YieldPromise:MoveNext () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.Delay.cs:292)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:175)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:145)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:104)
+
+(Filename: Assets/_Scripts/Utility/PerformanceBenchmark/LoadInsights/LoadInsights.cs Line: 571)
+
+Asset Pipeline Refresh (id=f9fba813965b8eb40932aee7b1cf0b59): Total: 0.009 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002a9aba39752 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:96)
+0x000002a89fe299b0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002a89fe29878 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000002aa4f1d510b (Mono JIT Code) CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)
+0x000002aa4f1d4d83 (Mono JIT Code) CosmicShore.Core.AudioSystem:PlayGameplaySFX (CosmicShore.Core.GameplaySFXCategory) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:776)
+0x000002aa57a38dfb (Mono JIT Code) CosmicShore.Gameplay.DriftActionSO:StartAction (CosmicShore.Gameplay.ActionExecutorRegistry,CosmicShore.Gameplay.IVesselStatus) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/DriftActionSO.cs:28)
+0x000002aa5a1bb1ab (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:StartPressedActions (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:422)
+0x000002aa5a1ba713 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonPressed_ClientRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:986)
+0x000002aa5a1bae43 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:__rpc_handler_1049734154 (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d77c1 (Mono JIT Code) (wrapper delegate-invoke) <Module>:invoke_void_NetworkBehaviour_FastBufferReader___RpcParams (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d40e4 (Mono JIT Code) Unity.Netcode.RpcMessageHelpers:Handle (Unity.Netcode.NetworkContext&,Unity.Netcode.RpcMetadata&,Unity.Netcode.FastBufferReader&,Unity.Netcode.__RpcParams&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:80)
+0x000002aa4d0d2e53 (Mono JIT Code) Unity.Netcode.ClientRpcMessage:Handle (Unity.Netcode.NetworkContext&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:171)
+0x000002aa4d0d1eb3 (Mono JIT Code) Unity.Netcode.NetworkBehaviour:__endSendClientRpc (Unity.Netcode.FastBufferWriter&,uint,Unity.Netcode.ClientRpcParams,Unity.Netcode.RpcDelivery) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Core/NetworkBehaviour.cs:268)
+0x000002aa5a1ba5c3 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonPressed_ClientRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:982)
+0x000002aa5a1b955b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonPressed_ServerRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:976)
+0x000002aa5a1b9d8b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:__rpc_handler_4008504666 (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d77c1 (Mono JIT Code) (wrapper delegate-invoke) <Module>:invoke_void_NetworkBehaviour_FastBufferReader___RpcParams (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d40e4 (Mono JIT Code) Unity.Netcode.RpcMessageHelpers:Handle (Unity.Netcode.NetworkContext&,Unity.Netcode.RpcMetadata&,Unity.Netcode.FastBufferReader&,Unity.Netcode.__RpcParams&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:80)
+0x000002aa4f1f52f3 (Mono JIT Code) Unity.Netcode.ServerRpcMessage:Handle (Unity.Netcode.NetworkContext&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:134)
+0x000002aa4f1f4d13 (Mono JIT Code) Unity.Netcode.NetworkBehaviour:__endSendServerRpc (Unity.Netcode.FastBufferWriter&,uint,Unity.Netcode.ServerRpcParams,Unity.Netcode.RpcDelivery) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Core/NetworkBehaviour.cs:139)
+0x000002aa5a1b942b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonPressed_ServerRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:972)
+0x000002aa5a1b82e3 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:OnButtonPressed (CosmicShore.Data.InputEvents) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:957)
+0x000002aa5a1b7f15 (Mono JIT Code) (wrapper delegate-invoke) System.Action`1<CosmicShore.Data.InputEvents>:invoke_void_T (CosmicShore.Data.InputEvents)
+0x000002aa5a1b7ddd (Mono JIT Code) CosmicShore.Soap.ScriptableEvent`1<CosmicShore.Data.InputEvents>:Raise (CosmicShore.Data.InputEvents) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/Plugins/CosmicShoreSoap/Runtime/ScriptableEvent.cs:48)
+0x000002aa5a1c3d83 (Mono JIT Code) CosmicShore.Gameplay.BaseInputStrategy:RaiseTriggerEdge (CosmicShore.Data.InputEvents,bool) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/BaseInputStrategy.cs:86)
+0x000002aa5a19b55c (Mono JIT Code) CosmicShore.Gameplay.TriggerEdges:Dispatch (bool,bool,bool,bool,System.Action`2<CosmicShore.Data.InputEvents, bool>) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/TriggerEdges.cs:30)
+0x000002aa5a19b403 (Mono JIT Code) CosmicShore.Gameplay.BaseInputStrategy:DispatchTriggers (single,single) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/BaseInputStrategy.cs:82)
+0x000002aa5a19b0c3 (Mono JIT Code) CosmicShore.Gameplay.GamepadInputStrategy:ProcessButtonInput () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/GamepadInputStrategy.cs:143)
+0x000002aa5a19abab (Mono JIT Code) CosmicShore.Gameplay.GamepadInputStrategy:ProcessInput () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/GamepadInputStrategy.cs:112)
+0x000002aa4d02c7ff (Mono JIT Code) CosmicShore.Gameplay.InputController:Update () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/InputController.cs:135)
+0x000002a8dfa9c088 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff85a1f6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff85a138984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff85a138a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff85b9afdd4 (Unity) scripting_method_invoke
+0x00007ff85b9b6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff85b8c1aa7 (Unity) MonoBehaviour::CallMethodIfAvailable
+0x00007ff85b8c1bd2 (Unity) MonoBehaviour::CallUpdateMethod
+0x00007ff85b46308b (Unity) BaseBehaviourManager::CommonUpdate<BehaviourManager>
+0x00007ff85b469f1a (Unity) BehaviourManager::Update
+0x00007ff85b87c7ef (Unity) `InitPlayerLoopCallbacks'::`2'::UpdateScriptRunBehaviourUpdateRegistrator::Forward
+0x00007ff85b85abef (Unity) ExecutePlayerLoop
+0x00007ff85b85ad65 (Unity) ExecutePlayerLoop
+0x00007ff85b85fc0f (Unity) PlayerLoop
+0x00007ff85c1d56da (Unity) EditorPlayerLoop::Execute
+0x00007ff85c1ec7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ff85c1ee78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ff85c1e866d (Unity) Application::TickTimer
+0x00007ff85bfc9f7c (Unity) MainMessageLoop
+0x00007ff85bfd1a12 (Unity) UnityMain
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002a9aba39752 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:96)
+0x000002a89fe299b0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002a89fe29878 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000002aa4f1d510b (Mono JIT Code) CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)
+0x000002aa4f1d4d83 (Mono JIT Code) CosmicShore.Core.AudioSystem:PlayGameplaySFX (CosmicShore.Core.GameplaySFXCategory) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:776)
+0x000002aa57a39d3b (Mono JIT Code) CosmicShore.Gameplay.DriftActionSO:StopAction (CosmicShore.Gameplay.ActionExecutorRegistry,CosmicShore.Gameplay.IVesselStatus) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/DriftActionSO.cs:49)
+0x000002aa5a1c27d2 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:StopPressedActions (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:496)
+0x000002aa5a1c1c93 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonReleased_ClientRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:1024)
+0x000002aa5a1c2393 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:__rpc_handler_2573347675 (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d77c1 (Mono JIT Code) (wrapper delegate-invoke) <Module>:invoke_void_NetworkBehaviour_FastBufferReader___RpcParams (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d40e4 (Mono JIT Code) Unity.Netcode.RpcMessageHelpers:Handle (Unity.Netcode.NetworkContext&,Unity.Netcode.RpcMetadata&,Unity.Netcode.FastBufferReader&,Unity.Netcode.__RpcParams&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:80)
+0x000002aa4d0d2e53 (Mono JIT Code) Unity.Netcode.ClientRpcMessage:Handle (Unity.Netcode.NetworkContext&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:171)
+0x000002aa4d0d1eb3 (Mono JIT Code) Unity.Netcode.NetworkBehaviour:__endSendClientRpc (Unity.Netcode.FastBufferWriter&,uint,Unity.Netcode.ClientRpcParams,Unity.Netcode.RpcDelivery) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Core/NetworkBehaviour.cs:268)
+0x000002aa5a1c1b43 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonReleased_ClientRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:1020)
+0x000002aa5a1c0b4b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonReleased_ServerRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:1014)
+0x000002aa5a1c134b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:__rpc_handler_2308054805 (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d77c1 (Mono JIT Code) (wrapper delegate-invoke) <Module>:invoke_void_NetworkBehaviour_FastBufferReader___RpcParams (Unity.Netcode.NetworkBehaviour,Unity.Netcode.FastBufferReader,Unity.Netcode.__RpcParams)
+0x000002aa4d0d40e4 (Mono JIT Code) Unity.Netcode.RpcMessageHelpers:Handle (Unity.Netcode.NetworkContext&,Unity.Netcode.RpcMetadata&,Unity.Netcode.FastBufferReader&,Unity.Netcode.__RpcParams&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:80)
+0x000002aa4f1f52f3 (Mono JIT Code) Unity.Netcode.ServerRpcMessage:Handle (Unity.Netcode.NetworkContext&) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Messaging/Messages/RpcMessages.cs:134)
+0x000002aa4f1f4d13 (Mono JIT Code) Unity.Netcode.NetworkBehaviour:__endSendServerRpc (Unity.Netcode.FastBufferWriter&,uint,Unity.Netcode.ServerRpcParams,Unity.Netcode.RpcDelivery) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Core/NetworkBehaviour.cs:139)
+0x000002aa5a1c0a1b (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:SendButtonReleased_ServerRpc (CosmicShore.Data.InputEvents,byte) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:1010)
+0x000002aa5a1aff53 (Mono JIT Code) CosmicShore.Gameplay.R_VesselActionHandler:OnButtonReleased (CosmicShore.Data.InputEvents) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs:997)
+0x000002aa5a1b7ddd (Mono JIT Code) CosmicShore.Soap.ScriptableEvent`1<CosmicShore.Data.InputEvents>:Raise (CosmicShore.Data.InputEvents) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/Plugins/CosmicShoreSoap/Runtime/ScriptableEvent.cs:48)
+0x000002aa5a1c3dbb (Mono JIT Code) CosmicShore.Gameplay.BaseInputStrategy:RaiseTriggerEdge (CosmicShore.Data.InputEvents,bool) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/BaseInputStrategy.cs:88)
+0x000002aa5a19b56e (Mono JIT Code) CosmicShore.Gameplay.TriggerEdges:Dispatch (bool,bool,bool,bool,System.Action`2<CosmicShore.Data.InputEvents, bool>) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/TriggerEdges.cs:31)
+0x000002aa5a19b403 (Mono JIT Code) CosmicShore.Gameplay.BaseInputStrategy:DispatchTriggers (single,single) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/BaseInputStrategy.cs:82)
+0x000002aa5a19b0c3 (Mono JIT Code) CosmicShore.Gameplay.GamepadInputStrategy:ProcessButtonInput () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/GamepadInputStrategy.cs:143)
+0x000002aa5a19abab (Mono JIT Code) CosmicShore.Gameplay.GamepadInputStrategy:ProcessInput () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/GamepadInputStrategy.cs:112)
+0x000002aa4d02c7ff (Mono JIT Code) CosmicShore.Gameplay.InputController:Update () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/IO/InputController.cs:135)
+0x000002a8dfa9c088 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff85a1f6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff85a138984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff85a138a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff85b9afdd4 (Unity) scripting_method_invoke
+0x00007ff85b9b6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff85b8c1aa7 (Unity) MonoBehaviour::CallMethodIfAvailable
+0x00007ff85b8c1bd2 (Unity) MonoBehaviour::CallUpdateMethod
+0x00007ff85b46308b (Unity) BaseBehaviourManager::CommonUpdate<BehaviourManager>
+0x00007ff85b469f1a (Unity) BehaviourManager::Update
+0x00007ff85b87c7ef (Unity) `InitPlayerLoopCallbacks'::`2'::UpdateScriptRunBehaviourUpdateRegistrator::Forward
+0x00007ff85b85abef (Unity) ExecutePlayerLoop
+0x00007ff85b85ad65 (Unity) ExecutePlayerLoop
+0x00007ff85b85fc0f (Unity) PlayerLoop
+0x00007ff85c1d56da (Unity) EditorPlayerLoop::Execute
+0x00007ff85c1ec7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ff85c1ee78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ff85c1e866d (Unity) Application::TickTimer
+0x00007ff85bfc9f7c (Unity) MainMessageLoop
+0x00007ff85bfd1a12 (Unity) UnityMain
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+[NetworkSceneObjectGuard] Stripped the NetworkObject from 'TadPoleFauna(Clone)' (fauna species is not network-synced). It is a prefab instance that is never network-spawned, and Netcode would have adopted it as an in-scene object at the next host start - a second instance of the same prefab then collides in the scene-object index and breaks synchronization for every joining player. If this object is MEANT to replicate, spawn it (NetworkObject.Spawn); if it is not, remove the NetworkObject from its prefab. See Docs/PartySystem/BUGS.md B16.
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002a9aba39752 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:96)
+0x000002a89fe299b0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002a89fe29878 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000002aa57a3e283 (Mono JIT Code) CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (Unity.Netcode.NetworkObject,string,bool) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:124)
+0x000002aa5142777b (Mono JIT Code) CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (UnityEngine.GameObject,string,bool) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:79)
+0x000002aa5142742b (Mono JIT Code) CosmicShore.Gameplay.FaunaNetworkSync:ServerSpawn (CosmicShore.Gameplay.Fauna) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/FaunaNetworkSync.cs:175)
+0x000002aa4f3278f3 (Mono JIT Code) CosmicShore.Gameplay.CellLifeSpawnerBase:SpawnFaunaWithDomain (CosmicShore.Gameplay.Cell,CosmicShore.Gameplay.Fauna,UnityEngine.Vector3,CosmicShore.Data.Domains,System.Nullable`1<UnityEngine.Vector3>,CosmicShore.Utility.FaunaConfigurationSO) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Environment/CellLifeSpawnerBase.cs:373)
+0x000002aa4f3272d3 (Mono JIT Code) CosmicShore.Gameplay.CellLifeSpawnerBase:SpawnFaunaBanded (CosmicShore.Gameplay.Cell,CosmicShore.Utility.FaunaConfigurationSO,CosmicShore.Data.Domains,UnityEngine.Vector3,System.Nullable`1<UnityEngine.Vector3>) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Environment/CellLifeSpawnerBase.cs:561)
+0x000002aa4f3260f3 (Mono JIT Code) CosmicShore.Gameplay.RandomLifeSpawner/<SpawnFaunaPopulation>d__9:MoveNext () (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Controller/Environment/RandomLifeSpawner.cs:332)
+0x000002a924ec5cc0 (Mono JIT Code) UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+0x000002a924ec5def (Mono JIT Code) (wrapper runtime-invoke) <Module>:runtime_invoke_void_object_intptr (object,intptr,intptr,intptr)
+0x00007ff85a1f6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff85a138984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff85a138a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff85b9afdd4 (Unity) scripting_method_invoke
+0x00007ff85b9b6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff85b8a483b (Unity) Coroutine::Run
+0x00007ff85b8d033c (Unity) MonoBehaviour::TryCreateAndRunCoroutine
+0x00007ff85b8a35a8 (Unity) Coroutine::HandleIEnumerableCurrentReturnValue
+0x00007ff85b8a4647 (Unity) Coroutine::ProcessCoroutineCurrent
+0x00007ff85b8a4989 (Unity) Coroutine::Run
+0x00007ff85b8a26a2 (Unity) Coroutine::ContinueCoroutine
+0x00007ff85b46a0f8 (Unity) DelayedCallManager::Update
+0x00007ff85b87c86b (Unity) `InitPlayerLoopCallbacks'::`2'::UpdateScriptRunDelayedDynamicFrameRateRegistrator::Forward
+0x00007ff85b85abef (Unity) ExecutePlayerLoop
+0x00007ff85b85ad65 (Unity) ExecutePlayerLoop
+0x00007ff85b85fc0f (Unity) PlayerLoop
+0x00007ff85c1d5635 (Unity) EditorPlayerLoop::Execute
+0x00007ff85c1ec7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ff85c1ee78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ff85c1e866d (Unity) Application::TickTimer
+0x00007ff85bfc9f7c (Unity) MainMessageLoop
+0x00007ff85bfd1a12 (Unity) UnityMain
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+Curl error 35: Recv failure: Connection was reset
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "s4yG4IT6"... (expires: 2026-12-04T23:05:45Z)
+System.Exception: HTTP/1.1 403 Forbidden
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002a9aba39752 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:96)
+0x000002a89fe299b0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002a9b9d84965 (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x000002a9b9d84802 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:140)
+0x000002a9b9d838b5 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x000002a9b47ce6fb (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002a81c04e378 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff85a1f6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff85a138984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff85a138a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff85b9afdd4 (Unity) scripting_method_invoke
+0x00007ff85b9b6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff85b9b2235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff85ae8b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff85b872657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff85d2e0bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff85d2e0dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff85b7f28ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff85b87b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff85b85abef (Unity) ExecutePlayerLoop
+0x00007ff85b85ad65 (Unity) ExecutePlayerLoop
+0x00007ff85b85fc0f (Unity) PlayerLoop
+0x00007ff85c1d56da (Unity) EditorPlayerLoop::Execute
+0x00007ff85c1ec7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ff85c1ee78f (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007ff85c1e866d (Unity) Application::TickTimer
+0x00007ff85bfc9f7c (Unity) MainMessageLoop
+0x00007ff85bfd1a12 (Unity) UnityMain
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+Scanning for USB devices : 15.170ms
+Scanning for USB devices : 150.756ms
+Scanning for USB devices : 28.847ms
+Scanning for USB devices : 13.896ms
+Scanning for USB devices : 14.487ms
+Scanning for USB devices : 13.972ms
+Scanning for USB devices : 14.122ms
+Scanning for USB devices : 14.047ms
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+Scanning for USB devices : 14.025ms
+Scanning for USB devices : 14.818ms
+Scanning for USB devices : 14.119ms
+Scanning for USB devices : 13.953ms
+Scanning for USB devices : 15.287ms
+Scanning for USB devices : 14.006ms
+Scanning for USB devices : 14.062ms
+Scanning for USB devices : 14.560ms
+IPCStream (Upm-20552): IPC stream failed to read (Not connected)
+IPCStream (hubIPCService): IPC stream failed to read (Not connected)
+Unexpected transport error from import worker 0 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker0.log
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85d9c0ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ff85d9cda2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ff85d990207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ff85d992aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ff85d9890c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ff85d993f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ff85d9a0867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ff85d98ca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ff85d98dcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ff85d99d809 (Unity) IOService::Run
+0x00007ff85d99e46b (Unity) IOService::Impl::ThreadFunction
+0x00007ff85c9a2b80 (Unity) Thread::RunThreadWrapper
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 0: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker0.log
+connection.state_change
+oldState=Connecting newState=Failed error=Relay process exited (exit code 1073807364)
+0x00007ff85b174e2e (Unity) StackWalker::ShowCallstack
+0x00007ff85c9af369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff85c9afbee (Unity) Stacktrace::GetStacktrace
+0x00007ff85b12587f (Unity) DebugStringToFile
+0x00007ff85afe1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002a89fe2a19d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002a89fe2a053 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002a89fe29c6b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002a9aba39752 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/ashle/OneDrive/Documents/Cosmic Shore/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:96)
+0x000002a89fe299b0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002a9b9d84965 (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x000002a9aacb939b (Mono JIT Code) Unity.AI.Tracing.ConsoleSink:LogToConsole (string,string,System.Exception) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Tracing/TraceSinks.cs:308)
+0x000002a9aacb8e83 (Mono JIT Code) Unity.AI.Tracing.ConsoleSink:Write (Unity.AI.Tracing.TraceEvent) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Tracing/TraceSinks.cs:277)
+0x000002a878c2baee (Mono JIT Code) Unity.AI.Tracing.TraceWriter:WriteEventInternal (string,string,Unity.AI.Tracing.TraceEventOptions,string,System.Nullable`1<int>) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Tracing/TraceWriter.cs:374)
+0x000002a878c2ab9b (Mono JIT Code) Unity.AI.Tracing.TraceWriter:Event (string,Unity.AI.Tracing.TraceEventOptions) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Tracing/TraceWriter.cs:298)
+0x000002a9a6563c63 (Mono JIT Code) Unity.AI.Tracing.Trace:Event (string,Unity.AI.Tracing.TraceEventOptions) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Tracing/Trace.cs:79)
+0x000002a9a65636d3 (Mono JIT Code) Unity.Relay.Editor.RelayService:TransitionTo (Unity.Relay.Editor.RelayStatus,string) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Editor/Assistant/Relay/RelayService.cs:1239)
+0x000002a9aacb8a3b (Mono JIT Code) Unity.Relay.Editor.RelayService/<ConnectWebSocketAsync>d__102:MoveNext () (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Editor/Assistant/Relay/RelayService.cs:675)
+0x000002a9aacb874b (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Unity.Relay.Editor.RelayService/<ConnectWebSocketAsync>d__102> (Unity.Relay.Editor.RelayService/<ConnectWebSocketAsync>d__102&)
+0x000002a9aacb8613 (Mono JIT Code) Unity.Relay.Editor.RelayService:ConnectWebSocketAsync ()
+0x000002a9aacb82ab (Mono JIT Code) Unity.Relay.Editor.RelayService/<ReconnectAsync>d__92:MoveNext () (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Editor/Assistant/Relay/RelayService.cs:414)
+0x000002a9aacb7feb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Unity.Relay.Editor.RelayService/<ReconnectAsync>d__92> (Unity.Relay.Editor.RelayService/<ReconnectAsync>d__92&)
+0x000002a9aacb7eb3 (Mono JIT Code) Unity.Relay.Editor.RelayService:ReconnectAsync ()
+0x000002a9b7cdf0f3 (Mono JIT Code) Unity.Relay.Editor.RelayService:Update () (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Editor/Assistant/Relay/RelayService.cs:1297)
+0x000002a9864c3210 (Mono JIT Code) UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+0x000002a8116a0085 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ff85a1f6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff85a138984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff85a138a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff85b9afdd4 (Unity) scripting_method_invoke
+0x00007ff85b9b6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff85b9b2235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff85bf9bcbb (Unity) Scripting::UnityEditor::EditorApplicationProxy::Internal_CallUpdateFunctions
+0x00007ff85c619d27 (Unity) SceneTracker::Update
+0x00007ff85c1e846d (Unity) Application::TickTimer
+0x00007ff85bfc9f7c (Unity) MainMessageLoop
+0x00007ff85bfd1a12 (Unity) UnityMain
+0x00007ff77ac82f2a (Unity) __scrt_common_main_seh
+0x00007ff92ba27374 (KERNEL32) BaseThreadInitThunk
+0x00007ff92d91cc91 (ntdll) RtlUserThreadStart
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
