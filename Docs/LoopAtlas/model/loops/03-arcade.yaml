@@ -80,7 +80,9 @@
   now:
     s: built
     note: The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait
-      for a person to fly all four.
+      for a person to fly all four. Since 2026-12-04 the rung the configure row shows is the rung that plays (ccf3209d3);
+      before, a card reopened on its remembered I4 and launched without touching LB or RB played I1, so a play tester's
+      word on a high rung from before then may describe I1.
   plan:
     note: One human plays the four rungs and signs them off as fun; only then is that vessel and element sent to AI training.
   holes:
@@ -204,6 +206,13 @@
     fill: 'Give every Mass-Space environment a raid target worth seconds of painting (Tapestry''s Loom spools, Sirocco''s
       flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose
       volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md.'
+  - 'on': np
+    q: The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the
+      swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat has
+      no Mass-Space game, only Fulmen as its Space game.
+    fill: 'Lift the excuse and make Fulmen the Stoat''s Mass-Space game: a heavy hole that swallows rival volume is a
+      raid, and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this
+      hull.'
   src:
   - Docs/ArcadeRestructure/PLAN.md
   - Docs/MassAndSpaceGames/PLAN.md

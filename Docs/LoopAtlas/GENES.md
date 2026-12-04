@@ -206,7 +206,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 
 | Combo | Genome | Starts when | Dials a search learns | Done when | Sight | Layer |
 |---|---|---|---|---|---|---|
-| The slingshot | Time | gate_next, verb_ready | `holeLead` distance ahead the hole pair is laid (30 to 200 u); `releaseAngle` turn after the catch at which the AI lets go (60 to 120 deg); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | A full-kick launch (the lime release) threads the next gate. | NEEDLE | Proposed |
+| The slingshot | Time | gate_next, verb_ready | `holeLead` distance ahead the hole pair is laid (30 to 200 u); `releaseAngle` turn after the catch at which the AI lets go (60 to 120 deg); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | A swing's throw threads the next gate. | NEEDLE | Proposed |
 | Ripple trap | Charge | rival_on_line, verb_ready | `trapLead` seconds ahead of the rival the pair is laid (0.5 to 4 s) | A ripple strips a rival's petals. | BANDIT | Proposed |
 | Fulmen | Space | omni_near, rival_mass_ahead | `chainCount` omni crystals in reach before one is taken (1 to 5 count); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | The bolt branches at least once and burns rival prisms. | OPAL | Proposed |
 

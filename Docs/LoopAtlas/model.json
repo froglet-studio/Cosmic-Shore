@@ -880,7 +880,7 @@
    "repsOf": "rungs per card; I4 after a set number of plays at I3",
    "now": {
     "s": "built",
-    "note": "The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait for a person to fly all four."
+    "note": "The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait for a person to fly all four. Since 2026-12-04 the rung the configure row shows is the rung that plays (ccf3209d3); before, a card reopened on its remembered I4 and launched without touching LB or RB played I1, so a play tester's word on a high rung from before then may describe I1."
    },
    "plan": {
     "note": "One human plays the four rungs and signs them off as fun; only then is that vessel and element sent to AI training."
@@ -1057,6 +1057,11 @@
      "on": "np",
      "q": "Making and removing count as one pair, but nothing makes sure a raid is worth flying. In Tapestry a raid took under 1% of what painting made, so the two teams never met, and Sirocco's 400-prism target was never reached in a 200 s 1v1.",
      "fill": "Give every Mass-Space environment a raid target worth seconds of painting (Tapestry's Loom spools, Sirocco's flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md."
+    },
+    {
+     "on": "np",
+     "q": "The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat has no Mass-Space game, only Fulmen as its Space game.",
+     "fill": "Lift the excuse and make Fulmen the Stoat's Mass-Space game: a heavy hole that swallows rival volume is a raid, and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this hull."
     }
    ],
    "src": [
@@ -2393,6 +2398,11 @@
      "on": "np",
      "q": "A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the fourth.",
      "fill": "P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four friends fit three seats."
+    },
+    {
+     "on": "np",
+     "q": "Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary, each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the climb the studio measures is one the two players cannot see.",
+     "fill": "The breath after a won coop match names the pair's rung on that card: you two beat Medium, Hard is next, and the rematch offers it. The same two people climbing together is a reason for both to come back."
     }
    ],
    "src": [
@@ -9170,9 +9180,9 @@
    "verbs": {
     "Time": {
      "ability": "Timed Slingshot",
-     "does": "While you orbit, your clock warps and you fly faster. Let go about a quarter-turn after the catch, when the dotted circle turns lime, for the full slingshot kick; any other moment gives only a fraction.",
-     "trigger": "Passive - release timing while orbiting",
-     "scales": "More Time speeds up the orbit's warp and strengthens the slingshot kick.",
+     "does": "While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings you, and the swing's speed stays with you for a few seconds afterwards. Level 5, Chain (2026-12-04): a swing caught while the last one's speed is still fading keeps that speed, never more than one swing gives.",
+     "trigger": "Passive - while a swing hole is up",
+     "scales": "More Time makes the warp stronger.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "hold_release",
      "t": [
@@ -9182,8 +9192,8 @@
     },
     "Charge": {
      "ability": "Ripple",
-     "does": "Whenever one of your hole pairs collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
-     "trigger": "Passive - when your pair collapses",
+     "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
+     "trigger": "Passive - when your hole collapses",
      "scales": "More Charge makes the ripple reach further.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "passive",
@@ -9193,11 +9203,11 @@
      ]
     },
     "Mass": {
-     "ability": "Heavy Launch",
-     "does": "Your launch out of an orbit hits harder. Let go or flick your steering thumb to fly out of the orbit, aimed where you flick or steer, and the kick carries more momentum.",
-     "trigger": "Passive - on every launch",
-     "scales": "More Mass makes the launch kick harder.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+     "ability": "Heavy Hole",
+     "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
+     "trigger": "Passive - while your swing hole is up",
+     "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "passive",
      "t": [
       2,
@@ -9206,10 +9216,10 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "Lay a black hole and its white hole ahead, the black hole on the side you pressed. Fly past it on that side and it catches you into an orbit: squeeze for a tighter circle, let go or flick to launch where you aim.",
-     "trigger": "Press, hold to orbit, release or flick to launch",
-     "scales": "More Space widens the orbit your hole pair catches you into.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+     "does": "Press and a small black hole is laid ahead on the side you pressed. Fly past beside it and it swings your heading round toward itself, as far as your stick asks, then lets you go on that heading with the swing's speed. Nothing is drawn for it.",
+     "trigger": "Press, fly past the hole; release mid-swing to leave at once",
+     "scales": "More Space starts the swing from further out.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "hold_release",
      "t": [
       2,
@@ -9253,7 +9263,7 @@
     "Mass"
    ],
    "lean": "destroyer",
-   "leanWhy": "Its Mass verb touches no mass; its Mass game is excused.",
+   "leanWhy": "Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game is still excused.",
    "combos": [
     {
      "name": "The slingshot",
@@ -9261,23 +9271,23 @@
       5,
       15
      ],
-     "is": "Lay it, catch it, time it, and the collapse hits everyone near.",
+     "is": "Lay it, swing round it, leave fast, and the collapse hits everyone near.",
      "chain": [
       [
        "Space",
-       "Lay a hole pair ahead"
+       "Lay a hole ahead and fly past it"
       ],
       [
        "Time",
-       "Orbit, and let go when the circle turns lime"
+       "The swing warps your clock and its speed stays with you"
       ],
       [
        "Mass",
-       "The launch kicks harder"
+       "The heavy hole swallows prisms on the way"
       ],
       [
        "Charge",
-       "The pair collapses: a ripple strips rivals"
+       "The hole collapses: a ripple strips rivals"
       ]
      ],
      "drivers": [
@@ -9315,7 +9325,7 @@
         "fraction"
        ]
       ],
-      "done": "A full-kick launch (the lime release) threads the next gate.",
+      "done": "A swing's throw threads the next gate.",
       "sight": "NEEDLE"
      }
     },

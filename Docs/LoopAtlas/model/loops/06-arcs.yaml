@@ -358,6 +358,12 @@
       fourth.'
     fill: 'P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four
       friends fit three seats.'
+  - 'on': np
+    q: Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary,
+      each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the
+      climb the studio measures is one the two players cannot see.
+    fill: 'The breath after a won coop match names the pair''s rung on that card: you two beat Medium, Hard is next, and
+      the rematch offers it. The same two people climbing together is a reason for both to come back.'
   src:
   - Docs/claude/MULTIPLAYER_AND_SOCIAL.md
   - Docs/Voyages/PARTY.md
