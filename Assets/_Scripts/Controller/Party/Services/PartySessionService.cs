@@ -207,6 +207,8 @@ namespace CosmicShore.Gameplay
             _connectionData = connectionData;
             _gameData = gameData;
             _policy   = policy ?? UgsRequestPolicy.CreateDefault();
+            // What the Online list and the party tree show, marked on the test log as it changes (Play only).
+            RosterMarks.Attach(connectionData, () => ActiveSession?.Id);
         }
 
         // ─────────────────────────────────────────────────────────────────────
