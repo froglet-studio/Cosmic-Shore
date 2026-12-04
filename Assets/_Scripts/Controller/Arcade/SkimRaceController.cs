@@ -6,12 +6,13 @@ using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using CosmicShore.Gameplay;
+using CosmicShore.Core;
 using CosmicShore.Utility;
 using CosmicShore.Data;
 
 namespace CosmicShore.Gameplay
 {
-    public class SkimRaceController : MultiplayerDomainGamesController
+    public partial class SkimRaceController : MultiplayerDomainGamesController
     {
         [Header("Course")]
         [SerializeField] SegmentSpawner segmentSpawner;
@@ -39,6 +40,10 @@ namespace CosmicShore.Gameplay
         private CancellationTokenSource _seedPollCts;
         private readonly NetworkVariable<int> _netTrackSeed = new(0);
 
+        /// <summary>The replicated track seed (0 until the server has drawn one). Read-only; the
+        /// Skim Race AI benchmark stamps it into every race record.</summary>
+        public int TrackSeed => _netTrackSeed.Value;
+
         protected override bool UseGolfRules => true;
         protected override bool UseSceneReloadForReplay => true;
 
@@ -50,11 +55,17 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkSpawn()
         {
-            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-7HR] [SkimRaceController] OnNetworkSpawn - IsServer={IsServer}, Intensity={Intensity}</color>");
+            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7HR] [SkimRaceController] OnNetworkSpawn - IsServer={IsServer}, Intensity={Intensity}");
             base.OnNetworkSpawn();
             gameData.ScoringRule = rule;
             numberOfRounds = 1;
             numberOfTurnsPerRound = 1;
+
+            // MobileLow only: each vessel keeps its share of a race-wide trail budget and the
+            // oldest prism withers past it - the owner-authorized exception in Docs/ECOSYSTEM.md
+            // §0. Every other tier sets no budget and this adds nothing.
+            var profile = PlatformProfile.Current;
+            if (profile) RaceTrailCap.Attach(this, gameData, profile.SkimRaceTrail);
 
             // SkimRaceController owns the track lifecycle (seed generation, spawning, replay reset).
             // Prevent SegmentSpawner from auto-resetting on OnResetForReplay.
@@ -75,13 +86,13 @@ namespace CosmicShore.Gameplay
 
             if (IsServer)
             {
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "<color=#00CED1>[FLOW-7HR] [SkimRaceController] Server: SpawnTrackEarly() starting...</color>");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7HR] [SkimRaceController] Server: SpawnTrackEarly() starting...");
                 // Server generates the seed after a short delay for intensity sync
                 SpawnTrackEarly().Forget();
             }
             else if (_netTrackSeed.Value != 0)
             {
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-7HR] [SkimRaceController] Client: track seed already set ({_netTrackSeed.Value}), spawning track locally</color>");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7HR] [SkimRaceController] Client: track seed already set ({_netTrackSeed.Value}), spawning track locally");
                 // Client joined after the server already set the seed - spawn immediately
                 SpawnTrackLocally(_netTrackSeed.Value);
             }
@@ -90,7 +101,7 @@ namespace CosmicShore.Gameplay
                 // Seed not yet available - start polling fallback.
                 // Covers the race condition where OnValueChanged doesn't fire for
                 // initial sync and the ClientRpc was sent before this client spawned.
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "<color=#00CED1>[FLOW-7HR] [SkimRaceController] Client: seed not yet available, starting poll fallback</color>");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7HR] [SkimRaceController] Client: seed not yet available, starting poll fallback");
                 StartSeedPoll();
             }
         }
@@ -99,6 +110,7 @@ namespace CosmicShore.Gameplay
         {
             CancelSeedPoll();
             ReleaseArenaBuildAnnouncement();
+            ClearRuins();
             _netTrackSeed.OnValueChanged -= OnTrackSeedChanged;
             base.OnNetworkDespawn();
         }
@@ -154,7 +166,7 @@ namespace CosmicShore.Gameplay
 
                     if (_netTrackSeed.Value != 0)
                     {
-                        CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-7HR] [SkimRaceController] Client poll: seed arrived ({_netTrackSeed.Value}), spawning track</color>");
+                        CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7HR] [SkimRaceController] Client poll: seed arrived ({_netTrackSeed.Value}), spawning track");
                         SpawnTrackLocally(_netTrackSeed.Value);
                         return;
                     }
@@ -175,11 +187,15 @@ namespace CosmicShore.Gameplay
         /// </summary>
         private async UniTaskVoid SpawnTrackEarly()
         {
-            // Small delay to ensure all clients have joined and intensity is synced
-            await UniTask.Delay(1500, DelayType.UnscaledDeltaTime);
+            // Small delay to ensure all clients have joined and intensity is synced. Bound to this
+            // controller: a watchdog-ended match tears the scene down inside the wait, and an
+            // unbound continuation kept the dead controller, its players and their trails
+            // reachable until the delay came due (Port/docs/AI_TRAINING.md, "Long runs").
+            if (await UniTask.Delay(1500, DelayType.UnscaledDeltaTime, cancellationToken: destroyCancellationToken)
+                             .SuppressCancellationThrow()) return;
             if (!IsServer || _trackSpawned) return;
 
-            int generatedSeed = (seed != 0) ? seed : Random.Range(int.MinValue, int.MaxValue);
+            int generatedSeed = CourseSeedOverride.Pick(seed);
             _netTrackSeed.Value = generatedSeed;
             SpawnTrack_ClientRpc(generatedSeed);
         }
@@ -197,7 +213,7 @@ namespace CosmicShore.Gameplay
             // Ensure track seed is set for any edge case where early spawn was missed
             if (_netTrackSeed.Value == 0)
             {
-                int generatedSeed = (seed != 0) ? seed : Random.Range(int.MinValue, int.MaxValue);
+                int generatedSeed = CourseSeedOverride.Pick(seed);
                 _netTrackSeed.Value = generatedSeed;
             }
 
@@ -212,10 +228,10 @@ namespace CosmicShore.Gameplay
         {
             if (_trackSpawned || !segmentSpawner)
             {
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-7HR] [SkimRaceController] SpawnTrackLocally SKIPPED - _trackSpawned={_trackSpawned}, segmentSpawner={segmentSpawner != null}</color>");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7HR] [SkimRaceController] SpawnTrackLocally SKIPPED - _trackSpawned={_trackSpawned}, segmentSpawner={segmentSpawner != null}");
                 return;
             }
-            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-7HR] [SkimRaceController] SpawnTrackLocally - seed={trackSeed}, Intensity={Intensity}</color>");
+            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7HR] [SkimRaceController] SpawnTrackLocally - seed={trackSeed}, Intensity={Intensity}");
             segmentSpawner.Seed = trackSeed;
             segmentSpawner.NumberOfSegments = scaleNumberOfSegmentsWithIntensity
                 ? baseNumberOfSegments * Intensity
@@ -226,6 +242,8 @@ namespace CosmicShore.Gameplay
             ApplyHelixIntensity();
             segmentSpawner.Initialize();
             _trackSpawned = true;
+            // The garden ruins (I4) stand round the ribbon just laid, inside the arena-build bracket.
+            LayRuins();
             // The build has executed — laid prisms are now covered by the gate's grow watch.
             ReleaseArenaBuildAnnouncement();
         }
@@ -256,7 +274,7 @@ namespace CosmicShore.Gameplay
             if (!rule.IsObjectiveReached(gameData, out var winningDomain))
                 return;
 
-            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"<color=#00CED1>[FLOW-10] [SkimRaceController] Objective reached - domain {winningDomain} wins. Broadcasting final scores.</color>");
+            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-10] [SkimRaceController] Objective reached - domain {winningDomain} wins. Broadcasting final scores.");
             _raceEnded = true;
 
             float finishTime = gameData.LocalRoundStats?.Score ?? 0f;

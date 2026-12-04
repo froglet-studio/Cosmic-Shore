@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73856b31c4ed2ff48bb9a5e08e0c42c3, type: 3}
+  m_Name: SiroccoSettings
+  m_EditorClassIdentifier:
+  arenaPrism: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
+  leadAnnounceFraction: 0.2
+  progressSampleSeconds: 0.5
+  aiRetargetSeconds: 4
+  aiDustHover: 30
+  aiFlueMinStanding: 20
+  aiTubeArriveDistance: 60
+  aiTubeLegSeconds: 22
+  aiModeRetrySeconds: 1

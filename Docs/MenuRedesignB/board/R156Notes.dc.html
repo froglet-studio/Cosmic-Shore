@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 156 - notes: what changes, and what stays</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid currentColor;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.tab{position:absolute;left:0;width:300px;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 18px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s,box-shadow .25s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.dot{width:12px;height:12px;border-radius:50%;box-sizing:border-box;flex:none}
+.hull{object-fit:contain;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mark{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1920px;height:900px;box-sizing:border-box;position:relative;overflow:hidden;background:#00041F;color:#E6E9FF;font-family:'Aldrich','Chakra Petch',sans-serif;padding:56px 64px"><div style="font-size:34px;margin-bottom:28px">Notes: the active squad is the tab you press</div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">Asked</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Shombith: "It doesnt need to be a set as active squad button rather clicking the tab can do it, the tab can have a different color bg".</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">What changes</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Only the look of the squad tabs on the seats (and the row on the squad list): the active one gets its own background. Pressing a tab already makes that squad the one that sails (the hulls launch and the next three drop in); no extra button.</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">What stays</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Exactly one squad is active; you cannot un-set it, only press another. Removing the active squad hands it to a neighbour. Opening a row on the squad list still opens it as the active squad.</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">A</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Cyan wash: the active squad token (#00D4FF, VoyageKit.Cyan) at a low fill and a cyan edge. Quiet, but close to the idle tab at a glance.</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">B</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Domain fill: the squad's own domain colour. Each squad looks like itself, but the active colour changes from squad to squad, and a Jade squad reads the same as A.</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">C (recommended)</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">Solid cyan with dark words: one unmistakable "this one sails" look on every squad, the way a picked tab reads. The domain dot keeps a dark ring so a Jade squad's dot still shows.</span></div><div class="row" style="align-items:flex-start;gap:28px;margin-bottom:22px"><span class="lab" style="width:220px;flex:none;color:#E6E9FF">Colours</span><span style="font-size:20px;line-height:1.45;color:#B8C0F0;max-width:1500px">All from VoyageKit (Cyan, Outline, Popup, Light, Sub, CtaText) and the domain colours from the colour set. No new colour.</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -34,6 +34,11 @@ namespace CosmicShore.Gameplay
             public bool Anonymous;
             public Material OverrideMaterial;
             public Container DIContainer;
+
+            // null = default behavior (!Projectile.SpareOwnDomain). Set explicitly when the
+            // shooter must still be hit by its own blast while sparing its domain's prisms
+            // (e.g. Grizzly explosion self-propulsion with Space-5 friendly fire disabled).
+            public bool? AffectSelfOverride;
         }
 
         public void Detonate(in Request req)
@@ -99,6 +104,14 @@ namespace CosmicShore.Gameplay
                 foreach (var prefab in req.Prefabs)
                 {
                     if (!prefab) continue;
+
+                    // A flight may decline the mass-CREATING half of its own detonation and keep
+                    // the destructive half — the Sparrow's base rocket blows a hole without
+                    // laying the prism cairn its heavy sibling does. Asked of the BLAST's class
+                    // (AOEExplosion.CreatesMass) rather than of a list position, because an
+                    // effect asset reordering its aoePrefabs would silently re-point an index.
+                    if (!proj.Payload.CreateMassOnDetonation && prefab.CreatesMass) continue;
+
                     var spawned = Instantiate(prefab, pos, rot);
                     if (req.DIContainer != null)
                         GameObjectInjector.InjectRecursive(spawned.gameObject, req.DIContainer);
@@ -116,7 +129,7 @@ namespace CosmicShore.Gameplay
                         // thing that makes a detonation spare the shooter's own domain — so a
                         // hit, timeout, mine, or vessel-strike detonation all honor one gate,
                         // and the AOE prefabs' authored affectSelf never decides this path.
-                        AffectSelfOverride  = !proj.SpareOwnDomain
+                        AffectSelfOverride  = req.AffectSelfOverride ?? !proj.SpareOwnDomain
                     });
                     spawned.Detonate();
                 }

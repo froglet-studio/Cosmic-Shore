@@ -1,38 +1,33 @@
-using System;
-using System.Collections;
-using CosmicShore.Data;
 using CosmicShore.Utility;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The Sparrow's strafing roll — a BASE part of the boost ability, available from level 0 with no
-    /// elemental unlock (it was the TIME level-5 upgrade until the boost redesign; TIME-5 is now the
-    /// elemental-debuff immunity held while boosting, see VesselElementalImmunity).
+    /// The Sparrow's barrel roll: a VESSEL DYNAMIC on the RIGHT stick (Shombith, 2026-11-24, moved off
+    /// the boost button). No element and no level-5 upgrade touch it - it is how the Sparrow flies, so the
+    /// Time scaling it briefly carried (rollTimeScale, 2026-11-18) is gone and the Fleet Codex lists it as
+    /// a vessel dynamic with no element.
     ///
-    /// One roll per BOOST press, inside a SHORT WINDOW after that press:
-    /// pressing boost arms a roll for <see cref="rollArmWindowSeconds"/> (0.3 s); while it is
-    /// armed, the stick at FULL deflection rolls the vessel once. Let the window lapse and the
-    /// charge is spent unfired — the boost keeps running, but another roll needs another press.
-    /// That window is what stops the spin firing unintentionally: without it a single press
-    /// armed the roll for the WHOLE boost hold, so any later moment the stick happened to reach
-    /// the perimeter — a hard turn seconds into an indefinite boost — spun the vessel. The roll
-    /// now only answers a deliberate press-then-slam. Holding the stick at the perimeter still
-    /// never repeats, and a stick already pinned at max when boost starts still rolls
-    /// immediately. That charge is what the boost ability icon displays
-    /// (<see cref="OnRollChargeChanged"/> → SparrowHUDView.SetRollCharge), and it now empties
-    /// when the window lapses, so the pip reads real availability rather than "boost is held".
+    /// Push the right stick past <see cref="engageThreshold"/> in ANY direction and the Sparrow rolls that
+    /// way: the stick's direction is the sideways nudge, its horizontal half picks the spin (right half
+    /// clockwise, left half counterclockwise). HOLD the stick and it keeps rolling as ONE continuous spin
+    /// (Shombith, 2026-11-28): it spins up, holds full speed while the stick is pushed, and on release slows to
+    /// land exactly on the next whole turn; the slide follows the stick's direction every frame. The
+    /// Sparrow steers on the LEFT stick only (SingleStickVesselTransformer), so the right stick collides with
+    /// nothing - the Scarab's juke (ScarabJukeController) uses its own right stick the same way.
+    /// Keyboard: P ; L ' (the right stick of every keyboard strategy, the one-thumb mouse strategy included).
+    /// Phone: press and HOLD the Barrel Roll card (Shombith, 2026-11-28); the steering thumb aims it (SetCardHeld).
     ///
-    /// It works IDENTICALLY in the stationary/turret stance. Boost gives no speed there —
+    /// It works IDENTICALLY in the stationary/turret stance. The stance stops travel —
     /// VesselTransformer skips throttle and course travel while IsTranslationRestricted — but
-    /// the roll is still armed by the press and still strafes: its ModifyVelocity displacement
+    /// the roll still strafes: its ModifyVelocity displacement
     /// opts out of the restriction (ShipVelocityModifier.ignoresTranslationRestriction), making
     /// it the stopped Sparrow's dodge. The stance itself is unchanged by rolling.
     /// Clockwise on the right half of the stick circle, counterclockwise on the left —
     /// animating the model about its
     /// forward axis while a ModifyVelocity displacement orthogonal to travel (direction picked
-    /// by the left stick) carries the vessel sideways. The trail becomes disjointed from
+    /// by the right stick) carries the vessel sideways. The trail becomes disjointed from
     /// facing, so for the roll duration blockRotation is overridden with the ACTUAL travel
     /// direction (Course + velocityShift): the spawn loop lays travel-aligned bridging prisms,
     /// and remote peers get the same orientation through the owner-written n_BlockRotation.
@@ -43,89 +38,81 @@ namespace CosmicShore.Gameplay
     /// same handedness as the animation) IS applied through VesselTransformer.ApplyRotation:
     /// it rotates the vessel's UP about its own forward/z axis, which is exactly what the
     /// two-stick Roll() does with a little YDiff, and — because the camera reads the root's
-    /// up — it is the horizon tilt the pilot actually feels during the spin. It follows the
-    /// animation's own smoothstep, so the tilt eases in and out WITH the spin instead of
-    /// drifting linearly across it, and the authored degrees land exactly.
+    /// up — it is the horizon tilt the pilot actually feels during the spin. It advances with
+    /// the spin itself, rootRollDegrees per whole turn, so it eases in and out WITH the spin.
     ///
     /// For the roll's duration the ability OWNS THE ROLL AXIS
     /// (VesselTransformer.BankIntoTurnSuppressed). That is not decoration: the bank-into-turn
-    /// and this roll are the same rotation about the same axis, so they add — and the trigger
-    /// is a FULL stick deflection, i.e. precisely when the bank is at maximum and pointing the
-    /// other way. Un-suppressed, 15° of authored roll landed under ~20-25° of opposing bank and
-    /// the pilot saw the horizon tilt the WRONG way. Pitch and yaw are untouched, so the vessel
-    /// still turns exactly as hard while it rolls.
+    /// and this roll are the same rotation about the same axis, so they add. When the left stick
+    /// fired the roll, the trigger WAS peak bank pointing the other way: 15° of authored roll
+    /// landed under ~20-25° of opposing bank and the pilot saw the horizon tilt the WRONG way. On
+    /// the right stick a hard left-stick turn while rolling still banks, so the suppression stays.
+    /// Pitch and yaw are untouched, so the vessel still turns exactly as hard while it rolls.
     ///
-    /// Owner-driven: input polling only acts on the locally controlled vessel; the
-    /// displacement replicates via the owner-authoritative NetworkTransform. Autopilot/AI
+    /// Owner-driven: the right stick is a NetworkVariable every peer can read
+    /// (InputStatus.n_rNorm), so the trigger is gated on IPlayer.IsLocalPilot exactly as the
+    /// Scarab's juke is; the displacement replicates via the owner-authoritative NetworkTransform. Autopilot/AI
     /// vessels never produce stick input, so the roll is inert for AI (trigger synthesis
     /// is tracked in Docs/ElementalAbilitySystem/BACKLOG.md Phase 2.5).
     /// </summary>
     public class BarrelRollController : MonoBehaviour
     {
+        // The Barrel Roll card is held (the phone roll, SetCardHeld).
+        bool _cardHeld;
+
         [Header("Trigger")]
-        [Tooltip("Stick radial magnitude treated as 'at the perimeter'. 1 = full deflection " +
-                 "only (the deadzone processor renormalizes a fully-deflected stick to " +
-                 "exactly 1, and the touch joystick clamps at its ring). Uses the " +
-                 "normalized (radially clamped) stick vector, never the eased one — the " +
-                 "per-axis ease makes diagonal magnitudes direction-dependent.")]
-        [SerializeField, Range(0.5f, 1f)] float perimeterThreshold = 1f;
-        [Tooltip("How long a boost press keeps a roll armed. The stick must reach the " +
-                 "perimeter inside this window or the charge is spent unfired and the boost " +
-                 "button must be pressed again to arm another. Stops a stick that drifts to " +
-                 "full deflection later in a long boost hold from spinning the vessel. " +
-                 "0 = no window (legacy: armed for the whole boost press).")]
-        [SerializeField, Min(0f)] float rollArmWindowSeconds = 0.3f;
+        [Tooltip("Right-stick radial magnitude that starts a roll, in any direction. Uses the " +
+                 "normalized (radially clamped) stick vector, never the eased one - the per-axis " +
+                 "ease makes diagonal magnitudes direction-dependent. Sits well above the input " +
+                 "strategies' own deadzone so a resting stick never rolls.")]
+        [SerializeField, Range(0.1f, 1f)] float engageThreshold = 0.6f;
         [Tooltip("Flip the CW/CCW mapping if the roll direction reads backwards in playtest.")]
         [SerializeField] bool invertRollDirection;
 
         [Header("Roll")]
+        [Tooltip("Seconds for one full turn at full spin. Holding the stick spins continuously at this rate; " +
+                 "the spin reaches it in under a third of a turn's time and, on release, slows to land on the next " +
+                 "whole turn. Also how long the slide takes to build and to fade.")]
         [SerializeField, Min(0.1f)] float rollDurationSeconds = 0.6f;
-        [Tooltip("Very small REAL roll applied to the vessel ROOT over the roll duration — the " +
+        [Tooltip("Very small REAL roll applied to the vessel ROOT per whole turn of the spin — the " +
                  "vessel's up vector rotated about its own forward/z axis, the same thing a " +
                  "two-stick vessel does with a little YDiff, in the same direction as the visual " +
                  "animation. The camera reads the root's up, so this IS the horizon tilt the " +
                  "pilot feels. Routed through VesselTransformer.ApplyRotation " +
                  "(accumulatedRotation), so the flight orientation keeps the new bank after the " +
-                 "roll, and shaped by the animation's own smoothstep so it eases in and out with " +
-                 "the spin. The transformer's bank-into-turn is suspended for the duration, so " +
+                 "roll, and advanced with the spin so it eases in and out with it. " +
+                 "The transformer's bank-into-turn is suspended while it spins, so " +
                  "this number is the whole roll the vessel gets rather than a correction on top " +
                  "of a larger opposing bank. 0 = visual-only.")]
         [SerializeField, Range(0f, 45f)] float rootRollDegrees = 15f;
-        [Tooltip("Peak sideways displacement speed injected through ModifyVelocity (world " +
-                 "units/second; the transformer clamps its channel at 100).")]
+        [Tooltip("Steady sideways slide while the stick is held, through ModifyVelocity (world " +
+                 "units/second; the transformer clamps its channel at 100). Builds over one roll " +
+                 "and fades over one roll after release.")]
         [SerializeField, Min(0f)] float nudgeSpeed = 60f;
         [Tooltip("The transform that visually rolls. Defaults to the model's Animator " +
                  "transform, then the vessel root's first child.")]
         [SerializeField] Transform rollVisualTarget;
-
-        // Float-safe "at max" comparison: deadzone renormalization / touch clamping land
-        // a hair under 1 on some frames.
-        const float ThresholdEpsilon = 0.005f;
 
         // Interface-typed: AutoPilotEnabled and InputStatus are default interface members on
         // IVesselStatus (routed through AIPilot/Player) and are not visible on the concrete
         // VesselStatus type.
         IVesselStatus _status;
         bool _rolling;
-        bool _wasBoosting;
-        bool _rollArmed;
-        float _armExpiresAt;
         Quaternion _visualRestRotation;
+        Transform _visual;
+        Vector3 _localRollAxis;
+        float _rollSign;
+        float _turns;          // whole turns spun since the roll began
+        float _spin;           // turns per second
+        float _stopAt = float.NaN;   // the whole turn a released roll lands on; NaN while held
 
-        /// <summary>
-        /// Raised when the once-per-press roll charge is armed (on a fresh boost press), spent (the
-        /// instant a roll triggers) or lapsed (the arm window ran out unfired). The Sparrow HUD binds
-        /// this to the boost ability icon's charge ring, which is why the roll is legible without a
-        /// heat gauge.
-        /// </summary>
-        public event Action<RollChargeState> OnRollChargeChanged;
+        // The spin reaches full speed in this fraction of one roll, and lands no slower than this
+        // fraction of full speed, so the last degrees never crawl.
+        public const float SpinUpFraction = 0.3f;
+        public const float MinLandingSpin = 0.15f;
 
-        /// <summary>
-        /// True while a strafing roll is available — i.e. inside the
-        /// <see cref="rollArmWindowSeconds"/> window opened by the current boost press, and not
-        /// yet spent.
-        /// </summary>
-        public bool IsRollArmed => _rollArmed;
+        /// <summary>True while a roll is playing.</summary>
+        public bool IsRolling => _rolling;
 
         void Awake()
         {
@@ -136,58 +123,159 @@ namespace CosmicShore.Gameplay
         {
             if (_status == null) return;
 
-            // One roll per BOOST press, and only for a short window after it: a fresh
-            // IsBoosting false→true transition arms a roll and starts the clock;
-            // triggering consumes it, and the clock running out spends it unfired. The
-            // stick only needs to BE at the perimeter while the charge is live — a stick
-            // already pinned at max when boost starts rolls immediately, and holding it
-            // there never repeats (the next boost press grants the next roll).
-            //
-            // The window is the whole point: IsBoosting stays true for an indefinite hold,
-            // so an arm that lasted the hold fired on any later full-deflection stick — a
-            // hard turn mid-boost read as a spin nobody asked for.
-            bool boosting = _status.IsBoosting;
-            if (boosting && !_wasBoosting)
-            {
-                _armExpiresAt = Time.time + rollArmWindowSeconds;
-                SetRollCharge(RollChargeState.Armed);
-            }
-            _wasBoosting = boosting;
-
-            // Expire before the _rolling gate, so a press landing mid-roll can't bank a
-            // spin that fires the instant the current one ends.
-            if (_rollArmed && rollArmWindowSeconds > 0f && Time.time >= _armExpiresAt)
-                SetRollCharge(RollChargeState.Lapsed);
-
-            if (!_rollArmed || _rolling) return;
-            if (!boosting) return;
-            if (_status.AutoPilotEnabled) return;
-
-            // NOTE: deliberately NOT gated on IsTranslationRestricted. Stopped, the boost
-            // gives no speed (VesselTransformer skips throttle/course travel) but the roll is
-            // still a roll — one per press, same as flying. It is the stationary Sparrow's only
-            // dodge, so the displacement is exempted from the restriction rather than dropped;
-            // see ShipVelocityModifier.ignoresTranslationRestriction.
-            var input = _status.InputStatus;
-            if (input == null) return;
-
-            // LEFT stick only — the steering stick. (The right stick is not a Sparrow
-            // input; the earlier right-stick trigger was a spec typo.)
-            var stick = input.LeftNormalizedJoystickPosition;
-            if (stick.magnitude < perimeterThreshold - ThresholdEpsilon) return;
-
-            // Right half of the circle → clockwise (positive angle about +forward is CW
-            // from the pilot's seat in Unity's left-handed space); left half → CCW.
-            // invertRollDirection is a taste toggle if the mapping reads backwards in
-            // playtest.
-            float rollSign = (stick.x >= 0f ? 1f : -1f) * (invertRollDirection ? -1f : 1f);
-
             var transformer = _status.VesselTransformer;
             if (!transformer) return;
 
-            // The stick's deflection picks the orthogonal nudge direction (stick up =
-            // nudge up), projected onto the plane orthogonal to travel so the
-            // displacement never adds forward/backward speed.
+            Vector2 stick = ReadStick();
+            bool held = stick.magnitude >= engageThreshold;
+
+            if (!_rolling)
+            {
+                if (!held) return;
+                BeginRoll(stick, transformer);
+            }
+
+            // CONTINUOUS WHILE HELD (Shombith, 2026-11-28: "the sparrow completes one roll stops and then rolls
+            // again"). One spin, not a chain of rolls: it spins up to full speed, holds it for as long as the
+            // stick is pushed, and on release slows to land exactly on the next whole turn. The old shape - a
+            // smoothstep per roll and a fresh roll the frame after - came to rest at the end of every turn.
+            float cruise = 1f / rollDurationSeconds;                 // turns per second
+            float accel = cruise / (rollDurationSeconds * SpinUpFraction);
+            float dt = Time.deltaTime;
+
+            if (held && nudgeSpeed > 0f) AddSlide(stick, transformer, dt);
+
+            float before = _turns;
+            bool landed = StepSpin(ref _turns, ref _spin, ref _stopAt, held, cruise, accel, dt);
+
+            ApplySpin(transformer, before, _turns);
+            if (landed) EndRoll(transformer);
+        }
+
+        /// <summary>One frame of the spin, pure so the edit-mode tests can run it: held, the spin climbs to
+        /// <paramref name="cruise"/> turns/s at <paramref name="accel"/> and stays there; released, it picks the
+        /// whole turn to land on and slows at the constant rate that stops it exactly there. Returns true on the
+        /// frame it lands (turns is then exactly that whole turn).</summary>
+        public static bool StepSpin(ref float turns, ref float spin, ref float stopAt, bool held,
+                                    float cruise, float accel, float dt)
+        {
+            if (held)
+            {
+                stopAt = float.NaN;
+                spin = Mathf.MoveTowards(spin, cruise, accel * dt);
+            }
+            else
+            {
+                if (float.IsNaN(stopAt))
+                {
+                    // Land on the next whole turn, or the one after if the next is too close to stop on
+                    // without a jolt (a stop harder than the spin-up).
+                    stopAt = Mathf.Ceil(turns);
+                    if (stopAt - turns < spin * spin / (2f * accel)) stopAt += 1f;
+                }
+                // Brake at the constant rate that stops the spin exactly at stopAt; until that rate reaches the
+                // spin-up rate, keep spinning up, so a quick flick still makes one brisk roll instead of a crawl.
+                float left = stopAt - turns;
+                float brake = left > 1e-4f ? spin * spin / (2f * left) : float.PositiveInfinity;
+                spin = brake < accel
+                    ? Mathf.MoveTowards(spin, cruise, accel * dt)
+                    : Mathf.Max(spin - brake * dt, MinLandingSpin * cruise);
+            }
+
+            turns += spin * dt;
+            if (held || turns < stopAt) return false;
+            turns = stopAt;
+            return true;
+        }
+
+        Vector2 ReadStick()
+        {
+            // Autopilot, a remote pilot and a missing input all read as a released stick, so a roll in
+            // progress still lands on a whole turn instead of freezing mid-spin.
+            if (_status.AutoPilotEnabled) return Vector2.zero;
+
+            // THE STICK IS REPLICATED, SO THIS MUST BE OWNER-GATED - the same predicate
+            // InputController uses to decide who consumes the stick (ScarabJukeController's note).
+            if (_status.Player is not { IsLocalPilot: true }) return Vector2.zero;
+
+            // NOTE: deliberately NOT gated on IsTranslationRestricted. Stopped in the turret
+            // stance the roll is still a roll - the stationary Sparrow's only dodge - so the
+            // displacement is exempted from the restriction rather than dropped; see
+            // ShipVelocityModifier.ignoresTranslationRestriction.
+            var input = _status.InputStatus;
+            if (input == null) return Vector2.zero;
+            // RIGHT stick - the Sparrow steers on the left stick only. A held Barrel Roll card (a phone has no
+            // right stick) stands in for it, aimed by the steering thumb.
+            return RollStick(input.RightNormalizedJoystickPosition, input.LeftNormalizedJoystickPosition,
+                             _cardHeld, engageThreshold);
+        }
+
+        /// <summary>
+        /// The PHONE roll (Shombith, 2026-11-28: a phone has no right stick). Press and HOLD the Barrel Roll card
+        /// and it rolls exactly as a held right stick does; the steering thumb picks the way it slides and spins
+        /// (a centred thumb rolls right). Raised by the card's <c>AbilityCardPress</c> hold target, which the
+        /// Sparrow's HUD controller points here; any device may press the card, a pad just never needs to.
+        /// </summary>
+        public void SetCardHeld(bool held) => _cardHeld = held;
+
+        /// <summary>Below this the steering thumb is centred and a held card rolls to the right.</summary>
+        public const float CardSteerDeadZone = 0.2f;
+
+        /// <summary>
+        /// The stick the roll reads: the right stick when it is pushed, else - while the card is held - the
+        /// steering (left) stick's direction at full length, or straight right when that thumb is centred.
+        /// Pure, so the edit-mode tests can drive it.
+        /// </summary>
+        public static Vector2 RollStick(Vector2 right, Vector2 left, bool cardHeld, float engage)
+        {
+            if (!cardHeld || right.magnitude >= engage) return right;
+            return left.magnitude >= CardSteerDeadZone ? left.normalized : Vector2.right;
+        }
+
+        void BeginRoll(Vector2 stick, VesselTransformer transformer)
+        {
+            // Right half of the circle -> clockwise (positive angle about +forward is CW
+            // from the pilot's seat in Unity's left-handed space); left half -> CCW. Straight
+            // up or down rolls clockwise. The spin keeps this direction until it lands.
+            _rollSign = (stick.x >= 0f ? 1f : -1f) * (invertRollDirection ? -1f : 1f);
+            _turns = 0f;
+            _spin = 0f;
+            _stopAt = float.NaN;
+            _rolling = true;
+
+            _visual = ResolveVisualTarget();
+            _visualRestRotation = _visual ? _visual.localRotation : Quaternion.identity;
+
+            // Roll about the VESSEL's flight forward as seen from the visual target's
+            // local frame — the model's authored axes needn't align with flight forward
+            // (a raw Vector3.forward spin can read as a wrong-axis wobble or nothing).
+            _localRollAxis = _visual ? _visual.InverseTransformDirection(transform.forward) : Vector3.forward;
+            if (_localRollAxis.sqrMagnitude < 1e-6f) _localRollAxis = Vector3.forward;
+
+            // The ability owns the roll axis while it spins: the transformer's bank-into-turn
+            // is the same rotation about the same axis and would otherwise swamp (and reverse)
+            // the root roll below. Pitch and yaw are untouched. Cleared in EndRoll AND in OnDisable.
+            transformer.BankIntoTurnSuppressed = true;
+
+            // Channelled, not unconditional: a finished ability must not log once per input.
+            // IsVerbose first because the message interpolates (a [Conditional] method still
+            // evaluates its arguments in the Editor).
+            if (CSDebug.IsVerbose(CSLogChannel.SparrowStrafingRoll))
+                CSDebug.LogVerbose(CSLogChannel.SparrowStrafingRoll,
+                    $"[BarrelRoll] Started: {(_rollSign > 0f ? "CW" : "CCW")}, stick ({stick.x:F2}, {stick.y:F2})" +
+                    (_status.IsTranslationRestricted ? " (stopped — dodge)" : string.Empty));
+        }
+
+        /// <summary>The sideways slide, fed as a stream of small displacements, one a frame, each living one roll
+        /// (rollDurationSeconds). Summed, a steady stream reads as a steady nudgeSpeed; it builds over one roll
+        /// when the stick is pushed and fades over one roll when it is released, with no step anywhere - one
+        /// displacement per roll (the old shape) started at 1.5x its speed and cut off at 0.5x, a lurch every
+        /// turn. The transformer's own ModifyVelocity channel, unchanged; about 36 live entries at 60 fps.</summary>
+        void AddSlide(Vector2 stick, VesselTransformer transformer, float dt)
+        {
+            // The stick's direction picks the orthogonal nudge direction (stick up = nudge up), read every frame
+            // so the slide follows the stick, projected onto the plane orthogonal to travel so the displacement
+            // never adds forward/backward speed.
             //
             // Stopped, Course is STALE — MoveShip is what refreshes it and it does not run
             // while restricted, so it holds the heading from the moment the stance engaged
@@ -197,108 +285,50 @@ namespace CosmicShore.Gameplay
             Vector3 nudge = ship.right * stick.x + ship.up * stick.y;
             nudge = Vector3.ProjectOnPlane(nudge, restricted ? transform.forward : _status.Course);
             if (nudge.sqrMagnitude < 1e-4f)
-                nudge = ship.right * rollSign;
+                nudge = ship.right * _rollSign;
 
-            // Channelled, not unconditional: a finished ability must not log once per input.
-            // IsVerbose first because the message interpolates (a [Conditional] method still
-            // evaluates its arguments in the Editor).
-            if (CSDebug.IsVerbose(CSLogChannel.SparrowStrafingRoll))
-                CSDebug.LogVerbose(CSLogChannel.SparrowStrafingRoll,
-                    $"[BarrelRoll] Triggered: {(rollSign > 0f ? "CW" : "CCW")}, " +
-                    $"stick ({stick.x:F2}, {stick.y:F2}), nudge dir {nudge.normalized}" +
-                    (restricted ? " (stopped — dodge)" : string.Empty));
-
-            SetRollCharge(RollChargeState.Spent);
-            transformer.ModifyVelocity(nudge.normalized * nudgeSpeed, rollDurationSeconds,
-                                       ignoresTranslationRestriction: true);
-            StartCoroutine(RollRoutine(rollSign, transformer));
+            transformer.ModifyVelocity(nudge.normalized * (nudgeSpeed * dt / rollDurationSeconds),
+                                       rollDurationSeconds, ignoresTranslationRestriction: true);
         }
 
-        void SetRollCharge(RollChargeState state)
+        void ApplySpin(VesselTransformer transformer, float turnsBefore, float turnsNow)
         {
-            bool armed = state == RollChargeState.Armed;
-            if (armed == _rollArmed) return;
-            _rollArmed = armed;
-            OnRollChargeChanged?.Invoke(state);
-        }
+            if (_visual)
+                _visual.localRotation = _visualRestRotation *
+                                        Quaternion.AngleAxis(_rollSign * 360f * Mathf.Repeat(turnsNow, 1f), _localRollAxis);
 
-        IEnumerator RollRoutine(float rollSign, VesselTransformer transformer)
-        {
-            _rolling = true;
+            // Very small REAL roll on the vessel ROOT, same handedness as the visual spin:
+            // the up vector rotated about the vessel's own forward, i.e. what the two-stick
+            // Roll() does with a little YDiff. Routed through accumulatedRotation (which a
+            // small angle CAN express, unlike the 360°), so the flight orientation keeps the
+            // tilt after the roll — and the camera reads the root's up, so this is the
+            // horizon tilt the pilot feels. rootRollDegrees per whole turn, advanced with the spin.
+            if (rootRollDegrees > 0f && turnsNow > turnsBefore)
+                transformer.ApplyRotation(_rollSign * rootRollDegrees * (turnsNow - turnsBefore), transform.forward);
 
-            var visual = ResolveVisualTarget();
-            var visualStart = visual ? visual.localRotation : Quaternion.identity;
-            _visualRestRotation = visualStart;
-
-            // Roll about the VESSEL's flight forward as seen from the visual target's
-            // local frame — the model's authored axes needn't align with flight forward
-            // (a raw Vector3.forward spin can read as a wrong-axis wobble or nothing).
-            Vector3 localRollAxis = visual
-                ? visual.InverseTransformDirection(transform.forward)
-                : Vector3.forward;
-            if (localRollAxis.sqrMagnitude < 1e-6f)
-                localRollAxis = Vector3.forward;
-
-            float elapsed = 0f;
-            float rootRollProgress = 0f;
-
-            // The ability owns the roll axis for the duration: the transformer's bank-into-turn
-            // is the same rotation about the same axis and would otherwise swamp (and reverse)
-            // the root roll below, because the trigger is a full stick deflection — peak bank.
-            // Pitch and yaw are untouched. Cleared in the tail AND in OnDisable.
-            transformer.BankIntoTurnSuppressed = true;
-
-            while (elapsed < rollDurationSeconds)
+            // Bridging prisms: orient along the actual travel direction each frame while
+            // the displacement is live. Skipped while stopped — the stance has already
+            // stopped the spawner, so there is no trail to bridge, and Speed/Course are
+            // both stale there (see the projection note in AddSlide).
+            if (_status.IsTranslationRestricted)
             {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / rollDurationSeconds);
-                float eased = t * t * (3f - 2f * t);                 // smoothstep 0→1
-                float angle = rollSign * 360f * eased;
-
-                if (visual)
-                    visual.localRotation = visualStart * Quaternion.AngleAxis(angle, localRollAxis);
-
-                // Very small REAL roll on the vessel ROOT, same handedness as the visual spin:
-                // the up vector rotated about the vessel's own forward, i.e. what the two-stick
-                // Roll() does with a little YDiff. Routed through accumulatedRotation (which a
-                // small angle CAN express, unlike the 360°), so the flight orientation keeps the
-                // tilt after the roll — and the camera reads the root's up, so this is the
-                // horizon tilt the pilot feels.
-                //
-                // Advanced by the DELTA of the same smoothstep the animation uses, so the tilt
-                // accelerates and settles WITH the spin rather than drifting across it at a
-                // constant rate, and the authored degrees land exactly (summing dt/duration
-                // overshoots on the frame that ends the loop).
-                if (rootRollDegrees > 0f)
-                {
-                    transformer.ApplyRotation(
-                        rollSign * rootRollDegrees * (eased - rootRollProgress),
-                        transform.forward);
-                    rootRollProgress = eased;
-                }
-
-                // Bridging prisms: orient along the actual travel direction each frame while
-                // the displacement is live. Skipped while stopped — the stance has already
-                // stopped the spawner, so there is no trail to bridge, and Speed/Course are
-                // both stale there (see the projection note above).
-                if (_status.IsTranslationRestricted)
-                {
-                    transformer.BlockRotationOverride = null;
-                }
-                else
-                {
-                    var travel = _status.Speed * _status.Course + transformer.VelocityShift;
-                    transformer.BlockRotationOverride = travel.sqrMagnitude > 1e-4f
-                        ? Quaternion.LookRotation(travel.normalized, transform.up)
-                        : null;
-                }
-
-                yield return null;
+                transformer.BlockRotationOverride = null;
             }
+            else
+            {
+                var travel = _status.Speed * _status.Course + transformer.VelocityShift;
+                transformer.BlockRotationOverride = travel.sqrMagnitude > 1e-4f
+                    ? Quaternion.LookRotation(travel.normalized, transform.up)
+                    : null;
+            }
+        }
 
-            if (visual) visual.localRotation = visualStart;
+        void EndRoll(VesselTransformer transformer)
+        {
+            if (_visual) _visual.localRotation = _visualRestRotation;
             transformer.BlockRotationOverride = null;
             transformer.BankIntoTurnSuppressed = false;
+            _spin = 0f;
             _rolling = false;
         }
 
@@ -313,21 +343,16 @@ namespace CosmicShore.Gameplay
         void OnDisable()
         {
             // Never leave a half-applied roll behind (pooling / vessel swap safety).
-            StopAllCoroutines();
             if (_status?.VesselTransformer)
             {
                 _status.VesselTransformer.BlockRotationOverride = null;
                 _status.VesselTransformer.BankIntoTurnSuppressed = false;
             }
-            if (rollVisualTarget && _rolling)
-                rollVisualTarget.localRotation = _visualRestRotation;
+            if (_visual && _rolling)
+                _visual.localRotation = _visualRestRotation;
             _rolling = false;
-
-            // A re-enabled vessel must not inherit a stale charge — the next boost PRESS arms it,
-            // and the HUD re-seeds from IsRollArmed at init.
-            _wasBoosting = false;
-            _armExpiresAt = 0f;
-            SetRollCharge(RollChargeState.Lapsed);
+            _spin = 0f;
+            _cardHeld = false;
         }
     }
 }

@@ -169,7 +169,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -874,6 +874,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a50adf365dbc4ea4b3bb8194dcf030d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  profileSource: {fileID: 11400000, guid: 072a19a85e76fe34ab83b891e8536d4d, type: 2}
 --- !u!1 &7918599679965020858
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,6 +925,8 @@ MonoBehaviour:
   stationaryModeChanged: {fileID: 11400000, guid: 0b48e834efdbe654ca3c7df60370ea3f,
     type: 2}
   OnMiniGameTurnEnd: {fileID: 11400000, guid: 498a06d44bde9184f985c938c803b2a1, type: 2}
+  flightCameraHeight: 0
+  cameraBlendSeconds: 0.35
 --- !u!1 &8279817603024118164
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,7 +967,6 @@ GameObject:
   - component: {fileID: 3901220300008001}
   - component: {fileID: 8279817603024118170}
   - component: {fileID: 8279817603024118171}
-  - component: {fileID: -4664130834794149013}
   m_Layer: 0
   m_Name: Sparrow
   m_TagString: Player_Ship
@@ -1094,7 +1096,7 @@ MonoBehaviour:
   ScaleMaxInterpolationTime: 0.1
   AuthorityMode: 1
   TickSyncChildren: 0
-  UseUnreliableDeltas: 0
+  UseUnreliableDeltas: 1
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
@@ -1107,9 +1109,9 @@ MonoBehaviour:
   PositionThreshold: 0.001
   RotAngleThreshold: 0.01
   ScaleThreshold: 0.01
-  UseQuaternionSynchronization: 0
-  UseQuaternionCompression: 0
-  UseHalfFloatPrecision: 0
+  UseQuaternionSynchronization: 1
+  UseQuaternionCompression: 1
+  UseHalfFloatPrecision: 1
   InLocalSpace: 0
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
@@ -1207,6 +1209,14 @@ MonoBehaviour:
     Min: 0
     Max: 0
     element: 0
+  BoostSpeedMultiplier:
+    Enabled: 1
+    Value: 1
+    Min: 1.75
+    Max: 2.15
+    element: 4
+    UseFloor: 1
+    Floor: 0.875
   PitchScaler: 80
   YawScaler: 80
   RollScaler: 30
@@ -1238,7 +1248,7 @@ MonoBehaviour:
   shielded: 0
   trailVolume:
     Enabled: 0
-    Value: 1
+    Value: 0.4705
     Min: 0
     Max: 0
     element: 0
@@ -1293,7 +1303,7 @@ MonoBehaviour:
   <MassLevel>k__BackingField: 0
   <SpaceLevel>k__BackingField: 0
   <TimeLevel>k__BackingField: 0
-  elementalRecoveryRate: 0.05
+  elementalRecoveryRate: 0.02
 --- !u!114 &333211638083239348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1335,7 +1345,7 @@ MonoBehaviour:
   objectiveSwitchImprovement: 0.75
   preferApproachRunDistance: 0
   breakOffClosingCosine: 0.5
-  orbitSweepDegrees: 540
+  orbitSweepDegrees: 360
   orbitProgressFraction: 0.9
   orbitTargetJumpFraction: 1.6
   abilities:
@@ -1353,6 +1363,7 @@ MonoBehaviour:
     Cooldown: 10
   OnCellItemsUpdated: {fileID: 11400000, guid: 0da8a5ebddfaa83418cecd539efd19dd, type: 2}
   actionExecutorRegistry: {fileID: 5466809915974853214}
+  boostPolicy: {fileID: 11400000, guid: 193cc98fcde34143a71e79c5ccdaa1f4, type: 2}
 --- !u!114 &9172070623654400206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1455,7 +1466,10 @@ MonoBehaviour:
   _shipGeometries:
   - {fileID: 2864103291091619125}
   _domainMaterialSlot: 1
-  _domainReplacesMaterials: []
+  _domainReplacesMaterials:
+  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &1427785718439944555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1501,6 +1515,7 @@ MonoBehaviour:
   view: {fileID: 4159619328234506921}
   fireGunExecutor: {fileID: 4658886838346608747}
   barrelRollController: {fileID: 7423918465920174631}
+  gunSprayAccuracy: {fileID: 7311204885573910003}
   stationaryModeChanged: {fileID: 11400000, guid: 0b48e834efdbe654ca3c7df60370ea3f,
     type: 2}
   onInputEventBlocked: {fileID: 11400000, guid: 11683e8c1b111854d94fa6bcf821abfe,
@@ -1594,8 +1609,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e27d4d763f7417c9d90b5b4f730e163, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  perimeterThreshold: 1
-  rollArmWindowSeconds: 0.3
+  engageThreshold: 0.6
   invertRollDirection: 0
   rollDurationSeconds: 0.6
   rootRollDegrees: 15
@@ -1696,7 +1710,7 @@ MonoBehaviour:
   onPrismDestroyed: {fileID: 11400000, guid: 79d8ff44d13a7fe4e9a24efbf3e2744d, type: 2}
   weaponAction: {fileID: 11400000, guid: 7c369aa0e2711144b9ca8c1eccfda538, type: 2}
   ammoPerPrism: 0.01
-  hostileMassOnly: 1
+  requireGunfire: 1
   syncIntervalSeconds: 1
 --- !u!114 &8279817603024118171
 MonoBehaviour:
@@ -1711,47 +1725,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wardedSources: -1
---- !u!114 &-4664130834794149013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8279817603024118164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c60d4d8af5894e23a818d119516c513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.Audio.DriftAudioController
-  driftEvent:
-    Guid:
-      Data1: 1371965537
-      Data2: 1135115445
-      Data3: -989720186
-      Data4: 1732397784
-    Path: event:/SFX/Loops/Drift Squriel
-  driftAmountParameterName: Drift Amount
-  releaseEvent:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  attachReleaseEventToShip: 1
-  driveParamToOneOnRelease: 0
-  triggerDeadzone: 0.05
-  useAnalogScaling: 0
-  amountSmoothing: 10
-  releaseSmoothing: 20
-  releaseHoldSeconds: 0.4
-  onlyAudibleToController: 1
-  forceAttachToListener: 0
-  tieVolumeToSFXSlider: 1
-  baseVolumeMultiplier: 1
-  restrictToVesselClass: 1
-  targetVesselClass: 11
-  debugLog: 0
 --- !u!1 &8788541063350086745
 GameObject:
   m_ObjectHideFlags: 0
@@ -1900,6 +1873,8 @@ MonoBehaviour:
     Min: 20
     Max: 40
     element: 3
+    UseFloor: 1
+    Floor: 10
   elongateYOnly: 0
   nudgeShardPoolManager: {fileID: 0}
   markerDistance: 70

@@ -18,8 +18,6 @@ MonoBehaviour:
   IconActive: {fileID: 21300000, guid: a12edf378921c3d47bcc584148a52ac3, type: 3}
   IconInactive: {fileID: 21300000, guid: a12edf378921c3d47bcc584148a52ac3, type: 3}
   CardBackground: {fileID: 21300000, guid: 78575ccdc916fca45960791606e128c9, type: 3}
-  PreviewClip: {fileID: 241334157148977051, guid: f48cd1df8d808014c8a8f4db1258d202,
-    type: 3}
   GolfScoring: 0
   SceneName: MissionProtect
   MinDifficulty: 1
@@ -64,12 +62,12 @@ MonoBehaviour:
   - threatName: SpaceGyroid
     threatLevel: 4
     weight: 2
-    threatPrefab: {fileID: 8186157953239024494, guid: 64c1c3612f071b946a3f70e8a65496db,
+    threatPrefab: {fileID: 8186157953239024494, guid: a84d160ac0bcaf94da22c5368e4d3962,
       type: 3}
     spawnMode: 0
   - threatName: TimeGyroid
     threatLevel: 5
     weight: 1
-    threatPrefab: {fileID: 8186157953239024494, guid: 64c1c3612f071b946a3f70e8a65496db,
+    threatPrefab: {fileID: 8186157953239024494, guid: a84d160ac0bcaf94da22c5368e4d3962,
       type: 3}
     spawnMode: 0

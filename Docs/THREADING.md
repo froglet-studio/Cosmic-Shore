@@ -16,8 +16,8 @@ From the ThreadPool:
 
 - Any `UnityEngine.Object` access (incl. `obj == null`, which routes through
   `Object.op_Equality` → `GetInstanceID` → `EnsureRunningOnMainThread`) throws.
-- Any `Obvious.Soap.ScriptableEvent.Raise()` invokes its listeners **inline on the calling thread**
-  (confirmed by reading `Assets/Plugins/Obvious/Soap/Core/Runtime/ScriptableEvents/ScriptableEventNoParam.cs`) —
+- Any SOAP `ScriptableEvent.Raise()` invokes its listeners **inline on the calling thread**
+  (`Assets/Plugins/CosmicShoreSoap/Runtime/ScriptableEventNoParam.cs`; the Obvious plugin it replaced did the same) —
   so if a listener touches Unity state, it crashes too.
 
 If you wire SOAP events to UGS-callback chains naively, your `OnEstablished` listener fires on
@@ -273,8 +273,20 @@ this document first**. We have already tried both, and they don't work.
 | `Assets/_Scripts/Controller/Party/Services/AcceptanceSignalService.cs` | Only awaits our own UniTask facades — no direct UGS Task, so no `.AsMainThread()` needed at this layer. |
 | `Assets/_Scripts/System/FriendsServiceFacade.cs` | UGS Friends SDK, every call uses `.AsMainThread()` (12 sites). |
 | `Assets/_Scripts/System/AuthenticationSceneController.cs` | `LoadMainMenuNetworkedAsync` — uses `.AsMainThread()` on every relay-wait. |
+| `Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs` | Same UGS APIs from OUTSIDE the party layer — six sites, marshalled 2026-09-12. `OnTransportFailure` is the one wired at sign-in, so it is live in `Menu_Main`. |
 
-## `.AsMainThread()` covers the SUCCESS path only (2026-08-27)
+## `.AsMainThread()` covers the SUCCESS path only (2026-08-27) — FIXED 2026-09
+
+> **Superseded.** Since 2026-09 all four `AsMainThread` overloads marshal in a `finally`, so a
+> faulted or cancelled task ALSO resumes on the main thread before its exception reaches the
+> caller's `catch`. The explicit `SwitchToMainThreadAsync()` calls this section prescribed are now
+> redundant but harmless, and are left in place. **One shape is still NOT covered and needs the
+> explicit switch:** cancellation attached OUTSIDE the marshal — `task.AsUniTask()
+> .AttachExternalCancellation(cts.Token)` with no `.AsMainThread()`, or
+> `x.AsMainThread().AttachExternalCancellation(...)`, or a `UniTask.WhenAny` race — because there
+> the timer completes the await without ever passing through `AsMainThread`. The record below is
+> kept for why the rule existed.
+
 
 ```csharp
 try   { await SomethingAsync(linkedCts.Token).AsMainThread(); }
@@ -340,3 +352,35 @@ authority — reconcile with what is independently readable (the same rule
 that triggered it: keep it out of the operation's `try`. And a failure on a path whose only
 symptom is *waiting* must log unprompted — `AuthenticationServiceFacade.LogFailure` is
 deliberately not gated on the verbose flag.
+
+## `MultiplayerSetup` had no marshal either, and one of its awaits fires in the MENU (2026-09-12)
+
+The same `grep -c AsMainThread` returned **0** for
+`Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs`. Six UGS `Task`s were awaited bare:
+`CreateSessionAsync`, `JoinSessionByIdAsync`, `QuerySessionsAsync`,
+`AuthenticationService.GetPlayerNameAsync`, and `ISession.AsHost().DeleteAsync()` /
+`ISession.LeaveAsync()`.
+
+Five of them are on the game-launch path, where the worst case is bounded by a scene load. The
+sixth is not. **`OnTransportFailure` is registered by `EnsureNetcodeCallbacksWired` at sign-in**,
+so it is live for the whole of `Menu_Main` — and after its two bare awaits it called
+`networkManager.Shutdown()`, reloaded a scene, and raised SOAP through
+`PartyInviteController.HandleHostLossAsync`, all of which are main-thread-only. A transport
+hiccup while partied in the menu therefore had exactly the shape of the "random editor crash"
+this document exists to prevent, on the one screen a developer leaves running for tens of minutes.
+
+It survived the party-layer sweep because it is not in the party layer. `PartySessionService`,
+`PresenceLobbyService` and `LobbyPropertyWriter` were all correct; `MultiplayerSetup` calls the
+**same UGS APIs** from `Controller/Multiplayer/`, and a sweep scoped to a folder cannot see that.
+
+**Rules this leaves behind.** Audit this contract by **API** — grep for `MultiplayerService`,
+`AuthenticationService`, `ISession` and the Netcode surface across `Assets/_Scripts` — never by
+subsystem folder; the contract belongs to the SDK boundary, not to the feature that happens to
+call it. And when ranking which bare await to fix first, ask **which scene its handler is alive
+in**: a callback wired at sign-in outlives every scene transition, so its blast radius is the
+whole session rather than the operation that registered it.
+
+**Known gap — CLOSED 2026-09.** `.AsMainThread()` covered the success path only (see the
+2026-08-27 entry above), so a throwing UGS call resumed its `catch` off-thread at every one of
+these sites. It now marshals in a `finally` on both outcomes. It is safe as written — the four catch bodies do only `Debug.Log*` (thread-safe) and
+a `string.Contains` rate-limit test — but it is safe by inspection, not by construction.

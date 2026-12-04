@@ -42,7 +42,7 @@ namespace CosmicShore.Gameplay
     /// (<c>GameDataSO.SyncFromArcadeGame</c> for the machine that pressed Start,
     /// <c>ServerPlayerVesselInitializer.ResolveSpawnVesselType</c> server-side at spawn), fed by
     /// the single entry in <c>ArcadeGameRampage.Vessels</c>. See
-    /// <see cref="DogFightController"/> / PEEL_THE_CAGE.md for why the server clamp is the one that
+    /// <see cref="DogFightController"/> / CLEAVE.md for why the server clamp is the one that
     /// matters in multiplayer.</para>
     /// </summary>
     public class RampageController : MultiplayerDomainGamesController
@@ -63,6 +63,17 @@ namespace CosmicShore.Gameplay
         // Suppress the base controller's turn→round→game flow so we don't get a duplicate
         // InvokeWinnerCalculated from SyncGameEnd_ClientRpc.
         protected override bool HasEndGame => false;
+
+        // The race beats as toasts (quarter, halfway, lead change). A local poll over the
+        // replicated scored stat, run on every peer - see DomainRaceToasts. Feedback only.
+        DomainRaceToasts _raceToasts;
+
+        void Update()
+        {
+            if (_finalResultsSent || rule == null) return;
+            _raceToasts ??= new DomainRaceToasts(rule);
+            _raceToasts.Tick(gameData);
+        }
 
         public override void OnNetworkSpawn()
         {

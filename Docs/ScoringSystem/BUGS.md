@@ -99,7 +99,7 @@ n_Domain/n_Name callbacks now raise `OnAnyStatChanged`; `MultiplayerHUD` rebuild
 panel set reactively (idempotent `RebuildDomainPanels` + allocation-free
 `DomainLayoutChanged`), reconciles on each stat event, and subscribes `OnPlayerAdded`
 for late roster.
-Files: `_Scripts/Data/Enums/RoundStats.cs`, `_Scripts/UI/MultiplayerHUD.cs`.
+Files: `_Scripts/Controller/Player/RoundStats.cs` (was `Data/Enums/`), `_Scripts/UI/MultiplayerHUD.cs`.
 
 ### B9 — 🟢 Client's OWN metric count frozen on its own screen (domain layout)
 After B8, domains mapped correctly but a client's OWN crystal count stayed frozen
@@ -153,7 +153,7 @@ re-rendered. **Done** in two commits:
 - `aaabc1b6` — retire `RoundStats.n_Domain`; `RoundStats.Domain` is a local mirror
   Player keeps in sync on every peer from the authoritative `NetDomain` (one source of
   truth), fixing every other `RoundStats.Domain` consumer too.
-Files: `_Scripts/UI/MultiplayerHUD.cs`, `_Scripts/Data/Enums/RoundStats.cs`,
+Files: `_Scripts/UI/MultiplayerHUD.cs`, `_Scripts/Controller/Player/RoundStats.cs` (was `Data/Enums/`),
 `_Scripts/Controller/Player/Player.cs`.
 **✅ Verified in engine** (2-human test — the client's own profile icon now sits in its
 own domain box). Broader mode coverage (Scurry / Joust) continuing.
@@ -331,7 +331,7 @@ machine; (b) same but exit the FIRST race mid-turn via pause-menu Main Menu —
 the second race must still end cleanly (the poison path); (c) repeat 2–3× per
 `../PartySystem/TESTS.md` S9.
 
-Files: `_Scripts/Data/Enums/RoundStats.cs`, `_Scripts/Controller/Player/Player.cs`,
+Files: `_Scripts/Controller/Player/RoundStats.cs` (was `Data/Enums/`), `_Scripts/Controller/Player/Player.cs`,
 `_Scripts/Controller/Arcade/TurnMonitorController.cs`,
 `_Scripts/Controller/Arcade/TurnMonitors/NetworkCrystalCollisionTurnMonitor.cs`,
 `_Scripts/Controller/Arcade/TurnMonitors/CrystalCollisionTurnMonitor.cs`,
@@ -511,9 +511,116 @@ mixed-domain forest wearing the destroying pilot's own colour. Domain was decora
 **Fix.** `PrismStats` carries the destroyed prism's `OwnDomain`, and
 `StatsManager.IsFriendlyEnvironmentPrism` applies to the world the rule trails always had — **your
 own colour is worth nothing** — with `Domains.Blue` (the "no team" sentinel) staying hostile to
-everyone so neutral structure still scores. PeelTheCage rides the same metric and is unaffected in
-practice: its cage is painted across the full triad plus Blue joints, so a team still reaches a
-2,000 target out of ~10,620 prisms.
+everyone so neutral structure still scores. Cleave rides the same metric and is unaffected in
+practice: every one of its four arenas is painted across the full triad plus Blue joints, and it
+no longer rests on an estimate — `Tools/Build/cleave_budget.py` check 1 subtracts the LARGEST
+per-domain share from each rung's measured prism count and asserts the remainder is 4x-12x that
+rung's own target. Measured 7.4x-9.3x on the shipped arenas (targets 1,200 / 1,200 / 1,500 /
+1,500 against 15,380 / 14,277 / 14,731 / 16,423 prisms).
 
 **Verification.** Both are compile-by-inspection + traced call paths; engine verification pending
 (MPPM, 1 host + 1 client — see RAMPAGE.md's checklist).
+
+## B19 — a remote client's steal never debited the victim (the trade the RPC now makes)
+
+**Symptom.** A client's Urchin converts 20 of a rival's trail prisms: the client is credited
+(`PrismStolen`, `VolumeStolen`, its own `PrismsRemaining` / `VolumeRemaining` all rise) but the
+rival's `PrismsRemaining` / `VolumeRemaining` do not fall. Those two tallies feed cell control and
+volume scoring, so every client-side steal minted mass out of nothing.
+
+**Root cause.** Two paths, and the debit was on neither for a remote thief. The server's own
+detection (`StatsManager.PrismStolen`) returns at `OwnsAttacker(thief)` before the victim debit, so
+that it does not double-credit a steal the client will report itself. The client's report
+(`Player.ReportPrismStolen_ServerRpc(float volume)`) carried only the thief's half, because the
+thief's identity comes from RPC ownership and the RPC had no victim to name. `Player.cs`'s docstring
+claimed the trade was recorded here; it was not (URCHIN_BACKLOG U2).
+
+**Fix — and the trade it makes.** The RPC now carries the victim's name
+(`ReportPrismStolen_ServerRpc(float volume, FixedString64Bytes victimName)`) and the server debits
+that player through `StatsManager.DebitPrismSteal`, the twin of `CreditPrismSteal`; the server-local
+path uses the same two helpers, so each steal is credited and debited exactly once on either path.
+**The victim's name is client-supplied and therefore trusted.** That was previously judged worse
+than a soft tally; it is accepted now because the alternative inflates a scored stat on every
+client steal, and the blast radius of a forged name is bounded: it must name a rostered player, it
+can only LOWER that player's remaining-mass tally, and only by the volume the credit half already
+takes on trust. The thief's identity still never comes from a name.
+
+**Verification.** Compiled against the Unity reference assemblies; engine verification pending
+(MPPM, 1 host + 1 client: steal ~20 of the host's trail prisms with the client's Urchin and
+confirm the host's `PrismsRemaining` / `VolumeRemaining` fall by the same count/volume the client
+gains; then steal with the host and confirm the client's tallies move exactly once, not twice).
+
+## B20 — a client's combat hit was scored twice (the host's replay of the round was credited too)
+
+**Symptom.** In Dog Fight (and every mode that prices a Sparrow round or an Urchin spike), one
+bullet a client lands on a host can score +2 instead of +1, and a rocket's centre-punch +60
+instead of +30. A client can also score a hit its own screen showed missing.
+
+**Root cause.** `StatsManager.CombatHitLanded` assumed a client's round "does not exist on the
+server at all", because projectiles are not networked. The round is not, but the PRESS is:
+`R_VesselActionHandler` sends it owner → `SendButtonPressed_ServerRpc` →
+`SendButtonPressed_ClientRpc` → every peer runs the press (`StartPressedActions`, against the
+device the press carries), the host included.
+`FireGunActionExecutor` / `FullAutoActionExecutor` have no ownership check, so the host spawns its
+own copy of the client's round. When that copy connects, the reporter (`VesselCombatHitByProjectile`
+/ `…ByExplosion`) raises with the client's name, and the server branch credits
+`TryGetRoundStats(client)` directly. The client's own copy connects too and arrives through
+`Player.ReportCombatHit_ServerRpc`, which credits the same `RoundStats` again. Nothing deduplicates
+the two: `VesselCombatHitLatch` is per machine, and the RPC calls `CombatHitScoring.Credit`
+without touching the server's latch. The client-side name check only ever filtered the reverse
+case (a client replaying the host's or an AI's round). The skimmer reporter and the Dolphin/Scarab
+crystal blasts already gated on the shooter's owner (`requireOwningMachine`), so they were never
+affected. Neither were the host's own shots or the AI's.
+
+**Fix.** One rule, the one the petal drain already follows (`Docs/ELEMENTAL_ECONOMY.md §7`):
+**a hit is decided on the machine that owns the shooter.** All three reporters return before the
+latch unless `ElementalTransfer.IsDecidedHere(shooter)`, which is true offline or on the owner of
+the shooter's hull (the client for its own shots, the server for the host and every AI). The
+server branch of `CombatHitLanded` also returns unless `OwnsAttacker(hit.ShooterName)`, the same
+second line B17 uses for environment kills. AI and offline scoring are unchanged: the server owns
+every AI, and an unspawned hull is always decided here.
+
+**Verification.** Compiled against the Unity reference assemblies (player + editor configs). The
+predicate is covered by `ElementalTransferRouteTests.AHitIsDecidedOnlyOnTheShootersOwner` and by
+harness T10, which is negative-controlled. Engine verification is pending (MPPM, 1 host + 1
+client, Dog Fight): the client lands single bullets on a stationary host, and each one is +1 on
+both machines' domain panels, never +2. `DOGFIGHT.md` verification step 9.
+
+## B21 — the scoreboard's stat block was this machine's pilot only, and some hulls always read 0
+
+**Symptom.** Yash and a friend, two players (2026-11-10): Yash's scoreboard read "Prisms Damaged 0", the friend's
+read 39. Neither board showed the other pilot's numbers.
+
+**Root cause.** Two faults on top of each other.
+
+1. **Never synced.** The stat block (Longest Drift, Max Boost, Prisms Damaged; the Sparrow's and Squirrel's extras)
+   comes from `VesselTelemetry`, which counts only the LOCAL pilot, raises local `VesselStatEventSO` assets, and
+   `EventDrivenStatsProvider` reads them on that machine alone. The block has no names on it, so each board showed
+   its own pilot's numbers: the friend's 39 was the friend's own count. Every telemetry also tracked the local pilot,
+   whichever hull it sat on, so the local pilot was counted once per ship in the arena.
+2. **Some hulls never reported.** The Dolphin, Manta, Rhino, Serpent and Swordfish carry only
+   `VesselTelemetryBootstrapper`, which added a `DefaultVesselTelemetry` with no stat links (it warned so in the log),
+   so those pilots counted and raised nothing: 0 on every board. The Urchin, Falcon, Grizzly, Termite and Tiger Moth
+   carried no telemetry at all.
+
+**Fix.**
+- `VesselTelemetry` fills a missing base link from `Resources/GameModeStatsProfile` (new `vesselLongestDrift`,
+  `vesselMaxBoost`, `vesselPrismsDamaged`), and `VesselController.Initialize` calls
+  `VesselTelemetryBootstrapper.Ensure`, so every hull has a telemetry with its three stats. The Urchin prefab
+  carries a wired `DefaultVesselTelemetry`.
+- Only the telemetry on the local pilot's own ship tracks.
+- Every value goes through `Publish`: raised locally as before and reported to the pilot's `RoundStats`
+  (`ReportVesselStat`, every 0.5 s and at the turn's end). `RoundStats.n_VesselStats` is a server-written
+  `NetworkList` keyed by the stat asset's name; a client reports through `ReportVesselStat_ServerRpc` (owner only).
+  Cleared with the rest of the stats at the game's start and on replay.
+- `EventDrivenStatsProvider` shows every human pilot's value, this machine's first ("Yash 12 · Garrett 39", a dash
+  for a pilot with no value). Solo play reads as before. A value arriving after the board is drawn redraws the block.
+- `ProtocolVersion` 30 (`Docs/claude/MULTIPLAYER_AND_SOCIAL.md`).
+
+**Not covered.** AI pilots fly no telemetry, so they are not on the block. The Port copies of `VesselTelemetry` and
+`RoundStats` were already behind the Unity source and are unchanged.
+
+**Verified.** Assembly-CSharp and Assembly-CSharp-Editor compiled with the editor's Roslyn and today's response files
+(0 errors); `check_console_logging.py`, `check_conditional_compilation.py` and `gamecanvas_unification_report.py
+--check` pass. Not run: the EditMode tests (`VesselStatsSyncTests`, 7) and a two-player match:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "B21 (scoring)".

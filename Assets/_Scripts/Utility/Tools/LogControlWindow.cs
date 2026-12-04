@@ -6,6 +6,7 @@ using System.Linq;
 using CosmicShore.Data;
 using CosmicShore.UI;
 using CosmicShore.Core;
+using CosmicShore.Utility;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -87,7 +88,7 @@ namespace CosmicShore.Utility
         [NonSerialized] Texture2D _whiteTexture;
         [NonSerialized] bool _stylesBuilt;
 
-        [MenuItem("FrogletTools/Toolbox", false, 0)]
+        [MenuItem("FrogletTools/Toolbox", false, -99)]
         static void Open()
         {
             var window = GetWindow<LogControlWindow>("Froglet Toolbox");
@@ -342,7 +343,6 @@ namespace CosmicShore.Utility
             DrawSceneButton("Main Menu",              "Assets/_Scenes/Menu_Main.unity");
             DrawSceneButton("Photo Booth",            "Assets/_Scenes/Tools/PhotoBooth.unity");
             DrawSceneButton("Recording Studio (WIP)", "Assets/_Scenes/Tools/Recording Studio.unity");
-            DrawSceneButton("PlayFab Sandbox",        "Assets/_Scenes/TestScenes/Playfab Sandbox Test/Playfab Sandbox.unity");
         }
 
         // ═════════════════════════════════════════════════════════════════════
@@ -352,11 +352,6 @@ namespace CosmicShore.Utility
         {
             DrawTabTitle("Tools", Tabs[1].Color);
 
-            DrawSubSectionLabel("Create");
-            DrawMenuItemButton("New MiniGame", "FrogletTools/Legacy/Create/MiniGame");
-            DrawMenuItemButton("New Class",    "FrogletTools/Legacy/Create/Class");
-
-            GUILayout.Space(8);
             DrawSubSectionLabel("Testing Multiplayer");
 
             bool bootstrapEnabled = EditorPrefs.GetBool(PrefBootstrapScene, true);
@@ -371,11 +366,9 @@ namespace CosmicShore.Utility
 
             GUILayout.Space(8);
             DrawSubSectionLabel("Utilities");
-            DrawMenuItemButton("Component Copier",           "FrogletTools/Legacy/Component Copier");
-            DrawMenuItemButton("Dialogue Editor",            "FrogletTools/Legacy/Dialogue Editor");
-            DrawMenuItemButton("ElementalFloat Editor",      "FrogletTools/Legacy/ElementalFloat Editor");
-            DrawMenuItemButton("Find Asset by GUID",         "FrogletTools/Legacy/Find Asset by GUID");
-            DrawMenuItemButton("Force Re-Serialize All SOs", "FrogletTools/Legacy/Force Re-Serialize All ScriptableObjects");
+            DrawMenuItemButton("Dialogue Editor",            "FrogletTools/FTUE/Dialogue Editor");
+            DrawMenuItemButton("Find Asset by GUID",         "FrogletTools/Utilities/Find Asset by GUID");
+            DrawMenuItemButton("Force Re-Serialize All SOs", "FrogletTools/Utilities/Force Re-Serialize All ScriptableObjects");
         }
 
         // ═════════════════════════════════════════════════════════════════════
@@ -452,18 +445,25 @@ namespace CosmicShore.Utility
             DrawStackTraceRow("Exception", LogType.Exception);
         }
 
-        // Channels are listed here rather than reflected off the enum so each one carries a
-        // human label; adding a CSLogChannel member without a row here simply leaves it
-        // un-toggleable from the toolbox (and CSLogChannel's own doc comment says not to add
-        // one until real call sites use it).
-        static readonly (CSLogChannel Flag, string Label)[] ChannelRows =
+        // Channels are reflected off CSLogChannel so a member is toggleable the moment it is
+        // declared; the human label rides on the member as [CSLogChannelLabel]. A member with no
+        // label falls back to its name, which is the signal to author one.
+        static readonly (CSLogChannel Flag, string Label)[] ChannelRows = BuildChannelRows();
+
+        static (CSLogChannel Flag, string Label)[] BuildChannelRows()
         {
-            (CSLogChannel.NetworkFlow,  "[FLOW-n] spawn / session flow"),
-            (CSLogChannel.GyroidColony, "[GyroidColony] lattice telemetry"),
-            (CSLogChannel.ScarabNucleus, "[ScarabNucleusField] Scarab nucleus seeding"),
-            (CSLogChannel.MouseFlight,  "[MouseFlight] one-thumb mouse controls engaged"),
-            (CSLogChannel.PrismscapeRide, "[GunVesselTransformer] ride dimension (grind vs roll)"),
-        };
+            var rows = new List<(CSLogChannel, string)>();
+            foreach (var field in typeof(CSLogChannel).GetFields(
+                         System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                var flag = (CSLogChannel)field.GetValue(null);
+                if (flag == CSLogChannel.None || flag == CSLogChannel.All) continue;
+                var attr = (CSLogChannelLabelAttribute)Attribute.GetCustomAttribute(
+                    field, typeof(CSLogChannelLabelAttribute));
+                rows.Add((flag, attr?.Label ?? field.Name));
+            }
+            return rows.ToArray();
+        }
 
         void DrawStackTraceRow(string label, LogType type)
         {
@@ -876,6 +876,12 @@ namespace CosmicShore.Utility
         {
             DrawTabTitle("Quest Debug", Tabs[4].Color);
 
+            // Above the play-mode gate on purpose: this is a PlayerPrefs value, so it is
+            // flippable with the editor stopped, and needing play mode to turn progression
+            // back on is exactly the friction it exists to remove.
+            DrawMasterUnlockGate();
+            DrawFirstLoginGuideSkip();
+
             bool available = Application.isPlaying && GameModeProgressionService.Instance != null;
 
             if (!available)
@@ -978,6 +984,8 @@ namespace CosmicShore.Utility
         {
             DrawTabTitle("Vessel Unlock", Tabs[5].Color);
 
+            DrawMasterUnlockGate();
+
             if (!_vesselList)
             {
                 var guids = AssetDatabase.FindAssets("t:SO_VesselList");
@@ -996,7 +1004,10 @@ namespace CosmicShore.Utility
             {
                 if (vessel == null) continue;
 
-                bool isUnlocked = !vessel.IsLocked;
+                // IsLockedByEntitlement, not IsLocked: this list GRANTS and REVOKES ownership,
+                // and IsLocked reads false for every vessel while the master gate is on - the
+                // rows would all show owned and the toggles would appear to do nothing.
+                bool isUnlocked = !vessel.IsLockedByEntitlement;
                 DrawLogToggle(vessel.Name, isUnlocked, v =>
                 {
                     if (v)
@@ -1254,6 +1265,84 @@ namespace CosmicShore.Utility
             var labelRect = new Rect(rect.x + 12, rect.y, rect.width - 12, rect.height);
             GUI.Label(labelRect, title, _sectionTitleStyle);
             GUILayout.Space(6);
+        }
+
+        /// <summary>
+        /// Lets a developer out of the first-login guide. That guide is the one quest phase that
+        /// runs even under the master unlock (<c>runsUnderDeveloperUnlock</c>), and it funnels the
+        /// arcade down to the Game of the Week until the first Lesson is finished - so a developer
+        /// who wants any other mode was stuck in it. Skipping marks the main quest complete and
+        /// clears the arcade funnel; Restore puts both back. Both write PlayerPrefs, so they work
+        /// with the editor stopped and take effect on the next Play.
+        /// </summary>
+        void DrawFirstLoginGuideSkip()
+        {
+            const string mainQuestPath = "Assets/FTUE/DataContainer/Quests/MainQuest.asset";
+            var mainQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(mainQuestPath);
+            string questId = mainQuest ? mainQuest.QuestId : "MainQuest";
+            bool done = QuestProgressStore.IsCompleted(questId);
+
+            DrawSubSectionLabel("First-Login Guide");
+
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Space(Pad);
+            EditorGUILayout.LabelField(
+                done
+                    ? "SKIPPED - the guide will not run, and the arcade is not funnelled."
+                    : "ACTIVE - the guide runs on Play and limits the arcade to the Game of the Week until its first Lesson is done.",
+                _infoStyle);
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Space(Pad);
+            if (!done && GUILayout.Button("Skip first-login guide", GUILayout.Width(260)))
+            {
+                QuestProgressStore.MarkQuestCompleted(questId);
+                QuestArcadeConstraints.Clear();
+                Debug.Log($"[FrogletToolbox] Skipped the first-login guide ('{questId}' marked complete, arcade funnel cleared). " +
+                          (Application.isPlaying ? "Stop and press Play again for it to take effect." : "Takes effect on the next Play."));
+            }
+            if (done && GUILayout.Button("Restore first-login guide", GUILayout.Width(260)))
+            {
+                QuestProgressStore.ResetLocal(questId);
+                Debug.Log($"[FrogletToolbox] Restored the first-login guide ('{questId}' reset). It runs on the next Play.");
+            }
+            EditorGUILayout.EndHorizontal();
+
+            GUILayout.Space(Pad);
+        }
+
+        /// <summary>
+        /// The MASTER DEVELOPER UNLOCK block. Shown on both the Quest and Vessels tabs because
+        /// the one switch opens both, and drawn ABOVE each tab's play-mode gate because it is a
+        /// PlayerPrefs value that does not need a running game.
+        /// </summary>
+        void DrawMasterUnlockGate()
+        {
+            GUILayout.Space(Pad);
+            DrawSubSectionLabel("Master Developer Unlock");
+
+            bool on = DeveloperUnlockGate.AllUnlocked;
+            DrawLogToggle("Unlock everything (vessels, modes, intensities, hangar)", on,
+                v => DeveloperUnlockGate.AllUnlocked = v);
+
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Space(Pad);
+            EditorGUILayout.LabelField(
+                on
+                    ? "OPEN - every vessel, game mode and intensity is playable. The quest graph only runs phases that opt in (the first-login guide does - skip it below)."
+                    : "ENFORCED - real progression is in effect. Locks, the quest graph and the FTUE funnel all apply.",
+                _infoStyle);
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Space(Pad);
+            if (GUILayout.Button($"Reset to shipped default ({(DeveloperUnlockGate.DefaultAllUnlocked ? "open" : "enforced")})",
+                                 GUILayout.Width(260)))
+                DeveloperUnlockGate.ResetToDefault();
+            EditorGUILayout.EndHorizontal();
+
+            GUILayout.Space(Pad);
         }
 
         void DrawSubSectionLabel(string title)

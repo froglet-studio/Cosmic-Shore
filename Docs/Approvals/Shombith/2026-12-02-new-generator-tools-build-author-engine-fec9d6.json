@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-02-new-generator-tools-build-author-engine-fec9d6",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-02T23:21:59+00:00",
+  "area": "the /ship gates",
+  "summary": "New generator Tools/Build/author_engine_flare_assets.py joins the /ship gates through the author_*_assets.py glob: --check fails when a VesselCustomization stops listing EngineVesselMaterial in _engineMaterials, a vessel model's engine is not remapped by name in its .fbx.meta, or a prefab places the engine by an m_Materials index override. Taken from PR #2528 (closed) and adapted to the _engineMaterials list on cece/affectionate-ritchie-sekkmk.",
+  "why": "Garrett kept cece/affectionate-ritchie-sekkmk over PR #2528 and asked to take its engine-flare gate. Self-test and three negative controls fire; no drift today.",
+  "branch": "cece/dazzling-babbage-mg6erg",
+  "commit": "5d53cc8f2",
+  "paths": [
+    "Tools/Build/author_engine_flare_assets.py"
+  ]
+}

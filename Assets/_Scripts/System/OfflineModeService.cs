@@ -4,6 +4,7 @@ using CosmicShore.Gameplay;
 using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
 using Unity.Netcode;
+using Unity.Netcode.Transports.SinglePlayer;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
 
@@ -30,7 +31,31 @@ namespace CosmicShore.Core
     /// </summary>
     public class OfflineModeService
     {
+        /// <summary>
+        /// The port the offline host listens on: the authored one when it is free, else any free port. A second copy of
+        /// the game on the same computer (an editor beside a build, two test players) already holds the authored port,
+        /// and the transport then fails to bind and the host shuts down, leaving that copy with no session at all.
+        /// Nobody joins an offline host, so which port it holds does not matter.
+        /// </summary>
+        static ushort ResolveLocalHostPort()
+        {
+            try
+            {
+                using var probe = new System.Net.Sockets.UdpClient(
+                    new System.Net.IPEndPoint(System.Net.IPAddress.Any, LOCAL_HOST_PORT));
+                return LOCAL_HOST_PORT;
+            }
+            catch (System.Net.Sockets.SocketException)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Boot,
+                    $"[OfflineModeService] Port {LOCAL_HOST_PORT} is in use; the offline host takes any free port.");
+                return ANY_FREE_PORT;
+            }
+        }
+
         const ushort LOCAL_HOST_PORT = 7777;
+        /// <summary>Port 0 asks the system for any free port.</summary>
+        const ushort ANY_FREE_PORT = 0;
         const float HOST_START_TIMEOUT_SECONDS = 10f;
         const float DATA_INIT_TIMEOUT_SECONDS = 5f;
 
@@ -67,12 +92,22 @@ namespace CosmicShore.Core
         /// </summary>
         public bool OfflinePreferred
         {
-            get => PlayerPrefs.GetInt(OFFLINE_PREFERENCE_KEY, 0) == 1;
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                // An automatic multiplayer run (-csMpAutoHost / -csMpAutoJoin) is an online test by definition: a saved
+                // "play offline" choice on the test machine sent both players offline (run of 2026-11-22). Read-only
+                // here, so the player's saved choice is left as it was.
+                var autoArgs = CosmicShore.Gameplay.MultiplayerAutoPilot.Args;
+                if (autoArgs != null && autoArgs.IsActive) return false;
+#endif
+                return PlayerPrefs.GetInt(OFFLINE_PREFERENCE_KEY, 0) == 1;
+            }
             set
             {
                 PlayerPrefs.SetInt(OFFLINE_PREFERENCE_KEY, value ? 1 : 0);
                 PlayerPrefs.Save();
-                CSDebug.Log($"[OfflineModeService] Offline preference set to {value}.");
+                CSDebug.LogVerbose(CSLogChannel.Boot, $"[OfflineModeService] Offline preference set to {value}.");
             }
         }
 
@@ -108,7 +143,7 @@ namespace CosmicShore.Core
             {
                 try
                 {
-                    await hcs.ResetPartyLayerAsync().AttachExternalCancellation(ct);
+                    await hcs.ResetPartyLayerAsync().AttachExternalCancellation(ct).AsMainThread();
                 }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception e)
@@ -127,7 +162,7 @@ namespace CosmicShore.Core
             //    were deciding), this is not an offline session - use it as-is.
             if (nm.IsListening)
             {
-                CSDebug.Log("[OfflineModeService] NetworkManager already listening - not entering offline mode.");
+                CSDebug.LogVerbose(CSLogChannel.Boot, "[OfflineModeService] NetworkManager already listening - not entering offline mode.");
                 return true;
             }
 
@@ -156,33 +191,22 @@ namespace CosmicShore.Core
             // 5. Point the transport at loopback. At cold boot this is already the prefab's
             //    authored state; re-asserting it costs nothing and protects against any
             //    partially-applied Relay configuration from the failed attempts.
-            if (nm.TryGetComponent<UnityTransport>(out var transport))
-                transport.SetConnectionData("127.0.0.1", LOCAL_HOST_PORT, "0.0.0.0");
+            //    A browser cannot listen on a socket at all, so there the same host-only session
+            //    runs over NGO's in-memory SinglePlayerTransport instead (Docs/WEBGL_TOYBOX.md).
+            if (UsesInMemoryTransport)
+                UseSinglePlayerTransport(nm);
+            else if (nm.TryGetComponent<UnityTransport>(out var transport))
+                transport.SetConnectionData("127.0.0.1", ResolveLocalHostPort(), "0.0.0.0");
 
-            // 6. Set the flag BEFORE StartHost so every callback that fires during host
-            //    bring-up (connection approval, Player.OnNetworkSpawn) already sees an
-            //    offline session. Reverted on failure.
-            _gameData.IsOfflineSession = true;
-
-            CSDebug.Log("[OfflineModeService] Starting offline local host (127.0.0.1) ...");
-            bool started;
-            try
-            {
-                NetworkSceneObjectGuard.Sweep("before offline StartHost");
-                started = nm.StartHost();
-            }
-            catch (Exception e)
-            {
-                CSDebug.LogError($"[OfflineModeService] StartHost threw: {e.Message}");
-                started = false;
-            }
-
-            if (!started)
-            {
-                _gameData.IsOfflineSession = false;
-                CSDebug.LogError("[OfflineModeService] StartHost failed - offline session unavailable.");
+            // 6. The flag goes up before StartHost and comes down again on failure - see
+            //    TryStartOfflineHost.
+            CSDebug.LogVerbose(CSLogChannel.Boot, "[OfflineModeService] Starting offline local host (127.0.0.1) ...");
+            if (!TryStartOfflineHost(_gameData, () =>
+                {
+                    NetworkSceneObjectGuard.Sweep("before offline StartHost");
+                    return nm.StartHost();
+                }))
                 return false;
-            }
 
             // 7. Wait for the host to report listening (near-instant on loopback; bounded
             //    defensively).
@@ -206,13 +230,77 @@ namespace CosmicShore.Core
                 try { NetworkManager.Singleton?.Shutdown(); }
                 catch (Exception e) { CSDebug.LogWarning($"[OfflineModeService] Shutdown after failed start threw: {e.Message}"); }
 
-                _gameData.IsOfflineSession = false;
+                EndOfflineSession(_gameData);
                 return false;
             }
 
-            CSDebug.Log("[OfflineModeService] Offline local host running - session is offline until app restart.");
+            CSDebug.LogVerbose(CSLogChannel.Boot, "[OfflineModeService] Offline local host running - session is offline until app restart.");
+
+            // The session record's verdict counts only a fallback taken while the device HAD a
+            // network (B24's shape: "we were online and gave up anyway"). A deliberate choice -
+            // the menu toggle - is not a fallback at all. This is the one place the flag is set
+            // for good, so it is the one place that says which it was.
+            if (OfflinePreferred) NetSessionRecorder.Mark("offlineChosen");
+            else NetSessionRecorder.MarkOfflineFallback(NetSessionRecorder.DeviceOnlineProvider());
             return true;
         }
+
+        /// <summary>
+        /// True where the offline host must run in memory rather than on a loopback socket: a
+        /// WebGL player (no sockets) and the browser Toybox build, including in the Editor, so the
+        /// toybox path can be played before it is built.
+        /// </summary>
+        internal static bool UsesInMemoryTransport =>
+            WebToybox.IsBuild || Application.platform == RuntimePlatform.WebGLPlayer;
+
+        /// <summary>
+        /// Swaps the NetworkManager onto <see cref="SinglePlayerTransport"/> (added once, reused).
+        /// It only starts as a host, which is the only way an offline session starts. Must run
+        /// before StartHost; the NetworkManager is not listening here.
+        /// </summary>
+        static void UseSinglePlayerTransport(NetworkManager nm)
+        {
+            if (!nm.TryGetComponent<SinglePlayerTransport>(out var single))
+                single = nm.gameObject.AddComponent<SinglePlayerTransport>();
+            nm.NetworkConfig.NetworkTransport = single;
+            CSDebug.LogVerbose(CSLogChannel.Boot, "[OfflineModeService] Using SinglePlayerTransport (in-memory host).");
+        }
+
+        /// <summary>
+        /// Raises <see cref="GameDataSO.IsOfflineSession"/>, starts the host, and lowers the flag
+        /// again if the host refuses or throws (offline cases 2 and 7,
+        /// HARDENING_PLAN_STEAM_LAUNCH.md §4.1). Up BEFORE the start, so every callback host
+        /// bring-up fires (connection approval, Player.OnNetworkSpawn) already sees an offline
+        /// session; down again on failure, because a flag left up with no host stands the party
+        /// layer down for a session that is not offline.
+        /// </summary>
+        internal static bool TryStartOfflineHost(GameDataSO gameData, Func<bool> startHost)
+        {
+            gameData.IsOfflineSession = true;
+            bool started;
+            try
+            {
+                started = startHost();
+            }
+            catch (Exception e)
+            {
+                CSDebug.LogError($"[OfflineModeService] StartHost threw: {e.Message}");
+                started = false;
+            }
+
+            if (started) return true;
+
+            EndOfflineSession(gameData);
+            CSDebug.LogError("[OfflineModeService] StartHost failed - offline session unavailable.");
+            return false;
+        }
+
+        /// <summary>
+        /// Lowers <see cref="GameDataSO.IsOfflineSession"/>. This file is the flag's single writer
+        /// (GameDataSO says so); ReconnectService ends a session through here, after the loopback
+        /// host is down.
+        /// </summary>
+        internal static void EndOfflineSession(GameDataSO gameData) => gameData.IsOfflineSession = false;
 
         /// <summary>
         /// Loads the data layer from local snapshots when the cloud never signed in. Runs the
@@ -234,21 +322,49 @@ namespace CosmicShore.Core
             if (dataService.IsInitialized)
                 return;
 
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromSeconds(DATA_INIT_TIMEOUT_SECONDS));
             try
             {
-                await dataService.InitializeOfflineAsync(timeoutCts.Token)
-                    .AsUniTask()
-                    .AttachExternalCancellation(timeoutCts.Token);
+                if (!await AwaitWithTimeoutOnMainThread(dataService.InitializeOfflineAsync,
+                        TimeSpan.FromSeconds(DATA_INIT_TIMEOUT_SECONDS), ct))
+                    CSDebug.LogWarning("[OfflineModeService] Offline data init timed out - continuing with defaults.");
             }
-            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
-            {
-                CSDebug.LogWarning("[OfflineModeService] Offline data init timed out - continuing with defaults.");
-            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception e)
             {
                 CSDebug.LogWarning($"[OfflineModeService] Offline data init failed: {e.Message} - continuing with defaults.");
+            }
+        }
+
+        /// <summary>
+        /// Awaits <paramref name="work"/> for at most <paramref name="timeout"/> and returns true when it finished in
+        /// time, false when the timeout fired. Every outcome (finished, timed out, faulted, cancelled by
+        /// <paramref name="ct"/>) resumes on Unity's MAIN THREAD.
+        ///
+        /// <para>
+        /// Why it matters: <see cref="CancellationTokenSource.CancelAfter(TimeSpan)"/> fires on a .NET timer thread, and
+        /// <c>AttachExternalCancellation</c> completes the await from that cancel callback, so before this helper the code
+        /// after a TIMEOUT ran on the timer thread. On 2026-11-27 an editor ticking slowly in the background hit the 5 s
+        /// data-init timeout, and the rest of <see cref="EnterOfflineSessionAsync"/> (FindAnyObjectByType, StartHost)
+        /// threw off the main thread: the boot died in the Boot scene before the menu. A slow phone can take the same
+        /// path. <c>.AsMainThread()</c> marshals every outcome back (Docs/claude/ARCHITECTURE_CORE.md § Threading).
+        /// </para>
+        /// </summary>
+        internal static async UniTask<bool> AwaitWithTimeoutOnMainThread(
+            Func<CancellationToken, System.Threading.Tasks.Task> work, TimeSpan timeout, CancellationToken ct)
+        {
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(timeout);
+            try
+            {
+                await work(timeoutCts.Token)
+                    .AsUniTask()
+                    .AttachExternalCancellation(timeoutCts.Token)
+                    .AsMainThread();
+                return true;
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                return false;
             }
         }
     }

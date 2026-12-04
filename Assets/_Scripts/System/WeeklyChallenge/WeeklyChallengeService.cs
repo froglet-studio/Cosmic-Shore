@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Cysharp.Threading.Tasks;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
@@ -220,9 +221,24 @@ namespace CosmicShore.Core
                     TryBindCloud();
             }
 
-            if (_attemptRunning)
+            if (_attemptRunning && IsWeeklyRun)
                 TickAttempt();
         }
+
+        /// <summary>
+        /// True only while the CURRENT launch is the weekly run. Quitting a run through the pause
+        /// menu's Main Menu raises neither OnMiniGameEnd nor OnSessionEnded, so the attempt was
+        /// never cleared, and the next ORDINARY match - a different mode - ticked it, could
+        /// complete it, and submitted its time to the weekly leaderboard. Every launch path writes
+        /// the flag (true for the weekly run, false otherwise), so it is the right gate.
+        /// </summary>
+        bool IsWeeklyRun => _gameData != null && _gameData.IsWeeklyChallenge;
+
+        /// <summary>
+        /// Drops an armed or running attempt without recording anything - an ordinary launch is
+        /// starting, so whatever was left over from an abandoned weekly run is over.
+        /// </summary>
+        public void AbandonAttempt() => ClearAttempt();
 
         // ── Challenge resolution ───────────────────────────────────────────────
 
@@ -278,7 +294,7 @@ namespace CosmicShore.Core
             var catalog = WeeklyChallengeCatalogSO.Instance;
             return catalog != null
                 ? catalog.DayKeyFor(DateTime.UtcNow)
-                : DateTime.UtcNow.Date.ToString("yyyy-MM-dd");
+                : DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
 
         // ── Cloud ──────────────────────────────────────────────────────────────
@@ -498,13 +514,13 @@ namespace CosmicShore.Core
         {
             // The mode reached its own end condition first (target hit, race over). Record what
             // the player actually achieved.
-            if (_attemptRunning)
+            if (_attemptRunning && IsWeeklyRun)
                 FinishAttemptAtEnd();
         }
 
         void HandleGameEnded()
         {
-            if (_attemptRunning || (_attemptArmed && !_attemptFinished))
+            if (IsWeeklyRun && (_attemptRunning || (_attemptArmed && !_attemptFinished)))
                 FinishAttemptAtEnd();
 
             ClearAttempt();
@@ -614,7 +630,8 @@ namespace CosmicShore.Core
                     ? WeeklyChallengeCatalogSO.Instance.RegionalLeaderboardId(region)
                     : null,
                 () => FriendIdSource?.Invoke(),
-                ResolveLocalAvatarId);
+                ResolveLocalAvatarId,
+                ResolveLeaderboardPeriodKey);
 
         /// <summary>
         /// Where the Friends scope gets its player ids. <b>Published, not looked up</b> — this
@@ -639,6 +656,27 @@ namespace CosmicShore.Core
         /// </summary>
         int ResolveLocalAvatarId() =>
             _gameData != null ? _gameData.LocalPlayerAvatarId : WeeklyChallengeRanking.NoAvatar;
+
+        /// <summary>
+        /// The period the leaderboard is ranking — stamped into every submitted score and used to
+        /// reject other weeks' rows on the way back.
+        ///
+        /// <para><b>The DRAW key, deliberately not <see cref="WeeklyChallenge.PeriodKey"/>.</b>
+        /// That field is the RECORD key, which carries
+        /// <c>WeeklyChallengeCatalogSO.attemptResetToken</c> — and bumping the token re-issues the
+        /// SAME challenge to hand an attempt back. Stamping the record key would make that bump
+        /// orphan every score already submitted this week: the board would read as empty and the
+        /// not-resetting error would fire on a board that is perfectly healthy. The draw key is the
+        /// one that answers "which challenge is being ranked", which is the question a row has to
+        /// agree with.</para>
+        ///
+        /// <para>Read live off the catalog rather than off <see cref="ThisWeek"/> so a week that
+        /// rolls over while a panel is open is picked up by the next fetch.</para>
+        /// </summary>
+        static string ResolveLeaderboardPeriodKey() =>
+            WeeklyChallengeCatalogSO.Instance != null
+                ? WeeklyChallengeCatalogSO.Instance.PeriodKeyFor(DateTime.UtcNow)
+                : null;
 
         void SubmitLeaderboardTime(float seconds)
         {

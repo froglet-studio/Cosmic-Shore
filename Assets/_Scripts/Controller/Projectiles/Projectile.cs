@@ -8,6 +8,7 @@ using Reflex.Attributes;
 using CosmicShore.Gameplay;
 using CosmicShore.Utility;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 namespace CosmicShore.Gameplay
 {
     public class Projectile : MonoBehaviour
@@ -176,6 +177,49 @@ namespace CosmicShore.Gameplay
                  "escape is not. Raise this OR shorten the blast to catch faster targets.")]
         [SerializeField, Min(0f)] private float warheadBlastRadiusMultiplier = 0f;
 
+        [Header("Flight Prism Trail")]
+        [Tooltip("Pooled-prism spawn channel (EventOnSpawnPrismAndReturn) - the SAME asset the " +
+                 "vessel trail and every boost ring use. Empty (every round but the Sparrow's " +
+                 "heavy skyburst) = this round can lay nothing, whatever a shot asks for.")]
+        [SerializeField] private PrismEventChannelWithReturnSO prismTrailChannel;
+
+        [Tooltip("World units between prisms laid along the flight. 0 = no trail.\n\n" +
+                 "This is a DISTANCE, not a period: a round's speed varies with SPACE, with the " +
+                 "vessel's inherited velocity and with the cosine falloff of its own flight, so " +
+                 "a per-second lay would space the ribbon differently on every shot.")]
+        [SerializeField, Min(0f)] private float prismTrailSpacing = 0f;
+
+        [Tooltip("The size of ONE prism in that trail. Small on purpose - the trail is a line a " +
+                 "rocket drew, not a second vessel trail; the Sparrow's own trail prism is " +
+                 "(2, 2, 5) and this reads as a thinner, shorter version of it.")]
+        [SerializeField] private Vector3 prismTrailScale = new Vector3(1f, 1f, 3f);
+
+        [Tooltip("HARD CAP on prisms laid by one flight - the COLLIDER BUDGET line, and the " +
+                 "number to quote when asked what a missile costs the arena.\n\n" +
+                 "Spacing alone does not bound the count, because the count is range/spacing " +
+                 "and RANGE is derived: speed x 2T/pi, where both terms are authored per shot " +
+                 "and per variant. At the shipped 240 u/s and 3 s that is 458 u = 15 prisms, so " +
+                 "the cap is headroom rather than a limiter - and it is what keeps a future " +
+                 "speed or lifetime retune from silently multiplying the budget.")]
+        [SerializeField, Min(0)] private int prismTrailMaxPrisms = 24;
+
+        [Tooltip("What the laid prisms ARE. Plain is ordinary conserved mass in the shooter's " +
+                 "domain - grazeable by fauna, stealable, destroyable. Anything else is a " +
+                 "balance decision: Danger bites its own pilot (locked law) and the shield " +
+                 "tiers make the trail food the ecology can never remove.")]
+        [SerializeField] private PrismKind prismTrailKind = PrismKind.Plain;
+
+        [Tooltip("Seconds a freshly-laid trail prism is immune to EVERY projectile, using the " +
+                 "same Prism.ProjectileImmuneUntil window the turret stance's placed prisms use " +
+                 "(\"a spray does not erase its own freshest output\").\n\n" +
+                 "It exists for the SECOND rocket: a bay that holds two heavy missiles fires " +
+                 "them down nearly the same line, and without it rocket 2 detonates on rocket " +
+                 "1's ribbon a few units out of the bay. The round's own contact with its own " +
+                 "ribbon is handled separately and PERMANENTLY, by trail identity - a window " +
+                 "cannot answer that, because a round that curls back should still not blow up " +
+                 "on mass it laid itself.")]
+        [SerializeField, Min(0f)] private float prismTrailImmunitySeconds = 1f;
+
         [Header("Data Containers")]
         [SerializeField] private ThemeManagerDataContainerSO _themeManagerData;
 
@@ -199,8 +243,13 @@ namespace CosmicShore.Gameplay
         /// on a round with no warhead. See the serialized field.</summary>
         public AOEExplosion WarheadBlast => warheadBlast;
 
-        /// <summary>The warhead's radius as a multiple of <see cref="HitRadiusWorld"/>.</summary>
-        public float WarheadBlastRadiusMultiplier => warheadBlastRadiusMultiplier;
+        /// <summary>
+        /// The warhead's radius as a multiple of <see cref="HitRadiusWorld"/> — zero when this
+        /// flight is not carrying one, which is what makes the detonator need no new condition:
+        /// it already refuses to spawn a warhead at a non-positive radius.
+        /// </summary>
+        public float WarheadBlastRadiusMultiplier =>
+            Payload.ArmWarhead ? warheadBlastRadiusMultiplier : 0f;
 
         /// <summary>
         /// True once this flight has committed to a detonation. Per-FLIGHT — cleared by
@@ -241,6 +290,50 @@ namespace CosmicShore.Gameplay
         /// Per-shot: the CHARGE level-5 'Domain-Safe Skybursts' upgrade — direct-hit
         /// damage spares prisms of the shooter's own domain. Snapshot at fire time.
         public bool SpareOwnDomain { get; private set; }
+
+        /// <summary>
+        /// Per-flight: the round CRUISES - it flies at its launch velocity for as long as it is
+        /// alive, with no <c>cos(pi t / 2T)</c> ease-out and no lifetime, so its range is
+        /// unbounded. It ends only when its owner stops it (<see cref="Freeze"/>) or retires it
+        /// (<see cref="ReturnToFactory"/>), or when something else ends the flight (a proximity
+        /// fuze, a stopping impact). The Grizzly trigger bomb is the one user: it flies until the
+        /// trigger or another vessel stops it, and goes off only on the trigger.
+        /// Read every frame by the move loop and cleared by <see cref="Initialize"/>, so set it
+        /// AFTER the gun fires - the loop's first step runs inside the fire call, and a cruise
+        /// step and an eased step are identical there (<c>cos 0 = 1</c>).
+        /// </summary>
+        public bool Cruises { get; set; }
+
+        /// <summary>
+        /// Raised for every HULL this flight touches - the shooter's own included: the domain
+        /// rule in <c>ProjectileImpactor</c> decides what the round's EFFECTS may hit, not what a
+        /// listener may hear about, so a listener filters for itself. Fired before the effects
+        /// run, once per hull per dispatch. Per-FLIGHT, cleared by <see cref="Initialize"/>.
+        /// A listener may <see cref="Freeze"/> the round from inside the handler: the sweep then
+        /// leaves it at the contact point rather than at the end of the frame's step.
+        /// </summary>
+        public event Action<Projectile, VesselImpactor> VesselStruck;
+
+        internal void RaiseVesselStruck(VesselImpactor vessel) => VesselStruck?.Invoke(this, vessel);
+
+        /// <summary>
+        /// What THIS flight is carrying. Reset to <see cref="ProjectilePayload.Default"/> by
+        /// <see cref="Initialize"/>, so a pooled reissue can never inherit the previous shot's
+        /// payload and a caller that says nothing gets the prefab's own authoring.
+        /// </summary>
+        public ProjectilePayload Payload { get; private set; } = ProjectilePayload.Default;
+
+        /// <summary>Hands this flight its payload set. Called by the gun at fire time, after
+        /// <see cref="Initialize"/> and before launch.</summary>
+        public void SetPayload(in ProjectilePayload payload) => Payload = payload;
+
+        /// <summary>
+        /// The fuze radius this flight actually carries, as a multiple of
+        /// <see cref="HitRadiusWorld"/>. Zero when the flight is not carrying its warhead: the
+        /// fuze and the blast it triggers are ONE weapon, so disarming collapses both here
+        /// rather than at each of the three places that read the fuze.
+        /// </summary>
+        float FuzeRadiusMultiplier => Payload.ArmWarhead ? proximityFuzeRadiusMultiplier : 0f;
 
         /// Per-shot: this projectile is a PART of a pooled host object (the Sparrow's
         /// turret prism carries one), not an instance of the projectile pool. Its
@@ -354,12 +447,27 @@ namespace CosmicShore.Gameplay
             // Proximity collider-LOD: a projectile in flight is a focus, so the prism
             // colliders along its path (including distant structures it was fired at)
             // are awake by the time it arrives. Unregistered on pool return.
-            PrismColliderLodManager.RegisterFocus(transform);
+            //
+            // ONLY a round that meets prisms through PhysX needs that. A SWEPT round reads
+            // prisms out of PrismSpatialIndex (SweepPrismsAlong) and its trigger's prism case is
+            // suppressed (ProjectileImpactor), so a prism collider near it does nothing for it -
+            // while every focus is paid for by the LOD manager PER PRISM (the cull drain's
+            // re-validation, NotifyPrismActivated and the Burst classification all loop the
+            // foci). The Sparrow's full-auto keeps ~60 rounds in the air and the Brittle Star's
+            // five guns up to ~2000 (its pool prewarms 1400), which turned the focus list - meant
+            // for the handful of vessels - into the largest term of the LOD cost the moment
+            // either gun was held.
+            if (NeedsPrismColliders) PrismColliderLodManager.RegisterFocus(transform);
         }
+
+        /// <summary>True when this round meets prisms through their PhysX colliders and so must
+        /// keep the collider-LOD bubble awake around itself (see OnEnable).</summary>
+        bool NeedsPrismColliders => !sweptPrismDetection;
 
         private void OnDisable()
         {
-            PrismColliderLodManager.UnregisterFocus(transform);
+            if (NeedsPrismColliders) PrismColliderLodManager.UnregisterFocus(transform);
+            ProjectileSweepBatch.Remove(this);
 
             // A pooled round is reissued to a different pilot at a different MASS level, so it
             // must not carry the last flight's shell back out with it. LaunchProjectile decides
@@ -458,6 +566,20 @@ namespace CosmicShore.Gameplay
             SetSpikeOpacity(0.5f);
         }
 
+        Renderer[] _domainRenderers;
+
+        /// <summary>
+        /// Every renderer of this round that is authored with the domain placeholder (the base set's ship material)
+        /// wears the firing domain's ship material, per flight like the spike's paint (a pooled round changes hands).
+        /// </summary>
+        void PaintDomainPlaceholders()
+        {
+            if (_themeManagerData == null) return;
+            _domainRenderers ??= GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < _domainRenderers.Length; i++)
+                _themeManagerData.PaintDomainPlaceholders(_domainRenderers[i], OwnDomain);
+        }
+
         /// <summary>Per-instance opacity via MPB — never <c>renderer.material</c>.</summary>
         internal void SetSpikeOpacity(float opacity)
         {
@@ -487,10 +609,13 @@ namespace CosmicShore.Gameplay
             StopOnFirstPrismImpact = stopOnFirstPrismImpact;
             SpareOwnDomain = spareOwnDomain;
             IsCarriedByHost = carriedByHost;
+            Cruises = false;
+            _frozen = false;
 
             // Per-flight: a pooled reissue must not inherit the previous shooter's
             // end-of-flight handler, and the once-only latches must re-arm.
             FlightEnded = null;
+            VesselStruck = null;
             _flightEndRaised = false;
             IsDetonating = false;
 
@@ -498,6 +623,14 @@ namespace CosmicShore.Gameplay
             // the un-grown default rather than whoever fired this instance last.
             _flightGrowthFactor = 1f;
             _intendedWorldScale = Vector3.zero;
+
+            // Per-flight payload. A pooled reissue must not inherit the previous shot's
+            // warhead, its cairn, or a half-laid prism trail: a base rocket handed a heavy
+            // rocket's instance would arrive carrying a fuze nobody armed.
+            Payload = ProjectilePayload.Default;
+            _prismTrail = null;
+            _prismTrailLaid = 0;
+            _sinceLastTrailPrism = 0f;
 
             // Per-flight chain state. Without these two an instance recycled out of the pool
             // would carry the previous cascade's remaining depth (deepening the chain for
@@ -575,7 +708,15 @@ namespace CosmicShore.Gameplay
         ///     cases; once the window closes the prism is ordinary friendly-fire mass.
         /// </summary>
         public bool DisallowImpactOnPrism(Prism prism) =>
-            (!friendlyFire && prism.Domain == OwnDomain) || Time.time < prism.ProjectileImmuneUntil;
+            (!friendlyFire && prism.Domain == OwnDomain)
+            || Time.time < prism.ProjectileImmuneUntil
+            // A round never detonates on the ribbon IT laid. An IDENTITY test, not a window:
+            // the mass is directly behind the round and inside its own hit sphere on the very
+            // frame it appears, and a round that curls back onto its own line should still
+            // pass through. Pool reuse clears trail membership (Prism.ResetState) and every
+            // layer re-stamps its own, so "is this prism still in the ribbon I laid" is exactly
+            // what this asks - the same identity test the Urchin's track teardown uses.
+            || (_prismTrail != null && prism.Trail == _prismTrail);
         public bool DisallowImpactOnVessel(Domains vesselDomain) => vesselDomain == OwnDomain;
         #endregion
 
@@ -590,6 +731,7 @@ namespace CosmicShore.Gameplay
             }
 
             FlightGeneration++;
+            _frozen = false;   // a new flight is never frozen, whatever the last one ended as
             if (audioSystem)
                 audioSystem.PlayGameplaySFX(GameplaySFXCategory.ProjectileLaunch, transform.position);
             ProjectileTime = projectileTime;
@@ -614,6 +756,7 @@ namespace CosmicShore.Gameplay
                 _detachedThisFlight = true;
                 ApplySpikeAppearance();
             }
+            PaintDomainPlaceholders();
 
             Stop(); // Stop any running movement before starting a new one
 
@@ -625,6 +768,7 @@ namespace CosmicShore.Gameplay
             // After every scale/parent change above — the carried turret collider is sized
             // per shot, so this cannot be cached at Awake.
             if (sweptPrismDetection) CacheSweepRadius();
+            else _memberSweepRadius = MeasureHitRadius();
 
             // The growth baseline is whatever this shot actually launched at (the gun applies
             // projectileScale, the turret sizes its carried collider per shot), never the
@@ -713,6 +857,18 @@ namespace CosmicShore.Gameplay
         bool _embedded;
 
         /// <summary>
+        /// The sweep loops' one exit test. A FROZEN round (<see cref="Freeze"/>, possibly from
+        /// inside a <see cref="VesselStruck"/> handler mid-sweep) has stopped too, and must stay at
+        /// the point it was stopped rather than step on to the segment's end. An EMBEDDED round
+        /// has stopped where it struck but has not raised <c>FlightEnded</c> yet (<see cref="EmbedAndRetire"/> defers that by the
+        /// dwell), so <c>_flightEndRaised</c> alone let a spike that had visibly stopped keep
+        /// dispatching the rest of that frame's hits - stealing and chain-firing from inside the
+        /// prism it stuck in - then step on to the segment's end and run the fuze test
+        /// (URCHIN_BACKLOG U4).
+        /// </summary>
+        bool FlightHalted => _flightEndRaised || _embedded || _frozen;
+
+        /// <summary>
         /// Halts this round where it struck and leaves it standing in the prism for
         /// <paramref name="dwellSeconds"/>, then fades it out and returns it to the pool.
         /// This is the modern <c>TrailBlockImpactEffects.Stop</c> — the Urchin spike sticking
@@ -785,19 +941,41 @@ namespace CosmicShore.Gameplay
 
         #endregion
 
+        // The per-frame flight step, split into its named parts so a Profiler capture can say
+        // which one a heavy gunfight is paying for (PERFORMANCE_OPTIMIZATION.md §1, S5). The
+        // step itself runs as a UniTask continuation, which the Profiler otherwise reports only
+        // as the self time of UniTaskLoopRunnerPreLateUpdate.
+        static readonly Unity.Profiling.ProfilerMarker s_GrowthMarker = new("Projectile.Growth");
+        static readonly Unity.Profiling.ProfilerMarker s_SweepVesselsMarker = new("Projectile.SweepVessels");
+        static readonly Unity.Profiling.ProfilerMarker s_SweepPrismsMarker = new("Projectile.SweepPrisms");
+        static readonly Unity.Profiling.ProfilerMarker s_FuzeMarker = new("Projectile.Fuze");
+
         private async UniTaskVoid MoveProjectileAsync(float projectileTime, CancellationToken token)
         {
             float elapsedTime = 0f;
             var t = transform; // cache
             var useSpike = spike && meshRenderer;
             bool fuzed = false;
+            int generation = FlightGeneration;
+            bool batched = sweptPrismDetection || sweptVesselDetection;
 
             try
             {
-                while (elapsedTime < projectileTime && !token.IsCancellationRequested)
+                // A CRUISING round (Cruises) has no lifetime and no ease-out: it holds its
+                // launch velocity until its owner freezes or retires it. Read per frame, because
+                // the owner sets it after the first step has already run inside the fire call.
+                while ((Cruises || elapsedTime < projectileTime) && !token.IsCancellationRequested)
                 {
                     float deltaTime = Time.deltaTime;
-                    float factor = Mathf.Cos(elapsedTime * Mathf.PI / (2f * projectileTime));
+                    float factor = Cruises ? 1f : Mathf.Cos(elapsedTime * Mathf.PI / (2f * projectileTime));
+
+                    // The batched broad phase (ProjectileSweepBatch): join it, and if this is the frame's first
+                    // swept step, build it for every round in flight - before any of them moves.
+                    if (batched)
+                    {
+                        ProjectileSweepBatch.Add(this);
+                        ProjectileSweepBatch.EnsureBuilt();
+                    }
 
                     // Grow BEFORE the step is swept, so this frame's hit volume is the size the
                     // round has actually reached rather than the one it left the muzzle at.
@@ -805,10 +983,18 @@ namespace CosmicShore.Gameplay
                     // change again, and re-writing that transform every frame for the rest of
                     // the flight would dirty its hierarchy for nothing.
                     if (_flightGrowthFactor != 1f && !_flightGrowthSettled)
-                        ApplyFlightGrowth(elapsedTime / projectileTime);
+                    {
+                        using (s_GrowthMarker.Auto())
+                            ApplyFlightGrowth(Mathf.Min(1f, elapsedTime / projectileTime));
+                    }
 
                     Vector3 sweepFrom = t.position;
                     t.position += Velocity * (deltaTime * factor);
+
+                    // The prism trail. Laid off the DISTANCE actually covered by this step, so
+                    // the ribbon's spacing is the authored one whatever the round's speed, its
+                    // SPACE level or the cosine falloff of its own flight are doing.
+                    LayFlightTrail(sweepFrom, t.position);
 
                     // Vessels FIRST: a round that would have struck a hull mid-step must not
                     // be consumed by a prism it reached later along the same segment. The two
@@ -817,27 +1003,56 @@ namespace CosmicShore.Gameplay
                     // them would mean putting one of those populations in the other's store.
                     if (sweptVesselDetection)
                     {
-                        SweepVesselsAlong(sweepFrom, t.position);
-                        if (_flightEndRaised) return;
+                        using (s_SweepVesselsMarker.Auto())
+                            SweepVesselsAlong(sweepFrom, t.position);
+                        // FlightHalted, not _flightEndRaised: it also covers _embedded, so a
+                        // projectile that lodged mid-sweep stops sweeping too.
+                        if (FlightHalted) return;
+                    }
+
+                    if (!sweptPrismDetection && HasVirtualPrisms())
+                    {
+                        // a trigger round reaches every PRISM with a GameObject through PhysX; a VIRTUAL entry (a
+                        // creature that is only data, Docs/SWARM_FAUNA.md §19) has no collider, so the index's own
+                        // virtual entries are swept for (and join the same dispatch) explicitly
+                        SweepPrismsAlong(sweepFrom, t.position, virtualOnly: true);
+                        if (FlightHalted) return;
                     }
 
                     if (sweptPrismDetection)
                     {
-                        SweepPrismsAlong(sweepFrom, t.position);
+                        using (s_SweepPrismsMarker.Auto())
+                            SweepPrismsAlong(sweepFrom, t.position);
 
                         // A stopping impact has already run the whole end-of-flight path
                         // (RaiseFlightEnded + ReturnToFactory). Returning rather than
                         // breaking is deliberate: the loop's tail would otherwise fire the
                         // end effects a second time on an instance already back in the pool.
-                        if (_flightEndRaised)
+                        // An embedded round has stopped too, and owns its own retirement.
+                        if (FlightHalted)
                             return;
                     }
 
-                    // The PROXIMITY FUZE. Checked after the step so it reads the position the
-                    // round actually reached this frame, and after the swept prism dispatch so a
-                    // direct hit - which ends the flight from inside that call - always wins.
-                    if (proximityFuzeRadiusMultiplier > 0f && !IsDetonating
-                        && ProximityFuzeTripped(t.position))
+                    // LIT: the sphere this round would detonate inside, drawn on the mass it
+                    // covers in the shooter's domain colour, so a warhead's threat volume is
+                    // something the arena can READ rather than something only the shooter knows.
+                    // Published from inside the flight loop off the same radius the fuze itself
+                    // tests, so the light and the trigger are one number - a fuze that armed at a
+                    // radius the light did not draw would be worse than no light. The bank fades
+                    // it out by itself when the round is retired or detonates.
+                    bool fuzeTripped;
+                    using (s_FuzeMarker.Auto())
+                    {
+                        PublishFuzeLit(t.position);
+
+                        // The PROXIMITY FUZE. Checked after the step so it reads the position the
+                        // round actually reached this frame, and after the swept prism dispatch so a
+                        // direct hit - which ends the flight from inside that call - always wins.
+                        fuzeTripped = FuzeRadiusMultiplier > 0f && !IsDetonating
+                            && ProximityFuzeTripped(t.position);
+                    }
+
+                    if (fuzeTripped)
                     {
                         // The round stops here, and its DIRECT-hit collider goes with it: the
                         // detonation's return delay leaves this object parked and live for a
@@ -877,7 +1092,77 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogError($"[Projectile] Move loop error: {ex}");
             }
+            finally
+            {
+                // Only THIS flight's registration: a relaunch has already bumped the generation and joined
+                // the batch again, and this (cancelled) loop must not take that away.
+                if (batched && generation == FlightGeneration) ProjectileSweepBatch.Remove(this);
+            }
         }
+
+        #region Flight prism trail
+
+        // ONE Trail per flight, created lazily at the first prism. It is what makes the ribbon a
+        // 1D PRISMSCAPE rather than a line of loose Singletons - the dimension the topology
+        // ladder reads, and the membership stamp rule 30's identity test needs. Cleared per
+        // flight in Initialize, so a pooled reissue starts a new ribbon rather than extending
+        // whoever fired this instance last.
+        Trail _prismTrail;
+        int _prismTrailLaid;
+        float _sinceLastTrailPrism;
+
+        /// <summary>
+        /// Lays this step's share of the round's prism trail.
+        ///
+        /// <para><b>It is CONSERVED MASS, placed by an active force.</b> Nothing here removes a
+        /// prism, and nothing ages one out: once laid, a trail prism is ordinary mass in the
+        /// shooter's domain that the food web grazes, a rival steals, and any weapon destroys —
+        /// which is also what returns it to the pool. There is no teardown for the same reason a
+        /// vessel's own trail has none.</para>
+        ///
+        /// <para><b>Per-peer, like the flight that lays it.</b> A projectile is a local,
+        /// unreplicated object simulated on every peer off a replicated press at a replicated
+        /// pose, exactly as a vessel's trail is laid locally off replicated motion. The ribbon
+        /// therefore agrees across peers to the same extent the flight does, and needs no
+        /// networking of its own.</para>
+        ///
+        /// <para>The CAP is the collider-budget statement and is checked before the spacing: a
+        /// round's range is a function of its SPACE level, so spacing alone bounds nothing.</para>
+        /// </summary>
+        void LayFlightTrail(Vector3 from, Vector3 to)
+        {
+            if (!Payload.LayPrismTrail) return;
+            if (prismTrailSpacing <= 0f || !prismTrailChannel) return;
+            if (_prismTrailLaid >= prismTrailMaxPrisms) return;
+
+            _sinceLastTrailPrism += Vector3.Distance(from, to);
+            if (_sinceLastTrailPrism < prismTrailSpacing) return;
+            _sinceLastTrailPrism = 0f;
+
+            // Aim the prism down the round's own flight so the ribbon reads as a line the rocket
+            // drew. A round is never stationary in this loop, but guard anyway: SafeLookRotation
+            // refuses a zero direction rather than inventing a pose.
+            if (!SafeLookRotation.TryGet(Velocity, out var rotation, this, logError: false))
+                rotation = transform.rotation;
+
+            _prismTrail ??= new Trail();
+
+            var playerName = VesselStatus?.Player != null ? VesselStatus.PlayerName : null;
+
+            var laid = BoostRingBuilder.LayOne(
+                prismTrailChannel, to, rotation, prismTrailScale, prismTrailKind,
+                OwnDomain, playerName, $"{playerName}::missiletrail::{GetInstanceID()}::{_prismTrailLaid}",
+                _prismTrail);
+
+            if (!laid) return;   // pool exhausted - lay the next one at the next interval
+
+            if (prismTrailImmunitySeconds > 0f)
+                laid.ProjectileImmuneUntil = Time.time + prismTrailImmunitySeconds;
+
+            _prismTrailLaid++;
+        }
+
+        #endregion
 
         #region Swept contact detection
         //
@@ -909,7 +1194,11 @@ namespace CosmicShore.Gameplay
         {
             public readonly float T;                 // parameter along this frame's segment
             public readonly ImpactorBase Impactor;
-            public SweepHit(float t, ImpactorBase impactor) { T = t; Impactor = impactor; }
+            /// <summary>A VIRTUAL index entry (Docs/SWARM_FAUNA.md §19), or -1. Its impactor is null until its turn in
+            /// the nearest-first dispatch, when the index materialises it into a real prism.</summary>
+            public readonly int VirtualId;
+            public SweepHit(float t, ImpactorBase impactor) { T = t; Impactor = impactor; VirtualId = -1; }
+            public SweepHit(float t, int virtualId) { T = t; Impactor = null; VirtualId = virtualId; }
         }
 
         // Shared scratch, RENTED BY DEPTH. The sweep is main-thread but it is NOT
@@ -931,12 +1220,21 @@ namespace CosmicShore.Gameplay
             {
                 s_candidatePool.Add(new List<Prism>(64));
                 s_hitPool.Add(new List<SweepHit>(16));
+                s_virtualPool.Add(new List<int>(8));
             }
             return (s_candidatePool[depth], s_hitPool[depth]);
         }
+        // rented by depth with the other two, for the same re-entrancy reason
+        static readonly List<List<int>> s_virtualPool = new();
         static readonly Comparison<SweepHit> s_nearestFirst = (x, y) => x.T.CompareTo(y.T);
 
         float _sweepRadius = 0.5f;
+
+        static bool HasVirtualPrisms()
+        {
+            var index = PrismSpatialIndex.Instance;
+            return index && index.IsAvailable && index.VirtualCount > 0;
+        }
 
         // ---- in-flight growth (MASS) ----
         float _flightGrowthFactor = 1f;
@@ -1263,6 +1561,28 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Publish this round's armed fuze volume as a LIT sphere. A no-op on every round in the
+        /// game but the skyburst: <c>proximityFuzeRadiusMultiplier</c> is 0 elsewhere, so there
+        /// is no fuze to draw and nothing is published.
+        ///
+        /// The radius is <see cref="HitRadiusWorld"/> x the fuze multiplier - the exact expression
+        /// <see cref="ProximityFuzeTripped"/> tests - which means it GROWS with MASS along with
+        /// the round it belongs to, and a round still leaving the bay draws the small volume it
+        /// actually has.
+        /// </summary>
+        void PublishFuzeLit(Vector3 position)
+        {
+            float radius = HitRadiusWorld * FuzeRadiusMultiplier;
+            if (radius <= 0f || IsDetonating) return;
+
+            // Domains.Blue for an unrostered round (the anonymous-explosion case) rather than a
+            // guessed team: PrismLit.DomainTint answers white for the sentinel, which reads as a
+            // neutral threat rather than as somebody else's.
+            var domain = VesselStatus?.Player != null ? VesselStatus.Domain : Domains.Blue;
+            PrismLit.PublishLight(GetInstanceID(), LitVolume.Sphere(position, radius), 1f, domain);
+        }
+
+        /// <summary>
         /// Is there anything within the fuze radius worth detonating on?
         ///
         /// <para>An explicit overlap rather than a second trigger collider, for three reasons.
@@ -1281,7 +1601,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         bool ProximityFuzeTripped(Vector3 position)
         {
-            float radius = HitRadiusWorld * proximityFuzeRadiusMultiplier;
+            float radius = HitRadiusWorld * FuzeRadiusMultiplier;
             if (radius <= 0f) return false;
 
             // A VESSEL - identified the way every other impact path identifies one, through the
@@ -1548,24 +1868,95 @@ namespace CosmicShore.Gameplay
         /// A SphereCollider takes the LARGEST lossy-scale component — the same rule that once
         /// turned a 0.3 radius on a ×20-stretched tracer into a 6.0 world radius.
         /// </summary>
-        void CacheSweepRadius()
+        void CacheSweepRadius() => _sweepRadius = MeasureHitRadius();
+
+        #region Batched broad phase (ProjectileSweepBatch)
+
+        /// <summary>This round's place in <see cref="ProjectileSweepBatch"/>; -1 when not in it.</summary>
+        internal int SweepBatchSlot = -1;
+
+        // This frame's batched answer, valid only for the step it was taken for (see BatchClear).
+        int _batchFrame = -1;
+        int _batchStamp;
+        Vector3 _batchFrom;
+        Vector3 _batchVelocity;
+        float _batchVesselRadius;
+        float _batchPrismRadius;
+        bool _batchVesselsClear;
+        bool _batchPrismsClear;
+
+        /// <summary>The most this flight's sweep radius can reach: in-flight growth moves it between the launch
+        /// radius and launch x growth factor (<see cref="RoundGrowthRamp"/>), never past either end.</summary>
+        internal float MaxSweepRadius =>
+            Mathf.Max(_sweepRadius, _launchSweepRadius * Mathf.Max(1f, _flightGrowthFactor));
+
+        /// <summary>
+        /// The capsule this frame's step can at most cover: from here to <c>here + Velocity * dt</c> (the real step is
+        /// that times the flight's cosine factor, in (0, 1]), at the largest radius the sweeps can use. The prism
+        /// radius carries <see cref="SweepCandidateExtent"/>, as <see cref="SweepPrismsAlong"/> asks the index with it.
+        /// </summary>
+        internal void SweepEnvelope(float dt, out Vector3 from, out Vector3 to, out float vesselRadius, out float prismRadius)
+        {
+            from = transform.position;
+            to = from + Velocity * dt;
+            vesselRadius = MaxSweepRadius + BatchRadiusSlack;
+            prismRadius = vesselRadius + SweepCandidateExtent;
+            _batchFrom = from;
+            _batchVelocity = Velocity;
+            _batchVesselRadius = vesselRadius;
+            _batchPrismRadius = prismRadius;
+        }
+
+        // Float slack so the batched capsule strictly contains the real one (bucket edges, rounding).
+        const float BatchRadiusSlack = 0.01f;
+
+        internal void StampSweepBatch(int frame, int indexStamp, bool vesselsClear, bool prismsClear)
+        {
+            _batchFrame = frame;
+            _batchStamp = indexStamp;
+            _batchVesselsClear = vesselsClear;
+            _batchPrismsClear = prismsClear;
+        }
+
+        /// <summary>
+        /// True only when this frame's batch said the step from <paramref name="from"/> touches nothing of that kind
+        /// AND the step is still the one it was asked about: same frame, same start, same velocity, a radius it
+        /// covered, and (prisms) no index write since. Anything else answers false and the caller queries as before.
+        /// </summary>
+        bool BatchClear(Vector3 from, bool prisms)
+        {
+            if (_batchFrame != Time.frameCount) return false;
+            if (from != _batchFrom || Velocity != _batchVelocity) return false;
+            if (!prisms) return _batchVesselsClear && _sweepRadius <= _batchVesselRadius;
+            if (!_batchPrismsClear || _sweepRadius + SweepCandidateExtent > _batchPrismRadius) return false;
+            var index = PrismSpatialIndex.Instance;
+            return index && index.WriteStamp == _batchStamp;
+        }
+
+        #endregion
+
+        float MeasureHitRadius()
         {
             if (_rootCollider is SphereCollider sphere)
             {
                 Vector3 s = _rootCollider.transform.lossyScale;
-                _sweepRadius = sphere.radius *
+                return sphere.radius *
                     Mathf.Max(Mathf.Abs(s.x), Mathf.Max(Mathf.Abs(s.y), Mathf.Abs(s.z)));
-                return;
             }
 
             // Non-sphere colliders: the smallest half-extent is the conservative read (a long
             // dart's AABB diagonal would massively overstate its cross-section). Swept
             // detection is opt-in and every current user is a sphere.
-            _sweepRadius = _rootCollider
+            return _rootCollider
                 ? Mathf.Min(_rootCollider.bounds.extents.x,
                     Mathf.Min(_rootCollider.bounds.extents.y, _rootCollider.bounds.extents.z))
                 : 0.5f;
         }
+
+        // The hit radius a NON-swept round tests VIRTUAL index entries with (its trigger reaches prisms with a
+        // GameObject; a virtual entry has no collider, so it is swept for explicitly - Docs/SWARM_FAUNA.md §19).
+        // Measured at launch.
+        float _memberSweepRadius = 0.5f;
 
         /// <summary>
         /// Tests the segment this projectile crossed THIS FRAME for prism contact and
@@ -1578,7 +1969,7 @@ namespace CosmicShore.Gameplay
         /// its prism "wherever the bullet would be destroyed" — sees where the shot actually
         /// met the prism, not where the frame's step happened to end.
         /// </summary>
-        void SweepPrismsAlong(Vector3 from, Vector3 to)
+        void SweepPrismsAlong(Vector3 from, Vector3 to, bool virtualOnly = false)
         {
             if (!projectileImpactor) return;
 
@@ -1589,14 +1980,34 @@ namespace CosmicShore.Gameplay
             try
             {
             var (s_sweepCandidates, s_sweepHits) = RentSweepBuffers(depth);
+            var virtuals = s_virtualPool[depth];
+            float radius = virtualOnly ? _memberSweepRadius : _sweepRadius;
 
-            if (index.QuerySegment(from, to, _sweepRadius + SweepCandidateExtent, s_sweepCandidates) == 0)
+            s_sweepCandidates.Clear();
+            if (!virtualOnly && !BatchClear(from, prisms: true))
+                index.QuerySegment(from, to, _sweepRadius + SweepCandidateExtent, s_sweepCandidates);
+
+            // VIRTUAL entries (Docs/SWARM_FAUNA.md §19) - QuerySegment returns only prisms with a GameObject - on the
+            // same segment with the same allowance, refined below by the same bounding-sphere contact a prism gets.
+            virtuals.Clear();
+            if (index.VirtualCount > 0)
+                index.QuerySegmentVirtualIds(from, to, radius + SweepCandidateExtent, virtuals);
+
+            if (s_sweepCandidates.Count == 0 && virtuals.Count == 0)
                 return;
 
             Vector3 ab = to - from;
             float abLenSq = ab.sqrMagnitude;
 
             s_sweepHits.Clear();
+            for (int i = 0; i < virtuals.Count; i++)
+            {
+                if (!index.TryGetVirtualEntry(virtuals[i], out var point, out _, out float bodyRadius)) continue;
+                float t = abLenSq > 1e-8f ? Mathf.Clamp01(Vector3.Dot(point - from, ab) / abLenSq) : 0f;
+                float contact = radius + bodyRadius;
+                if ((point - (from + ab * t)).sqrMagnitude > contact * contact) continue;
+                s_sweepHits.Add(new SweepHit(t, virtuals[i]));
+            }
             for (int i = 0; i < s_sweepCandidates.Count; i++)
             {
                 var prism = s_sweepCandidates[i];
@@ -1624,14 +2035,23 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < s_sweepHits.Count; i++)
             {
                 var hit = s_sweepHits[i];
-                if (!hit.Impactor) continue;
+                ImpactorBase impactor = hit.Impactor;
+                if (!impactor && hit.VirtualId >= 0)
+                {
+                    // the entry becomes a real prism at its turn (its owner materialises it; the index suspends the
+                    // entry), which this round's own prism effects then act on exactly as on any prism. A round's
+                    // handful of virtual hits is never deferred.
+                    var real = index.ResolvePrism(hit.VirtualId, materialise: true);
+                    if (real && !real.destroyed && real.TryGetComponent(out PrismImpactor bodyImpactor)) impactor = bodyImpactor;
+                }
+                if (!impactor) continue;
 
                 transform.position = from + ab * hit.T;
-                projectileImpactor.AcceptImpacteeFromSweep(hit.Impactor);
+                projectileImpactor.AcceptImpacteeFromSweep(impactor);
 
                 // A stopping impact ran the whole end-of-flight path from inside that call;
-                // the shot rests here.
-                if (_flightEndRaised) return;
+                // the shot rests here. So does one that EMBEDDED in this prism.
+                if (FlightHalted) return;
             }
 
             // Pierced everything it met — finish the frame's step.
@@ -1710,6 +2130,9 @@ namespace CosmicShore.Gameplay
             int vesselMask = ResolveLayerMaskOnce(ref s_sweepVesselMask, "Ships");
             if (vesselMask <= 0) return;
 
+            // The batched broad phase found no Ships collider anywhere along this frame's step envelope.
+            if (BatchClear(from, prisms: false)) return;
+
             int depth = s_vesselSweepDepth++;
             try
             {
@@ -1758,7 +2181,7 @@ namespace CosmicShore.Gameplay
 
                     // A vessel impact can end the flight (the skyburst detonates on its direct
                     // hit); the shot rests where it landed.
-                    if (_flightEndRaised) return;
+                    if (FlightHalted) return;
                 }
 
                 transform.position = to;
@@ -1776,5 +2199,21 @@ namespace CosmicShore.Gameplay
             _moveCts.Dispose();
             _moveCts = null;
         }
+
+        /// <summary>
+        /// Halts the projectile in place while keeping it alive, rendered, and detonatable
+        /// (the cancelled move loop skips FlightEnded / end effects / pool return).
+        /// Velocity is zeroed so a later FaceExitVelocity detonation cannot read stale motion.
+        /// Latched until the next <see cref="Initialize"/>, so a freeze issued from inside this
+        /// frame's sweep (a <see cref="VesselStruck"/> handler) halts the rest of that sweep too.
+        /// </summary>
+        public void Freeze()
+        {
+            _frozen = true;
+            Stop();
+            Velocity = Vector3.zero;
+        }
+
+        bool _frozen;
     }
 }

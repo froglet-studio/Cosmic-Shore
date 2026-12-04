@@ -5,7 +5,8 @@
 (`Docs/GAMECANVAS.md` § "Shared prefabs are single sources of truth").
 
 **Scope:** the **centre** is §1. The **left** is §2 — the goal stack, which
-replaced the ring cluster. The right volume/pause button is untouched.
+replaced the ring cluster. Between the two, in arena matches, the pilot-swap targets (§2.7).
+The right volume/pause button is untouched.
 
 ---
 
@@ -150,7 +151,7 @@ Two numbers that look arbitrary and are not:
 
 `RoundTime` was never a clock. **Every** turn monitor raises
 `onUpdateTurnMonitorDisplay` with the metric **REMAINING** — `WildlifeKillTurnMonitor`,
-`RampagePrismTurnMonitor`, `PeelTheCagePrismTurnMonitor`, `ScarabScrambleGoalTurnMonitor`,
+`RampagePrismTurnMonitor`, `CleavePrismTurnMonitor`, `ScarabScrambleGoalTurnMonitor`,
 `BroodRushWaveTurnMonitor`, `SalvoPrismTurnMonitor`, `CombatPointTurnMonitorBase`,
 `JoustCollisionTurnMonitor` and `NetworkCrystalCollisionTurnMonitor` all send
 `ScoringRule.Remaining(...).ToString()`. So BigCircle + three `JustRotate` rings + a
@@ -200,18 +201,11 @@ would render seconds as an objective count in **Cellular Duel multiplayer**, whi
 time monitor *and* a scoring rule with a target.
 
 So the monitor declares it: **`TurnMonitor.PublishesSecondsRemaining`** (virtual, false;
-`TimeBasedTurnMonitor` overrides it true). `MiniGameHUD` resolves the scene's monitors
-once — the same one-shot lookup `EnsureReadyButtonWiring` already makes for the
-controller, twice a turn rather than per frame — and passes the answer to
-`GoalStack.SetObjective`. The clock row then formats the seconds as `m:ss`, gets the
-`Time remaining` label and no glyph, and shows no target and no hairline.
-
-**It resolves ALL of the scene's monitors, not the first one it finds.** The first pass
-used `FindAnyObjectByType`, on the assumption that a scene has exactly one monitor. Friction
-has three (crystal target, clock, all-humans-eliminated), and whenever the arbitrary hit
-was the clock, the crystal count was formatted as a time. The objective channel is read as
-seconds only when EVERY monitor in the scene is a time monitor — the six clock-only scenes —
-so a scene with any count monitor keeps its count as the objective.
+`TimeBasedTurnMonitor` overrides it true). `MiniGameHUD` resolves the scene's monitor once
+— the same one-shot lookup `EnsureReadyButtonWiring` already makes for the controller,
+twice a turn rather than per frame — and passes the answer to `GoalStack.SetObjective`.
+The clock row then formats the seconds as `m:ss`, gets the `Time remaining` label and no
+glyph, and shows no target and no hairline.
 
 A payload that is a count the stack cannot NAME (config not yet synced, or a rule with no
 target) draws **nothing** — an unlabelled number under a borrowed label is the thing the
@@ -221,40 +215,20 @@ ring was retired for.
 
 `GameCanvas-SkimRace.prefab` is a hard **copy**, not a variant, so propagation is
 severed (`Docs/GAMECANVAS.md`) — and it is the one **12** domain scenes instance
-(SkimRace, Rampage, Crystal Capture, Dog Fight, Salvo, PeelTheCage, Bends, Joust, Scarab
+(SkimRace, Rampage, Crystal Capture, Dog Fight, Salvo, Cleave, Bends, Joust, Scarab
 Scramble, Astro League, Nucleus Rush, Wildlife Liberation), against **10** for
 `CORE/GameCanvas.prefab`. Authoring only the latter would have shipped a feature
 invisible in every modern mode. `Tools/Build/author_goal_stack.py` does both, resolving
 its anchors by NAME and script guid rather than by literal fileID because the two
 canvases number everything differently.
 
-### 2.5 Secondary goals — the clock under an objective
+### 2.5 Known gap — secondary goals have no producer
 
 The stack authors **three** rows and the layout handles any number, but a
 `ScoringRuleSO` names exactly ONE objective: the one that ends the turn. Rows 2 and 3
-ship INACTIVE until something fills them, and `GoalStack.SetGoals(IReadOnlyList<GoalEntry>)`
-remains the seam a fully mode-authored list would plug into.
-
-The first producer is the one case every mode with a time LIMIT needs: **a count objective
-with a clock under it.** Friction ends three ways — crystal target, clock, or every human
-eliminated — and one string channel cannot carry a count and a countdown. So its time
-monitor publishes on a SECOND SOAP channel, **`Resources/Channels/TurnClockChannel`**
-(a `ScriptableEventString`, found by `GoalStack` the way it finds the icon set — no
-per-scene HUD wiring), and the stack appends what arrives there as a quieter
-`Time remaining m:ss` row under the objective:
-
-```
-COLLECT CRYSTALS   12/30      <- objective channel, from FrictionCrystalTurnMonitor
-TIME REMAINING     1:42       <- clock channel, from FrictionTimeBasedTurnMonitor
-```
-
-The rules that keep it honest: the clock row is drawn only while the objective is a count
-(a scene whose clock IS the objective keeps publishing on the objective channel and never
-shows two clocks); it is blanked with the objective when the HUD clears the channel at turn
-end, so a stopped clock cannot outlive its turn; and it rides the monitor's existing
-`ClientRpc`, so clients see the server's countdown, not a local one. To give another mode a
-clock row, assign its `TimeBasedTurnMonitor`'s `onUpdateTurnMonitorDisplay` to the clock
-channel instead of the objective channel — nothing else changes.
+therefore ship INACTIVE and nothing fills them. `GoalStack.SetGoals(IReadOnlyList<GoalEntry>)`
+is the seam a mode-authored list plugs into — that list is the actual work, and it is
+not done here.
 
 ### 2.5.1 The row is sized to the widest label it can be asked to show
 
@@ -275,7 +249,7 @@ objectives did not fit — measured against the shipped `ChakraPetch-Regular.ttf
 
 A wrapped label does not look like an overflow — it looks like **two goals**. So the row
 is **400 wide** with a 196-unit label box (the widest label plus air) and a 132-unit value
-column ("1997/2000" needs 124.6 at font 22, and Rampage / PeelTheCage / Salvo all run to 2000;
+column ("1997/2000" needs 124.6 at font 22, and Rampage / Cleave / Salvo all run to 2000;
 120 was not enough either).
 
 **Word wrapping is OFF**, and `author_goal_stack.py` asserts the fit against the shipped
@@ -329,6 +303,65 @@ shipping a bar the plate clips.
 win condition, 0.12 for context — on top of the `CanvasGroup` that already dims a
 secondary row. The lockup's bloom is a STATE (it lights on upgrade); here it is rank, and
 the primary row is the one worth lighting because it is the one you are chasing.
+
+### 2.7 Between the two — the pilot-swap targets (2026-10-21)
+
+```
+  ┌ goal stack ─────────┐   ┌────┐ ┌────┐   ┌ 12 ┬ 7 ┬ 3 ┐
+  │ ◈ COLLECT …  18/30  │   │ ◇  │ │ ◇  │   │ score bar   │
+  └─────────────────────┘   └────┘ └────┘   └─────────────┘
+                             [ 1 ]  [ 2 ]    <- keycap on pad/keyboard; nothing on a phone
+                             LEFT   RIGHT
+```
+
+Garrett asked for it on 2026-10-21: the space between the score bar and the goal stack shows
+the teammates a swap would put you in, and on a phone, with no D-pad, they are tappable.
+
+**What it shows.** In an **arena match** (`GameDataSO.IsArenaMatch`) with the turn running,
+the hull the arena pilot swap would move the local human to each way round the team's ring:
+the **left** tile is D-pad left / key 1 (the previous hull), the **right** tile is D-pad right /
+key 2 (the next). Each tile is that hull's class icon (`SO_Vessel.IconActive`, from
+`SO_Classlist_All`). With **one** AI teammate both directions land on the same hull, so only the
+right tile shows. With **none**, or in any other mode, nothing shows. The targets come from
+`PilotSwap.ResolveSwapTargets`, which runs the same ring pick (`TryPickRingTarget`) over the same
+team set (`CollectTeamHulls`) as `Player.RequestPilotSwap`, so a tile always shows where a press goes.
+
+**The keycap.** On a pad the chip is the `ControlGlyphSet` entry for `PadDpadLeft` /
+`PadDpadRight` (its `padLabel`, else its `padGlyph`). **The set authors no D-pad entry today, so a
+pad player sees no chip until one is added.** On a keyboard the chip is the config's
+`keyboardLeftLabel` / `keyboardRightLabel` (`1` / `2`). A phone with no pad
+(`KitInputDevice.ShowsControlHints` false) draws no chip. The device is the pilot's
+`InputController.ActiveDeviceFamily`.
+
+**Tapping.** A click or tap on a tile calls `Player.RequestPilotSwap(-1 / +1)`, the gesture's own
+path, on every device (the 0.75 s debounce and the server's checks apply as usual). While a tile
+is shown its rect is registered with `FlightTouchClaims`, as the ability cards are, so a finger
+that lands on it presses it and is not also read as a flight thumb.
+
+**Where and how big.** `MiniGameHUD.Start` ensures it (`EnsurePilotSwapIndicator`), the way it
+ensures the spectator badge, under the HUD root, whose `SafeAreaFitter` keeps it in the safe
+area. Every 0.25 s it reads the goal stack's right edge and the score bar's left edge and
+centres the row in that gap, top aligned with the goal stack, 16 units clear of both. If the
+row is wider than the gap it moves against the score bar's margin. A tile is
+`tileSize` (72) canvas units, raised so it is at least **9 mm** on the glass: `9 / 25.4 ×
+Screen.dpi` (160 when the dpi is unknown) divided by the canvas scale factor.
+
+**It adds no prefab or scene edit.** Everything it draws with (vessel list, glyph set, theme,
+font, sizes, `UITheme` colour tokens, the optional caption shipped **empty**, the keyboard
+labels) is in `Resources/PilotSwapIndicatorConfig.asset` (`PilotSwapIndicatorConfigSO`). Built in
+code rather than added to `GameCanvas.prefab` because a hand-made YAML component is invisible in a
+diff review and does not reach a scene that removed or forked the HUD's components
+(`Docs/GAMECANVAS.md` §9). One `Ensure` call in `MiniGameHUD` reaches every scene that
+instances the canvas.
+
+**It polls, at 4 Hz.** The roster grows late on a client, a teammate's hull can die, and the local
+pilot's own hull changes with every swap. No single event covers all three. The poll reuses its
+lists and redraws only when the answer changes. Tests: `PilotSwapIndicatorTests` (the targets
+match the gesture's ring, the fingertip arithmetic, and every arena hull has an icon in the list).
+
+**Not verified in Unity or on a phone yet.** Check that the tiles sit in the gap and clear the
+FPS panel on 16:9, 4:3 and a notched phone, that a tap swaps and does not also steer, and that the
+keycaps follow the device.
 
 ## 3. Adding a mode
 

@@ -4,11 +4,26 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The vessel's picture-in-picture view: a second camera on the hull rendering into the
-    /// shared <c>PipRenderTexture</c>, shown in the HUD's Pip panel. Eight vessels carry one
+    /// <b>RETIRED — switched off, not deleted (2026-09).</b> The picture-in-picture rear view
+    /// is replaced by the full-screen look-back camera, <c>VesselRearView</c>
+    /// (Docs/REAR_VIEW.md): same information, at the vessel's own follow distance, drawn by the
+    /// one gameplay rig every camera platform law is already bound to, toggled by <c>C</c> or
+    /// D-pad down. <c>VesselController</c> no longer calls <see cref="SetLocalPilot"/>, so no vessel
+    /// ever claims the panel and the panel never lights.
+    ///
+    /// <para><b>The file is kept, and keeping it is load-bearing rather than sentimental.</b>
+    /// Eight hulls still instance <c>PipCamera.prefab</c>, which ships ACTIVE and ENABLED, and
+    /// this component's <c>Awake</c> default-off is now the only thing standing that camera
+    /// down. Deleting the component would hand every one of those vessels a permanent extra
+    /// camera pass into a render texture nothing is showing — exactly the fault the default-off
+    /// was written to prevent, arriving by the back door. Retire it properly by removing the
+    /// <c>PipCamera</c> child from those prefabs first; until then, off is off.</para>
+    ///
+    /// <para>What it was: a second camera on the hull rendering into the shared
+    /// <c>PipRenderTexture</c>, shown in the HUD's Pip panel. Eight vessels carry one
     /// (Falcon, Grizzly, Manta, Serpent, Shrike, Squirrel, Termite, Urchin); Dolphin, Sparrow,
     /// Rhino and Scarab do not, which is why no arcade mode locked to those four has ever had
-    /// to think about it.
+    /// to think about it.</para>
     ///
     /// <para><b>Exactly one vessel in a match may drive it, and that vessel is the LOCAL PILOT'S.
     /// </b> There is one <c>PipRenderTexture</c> asset and one Pip panel on the HUD, so a second
@@ -71,7 +86,22 @@ namespace CosmicShore.Gameplay
             // reliably precede the bind: a vessel spawned inactive runs Awake when something
             // activates it, which can be after VesselController.Initialize. Writing false here
             // would then switch the local pilot's own view off a moment after granting it.
+            //
+            // An UNWIRED pipCamera made the default-off a no-op: the Grizzly's Pip had no reference and its
+            // PipCamera instance no inactive override, so every Grizzly in a match, AI included, rendered the
+            // world a second time into a texture nothing shows (the first shared Unity capture, Grizzly Charge
+            // 2026-10-16: two 640x320 PipCameras enabled, render thread 80% busy). Find the child by name instead.
+            if (pipCamera == null) pipCamera = FindOwnPipCamera();
             SetCameraActive(_isLocalPilot);
+        }
+
+        /// <summary>This hull's PipCamera.prefab instance (the only child camera of that name), or null.</summary>
+        Camera FindOwnPipCamera()
+        {
+            foreach (var cam in GetComponentsInChildren<Camera>(true))
+                if (cam.gameObject.name.StartsWith("PipCamera", System.StringComparison.Ordinal))
+                    return cam;
+            return null;
         }
 
         void OnDestroy()

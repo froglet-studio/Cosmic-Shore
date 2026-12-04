@@ -3,13 +3,14 @@
 > **Status:** schemas approved; commits 1-4 shipped. Companion to `DATA_INVENTORY.md` (what exists today)
 > and `INSTRUMENTATION_DATA.html` (the instrumentation team's event reference).
 >
-> **Decisions taken (2026-07-27):** PostHog is fed **directly from the client** through a second
-> analytics sink · cloud saves are **broken, not migrated** (pre-launch) · PostHog receives **all
-> events plus person properties** · **display name is allowed** to leave the client.
+> **Decisions taken (2026-07-27):** a second analytics destination is fed **directly from the client**
+> through a second analytics sink · cloud saves are **broken, not migrated** (pre-launch) · it receives
+> **all events plus person properties** · **display name is allowed** to leave the client.
 >
-> The PostHog project is **already set up** — the Unity → PostHog link is the only missing piece
-> (§7.3, commit 4). A person is identified by UGS player ID and **searchable by display name**
-> (§7.3.1). §8 inventories the legal exposure this creates.
+> **That destination is Froglet Analytics, our own server** (`Tools/Analytics/server/`, Oracle VM,
+> Shombith 2026-11-06). It was PostHog from July until then; PostHog's history was imported and the
+> PostHog project was closed on 2026-11-23. A person is identified by UGS player ID and **searchable
+> by display name** (§7.3.1). §8 inventories the legal exposure this creates.
 >
 > Sources read: `UGSKeys.cs`, `UGSDataService.cs`, `CloudDataRepository.cs`, `UGSCloudSaveProvider.cs`,
 > `AnalyticsServiceFacade.cs`, `UGSStatsManager.cs`, `PlayerDataService.cs`, `VesselUnlockSystem.cs`,
@@ -24,13 +25,12 @@
 | Doc | What it is |
 |---|---|
 | `DATA_INVENTORY.md` | What we persisted before this rework |
-| `EVENT_SCHEMA.json` | Machine-readable event contract — the source for UGS Event Manager + PostHog config |
-| `POSTHOG_SETUP.md` | The out-of-repo checklist: create the project, paste the key, verify, insights, deletion runbook, free-tier guardrails |
-| `viability-report.md` | Why PostHog over the alternatives; the three attribution-bridging options |
+| `EVENT_SCHEMA.json` | Machine-readable event contract — the source for UGS Event Manager, and read by the Froglet Analytics server to check every event |
+| `viability-report.md` | (2026-07, historical) why PostHog was picked then; the three attribution-bridging options |
 | `event-taxonomy.md` | Target event schema from the analysis pass |
 | `utm-conventions.md` | Campaign/UTM naming conventions |
 | `implementation-plan.md` | The original phased plan behind the sink layer |
-| `../../Tools/Analytics/README.md` | Bulk Cloud Save export + PostHog backfill scripts |
+| `../../Tools/Analytics/README.md` | The analytics tools: the Froglet Analytics server and console, and the bulk Cloud Save export |
 
 The bottom five were written on the attribution/viability branch (PR #592) and salvaged here; each
 carries a provenance banner. **This document is the authority on implemented shape.**
@@ -105,8 +105,8 @@ first-launch guard) · `EPHEMERAL` (process lifetime only).
 **group**, not a field hunt. This is the single strongest argument for the nesting in §2.1.
 
 > **Legal follow-up (blocking for store release, not for this branch):** approving display name for
-> PostHog means `Docs/Legal/PRIVACY_POLICY_TEMPLATE.md` and the consent dialog copy must name
-> PostHog as a data processor and list the categories sent. The existing COPPA age gate and opt-in
+> the second destination means `Docs/Legal/PRIVACY_POLICY_TEMPLATE.md` and the consent dialog copy must
+> name it and list the categories sent (done 2026-11-17 for Froglet Analytics). The existing COPPA age gate and opt-in
 > consent in `AnalyticsServiceFacade` already gate collection correctly — only the disclosure text
 > is missing.
 
@@ -137,7 +137,7 @@ pays for itself twice.
 reasons, not aesthetics:
 
 1. A group maps 1:1 to a privacy class, so erasure/export is `delete profile.Identity`, not a field audit.
-2. A group maps 1:1 to a PostHog person-property prefix (`economy_crystal_balance`), so the mirror in
+2. A group maps 1:1 to a person-property prefix (`economy_crystal_balance`), so the mirror in
    §7.3 is mechanical rather than a hand-maintained list.
 3. A group maps 1:1 to a writer, which makes the single-writer rule checkable by inspection.
 
@@ -145,6 +145,12 @@ Cost: nested `[Serializable]` classes. Newtonsoft (which the UGS SDK uses under 
 `UGSCloudSaveProvider.LoadAsync` already falls back to) round-trips them fine. `JsonUtility` is not
 used on this path — worth restating, because it silently drops `Dictionary<,>` and has bitten this
 codebase before.
+
+**AI training data.** The AI flight recordings (`HumanFlightRecorder`, about 0.5 MB per race) have their own brief:
+`Docs/AI_SYSTEM/AI_DATA_IN_UGS.md`. In short:
+- small per-race summaries in Cloud Save, the full flight in a file store;
+- lossless compression only, never fewer decimals, samples or columns;
+- check with Yash or Garrett first.
 
 ---
 
@@ -182,7 +188,8 @@ correlation across two payloads.
     "CrystalBalance": 37,
     "LifetimeCrystalsEarned": 412,
     "LifetimeCrystalsSpent": 375,
-    "UnlockedRewardIds": []
+    "UnlockedRewardIds": [],
+    "HangarUpgrades": [{ "Vessel": 16, "Element": 2, "Level": 3 }]
   },
   "Progression": {
   },
@@ -200,6 +207,10 @@ correlation across two payloads.
 
 **What changed and why**
 
+- **New (2026-10-25) — `Economy.HangarUpgrades`.** The Hangar's bought elemental levels (vessel and element as the
+  enums' values, level 1-10). In Economy because crystals pay for them: the debit and the level ride one save, where
+  they used to be split between this key and the device's PlayerPrefs (`Docs/REFACTOR_BACKLOG.md` S67). Additive, so
+  no schema bump: a profile without the key loads with an empty list.
 - Key renamed to `SCREAMING_SNAKE`; fields to `PascalCase`. Consistency ask, item one.
 - `firstSeenUtc` → `Lifecycle.FirstSeenUtcMs`. Same value, name now states the unit.
 - **`LastLoginTick` moves here** from `PLAYER_STATS_PROFILE` as `LastSeenUtcMs`, converted from .NET
@@ -219,7 +230,7 @@ correlation across two payloads.
 ### 3.2 `HANGAR_DATA` — hangar ⊕ vessel stats, merged
 
 **Tier** PROGRESSION (`Unlocked`) + PREFERENCE (`SelectedVessel`) + TELEMETRY (rest) · **Authority** CLIENT · **Privacy** P0
-**Writers** `VesselUnlockSystem` (unlock), `MenuVesselSelectionPanelController` (selection), `UGSStatsManager.ReportVesselTelemetry` (stats) · **Debounce** 2.0s
+**Writers** `VesselUnlockSystem` (unlock), `VesselChangerToy.SelectVessel` (selection), `UGSStatsManager.ReportVesselTelemetry` (stats) · **Debounce** 2.0s
 
 ```json
 {
@@ -262,6 +273,11 @@ correlation across two payloads.
 - **`SelectedVessel` gets a writer.** It had **none** — the only reference outside the model was a
   read in `LogControlWindow.cs:1130`, which is why the dump showed `""`. Now written on vessel-swap
   confirm (`UGSStatsManager.ReportVesselSelected`), so it is genuinely "last selected by the user"
+  — **and only actually written since 2026-09-23**: the call was originally placed in the freestyle
+  vessel-selection panel, which was measured inactive in the scene with no caller for its `Open()`,
+  so this field had no live writer for the whole of that period. It now rides
+  `VesselChangerToy.SelectVessel`, the one place a player deliberately picks a hull. *A writer added
+  to an unreachable component is not a writer* — check the call site is on a live path
   — **plus a default**, because a deliberate pick is the only writer and a player who never opens
   the vessel panel would still read `null`. `UGSDataService.SyncHangarToVessels` falls it back to the
   starter vessel (below) on every load, and also repairs it if it names a vessel the player does not
@@ -455,7 +471,7 @@ and `HANGAR_DATA.Vessels[v].FlightTimeSeconds` — the second one matters becaus
 a vessel" (`PreferredVessel`) is otherwise blind to the vessel the player spends the most time in.
 It deliberately does **not** touch `GamesCompleted` or `GamesPlayed`: no game was played.
 
-**No new event and no new parameter.** Menu flight reaches PostHog through the person properties
+**No new event and no new parameter.** Menu flight reaches Froglet Analytics through the person properties
 `total_flight_time_seconds` / `preferred_vessel`, which `ReportFreestyleFlight` re-publishes via
 `AnalyticsServiceFacade.IdentifyPlayer()`. Nothing has to be added to the UGS Event Manager. If a
 discrete `freestyle_session_ended` event is wanted later for segmentation, it costs one event name
@@ -527,11 +543,11 @@ Two sources were considered:
 
 The NetworkVariable is authoritative for who is genuinely in the match. `player_ids` is filtered to
 humans (`!NetIsAI`); AI is reported separately as `player_count_ai`. UGS Analytics parameters accept
-only scalars, so it travels as a comma-joined string and the PostHog sink expands it back to an array.
+only scalars, so it travels as a comma-joined string and the Froglet Analytics sink expands it back to an array.
 
 `PlayerUUID` is **left as-is** rather than repointed at the new id: it is load-bearing for AOE block
 ownership strings (`AOERadialBlocks`, `AOEBlockCreation`, `AOEDangerHemisphereBlocks`) and for
-`MiniGame`'s local-player comparison, so changing its meaning would be a gameplay change smuggled
+the legacy `MiniGame`'s local-player comparison (that class was retired 2026-10-25), so changing its meaning would be a gameplay change smuggled
 into an analytics commit. `IPlayer.UgsPlayerId` is added alongside it, and retiring `PlayerUUID` is
 tracked in §10.
 
@@ -561,8 +577,14 @@ exactly the organic-rematch cohort we are trying to measure.
 `schema_version` · `timestamp_utc_ms` (long) · `timestamp_utc_iso` (string).
 
 Both timestamp forms are sent deliberately: `_ms` for arithmetic, `_iso` for the day/week/month
-bucketing the email asks for without a per-query conversion. UGS and PostHog both stamp their own
+bucketing the email asks for without a per-query conversion. UGS and Froglet Analytics both stamp their own
 ingest time — the explicit field is the *client* time and is what the email means by "at completion".
+
+`session_class` (Froglet Analytics only, 2026-12-02) is `ai-test` on every event of an automated or AI-only run
+(Froglet Compute's trainer, Mode Smoke, the soaks, the multiplayer auto-pilot, the AI Training window's Learn) and
+**absent** on a person's play, so a missing field means player data. The runner sets it (`AiTestSession`: the
+`-csAiTest` launch argument, a runner's own argument, or an editor launcher's mark), never a guess. It is not sent to
+UGS, for the schema-row reason above. Runners and gaps: `Docs/Compute/README.md` section 21.
 
 ### 7.2 `game_started` / `game_completed`
 
@@ -589,46 +611,45 @@ game_completed
 
 `vessel`, `game_mode` and `player id` from the email are already present or arrive via the envelope.
 
-### 7.3 PostHog
+### 7.3 Froglet Analytics (the second sink)
 
-> **Status:** the PostHog project itself is **already set up**. The only missing piece is the
-> Unity → PostHog link, which is what this section builds.
+> **Status:** shipped. Until 2026-11-06 this sink was `PostHogAnalyticsSink` sending to PostHog (EU);
+> since then it is `FrogletAnalyticsSink` sending to our own server (`Tools/Analytics/server/`), with the
+> same wire format and the same identity and person properties. PostHog was closed on 2026-11-23.
 
 **Transport.** `IAnalyticsSink` is extracted behind the existing `AnalyticsServiceFacade.RecordEvent`
-choke point (`AnalyticsServiceFacade.cs:285`) — that method is already the single funnel every event
-passes through, so this is an interface extraction, not a rewrite. Two sinks register:
-`UgsAnalyticsSink` (today's behaviour, unchanged) and `PostHogAnalyticsSink`.
+choke point — that method is the single funnel every event passes through. Two sinks register:
+`UgsAnalyticsSink` and `FrogletAnalyticsSink`.
 
-`PostHogAnalyticsSink` batches to `{host}/batch/`. It flushes on pause/quit and on a size/interval
-threshold, persists its queue to `Application.persistentDataPath` so offline play is not lost, and
-sits **behind the same consent + age gate** as UGS — an `IAnalyticsSink` cannot opt out of the gate,
-because the gate is upstream of the interface.
+`FrogletAnalyticsSink` batches `{api_key, batch: [...]}` to `{serverUrl}/batch/`. It flushes on
+pause/quit and on a size/interval threshold, persists its queue to `Application.persistentDataPath` so
+offline play is not lost, and sits **behind the same consent + age gate** as UGS — an `IAnalyticsSink`
+cannot opt out of the gate, because the gate is upstream of the interface.
 
-Config lives in `PostHogConfigSO` (project API key, host, batch size, flush interval, enabled). The
-PostHog **project** API key is write-only by design and is safe to ship in a client build. A PostHog
-**personal** API key is read/admin-capable and must never be placed in this SO or any client build.
+Config lives in `FrogletAnalyticsConfigSO` (`Assets/Resources/FrogletAnalyticsConfig.asset`: server
+URL, ingest key, batch size, flush interval, enabled), shipped already filled in. The **ingest** key is
+write-only by design and is safe to ship in a client build. Read and admin keys live only on the
+server and must never be placed in this SO or any client build.
 
-**Coverage.** All ~30 events already declared in `UGSKeys.cs` plus the new fields above — the two sinks
-receive identical payloads, so PostHog is at full parity from the first commit rather than the current
-partial feed.
+**Coverage.** Every event declared in `UGSKeys.cs` plus the new fields above — the two sinks receive
+identical payloads. The server checks each event against `EVENT_SCHEMA.json`.
 
-**Erasure is only partial from the client, and this is surfaced rather than hidden.** Deleting a
-PostHog *person* requires a personal (admin) API key, which must never ship in a client build. So
-`PostHogAnalyticsSink.RequestDataDeletion` does what it actually can: stops collecting, drops the
-pending queue, and sets `gdpr_deletion_requested` + a timestamp on the person so an operator or
-server-side automation can complete the deletion. **Until that automation exists, pressing the
-in-game erasure button does not fully honor the request** — see §8.6 and §10.
+**Erasure is complete.** `FrogletAnalyticsSink.RequestDataDeletion` stops collecting, drops the pending
+queue, and sets `gdpr_deletion_requested` + a timestamp on the person; the server deletes every event
+and the person record for that id the moment the flag arrives, keeping only a salted hash in its
+erasure log (§8.6). If the flag cannot be sent (offline), the console's Erasure page deletes by id.
+(PostHog could only be flagged from the client; that gap closed with the move.)
 
 #### 7.3.1 Identity — two searchable keys, one canonical
 
-Sending the UGS ID *alone* would make PostHog unusable for the thing it is for: recognising a player.
+Sending the UGS ID *alone* would make Froglet Analytics unusable for the thing it is for: recognising a player.
 Sending the display name *as the identity* would break every join and silently split one player into
 several the first time they rename. So:
 
 | Role | Value | Why |
 |---|---|---|
-| `distinct_id` (canonical identity) | UGS player ID | Immutable. Same key as Cloud Save, Leaderboards and UGS Analytics, so PostHog joins to all three with no mapping table. Survives renames. |
-| `display_name` (person property, searchable) | `PLAYER_PROFILE.Identity.DisplayName` | What a human actually recognises. PostHog person search matches on any property, so a name lookup finds the person and their whole history. |
+| `distinct_id` (canonical identity) | UGS player ID | Immutable. Same key as Cloud Save, Leaderboards and UGS Analytics, so Froglet Analytics joins to all three with no mapping table. Survives renames. |
+| `display_name` (person property, searchable) | `PLAYER_PROFILE.Identity.DisplayName` | What a human actually recognises. Person search in the Froglet Analytics console matches on any property, so a name lookup finds the person and their whole history. |
 
 Both are always present, so a person is findable by **either**. The distinction is only which one the
 event graph is keyed on — using a mutable, non-unique string as the key is how analytics datasets
@@ -642,12 +663,126 @@ and erasure a single-object operation instead of a scan.
 #### 7.3.2 Person properties (`$set` on identify)
 
 From `PLAYER_PROFILE`: `display_name` (P2), `avatar_id`, `crystal_balance`, `xp`, `first_seen_utc_ms`,
-`session_count`, `games_completed`, `total_flight_time_seconds`.
+**`invite_wave`** (§7.3.3), `session_count`, `games_completed`, `total_flight_time_seconds`.
 From `HANGAR_DATA`: `preferred_vessel`, `selected_vessel`, `unlocked_vessel_count`.
 From `GAME_MODE_PROGRESSION`: `unlocked_mode_count`.
 
 Refreshed on profile change and at session end. The §2.1 grouping is what makes this mapping
 mechanical rather than a hand-maintained list that drifts.
+
+> **"Refreshed on profile change" was aspirational until the wave landed.** The facade subscribed to
+> nothing of the sort — it identified at collection start, pause and quit only. That is a race the
+> wave loses: `StartCollectionIfReady` fires off `OnSignedIn`, the same event the Cloud Save load
+> hangs off, and `PlayerDataService` builds a **local-default** profile in `Awake`, so the first
+> identify of a session routinely runs against a profile whose `FirstSeenUtcMs` is still 0. The
+> facade now wires `PlayerDataService.OnProfileChanged → IdentifyPlayer` (deferred and
+> duplicate-guarded, the same shape as `TryWireUiActions`, because the facade is a lazy DI singleton
+> that can be constructed before that service exists).
+>
+> Two rules came out of it, and they generalise past this property:
+>
+> - **An unknown value is omitted, never written.** Froglet Analytics person properties are last-write-wins, so
+>   `$set`-ting `first_seen_utc_ms = 0` / `invite_wave = ""` from a not-yet-loaded profile would
+>   *destroy* a good cohort. An omitted key changes nothing on the person; a written empty one is a
+>   deletion wearing an update's clothes.
+> - **The gap was worst for exactly what the gate measures.** Without the profile-change refresh, a
+>   session that ends in a **crash** never reaches pause or quit — so the crashiest players were the
+>   ones most likely to carry no wave at all, and the stability half of the gate reads a *ratio*.
+>   Under-attributing crashers doesn't add noise, it biases the number in the flattering direction.
+
+#### 7.3.3 `invite_wave` — the cohort dimension the paid-EA gate reads
+
+The paid-EA gate is defined on **cohorted** numbers — D1 ≥ 35% and D7 ≥ 15% across two consecutive
+waves, crash-free sessions ≥ 99.5% on a rolling window — so every funnel and retention chart splits
+by wave. This is the field they split on.
+
+**Definition.** `invite_wave` is the `"yyyy-MM-dd"` key of the **UTC week (its Monday)** that the
+player's `first_seen_utc_ms` falls in. Derived at identify time by
+`AnalyticsServiceFacade.InviteWaveFor`; empty when first-seen is unknown.
+
+**It is a PROXY for a grant batch, not the grant batch.** Read this before reading the gate.
+Steam hands the client no wave number: grants are issued in Steamworks, there is no client API for
+"which batch was I in", and there is no Steam SDK in this build at all — the checkpoint's Engineering
+Positions pin it at *"Steam SDK: none at launch"*, and `viability-report.md` independently verified
+the absence against the tree (no Steamworks.NET, no Facepunch.Steamworks, no Unity Steam package;
+the only "Steam" hits in `Assets/` were inside the inert PlayFab SDK, since removed). So the wave has to be derived,
+and the honest consequence is:
+
+> A tester who **requested** access in week 1 but **installed** in week 3 is counted in **wave 3**.
+
+The proxy holds only while grants go out in weekly batches, which is how they are planned. It breaks
+in exactly two ways, both worth watching for in the data: a wave sent mid-week straddles two keys,
+and a slow-to-install cohort smears forward into later waves. Because `first_seen_utc_ms` is sent
+alongside the derived key, **an analyst can re-bucket to any wave definition later without a client
+change** — that is the whole reason the raw timestamp travels too.
+
+| Option considered | Why not |
+|---|---|
+| **First-seen week** ✅ | Chosen. Needs nothing from Steam, and waves are granted weekly. |
+| Manual cohort tag (build-time or config per wave) | Wrong the moment a tester installs late — which is most of them. It records when we *sent* a build, not when a person started playing. |
+| Real Steam grant data | Explicitly cut from this window; no SDK integration exists to read it. |
+
+**Where it lives, and why not on events.** It is a **person property**, set through `Identify`,
+never an event parameter. Froglet Analytics cohorts and retention are person-based, so a person property is
+directly filterable on every insight at no per-event cost. Stamping it on each event would repeat the
+mistake §7.1 exists to avoid: one permanent UGS Event Manager schema row **per event**, against a
+1,500-per-environment cap from which rows can never be deleted, for a value that never changes for a
+given player. Sinks with no person concept (UGS) ignore `Identify` and are unaffected — **this
+change adds zero UGS schema rows.**
+
+**Durability — and the one place this is weaker than it looks.** `first_seen_utc_ms` is stamped
+**once ever** in `PlayerDataService.StampSessionLifecycle` (`if (lifecycle.FirstSeenUtcMs == 0)`) and
+lives in the cloud-backed profile, so it is never rewritten and follows the account rather than the
+device. Within an account's life that is exactly right: a second launch cannot move a player's wave,
+and nothing local can either.
+
+But the account itself is only as durable as the identity under it, and **today that identity is UGS
+*anonymous* auth** — a cached session token, with platform sign-in linking still unimplemented
+(`AuthenticationServiceFacade.SignInWithSteamAsync` is a stub; `event-taxonomy.md` flags the same
+limitation against `player_id`). So:
+
+> **A player who reinstalls and loses that token becomes a new person** — new `distinct_id`, new
+> profile, new first-seen — and therefore lands in a **later wave**. That inflates the newer wave's
+> D1 denominator with someone who is not new, and quietly drops a retained player out of their
+> original cohort.
+
+This is a limitation of the identity layer, not of the cohort, and the cohort is built the only way
+that can benefit when it is fixed: the moment platform sign-in linking lands, first-seen roams with
+the account and the wave becomes durable with **no change to this code**. Storing first-seen
+device-locally would have had the same reinstall flaw *and* no path out of it.
+
+Two practical consequences while it stands: treat a sudden influx into a late wave with suspicion
+(it may be churned reinstalls, not new grants), and prefer **D7 read within a wave** over
+cross-wave totals, since the leak is directional — always from earlier waves into later ones.
+
+**One definition of a week.** The boundary is `WeeklyChallengeCatalogSO.WeekStartUtc` — the project's
+existing ISO-8601 UTC-Monday rule — reused rather than reimplemented, because two answers to "which
+week is it" is a reporting bug nobody finds. Two traps that come with it:
+
+- `DayOfWeek` numbers **Sunday as 0**, so the naive subtraction puts a Sunday installer in the
+  *following* week — a seventh of players, one wave late, invisibly. Handled in `WeekStartUtc`.
+- Use `WeekKeyFor` (the real week), **never** the catalog's instance `PeriodKeyFor`, whose test mode
+  shrinks a "week" to minutes. A shrunken test period must never reach a cohort a release gate is
+  read off.
+
+**Empty is not a cohort.** `first_seen_utc_ms = 0` means *never stamped*, and
+`FromUnixTimeMilliseconds(0)` would bucket that player into the week of **1969-12-29** — a cohort
+that looks real and is not. `InviteWaveFor` returns empty, and the identify omits the key entirely.
+In Froglet Analytics, filter these out rather than treating them as a wave.
+
+**Erasure.** Nothing here changes §8.6. Deletion is **person**-scoped — `RequestDataDeletion` flags
+the person, and an operator or server-side automation deletes that person and every property on it,
+`invite_wave` and `first_seen_utc_ms` included. Adding person properties does not add erasure
+surface; adding *event* properties would have.
+
+**Consent.** Unchanged and not widened. The gate (`ConsentGranted` + `AgeEligible`) is upstream of
+`IAnalyticsSink` in the facade, and `IdentifyPlayer` early-returns on `!_collecting`. **A player who
+declines consent produces no events and no identify call**, so they carry no wave.
+
+**Still to do outside the client.** The field is now emitted; the **dashboards are not built**.
+Someone has to create the retention and funnel views in the Froglet Analytics console broken down by `invite_wave`, and
+the stability view over crash-free sessions. DoD #6 has a data source as of this change — it does
+not yet have a chart.
 
 ### 7.4 Backend configuration
 
@@ -656,7 +791,8 @@ Two non-code steps, both easy to forget and both silent when skipped:
 1. **UGS dashboard Event Manager** — every event *and every parameter* must be declared or the backend
    **silently discards** the event. This is already noted in `UGSKeys.cs:26` and is the most likely
    cause of "very few data is transferred".
-2. **PostHog project** — create the project, take the write-only key, define the rematch insight.
+2. **Froglet Analytics** — nothing per event: the server reads `EVENT_SCHEMA.json` from the repo. A new
+   event that is not in the schema is counted under rejects (Data health page), not stored.
 
 Both are driven from a generated `Docs/Analytics/EVENT_SCHEMA.json` (every event, parameter, type,
 and which sinks receive it) so dashboard configuration is a copy-paste rather than a memory exercise,
@@ -670,6 +806,13 @@ and so schema drift between code and dashboard is diffable.
 > data leaves the device for a third party, written so counsel can be pointed at specific items
 > rather than at "we added analytics". Items marked **BLOCKING** must be closed before a public store
 > release; none of them block this branch.
+
+> **Since 2026-11-06 the second destination is Froglet's own server, not PostHog** (§7.3). The items
+> below were written for PostHog in July 2026. Those about PostHog as a third party (its DPA,
+> sub-processors, EU region, partial erasure, IP capture) no longer apply: our server keeps a two-letter
+> country and never the IP, erases on receipt, and the privacy policy and store labels name it
+> (`Docs/Legal/`, 2026-11-17). The rest (consent, children, display names, retention, store
+> disclosure) applies to Froglet Analytics the same way. PostHog was closed on 2026-11-23.
 
 The trigger is specific: today all player data terminates at Unity Gaming Services, which is already
 named in our terms and already the identity provider. Adding PostHog makes Froglet a **data
@@ -827,7 +970,7 @@ observed behaviour.
 | 5 | Update Apple Nutrition Labels + Play Data Safety in the shipping release | product | **Yes** |
 | 6 | Confirm store age rating / Families-policy classification | product | Yes, if child-directed |
 | 7 | Define + configure retention (PostHog and Cloud Save) | instrumentation | No |
-| 8 | Decide on IP/geolocation capture; confirm replay + autocapture off | instrumentation | No |
+| 8 | ~~Decide on IP/geolocation capture~~ **DECIDED (Shombith, 2026-11-05): country only.** Our server (`Tools/Analytics/server/`) looks up the sender's country at ingest from DB-IP's country table and stores the two-letter code; the IP address is never stored. Name country in the privacy policy and store labels (rows 1 and 5). Replay and autocapture do not exist on our server | instrumentation | No |
 | 9 | Document the ATT determination | product | No |
 | 10 | Treat the display-name entry filter as a privacy control | engineering | No |
 
@@ -857,19 +1000,21 @@ path removes it.
 | Item | Owner | Blocking release? |
 |---|---|---|
 | ~~PostHog project region~~ — **RESOLVED: EU Cloud**, client host set to `eu.i.posthog.com` (§8.3) | — | Done |
-| Privacy policy + consent copy must name PostHog and list categories sent (§8.1) | legal/product | **Yes** |
-| Execute the PostHog DPA, review sub-processors (§8.2) | legal | **Yes** |
+| ~~Privacy policy + consent copy must name PostHog~~ — superseded: they name Froglet Analytics (2026-11-17) | — | Done |
+| ~~Execute the PostHog DPA~~ — superseded: no third-party analytics processor since 2026-11-06 | — | Done |
 | Apple Nutrition Labels + Play Data Safety updated in the shipping release (§8.8) | product | **Yes** |
 | Declare all events/parameters in the UGS Event Manager, or the backend silently discards them (§7.4) | instrumentation | No |
-| Confirm PostHog replay + autocapture off; decide on IP/geolocation capture (§8.9) | instrumentation | No |
-| Define retention for PostHog and Cloud Save (§8.7) | instrumentation | No |
-| **Fill in the PostHog project API key** in `Assets/Resources/PostHogConfig.asset` (write-only project key, never a personal key) — the sink stays inert until then | instrumentation | **Yes** |
-| **Server-side PostHog person deletion** to complete right-to-erasure; the client can only flag it (§7.3, §8.6) | instrumentation | **Yes** |
-| Run `Tools/Analytics/export_cloud_save.py` + `import_snapshot_to_posthog.py` once to backfill existing players into PostHog People (needs a read-only UGS service account) | instrumentation | No |
+| ~~Confirm PostHog replay + autocapture off; decide on IP capture~~ — superseded: our server keeps the country, never the IP | — | Done |
+| Define retention for Froglet Analytics and Cloud Save (§8.7) | instrumentation | No |
+| ~~Fill in the PostHog project API key~~ — superseded: `FrogletAnalyticsConfig.asset` ships filled in | — | Done |
+| ~~Server-side PostHog person deletion~~ — done: Froglet Analytics erases on receipt (§7.3, §8.6) | — | Done |
+| **PostHog removed from the game** (Shombith, 2026-11-06): `FrogletAnalyticsSink` + `Resources/FrogletAnalyticsConfig.asset` send to our own server (`Tools/Analytics/server/`), shipped already pointed at it. The consent screen now names "Froglet's own analytics server" and the country (`Resources/PrivacyConsentConfig.asset`). The PostHog rows in §8.11 (DPA, region, person deletion) no longer apply; the privacy policy and store labels must name our server and country instead. History: imported once, without IP addresses; PostHog closed 2026-11-23 and the importer removed | instrumentation / legal | **Yes** (policy text) |
+| **Player profiles** (Shombith, 2026-11-05): the console shows each player's id, display name, country, platforms, matches, crystals, FTUE steps, friends and parties, settings and event timeline, to admin keys and the read keys named in `profile_readers` only. Claude never receives it (Ask reads aggregates). This is the per-person view PostHog's People page gave, and §8.5's display-name risk applies to it: keep the list of profile readers short | instrumentation | No |
+| **Replacing PostHog with our own server** (Shombith, 2026-11-05): `Tools/Analytics/server/` takes the PostHog sink's batches unchanged and finishes the in-game deletion on arrival, which closes the item above once the game points at it. The game points at it since 2026-11-06; PostHog was closed on 2026-11-23 | instrumentation | Done |
 | One `SO_Vessel` asset has a blank `Name` — fix the asset (§3.2 stops it persisting, it does not fix the asset) | gameplay | No |
 | Publish `SO_Game.GolfScoring` onto `GameDataSO` so scoring direction has one source (§3.3) | gameplay | No |
 | Retire `IPlayer.PlayerUUID` (display name) in favour of `UgsPlayerId`, once AOE ownership strings are decoupled (§6.3) | gameplay | No |
 | `IntensityPlayCounts` ↔ `MODE_STATS.GamesPlayed` redundancy | quest-system pass | No |
 
-~~PostHog project + write-only API key~~ — **done** (project set up; only the Unity link is outstanding,
-which is commit 4).
+~~PostHog project + write-only API key~~ — **done**, then retired: PostHog was replaced by Froglet Analytics on
+2026-11-06 and closed on 2026-11-23.

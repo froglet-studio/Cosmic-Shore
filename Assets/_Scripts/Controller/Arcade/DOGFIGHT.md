@@ -1,10 +1,87 @@
 # Dog Fight — Technical Documentation
 
 > **Naming.** `GameModes.DogFight = 41` is the code/data/enum identity. The player-facing
-> `DisplayName` on `ArcadeGameDogFight.asset` is **"Dog Fight"** too — no split today, but if
-> one is ever wanted, change the DisplayName only (the Maelstrom/"Maelstrom" and
-> PeelTheCage/"Peel the Cage" precedent). Do not rename the enum, the controller, the scene, or
-> this file.
+> `DisplayName` on `ArcadeGameDogFight.asset` is **"Dog Fight"** too — no split today, and note
+> that **both** modes that ever ran a display-name-only split have since had the split closed
+> by a FULL code rename (Tournament → Maelstrom; Ribcage → PeelTheCage → Cleave). Treat a split
+> as a temporary state rather than a design: if the display name is going to stick, rename the
+> code with `Tools/Build/rename_game_modes.py` + `rename_game_mode_files.py` and add the hop to
+> `GameModeRenameMigration`, which is what keeps players' cloud saves.
+
+## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+> **Kit slot (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`): the Sparrow's Charge game.** It teaches Skyburst Rockets and stays. The kit plan
+> is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`.
+
+Read from the code, the assets and the recorded flights; nothing here was flown. Scored on the six fun dimensions of
+`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Charge row (Skyburst Rockets) beside the game.
+
+> **Two numbers in this document are out of date below this section.** The point target is **40** since 2026-10-26
+> (`EndConditionOverrides.asset`, the generator's `DOGFIGHT_POINT_TARGET`), not 90, and the comeback rate is **0.27**.
+> And Space does not scale the muzzle speed any more: the guns' range is fixed (`SPARROW_SPRAY_ACCURACY.md` Round 7).
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| before | 7 | 6 | 5 | 6 | 3 | 4 | 5.2 | 3 Rivals |
+| after (est.) | 7 | 6 | 6 | 6 | 3 | 4 | 5.3 | 3 Rivals |
+
+- **Verb 7.** The rocket is the game: a shockwave is 10 of 40 points, a blast 20, a direct strike 30, against 1 for a
+  bullet, and rockets come back only by gunning the wreckage (1 % of a rack a prism). So the loop is shoot the yard,
+  then land the rocket. One thing works against it: the fuze trips on creatures too, so a scavenger can eat a rocket.
+- **Rivals 3, the floor.** One hand-set lead-pursuit loop (`aiLeadSeconds` 0.6, break off at 120 u, extend 4 s) flies
+  every seat at every lobby level, and nobody has judged it: the lobby's Easy to Legendary changes nothing here. The
+  environment cannot raise this. It is loop step 3 (`Docs/ElementalLoop/PLAYBOOK.md`), which waits on the
+  per-attacker petal ledger for Charge games, and nothing was trained in this pass.
+- **Fairness 4.** Six flights by three people are on record, all at I1 against Medium, none recorded as finished
+  (the target was 90 until 2026-10-26). 40 has no measured match at I2 to I4.
+- **Ladder 5, the one the environment could raise.** What each rung adds, read from the assets:
+
+| Rung | The Boneyard | Added by the standard element ladder | What the pilot meets |
+|---|---|---|---|
+| I1 | 9,043 prisms: 4 hulks, 6 spires | hulls at rest | long sightlines, few places to hide, the guns decide most passes |
+| I2 | 16,100: 8 hulks, 12 spires (the level the arena was tuned at) | Charge 5: a wider prism blast, and skybursts spare your own domain | cover a rocket has to be thrown round; a rocket that no longer wrecks your own trail |
+| I3 | 24,807: 13 hulks, 19 spires | each team's own Charge crystals, 4 a team, regrowing | warrens; a reason to break off between passes, since Charge widens the blast that scores 20 |
+| I4 | 34,654: 19 hulks, 27 spires | the scavengers all become Charge fauna | a maze; the most creatures for a fuze to trip on |
+
+**What changed.** The cover ladder is left exactly as it is: it was spread to 3.8x on a playtest, intensity 2 is the
+tuned level, and the four Boneyard configs are shared by nine scenes. One thing on the ladder did not reach the
+pilot and is fixed: **I3's team crystals now stand inside the wreck field**
+(`DogFightController.CollectLadderCrystalPoints`, a shell from 120 to 400 u, the radius of the mode's own pickups).
+The platform default scatters them out to 0.8 of the membrane (960 u) and the yard ends at 520, so five in six of a
+team's crystals hung in open water, most of them behind the spawn shell, and the rung added nothing a pilot met.
+
+**Left as found, for a person to decide:**
+- I4's fauna rung barely reads, because the Boneyard carries scavengers on every rung; at I4 they only change
+  element. Giving Dog Fight its own I4 cell with the ladder's predators would be a visible rung, and it is a change to
+  what a duel meets, so it is Yash's or Garrett's call.
+- The target (40) and the rocket prices are unmeasured. Time a match on each rung and note the bullet and rocket split.
+
+**Verified:** the changed C# compiles with Unity's own compiler against the editor's reference list (0 errors).
+`author_dogfight_assets.py --check` passes (it authors none of this). **Not compiled inside Unity, not flown.**
+
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | Number | How it is known |
+|---|---|---|
+| Point target | 40 on every rung | `EndConditionOverrides.asset` |
+| Ways to 40 | 40 bullet hits; 4 shockwaves; 2 blasts; 1 direct strike and 1 shockwave | the price list (1 / 10 / 20 / 30) |
+| A rocket costs | 25 prisms shot with the guns (`ammoCost` 0.25, 1 % of a rack a prism), 4 to a full rack | `SkyBurstGunAction.asset`, `Sparrow.prefab` |
+| Cover by rung | 9,043 / 16,100 / 24,807 / 34,654 prisms; 4 / 8 / 13 / 19 hulks | `boneyard_budget.py`, the exact mirror of the C# |
+| Scavengers at seed / cap | 60 / 150, 80 / 200, 100 / 250, 120 / 300 | the Boneyard's spawn profiles |
+| I3 team crystals inside the yard, before | 15.9 % of the scatter volume (0 to 960 u against a 520 u yard), 38.8 % inside the spawn shell (700 u) | arithmetic on the platform default |
+| I3 team crystals inside the yard, now | all four a team, between 120 and 400 u | `CollectLadderCrystalPoints` |
+| Recorded flights | 6 by three people, all I1 against Medium, none recorded as finished; 8 AI flights, none finished | `VESSEL_MODE_CHART.md` section 3 |
+
+**Guesses, not measurements:** that 40 lands a match near 90 s (the aim it was cut to on 2026-10-26); the 1 / 10 / 20 /
+30 prices; how often a scavenger eats a rocket; anything about the AI; the fun scores. Nothing in this section was
+flown.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- time to 40 on each rung, and the loser's points;
+- your points from bullets against points from rockets, and which rocket tier landed;
+- rockets that burst on a scavenger before reaching the rival, by rung;
+- at I3, whether you went for a team crystal, and whether the wider blast then caught the rival;
+- what the Medium AI scores in the same time (if it scores nothing, the rung is not a duel).
 
 ## Overview
 
@@ -27,7 +104,7 @@ wildlife. **A pilot who spends the match demolishing scenery loses to one who sp
 shooting people**, and that is the whole design.
 
 **It is the platform's first mode whose score comes from vessel-vs-vessel combat.** Every other
-multiplayer mode races prisms (Rampage, PeelTheCage), crystals (Skim Race, Scurry), goals (Astro
+multiplayer mode races prisms (Rampage, Cleave), crystals (Skim Race, Scurry), goals (Astro
 League), fauna waves (Brood Rush) or fauna kills (Wildlife Liberation) — every one of them a
 per-DOMAIN sum, and this mode is no exception. Landing a shot on another *pilot* had no
 scoreboard anywhere before this.
@@ -58,7 +135,7 @@ scoreboard anywhere before this.
   vessel you can actually shoot (see below)
 - **Crystals**: **four** omni crystals on platform-normal settings (with an authored
   `noNucleusSpawnRadius`, see below) **plus** elemental pickups scattered by `DogFightController`
-- **Comeback**: `ScoreDifferenceSource.CombatPoints`, rate **0.12** (see below)
+- **Comeback**: the rule's `DomainValue` (`CombatPoints`), rate **0.12** (see below)
 - **Environment**: `SpawnableBoneyard` at all four intensities, 9,043 → 34,654 prisms
 
 ## Why it is a TEAM race and not a free-for-all
@@ -104,7 +181,8 @@ Sparrow lands a shot on an OPPOSING vessel
   └─ blast        → ExplosionImpactor.AcceptImpactee  → VesselCombatHitByExplosionEffectSO
         │  (both claim the SAME VesselCombatHitLatch window per shooter/victim/class)
         ▼
-GameDataSO.OnCombatHitLanded.Raise(CombatHitStats)          [shooter's machine only]
+GameDataSO.OnCombatHitLanded.Raise(CombatHitStats)          [shooter's OWNER only:
+        │                                                     ElementalTransfer.IsDecidedHere]
         ▼
 StatsManager.CombatHitLanded
         ├─ [server]  credit directly
@@ -139,9 +217,10 @@ class this mode has no opinion about is worth 0 and says so.
 **Both of the Sparrow's fire modes count as "bullet".** Full-auto rounds and turret-stance prism
 rounds are the same weapon class — one direct projectile hit — so
 `SparrowPrismProjectileImpactContainer` carries the same `VesselCombatHitByBullet` effect as
-`SparrowFullAutoProjectileImpactContainer`, and its container already carried the same two victim
-effects (spin + skimmer shrink). Only the **missile** is worth more, and only because a missile
-is a different proposition.
+`SparrowFullAutoProjectileImpactContainer`, and when this shipped both containers already carried
+the same two victim effects (a spin and a skimmer shrink — **both removed in Sep 2026**, since a
+weapon may take a pilot's petals and nothing else: `Docs/ELEMENTAL_ECONOMY.md §9`). Only the
+**missile** is worth more, and only because a missile is a different proposition.
 
 `CombatHitScoring.Credit` applies that weighting **once, server-side, at the instant of the
 hit**, and banks the result in `IRoundStats.CombatPoints`. That is deliberate: it keeps
@@ -162,12 +241,16 @@ PROJECTILES, not the scoring.**
 
 A prism sits at the same world position on the host and on every client, so when a client rams
 one the server's own physics sees the same collision with the same attribution and
-`StatsManager` records it server-side — which is why Rampage and PeelTheCage need no RPC at all.
+`StatsManager` records it server-side — which is why Rampage and Cleave need no RPC at all.
 
 **Projectiles are not like that.** A bullet or a skyburst is a pooled **local** object spawned by
-whichever machine's gun fired it: no `NetworkObject`, no RPCs, no replication. A shot a client
-just landed does not exist on the server at all. Recorded server-only, **only the host could ever
-score.**
+whichever machine's gun fired it: no `NetworkObject`, no RPCs, no replication of the round
+itself. The *press* is replicated, though (`R_VesselActionHandler`: owner →
+`SendButtonPressed_ServerRpc` → `SendButtonPressed_ClientRpc` → `StartPressedActions` on every
+peer, the host included), so every machine flies its own copy of every human's round,
+from its own lagged picture of the shooter, and the copies hit or miss independently. The copy
+that counts is the one on the machine that **owns the shooter**. For a client, that copy lives on
+the client, so recorded server-only, **only the host could ever score.**
 
 So `StatsManager.CombatHitLanded` has a client branch — the second one in that class, after the
 fauna path, and for the same underlying reason:
@@ -183,9 +266,37 @@ default and the server credits the RoundStats of the `Player` object the RPC arr
 client can only ever credit itself. The hit class travels as an int and is re-validated
 server-side rather than trusted.
 
-If an AI's gun happens to also fire on a client, that client sees the name mismatch and drops
-the hit; the server's own copy is the one that counts. No configuration makes that
-double-count.
+**Only the shooter's owner raises the hit at all (Oct 2026).** The three reporters
+(`VesselCombatHitByProjectileEffectSO`, `…ByExplosionEffectSO`, `…BySkimmerEffectSO`) return
+before the latch unless `ElementalTransfer.IsDecidedHere(shooter)`. That is true offline, or on
+the machine that owns the shooter's hull: the shooter's own client, or the server for the host and
+every AI. The petal drain routes on the same predicate (`CombatHitDrain` →
+`ElementalTransfer.ApplyAllAuthoritative`), so a hit is scored and drained on one machine. The
+server branch of `StatsManager.CombatHitLanded` also credits only shooters it simulates
+(`OwnsAttacker`, the environment-kill rule from `Docs/ScoringSystem/BUGS.md` B17), so a reporter
+that forgets the gate cannot reopen the double score (B20).
+
+*Why the gate was needed: a client's hit was scored twice.* Before it, the reporters raised on
+every copy of the round and `StatsManager` was the only filter. The filter was one-sided:
+
+1. The client fires. The press reaches the host through `SendButtonPressed_ClientRpc`, and
+   `FireGunActionExecutor.Fire` / `FullAutoActionExecutor` have no ownership check, so **the host
+   spawns its own copy of the client's round.**
+2. The host's copy connects. The reporter raises with `ShooterName` = the client. On the server
+   `_allowRecord` is true, so `StatsManager` credits `TryGetRoundStats(client)` **directly**.
+3. The client's own copy connects too. The client's `StatsManager` sees its own name and sends
+   `ReportCombatHit_ServerRpc`, and the server credits the same `RoundStats` **again**.
+4. Nothing deduplicates the two. `VesselCombatHitLatch` is per machine, and the RPC path calls
+   `CombatHitScoring.Credit` without consulting the server's latch at all.
+
+So a client's hit paid twice whenever both copies connected. It paid once, for a hit the client
+never saw, whenever only the host's lagged copy connected. The name check only ever filtered the
+reverse case, a client replaying the host's or an AI's round. It still does, as a second line
+behind the gate. The host's own shots and the AI's were never affected: their copies on clients
+were dropped by name, and the server's own copy was the one credited. The skimmer reporter
+already gated on the shooter's owner (`requireOwningMachine`, default on), and so did the
+Dolphin/Scarab crystal blasts, so the double score was the Sparrow's bullets and rockets and the
+Urchin's spikes, in every mode that prices them (Dog Fight first among them).
 
 > A client can spam the RPC to inflate its own score. So can it spam the joust and fauna-kill
 > RPCs. Anti-cheat is out of scope for the party-game layer; noted so nobody assumes otherwise.
@@ -198,7 +309,7 @@ necessary, and they are why the projectile effect and the explosion effect share
 rather than each carrying its own:
 
 1. **A rocket scores through two code paths for one shot.** A skyburst that hits a vessel
-   directly *detonates on impact* (`VesselSpinBySkyBurstProjectileEffectSO.detonateOnHit`), so
+   directly *detonates on impact* (`VesselDetonateSkyBurstProjectileEffectSO.detonateOnHit`), so
    the direct hit fires from `ProjectileImpactor` and the blast fires again from
    `ExplosionImpactor` a fraction of a second later, and the *warhead* blast fires from a third.
    One missile, three events — and at 10-30 points each that is not a rounding error.
@@ -373,7 +484,7 @@ this; it falls out of the geometry.
 
 **Intensity ramps the DENSITY OF COVER and nothing else** — more wrecks, tighter warrens, shorter
 sightlines — through the four prefab variants' structure counts plus the base `density` knob. The
-arena **radius is fixed at 520 at every intensity**, for the same reason PeelTheCage and the wildlife
+arena **radius is fixed at 520 at every intensity**, for the same reason Cleave and the wildlife
 cages fix theirs: it is what the spawn shell, the AI's fallback aim point and the silhouette are
 all defined against.
 
@@ -387,10 +498,24 @@ match). Intensity 4 came back to the Boneyard and the ladder was widened to **3.
 
 | intensity | density | hulks | spires | frames | overpasses | prisms | volume | danger | step |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.55 | 4 | 6 | 3 | 2 | **9,043** | 601,491 | 43 | — |
-| 2 | 0.90 | 8 | 12 | 5 | 4 | **16,100** | 1,074,639 | 81 | +78 % |
-| 3 | 1.30 | 13 | 19 | 8 | 7 | **24,807** | 1,652,305 | 139 | +54 % |
-| 4 | 1.75 | 19 | 27 | 11 | 10 | **34,654** | 2,314,319 | 203 | +40 % |
+| 1 | 0.55 | 4 | 6 | 3 | 2 | **9,043** | 567,876 | 43 | — |
+| 2 | 0.90 | 8 | 12 | 5 | 4 | **16,100** | 1,017,021 | 81 | +78 % |
+| 3 | 1.30 | 13 | 19 | 8 | 7 | **24,807** | 1,551,495 | 139 | +54 % |
+| 4 | 1.75 | 19 | 27 | 11 | 10 | **34,654** | 2,105,292 | 203 | +40 % |
+
+The volume is the LAID volume since the flush pass (2026-10-20, no prism may interpenetrate
+another, `Docs/ECOSYSTEM.md` §49.10): every structure now sizes its prisms from its own geometry
+at authoring time - hull plates and rib links keep to their wedge of the ring and their station,
+the ribs sit just under the skin instead of in it, girder corners and brace landings step off the
+joint they used to sit on, a crust plate gives up footprint to its phyllotaxis neighbours, the
+overpass deck to its neighbours on the arc. Counts, positions (bar the girder ends that sat on a
+shared joint, and the rib rings), rotations, kinds and domains are unchanged; the volume fell
+5.7 / 5.0 / 5.8 / 8.7 % at intensities 1-4, and `boneyard_budget.py` prices it prism by prism.
+What is NOT flush yet, and why, is in the clip audit's own report
+(`Tools/Build/audit_prism_clipping.py SpawnableBoneyard -v`): the rubble (a random scatter) and the
+places where two independently scattered structures - or a structure and the crust it rests on -
+occupy the same space. Neither has a neighbour the generator knows, so neither can be sized flush
+without a search at load or a new scatter rule (the owner's call).
 
 **Intensity 2 is byte-for-byte where it was.** The arena was tuned at that level, so the other
 three moved around it rather than the whole ladder shifting.
@@ -403,7 +528,7 @@ estimate; confirm with FrogletTools ▸ Ecology ▸ Measure Cell Environment Bas
 The top end is the same order as the freestyle cell environments (34–41k), and **half** of
 Atlantis (~69k, itself flagged as un-profiled and ~2.8× the largest profiled cohort). That
 headroom is deliberate: this arena carries four Sparrows' worth of projectile and AOE traffic on
-top of the structure, which no other mode does. PeelTheCage runs 10,620 → 20,153 and Wildlife
+top of the structure, which no other mode does. Cleave runs 14,277 → 16,423 and Wildlife
 Liberation 9,206 → 13,956 of cage, so intensity 4 is now the heaviest party-game arena — **soak it
 on device**, and if it will not hold, the scavenger cap (`SCAVENGER_CAP[3]`) is the cheapest thing
 to pull before the structure counts.
@@ -428,10 +553,13 @@ to pull before the structure counts.
   > slows disengages through debris — if it over-punishes, `maxSlowStrength` on that asset is the
   > dial, and moving it un-shares the fleet's collision read.
 - **Shielded / super-shielded** is the reactor core ring (24) plus one beacon per spire — **30–51
-  always-on convex mesh colliders, 0.15–0.33 % of the structure**. Beacons are shielded rather
+  prisms, 0.15–0.33 % of the structure, and ZERO extra colliders**: A shield swaps the MESH and the mass, never the collider (`shieldMeshCollider.enabled = true` appears nowhere), so these are collider-free and stay
+  LOD-cullable like any other prism. They are still rationed, because armoured mass is never food
+  and super-shielded mass is removable only by an energised blade. Beacons are shielded rather
   than plain so they *survive* a match: a landmark a stray rocket can delete is not a landmark.
-  **Do not armour the wreckage** — a shielded hulk would be both un-shootable cover and a few
-  thousand permanent mesh colliders.
+  **Do not armour the wreckage** — a shielded hulk would be un-shootable cover in a mode whose
+  whole economy is shooting it. (An earlier version of this line priced the ration in "permanent
+  mesh colliders"; that cost does not exist.)
 
 **`boneyard_budget.py` is a MIRROR, not an estimate.** The generator imports it, so the arena and
 its PhaseThresholds cannot drift. That is only possible because the C# was written for it: every
@@ -458,7 +586,7 @@ Players spawn on a **sphere at r = 700** (`CellSpawnFormation.Formation.Symmetri
 wreck field (520) and inside the membrane (1200), all facing the cell — so every pilot's opening
 move is to fly in.
 
-Symmetric rather than PeelTheCage's `EquatorialRing` because **a dogfight arena has no meaningful
+Symmetric rather than Cleave's `EquatorialRing` because **a dogfight arena has no meaningful
 "up"**: the crust is a bowl, not a floor with a ceiling, so there is no pole to be unfair about,
 and a spherical spread means the opening merge comes from every direction instead of everyone
 converging on one plane.
@@ -624,7 +752,7 @@ Two implementation notes, both forced rather than chosen:
 
 ## Comeback — all four elements, sized to a 90-point race
 
-`ElementalComebackSystem` runs here on `ScoreDifferenceSource.CombatPoints`, per **domain** like
+`ElementalComebackSystem` runs here on the rule's `DomainValue` (`CombatPoints`), per **domain** like
 every other team source: a pilot's deficit is their side's deficit behind the leading colour.
 
 **All four elements rise together.** That is platform law, not a Dog Fight choice —
@@ -674,12 +802,14 @@ post plus `HapticController.PlayAlert()` on every peer. A lead change after the 
 posts `DogFightLeadChanged`.
 
 These are **pure feedback — they change no game state**, so a missed or late sample costs a toast,
-never a rule. Toast copy is unauthored today, so **right now the shake IS the milestone feedback**
-(same state as PeelTheCage and Wildlife Liberation).
+never a rule. Toast copy is authored in `_SO_Assets/Game Toasts/GameToastConfig_DogFight.asset`
+(registered in `GameToastLibrary.asset`): the quarter, half and lead-change milestones, plus
+`RocketHit` ("landed a rocket!") and the comeback notice, so the haptic shake and the toast fire
+together.
 
 ## Everyone starts at zero
 
-PeelTheCage shipped a bug where some players began a match on a non-zero score. `RoundStats` lives on
+Cleave shipped a bug where some players began a match on a non-zero score. `RoundStats` lives on
 the **persistent** Player NetworkObject and survives every scene load, so a missed reset carries
 the previous game's stats straight in. Four layers here:
 
@@ -699,7 +829,7 @@ there and asserted there.**
 ## Sparrow-only
 
 Enforced in **three** places, all reading the single `Vessels` entry on
-`ArcadeGameDogFight.asset`. This is not belt-and-braces for its own sake — PeelTheCage shipped with
+`ArcadeGameDogFight.asset`. This is not belt-and-braces for its own sake — Cleave shipped with
 two of these and a client still flew a Dolphin:
 
 1. **`GameDataSO.SyncFromArcadeGame`** clamps `selectedVesselClass` on the machine that pressed
@@ -773,7 +903,7 @@ the bullet effect onto `SparrowFullAutoProjectileImpactContainer` **and**
 | `GameDataSO` | `OnCombatHitLanded` channel + `CombatPointTargetCount` |
 | `StatsManager` | `CombatHitLanded(CombatHitStats)` + a code-side SOAP subscription, and the class's SECOND client branch (see "Multiplayer") |
 | `Player` | `ReportCombatHit_ServerRpc(int)` — owner-side hit report; identity comes from RPC ownership |
-| `ElementalComebackSystem` | `ScoreDifferenceSource.CombatPoints` (per-DOMAIN) |
+| `ElementalComebackSystem` | the rule's `DomainValue` (`CombatPoints`) (per-DOMAIN) |
 | `EndConditionOverridesSO` (+ window + asset) | `dogFightPointTarget` live/build/getter, default 90 |
 | `GameToastSituation` | `DogFightQuarterDown = 57`, `DogFightHalfDown = 58`, `DogFightLeadChanged = 59` |
 | `ServerPlayerVesselInitializerWithAI` | Dog Fight added to the `shouldSeekPlayers` modes |
@@ -813,7 +943,7 @@ the bullet effect onto `SparrowFullAutoProjectileImpactContainer` **and**
    generator and `boneyard_budget.py` have drifted — fix both.
 6. **Spawn outside, on a sphere.** All players start ~700 u out, spread over a sphere, facing the
    arena with the whole thing visible ahead. Nobody starts inside it. Also check Crystal Capture
-   still spawns on its sphere and PeelTheCage on its own ring — those scenes must be unchanged.
+   still spawns on its sphere and Cleave on its own ring — those scenes must be unchanged.
 7. **BULLETS SCORE — the load-bearing check.** Shoot an opponent with the full-auto: your score
    should tick **+1 per hit**, and shooting a hulk, the crust, or a scavenger should move it by
    **nothing**. **This one regressed and was fixed in 2026-09** — the effects were always wired
@@ -830,7 +960,11 @@ the bullet effect onto `SparrowFullAutoProjectileImpactContainer` **and**
 9. **A CLIENT'S HITS SCORE.** In a real lobby (host + at least one client), have the CLIENT do
    all the shooting for 30 s. Their score must rise on **both** machines. If it rises only on the
    client, the `ReportCombatHit_ServerRpc` path is broken — and note the reverse test is not
-   equivalent, because the host records directly.
+   equivalent, because the host records directly. **And it must rise ONCE per hit.** Have the
+   client land single bullets on a stationary host (one press, one round): each landed bullet is
+   **+1** on the host's domain panel, not +2. A rocket's centre-punch is **+30**, not +60.
+   Before Oct 2026 the host's replay of the client's round was credited on top of the client's
+   own report (§ Multiplayer).
 10. **Teammates score nothing.** In a 2v2, shoot a teammate: no damage, no points, and the
     scoreboard does not move. Splash one with a rocket: same.
 11. **Regression — the skyburst blast.** Play **Wildlife Liberation** and freestyle: a skyburst
@@ -930,17 +1064,34 @@ the bullet effect onto `SparrowFullAutoProjectileImpactContainer` **and**
   comeback rate is untouched and still correct — it is a function of the TARGET
   (`bonusLevels = deficit × rate`) and the target did not move — but the *shape* of a match
   almost certainly did. Time a full match and note the bullet/rocket split (step 20).
-- **Hits are not replicated as FEELING, only as score.** The victim's spin / debuff runs on the
-  shooter's machine (projectiles are local), so a pilot being shot does not see themselves get
-  knocked about the way the shooter does. That is pre-existing behaviour for every Sparrow
-  weapon, not something this branch introduced, but a dogfight is the first mode where it
-  matters — a `ClientRpc` broadcast of the confirmed hit (the joust's
-  `NetworkVesselImpactor.ExecuteJoust_ClientRpc` shape) is the clean fix and is deliberately out
-  of scope here.
-- **Toast copy is unauthored.** The three `GameToastSituation` values exist but no
-  `GameToastConfigSO` authors definitions, so they are silently skipped (which is how a mode opts
-  out). Author a `GameToastConfig_DogFight.asset` with `{0}`=domain, `{1}`=points, `{2}`=target
-  to make them visible.
+- **A hit's petals are settled on the victim's owner, as the shooter's owner saw the hit (Oct
+  2026).** The spin and the skimmer shrink this bullet used to describe were removed in September
+  (`Docs/ELEMENTAL_ECONOMY.md §9`), so the petal drain is the only thing a hit does to its victim.
+  Before this fix the drain was settled per peer, against each machine's own copy of the victim,
+  and only the owner's copy counts (`NetElementLevels` is owner-write). That made two bugs:
+  - **A client shot by an AI kept every petal.** An AI's guns fire on the server only
+    (`AIPilot` starts its abilities locally), so the rounds never exist on the client. The host
+    scored the hit, and the drain landed on the host's proxy, where nobody reads it.
+  - **A human shot by a human lost petals only when their OWN replay of the shot connected.** A
+    press is replicated, so every peer flies the round, but each peer flies it from its own lagged
+    picture of the shooter. The scoreboard (shooter-authoritative, see "Multiplayer" above) and
+    the victim's flowers could disagree about the same shot.
+
+  Now `CombatHitDrain.Apply` goes through `ElementalTransfer.ApplyAllAuthoritative`. Only the
+  machine that owns the SHOOTER settles: the shooter's own client, or the server for an AI. That
+  is the machine whose hit is scored. Every other peer's replay moves nothing.
+  `NetworkVesselImpactor` relays the take to the victim's owner, using the joust's ServerRpc ->
+  ClientRpc shape narrowed to the owner with `ClientRpcParams`. The owner settles it through
+  `AccrueElementalLoss` (ward, clamp, whole petals), mints the crystals and publishes the settled
+  count, and every other peer mints the same number. The levels then reach the other peers on
+  `NetElementLevels`, as any level change does. **Needs an MPPM pass** (see the PR's
+  host + client list). The reporters now gate their SCORE on the same predicate
+  (`ElementalTransfer.IsDecidedHere`), so the hit the victim's flowers pay for is exactly the hit
+  the scoreboard counts; that gate is also what closed the client double score described under
+  "Multiplayer".
+- **Toast copy is authored** in `GameToastConfig_DogFight.asset` (`{0}`=domain, `{1}`=points,
+  `{2}`=target) for `DogFightQuarterDown`, `DogFightHalfDown`, `DogFightLeadChanged`,
+  `RocketHit` and the comeback notice. Edit the copy there.
 - **No UGS stats reporter yet** (a "most missile hits" leaderboard is a clean follow-up), and no
   dedicated end-game controller — the shared scoreboard handles it.
 - **A 4-player / 3-domain lobby is 2v1v1**, which is not balanced. The lobby allows it because

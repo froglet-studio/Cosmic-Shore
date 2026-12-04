@@ -9,7 +9,8 @@ namespace CosmicShore.UI
     {
 
         bool isSmall = true;
-        public bool mirrored = true;
+        [SerializeField] bool mirrored = true;
+        public bool Mirrored => mirrored;
 
         [SerializeField] Vector3 smallScale = new Vector3(1, 1, 1);
         [SerializeField] Vector3 largeScale = new Vector3(2, 2, 1);
@@ -90,7 +91,6 @@ namespace CosmicShore.UI
 
         public void ToggleSizeAndPosition()
         {
-            CSDebug.Log("pip button pressed");
             isSmall = !isSmall;
 
             // negative x is to get the mirror image without loosing the raycast target. the y values are whack and we don't know why.

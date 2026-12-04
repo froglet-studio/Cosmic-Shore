@@ -1,0 +1,32 @@
+{
+  "comment": "The Stoat: where each artifact parameter lives in the game. key = the studio's own key (its SHIPPED block and SPEC rows in the page); asset + field = the Unity config field it becomes; scale = studio value x scale (ftStrength is a strength, the game stores GM = strength x 20 000). A studio key that is not here has no home in the game yet: --unmapped lists them, and /artifact-to-unity decides whether a key needs a new field (code) or stays lab-only. Edit this file, never the assets by hand. 2026-11-21: the field dipole, its predicted path and the catch orbit were deleted from the game (the swing is the Stoat's only slingshot), so their 34 studio keys (ftAhead, ftLength, dpSweetDeg, dpHoldAtCatch, ...) have no home here any more: --unmapped lists them as lab-only.",
+  "vessel": "Stoat",
+  "page": "Docs/Studios/StoatFlightStudio.html",
+  "rows": [
+    {"key": "ftRise", "asset": "Assets/_SO_Assets/VesselActions/Stoat/StoatDipoleConfig.asset", "field": "boostRise"},
+    {"key": "ftFade", "asset": "Assets/_SO_Assets/VesselActions/Stoat/StoatDipoleConfig.asset", "field": "boostFadeSeconds"},
+    {"key": "bhRingGlow", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "photonRingGlow"},
+    {"key": "bhRingWidth", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "photonRingWidth"},
+    {"key": "whCoreBrightness", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whiteCoreBrightness"},
+    {"key": "whCoreSkyMix", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whiteCoreSkyMix"},
+    {"key": "bhLensReach", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "lensRadiusMultiplier"},
+    {"key": "bhLensFade", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "lensFadeStart"},
+    {"key": "bhShadow", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "shadowSize"},
+    {"key": "bhLensStrength", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "lensStrength"},
+    {"key": "whCoreSize", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whiteCoreSize"},
+    {"key": "whLensStrength", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whiteLensStrength"},
+    {"key": "whInFrom", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whInFrom"},
+    {"key": "whOutSpeed", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whOutSpeed"},
+    {"key": "whOutFade", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "whOutFade"},
+    {"key": "shellBend", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "shellBend"},
+    {"key": "gwAmp", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwAmp"},
+    {"key": "gwSpeed", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwSpeed"},
+    {"key": "gwPeriod", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwPeriod"},
+    {"key": "gwRingdown", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwRingdown"},
+    {"key": "gwPrism", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwPrism"},
+    {"key": "gwShake", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwShake"},
+    {"key": "gwGlow", "asset": "Assets/Resources/BlackHoleConfig.asset", "field": "gwGlow"},
+    {"key": "dpWarp", "asset": "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset", "field": "catchWarpShare"},
+    {"key": "dpWarpHeld", "asset": "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset", "field": "catchWarpFromPress"}
+  ]
+}

@@ -16,17 +16,17 @@ namespace CosmicShore.Gameplay
     /// Boneyard; a bullet hit banks 1 point, a missile hit (direct strike or caught in the
     /// blast) banks 50, and the first DOMAIN to the point target wins.
     ///
-    /// Structurally a sibling of <see cref="RampageController"/> / <see cref="PeelTheCageController"/>
+    /// Structurally a sibling of <see cref="RampageController"/> / <see cref="CleaveController"/>
     /// (1 round / 1 turn, HasEndGame=false, server winner detection in OnTurnEndedCustom,
     /// snapshot SyncFinalScores_ClientRpc), with three deliberate differences:
     ///
     ///   1. THE SCORE COMES FROM GUNNERY. The metric is <see cref="IRoundStats.CombatPoints"/>,
     ///      fed by the platform combat-hit path (the two combat-hit impact effects →
     ///      <c>GameDataSO.OnCombatHitLanded</c> → <c>StatsManager.CombatHitLanded</c> →
-    ///      <c>CombatHitScoring.Credit</c>), so like Rampage and PeelTheCage there is no per-event
+    ///      <c>CombatHitScoring.Credit</c>), so like Rampage and Cleave there is no per-event
     ///      listener here at all. The only thing that scores is landing a shot on an OPPOSING
     ///      pilot: not prisms, not crystals, not wildlife.
-    ///   2. THE ARENA IS COVER, NOT THE OBJECTIVE. PeelTheCage's bone IS the score and Wildlife
+    ///   2. THE ARENA IS COVER, NOT THE OBJECTIVE. Cleave's bone IS the score and Wildlife
     ///      Liberation's cages ARE the walls; the Boneyard is neither. Shooting it is worth
     ///      nothing - it exists to break sightlines, so the fight is a series of close
     ///      encounters rather than one long open-space joust.
@@ -85,6 +85,20 @@ namespace CosmicShore.Gameplay
                  "count, so every peer lays the same crystals in the same places without a " +
                  "network message - see SpawnElementalCrystals.")]
         [SerializeField] int crystalScatterSeed = 41;
+        /// <summary>
+        /// The standard ladder's I3 rung (<see cref="ElementLadderCrystals"/>): each team's own Charge crystals,
+        /// laid INSIDE the wreck field. The platform default scatters them out to 0.8 of the membrane (960 u here),
+        /// and the Boneyard ends at 520: five in six would hang in open water outside the yard, most of them behind
+        /// the spawn shell, and the rung would add nothing a pilot meets. Charge widens the skyburst's prism blast, so these are worth a break-off between passes.
+        /// Same radius as the mode's own pickups (<see cref="crystalScatterRadius"/>), same seeded stream on every peer.
+        /// </summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng,
+                                                        System.Collections.Generic.List<Vector3> into)
+        {
+            Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
+            ElementLadderCrystals.ScatterInShell(centre, 0.3f * crystalScatterRadius, crystalScatterRadius, count, rng, into);
+        }
+
 
         [Header("AI")]
         [Tooltip("Seconds between AI quarry re-selections. Between samples the AI keeps flying " +
@@ -151,7 +165,7 @@ namespace CosmicShore.Gameplay
             // is consulted wherever a shot is simulated - not only on the server.
             VesselCombatHitLatch.Clear();
 
-            // Belt-and-braces against the PeelTheCage regression where players started a match on a
+            // Belt-and-braces against the Cleave regression where players started a match on a
             // non-zero score. The authoritative reset is
             // ServerPlayerVesselInitializer.PrepareForNewScene (unconditional, once per player,
             // on the processing path) - this is a second, cheap sweep at the one moment every
@@ -363,9 +377,9 @@ namespace CosmicShore.Gameplay
                 var pos = centre + new Vector3(ring * Mathf.Cos(theta), y, ring * Mathf.Sin(theta)) * r;
 
                 var crystal = Instantiate(prefab, pos, Quaternion.identity);
-                // Sized BEFORE Start(): Crystal stamps crystalValue from lossyScale, and the
-                // element-level gain reads it too.
-                crystal.transform.localScale *= (float)(rng.NextDouble() * 0.7 + 0.5);
+                // One size, one petal, like every elemental crystal. Sized BEFORE Start():
+                // Crystal stamps crystalValue from lossyScale.
+                crystal.transform.localScale = Vector3.one * ElementalCrystalSetSO.CrystalWorldScale;
                 crystal.enabled = true;
                 crystal.gameObject.SetActive(true);
 
@@ -387,6 +401,13 @@ namespace CosmicShore.Gameplay
         }
 
         // ── AI dogfighters (server) ──────────────────────────────────────────
+
+        /// <summary>
+        /// One AI's dogfight state. A pilot is either closing on someone or deliberately getting
+        /// away from them; there is no third thing, and mixing the two is what produced the
+        /// wrestling match this replaces.
+        /// </summary>
+        enum DogfightPhase { Pursue = 0, Extend = 1 }
 
         /// <summary>
         /// Drives every AI Sparrow as a dogfighter rather than a missile.
@@ -415,15 +436,7 @@ namespace CosmicShore.Gameplay
         /// the AI keeps flying lead pursuit on the pilot it already picked - the provider is
         /// sampled every frame, so the aim point tracks a live position even though the CHOICE
         /// is re-made on a slow cadence.
-        /// </summary>
-        /// <summary>
-        /// One AI's dogfight state. A pilot is either closing on someone or deliberately getting
-        /// away from them; there is no third thing, and mixing the two is what produced the
-        /// wrestling match this replaces.
-        /// </summary>
-        enum DogfightPhase { Pursue, Extend }
-
-        /// <summary>
+        ///
         /// Gives every AI a committed PURSUE → EXTEND → PURSUE loop.
         ///
         /// <b>Why a state machine and not a distance test.</b> The first version had no state: it

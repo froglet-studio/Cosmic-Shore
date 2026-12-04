@@ -35,8 +35,18 @@ fundamentals — the first mode where the **ecosystem itself is the scoreboard**
   `EndConditionOverridesSO` at StartMonitor (never a per-scene field), syncs it via
   NetworkVariable → `GameDataSO.GoalTargetCount`, ends the turn via
   `rule.IsObjectiveReached`
-- **Domains**: exactly two (`SO_ArcadeGame.MinDomainsAllowed = MaxDomainsAllowed = 2`);
-  players 2–4 (1v1 or 2v2, AI backfill)
+- **Domains**: two or three teams (`MinDomainsAllowed = 2`, `MaxDomainsAllowed = 3`; Garrett, 2026-11-17: team games, not duels).
+  The first team to `GoalTargetCount` broods (3) wins, also with three teams (Garrett's decision card, 2026-11-18).
+  Players 2-9, at most three a team (`SO_ArcadeGame.MaxPerTeam`), AI backfill; ARENA seating - each hull is flown once in
+  the whole match (Garrett, 2026-11-18), so the card's hull count caps the lobby (seven hulls today: seven pilots). Spawns on the cell-relative ring, which seats any count.
+  Docs/HomeHub/ARCHITECTURE.md §3.9, Docs/ArcadeRestructure/PLAN.md)
+- **Volume books** (Garrett, 2026-11-18; `VolumeLedger`): each pilot's row says VC (volume they increased in their own
+  domain: laid, grown, restored, stolen, shield shells), VD (volume they reduced from the opposing domains: destroyed or
+  stolen - a steal counts as both) and their total, plus super-shields broken. A personal measure, independent of the win.
+  Each team's head adds them up and says the volume it had left, counted from the live prisms at the end. With two teams
+  the difference of team totals must equal the difference of volume left; when it does not the head shows the gap and
+  the server logs a warning (`BroodRushController.ReportBooksGaps`), as it does for any pilot whose books (VC less what
+  they lost) are not what the field holds. The lines are authored on `BroodRushScoringRule.asset`.
 - **Config**: `_SO_Assets/Games/ArcadeGameBroodRush.asset` (registered in
   `GameLists/OrganicRematchGames.asset`)
 
@@ -112,7 +122,7 @@ Authored ONLY via **FrogletTools ▸ Game Modes ▸ End Game Conditions**
 - Exterior trail is bait: it feeds the *controller's* brood (any-domain voracious
   grazing) and pulls the swarm around the map, but never scores. Time in the nucleus
   is time not spent harvesting crystals from withered fauna (elemental powerups).
-- The comeback system (`ElementalComebackSystem`, `ScoreDifferenceSource.Goals`) buffs
+- The comeback system (`ElementalComebackSystem`, the rule's `DomainValue` (`Goals`)) buffs
   the trailing team's elementals, sized to the brood deficit.
 
 ## Shared-Code Touchpoints (added for this mode)
@@ -143,10 +153,29 @@ Authored ONLY via **FrogletTools ▸ Game Modes ▸ End Game Conditions**
 | Wave SOAP event | `_SO_Assets/Cell Data/Event_OnFaunaWaveSpawned.asset` (wired on `Runtime Cell Data.asset`) |
 | End conditions | `Assets/Resources/EndConditionOverrides.asset` (`nucleusRushWaveTarget`) |
 
+## Verification status
+
+**No playtest is recorded.** As of 2026-10-08 nothing in the repo records an Editor or play pass of
+this mode: `Docs/QA/QA_BACKLOG.md` carries **QA-BROODRUSH-ARENA ⬜** ("has no recorded test pass"),
+and `Docs/UNITY_VERIFICATION_CHECKLIST.md` has no Brood Rush entry of its own. The last playtest, if
+there was one, predates the arena changes below and left no record.
+
+Authored headless since then, so never flown in their current form:
+
+- **Six arena seats, one pilot per hull** (`ArenaRules: 1`, `MaxPlayersAllowed: 6`), spawning on
+  the cell-relative ring (`Docs/HomeHub/ARCHITECTURE.md` §3.9).
+- **The comeback reads the rule's `DomainValue` (`Goals`)**, since `ScoreDifferenceSource` was
+  retired.
+
+Proved offline: `WaveSpawnCount` (`FaunaReproductionRulesTests`), and the mode's enum and genre
+registration (`ModeGenreTests`, `GameModeRenameMigrationTests`). Not proved: that a wave scores,
+that the nucleus claim flips, or that the brood count agrees on two machines. Those are steps 3-8 of
+QA-BROODRUSH-ARENA.
+
 ## Known limitations / follow-ups
 
-- No HUD objective provider yet (`MiniGameHUD.CreateObjectiveProviderForGameMode`
-  returns null for this mode) — a nucleus-pointing arrow would help new players.
+- Objective arrow: `BroodRushObjectiveProvider` points at the nucleus (the cell's own
+  transform) and hides while the pilot is inside it.
 - The scene keeps the Astro League comeback profile asset; author a Brood Rush profile
   if the buff curve needs its own tuning.
 - Fauna waves are client-local visuals: a client's wave may hatch a beat later than

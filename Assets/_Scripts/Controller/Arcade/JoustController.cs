@@ -4,6 +4,7 @@ using System.Linq;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using CosmicShore.Core;
 using CosmicShore.Utility;
 using CosmicShore.Data;
 
@@ -34,6 +35,12 @@ namespace CosmicShore.Gameplay
             numberOfRounds = 1;
             numberOfTurnsPerRound = 1;
             _finalResultsSent = false;
+
+            // MobileLow only: each vessel keeps its share of a race-wide trail budget and the
+            // oldest prism withers past it - the owner-authorized exception in Docs/ECOSYSTEM.md
+            // §0. Every other tier sets no budget and this adds nothing.
+            var profile = PlatformProfile.Current;
+            if (profile) RaceTrailCap.Attach(this, gameData, profile.JoustTrail);
         }
 
         // ── Server-authoritative game end ─────────────────────────────────
@@ -74,7 +81,8 @@ namespace CosmicShore.Gameplay
                     .FirstOrDefault();
             string winnerName = winnerRep?.Name ?? "";
 
-            CSDebug.Log($"[JoustController] Calculating scores. Winner='{winnerName}' Domain={winningDomain} " +
+            if (CSDebug.IsVerbose(CSLogChannel.ArcadeMatch))
+                CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[JoustController] Calculating scores. Winner='{winnerName}' Domain={winningDomain} " +
                       $"Time={currentTime:F2}s " +
                       $"Players=[{string.Join(", ", gameData.RoundStatsList.Select(s => $"{s.Name}({s.Domain}):{s.JoustCollisions}j"))}]");
 
@@ -156,7 +164,8 @@ namespace CosmicShore.Gameplay
             gameData.SortRoundStats(UseGolfRules);
             gameData.CalculateDomainStats(UseGolfRules);
 
-            CSDebug.Log($"[JoustController] Client synced. Winner='{gameData.WinnerName}' Domain={gameData.WinnerDomain} " +
+            if (CSDebug.IsVerbose(CSLogChannel.ArcadeMatch))
+                CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[JoustController] Client synced. Winner='{gameData.WinnerName}' Domain={gameData.WinnerDomain} " +
                       $"Order=[{string.Join(", ", gameData.RoundStatsList.Select(s => $"{s.Name}({s.Domain}):{s.Score:F1}"))}]");
 
             gameData.SetResults(rule.BuildResults(gameData));

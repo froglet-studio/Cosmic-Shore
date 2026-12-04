@@ -53,13 +53,6 @@ namespace FMODUnity
 
         private const string SnapshotString = "snapshot";
 
-        private string objectName = null;
-
-        void Awake()
-        {
-            objectName = this.name;
-        }
-
         public FMOD.Studio.EventDescription EventDescription { get { return eventDescription; } }
 
         public FMOD.Studio.EventInstance EventInstance { get { return instance; } }
@@ -99,19 +92,6 @@ namespace FMODUnity
             if (!activeEmitters.Contains(emitter))
             {
                 activeEmitters.Add(emitter);
-            }
-            FMOD.Studio.PARAMETER_DESCRIPTION paramDesc;
-
-            emitter.eventDescription.getParameterDescriptionCount(out int paramCount);
-            for (int i = 0; i < paramCount; i++)
-            {
-                emitter.eventDescription.getParameterDescriptionByIndex(i, out paramDesc);
-
-                ParamRef cachedParam = new ParamRef();
-                cachedParam.ID = paramDesc.id;
-                cachedParam.Name = paramDesc.name;
-                cachedParam.Value = float.MaxValue; // float.MaxValue indicates that the value has never been set.
-                emitter.cachedParams.Add(cachedParam);
             }
         }
 
@@ -153,14 +133,14 @@ namespace FMODUnity
 #if UNITY_PHYSICS_EXIST
             if (NonRigidbodyVelocity && GetComponent<Rigidbody>())
             {
-                Debug.LogWarning(string.Format("[FMOD] Non-Rigidbody Velocity is enabled on Emitter attached to GameObject \"{0}\", which also has a Rigidbody component attached - this will be disabled in favor of velocity from Rigidbody component.", objectName));
+                Debug.LogWarning(string.Format("[FMOD] Non-Rigidbody Velocity is enabled on Emitter attached to GameObject \"{0}\", which also has a Rigidbody component attached - this will be disabled in favor of velocity from Rigidbody component.", this.name));
                 NonRigidbodyVelocity = false;
             }
 #endif
 #if UNITY_PHYSICS2D_EXIST
             if (NonRigidbodyVelocity && GetComponent<Rigidbody2D>())
             {
-                Debug.LogWarning(string.Format("[FMOD] Non-Rigidbody Velocity is enabled on Emitter attached to GameObject \"{0}\", which also has a Rigidbody2D component attached - this will be disabled in favor of velocity from Rigidbody2D component.", objectName));
+                Debug.LogWarning(string.Format("[FMOD] Non-Rigidbody Velocity is enabled on Emitter attached to GameObject \"{0}\", which also has a Rigidbody2D component attached - this will be disabled in favor of velocity from Rigidbody2D component.", this.name));
                 NonRigidbodyVelocity = false;
             }
 #endif
@@ -325,15 +305,9 @@ namespace FMODUnity
                 instance.setParameterByID(param.ID, param.Value);
             }
 
-            if (Settings.Instance.StopEventsOutsideMaxDistance)
+            foreach (var cachedParam in cachedParams)
             {
-                foreach (var cachedParam in cachedParams)
-                {
-                    if (cachedParam.Value != float.MaxValue)
-                    {
-                        instance.setParameterByID(cachedParam.ID, cachedParam.Value);
-                    }
-                }
+                instance.setParameterByID(cachedParam.ID, cachedParam.Value);
             }
 
             if (is3D && OverrideAttenuation)
@@ -377,14 +351,21 @@ namespace FMODUnity
         {
             if (Settings.Instance.StopEventsOutsideMaxDistance && IsActive)
             {
-                foreach(ParamRef paramRef in cachedParams)
+                string findName = name;
+                ParamRef cachedParam = cachedParams.Find(x => x.Name == findName);
+
+                if (cachedParam == null)
                 {
-                    if (paramRef.Name.Equals(name))
-                    {
-                        paramRef.Value = value;
-                        break;
-                    }
+                    FMOD.Studio.PARAMETER_DESCRIPTION paramDesc;
+                    eventDescription.getParameterDescriptionByName(name, out paramDesc);
+
+                    cachedParam = new ParamRef();
+                    cachedParam.ID = paramDesc.id;
+                    cachedParam.Name = paramDesc.name;
+                    cachedParams.Add(cachedParam);
                 }
+
+                cachedParam.Value = value;
             }
 
             if (instance.isValid())
@@ -397,14 +378,21 @@ namespace FMODUnity
         {
             if (Settings.Instance.StopEventsOutsideMaxDistance && IsActive)
             {
-                foreach (ParamRef paramRef in cachedParams)
+                FMOD.Studio.PARAMETER_ID findId = id;
+                ParamRef cachedParam = cachedParams.Find(x => x.ID.Equals(findId));
+
+                if (cachedParam == null)
                 {
-                    if (paramRef.ID.data1 == id.data1 && paramRef.ID.data2 == id.data2)
-                    {
-                        paramRef.Value = value;
-                        break;
-                    }
+                    FMOD.Studio.PARAMETER_DESCRIPTION paramDesc;
+                    eventDescription.getParameterDescriptionByID(id, out paramDesc);
+
+                    cachedParam = new ParamRef();
+                    cachedParam.ID = paramDesc.id;
+                    cachedParam.Name = paramDesc.name;
+                    cachedParams.Add(cachedParam);
                 }
+
+                cachedParam.Value = value;
             }
 
             if (instance.isValid())

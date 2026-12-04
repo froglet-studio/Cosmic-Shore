@@ -82,8 +82,18 @@ namespace CosmicShore.Gameplay
         /// <summary>True while a wander is in progress.</summary>
         public bool IsRunning => _running;
 
+        /// <summary>True while any wander is live. Read by the device-tier trail policy
+        /// (MenuCrystalClickHandler), which must never hold the trail while a tether rides it.</summary>
+        public static bool AnyRunning => s_liveRuns > 0;
+        static int s_liveRuns;
+
+        // Enter Play Mode runs without a domain reload: a run live when Play stopped must not
+        // read as live in the next session.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_liveRuns = 0;
+
         /// <param name="onEnded">Raised after the run ends by ANY route (return station, overview
-        /// button, a second pass through the toy) so the Wanderway toy can re-sync its label
+        /// button, a second pass through the toy) so the Wanderway toy can re-sync its look
         /// instead of polling.</param>
         public void Configure(ConveyorConfig cfg, ToyContext context, MicrosceneConveyor conveyor,
             System.Action onEnded = null)
@@ -104,6 +114,7 @@ namespace CosmicShore.Gameplay
         {
             if (_running) return;
             _running = true;
+            s_liveRuns++;
             _wasFreestyle = true;
 
             if (localVessel?.Transform)
@@ -226,27 +237,38 @@ namespace CosmicShore.Gameplay
             RollOne(controller.SecondaryTrail, budget);
         }
 
+        readonly List<Prism> _rollScratch = new(64);
+
         void RollOne(Trail trail, int budget)
         {
             if (trail == null) return;
 
             // Bound the work per tick: a burst (a lag spike, a speed boost) drains over a few
             // ticks rather than stalling one.
+            // Decided over the front first, then detached in ONE cut (the Trail re-indexes its
+            // survivors once, not once per prism); each prism withers after it has left the ribbon,
+            // as before (perf hunt 2026-12-01).
+            var list = trail.TrailList;
+            int take = 0;
             int guard = 64;
-            while (trail.TrailList.Count > budget && guard-- > 0)
+            _rollScratch.Clear();
+            while (list.Count - take > budget && guard-- > 0)
             {
-                var oldest = trail.TrailList[0];
+                var oldest = list[take];
 
                 // Already gone (eaten, exploded) - just drop the slot, nothing to retire.
-                if (!oldest) { trail.RemoveOldest(); continue; }
+                if (!oldest) { take++; continue; }
 
                 // Not ours to recycle: stop here rather than skipping past it, so the ribbon
                 // stays contiguous and we retry next tick.
                 if (oldest.OnReturnToPool == null) break;
 
-                trail.RemoveOldest();
-                BeginWither(oldest);
+                take++;
+                _rollScratch.Add(oldest);
             }
+            if (take > 0) trail.RemoveOldest(take);
+            for (int i = 0; i < _rollScratch.Count; i++) BeginWither(_rollScratch[i]);
+            _rollScratch.Clear();
         }
 
         /// <summary>
@@ -311,13 +333,13 @@ namespace CosmicShore.Gameplay
             // nothing.
             var placement = new ToyPlacement(at, ReturnLookTarget(at), body, body * 2.2f);
             var go = ToyFactory.CreateRoot("Wanderway_Return", transform, placement,
-                _cfg.ReturnStationColor, "RETURN\n<size=60%>fly through to end the wander</size>");
+                _cfg.ReturnStationColor);
 
             _returnToy = go.AddComponent<WanderwayReturnToy>();
             _returnToy.Configure(() => End(returnToCell: true));
             // Only the radius is ours - the ring's colour is the switch vocabulary's, and ending a
             // wander is NEUTRAL (it hands you back your cell, not a domain). The station's own
-            // colour still lives on its body and label.
+            // colour still lives on its body.
             _returnToy.ConfigureSwitchRing(placement.TriggerRadius);
             _returnToy.Initialize(null, _context, placement);
             _returnTarget = at;
@@ -349,8 +371,8 @@ namespace CosmicShore.Gameplay
             {
                 Vector3 dir = toVessel.normalized;
                 // Straight above/below the station, world-up is colinear with the look direction
-                // and LookRotation's implicit up degenerates (the guard BillboardLabel carries for
-                // the same reason). Roll itself is invisible here - a torus is symmetric about its
+                // and LookRotation's implicit up degenerates (ToyFactory.CreateBareRoot guards a
+                // toy at a pole for the same reason). Roll itself is invisible here - a torus is symmetric about its
                 // own axis - so swapping the hint costs nothing.
                 Vector3 up = Mathf.Abs(Vector3.Dot(dir, Vector3.up)) > 0.98f ? Vector3.forward : Vector3.up;
                 t.rotation = Quaternion.Slerp(t.rotation, Quaternion.LookRotation(dir, up), k);
@@ -374,6 +396,7 @@ namespace CosmicShore.Gameplay
         {
             if (!_running) return;
             _running = false;
+            if (s_liveRuns > 0) s_liveRuns--;
 
             var vessel = LocalVessel();
             FlushWithering();

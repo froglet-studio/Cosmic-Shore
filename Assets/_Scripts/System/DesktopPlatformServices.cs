@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using CosmicShore.Utility;
 
 namespace CosmicShore.Core
 {
@@ -33,13 +34,21 @@ namespace CosmicShore.Core
         // ──────────────────────────────────────────────
 
         /// <summary>
+        /// True where the game shows its own Quit Game button: the desktop players and the Editor,
+        /// and Android, where players expect to close a full-screen game from its menu (the system
+        /// bars are hidden, so the OS's own way out takes two edge swipes). Not iOS: Apple's review
+        /// treats a self-quit control as a defect, and <c>Application.Quit</c> is not supported there.
+        /// </summary>
+        public static bool CanQuitFromUI => IsDesktop || Application.platform == RuntimePlatform.Android;
+
+        /// <summary>
         /// Closes the game. Raises Unity's normal quit path, so
         /// <c>ApplicationLifecycleManager.OnApplicationQuit</c> still fires and the analytics
         /// facade still gets its final flush. Stops play mode instead when run from the editor.
         /// </summary>
         public static void Quit()
         {
-            Debug.Log("[Platform] Quit requested.");
+            CSDebug.LogVerbose(CSLogChannel.Boot, "[Platform] Quit requested.");
 
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -117,7 +126,7 @@ namespace CosmicShore.Core
                 File.Copy(sourcePath, destination, overwrite: true);
 
                 Application.OpenURL("file://" + ShareFolder.Replace('\\', '/'));
-                Debug.Log($"[Platform] Saved to {destination}");
+                CSDebug.LogVerbose(CSLogChannel.MenuUI, $"[Platform] Saved to {destination}");
                 return destination;
             }
             catch (Exception ex)
@@ -132,6 +141,6 @@ namespace CosmicShore.Core
         /// Callers pass their own prefix, e.g. "cosmic-shore-score".
         /// </summary>
         public static string TimestampedName(string prefix, string extension) =>
-            $"{prefix}-{DateTime.Now:yyyyMMdd-HHmmss}.{extension.TrimStart('.')}";
+            $"{prefix}-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.{extension.TrimStart('.')}";
     }
 }

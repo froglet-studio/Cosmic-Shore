@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Engine
+    second: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Window
     second: {fileID: 2100000, guid: 923d366546007394ea6c8aaff6a06863, type: 2}
   materials:
@@ -366,7 +371,7 @@ ModelImporter:
       maskType: 3
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
-    isReadable: 0
+    isReadable: 1
   meshes:
     lODScreenPercentages: []
     globalScale: 1

@@ -1,11 +1,12 @@
 using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using CosmicShore.Gameplay;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Obvious.Soap;
+using CosmicShore.Soap;
 using Reflex.Attributes;
 using Reflex.Core;
 using Reflex.Injectors;
@@ -27,9 +28,17 @@ namespace CosmicShore.UI
         // null AudioSystem, which throws from the Button's PERSISTENT onClick listener and eats
         // every runtime listener behind it (SelectGame among them). See EnsureGridCapacity.
         [Inject] Container _container;
+
+        [Tooltip("Roster this grid draws INSTEAD of the injected MASTER list (every card, which the " +
+                 "client-side mode lookup needs). The Arcade names ArcadeGames, the Arena " +
+                 "ArenaGames; empty draws everything.\n\nThis is how a second card grid exists without a second implementation " +
+                 "of one: the Arena is the same view, the same cards, the same launch modal and the " +
+                 "same config - pointed at its own SO_GameList. A parallel screen would have to " +
+                 "re-derive progression locks, favourites, party picks and the daily challenge, and " +
+                 "would drift from all four.")]
+        [SerializeField] SO_GameList rosterOverride;
         [SerializeField] GameObject GameSelectionView;
         [SerializeField] Transform GameSelectionGrid;
-        [SerializeField] ArcadeDPadNav ArcadeDPadNav;
         // FormerlySerializedAs because the daily -> weekly rename renamed the FIELD, and Unity
         // keys serialized data by field NAME: every scene and prefab already wired to the card
         // still said DailyChallengeCard, so the reference deserialized NULL and the arcade grid
@@ -37,16 +46,28 @@ namespace CosmicShore.UI
         // migration, not a refactor.
         [FormerlySerializedAs("DailyChallengeCard")]
         [SerializeField] WeeklyChallengeCard WeeklyChallengeCard;
+
+        [Header("Style-B Explore (optional)")]
+        [Tooltip("The Maelstrom feature card. Pressing it opens the Maelstrom launch panel " +
+                 "(ArcadeGameConfigureModal.OpenMaelstrom) - wired here, in code, so the card can live " +
+                 "in a prefab that holds no reference to the scene's modal.")]
+        [SerializeField] Button maelstromCard;
+        [Tooltip("The count beside ALL GAMES: how many cards the grid draws.")]
+        [SerializeField] KitText gameCountText;
+
+        [Header("Sort and filter (section 85)")]
+        [Tooltip("The SORT and FILTER buttons beside ALL GAMES and their option rows. Optional: without it the grid is " +
+                 "favourites first, then A-Z, and shows every game.")]
+        [SerializeField] ArcadeGridOptions gridOptions;
+        [Tooltip("Shown when the filter leaves no game (its words are authored on the object).")]
+        [SerializeField] GameObject emptyFilterLine;
         [Header("Game Detail View")]
         [SerializeField] ArcadeGameConfigureModal ArcadeGameConfigureModal;
-        [Header("Test Settings")]
-        [Tooltip("If true, will filter out unowned games from being available to play (MUST BE TRUE ON FOR PRODUCTION BUILDS")]
-        [SerializeField] bool RespectInventoryForGameSelection = false;
-
         [SerializeField] VesselClassTypeVariable selectedVesselClassType;
         
         SO_ArcadeGame SelectedGame;
         List<GameCard> GameCards;
+        bool _subscribedToProgression;
 
         // Slots the progression chain locked THIS populate. Recorded rather than re-derived,
         // because "did this card get a SelectGame listener?" is only answerable at the moment the
@@ -54,16 +75,40 @@ namespace CosmicShore.UI
         // runtime listener is invisible to any later inspection.
         readonly List<int> _lockedSlots = new();
 
+        /// <summary>
+        /// The roster this grid draws - its own override when one is authored, else the injected
+        /// arcade list. Resolved through ONE accessor so no consumer can read a different roster
+        /// than the cards were built from.
+        /// </summary>
+        SO_GameList Roster => rosterOverride ? rosterOverride : GameList;
+
         // The sync manager this view subscribed to, remembered so the unsubscribe cannot miss
         // it if the scene's instance is replaced between enable and disable.
         ArcadeConfigSyncManager _pickSource;
 
+        [Header("Card Reveal")]
+        [Tooltip("Timing for the staggered card pop-in played when this grid's window opens " +
+                 "(the card-entrance block). Leave empty for the fleet defaults in CardGridReveal.")]
+        [SerializeField] HUDAnimationSettingsSO cardRevealSettings;
+
+        // The window this grid lives in. Its OnModalOpened is the reveal trigger: the window
+        // hides by CanvasGroup alpha, so OnEnable here fires at scene load, never on open.
+        ModalWindowManager _hostModal;
+        readonly List<GameObject> _revealCards = new();
+        Coroutine _reveal;
+
         void OnEnable()
         {
             CatalogManager.OnLoadInventory += PopulateGameSelectionList;
-
-            if (GameModeProgressionService.Instance != null)
-                GameModeProgressionService.Instance.OnProgressionChanged += OnProgressionChanged;
+            QuestArcadeConstraints.OnChanged += HandleConstraintsChanged;
+            // Flipping the master developer unlock changes every card's lock state.
+            DeveloperUnlockGate.OnChanged += HandleConstraintsChanged;
+            // A guided path may open the one card it points at, so its start and end re-lock.
+            MenuGuide.Changed += HandleConstraintsChanged;
+            if (gridOptions) gridOptions.Changed += PopulateGameSelectionList;
+            // Guarded + idempotent, and retried from Start() — supersedes the raw
+            // subscribe here, which would double-add alongside it.
+            TrySubscribeToProgression();
 
             _pickSource = ArcadeConfigSyncManager.Instance;
             if (_pickSource != null)
@@ -76,9 +121,18 @@ namespace CosmicShore.UI
         void OnDisable()
         {
             CatalogManager.OnLoadInventory -= PopulateGameSelectionList;
+            QuestArcadeConstraints.OnChanged -= HandleConstraintsChanged;
+            DeveloperUnlockGate.OnChanged -= HandleConstraintsChanged;
+            MenuGuide.Changed -= HandleConstraintsChanged;
+            if (gridOptions) gridOptions.Changed -= PopulateGameSelectionList;
 
-            if (GameModeProgressionService.Instance != null)
+            // A reveal cut short by the grid going away must not strand a card at alpha 0.
+            CardGridReveal.Snap(this, _revealCards, _reveal);
+            _reveal = null;
+
+            if (_subscribedToProgression && GameModeProgressionService.Instance != null)
                 GameModeProgressionService.Instance.OnProgressionChanged -= OnProgressionChanged;
+            _subscribedToProgression = false;
 
             if (_pickSource != null)
             {
@@ -89,37 +143,75 @@ namespace CosmicShore.UI
 
         void Start()
         {
+            // Retry: the progression service may not have existed yet at OnEnable time
+            // (it lives on a DontDestroyOnLoad object created during bootstrap).
+            TrySubscribeToProgression();
+
             LoadoutSystem.Init();
             PopulateGameSelectionList();
+
+            _hostModal = GetComponentInParent<ModalWindowManager>(true);
+            if (_hostModal) _hostModal.OnModalOpened += PlayCardReveal;
+
+            if (maelstromCard) maelstromCard.onClick.AddListener(SelectMaelstrom);
+        }
+
+        void OnDestroy()
+        {
+            if (_hostModal) _hostModal.OnModalOpened -= PlayCardReveal;
+            if (maelstromCard) maelstromCard.onClick.RemoveListener(SelectMaelstrom);
+            CardGridReveal.Snap(this, _revealCards, _reveal);
+            _reveal = null;
+        }
+
+        /// <summary>
+        /// The staggered pop-in of every visible card, in grid order, each time this grid's
+        /// window opens. Deliberately NOT played from PopulateGameSelectionList: that also runs
+        /// on a favourite toggle or a progression change while the window is up, and a settled
+        /// card must not flicker (Docs/HomeHub/ARCHITECTURE.md §4.1).
+        /// </summary>
+        void PlayCardReveal()
+        {
+            // The previous run's cards are snapped to rest by Play BEFORE the list is rebuilt,
+            // so a card that left the grid since cannot be stranded mid-pop.
+            CardGridReveal.Snap(this, _revealCards, _reveal);
+            _revealCards.Clear();
+            if (GameCards != null)
+                foreach (var card in GameCards)
+                    if (card) _revealCards.Add(card.gameObject);
+            _reveal = CardGridReveal.Play(this, _revealCards, cardRevealSettings, null);
+        }
+
+        void TrySubscribeToProgression()
+        {
+            if (_subscribedToProgression || GameModeProgressionService.Instance == null) return;
+            GameModeProgressionService.Instance.OnProgressionChanged += OnProgressionChanged;
+            _subscribedToProgression = true;
+        }
+
+        void HandleConstraintsChanged()
+        {
+            if (isActiveAndEnabled)
+                PopulateGameSelectionList();
         }
 
         public void PopulateGameSelectionList()
         {
             GameCards = new List<GameCard>();
             _lockedSlots.Clear();
-            // Rebuild the dpad grid from scratch - AddRow calls below would otherwise
-            // append duplicate rows on every repopulate (inventory load, progression
-            // change, favorite toggle), breaking gamepad navigation.
-            ArcadeDPadNav.ResetGrid();
 
+            // Gamepad navigation is the EventSystem's: the cards are the window's Selectables, and
+            // each carries a KitScrollIntoView that keeps the focused card in view. The hand-rolled
+            // ArcadeDPadNav grid that used to be rebuilt here is retired - it polled the pad
+            // directly, did nothing while its window was open (every window here is a modal) and
+            // drove a hidden grid while it was closed (Docs/MENU_REDESIGN_B.md section 12).
+            //
             // The weekly challenge card is OPTIONAL, and this method must survive it being
             // absent: it is the one thing that populates, unlocks and wires EVERY game card, so
             // a null reference here takes the whole arcade grid down with it - cards left
             // inactive, no click listeners, and every card warning that it has no SO_ArcadeGame
             // for its unassigned mode.
             //
-            // It gets the grid's first row when it is present, and NO row when it is not: an
-            // empty row is not the same thing, because ArcadeDPadNav clamps a column into
-            // "row.Count - 1", which is -1 on an empty row and throws the moment the dpad walks
-            // into it.
-            var challengeButton = WeeklyChallengeCard ? WeeklyChallengeCard.GetComponent<Button>() : null;
-            int rowIndex = -1;
-            if (challengeButton)
-            {
-                ArcadeDPadNav.AddRow(new List<Button>());
-                ArcadeDPadNav.AddButtonToRow(challengeButton, ++rowIndex);
-            }
-
             // Hand the card this view so a press can route through SelectWeeklyChallenge. Done on
             // every repopulate because the card's own state (this week's mode, completion, the
             // countdown label) is redrawn by Bind - and a repopulate is exactly when the grid
@@ -131,9 +223,20 @@ namespace CosmicShore.UI
             // enough to hold it - see EnsureGridCapacity. Sort a COPY: sorting GameList.Games
             // directly mutates the ScriptableObject's serialized list order at runtime, which
             // any positional consumer of the list would see.
-            var filteredGames = RespectInventoryForGameSelection
-                ? GameList.Games.Where(x => CatalogManager.Inventory.ContainsGame(x.DisplayName)).ToList()
-                : GameList.Games;
+            var roster = Roster;
+
+            // The whole roster. There used to be a RespectInventoryForGameSelection flag here that
+            // filtered the grid to games the player OWNED, serialized false under a comment reading
+            // "MUST BE TRUE ON FOR PRODUCTION BUILDS". It was deleted rather than switched on,
+            // because switching it on would have shipped an EMPTY ARCADE: the gate read
+            // CatalogManager.Inventory, CatalogManager is PlayFab-era, and CatalogManager.prefab is
+            // referenced by zero scenes and zero prefabs - so the manager never exists, Inventory is
+            // never populated, and ContainsGame is false for all sixteen live modes. The flag was
+            // not off by accident; it was unusable, and a flag that cannot be turned on is worse
+            // than no flag because its comment reads as a to-do. Docs/UI_ARCHITECTURE_AUDIT.md
+            // §2.11. Ownership gating, if it comes back, comes back on the live economy - not on
+            // this.
+            var filteredGames = roster.Games;
 
             // The Maelstrom is NOT one of the grid's cards. It is the meta-mode that draws the
             // others, so listing it beside them invites "play this one" when what it actually
@@ -141,38 +244,46 @@ namespace CosmicShore.UI
             // window, reached from its own control. Excluded here rather than removed from
             // SO_GameList, because that list is also the roster the tournament pool and the
             // client-side mode lookup read.
-            var sortedGames = new List<SO_ArcadeGame>(
-                filteredGames.Where(g => g && g.Mode != CosmicShore.Data.GameModes.Maelstrom));
-            sortedGames.Sort((x, y) =>
-            {
-                int flagComparison = FavoriteSystem.IsFavorited(y.Mode).CompareTo(FavoriteSystem.IsFavorited(x.Mode));
-                if (flagComparison == 0)
-                    return string.Compare(x.DisplayName, y.DisplayName, StringComparison.Ordinal); // Sort alphabetically by Name if they're tied
-
-                return flagComparison;
-            });
+            //
+            // Order and filters (sections 85 and 97): favourites first, A-Z under them, narrowed by the CATEGORY and
+            // VESSEL dropdowns, applied by the one pure rule in ArcadeGridOrder. Without the options the grid shows
+            // every game. A card a guided path points at always stays.
+            var progressionService = GameModeProgressionService.Instance;
+            var sortedGames = ArcadeGridOrder.Apply(
+                filteredGames.Where(g => g && g.Mode != CosmicShore.Data.GameModes.Maelstrom),
+                gridOptions ? gridOptions.Category : CosmicShore.Data.ArcadeCategory.None,
+                gridOptions ? gridOptions.Vessel : CosmicShore.Data.VesselClassType.Any,
+                g => FavoriteSystem.IsFavorited(g.Mode),
+                ArcadeGridOrder.InCategory,
+                g => MenuGuide.ExemptsMode(g.Mode));
 
             EnsureGridCapacity(sortedGames.Count);
+            if (gameCountText) gameCountText.SetText(sortedGames.Count.ToString());
+            if (emptyFilterLine) emptyFilterLine.SetActive(sortedGames.Count == 0);
 
-            // Deactivate all game cards and add them to the list of game cards
-            for (var i = 0; i < GameSelectionGrid.transform.childCount; i++)
+            // Deactivate all game cards and add them to the list of game cards: the cards are the grid's own children (one
+            // wrapping GridLayoutGroup, so an upright phone can lay them out fewer across), or, in a scene authored before that, the
+            // children of its rows.
+            if (IsFlatGrid)
             {
-                // Counted rather than derived from i, because the challenge row above it is
-                // conditional - "i + 1" is off by one on any scene that carries no card.
-                ArcadeDPadNav.AddRow(new List<Button>());
-                rowIndex++;
-
-                var gameSelectionRow = GameSelectionGrid.GetChild(i);
-                for (var j = 0; j < gameSelectionRow.childCount; j++)
+                for (var i = 0; i < GameSelectionGrid.childCount; i++)
                 {
-                    gameSelectionRow.GetChild(j).gameObject.SetActive(false);
-                    GameCards.Add(gameSelectionRow.GetChild(j).GetComponent<GameCard>());
-
-                    ArcadeDPadNav.AddButtonToRow(gameSelectionRow.GetChild(j).GetComponent<Button>(), rowIndex);
+                    GameSelectionGrid.GetChild(i).gameObject.SetActive(false);
+                    GameCards.Add(GameSelectionGrid.GetChild(i).GetComponent<GameCard>());
                 }
             }
-
-            var progressionService = GameModeProgressionService.Instance;
+            else
+            {
+                for (var i = 0; i < GameSelectionGrid.transform.childCount; i++)
+                {
+                    var gameSelectionRow = GameSelectionGrid.GetChild(i);
+                    for (var j = 0; j < gameSelectionRow.childCount; j++)
+                    {
+                        gameSelectionRow.GetChild(j).gameObject.SetActive(false);
+                        GameCards.Add(gameSelectionRow.GetChild(j).GetComponent<GameCard>());
+                    }
+                }
+            }
 
             // Bounded by the SLOTS and the ROSTER, and by nothing else. The old third term
             // (GameList.Games.Count) was a ceiling on a different list - it counts the Maelstrom
@@ -181,16 +292,16 @@ namespace CosmicShore.UI
             {
                 var game = sortedGames[i];
 
-                CSDebug.Log($"ExploreMenu - Populating Game Select List: {game.DisplayName}");
-
                 var gameCard = GameCards[i];
                 gameCard.GameMode = game.Mode;
                 gameCard.Favorited = FavoriteSystem.IsFavorited(game.Mode);
                 gameCard.GetComponent<Button>().onClick.RemoveAllListeners();
                 gameCard.ExploreView = this;
 
-                // Check if this game mode is unlocked via the quest progression system
-                bool isLocked = progressionService != null && !progressionService.IsGameModeUnlocked(game.Mode);
+                // Locked when the quest progression hasn't unlocked the mode, or the running
+                // quest graph has funneled the arcade down to one tutorial mode - unless a guided
+                // path points at this card, which may always open the one door it leads to.
+                bool isLocked = IsLocked(game, progressionService);
                 gameCard.SetLocked(isLocked);
 
                 if (isLocked) _lockedSlots.Add(i);
@@ -200,19 +311,10 @@ namespace CosmicShore.UI
                     gameCard.GetComponent<Button>().onClick.AddListener(() => SelectGame(game));
                 }
 
-                if (gameCard.TryGetComponent(out CallToActionTarget target))
-                {
-                    target.TargetID = game.CallToActionTargetType;
-                }
-                else
-                {
-                    CSDebug.LogWarningFormat("{0} - The {1} game card does not have Call To Action Target Component. Please attach it.",
-                        nameof(ArcadeExploreView), game.CallToActionTargetType.ToString());
-                }
-
                 gameCard.gameObject.SetActive(true);
             }
 
+            NormalizeGridRows();
             RefreshPartyPicks();
 
             // Last, and unconditionally: CalculateRelativeRectTransformBounds skips INACTIVE
@@ -221,8 +323,71 @@ namespace CosmicShore.UI
             // authored rows before any row was added - this is a repair as much as a fit.
             FitScrollContent();
             ReportUnreachableCards(sortedGames.Count);
+        }
 
-            ArcadeDPadNav.RefreshSelection();
+        /// <summary>Locked when the quest progression hasn't unlocked the mode, or the running quest graph has funneled the
+        /// arcade down to one tutorial mode - unless a guided path points at this card, which may always open the one
+        /// door it leads to. The grid's lock and its "Unlocked" sort and filter read this one rule.</summary>
+        static bool IsLocked(SO_ArcadeGame game, GameModeProgressionService progressionService) =>
+            ((progressionService != null && !progressionService.IsGameModeUnlocked(game.Mode))
+             || QuestArcadeConstraints.IsModeBlocked(game.Mode))
+            && !MenuGuide.ExemptsMode(game.Mode);
+
+        /// <summary>Whether the grid holds its cards directly (one wrapping GridLayoutGroup, Docs/MENU_REDESIGN_B.md section
+        /// 138: five across on PC, three when a phone is upright) rather than in rows.</summary>
+        bool IsFlatGrid => GameSelectionGrid != null && GameSelectionGrid.childCount > 0
+                           && GameSelectionGrid.GetChild(0).TryGetComponent<GameCard>(out _);
+
+        /// <summary>
+        /// Bring the grid's ROWS into line with the cards that were just filled: a row is shown
+        /// iff it holds a visible card, and every row is the height of the first.
+        ///
+        /// <para><b>A row's active state is this view's to own, exactly as a card's is.</b> The
+        /// fill loop above switches every card off and the filled ones back on, but a card inside
+        /// an INACTIVE row is not <c>activeInHierarchy</c> whatever its own flag says - so a row
+        /// left disabled in the scene silently deletes four modes from the arcade with no error,
+        /// no gap and nothing to distinguish it from "not shipped yet". That is not hypothetical:
+        /// the Arena work disabled all three arcade rows in Menu_Main and the whole grid came up
+        /// empty. Owning the card's flag and not the row's is owning half a rule.</para>
+        ///
+        /// <para><b>And an empty row must go away</b>, or it holds open a row's worth of layout
+        /// for nothing.</para>
+        ///
+        /// <para><b>Uniform heights are what make the pitch uniform.</b> The grid stacks rows
+        /// with a NEGATIVE spacing (-142.08 in Menu_Main) and does not control child height, so
+        /// the gap between two rows is that row's own height plus the spacing. Menu_Main's three
+        /// rows are authored 384.74 / 365.31 / 456.00 tall around identical 202.72-tall cards,
+        /// which is 242.7 / 223.2 / 313.9 of pitch - and a row this view CLONES inherits the last
+        /// one, so the overflow row arrives with 71 units of unexplained air above it. Every row
+        /// takes the FIRST row's height, so one pitch holds across the whole grid however many
+        /// rows exist. General rule: <b>with a layout group that does not control child size, a
+        /// non-uniform child is a non-uniform gap - and a negative spacing makes it look
+        /// deliberate.</b></para>
+        /// </summary>
+        void NormalizeGridRows()
+        {
+            // A flat grid has no rows: a GridLayoutGroup skips an inactive card, so the filled cards close up on their own.
+            if (GameSelectionGrid == null || GameSelectionGrid.childCount == 0 || IsFlatGrid) return;
+
+            float height = GameSelectionGrid.GetChild(0) is RectTransform first
+                ? first.rect.height
+                : 0f;
+
+            for (int i = 0; i < GameSelectionGrid.childCount; i++)
+            {
+                var row = GameSelectionGrid.GetChild(i);
+
+                bool holdsCard = false;
+                for (int j = 0; j < row.childCount && !holdsCard; j++)
+                    holdsCard = row.GetChild(j).gameObject.activeSelf;
+
+                if (row.gameObject.activeSelf != holdsCard)
+                    row.gameObject.SetActive(holdsCard);
+
+                if (i > 0 && height > 0f && row is RectTransform rect &&
+                    !Mathf.Approximately(rect.rect.height, height))
+                    rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            }
         }
 
         /// <summary>
@@ -247,12 +412,14 @@ namespace CosmicShore.UI
                 return;
 
             var template = GameSelectionGrid.GetChild(GameSelectionGrid.childCount - 1);
-            int perRow = template.childCount;
+            // A flat grid grows a CARD at a time, cloned from its last card; a row grid grows a row at a time.
+            bool flat = IsFlatGrid;
+            int perRow = flat ? 1 : template.childCount;
             if (perRow <= 0) return;   // an empty template can never close the gap
 
             int capacity = 0;
             for (int i = 0; i < GameSelectionGrid.childCount; i++)
-                capacity += GameSelectionGrid.GetChild(i).childCount;
+                capacity += flat ? 1 : GameSelectionGrid.GetChild(i).childCount;
 
             int rows = RowsNeeded(capacity, perRow, required);
             if (rows <= 0) return;
@@ -261,6 +428,11 @@ namespace CosmicShore.UI
             {
                 var row = Instantiate(template, GameSelectionGrid);
                 row.name = $"{template.name} ({GameSelectionGrid.childCount})";
+                // A clone inherits the template's active state, and a template left disabled in
+                // the scene would hand back a row whose cards can never be seen. NormalizeGridRows
+                // settles this again from content, but a row created inactive would not even be
+                // measured by the content fit in between.
+                row.gameObject.SetActive(true);
 
                 // THE ROW MUST BE INJECTED, and this is the line the whole feature turned on.
                 //
@@ -461,7 +633,7 @@ namespace CosmicShore.UI
         /// </summary>
         void ReportCardPressability()
         {
-            if (GameCards == null) return;
+            if (GameCards == null || !CSDebug.IsVerbose(CSLogChannel.MenuUI)) return;
 
             GameCard last = null;
             int lastIndex = -1;
@@ -530,9 +702,9 @@ namespace CosmicShore.UI
             for (int i = 0; i < GameCards.Count; i++)
                 if (GameCards[i] != null && GameCards[i].gameObject.activeInHierarchy) active++;
 
-            CSDebug.LogFormat(
-                "{0} - {1} active cards, {2} locked; last is {3} at slot {4}: {5}; a press at its centre lands on {6}.",
-                nameof(ArcadeExploreView), active, _lockedSlots.Count, last.GameMode, lastIndex, button, hit);
+            CSDebug.LogVerbose(CSLogChannel.MenuUI, string.Format(
+                "[{0}] {1} active cards, {2} locked; last is {3} at slot {4}: {5}; a press at its centre lands on {6}",
+                nameof(ArcadeExploreView), active, _lockedSlots.Count, last.GameMode, lastIndex, button, hit));
         }
 
         /// <summary>
@@ -587,16 +759,19 @@ namespace CosmicShore.UI
             }
         }
 
+        /// <summary>True when this window's roster lists <paramref name="game"/> (the Hangar's Games tab asks).</summary>
+        public bool Offers(SO_ArcadeGame game) => game && Roster && Roster.Games != null && Roster.Games.Contains(game);
+
         public void SelectGame(SO_ArcadeGame selectedGame)
         {
             // The press itself, stated. Everything ReportCardPressability can measure is about the
             // card; this is the other half - whether the click ever ARRIVES. Without it a dead card
             // and a card whose modal declines to open are the same observation (nothing happens),
             // and they have nothing in common: one is the grid's problem, the other the modal's.
-            CSDebug.LogFormat("{0} - card pressed: {1}. Handing it to the configure modal ({2}).",
+            CSDebug.LogVerbose(CSLogChannel.MenuUI, string.Format("[{0}] Card pressed - {1}; configure modal {2}",
                 nameof(ArcadeExploreView),
                 selectedGame ? selectedGame.DisplayName : "<null card>",
-                ArcadeGameConfigureModal ? "wired" : "NOT WIRED - nothing can open");
+                ArcadeGameConfigureModal ? "wired" : "NOT WIRED - nothing can open"));
 
             // Stating a fault and then dereferencing through it is worse than not stating it: the
             // NullReferenceException on the next line is what the reader sees, and it names the
@@ -621,15 +796,60 @@ namespace CosmicShore.UI
         /// </summary>
         public SO_ArcadeGame FindGameByMode(CosmicShore.Data.GameModes mode)
         {
-            if (GameList?.Games == null) return null;
+            var roster = Roster;
+            if (roster?.Games == null) return null;
 
-            for (int i = 0; i < GameList.Games.Count; i++)
+            for (int i = 0; i < roster.Games.Count; i++)
             {
-                var game = GameList.Games[i];
+                var game = roster.Games[i];
                 if (game && game.Mode == mode) return game;
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Open the Maelstrom's own launch panel - the meta-mode is not a grid card (see
+        /// PopulateGameSelectionList), so its feature card routes here.
+        /// </summary>
+        public void SelectMaelstrom()
+        {
+            if (ArcadeGameConfigureModal) ArcadeGameConfigureModal.OpenMaelstrom();
+        }
+
+        /// <summary>
+        /// The shown card for <paramref name="mode"/>, scrolled into view - so a guided path
+        /// (<see cref="MenuGuide"/>) can spotlight it for the player to press. It finds and reveals
+        /// the card and deliberately does NOT press it: a guide shows the way, the player walks it.
+        /// </summary>
+        public bool TryRevealCard(CosmicShore.Data.GameModes mode, out RectTransform card)
+        {
+            card = null;
+            if (GameCards == null) return false;
+
+            foreach (var c in GameCards)
+                if (c && c.gameObject.activeInHierarchy && c.GameMode == mode)
+                {
+                    card = (RectTransform)c.transform;
+                    break;
+                }
+            if (!card) return false;
+
+            var scroll = GameSelectionGrid ? GameSelectionGrid.GetComponentInParent<ScrollRect>() : null;
+            if (scroll && scroll.content)
+            {
+                var viewport = scroll.viewport ? scroll.viewport : (RectTransform)scroll.transform;
+                var b = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, card);
+                var v = viewport.rect;
+                float shift = 0f;
+                if (b.max.y > v.yMax) shift = v.yMax - b.max.y;          // above: move content down
+                else if (b.min.y < v.yMin) shift = v.yMin - b.min.y;     // below: move content up
+                if (Mathf.Abs(shift) > 0.5f)
+                {
+                    scroll.content.anchoredPosition += new Vector2(0f, shift);
+                }
+            }
+            return true;
         }
 
         /// <summary>
@@ -673,24 +893,32 @@ namespace CosmicShore.UI
             ArcadeGameConfigureModal.OpenForWeeklyChallenge(card, challenge);
         }
 
+        // The legacy Play button's launch values. They were statics on the retired MiniGame, which nothing wrote
+        // once Arcade.cs stopped (2026-10-25, REFACTOR_BACKLOG.md M6), so they are the values it held: SelectShip
+        // sets the resources; the vessel, intensity and player count never moved off their defaults. Resting level
+        // 0 in every element: authored ability baselines are exact at spawn (Docs/ElementalAbilitySystem/BACKLOG.md
+        // § Open decisions #1).
+        const VesselClassType LegacyLaunchVessel = VesselClassType.Dolphin;
+        const int LegacyLaunchIntensity = 1;
+        const int LegacyLaunchPlayers = 1;
+        static ResourceCollection s_launchResources = new(0f, 0f, 0f, 0f);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetLaunchResources() => s_launchResources = new(0f, 0f, 0f, 0f);
+
         public void SelectShip(SO_Vessel selectedShip)
         {
-            CSDebug.Log($"SelectShip: {selectedShip.Name}");
-
             selectedVesselClassType.Value = selectedShip.Class;
-            // TODO - Remove statics from MiniGame, use SOAP Data Container
-            // notify the mini game engine that this is the vessel to play
-            // MiniGame.PlayerShipType = selectedShip.Class;
 
             // Set resource levels from the vessel's config
-            MiniGame.ResourceCollection = selectedShip.InitialResourceLevels;
+            s_launchResources = selectedShip.InitialResourceLevels;
         }
 
         public void PlaySelectedGame()
         {
             AudioSystem.Instance.PlayMenuAudio(MenuAudioCategory.LetsGo);
-            LoadoutSystem.SaveGameLoadOut(SelectedGame.Mode, new Loadout(MiniGame.IntensityLevel, MiniGame.NumberOfPlayers, MiniGame.PlayerVesselType, SelectedGame.Mode, SelectedGame.IsMultiplayer));
-            Arcade.Instance.LaunchArcadeGame(SelectedGame.Mode, MiniGame.PlayerVesselType, MiniGame.ResourceCollection, MiniGame.IntensityLevel, MiniGame.NumberOfPlayers, SelectedGame.IsMultiplayer, false);
+            LoadoutSystem.SaveGameLoadOut(SelectedGame.Mode, new Loadout(LegacyLaunchIntensity, LegacyLaunchPlayers, LegacyLaunchVessel, SelectedGame.Mode, SelectedGame.IsMultiplayer));
+            Arcade.Instance.LaunchArcadeGame(SelectedGame.Mode, LegacyLaunchVessel, s_launchResources, LegacyLaunchIntensity, LegacyLaunchPlayers, SelectedGame.IsMultiplayer, false);
         }
 
         public void ToggleFavorite()

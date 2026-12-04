@@ -58,8 +58,13 @@ namespace CosmicShore.Tests
             public event Action<IRoundStats> OnBulletHitsLandedChanged;
             public event Action<IRoundStats> OnMissileHitsLandedChanged;
             public event Action<IRoundStats> OnDebuffHitsLandedChanged;
+            public event Action<IRoundStats> OnStrikeHitsLandedChanged;
+            public event Action<IRoundStats> OnPetalsTakenChanged;
             public event Action<IRoundStats> OnCombatPointsChanged;
             public event Action<IRoundStats> OnSwitchesThreadedChanged;
+            public event Action<IRoundStats> OnFusesBeatenChanged;
+            public event Action<IRoundStats> OnLivesChanged;
+            public event Action<IRoundStats> OnEliminatedChanged;
             public event Action<IRoundStats> OnFullSpeedStraightAbilityActiveTimeChanged;
             public event Action<IRoundStats> OnRightStickAbilityActiveTimeChanged;
             public event Action<IRoundStats> OnLeftStickAbilityActiveTimeChanged;
@@ -67,8 +72,6 @@ namespace CosmicShore.Tests
             public event Action<IRoundStats> OnButton1AbilityActiveTimeChanged;
             public event Action<IRoundStats> OnButton2AbilityActiveTimeChanged;
             public event Action<IRoundStats> OnButton3AbilityActiveTimeChanged;
-            public event Action<IRoundStats> OnLivesChanged;
-            public event Action<IRoundStats> OnEliminatedChanged;
 #pragma warning restore CS0067
 
             public string Name { get; set; }
@@ -102,8 +105,13 @@ namespace CosmicShore.Tests
             public int BulletHitsLanded { get; set; }
             public int MissileHitsLanded { get; set; }
             public int DebuffHitsLanded { get; set; }
+            public int StrikeHitsLanded { get; set; }
+            public int PetalsTaken { get; set; }
             public int CombatPoints { get; set; }
             public int SwitchesThreaded { get; set; }
+            public int FusesBeaten { get; set; }
+            public int Lives { get; set; }
+            public bool IsEliminated { get; set; }
             public float FullSpeedStraightAbilityActiveTime { get; set; }
             public float RightStickAbilityActiveTime { get; set; }
             public float LeftStickAbilityActiveTime { get; set; }
@@ -111,13 +119,6 @@ namespace CosmicShore.Tests
             public float Button1AbilityActiveTime { get; set; }
             public float Button2AbilityActiveTime { get; set; }
             public float Button3AbilityActiveTime { get; set; }
-            public int Lives { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-            public bool IsEliminated { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
-            public void Cleanup()
-            {
-                throw new NotImplementedException();
-            }
         }
 
         GameDataSO _gameData;
@@ -567,6 +568,35 @@ namespace CosmicShore.Tests
             _gameData.InvokeGameTurnConditionsMet();
 
             Assert.IsFalse(_gameData.IsTurnRunning);
+        }
+
+        // A pilot who rejoins a running match joins the turn where the others are (MatchRejoin, section 103).
+        [Test]
+        public void JoinRunningTurn_RunsTheTurnFromWhereTheOthersAre()
+        {
+            _gameData.JoinRunningTurn(42f);
+
+            Assert.IsTrue(_gameData.IsTurnRunning);
+            Assert.AreEqual(Time.time - 42f, _gameData.TurnStartTime, 0.001f, "the turn clock reads 42 s in");
+        }
+
+        [Test]
+        public void JoinRunningTurn_NegativeElapsed_StartsNow()
+        {
+            _gameData.JoinRunningTurn(-5f);
+
+            Assert.AreEqual(Time.time, _gameData.TurnStartTime, 0.001f);
+        }
+
+        [Test]
+        public void JoinRunningTurn_TurnAlreadyRunning_LeavesItAlone()
+        {
+            _gameData.StartTurn();
+            float started = _gameData.TurnStartTime;
+
+            _gameData.JoinRunningTurn(42f);
+
+            Assert.AreEqual(started, _gameData.TurnStartTime, "a running turn is not restarted or moved");
         }
 
         #endregion

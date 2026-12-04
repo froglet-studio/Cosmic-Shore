@@ -15,10 +15,11 @@ MonoBehaviour:
   Mode: 36
   IsMultiplayer: 1
   DisplayName: Maelstrom
-  Description: A multi-game gauntlet - compete across a lineup of games for the crown.
+  Description: 'A multi-game gauntlet - compete across a lineup of games for the crown. PARTY RULES: one match strings several games together, each with its own rules.'
+  ShortDescription: A gauntlet of games, one crown.
   IconActive: {fileID: 21300000, guid: ff915aad644c07144a1d02cc4723b015, type: 3}
   IconInactive: {fileID: 21300000, guid: 1917088452678c8449563992f4132c7e, type: 3}
-  CardBackground: {fileID: 21300000, guid: 78575ccdc916fca45960791606e128c9, type: 3}
+  CardBackground: {fileID: 21300000, guid: ee37c711d983401f98e37b3e7301d5d3, type: 3}
   GolfScoring: 0
   SceneName: Maelstrom
   Vessels:
@@ -33,7 +34,6 @@ MonoBehaviour:
   MaxIntensity: 4
   Tips: []
   PreviewVideo: {fileID: 32900000, guid: 7f0d85e8309f2e148b27204fbe647b95, type: 3}
-  CallToActionTargetType: 0
   ViewUserAction: 0
   PlayUserAction: 0
   ComebackRatePerScoreDeficit: 1

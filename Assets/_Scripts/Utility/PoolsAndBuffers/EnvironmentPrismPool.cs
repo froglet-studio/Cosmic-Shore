@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CosmicShore.ECS;
 using CosmicShore.Utility;
+using CosmicShore.Utility.PerformanceBenchmark;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -22,7 +23,12 @@ namespace CosmicShore.Gameplay
     /// Never Release a live environment prism during gameplay. Live mass stays
     /// until an active sink (fauna, vessel ability, or cell-swap drain of the
     /// authored environment gathered under the retiring root). Consumed/exploded
-    /// prisms Destroy and ForgetDestroyed drops them; they do not return.
+    /// prisms mostly stay destroyed in place until that drain (Destroy, and
+    /// ForgetDestroyed drops them). The one exception is DEAD free mass whose
+    /// owner opted in: a natural-death skeleton (Prism.RecyclesWhenDestroyed)
+    /// that is later destroyed comes back here through PrismRecycler once its
+    /// death effect has played (Docs/PERFORMANCE_OPTIMIZATION.md §2, 10-29).
+    /// Live mass is still never released.
     ///
     /// PrepareForLay snaps Domains.Blue materials even on first mint so
     /// ChangeTeam(final domain) is a real Blue → domain clock lerp. A raw
@@ -37,6 +43,16 @@ namespace CosmicShore.Gameplay
         static Transform s_host;
         static Dictionary<int, Stack<Prism>> s_stacks = new(8);
         static Dictionary<Prism, int> s_issued = new(256);
+
+        /// <summary>
+        /// Where a batch's prisms wait, world space, until their lay poses them. A batch is laid in time slices,
+        /// so its prisms wait across frames and physics steps, active and with the prefab's collider on
+        /// (<see cref="Prism.Initialize"/> turns it off). Left at the parent's origin they stood in one pile
+        /// where the cell's vessels fly: the menu vessel took 2,050 hull contacts in one frame of the menu's
+        /// start, each a sound, a camera impact and the vessel's prism effects, from prisms nobody could see
+        /// (built player Profiler, 2026-11-27). Far below the world, as GenericPoolManager's incubation spot.
+        /// </summary>
+        static readonly Vector3 LayWaitPosition = new(0f, -100000f, 0f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -87,6 +103,7 @@ namespace CosmicShore.Gameplay
         /// Clone <paramref name="count"/> prisms as children of <paramref name="parent"/>.
         /// Drains the inactive stack first (Prepare while inactive), then
         /// InstantiateAsync only the shortfall, then sync-mints any remainder.
+        /// Every prism it hands back waits at <see cref="LayWaitPosition"/> until the caller poses it.
         /// A short async result never orphans a partial batch by minting a
         /// second full <paramref name="count"/>.
         /// </summary>
@@ -103,33 +120,47 @@ namespace CosmicShore.Gameplay
             while (filled < count && TryPullInactive(prefab, out var reused))
             {
                 PrepareForLay(prefab, reused);
-                Place(reused, parent, false, default, default);
+                Place(reused, parent, true, LayWaitPosition, Quaternion.identity);
                 clones[filled++] = reused;
             }
 
+            LoadInsights.Count("Prisms reused from the environment pool", filled);
             bool batchedFailed = false;
             int shortfall = count - filled;
             if (shortfall > 0 && useBatchedInstantiate)
             {
                 try
                 {
-                    var op = UnityEngine.Object.InstantiateAsync(prefab, shortfall, parent);
+                    LoadInsights.Count("Prisms cloned by InstantiateAsync", shortfall);
+                    long insightT0 = LoadInsights.AccumulateStart();
+                    var op = UnityEngine.Object.InstantiateAsync(prefab, shortfall, parent, LayWaitPosition, Quaternion.identity);
                     float waitStart = Time.unscaledTime;
-                    while (!op.isDone)
+                    // Instrumentation only (B45): a frozen frame names how many batches were waiting on the engine.
+                    FrameStallWatch.BeginAsyncClone();
+                    try
                     {
-                        await UniTask.Yield(PlayerLoopTiming.Update);
-                        if (!parent) return (null, batchedFailed);
-                        if (Time.unscaledTime - waitStart > stallSeconds)
+                        while (!op.isDone)
                         {
-                            CSDebug.LogWarning(
-                                $"[EnvironmentPrismPool] Async clone batch ({shortfall} prisms) not " +
-                                $"integrated after {stallSeconds:F0}s — forcing WaitForCompletion. " +
-                                "The engine's async-instantiate budget is being starved by other loading.");
-                            op.WaitForCompletion();
-                            break;
+                            await UniTask.Yield(PlayerLoopTiming.Update);
+                            LoadInsights.Count("Frames an async clone batch waited to integrate");
+                            if (!parent) return (null, batchedFailed);
+                            if (Time.unscaledTime - waitStart > stallSeconds)
+                            {
+                                CSDebug.LogWarning(
+                                    $"[EnvironmentPrismPool] Async clone batch ({shortfall} prisms) not " +
+                                    $"integrated after {stallSeconds:F0}s — forcing WaitForCompletion. " +
+                                    "The engine's async-instantiate budget is being starved by other loading.");
+                                op.WaitForCompletion();
+                                break;
+                            }
                         }
                     }
+                    finally
+                    {
+                        FrameStallWatch.EndAsyncClone();
+                    }
 
+                    LoadInsights.AccumulateSample("Prism clone: InstantiateAsync batch, call to integrated (wall time)", insightT0);
                     var result = op.Result;
                     if (result != null)
                     {
@@ -159,7 +190,7 @@ namespace CosmicShore.Gameplay
             {
                 var minted = AcquireMint(prefab);
                 PrepareForLay(prefab, minted);
-                Place(minted, parent, false, default, default);
+                Place(minted, parent, true, LayWaitPosition, Quaternion.identity);
                 clones[filled++] = minted;
             }
 
@@ -180,9 +211,15 @@ namespace CosmicShore.Gameplay
             if (!prism.gameObject.activeSelf && prism.transform.parent == s_host)
                 return true;
 
+            // A prism in the pool belongs to nobody: sever the plant, limb and fauna
+            // back-references (and the owners' tracker entries) before it can be re-issued.
+            if (prism is HealthPrism healthPrism)
+                healthPrism.DetachForPool();
+
             prism.ClearSuctionClockStamp();
             if (PrismRenderService.IsHandleUsable(in prism.RenderHandle))
                 PrismRenderService.ClearPrismStamps(in prism.RenderHandle);
+            PrismMeshRendererStamps.ClearPrismStamps(prism.StampRenderer); // §4.11 twin (no-op where entities run)
 
             // worldPositionStays: false so a suctioned localScale is not baked in
             // (same as vessel pooled returns).
@@ -197,6 +234,29 @@ namespace CosmicShore.Gameplay
             stack.Push(prism);
             return true;
         }
+
+        /// <summary>
+        /// How many prisms this pool has handed out and not had back. It only ever falls
+        /// when a caller releases or forgets one, so a producer that DESTROYS issued mass
+        /// (rather than releasing it) shows up here as a number that only climbs - which is
+        /// the one question a "why did this world lay nothing?" report cannot answer on its
+        /// own. Diagnostic only; nothing branches on it.
+        /// </summary>
+        public static int IssuedCount => s_issued.Count;
+
+        /// <summary>Prisms parked inactive and ready to re-issue, across every prefab.</summary>
+        public static int ParkedCount
+        {
+            get
+            {
+                int n = 0;
+                foreach (var stack in s_stacks.Values) n += stack.Count;
+                return n;
+            }
+        }
+
+        /// <summary>True for a prism this pool minted and has not forgotten (parked or live).</summary>
+        public static bool IsIssued(Prism prism) => prism && s_issued.ContainsKey(prism);
 
         public static void ForgetDestroyed(Prism prism)
         {
@@ -269,8 +329,7 @@ namespace CosmicShore.Gameplay
                 instanceScale.SetTargetScale(restore);
             }
 
-            var team = instance.GetComponent<PrismTeamManager>();
-            if (team == null)
+            if (!instance.TryGetComponent(out PrismTeamManager team))
             {
                 CSDebug.LogError($"[EnvironmentPrismPool] PrepareForLay: PrismTeamManager missing on {instance.name}");
             }

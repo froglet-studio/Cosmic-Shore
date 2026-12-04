@@ -47,8 +47,11 @@ namespace CosmicShore.Data
         event Action<IRoundStats> OnBulletHitsLandedChanged;
         event Action<IRoundStats> OnMissileHitsLandedChanged;
         event Action<IRoundStats> OnDebuffHitsLandedChanged;
+        event Action<IRoundStats> OnStrikeHitsLandedChanged;
         event Action<IRoundStats> OnCombatPointsChanged;
+        event Action<IRoundStats> OnPetalsTakenChanged;
         event Action<IRoundStats> OnSwitchesThreadedChanged;
+        event Action<IRoundStats> OnFusesBeatenChanged;
         event Action<IRoundStats> OnLivesChanged;
         event Action<IRoundStats> OnEliminatedChanged;
 
@@ -136,6 +139,17 @@ namespace CosmicShore.Data
         int DebuffHitsLanded { get; set; }
 
         /// <summary>
+        /// CONTACT strikes this player has LANDED on an opposing pilot - the Rhino's energised
+        /// sword sweeping a hull, the Squirrel's skimmer overtaking one. The fourth raw count,
+        /// and the one that exists because a brawl the whole fleet can enter has to be able to
+        /// say what a bladed hull actually did: before it, <c>CombatHitScoring.Credit</c>'s
+        /// else-arm tallied every non-missile, non-debuff hit as a BULLET, so a Rhino with no
+        /// gun would have reported bullets on the scoreboard breakdown.
+        /// A raw count like its siblings: Broadside is the only mode that pays for it.
+        /// </summary>
+        int StrikeHitsLanded { get; set; }
+
+        /// <summary>
         /// Weighted combat score - the sum of what this mode paid for each landed hit
         /// (<c>ScoringRuleSO.PointsForCombatHit</c>). Accumulated server-side at the moment of
         /// the hit rather than derived, so it is a monotonic cumulative int like every other
@@ -145,6 +159,16 @@ namespace CosmicShore.Data
         int CombatPoints { get; set; }
 
         /// <summary>
+        /// Petals OPPOSING pilots lost because of this pilot: what this pilot stripped, what it stole,
+        /// and what danger prisms it laid burned off opponents. The balancing plan's score
+        /// (<c>Docs/ElementalAbilitySystem/SILENCE.md</c> §6), one point per petal. Fed by the
+        /// per-attacker petal ledger (<c>PetalLedger</c>, credited in <c>ElementalTransfer</c>) through
+        /// <c>StatsManager</c> on the server. Unlike <see cref="CombatPoints"/> it counts only what
+        /// was really taken: a hit on a pilot with nothing to lose, or one a ward held, scores 0.
+        /// </summary>
+        int PetalsTaken { get; set; }
+
+        /// <summary>
         /// Gates of the Switchback course this pilot has THREADED, in order. It is
         /// simultaneously the progress COUNT and the INDEX of the gate they must thread next,
         /// which is what lets one replicated int carry a whole race: the owner's machine reports
@@ -152,23 +176,30 @@ namespace CosmicShore.Data
         /// value it already holds - so a pilot can neither skip a gate nor be paid twice for one.
         ///
         /// Zero in every other mode. Monotonic and cumulative like every race metric, but folded
-        /// per domain by the BEST pilot rather than the sum (SwitchbackScoringRuleSO.DomainValue),
+        /// per domain by the BEST pilot rather than the sum (GateRaceScoringRuleSO.DomainValue),
         /// because every pilot flies the SAME course.
         /// </summary>
         int SwitchesThreaded { get; set; }
+        /// <summary>
+        /// Manta bombs this player detonated WITH A CRYSTAL before their fuses ran out —
+        /// "fuses beaten", Bloomrush's tiebreaker. Timed-out bombs never count: the whole
+        /// stat exists to reward reaching a crystal in time. Credited on the planter's
+        /// simulation machine (bombs are local objects) through
+        /// <c>StatsManager.FusesBeaten</c> / <c>Player.ReportFusesBeaten_ServerRpc</c>.
+        /// </summary>
+        int FusesBeaten { get; set; }
 
         /// <summary>
-        /// Lives remaining before elimination - Friction's hunter-pressure mechanic.
-        /// Set to the mode's starting-lives count at run start (FrictionController) and
-        /// decremented by VesselLifeLossByHunterSkimmerEffectSO on each hunter hit.
-        /// Zero in every other mode.
+        /// Lives remaining before elimination - Friction's hunter-pressure mechanic. Set to the
+        /// mode's starting-lives count at run start (FrictionController) and decremented by
+        /// VesselLifeLossByHunterSkimmerEffectSO on each hunter hit. Zero in every other mode.
         /// </summary>
         int Lives { get; set; }
 
         /// <summary>
-        /// True once Lives has reached 0 - the player is out for the rest of the run.
-        /// Read by AllHumansEliminatedTurnMonitor to end a Friction turn early when every
-        /// human player is eliminated. False in every other mode.
+        /// True once Lives has reached 0 - the player is out for the rest of the run. Read by
+        /// AllHumansEliminatedTurnMonitor to end a Friction turn early when every human player
+        /// is eliminated. False in every other mode.
         /// </summary>
         bool IsEliminated { get; set; }
 
@@ -221,8 +252,11 @@ namespace CosmicShore.Data
             BulletHitsLanded = 0;
             MissileHitsLanded = 0;
             DebuffHitsLanded = 0;
+            StrikeHitsLanded = 0;
             CombatPoints = 0;
+            PetalsTaken = 0;
             SwitchesThreaded = 0;
+            FusesBeaten = 0;
             Lives = 0;
             IsEliminated = false;
 

@@ -7,9 +7,9 @@ namespace CosmicShore.Gameplay
 {
     public enum ProjectileType
     {
-        Normal,
-        Energized,
-        SuperEnergized
+        Normal = 0,
+        Energized = 1,
+        SuperEnergized = 2
     }
     
     public class ProjectileFactory : MonoBehaviour
@@ -62,6 +62,15 @@ namespace CosmicShore.Gameplay
             projectile.SetType(type);
             return projectile;
         }
+
+        /// <summary>
+        /// The QUESTION form of <see cref="GetProjectile"/>: is the pool a round of this energy
+        /// comes from still there? A round in flight outlives its shooter's pools when a scene
+        /// unloads, and a caller that fires FROM a round (the Urchin spike's chain volley) asks
+        /// this first rather than throw on a destroyed pool. Reports nothing.
+        /// </summary>
+        public bool CanSupply(int energy) =>
+            _pools != null && _pools.TryGetValue(GetProjectileType(energy), out var pool) && pool;
 
         public void ReturnProjectile(Projectile projectile)
         {

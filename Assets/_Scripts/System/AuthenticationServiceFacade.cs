@@ -4,9 +4,10 @@ using System.Threading.Tasks;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using Unity.Services.Core;
+using Unity.Services.Core.Environments;
 using Unity.Services.Authentication;
 #if UNITY_EDITOR
-
+using Unity.Multiplayer.PlayMode;
 #endif
 
 namespace CosmicShore.Core
@@ -71,6 +72,21 @@ namespace CosmicShore.Core
         readonly AuthenticationDataVariable _authenticationDataVariable;
         readonly bool _allowLog;
 
+        /// <summary>
+        /// The instance currently wired to <c>AuthenticationService.Instance</c>'s own events
+        /// (SignedIn/SignInFailed/SignedOut/Expired). <c>_eventsWired</c> below only stops THIS
+        /// instance re-wiring itself; it does nothing for a second instance, and with Domain
+        /// Reload + Scene Reload both off a Bootstrap re-entry constructs exactly that - a
+        /// fresh facade whose own <c>_eventsWired</c> starts false, wiring 4 more handlers onto
+        /// the SAME SDK-owned event the previous instance is still subscribed to. This is the
+        /// same defect class the constructor comment on <see cref="ResetRuntimeState"/> already
+        /// fixes for the SOAP mirror, and the one confirmed via production PostHog data on
+        /// AnalyticsServiceFacade. A double sign-in event would double-trigger everything
+        /// downstream of OnSignedIn (HostConnectionService, UGSDataService, PlayerDataService,
+        /// MultiplayerSetup).
+        /// </summary>
+        static AuthenticationServiceFacade _liveInstance;
+
         AuthenticationData authenticationData => _authenticationDataVariable.Value;
 
         bool _startupAttempted;
@@ -78,10 +94,61 @@ namespace CosmicShore.Core
         bool _successNotified;
         Task _initTask;
 
+        /// <summary>
+        /// The one in-flight anonymous sign-in, shared by every caller - the sign-in twin of
+        /// <see cref="_initTask"/>.
+        /// </summary>
+        Task _signInTask;
+
+        /// <summary>
+        /// True while a platform sign-in (Steam, Game Center; PlatformSignIn) is being tried. A refused attempt falls
+        /// back to anonymous, so the SDK's SignInFailed for it is not a failed sign-in and is not reported as one.
+        /// Read on the SDK's thread.
+        /// </summary>
+        volatile bool _steamAttemptInFlight;
+
+        /// <summary>The facade every container of this Play hands out. See <see cref="Shared"/>.</summary>
+        static AuthenticationServiceFacade s_shared;
+
+        /// <summary>
+        /// The ONE facade of this Play, however many DI containers ask for it. Bindings resolve through here,
+        /// never through the constructor.
+        ///
+        /// <para>
+        /// AppManager's bindings are installed twice: into Reflex's root container (AppManager.prefab is a root
+        /// scope, installed from the prefab asset) and into the Bootstrap scene's container (the prefab's instance
+        /// in Bootstrap.unity carries a ContainerScope). A "singleton" factory is single per container, so
+        /// AppManager got one facade and every later scene got another. AppManager's facade started the boot
+        /// sign-in; the Authentication scene's facade had no <see cref="_signInTask"/> to join, so when it asked
+        /// while that sign-in was still in flight it issued a second <c>SignInAnonymouslyAsync</c>. The SDK
+        /// refused it ("The player is already signing in") and the facade stamped Failed over a sign-in that
+        /// then succeeded. When the first sign-in had already landed, the second facade raised OnSignedIn a
+        /// second time instead (its own success latch was clear). Docs/Multiplayer/BUGS.md, "already signing in".
+        /// </para>
+        /// </summary>
+        public static AuthenticationServiceFacade Shared(AuthenticationDataVariable authenticationDataVariable, bool allowLog)
+        {
+            if (s_shared == null || s_shared._authenticationDataVariable != authenticationDataVariable)
+                s_shared = new AuthenticationServiceFacade(authenticationDataVariable, allowLog);
+
+            return s_shared;
+        }
+
+        /// <summary>A new Play builds its own facade (the project enters Play without a domain reload).</summary>
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void ResetShared() => s_shared = null;
+
+        /// <summary>True while the one shared sign-in is running. A caller that sees this joins it.</summary>
+        internal bool SignInInFlight => _signInTask is { IsCompleted: false };
+
         public AuthenticationServiceFacade(AuthenticationDataVariable authenticationDataVariable, bool allowLog)
         {
             _authenticationDataVariable = authenticationDataVariable;
             _allowLog = allowLog;
+
+            // Must run before anything wires an event - see _liveInstance.
+            _liveInstance?.Unsubscribe();
+            _liveInstance = this;
 
             // State / IsSignedIn / PlayerId are plain auto-properties on a class held by a
             // ScriptableObject, so Unity does not serialize them and SOAP never resets them.
@@ -169,7 +236,16 @@ namespace CosmicShore.Core
             // so an off-thread continuation surfaces as EnsureRunningOnMainThread inside a
             // listener - swallowed by the async-void catch, leaving sign-in silently unfinished.
             // Docs/THREADING.md.
-            await UnityServices.InitializeAsync().AsMainThread();
+            //
+            // The UGS environment comes from the build stamp: release players talk to production,
+            // development builds and the Editor to development, unless the pipeline named one
+            // (BuildStamp.ResolveUgsEnvironment, Docs/LAUNCH/BUILD_STAMP.md). This is the ONLY
+            // UnityServices.InitializeAsync in the game; every other service rides on it.
+            var stamp = BuildStamp.Current;
+            CSDebug.LogVerbose(CSLogChannel.Boot,
+                $"[Auth] UGS environment '{stamp.ugsEnvironment}' (build {BuildStamp.Describe(stamp)}).");
+            var options = new InitializationOptions().SetEnvironmentName(stamp.ugsEnvironment);
+            await UnityServices.InitializeAsync(options).AsMainThread();
             SwitchMppmProfileIfNeeded();
             WireAuthEventsOnce();
 
@@ -180,6 +256,19 @@ namespace CosmicShore.Core
         /// <summary>
         /// Signs in anonymously if not already signed in.
         /// Uses cached session token when available for silent re-authentication.
+        ///
+        /// <para>
+        /// Concurrent callers COALESCE onto one attempt, exactly as
+        /// <see cref="EnsureInitializedAsync"/> coalesces initialization - and for a reason that
+        /// really happens: <see cref="StartAuthentication"/> is fired by AppManager and never
+        /// awaited, while the Authentication scene loads on its own splash timer and asks again
+        /// a moment later. Those are two independent clocks, so on a slow UGS round trip the
+        /// scene wins. The SDK refuses a second concurrent sign-in
+        /// (<c>ClientInvalidUserState</c> - "already signing in"), the caller reads that refusal
+        /// as "there is no session", and the boot walks into its not-signed-in branch while the
+        /// FIRST attempt is a heartbeat from succeeding. Joining the in-flight attempt is what
+        /// makes the answer true.
+        /// </para>
         /// </summary>
         public async Task EnsureSignedInAnonymouslyAsync()
         {
@@ -198,12 +287,62 @@ namespace CosmicShore.Core
                 return;
             }
 
+            await SharedSignInAsync();
+        }
+
+        /// <summary>
+        /// Returns the anonymous sign-in already in flight, or starts one. Every caller that
+        /// joins observes the same outcome and the same single OnSignedIn / OnSignInFailed raise.
+        /// </summary>
+        Task SharedSignInAsync()
+        {
+            if (SignInInFlight)
+                return _signInTask;
+
+            _signInTask = SignInAnonymouslyCore();
+            return _signInTask;
+        }
+
+        /// <summary>
+        /// The actual sign-in. Deliberately never throws - every exit routes through
+        /// <see cref="OnSignInSuccess"/> or <see cref="OnSignInFailed"/> - so a caller that
+        /// merely JOINED it does not have to own a failure it did not start.
+        /// </summary>
+        async Task SignInAnonymouslyCore()
+        {
+            if (!TryGetAuthService(out var svc))
+            {
+                OnSignInFailed("AuthenticationService is unavailable after initialization.");
+                return;
+            }
+
+            if (svc.IsSignedIn)
+            {
+                OnSignInSuccess();
+                return;
+            }
+
             authenticationData.State = AuthenticationData.AuthState.SigningIn;
-            Log($"Signing in anonymously... (SessionTokenExists={svc.SessionTokenExists})");
+
+            // Steam on PC, Game Center on iOS (fair play, Threat Board T1; PlatformSignIn): with no cached session,
+            // sign in WITH the platform so a reinstall lands on the same account; with one, resume it anonymously
+            // and link the platform afterwards.
+            bool platform = PlatformSignIn.IsEnabled;
+            bool resumingCachedSession = svc.SessionTokenExists;
+            Log($"Signing in... (SessionTokenExists={resumingCachedSession}, Platform={platform})");
 
             try
             {
-                await svc.SignInAnonymouslyAsync().AsMainThread();
+                bool signedInWithPlatform = false;
+                if (platform && !resumingCachedSession)
+                {
+                    _steamAttemptInFlight = true;
+                    try { signedInWithPlatform = await PlatformSignIn.TrySignInAsync(svc); }
+                    finally { _steamAttemptInFlight = false; }
+                }
+
+                if (!signedInWithPlatform)
+                    await svc.SignInAnonymouslyAsync().AsMainThread();
             }
             catch (Exception e)
             {
@@ -216,11 +355,24 @@ namespace CosmicShore.Core
             // flipping the state to Failed on a session that had in fact signed in, and taking
             // the rest of the listener chain down with it.
             OnSignInSuccess();
+
+            if (platform && resumingCachedSession)
+                PlatformSignIn.LinkInBackground(svc);
         }
 
         /// <summary>
         /// Attempts to restore a cached session without showing UI.
         /// Returns true if the user is now signed in.
+        ///
+        /// <para>
+        /// The session token decides only whether to START a sign-in - never whether to WAIT for
+        /// one. An attempt fired by <see cref="StartAuthentication"/> may still be in flight, and
+        /// this method used to issue a competing <c>SignInAnonymouslyAsync</c> against it: the
+        /// SDK refused the second call, the catch below stamped
+        /// <see cref="AuthenticationData.AuthState.Failed"/> over a sign-in that was in fact
+        /// succeeding, and the caller was told there is no session. Join the attempt instead and
+        /// report what is actually true once it lands.
+        /// </para>
         /// </summary>
         public async Task<bool> TrySignInCachedAsync()
         {
@@ -235,25 +387,19 @@ namespace CosmicShore.Core
                 return true;
             }
 
-            if (!svc.SessionTokenExists)
+            bool signInInFlight = SignInInFlight;
+            if (!signInInFlight && !svc.SessionTokenExists)
                 return false;
 
-            try
-            {
-                authenticationData.State = AuthenticationData.AuthState.SigningIn;
-                Log("Attempting cached session sign-in...");
-                await svc.SignInAnonymouslyAsync().AsMainThread();
-            }
-            catch (Exception ex)
-            {
-                authenticationData.State = AuthenticationData.AuthState.Failed;
-                Log($"Cached sign-in failed: {ex.Message}");
-                return false;
-            }
+            Log(signInInFlight
+                ? "A sign-in is already in flight - joining it instead of starting a second one."
+                : "Attempting cached session sign-in...");
 
-            // Outside the try, for the same reason as EnsureSignedInAnonymouslyAsync above.
-            OnSignInSuccess();
-            return true;
+            // SharedSignInAsync owns the state writes and the success/failure raise, and never
+            // throws - so there is no second AuthState.Failed to stamp here.
+            await SharedSignInAsync();
+
+            return TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
         }
 
         public void SignOut(bool clearSessionToken = false)
@@ -284,7 +430,12 @@ namespace CosmicShore.Core
         public void ResetStartupState()
         {
             _startupAttempted = false;
-            _initTask = null;
+
+            // Only FINISHED attempts are forgotten. An attempt still in flight stays joinable: forgetting it
+            // would let the next caller start a second SDK sign-in beside it, which the SDK refuses
+            // ("already signing in") and which was then reported as a failed sign-in.
+            if (_initTask is { IsCompleted: true }) _initTask = null;
+            if (!SignInInFlight) _signInTask = null;
         }
 
         /// <summary>
@@ -315,7 +466,9 @@ namespace CosmicShore.Core
             Log("Reset for reconnect - OnSignedIn will re-raise on the next sign-in.");
         }
 
-        // Provider stubs for future platform sign-in
+        // Provider stubs for future platform sign-in. Kept on purpose (Shombith, 2026-11-29): the sign-in UI stays, and
+        // the buttons of providers that are not switched on are locked (SignInProvidersSO.showUnavailableAsLocked).
+        // These do nothing; the real sign-ins are System/Steam/SteamSignIn.cs and System/PlatformSignIn/.
         public Task SignInWithGoogleAsync(string idToken) => Task.CompletedTask;
         public Task SignInWithAppleAsync(string identityToken) => Task.CompletedTask;
         public Task SignInWithFacebookAsync(string accessToken) => Task.CompletedTask;
@@ -337,12 +490,26 @@ namespace CosmicShore.Core
         /// </summary>
         void SwitchMppmProfileIfNeeded()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // A standalone development player launched with -csMpProfile (MultiplayerAutoArgs) names its own
+            // profile, so two players on one PC are two UGS players. It wins over the MPPM tags below.
+            var autoArgs = CosmicShore.Gameplay.MultiplayerAutoPilot.Args;
+            if (autoArgs != null && !string.IsNullOrEmpty(autoArgs.Profile))
+            {
+                if (TryGetAuthService(out var autoSvc))
+                {
+                    autoSvc.SwitchProfile(autoArgs.Profile);
+                    Log($"Command line: switched to auth profile '{autoArgs.Profile}'.");
+                }
+                return;
+            }
+#endif
 #if UNITY_EDITOR
-            if (Unity.Multiplayer.PlayMode.CurrentPlayer.IsMainEditor)
+            if (CurrentPlayer.IsMainEditor)
                 return;
 
-            var tags = Unity.Multiplayer.PlayMode.CurrentPlayer.ReadOnlyTags();
-            var profileName = tags != null && tags.Length > 0
+            var tags = CurrentPlayer.Tags;
+            var profileName = tags != null && tags.Count > 0
                 ? $"mppm-{string.Join("-", tags)}"
                 : "mppm-clone";
 
@@ -368,16 +535,45 @@ namespace CosmicShore.Core
 
             _eventsWired = true;
 
+            // Named handlers rather than inline lambdas: Unsubscribe() below needs the exact
+            // same delegate it subscribed with, which a freshly-written lambda expression at
+            // the unsubscribe site is not guaranteed to match.
+            //
             // Every one of these handlers writes the SOAP mirror and raises a SOAP event, which
             // runs its listeners INLINE. The SDK raises them on whatever thread finished the
             // request, so they are marshalled first. Docs/THREADING.md.
-            svc.SignedIn += () => OnMainThread(OnSignInSuccess);
+            svc.SignedIn += HandleSdkSignedIn;
+            svc.SignInFailed += HandleSdkSignInFailed;
+            svc.SignedOut += HandleSdkSignedOut;
+            svc.Expired += HandleSdkExpired;
+        }
 
-            svc.SignInFailed += (RequestFailedException ex) => OnMainThread(() => OnSignInFailed(ex));
+        void HandleSdkSignedIn() => OnMainThread(OnSignInSuccess);
 
-            svc.SignedOut += () => OnMainThread(() => OnSignedOut("Auth event: SignedOut"));
+        void HandleSdkSignInFailed(RequestFailedException ex)
+        {
+            if (_steamAttemptInFlight)
+                return; // the anonymous fallback follows; SteamSignIn logs the refusal
+            OnMainThread(() => OnSignInFailed(ex));
+        }
 
-            svc.Expired += () => OnMainThread(() => OnSignedOut("Auth event: Session Expired"));
+        void HandleSdkSignedOut() => OnMainThread(() => OnSignedOut("Auth event: SignedOut"));
+
+        void HandleSdkExpired() => OnMainThread(() => OnSignedOut("Auth event: Session Expired"));
+
+        /// <summary>Mirror image of <see cref="WireAuthEventsOnce"/>. See <see cref="_liveInstance"/>.</summary>
+        void Unsubscribe()
+        {
+            if (!_eventsWired)
+                return;
+
+            if (!TryGetAuthService(out var svc))
+                return;
+
+            svc.SignedIn -= HandleSdkSignedIn;
+            svc.SignInFailed -= HandleSdkSignInFailed;
+            svc.SignedOut -= HandleSdkSignedOut;
+            svc.Expired -= HandleSdkExpired;
         }
 
         /// <summary>
@@ -460,7 +656,7 @@ namespace CosmicShore.Core
         void Log(string msg)
         {
             if (_allowLog)
-                CSDebug.Log($"[UGS Auth] {msg}");
+                CSDebug.LogVerbose(CSLogChannel.Boot, $"[UGS Auth] {msg}");
         }
 
         /// <summary>

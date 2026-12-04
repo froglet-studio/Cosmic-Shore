@@ -71,7 +71,7 @@ namespace CosmicShore.Gameplay
 
         protected override Domains ResolveAIDomain(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts) => Domains.Blue;
 
-        protected override float ResolveAISkill()
+        protected override float? ResolveAISkillOverride()
         {
             int intensity = Mathf.Clamp(gameData.SelectedIntensity.Value, 1, hunterSkillByIntensity.Length);
             return Mathf.Clamp01(hunterSkillByIntensity[intensity - 1]);
@@ -85,7 +85,7 @@ namespace CosmicShore.Gameplay
         /// rather than trusted to the scene's per-slot templates (which the base would also
         /// fall back to a captain roll for, past the authored count).
         /// </summary>
-        protected override VesselClassType ResolveAIVesselType(VesselClassType requested) => hunterVesselClass;
+        protected override VesselClassType ResolveAIVesselType(VesselClassType resolved) => hunterVesselClass;
 
         // Tag the spawned instance only — the shared Rhino vessel prefab asset stays
         // untouched, so human Rhino players in every other mode are unaffected by

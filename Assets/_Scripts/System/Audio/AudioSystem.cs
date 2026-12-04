@@ -23,8 +23,9 @@ using UnityEngine.Serialization;
 ///      <see cref="AudioSource"/>s (<see cref="MusicSource1"/> /
 ///      <see cref="MusicSource2"/>) with crossfade support, plus a single
 ///      shared <see cref="sfxSource"/> for the older
-///      <see cref="PlaySFXClip(AudioClip)"/> API still used by
-///      <c>CountdownTimer</c>, <c>ProfileModal</c>, and <c>Crystal</c>.
+///      <see cref="PlaySFXClip(AudioClip)"/> API, which as of 12 Sep 2026 has
+///      <b>ZERO callers</b> - <c>CountdownTimer</c> and <c>ProfileModal</c> were the
+///      last two and moved to FMOD with the NiceVibrations demo-audio removal.
 ///      The mixer-bus volume (<see cref="masterMixer"/>) only affects this
 ///      path - FMOD events bypass it entirely.
 ///
@@ -47,8 +48,14 @@ using UnityEngine.Serialization;
 ///
 /// Migration path: convert callers from <see cref="PlaySFXClip(AudioClip)"/>
 /// to <see cref="PlaySFXEvent(EventReference)"/> (or one of its overloads)
-/// and wire the corresponding <c>EventReference</c> on the caller. The Unity
-/// AudioSource path can be deleted once all callers have migrated.
+/// and wire the corresponding <c>EventReference</c> on the caller. <b>That is now
+/// DONE for SFX</b>, so this path's own stated precondition for deletion is met:
+/// <see cref="PlaySFXClip"/>, <see cref="sfxSource"/> and the
+/// <see cref="masterMixer"/> bus they route through are dead for SFX and can go.
+/// They are deliberately NOT deleted here - the MUSIC AudioSources are a separate
+/// live consumer of the same legacy tier, so the removal is its own scoped change
+/// rather than a side effect of migrating two UI sounds
+/// (<c>Docs/AudioSystem/FMOD_AUDIT.md</c> section 4).
 /// </summary>
 namespace CosmicShore.Core
 {
@@ -69,50 +76,8 @@ namespace CosmicShore.Core
         RedeemTicket = 12,
     }
 
-    [Serializable]
-    public enum GameplaySFXCategory
-    {
-        BlockDestroy = 1,
-        ShieldActivate = 2,
-        ShieldDeactivate = 3,
-        MineExplode = 4,
-        ProjectileLaunch = 5,
-        CrystalCollect = 6,
-        VesselImpact = 7,
-        GameEnd = 8,
-        ScoreReveal = 9,
-        PauseOpen = 10,
-        PauseClose = 11,
-        GunFire = 12,
-        BoostActivate = 13,
-        Explosion = 14,
-        CreatureDeath = 15,
-        DriftStart = 16,
-        DriftEnd = 17,
-        EnergyGain = 18,
-        SpeedBurst = 19,
-        CrystalSkim = 20,
-        JoustScored = 21,
-        JoustReceived = 22,
-        ElementChargeReceived = 23,
-        ElementMassReceived = 24,
-        ElementSpaceReceived = 25,
-        ElementTimeReceived = 26,
-        ComebackCharge = 27,
-        ComebackMass = 28,
-        ComebackSpace = 29,
-        ComebackTime = 30,
-        JoustBuffCharge = 31,
-        JoustBuffMass = 32,
-        JoustBuffSpace = 33,
-        JoustBuffTime = 34,
-        TrackImpact = 35,
-        FloraCollision = 36,
-        CreatureBlockHit = 37,
-    }
-
     [DefaultExecutionOrder(-1)]
-    public class AudioSystem : MonoBehaviour
+    public class AudioSystem : MonoBehaviour, SoundtrackPlayer.ILegacyMusic
     {
         public static AudioSystem Instance { get; private set; }
 
@@ -147,6 +112,14 @@ namespace CosmicShore.Core
         [SerializeField, Range(0f, 2f), Tooltip(
             "Trim applied to the music instance on top of the Music slider. 1 = no change.")]
         float musicBaseVolumeMultiplier = 1f;
+
+        [SerializeField, Tooltip(
+            "The soundtrack the Audio Studio lists (Docs/MENU_REDESIGN_B.md §56). While none of its tracks has its own " +
+            "event, the music event above keeps playing at random; once any has, the player's ticked tracks play instead.")]
+        CosmicShore.ScriptableObjects.SoundtrackSO soundtrack;
+
+        /// <summary>The player's music: rotation, shuffle and transport (the Audio Studio and now-playing card).</summary>
+        public SoundtrackPlayer Soundtrack { get; private set; }
 
         [Header("FMOD VCA routing (opt-in)")]
         [SerializeField, Tooltip(
@@ -340,12 +313,16 @@ namespace CosmicShore.Core
             "plays one per prism from BOTH Explode and Implode, so a blast through a " +
             "forest or a creature grazing a canopy queues thousands of FMOD instances " +
             "in a single frame - which shows up as native time inside " +
-            "RuntimeManager.Update(), not in the prism code that caused it.")]
+            "RuntimeManager.Update(), not in the prism code that caused it. " +
+            "ProjectileLaunch belongs here for the same reason: Projectile.LaunchProjectile " +
+            "plays one per ROUND, and a held full-auto fires 180 rounds/s (Sparrow) to " +
+            "450 rounds/s (Brittle Star, five guns).")]
         GameplaySFXCategory[] throttledCategories =
         {
             GameplaySFXCategory.BlockDestroy,
             GameplaySFXCategory.FloraCollision,
             GameplaySFXCategory.CreatureBlockHit,
+            GameplaySFXCategory.ProjectileLaunch,
         };
 
         [FormerlySerializedAs("blockDestroyMaxPerWindow")]
@@ -395,9 +372,31 @@ namespace CosmicShore.Core
         float[] _throttleWindowStart;
         int[] _throttleWindowCount;
 
+        // Held gameplay SFX: owned instances for LOOPING / sustaining category events (Boost
+        // Activate), one per (owner, category). See StartHeldGameplaySFX. A plain list - there are
+        // a handful at most (one per locally piloted boosting vessel) and it must not allocate.
+        struct HeldSfx
+        {
+            public GameplaySFXCategory Category;
+            public UnityEngine.Object Owner;
+            public int OwnerId;
+            public GameObject AttachTo;
+            public FMOD.Studio.EventInstance Instance;
+        }
+        readonly List<HeldSfx> _heldSfx = new();
+
         // Owned FMOD music instance (see class summary).
         FMOD.Studio.EventInstance _musicInstance;
         bool _musicStarted;
+
+        // Which song the random music event started (the owner, 2026-10-19: "also show song names"). FMOD raises
+        // SOUND_PLAYED on its own thread with the sound it picked; the callback only records the name, and Update
+        // hands it to the soundtrack on the main thread. The delegate is a static field so the GC never collects it
+        // while FMOD holds it, and the handle check drops a late callback from an instance being faded out.
+        static readonly FMOD.Studio.EVENT_CALLBACK s_musicCallback = OnMusicEvent;
+        static readonly object s_heardLock = new();
+        static IntPtr s_musicHandle;
+        static string s_heardSound;
 
         // VCA routing state. The statics are what the per-instance resolvers read; they are true only
         // while driveFmodVcas is on AND the VCA actually resolved, so a missing VCA can never leave a
@@ -470,15 +469,41 @@ namespace CosmicShore.Core
             ChangeMusicEnabledStatus(musicEnabled);
 
             ApplyVcaVolumes();
-            StartMusic();
+            Soundtrack = new SoundtrackPlayer(soundtrack, this, this);
+            if (Soundtrack.CanPickTracks) Soundtrack.Begin();
+            else StartMusic();
+        }
+
+        void Update()
+        {
+            string heard = null;
+            lock (s_heardLock)
+            {
+                if (s_heardSound != null) { heard = s_heardSound; s_heardSound = null; }
+            }
+            if (heard != null) Soundtrack?.NoteLegacySound(heard);
+            Soundtrack?.Tick();
+            if (_heldSfx.Count > 0) SweepOrphanedHeldSfx();
+        }
+
+        [AOT.MonoPInvokeCallback(typeof(FMOD.Studio.EVENT_CALLBACK))]
+        static FMOD.RESULT OnMusicEvent(FMOD.Studio.EVENT_CALLBACK_TYPE type, IntPtr instance, IntPtr parameters)
+        {
+            if (type != FMOD.Studio.EVENT_CALLBACK_TYPE.SOUND_PLAYED || instance != s_musicHandle) return FMOD.RESULT.OK;
+            if (new FMOD.Sound(parameters).getName(out string name, 256) == FMOD.RESULT.OK)
+                lock (s_heardLock) s_heardSound = name;
+            return FMOD.RESULT.OK;
         }
 
         void OnDestroy()
         {
             // Quit-safe: FmodSafe skips the runtime once it is tearing down, so this can never
             // resurrect the RuntimeManager mid-quit (the classic FMOD-on-exit hang).
+            s_musicHandle = IntPtr.Zero;
             FmodSafe.StopAndRelease(ref _musicInstance, _musicStarted, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             _musicStarted = false;
+            StopAllHeldGameplaySFX(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            Soundtrack?.Dispose();
             if (Instance == this) Instance = null;
         }
 
@@ -490,6 +515,8 @@ namespace CosmicShore.Core
             if (!FmodSafe.TryCreateInstance(musicEvent, out _musicInstance, this)) return;
 
             ApplyMusicVolume();
+            s_musicHandle = _musicInstance.handle;
+            _musicInstance.setCallback(s_musicCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.SOUND_PLAYED);
             var result = _musicInstance.start();
             _musicStarted = result == FMOD.RESULT.OK;
             if (!_musicStarted)
@@ -501,10 +528,33 @@ namespace CosmicShore.Core
 
         void ApplyMusicVolume()
         {
+            Soundtrack?.ApplyVolume();
             if (!_musicInstance.isValid()) return;
-            _musicInstance.setVolume(AudioVolumeMath.InstanceVolume(
-                musicEnabled, gameSetting != null ? gameSetting.MusicLevel : 1f,
-                musicBaseVolumeMultiplier, VcaDrivesMusic));
+            _musicInstance.setVolume(MusicInstanceVolume);
+        }
+
+        // ---------- The legacy random music event, driven by the soundtrack's transport ----------
+
+        public float MusicInstanceVolume => AudioVolumeMath.InstanceVolume(
+            musicEnabled, gameSetting != null ? gameSetting.MusicLevel : 1f, musicBaseVolumeMultiplier, VcaDrivesMusic);
+
+        public void SetLegacyMusicPaused(bool paused)
+        {
+            if (_musicInstance.isValid()) _musicInstance.setPaused(paused);
+        }
+
+        /// <summary>Starts the random music event again (it picks a track again): skip / back / resume in legacy mode.</summary>
+        public void RestartLegacyMusic()
+        {
+            StopLegacyMusic();
+            StartMusic();
+        }
+
+        public void StopLegacyMusic()
+        {
+            s_musicHandle = IntPtr.Zero;
+            FmodSafe.StopAndRelease(ref _musicInstance, _musicStarted, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _musicStarted = false;
         }
 
         // ---------- VCA routing (opt-in, see driveFmodVcas) ----------
@@ -580,6 +630,7 @@ namespace CosmicShore.Core
         {
             sfxEnabled = status;
             ApplyVcaVolumes();
+            ApplyHeldSfxVolumes();
         }
 
         void ChangeMusicLevel(float level)
@@ -595,6 +646,7 @@ namespace CosmicShore.Core
         {
             sfxVolume = level / 5f;   // max .2 -- default max volume is too high (legacy AudioSource path)
             ApplyVcaVolumes();
+            ApplyHeldSfxVolumes();
         }
 
         // ---------- Music API (Unity AudioSource - legacy) ----------
@@ -605,7 +657,7 @@ namespace CosmicShore.Core
             activeAudioSource.clip = audioClip;
             activeAudioSource.volume = MusicVolume;
             activeAudioSource.Play();
-            CSDebug.Log($"Playing New Music Clip: {activeAudioSource.clip.name}");
+            CSDebug.LogVerbose(CSLogChannel.Audio, $"[Audio] Music clip playing - {activeAudioSource.clip.name}");
         }
 
         public void PlayNextMusicClip(AudioClip audioClip)
@@ -614,7 +666,7 @@ namespace CosmicShore.Core
             activeAudioSource.clip = audioClip;
             activeAudioSource.volume = MusicVolume;
             activeAudioSource.Play();
-            CSDebug.Log($"Playing New Music Clip: {activeAudioSource.clip.name}");
+            CSDebug.LogVerbose(CSLogChannel.Audio, $"[Audio] Music clip playing - {activeAudioSource.clip.name}");
         }
 
         public void PlayMusicClipWithFade(AudioClip audioClip, float transitionTime = 1.0f)
@@ -639,7 +691,7 @@ namespace CosmicShore.Core
             activeAudioSource.Stop();
             activeAudioSource.clip = newAudioClip; // Change AudioClip
             activeAudioSource.Play();
-            CSDebug.Log($"Playing New Music Clip: {activeAudioSource.clip.name}");
+            CSDebug.LogVerbose(CSLogChannel.Audio, $"[Audio] Music clip playing - {activeAudioSource.clip.name}");
 
             for (float t = 0; t < transitionTime; t += Time.deltaTime)
             {
@@ -661,7 +713,7 @@ namespace CosmicShore.Core
             //Set the new audio source
             newAudioSource.clip = newAudioClip;
             newAudioSource.Play();
-            CSDebug.Log($"Playing New Music Clip: {newAudioSource.clip.name}");
+            CSDebug.LogVerbose(CSLogChannel.Audio, $"[Audio] Music clip playing - {newAudioSource.clip.name}");
 
             //crossfade music
             StartCoroutine(UpdateMusicWithCrossFade(activeAudioSource, newAudioSource, transitionTime));
@@ -757,6 +809,150 @@ namespace CosmicShore.Core
                 Debug.LogWarning(
                     $"[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.{category}. " +
                     $"Wire it on the AudioSystem GameObject. (This warning fires once per category.)");
+            }
+        }
+
+        // ---------- Held gameplay SFX (owned instances) ----------
+        //
+        // For a category whose sound lasts as long as an ability does (Boost Activate: a looping,
+        // Speed-driven boost bed authored with a crossfaded loop region). Such an event can never
+        // go through PlayGameplaySFX: fire-and-forget start()+release() leaks one immortal voice
+        // per call, so FMODOneShotVolumeHelper refuses it (logs an error, plays nothing). Here the
+        // AudioSystem OWNS the instance instead - started on the ability's begin, stopped with a
+        // fade-out and released on its end - which is the "own the instance" fix that error asks for.
+        //
+        // An event that is NOT looping is played as an ordinary attached one-shot and not tracked,
+        // so the call sites are correct whichever way FMOD Studio authors the event.
+
+        /// <summary>
+        /// Starts the event wired for <paramref name="category"/> as a HELD sound owned by
+        /// <paramref name="owner"/>, attached to <paramref name="attachTo"/>. Pair every call with
+        /// <see cref="StopHeldGameplaySFX"/> on the ability's end. Re-starting a sound the same
+        /// owner already holds replaces it (never two voices per owner). If the owner is destroyed
+        /// or deactivated without stopping it, the next Update stops and releases it anyway.
+        /// The caller decides WHO hears it (the boost sites gate on the local pilot).
+        /// </summary>
+        public void StartHeldGameplaySFX(GameplaySFXCategory category, UnityEngine.Object owner, GameObject attachTo)
+        {
+            if (owner == null) return;
+            if (GameplaySFXEvents == null) InitializeGameplaySFXEvents();
+
+            if (!GameplaySFXEvents.TryGetValue(category, out var reference) || reference.IsNull)
+            {
+                if (warnOnUnwiredCategory && _warnedGameplayCategories.Add(category))
+                {
+                    Debug.LogWarning(
+                        $"[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.{category}. " +
+                        $"Wire it on the AudioSystem GameObject. (This warning fires once per category.)");
+                }
+                return;
+            }
+
+            // Re-trigger: drop the previous voice before starting a new one (no double voices).
+            StopHeldGameplaySFX(category, owner, FMOD.Studio.STOP_MODE.IMMEDIATE);
+
+            float volume = ResolveFMODSFXVolume() * GetCategoryVolumeScale(category);
+            if (volume <= 0f) return;   // muted: no instance, same contract as the one-shot path
+
+            if (!FmodSafe.TryCreateInstance(reference, out FMOD.Studio.EventInstance instance, this)) return;
+
+            if (FMODOneShotVolumeHelper.IsFireAndForgetSafe(reference, instance))
+            {
+                // Stops by itself: an ordinary one-shot, nothing to own.
+                instance.setVolume(volume);
+                if (attachTo != null) FmodSafe.Attach(instance, attachTo);
+                instance.start();
+                instance.release();
+                return;
+            }
+
+            instance.setVolume(volume);
+            if (attachTo != null)
+            {
+                instance.set3DAttributes(RuntimeUtils.To3DAttributes(attachTo.transform.position));
+                FmodSafe.Attach(instance, attachTo);
+            }
+
+            var result = instance.start();
+            if (result != FMOD.RESULT.OK)
+            {
+                Debug.LogError($"[AudioSystem] held SFX '{reference}' ({category}) start() returned {result}.", this);
+                FmodSafe.StopAndRelease(ref instance, false, FMOD.Studio.STOP_MODE.IMMEDIATE);
+                return;
+            }
+
+            _heldSfx.Add(new HeldSfx
+            {
+                Category = category,
+                Owner = owner,
+                OwnerId = owner.GetInstanceID(),
+                AttachTo = attachTo,
+                Instance = instance,
+            });
+        }
+
+        /// <summary>
+        /// Stops (fading out by default) and releases the held sound <paramref name="owner"/> started
+        /// for <paramref name="category"/>. A no-op when nothing is held, so end paths may call it
+        /// unconditionally (and more than once).
+        /// </summary>
+        public void StopHeldGameplaySFX(GameplaySFXCategory category, UnityEngine.Object owner,
+            FMOD.Studio.STOP_MODE stopMode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
+        {
+            if (_heldSfx.Count == 0) return;
+            // Compare ids, not references: a destroyed owner still has its id.
+            int ownerId = ReferenceEquals(owner, null) ? 0 : owner.GetInstanceID();
+            for (int i = _heldSfx.Count - 1; i >= 0; i--)
+            {
+                var held = _heldSfx[i];
+                if (held.Category != category || held.OwnerId != ownerId) continue;
+                ReleaseHeldAt(i, stopMode);
+            }
+        }
+
+        /// <summary>Stops and releases every held sound (scene teardown / AudioSystem destroy).</summary>
+        public void StopAllHeldGameplaySFX(FMOD.Studio.STOP_MODE stopMode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
+        {
+            for (int i = _heldSfx.Count - 1; i >= 0; i--)
+                ReleaseHeldAt(i, stopMode);
+        }
+
+        void ReleaseHeldAt(int index, FMOD.Studio.STOP_MODE stopMode)
+        {
+            var held = _heldSfx[index];
+            _heldSfx.RemoveAt(index);
+            FmodSafe.StopAndRelease(ref held.Instance, true, stopMode);
+        }
+
+        /// <summary>
+        /// Safety net for an end path that never ran: an owner (or the object the sound rides on)
+        /// that was destroyed or deactivated - a vessel despawned, a scene unloaded mid-boost - has
+        /// its sound faded out and released here rather than looping forever.
+        /// </summary>
+        void SweepOrphanedHeldSfx()
+        {
+            for (int i = _heldSfx.Count - 1; i >= 0; i--)
+            {
+                var held = _heldSfx[i];
+                bool ownerGone = held.Owner == null
+                                 || (held.Owner is Behaviour b && !b.isActiveAndEnabled)
+                                 || (held.Owner is Component c && !c.gameObject.activeInHierarchy);
+                bool targetGone = !ReferenceEquals(held.AttachTo, null)
+                                  && (held.AttachTo == null || !held.AttachTo.activeInHierarchy);
+                if (ownerGone || targetGone) ReleaseHeldAt(i, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            }
+        }
+
+        /// <summary>SFX slider / mute changed: re-apply to every held sound (one-shots are too short to care).</summary>
+        void ApplyHeldSfxVolumes()
+        {
+            if (_heldSfx.Count == 0) return;
+            float baseVolume = ResolveFMODSFXVolume();
+            for (int i = 0; i < _heldSfx.Count; i++)
+            {
+                var held = _heldSfx[i];
+                if (held.Instance.isValid())
+                    held.Instance.setVolume(baseVolume * GetCategoryVolumeScale(held.Category));
             }
         }
 

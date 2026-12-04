@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using CosmicShore.Utility;
 using UnityEngine;
 
 namespace CosmicShore.Core
@@ -18,6 +19,23 @@ namespace CosmicShore.Core
 
         bool _dirty;
         bool _saveInFlight;
+
+        /// <summary>
+        /// True when the last cloud load FAILED (as opposed to the key being missing). While set,
+        /// <see cref="_data"/> is a local snapshot or fresh defaults, never the player's real cloud
+        /// record, so uploading it could overwrite that record. Cloud writes are blocked until a
+        /// load gets a definite answer.
+        /// </summary>
+        bool _cloudLoadFailed;
+
+        /// <summary>
+        /// True when the record this repository holds says it was written by a NEWER build (its
+        /// <see cref="ISchemaVersionedRecord.StoredSchemaVersion"/> is above what this build writes).
+        /// This build deserialized it and dropped the fields it does not know; uploading the rest
+        /// would delete them from the cloud. Cloud writes stop for the rest of the session; local
+        /// snapshots still save, so nothing made this session is lost on this device.
+        /// </summary>
+        bool _recordIsNewer;
 
         protected T _data;
 
@@ -44,9 +62,12 @@ namespace CosmicShore.Core
 
         public async Task LoadAsync(CancellationToken ct = default)
         {
-            var cloudData = await _provider.LoadAsync<T>(CloudKey, ct);
+            var loadResult = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            _cloudLoadFailed = loadResult.Status == CloudLoadStatus.Failed;
+            var cloudData = loadResult.Data;
             if (cloudData != null)
             {
+                _recordIsNewer = IsNewerThanThisBuild(cloudData);   // before OnAfterLoad, which may migrate
                 _data = cloudData;
                 HasPersistedData = true;
                 OnAfterLoad(_data);
@@ -57,13 +78,14 @@ namespace CosmicShore.Core
             }
             else
             {
-                // Cloud unavailable (offline / not signed in) or key missing - fall back
+                // Cloud failed (offline / not signed in / error) or key missing - fall back
                 // to the last-known-good local snapshot so the player still gets their
                 // profile, unlocks, episodes and settings. Cloud always wins when it
                 // answers; this branch only runs when it did not.
                 var cached = LocalCloudDataCache.TryLoad<T>(CloudKey);
                 if (cached != null)
                 {
+                    _recordIsNewer = IsNewerThanThisBuild(cached);
                     _data = cached;
                     HasPersistedData = true;
                     OnAfterLoad(_data);
@@ -89,7 +111,128 @@ namespace CosmicShore.Core
             LocalCloudDataCache.Save(CloudKey, _data);
             HasPersistedData = true;
 
-            return await _provider.SaveAsync(CloudKey, _data, ct);
+            // A newer build wrote this record: uploading would strip the fields this build cannot
+            // read. Nothing to retry until the game is updated, so report success and stay quiet.
+            if (_recordIsNewer)
+            {
+                NoticeNewerRecord();
+                return true;
+            }
+
+            // The load failed, so _data is a local stand-in, not the cloud record. Uploading it
+            // could overwrite the real record with defaults or stale progress. Settle the question
+            // first; stay dirty (return false) until the cloud gives a definite answer.
+            if (_cloudLoadFailed)
+            {
+                switch (await TryResolveFailedLoadAsync(ct))
+                {
+                    case FailedLoadOutcome.StillBlocked: return false;
+                    case FailedLoadOutcome.AdoptedCloud: return true;   // nothing left to upload
+                }
+            }
+
+            return await SaveMergingConflictAsync(ct);
+        }
+
+        /// <summary>
+        /// Saves under the write lock of the version last read. When another device wrote the key
+        /// in between (<see cref="CloudSaveOutcome.Conflict"/>), reloads it, merges it into the local
+        /// record with <see cref="MergeOnConflict"/> and saves once more. A second conflict returns
+        /// false, so the debounce loop tries again later instead of looping here.
+        /// </summary>
+        async Task<bool> SaveMergingConflictAsync(CancellationToken ct)
+        {
+            var outcome = await _provider.TrySaveAsync(CloudKey, _data, ct);
+            if (outcome != CloudSaveOutcome.Conflict) return outcome == CloudSaveOutcome.Saved;
+
+            var fresh = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            if (fresh.Status != CloudLoadStatus.Loaded)
+                return false;   // Missing clears the lock, Failed blocks nothing new: the next save decides
+
+            if (IsNewerThanThisBuild(fresh.Data))
+            {
+                // The other device runs a newer build. Its record wins outright; stop writing.
+                AdoptCloudRecord(fresh.Data);
+                _recordIsNewer = true;
+                NoticeNewerRecord();
+                return true;
+            }
+
+            CSDebug.LogVerbose(CSLogChannel.CloudData, $"[{GetType().Name}] '{CloudKey}' was written elsewhere since it was read - merging before saving.");
+            MergeOnConflict(_data, fresh.Data);
+            OnAfterLoad(_data);
+            LocalCloudDataCache.Save(CloudKey, _data);
+            RaiseDataChanged();
+
+            return await _provider.TrySaveAsync(CloudKey, _data, ct) == CloudSaveOutcome.Saved;
+        }
+
+        /// <summary>
+        /// Called when the cloud copy changed under this one (another device saved it). Fold what
+        /// <paramref name="cloud"/> has into <paramref name="local"/> IN PLACE: callers keep
+        /// references to <see cref="Data"/>, so replacing the object would orphan their edits.
+        /// The default keeps <paramref name="local"/> as it is (this device's write wins, as before
+        /// write locks); a repository whose record only grows (unlocks, best scores, counters)
+        /// overrides it to union or take the larger value.
+        /// </summary>
+        protected virtual void MergeOnConflict(T local, T cloud) { }
+
+        static bool IsNewerThanThisBuild(T data) =>
+            data is ISchemaVersionedRecord versioned && versioned.StoredSchemaVersion > versioned.BuildSchemaVersion;
+
+        void AdoptCloudRecord(T cloud)
+        {
+            _dirty = false;
+            _data = cloud;
+            HasPersistedData = true;
+            OnAfterLoad(_data);
+            LocalCloudDataCache.Save(CloudKey, _data);
+            RaiseDataChanged();
+        }
+
+        enum FailedLoadOutcome { StillBlocked = 0, SafeToWrite = 1, AdoptedCloud = 2 }
+
+        bool _newerNoticed;
+
+        void NoticeNewerRecord()
+        {
+            if (_newerNoticed) return;   // once per key: SaveAsync runs on every change
+            _newerNoticed = true;
+            CloudSaveNotices.NewerRecord(GetType().Name, CloudKey);
+        }
+
+        /// <summary>
+        /// Retries a load that failed earlier: <see cref="FailedLoadOutcome.SafeToWrite"/> when the
+        /// cloud confirmed there is no record, <see cref="FailedLoadOutcome.AdoptedCloud"/> when the
+        /// real record turned up and replaced the local stand-in, otherwise
+        /// <see cref="FailedLoadOutcome.StillBlocked"/>.
+        /// </summary>
+        async Task<FailedLoadOutcome> TryResolveFailedLoadAsync(CancellationToken ct)
+        {
+            // Offline: nothing to ask. Stay quiet - the debounce loop calls this every few seconds.
+            if (!_provider.IsAvailable) return FailedLoadOutcome.StillBlocked;
+
+            var retry = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            switch (retry.Status)
+            {
+                case CloudLoadStatus.Missing:
+                    // The cloud answered: there is no record to protect. Writing is safe.
+                    _cloudLoadFailed = false;
+                    return FailedLoadOutcome.SafeToWrite;
+
+                case CloudLoadStatus.Loaded:
+                    // The real record exists. Cloud wins, exactly as on a normal load; the pending
+                    // local changes were made on top of a stand-in and are dropped rather than
+                    // written over it.
+                    Debug.LogWarning($"[{GetType().Name}] Cloud record for '{CloudKey}' loaded after an earlier failure - adopting it instead of uploading local data.");
+                    _cloudLoadFailed = false;
+                    _recordIsNewer = IsNewerThanThisBuild(retry.Data);
+                    AdoptCloudRecord(retry.Data);
+                    return FailedLoadOutcome.AdoptedCloud;
+
+                default:
+                    return FailedLoadOutcome.StillBlocked;   // still failing
+            }
         }
 
         /// <summary>
@@ -99,6 +242,11 @@ namespace CosmicShore.Core
         {
             _data = new T();
             OnAfterLoad(_data);
+            // A fresh default is this build's own schema; a wipe the player asked for is allowed.
+            _recordIsNewer = false;
+            // A deliberate wipe: the caller WANTS the cloud record replaced, so a failed earlier
+            // load must not turn it into "adopt the old record".
+            _cloudLoadFailed = false;
             await SaveAsync(ct);
             RaiseDataChanged();
         }

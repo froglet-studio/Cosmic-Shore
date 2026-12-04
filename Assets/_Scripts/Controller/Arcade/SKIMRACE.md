@@ -4,6 +4,8 @@
 
 SkimRace is a competitive crystal-collection racing mode for 1-4 players. Players race along a procedurally generated track, collecting crystals. The first player to collect all crystals wins; losers are ranked by crystals remaining. The mode supports solo play with AI opponents, multiplayer with friends, or mixed human+AI lobbies.
 
+**The crystals are drawn and collected as RACE RINGS** (since 2026-10-12, §7a) — the same `RaceGateRing` every gate race (Switchback, Redline, Headlong…) flies through, sized to the omni crystal it replaced at intensity 1 and half that at intensity 4 (even steps between), standing square across the track, painted the domain it belongs to, with a small omni crystal in its middle (what says it pays an omni crystal's boost), and threaded by its mouth instead of touched. Everything else in this document still calls them crystals because, underneath, they still are: placement, respawn, replication, scoring, the HUD count, the comeback system, the AI target and the objective arrow are unchanged.
+
 **Key architectural facts:**
 
 - **Single scene**: `Assets/_Scenes/Multiplayer Scenes/MinigameSkimRace.unity` — no separate singleplayer scene
@@ -27,7 +29,7 @@ MiniGameControllerBase (MonoBehaviour + NetworkBehaviour)
 
 User selects SkimRace from the Arcade screen. `ArcadeGameConfigureModal` opens with configuration controls:
 
-- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4)
+- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4). The card said 12 until 2026-12-01; the scene has four fixed start points, so a fifth pilot was dealt a start point another pilot already stood on (`GameDataSO.GetRandomSpawnPose` refills its pool), and 1-4 is what the code holds
 - **Intensity** (1-4): Constrained by `SO_ArcadeGame.MinIntensity` (1) and `MaxIntensity` (4)
 - **Vessel Selection**: From `SO_ArcadeGame.Vessels` list (Squirrel, Manta, Sparrow)
 
@@ -116,7 +118,7 @@ Scene Load Complete
 │   ├─ [Replay reload] Subscribe to OnClientReady → FadeFromBlackOnReplay
 │   ├─ [Server] gameData.InvokeSessionStarted()  — AppState → InGame
 │   └─ [Server] SetupNewRound()
-│       ├─ readyClientCount = 0
+│       ├─ ResetReadyGate()
 │       ├─ RaiseToggleReadyButtonEvent(true)  — show Ready button
 │       └─ base.SetupNewRound()  → timer/round bookkeeping
 │
@@ -175,20 +177,162 @@ segmentSpawner.Initialize();
 - Each segment slot calls `SelectSpawnable(currentIntensity)` to pick a track piece
 - Domain cycling: segments cycle through active player domains (Jade, Ruby, Gold) for color theming
 - Segments positioned along Z-axis: `index * StraightLineLength` offset
-- Crystals are spawned as part of track segments (via `SpawnableWaypointTrack` waypoints)
+- Crystals are NOT part of the track: `NetworkCrystalManager` places one per player at the scene's per-intensity anchors (an anchor plus a random point on a 35 u shell, `anchorJitterRadius`), and moves each to its next anchor on every pickup. They are drawn as race rings (§7a)
 
-**Per-intensity waypoint tracks** (`SpawnableWaypointTrack` component in `MinigameSkimRace.unity`; the paired crystal anchors live on the scene's `CrystalManager`). Every loop is closed and begins near the shared player spawns at (700, ~0, −200) facing +Z. Waypoint count drives the auto crystal target (waypoints × laps), with laps authored per level via `CrystalCollisionTurnMonitor.lapsPerIntensity` so the long tracks don't run as many laps as the short ones:
+**Per-intensity waypoint tracks** (`SpawnableWaypointTrack` component in `MinigameSkimRace.unity`; the paired crystal anchors live on the scene's `CrystalManager`). Every loop is closed and begins near the shared player spawns at (700, ~0, −200) facing +Z. Crystals per lap (the waypoint count unless the track authors `crystalsPerLap`) drives the auto crystal target, with laps authored per level via `CrystalCollisionTurnMonitor.lapsPerIntensity` so the long tracks don't run as many laps as the short ones:
 
 | Intensity | Waypoints | Laps | Target | Spline | Shape |
 |---|---|---|---|---|---|
 | 1 | 8 | 3 | 24 | Linear | Flat octagon, radius 700 |
 | 2 | 10 | 3 | 30 | Catmull-Rom | Undulating tilted loop (±610 Y) |
 | 3 | 28 | 2 | 56 | Catmull-Rom | Dumbbell circuit: two sinusoidal lanes at z = ±60 running 2,770 units along X (amplitude ±20 Y, 2 periods, antiphase — they braid in side view and are ridden in opposite directions), joined by two flat circles (R = 360, centers (340, 0, 0) and (−3140, 0, 0), ~341° sweep). The east circle's far pole is pinned at (700, 0, 0) by the shared spawns, so the track extends west to x ≈ −3500 (lap ≈ 9,846 units, ~848 prisms). Crystal anchors: each lane peak/valley (8) + 3 per circle (14 total), advancing in traversal order from the pole. |
-| 4 | 27 | 2 | 54 | Linear | Complex 3D loop |
+| 4 | 182 (26 crystals/lap, marker blocks on those 26 only) | 2 | 52 | Catmull-Rom + ribbon normals | **Relativity** — five lobes, each its own shape, joined by five chords that cross the nucleus cage at five different places; pass 4 bows against the lap's turn (§5a). Lap 12,345 u, 1,015 prisms |
+
+The target is **crystals per lap × laps**, where crystals per lap is `SpawnableWaypointTrack.crystalsPerLap[intensity]` when authored (> 0) and the waypoint count otherwise. I1–I3 author nothing there, so they keep waypoints × laps exactly as before; I4's waypoint list is a dense spline sample (182 points) carrying 26 crystal anchors, so it authors 26.
 
 `lapsPerIntensity` is a `List<int>` matched to the waypoint sets by index (index 0 = intensity 1), the same convention `SpawnableWaypointTrack.useSplinePerIntensity` uses. An entry ≤ 0, or an intensity the list doesn't cover, falls back to the scalar `optionalLaps` — so scenes authored before the list (e.g. Crystal Capture) keep their original single-value behavior.
 
 Note the target is a crystal *count*, not a literal lap counter — crystals respawn at the next anchor in traversal order, so "2 laps" means 2 passes' worth of anchors. Changing the resolved count outright (rather than the lap multiplier) is done in **FrogletTools ▸ Game Modes ▸ End Game Conditions**; SkimRace's entry there is `0` = auto, which is what routes through this table.
+
+### 5a. Intensity 4 — "Relativity"
+
+The ace track: one closed ribbon that threads the cell's nucleus **five times a lap**, so a pilot
+on any lobe keeps crossing pilots on the others. Authored entirely by
+`Tools/Build/author_skimrace_relativity_track.py` (never hand-edit the I4 lists — re-run it;
+`--check` is the drift gate, `--report` prints the numbers). The design lives in two readable
+tables at the top of that script, `PASSES` and `LOBES`.
+
+**Core passes.** Five straight chords through the nucleus cage. Each starts from a strut of a
+tensegrity icosahedron, is tilted 6–17° off its axis and pushed **130–185 u** from the
+centre, so the five chords cross the cage at five different places — string art, not a knot on the
+centre point. Strands never come within 119 u of each other.
+
+**Lobes.** One petal per pair of consecutive passes, and every one is different:
+
+| Lobe | Reach | Apex turn radius | Character |
+|---|---|---|---|
+| 0 (start) | 701 u | 215 u | the hairpin — tight, pointed, the start apex |
+| 1 | 1,069 u | 405 u | the sweeper — the widest, slowest-turning lobe, bowed out of its plane |
+| 2 | 984 u | 342 u | long and round |
+| 3 | 863 u | 261 u | apex skewed early (the turn tightens as you enter) |
+| 4 | 942 u | 319 u | apex skewed late |
+
+**The snake (pass 4).** Every lobe is a long turn the same way round in the pilot's frame (ribbon
+floor down: all five turn right), so without help the lap only ever turns one way. Pass 4 is not
+straight: it bows **110 u sideways across its floor**, against that turn (`SNAKE` in the
+generator: `A·sin³(πu)`, straight and curvature-free at both ends), and is 60 u longer each side to
+give the bow room (its two lobes reach 60 u further so their petals keep the same room to turn). The
+stretch reads right → **left (r 211 u)** → right: lobe 3, the bow round the neighbouring chords,
+lobe 4. The pass's crystal sits on the bow's apex. The generator measures the yaw of the laid
+ribbon in the pilot's frame and asserts a counter-turn of ≥ 150 u at ≤ 400 u radius (measured
+180 u at 211 u; with the snake removed it is 0 and the assert fires).
+
+**Markers mark crystals.** The wide waypoint marker block means "a crystal appears near here".
+On a dense spline every waypoint would get one, so the track now authors
+`SpawnableWaypointTrack.markedWaypoints`: per intensity, the waypoints that carry a marker (no entry
+= every waypoint, so I1–I3 are unchanged). I4's waypoints are laid with a knot at every crystal
+anchor — every anchor IS a waypoint — and only those 26 are marked. The generator asserts one
+marker per crystal, each on its anchor.
+
+**History — why it looks like this.** The first Relativity (2026-10-08, morning) was fully
+symmetric (S6): six identical rose petals and six struts all within 64 u of the centre. Review
+rejected it: *"too much repetition of curvature and piled up too much in the center."* The
+second review added two more: the wide marker prisms were on every waypoint ("over used" — they
+are meant to signal where crystals appear), and the lap still only turned one way — hence the
+markers list and the snake above. The tables
+were then found by a cross-entropy search over pass offsets/tilts/lengths and lobe reach,
+fullness, warp and skew, holding every constraint below while pulling the lobes' turn radii and
+reaches onto a ladder. The generator now ASSERTS both review points: lobe reaches must span
+≥ 200 u and lobe turn radii ≥ 60 u, and no pass may come within 100 u of the centre. (The
+symmetric placeholder fails both variety asserts — watched.)
+
+**Ribbon frame — the Escher part.** The ribbon lies flat in each lobe's plane (its floor). Each
+core pass rolls the ribbon about the direction of travel onto the next lobe's floor: here **2°,
+74°, −74°, 75° and 12°** — some passes keep the floor, others turn it into a wall, as in Escher's
+*Relativity*. Authored as per-waypoint ribbon normals, `SpawnableWaypointTrack.waypointUps`
+(empty for I1–I3 = world up, unchanged), interpolated between waypoints exactly like the positions.
+
+**Start.** The knot is rigidly rotated so lobe 0's apex sits just ahead of the shared spawn stack
+(apex ≈ (701, 0, 0), heading +Z, ribbon horizontal): the grid lines up above and below the road,
+the first crystal is ~70 u past the apex, and the hairpin dives into the nucleus.
+
+**Crystals.** One anchor on every core pass (its point of closest approach to the centre — the
+pickup is inside the weave; on the snake pass, the bow's apex) and each pass-to-pass span divided
+evenly at ~470 u, so a long lobe carries more crystals than a short one: 26 per lap × 2 = **52**.
+
+**What the generator proves before it writes** (on the prisms as `Spawn` lays them — 12 u
+Catmull-Rom spacing, same up interpolation): strand clearance ≥ 100 u (measured 139.5), tightest
+turn radius ≥ 200 u (202; the Squirrel turns a 143 u circle at 300 u/s before lag), centre miss
+≥ 100 u (130), lobe reach spread ≥ 200 u, lobe turn spread ≥ 60 u, a counter-turn ≥ 150 u long at
+≤ 400 u radius (180 u at 211 u), one marker per crystal on its anchor, spline within 3 u of the
+analytic curve (1.43), ribbon roll ≤ 25° between waypoints (13.3), laid up ⊥ forward, start
+alignment, every anchor on the ribbon with one per core pass, exactly five passes inside r = 330
+per lap, lap 10.5–13.5 k u. Every review-driven assert was watched fail: the symmetric placeholder
+(variety), a 30 u pass offset (centre pile), the snake removed (one-way turning). A mutated scene
+is named by `--check`.
+
+**Numbers.** Lap 12,345 u, 182 waypoints, 1,015 prisms, reach 1,069 u. Two laps of crystal chords
+are ~23,500 u (78 s at the Squirrel's 300 u/s top speed); the ribbon is 24,700 u (82 s).
+
+**Follow-ups (measured 2026-10-08, not done on the Relativity branch).**
+
+- **I3 marks waypoints that carry no crystal — the same defect review found on I4.** The scene's
+  I3 track has 28 waypoints and its `CrystalManager` 14 anchors, so 14 of its 28 wide marker blocks
+  sit where no crystal appears. Fix shape: author I3's `markedWaypoints` entry with the 14 waypoints
+  nearest its anchors (the I4 generator's knot-at-anchor layout is the model). Its target is
+  unaffected (still `crystalsPerLap` unset → 28 × 2 = 56, i.e. four passes of the 14 anchors) — say
+  whether that is intended before touching it. *Inconsistency → a fix.*
+- **The layout rule now has three copies.** `SpawnableWaypointTrack.ResolveBlockPose` (C#), the
+  generator's `lay()` (Python, used to validate before writing) and
+  `skimrace_sim_harness/Sim.cs`'s `TrackPrisms` (C#, the AI simulator) all re-implement "Catmull-Rom
+  at 12 u, up interpolated like the position, marker on `i == 0` of a marked waypoint". The
+  edit-mode tests cross-check the first against the generator's numbers; nothing cross-checks the
+  sim. A change to one that misses the others makes the generator validate, or the AI train on, a
+  track the game does not lay. Candidate: have the sim compile `SpawnableWaypointTrack`'s pose code
+  (the card-art harness already compiles the file against a shim). *Debt this branch created.*
+- **Amoebius (`Port/`) is a snapshot behind.** `Port/src/.../SpawnableWaypointTrack.cs` and its
+  `CrystalCollisionTurnMonitor` predate `lapsPerIntensity`, and know none of `waypointUps`,
+  `crystalsPerLap` or `markedWaypoints`; run in the port, I4 would lay world-up prisms with a
+  marker on all 182 waypoints and a target of 182 × `optionalLaps`. Port it with the next
+  arcade-content pass.
+- **The I4 AI benchmark limit (70 s) is below the course's physical floor** (~78 s on crystal
+  chords): a product decision, recorded in `Docs/SKIM_RACE_AI.md` §6.13.
+
+### 5b. Intensity 4: garden ruins round the ribbon
+
+Decoration (Yash, 2026-11-24): the same garden ruins Spearline lays round its racing line at I4
+(`SPEARLINE.md` §2a), laid round Relativity's ribbon. I1-I3 lay none. Skim Race adds no ruin of its
+own and does not copy the generator: `SkimRaceRuins` (pure) turns the ribbon into the gates
+`SpearlineRuins.Lay` reads and decides which of its ruins this course keeps;
+`SkimRaceController.Ruins.cs` lays them. They are plain prisms with the game's own rules (a hull
+breaks them, nothing grows back). Nothing reads or writes a vessel, a crystal or the ribbon.
+
+**What Skim Race decides** (the ruin shapes, the 120 u margin round a gate and the 380 u minimum leg
+are Spearline's):
+
+| Rule | Value | Why |
+|---|---|---|
+| Gates | one at each of the 26 crystal markers, facing along the ribbon, radius 35 u | a crystal appears on a 35 u shell round its anchor |
+| Ruins a lap | 7, picked from the 25 legs: spread evenly, never on neighbouring legs, a different kind each where the course allows | Spearline's lap has 7 legs; Relativity has 25 |
+| Clear lane | 60 u round the ribbon AND round each straight crystal-to-crystal line | a pilot skims the ribbon or cuts the chord (the AI flies chords) |
+| Nucleus | no ruin prism within 330 u of the cell's centre | the five passes cross there |
+| Smallest ruin | 24 prisms left standing, or the leg carries none | fewer does not read as a ruin |
+| Colours | Jade, Ruby, Gold in turn round the lap (`ruinDomains` on the controller; empty = Blue) | the ribbon and its markers are Blue |
+
+**On the shipped I4 track** (run headless on the baked track, 2026-11-24): 7 ruins, 516 prisms, on
+legs 1 (maze), 5 (vines), 9 (pergola), 11 (flower head), 13 (wall), 19 (vines) and 21 (tunnel).
+**No turning wheel:** Spearline's wheel needs its centre 305 u from every gate, so a leg of at
+least 610 u; Relativity's legs are 394-512 u. Six of the seven kinds stand, vines twice.
+
+**Wiring.** `ruinTrack` (the scene's `SpawnableWaypointTrack`) and `ruinPrefab` (the prism
+Spearline's ruins use) on `SkimRaceController` in `MinigameSkimRace.unity`; either unset means no
+ruins and one warning. The ruins are laid inside the arena-build bracket, right after the track, so
+the connecting screen waits for them. Tests: `SkimRaceRuinsTests` (a ribbon built in the test) and
+`SkimRaceRuinsShippedTrackTests` (the baked track).
+
+**Not yet checked in the editor:** how the ruins look, the frame cost of 516 more prisms at I4, and
+whether the Skim Race AI loses time in them (its chords are kept clear, but it does not know the
+ruins are there).
 
 ### 6. Ready State & Countdown
 
@@ -198,12 +342,12 @@ Player sees "Ready" button
 ├─ Player clicks Ready
 │   └─ OnReadyClicked_() → RaiseToggleReadyButtonEvent(false)  — hide button
 │       └─ OnReadyClicked_ServerRpc(playerName)
-│           ├─ readyClientCount++
+│           ├─ MarkClientReady(senderClientId)   ← a SET of who, not a count
 │           ├─ NotifyPlayerReady_ClientRpc(playerName)  → game feed: "Player Ready"
-│           └─ if readyClientCount == SelectedPlayerCount:
-│               ├─ readyClientCount = 0
-│               └─ OnReadyClicked_ClientRpc()
-│                   └─ StartCountdownTimer()  — 3-second countdown
+│           └─ EvaluateReadyGate(...)  [also runs on every client DISCONNECT]
+│               └─ if readyClients.Count >= humanCount:
+│                   └─ OnAllPlayersReady() → OnReadyClicked_ClientRpc()
+│                       └─ StartCountdownTimer()  — 3-second countdown
 │
 └─ Countdown ends
     └─ OnCountdownTimerEnded()  [Server only]
@@ -249,6 +393,67 @@ gameData.OnMiniGameTurnStarted.Raise()
                 └─ If true → OnTurnEnded() → gameData.InvokeGameTurnConditionsMet()
 ```
 The end condition is **domain-aggregated**: the turn ends as soon as any active domain's summed CrystalsCollected reaches the target. Teammates (humans + AI on the same Domain) cross the finish line together.
+
+### 7a. The crystals are race rings
+
+Skim Race's `NetworkCrystalManager` spawns **`Assets/_Prefabs/Environment/SkimRaceRingCrystal.prefab`**
+(it spawned `BigCrystalVariant.prefab` until 2026-10-12). That prefab is a **variant of
+`BigCrystalVariant`** — the same omni crystal, `TeamCrystalImpactor` and Goal loop — with its root
+scaled down to **1.704**, its `SphereCollider` **disabled**, and a **`CrystalRaceRing`**
+(`_Scripts/Controller/Arcade/Racing/CrystalRaceRing.cs`) added, which raises a `RaceGateRing` around
+the crystal and turns a threading of its mouth into a pickup. The crystal still draws: it is the small
+omni crystal hanging in the middle of the ring, there to say *threading this pays what an omni crystal
+pays* (the boost).
+
+| Promise | How it is kept |
+|---|---|
+| **Same rings as the gate races** | `CrystalRaceRing` raises a `RaceGateRing` — the class Switchback/Redline/Headlong build their courses from — through `ToyFactory.AddSwitchRing`, the one builder every switch ring comes from. Same mesh, same prism material family, same bloom-in and wither-out. |
+| **Ring size by intensity** | At **intensity 1** the mouth radius is **24 u** = `BigCrystalVariant`'s pickup sphere (`SphereCollider` r 1.2 × root scale 20), so the target a pilot has to hit is the one the crystal had. **Intensity 4 is half that** (`intensityFourMouthFraction` 0.5) and 2 and 3 fall at even steps between: **I1 24 · I2 20 · I3 16 · I4 12 u** radius (Ø 48 / 40 / 32 / 24) (`CrystalRaceRing.MouthRadiusFor`; an intensity past 4 holds I4's size). The ring follows the switch law (*the drawn ring IS the trigger*). A ring re-raises if the intensity it was sized for changes (a client's intensity arrives over the network). `SkimRaceRingCrystalTests` reads both prefabs for the I1 number and pins the ladder. History: first cut 10% of diameter per intensity (I4 = 70%); play test asked for I4 = 50%. |
+| **The omni crystal in the middle** | The crystal's own models, root at **world scale 1.704** (`CrystalRaceRing.CrystalWorldScale` = `levelOneCrystalScale` 1.42 × `crystalSizeMultiplier` 1.2, applied in `Awake`) — **20% larger than a level-1 elemental crystal**. Level-1 size is measured, not tuned: one element level is a crystal at world scale 1 (`ElementalCrystalEjector.PetalCrystalWorldScale`), and the omni body is 0.72 u per unit of scale against the Charge body's 1.02 (the reference the elemental model corrections equalize to), so 1.02 / 0.72 = 1.42 (≈ 2 u across); × 1.2 → **≈ 2.4 u across**, in a 24–48 u ring. Tune the multiplier, not the reference. It wears its owner's domain crystal material, shatters on pickup and fades in at the next anchor exactly as the old crystal did, and the Squirrel's morph carries it onto the boost ring again. Purely visual — the omni pickup reads nothing from the crystal's size. `CrystalInTheRing_IsTwentyPercentLargerThanALevelOneElementalCrystal` measures both meshes. |
+| **Same placement** | Unchanged: the crystal is still placed and respawned by `CrystalManager` (anchor + `Random.onUnitSphere × anchorJitterRadius`, next anchor on every pickup, one per player). The ring follows its crystal: when the crystal moves, the threaded ring withers where it stood and a new one blooms at the next anchor. |
+| **Square across the track** | The mouth faces the tangent of the LAID track at the ring's nearest point (`CrystalRaceRing.TrackAxisAt` over `SkimRaceCourse`, built once per match from the track prisms by `SkimRaceCourseSource`), so a pilot flying straight down the track looks into the open ring wherever the jitter put it. Crystals spawn on client-ready, often before the track is laid: such a ring raises on a placeholder axis and turns (`RaceGateRing.SetAxis`, no re-bloom) as soon as the lay finishes — behind the connecting panel, which the track's arena-build bracket holds. The course is never read mid-lay. |
+| **Domain rules** | The ring is painted the crystal's domain (`RaceGateRing.Owner` → `ToySwitchSignal.Domain`, the "belongs to" reading the Scarab's switch already uses outside the toybox). Only a pilot the crystal's `TeamCrystalImpactor` accepts (`OmniCrystalImpactor.AcceptsDomain`) is tested; any other pilot flies through with nothing happening on either side. Before, a wrong-domain hull touching a crystal was refused by the crystal but still ran the vessel half of the pickup (speed buff, boost ring); a ring does not do that. |
+
+**Detection — owner detects, server records** (the gate races' split). Each machine tests only the
+pilots it simulates (`IPlayer.IsNetworkOwner`: the host's human and every AI, a client's own human)
+with a swept segment-vs-mouth test (`RaceGateRing.CrossedMouth`), skipping teleports and implausible
+steps exactly as `GateRaceController` does. On a crossing it dispatches the SAME impactor pair a
+physics contact would have, through `ImpactorBase.AcceptImpacteeFromSweep`: the vessel's half locally
+(its effects are owner-decided and broadcast by `NetworkVesselImpactor`), and the crystal's half via
+`CrystalManager.ReportRingThreaded` — the host credits directly, a client sends
+`NetworkCrystalManager.RingThreaded_ServerRpc` (own vessel only), and the server refuses a ring that
+has already MOVED (a teammate took it first) so nobody is credited for the next anchor. Credit,
+explode, respawn and stats are then the crystal's ordinary pickup path.
+
+**Other changes.** `Crystal.HasBody`, and `SquirrelCrystalMorph.Begin` stands down quietly for a
+crystal with no body (the first cut of the ring had none; today's carries the small omni crystal, so
+the morph runs). The AI's `CrystalTrackObjective.CaptureRadius`
+aims at `0.7 × mouth` for a ring crystal (Regatta's fraction), so it flies through the ring, not at
+its rim.
+
+**Card art:** the Skim Race card stages domain race rings on the track (`render_card_backgrounds.py`
+reads the intensity-2 mouth off this prefab, drawn at a ×3.6 glyph scale; the 2.4 u omni crystal is
+sub-pixel at card size and is not drawn).
+
+**Not done here (follow-ups):** the offline AI simulator (`skimrace_sim_harness/Sim.cs`) still scores sphere
+touches; Amoebius (`Port/`, formerly Prisma) still spawns the crystal model.
+
+**Refactor rows found at ship (2026-10-14, `/ship-deep` D8 — rows, not edits):**
+
+- **`Crystal.HasBody` guards nothing today** *(debt this branch created)*. It was added when the
+  first cut of the ring crystal had no model; the shipped ring crystal carries the omni body, and
+  `grep -rlE "^  crystalModels: \[\]" Assets --include=*.prefab` finds no bodyless crystal prefab.
+  One production caller (`SquirrelCrystalMorph.Begin`'s stand-down) plus
+  `SkimRaceRingCrystalTests`. Question that settles it: does any runtime path mint a crystal with no
+  models (conveyor toy, ejector)? If not, the guard and its doc can go. *Vestige → a deletion
+  proposal, not a deletion.*
+- **A touched TEAM crystal still runs the wrong-domain vessel's half of a pickup** *(walked past)*.
+  `TeamCrystalImpactor` refuses the pilot, but `VesselImpactor`'s `OmniCrystalImpactor` case does not
+  check domain, so the speed buff / boost ring fire with no credit. The ring path no longer does this
+  (it gates on `OmniCrystalImpactor.AcceptsDomain` before either half). `BigCrystalVariant` is still
+  spawned by `ArcadeGameMultiplayer2v2CoOpVsAI.unity`, `MinigameWildlifeBlitzMultuplayerCoOp.unity`
+  and `Recording Studio.unity`, and `TeamCrystal.prefab` uses the same impactor. *Inconsistency → a
+  fix, outside this branch.*
 
 ### 8. Winner Determination & Score Sync
 
@@ -319,7 +524,7 @@ The old animated per-player `VICTORY`/`DEFEAT` reveal belonged to the removed ci
 
 SkimRace uses **full network scene reload** for replay (`UseSceneReloadForReplay = true`). The in-place `OnResetForReplayCustom()` method was removed — flora, fauna, and environment spawners don't fully reset in-place, so a clean scene reload is required.
 
-Play Again is **host-only** (the old client rematch-request flow was removed with the per-mode scoreboard subclasses): `Scoreboard.ConfigureLobbyButtons` hides Play Again + Main Menu for non-host clients, and both `Scoreboard.OnPlayAgainButtonPressed` and `MultiplayerMiniGameControllerBase.RequestReplay` guard the call path. The host's replay carries every client along via the Netcode scene load.
+Play Again **restarts** for the host only — but since 2026-09-11 it is SHOWN to everyone, and a client's press is a **rematch VOTE** (`Scoreboard.CastRematchVote` → `MultiplayerMiniGameControllerBase.RequestRematch_ServerRpc`), toasted to every peer and tallied live on the host's own button. `RequestReplay` still guards the restart path, so a client can ask and only the host can act. Main Menu is now shown to clients too, where it LEAVES THE PARTY rather than returning it (`Docs/PartySystem/BUGS.md` B18). Note this is not a reversal of the earlier removal: that flow went as collateral of the per-mode-scoreboard deletion, not as a design call. The host's replay carries every client along via the Netcode scene load.
 
 **Replay flow** (triggered by Scoreboard "Play Again" button):
 
@@ -364,11 +569,22 @@ Post-Reload (via InitializeAfterDelay):
 | `mainMenuButton` | `HomeButton` GO | Same gating; the button's onClick routes through `PauseMenu.OnClickMainMenu` (host-guarded) |
 | `onClickToMainMenu` | `EventOnClickToMainMenuButton.asset` | When the main-menu SOAP event fires (i.e. the transition is committed), the Scoreboard hides both nav buttons so the host can't spam-click during the unload |
 
+## Trail cap on low-end phones (MobileLow only)
+
+On the `MobileLow` device tier (`Docs/PLATFORM_UNIFICATION.md` §3.6) `OnNetworkSpawn` adds a
+`RaceTrailCap` (`RaceTrailCap.Attach(this, gameData, profile.SkimRaceTrail)`): each vessel keeps
+its share of a 6,000-prism race budget, clamped to 800–2,000 (one lap to two), and past it the
+oldest prism withers and returns to its pool. Every other tier — every PC, every iPhone that tiers
+High — sets no budget and adds nothing. This is an owner-authorized exception to the no-trail-cap
+law, recorded in `Docs/ECOSYSTEM.md` §0 with its fence; it is not a precedent. Trail prisms are
+local per peer, so in a phone-vs-PC race the phone's ribbons end a lap or two back while the PC
+still draws them.
+
 ## Elemental Comeback System
 
 `ElementalComebackSystem` (attached in scene alongside `SkimRaceController`):
 
-- **Source**: `ScoreDifferenceSource.CrystalsCollected` — tracks crystal gap between players
+- **Source**: the rule's `DomainValue` (`CrystalsCollected`) — tracks crystal gap between players
 - **Effect**: Losing players receive elemental buffs proportional to their crystal deficit
 - **Example**: With `SpaceWeight=1`, a player 4 crystals behind the leader gets Space element +4, growing their skimmer
 - **Update interval**: Recalculates every 1 second
@@ -379,9 +595,7 @@ Post-Reload (via InitializeAfterDelay):
 | Component | Class | Purpose |
 |---|---|---|
 | In-game HUD | `SkimRaceHUD` (extends `MultiplayerHUD`) | Per-player crystal count cards; subscribes to `OnOmniCrystalsCollectedChanged` |
-| HUD View | `SkimRaceHUDView` (extends `MiniGameHUDView`) | Visual layout for SkimRace HUD |
 | Scoreboard | `Scoreboard` (base — `SkimRaceScoreboard` was deleted in the scoring refactor; lives inside the GameCanvas-SkimRace prefab, `gameController` + nav buttons wired via scene overrides) | End-game player ranking display |
-| Stats Provider | `SkimRaceStatsProvider` (extends `ScoreboardStatsProvider`) | Provides clean streak, drift, joust stats for scoreboard (WIP) |
 | End Game | `EndGameSequencer` (shared) | Halts vessels, plays GameEnd SFX, raises `OnShowGameEndScreen` → the `Scoreboard` shows results. No cinematic. |
 | Player Stats | `SkimRacePlayerStatsProfile` | Cloud-saved best race times by mode+intensity key |
 
@@ -418,17 +632,23 @@ ugsStatsManager.ReportSkimRaceStats(
 | Role | File | Location |
 |---|---|---|
 | Game controller | `SkimRaceController.cs` | `_Scripts/Controller/Arcade/` |
+| Garden ruins (I4): which of Spearline's ruins stand here | `SkimRaceRuins.cs` | `_Scripts/Controller/Arcade/` |
+| Garden ruins (I4): the controller hook | `SkimRaceController.Ruins.cs` | `_Scripts/Controller/Arcade/` |
 | Base multiplayer controller | `MultiplayerDomainGamesController.cs` | `_Scripts/Controller/Arcade/` |
 | Base multiplayer mini-game | `MultiplayerMiniGameControllerBase.cs` | `_Scripts/Controller/Arcade/` |
 | Base mini-game controller | `MiniGameControllerBase.cs` | `_Scripts/Controller/Arcade/` |
 | Score tracker | `SkimRaceScoreTracker.cs` | `_Scripts/Controller/Arcade/` |
-| Stats provider | `SkimRaceStatsProvider.cs` | `_Scripts/Controller/Arcade/` |
 | Crystal turn monitor | `NetworkCrystalCollisionTurnMonitor.cs` | `_Scripts/Controller/Arcade/TurnMonitors/` |
-| Base crystal monitor | `CrystalCollisionTurnMonitor.cs` | `_Scripts/Controller/Arcade/TurnMonitors/` |
 | Track spawner | `SegmentSpawner.cs` | `_Scripts/Controller/Environment/MiniGameObjects/` |
+| Waypoint track (per-intensity waypoints, ribbon normals, crystals per lap, marked waypoints) | `SpawnableWaypointTrack.cs` | `_Scripts/Controller/Environment/MiniGameObjects/` |
+| Crystal drawn + collected as a race ring (§7a) | `CrystalRaceRing.cs` | `_Scripts/Controller/Arcade/Racing/` |
+| The race ring itself (shared with every gate race) | `RaceGateRing.cs` | `_Scripts/Controller/Arcade/Racing/` |
+| Ring crystal prefab (spawned by the scene's `NetworkCrystalManager`) | `SkimRaceRingCrystal.prefab` | `_Prefabs/Environment/` |
+| Ring crystal tests (ring size by intensity, crystal size, track orientation, domain, scene wiring) | `SkimRaceRingCrystalTests.cs` | `_Scripts/Tests/Editor/` |
+| I4 "Relativity" generator (scene track + crystal anchors + preview bake; `--check`, `--report`) | `author_skimrace_relativity_track.py` | `Tools/Build/` |
+| I4 layout tests (on the baked preview prefab) | `SkimRaceRelativityTrackTests.cs` | `_Scripts/Tests/Editor/` |
 | End-game sequencer | `EndGameSequencer.cs` (shared) | `_Scripts/Utility/DataContainers/` |
 | In-game HUD | `SkimRaceHUD.cs` | `_Scripts/UI/` |
-| HUD view | `SkimRaceHUDView.cs` | `_Scripts/UI/` |
 | Scoreboard | `Scoreboard.cs` (base — per-mode subclass deleted) | `_Scripts/UI/` |
 | Player stats profile | `SkimRacePlayerStatsProfile.cs` | `_Scripts/UI/` |
 | Elemental comeback | `ElementalComebackSystem.cs` | `_Scripts/Controller/Arcade/` |
@@ -456,7 +676,7 @@ ugsStatsManager.ReportSkimRaceStats(
 
 3. **Deterministic track**: All clients must produce identical tracks from the same seed + intensity. The `SegmentSpawner` uses `Random.InitState(seed)` before spawning to ensure determinism.
 
-4. **Crystal target resolution**: The crystal target is resolved by `CrystalCollisionTurnMonitor.GetCrystalCollisionCount()` in priority order: (1) `EndConditionOverridesSO` (FrogletTools ▸ Game Modes ▸ End Game Conditions) if its SkimRace count is non-zero, (2)`SpawnableWaypointTrack` waypoint count × `optionalLaps`, (3) default 39. There is no per-scene `CrystalCollisions` inspector field — that was removed on purpose; see the `/EndGameConditions` skill. The resolved target is synced to all clients via `NetworkCrystalCollisionTurnMonitor._netCrystalCollisions` NetworkVariable and published to `gameData.CrystalTargetCount`.
+4. **Crystal target resolution**: The crystal target is resolved by `CrystalCollisionTurnMonitor.GetCrystalCollisionCount()` in priority order: (1) `EndConditionOverridesSO` (FrogletTools ▸ Game Modes ▸ End Game Conditions) if its SkimRace count is non-zero, (2) the `SpawnableWaypointTrack`'s crystals per lap (`crystalsPerLap`, else its waypoint count) × laps (`lapsPerIntensity`, else `optionalLaps`), (3) default 39. There is no per-scene `CrystalCollisions` inspector field — that was removed on purpose; see the `/EndGameConditions` skill. The resolved target is synced to all clients via `NetworkCrystalCollisionTurnMonitor._netCrystalCollisions` NetworkVariable and published to `gameData.CrystalTargetCount`.
 
 5. **Comeback mechanics**: The `ElementalComebackSystem` is critical for competitive balance — it buffs losing players proportionally to their crystal deficit, preventing runaway victories. Configured via `SO_ElementalComebackProfile` with per-vessel, per-element weights.
 
@@ -473,3 +693,78 @@ ugsStatsManager.ReportSkimRaceStats(
 11. **Client seed poll fallback**: In addition to the `OnValueChanged` callback on `_netTrackSeed`, clients start a polling fallback (`WaitForTrackSeed`) that checks the NetworkVariable every 100ms for up to 5 seconds. This covers edge cases where `OnValueChanged` doesn't fire for the initial sync and the `SpawnTrack_ClientRpc` was sent before the client spawned.
 
 12. **Vessel flexibility**: While Squirrel is the primary racing vessel, SkimRace supports multiple vessel types via `SO_ArcadeGame.Captains`. Players can select any available vessel.
+
+
+## The kit slot, what it teaches, and its ladder (2026-12-01)
+
+**Slot: Time** (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`). The aim for a Time game in Yash's
+account of 2026-12-01 (not confirmed by Garrett): if a vessel's race is not fun, the Time game is made so that moving the
+vessel is fun. For this hull: the Squirrel skims prisms to go faster, so its Time game lays tracks to skim.
+
+**Skim Race already lays a prism track to skim on every rung** (the waypoint ribbon, a prism every 12 u; section 5).
+It teaches Skimming, the Squirrel's Time ability:
+
+| Quantity | Value | From |
+|---|---:|---|
+| Speed | 60 u/s at 1x boost, 300 u/s at 5x | `Docs/SKIM_RACE_AI.md` section 2, measured in the editor |
+| Boost for each track prism inside the skimmer (7.5 u) | +0.1 | the same |
+| Boost decay | 0.3 a second | the same |
+| A ring threaded | +0.8 (a ring of 8 shielded boost prisms round the hull) | the same |
+| The hull touching any prism | boost back to 1x, and up to half the speed | the same |
+| Rebuilding boost from 1x | about 10 s of skimming | the same |
+
+**The ladder as it stands in the scene** (the card authors no starting row, so the platform's standard ladder applies):
+
+| | Track | Rings to win | Ring mouth | Starting levels | Team crystals | Fauna |
+|---|---|---:|---:|---|---|---|
+| I1 | flat octagon, radius 700 | 24 (8 x 3 laps) | 24 u | at rest | none | the cell's |
+| I2 | tilted undulating loop | 30 (10 x 3) | 20 u | Time 5: each skim pays 1.5x, cruise 10% faster, Live Wire (a danger prism pays 10x) | none | the cell's |
+| I3 | dumbbell circuit | 28 (28 x 1) | 16 u | Time 5 | **none: the platform's I3 crystals stand down in a mode scored on crystals** (`ElementLadderCrystals.Lay`) | the cell's |
+| I4 | Relativity, with garden ruins | 26 (26 x 1) | 12 u | Time 5 | none, the same | the cell's, pinned to Time by the platform |
+
+Laps are `lapsPerIntensity` in the scene (3, 3, 1, 1); the table in section 5 still shows the older 2 laps for I3 and I4.
+The rings are the omni crystals: the mode lays no other. The cell (`Skim Race Cell Config`) is one config for all four
+rungs with its own shark, brittle star and tadpole; how many live at each rung was not counted here.
+
+**Where the track and the race pull apart (measured before today, `Docs/SKIM_RACE_AI.md` section 6).** A ring is placed
+at its anchor plus a random point on a 35 u shell (`anchorJitterRadius` 35 on the scene's `CrystalManager`). The
+skimmer reaches 7.5 u and the ring's mouth is 12 to 24 u. So threading a ring often means leaving the skim line, or
+crossing the ribbon and striking it:
+
+- I2: anchors 22 to 35 u from the ribbon plus the jitter; the AI took about 9 strikes a race, each a boost reset. The
+  same policy with strikes removed finished in 67 to 69 s against 98 to 110 s.
+- I4: anchors on the ribbon, 35 u jitter; about one ring in five is out of reach from the face the pilot is on.
+
+That is the gap against that aim: the track is there, but the rings do not sit where skimming it takes you.
+**Proposed, not built:** place each ring on the skim line (a fixed lift off the ribbon's face, on the side the lap is
+flown, with little or no random shell), rung by rung, so that I1 is "skim the track and you thread every ring" and the
+higher rungs move rings off the line on purpose. It is a scene value plus a placement rule, no vessel change. It needs
+the race simulator (`Tools/Build/skimrace_sim_harness`, about a minute a run) before it ships, because the trained AI
+config was learned on today's placement and one earlier try (anchors lifted 12 and 24 u with the jitter kept, I4) was
+slower: 150 and 161 s against 146 s.
+
+**I3 against the standard ladder.** The rule's I3 is team crystals of the game's element. Skim Race gets none, because
+any crystal would count toward the ring target. Giving it Time crystals needs a platform change (ladder crystals that
+do not count as collected), which is shared code and is not started.
+
+**If level 5 were earned from omni crystals** (an idea in Yash's account of 2026-12-01, not a ruling and not confirmed
+by Garrett). Today an omni crystal grants no element level; it runs the hull's own crystal effect (for the Squirrel, the ring
+of boost prisms). What it would take, as a platform rule and not a vessel change:
+
+1. a count of omni crystals a pilot has taken this match, mapped to levels in the game's element (for example one
+   level a crystal up to 5), written through the same path the I2 starting row uses;
+2. the I2 "start at level 5" row dropped where the rule applies, so I1 and I2 differ by something else;
+3. omni crystals in every core game. Skim Race has them already (its rings: a pilot would reach Time 5 at the fifth
+   ring, a fifth of the way round I1). Joust and Treeline lay none, so each would need a few on the map, and the
+   HyperSea's rule of one omni crystal in the nucleus says how few.
+
+Nothing of this is built.
+
+**What the AI must learn here:** hold the skim line on one face of the ribbon, take each ring without touching the
+ribbon, and from I2 use the Boost Ring as a danger ring to skim (Live Wire). The trained config
+(`SkimRaceAIConfig`, loop step 3 `built`, model only) predates the standard ladder's Time 5 start at I2 to I4 and is
+to be re-run once the rungs are signed off.
+
+**What to measure in a flight:** race time and rings a second per rung; strikes a race (each one is the boost
+dropping to 1x; whether the recorded flight counts them was not checked); how many rings you took while skimming against how many you left the ribbon for; whether I2
+at Time 5 feels harder to hold than I1, as the ladder intends.

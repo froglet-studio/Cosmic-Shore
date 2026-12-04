@@ -39,6 +39,8 @@ import hashlib
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arcade_mode_lib as aml  # noqa: E402  - card background + retired-key checks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK_ONLY = "--check" in sys.argv
@@ -59,6 +61,9 @@ G_SCRIPT = {
     "SwitchbackScoringRuleSO":    guid("script/SwitchbackScoringRuleSO"),
     "SwitchbackGateTurnMonitor":  guid("script/SwitchbackGateTurnMonitor"),
     "SwitchbackCourseTests":      guid("script/SwitchbackCourseTests"),
+    # The I3 skim walls and I4 danger prisms (MINIGAME_TRAINING_PLAN.md §3.3, 2026-10-26).
+    "SwitchbackFeatures":          guid("script/SwitchbackFeatures"),
+    "SpawnableSwitchbackFeatures": guid("script/SpawnableSwitchbackFeatures"),
 }
 
 # ── New asset GUIDs ──────────────────────────────────────────────────────────
@@ -66,6 +71,7 @@ G_ASSET = {
     "ArcadeGameSwitchback":   guid("asset/ArcadeGameSwitchback"),
     "SwitchbackScoringRule":  guid("asset/SwitchbackScoringRule"),
     "MinigameSwitchback.unity": guid("asset/MinigameSwitchback.unity"),
+    "SpawnableSwitchbackFeatures.prefab": guid("asset/SpawnableSwitchbackFeatures.prefab"),
 }
 
 # ── Existing GUIDs we reference (read from the repo, never invented) ──────────
@@ -88,26 +94,33 @@ EXISTING = {
     "IconActive":              "1dc25875d7cbd3e478fc5a133e65eedb",
     "IconInactive":            "fa9b62abd1b217b4ba3d7c5a4a2c0916",
     "CardBackground":          "587d2203114c8004c9985d0112c89585",
+    # the environment prism the course features lay (the one Breakwater's stations use)
+    "EnvironmentPrism":        "ed9defc56162b4b4588e61c20984b6d9",
 }
+PRISM_FILEID = 4563009547826722997
+# The features prefab's local fileIDs (one GameObject, its Transform, the spawnable).
+PF_GO, PF_TR, PF_MB = 5330000000000101, 5330000000000102, 5330000000000103
 
 # ── Tuning ───────────────────────────────────────────────────────────────────
 
 # Gates in the course. This is BOTH the end-game target and the number of rings laid - the
 # controller and the turn monitor read the same EndConditionOverridesSO getter - so a course can
-# never be a different length from the thing counting it. 20 gates at the shipped leg lengths is
-# ~8.9-10.2k units of flying; at a Dolphin's 68 u/s cruise and 347 u/s boost that is a 2-3 minute
-# race with room for misses. Kept in sync with EndConditionOverridesSO.DefaultSwitchbackGateTarget.
-GATE_TARGET = 20
+# never be a different length from the thing counting it. Kept in sync with
+# EndConditionOverridesSO.DefaultSwitchbackGateTarget. 20 until 2026-10-26, when the measured
+# editor races put an experienced intensity-1 run at 58-75 s (~10 s to the first gate, then
+# 2.6-3.6 s a gate); 26 lands that run near 85 s.
+GATE_TARGET = 26
 
 # The comeback strength, and it is a FUNCTION OF THE TARGET - `bonusLevels = deficit x rate` - so
 # a rate only means anything next to the scale of deficits the mode produces. This is the trap
 # DOGFIGHT.md, BENDS.md and WILDLIFE_LIBERATION.md have now each recorded independently, so the
 # assert below fails the build rather than trusting the number.
 #
-# At 0.5: five gates behind (a quarter of the course) buys 2.5 element levels, ten behind buys 5.
+# At 0.385: six and a half gates behind (a quarter of the course) buys 2.5 element levels, the
+# 2.5 that 0.5 bought on the old 20-gate course.
 # It matters here because the deficit is measured on the LEAD RUNNER - a trailing domain is
 # genuinely behind on the same course, with no teammate's progress to hide in.
-COMEBACK_RATE = 0.5
+COMEBACK_RATE = 0.385
 
 # The donor's Cell block, and the one the clone replaces it with. Rampage runs four cactus-forest
 # configs as an IntensityWise ladder (cellTypeChoiceOptions: 1); Switchback runs ONE barren race
@@ -219,12 +232,18 @@ def read(rel):
 SCRIPT_PATHS = {
     "SwitchbackController":        "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackController.cs",
     "SwitchbackCourse":            "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackCourse.cs",
-    "SwitchbackGateRing":          "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackGateRing.cs",
-    "SwitchbackObjectiveProvider": "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackObjectiveProvider.cs",
-    "SwitchThreadScoring":         "Assets/_Scripts/Controller/Arcade/Switchback/SwitchThreadScoring.cs",
-    "SwitchbackScoringRuleSO":     "Assets/_Scripts/Controller/Arcade/Scoring/SwitchbackScoringRuleSO.cs",
-    "SwitchbackGateTurnMonitor":   "Assets/_Scripts/Controller/Arcade/TurnMonitors/SwitchbackGateTurnMonitor.cs",
+    # These five became SHARED with Headlong and moved to Arcade/Racing (Headlong branch,
+    # 2026-09). Their GUIDs are minted from the STABLE NAME above, not the path, so the move was
+    # a git mv of file + meta and every scene reference survived - only the paths change here.
+    "SwitchbackGateRing":          "Assets/_Scripts/Controller/Arcade/Racing/RaceGateRing.cs",
+    "SwitchbackObjectiveProvider": "Assets/_Scripts/Controller/Arcade/Racing/RaceGateObjectiveProvider.cs",
+    "SwitchThreadScoring":         "Assets/_Scripts/Controller/Arcade/Racing/SwitchThreadScoring.cs",
+    "SwitchbackScoringRuleSO":     "Assets/_Scripts/Controller/Arcade/Scoring/GateRaceScoringRuleSO.cs",
+    "SwitchbackGateTurnMonitor":   "Assets/_Scripts/Controller/Arcade/Racing/RaceGateTurnMonitor.cs",
     "SwitchbackCourseTests":       "Assets/_Scripts/Tests/Editor/SwitchbackCourseTests.cs",
+    "SwitchbackFeatures":          "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackFeatures.cs",
+    "SpawnableSwitchbackFeatures":
+        "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableSwitchbackFeatures.cs",
 }
 for k, p in SCRIPT_PATHS.items():
     emit(p + ".meta", meta(G_SCRIPT[k]))
@@ -240,6 +259,75 @@ emit("Assets/_Scripts/Controller/Arcade/Switchback.meta",
      f"fileFormatVersion: 2\nguid: {guid('folder/Switchback')}\nfolderAsset: yes\n"
      f"DefaultImporter:\n  externalObjects: {{}}\n  userData:\n  assetBundleName:\n"
      f"  assetBundleVariant:\n")
+
+
+# ── 1b. The course-features prefab (Blast Run's doors and block fields) ─────
+#
+# domain 3 = Domains.Blue, as Breakwater: a feature of the course hands no domain anything.
+# layAcrossFrames 0: the walls are part of the course and must exist when the race starts.
+# The layout is a pure function of the course (SwitchbackBlastRun.Layout), so the prefab carries
+# only the base spawnable fields; the seed is never consulted.
+emit("Assets/_Prefabs/Spawnables/SpawnableSwitchbackFeatures.prefab", f"""%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &{PF_GO}
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  serializedVersion: 6
+  m_Component:
+  - component: {{fileID: {PF_TR}}}
+  - component: {{fileID: {PF_MB}}}
+  m_Layer: 0
+  m_Name: SpawnableSwitchbackFeatures
+  m_TagString: Untagged
+  m_Icon: {{fileID: 0}}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &{PF_TR}
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: {PF_GO}}}
+  serializedVersion: 2
+  m_LocalRotation: {{x: 0, y: 0, z: 0, w: 1}}
+  m_LocalPosition: {{x: 0, y: 0, z: 0}}
+  m_LocalScale: {{x: 1, y: 1, z: 1}}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {{fileID: 0}}
+  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: 0}}
+--- !u!114 &{PF_MB}
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: {PF_GO}}}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {{fileID: 11500000, guid: {G_SCRIPT['SpawnableSwitchbackFeatures']}, type: 3}}
+  m_Name:
+  m_EditorClassIdentifier:
+  seed: 45
+  domain: 3
+  children: []
+  leafPrefab: {{fileID: 0}}
+  layAcrossFrames: 0
+  layBudgetMsPerFrame: 6
+  intensityLevel: 1
+  prism: {{fileID: {PRISM_FILEID}, guid: {EXISTING['EnvironmentPrism']}, type: 3}}
+  density: 1
+  spawnClearRadius: 0
+  spawnClearPoints: []
+""")
+emit("Assets/_Prefabs/Spawnables/SpawnableSwitchbackFeatures.prefab.meta",
+     f"fileFormatVersion: 2\nguid: {G_ASSET['SpawnableSwitchbackFeatures.prefab']}\nPrefabImporter:\n"
+     f"  externalObjects: {{}}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n")
 
 
 # ── 2. Scoring rule ──────────────────────────────────────────────────────────
@@ -268,18 +356,17 @@ emit("Assets/_SO_Assets/Games/ArcadeGameSwitchback.asset",
     First team to put a pilot through the last gate takes it.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
-  CardBackground: {{fileID: 21300000, guid: {EXISTING['CardBackground']}, type: 3}}
+  CardBackground: {{fileID: 21300000, guid: {aml.card_background('Switchback')}, type: 3}}
   GolfScoring: 1
   SceneName: MinigameSwitchback
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Dolphin']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
   MaxIntensity: 4
-  CallToActionTargetType: 404
   ViewUserAction: 0
   PlayUserAction: 0
   ComebackRatePerScoreDeficit: {COMEBACK_RATE}
@@ -289,17 +376,6 @@ emit("Assets/_SO_Assets/Games/ArcadeGameSwitchback.asset.meta",
 
 
 # ── 4. Scene: clone MinigameRampage, swap the mode-specific wiring ───────────
-scene = read("Assets/_Scenes/Multiplayer Scenes/MinigameRampage.unity")
-
-# 4a. turn monitor script swap. Field set is identical (base TurnMonitor fields only) - both
-# monitors read their target from EndConditionOverridesSO rather than a serialized field.
-scene, n = re.subn(EXISTING["RampagePrismTurnMonitor"], G_SCRIPT["SwitchbackGateTurnMonitor"], scene)
-assert n == 1, f"turn monitor guid appeared {n} times"
-
-# 4b. controller script swap + its serialized field block
-scene, n = re.subn(EXISTING["RampageController"], G_SCRIPT["SwitchbackController"], scene)
-assert n == 1, f"controller guid appeared {n} times"
-
 OLD_FIELDS = f"  rule: {{fileID: 11400000, guid: {EXISTING['RampageScoringRule']}, type: 2}}\n"
 NEW_FIELDS = f"""  rule: {{fileID: 11400000, guid: {G_ASSET['SwitchbackScoringRule']}, type: 2}}
   cellData: {{fileID: 11400000, guid: 8d4e8398eedc76c4dadb8604f89b9e1b, type: 2}}
@@ -316,42 +392,56 @@ NEW_FIELDS = f"""  rule: {{fileID: 11400000, guid: {G_ASSET['SwitchbackScoringRu
   aiCrystalScanSeconds: 0.5
   maxPlausibleSpeed: 400
   reportResyncSeconds: 3
+  featuresPrefab: {{fileID: {PF_MB}, guid: {G_ASSET['SpawnableSwitchbackFeatures.prefab']}, type: 3}}
 """
-assert scene.count(OLD_FIELDS) == 1, "controller field block not found in donor scene"
-scene = scene.replace(OLD_FIELDS, NEW_FIELDS)
 
-# 4c. the CELL: one barren race cell instead of four cactus forests (see the module docstring).
-assert scene.count(DONOR_CELL_BLOCK) == 1, "donor cell block not found - has Rampage re-authored its cell?"
-scene = scene.replace(DONOR_CELL_BLOCK, NEW_CELL_BLOCK)
 
-assert scene.count(DONOR_CRYSTAL_BLOCK) == 1, \
-    "donor crystal block not found - has Rampage re-authored its crystal supply?"
-scene = scene.replace(DONOR_CRYSTAL_BLOCK, NEW_CRYSTAL_BLOCK)
+def clone_scene() -> str:
+    scene = read("Assets/_Scenes/Multiplayer Scenes/MinigameRampage.unity")
 
-# 4d. the SPAWN RING: equatorial, so the pole the first gate sits on is equidistant from every
-# pilot. Distance comes down from Rampage's 500 because this cell's nucleus is the full-size
-# Nucleus.prefab (391.9u) rather than Rampage's HalfNucleus (196u) - keeping 500 would put the
-# ring at 892u, three quarters of the way to the membrane.
-scene, n = re.subn(r"^  spawnDistanceOutsideNucleus: 500$", "  spawnDistanceOutsideNucleus: 150",
-                   scene, count=1, flags=re.M)
-assert n == 1, "spawnDistanceOutsideNucleus not found"
-scene, n = re.subn(r"^  spawnFormation: 0$", "  spawnFormation: 1", scene, count=1, flags=re.M)
-assert n == 1, "spawnFormation not found"
+    # 4a. turn monitor script swap. Field set is identical (base TurnMonitor fields only) - both
+    # monitors read their target from EndConditionOverridesSO rather than a serialized field.
+    scene, n = re.subn(EXISTING["RampagePrismTurnMonitor"], G_SCRIPT["SwitchbackGateTurnMonitor"], scene)
+    assert n == 1, f"turn monitor guid appeared {n} times"
 
-# 4e. the COMEBACK SOURCE. A cloned scene carries the DONOR's serialized settings, and
-# ElementalComebackSystem.EnsureExists respects a scene-authored instance as-is (it only fills in
-# gameData) - DefaultSourceFor runs on the AddComponent branch alone. So leaving Rampage's
-# PrismsDestroyed (3) here would make Switchback's comeback read a stat no pilot in this mode ever
-# moves, and every Switchback case in that file would be unreachable dead code. The enum is
-# explicitly numbered for exactly this reason: SwitchesThreaded = 8.
-scene, n = re.subn(r"^  differenceSource: 3$", "  differenceSource: 8", scene, count=1, flags=re.M)
-assert n == 1, "donor differenceSource not found"
-# Dead while the source is SwitchesThreaded (which is always higher-is-better), but Switchback IS
-# golf-scored, so this matches what EnsureExists would have configured had the scene not authored
-# one - a later flip to the Score source then reads the right way round.
-scene, n = re.subn(r"^  useGolfRules: 0$", "  useGolfRules: 1", scene, count=1, flags=re.M)
-assert n == 1, "donor useGolfRules not found"
+    # 4b. controller script swap + its serialized field block
+    scene, n = re.subn(EXISTING["RampageController"], G_SCRIPT["SwitchbackController"], scene)
+    assert n == 1, f"controller guid appeared {n} times"
 
+    assert scene.count(OLD_FIELDS) == 1, "controller field block not found in donor scene"
+    scene = scene.replace(OLD_FIELDS, NEW_FIELDS)
+
+    # 4c. the CELL: one barren race cell instead of four cactus forests (see the module docstring).
+    assert scene.count(DONOR_CELL_BLOCK) == 1, "donor cell block not found - has Rampage re-authored its cell?"
+    scene = scene.replace(DONOR_CELL_BLOCK, NEW_CELL_BLOCK)
+
+    assert scene.count(DONOR_CRYSTAL_BLOCK) == 1, \
+        "donor crystal block not found - has Rampage re-authored its crystal supply?"
+    scene = scene.replace(DONOR_CRYSTAL_BLOCK, NEW_CRYSTAL_BLOCK)
+
+    # 4d. the SPAWN RING: equatorial, so the pole the first gate sits on is equidistant from every
+    # pilot. Distance comes down from Rampage's 500 because this cell's nucleus is the full-size
+    # Nucleus.prefab (391.9u) rather than Rampage's HalfNucleus (196u) - keeping 500 would put the
+    # ring at 892u, three quarters of the way to the membrane.
+    scene, n = re.subn(r"^  spawnDistanceOutsideNucleus: 500$", "  spawnDistanceOutsideNucleus: 150",
+                       scene, count=1, flags=re.M)
+    assert n == 1, "spawnDistanceOutsideNucleus not found"
+    scene, n = re.subn(r"^  spawnFormation: 0$", "  spawnFormation: 1", scene, count=1, flags=re.M)
+    assert n == 1, "spawnFormation not found"
+
+    # 4e. (No comeback source to patch: ElementalComebackSystem reads ScoringRuleSO.DomainValue
+    # since 2026-09, so a clone cannot inherit its donor's comeback stat.)
+    return scene
+
+
+# The clone is a one-shot: once MinigameSwitchback.unity is committed the Editor owns its fileIDs
+# and Netcode GlobalObjectIdHash values, so re-cloning reported 10 lines of drift that were all
+# Editor-minted ids. The committed scene is adopted, the blocks this script authors must still
+# be in it, and the checks below run on it. See aml.committed_scene.
+scene, _scene_errors = aml.committed_scene(
+    "Assets/_Scenes/Multiplayer Scenes/MinigameSwitchback.unity", clone_scene,
+    authored_blocks=(NEW_FIELDS, NEW_CELL_BLOCK, NEW_CRYSTAL_BLOCK,
+                     "  spawnDistanceOutsideNucleus: 150\n", "  spawnFormation: 1\n"))
 emit("Assets/_Scenes/Multiplayer Scenes/MinigameSwitchback.unity", scene)
 emit("Assets/_Scenes/Multiplayer Scenes/MinigameSwitchback.unity.meta",
      scene_meta(G_ASSET["MinigameSwitchback.unity"]))
@@ -446,7 +536,7 @@ emit(LIB_PATH, lib)
 
 
 # ══ VALIDATE EVERYTHING BEFORE WRITING ANYTHING ═════════════════════════════
-errors = []
+errors = list(_scene_errors)
 
 # The comeback rate is meaningless without the target next to it - see COMEBACK_RATE.
 if 0.25 * GATE_TARGET * COMEBACK_RATE < 1.0:
@@ -469,10 +559,15 @@ SHELL = {"courseOuterRadius": "1080", "courseInnerRadiusFallback": "480",
 for field, want in SHELL.items():
     if f"  {field}: {want}\n" not in NEW_FIELDS:
         errors.append(f"scene shell {field} is not {want} - update SHELL and the two readers below")
-    m = re.search(rf"{field}\s*=\s*([0-9.]+)f;", read("Assets/_Scripts/Controller/Arcade/Switchback/"
-                                                       "SwitchbackController.cs"))
-    if not m or float(m.group(1)) != float(want):
-        errors.append(f"SwitchbackController.{field} default disagrees with the scene ({want})")
+    # Two of the three moved to the shared base when Headlong arrived; firstGateDistance is
+    # still Switchback's own. Search both rather than guessing which owns which.
+    # A default may be a literal or a course source's const (aml.cs_field_default follows the hop).
+    _vals = [aml.cs_field_default(read(p), field) for p in (
+        "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+        "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackController.cs")]
+    _val = next((v for v in _vals if v is not None), None)
+    if _val is None or float(_val) != float(want):
+        errors.append(f"gate-race {field} default disagrees with the scene ({want})")
 
 _tests = read("Assets/_Scripts/Tests/Editor/SwitchbackCourseTests.cs")
 for const, want in (("Inner", SHELL["courseInnerRadiusFallback"]),
@@ -562,8 +657,6 @@ if "  spawnFormation: 1\n" not in sc:
 if "  arrangeSpawnPointsAroundCell: 1\n" not in sc:
     errors.append("cloned scene lost the cell-relative spawn ring")
 
-# A scene-authored ElementalComebackSystem is used AS AUTHORED, so a stale donor source is a
-# silent no-op comeback layer, not a fallback to DefaultSourceFor.
 # Intensity is the COURSE. Rampage spends it on crystal scarcity, and a crystal is the Dolphin's
 # only blast trigger, so inheriting that ladder makes intensity mean two contradictory things.
 if "  crystalCountMode: 1\n" not in sc:
@@ -572,15 +665,14 @@ if "  crystalCountMode: 1\n" not in sc:
 if re.search(r"^  - CrystalsPerPlayer: 2\n", sc, re.M) or "    ExtraCrystals: -1\n" in sc:
     errors.append("cloned scene still carries Rampage's crystal scarcity ladder")
 
-if "  differenceSource: 8\n" not in sc:
-    errors.append("cloned scene kept the donor's comeback source - Switchback must read "
-                  "ScoreDifferenceSource.SwitchesThreaded (8)")
-if "  useGolfRules: 1\n" not in sc:
-    errors.append("cloned scene did not take the golf-rules flag off the donor")
 
 # Dolphin only, and the donor's four AI templates are already Dolphins.
 if sc.count("  - vesselClass: 2\n") != 4:
     errors.append("cloned scene does not carry 4 Dolphin AI templates")
+
+# The card's CardBackground is the /cardart render and no retired key rides on it - the
+# shared check every arcade generator runs (arcade_mode_lib.card_errors).
+errors += aml.check_cards(files)
 
 if errors:
     print("VALIDATION FAILED:")
@@ -589,11 +681,7 @@ if errors:
     sys.exit(1)
 
 if CHECK_ONLY:
-    changed = []
-    for rel, content in files.items():
-        full = os.path.join(ROOT, rel)
-        if not os.path.exists(full) or read(rel) != content:
-            changed.append(rel)
+    changed = aml.drift(files)
     if changed:
         print(f"--check: {len(changed)} file(s) differ from the authored output:")
         for c in sorted(changed):

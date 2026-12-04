@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.Utility;
 using Unity.Profiling;
 using UnityEngine;
@@ -30,7 +31,19 @@ namespace CosmicShore.Game
         [Tooltip("Radius of the membrane sphere.")]
         [SerializeField] float radius = 500f;
 
-        public float Radius => radius;
+        public float Radius => radius * _runtimeScale;
+
+        // A runtime size over the authored one (a voyage's bigger cells): offsets, capsules and bounds all grow with it,
+        // and the baked wobble plays back unchanged. Not serialized: the authored radius stays the bake's signature.
+        float _runtimeScale = 1f;
+
+        /// <summary>Draw this membrane at <paramref name="factor"/> times its authored size (1 = as authored).</summary>
+        public void SetRuntimeScale(float factor)
+        {
+            _runtimeScale = Mathf.Max(0.01f, factor);
+            renderParams.worldBounds = new Bounds(transform.position, Vector3.one * (Radius * 2.5f));
+            if (matrices != null) UpdateMatrices();
+        }
 
         [Header("Capsule Shape")]
         [Tooltip("Mesh to instance. Leave null to use Unity's built-in capsule.")]
@@ -89,6 +102,17 @@ namespace CosmicShore.Game
         [SerializeField] int bakeFps = 5;
 
         Matrix4x4[] matrices;
+
+        /// <summary>
+        /// Capsules actually drawn: all of them, unless the device tier or quality preset caps the
+        /// subdivision level (<c>GraphicsCuts.MembraneMaxSubdivisions</c>). The icosphere generator only ever
+        /// APPENDS midpoint vertices, and the jitter is drawn per vertex in index order, so the
+        /// first 10*4^s+2 capsules are exactly the layout a membrane authored at level s would have,
+        /// and the baked animation indexes them the same way. Drawing a prefix is therefore a
+        /// lower-subdivision membrane with no re-bake, at the same radius.
+        /// </summary>
+        int _drawCount;
+
         RenderParams renderParams;
         Mesh meshToRender;
         bool playbackMode;
@@ -108,6 +132,37 @@ namespace CosmicShore.Game
         Vector3[] perpendiculars;
         // Noise sampling coordinates (one per capsule, derived from jittered position)
         Vector3[] noiseCoords;
+
+        static readonly int BrightColorId = Shader.PropertyToID("_BrightColor");
+        static readonly int DullColorId = Shader.PropertyToID("_DullColor");
+        MaterialPropertyBlock _colourBlock;
+
+        /// <summary>The membrane's own colours as its material authors them (SpindleGraph's <c>_BrightColor</c> /
+        /// <c>_DullColor</c>) - what a mode's tint eases away from and back to. False without a material.</summary>
+        public bool TryGetMaterialColours(out Color bright, out Color dull)
+        {
+            bright = dull = Color.white;
+            if (!membraneMaterial) return false;
+            if (membraneMaterial.HasProperty(BrightColorId)) bright = membraneMaterial.GetColor(BrightColorId);
+            if (membraneMaterial.HasProperty(DullColorId)) dull = membraneMaterial.GetColor(DullColorId);
+            return true;
+        }
+
+        /// <summary>
+        /// Recolour THIS membrane's draw (a property block on its instanced draw) - never the material, which is
+        /// <c>SpindleMaterial</c>, shared with every spindle, worm segment and two fauna prefabs. A mode-side visual
+        /// (<see cref="CosmicShore.Gameplay.CellVisualTint"/>); the membrane's boundary and gameplay are untouched.
+        /// </summary>
+        public void SetColourOverride(Color bright, Color dull)
+        {
+            _colourBlock ??= new MaterialPropertyBlock();
+            _colourBlock.SetColor(BrightColorId, bright);
+            _colourBlock.SetColor(DullColorId, dull);
+            renderParams.matProps = _colourBlock;
+        }
+
+        /// <summary>Back to the material's own colours.</summary>
+        public void ClearColourOverride() => renderParams.matProps = null;
 
         /// <summary>The baked preset currently assigned, if any. Used by the editor bake tooling.</summary>
         public CapsuleMembraneAnimationSO AnimationPreset => animationPreset;
@@ -157,9 +212,11 @@ namespace CosmicShore.Game
                 matrices = new Matrix4x4[baseDirections.Length];
             }
 
+            _drawCount = TierCappedCount(matrices.Length);
+
             renderParams = new RenderParams(membraneMaterial)
             {
-                worldBounds = new Bounds(transform.position, Vector3.one * (radius * 2.5f)),
+                worldBounds = new Bounds(transform.position, Vector3.one * (Radius * 2.5f)),
                 shadowCastingMode = ShadowCastingMode.Off,
                 receiveShadows = false,
                 renderingLayerMask = renderingLayerMask,
@@ -190,11 +247,112 @@ namespace CosmicShore.Game
                 _nextMatrixUpdateAt = matrixUpdateHz > 0 ? Time.time + 1f / matrixUpdateHz : 0f;
                 _lastCenter = center;
                 using (s_updateMatrices.Auto())
+                {
                     UpdateMatrices();
-                renderParams.worldBounds = new Bounds(center, Vector3.one * (radius * 2.5f));
+                    UpdateCullCentres();
+                }
+                renderParams.worldBounds = new Bounds(center, Vector3.one * (Radius * 2.5f));
             }
+            if (FrustumCull) return;   // submitted per camera, culled, in OnBeginCamera
             using (s_submit.Auto())
-                Graphics.RenderMeshInstanced(renderParams, meshToRender, 0, matrices);
+                Graphics.RenderMeshInstanced(renderParams, meshToRender, 0, matrices, _drawCount);
+        }
+
+        /// <summary>
+        /// Draw each camera only the capsules its frustum can touch (Docs/ProvenWin, candidate membrane-frustum-cull).
+        /// From inside the sphere most of the 2,562 capsules are behind the eye; the whole-sphere instanced draw shaded
+        /// and clipped every one. The kept capsules stay in their original order, and a culled one's conservative sphere
+        /// (its mesh bounds, the material's sway bend and a margin) lies wholly outside a plane, so nothing visible
+        /// changes. Static so the Proven Win scene bench can compare it with the single whole-sphere draw.
+        /// </summary>
+        public static bool FrustumCull = true;
+
+        /// <summary>Scales the cull sphere. 1 in the game; the bench's negative control sets 0 (a centre-point test, so
+        /// capsules straddling the frustum edge vanish) to prove the comparison can see a wrong cull.</summary>
+        public static float CullRadiusScale = 1f;
+
+        static readonly ProfilerMarker s_cull = new("CapsuleMembrane.FrustumCull");
+        static readonly Plane[] s_planes = new Plane[6];
+        Matrix4x4[] _visible;
+        float _cullRadius;
+
+        void OnEnable() => RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+        void OnDisable() => RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
+
+        void OnBeginCamera(ScriptableRenderContext context, Camera cam)
+        {
+            if (!FrustumCull || meshToRender == null || membraneMaterial == null || matrices == null) return;
+            using (s_cull.Auto())
+            {
+                if (_visible == null || _visible.Length < _drawCount)
+                {
+                    _visible = new Matrix4x4[_drawCount];
+                    // The SpindleGraph sway bends a vertex sideways by at most |z| x amplitude x (1 + secondary weight
+                    // <= 1); doubling the amplitude covers it, and the 1.25 margin covers rounding.
+                    float sway = membraneMaterial.HasProperty(SwayAmplitudeId) ? Mathf.Abs(membraneMaterial.GetFloat(SwayAmplitudeId)) : 0f;
+                    float maxScale = Mathf.Max(Mathf.Abs(capsuleScale.x), Mathf.Max(Mathf.Abs(capsuleScale.y), Mathf.Abs(capsuleScale.z)));
+                    _cullRadius = meshToRender.bounds.extents.magnitude * maxScale * (1f + 2f * sway) * 1.25f;
+                }
+                if (_cx == null || _cx.Length < _drawCount) UpdateCullCentres();
+                GeometryUtility.CalculateFrustumPlanes(cam, s_planes);
+                // Near plane first: from inside the sphere most capsules are behind the eye and fail it at once.
+                for (int k = 0; k < 6; k++)
+                {
+                    var pl = s_planes[k == 0 ? 4 : k == 4 ? 0 : k];
+                    s_pn[k * 4] = pl.normal.x; s_pn[k * 4 + 1] = pl.normal.y; s_pn[k * 4 + 2] = pl.normal.z; s_pn[k * 4 + 3] = pl.distance;
+                }
+                float r = -_cullRadius * _runtimeScale * CullRadiusScale;   // the matrices carry the runtime scale
+                var pn = s_pn;
+                int n = 0;
+                for (int i = 0; i < _drawCount; i++)
+                {
+                    float x = _cx[i], y = _cy[i], z = _cz[i];
+                    if (pn[0] * x + pn[1] * y + pn[2] * z + pn[3] < r) continue;
+                    if (pn[4] * x + pn[5] * y + pn[6] * z + pn[7] < r) continue;
+                    if (pn[8] * x + pn[9] * y + pn[10] * z + pn[11] < r) continue;
+                    if (pn[12] * x + pn[13] * y + pn[14] * z + pn[15] < r) continue;
+                    if (pn[16] * x + pn[17] * y + pn[18] * z + pn[19] < r) continue;
+                    if (pn[20] * x + pn[21] * y + pn[22] * z + pn[23] < r) continue;
+                    _visible[n++] = matrices[i];
+                }
+                if (n == 0) return;
+                var rp = renderParams;
+                rp.camera = cam;
+                Graphics.RenderMeshInstanced(rp, meshToRender, 0, _visible, n);
+            }
+        }
+
+        static readonly int SwayAmplitudeId = Shader.PropertyToID("_SwayAmplitude");
+        static readonly float[] s_pn = new float[24];
+        float[] _cx, _cy, _cz;
+
+        /// <summary>Each capsule's mesh-bounds centre in world space, refreshed with the matrices (20 Hz), so a camera's
+        /// cull is six dot products per capsule.</summary>
+        void UpdateCullCentres()
+        {
+            if (matrices == null || meshToRender == null) return;
+            if (_cx == null || _cx.Length < matrices.Length) { _cx = new float[matrices.Length]; _cy = new float[matrices.Length]; _cz = new float[matrices.Length]; }
+            Vector3 c = meshToRender.bounds.center;
+            for (int i = 0; i < _drawCount; i++)
+            {
+                Vector3 p = matrices[i].MultiplyPoint3x4(c);
+                _cx[i] = p.x; _cy[i] = p.y; _cz[i] = p.z;
+            }
+        }
+
+        /// <summary>Vertices of an icosphere at <paramref name="level"/> subdivisions: 12, 42, 162, 642, 2562.</summary>
+        public static int IcosphereVertexCount(int level) => 10 * (1 << (2 * level)) + 2;
+
+        /// <summary>
+        /// <paramref name="total"/> capsules, or the prefix the device tier and quality preset allow
+        /// (<see cref="GraphicsCuts.MembraneMaxSubdivisions"/>). A cap at or above this membrane's own
+        /// level changes nothing.
+        /// </summary>
+        int TierCappedCount(int total)
+        {
+            int cap = GraphicsCuts.MembraneMaxSubdivisions;
+            if (cap < 0 || cap >= subdivisions) return total;
+            return Mathf.Min(total, IcosphereVertexCount(cap));
         }
 
         void UpdateMatrices()
@@ -209,7 +367,7 @@ namespace CosmicShore.Game
         /// </summary>
         void UpdateMatricesFromPreset()
         {
-            int count = presetCount;
+            int count = presetCount;   // the bake's stride: frame-major, every capsule per frame
             int frames = presetFrameCount;
             float dur = presetLoopDuration;
 
@@ -224,10 +382,10 @@ namespace CosmicShore.Game
             int baseA = f0 * count;
             int baseB = f1 * count;
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < _drawCount; i++)
             {
                 Quaternion rot = Quaternion.Lerp(presetRotations[baseA + i], presetRotations[baseB + i], blend);
-                matrices[i] = Matrix4x4.TRS(center + presetOffsets[i], rot, capsuleScale);
+                matrices[i] = Matrix4x4.TRS(center + presetOffsets[i] * _runtimeScale, rot, capsuleScale * _runtimeScale);
             }
         }
 
@@ -240,9 +398,8 @@ namespace CosmicShore.Game
         {
             Vector3 center = transform.position;
             float time = Time.time * pulseSpeed;
-            int count = baseDirections.Length;
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < _drawCount; i++)
             {
                 Vector3 nc = noiseCoords[i];
                 // Sample Perlin noise at the capsule's sphere-surface coordinate + animated
@@ -255,7 +412,7 @@ namespace CosmicShore.Game
                 Quaternion eulerNoise = Quaternion.Euler(noiseAmplitude * noiseVec);
                 Quaternion rot = Quaternion.LookRotation(
                     eulerNoise * baseDirections[i], eulerNoise * perpendiculars[i]);
-                matrices[i] = Matrix4x4.TRS(center + baseOffsets[i], rot, capsuleScale);
+                matrices[i] = Matrix4x4.TRS(center + baseOffsets[i] * _runtimeScale, rot, capsuleScale * _runtimeScale);
             }
         }
 

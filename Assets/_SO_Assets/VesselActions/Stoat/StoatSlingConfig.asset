@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb3ae478d1f44c3094a018efb792f5cb, type: 3}
+  m_Name: StoatSlingConfig
+  m_EditorClassIdentifier: 
+  holdRampSeconds: 1
+  autopilotHold01: 1
+  orbitReach:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.4
+    element: 3
+    UseFloor: 1
+    Floor: 0.5
+  orbitSpeedBonus: 0.15
+  launchPower:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 2.5
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  massUpgradeShieldsLaunchTrail: 1
+  swingAhead: 150
+  swingSide: 75
+  swingHorizon: 0.8
+  swingReach: 100
+  swingCatchDegrees: 90
+  swingMinDegrees: 15
+  swingMaxDegrees: 180
+  swingDegreesPerSecond: 180
+  swingSeconds: 4
+  swingReleaseSeconds: 0.35
+  swimRule: 0
+  swimLeanDegrees: 20
+  swimMirrorReachShare: 0.9
+  swingEaseSeconds: 0.2
+  swingHoldGain: 3
+  pairSpeedBonus: 0.25
+  pairFlingShare: 0.3
+  pairStraighten: 0.9
+  pairFullBalance: 0.5
+  pairPresenceReach: 2
+  pairTriggerMargin: 0.2
+  swingKickShare: 0
+  aiSwingFaceDegrees: 8
+  swingStartEvent:
+    Guid:
+      Data1: -922617308
+      Data2: 1092038894
+      Data3: -167764571
+      Data4: -698904471
+    Path: event:/SFX/Oneshots/Gameplay sfx/Shield Activate
+  swingFlingEvent:
+    Guid:
+      Data1: -80347349
+      Data2: 1177752133
+      Data3: 1086952125
+      Data4: -723090544
+    Path: event:/SFX/Oneshots/Gameplay sfx/Speed burst
+  accretionPerPrism: 0.04
+  accretionMax: 0.4
+  pressWarpShare: 0.5
+  momentumSeconds: 6
+  steerSteadiness: 1
+  steerFloor: 0.3
+  speedCapShare: 1.6
+  warpKickCapCruise: 3
+  poleGM: 20000
+  holePull:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 3
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  timeUpgradeChains: 1
+  rippleSeparation: 90
+  slingBoostMin: 0.25
+  slingBoostMax: 0.9
+  slingBoostSeconds: 1.5
+  catchWarpShare: 1.15
+  catchWarpFromPress: 1
+  aiSlingMinTurnDegrees: 20
+  aiSlingIntervalSeconds: 0.941
+  aiSlingMinDistance: 123.282
+  aiWarpMinDistance: 0
+  aiWarpPressesPair: 0
+  reticle: {fileID: 11400000, guid: b2dc375d981c413b8f3db47f1b00ce3f, type: 2}
+  holdStartEvent:
+    Guid:
+      Data1: -922617308
+      Data2: 1092038894
+      Data3: -167764571
+      Data4: -698904471
+    Path: event:/SFX/Oneshots/Gameplay sfx/Shield Activate

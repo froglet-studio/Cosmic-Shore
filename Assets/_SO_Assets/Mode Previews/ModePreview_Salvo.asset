@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f1780f039eb88d45a9cd7a4a75f9e13, type: 3}
+  m_Name: ModePreview_Salvo
+  m_EditorClassIdentifier:
+  Mode: 44
+  Notes: 'The Boneyard''s arena script on Salvo''s own four yards (Stockpile, Yard, Lattice,
+    Pickings: author_salvo_assets.py SALVO_YARDS), so the preview shows the yard the rung
+    flies. Prisms destroyed fires solo, so the objective COUNTS: the guns and the skyburst
+    both pay here, and every hostile prism refills the missile bay. No nucleus, so
+    SpawnRingRadiusFloor carries the whole standoff.'
+  PreviewCell: {fileID: 11400000, guid: c5c5da3d079641feaa846e577b91fc55, type: 2}
+  PreviewCellsByIntensity:
+  - {fileID: 11400000, guid: c5c5da3d079641feaa846e577b91fc55, type: 2}
+  - {fileID: 11400000, guid: 842449971b798d9eea4a26e5dcd5e180, type: 2}
+  - {fileID: 11400000, guid: 073e4cde5f684bf2ee54d3ea3f6b8d56, type: 2}
+  - {fileID: 11400000, guid: 644c6a18de3e283bbc6602faf9f52c0e, type: 2}
+  StructurePrefab: {fileID: 0}
+  TrackSpawnablesByIntensity: []
+  CourseStructurePrefab: {fileID: 0}
+  PreviewFauna: {fileID: 0}
+  PreviewFaunaCount: 4
+  Vessel: 11
+  ObjectiveText: Tear the wreckage apart
+  ObjectiveMetric: 5
+  ObjectiveTarget: 0
+  DurationSeconds: 60
+  SpawnFromCellRing: 1
+  SpawnDistanceOutsideNucleus: 40
+  SpawnRingRadiusFloor: 700
+  SpawnFormation: 0
+  SpawnPoints: []

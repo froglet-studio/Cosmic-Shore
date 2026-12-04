@@ -22,6 +22,14 @@ namespace CosmicShore.UI
         [Tooltip("When true, pressing gamepad B (East) will close this modal.")]
         [SerializeField] private bool closeOnGamepadB = true;
 
+        /// <summary>
+        /// Whether gamepad B may close this window RIGHT NOW. The serialized flag is a property of
+        /// the window; this is a property of its current state, which some windows genuinely have
+        /// (the arcade card is a lobby the HOST owns while a guest is in it, so a guest pressing B
+        /// would dismiss something they cannot ask for again).
+        /// </summary>
+        protected virtual bool AllowGamepadBClose => closeOnGamepadB;
+
         [Header("Input Blocking")]
         [Tooltip("When true, a full-screen transparent raycast blocker is spawned behind the " +
                  "window content so UI beneath the modal (screen buttons, nav bar) cannot be " +
@@ -42,12 +50,37 @@ namespace CosmicShore.UI
         /// </summary>
         public event System.Action OnModalClosed;
 
+        /// <summary>
+        /// Raised whenever this modal transitions from closed to open - AFTER the stack push
+        /// and the "Window In" animation has started, so a listener runs against a window that
+        /// is already on its way up. The hook the card grids play their staggered reveal on:
+        /// these windows never deactivate (they hide by CanvasGroup alpha), so OnEnable is a
+        /// scene-load event here, never an open. Not raised for a re-open of an already-open
+        /// modal.
+        /// </summary>
+        public event System.Action OnModalOpened;
+
         [Header("Scene References")]
         [SerializeField] ScreenSwitcher screenSwitcher;
 
         /// <summary>The scene's screen switcher, for a subclass that must move the app shell
         /// itself (the arcade modal follows the host onto the arcade screen). May be null.</summary>
         protected ScreenSwitcher Switcher => screenSwitcher;
+
+        /// <summary>
+        /// Binds the scene's switcher to a modal that was BUILT rather than authored, so it takes
+        /// part in the modal stack (gamepad B, the close sweeps, the return-to-modal preference)
+        /// exactly like a scene-wired one.
+        ///
+        /// <para>Set-if-null on purpose: an authored reference always wins, so this can never
+        /// silently re-point a modal a human wired. The only caller today is
+        /// <see cref="ScreenSwitcher"/> ensuring the credits window exists — see
+        /// <see cref="CreditsModal"/> for why that window is structural rather than authored.</para>
+        /// </summary>
+        public void AttachScreenSwitcher(ScreenSwitcher switcher)
+        {
+            if (screenSwitcher == null) screenSwitcher = switcher;
+        }
 
         /// <summary>
         /// True while this modal is actually being presented. ScreenSwitcher reads it to
@@ -57,6 +90,7 @@ namespace CosmicShore.UI
         public bool IsOpen => isOn && gameObject.activeInHierarchy;
 
         CanvasGroup _canvasGroup;
+        Canvas _windowCanvas;
         Coroutine _disableCoroutine;
         RectTransform _backdrop;
 
@@ -77,7 +111,22 @@ namespace CosmicShore.UI
             // Parent containers stay active so OnEnable/OnDisable lifecycle
             // fires for all children. Hide via CanvasGroup to prevent flash.
             if (!isOn)
+            {
+                SleepAnimator();
                 SetCanvasGroupVisible(false);
+            }
+        }
+
+        /// <summary>
+        /// A closed window's Animator is switched off. Its clips write the CanvasGroup (and the content's
+        /// scale) EVERY frame - "Window Out" holds its last frame - and an Animator dirties what it writes
+        /// even when the value does not change, so every closed window re-batched the whole menu canvas every
+        /// frame (Docs/MENU_REDESIGN_B.md §46.3). <see cref="ModalWindowIn"/> wakes it before the open
+        /// cross-fade; it restarts from its default state, as on a first open.
+        /// </summary>
+        void SleepAnimator()
+        {
+            if (windowAnimator && windowAnimator.enabled) windowAnimator.enabled = false;
         }
 
         /// <summary>
@@ -110,6 +159,49 @@ namespace CosmicShore.UI
             go.SetActive(false);
         }
 
+        /// <summary>
+        /// Every window draws on its own nested Canvas, and that Canvas is on exactly while the window's
+        /// CanvasGroup shows something (Docs/MENU_REDESIGN_B.md 46.3, the open item "hidden graphics are
+        /// still batched"). A closed window hides by alpha and never deactivates, so on the shared menu
+        /// canvas its graphics were still batched, and anything that moved behind it re-batched the whole
+        /// menu: measured 2026-11-22, one 6,937-graphic canvas rebuilt every frame, 1.4 ms of a 9 ms frame.
+        /// On its own Canvas a window re-batches only itself, and a switched-off Canvas costs nothing.
+        ///
+        /// <para>The Canvas is added here when the scene authored none (with a GraphicRaycaster: a nested
+        /// Canvas takes no clicks without its own), the pattern <c>AbilityLockupView.Awake</c> uses.</para>
+        /// </summary>
+        void EnsureWindowCanvas()
+        {
+            if (_windowCanvas || TryGetComponent(out _windowCanvas)) return;
+
+            var parent = transform.parent ? transform.parent.GetComponentInParent<Canvas>(true) : null;
+            _windowCanvas = gameObject.AddComponent<Canvas>();
+            if (parent) _windowCanvas.additionalShaderChannels = parent.additionalShaderChannels;
+            gameObject.AddComponent<GraphicRaycaster>();
+        }
+
+        /// <summary>
+        /// The one rule for the window's Canvas: on while the group's alpha is above
+        /// <see cref="KitSightline.HiddenAlpha"/>, off otherwise. Read from the group and not from
+        /// <c>isOn</c>, because the group is also written from outside this class (the "Window In" and
+        /// "Window Out" clips, <c>ScreenSwitcher.HubSlide</c>): whoever shows the window, it draws.
+        /// </summary>
+        void SyncWindowCanvas()
+        {
+            if (!_canvasGroup) return;
+            EnsureWindowCanvas();
+            bool shown = _canvasGroup.alpha > KitSightline.HiddenAlpha;
+            if (_windowCanvas.enabled != shown) _windowCanvas.enabled = shown;
+        }
+
+        /// <summary>
+        /// After the Animator and every coroutine have written the group this frame. A subclass that
+        /// declares LateUpdate must call base.LateUpdate(): Unity dispatches the message to the
+        /// most-derived declaration only, and a window whose Canvas stops following its group stays
+        /// invisible.
+        /// </summary>
+        protected virtual void LateUpdate() => SyncWindowCanvas();
+
         void SetBackdropActive(bool active)
         {
             if (_backdrop != null)
@@ -141,7 +233,7 @@ namespace CosmicShore.UI
 
         protected virtual void Update()
         {
-            if (!isOn || !closeOnGamepadB) return;
+            if (!isOn || !AllowGamepadBClose) return;
 
             // While a mode-preview window holds input focus, the pad belongs to the VESSEL -
             // every face button is a flight control, so B closing the modal here would yank the
@@ -149,6 +241,10 @@ namespace CosmicShore.UI
             // cover this path: it silences EventSystem-driven UI, and this is a direct device
             // poll that sails straight past it.
             if (ModePreviewWindow.AnyHasFocus) return;
+
+            // A guided path (MenuGuide) takes B away from every window on the path - backing out
+            // is a way off it. Settings keeps B: it is never part of a path and always closable.
+            if (MenuGuide.IsActive && !MenuGuide.IsAlwaysAvailable(ModalType)) return;
 
             if (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
             {
@@ -167,16 +263,29 @@ namespace CosmicShore.UI
             // path asked (direct pollers, EventSystem Submit, scene-wired onClick). The
             // appshell UI is hidden and non-raycastable in freestyle, so there is no
             // legitimate open; the freestyle pause menu is not a ModalWindowManager.
+            // A preview holding the stick is not freestyle: the player clicked a window, so the flight ends (the
+            // preview gives the pad back) and the window opens. Only freestyle, where the appshell is hidden, refuses.
+            if (!isOn && ModePreviewWindow.AnyHasFocus && !(screenSwitcher && screenSwitcher.IsInFreestyle))
+                ModePreviewWindow.ReleaseAnyFocus();
+
+            if (!isOn && EventSystem.current && !EventSystem.current.sendNavigationEvents
+                && screenSwitcher && !screenSwitcher.IsInFreestyle)
+            {
+                // Outside freestyle with no preview flying, navigation off is a leak: give the pad back and open.
+                CSDebug.LogWarningFormat("{0} - EventSystem navigation was off outside freestyle when '{1}' opened; " +
+                                         "restored (a preview ended without giving the pad back).", nameof(ModalWindowManager), name);
+                EventSystem.current.sendNavigationEvents = true;
+            }
+
             if (!isOn && EventSystem.current && !EventSystem.current.sendNavigationEvents)
             {
                 // Say so. This was the codebase's only silent, log-free modal refusal, and on
                 // screen it is indistinguishable from a dead button - a press arrives, is
                 // accepted, and nothing opens. That is exactly the symptom the arcade's 13th
                 // card produced for five rounds from a completely different cause, so the two
-                // must not look alike in a console. Note the flag can also be LEAKED rather than
-                // legitimately held: ModePreviewSession clears sendNavigationEvents when a
-                // preview takes the stick and restores it only on focus release, so a preview
-                // torn down without one leaves every appshell modal refusing to open.
+                // must not look alike in a console. Only freestyle reaches here now: a flying
+                // preview is told to give the stick back above, and a leaked flag outside
+                // freestyle is restored above (2026-10-19).
                 CSDebug.LogWarningFormat(
                     "{0} - '{1}' declined to open because EventSystem navigation is off (the " +
                     "appshell does not own the pad). If no freestyle flight or preview is " +
@@ -223,14 +332,18 @@ namespace CosmicShore.UI
 
                 if (windowAnimator)
                 {
+                    if (!windowAnimator.enabled) windowAnimator.enabled = true;
                     if (sharpAnimations == false)
                         windowAnimator.CrossFade("Window In", 0.1f);
                     else
                         windowAnimator.Play("Window In");
                 }
 
-                audioSystem.PlayMenuAudio(MenuAudioCategory.OpenView);
+                PlayMenuAudio(MenuAudioCategory.OpenView);
                 isOn = true;
+                // The window never deactivates, so its entrances last played behind it at scene load.
+                KitEntrance.ReplayUnder(transform);
+                OnModalOpened?.Invoke();
             }
         }
 
@@ -253,7 +366,7 @@ namespace CosmicShore.UI
                     windowAnimator.Play("Window Out");
             }
 
-            audioSystem.PlayMenuAudio(MenuAudioCategory.CloseView);
+            PlayMenuAudio(MenuAudioCategory.CloseView);
             isOn = false;
 
             if (ModalType != ModalWindows.SETTINGS)
@@ -287,6 +400,7 @@ namespace CosmicShore.UI
         IEnumerator DisableWindow()
         {
             yield return new WaitForSecondsRealtime(0.5f);
+            SleepAnimator();
             SetCanvasGroupVisible(false);
             _disableCoroutine = null;
         }
@@ -319,6 +433,21 @@ namespace CosmicShore.UI
             SetBackdropActive(false);
             SetCanvasGroupVisible(false);
 
+            // The Animator must be moved OFF its open state, not just the CanvasGroup written:
+            // "Window In" transitions into "Window Loop", and that clip writes alpha 1,
+            // blocksRaycasts 1 and interactable 1 EVERY FRAME - so an open modal force-closed
+            // by writing the group alone was back on screen the next frame, and it sat over the
+            // whole freestyle flight. Jumping to the END of "Window Out" (which has no outgoing
+            // transition) is the pose the normal close settles in; sampled now so this frame
+            // agrees with the next one.
+            if (windowAnimator && windowAnimator.isActiveAndEnabled)
+            {
+                windowAnimator.Play("Window Out", 0, 1f);
+                windowAnimator.Update(0f);
+                SleepAnimator();
+                SetCanvasGroupVisible(false);
+            }
+
             if (!isOn && !wasVisible) return;
 
             isOn = false;
@@ -337,6 +466,34 @@ namespace CosmicShore.UI
                 _canvasGroup = GetComponent<CanvasGroup>();
         }
 
+        bool _warnedAudioFallback;
+
+        /// <summary>
+        /// The open/close sting, through the injected system when there is one and through
+        /// <c>AudioSystem.Instance</c> when there is not - the same fallback <c>MenuAudio</c>
+        /// carries, for the same reason. <c>ModalWindowIn</c>/<c>Out</c> are wired as PERSISTENT
+        /// onClick listeners in the scene, and a persistent listener that throws eats every
+        /// runtime listener behind it; a modal whose close button did nothing because its audio
+        /// field was null would be exactly that defect. Losing the sting is the failure this
+        /// buys instead.
+        /// </summary>
+        protected void PlayMenuAudio(MenuAudioCategory category)
+        {
+            var system = audioSystem ? audioSystem : AudioSystem.Instance;
+            if (!system)
+            {
+                if (!_warnedAudioFallback)
+                {
+                    _warnedAudioFallback = true;
+                    CSDebug.LogWarningFormat("{0} on '{1}' has no AudioSystem (never injected, and " +
+                                             "no instance) - the open/close sting is silent.",
+                                             nameof(ModalWindowManager), name);
+                }
+                return;
+            }
+            system.PlayMenuAudio(category);
+        }
+
         protected void SetCanvasGroupVisible(bool visible)
         {
             if (_canvasGroup == null)
@@ -346,6 +503,7 @@ namespace CosmicShore.UI
             _canvasGroup.alpha = visible ? 1f : 0f;
             _canvasGroup.blocksRaycasts = visible;
             _canvasGroup.interactable = visible;
+            SyncWindowCanvas();
         }
     }
 }

@@ -12,7 +12,7 @@ namespace CosmicShore.Gameplay
     /// Salvo - the **Sparrow-only** demolition race, and Dog Fight's inverse in the same
     /// Boneyard: there the wreckage is cover and shooting it is worthless; here tearing it
     /// apart IS the score. Every domain races to destroy the hostile-prism target first
-    /// (<see cref="ScoringMetric.PrismsDestroyed"/>, the Rampage/PeelTheCage metric - the
+    /// (<see cref="ScoringMetric.PrismsDestroyed"/>, the Rampage/Cleave metric - the
     /// destruction stat auto-increments via StatsManager's block-destroyed channel plus the
     /// environment-prism client RPC, so no per-event listener is needed here).
     ///
@@ -30,8 +30,9 @@ namespace CosmicShore.Gameplay
     /// <para><b>⚠ CHANGED UNDER THIS MODE'S FEET (2026-09).</b> This doc used to say "the tank
     /// does not regenerate - the ONLY refuel is an omni crystal
     /// (<c>SparrowVesselChangeResourceByCrystalEffect</c>)". That asset is DELETED. The Sparrow's
-    /// missiles now reload by DESTROYING HOSTILE PRISMS
-    /// (<c>VesselRearmOnPrismDestruction</c>, 0.01 per prism = 50 prisms per rocket), and the omni
+    /// missiles now reload by DESTROYING PRISMS WITH GUNFIRE - any domain, and a rocket's own
+    /// blast pays nothing (<c>VesselRearmOnPrismDestruction</c>, 0.01 per prism = 25 prisms per
+    /// BASE rocket, 50 per heavy one), and the omni
     /// crystal instead grants an 8-second elemental-debuff ward. This mode's premise is therefore
     /// softened rather than broken: a Sparrow tearing up the Boneyard is now self-funding, so the
     /// crystal line is an ACCELERANT rather than the sole tap, and the tension between "shoot the
@@ -107,6 +108,20 @@ namespace CosmicShore.Gameplay
                  "count, so every peer lays the same crystals in the same places without a " +
                  "network message.")]
         [SerializeField] int crystalScatterSeed = 42;
+        /// <summary>
+        /// The standard ladder's I3 rung (<see cref="ElementLadderCrystals"/>): each team's own Space crystals,
+        /// laid INSIDE the wreck field. The platform default scatters them out to 0.8 of the membrane (960 u here),
+        /// and the Boneyard ends at 520: five in six would hang in open water outside the yard, most of them behind
+        /// the spawn shell, and the rung would add nothing a pilot meets. Here they sit among the wreckage a pilot is already shooting.
+        /// Same radius as the mode's own pickups (<see cref="crystalScatterRadius"/>), same seeded stream on every peer.
+        /// </summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng,
+                                                        System.Collections.Generic.List<Vector3> into)
+        {
+            Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
+            ElementLadderCrystals.ScatterInShell(centre, 0.3f * crystalScatterRadius, crystalScatterRadius, count, rng, into);
+        }
+
 
         readonly System.Collections.Generic.List<Crystal> _spawnedCrystals = new();
 
@@ -122,6 +137,17 @@ namespace CosmicShore.Gameplay
         // Suppress the base turn→round→game flow so there is no duplicate.
         protected override bool HasEndGame => false;
 
+        // The race beats as toasts (quarter, halfway, lead change). A local poll over the
+        // replicated scored stat, run on every peer - see DomainRaceToasts. Feedback only.
+        DomainRaceToasts _raceToasts;
+
+        void Update()
+        {
+            if (_finalResultsSent || rule == null) return;
+            _raceToasts ??= new DomainRaceToasts(rule);
+            _raceToasts.Tick(gameData);
+        }
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
@@ -135,7 +161,7 @@ namespace CosmicShore.Gameplay
             // re-guards on IsServer anyway, so a client subscription is inert by construction.
             onOmniCrystalCollected.OnRaised += HandleOmniCrystalCollected;
 
-            // Belt-and-braces against the PeelTheCage regression where players started a match on a
+            // Belt-and-braces against the Cleave regression where players started a match on a
             // non-zero score: RoundStats lives on the PERSISTENT Player object, and a stat that
             // survives a scene load is worth zeroing twice rather than never. The authoritative
             // reset is ServerPlayerVesselInitializer.PrepareForNewScene.
@@ -197,7 +223,7 @@ namespace CosmicShore.Gameplay
             var domain = roundStats.Domain;
             if (domain == Domains.Blue) return;
 
-            RefuelDomainMissiles_ClientRpc((int)domain);
+            RefuelDomainMissiles_ClientRpc((int)domain, new FixedString64Bytes(stats.PlayerName));
         }
 
         /// <summary>
@@ -207,15 +233,21 @@ namespace CosmicShore.Gameplay
         /// that lands on each vessel's OWNER machine, and the same write on its replicas is a
         /// harmless idempotent set. Runs on the host too - Netcode ClientRpcs execute on the
         /// host's client half, which covers the server's own pilot and every AI.
+        ///
+        /// <para>It also announces the reload, but only when there is a WINGMAN to reload - a
+        /// domain of one refuelling itself is the ordinary crystal economy, not news, and a
+        /// toast per crystal would bury the feed. <paramref name="collector"/> is display-only.</para>
         /// </summary>
         [ClientRpc]
-        void RefuelDomainMissiles_ClientRpc(int domain)
+        void RefuelDomainMissiles_ClientRpc(int domain, FixedString64Bytes collector)
         {
+            int wing = 0;
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
             {
                 var p = players[i];
                 if (p == null || p.Domain != (Domains)domain) continue;
+                wing++;
 
                 var resources = p.Vessel?.VesselStatus?.ResourceSystem;
                 if (resources == null) continue;
@@ -224,6 +256,10 @@ namespace CosmicShore.Gameplay
                 resources.SetResourceAmount(
                     missileResourceIndex, resources.Resources[missileResourceIndex].MaxAmount);
             }
+
+            if (wing > 1)
+                CosmicShore.UI.GameToastAPI.Post(GameToastSituation.SalvoWingReload, (Domains)domain,
+                    collector.ToString(), ((Domains)domain).ToString());
         }
 
         // ── Elemental crystal pickups (same recipe as Dog Fight) ─────────────
@@ -262,7 +298,8 @@ namespace CosmicShore.Gameplay
                 var pos = centre + new Vector3(ring * Mathf.Cos(theta), y, ring * Mathf.Sin(theta)) * r;
 
                 var crystal = Instantiate(prefab, pos, Quaternion.identity);
-                crystal.transform.localScale *= (float)(rng.NextDouble() * 0.7 + 0.5);
+                // One size, one petal, like every elemental crystal (ElementalCrystalSetSO.CrystalWorldScale).
+                crystal.transform.localScale = Vector3.one * ElementalCrystalSetSO.CrystalWorldScale;
                 crystal.enabled = true;
                 crystal.gameObject.SetActive(true);
 
