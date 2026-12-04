@@ -3,6 +3,30 @@
 One row per change that passed `Docs/ProvenWin/PLAYBOOK.md`: one change, one machine-read metric, B better in every
 paired sample, output identical, controls behaving, a human sign-off. Newest first.
 
+## W7. Soliton Tunnel lens: no scene copy or full-screen pass while nothing in view can bend (2026-12-03)
+
+| | |
+|---|---|
+| Change | `SolitonTunnelLensPass.RecordRenderGraph` returns before recording its two full-screen passes (the scene copy and the lens triangle) when `CanBendAnyPixel` finds that every tube's bounding sphere lies wholly outside one of the view's four side planes or behind the eye, no mouth's lens (three Einstein angles round its centre) reaches the screen, and the eye neither rides a tube nor has just left one. Those are exactly the conditions under which `SolitonTunnel.shader` discards every pixel (`MWShade`), so the picture cannot change. One inserted early return, nothing moved. |
+| Metric | GPU: `GPU (FrameTimingManager)` ms per frame, scene bench, editor Play mode, one placed tunnel (`SolitonTunnelBench.prefab`), 40 ABBA pairs of 30 frames |
+| Result | Tunnel behind the camera: 1.281 -> 1.003 ms, B lower in 100 % of frames (about 0.28 ms on an RTX 3080 at the editor's size). Tunnel in view: 2.468 vs 2.466 ms (51 %), no cost. |
+| Exactness | Screenshots identical in both states. Negative control (a centre-point test that ignores the mouths, the tube's near end in view and its centre outside): 311 k px differ. |
+| Exposure | Every camera while a Meerkat's tunnel or network (or a placed tunnel) is live: the lava lamp with the Meerkat, where the perf checkup of 2026-12-03 saw the GPU double, and the Meerkat's games. |
+| Gates | See the PR. Not measured on a phone, where a full-screen copy costs more. |
+| Lane | Ecology lane open (`approvals.py check`, no collision); Yash's Meerkat look, queued for his /approve. |
+
+## W6. Cell membrane: each camera draws only the capsules it can see (2026-12-03)
+
+| | |
+|---|---|
+| Change | `CapsuleMembrane` submits its 2,562 capsules per camera from `beginCameraRendering`, keeping only those whose conservative sphere (mesh bounds x the largest scale x the material's sway bend x 1.25, times the runtime scale) is not wholly outside a frustum plane, in their original order. Before, one whole-sphere instanced draw shaded and clipped every capsule, most of them behind the eye. |
+| Metric | GPU: `GPU (FrameTimingManager)` ms per frame, scene bench, editor Play mode, the membrane prefab seen near its wall and from its centre, 40 ABBA pairs of 30 frames |
+| Result | Near the wall: 1.270 -> 1.070 ms, B lower in 96 % of frames. From the centre: 1.231 -> 1.056 ms, 93 %. CPU: the cull costs 0.04 ms a camera and saves the 0.02 ms submit; CPU main 1.498 -> 1.479 ms. (Two earlier runs read 87 % because Garrett's editor was open on the same GPU; this one had the machine to itself.) |
+| Exactness | Screenshots identical in both views. Negative control (a centre-point test, so capsules straddling the frustum edge vanish): 30.9 k px differ. |
+| Exposure | `CapsuleMembrane.prefab` in 104 cell configs, including Garland (the menu world) and Skim Race. |
+| Gates | See the PR. Not measured on a phone. |
+| Lane | Ecology lane open; Yash (ecology) and Shombith (the membrane's last change) queued for /approve. |
+
 ## W5. Space hearts stop re-deforming while off screen (2026-11-12)
 
 | | |
