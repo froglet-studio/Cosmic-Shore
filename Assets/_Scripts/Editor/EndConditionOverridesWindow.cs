@@ -169,6 +169,8 @@ namespace CosmicShore.Editor
                 "each hull a Charge 5 burst catches, default " + EndConditionOverridesSO.DefaultMarionetteStrikeTarget + ".\n" +
                 "  • Gorge: round length in SECONDS (timed - most prisms taken off the board, sucked in by ridden " +
                 "creatures or broken by hulls, wins), default " + EndConditionOverridesSO.DefaultGorgeRoundSeconds + ".\n" +
+                "  • Treeline: round length in SECONDS (timed - most volume built and taken on the volume books " +
+                "wins), default " + EndConditionOverridesSO.DefaultTreelineRoundSeconds + ".\n" +
                 "  • Pod Hunt: blasts a DOMAIN needs - a crew's flown missile or bomb bursting on a rival " +
                 "hull is 1, default " + EndConditionOverridesSO.DefaultPodHuntBlastTarget + ".\n" +
                 "  • Ice Shelf: round length in SECONDS (timed - most mass STANDING in a domain's colour at " +
@@ -390,6 +392,18 @@ namespace CosmicShore.Editor
             int du  = Mathf.Max(0, EditorGUILayout.IntField("Dustup - Point Target", _config.dustupPointTarget));
             int sg  = Mathf.Max(0, EditorGUILayout.IntField("Hood (Serpent) - Snipe Target", _config.serpentHoodSnipeTarget));
             int js  = Mathf.Max(0, EditorGUILayout.IntField("Jackstraw - Strike Target", _config.jackstrawStrikeTarget));
+            // Per-intensity: from intensity 2 every hull starts with the Magnet, and strikes come far faster. 0 falls
+            // back to the scalar.
+            var jsByIntensity = new List<int>(4);
+            EditorGUI.indentLevel++;
+            for (int i = 0; i < 4; i++)
+            {
+                int authored = _config.jackstrawStrikeTargetByIntensity != null
+                               && i < _config.jackstrawStrikeTargetByIntensity.Count
+                    ? _config.jackstrawStrikeTargetByIntensity[i] : 0;
+                jsByIntensity.Add(Mathf.Max(0, EditorGUILayout.IntField($"Intensity {i + 1}", authored)));
+            }
+            EditorGUI.indentLevel--;
             int rps = Mathf.Max(0, EditorGUILayout.IntField("Riposte - Strike Target", _config.riposteStrikeTarget));
             int brg = Mathf.Max(0, EditorGUILayout.IntField("Bullrush - Gore Target", _config.bullrushGoreTarget));
             int wrs = Mathf.Max(0, EditorGUILayout.IntField("Windrow - Round Seconds", _config.windrowRoundSeconds));
@@ -439,6 +453,7 @@ namespace CosmicShore.Editor
             int lsh = Mathf.Max(0, EditorGUILayout.IntField("Longshot - Round Seconds", _config.longshotRoundSeconds));
             int mar = Mathf.Max(0, EditorGUILayout.IntField("Marionette - Strike Target", _config.marionetteStrikeTarget));
             int grg = Mathf.Max(0, EditorGUILayout.IntField("Gorge - Round Seconds", _config.gorgeRoundSeconds));
+            int trl = Mathf.Max(0, EditorGUILayout.IntField("Treeline - Round Seconds", _config.treelineRoundSeconds));
             int ph  = Mathf.Max(0, EditorGUILayout.IntField("Pod Hunt - Blast Target", _config.podHuntBlastTarget));
             int ish = Mathf.Max(0, EditorGUILayout.IntField("Ice Shelf - Round Seconds", _config.iceShelfRoundSeconds));
             int dc  = Mathf.Max(0, EditorGUILayout.IntField("Depth Charge - Prism Target", _config.depthChargePrismTarget));
@@ -511,6 +526,7 @@ namespace CosmicShore.Editor
                     _config.dustupPointTarget = du;
                     _config.serpentHoodSnipeTarget = sg;
                     _config.jackstrawStrikeTarget = js;
+                    _config.jackstrawStrikeTargetByIntensity = jsByIntensity;
                     _config.riposteStrikeTarget = rps;
                     _config.bullrushGoreTarget = brg;
                     _config.windrowRoundSeconds = wrs;
@@ -538,6 +554,7 @@ namespace CosmicShore.Editor
                     _config.longshotRoundSeconds = lsh;
                     _config.marionetteStrikeTarget = mar;
                     _config.gorgeRoundSeconds = grg;
+                    _config.treelineRoundSeconds = trl;
                     _config.podHuntBlastTarget = ph;
                     _config.iceShelfRoundSeconds = ish;
                     _config.depthChargePrismTarget = dc;
@@ -648,6 +665,7 @@ namespace CosmicShore.Editor
             EditorGUILayout.LabelField("Longshot (seconds)", lsh > 0 ? lsh.ToString() : EndConditionOverridesSO.DefaultLongshotRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Marionette", mar > 0 ? mar.ToString() : EndConditionOverridesSO.DefaultMarionetteStrikeTarget + " (default)");
             EditorGUILayout.LabelField("Gorge (seconds)", grg > 0 ? grg.ToString() : EndConditionOverridesSO.DefaultGorgeRoundSeconds + " (default)");
+            EditorGUILayout.LabelField("Treeline (seconds)", trl > 0 ? trl.ToString() : EndConditionOverridesSO.DefaultTreelineRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Pod Hunt", ph > 0 ? ph.ToString() : EndConditionOverridesSO.DefaultPodHuntBlastTarget + " (default)");
             EditorGUILayout.LabelField("Ice Shelf (seconds)", ish > 0 ? ish.ToString() : EndConditionOverridesSO.DefaultIceShelfRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Depth Charge", dc > 0 ? dc.ToString() : EndConditionOverridesSO.DefaultDepthChargePrismTarget + " (default)");
@@ -744,7 +762,8 @@ namespace CosmicShore.Editor
                    "Undertow: " + Fmt(_config.undertowPointTargetBuild, "default " + EndConditionOverridesSO.DefaultUndertowPointTarget) + "\n" +
                    "Dustup: " + Fmt(_config.dustupPointTargetBuild, "default " + EndConditionOverridesSO.DefaultDustupPointTarget) + "\n" +
                    "Hood (Serpent): " + Fmt(_config.serpentHoodSnipeTargetBuild, "default " + EndConditionOverridesSO.DefaultSerpentHoodSnipeTarget) + "\n" +
-                   "Jackstraw: " + Fmt(_config.jackstrawStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultJackstrawStrikeTarget) + "\n" +
+                   "Jackstraw: " + Fmt(_config.jackstrawStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultJackstrawStrikeTarget) +
+                   " (per intensity " + string.Join(" / ", _config.jackstrawStrikeTargetByIntensityBuild ?? new List<int>()) + ")\n" +
                    "Riposte: " + Fmt(_config.riposteStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultRiposteStrikeTarget) + "\n" +
                    "Bullrush: " + Fmt(_config.bullrushGoreTargetBuild, "default " + EndConditionOverridesSO.DefaultBullrushGoreTarget) + "\n" +
                    "Windrow (seconds): " + Fmt(_config.windrowRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultWindrowRoundSeconds) + "\n" +
@@ -772,6 +791,7 @@ namespace CosmicShore.Editor
                    "Longshot (seconds): " + Fmt(_config.longshotRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultLongshotRoundSeconds) + "\n" +
                    "Marionette: " + Fmt(_config.marionetteStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultMarionetteStrikeTarget) + "\n" +
                    "Gorge (seconds): " + Fmt(_config.gorgeRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultGorgeRoundSeconds) + "\n" +
+                   "Treeline (seconds): " + Fmt(_config.treelineRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultTreelineRoundSeconds) + "\n" +
                    "Pod Hunt: " + Fmt(_config.podHuntBlastTargetBuild, "default " + EndConditionOverridesSO.DefaultPodHuntBlastTarget) + "\n" +
                    "Ice Shelf (seconds): " + Fmt(_config.iceShelfRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultIceShelfRoundSeconds) + "\n" +
                    "Depth Charge: " + Fmt(_config.depthChargePrismTargetBuild, "default " + EndConditionOverridesSO.DefaultDepthChargePrismTarget) + "\n" +

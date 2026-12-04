@@ -701,3 +701,7 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
     reads every vessel prefab the way the game does. The flares had the same bug (`VesselAnimation` slots 3 and 0: the
     glass on nine hulls, the whole body on most) and now find their slots by identity too: an engine part wears
     `EngineVesselMaterial` and the prefab's `VesselCustomization._engineMaterials` names it (`COLOR.md` section 3.1).
+    Trap that cost a regression: Unity writes a prefab-instance material override's path QUOTED
+    (`propertyPath: 'm_Materials.Array.data[0]'`). A reader matching only the unquoted form saw no override on the
+    Squirrel and the Goby, so the first pass named GreenAccent as the Squirrel's domain while its slot wears
+    RedAccent (red on every team). Match `'?...'?` and negative-control a reader on a prefab that has overrides.

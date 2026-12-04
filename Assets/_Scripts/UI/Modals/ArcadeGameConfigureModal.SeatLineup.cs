@@ -23,7 +23,6 @@ namespace CosmicShore.UI
         {
             if (!lineup) return;
             lineup.OnAddAiRequested += AddAiToLeastFilledTeam;
-            lineup.OnTeamStepRequested += HandleSeatTeamStep;
             lineup.OnKickRequested += HandleKickAIRequested;
             lineup.OnSeatPicked += HandleSeatPicked;
         }
@@ -32,7 +31,6 @@ namespace CosmicShore.UI
         {
             if (!lineup) return;
             lineup.OnAddAiRequested -= AddAiToLeastFilledTeam;
-            lineup.OnTeamStepRequested -= HandleSeatTeamStep;
             lineup.OnKickRequested -= HandleKickAIRequested;
             lineup.OnSeatPicked -= HandleSeatPicked;
         }
@@ -49,10 +47,8 @@ namespace CosmicShore.UI
             bool editable = !_weeklyChallengeLocked && !_localPlayerReady;
             // Rev 25 (section 79): every pilot stands on the hull they fly, and where the card's hulls are picked a
             // press on a seat points the shared vessel strip at it - the seat rows' hull taps, drawn on the lineup.
-            bool picker = AllyHullPickerAvailable && _activePanel is ArenaLaunchPanel;
-            // Wherever the AI row is offered, the host's press on an AI's pedestal also selects that AI for its own
-            // difficulty - Arcade cards, whose hull is pinned, included. The host's own pedestal takes it back.
-            bool levels = SeatDifficultyAvailable && !IsClientMode;
+            // Rev 164 (section 259): a press on a seat picks it for the card under the lineup - your own seat always,
+            // an AI's for the host (its team, its difficulty where the card offers one) or an ally's hull on a guest.
             var humanDomains = HumanDomains();
 
             foreach (var ip in gameData.Players)
@@ -70,8 +66,8 @@ namespace CosmicShore.UI
                     AiOrdinal = -1,
                     CanChangeTeam = isLocal && editable,
                     Hull = HullIcon(isLocal ? LocalSeatVessel() : CardVessel(PilotHull(p))),
-                    CanPickVessel = isLocal && (picker || levels),
-                    EditingVessel = isLocal && picker && _vesselSeat == OwnVesselSeat,
+                    CanPickVessel = isLocal,
+                    EditingVessel = isLocal && _vesselSeat == OwnVesselSeat,
                 });
             }
 
@@ -80,7 +76,7 @@ namespace CosmicShore.UI
                 bool placed = config.AIDomains != null && i < config.AIDomains.Count && config.AIDomains[i] != Domains.Blue;
                 bool host = !IsClientMode && placed;
                 var pick = AllyHullPickerAvailable ? config.AIVesselAt(i) : VesselClassType.Random;
-                bool pickable = (picker || levels) && MaySelectAiSeat(i);
+                bool pickable = MaySelectAiSeat(i);
                 _lineupSeats.Add(new ConfigureSeatLineup.Seat
                 {
                     Kind = ConfigureSeatLineup.SeatKind.Ai,
@@ -96,9 +92,9 @@ namespace CosmicShore.UI
             }
 
             int ceiling = MatchSeatCeiling;
-            int seats = _weeklyChallengeLocked ? _lineupSeats.Count : Mathf.Max(ceiling, _lineupSeats.Count);
             bool canAdd = !IsClientMode && editable && _lineupSeats.Count < ceiling;
-            lineup.Show(_lineupSeats, seats, canAdd, showTeams: TeamsOnCard > 1);
+            lineup.Show(_lineupSeats, ceiling, canAdd);
+            RefreshSeatCard(lineup);
         }
 
         /// <summary>A seat was pressed: the shared vessel strip picks that seat's hull (your own, or an AI's).</summary>
@@ -135,27 +131,6 @@ namespace CosmicShore.UI
             : MaxSupportedDomains;
 
         static readonly Domains[] TeamOrder = { Domains.Jade, Domains.Ruby, Domains.Gold };
-
-        Domains StepTeam(Domains from, int direction)
-        {
-            int count = Mathf.Max(1, TeamsOnCard);
-            int i = System.Array.IndexOf(TeamOrder, from);
-            if (i < 0 || i >= count) i = 0;
-            return TeamOrder[((i + direction) % count + count) % count];
-        }
-
-        /// <summary>A seat's team stepper moved: your own seat picks your domain; an AI's (host) moves the placement.</summary>
-        void HandleSeatTeamStep(int seatIndex, int direction)
-        {
-            if (seatIndex < 0 || seatIndex >= _lineupSeats.Count) return;
-            var seat = _lineupSeats[seatIndex];
-            if (!seat.CanChangeTeam) return;
-
-            var next = StepTeam(seat.Domain, direction);
-            if (next == seat.Domain) return;
-            if (seat.Kind == ConfigureSeatLineup.SeatKind.Human) HandleDomainSelected(next);
-            else MoveAiToDomain(seat.AiOrdinal, next);
-        }
 
         /// <summary>
         /// Host only. Move a placed AI to <paramref name="domain"/> - the placement list is the roster, so the

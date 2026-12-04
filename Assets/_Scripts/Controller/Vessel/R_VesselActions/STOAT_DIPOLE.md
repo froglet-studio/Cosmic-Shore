@@ -21,7 +21,7 @@ hold; §1b is still the swing's section number.
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Launch | passive | a second push at the fling ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
-## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19)
+## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03)
 
 Yash, 2026-11-11: *"change it to a black hole only as before, then make the slingshot angle dynamic based on our
 controller's axis like before... try a better approach this time... the black hole looks more better than the white
@@ -31,36 +31,112 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
 - **The press** lays a lone BLACK HOLE `swingAhead` 150 u ahead and `swingSide` 35 u to the pressed side (RT right, LT
   left; `StoatSlingMath.SwingHole`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
   that laid it, so it pulls no vessel (`BlackHoleVesselPull`), and it steals prisms for Space 5 Accretion. One hole per
-  Stoat: a press over a live hole collapses it first.
-- **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 40° off your
-  nose (beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about the axis fixed at
-  that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than `swingDegreesPerSecond` 150°/s
-  (`SwingRate`). No radius is held and nothing pulls you: only the heading turns.
-- **The stick picks the angle, live** (`SwingTurnDegrees`, read every frame): the stick's share toward the hole maps
-  `swingMinDegrees` 15° (away) .. 52.5° (at rest) .. `swingMaxDegrees` 90° (toward). The moment you have turned that far
-  you are let go on that heading. Letting go of the trigger while it swings you lets you go at once; before it, nothing.
-- **One slingshot (Yash, 2026-11-19: "I want only one slingshot, the first one, then player should be able to reach
-  their target destinations more accurately and comfortably").** The swing's own speed-up (the flight clock at the swing's
-  warp from its start) is kept as momentum, fading over `momentumSeconds` 6 s; you leave on the heading the swing turned you to, with
-  nothing more added. The second push (the hold's deepest squeeze × Mass's `launchPower`, under `speedCapShare` and
-  `warpKickCapCruise`) is paid only as `swingKickShare` of itself, shipped **0**. So Mass scales nothing on the swing today
-  (Heavy Launch is dormant; Armoured Wake still acts) — a decision for the element map.
-- **The warp** (`StoatPathfinderExecutor`, the one writer of `VesselTransformer.FlightTimeScale`): from the press the clock
-  rises to `pressWarpShare` (0.5) of the swing's warp (`catchWarpShare` 1.15 × `StoatDipoleConfig.boost`, ×2.7 at rest),
-  to all of it and `orbitSpeedBonus` (15%) more while the swing turns you, and after the fling its momentum. The largest
-  wins; they never add. The omni crystal's Overclock (parked) would hold it full.
+  TRIGGER (2026-12-03): LT's and RT's can be up together; a press over that side's live hole collapses it first.
+- **A hole lives while its trigger is held** (Yash, 2026-12-03: "if we press LT, it spawns a black hole instantly. Then
+  when we release it, it vanishes after a little cooldown"). Let go, it collapses `swingReleaseSeconds` 0.35 s later
+  (`StoatSlingMath.HoleCollapses`); if it has started swinging you inside that time it stays until it lets you go. Held,
+  it still collapses at `swingSeconds` 4 s (kept as the upper lifetime, so a held trigger cannot park a hole for good) or
+  once passed.
+- **The swing.** Pass within `swingReach` 55 u (× Space's reach) with the hole at least `swingCatchDegrees` 90° off your
+  nose (level with you, beside it, not into it: `SwingStarts`) and it swings you toward itself: your heading turns about
+  the axis fixed at that moment (`SwingAxis`) at your speed over your distance (ω = v / d), never faster than
+  `swingDegreesPerSecond` 360°/s (`SwingRate`). No radius is held and nothing pulls you: only the heading turns. Started
+  level with the hole, ω = v / d is a circle round it at your closest distance: **the hole is the centre of the turn**
+  (Yash, 2026-12-03: "the black hole need to be the epicenter of the elipse, so that it can rotate more sharply"; it was
+  catch 40° and 150°/s, which started the turn early and swung a wide loop beside the hole). 360°/s holds the circle down
+  to ~30 u at a swing's ~188 u/s. `StoatSlingTests.ShippedSwing_CirclesTheHole_AndAFullSqueezeTurnsYouRound`: 35 u off, the
+  path stays 35 ± 1 u from the hole through the turn.
+- **The trigger picks the angle, live** (Yash, 2026-12-03: *"let's make the left trigger amount decide the turn degree"*;
+  `SwingTriggerDegrees`, read every frame): its squeeze maps `swingMinDegrees` 15° (a touch) .. 97.5° (half way) ..
+  `swingMaxDegrees` 180° (all the way in: turned round). The moment you have turned that far you are let go on that
+  heading. Letting go of the trigger while it swings you lets you go at once. A device with no analog trigger ramps the
+  squeeze over `holdRampSeconds` 1 s of hold. The stick no longer picks the angle (it did, 2026-11-11 to 12-03: away 15°
+  .. at rest 52.5° .. toward 90°); it only flies the hull. *"So default turn takes larger radius to turn, hence we take
+  advantage of black holes to morph space-time for faster movement."*
+- **The pair (Yash, 2026-12-03).** *"if we press both LT and RT, then spawn two black holes ... maneuver towards the
+  middle of those two black holes, and that will pull us faster and then shoot us forward more faster ... if the vessel
+  pass from little bit towards left side of the two black holes midpoint, then it will get turned leftwards, and if it
+  passes towards right side, then rightwards."*
+  - **The sum of two pulls.** Every hole you pass beside pulls the nose toward itself by its own share, ω = v / d about its
+    own axis, and the hull turns by the sum (`StoatSlingMath.SwingStep`). On the line midway between two level holes the
+    two are equal and opposite: no turn. Off it the nearer hole pulls harder (1 / d) and you turn its way, smoothly more
+    the further off; there is no flat band round the middle and no jump across it. One hole pulling is exactly the single
+    swing. The cap (`swingDegreesPerSecond`) is on the STRONGEST pull and the other shrinks with it (`PullScale`):
+    capping each alone would make every fast pass between two near holes a dead straight line by accident; the straightening
+    below does that on purpose, and only while two holes are near.
+  - **The pass ends** when a hole has pulled its angle (`PassEnds`); every pulling hole lets go and collapses with it. A
+    dampened hole (below) ends it only once it is the one hole still pulling. A hole that never pulled stays up on its own
+    rules.
+  - **The triggers lean the pair (Yash, 2026-12-03:** *"Pressing both trigger equally (assisted with larger margin of
+    error so enhance precision targeting towards forward like now), but if one trigger is pressed more than other, then
+    the space time bends in that direction, but also gets dampened by the other trigger's black hole"*). `PairLean` of the
+    two squeezes: within `pairTriggerMargin` 0.2 of each other they count as even (lean 0), and the pass is the
+    straightened pair below. Past it the lean grows to 1 at one trigger full and the other let go: the softer trigger's
+    hole pulls × (1 − lean) (`SwingPull.Dampen`, `SwingTriggers`) and the straightening is taken off by as much, so the
+    harder hole bends the pass its way and the softer one eases the bend. `StoatSlingTests` holds it: LT 1 / RT 0.4 bends
+    left, less than LT alone; easing RT bends it further; mirrored.
+  - **The forward push.** `PairCancel01` = 1 − the turn the hull made / the pull the holes spent: 0 for one hole, 1 through
+    the exact middle. `PairClose01` = each hole's mean pull over the cap: 1 on a fast close pass, less on a slow or wide
+    one. Their product, 0..1, is paid on the flight clock and nowhere else: `pairSpeedBonus` 25% × it on top of
+    `orbitSpeedBonus` while the holes pull ("pull us faster"), and the momentum you leave with is the swing's clock ×
+    (1 + `pairFlingShare` 0.3 × it), never past `speedCapShare` 1.6 × the clock ("shoot us forward more faster",
+    `PairFlingClock`). No velocity is added.
+  - **The pair flies straight (Yash, later on 2026-12-03:** *"the slingshot is actually making the vessel off target most
+    of the time... passing through them from an approximate middle position should always slingshot straight rather than
+    giving them too much of curves reorientation. Whereas using one black hole should give a more bending effect"*). Raw,
+    the sum of two pulls swerved a lot: 11.5° at 5 u off the middle, and 40° when the second trigger came 0.13 s late (the
+    holes 20 u apart along the path), because the first hole pulled alone before the second was in reach. Now, with both
+    holes up and within `pairPresenceReach` 2 × their reach (pulling or not yet), the turn is cut by
+    `PairStraighten` = `pairStraighten` 0.9 × smoothstep(balance / `pairFullBalance` 0.5), balance being how evenly the two
+    would pull (`PresenceBalance01`, the weaker over the stronger). `stoat_orbit_sim.py --pair`, holes level: 0.9° at 5 u
+    off, 2.3° at 12 u, 19° at 15 u from a hole (raw 52.5° there), and a lone hole 52.5° as before; laid 20 u apart, 2.6°
+    instead of 40°. It is continuous and monotone across the middle.
+  - **Skill is still paid.** Each hole is laid from where the hull is when ITS trigger is pressed; nothing snaps the second
+    to the first. The forward push reads the RAW pulls (before straightening), so a clean line still earns the most:
+    100% through the middle of level holes, 83% at 4 u off, 51% with the holes 20 u apart, 15% at 40 u.
+  - **The stick in a pair** only flies the hull (that is how you aim for the middle). Each hole's angle goes from its
+    trigger's (alone) to the middle of the range as the second hole's (dampened) pull comes to match it
+    (`PairPullDegrees` by `PairBalance01`).
+  - **Straightening replaced "no assist".** The first version shipped raw (Yash's "for now, let's try making it pure raw");
+    play showed the pair swerving off target, so the assist he left room for is now the straightening above. 0 restores
+    the raw sum.
+- **The swing reticle (Yash, 2026-12-03:** *"show the player in the least minimal way possible the trajectory of his
+  path ... a very faded wireframe space-time curvature reticle"*; *"this reticle will be visible only to the controlling
+  player, not to others"*). Design E of https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe: a faded lattice round each hole,
+  the path the swing will fly with its exit ray and arrowhead, and a fan of the exits the trigger you are moving offers.
+  The path is `StoatSlingMath.PredictSwing`: the executor's own frame (`SwingTriggers`, `SwingStarts`, `SwingWants`,
+  `PassEnds`, `SwingStep`, the passed collapse) flown forward on copies of its two pulls, so it is the swing you will fly
+  (`StoatSlingTests.TheForecast_FliesTheExecutorsOwnLoop` holds it to 0.5°); the stick's own steering on top is not in it.
+  Built by `StoatSwingReticle` for the local human pilot only, drawn by `StoatSwingReticlePass` after the black-hole lens.
+- **Steering at speed (Yash, 2026-12-03:** *"the faster the vessels move, the more controlled its orientation should be on
+  the thumbsticks... so we can actually move faster while orienting ourselves to the right direction rather than
+  overshooting it"*). The transformer turns the nose by stick × 48°/s × `FlightDeltaTime`, and that is on the warped clock,
+  so at a ×2.6 throw the same thumb turned the nose 2.6× as fast. With the clock the pathfinder writes
+  `ExternalTurnRateMultiplier` = clock^-`steerSteadiness` (`StoatSlingMath.SteerScale`, never under `steerFloor` 0.3): at
+  1 the stick turns you as many degrees a second at any warp as at cruise, so the turning circle grows with the speed. It
+  eases with the clock (no step), reaches pitch, yaw and roll and the AI's reachability test alike, and is handed back at 1
+  with the clock. The swing's own turn (`ApplyRotation`) does not read it. 0 restores the old feel; above 1 is steadier.
+  **A person's thumb only** (`IsInitializedAsAI` / `AutoPilotEnabled` keep 1), as the input strategy's "no nose lag" is:
+  an AI's stick is exact, and its corners are flown on the warped turn. Steadied in the model, the trained Slingshot rows
+  went 61.0 -> 140.7 s at I1 with 8 gate misses a race, and the hull rows mostly did not finish
+  (`stoat_orbit_sim.py --swing`, the "steadied AI" rows).
 - **Nothing is drawn (2026-11-22).** Until then the local pilot saw a faint ring at the reach, a dotted EXIT LINE along
   the heading the stick asked for, and a lime ring at each fling. All three are deleted, for every pilot, with the world
   dots that drew them. What shows a swing now: the black hole's own look, the HUD's Time card, and the Charge ripple.
-- **The end.** Passed untouched (moving away beyond the reach) or after `swingSeconds` 4 s, the hole collapses; flung, it
-  collapses at once. Either way it throws the Charge ripple (§1c) at `rippleSeparation` 90 u. A hull that came within the
+- **The end.** Passed untouched (moving away beyond the reach), `swingReleaseSeconds` after its trigger is let go, or
+  after `swingSeconds` 4 s, a hole collapses; flung, it collapses at once. Either way it throws ITS Charge ripple (§1c) at
+  `rippleSeparation` 90 u, with its own Accretion: two holes, two ripples (a pair's are thrown together from either side
+  of you; the HUD's ripple and Accretion gauges show the fuller hole). A hull that came within the
   reach lays its trail shielded for `slingBoostSeconds` 1.5 s (Mass 5).
 - **The AI** (`StoatSlingExecutor.AutopilotSwing`, the only autopilot) presses toward a turn — its target at least
   `aiSlingMinTurnDegrees` off the nose and `aiSlingMinDistance` away, judged on the race line's bearing at the ring's range
   (`StoatDipoleMath.AutopilotGauge`), every `aiSlingIntervalSeconds` — or for the warp alone on a leg longer than
-  `aiWarpMinDistance` (0 = never), and lets go of the trigger at once: the hole stays up. Steering for its target it passes
+  `aiWarpMinDistance` (0 = never), and holds the trigger while its hole is up, letting go once it is gone (a tap would
+  now collapse the hole in 0.35 s). With `aiWarpPressesPair` on, a press for the warp alone (no turn wanted) lays BOTH
+  holes when two wormhole slots are free, and steering for its target it flies between them; it ships OFF because the
+  Slingshot and Regatta copies were trained pressing one side (`stoat_orbit_sim.py --swing` prints both). Steering for its target it passes
   beside the hole and is swung; it is let go once it faces its target within `aiSwingFaceDegrees` 8° (after 15°), once its
-  target is no longer on the swing's side (`OnSwingSide`: a press for the warp alone), or at 90°. Both edges go through the
+  target is no longer on the swing's side (`OnSwingSide`: a press for the warp alone), or at 90°. Every edge goes through the
   REPLICATED press path, so every peer runs the swing a person's would. Its numbers come through `AIModeTuning`: the
   hull's own rows (`aiSlingMinTurnDegrees` 20) everywhere, except Slingshot, which flies Stoat run1's trained copy
   (`Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`: 154° / 11.5 u warp presses, `promote_trained_drives.py`).
@@ -126,12 +202,13 @@ part stays hidden since Foresight was deleted.
 
 ## 3. Network
 
-The press and release replicate (`R_VesselActionHandler`'s replicated press path), so every peer lays its own copy of the
-hole from the replicated press, and lets it collapse on the same rules. The swing itself (the turn, the fling, the warp) is
+The press and release replicate per side (`R_VesselActionHandler`'s replicated press path), so every peer lays its own
+copy of each trigger's hole from the replicated press, starts its release delay from the replicated release, and lets it
+collapse on the same rules. The swing itself (the turn, the fling, the warp) is
 flown on the simulating machine only (`MantaStingActionExecutor.IsSimAuthority`: the owner, the host for an AI); the
 squeeze and the stick are not replicated. `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused
 since the dipole was deleted; they stay so the wire layout (and the protocol version) does not change — remove both with
-the next protocol bump. The hole budget is `BlackHoleConfig.maxBlackHoles` 16; a swing refused for room lays nothing.
+the next protocol bump. The hole budget is `BlackHoleConfig.maxBlackHoles` 16: each press needs one free slot (a pair two); a press refused for room lays nothing and the other side's hole is untouched.
 
 ## 4. Files
 
@@ -183,6 +260,16 @@ shipped one). `Docs/Studios/StoatFlightStudio.html`'s `GAME_NAMES` marks the 34 
 
 ## 7. Status
 
+2026-12-03 (later still): the pair straightens the pass. Both assemblies compile (0 errors); `stoat_orbit_sim.py
+--self-test` holds the straightened numbers `StoatSlingTests` asserts. Not run in Unity.
+
+2026-12-03 (later): steering at speed. Both assemblies compile (0 errors); `stoat_orbit_sim.py --self-test` holds
+`steer_scale`. Not run in Unity: the checklist's "Stoat: a hole per trigger, and the pair" lists its hand test.
+
+2026-12-03: a hole per trigger, the release delay and the pair; the hole on the nose line (#2533) reverted. Both
+assemblies compile with Unity's Roslyn (0 errors); `stoat_orbit_sim.py --self-test` holds the pair's numbers, the same
+ones `StoatSlingTests` asserts. Not run in Unity: checklist entry "Stoat: a hole per trigger, and the pair".
+
 2026-11-22: the drawing removed; both assemblies compile with Unity's Roslyn (0 errors); checklist entry "The Stoat draws
 nothing".
 
@@ -199,6 +286,7 @@ the swing; no AI Stoat draws a line").
 | D13 | report | **`BlackHoleWaves` has no caller now**: its only producer was the deleted dipole. Keep it as an opt-in look or retire the pipeline with its studio rows (Garrett's black-hole system). |
 | D14 | walked past | `Tools/Shaders/verify_stoat_ripple.py` fails under glslang 15.1 (its URP mock). |
 | D17 | decision | **Mass scales nothing on the swing** while `swingKickShare` is 0 (Heavy Launch dormant), and **Time 5 is open**. Both are Yash's element-map calls. |
+| D22 | decision | **`aiWarpPressesPair` is off.** The AI can lay the pair for a warp press, but the Slingshot and Regatta copies were trained pressing one side. Turn it on per copy once it is measured in the game (AI plan step permitting). |
 | D18 | report | `SlingshotOrrery.PressSide` (45 u, the old catch pair's side) still places Slingshot's moons; the swing lays its hole 35 u aside. |
 | D19 | report | `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused; remove them with the next protocol bump. |
 | D20 | report | **The four ability cards still picture the orbit** (attractor, repulsor, orbit ring, 90-degree window) and carry a hidden Foresight part. They are the icon kit's (`Tools/Build/icon_kit/specs/stoat.py`): redraw them for the swing with `/ability-icon`. |

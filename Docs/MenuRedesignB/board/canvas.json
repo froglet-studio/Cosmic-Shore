@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "ark"
+    "page": "ark-pilots"
   },
   "pages": [
     {
@@ -61,6 +61,14 @@
     {
       "id": "tester-what-s-new",
       "name": "Tester What's New"
+    },
+    {
+      "id": "ark-pilots",
+      "name": "Ark Pilots"
+    },
+    {
+      "id": "lobby-and-ai-seats",
+      "name": "Lobby and AI Seats"
     }
   ],
   "boards": {
@@ -2031,6 +2039,718 @@
       "h": 900,
       "page": "ark",
       "title": "Rev 156 - notes: what changes, and what stays"
+    },
+    "R157Compare.dc.html": {
+      "x": 0,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C"
+    },
+    "R157A.dc.html": {
+      "x": 2100,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)"
+    },
+    "R157B.dc.html": {
+      "x": 4200,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it"
+    },
+    "R157C.dc.html": {
+      "x": 0,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge"
+    },
+    "R157AStart.dc.html": {
+      "x": 2100,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AStart - A at the start: three Arks on the line, held, Ready"
+    },
+    "R157AGo.dc.html": {
+      "x": 4200,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGo - A at GO: the Arks launch, the first hoop lit"
+    },
+    "R157AGullfold.dc.html": {
+      "x": 0,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her"
+    },
+    "R157AHookwater.dc.html": {
+      "x": 2100,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen"
+    },
+    "R157AHit.dc.html": {
+      "x": 4200,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHit - A under attack: your hull low, a rival out"
+    },
+    "R157ABank.dc.html": {
+      "x": 0,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 ABank - A at Gullbone: the bank window"
+    },
+    "R157APause.dc.html": {
+      "x": 2100,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 APause - A paused: the race map with every Ark"
+    },
+    "R157WorldStart.dc.html": {
+      "x": 4200,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldStart - The start: the Arks spread wide, each lane its own"
+    },
+    "R157WorldHoops.dc.html": {
+      "x": 0,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone"
+    },
+    "R157WorldSpeed.dc.html": {
+      "x": 2100,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop"
+    },
+    "R157Notes.dc.html": {
+      "x": 0,
+      "y": 23900,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - notes: what each option changes and what is fixed in the world"
+    },
+    "R158Chooser.dc.html": {
+      "x": 0,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or"
+    },
+    "R158Window.dc.html": {
+      "x": 2100,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Window - Username window over the chooser: sign in or create"
+    },
+    "R158Wrong.dc.html": {
+      "x": 4200,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Wrong - Username window: the password did not match"
+    },
+    "R158Account.dc.html": {
+      "x": 0,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Account - Settings > Account: the new Username row"
+    },
+    "R158Save.dc.html": {
+      "x": 2100,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Save - Save this pilot to a username, over the Account tab"
+    },
+    "R158SignOut.dc.html": {
+      "x": 4200,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 SignOut - Guest sign-out confirm: the game closes"
+    },
+    "R158Notes.dc.html": {
+      "x": 0,
+      "y": 14860,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 - notes: what is new against the current UI, and what the build does"
+    },
+    "R159Before.dc.html": {
+      "x": 0,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals"
+    },
+    "R159After.dc.html": {
+      "x": 2100,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 After - After: the same match with no currency (recommended)"
+    },
+    "R159Versus.dc.html": {
+      "x": 4200,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 Versus - After, a two-team match: the versus layout with no +N"
+    },
+    "R160Chooser.dc.html": {
+      "x": 0,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Chooser - Username on top and focused, the providers locked"
+    },
+    "R160Create.dc.html": {
+      "x": 2100,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Create - The create-account screen"
+    },
+    "R160Taken.dc.html": {
+      "x": 4200,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Taken - Create account: the username is taken"
+    },
+    "R160Account.dc.html": {
+      "x": 0,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime"
+    },
+    "R160Save.dc.html": {
+      "x": 2100,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Save - Save this guest pilot to a username"
+    },
+    "R160Delete.dc.html": {
+      "x": 4200,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Delete - Delete account, for a guest too"
+    },
+    "R160Notes.dc.html": {
+      "x": 0,
+      "y": 22280,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 - notes: what changed from Rev 158 and what is built"
+    },
+    "R161Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)"
+    },
+    "R161A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks"
+    },
+    "R161B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right"
+    },
+    "R161C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle"
+    },
+    "R161D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it"
+    },
+    "R161E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below"
+    },
+    "R161F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right"
+    },
+    "R161Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "ark-pilots",
+      "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
+    },
+    "R162Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - the AI seat set-up of all six, side by side"
+    },
+    "R162A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R162B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive",
+      "is_interactive": true
+    },
+    "R162C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive",
+      "is_interactive": true
+    },
+    "R162D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive",
+      "is_interactive": true
+    },
+    "R162E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive",
+      "is_interactive": true
+    },
+    "R162F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive",
+      "is_interactive": true
+    },
+    "R162Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - notes: the reading, the recommendation and what it changes in the build"
+    },
+    "R163AArcade.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163AArena.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163BArcade.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163BArena.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163CArcade.dc.html": {
+      "x": 2100,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163CArena.dc.html": {
+      "x": 4200,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163DArcade.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163DArena.dc.html": {
+      "x": 2100,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163EArcade.dc.html": {
+      "x": 4200,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163EArena.dc.html": {
+      "x": 0,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163FArcade.dc.html": {
+      "x": 2100,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163FArena.dc.html": {
+      "x": 4200,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163Notes.dc.html": {
+      "x": 0,
+      "y": 11180,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 - notes: what was asked, the six, what it changes"
+    },
+    "R164AArcade.dc.html": {
+      "x": 0,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164AArena.dc.html": {
+      "x": 2100,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164BArcade.dc.html": {
+      "x": 4200,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164BArena.dc.html": {
+      "x": 0,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164CArcade.dc.html": {
+      "x": 2100,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164CArena.dc.html": {
+      "x": 4200,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164DArcade.dc.html": {
+      "x": 0,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164DArena.dc.html": {
+      "x": 2100,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164EArcade.dc.html": {
+      "x": 4200,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164EArena.dc.html": {
+      "x": 0,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164FArcade.dc.html": {
+      "x": 2100,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164FArena.dc.html": {
+      "x": 4200,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164Notes.dc.html": {
+      "x": 0,
+      "y": 18580,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 - notes: what was asked, what changed, the style guide"
+    },
+    "R165A.dc.html": {
+      "x": 0,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game"
+    },
+    "R165B.dc.html": {
+      "x": 2100,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element"
+    },
+    "R165C.dc.html": {
+      "x": 4200,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set"
+    },
+    "R165D.dc.html": {
+      "x": 0,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 D - Hub, briefing card: description, vessel and element under the live preview"
+    },
+    "R165E.dc.html": {
+      "x": 2100,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)"
+    },
+    "R165F.dc.html": {
+      "x": 4200,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind"
+    },
+    "R165Notes.dc.html": {
+      "x": 0,
+      "y": 23460,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R166B.dc.html": {
+      "x": 0,
+      "y": 25820,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set"
+    },
+    "R166Notes.dc.html": {
+      "x": 0,
+      "y": 27080,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R167A.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive",
+      "is_interactive": true
+    },
+    "R168A.dc.html": {
+      "x": 0,
+      "y": 8680,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive",
+      "is_interactive": true
     }
   },
   "order": [
@@ -2272,7 +2992,92 @@
     "R156A.dc.html",
     "R156B.dc.html",
     "R156C.dc.html",
-    "R156Notes.dc.html"
+    "R156Notes.dc.html",
+    "R157Compare.dc.html",
+    "R157A.dc.html",
+    "R157B.dc.html",
+    "R157C.dc.html",
+    "R157AStart.dc.html",
+    "R157AGo.dc.html",
+    "R157AGullfold.dc.html",
+    "R157AHookwater.dc.html",
+    "R157AHit.dc.html",
+    "R157ABank.dc.html",
+    "R157APause.dc.html",
+    "R157WorldStart.dc.html",
+    "R157WorldHoops.dc.html",
+    "R157WorldSpeed.dc.html",
+    "R157Notes.dc.html",
+    "R158Chooser.dc.html",
+    "R158Window.dc.html",
+    "R158Wrong.dc.html",
+    "R158Account.dc.html",
+    "R158Save.dc.html",
+    "R158SignOut.dc.html",
+    "R158Notes.dc.html",
+    "R159Before.dc.html",
+    "R159After.dc.html",
+    "R159Versus.dc.html",
+    "R160Chooser.dc.html",
+    "R160Create.dc.html",
+    "R160Taken.dc.html",
+    "R160Account.dc.html",
+    "R160Save.dc.html",
+    "R160Delete.dc.html",
+    "R160Notes.dc.html",
+    "R161Compare.dc.html",
+    "R161A.dc.html",
+    "R161B.dc.html",
+    "R161C.dc.html",
+    "R161D.dc.html",
+    "R161E.dc.html",
+    "R161F.dc.html",
+    "R161Notes.dc.html",
+    "R162Compare.dc.html",
+    "R162A.dc.html",
+    "R162B.dc.html",
+    "R162C.dc.html",
+    "R162D.dc.html",
+    "R162E.dc.html",
+    "R162F.dc.html",
+    "R162Notes.dc.html",
+    "R163AArcade.dc.html",
+    "R163AArena.dc.html",
+    "R163BArcade.dc.html",
+    "R163BArena.dc.html",
+    "R163CArcade.dc.html",
+    "R163CArena.dc.html",
+    "R163DArcade.dc.html",
+    "R163DArena.dc.html",
+    "R163EArcade.dc.html",
+    "R163EArena.dc.html",
+    "R163FArcade.dc.html",
+    "R163FArena.dc.html",
+    "R163Notes.dc.html",
+    "R164AArcade.dc.html",
+    "R164AArena.dc.html",
+    "R164BArcade.dc.html",
+    "R164BArena.dc.html",
+    "R164CArcade.dc.html",
+    "R164CArena.dc.html",
+    "R164DArcade.dc.html",
+    "R164DArena.dc.html",
+    "R164EArcade.dc.html",
+    "R164EArena.dc.html",
+    "R164FArcade.dc.html",
+    "R164FArena.dc.html",
+    "R164Notes.dc.html",
+    "R165A.dc.html",
+    "R165B.dc.html",
+    "R165C.dc.html",
+    "R165D.dc.html",
+    "R165E.dc.html",
+    "R165F.dc.html",
+    "R165Notes.dc.html",
+    "R166B.dc.html",
+    "R166Notes.dc.html",
+    "R167A.dc.html",
+    "R168A.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -3819,6 +4624,324 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark"
+    },
+    "rev157": {
+      "kind": "title1",
+      "text": "Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed",
+      "x": 0,
+      "y": 17200,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev157": {
+      "kind": "rect",
+      "x": -160,
+      "y": 17040,
+      "w": 6440,
+      "h": 7920,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "rev158": {
+      "kind": "title1",
+      "text": "Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab",
+      "x": 0,
+      "y": 11940,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev158": {
+      "kind": "rect",
+      "x": -160,
+      "y": 11780,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev159": {
+      "kind": "title1",
+      "text": "Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed",
+      "x": 0,
+      "y": 16820,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev159": {
+      "kind": "rect",
+      "x": -160,
+      "y": 16660,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(150, 156, 190, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(150, 156, 190, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev160": {
+      "kind": "title1",
+      "text": "Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account",
+      "x": 0,
+      "y": 19360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev160": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev161": {
+      "kind": "title1",
+      "text": "Rev 161 - The Ark's Pilots screen reworked, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev161": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
+    },
+    "rev162": {
+      "kind": "title1",
+      "text": "Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev162": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "rev163": {
+      "kind": "title1",
+      "text": "Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev163": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r161c": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "ark-pilots",
+      "text": "Built in Unity - the Pilots tab as the line-up, PR #2526, merged into bleeding-edge (2026-12-02); not run in the editor yet",
+      "w": 240,
+      "x": 0,
+      "y": 2380
+    },
+    "rev164": {
+      "kind": "title1",
+      "text": "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways",
+      "x": 0,
+      "y": 13140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev164": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12980,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r164earcade": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arcade window (without the Pilots row), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 17180
+    },
+    "f2u-r164carena": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arena window (without the Pilots row and the team set-ups), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 15920
+    },
+    "rev165": {
+      "kind": "title1",
+      "text": "Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)",
+      "x": 0,
+      "y": 20540,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev165": {
+      "kind": "rect",
+      "x": -160,
+      "y": 20380,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "rev166": {
+      "kind": "title1",
+      "text": "Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set",
+      "x": 0,
+      "y": 25420,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r166b": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Maelstrom window, PR #2535 (2026-12-02); not yet run in the editor",
+      "w": 240,
+      "x": 0,
+      "y": 26940
+    },
+    "f2u-r165d": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the hub briefing, PR #2535 (2026-12-02); not yet run in the editor",
+      "w": 240,
+      "x": 0,
+      "y": 23320
+    },
+    "rev167": {
+      "kind": "title1",
+      "text": "Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev167": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
+    },
+    "rev168": {
+      "kind": "title1",
+      "text": "Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list",
+      "x": 0,
+      "y": 8280,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev168": {
+      "kind": "rect",
+      "x": -160,
+      "y": 8120,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
     }
   },
   "noteOrder": [
@@ -3890,6 +5013,17 @@
     "sec-rev154",
     "sec-rev155",
     "sec-rev156",
+    "sec-rev157",
+    "sec-rev158",
+    "sec-rev159",
+    "sec-rev160",
+    "sec-rev161",
+    "sec-rev162",
+    "sec-rev163",
+    "sec-rev164",
+    "sec-rev165",
+    "sec-rev167",
+    "sec-rev168",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -3947,7 +5081,24 @@
     "rev153",
     "rev154",
     "rev155",
-    "rev156"
+    "rev156",
+    "rev157",
+    "rev158",
+    "rev159",
+    "rev160",
+    "rev161",
+    "rev162",
+    "rev163",
+    "f2u-r161c",
+    "rev164",
+    "f2u-r164earcade",
+    "f2u-r164carena",
+    "rev165",
+    "rev166",
+    "f2u-r166b",
+    "f2u-r165d",
+    "rev167",
+    "rev168"
   ],
   "attachments": {},
   "designSystems": []

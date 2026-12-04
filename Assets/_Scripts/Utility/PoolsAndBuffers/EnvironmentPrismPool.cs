@@ -44,6 +44,16 @@ namespace CosmicShore.Gameplay
         static Dictionary<int, Stack<Prism>> s_stacks = new(8);
         static Dictionary<Prism, int> s_issued = new(256);
 
+        /// <summary>
+        /// Where a batch's prisms wait, world space, until their lay poses them. A batch is laid in time slices,
+        /// so its prisms wait across frames and physics steps, active and with the prefab's collider on
+        /// (<see cref="Prism.Initialize"/> turns it off). Left at the parent's origin they stood in one pile
+        /// where the cell's vessels fly: the menu vessel took 2,050 hull contacts in one frame of the menu's
+        /// start, each a sound, a camera impact and the vessel's prism effects, from prisms nobody could see
+        /// (built player Profiler, 2026-11-27). Far below the world, as GenericPoolManager's incubation spot.
+        /// </summary>
+        static readonly Vector3 LayWaitPosition = new(0f, -100000f, 0f);
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
@@ -93,6 +103,7 @@ namespace CosmicShore.Gameplay
         /// Clone <paramref name="count"/> prisms as children of <paramref name="parent"/>.
         /// Drains the inactive stack first (Prepare while inactive), then
         /// InstantiateAsync only the shortfall, then sync-mints any remainder.
+        /// Every prism it hands back waits at <see cref="LayWaitPosition"/> until the caller poses it.
         /// A short async result never orphans a partial batch by minting a
         /// second full <paramref name="count"/>.
         /// </summary>
@@ -109,7 +120,7 @@ namespace CosmicShore.Gameplay
             while (filled < count && TryPullInactive(prefab, out var reused))
             {
                 PrepareForLay(prefab, reused);
-                Place(reused, parent, false, default, default);
+                Place(reused, parent, true, LayWaitPosition, Quaternion.identity);
                 clones[filled++] = reused;
             }
 
@@ -122,7 +133,7 @@ namespace CosmicShore.Gameplay
                 {
                     LoadInsights.Count("Prisms cloned by InstantiateAsync", shortfall);
                     long insightT0 = LoadInsights.AccumulateStart();
-                    var op = UnityEngine.Object.InstantiateAsync(prefab, shortfall, parent);
+                    var op = UnityEngine.Object.InstantiateAsync(prefab, shortfall, parent, LayWaitPosition, Quaternion.identity);
                     float waitStart = Time.unscaledTime;
                     // Instrumentation only (B45): a frozen frame names how many batches were waiting on the engine.
                     FrameStallWatch.BeginAsyncClone();
@@ -179,7 +190,7 @@ namespace CosmicShore.Gameplay
             {
                 var minted = AcquireMint(prefab);
                 PrepareForLay(prefab, minted);
-                Place(minted, parent, false, default, default);
+                Place(minted, parent, true, LayWaitPosition, Quaternion.identity);
                 clones[filled++] = minted;
             }
 

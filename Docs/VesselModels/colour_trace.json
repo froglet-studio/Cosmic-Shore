@@ -4,43 +4,43 @@
  "tool": "Tools/Build/colour_trace.py",
  "rule": "Every colour that reaches a pixel comes from the worn colour set. Photic holds the baked values; every other set computes its own from its pigments (colour_trace.py repaint). A colour is inert, a UI theme token, fixed (pure white, pure black), traced (an id below), or untraced (listed below: the work left).",
  "counts": {
-  "fixed": 3365,
-  "inert": 31600,
-  "token": 4248,
-  "traced": 2123,
+  "fixed": 2780,
+  "inert": 29888,
+  "token": 3666,
+  "traced": 2167,
   "untraced": 18
  },
  "inert": {
   "ambient-mode": 291,
   "camera-no-clear": 8,
-  "code-fallback": 147,
-  "code-inert": 219,
+  "code-fallback": 146,
+  "code-inert": 220,
   "debug": 91,
   "field-reviewed": 9,
   "fog-off": 97,
   "gradient-key-unused": 78,
   "kit-legacy-field": 69,
-  "kit-selectable": 1700,
-  "material-stale": 960,
-  "material-unused-prop": 20,
-  "material-vector": 452,
+  "kit-selectable": 1265,
+  "material-stale": 961,
+  "material-unused-prop": 21,
+  "material-vector": 456,
   "post-identity": 8,
   "post-inactive": 2,
   "ps-mode-unused": 491,
   "ps-module-off": 1206,
   "scene-not-in-build": 448,
   "script-missing": 19,
-  "selectable-no-tint": 405,
-  "shader-default": 273,
+  "selectable-no-tint": 420,
+  "shader-default": 285,
   "shader-node-dead": 31,
   "shader-not-drawn": 19,
   "stale-field": 17,
   "subtractive-off": 97,
-  "tmp-colour-twin": 1805,
-  "tmp-face-cache": 1805,
+  "tmp-colour-twin": 1586,
+  "tmp-face-cache": 1586,
   "tmp-feature-off": 52,
-  "tmp-gradient-off": 7220,
-  "unreachable": 13561
+  "tmp-gradient-off": 6344,
+  "unreachable": 13565
  },
  "inert_why": {
   "scene-not-in-build": "a colour authored in a scene the player build does not ship (EditorBuildSettings)",
@@ -79,23 +79,23 @@
   "tmp-feature-off": "a TextMesh Pro material colour whose feature is off (no GLOW_ON, UNDERLAY_ON or BEVEL_ON keyword, outline width 0)"
  },
  "tokens": {
-  "ControlActive": 545,
-  "Cta": 278,
+  "ControlActive": 449,
+  "Cta": 262,
   "Danger": 18,
   "ElementCharge": 4,
   "ElementMass": 4,
   "ElementSpace": 4,
   "ElementTime": 4,
-  "InactiveLight": 12,
-  "NeutralLightest": 825,
-  "Purchase": 41,
+  "InactiveLight": 9,
+  "NeutralLightest": 735,
+  "Purchase": 37,
   "Sea": 7,
-  "SurfaceBlack": 215,
-  "SurfaceDark": 480,
-  "SurfaceLight": 228,
-  "SurfaceVeryDark": 326,
+  "SurfaceBlack": 198,
+  "SurfaceDark": 380,
+  "SurfaceLight": 219,
+  "SurfaceVeryDark": 253,
   "TextInactive": 1,
-  "TextLight": 1239,
+  "TextLight": 1065,
   "Tooltip": 17
  },
  "ids": {
@@ -438,7 +438,7 @@
     0.97
    ],
    "family": "blue",
-   "uses": 216,
+   "uses": 199,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/UI Elements/Guide/GuideCommsView.prefab Image",
@@ -484,7 +484,7 @@
     0.55
    ],
    "family": "blue",
-   "uses": 327,
+   "uses": 254,
    "where": [
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -558,7 +558,7 @@
     1.0
    ],
    "family": "jade",
-   "uses": 547,
+   "uses": 451,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
@@ -820,7 +820,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 481,
+   "uses": 381,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
     "Assets/_Prefabs/MaelStrom/MaelStromPlayerScoreCardContainer.prefab Image",
@@ -1157,7 +1157,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 229,
+   "uses": 220,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
@@ -1330,12 +1330,12 @@
     1.0
    ],
    "family": "blue",
-   "uses": 13,
+   "uses": 10,
    "where": [
     "Assets/_Prefabs/UI Elements/Kit/KitTopNavTab.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab TextMeshProUGUI",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab SquadMateCard",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image"
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab TextMeshProUGUI"
    ],
    "token": "InactiveLight"
   },
@@ -1423,7 +1423,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 826,
+   "uses": 736,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab TextMeshProUGUI",
     "Assets/_Graphics/Materials/Shaders/UI/Presence_Orb.mat Material(CosmicShore/UI/Presence)",
@@ -1827,7 +1827,7 @@
     0.0
    ],
    "family": "lime",
-   "uses": 279,
+   "uses": 263,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -2074,20 +2074,6 @@
    ],
    "token": "ElementSpace"
   },
-  "ui:B2B2B2": {
-   "role": "ui",
-   "photic": [
-    0.7,
-    0.7,
-    0.7,
-    1.0
-   ],
-   "family": "blue",
-   "uses": 1,
-   "where": [
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureSeatPedestal.prefab ConfigureTeamStepper"
-   ]
-  },
   "ui:B3FF59": {
    "role": "ui",
    "photic": [
@@ -2242,7 +2228,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 346,
+   "uses": 364,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2289,7 +2275,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 12,
+   "uses": 21,
    "where": [
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab Button",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab Button",
@@ -2483,7 +2469,7 @@
     0.16
    ],
    "family": "blue",
-   "uses": 1240,
+   "uses": 1066,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/Pilots/PilotProfileView.prefab TextMeshProUGUI",
@@ -2543,7 +2529,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 333,
+   "uses": 351,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2638,7 +2624,7 @@
    "family": "fire",
    "uses": 19,
    "where": [
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureView.prefab TextMeshProUGUI"
@@ -2801,12 +2787,12 @@
     1.0
    ],
    "family": "gold",
-   "uses": 42,
+   "uses": 38,
    "where": [
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardPanel.prefab Image",
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardRow.prefab Image",
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardVersusRow.prefab Image",
-    "Assets/_Prefabs/UI Elements/Kit/KitCurrencyPill.prefab Image"
+    "Assets/_Prefabs/UI Elements/Kit/KitCurrencyPill.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/LeaderboardView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image"
    ],
    "token": "Purchase"
   },
@@ -8225,7 +8211,7 @@
   },
   {
    "file": "Assets/_Scripts/UI/Scoreboard.cs",
-   "line": 1127,
+   "line": 974,
    "component": "code",
    "field": ": Color.gray;",
    "id": "ui:808080",

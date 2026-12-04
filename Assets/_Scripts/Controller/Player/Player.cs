@@ -34,6 +34,15 @@ namespace CosmicShore.Gameplay
         public NetworkVariable<bool> NetIsAI = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         /// <summary>
+        /// The level this AI pilot flies (<see cref="AIDifficulty"/> as an int; 0 = not stamped: a human, or an AI
+        /// nobody seated through the launch panel's levels). Server-write, stamped beside
+        /// <see cref="GameDataSO.SetAIPilotDifficulty"/> when the bot is seated, so a GUEST can name the level of the
+        /// AI it played against on <c>game_completed</c> and <c>match_abandoned</c> (<c>ai_difficulty</c>): before it,
+        /// only the machine that seated the bots knew it, and a coop guest sent nothing. Protocol version 43.
+        /// </summary>
+        public NetworkVariable<int> NetAIDifficulty = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        /// <summary>
         /// True once THIS player's machine has finished building the arena and is past its
         /// connecting screen. Server-write (clients ask via
         /// <see cref="ReportArenaReady_ServerRpc"/>) so every peer can see who is still
