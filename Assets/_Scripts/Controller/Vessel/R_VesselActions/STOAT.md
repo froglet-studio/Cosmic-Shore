@@ -86,7 +86,8 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
 | `swingAhead` / `swingSide` | 150 / 35 u | where the hole is laid |
-| `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms |
+| `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
+| `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
 | `swingReach` × `orbitReach` | 55 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
@@ -100,6 +101,7 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `reticle` | `StoatSwingReticleConfig` | the swing reticle's look (material, fades, the forecast's step and length, path, fan, lattice) |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
+| `timeUpgradeChains` | on | TIME 5, Chain (2026-12-04): a swing that starts while the last throw is still fading gets that throw back, holds it through the swing, and throws at the larger of its own throw and the kept one (`StoatSlingMath.ChainFlingClock`); its own throw is read from the pathfinder's `SwingClock`, without the kept speed, so linked swings never stack |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
 | `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
@@ -190,7 +192,7 @@ through the base class's lerp (the Butterfly lesson: it eats a slow periodic mot
 | `Executors/StoatPathfinderExecutor.cs` | the flight clock's warp (the swing's speed-up); it draws nothing |
 | `StoatSwingReticle.cs`, `StoatSwingReticlePass.cs`, `Data Containers/StoatSwingReticleConfigSO.cs` | the swing reticle (§1): built for the local pilot by the sling executor, drawn after the black-hole lens; its look in `_SO_Assets/VesselActions/Stoat/StoatSwingReticleConfig.asset`, its shader `_Graphics/Materials/Graphs/StoatSwingReticle.shader` |
 | `_SO_Assets/VesselActions/Stoat/` | `StoatSlingConfig`, `StoatSlingLeftAction` (side 0), `StoatSlingRightAction` (side 1), `StoatHoldAction` (stationaryMode 1 = Sparrow), `StoatDipoleConfig` (the warp), `StoatRippleConfig`, `StoatModeAction` |
-| `Resources/ElementalAbilityMaps/Stoat.asset` | Space = Catch Orbit (the swing), Time = Timed Slingshot (the warp; Time 5 open), Charge = Ripple, Mass = Heavy Launch (`STOAT_DIPOLE.md` §5) |
+| `Resources/ElementalAbilityMaps/Stoat.asset` | Space = Catch Orbit (the swing), Time = Timed Slingshot (the warp; Time 5 Chain), Charge = Ripple, Mass = Heavy Hole (`STOAT_DIPOLE.md` §5) |
 | `_Prefabs/Spacevessels/Stoat.prefab` | authored by `Tools/Build/author_stoat_assets.py`: cloned once from `Squirrel.prefab` (§4), its own vessel since stage 6 |
 | `Assets/_Models/Vessel Models/Stoat.fbx`, `Tools/Build/vessel_model/specs/stoat.py` | the hull model and the spec that builds it (§2.1); `build.py stoat --check` is its drift gate |
 | `StoatHullForm.cs`, `StoatHullBuilder.cs` (Vessel/) | the procedural placeholder (pure geometry + morphs, and the emitter), off the prefab since 2026-10-18 and kept until the model is accepted |
@@ -292,9 +294,11 @@ and for Time 5's Foresight coming back); `studio_to_unity.py --check` (Stoat: 25
 
 **Today's kit (the swing, 2026-11-11; one slingshot 2026-11-19; the only slingshot 2026-11-21):** Space = the swing (map
 label Catch Orbit; reach ×1 → ×1.4; L5 Accretion — stolen prisms +4% ripple reach each, to +40%), Time = the warp (map
-label Timed Slingshot; L5 open since Foresight was deleted), Charge = Ripple (L5 Siphon), Mass = Heavy Launch (the second
-push ×1 → ×2.5, shipped off; L5 Armoured Wake), omni = Fulmen. Open for Yash: Time 5, and whether Mass should scale
-something on the swing. The decisions' wording is in `Docs/ElementalAbilitySystem/FLEET_MAPS.md` ▸ Stoat.
+label Timed Slingshot; L5 Chain since 2026-12-04: a linked swing keeps the last throw's speed, never more than one swing
+gives), Charge = Ripple (L5 Siphon), Mass = Heavy Hole (the swing hole's pull on prisms ×1 → ×3, 2026-12-04; it still
+powers the second push ×1 → ×2.5, shipped off; L5 Armoured Wake), omni = Fulmen. Yash chose both from the 2026-12-01
+audit (`Docs/Reports/STOAT_STATUS_2026-12-01.md` §3 item 4) after the preview
+https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD. The decisions' wording is in `Docs/ElementalAbilitySystem/FLEET_MAPS.md` ▸ Stoat.
 
 ## 7. Not yet
 

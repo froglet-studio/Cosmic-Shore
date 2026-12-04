@@ -29644,3 +29644,20 @@ a human pilot (the AI never builds the reticle), a Release-code capture, a phone
 - [ ] The reticle looks exactly as before: the lattice, its glow toward you, the forecast path and the fan.
 - [ ] The auto-capture: `StoatSwingReticle.Tick` and `.Upload` are named, and `PrismBoxPass.Movers` and `.Boxes` too.
   Note them and the p95 frame (80 fps is 12.5 ms).
+
+## Stoat: Mass is the hole's weight, Time 5 is Chain (2026-12-04, claude/stoat-mass-chain)
+
+Yash approved the Stoat audit's two proposals on 2026-12-04 after the preview
+(https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD). Mass scales the hole's pull on prisms (`holePull` x1 at Mass 0 to x3 at
+Mass 10), never on a vessel; Time 5 Chain keeps a fading swing speed through the next swing, never faster than the
+fastest single swing. Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s references
+(0 errors); `StoatSlingTests` outside Unity with a reflection runner: every new and changed test passes (the 12 that
+need the engine's native calls not run there); a batchmode Slingshot I4 race with three AI Stoats, shipped hole against
+Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy +0.2 ms; STOAT_DIPOLE.md D23). Not run: anything in the editor by hand.
+- [ ] EditMode `StoatSlingTests` and the BlackHole suites: all pass.
+- [ ] Toybox, Stoat, Mass 0 then Mass 10 (the Vessel Changer's element levels): lay the holes in a packed trail. At Mass 10 the holes reach further (about 317 u against 184 u) and pull and swallow clearly more prisms. Your own Stoat and any other vessel near the hole feel no pull either way.
+- [ ] Space 5 Accretion with Mass 10: the hole grows faster than at Mass 0 (more captures).
+- [ ] Time 5 on (Time level 5): swing the pair, then catch another hole while the throw still fades: the next throw leaves at least as fast as the first, and never faster than one swing alone gives. With Time below 5 the second throw is slower, as before.
+- [ ] A run of single swings with Time 5 feels the same as without it.
+- [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
+- [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.

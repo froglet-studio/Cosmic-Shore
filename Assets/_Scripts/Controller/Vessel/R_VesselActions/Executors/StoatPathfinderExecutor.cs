@@ -49,6 +49,11 @@ namespace CosmicShore.Gameplay
         public float BoostMultiplier => _boost;
         /// <summary>True while the warp is on (a swing hole up, its momentum, or the omni crystal's Overclock).</summary>
         public bool IsWarped => _warped;
+        /// <summary>The swing's own clock target this frame, without the momentum a throw left (1 with no hole up, 0 while an
+        /// Overclock holds the clock): what a
+        /// chained throw (Time 5, <see cref="StoatSlingMath.ChainOwnClock"/>) reads its own speed from.</summary>
+        public float SwingClock => _swingClock;
+        float _swingClock = 1f;
         /// <summary>True while an omni crystal's Overclock holds the boost at full.</summary>
         public bool IsOverclocked => Time.time < _overclockUntil;
 
@@ -87,6 +92,7 @@ namespace CosmicShore.Gameplay
             float target = Mathf.Max(1f, config.Boost.EvaluateLive(_status));
             bool warped = IsOverclocked;
             var sc = _sling ? _sling.Config : null;
+            _swingClock = 0f;   // unknown this frame (an Overclock): a chained throw then reads the clock itself
             if (!warped && sc)
             {
                 // EARNED: a laid hole alone gives pressWarpShare of the swing's warp, the swing all of it and a little more,
@@ -95,6 +101,7 @@ namespace CosmicShore.Gameplay
                 float swingTop = sc.CatchWarpTarget(target);
                 float held = _sling.IsOrbiting ? swingTop * (1f + sc.OrbitSpeedBonus + _sling.PairSpeedBonus)
                     : _sling.WarpsFlight ? 1f + (swingTop - 1f) * sc.PressWarpShare : 1f;
+                _swingClock = held;
                 target = Mathf.Max(held, _sling.MomentumWarp);
                 warped = target > 1.001f;
             }
@@ -118,6 +125,7 @@ namespace CosmicShore.Gameplay
         {
             _boost = 1f;
             _warped = false;
+            _swingClock = 1f;
             var transformer = _status?.VesselTransformer;
             if (!transformer) return;
             transformer.FlightTimeScale = 1f;

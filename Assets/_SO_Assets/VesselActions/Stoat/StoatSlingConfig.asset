@@ -73,6 +73,15 @@ MonoBehaviour:
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
+  holePull:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 3
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  timeUpgradeChains: 1
   rippleSeparation: 90
   slingBoostMin: 0.25
   slingBoostMax: 0.9

@@ -180,10 +180,10 @@ namespace CosmicShore.Tests
             StringAssert.Contains("    UpgradeLabel: Accretion\n", space);
             StringAssert.StartsWith("  - Element: 4\n    AbilityLabel: Timed Slingshot\n", time);
             StringAssert.Contains("    Input: 0\n", time, "the warp is passive; X's hold sits outside the four abilities");
-            StringAssert.Contains("    UpgradeLabel: \n", time, "Time 5 is open: Foresight was deleted with the old pathfinder (2026-11-21)");
+            StringAssert.Contains("    UpgradeLabel: Chain\n", time, "Time 5 is Chain (Yash, 2026-12-04); Foresight was deleted 2026-11-21");
             StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Ripple\n", charge);
             StringAssert.Contains("    UpgradeLabel: Siphon\n", charge);
-            StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Launch\n", mass);
+            StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Hole\n", mass, "Mass is the swing hole's weight (2026-12-04)");
             StringAssert.Contains("    Input: 0\n", mass, "passive: nothing on B since Mass mode was removed");
             StringAssert.Contains("    UpgradeLabel: Armoured Wake\n", mass);
             Assert.AreEqual(4, Regex.Matches(text, @"  - Element: \d\n").Count, "one entry per element");
@@ -297,6 +297,96 @@ namespace CosmicShore.Tests
             StringAssert.Contains("    Max: 2.5\n", power);
             StringAssert.Contains("    element: 2\n", power, "Mass");
             StringAssert.Contains("  massUpgradeShieldsLaunchTrail: 1\n", text);
+        }
+
+        // ------------------------------------------------------------------ Mass and Time 5 (Yash, 2026-12-04: "Use the proposals")
+
+        [Test]
+        public void Mass_IsTheHolesWeight_X1AtRestToX3AtTen_FlooredAtHalf()
+        {
+            var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            var pull = Regex.Match(text, @"  holePull:\n(?:    .*\n)+").Value;
+            StringAssert.Contains("    Enabled: 1\n", pull);
+            StringAssert.Contains("    Min: 1\n", pull);
+            StringAssert.Contains("    Max: 3\n", pull);
+            StringAssert.Contains("    element: 2\n", pull, "Mass");
+            StringAssert.Contains("    Floor: 0.5\n", pull, "the fleet floor rule: half of Min");
+            StringAssert.Contains("  poleGM: 20000\n", text);
+            var shipped = ElementalFloat.Multiplier(1f, 3f, Element.Mass, 0.5f);
+            Assert.AreEqual(1f, shipped.EvaluateAtNormalizedLevel(0f), 1e-6f, "at rest, today's hole");
+            Assert.AreEqual(3f, shipped.EvaluateAtNormalizedLevel(1f), 1e-6f, "level 10");
+            Assert.AreEqual(0.5f, shipped.EvaluateAtNormalizedLevel(-0.5f), 1e-6f, "the deficit band keeps half");
+            // The strength handed to BlackHoleRegistry.Spawn: GM / GM-per-strength, times the pull.
+            Assert.AreEqual(10f, StoatSlingMath.HoleStrength(20000f, 1f, 2000f), 1e-4f, "today's swing hole");
+            Assert.AreEqual(30f, StoatSlingMath.HoleStrength(20000f, 3f, 2000f), 1e-4f, "Mass 10: three times the GM");
+            Assert.AreEqual(0f, StoatSlingMath.HoleStrength(20000f, -1f, 2000f), 1e-6f, "never a white hole");
+        }
+
+        [Test]
+        public void Mass_NeverMovesAVessel_TheSwingsTurnHasNoGM()
+        {
+            // The turn is omega = v / d (SwingRate): it takes no GM, so the hole's weight changes no swing.
+            Assert.AreEqual(180f / 35f * Mathf.Rad2Deg, StoatSlingMath.SwingRate(180f, 35f, 720f), 1e-3f);
+            // The swing hole is laid owned (OwnerVessel), and an owned non-smooth hole pulls no vessel (BlackHoleVesselPull).
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("hole.OwnerVessel = OwnerTransform();", exec);
+            StringAssert.Contains("StoatSlingMath.HoleStrength(config.PoleGM, config.HolePull.EvaluateReplicated(_status), bh.GmPerStrength)", exec,
+                "the hole's weight is read from the REPLICATED level, so every peer lays the same hole");
+            string pull = Read("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleVesselPull.cs");
+            StringAssert.Contains("if (_wellOwners[w] != null && (_wellOwners[w] != vessel.transform || hole == null || !hole.IsSmooth)) continue;", pull);
+        }
+
+        [Test]
+        public void Chain_AStartedSwingGetsTheFadingThrowBack_OnlyWhileItFades()
+        {
+            Assert.IsTrue(StoatSlingMath.ChainKeeps(0f, 6f), "just thrown");
+            Assert.IsTrue(StoatSlingMath.ChainKeeps(5.9f, 6f), "still fading");
+            Assert.IsFalse(StoatSlingMath.ChainKeeps(6f, 6f), "faded out: nothing to keep");
+            Assert.IsFalse(StoatSlingMath.ChainKeeps(float.PositiveInfinity, 6f), "never thrown");
+            Assert.IsFalse(StoatSlingMath.ChainKeeps(1f, 0f), "no momentum at all");
+        }
+
+        [Test]
+        public void Chain_NeverStacks_ARunIsNeverFasterThanItsFastestSwing()
+        {
+            // The shipped numbers: field boost 2.5 at rest, catchWarpShare 1.15, orbitSpeedBonus 0.15, pairSpeedBonus 0.25,
+            // pairFlingShare 0.3, speedCapShare 1.6.
+            float swingTop = 1f + (2.5f - 1f) * 1.15f;
+            float single = swingTop * 1.15f;                          // the swing's clock while it turns you
+            float pairClock = swingTop * (1.15f + 0.25f);             // a full pair pass's
+            float pairThrow = StoatSlingMath.PairFlingClock(pairClock, 1f, 0.3f, 1.6f);
+            float singleThrow = StoatSlingMath.PairFlingClock(single, 0f, 0.3f, 1.6f);
+            Assert.Greater(pairThrow, singleThrow, "a pair throws faster than one hole");
+
+            // A single swing chained after the pair: the clock is still at the kept pair speed, its own swing is slower.
+            float own = StoatSlingMath.PairFlingClock(StoatSlingMath.ChainOwnClock(pairThrow, single), 0f, 0.3f, 1.6f);
+            Assert.AreEqual(singleThrow, own, 1e-5f, "its own throw is read without the kept speed");
+            Assert.AreEqual(pairThrow, StoatSlingMath.ChainFlingClock(own, pairThrow), 1e-5f, "it keeps the pair's speed");
+
+            // A second pair chained on the first: without the own-clock rule it would multiply the kept speed again.
+            float again = StoatSlingMath.PairFlingClock(StoatSlingMath.ChainOwnClock(pairThrow, pairClock), 1f, 0.3f, 1.6f);
+            Assert.AreEqual(pairThrow, StoatSlingMath.ChainFlingClock(again, pairThrow), 1e-5f, "pair on pair: the same speed, never more");
+            Assert.Greater(StoatSlingMath.PairFlingClock(pairThrow, 1f, 0.3f, 1.6f), pairThrow + 1f, "what stacking would have been");
+
+            // A faster swing after a slower one throws at its own speed.
+            Assert.AreEqual(pairThrow, StoatSlingMath.ChainFlingClock(pairThrow, singleThrow), 1e-5f);
+            // No pathfinder (no swing clock): the flight clock is the own clock.
+            Assert.AreEqual(2.2f, StoatSlingMath.ChainOwnClock(2.2f, 0f), 1e-6f);
+        }
+
+        [Test]
+        public void Chain_IsTimeFive_GatedOnTheUnlockBit_AndWiredInTheSwing()
+        {
+            var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  timeUpgradeChains: 1\n", text);
+            string cfg = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/StoatSlingConfigSO.cs");
+            StringAssert.Contains("abilities.IsUpgradeActive(Element.Time)", cfg, "Time 5 through the element map's level-5 gate");
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("_chained = config.ChainsSwings(_status) && StoatSlingMath.ChainKeeps(_momentumAge, config.MomentumSeconds);", exec,
+                "the chain is decided when the swing starts");
+            StringAssert.Contains("_momentumClock = StoatSlingMath.ChainFlingClock(own, MomentumWarp);", exec);
+            StringAssert.Contains("if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;", exec, "a chained swing holds the kept speed");
+            StringAssert.Contains("_swingClock = held;", Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs"));
         }
 
         [Test]

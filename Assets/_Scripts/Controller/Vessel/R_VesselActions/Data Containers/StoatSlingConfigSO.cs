@@ -76,8 +76,14 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Space is reach: a multiplier on swingReach - more Space, the swing starts from further out.")]
         [SerializeField] ElementalFloat orbitReach = ElementalFloat.Multiplier(1f, 1.4f, Element.Space, 0.5f);
 
-        [Tooltip("The hole's gravitational parameter (what prisms feel).")]
+        [Tooltip("The hole's gravitational parameter at rest (what prisms feel). Mass scales it (holePull).")]
         [SerializeField, Min(0f)] float poleGM = 20000f;
+
+        [Tooltip("MASS on the Stoat, the heavier hole (Yash, 2026-12-04): a multiplier on poleGM, so more Mass pulls more prisms " +
+                 "from further out and swallows more of them (more for Space-5 Accretion). x1 at rest -> x3 at level 10. Read at " +
+                 "the press from the REPLICATED level, so every peer lays the same hole. It moves no vessel: a hole you own pulls " +
+                 "no vessel, and the swing's turn (omega = v / d) has no GM in it.")]
+        [SerializeField] ElementalFloat holePull = ElementalFloat.Multiplier(1f, 3f, Element.Mass, 0.5f);
 
         [Tooltip("The Charge ripple a collapsing hole throws reads this separation, world units (StoatRippleConfig's reach).")]
         [SerializeField, Min(0f)] float rippleSeparation = 90f;
@@ -115,8 +121,8 @@ namespace CosmicShore.ScriptableObjects
                  "softer one's pull is dampened by the difference (StoatSlingMath.PairLean).")]
         [SerializeField, Range(0f, 0.6f)] float pairTriggerMargin = 0.2f;
 
-        [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power")]
-        [Tooltip("MASS's dial on the Stoat: how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
+        [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power too")]
+        [Tooltip("MASS's second dial on the Stoat (the first is holePull): how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
                  "the simulating machine.")]
         [SerializeField] ElementalFloat launchPower = ElementalFloat.Multiplier(1f, 2.5f, Element.Mass, 0.5f);
 
@@ -144,6 +150,12 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 0.2f)] float accretionPerPrism = 0.04f;
         [Tooltip("Accretion's ceiling on the ripple's reach bonus (0.4 = +40%).")]
         [SerializeField, Range(0f, 1f)] float accretionMax = 0.4f;
+
+        [Header("Time 5 - Chain (Yash, 2026-12-04)")]
+        [Tooltip("TIME level 5, Chain: a swing that starts while the last throw's speed is still fading (momentumSeconds) gets " +
+                 "that speed back, and throws at the larger of its own throw and the kept one - never more than one swing gives. " +
+                 "Gated on the replicated unlock bit; the swing and its clock run on the simulating machine.")]
+        [SerializeField] bool timeUpgradeChains = true;
 
         [Header("Pace (the flight clock's warp while the hole is up; StoatPathfinderExecutor writes it)")]
         [Tooltip("While the hole is up the hull's flight clock warps toward this share of StoatDipoleConfig's boost: 1 = the same " +
@@ -223,6 +235,7 @@ namespace CosmicShore.ScriptableObjects
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
         public ElementalFloat OrbitReach => orbitReach;
         public float PoleGM => Mathf.Max(0f, poleGM);
+        public ElementalFloat HolePull => holePull;
         public float RippleSeparation => Mathf.Max(0f, rippleSeparation);
         public EventReference SwingStartEvent => swingStartEvent;
         public EventReference SwingFlingEvent => swingFlingEvent;
@@ -267,6 +280,14 @@ namespace CosmicShore.ScriptableObjects
             if (!massUpgradeShieldsLaunchTrail) return false;
             var abilities = status?.ElementalAbilityHandler;
             return abilities && abilities.IsUpgradeActive(Element.Mass);
+        }
+
+        /// <summary>Whether a swing chains right now (Time 5, the replicated unlock bit).</summary>
+        public bool ChainsSwings(IVesselStatus status)
+        {
+            if (!timeUpgradeChains) return false;
+            var abilities = status?.ElementalAbilityHandler;
+            return abilities && abilities.IsUpgradeActive(Element.Time);
         }
 
         /// <summary>The swing's warp target for the field's <paramref name="fieldBoost"/>: 1 + (boost − 1) × the share.</summary>
