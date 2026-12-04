@@ -148,9 +148,10 @@ namespace CosmicShore.Gameplay
             float age = Time.time - (prism.prismProperties?.TimeCreated ?? Time.time);
             string laid = "laid: not in the last " + LayFacts + " lays";
             int id = prism.GetInstanceID();
-            for (int i = 0; i < LayFacts; i++)
+            // Newest first: a pooled prism can sit in the ring once per life.
+            for (int k = 1; k <= LayFacts; k++)
             {
-                ref var f = ref _layFacts[i];
+                ref var f = ref _layFacts[(_layFactNext - k + LayFacts) % LayFacts];
                 if (f.Id != id || f.At <= 0f) continue;
                 laid = $"laid {(f.Drifting ? $"DRIFTING nose.course {f.NoseOnCourse:0.00}" : "straight")} at {f.Speed:0} u/s, " +
                        $"box then {f.Size.x:0.0} x {f.Size.y:0.0} x {f.Size.z:0.0}";

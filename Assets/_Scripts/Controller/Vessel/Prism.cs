@@ -958,6 +958,9 @@ namespace CosmicShore.Gameplay
             PaintedPrey.Forget(this);  // nor a prior life's paint (every creature preferred it)
 
             PlayerName = playerName;
+            // The start of THIS life (it was stamped once, in Awake: the self-trail grace and every per-life ledger
+            // read a reused prism's first life). PrismPoolReuseTests.
+            if (prismProperties != null) prismProperties.TimeCreated = Time.time;
             blockCollider.enabled = false;
             SetRenderVisible(false);
             IsCreationComplete = false; // this life is invisible until CreateBlockCoroutine finishes
@@ -2381,6 +2384,16 @@ namespace CosmicShore.Gameplay
             // batch flush applies it this frame at LateUpdate, before rendering.
             if (PrismRenderService.IsHandleUsable(in RenderHandle))
                 PrismRenderService.QueueVisible(in RenderHandle, false);
+
+            // A DEAD prism going back to its pool (every path ends in SetActive(false)) is re-armed BEFORE its next
+            // owner states its size ahead of Initialize: SetTargetScale is a no-op on the animator SetupDestruction
+            // switched off, so a recycled prism came back at the size it died at (a Dolphin flying straight laid 55 u
+            // drift bars; PrismPoolReuseTests). Creation goes back to incomplete so the next life blooms as a fresh one.
+            if (destroyed)
+            {
+                IsCreationComplete = false;
+                scaleAnimator?.RearmForPoolReuse();
+            }
         }
 
         private void OnDestroy()

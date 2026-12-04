@@ -392,3 +392,17 @@ under a warp of 1.2), not a straight-flight prism. Not reproduced from the code.
 "own prisms hit" records every hull contact with the vessel's own prism that gets past the 1 s self-trail grace: its
 age, its size, where along it the hull was (-1 tail, +1 nose end), the speed and drift state now, and the drift state,
 nose.course, speed and size it was laid with. One screenshot after a hit (taken without Shift) names the prism.
+
+**Found with the new row (Caleb, same day, gamepad, PrtScn).** After a long drift session: "own prisms hit 21, last: age
+83.2 s, box 1.2 x 1.8 x 55.7, hull at +0.95 of half-length, laid straight at 34 u/s, box then 1.2 x 1.8 x 55.7". A prism
+laid flying STRAIGHT already had a drift bar's length, and a prism the hull had just laid (hull at its front end) read
+83 s old. Both are pool reuse of DEAD prisms, which `PrismRecycler` (2026-11-20) started returning to the pool:
+- **Size.** `CreateBlock` sets `TargetScale` before `Initialize`; `PrismScaleAnimator.SetTargetScale` is a no-op while
+  the animator is off, and `SetupDestruction` switches it off. So a recycled prism came back at the size it died at:
+  long drift bars in straight flight, short prisms inside a drift trail (Caleb's first shot). **Fixed:** `Prism.OnDisable`
+  re-arms a dead prism's animator (`RearmForPoolReuse`) and sends its creation back to incomplete on its way into the
+  pool, before its next owner sizes it.
+- **Age.** `prismProperties.TimeCreated` was stamped once, in `Awake`, so the 1 s self-trail grace never covered a reused
+  prism and the hull rammed its own fresh lay. **Fixed:** `Initialize` stamps it every life (what every per-life ledger
+  keyed on it, `ExplosionImpactor`, `SkimmerImpactor`, `BuilderPrismWorld`, `MeerkatExitPortal`, already assumed).
+Fleet-wide: every hull's recycled trail prisms had both defects. Tests: `PrismPoolReuseTests`. Not run in Unity.
