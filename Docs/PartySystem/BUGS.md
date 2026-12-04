@@ -64,6 +64,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
 | B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
+| B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3350,3 +3351,38 @@ and one removal before; a refused (429) request is backed off by the policy as b
 `UgsRequestPolicyTests.Execute_AlreadyAMember_IsNotRetried` (2 calls before the fix). Not run in Unity. Hand test:
 `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B40 again". Marks to read: `staleMembership`; a good run has no
 `JoinPartyDirect error ... already a member`.
+
+## B56 - one pilot's game floods UGS with player-record saves, and their presence row goes stale (2026-12-04, fixed, not played)
+
+**Seen in.** `net_logs.py show` of `yskha+belac+gradi+shombith-20261203_235353` (Dragun: 2,754 refused requests, 336
+`UpdateLocalPlayerProperties failed ... request_rate_limited`, 821 errors) and `shombith-20261204_002244` (2,701
+refused, 456 refused saves bursting at +500-520 s). Another of Dragun's logs in the same test: 6,894 refused. Every
+other player of those tests: 0-4.
+
+**Symptom.** In a four-player try, Dragun's row on the others' Online lists read "PARTY FULL" with no JOIN while Dragun
+was in nobody's party, and was missing from the party tree; Dragun's own joins into Caleb's party were approved and then
+bounced "Couldn't join" about 30 s later.
+
+**Root cause.** `PlayerDataService.OnProfileChanged` fires on every crystal picked up and every spend.
+`HostConnectionService.HandleProfileChanged` answered each one with two UGS saves: a republish of name and avatar to the
+presence lobby, and `PartySessionService.UpdateLocalPlayerPropertiesAsync` to the party session. Neither checked whether
+anything had changed. A crystal-heavy minute is hundreds of saves; UGS refused them (429), the 10/min retry budget was
+spent, and the presence state writes that carry `partyCount` and the party session id had no budget left, so the
+others kept reading an old value. The flood fell in the same seconds as Dragun's long freezes (15-16 s), after which the
+Relay dropped.
+
+**Fix (2026-12-04, `claude/party-save-flood`).**
+- `IdentitySaveCoalescer` (new, `Controller/Party/Services/`): the party player record is saved only when the name,
+  avatar or session differs from the last save that landed; one save at a time, with requests made meanwhile merged so
+  only the latest follows; a refused save of the same values waits `RetryAfterFailure` (15 s) before a profile change
+  may try it again. A rename is never held back.
+- `HostConnectionService.HandleProfileChanged`: the presence republish runs only when `IdentityDiffersFromLobby` (the
+  check the post-join path already used); the per-tick reconciler stays the fallback.
+
+**Not yet explained.** Whether Dragun's "never became ready within budget" joins were caused by this flood or by the
+freezes: the Party and NetworkFlow channels were off on that machine. The next four-player test with those channels on
+answers it.
+
+**Held by.** `IdentitySaveCoalescerTests` (5 cases; `ACrystalBurst_WithTheSameIdentity_SavesOnce` sent 300 saves before
+the fix). Not run in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B56". Read in the next test: `429s` near
+0 on every player, and no `UpdateLocalPlayerProperties failed` burst.
