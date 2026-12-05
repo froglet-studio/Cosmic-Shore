@@ -93,6 +93,22 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void EveryTrailPoolClearsThePriorLifesShieldAndDanger()
+        {
+            string source = File.ReadAllText("Assets/_Scripts/Controller/Prisms/PrismFactory.cs");
+            foreach (var pool in new[] { "interactivePrismPool", "dolphinPrismPool", "serpentPrismPool", "sparrowPrismPool",
+                                         "mantaPrismPool", "squirrelPrismPool", "rhinoPrismPool", "boostPrismPool" })
+            {
+                string get = pool + ".Get(";
+                int at = source.IndexOf(get, System.StringComparison.Ordinal);
+                Assert.GreaterOrEqual(at, 0, get + " exists");
+                int ret = source.IndexOf("return prism", at, System.StringComparison.Ordinal);
+                StringAssert.Contains("ClearPriorLifeKind(prism)", source.Substring(at, ret - at),
+                    pool + " clears the previous life's shield and danger before handing the prism out");
+            }
+        }
+
+        [Test]
         public void EveryLifeStampsItsOwnCreationTime()
         {
             string body = Body(File.ReadAllText("Assets/_Scripts/Controller/Vessel/Prism.cs"),
