@@ -28686,6 +28686,12 @@ the party-layer reset await got `.AsMainThread()` too. Two new edit-mode `[Unity
 - [ ] Negative control: remove `.AsMainThread()` from `AwaitWithTimeoutOnMainThread` and the timeout test fails; put it back.
 - [ ] Boot offline (the menu's offline toggle, or no network) with the editor in the background so the data init is slow: the menu loads; a "Offline data init timed out" warning is fine, no main-thread exception.
 
+## The diag overlay's Cell census: phase, volume, prisms by source, fauna (2026-12-01, claude/stoic-ptolemy-kls5cc)
+
+Step 1 of the cell density decision doc (https://claude.ai/artifact/JvCWg4yYrzW8m6ZXUWZxQN). Refcompile: 0 errors in project code. No Unity editor ran.
+- [ ] Menu (lava lamp), `diag`: a **Cell** section under **Trail** shows Biome, Phase (with fauna aggression L0-L2), Volume against its Restless and Frenzy points, the Count backstop, Prisms by source (trail against flora and world) and Fauna (alive, body volume). Values update about once a second.
+- [ ] Idle the lava lamp until the trail pauses at 20,000, and keep watching: if **Prisms by source** shows trail flat and "flora and world" rising, the climb past 20k is flora growth (they stop only at Frenzy). Note each biome's Phase and Volume where it settles, for the decision doc.
+
 ## Mass-Space AI rows (2026-11-21)
 
 `AIMassSpacePlanSO` (`Assets/Resources/AIMassSpacePlan.asset`, written by `Tools/Build/massspace_ai_plan.py`) gives the
