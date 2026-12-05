@@ -41,10 +41,11 @@ void main(){
         }
 
         /// <param name="targetFbo">0 = the window; else an 8-bit target (the control port's virtual resolution).</param>
-        public void Draw(uint sourceTexture, int width, int height, uint targetFbo = 0)
+        /// <param name="x">The left edge of the picture in the target: a stereo frame puts its right eye at one eye's width.</param>
+        public void Draw(uint sourceTexture, int width, int height, uint targetFbo = 0, int x = 0)
         {
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, targetFbo);
-            _gl.Viewport(0, 0, (uint)width, (uint)height);
+            _gl.Viewport(x, 0, (uint)width, (uint)height);
             _gl.Disable(EnableCap.Blend);
             _gl.Disable(EnableCap.DepthTest);
             _gl.Disable(EnableCap.StencilTest);
