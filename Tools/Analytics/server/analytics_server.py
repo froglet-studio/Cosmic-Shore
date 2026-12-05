@@ -70,6 +70,7 @@ HTTP:
     GET  /v1/sessions|balance|quits|invites|errors?build&days&play&era    the five round-67 pages (README.md)
   2026-12-02 (Shombith): sign-ins by identity provider, account type, device and country.
     GET  /v1/signins?build&days&era&device    the Sign-ins page (README.md)
+    GET  /v1/pairladder?build                 the Coop ladder page: pairs on each step of each game's AI ladder
     GET  /v1/series?measure=score|placement|win_pct|abandon_pct, by=ai_difficulty
     GET  /v1/health                        adds new_events and backups (the last local copy; off-VM is Oracle's policy)
 
@@ -103,6 +104,7 @@ import analytics_store as S  # noqa: E402
 import analytics_views as V  # noqa: E402
 import analytics_notebook as NB  # noqa: E402  the Notebook page's routes
 import analytics_compare as CMP  # noqa: E402  Rev 66 A: the Funnel builder and Release compare
+import analytics_pairs as P  # noqa: E402  the coop pair ladder (nightly, with player ids in events.db)
 
 CONFIG_PATH = os.path.expanduser(os.environ.get("FROGLET_ANALYTICS_CONFIG", "~/.froglet-analytics/config.json"))
 CONSOLE_DIR = os.path.normpath(os.path.join(HERE, "..", "console"))
@@ -406,6 +408,16 @@ class App:
         self.store.mark_job("rebuild", f"{plays} plays")
         return plays
 
+    def pair_ladder(self):
+        """The coop pair ladder (analytics_pairs.py): Cosmic Shore's coop matches only; another game has none."""
+        if self.game_dir:
+            return None
+        try:                                       # a bad row never costs the night its retention, backup or rebuild
+            return P.rebuild(self.store)
+        except Exception as exc:
+            self.store.mark_job("pair_ladder", f"failed: {type(exc).__name__}: {str(exc)[:160]}")
+            return None
+
     def refresh_geo(self):
         if self.game_dir:                    # another game: Cosmic Shore's app keeps the one country file fresh
             return
@@ -448,6 +460,7 @@ class App:
             target = {"skipped": "the 04:40 UTC backup timer already made tonight's"}
         else:
             target = self.backup()                 # no timer on this machine (a local run): back up here
+        self.pair_ladder()
         self.rebuild()
         if self.game_dir:                          # Claude's overnight read is written for Cosmic Shore's aggregates
             self.store.mark_job("nightly", f"retention removed {gone}")
@@ -463,6 +476,8 @@ class App:
         """Rebuild the aggregates every few minutes; run the nightly job once a day at nightly_hour_utc."""
         while not self.stop.is_set():
             try:
+                if not self.game_dir and self.store.job("pair_ladder") is None:
+                    self.pair_ladder()             # the first start after it shipped: no waiting for the night
                 self.rebuild()
                 now = datetime.now(timezone.utc)
                 last = self.store.job("nightly")
@@ -829,7 +844,7 @@ def _releases(h):
 
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
            "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors),
-           "/v1/signins": _r67_page(V.signins)}
+           "/v1/signins": _r67_page(V.signins), "/v1/pairladder": _r67_page(V.pair_ladder)}
 
 REV65_GET = {"/v1/eras": _eras_get, "/v1/eras/compare": _eras_compare, "/v1/cohorts": _cohorts,
              "/v1/playtypes": _playtypes, "/v1/series": _series, "/v1/schema": _schema, "/v1/queries": _queries_get,

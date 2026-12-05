@@ -38,6 +38,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public string qualityLevel;
         /// <summary>Burst compilation switched on. Off makes every Burst job ~20× slower.</summary>
         public bool burstEnabled;
+        /// <summary>What the tester said the run was for (the Play-time picker; empty when nobody was asked).</summary>
+        public string testPurpose;
         /// <summary>The job system's own Burst switch (<c>JobsUtility.JobCompilerEnabled</c>). Off runs every
         /// job as managed code even with Burst enabled.</summary>
         public bool jobCompilerEnabled;
@@ -93,6 +95,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 scriptingBackend = "Mono",
 #endif
                 platform = Application.platform.ToString(),
+                testPurpose = CosmicShore.Utility.TestPurposeRun.Current,
                 unityVersion = Application.unityVersion,
                 appVersion = Application.version,
                 gpu = SystemInfo.graphicsDeviceName,

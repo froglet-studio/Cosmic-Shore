@@ -84,6 +84,15 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ARestoredParkedPrismBloomsBack_NotAtScaleZero()
+        {
+            string body = Body(File.ReadAllText("Assets/_Scripts/Controller/Vessel/Prism.cs"),
+                "public void Restore()", "public void NotifyPositionChanged()");
+            StringAssert.Contains("_parkedDead", body, "Restore handles a dead prism OnDisable re-armed");
+            StringAssert.Contains("BeginGrowthAnimation(resetToZero: true)", body, "and blooms it back to the size it died at");
+        }
+
+        [Test]
         public void EveryLifeStampsItsOwnCreationTime()
         {
             string body = Body(File.ReadAllText("Assets/_Scripts/Controller/Vessel/Prism.cs"),

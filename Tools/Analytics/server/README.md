@@ -409,6 +409,28 @@ by build (match health by build, a series by build, Data health) keeps one row p
 test checks that All's matches are the sum of the kinds and that a player on two builds is one player of All. The
 default build is still release.
 
+## The coop ladder (2026-12-03)
+
+Garrett asked how close we are to, and the date we first see, **the same two people climbing a game's AI levels
+together in coop**. A pair is exactly two humans on one team against the AI (`teams_vs_ai`, two humans). Each game mode
+is its own ladder: Easy, Medium, Hard, Legendary, and at each level three steps: played together, finished together,
+beat it together. A level counts only once the same pair has beaten the level below in the same game. Every build
+counts (All), and each build kind has its ladder too.
+
+- **`analytics_pairs.py`**. The nightly job (`App.pair_ladder`, before the aggregates rebuild; also once on the first
+  start of a server that never built it) rebuilds `pair_ladder` in **events.db**: one row per build, pair, game and
+  level, with both player ids, the totals, the on-ladder counts and the first time of each step. Erasure deletes a
+  player's rows at once. Every aggregates rebuild then writes `pair_ladder_steps`, `pair_ladder_unlevelled` and
+  `pair_ladder_totals` into aggregates.db: counts and first days only, no ids, so the Ask box can read them.
+- **The AI level**: a coop guest never sent `ai_difficulty` (only the machine that seated the bots knew it), so 65 of
+  213 editor coop plays carried it. Everyone in a teams-vs-AI match faced the same opponents, so a play without one
+  takes a teammate's from the same match (the `plays` table too). From builds after 2026-12-03 the guest sends it
+  itself (`Player.NetAIDifficulty`, protocol 43). A match where neither named one level stays apart, never guessed.
+- **The Coop ladder page** (`GET /v1/pairladder?build`, Matches group, Cosmic Shore only): tiles (pairs, pair matches,
+  the furthest step, matches with no level), the first day any pair reached each step, and per game a table of the
+  pairs that reached each step, how many stand on it as their highest, and the first day.
+- Tests: `test_analytics_pairs.py`.
+
 ## Sign-ins, and the browser Toybox's data (2026-12-02)
 
 Shombith, 2026-12-02: "nothing from the web ends up to the analytics ... we also need a chart where we can see how much

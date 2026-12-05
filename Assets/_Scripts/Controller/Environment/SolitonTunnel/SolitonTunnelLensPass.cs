@@ -214,6 +214,7 @@ namespace CosmicShore.Gameplay
             if (cam == null || cam.orthographic || !Resolve()) return;
             int tubes = ContourTubesFor(cam, s_tubes);
             if (tubes == 0) return;
+            if (SkipWhenUnseen && !CanBendAnyPixel(cam, s_tubes)) return;   // every pixel would discard: the picture is unchanged
             TextureHandle colour = resources.activeColorTexture;
 
             var desc = renderGraph.GetTextureDesc(colour);
@@ -286,6 +287,52 @@ namespace CosmicShore.Gameplay
                     ctx.cmd.DrawProcedural(Matrix4x4.identity, d.material, 0, MeshTopology.Triangles, 3, 1, d.block);
                 });
             }
+        }
+
+        /// <summary>
+        /// Skip both full-screen passes when the lens shader would discard every pixel (Docs/ProvenWin, candidate
+        /// soliton-lens-unseen-skip). A pixel is left as the camera drew it when its ray misses every tube's bounding
+        /// sphere (<c>MWContour</c> and the stand-in both return no bend), no mouth's lens reaches it (a well acts within
+        /// three Einstein angles of its centre), and the eye neither rides nor has just left a tube (<c>MWShade</c>'s
+        /// discard). A ray inside the view cannot meet a sphere wholly outside one of the frustum's four side planes, so
+        /// a camera whose side planes cull every sphere, with no well near the screen, gets no pass at all. Static so the
+        /// Proven Win scene bench can compare it with the pass that runs regardless.
+        /// </summary>
+        public static bool SkipWhenUnseen = true;
+
+        /// <summary>Scales the bounding spheres and the wells' reach in <see cref="CanBendAnyPixel"/>. 1 in the game; the
+        /// bench's negative control sets 0 (a centre-point test) to prove the comparison can see a wrong skip.</summary>
+        public static float UnseenReachScale = 1f;
+
+        static readonly Plane[] s_sidePlanes = new Plane[6];
+
+        static bool CanBendAnyPixel(Camera cam, ContourTubes bank)
+        {
+            if (bank.Throat.w > 0f || bank.Throat2.z > 0f) return true;   // riding, easing out, or the exit ripple
+            GeometryUtility.CalculateFrustumPlanes(cam, s_sidePlanes);
+            var eye = cam.transform.position;
+            var forward = cam.transform.forward;
+            for (int i = 0; i < bank.Count; i++)
+            {
+                if (bank.Shape[i].z > 0f) return true;   // the eye is in or at this tube
+                var b = bank.Bound[i];
+                float r = (b.w * 1.01f + 0.01f) * UnseenReachScale;
+                var c = new Vector3(b.x, b.y, b.z);
+                // every ray leaves the eye forward, so a sphere wholly behind the eye's plane is never met either
+                bool outside = Vector3.Dot(c - eye, forward) < -r;
+                for (int k = 0; k < 4 && !outside; k++) outside = s_sidePlanes[k].GetDistanceToPoint(c) < -r;
+                if (!outside) return true;
+            }
+            int wells = (int)bank.Hole.x;
+            float halfW = 0.5f * cam.aspect;
+            for (int i = 0; i < wells; i++)
+            {
+                var w = bank.WellC[i];
+                float reach = (3f * Mathf.Max(bank.WellP[i].x, 1e-5f) * 1.01f + 1e-3f) * UnseenReachScale;
+                float dx = Mathf.Max(Mathf.Abs(w.x) - halfW, 0f), dy = Mathf.Max(Mathf.Abs(w.y) - 0.5f, 0f);
+                if (dx * dx + dy * dy < reach * reach) return true;
+            }
+            return false;
         }
 
         /// <summary>

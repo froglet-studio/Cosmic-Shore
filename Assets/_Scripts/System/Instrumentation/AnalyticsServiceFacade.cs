@@ -1030,32 +1030,32 @@ namespace CosmicShore.Core
 
         /// <summary>
         /// <c>ai_difficulty</c>: the level the AI OPPONENTS (AI on another domain than the local player's)
-        /// flew, or null when none opposed the player. Only the machine that seated the bots knows it - the
-        /// server stamps each pilot's level (<see cref="GameDataSO.AIDifficultyFor"/>), and the launch
-        /// panel writes the match's level on the launching machine only - so a guest in someone else's
-        /// match sends nothing rather than its own stale default.
+        /// flew, or null when none opposed the player. The seating machine reads each pilot's stamp
+        /// (<see cref="GameDataSO.AIDifficultyFor"/>); a GUEST reads the level the server replicated on each
+        /// pilot (<c>Player.NetAIDifficulty</c>, the coop pair ladder) and sends nothing when one has none.
         /// </summary>
         string ResolveOpponentAiDifficulty()
         {
-            if (!IsMatchAuthority())
-                return null;
-
+            bool authority = IsMatchAuthority();
             var local = _gameData.LocalPlayer;
             var players = _gameData.Players;
             if (players == null)
                 return null;
-
             var levels = new List<AIDifficulty>();
+            var stamped = new List<int>();
             foreach (var player in players)
             {
                 if (!UnityLiveness.Alive(player) || !player.IsInitializedAsAI)
                     continue;
                 if (local != null && player.Domain == local.Domain)
                     continue;
-                levels.Add(_gameData.AIDifficultyFor(player));
+                if (authority)
+                    levels.Add(_gameData.AIDifficultyFor(player));
+                else
+                    stamped.Add(player is Player networked ? networked.NetAIDifficulty.Value : 0);
             }
 
-            return MatchStanding.AiDifficultyLabel(levels);
+            return authority ? MatchStanding.AiDifficultyLabel(levels) : MatchStanding.StampedAiDifficultyLabel(stamped);
         }
 
         /// <summary>True on the host or server, and in a game with no network session at all.</summary>

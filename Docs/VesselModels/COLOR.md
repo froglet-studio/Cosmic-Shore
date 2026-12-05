@@ -113,7 +113,12 @@ one of `_engineMaterials` (all 26 prefabs name `EngineVesselMaterial`) and every
 `FlareBody` write their per-slot property blocks there (`VesselAnimation.WriteFlare`). The fixed slots remain only as
 the fallback for a vessel whose customization never initialized. The Scarab keeps its own flare, which lights every
 slot of its hull by design. `domain_share.py --check` also fails when the boost flare would miss the engine or light
-anything else, and on a slot left on the model's embedded material.
+anything else, and on a slot left on the model's embedded material. Its writer is
+`Tools/Build/author_engine_flare_assets.py` (`--check` is a `/ship` gate through the `author_*_assets.py` glob,
+`--self-test`): every VesselCustomization lists `EngineVesselMaterial` in `_engineMaterials`, every model a vessel
+prefab uses remaps its engine-role material (`Engine`, or `N` in the older exports) BY NAME in its `.fbx.meta`, and no
+prefab places the engine by an `m_Materials.Array.data[N]` override. The Goby and Squirrel take every material by name
+the same way (2026-12-02), so neither carries an index override.
 
 Not changed:
 

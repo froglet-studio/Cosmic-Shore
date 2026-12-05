@@ -473,6 +473,36 @@ It replaced the Capture Performance window. Every other question (what regressed
 answered in Claude: the `.claude/hooks/health_status.py` hook hands any session that is asked the same status file
 (`python3 Tools/Build/perf_hunt.py status`).
 
+### The test-purpose picker: what is this play test for? (2026-12-04)
+
+Yash's idea, designed on the "Test purpose picker" artifact and confirmed before it was built. On the Play press a
+small window asks **what are you testing?** (`Editor/Diagnostics/TestPurposePicker.cs`). Keys 1-6 pick, Enter plays
+(Enter alone repeats the last choice), Esc cancels Play.
+
+| Choice | Log channels for the run | Opens at Play | Release |
+|---|---|---|---|
+| Multiplayer | + Party, NetworkFlow, ArcadeMatch, Boot | the multiplayer overlay (Ctrl+Shift+M) | optional |
+| Performance | none (every channel off: logging costs frames) | nothing | ticked |
+| Game modes | + ArcadeMatch, ArcadeLaunch, MenuUI | nothing | optional |
+| Vessels | + VesselTelemetry, Input and the vessel ability channels | nothing | optional |
+| AIs | + AITraining, VesselTelemetry | the AI Diagnose panel (F2) when a scene has one | optional |
+| Just playing | as the Logging window has them | nothing | optional |
+
+- **The channels** are the same switches as FrogletTools > Toolbox > Logging. The window's own setting is kept and
+  put back when Play stops.
+- **The choices** are editable: Create > Froglet > Test Purpose Profiles makes an asset whose rows replace the
+  built-in ones (`TestPurposeProfilesSO`).
+- **Release** ticked in a Debug editor cancels the press, switches Code Optimization to Release (a recompile, never
+  during Play) and starts Play by itself when it ends. The editor stays in Release.
+- **The label.** The run's multiplayer test log starts with `testPurpose <tag>`, and `net_logs.py show` prints
+  `for <tag>` on each player's line. Perf captures (`RunEnvironment.testPurpose`) and fun cards carry the same tag.
+- **Never asked:** batch mode, and a launcher's AI-test Play (`AiTestSession`); both are left untouched. An MPPM
+  virtual player, an unfocused editor (a script pressed Play) and "Ask every Play" off reuse the last choice.
+- **Changing it without asking:** the Bug Hunt badge shows a "Test" line and a "Change test" button, or use
+  FrogletTools > Diagnostics > Test Purpose Picker.
+- The recorders that already run on every Play (the send, the perf auto-capture, the net test log, the flight records,
+  the fun card) do not depend on the choice.
+
 ### The machine block: is it the system or the game? (2026-12-01)
 
 Every `diag` report (and so every capture, and the Debug record) now says what the computer was doing during the
