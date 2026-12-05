@@ -944,6 +944,79 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AimHelp_AFastThumbTurnsMore_ASlowOneThePlainRate_AndASwingSteersHarder()
+        {
+            // Yash, 2026-12-05: "swifting my thumbstick ... should rotate more ... moving my thumbstick slowly ... slow down".
+            Assert.AreEqual(1f, StoatSlingMath.AimGain(0f, 2f, 5f, false, 2f), 1e-5f, "a still thumb: the plain rate");
+            Assert.AreEqual(1f + 0.5f * 0.5f * 2f, StoatSlingMath.AimGain(2.5f, 2f, 5f, false, 2f), 1e-5f, "half way: smoothstep");
+            Assert.AreEqual(2f, StoatSlingMath.AimGain(5f, 2f, 5f, false, 2f), 1e-5f, "a flick: all of flickMax");
+            Assert.AreEqual(2f, StoatSlingMath.AimGain(50f, 2f, 5f, false, 2f), 1e-5f, "and no more");
+            Assert.AreEqual(4f, StoatSlingMath.AimGain(5f, 2f, 5f, true, 2f), 1e-5f, "a hole swings you: x swingSteer on top");
+            Assert.AreEqual(1f, StoatSlingMath.AimGain(5f, 1f, 5f, true, 1f), 1e-5f, "1 and 1 turn it off");
+            Assert.Less(StoatSlingMath.AimGain(0.5f, 2f, 5f, false, 2f), 1.03f, "a slow correction stays small");
+
+            // Travel: both sticks, a second; eased so one frame is not a flick.
+            Assert.AreEqual(30f, StoatSlingMath.StickTravel(new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero, Vector2.zero, 1f / 60f), 1e-3f);
+            Assert.AreEqual(0f, StoatSlingMath.StickTravel(Vector2.one, Vector2.one, Vector2.one, Vector2.one, 1f / 60f), 1e-6f);
+            float flick = StoatSlingMath.EaseFlick(0f, 30f, 1f / 60f, 0.15f);
+            Assert.Less(flick, 4f, "one jittery frame is not a full flick");
+            for (int i = 0; i < 30; i++) flick = StoatSlingMath.EaseFlick(flick, 30f, 1f / 60f, 0.15f);
+            Assert.Greater(flick, 29f, "a held flick is felt within half a second");
+        }
+
+        [Test]
+        public void AimHelp_TheForecastFliesTheSticks()
+        {
+            // No hole up: the forecast is the tail alone. Held still it flies straight on (the old overload, unchanged).
+            var none = new StoatSlingMath.SwingPull();
+            var points = new Vector3[600];
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, Vector3.zero, none, Vector3.zero, none,
+                0f, 0f, 150f, InstantRules, 1f / 240f, 2f, 1f, points, out var still);
+            Assert.AreEqual(1f, still.ReleaseForward.z, 1e-4f, "sticks still: straight on");
+            // Yaw held at 90 deg/s for the 1 s tail: the arrow ends up a quarter turn round, the way VesselTransformer.Yaw turns.
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, new Vector3(0f, 90f, 0f), Vector3.zero,
+                none, Vector3.zero, none, 0f, 0f, 150f, InstantRules, 1f / 240f, 2f, 1f, points, out var yaw);
+            Assert.AreEqual(90f, Vector3.Angle(Vector3.forward, yaw.ReleaseForward), 2f, "yaw: a quarter turn");
+            Assert.AreEqual((Quaternion.AngleAxis(90f, Vector3.up) * Vector3.forward).x, yaw.ReleaseForward.x, 0.05f, "to the yaw's side");
+            // Pitch: about the hull's right, the sign VesselTransformer.Pitch uses (YSum about transform.right).
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, new Vector3(45f, 0f, 0f), Vector3.zero,
+                none, Vector3.zero, none, 0f, 0f, 150f, InstantRules, 1f / 240f, 2f, 1f, points, out var pitch);
+            var expect = Quaternion.AngleAxis(45f, Vector3.right) * Vector3.forward;
+            Assert.AreEqual(45f, Vector3.Angle(Vector3.forward, pitch.ReleaseForward), 1.5f, "pitch: an eighth");
+            Assert.AreEqual(Mathf.Sign(expect.y), Mathf.Sign(pitch.ReleaseForward.y), "the pitch's own way");
+
+            // A swing with the sticks pitching: the exit leaves the swing's plane, so the pilot can aim it up or down.
+            var hole = new Vector3(-35f, 0f, 150f);
+            var pull = new StoatSlingMath.SwingPull { Up = true, Reach = 55f };
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, hole, pull, Vector3.zero, none, 0.5f, 0f,
+                150f, InstantRules, 1f / 240f, 1.5f, 0f, points, out var flat);
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, new Vector3(-60f, 0f, 0f), hole, pull,
+                Vector3.zero, none, 0.5f, 0f, 150f, InstantRules, 1f / 240f, 1.5f, 0f, points, out var lifted);
+            Assert.AreEqual(0f, flat.ReleaseForward.y, 0.02f, "sticks still: the exit is in the swing's plane");
+            Assert.Greater(Mathf.Abs(lifted.ReleaseForward.y), 0.1f, "pitching: the exit leaves it");
+        }
+
+        [Test]
+        public void AimHelp_ShipsYashsNumbers_EverySpeedIs20PercentSlower_AndThePathfinderUsesThem()
+        {
+            var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "flickTurnMax: 2\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 2\n" })
+                StringAssert.Contains("  " + row, text);
+            // Yash, 2026-12-05: "reduce the overall speed of the vessel by 20%". The warp, the pair and the kicks are all
+            // multiples of the engine's speed, and the swing turns at v / d, so the one cruise carries every speed with it.
+            var prefab = Read(Prefab);
+            StringAssert.Contains("  DefaultThrottleScaler: 48\n", prefab, "60 x 0.8");
+            StringAssert.Contains("  cruiseSpeed: 48\n", prefab, "the lope reads the same at the new cruise");
+            string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
+            StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;", path,
+                "a person's thumb only, folded into the one turn writer");
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("SteerRate = _pathfinder ? _pathfinder.StickSteerRate() : Vector3.zero,", exec,
+                "the reticle's forecast flies the sticks");
+            StringAssert.Contains("public Vector3 StickSteerRate()", path, "read where the turn is written");
+        }
+
+        [Test]
         public void SwimmingStrokes_HandOverLetsTheOldHoleGo_BothPullKeepsItAndCountsFromTheCatch()
         {
             var old = new StoatSlingMath.SwingPull { Up = true, Pulling = true, Turned = 70f, Reach = 100f, Distance = 75f };
@@ -1204,7 +1277,7 @@ namespace CosmicShore.Tests
         {
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
             StringAssert.Contains("transformer.ExternalTurnRateMultiplier = sc && IsHumanPilot", path, "a person's thumb only");
-            StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;", path);
+            StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;", path);
             StringAssert.Contains("bool IsHumanPilot => _status != null && !_status.IsInitializedAsAI && !_status.AutoPilotEnabled;", path);
             StringAssert.Contains("transformer.ExternalTurnRateMultiplier = 1f;", path, "handed back at 1 with the clock");
             string text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");

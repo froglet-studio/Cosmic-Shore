@@ -112,11 +112,50 @@ namespace CosmicShore.Gameplay
             // only: an AI's stick is exact, and its corners are flown on the warped turn (stoat_orbit_sim.py: steadied, the
             // trained rows took 61 -> 141 s at I1 and missed gates).
             transformer.ExternalTurnRateMultiplier = sc && IsHumanPilot
-                ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) : 1f;
+                ? StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;
 
             if (warped && !_wasWarped) PlayOneShot(config.WarpEvent);
             _wasWarped = warped;
         }
+
+        /// <summary>
+        /// The person's aim help (Yash, 2026-12-05): a fast thumb turns more, a slow one less, and the sticks turn
+        /// <see cref="StoatSlingConfigSO.SwingSteerGain"/> × as fast while a hole swings you
+        /// (<see cref="StoatSlingMath.AimGain"/>). Read from the eased sticks every strategy writes.
+        /// </summary>
+        float AimGain(StoatSlingConfigSO sc)
+        {
+            var input = _status.InputStatus;
+            if (input == null) return 1f;
+            Vector2 left = input.EasedLeftJoystickPosition, right = input.EasedRightJoystickPosition;
+            float dt = Time.deltaTime;
+            float travel = _hasSticks ? StoatSlingMath.StickTravel(left, right, _prevLeft, _prevRight, dt) : 0f;
+            _prevLeft = left;
+            _prevRight = right;
+            _hasSticks = true;
+            _flick = StoatSlingMath.EaseFlick(_flick, travel, dt, sc.FlickEaseSeconds);
+            return StoatSlingMath.AimGain(_flick, sc.FlickTurnMax, sc.FlickTravelRate, _sling.IsOrbiting, sc.SwingSteerGain);
+        }
+
+        /// <summary>
+        /// The stick's turn now in the hull's frame, degrees a second (x pitch, y yaw, z roll), as <c>VesselTransformer</c>
+        /// turns it this frame: the input × (speed × RotationThrottleScaler + scaler) × the turn multiplier the pathfinder writes
+        /// (steadiness and aim help) × the flight clock. For the forecast only (the swing reticle).
+        /// </summary>
+        public Vector3 StickSteerRate()
+        {
+            var transformer = _status.VesselTransformer;
+            var input = _status.InputStatus;
+            if (!transformer || input == null) return Vector3.zero;
+            float k = Mathf.Max(0f, transformer.ExternalTurnRateMultiplier) * Mathf.Max(0f, transformer.FlightTimeScale);
+            float fromSpeed = transformer.TrackedSpeed * transformer.RotationThrottleScaler;
+            float roll = input.HoldsRollAngle || transformer.BankIntoTurnSuppressed ? 0f : input.YDiff * (fromSpeed + transformer.RollScaler);
+            return new Vector3(input.YSum * (fromSpeed + transformer.PitchScaler), input.XSum * (fromSpeed + transformer.YawScaler), roll) * k;
+        }
+
+        Vector2 _prevLeft, _prevRight;
+        bool _hasSticks;
+        float _flick;
 
         /// <summary>A person flies this hull (no AI seat, no autopilot): the steady turn is theirs.</summary>
         bool IsHumanPilot => _status != null && !_status.IsInitializedAsAI && !_status.AutoPilotEnabled;
@@ -126,6 +165,8 @@ namespace CosmicShore.Gameplay
             _boost = 1f;
             _warped = false;
             _swingClock = 1f;
+            _hasSticks = false;
+            _flick = 0f;
             var transformer = _status?.VesselTransformer;
             if (!transformer) return;
             transformer.FlightTimeScale = 1f;
