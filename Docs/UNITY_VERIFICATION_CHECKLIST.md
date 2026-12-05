@@ -65,6 +65,27 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Stoat: swimming strokes (Hand-over and Both pull) and the smooth, eased swing (`claude/stoat-swim-strokes`, 2026-12-04, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
+
+The other trigger pressed mid-swing lays the swinging hole mirrored across the hull's up-forward plane, 20° forward,
+at the same distance (a swimming stroke). `swimRule` on `StoatSlingConfig.asset` picks Hand-over (default: the stroke's
+catch collapses the old hole) or Both pull (the old hole keeps pulling as a pair). The turn now eases in and out
+(`swingEaseSeconds` 0.2) and is held on the circle (`swingHoldGain` 3); the swing is wider and slower (side 75 u, reach
+100 u, ≤ 180°/s). The artifact https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj is the reference.
+Description: `Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md` §1, `STOAT_DIPOLE.md` §1b.
+**Proven without the editor:** Assembly-CSharp and Assembly-CSharp-Editor compile with Unity's Roslyn; 58 of the 65
+`StoatSlingTests` run outside Unity and pass (every swimming and smooth-feel test among them). **Not run:** `unity
+recompile`, the Test Runner (the 7 that need ScriptableObjects, FMOD or `CosmicShore.Data`, and
+`StoatSwingReticleCacheTests`), any flight.
+- [ ] `unity recompile`: 0 errors; Test Runner `StoatSlingTests` and `StoatSwingReticleCacheTests` pass.
+- [ ] Toybox, Stoat: hold LT, swing round its hole: the nose turns in smoothly (no snap at the catch) and eases out after the throw; the hole stays the centre of the circle.
+- [ ] Mid-swing press RT: the new hole appears on the right, mirrored, a little ahead, at the same distance; it catches and you swim round it. Hand-over: LT's hole collapses at that catch with its ripple, and no throw happens. Alternate LT, RT, LT, RT: a continuous swim.
+- [ ] Set `swimRule` to Both pull: press RT harder than LT mid-swing and you swim right; squeeze both evenly and you fly on between them; let go of LT while RT swings you and only LT's hole collapses.
+- [ ] The swing reticle's path and exit ray match where you actually leave (the forecast reports the settled heading).
+- [ ] Ordinary LT + RT laid ahead (both pressed before either catches): the pair pass flies as before.
+- [ ] Two players (MPPM): the guest sees the host's stroke holes in the same places; the ripple fires on both.
+- [ ] Slingshot and Regatta with AI Stoats: they still swing round their holes and let go facing their target.
+
 ### 🔴 The test-purpose picker asks what a play test is for and switches on its logs (`claude/test-purpose-picker`, 2026-12-04, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
 On the Play press a modal asks Multiplayer / Performance / Game modes / Vessels / AIs / Just playing. The choice sets

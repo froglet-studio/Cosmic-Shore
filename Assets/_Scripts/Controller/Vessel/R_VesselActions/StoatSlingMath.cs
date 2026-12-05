@@ -220,6 +220,103 @@ namespace CosmicShore.Gameplay
         public static float SwingRate(float speed, float distance, float maxDegreesPerSecond) =>
             Mathf.Min(Mathf.Max(0f, speed) / Mathf.Max(1f, distance) * Mathf.Rad2Deg, Mathf.Max(0f, maxDegreesPerSecond));
 
+        // ------------------------------------------------------------------ swimming strokes (Yash, 2026-12-04)
+
+        /// <summary>What a stroke does to the hole it catches you away from (Yash, 2026-12-04: "build both").</summary>
+        public enum SwimRule
+        {
+            /// <summary>The stroke hole catches you and the hole you were circling lets go then: it collapses, and the swing
+            /// goes on round the new hole with no throw between.</summary>
+            HandOver = 0,
+            /// <summary>The two pull together under the pair's rules, the pair's turn counted from the stroke's catch; letting
+            /// go of one trigger, or leaving one hole 2 × its reach behind, collapses only that hole.</summary>
+            BothPull = 1,
+        }
+
+        /// <summary>A press is a STROKE (Yash, 2026-12-04: "swim into the space time by spawning left right left right"): the
+        /// other trigger's hole is up, the hull has been inside its reach, and it is still within 2 × its reach. Every peer can
+        /// tell (the hole, its reach and the hull's position are on every peer), so every peer lays the stroke hole in the same
+        /// place.</summary>
+        public static bool Strokes(bool otherUp, bool otherWasNear, float otherDistance, float otherReach) =>
+            otherUp && otherWasNear && otherDistance <= 2f * Mathf.Max(0f, otherReach);
+
+        /// <summary>A press makes the PAIR (Yash, 2026-12-05: "LT and RT pressed together within ... sec"): the other
+        /// trigger's hole is a LONE hole, that trigger is still held, and it was laid at most <paramref name="window"/>
+        /// seconds ago. Then both holes are laid ahead for the straight warp. Every peer decides it from the replicated
+        /// presses.</summary>
+        public static bool PairPress(bool otherUp, bool otherLone, bool otherHeld, float sinceOtherLaid, float window) =>
+            otherUp && otherLone && otherHeld && window > 0f && sinceOtherLaid <= window;
+
+        /// <summary>A new hole may be laid (Yash, 2026-12-05: "a blackhole spawn rate ... controlled by ... charge"): at least
+        /// <paramref name="cooldown"/> seconds since the last hole was laid. The pair's second hole never waits: it is part of
+        /// the same lay.</summary>
+        public static bool LayReady(float sinceLastLay, float cooldown) => sinceLastLay >= Mathf.Max(0f, cooldown);
+
+        /// <summary>
+        /// Where a stroke's hole is laid (Yash, 2026-12-04: "mirrored from ... the plane of the up axis and the forward axis ...
+        /// a little bit forward ... towards the direction of my current forward ... equidistant"): the other hole's offset
+        /// from the hull mirrored across the hull's CURRENT up-forward plane, turned <paramref name="leanDegrees"/> toward the
+        /// current forward (never past it), at the same distance, but never further than <paramref name="maxDistance"/> (the
+        /// swing drifts out a little each turn; a stroke kept inside its reach always catches).
+        /// </summary>
+        public static Vector3 StrokeHole(Vector3 position, Vector3 forward, Vector3 right, Vector3 otherHole, float leanDegrees,
+            float maxDistance)
+        {
+            var f = forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward;
+            var r = right.sqrMagnitude > 1e-8f ? right.normalized : Vector3.right;
+            var v = otherHole - position;
+            var m = v - 2f * Vector3.Dot(v, r) * r;   // across the up-forward plane: the right component flips
+            float length = Mathf.Min(m.magnitude, Mathf.Max(0f, maxDistance));
+            if (m.sqrMagnitude < 1e-8f) return position + f * length;
+            var dir = m.normalized;
+            // Turn it toward the nose within the plane of the two, by at most the angle between them.
+            float lean = Mathf.Min(Mathf.Max(0f, leanDegrees), Vector3.Angle(dir, f)) * Mathf.Deg2Rad;
+            var toward = f - Vector3.Dot(f, dir) * dir;
+            if (lean > 1e-6f && toward.sqrMagnitude > 1e-8f) dir = Mathf.Cos(lean) * dir + Mathf.Sin(lean) * toward.normalized;
+            return position + dir.normalized * length;
+        }
+
+        /// <summary>What a stroke's catch does to the other, pulling hole: true when it is to collapse
+        /// (<see cref="SwimRule.HandOver"/>). <see cref="SwimRule.BothPull"/> keeps it and counts the pair's turn from now
+        /// (its <see cref="SwingPull.Turned"/> back to 0), so the stroke never ends the pass on the angle the old hole had
+        /// already turned.</summary>
+        public static bool StrokeCatch(ref SwingPull other, SwimRule rule)
+        {
+            if (!other.Up || !other.Pulling) return false;
+            if (rule == SwimRule.HandOver) return true;
+            other.Turned = 0f;
+            return false;
+        }
+
+        /// <summary><see cref="SwimRule.BothPull"/>: a pulling hole of a stroke left more than 2 × its reach behind while the
+        /// other still pulls within its own collapses alone, with no throw.</summary>
+        public static bool StrokeDropsFar(in SwingPull pull, in SwingPull other, SwimRule rule) =>
+            rule == SwimRule.BothPull && (pull.Stroke || other.Stroke) && pull.Pulling && other.Pulling &&
+            pull.Distance > 2f * pull.Reach && other.Distance <= 2f * other.Reach;
+
+        // ------------------------------------------------------------------ the smooth feel (Yash, 2026-12-04: "buttery")
+
+        /// <summary>
+        /// The hull's turn rate (axis × degrees a second) eased toward what the holes ask (Yash, 2026-12-04: "I don't want super
+        /// fast movement. I want gradual slurping"): it slurps into a swing, cross-fades from one hole to the next on a stroke,
+        /// and eases back to straight after the throw, never jumping in one frame. Exponential over
+        /// <paramref name="seconds"/>, the same at any frame rate; 0 = the target at once (the swing before 2026-12-04).
+        /// </summary>
+        public static Vector3 EaseTurn(Vector3 rate, Vector3 target, float dt, float seconds) =>
+            seconds <= 1e-4f ? target : Vector3.Lerp(rate, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
+
+        /// <summary>The turn still to come once nothing pulls: an eased rate decays to straight over this many degrees (the
+        /// rate × the ease). The autopilot lets go that much early, so the hull ends up facing its target.</summary>
+        public static float EaseTail(Vector3 rate, float seconds) => rate.magnitude * Mathf.Max(0f, seconds);
+
+        /// <summary>
+        /// Keeping the hole the centre of the turn under the ease: a hull the eased turn has let drift outside the circle (the
+        /// hole fallen behind <paramref name="catchDegrees"/> off the nose) is pulled harder, one inside it softer:
+        /// 1 + <paramref name="gain"/> × the drift / 90 deg, within 0.25..3. 0 gain = 1.
+        /// </summary>
+        public static float HoldCircle(Vector3 forward, Vector3 toHole, float catchDegrees, float gain) =>
+            gain <= 0f ? 1f : Mathf.Clamp(1f + gain * (Vector3.Angle(forward, toHole) - catchDegrees) / 90f, 0.25f, 3f);
+
         // ------------------------------------------------------------------ the pair (Yash, 2026-12-03: both triggers, two holes)
 
         /// <summary>One hole's part in a swing: what <see cref="SwingWants"/> and <see cref="SwingStep"/> read and advance.</summary>
@@ -245,7 +342,15 @@ namespace CosmicShore.Gameplay
             public float Want;
             /// <summary>Its own pull so far, degrees. With one hole this is the angle the hull has turned.</summary>
             public float Turned;
+            /// <summary>It was laid as a stroke (<see cref="Strokes"/>, <see cref="StrokeHole"/>): its catch applies the
+            /// <see cref="SwimRule"/>. A hole laid ahead (the first press, or a pair laid before either catches) never does.</summary>
+            public bool Stroke;
+            /// <summary>The pull's <see cref="HoldCircle"/> this frame; 0 (unset) reads as 1.</summary>
+            public float CircleHold;
         }
+
+        // The circle-hold a pull's step is scaled by: 1 when unset.
+        static float HoldOf(in SwingPull pull) => pull.CircleHold > 0f ? pull.CircleHold : 1f;
 
         /// <summary>A hole's pull on the heading, degrees a second, before the cap: the hull's speed over its distance from the
         /// hole (ω = v / d).</summary>
@@ -354,8 +459,8 @@ namespace CosmicShore.Gameplay
         public static Vector3 SwingStep(ref SwingPull a, ref SwingPull b, float speed, float maxDegreesPerSecond, float straighten,
             float fullBalance, float presenceReach, float dt, out float pulled, out Vector3 raw)
         {
-            float pa = a.Pulling ? DampedPullRate(a, speed) : 0f;
-            float pb = b.Pulling ? DampedPullRate(b, speed) : 0f;
+            float pa = a.Pulling ? DampedPullRate(a, speed) * HoldOf(a) : 0f;
+            float pb = b.Pulling ? DampedPullRate(b, speed) * HoldOf(b) : 0f;
             float scale = PullScale(Mathf.Max(pa, pb), maxDegreesPerSecond) * Mathf.Max(0f, dt);
             float sa = a.Pulling ? Mathf.Min(pa * scale, Mathf.Max(0f, a.Want - a.Turned)) : 0f;
             float sb = b.Pulling ? Mathf.Min(pb * scale, Mathf.Max(0f, b.Want - b.Turned)) : 0f;
@@ -399,6 +504,12 @@ namespace CosmicShore.Gameplay
             public float PresenceReach;
             /// <summary>How far apart the two squeezes may be and still count as even (<see cref="PairLean"/>).</summary>
             public float PairMargin;
+            /// <summary>The turn rate's ease, seconds (<see cref="EaseTurn"/>); 0 = none.</summary>
+            public float EaseSeconds;
+            /// <summary>How hard a drifting hull is pulled back onto the circle (<see cref="HoldCircle"/>); 0 = none.</summary>
+            public float HoldGain;
+            /// <summary>What a stroke's catch does to the other hole (<see cref="SwimRule"/>).</summary>
+            public SwimRule Rule;
         }
 
         /// <summary>What <see cref="PredictSwing"/> found: the path's length in the caller's buffer, where the swing takes the
@@ -412,7 +523,8 @@ namespace CosmicShore.Gameplay
             /// <summary>The point where the swing lets go, or -1 (it never lets go inside the forecast).</summary>
             public int ReleaseIndex;
             public Vector3 ReleasePosition;
-            /// <summary>The heading the swing throws you on (the heading at the end when it never lets go).</summary>
+            /// <summary>The heading the swing throws you on, where its eased turn settles (<see cref="Settled"/>); the
+            /// heading at the end when it never lets go.</summary>
             public Vector3 ReleaseForward;
             /// <summary>The path's nearest point to hole A / hole B.</summary>
             public Vector3 ClosestA, ClosestB;
@@ -429,18 +541,22 @@ namespace CosmicShore.Gameplay
         /// turn (<see cref="SwingStep"/>), and a hole passed without a swing collapsing. Then
         /// <paramref name="tailSeconds"/> of straight flight on the heading it throws you on. The hull flies at
         /// <paramref name="speed"/> throughout (ω = v / d is in the same speed, so the shape does not depend on it). The
-        /// stick's own steering on top of the swing is not in the forecast. Writes into <paramref name="points"/> (no
-        /// allocation) and stops when it is full.
+        /// stick's own steering on top of the swing is not in the forecast. The hull's turn is eased from
+        /// <paramref name="turnRate"/> (the executor's eased rate now) as the executor eases it (<see cref="EaseTurn"/>), held on
+        /// the circle (<see cref="HoldCircle"/>), and a stroke's catch applies <see cref="SwingRules.Rule"/>; the tail goes on
+        /// turning while the eased turn dies away, so <see cref="SwingForecast.ReleaseForward"/> is the heading you end up on.
+        /// Writes into <paramref name="points"/> (no allocation) and stops when it is full.
         /// </summary>
-        public static void PredictSwing(Vector3 position, Vector3 forward, Vector3 up, Vector3 holeA, SwingPull a, Vector3 holeB,
-            SwingPull b, float squeezeA, float squeezeB, float speed, in SwingRules rules, float dt, float seconds, float tailSeconds,
-            Vector3[] points, out SwingForecast forecast)
+        public static void PredictSwing(Vector3 position, Vector3 forward, Vector3 up, Vector3 turnRate, Vector3 holeA, SwingPull a,
+            Vector3 holeB, SwingPull b, float squeezeA, float squeezeB, float speed, in SwingRules rules, float dt, float seconds,
+            float tailSeconds, Vector3[] points, out SwingForecast forecast)
         {
             forecast = new SwingForecast { CatchIndex = -1, ReleaseIndex = -1, ClosestA = holeA, ClosestB = holeB };
             if (points == null || points.Length == 0) return;
             var fwd = forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward;
             var hullUp = up.sqrMagnitude > 1e-8f ? up.normalized : Vector3.up;
             var pos = position;
+            var rate = turnRate;
             float step = Mathf.Max(1e-3f, dt), v = Mathf.Max(0f, speed);
             float bestA = float.MaxValue, bestB = float.MaxValue, tail = -1f;
             int n = 0;
@@ -448,13 +564,19 @@ namespace CosmicShore.Gameplay
             int frames = Mathf.CeilToInt(Mathf.Max(0f, seconds) / step);
             for (int f = 0; f < frames && n < points.Length; f++)
             {
+                var target = Vector3.zero;
                 if (tail < 0f)
                 {
                     bool caught = false;
                     SwingTriggers(ref a, ref b, squeezeA, squeezeB, rules.MinDegrees, rules.MaxDegrees, rules.PairMargin);
-                    Look(ref a, holeA, pos, fwd, hullUp, rules.CatchDegrees, ref caught);
-                    Look(ref b, holeB, pos, fwd, hullUp, rules.CatchDegrees, ref caught);
+                    if (Look(ref a, holeA, pos, fwd, hullUp, rules.CatchDegrees, ref caught) && a.Stroke) Stroke(ref b, rules.Rule);
+                    if (Look(ref b, holeB, pos, fwd, hullUp, rules.CatchDegrees, ref caught) && b.Stroke) Stroke(ref a, rules.Rule);
                     if (caught && forecast.CatchIndex < 0) forecast.CatchIndex = n - 1;
+                    a.CircleHold = a.Pulling ? HoldCircle(fwd, holeA - pos, rules.CatchDegrees, rules.HoldGain) : 0f;
+                    b.CircleHold = b.Pulling ? HoldCircle(fwd, holeB - pos, rules.CatchDegrees, rules.HoldGain) : 0f;
+                    bool dropA = StrokeDropsFar(a, b, rules.Rule), dropB = StrokeDropsFar(b, a, rules.Rule);
+                    if (dropA) a.Up = a.Pulling = false;
+                    if (dropB) b.Up = b.Pulling = false;
                     if (a.Pulling || b.Pulling)
                     {
                         SwingWants(ref a, ref b, v, rules.MinDegrees, rules.MaxDegrees);
@@ -463,29 +585,27 @@ namespace CosmicShore.Gameplay
                         {
                             forecast.ReleaseIndex = n - 1;
                             forecast.ReleasePosition = pos;
+                            // Where the eased turn settles once nothing pulls: the heading you leave on.
+                            forecast.ReleaseForward = Settled(fwd, rate, rules.EaseSeconds);
                             if (a.Pulling) a.Up = false;
                             if (b.Pulling) b.Up = false;
                             tail = 0f;
                         }
                         else
-                        {
-                            var net = SwingStep(ref a, ref b, v, rules.DegreesPerSecond, rules.Straighten, rules.FullBalance,
-                                rules.PresenceReach, step, out _, out _);
-                            float degrees = net.magnitude;
-                            if (degrees > 1e-5f)
-                            {
-                                var turn = Quaternion.AngleAxis(degrees, net / degrees);
-                                fwd = (turn * fwd).normalized;
-                                hullUp = (turn * hullUp).normalized;
-                            }
-                        }
+                            target = SwingStep(ref a, ref b, v, rules.DegreesPerSecond, rules.Straighten, rules.FullBalance,
+                                rules.PresenceReach, step, out _, out _) / step;
                     }
+                    Turn(ref rate, target, step, rules.EaseSeconds, ref fwd, ref hullUp);
                     Passed(ref a, holeA, pos, fwd);
                     Passed(ref b, holeB, pos, fwd);
                     // Nothing left to swing round: the rest is the tail.
                     if (tail < 0f && !a.Up && !b.Up) tail = 0f;
                 }
-                else if ((tail += step) > tailSeconds) break;
+                else
+                {
+                    if ((tail += step) > tailSeconds) break;
+                    Turn(ref rate, target, step, rules.EaseSeconds, ref fwd, ref hullUp);   // the eased turn dies away
+                }
 
                 pos += fwd * (v * step);
                 points[n++] = pos;
@@ -494,21 +614,50 @@ namespace CosmicShore.Gameplay
                 if (db < bestB) { bestB = db; forecast.ClosestB = pos; }
             }
             forecast.Count = n;
-            forecast.ReleaseForward = fwd;
-            if (forecast.ReleaseIndex < 0) forecast.ReleasePosition = pos;
+            if (forecast.ReleaseIndex < 0)
+            {
+                forecast.ReleasePosition = pos;
+                forecast.ReleaseForward = fwd;
+            }
         }
 
-        // PredictSwing's start of a frame for one hole: StoatSlingExecutor.StepSwing's.
-        static void Look(ref SwingPull pull, Vector3 hole, Vector3 pos, Vector3 fwd, Vector3 hullUp, float catchDegrees, ref bool caught)
+        /// <summary>The heading an eased turn settles on once nothing pulls: <paramref name="forward"/> turned on by
+        /// <see cref="EaseTail"/> about the rate's axis.</summary>
+        public static Vector3 Settled(Vector3 forward, Vector3 rate, float easeSeconds)
         {
-            if (!pull.Up) return;
+            float degrees = EaseTail(rate, easeSeconds);
+            return degrees > 1e-5f ? (Quaternion.AngleAxis(degrees, rate.normalized) * forward).normalized : forward;
+        }
+
+        // One frame of the hull's eased turn (EaseTurn), as StoatSlingExecutor.Turn applies it.
+        static void Turn(ref Vector3 rate, Vector3 target, float dt, float easeSeconds, ref Vector3 fwd, ref Vector3 hullUp)
+        {
+            rate = EaseTurn(rate, target, dt, easeSeconds);
+            float degrees = rate.magnitude * dt;
+            if (degrees <= 1e-5f) return;
+            var turn = Quaternion.AngleAxis(degrees, rate.normalized);
+            fwd = (turn * fwd).normalized;
+            hullUp = (turn * hullUp).normalized;
+        }
+
+        // A stroke caught: the other hole's part under the rule (StoatSlingExecutor.StepSwing's).
+        static void Stroke(ref SwingPull other, SwimRule rule)
+        {
+            if (StrokeCatch(ref other, rule)) other.Up = other.Pulling = false;
+        }
+
+        // PredictSwing's start of a frame for one hole: StoatSlingExecutor.StepSwing's. True when it starts pulling now.
+        static bool Look(ref SwingPull pull, Vector3 hole, Vector3 pos, Vector3 fwd, Vector3 hullUp, float catchDegrees, ref bool caught)
+        {
+            if (!pull.Up) return false;
             var toHole = hole - pos;
             pull.Distance = toHole.magnitude;
-            if (pull.Pulling || !SwingStarts(pos, fwd, hole, pull.Reach, catchDegrees)) return;
+            if (pull.Pulling || !SwingStarts(pos, fwd, hole, pull.Reach, catchDegrees)) return false;
             pull.Pulling = true;
             pull.Axis = SwingAxis(fwd, toHole, hullUp);
             pull.Turned = 0f;
             caught = true;
+            return true;
         }
 
         // A hole flown past without a swing collapses (StoatSlingExecutor.StepSwing's "passed").
