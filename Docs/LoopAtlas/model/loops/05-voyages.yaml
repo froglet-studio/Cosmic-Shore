@@ -26,8 +26,11 @@
   now:
     s: part
     note: 'V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work
-      verbs, sagas, standing. Run once in Unity by Garrett. The networked Ark, rival Arks in the world and meeting other
-      squads are not built.'
+      verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail
+      starts fresh from home (Shombith, 2026-11-25, commit db10caf70). The networked Ark, rival Arks in the world and
+      meeting other squads are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves
+      only at the dock, where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot
+      can ask to join (Docs/Voyages/CREW_MORALE.md).'
   plan:
     note: 'V2 to V4: squads meet on arrival, placed by galactic traffic control so the meeting makes sense to both sides''
       missions. 3 to 6 legs, 20 to 40 minutes.'
@@ -42,16 +45,23 @@
       wins.
   - 'on': npx
     q: 'A voyage is 20 to 40 minutes and leaving abandons it, so a player whose sittings are six minutes (the commuter in
-      Docs/LoopAtlas/personas/journeys.yaml) never finishes one.'
-    fill: The Ark docks at the location it reached when the player leaves; the next sitting sails from there, one leg
-      at a time.
+      Docs/LoopAtlas/personas/journeys.yaml) never finishes one. Docking where the player left is off for now: Shombith,
+      2026-11-25, "for now there is no saving, if they leave they leave. Set sail restarts the level" (commit db10caf70).'
+    fill: Until saving returns, the port board always offers one job that fits a six-minute sitting (one cell out and
+      the way home at 2x), so a short sitting still ends at a dock with its find; the Crystal Run stays the longer job.
   - 'on': np
     q: The plan says a voyage is 3 to 6 legs and 20 to 40 minutes, but the one job the board offers since 2026-11-21 is
       the Crystal Run (commit 00373d12f), and its 4-cell run takes about 8 minutes to its stop and 3 more home (commit
       9addc48ee, the way home at 2x). Is the Crystal Run the short job by design, or the first leg of the longer voyage?
     fill: The Crystal Run stays the short job (about 11 minutes, one sitting on a phone) and is the first leg the longer
       voyages chain, so a 20 to 40 minute voyage is 2 to 4 runs with a port between them.
-  src: [Docs/Voyages/VOYAGES.md, Docs/Voyages/DEPTH.md, Docs/Voyages/HANDOFF.md]
+  - 'on': npx
+    q: Crew morale moves only at the dock, and whether quitting a voyage counts as failing it (-1, on top of a Reluctant
+      send's -2) is still open (Docs/Voyages/CREW_MORALE.md, open decisions). Leaving ends a voyage today, so a player
+      whose sittings end mid-voyage would lose pilots for leaving, not for how they flew.
+    fill: Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a
+      harbour, or a lost Ark, moves it.
+  src: [Docs/Voyages/VOYAGES.md, Docs/Voyages/DEPTH.md, Docs/Voyages/HANDOFF.md, Docs/Voyages/CREW_MORALE.md]
 - id: voy.port
   parent: voyages
   at: 0
@@ -69,9 +79,25 @@
   drivers: [story, reward, stake, find]
   now:
     s: built
-    note: Jobs for all 16 faction types in nine work verbs; pay follows the course and the standing.
+    note: 'Jobs for all 16 faction types in nine work verbs; pay follows the course and the standing. Every voyage sails
+      at the difficulty its pilot recommends and nobody changes it (Shombith, 2026-11-29, PR #2476). Fly with squad
+      sails at once with the Ark''s active squad, skipping the seat picker (PR #2469). Any owned hull can now sit in an
+      AI seat, flying its own arcade or Mass-Space mind to suit the job (Docs/Voyages/BEGINNER_AI.md).'
+  holes:
+  - 'on': np
+    q: Crew morale promises a warning and a seat forecast before a pilot is sent on a job they would leave over, but
+      Fly with squad skips the seat picker, where that forecast was to live, so one press can cost a pilot at the dock
+      with nothing said first.
+    fill: The Fly with button carries the forecast itself (a Restless pilot who is Reluctant about this job is named on
+      it) and asks once before it sails.
+  - 'on': np
+    q: The difficulty is fixed at the job pilot's recommendation, and nothing on the board ties that recommendation to
+      the squad's own level, so a new player's only way to an easier voyage is to find an easier job.
+    fill: The port board always offers at least one job recommended at or below the squad's last finished difficulty.
   src:
   - Docs/Voyages/VOYAGES.md section 6.2
+  - Docs/Voyages/MILESTONE_2.md
+  - Docs/Voyages/CREW_MORALE.md
   - Docs/Voyages/DEPTH.md sections 4 and 7
 - id: voy.leg
   parent: voyages
