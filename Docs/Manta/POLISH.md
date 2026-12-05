@@ -406,3 +406,6 @@ laid flying STRAIGHT already had a drift bar's length, and a prism the hull had 
   prism and the hull rammed its own fresh lay. **Fixed:** `Initialize` stamps it every life (what every per-life ledger
   keyed on it, `ExplosionImpactor`, `SkimmerImpactor`, `BuilderPrismWorld`, `MeerkatExitPortal`, already assumed).
 Fleet-wide: every hull's recycled trail prisms had both defects. Tests: `PrismPoolReuseTests`. Not run in Unity.
+**Re-fly (Caleb, 2026-12-05, after the fix).** Straight trail regular (nearest own prism 1.2 x 1.8 x 9.9, gaps 12.0 on
+both rails). Own prisms hit: 4 in the whole flight; the last was 229.5 s old and not among the last 512 lays (old trail,
+which the hull breaks by design), size 1.0 x 1.0 x 7.1. No fresh-lay hits.
