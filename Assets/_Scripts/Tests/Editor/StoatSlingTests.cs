@@ -570,10 +570,16 @@ namespace CosmicShore.Tests
         public void SlingConfig_ShipsTheSwing()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingAhead: 150\n", "swingSide: 35\n", "swingHorizon: 0.8\n", "swingReach: 55\n",
+            foreach (var row in new[] { "swingAhead: 120\n", "swingSide: 60\n", "swingHorizon: 0.8\n", "swingReach: 100\n",
                          // Yash, 2026-12-03: "the black hole need to be the epicenter" and "180° turn": the swing starts
-                         // level with the hole and is fast enough to circle it; a full squeeze turns you round.
-                         "swingCatchDegrees: 90\n", "swingMinDegrees: 15\n", "swingMaxDegrees: 180\n", "swingDegreesPerSecond: 360\n",
+                         // level with the hole and circles it; a full squeeze turns you round. 2026-12-04, "I don't want super
+                         // fast movement ... gradual slurping": wider and slower (75 u aside turns ~145 deg/s under a 180 cap),
+                         // the turn eased, the drifting hull held on the circle.
+                         "swingCatchDegrees: 90\n", "swingMinDegrees: 15\n", "swingMaxDegrees: 180\n", "swingDegreesPerSecond: 180\n",
+                         "swingEaseSeconds: 0.2\n", "swingHoldGain: 3\n",
+                         // Swimming strokes (Yash, 2026-12-04): mirrored beside you, a little forward; Both pull ships
+                         // since 2026-12-05 (the rule he picked on the lone-turn page).
+                         "swimRule: 1\n", "swimLeanDegrees: 20\n", "swimMirrorReachShare: 0.9\n",
                          "pairTriggerMargin: 0.2\n",
                          "swingSeconds: 4\n", "aiSwingFaceDegrees: 8\n",
                          // ONE slingshot (Yash, 2026-11-19): the swing's own speed-up; no second push at the exit.
@@ -797,29 +803,38 @@ namespace CosmicShore.Tests
         /// <summary>The shipped swing (StoatSlingConfig.asset, read by <see cref="SlingConfig_ShipsTheSwing"/>).</summary>
         static StoatSlingMath.SwingRules ShippedRules => new()
         {
+            CatchDegrees = 90f, MinDegrees = 15f, MaxDegrees = 180f, DegreesPerSecond = 180f,
+            Straighten = 0.9f, FullBalance = 0.5f, PresenceReach = 2f, PairMargin = 0.2f,
+            EaseSeconds = 0.2f, HoldGain = 3f, Rule = StoatSlingMath.SwimRule.HandOver,
+        };
+
+        /// <summary>The swing with no ease (the turn starts and stops in one frame), as it shipped on 2026-12-03: the math
+        /// with EaseSeconds 0 is exactly that swing.</summary>
+        static StoatSlingMath.SwingRules InstantRules => new()
+        {
             CatchDegrees = 90f, MinDegrees = 15f, MaxDegrees = 180f, DegreesPerSecond = 360f,
             Straighten = 0.9f, FullBalance = 0.5f, PresenceReach = 2f, PairMargin = 0.2f,
         };
 
         [Test]
-        public void ShippedSwing_CirclesTheHole_AndAFullSqueezeTurnsYouRound()
+        public void InstantSwing_CirclesTheHole_AndAFullSqueezeTurnsYouRound()
         {
             // Yash, 2026-12-03: "the black hole need to be the epicenter of the elipse" and "Build it, 180° turn". One hole
-            // 35 u to the left, flown at a swing's ~188 u/s: the forecast keeps the hole at the centre of the turn.
+            // 35 u to the left, flown at a swing's ~188 u/s with no ease: the hole is exactly the centre of the turn.
             var hole = new Vector3(-35f, 0f, 150f);
             var pull = new StoatSlingMath.SwingPull { Up = true, Reach = 55f };
             var none = new StoatSlingMath.SwingPull();
             var points = new Vector3[400];
-            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, hole, pull, Vector3.zero, none, 1f, 0f, 188f,
-                ShippedRules, 1f / 240f, 1.5f, 0f, points, out var f);
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, hole, pull, Vector3.zero, none, 1f, 0f,
+                188f, InstantRules, 1f / 240f, 1.5f, 0f, points, out var f);
             Assert.GreaterOrEqual(f.CatchIndex, 0, "the swing starts");
             Assert.GreaterOrEqual(f.ReleaseIndex, 0, "and lets go");
             Assert.AreEqual(-1f, f.ReleaseForward.z, 0.02f, "all the way: turned round, 180 deg");
             for (int i = f.CatchIndex + 1; i <= f.ReleaseIndex; i++)
                 Assert.AreEqual(35f, Vector3.Distance(points[i], hole), 1f, $"point {i}: the hole is the centre of the turn");
             // Half a squeeze: half way between the least and the most.
-            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, hole, pull, Vector3.zero, none, 0.5f, 0f, 188f,
-                ShippedRules, 1f / 240f, 1.5f, 0f, points, out var half);
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, hole, pull, Vector3.zero, none, 0.5f,
+                0f, 188f, InstantRules, 1f / 240f, 1.5f, 0f, points, out var half);
             Assert.AreEqual(97.5f, Vector3.Angle(Vector3.forward, half.ReleaseForward), 2f);
             Assert.Less(half.ReleaseForward.x, 0f, "toward the hole's side");
         }
@@ -840,12 +855,213 @@ namespace CosmicShore.Tests
             {
                 var a = new StoatSlingMath.SwingPull { Up = left, Reach = 55f };
                 var b = new StoatSlingMath.SwingPull { Up = right, Reach = 55f };
-                StoatSlingMath.PredictSwing(new Vector3(offset, 0f, 0f), Vector3.forward, Vector3.up, new Vector3(-35f, 0f, 150f), a,
+                StoatSlingMath.PredictSwing(new Vector3(offset, 0f, 0f), Vector3.forward, Vector3.up, Vector3.zero, new Vector3(-35f, 0f, 150f), a,
                     new Vector3(35f, 0f, 150f), b, sa, sb, 150f, rules, 1f / 240f, 9f, 0f, points, out var f);
                 float yaw = Mathf.Atan2(f.ReleaseForward.x, f.ReleaseForward.z) * Mathf.Rad2Deg;
                 var pass = Fly(offset, left: left, right: right, squeezeA: sa, squeezeB: sb);
                 Assert.AreEqual(pass.Yaw, yaw, 0.5f, $"offset {offset}, LT {left} {sa}, RT {right} {sb}");
             }
+        }
+
+        // ------------------------------------------------------------------ swimming strokes and the smooth feel (Yash, 2026-12-04)
+
+        [Test]
+        public void SwimmingStrokes_TheStrokeHoleIsTheOtherMirrored_LeanedForward_AtTheSameDistance()
+        {
+            // "mirrored from ... the plane of the up axis and the forward axis ... a little bit forward ... equidistant".
+            var pos = new Vector3(10f, 5f, -3f);
+            var other = pos + new Vector3(75f, 0f, 0f);   // level with the hull on its right
+            var flat = StoatSlingMath.StrokeHole(pos, Vector3.forward, Vector3.right, other, 0f, 90f);
+            Assert.AreEqual(0f, Vector3.Distance(pos + new Vector3(-75f, 0f, 0f), flat), 1e-3f, "no lean: the exact mirror, on the left");
+            var leaned = StoatSlingMath.StrokeHole(pos, Vector3.forward, Vector3.right, other, 20f, 90f);
+            Assert.AreEqual(75f, Vector3.Distance(pos, leaned), 1e-3f, "equidistant");
+            Assert.AreEqual(70f, Vector3.Angle(Vector3.forward, leaned - pos), 1e-2f, "20 deg toward the nose");
+            Assert.Less(leaned.x, pos.x, "on the other side");
+            // Up and forward are kept; only the right flips.
+            var high = StoatSlingMath.StrokeHole(pos, Vector3.forward, Vector3.right, pos + new Vector3(30f, 20f, -10f), 0f, 90f);
+            Assert.AreEqual(0f, Vector3.Distance(pos + new Vector3(-30f, 20f, -10f), high), 1e-3f);
+            // Never further than the cap (the swing drifts out; inside its reach a stroke always catches), never past the nose.
+            Assert.AreEqual(50f, Vector3.Distance(pos, StoatSlingMath.StrokeHole(pos, Vector3.forward, Vector3.right, other, 20f, 50f)), 1e-3f);
+            var ahead = StoatSlingMath.StrokeHole(pos, Vector3.forward, Vector3.right, pos + new Vector3(10f, 0f, 60f), 60f, 90f);
+            Assert.Less(Vector3.Angle(Vector3.forward, ahead - pos), 0.01f, "a lean larger than the angle stops on the nose");
+            // The hull's frame, not the world's: the same stroke on a hull flying +x.
+            var turned = StoatSlingMath.StrokeHole(Vector3.zero, Vector3.right, Vector3.back, new Vector3(0f, 0f, -75f), 0f, 90f);
+            Assert.AreEqual(0f, Vector3.Distance(new Vector3(0f, 0f, 75f), turned), 1e-3f);
+        }
+
+        [Test]
+        public void SwimmingStrokes_APressIsAStrokeOnlyWhileTheOtherHoleIsNear()
+        {
+            Assert.IsTrue(StoatSlingMath.Strokes(true, true, 150f, 100f));
+            Assert.IsTrue(StoatSlingMath.Strokes(true, true, 200f, 100f), "up to 2 x its reach");
+            Assert.IsFalse(StoatSlingMath.Strokes(true, true, 201f, 100f), "left behind");
+            Assert.IsFalse(StoatSlingMath.Strokes(true, false, 40f, 100f), "never reached yet: the press is laid ahead");
+            Assert.IsFalse(StoatSlingMath.Strokes(false, true, 40f, 100f), "no other hole");
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_TheSecondTriggerInsideTheWindowMakesThePair()
+        {
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.05f, 0.1f), "inside the window, the first still held");
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0f, 0.1f), "both in one frame (the AI's pair)");
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.1f, 0.1f), "on the window's edge");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0.11f, 0.1f), "too late: a lone hole or a stroke");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, false, 0.05f, 0.1f), "the first trigger already let go");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, false, true, 0.05f, 0.1f), "the other hole is a stroke or a pair already");
+            Assert.IsFalse(StoatSlingMath.PairPress(false, true, true, 0.05f, 0.1f), "no other hole");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0f, 0f), "a 0 window makes no pair");
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_TheSpawnRateCountsFromTheLastHole()
+        {
+            Assert.IsTrue(StoatSlingMath.LayReady(float.PositiveInfinity, 0.3f), "the first hole");
+            Assert.IsTrue(StoatSlingMath.LayReady(0.3f, 0.3f));
+            Assert.IsFalse(StoatSlingMath.LayReady(0.29f, 0.3f), "inside the cooldown: no hole");
+            Assert.IsTrue(StoatSlingMath.LayReady(0f, 0f), "no cooldown");
+            // Charge is the spawn rate: 0.3 s at rest, 0.1 s at level 10, floored at 0.05 s past it.
+            var config = ScriptableObject.CreateInstance<StoatSlingConfigSO>();
+            var cooldown = config.SwingLayCooldown;
+            Assert.AreEqual(0.3f, cooldown.EvaluateAtNormalizedLevel(0f), 1e-5f);
+            Assert.AreEqual(0.1f, cooldown.EvaluateAtNormalizedLevel(1f), 1e-5f);
+            Assert.AreEqual(0.05f, cooldown.EvaluateAtNormalizedLevel(1.5f), 1e-5f);
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_ShipsYashsNumbers_AndTheExecutorUsesThem()
+        {
+            var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            // Set on the lone-turn page (Yash, 2026-12-05): the lone hole 100 ahead, 20 aside; the pair inside 0.1 s.
+            foreach (var row in new[] { "loneAhead: 100\n", "loneSide: 20\n", "pairWindowSeconds: 0.1\n",
+                         "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
+                StringAssert.Contains("  " + row, text);
+            StringAssert.Contains("  pairMergeSeconds: 0.4\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSwingReticleConfig.asset"));
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("config.LoneAhead, config.LoneSide)", exec, "a lone press lays the close, diagonal hole");
+            StringAssert.Contains("if (pair) RelayAsPair(1 - i, hull);", exec, "the pair moves the lone hole, no collapse");
+            StringAssert.Contains("StoatSlingMath.LayReady(Time.time - _lastLayAt, config.LayCooldownSeconds(_status))", exec);
+        }
+
+        [Test]
+        public void SwimmingStrokes_HandOverLetsTheOldHoleGo_BothPullKeepsItAndCountsFromTheCatch()
+        {
+            var old = new StoatSlingMath.SwingPull { Up = true, Pulling = true, Turned = 70f, Reach = 100f, Distance = 75f };
+            var kept = old;
+            Assert.IsTrue(StoatSlingMath.StrokeCatch(ref kept, StoatSlingMath.SwimRule.HandOver), "Hand-over: it collapses");
+            Assert.AreEqual(70f, kept.Turned);
+            Assert.IsFalse(StoatSlingMath.StrokeCatch(ref kept, StoatSlingMath.SwimRule.BothPull), "Both pull: it stays");
+            Assert.AreEqual(0f, kept.Turned, "and the pair's turn counts from the stroke");
+            var idle = new StoatSlingMath.SwingPull { Up = true, Turned = 5f };
+            Assert.IsFalse(StoatSlingMath.StrokeCatch(ref idle, StoatSlingMath.SwimRule.HandOver), "a hole not pulling is left alone");
+            Assert.AreEqual(5f, idle.Turned);
+
+            // Both pull: a stroke's hole left 2 x reach behind while the other still pulls collapses alone.
+            var far = new StoatSlingMath.SwingPull { Up = true, Pulling = true, Reach = 100f, Distance = 210f };
+            var near = new StoatSlingMath.SwingPull { Up = true, Pulling = true, Reach = 100f, Distance = 80f, Stroke = true };
+            Assert.IsTrue(StoatSlingMath.StrokeDropsFar(far, near, StoatSlingMath.SwimRule.BothPull));
+            Assert.IsFalse(StoatSlingMath.StrokeDropsFar(far, near, StoatSlingMath.SwimRule.HandOver));
+            Assert.IsFalse(StoatSlingMath.StrokeDropsFar(near, far, StoatSlingMath.SwimRule.BothPull), "the near one stays");
+            near.Stroke = false;
+            Assert.IsFalse(StoatSlingMath.StrokeDropsFar(far, near, StoatSlingMath.SwimRule.BothPull), "a pair pass is untouched");
+        }
+
+        [Test]
+        public void SwimmingStrokes_HandOverSwimsYouTheOtherWay_BothPullIsAPairTheHarderTriggerWins()
+        {
+            // Circling LT's hole (75 u to the left, pulling), RT is pressed: its hole is LT's mirror, a little forward.
+            var lt = new Vector3(-75f, 0f, 0f);
+            var a = new StoatSlingMath.SwingPull { Up = true, Pulling = true, Reach = 100f, Distance = 75f, Turned = 30f,
+                Axis = StoatSlingMath.SwingAxis(Vector3.forward, lt, Vector3.up) };
+            var rt = StoatSlingMath.StrokeHole(Vector3.zero, Vector3.forward, Vector3.right, lt, 20f, 90f);
+            var b = new StoatSlingMath.SwingPull { Up = true, Reach = 100f, Stroke = true };
+            var turning = a.Axis * 140f;   // the eased turn already swinging round LT
+
+            // Turned from the heading at the stroke's catch to the heading the throw settles on (+ is to the right).
+            float Swum(StoatSlingMath.SwimRule rule, float squeezeA, float squeezeB)
+            {
+                var rules = ShippedRules;
+                rules.Rule = rule;
+                var points = new Vector3[2000];
+                StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, turning, lt, a, rt, b, squeezeA, squeezeB, 188f,
+                    rules, 1f / 240f, 6f, 1f, points, out var f);
+                Assert.GreaterOrEqual(f.CatchIndex, 0, $"{rule}: the stroke catches");
+                Assert.GreaterOrEqual(f.ReleaseIndex, 0, $"{rule}: and lets go");
+                var atCatch = (points[f.CatchIndex + 1] - points[f.CatchIndex]).normalized;
+                return Vector3.SignedAngle(atCatch, f.ReleaseForward, Vector3.up);
+            }
+
+            // Hand-over: the old hole lets go at the catch, and the stroke swims you round to the right.
+            Assert.Greater(Swum(StoatSlingMath.SwimRule.HandOver, 0.3f, 0.6f), 60f, "Hand-over: swum round to the right");
+            // Both pull, both still held: a pair, and the harder trigger bends space its way ...
+            Assert.Greater(Swum(StoatSlingMath.SwimRule.BothPull, 0.3f, 1f), 30f, "Both pull: the harder stroke wins");
+            // ... while an even squeeze flies on between them, near straight: fast left-right strokes swim straighter.
+            Assert.Less(Mathf.Abs(Swum(StoatSlingMath.SwimRule.BothPull, 0.6f, 0.6f)), 30f, "Both pull: an even pair flies on");
+        }
+
+        [Test]
+        public void SmoothFeel_TheTurnEasesIn_AndOut_NeverJumping_AtAnyFrameRate()
+        {
+            // "I don't want super fast movement. I want gradual slurping."
+            var target = Vector3.up * 150f;
+            var first = StoatSlingMath.EaseTurn(Vector3.zero, target, 1f / 60f, 0.2f);
+            Assert.Less(first.magnitude, 0.1f * 150f, "one frame in: a slurp, not a snap");
+            Assert.Greater(first.magnitude, 0f);
+            // Exponential: 0.2 s at 30 fps and at 240 fps end in the same place.
+            Vector3 slow = Vector3.zero, fast = Vector3.zero;
+            for (int i = 0; i < 6; i++) slow = StoatSlingMath.EaseTurn(slow, target, 1f / 30f, 0.2f);
+            for (int i = 0; i < 48; i++) fast = StoatSlingMath.EaseTurn(fast, target, 1f / 240f, 0.2f);
+            Assert.AreEqual(slow.magnitude, fast.magnitude, 1e-2f);
+            Assert.AreEqual(150f * (1f - Mathf.Exp(-1f)), fast.magnitude, 0.05f, "63 % of the way at one ease");
+            // No ease: the target at once (the swing before 2026-12-04).
+            Assert.AreEqual(target, StoatSlingMath.EaseTurn(Vector3.zero, target, 1f / 60f, 0f));
+            // After the throw the turn dies away over rate x ease degrees: the heading you settle on.
+            Assert.AreEqual(30f, StoatSlingMath.EaseTail(target, 0.2f), 1e-4f);
+            float tail = 0f;
+            var r = target;
+            for (int i = 0; i < 2400; i++) { r = StoatSlingMath.EaseTurn(r, Vector3.zero, 1f / 240f, 0.2f); tail += r.magnitude / 240f; }
+            Assert.AreEqual(30f, tail, 0.5f, "the tail the forecast and the autopilot allow for");
+            var settled = StoatSlingMath.Settled(Vector3.forward, target, 0.2f);
+            Assert.AreEqual(30f, Vector3.Angle(Vector3.forward, settled), 1e-2f);
+        }
+
+        [Test]
+        public void SmoothFeel_TheHullIsHeldOnTheCircle()
+        {
+            Assert.AreEqual(1f, StoatSlingMath.HoldCircle(Vector3.forward, Vector3.left, 90f, 3f), 1e-4f, "level: on the circle");
+            Assert.Greater(StoatSlingMath.HoldCircle(Vector3.forward, new Vector3(-1f, 0f, -0.3f), 90f, 3f), 1f, "behind: pulled harder");
+            Assert.Less(StoatSlingMath.HoldCircle(Vector3.forward, new Vector3(-1f, 0f, 0.3f), 90f, 3f), 1f, "ahead: softer");
+            Assert.AreEqual(1f, StoatSlingMath.HoldCircle(Vector3.forward, Vector3.back, 90f, 0f), "no gain: untouched");
+            Assert.AreEqual(3f, StoatSlingMath.HoldCircle(Vector3.forward, Vector3.back, 90f, 6f), 1e-4f, "within 0.25..3");
+        }
+
+        [Test]
+        public void SmoothFeel_ShippedSwing_KeepsTheHoleNearTheCentre_AndAFullSqueezeStillTurnsYouRound()
+        {
+            // The shipped hole, 75 u to the left at a swing's ~188 u/s, eased: the hull stays near its circle round the hole,
+            // turns slower than the 360 deg/s it could before, and still settles turned round.
+            var hole = new Vector3(-75f, 0f, 150f);
+            var pull = new StoatSlingMath.SwingPull { Up = true, Reach = 100f };
+            var none = new StoatSlingMath.SwingPull();
+            var points = new Vector3[1200];
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, hole, pull, Vector3.zero, none, 1f, 0f,
+                188f, ShippedRules, 1f / 240f, 4f, 0f, points, out var f);
+            Assert.GreaterOrEqual(f.CatchIndex, 0);
+            Assert.GreaterOrEqual(f.ReleaseIndex, 0);
+            Assert.Less(f.ReleaseForward.z, -0.97f, $"settled turned round ({f.ReleaseForward})");
+            float maxTurn = 0f;
+            for (int i = f.CatchIndex + 1; i <= f.ReleaseIndex; i++)
+            {
+                float d = Vector3.Distance(points[i], hole);
+                Assert.That(d, Is.InRange(0.85f * 75f, 1.35f * 75f), $"point {i}: near the circle round the hole");
+                if (i > f.CatchIndex + 1)
+                {
+                    var t0 = points[i - 1] - points[i - 2];
+                    var t1 = points[i] - points[i - 1];
+                    maxTurn = Mathf.Max(maxTurn, Vector3.Angle(t0, t1) * 240f);
+                }
+            }
+            Assert.Less(maxTurn, 185f, "never faster than the 180 deg/s cap");
         }
 
         [Test]
@@ -946,7 +1162,8 @@ namespace CosmicShore.Tests
             StringAssert.Contains("readonly SwingHoleState[] _swing = new SwingHoleState[2];", exec, "a hole per trigger");
             StringAssert.Contains("if (_swing[i].Up) EndSwing(side, flung: false);", exec, "a press replaces only its own side's hole");
             StringAssert.DoesNotContain("One per Stoat", exec);
-            // Each hole is laid from the hull alone: where it is when that trigger is pressed.
+            // A hole is laid from the hull where it is when that trigger is pressed: ahead on its side, or as a stroke's mirror
+            // of the other hole (SwimmingStrokes_* below).
             StringAssert.Contains("StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide)", exec);
             // The AI's presses and releases go through the replicated path, both sides'.
             StringAssert.Contains("handler.PerformShipControllerActionsReplicated(other);", exec);

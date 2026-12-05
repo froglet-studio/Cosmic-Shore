@@ -53,8 +53,9 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 180f)] float swingMaxDegrees = 180f;
 
         [Tooltip("The fastest a swing turns you, degrees a second (it turns at your speed over your distance from the hole, up " +
-                 "to this). Below speed / distance the cap widens the circle past the hole: " +
-                 "360 keeps the hole at the centre down to ~30 u at a swing's ~188 u/s.")]
+                 "to this). Below speed / distance the cap widens the circle past the hole. 180 (Yash, 2026-12-04: \"I don't " +
+                 "want super fast movement\"): a hole 75 u aside turns a swing's ~188 u/s at ~145 deg/s, under the cap, so the " +
+                 "hole stays the centre and swingHoldGain has room to pull a drifting hull back.")]
         [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 360f;
 
         [Tooltip("The longest a black hole stays up with its trigger held and nobody swinging round it, seconds.")]
@@ -93,6 +94,49 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Played when a swing lets you go. Empty = silent.")]
         [SerializeField] EventReference swingFlingEvent;
+
+        [Header("Swimming strokes and the smooth feel (Yash, 2026-12-04)")]
+        [Tooltip("What a STROKE does: a hole laid while the other trigger's hole is near you is laid as its mirror and catches " +
+                 "you. HandOver: the old hole lets go then and the swing goes on round the new one. BothPull: the two pull " +
+                 "together under the pair's rules; letting go of one trigger collapses only its hole. Only a stroke hole does " +
+                 "this: two holes laid ahead before either catches still make the pair pass.")]
+        [SerializeField] StoatSlingMath.SwimRule swimRule = StoatSlingMath.SwimRule.HandOver;
+
+        [Tooltip("A stroke's hole is the other hole mirrored across your up-forward plane, then turned this many degrees toward " +
+                 "where you face now, at the same distance (\"a little bit forward\"). More lean, the stroke is laid further " +
+                 "ahead and catches you later.")]
+        [SerializeField, Range(0f, 60f)] float swimLeanDegrees = 20f;
+
+        [Tooltip("A stroke's hole is never laid further than this share of its reach (the swing drifts out a little each turn): " +
+                 "inside its reach it always catches.")]
+        [SerializeField, Range(0.3f, 1f)] float swimMirrorReachShare = 0.9f;
+
+        [Tooltip("SMOOTH (\"gradual slurping ... buttery\"): the hull's turn rate eases toward what the holes ask over this " +
+                 "many seconds - into a swing, from hole to hole on a stroke, and back to straight after the throw. 0 = the turn " +
+                 "starts and stops in one frame (before 2026-12-04). Longer is softer but lets the hull drift off the circle.")]
+        [SerializeField, Range(0f, 1f)] float swingEaseSeconds = 0.2f;
+
+        [Tooltip("How hard a hull the ease has let drift outside the circle is pulled back onto it (StoatSlingMath.HoldCircle): " +
+                 "1 + this x the drift / 90 deg. 0 = not at all.")]
+        [SerializeField, Range(0f, 6f)] float swingHoldGain = 3f;
+
+        [Header("Lone turn and paired warp (Yash, 2026-12-05)")]
+        [Tooltip("ONE trigger (no partner inside pairWindowSeconds) lays ONE hole this far ahead of the hull, world units, " +
+                 "laid at once. You curl round it and come out TURNED: a gravity-assist turn, not a straight boost. The pair's " +
+                 "holes use swingAhead / swingSide.")]
+        [SerializeField, Range(0f, 300f)] float loneAhead = 100f;
+
+        [Tooltip("How far to the pressed side the lone hole is laid, world units: the radius of the turn round it.")]
+        [SerializeField, Range(5f, 150f)] float loneSide = 20f;
+
+        [Tooltip("THE PAIR: the second trigger pressed within this many seconds of the first (the first still held) turns the " +
+                 "first trigger's lone hole into the pair: both holes are laid swingAhead ahead and swingSide aside, and you " +
+                 "shoot straight between them, the warp. Later, it is a lone hole or a stroke. 0 = no pair from a press.")]
+        [SerializeField, Range(0f, 1f)] float pairWindowSeconds = 0.1f;
+
+        [Tooltip("SPAWN RATE: the least time between two holes, seconds. CHARGE shortens it (a faster spawn rate): this at rest, " +
+                 "Max at Charge level 10. A press inside it lays nothing. The pair's second hole never waits.")]
+        [SerializeField] ElementalFloat swingLayCooldown = ElementalFloat.Multiplier(0.3f, 0.1f, Element.Charge, 0.05f);
 
         [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
         [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
@@ -216,6 +260,12 @@ namespace CosmicShore.ScriptableObjects
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
         public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
         public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
+        public float LoneAhead => Mathf.Clamp(loneAhead, 0f, 300f);
+        public float LoneSide => Mathf.Clamp(loneSide, 5f, 150f);
+        public float PairWindowSeconds => Mathf.Clamp01(pairWindowSeconds);
+        public ElementalFloat SwingLayCooldown => swingLayCooldown;
+        /// <summary>The least time between two holes now (Charge's replicated level, so every peer agrees), seconds.</summary>
+        public float LayCooldownSeconds(IVesselStatus status) => Mathf.Max(0f, swingLayCooldown.EvaluateReplicated(status));
         public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
         public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
         public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);
@@ -230,6 +280,11 @@ namespace CosmicShore.ScriptableObjects
         public float PairFullBalance => Mathf.Clamp(pairFullBalance, 0.05f, 1f);
         public float PairPresenceReach => Mathf.Clamp(pairPresenceReach, 1f, 4f);
         public float PairTriggerMargin => Mathf.Clamp(pairTriggerMargin, 0f, 0.6f);
+        public StoatSlingMath.SwimRule SwimRule => swimRule;
+        public float SwimLeanDegrees => Mathf.Clamp(swimLeanDegrees, 0f, 60f);
+        public float SwimMirrorReachShare => Mathf.Clamp(swimMirrorReachShare, 0.3f, 1f);
+        public float SwingEaseSeconds => Mathf.Clamp(swingEaseSeconds, 0f, 1f);
+        public float SwingHoldGain => Mathf.Clamp(swingHoldGain, 0f, 6f);
         public bool AiWarpPressesPair => aiWarpPressesPair;
         public float SwingKickShare => Mathf.Clamp01(swingKickShare);
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
@@ -272,6 +327,9 @@ namespace CosmicShore.ScriptableObjects
             FullBalance = PairFullBalance,
             PresenceReach = PairPresenceReach,
             PairMargin = PairTriggerMargin,
+            EaseSeconds = SwingEaseSeconds,
+            HoldGain = SwingHoldGain,
+            Rule = SwimRule,
         };
 
         /// <summary>Whether a swing's trail is laid shielded right now (Mass 5, the replicated unlock bit).</summary>
