@@ -53,6 +53,7 @@ def build(ctx):
                       "when": "When"},
                 lens="effort-hours", color="#f7c948",
                 src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/"])
+    v.get("time")["url"] = H.EXPLORER
     data = H.load(ctx)
     if not data:
         v.get("time")["d"] = H.MISSING

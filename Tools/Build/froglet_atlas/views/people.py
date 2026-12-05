@@ -47,6 +47,7 @@ def build(ctx):
                       "by": "By", "reviewed": "Reviewed", "reviewedBy": "Reviewed by", "prs": "Pull requests"},
                 lens="effort-hours", color="#4fc1c6",
                 src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/TEAM.json"])
+    v.get("people")["url"] = H.EXPLORER
     data = H.load(ctx)
     if not data:
         v.get("people")["d"] = H.MISSING

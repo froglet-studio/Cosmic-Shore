@@ -45,6 +45,8 @@ def load(ctx) -> dict | None:
     return res
 
 
+EXPLORER = "https://claude.ai/artifact/1CvE4jSHj3fmPBu3MaJXgK"  # the History Atlas explorer page
+
 MISSING = ("No history yet. On a full clone run `python3 Tools/Build/history_atlas_github.py fetch` (PRs and reviews, "
            "needs gh or GITHUB_TOKEN) and `python3 Tools/Build/history_atlas.py build`, then build the atlas again. "
            "A shallow clone holds no history.")
