@@ -1,0 +1,71 @@
+{
+    "scene": "MinigameIceShelf",
+    "timestamp": "2026-12-05 12:21:56",
+    "label": "",
+    "secondsSinceSceneLoad": 108.1661376953125,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 11,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Glasshouse Cell Config 2",
+            "spawnProfile": "Glasshouse Spawn Profile 2",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 34618.2734375,
+            "liveEnvironmentVolume": 31711.349609375,
+            "livePrismCount": 1139,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 101286.0,
+            "frenzyEnterVolume": 1446943.0,
+            "frenzyExitVolume": 1229902.0,
+            "frenzyEnterCount": 8571,
+            "frenzyExitCount": 7285,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Ruby",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.399999976158142,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 11,
+            "flora": [
+                {
+                    "config": "Glasshouse I2 Cactus Flora Config Data",
+                    "prefab": "CactiFlora",
+                    "live": 0,
+                    "initialBatch": 0,
+                    "seedFloor": 0,
+                    "cap": 30,
+                    "atCap": false,
+                    "spawnProbability": 0.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Glasshouse I2 Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 11,
+                    "initialBatch": 9,
+                    "cap": 13,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": [
+        "Cell 0: the spawner runs and planting is on, yet no plant is alive. Look in the console for an exception from a flora spawn."
+    ]
+}
