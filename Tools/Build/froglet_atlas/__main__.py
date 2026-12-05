@@ -160,6 +160,16 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
         for id in v.records:
             if not id.startswith("bucket:"):
                 owner.setdefault(id, []).append(v.id)
+    # an `x` twin (GM:Joust for G:Joust) resolves to the view of the record that names it, unless something holds it
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            for x in r.get("x", []):
+                if x not in owner and not x.startswith(CODE_PREFIXES):
+                    owner.setdefault("~" + x, []).append(v.id)
+    for k in [k for k in owner if k.startswith("~")]:
+        owner.setdefault(k[1:], owner.pop(k))
     byid = {v.id: v for v in views}
     unresolved = 0
     for v in views:
