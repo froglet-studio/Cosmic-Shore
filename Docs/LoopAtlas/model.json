@@ -1183,6 +1183,11 @@
     },
     {
      "on": "n",
+     "q": "Since 2026-12-05 every peer decides on its own whether a Stoat press is a lone turn, a pair or a stroke, from the replicated presses and a 0.1 s window, so a press that lands on the window's edge can lay different holes on different machines. STOAT.md calls it untested in multiplayer, and the ripple a hole throws strips petals.",
+     "fill": "Let the owner decide lone, pair or stroke and replicate that outcome with the press, so every machine lays the same holes; add the case to the automatic players' networked match."
+    },
+    {
+     "on": "n",
      "q": "Nothing measures a whole networked match without four people. Since 2026-12-01 the automatic players can play one to its own end on two teams and record its length, scores, frame rate and UGS totals, but no arena card is run that way yet.",
      "fill": "Run the automatic players (-csMpLaunch with -csMpPlay, mp_auto.py run --teams) on each arena card in each dev build, and read match length, a winner and 429s per match against this loop's target. Source: commits c1bc611a1, cbc18eb10, 1b1d54702 (Tools/Build/mp_auto.py)."
     }
@@ -2789,6 +2794,13 @@
     "first": 2,
     "expect": "In the Lesson a new pilot takes one crystal and sees the flower step and the verb grow."
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Since 2026-12-05 Charge on the Stoat sets two things: the ripple's reach and how fast holes can be laid (0.3 s between holes at rest, 0.1 s at level 10; 768418174). The Stoat's own design call says Charge is always anti-vessel and anti-fauna (STOAT_DIPOLE.md 1c), and the spawn rate is a movement lever, so one petal now buys a fight verb and a flight verb.",
+     "fill": "Either name the spawn rate as part of the Ripple (more holes, more ripples, so it stays anti-vessel and the element map says so), or move it to Space, which already owns where the swing starts."
+    }
+   ],
    "src": [
     "Docs/ELEMENTAL_ECONOMY.md sections 1 and 3",
     "Docs/claude/VESSEL_HUD_AND_ELEMENTS.md"
@@ -9194,7 +9206,7 @@
      "ability": "Ripple",
      "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
      "trigger": "Passive - when your hole collapses",
-     "scales": "More Charge makes the ripple reach further.",
+     "scales": "More Charge makes the ripple reach further and lays holes faster: 0.3 s between holes at rest, 0.1 s at level 10 (2026-12-05).",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "passive",
      "t": [
@@ -9216,10 +9228,10 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "Press and a small black hole is laid ahead on the side you pressed. Fly past beside it and it swings your heading round toward itself, as far as your stick asks, then lets you go on that heading with the swing's speed. Nothing is drawn for it.",
-     "trigger": "Press, fly past the hole; release mid-swing to leave at once",
+     "does": "One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side, so left, right, left, right swims you on. The reticle draws the pair as one lattice.",
+     "trigger": "Press one trigger to turn, both to warp straight, the other mid-swing to stroke",
      "scales": "More Space starts the swing from further out.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
      "arch": "hold_release",
      "t": [
       2,
@@ -9271,11 +9283,11 @@
       5,
       15
      ],
-     "is": "Lay it, swing round it, leave fast, and the collapse hits everyone near.",
+     "is": "Lay the pair, warp between it, leave fast, and the collapse hits everyone near.",
      "chain": [
       [
        "Space",
-       "Lay a hole ahead and fly past it"
+       "Press both triggers and warp between the pair"
       ],
       [
        "Time",
@@ -9327,6 +9339,61 @@
       ],
       "done": "A swing's throw threads the next gate.",
       "sight": "NEEDLE"
+     }
+    },
+    {
+     "in": "x",
+     "name": "The swim",
+     "t": [
+      4,
+      20
+     ],
+     "src": "Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md section 1",
+     "is": "Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.",
+     "chain": [
+      [
+       "Space",
+       "Turn round one hole, then press the other trigger mid-swing"
+      ],
+      [
+       "Time",
+       "Each stroke keeps the warp going (Chain carries the speed)"
+      ],
+      [
+       "Charge",
+       "Every old hole collapses behind you: a ripple per stroke"
+      ]
+     ],
+     "drivers": [
+      "joy",
+      "mastery",
+      "rival"
+     ],
+     "feel": "Swimming through space-time with both hands.",
+     "gene": {
+      "genome": "Space",
+      "cue": [
+       "rival_near",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "strokeAngle",
+        "turn into a swing at which the AI strokes",
+        30,
+        150,
+        "deg"
+       ],
+       [
+        "weave",
+        "how far the strokes lean toward rivals rather than the line",
+        0,
+        1,
+        "fraction"
+       ]
+      ],
+      "done": "Three strokes in a row, and at least one ripple strips a rival.",
+      "sight": "BANDIT"
      }
     },
     {
