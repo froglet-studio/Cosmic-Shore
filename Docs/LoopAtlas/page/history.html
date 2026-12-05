@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's own ledger of who built what, clinical and exact; numbers are estimates and say so.
+   IDEA: a sonar chart of the HyperSea: the repository as a sea floor you sound and zoom into, any lens.
+   PICTURE: the zoomable treemap of effort (tiles = hours) beside the weekly effort river, both live to filters.
+   COLOUR and TYPE: Froglet Deep Sea tokens (Docs/UI/froglet.css), Shore at day; Aldrich + Chakra Petch;
+   people take the validated categorical order, in fixed order by total effort.
+   LAYOUT: title band with headline figures; filter row; map left, card right; river under; tabs for matrix, people. */
+:root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--sf:#111536;--sf2:#222645;--line:#2c3366;--ink:#E6E9FF;--soft:#8f95c4;--off:#5C5F70;
+ --cta:#99FF80;--ctl:#00D4FF;--jade:#0EC0B6;--commit:#A600FF;--gold:#FFA700;--danger:#FF4B3A;
+ --p1:#338ced;--p2:#e76624;--p3:#00a888;--p4:#d28e05;--p5:#e24d8b;--p6:#0aac23;--p7:#9887ef;--p8:#eb6263;--px:#5C5F70;
+ --m0:#338ced;--m1:#00a888;--m2:#9887ef;--m4:#d28e05}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--sf:#FFFFFF;--sf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;
+ --cta:#487C1F;--ctl:#007D73;--jade:#007D73;--commit:#893BFF;
+ --p1:#257de0;--p2:#f47230;--p3:#00b894;--p4:#f2a600;--p5:#ee7fac;--p6:#008a17;--p7:#6a4ce2;--p8:#ec4647;--px:#a3a8c4;
+ --m0:#257de0;--m1:#00b894;--m2:#6a4ce2;--m4:#f2a600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Chakra Petch','Aldrich',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Aldrich','Chakra Petch',sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.05;text-wrap:balance}
+h2{font-size:20px}
+a{color:var(--ctl)}
+button,select,input{font:inherit;color:inherit}
+.band{padding:20px max(3vw,14px)}
+header.band{padding-top:14px;background:linear-gradient(180deg,var(--deep),var(--bg));border-bottom:1px solid var(--line);padding-bottom:14px}
+.sub{color:var(--soft);max-width:80ch;margin:6px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:10px}
+.fig1 b{display:block;font:400 clamp(22px,3vw,30px)/1.1 'Aldrich',sans-serif;font-variant-numeric:tabular-nums}
+.fig1 span{color:var(--soft);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,14px);background:var(--sf);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.ctrl label{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center}
+select,.chip,.tab{background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+select:focus-visible,.chip:focus-visible,.tab:focus-visible,button:focus-visible{outline:2px solid var(--ctl);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab[aria-selected=true]{background:var(--ctl);color:var(--deep);border-color:var(--ctl)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px max(3vw,14px)}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;margin-bottom:8px}
+.crumbs button{background:none;border:0;color:var(--ctl);cursor:pointer;padding:4px 6px;border-radius:6px}
+.crumbs button:last-child{color:var(--ink);cursor:default}
+.crumbs i{color:var(--off);font-style:normal}
+.map{position:relative;height:min(62vh,640px);min-height:340px;border-radius:8px;overflow:hidden;background:var(--deep)}
+.map .t{position:absolute;border:2px solid var(--deep);border-radius:6px;overflow:hidden;cursor:pointer;padding:5px 7px;color:#fff;transition:filter .15s}
+.map .t:hover{filter:brightness(1.18)}
+.map .t b{display:block;font:600 13px/1.2 'Chakra Petch',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008}
+.map .t span{font-size:12px;opacity:.9;text-shadow:0 1px 2px #0008;white-space:nowrap}
+.map .leaf{cursor:default}
+.map .mix{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;gap:1px;background:#0006}
+.map .mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin-top:8px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.river{position:relative;height:190px;margin-top:6px}
+.river svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:fixed;pointer-events:none;background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;z-index:20;max-width:320px;display:none;box-shadow:0 6px 24px #0006}
+.card h2{margin-bottom:4px;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin:8px 0}
+.kv dt{color:var(--soft)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:5px;margin:6px 0 12px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:8px;align-items:center;font-size:13px}
+.bar .tr{height:10px;background:var(--sf2);border-radius:4px;overflow:hidden;display:flex;gap:2px}
+.bar .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h3{font-size:14px;color:var(--soft);margin:10px 0 4px}
+.list{font-size:13px;display:grid;gap:4px;max-height:260px;overflow:auto}
+.list a{text-decoration:none}.list a:hover{text-decoration:underline}
+.list div{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+.list small{color:var(--soft);white-space:nowrap}
+.matrix{overflow:auto;max-height:70vh}
+.matrix table{border-collapse:separate;border-spacing:2px;font-size:12px}
+.matrix th{font-weight:500;color:var(--soft);text-align:left;white-space:nowrap;padding:2px 6px}
+.matrix thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;vertical-align:bottom}
+.matrix td{width:34px;height:26px;text-align:center;border-radius:4px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pc{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.pc h2{display:flex;gap:8px;align-items:center}
+.pc p{margin:4px 0;color:var(--soft);font-size:13px}
+.pc svg{width:100%;height:46px;display:block}
+.note{color:var(--soft);font-size:13px;max-width:90ch}
+details{margin-top:8px}summary{cursor:pointer;color:var(--soft)}
+.load{padding:60px 20px;text-align:center;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.map .t{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1 id="title">Who built Cosmic Shore, and where the hours went</h1>
+  <p class="sub" id="sub">Every commit, review and merge since April 2022, sorted by who drove it and what it touched. Zoom into any tile; switch the lens to slice the same hours by kind of work, swim lane, loop, person, owned area or month.</p>
+  <div class="figs" id="figs"></div>
+</header>
+<div class="ctrl" role="toolbar" aria-label="Filters">
+  <label>Lens <select id="lens"></select></label>
+  <label>Size <select id="measure"><option value="h">Hours</option><option value="c">Commits</option><option value="l">Lines changed</option></select></label>
+  <label>Colour <select id="colour"><option value="who">Top person</option><option value="recent">Last active</option><option value="agent">Agent share</option></select></label>
+  <span id="modes"></span>
+  <label>People <select id="who"><option value="">Everyone</option></select></label>
+  <span id="range" class="chip" hidden></span>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="map" aria-selected="true">Map</button>
+    <button class="tab" role="tab" data-v="matrix" aria-selected="false">Who × where</button>
+    <button class="tab" role="tab" data-v="people" aria-selected="false">People</button>
+  </div>
+</div>
+<div id="loading" class="load">Loading the history…</div>
+<main id="vMap" hidden>
+  <section class="panel">
+    <div class="crumbs" id="crumbs"></div>
+    <div class="map" id="map" aria-label="Effort map"></div>
+    <div class="legend" id="legend"></div>
+    <h3>Effort per week <small id="riverNote" style="font-weight:400"></small></h3>
+    <div class="river" id="river"></div>
+    <p class="note">Drag across the weeks to filter every view to those dates; click once to clear. The strip along each tile's foot is its split by person.</p>
+  </section>
+  <aside class="panel card" id="card"></aside>
+</main>
+<section id="vMatrix" class="band" hidden>
+  <h2 id="mxTitle">Who works where</h2>
+  <p class="note">Hours per person in each part of the current lens and zoom level. Click a cell to zoom there and filter to that person.</p>
+  <div class="panel matrix" id="matrix"></div>
+</section>
+<section id="vPeople" class="band" hidden>
+  <div class="ppl" id="ppl"></div>
+</section>
+<section class="band">
+  <details><summary>How these numbers are made, and how far to trust them</summary>
+  <div class="note" id="method"></div></details>
+</section>
+<div class="tip" id="tip"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtH=h=>h>=100?Math.round(h).toLocaleString()+' h':h>=10?h.toFixed(0)+' h':h.toFixed(1)+' h';
+const fmtN=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString();
+const MODES=['Own','Paired','Agent','Merge','Review'];
+const MODECOL=['var(--m0)','var(--m1)','var(--m2)','var(--px)','var(--m4)'];
+const PCOL=['--p1','--p2','--p3','--p4','--p5','--p6','--p7','--p8'];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let H,F; // history.json, facts
+let R; // unified rows
+const S={lens:'repo',measure:'h',colour:'who',modes:[1,1,1,0,1],who:'',t0:0,t1:Infinity,focus:[],view:'map'};
+
+async function getJSON(url){
+  const r=await fetch(url); if(!r.ok) throw new Error(url+': '+r.status);
+  if(url.endsWith('.gz.txt')){
+    const b64=await r.text(); const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    const ds=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(ds).text());
+  }
+  return r.json();
+}
+
+function prep(){
+  const C=F.commit,T=F.touch,Rv=F.review;
+  const n=T.c.length; let extra=0;
+  const prf=F.prFiles;
+  for(let i=0;i<Rv.who.length;i++){const fs=prf[Rv.pr[i]]; if(fs&&Rv.h[i]>0) extra+=fs.length;}
+  const N=n+extra;
+  R={t:new Float64Array(N),who:new Int16Array(N),mode:new Int8Array(N),f:new Int32Array(N),h:new Float32Array(N),l:new Float32Array(N),c:new Int32Array(N),n:N};
+  for(let i=0;i<n;i++){const c=T.c[i];R.t[i]=C.t[c];R.who[i]=C.who[c];R.mode[i]=C.mode[c];R.f[i]=T.f[i];R.h[i]=T.h[i];
+    R.l[i]=(T.a[i]>0?T.a[i]:0)+(T.d[i]>0?T.d[i]:0);R.c[i]=c;}
+  let k=n;
+  for(let i=0;i<Rv.who.length;i++){const fs=prf[Rv.pr[i]];if(!fs||!(Rv.h[i]>0))continue;
+    let tot=0;for(const x of fs)tot+=x[1];
+    for(const [fi,w] of fs){R.t[k]=Rv.t[i];R.who[k]=Rv.who[i];R.mode[k]=4;R.f[k]=fi;R.h[k]=Rv.h[i]*w/tot;R.l[k]=0;R.c[k]=-1;k++;}}
+  // folder tree
+  const D=F.dirs, nf=F.file.n.length;
+  const node={name:[''],parent:[-1],depth:[0],kids:[new Map()],file:[-1]};
+  const add=(par,name,file)=>{let id=node.kids[par].get(name);if(id===undefined){id=node.name.length;node.name.push(name);node.parent.push(par);node.depth.push(node.depth[par]+1);node.kids.push(new Map());node.file.push(file);node.kids[par].set(name,id);}return id;};
+  const dirNode=new Int32Array(D.length);
+  D.forEach((d,i)=>{let p=0;if(d)for(const seg of d.split('/'))p=add(p,seg,-1);dirNode[i]=p;});
+  const leaf=new Int32Array(nf);
+  for(let f=0;f<nf;f++) leaf[f]=add(dirNode[F.file.d[f]],F.file.n[f],f);
+  F.tree=node;F.leaf=leaf;
+  F.path=f=>(D[F.file.d[f]]?D[F.file.d[f]]+'/':'')+F.file.n[f];
+  // person order: by total effort, fixed
+  const tot=new Float64Array(F.persons.length);for(let i=0;i<R.n;i++)if(R.who[i]>=0)tot[R.who[i]]+=R.h[i];
+  F.porder=[...F.persons.keys()].sort((a,b)=>tot[b]-tot[a]);
+  F.pcol=new Array(F.persons.length).fill('var(--px)');
+  let s=0;for(const p of F.porder){if(F.persons[p]==='unattributed')continue;if(s<8)F.pcol[p]=`var(${PCOL[s++]})`;}
+  F.ptot=tot;
+  F.kindLabel=Object.fromEntries(Object.entries(H.kinds).map(([k,v])=>[k,v.label]));
+  F.kindCol=Object.fromEntries(Object.entries(H.kinds).map(([k,v])=>[k,v.color]));
+  F.loopName=Object.fromEntries(F.loops.map((l,i)=>[i,F.loopNames[i]]));
+  F.areaName=Object.fromEntries(Object.entries(H.areas).map(([k,v])=>[k,v.name||k]));
+}
+
+// ---- lenses: a list of levels; a level is cat (key per row) or path (folder descent)
+const ym=t=>{const d=new Date(t*1000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')};
+const LENSES={
+  repo:{name:'Repository',levels:[{type:'path'}]},
+  kind:{name:'Kind of work',levels:[{type:'cat',label:'Kind',key:i=>[F.kinds[F.file.k[R.f[i]]]],name:k=>F.kindLabel[k]||k,col:k=>F.kindCol[k]},{type:'path'}]},
+  lanes:{name:'Swim lanes',levels:[
+    {type:'cat',label:'Lane kind',key:i=>{const l=F.file.ln[R.f[i]];return l.length?[...new Set(l.map(x=>F.laneKinds[x]))]:['(no lane)']},name:k=>({vessel:'Vessels',game:'Games',shell:'App shell',system:'Systems'})[k]||k},
+    {type:'cat',label:'Lane',key:i=>{const l=F.file.ln[R.f[i]];return l.length?l.map(x=>F.lanes[x]):['(no lane)']},name:k=>{const j=F.lanes.indexOf(k);return j>=0?F.laneNames[j]:k},filterPrev:true},
+    {type:'path'}]},
+  loops:{name:'Loops',levels:[{type:'cat',label:'Loop',key:i=>{const l=F.file.lp[R.f[i]];return l.length?l.map(x=>F.loops[x]):['(no loop)']},name:k=>{const j=F.loops.indexOf(k);return j>=0?F.loopNames[j]:k}},{type:'path'}]},
+  people:{name:'People',levels:[{type:'cat',label:'Person',key:i=>[R.who[i]>=0?F.persons[R.who[i]]:'unattributed'],name:k=>k,col:k=>F.pcol[F.persons.indexOf(k)]},
+    {type:'cat',label:'Kind',key:i=>[F.kinds[F.file.k[R.f[i]]]],name:k=>F.kindLabel[k]||k,col:k=>F.kindCol[k]},{type:'path'}]},
+  areas:{name:'Owned areas',levels:[{type:'cat',label:'Area',key:i=>{const a=F.file.ar[R.f[i]];return a.length?a.map(x=>F.areas[x]):['(no owned area)']},name:k=>F.areaName[k]||k},{type:'path'}]},
+  time:{name:'Time',levels:[{type:'cat',label:'Year',key:i=>[ym(R.t[i]).slice(0,4)],name:k=>k,sort:'key'},
+    {type:'cat',label:'Month',key:i=>[ym(R.t[i])],name:k=>k,sort:'key'},
+    {type:'cat',label:'Person',key:i=>[R.who[i]>=0?F.persons[R.who[i]]:'unattributed'],name:k=>k,col:k=>F.pcol[F.persons.indexOf(k)]},{type:'path'}]},
+};
+
+function passes(i){
+  if(!S.modes[R.mode[i]])return false;
+  const t=R.t[i];if(t<S.t0||t>S.t1)return false;
+  if(S.who!==''&&R.who[i]!==+S.who)return false;
+  return true;
+}
+// focus: list of {lv, key} for cat levels, and {lv, node} for path
+function levelState(){
+  const L=LENSES[S.lens].levels;let li=0,pathNode=0;
+  for(const f of S.focus){ if(L[f.lv].type==='path') pathNode=f.node; li=f.lv+(L[f.lv].type==='path'?0:1); }
+  if(S.focus.length&&L[S.focus[S.focus.length-1].lv].type==='path') li=L.length-1;
+  return {L,li,pathNode};
+}
+function inFocus(i,L){
+  for(const f of S.focus){const lv=L[f.lv];
+    if(lv.type==='cat'){ if(!lv.key(i).includes(f.key)) return false; }
+    else { // path: leaf must be under node
+      let n=F.leaf[R.f[i]];const d=F.tree.depth[f.node];
+      while(F.tree.depth[n]>d) n=F.tree.parent[n]; if(n!==f.node) return false; }
+  }
+  return true;
+}
+function childKey(i,lv,pathNode){
+  if(lv.type==='cat') return lv.key(i);
+  let n=F.leaf[R.f[i]];const d=F.tree.depth[pathNode]+1;
+  if(F.tree.depth[n]<d) return [n];
+  while(F.tree.depth[n]>d) n=F.tree.parent[n];
+  return [n];
+}
+function aggregate(){
+  const {L,li,pathNode}=levelState(), lv=L[li];
+  const groups=new Map(); const tot={h:0,c:new Set(),l:0,by:new Float64Array(F.persons.length),mode:new Float64Array(5),kind:{},last:0,first:Infinity,agent:0,weeks:new Map(),commits:new Map(),prs:new Map()};
+  for(let i=0;i<R.n;i++){
+    if(!passes(i)||!inFocus(i,L))continue;
+    const keys=childKey(i,lv,pathNode), share=1/keys.length, h=R.h[i]*share;
+    tot.h+=h;tot.l+=R.l[i]*share;if(R.c[i]>=0)tot.c.add(R.c[i]);
+    if(R.who[i]>=0)tot.by[R.who[i]]+=h;tot.mode[R.mode[i]]+=h;
+    const kk=F.kinds[F.file.k[R.f[i]]];tot.kind[kk]=(tot.kind[kk]||0)+h;
+    if(R.t[i]>tot.last)tot.last=R.t[i];if(R.t[i]<tot.first)tot.first=R.t[i];
+    if(R.mode[i]===2)tot.agent+=h;
+    const wk=Math.floor((R.t[i]-345600)/604800);let w=tot.weeks.get(wk);if(!w){w=new Float64Array(F.persons.length+1);tot.weeks.set(wk,w)}w[R.who[i]>=0?R.who[i]:F.persons.length]+=h;
+    if(R.c[i]>=0){tot.commits.set(R.c[i],(tot.commits.get(R.c[i])||0)+h);const pr=F.commit.pr[R.c[i]];if(pr)tot.prs.set(pr,(tot.prs.get(pr)||0)+h);}
+    for(const k of keys){let g=groups.get(k);if(!g){g={h:0,c:new Set(),l:0,by:new Map(),last:0,agent:0};groups.set(k,g)}
+      g.h+=h;g.l+=R.l[i]*share;if(R.c[i]>=0)g.c.add(R.c[i]);g.by.set(R.who[i],(g.by.get(R.who[i])||0)+h);if(R.t[i]>g.last)g.last=R.t[i];if(R.mode[i]===2)g.agent+=h;}
+  }
+  return {L,li,lv,pathNode,groups,tot};
+}
+function gName(lv,k){ if(lv.type==='cat') return lv.name(k); return F.tree.name[k]+(F.tree.file[k]<0&&F.tree.kids[k].size?'/':''); }
+function measure(g){return S.measure==='h'?g.h:S.measure==='c'?g.c.size:g.l}
+function topWho(g){let b=-2,bv=-1;for(const [p,v] of g.by)if(v>bv){bv=v;b=p}return b}
+
+// squarified treemap
+function squarify(items,x,y,w,h){
+  const out=[];const total=items.reduce((s,d)=>s+d.v,0);if(!total)return out;
+  let rest=items.slice(),X=x,Y=y,W=w,Hh=h;const scale=(W*Hh)/total;
+  while(rest.length){
+    const short=Math.min(W,Hh);let row=[],best=Infinity,i=0;
+    for(;i<rest.length;i++){const r=row.concat(rest[i]);const s=r.reduce((a,d)=>a+d.v*scale,0);
+      const mx=Math.max(...r.map(d=>d.v*scale)),mn=Math.min(...r.map(d=>d.v*scale));
+      const worst=Math.max(short*short*mx/(s*s),(s*s)/(short*short*mn));if(worst>best)break;best=worst;row=r;}
+    const s=row.reduce((a,d)=>a+d.v*scale,0),thick=s/short;let o=0;
+    for(const d of row){const len=d.v*scale/thick;
+      if(W>=Hh)out.push({...d,x:X,y:Y+o,w:thick,h:len});else out.push({...d,x:X+o,y:Y,w:len,h:thick});o+=len;}
+    if(W>=Hh){X+=thick;W-=thick}else{Y+=thick;Hh-=thick}
+    rest=rest.slice(row.length);
+  }
+  return out;
+}
+function mix(a,b,t){const pa=hex(a),pb=hex(b);return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(',')})`}
+function hex(c){c=c.replace('#','');return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16))}
+
+let lastAgg;
+function render(){
+  const A=aggregate();lastAgg=A;
+  renderFigs(A);renderCrumbs(A);
+  if(S.view==='map'){renderMap(A);renderRiver(A);renderCard(A);}
+  if(S.view==='matrix')renderMatrix(A);
+}
+function renderFigs(A){
+  const t=A.tot;
+  const items=[[fmtH(t.h-t.mode[2]),'attended hours'],[fmtH(t.mode[2]),'cloud agent hours'],[fmtN(t.c.size),'commits'],[fmtN(t.l),'lines changed'],
+    [String([...t.by].filter(v=>v>0.05).length),'people'],[t.first<Infinity?new Date(t.first*1000).toISOString().slice(0,10)+' → '+new Date(t.last*1000).toISOString().slice(0,10):'–','span']];
+  $('#figs').innerHTML=items.map(([b,s])=>`<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+function renderCrumbs(A){
+  const parts=[`<button data-i="-1">${esc(LENSES[S.lens].name)}</button>`];
+  S.focus.forEach((f,j)=>{const lv=A.L[f.lv];parts.push('<i>›</i>',`<button data-i="${j}">${esc(lv.type==='cat'?lv.name(f.key):F.tree.name[f.node])}</button>`)});
+  $('#crumbs').innerHTML=parts.join('');
+}
+function colourOf(A,k,g){
+  if(S.colour==='who'){ if(A.lv.col){const c=A.lv.col(k);if(c)return c;} const p=topWho(g);return p>=0?F.pcol[p]:'var(--px)'; }
+  if(S.colour==='recent'){const end=F.commit.t.reduce((a,b)=>a>b?a:b,0);const age=(end-g.last)/86400;const t=Math.max(0,Math.min(1,1-Math.log10(1+age)/3));return mix('#1b2350','#00D4FF',t)}
+  const sh=g.h?g.agent/g.h:0;return mix('#1b2350','#A600FF',sh);
+}
+function renderMap(A){
+  const el=$('#map');const W=el.clientWidth,Hh=el.clientHeight;
+  let items=[...A.groups].map(([k,g])=>({k,g,v:measure(g)})).filter(d=>d.v>0);
+  if(A.lv.sort==='key') items.sort((a,b)=>a.k<b.k?-1:1); else items.sort((a,b)=>b.v-a.v);
+  let shown=items.slice(0,80);if(items.length>80){const rest=items.slice(80);const g={h:0,c:new Set(),l:0,by:new Map(),last:0,agent:0};
+    for(const d of rest){g.h+=d.g.h;g.l+=d.g.l;d.g.c.forEach(x=>g.c.add(x));g.agent+=d.g.agent;g.last=Math.max(g.last,d.g.last)}
+    shown.push({k:'__other',g,v:measure(g),other:rest.length})}
+  if(A.lv.sort==='key'){} else shown.sort((a,b)=>b.v-a.v);
+  const rects=squarify(shown,0,0,W,Hh);
+  el.innerHTML=rects.map((r,j)=>{
+    const isLeaf=A.lv.type==='path'&&r.k!=='__other'&&F.tree.file[r.k]>=0;
+    const nm=r.other?`${r.other} more`:gName(A.lv,r.k);
+    const val=S.measure==='h'?fmtH(r.g.h):S.measure==='c'?fmtN(r.g.c.size)+' commits':fmtN(r.g.l)+' lines';
+    const big=r.w>60&&r.h>34;
+    return `<div class="t${isLeaf||r.other?' leaf':''}" data-j="${j}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${colourOf(A,r.k,r.g)}">${big?`<b>${esc(nm)}</b><span>${esc(val)}</span>`:''}${r.h>16&&r.w>24?mixStrip(r.g):''}</div>`}).join('');
+  el._rects=rects;
+  // legend
+  if(S.colour==='who'){
+    const ps=F.porder.filter(p=>F.pcol[p]!=='var(--px)').slice(0,8);
+    $('#legend').innerHTML=(A.lv.col&&S.lens!=='people'&&!(S.lens==='time'&&A.li===2)?'Coloured by '+esc(A.lv.label.toLowerCase())+'. ':'')+ps.map(p=>`<span><i class="dot" style="background:${F.pcol[p]}"></i>${esc(F.persons[p])}</span>`).join('')+`<span><i class="dot" style="background:var(--px)"></i>Everyone else</span>`;
+  } else if(S.colour==='recent') $('#legend').innerHTML='<span>Last active: <i class="dot" style="background:#1b2350"></i> years ago … <i class="dot" style="background:#00D4FF"></i> this week</span>';
+  else $('#legend').innerHTML='<span>Share of hours by cloud agent sessions: <i class="dot" style="background:#1b2350"></i> none … <i class="dot" style="background:#A600FF"></i> all</span>';
+}
+function mixStrip(g){const tot=g.h||1;const ps=[...g.by].filter(([,v])=>v/tot>0.03).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return `<span class="mix">${ps.map(([p,v])=>`<i style="width:${(100*v/tot).toFixed(1)}%;background:${p>=0?F.pcol[p]:'var(--px)'}"></i>`).join('')}</span>`}
+function renderRiver(A){
+  const el=$('#river');const W=el.clientWidth,Hh=el.clientHeight;
+  const wks=[...A.tot.weeks.keys()].sort((a,b)=>a-b);
+  if(!wks.length){el.innerHTML='';return}
+  const w0=Math.floor((F.commit.t[0]-345600)/604800), w1=Math.floor((Math.max(...F.commit.t)-345600)/604800);
+  const n=w1-w0+1;const top=F.porder.filter(p=>F.pcol[p]!=='var(--px)').slice(0,8);
+  const series=top.concat(['x']);const vals=series.map(()=>new Float64Array(n));
+  for(const [wk,arr] of A.tot.weeks){const j=wk-w0;if(j<0||j>=n)continue;let other=0;arr.forEach((v,p)=>{const si=top.indexOf(p);if(si>=0)vals[si][j]+=v;else other+=v});vals[series.length-1][j]+=other;}
+  const stack=new Float64Array(n);let mx=0;const tops=[];
+  for(let s=0;s<series.length;s++){const t=new Float64Array(n);for(let j=0;j<n;j++){stack[j]+=vals[s][j];t[j]=stack[j];if(stack[j]>mx)mx=stack[j]}tops.push(t)}
+  const pad=24,x=j=>pad+j*(W-pad-4)/(n-1||1),y=v=>Hh-18-(v/mx)*(Hh-26);
+  let paths='';
+  for(let s=series.length-1;s>=0;s--){const t=tops[s],b=s?tops[s-1]:new Float64Array(n);
+    let d=`M${x(0)},${y(t[0])}`;for(let j=1;j<n;j++)d+=`L${x(j)},${y(t[j])}`;for(let j=n-1;j>=0;j--)d+=`L${x(j)},${y(b[j])}`;
+    paths+=`<path d="${d}Z" fill="${series[s]==='x'?'var(--px)':F.pcol[series[s]]}" opacity=".9"/>`;}
+  const yrs=[];for(let j=0;j<n;j++){const d=new Date((( w0+j)*604800+345600)*1000);if(d.getUTCMonth()===0&&d.getUTCDate()<=7)yrs.push([j,d.getUTCFullYear()])}
+  const sel=S.t1<Infinity?`<rect x="${x((S.t0-345600)/604800-w0)}" y="0" width="${Math.max(2,x((S.t1-345600)/604800-w0)-x((S.t0-345600)/604800-w0))}" height="${Hh-18}" fill="var(--ctl)" opacity=".15"/>`:'';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}">${sel}${paths}<line x1="${pad}" x2="${W}" y1="${Hh-18}" y2="${Hh-18}" stroke="var(--line)"/>${yrs.map(([j,yr])=>`<text x="${x(j)}" y="${Hh-4}" fill="var(--soft)" font-size="11">${yr}</text>`).join('')}<text x="2" y="10" fill="var(--soft)" font-size="11">${fmtH(mx)}</text><rect id="rv" x="0" y="0" width="${W}" height="${Hh}" fill="transparent"/></svg>`;
+  el._geo={w0,n,x,pad,W,vals,series};
+  $('#riverNote').textContent=S.t1<Infinity?`(filtered ${new Date(S.t0*1000).toISOString().slice(0,10)} to ${new Date(S.t1*1000).toISOString().slice(0,10)})`:'';
+}
+function bars(rows,max){return `<div class="bars">${rows.map(r=>`<div class="bar"><span class="nm" title="${esc(r.n)}">${esc(r.n)}</span><span class="tr"><i style="width:${(100*r.v/max).toFixed(1)}%;background:${r.c}"></i></span><em>${esc(r.t)}</em></div>`).join('')}</div>`}
+function renderCard(A){
+  const t=A.tot;const f=S.focus[S.focus.length-1];
+  let title=LENSES[S.lens].name+(S.focus.length?'':' (everything)');let path='';
+  if(f){const lv=A.L[f.lv];title=lv.type==='cat'?lv.name(f.key):F.tree.name[f.node];
+    if(lv.type==='path'){let n=f.node,segs=[];while(n>0){segs.unshift(F.tree.name[n]);n=F.tree.parent[n]}path=segs.join('/')}}
+  const ppl=[...t.by.entries()].filter(([,v])=>v>0.01).sort((a,b)=>b[1]-a[1]);
+  const half=t.h/2;let acc=0,bf=0;for(const [,v] of ppl){acc+=v;bf++;if(acc>=half)break}
+  const pmax=ppl.length?ppl[0][1]:1;
+  const kinds=Object.entries(t.kind).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const cm=[...t.commits].sort((a,b)=>b[1]-a[1]).slice(0,40);
+  const prs=[...t.prs].sort((a,b)=>b[1]-a[1]).slice(0,25);const prBy=Object.fromEntries(H.prs.map(p=>[p.n,p]));
+  const gh='https://github.com/froglet-studio/cosmic-shore/';
+  const modeRows=[0,1,2,4].map(m=>({n:MODES[m],v:t.mode[m],c:MODECOL[m],t:fmtH(t.mode[m])})).filter(r=>r.v>0);
+  const mm=Math.max(...modeRows.map(r=>r.v),1);
+  $('#card').innerHTML=`<h2>${esc(title)}</h2>${path?`<div class="note">${esc(path)}</div>`:''}
+  <dl class="kv"><dt>Effort</dt><dd>${fmtH(t.h)}</dd><dt>Commits</dt><dd>${t.c.size.toLocaleString()}</dd><dt>Lines changed</dt><dd>${fmtN(t.l)}</dd>
+  <dt>People</dt><dd>${ppl.length}</dd><dt>Bus factor</dt><dd title="fewest people holding half the hours">${bf||'–'}</dd>
+  <dt>First / last</dt><dd>${t.first<Infinity?new Date(t.first*1000).toISOString().slice(0,10)+' / '+new Date(t.last*1000).toISOString().slice(0,10):'–'}</dd></dl>
+  <h3>Who did it</h3>${bars(ppl.slice(0,10).map(([p,v])=>({n:F.persons[p],v,c:F.pcol[p],t:fmtH(v)})),pmax)}
+  <h3>How</h3>${bars(modeRows,mm)}
+  <h3>Kind of work</h3>${bars(kinds.map(([k,v])=>({n:F.kindLabel[k]||k,v,c:F.kindCol[k]||'var(--px)',t:fmtH(v)})),kinds.length?kinds[0][1]:1)}
+  ${prs.length?`<h3>Pull requests (by hours here)</h3><div class="list">${prs.map(([n,h])=>{const p=prBy[n]||{};return `<div><a href="${gh}pull/${n}">#${n}</a><span>${esc((p.title||'').slice(0,80))}</span><small>${fmtH(h)}</small></div>`}).join('')}</div>`:''}
+  <h3>Commits (by hours here)</h3><div class="list">${cm.map(([c,h])=>{const p=F.commit.who[c];return `<div><a href="${gh}commit/${F.commit.sha[c]}">${F.commit.sha[c].slice(0,7)}</a><span title="${esc(F.commit.s[c])}">${esc(F.commit.s[c].slice(0,70))} <small>${esc(p>=0?F.persons[p]:'?')}, ${new Date(F.commit.t[c]*1000).toISOString().slice(0,10)}</small></span><small>${fmtH(h)}</small></div>`}).join('')}</div>`;
+}
+function renderMatrix(A){
+  const groups=[...A.groups].map(([k,g])=>({k,g})).sort((a,b)=>b.g.h-a.g.h).slice(0,24);
+  const ppl=F.porder.filter(p=>A.tot.by[p]>0.05).slice(0,16);
+  let mx=0;for(const d of groups)for(const p of ppl)mx=Math.max(mx,d.g.by.get(p)||0);
+  $('#mxTitle').textContent='Who works where: '+(S.focus.length?renderTitle(A):LENSES[S.lens].name);
+  $('#matrix').innerHTML=`<table><thead><tr><th></th>${groups.map(d=>`<th>${esc(gName(A.lv,d.k))}</th>`).join('')}</tr></thead><tbody>${ppl.map(p=>`<tr><th><i class="dot" style="background:${F.pcol[p]}"></i> ${esc(F.persons[p])}</th>${groups.map((d,j)=>{const v=d.g.by.get(p)||0;const t=v/mx;return `<td data-j="${j}" data-p="${p}" style="background:${v?mix('#1b2350','#0EC0B6',Math.sqrt(t)):'transparent'};color:${t>.35?'#00041F':'var(--soft)'}" title="${esc(F.persons[p])} · ${esc(gName(A.lv,d.k))}: ${fmtH(v)}">${v>=1?Math.round(v):v>0?'·':''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#matrix')._groups=groups;
+}
+function renderTitle(A){const f=S.focus[S.focus.length-1];const lv=A.L[f.lv];return lv.type==='cat'?lv.name(f.key):F.tree.name[f.node]}
+function renderPeople(){
+  const P=H.people;const months=Object.keys(H.time.months);
+  $('#ppl').innerHTML=P.filter(p=>p.commitsTotal>2).map(p=>{const pi=F.persons.indexOf(p.name);const col=pi>=0?F.pcol[pi]:'var(--px)';
+    const vals=months.map(m=>{const x=p.months[m];return x?(x.attended||0)+(x.agent||0)+(x.review||0):0});const mx=Math.max(...vals,1);
+    const pts=vals.map((v,j)=>`${(j/(vals.length-1)*100).toFixed(2)},${(44-v/mx*42).toFixed(1)}`).join(' ');
+    const hh=p.hours;
+    return `<div class="pc" data-p="${pi}" tabindex="0"><h2><i class="dot" style="background:${col}"></i>${esc(p.name)}</h2>
+    <p>${fmtH((hh.attended||0)+(hh.review||0))} attended · ${fmtH(hh.agent||0)} agent · ${p.commitsTotal.toLocaleString()} commits · ${p.prsAuthored} PRs opened · ${p.reviews} reviews</p>
+    <svg viewBox="0 0 100 46" preserveAspectRatio="none"><polyline points="0,44 ${pts} 100,44" fill="${col}" opacity=".35" stroke="none"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <p>${esc((p.first||'').slice(0,7))} to ${esc((p.last||'').slice(0,7))}. Most: ${esc(p.kinds.slice(0,3).map(k=>F.kindLabel[k[0]]||k[0]).join(', '))}${p.lanes.length?'; lanes '+esc(p.lanes.slice(0,3).map(l=>{const j=F.lanes.indexOf(l[0]);return j>=0?F.laneNames[j]:l[0]}).join(', ')):''}</p>
+    ${p.role?`<p>${esc(p.role.slice(0,180))}</p>`:''}</div>`}).join('');
+}
+
+// ---- events
+function setView(v){S.view=v;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  $('#vMap').hidden=v!=='map';$('#vMatrix').hidden=v!=='matrix';$('#vPeople').hidden=v!=='people';
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  if(v==='people')renderPeople();else render();}
+function zoomTo(A,k){
+  if(A.lv.type==='path'){if(F.tree.file[k]>=0)return;S.focus.push({lv:A.li,node:k});}
+  else S.focus.push({lv:A.li,key:k});
+  render();
+}
+function bind(){
+  $('#lens').innerHTML=Object.entries(LENSES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+  $('#who').innerHTML='<option value="">Everyone</option>'+F.porder.filter(p=>F.ptot[p]>0.5).map(p=>`<option value="${p}">${esc(F.persons[p])}</option>`).join('');
+  $('#modes').innerHTML=[0,1,2,4].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${!!S.modes[m]}"><i class="dot" style="background:${MODECOL[m]}"></i>${MODES[m]}</button>`).join(' ');
+  $('#lens').onchange=e=>{S.lens=e.target.value;S.focus=[];render()};
+  $('#measure').onchange=e=>{S.measure=e.target.value;render()};
+  $('#colour').onchange=e=>{S.colour=e.target.value;render()};
+  $('#who').onchange=e=>{S.who=e.target.value;render()};
+  $('#modes').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const m=+b.dataset.m;S.modes[m]=S.modes[m]?0:1;b.setAttribute('aria-pressed',!!S.modes[m]);render()};
+  $('#crumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.focus=S.focus.slice(0,+b.dataset.i+1);render()};
+  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setView(b.dataset.v)};
+  const tip=$('#tip');
+  $('#map').onclick=e=>{const t=e.target.closest('.t');if(!t||t.classList.contains('leaf'))return;const r=$('#map')._rects[+t.dataset.j];zoomTo(lastAgg,r.k)};
+  $('#map').onmousemove=e=>{const t=e.target.closest('.t');if(!t){tip.style.display='none';return}const r=$('#map')._rects[+t.dataset.j];const A=lastAgg;
+    const ppl=[...r.g.by].sort((a,b)=>b[1]-a[1]).slice(0,5);
+    tip.innerHTML=`<b>${esc(r.other?r.other+' more':gName(A.lv,r.k))}</b><br>${fmtH(r.g.h)} · ${r.g.c.size.toLocaleString()} commits · ${fmtN(r.g.l)} lines<br>${ppl.map(([p,v])=>`<i class="dot" style="background:${p>=0?F.pcol[p]:'var(--px)'}"></i> ${esc(p>=0?F.persons[p]:'?')} ${fmtH(v)}`).join('<br>')}<br><small>last active ${new Date(r.g.last*1000).toISOString().slice(0,10)} · agent ${r.g.h?Math.round(100*r.g.agent/r.g.h):0}%</small>`;
+    tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'};
+  $('#map').onmouseleave=()=>tip.style.display='none';
+  // river brush
+  let drag=null;const rv=$('#river');
+  const wkAt=e=>{const g=rv._geo;const b=rv.getBoundingClientRect();const j=Math.round((e.clientX-b.left-g.pad)/((g.W-g.pad-4)/(g.n-1||1)));return Math.max(0,Math.min(g.n-1,j))+g.w0};
+  rv.onpointerdown=e=>{if(!rv._geo)return;drag={a:wkAt(e)};rv.setPointerCapture(e.pointerId)};
+  rv.onpointermove=e=>{if(!rv._geo)return;const g=rv._geo;const wk=wkAt(e);
+    if(drag){drag.b=wk;return}
+    const j=wk-g.w0;const d=new Date((wk*604800+345600)*1000);
+    const rows=g.series.map((s,si)=>({s,v:g.vals[si][j]})).filter(r=>r.v>0.05).sort((a,b)=>b.v-a.v);
+    tip.innerHTML=`<b>Week of ${d.toISOString().slice(0,10)}</b><br>`+(rows.map(r=>`<i class="dot" style="background:${r.s==='x'?'var(--px)':F.pcol[r.s]}"></i> ${esc(r.s==='x'?'Everyone else':F.persons[r.s])} ${fmtH(r.v)}`).join('<br>')||'no effort');
+    tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-330)+'px';tip.style.top=(e.clientY-10-tip.offsetHeight)+'px'};
+  rv.onpointerleave=()=>{tip.style.display='none'};
+  rv.onpointerup=e=>{if(!drag)return;const a=drag.a,b=drag.b??drag.a;drag=null;
+    if(a===b){S.t0=0;S.t1=Infinity}else{const lo=Math.min(a,b),hi=Math.max(a,b);S.t0=lo*604800+345600;S.t1=(hi+1)*604800+345600}
+    const rg=$('#range');rg.hidden=S.t1===Infinity;rg.textContent=S.t1<Infinity?`${new Date(S.t0*1000).toISOString().slice(0,10)} → ${new Date(S.t1*1000).toISOString().slice(0,10)} ✕`:'';render()};
+  $('#range').onclick=()=>{S.t0=0;S.t1=Infinity;$('#range').hidden=true;render()};
+  $('#matrix').onclick=e=>{const td=e.target.closest('td[data-j]');if(!td)return;const d=$('#matrix')._groups[+td.dataset.j];S.who=td.dataset.p;$('#who').value=S.who;setView('map');zoomTo(lastAgg,d.k)};
+  $('#ppl').onclick=e=>{const c=e.target.closest('.pc');if(!c)return;S.who=c.dataset.p;$('#who').value=S.who;S.lens='kind';$('#lens').value='kind';S.focus=[];setView('map')};
+  let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==='map'&&lastAgg){renderMap(lastAgg);renderRiver(lastAgg)}},120)});ro.observe($('#map'));
+  addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['map','matrix','people'].includes(v))setView(v)});
+}
+function method(){
+  const m=H.method,s=H.summary;
+  $('#method').innerHTML=`<p><b>Who.</b> Most commits are written by Claude, so each commit is credited to the person who drove it: their own commit (<i>own</i>); a commit co-authored by Claude or made from their machine (<i>paired</i>); or a cloud Claude commit credited to whoever asked for its pull request, else its GitHub author, else its merger, else the session's other commits, else the person whose merge took it in (<i>agent</i>). ${s.unattributed&&s.unattributed.Claude?s.unattributed.Claude.toLocaleString()+' Claude commits matched no rule and stay unattributed.':''}</p>
+  <p><b>How much.</b> Estimates, never timesheets. <i>Attended hours</i>: each person's commits, reviews and merges in time order; events under ${m.sessionGapH} h apart are one sitting and cost the gap, a sitting's first event ${m.firstEventH} h. <i>Agent hours</i>: the same per Claude session with a ${m.agentGapH} h gap and ${m.agentFirstH} h first commit; cloud time, not a person's. A commit's hours spread over its files by 1 + log2(1 + lines changed); a review's over its pull request's files.</p>
+  <p><b>Lines</b> are a multiset line difference of text files; ${'big'} binaries count 0 lines. <b>Lanes</b> come from the swim lanes catalogue, <b>loops</b> from the Code Atlas links, <b>areas</b> from Docs/TEAM.json owners. Built ${esc(H.built)} from ${esc(H.ref)} @ ${esc(H.head.slice(0,10))}; method: Docs/LoopAtlas/HISTORY.md, tool Tools/Build/history_atlas.py.</p>`;
+}
+(async()=>{
+  try{
+    H=await getJSON('history.json');F=await getJSON('facts.json.gz.txt');
+  }catch(err){$('#loading').textContent='Could not load the history data: '+err.message;return}
+  prep();bind();method();$('#loading').hidden=true;
+  const v=location.hash.slice(1);setView(['map','matrix','people'].includes(v)?v:'map');
+})();
+}
+</script>
+</body>
+</html>

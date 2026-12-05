@@ -173,6 +173,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
     for k in [k for k in owner if k.startswith("~")]:
         owner.setdefault(k[1:], owner.pop(k))
     byid = {v.id: v for v in views}
+    twin = {(v.id, x): id for v in views if not v.external for id, r in v.records.items() for x in r.get("x", [])}
     unresolved = 0
     for v in views:
         if v.external:
@@ -191,10 +192,10 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                     for hv in holders:
                         if hv == v.id:
                             continue
-                        target = t if t in byid[hv].records else twin.get((hv, t))
-                        if target is None:
+                        tid = t if t in byid[hv].records else twin.get((hv, t))
+                        if tid is None or tid == id:
                             continue
-                        tr = byid[hv].records[target].setdefault("r", {}).setdefault(back, [])
+                        tr = byid[hv].records[tid].setdefault("r", {}).setdefault(back, [])
                         if id not in tr:
                             tr.append(id)
     return owner, unresolved
@@ -287,6 +288,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
         man = v.manifest()
         if v.external:
             man.update(v.external_meta)
+            if v.external_meta.get("nodes"):
+                man["count"] = v.external_meta["nodes"]
             man["records"] = v.external
         else:
             blob = json.dumps(v.records, separators=(",", ":"), ensure_ascii=False)
