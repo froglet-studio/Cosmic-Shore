@@ -92,3 +92,4 @@ namespace CosmicShore.Tests
         }
     }
 }
+#endif
