@@ -75,7 +75,11 @@ field that flows into another settings object); the scan, the FMOD readers and t
 - Live Update must be off in a shipped build (a wedged socket hung the editor's play exit).
 - The VCAs route no bus; volume is applied per instance until Charles assigns them (C1).
 - `GUIDs.txt` is an export, not the banks: an event can be authored and still unbanked.
-- Banks are per platform: a mobile launch with Desktop banks has no sound.
+- Banks are per platform. Phones fall back to `Build/Desktop` until `Build/Mobile` exists (`FmodMobileBankRouting` routes
+  them; a build whose folder has no banks fails); `--check` warns `mobile-fallback` meanwhile.
+- Built is not saved: an event can be in the `.bank` bytes and missing from `Metadata/` when Studio built before it
+  saved (its XML sat in the ignored `.unsaved/`). It plays until the next bank build drops it; `--check` warns
+  `unsaved-event` and names the XML (the Thresher's release events, 2026-11-29). Never repoint such a slot.
 - Banked is not audible: `Gun Fire` and `Explosion` were authored and banked with no instrument in them, so every
   gun and blast was silent for months with every check green. `sound_placeholders.py` reads the event XML for an
   `audioFile` before it calls a target ready (2026-11-16).
