@@ -18,6 +18,9 @@ TOPIC_KIND = {"lore": "lore", "pilot": "lore", "tabletop": "lore", "task": "task
               "vessel": "design", "game-mode": "design", "marketing": "business", "business": "business",
               "engineering": "engineering", "analytics": "engineering", "pm": "pm", "roadmap": "pm",
               "milestone": "pm", "dashboard": "pm"}
+# Jog Builds categories -> the loops they serve (others have no loop: website, pitch, admin, ...)
+CATEGORY_LOOPS = {"gameplay": ["L:arcade"], "multiplayer": ["L:arc.social"], "Activation": ["L:arc.activation"],
+                  "Lore": ["L:era.world"], "App Shell": ["L:sitting"], "core": ["L:era"]}
 KIND_COLORS = {"design": "#4fc1c6", "lore": "#a978f2", "task": "#f7c948", "meeting": "#58b4f0", "business": "#f39a4f",
                "engineering": "#6c8cff", "pm": "#e478c0", "page": "#9aa7b8", "database": "#5bd38a"}
 
@@ -99,6 +102,7 @@ def build(ctx):
     trackers = v.bucket("notion", "trackers", "Task trackers and databases", k="section",
                         d="Every Notion database the crawl found, with its rows counted by status, person and month.")
     tasks_by_person, tasks_by_month = collections.Counter(), collections.Counter()
+    area_rows, area_by = {}, {}
     for d in dbs:
         rid = f"notion:{d['id']}"
         facts = [["Rows", d.get("rows")]]
@@ -118,6 +122,23 @@ def build(ctx):
             v.place(rid, trackers)
         if people:
             v.rel(rid, "by", people, reverse=False)
+        # a tracker's categories: rows opened and closed per month, who carried them, the loop they serve
+        per_person = d.get("by_person_category") or {}
+        for cat, months in (d.get("by_category_month") or {}).items():
+            cid = f"{rid}#cat-{fa.slug(cat)}"
+            n = sum(x[1] for x in months.values())
+            done = sum(x[0] for x in months.values())
+            who = {p: c[cat] for p, c in per_person.items() if c.get(cat)}
+            v.add(cid, "task", f"{cat} ({n})", rid, d=f"Rows in category {cat}: {n} opened, {done} done or closed.",
+                  f=[["Per month (done/opened)", ", ".join(f"{m} {x[0]}/{x[1]}" for m, x in sorted(months.items()))]] +
+                    ([["Assigned", ", ".join(f"{p} {c}" for p, c in sorted(who.items(), key=lambda x: -x[1]))]] if who else []),
+                  m={"rows": n, "done": done}, t=[min(months) + "-01", max(months) + "-28"],
+                  who=[f"P:{p}" for p in who if p != "others"] or None, tg=["tracker-category", cat])
+            if CATEGORY_LOOPS.get(cat):
+                v.rel(cid, "same", CATEGORY_LOOPS[cat], reverse=False)
+            area_rows[cid] = n
+            if who:
+                area_by[cid] = {f"P:{p}": c for p, c in who.items() if p != "others"}
         is_tasks = any(t in ("person", "people") for t in (d.get("properties") or {}).values()) or "Jog" in d["title"]
         if is_tasks:
             for who, n in (d.get("by_person") or {}).items():
@@ -134,6 +155,9 @@ def build(ctx):
     if tasks_by_person:
         v.lens_add("notion-tasks-person", "Notion tracker rows per person", dict(tasks_by_person), unit="rows",
                    src="views-in/notion/databases.json (Jog Builds, Sprint Builds)")
+    if area_rows:
+        v.lens_add("notion-tracker-area", "Tracker rows per category", area_rows, unit="rows", by=area_by or None,
+                   src="views-in/notion/databases.json (Jog Builds 2026 by Category)")
     if tasks_by_month:
         v.lens_add("notion-tasks-month", "Notion tracker rows opened per month", dict(sorted(tasks_by_month.items())),
                    unit="rows", src="views-in/notion/databases.json")

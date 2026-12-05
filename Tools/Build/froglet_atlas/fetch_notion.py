@@ -147,7 +147,10 @@ def norm_db(d: dict, names: dict) -> dict:
         "data_source": (d.get("data_source") or "").replace("collection://", "").replace("-", "") or None,
         "properties": d.get("properties") or None, "rows": d.get("rows"), "date_range": d.get("date_range"),
         "by_status": d.get("by_status") or None, "by_person": dict(by_person.most_common()) or None,
-        "by_month": dict(sorted((d.get("by_month") or {}).items())) or None, "notes": clean_text(d.get("notes") or "") or None,
+        "by_month": dict(sorted((d.get("by_month") or {}).items())) or None,
+        "by_category": d.get("by_category") or None, "by_category_month": d.get("by_category_month") or None,
+        "by_person_category": {person(k, names): v for k, v in (d.get("by_person_category") or {}).items()} or None,
+        "notes": clean_text(d.get("notes") or "") or None,
     }.items() if v is not None}
 
 
