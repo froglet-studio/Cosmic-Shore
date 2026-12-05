@@ -240,6 +240,18 @@ namespace CosmicShore.Gameplay
         public static bool Strokes(bool otherUp, bool otherWasNear, float otherDistance, float otherReach) =>
             otherUp && otherWasNear && otherDistance <= 2f * Mathf.Max(0f, otherReach);
 
+        /// <summary>A press makes the PAIR (Yash, 2026-12-05: "LT and RT pressed together within ... sec"): the other
+        /// trigger's hole is a LONE hole, that trigger is still held, and it was laid at most <paramref name="window"/>
+        /// seconds ago. Then both holes are laid ahead for the straight warp. Every peer decides it from the replicated
+        /// presses.</summary>
+        public static bool PairPress(bool otherUp, bool otherLone, bool otherHeld, float sinceOtherLaid, float window) =>
+            otherUp && otherLone && otherHeld && window > 0f && sinceOtherLaid <= window;
+
+        /// <summary>A new hole may be laid (Yash, 2026-12-05: "a blackhole spawn rate ... controlled by ... charge"): at least
+        /// <paramref name="cooldown"/> seconds since the last hole was laid. The pair's second hole never waits: it is part of
+        /// the same lay.</summary>
+        public static bool LayReady(float sinceLastLay, float cooldown) => sinceLastLay >= Mathf.Max(0f, cooldown);
+
         /// <summary>
         /// Where a stroke's hole is laid (Yash, 2026-12-04: "mirrored from ... the plane of the up axis and the forward axis ...
         /// a little bit forward ... towards the direction of my current forward ... equidistant"): the other hole's offset

@@ -577,8 +577,9 @@ namespace CosmicShore.Tests
                          // the turn eased, the drifting hull held on the circle.
                          "swingCatchDegrees: 90\n", "swingMinDegrees: 15\n", "swingMaxDegrees: 180\n", "swingDegreesPerSecond: 180\n",
                          "swingEaseSeconds: 0.2\n", "swingHoldGain: 3\n",
-                         // Swimming strokes (Yash, 2026-12-04): mirrored beside you, a little forward; Hand-over ships.
-                         "swimRule: 0\n", "swimLeanDegrees: 20\n", "swimMirrorReachShare: 0.9\n",
+                         // Swimming strokes (Yash, 2026-12-04): mirrored beside you, a little forward; Both pull ships
+                         // since 2026-12-05 (the rule he picked on the lone-turn page).
+                         "swimRule: 1\n", "swimLeanDegrees: 20\n", "swimMirrorReachShare: 0.9\n",
                          "pairTriggerMargin: 0.2\n",
                          "swingSeconds: 4\n", "aiSwingFaceDegrees: 8\n",
                          // ONE slingshot (Yash, 2026-11-19): the swing's own speed-up; no second push at the exit.
@@ -896,6 +897,50 @@ namespace CosmicShore.Tests
             Assert.IsFalse(StoatSlingMath.Strokes(true, true, 201f, 100f), "left behind");
             Assert.IsFalse(StoatSlingMath.Strokes(true, false, 40f, 100f), "never reached yet: the press is laid ahead");
             Assert.IsFalse(StoatSlingMath.Strokes(false, true, 40f, 100f), "no other hole");
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_TheSecondTriggerInsideTheWindowMakesThePair()
+        {
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.05f, 0.1f), "inside the window, the first still held");
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0f, 0.1f), "both in one frame (the AI's pair)");
+            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.1f, 0.1f), "on the window's edge");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0.11f, 0.1f), "too late: a lone hole or a stroke");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, false, 0.05f, 0.1f), "the first trigger already let go");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, false, true, 0.05f, 0.1f), "the other hole is a stroke or a pair already");
+            Assert.IsFalse(StoatSlingMath.PairPress(false, true, true, 0.05f, 0.1f), "no other hole");
+            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0f, 0f), "a 0 window makes no pair");
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_TheSpawnRateCountsFromTheLastHole()
+        {
+            Assert.IsTrue(StoatSlingMath.LayReady(float.PositiveInfinity, 0.3f), "the first hole");
+            Assert.IsTrue(StoatSlingMath.LayReady(0.3f, 0.3f));
+            Assert.IsFalse(StoatSlingMath.LayReady(0.29f, 0.3f), "inside the cooldown: no hole");
+            Assert.IsTrue(StoatSlingMath.LayReady(0f, 0f), "no cooldown");
+            // Charge is the spawn rate: 0.3 s at rest, 0.1 s at level 10, floored at 0.05 s past it.
+            var config = ScriptableObject.CreateInstance<StoatSlingConfigSO>();
+            var cooldown = config.SwingLayCooldown;
+            Assert.AreEqual(0.3f, cooldown.EvaluateAtNormalizedLevel(0f), 1e-5f);
+            Assert.AreEqual(0.1f, cooldown.EvaluateAtNormalizedLevel(1f), 1e-5f);
+            Assert.AreEqual(0.05f, cooldown.EvaluateAtNormalizedLevel(1.5f), 1e-5f);
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void LoneTurnPairedWarp_ShipsYashsNumbers_AndTheExecutorUsesThem()
+        {
+            var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            // Set on the lone-turn page (Yash, 2026-12-05): the lone hole 100 ahead, 20 aside; the pair inside 0.1 s.
+            foreach (var row in new[] { "loneAhead: 100\n", "loneSide: 20\n", "pairWindowSeconds: 0.1\n",
+                         "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
+                StringAssert.Contains("  " + row, text);
+            StringAssert.Contains("  pairMergeSeconds: 0.4\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSwingReticleConfig.asset"));
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("config.LoneAhead, config.LoneSide)", exec, "a lone press lays the close, diagonal hole");
+            StringAssert.Contains("if (pair) RelayAsPair(1 - i, hull);", exec, "the pair moves the lone hole, no collapse");
+            StringAssert.Contains("StoatSlingMath.LayReady(Time.time - _lastLayAt, config.LayCooldownSeconds(_status))", exec);
         }
 
         [Test]

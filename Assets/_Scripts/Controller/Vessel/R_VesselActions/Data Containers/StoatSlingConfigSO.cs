@@ -120,6 +120,24 @@ namespace CosmicShore.ScriptableObjects
                  "1 + this x the drift / 90 deg. 0 = not at all.")]
         [SerializeField, Range(0f, 6f)] float swingHoldGain = 3f;
 
+        [Header("Lone turn and paired warp (Yash, 2026-12-05)")]
+        [Tooltip("ONE trigger (no partner inside pairWindowSeconds) lays ONE hole this far ahead of the hull, world units, " +
+                 "laid at once. You curl round it and come out TURNED: a gravity-assist turn, not a straight boost. The pair's " +
+                 "holes use swingAhead / swingSide.")]
+        [SerializeField, Range(0f, 300f)] float loneAhead = 100f;
+
+        [Tooltip("How far to the pressed side the lone hole is laid, world units: the radius of the turn round it.")]
+        [SerializeField, Range(5f, 150f)] float loneSide = 20f;
+
+        [Tooltip("THE PAIR: the second trigger pressed within this many seconds of the first (the first still held) turns the " +
+                 "first trigger's lone hole into the pair: both holes are laid swingAhead ahead and swingSide aside, and you " +
+                 "shoot straight between them, the warp. Later, it is a lone hole or a stroke. 0 = no pair from a press.")]
+        [SerializeField, Range(0f, 1f)] float pairWindowSeconds = 0.1f;
+
+        [Tooltip("SPAWN RATE: the least time between two holes, seconds. CHARGE shortens it (a faster spawn rate): this at rest, " +
+                 "Max at Charge level 10. A press inside it lays nothing. The pair's second hole never waits.")]
+        [SerializeField] ElementalFloat swingLayCooldown = ElementalFloat.Multiplier(0.3f, 0.1f, Element.Charge, 0.05f);
+
         [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
         [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
                  "orbitSpeedBonus, × the share of their pull that cancels (0.25 = 25% more through the exact middle).")]
@@ -242,6 +260,12 @@ namespace CosmicShore.ScriptableObjects
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
         public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
         public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
+        public float LoneAhead => Mathf.Clamp(loneAhead, 0f, 300f);
+        public float LoneSide => Mathf.Clamp(loneSide, 5f, 150f);
+        public float PairWindowSeconds => Mathf.Clamp01(pairWindowSeconds);
+        public ElementalFloat SwingLayCooldown => swingLayCooldown;
+        /// <summary>The least time between two holes now (Charge's replicated level, so every peer agrees), seconds.</summary>
+        public float LayCooldownSeconds(IVesselStatus status) => Mathf.Max(0f, swingLayCooldown.EvaluateReplicated(status));
         public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
         public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
         public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);

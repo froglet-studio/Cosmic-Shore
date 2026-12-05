@@ -28,7 +28,7 @@ controller's axis like before... try a better approach this time... the black ho
 hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`, `StoatSlingMath`, `StoatSlingConfigSO`
 (`_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset`).
 
-- **The press** lays a lone BLACK HOLE `swingAhead` 120 u ahead and `swingSide` 60 u (20 % closer on 2026-12-05; 150 / 75 before, side 35 u before 2026-12-04) to the pressed side (RT right, LT
+- **The press** lays a lone BLACK HOLE `loneAhead` 100 u ahead and `loneSide` 20 u (Yash, 2026-12-05: a turn hole, laid at once; `swingAhead` 120 u / `swingSide` 60 u before, 150 / 75 before that, side 35 u before 2026-12-04) to the pressed side (RT right, LT
   left; `StoatSlingMath.SwingHole`), its horizon `swingHorizon` 0.8 u, its pull `poleGM` 20 000. It is owned by the Stoat
   that laid it, so it pulls no vessel (`BlackHoleVesselPull`), and it steals prisms for Space 5 Accretion. One hole per
   TRIGGER (2026-12-03): LT's and RT's can be up together; a press over that side's live hole collapses it first.
@@ -110,7 +110,13 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   rules decide (the harder trigger wins; even squeezes fly on between them, which is why fast strokes swim straighter),
   a released trigger collapses only its own hole, and a stroke's old hole 2 × reach behind collapses alone
   (`StrokeDropsFar`). Ordinary pairs laid ahead are untouched. The artifact
-  (https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj) is the reference for both rules.
+  (https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj) is the reference for both rules. `swimRule` ships Both pull since
+  2026-12-05.
+- **Lone turn, paired warp (Yash, 2026-12-05).** One trigger alone lays the close lone hole above and you come out
+  turned. The other trigger inside `pairWindowSeconds` 0.1 s, the first still held (`PairPress`), MOVES that hole and lays
+  both `swingAhead` 120 u ahead and `swingSide` 60 u aside: the straight warp of the pair. The spawn rate is Charge's
+  (`swingLayCooldown` 0.3 s at rest, 0.1 s at 10; `LayReady`); the pair's second hole never waits. The reticle draws the
+  pair as one lattice, eased in over `pairMergeSeconds` 0.4 s. STOAT.md §1 "Lone turn, paired warp".
 - **The smooth feel (Yash, 2026-12-04:** *"gradual slurping ... buttery"*). The hull's turn rate eases toward what the
   holes ask (`EaseTurn`, exponential, `swingEaseSeconds` 0.2 s, frame-rate independent) and eases out after the throw
   (`StepTurnTail`). `HoldCircle` (`swingHoldGain` 3) keeps the lagging hull on the circle, and the swing is wider and
