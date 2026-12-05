@@ -172,18 +172,38 @@ mapped, 0 drift); `colour_trace.py --check`; `check_console_logging.py`; `check_
 scripts parse. A numpy render of the new inside maths over two real game frames (`README-images/`), with a 3 s clip,
 was looked at; it is not the Unity renderer.
 
-**What did not run (the open editor was left alone):**
-- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
-- [ ] EditMode: `SolitonTunnelThroatTests` and the other Soliton tests still pass (no test names a changed field).
-- [ ] Fly it (Toybox, Meerkat, RT, ride): the world is clear the whole way, the middle of the view still; at the edges
-  prisms bow gently in slow swells; your hull is never bent or smeared; coming out has no edge. Too subtle or too
-  strong: `WORMHOLE_SHADERS.md` §21.5.
-- [ ] Ride at full speed and riding backward: the swells do not get busier with speed; the turn goes the right way.
-- [ ] A network channel: the same look, a little softer; nearing a junction space unbends.
-- [ ] Comfort `DistortionIntensity` 0 (the plain world) and 1.
-- [ ] The cost of the ride by §17.3's method, against §17's 0.5 ms; and with `InsideDispersion` 0 (two fewer reads).
-- [ ] The reticle: about half as bright at rest and while shaping; it still reads as your aim. `reticleAlpha` 1 brings
-  the old brightness back.
+**Polish pass (`claude/meerkat-ride-polish-1203`, 2026-12-03):** the reticle's per-ring change (#2555, merged) was
+reviewed and is right (same arithmetic as `Tube.Surf`, ribs only read rings the ring loop filled). One shader fix: space
+stays still round the middle of the screen as well as round the way ahead (`min(rho, |p|)` in `MWInside`), so a bend
+that slides the way out aside cannot swell the middle. A numpy port of `MWInside` was rendered over a synthetic prism
+field with the Meerkat's own camera (FOV 68, 21 u behind) along a bent 220 u tunnel; what it showed is in the list
+below. **Not run in this pass:** a shader compiler (DXC was refused by the session's permission check), Unity, the
+EditMode tests; `unity_refcompile` and the gates ran.
+
+**What only the editor can judge. Fly these, in order (Toybox, Vessel Changer: Meerkat; RT to form, fly in):**
+- [ ] `unity recompile` and the Console: `SolitonTunnel.shader` compiles with no error for both variants (open the shader's
+  inspector: no pink, no error list).
+- [ ] Test Runner, EditMode: `SolitonTunnelViewTests` (new, #2555), `SolitonTunnelThroatTests`,
+  `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` all pass.
+- [ ] **Is it visible at all?** In the render, the bend is zero inside about 0.45 screen heights of the middle (the steady
+  middle 0.2 and your hull's calm 1.6 x its disc, about 0.28 at 21 u) and full only past about 0.65: on a 16:9 screen
+  that is the left and right thirds and the corners. If the ride still reads as "nothing happens", raise `InsideLens`
+  (0.07) to 0.12 on `SolitonTunnel.asset` before anything else (§21.5); if it reads as "the edges smear", lower it.
+- [ ] **The colour split.** In the render, `InsideDispersion` 0.15 puts a visible red and blue fringe of several pixels
+  on bright prisms at the screen's side edges: the strongest thing in the frame. Judge it: keep, lower to 0.05, or 0
+  (also two fewer texture reads a pixel). Your call; it is a look change.
+- [ ] The swells: bars at the edges bow slowly; the motion runs outward from the way ahead and does not speed up when
+  you boost. Riding backward, the turn goes the other way.
+- [ ] Your hull is never bent or doubled, including when it rolls or drifts off the middle in a tight bend.
+- [ ] The middle stays still in a tight bend (this pass's fix): pick a tunnel that turns hard and watch the area just
+  round your hull.
+- [ ] Coming out: in the render the bend is already gone over the last stretch (the way out fills the view); check
+  there is no pop or edge as you leave, and the exit ripple (`ExitPop`) reads as one soft ring.
+- [ ] A network channel: the same, a little softer.
+- [ ] Comfort `DistortionIntensity` 0: the plain world, nothing bent.
+- [ ] The cost: Profiler (GPU module), riding vs. not, against §17.3's 0.5 ms; once with `InsideDispersion` 0.
+- [ ] The reticle at `reticleAlpha` 0.5: about half as bright at rest and while shaping, still readable as your aim; 1
+  restores the old brightness.
 
 ### 🔴 Meerkat: a clear glass tube to ride, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
