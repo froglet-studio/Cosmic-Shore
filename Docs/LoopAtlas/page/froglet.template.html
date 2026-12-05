@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Froglet Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio instrument - calm, exact, deep-sea dark; the data speaks, chrome stays quiet.
+   IDEA: a sonar chart of the whole studio: one sea of nested circles you can dive into forever, many charts of it.
+   PICTURE: the canvas itself, full bleed; every circle a loop, file, vessel, person, decision; pictures from the game.
+   COLOUR and TYPE: Froglet Deep Sea tokens (Docs/UI/froglet.css): ground #00041F, Jade selection, Lime for the one action;
+   Aldrich for names, Chakra Petch for chrome. Elements keep their game colours in the data, never in the chrome.
+   LAYOUT: one top bar (views as tabs, find, lens, layer), canvas, a right card panel (bottom sheet on phones). */
+:root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--surf:#0d1236;--surf2:#222645;--line:#2c3466;--ink:#E6E9FF;--soft:#8c93c4;--off:#5C5F70;--cta:#99FF80;--sel:#00D4FF;--jade:#0EC0B6;--gold:#FFA700;--danger:#FF4B3A;--violet:#A600FF}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Chakra Petch",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:20px/1 Aldrich,sans-serif;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand svg{flex:none}
+#tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 420px;scrollbar-width:thin;padding-bottom:2px}
+#tabs button{flex:none;border:1px solid transparent;background:none;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--soft);font-weight:600;min-height:36px}
+#tabs button:hover{color:var(--ink);border-color:var(--line)}
+#tabs button[aria-selected=true]{color:var(--bg);background:var(--sel)}
+#tabs button .n{font-weight:500;opacity:.7;margin-left:5px;font-size:12px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl select,.ctl input{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:36px}
+.ctl input{width:min(260px,60vw)}
+.ctl input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--sel)}
+.ctl label{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0}
+#stage{position:relative;min-height:0;overflow:hidden;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#cv.drag{cursor:grabbing}
+#crumbs{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+#crumbs button{pointer-events:auto;background:color-mix(in srgb,var(--deep) 82%,transparent);border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#crumbs button:last-child{color:var(--ink);border-color:var(--sel)}
+#legend{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--deep) 85%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;max-width:min(320px,70%);pointer-events:none}
+#legend .bar{height:8px;border-radius:4px;margin:5px 0 2px}
+#legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
+#legend .k{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
+#legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
+#hint{position:absolute;right:10px;bottom:44px;font-size:12px;color:var(--off);pointer-events:none;text-align:right}
+aside{border-left:1px solid var(--line);background:var(--deep);overflow:auto;padding:14px 16px 40px;min-height:0}
+aside .kind{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+aside h1{font:24px/1.15 Aldrich,sans-serif;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+aside h2{font-size:13px;color:var(--soft);font-weight:600;margin:16px 0 6px}
+aside p{margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--surf);cursor:pointer;margin:0 4px 4px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip:hover{border-color:var(--sel)}
+.chip.st{cursor:default}
+.chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip.go{border-color:var(--cta);color:var(--cta)}
+table.facts{width:100%;border-collapse:collapse;font-size:13px}
+table.facts td{padding:4px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow-wrap:anywhere}
+table.facts td:first-child{color:var(--soft);width:38%;padding-right:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.stats div{background:var(--surf);border-radius:8px;padding:6px 8px}
+.stats b{display:block;font:18px/1.1 Aldrich,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;color:var(--soft)}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0}
+.split i{display:block;height:100%}
+details summary{cursor:pointer;color:var(--soft);font-size:13px}
+.body{white-space:pre-wrap;font-size:13px;color:var(--ink);background:var(--surf);border-radius:8px;padding:8px 10px;max-height:340px;overflow:auto}
+code{font-size:12px;background:var(--surf2);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--sel)}
+#results{position:absolute;z-index:5;top:54px;right:12px;width:min(440px,94vw);max-height:60vh;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:10px;display:none;box-shadow:0 12px 40px #0008}
+#results button{display:flex;width:100%;text-align:left;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;align-items:baseline}
+#results button:hover,#results button.on{background:var(--surf)}
+#results .v{font-size:11px;color:var(--soft);flex:none;width:76px}
+#results .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results .id{font-size:11px;color:var(--off);flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#classic{position:absolute;inset:0;z-index:4;display:none;background:var(--bg)}
+#classic iframe{width:100%;height:100%;border:0}
+#classic button{position:absolute;right:12px;top:12px;z-index:2;background:var(--cta);color:#00041F;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+#about{font-size:13px;color:var(--soft)}
+.muted{color:var(--soft);font-size:13px}
+@media (max-width:820px){
+  main{grid-template-columns:1fr;grid-template-rows:1fr 42vh}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  #hint{display:none}
+  .ctl input{width:100%}
+  .ctl{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#00D4FF" stroke-width="1.6"/><circle cx="9" cy="11" r="5" fill="none" stroke="#0EC0B6" stroke-width="1.4"/><circle cx="17" cy="15" r="4" fill="none" stroke="#99FF80" stroke-width="1.4"/><circle cx="17" cy="15" r="1.4" fill="#99FF80"/></svg>Froglet Atlas</div>
+  <nav id="tabs" role="tablist" aria-label="Views"></nav>
+  <div class="ctl">
+    <input id="find" type="search" placeholder="Find anything: a loop, file, vessel, person…" autocomplete="off" aria-label="Find">
+    <label>Colour <select id="lens" aria-label="Colour by"></select></label>
+    <label><input id="sizeby" type="checkbox"> size</label>
+    <label>Layer <select id="layer" aria-label="Layer"><option value="all">All</option><option value="now">Current</option><option value="plan">Planned</option><option value="prop">Proposed</option></select></label>
+  </div>
+</header>
+<div id="results" role="listbox"></div>
+<main>
+  <div id="stage">
+    <canvas id="cv" aria-label="Zoomable atlas. Use the arrow keys: Up to the ring above, Down into the first ring, Left and Right through siblings."></canvas>
+    <div id="legend"></div>
+    <div id="status">Loading…</div>
+    <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
+    <div id="crumbs"></div>
+    <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
+  </div>
+  <aside id="panel" aria-live="polite"><p class="muted">Loading the atlas…</p></aside>
+</main>
+<script>
+{
+'use strict';
+// ------------------------------------------------------------------------------------------------ data
+const A = {index: null, views: {}, order: [], xref: {}, lenses: {}, code: null, codeRecs: {}, codeShards: {}, sheets: {},
+  names: null, sub: {}, roll: {}, dom: {}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const CODE_PRE = ['d:', 'f:', 't:', 'm:', 'n:', 'o:', 'v:', 's:', 'img:'];
+const PAL = ['#4fc1c6', '#58b4f0', '#f7c948', '#a978f2', '#5bd38a', '#e478c0', '#f39a4f', '#6c8cff', '#9aa7b8', '#e8452c'];
+let dirty = true;
+const ping = () => { dirty = true; };
+
+function fnv(s) { const b = new TextEncoder().encode(s); let h = 0x811c9dc5; for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+async function inflateText(buf) {
+  let u = new Uint8Array(buf);
+  if (u[0] === 0x48 && u[1] === 0x34 && u[2] === 0x73) { const bin = atob(new TextDecoder().decode(u).replace(/\s+/g, '')); u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); }
+  if (u[0] !== 0x1f || u[1] !== 0x8b || !window.DecompressionStream) return new TextDecoder().decode(u);
+  return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+async function loadIndex() {
+  A.index = await getJSON('views/atlas.json');
+  A.xref = A.index.xref || {};
+  A.order = A.index.views.slice().sort((a, b) => (a.order || 50) - (b.order || 50));
+  for (const v of A.order) A.views[v.id] = {meta: v, man: null, recs: null, loading: null, sz: null};
+  for (const l of A.index.lenses) A.lenses[l.id] = {meta: l, data: null};
+  try { A.code = await getJSON('code/index.json'); } catch (e) { A.code = null; }
+}
+function loadView(vid) {
+  const V = A.views[vid]; if (!V) return Promise.reject(new Error('no view ' + vid));
+  if (V.loading) return V.loading;
+  V.loading = (async () => {
+    V.man = await getJSON(V.meta.file);
+    if (typeof V.man.records === 'string') { V.recs = await getJSON(V.man.records); }
+    else if (V.man.records && V.man.records.format === 'code-atlas') { V.recs = null; V.code = true; }
+    else if (V.man.records && V.man.records.shards) { V.recs = {}; const n = V.man.records.shards;
+      await Promise.all(Array.from({length: n}, async (_, i) => { const r = await fetch(V.man.records.file.replace('{n}', String(i).padStart(3, '0'))); Object.assign(V.recs, JSON.parse(await inflateText(await r.arrayBuffer()))); })); }
+    if (V.recs) { V.alias = {}; for (const [id, r] of Object.entries(V.recs)) for (const x of r.x || []) if (!V.recs[x]) V.alias[x] = id; }
+    if (V.recs) { V.sz = {}; const sz = id => { if (V.sz[id] != null) return V.sz[id]; V.sz[id] = 1; let s = 1; for (const c of (V.recs[id] && V.recs[id].c) || []) s += sz(c); return (V.sz[id] = s); }; sz(V.man.root); }
+    ping(); return V;
+  })();
+  return V.loading;
+}
+function loadLens(id) {
+  const L = A.lenses[id]; if (!L) return Promise.resolve(null);
+  if (!L.p) L.p = getJSON(L.meta.file).then(d => { L.data = d; A.roll = {}; A.dom = {}; ping(); return d; });
+  return L.p;
+}
+function codeShard(n) {
+  if (A.codeShards[n]) return; A.codeShards[n] = 'loading';
+  fetch('code/shards/' + (A.code.shardFile || '{n}.gz.txt').replace('{n}', String(n).padStart(3, '0')))
+    .then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(inflateText)
+    .then(t => { Object.assign(A.codeRecs, JSON.parse(t)); A.codeShards[n] = 'on'; ping(); })
+    .catch(() => { A.codeShards[n] = 'failed'; ping(); });
+}
+function codeRec(id) {
+  if (!A.code) return {k: 'missing', n: id.slice(id.indexOf(':') + 1).split('/').pop()};
+  if (id.startsWith('v:')) { const o = 'o:' + id.slice(2, id.indexOf('|')), key = id.slice(id.indexOf('|') + 1), r = codeRec(o); if (!r) return null;
+    const row = (r.f || []).find(x => x[0] === key); return {k: 'value', n: key.split('.').pop(), d: row ? String(row[1]) : 'not set', p: o}; }
+  const r = A.codeRecs[id]; if (r) return r;
+  const s = fnv(id) % A.code.shards;
+  if (A.codeShards[s] === 'on' || A.codeShards[s] === 'failed') return {k: 'missing', n: id.slice(id.indexOf(':') + 1).split('/').pop()};
+  codeShard(s); return null;
+}
+function isCodeId(id) { return id === 'code' || CODE_PRE.some(p => id.startsWith(p)); }
+// which view's record draws an id: the view we are in if it holds it, else the first holder, else the code view
+function homeOf(id, pref) {
+  if (pref && A.views[pref] && A.views[pref].recs && A.views[pref].recs[id]) return pref;
+  if (pref === 'code' && isCodeId(id)) return 'code';
+  const xs = A.xref[id]; if (xs && xs.length) return xs[0];
+  if (isCodeId(id) || id.startsWith('L:')) return 'code';
+  return null;
+}
+function rec(vid, id) {
+  if (!vid) return null;
+  const V = A.views[vid]; if (!V) return null;
+  if (V.code) return codeRec(id);
+  if (!V.recs) { loadView(vid); return null; }
+  return V.recs[id] || (V.alias && V.alias[id] && V.recs[V.alias[id]]) || null;
+}
+function viewName(vid) { const V = A.views[vid]; return V ? V.meta.name : vid; }
+function kindInfo(vid, k) { const V = A.views[vid]; const ki = V && V.man && V.man.kinds && V.man.kinds[k]; return ki || {}; }
+function kindColor(vid, k) { const ki = kindInfo(vid, k); if (ki.color) return ki.color; let h = 0; for (const c of k || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; }
+function statusColor(vid, st) { const V = A.views[vid]; return st && V && V.man && V.man.status && V.man.status[st] || null; }
+function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels'}[name] || name); }
+
+// ------------------------------------------------------------------------------------------------ lenses
+const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
+function lensData() { const L = A.lenses[S.lens]; return L && L.data; }
+function rawVal(L, id, r) {
+  let v = L.values[id];
+  if (v == null && r && r.x) for (const x of r.x) if (L.values[x] != null) { v = L.values[x]; break; }
+  if (v == null && r && r.path) v = L.values['f:' + r.path] != null ? L.values['f:' + r.path] : L.values['d:' + r.path];
+  return v;
+}
+function num(L, v) { if (v == null) return null; if (L.kind === 'date') { const t = Date.parse(v); return isNaN(t) ? null : t; } return typeof v === 'number' ? v : null; }
+function lensVal(vid, id) {
+  const L = lensData(); if (!L || !id) return null;
+  const key = vid + '|' + id; const cache = A.roll[S.lens] || (A.roll[S.lens] = {});
+  if (key in cache) return cache[key];
+  const r = rec(vid, id); let v = num(L, rawVal(L, id, r));
+  if (v == null && L.rollup !== 'none' && r && r.c && A.views[vid] && A.views[vid].recs) {
+    let acc = null, n = 0;
+    cache[key] = null; // cycle guard
+    for (const c of r.c) { const cv = lensVal(vid, c); if (cv == null) continue; n++;
+      acc = acc == null ? cv : L.rollup === 'max' || (L.kind === 'date' && L.rollup !== 'min') ? Math.max(acc, cv) : L.rollup === 'min' ? Math.min(acc, cv) : acc + cv; }
+    if (acc != null && L.rollup === 'mean') acc /= n;
+    v = acc;
+  }
+  cache[key] = v; return v;
+}
+function lensDomain(vid) {
+  const L = lensData(); if (!L) return null;
+  const key = S.lens + '|' + vid; if (A.dom[key]) return A.dom[key];
+  const V = A.views[vid]; let lo = Infinity, hi = -Infinity;
+  const ids = V && V.recs ? Object.keys(V.recs) : Object.keys(L.values);
+  for (const id of ids) { const v = V && V.recs ? lensVal(vid, id) : num(L, L.values[id]); if (v == null) continue; if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (lo === Infinity) { lo = 0; hi = 1; }
+  return (A.dom[key] = {lo, hi});
+}
+const RAMP = ['#1b2a6b', '#2456b8', '#0EC0B6', '#78e070', '#f7e463', '#FFA700', '#FF4B3A'];
+function ramp(t) { t = Math.max(0, Math.min(1, t)); const x = t * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x)), f = x - i; return mix(RAMP[i], RAMP[i + 1], f); }
+function mix(a, b, f) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(((pa >> s) & 255) * (1 - f) + ((pb >> s) & 255) * f); return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1); }
+function scaleT(v, d, L) { if (d.hi === d.lo) return 1; const sc = L.scale || 'linear'; const f = x => sc === 'log' ? Math.log1p(Math.max(0, x - d.lo)) : sc === 'sqrt' ? Math.sqrt(Math.max(0, x - d.lo)) : x - d.lo; return f(v) / f(d.hi); }
+function fmtVal(v, L) { if (v == null) return '—'; if (L.kind === 'date') return new Date(v).toISOString().slice(0, 10); const a = Math.abs(v); return (a >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : a >= 1e4 ? (v / 1e3).toFixed(0) + 'k' : a >= 100 ? Math.round(v).toLocaleString() : +v.toFixed(2)) + (L.unit ? ' ' + L.unit : ''); }
+
+// ------------------------------------------------------------------------------------------------ circle packing (front chain, after d3-hierarchy's packSiblings)
+function placeC(b, a, c) {
+  const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+  if (d2) { let a2 = a.r + c.r; a2 *= a2; let b2 = b.r + c.r; b2 *= b2;
+    if (a2 > b2) { const x = (d2 + b2 - a2) / (2 * d2), y = Math.sqrt(Math.max(0, b2 / d2 - x * x)); c.x = b.x - x * dx - y * dy; c.y = b.y - x * dy + y * dx; }
+    else { const x = (d2 + a2 - b2) / (2 * d2), y = Math.sqrt(Math.max(0, a2 / d2 - x * x)); c.x = a.x + x * dx - y * dy; c.y = a.y + x * dy + y * dx; } }
+  else { c.x = a.x + c.r; c.y = a.y; }
+}
+function inter(a, b) { const dr = a.r + b.r - 1e-6, dx = b.x - a.x, dy = b.y - a.y; return dr > 0 && dr * dr > dx * dx + dy * dy; }
+function score(n) { const a = n._, b = n.next._, ab = a.r + b.r, dx = (a.x * b.r + b.x * a.r) / ab, dy = (a.y * b.r + b.y * a.r) / ab; return dx * dx + dy * dy; }
+function packSiblings(cs) {
+  const n = cs.length; if (!n) return;
+  let a = cs[0], b, c; a.x = 0; a.y = 0; if (n < 2) return;
+  b = cs[1]; a.x = -b.r; b.x = a.r; b.y = 0; if (n < 3) return;
+  placeC(b, a, c = cs[2]);
+  a = {_: a}; b = {_: b}; c = {_: c};
+  a.next = c.previous = b; b.next = a.previous = c; c.next = b.previous = a;
+  let guard = 0;
+  pack: for (let i = 3; i < n; ++i) {
+    if (++guard > n * 50) break;
+    placeC(a._, b._, c = cs[i]); c = {_: c};
+    let j = b.next, k = a.previous, sj = b._.r, sk = a._.r;
+    do {
+      if (sj <= sk) { if (inter(j._, c._)) { b = j; a.next = b; b.previous = a; --i; continue pack; } sj += j._.r; j = j.next; }
+      else { if (inter(k._, c._)) { a = k; a.next = b; b.previous = a; --i; continue pack; } sk += k._.r; k = k.previous; }
+    } while (j !== k.next);
+    c.previous = a; c.next = b; a.next = b.previous = b = c;
+    let aa = score(a);
+    while ((c = c.next) !== b) { const ca = score(c); if (ca < aa) { a = c; aa = ca; } }
+    b = a.next;
+  }
+}
+function layoutKids(kids) {
+  // radius from weight; pack; fit into the parent's unit circle below its label band
+  for (const k of kids) k.r = Math.sqrt(Math.max(k.w, 0.05));
+  const order = kids.slice().sort((a, b) => b.r - a.r);
+  packSiblings(order);
+  let ok = order.every(k => isFinite(k.x) && isFinite(k.y));
+  if (!ok) { const n = order.length, g = Math.ceil(Math.sqrt(n)); order.forEach((k, i) => { k.r = 1; k.x = (i % g) * 2.1; k.y = Math.floor(i / g) * 2.1; }); }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const k of order) { x0 = Math.min(x0, k.x - k.r); x1 = Math.max(x1, k.x + k.r); y0 = Math.min(y0, k.y - k.r); y1 = Math.max(y1, k.y + k.r); }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; let R = 0;
+  for (const k of order) R = Math.max(R, Math.hypot(k.x - cx, k.y - cy) + k.r);
+  const fit = (kids.length === 1 ? 0.62 : 0.8) / R, oy = 0.1;
+  for (const k of order) { k.x = (k.x - cx) * fit; k.y = (k.y - cy) * fit + oy; k.r = k.r * fit * 0.97; }
+}
+
+// ------------------------------------------------------------------------------------------------ placements: the tree you zoom, made as you go
+const MAXK = 26;
+function mkPlace(par, o) { return Object.assign({par, kids: null, x: 0, y: 0, r: 1, w: 1}, o); }
+function weightOf(vid, id) {
+  if (S.sizeBy && S.lens) { const v = lensVal(vid, id); if (v != null) { const d = lensDomain(vid); return 0.15 + 4 * scaleT(v, d, lensData()); } return 0.12; }
+  const V = A.views[vid];
+  if (V && V.sz && V.sz[id]) return 1 + Math.sqrt(V.sz[id]);
+  const r = rec(vid, id); if (r && r.c) return 1 + Math.sqrt(r.c.length);
+  return 1;
+}
+function labelOf(vid, id) {
+  const r = rec(vid, id); if (r) return r.n;
+  return id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
+}
+function chunk(par, vid, ids, mkItem) {
+  // more than MAXK things: split them into named groups, recursively, by sorted name
+  if (ids.length <= MAXK) return ids.map(mkItem);
+  const named = ids.map(id => ({id, n: labelOf(vid, id)})).sort((a, b) => a.n.localeCompare(b.n));
+  const per = Math.ceil(named.length / MAXK) < MAXK ? Math.ceil(named.length / Math.min(MAXK, Math.ceil(named.length / MAXK) * 1)) : Math.ceil(named.length / MAXK);
+  const groups = []; const size = Math.max(per, Math.ceil(named.length / MAXK));
+  for (let i = 0; i < named.length; i += size) groups.push(named.slice(i, i + size));
+  return groups.map(g => { const a = g[0].n.slice(0, 3), b = g[g.length - 1].n.slice(0, 3);
+    return mkPlace(par, {kind: 'bucket', vid, label: a === b ? a + '…' : a + ' – ' + b, items: g.map(x => x.id), w: 1 + Math.sqrt(g.length) * 1.4}); });
+}
+function kidsOf(p) {
+  if (p.kids) return p.kids;
+  let out = [];
+  const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id)}); };
+  if (p.kind === 'node') {
+    const r = rec(p.vid, p.id); if (!r) return null;
+    const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code);
+    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id)}));
+    const rel = r.r || {};
+    for (const name of Object.keys(rel)) {
+      const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
+      out.push(mkPlace(p, {kind: 'box', vid: p.vid, rel: name, label: relLabel(p.vid, name), items, w: 0.6 + Math.sqrt(items.length) * 0.9}));
+    }
+  } else {
+    out = chunk(p, p.vid, p.items, node);
+  }
+  if (!out.length) { p.kids = []; return p.kids; }
+  out.forEach((k, i) => { k.i = i; });
+  layoutKids(out);
+  p.kids = out; return out;
+}
+function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
+
+// ------------------------------------------------------------------------------------------------ camera: anchored, no floor
+function childCircle(X, Y, R, k) { return [X + k.x * R, Y + k.y * R, k.r * R]; }
+function parentCircle(X, Y, R, p) { const PR = R / p.r; return [X - p.x * PR, Y - p.y * PR, PR]; }
+function covers(X, Y, R) { const W = S.W, H = S.H; for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) if (Math.hypot(x - X, y - Y) > R) return false; return true; }
+function reanchor() {
+  let guard = 0;
+  while (S.anchor.par && !covers(S.ax, S.ay, S.ar) && guard++ < 200) { const c = parentCircle(S.ax, S.ay, S.ar, S.anchor); S.anchor = S.anchor.par; [S.ax, S.ay, S.ar] = c; }
+  guard = 0;
+  while (guard++ < 200) {
+    const ks = S.ar > 30 ? kidsOf(S.anchor) : null; if (!ks) break;
+    let moved = false;
+    for (const k of ks) { const [X, Y, R] = childCircle(S.ax, S.ay, S.ar, k); if (covers(X, Y, R)) { S.anchor = k; S.ax = X; S.ay = Y; S.ar = R; moved = true; break; } }
+    if (!moved) break;
+  }
+}
+function circleOf(target) {
+  // screen circle of any placement, from the anchor through their common ancestor
+  const up = []; for (let q = S.anchor; q; q = q.par) up.push(q);
+  const down = []; let q = target; while (q && up.indexOf(q) < 0) { down.push(q); q = q.par; }
+  if (!q) return null;
+  let X = S.ax, Y = S.ay, R = S.ar;
+  for (let a = S.anchor; a !== q; a = a.par) [X, Y, R] = parentCircle(X, Y, R, a);
+  for (let i = down.length - 1; i >= 0; i--) [X, Y, R] = childCircle(X, Y, R, down[i]);
+  return [X, Y, R];
+}
+function fitR() { return Math.min(S.W, S.H) * 0.44; }
+function flyTo(p, select = true) {
+  const c = circleOf(p); if (!c) return;
+  if (select) setSel(p);
+  const [tx, ty, tr] = c, k = fitR() / tr, cx = S.W / 2, cy = S.H / 2;
+  const a0 = {anchor: S.anchor, ax: S.ax, ay: S.ay, ar: S.ar};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur = reduce ? 1 : Math.min(1600, 420 + 140 * Math.abs(Math.log(k)));
+  const t0 = performance.now();
+  S.anim = now => {
+    let u = Math.min(1, (now - t0) / dur); const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    const kk = Math.pow(k, e), px = tx + (cx - tx) * e, py = ty + (cy - ty) * e;
+    S.anchor = a0.anchor; S.ax = px + (a0.ax - tx) * kk; S.ay = py + (a0.ay - ty) * kk; S.ar = a0.ar * kk;
+    reanchor(); dirty = true;
+    if (u >= 1) S.anim = null;
+  };
+}
+function zoomAt(x, y, f) { S.ax = x + (S.ax - x) * f; S.ay = y + (S.ay - y) * f; S.ar *= f; reanchor(); dirty = true; }
+
+// ------------------------------------------------------------------------------------------------ drawing
+const cv = $('#cv'), g = cv.getContext('2d');
+let CSS = {};
+function readCSS() { const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'deep', 'surf', 'line', 'ink', 'soft', 'off', 'sel', 'cta']) CSS[k] = s.getPropertyValue('--' + k).trim(); }
+function resize() { const r = $('#stage').getBoundingClientRect(); S.dpr = Math.min(2, devicePixelRatio || 1); S.W = r.width; S.H = r.height; cv.width = r.width * S.dpr; cv.height = r.height * S.dpr; dirty = true; }
+function dimmed(p) {
+  if (S.layer === 'all' || p.kind !== 'node') return false;
+  const r = rec(p.vid, p.id); const ly = r && r.ly;
+  if (S.layer === 'now') return ly === 'x' || ly === 'plan' || ly === 'prop';
+  if (S.layer === 'plan') return ly === 'x' || ly === 'prop';
+  return false;
+}
+function images(p) {
+  if (p.kind !== 'node' || !A.code) return null;
+  if (p.vid === 'code' || isCodeId(p.id)) { const r = A.codeRecs[p.id]; if (r && r.im) return r.im; }
+  const r = rec(p.vid, p.id); if (r && r.im) return r.im;
+  const ids = [p.id].concat((r && r.x) || []);
+  for (const id of ids) { if (id.startsWith('L:') && A.code.loopImages) { const li = A.code.loopImages[id.slice(2)]; if (li) return li; } }
+  return null;
+}
+function sheet(i) {
+  const per = A.code.sheet * A.code.sheet, n = Math.floor(i / per);
+  let im = A.sheets[n]; if (!im) { im = A.sheets[n] = new Image(); im.onload = ping; im.src = 'code/img/sheet' + String(n).padStart(2, '0') + '.webp'; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+function paintImages(ims, X, Y, R, alpha) {
+  const T = A.code.thumb, G = A.code.sheet, per = G * G, n = R < 90 ? 1 : Math.min(4, ims.length);
+  g.save(); g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.clip(); g.globalAlpha = alpha;
+  for (let q = 0; q < n; q++) { const i = ims[q], img = sheet(i); if (!img) continue;
+    const c = i % per, sx = (c % G) * T, sy = Math.floor(c / G) * T; let dx = X - R, dy = Y - R, dw = 2 * R, dh = 2 * R;
+    if (n === 2) { dw = R; dx += q * R; } else if (n >= 3) { dw = R; dh = R; dx += (q % 2) * R; dy += Math.floor(q / 2) * R; if (n === 3 && q === 2) dw = 2 * R; }
+    const side = Math.max(dw, dh); g.drawImage(img, sx, sy, T, T, dx + (dw - side) / 2, dy + (dh - side) / 2, side, side); }
+  g.restore();
+}
+function fillOf(p) {
+  if (p.kind === 'box') return null;
+  if (p.kind === 'bucket') return CSS.surf;
+  const L = lensData();
+  if (L) { const v = lensVal(p.vid, p.id); if (v == null) return null; const d = lensDomain(S.view) || lensDomain(p.vid); return ramp(scaleT(v, d, L)); }
+  const r = rec(p.vid, p.id); return r ? kindColor(p.vid, r.k) : null;
+}
+function wrap(text, maxW, maxLines) {
+  const words = String(text).split(/\s+/), out = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; if (out.length >= maxLines) break; } else line = t; }
+  if (out.length < maxLines && line) out.push(line);
+  if (out.length === maxLines && words.join(' ').length > out.join(' ').length) out[maxLines - 1] = out[maxLines - 1].replace(/.{0,2}$/, '…');
+  return out;
+}
+let budget = 0;
+function drawPlace(p, X, Y, R, depth) {
+  if (X + R < 0 || X - R > S.W || Y + R < 0 || Y - R > S.H || R < 1.2) return;
+  if (--budget < 0) return;
+  const dim = dimmed(p), isSel = S.sel === p;
+  const fill = fillOf(p);
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null;
+  g.globalAlpha = dim ? 0.25 : 1;
+  g.beginPath(); g.arc(X, Y, R, 0, 6.2832);
+  if (p.kind === 'box') { g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+  else {
+    g.fillStyle = fill ? fill : CSS.surf; g.globalAlpha = (dim ? 0.25 : 1) * (fill ? (R > 60 ? 0.16 : 0.32) : 0.25); g.fill();
+    g.globalAlpha = dim ? 0.3 : 0.9; g.lineWidth = isSel ? 2.5 : 1;
+    const st = r && statusColor(p.vid, r.st);
+    g.strokeStyle = isSel ? CSS.sel : st || (fill || CSS.line); g.stroke();
+  }
+  S.drawn.push([p, X, Y, R]);
+  if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
+  g.globalAlpha = dim ? 0.35 : 1;
+  const ks = R > 14 ? kidsOf(p) : null;
+  // label
+  const name = placeName(p);
+  if (R > 9) {
+    const hasKids = ks && ks.length;
+    const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
+    g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
+    g.fillStyle = p.kind === 'box' ? CSS.soft : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (hasKids && R > 40) {
+      const lines = wrap(name, R * 1.3, 1); g.fillText(lines[0] || '', X, Y - R * 0.86 + fs * 0.2);
+    } else if (!hasKids) {
+      const lines = wrap(name, R * 1.6, R > 50 ? 3 : 2);
+      const top = Y - (lines.length - 1) * fs * 0.6 - (R > 110 && r && r.d ? R * 0.25 : 0);
+      lines.forEach((l, i) => g.fillText(l, X, top + i * fs * 1.15));
+      if (R > 110 && r && (r.d || r.v)) {
+        const f2 = Math.min(15, R / 12); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
+        const dl = wrap(r.d || r.v, R * 1.5, Math.floor(R / f2 / 2.2)); const t2 = top + lines.length * fs * 1.15 + f2 * 0.6;
+        dl.forEach((l, i) => g.fillText(l, X, t2 + i * f2 * 1.25));
+      }
+    } else if (R > 16) { g.font = '600 ' + Math.max(9, R / 4) + 'px Aldrich, sans-serif'; g.fillText(wrap(name, R * 1.7, 1)[0] || '', X, Y); }
+  }
+  if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); } }
+  else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
+}
+function draw() {
+  if (!S.anchor) return;
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  g.clearRect(0, 0, S.W, S.H);
+  S.drawn = []; budget = 5000;
+  drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
+  g.globalAlpha = 1;
+}
+function frame(now) { if (S.anim) S.anim(now); if (dirty) { dirty = false; draw(); crumbs(); } requestAnimationFrame(frame); }
+
+// ------------------------------------------------------------------------------------------------ selection, panel, crumbs
+function setSel(p) { S.sel = p; renderPanel(); dirty = true; }
+function chainOf(p) { const a = []; for (let q = p; q; q = q.par) a.unshift(q); return a; }
+let lastCrumb = '';
+function crumbs() {
+  const p = S.sel || S.anchor; if (!p) return;
+  const ch = chainOf(p), key = ch.map(placeName).join('>');
+  if (key === lastCrumb) return; lastCrumb = key;
+  const el = $('#crumbs'); el.innerHTML = '';
+  ch.slice(-9).forEach(q => { const b = document.createElement('button'); b.textContent = placeName(q); b.title = placeName(q); b.onclick = () => flyTo(q); el.appendChild(b); });
+}
+function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+function chipFor(id, vidHint, label) {
+  const hv = homeOf(id, vidHint); const r = hv ? rec(hv, id) : null;
+  const name = label || (r ? r.n : id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop());
+  const col = r ? kindColor(hv, r.k) : '#5C5F70';
+  return `<button class="chip" data-go="${esc(id)}" data-v="${esc(hv || '')}" title="${esc(id)}"><i class="dot" style="background:${col}"></i>${esc(name)}</button>`;
+}
+function renderPanel() {
+  const p = S.sel, el = $('#panel');
+  if (!p) { el.innerHTML = aboutHTML(); return; }
+  if (p.kind !== 'node') {
+    const items = p.items || [];
+    el.innerHTML = `<div class="kind">${esc(p.kind === 'box' ? 'Relation' : 'Group')} · ${esc(viewName(p.vid))}</div><h1>${esc(placeName(p))}</h1>
+      <p class="muted">${items.length} things. Zoom in, or tap one.</p><div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
+    wire(el); return;
+  }
+  const r = rec(p.vid, p.id);
+  if (!r) { el.innerHTML = `<p class="muted">Loading ${esc(p.id)}…</p>`; setTimeout(() => { if (S.sel === p) renderPanel(); }, 400); return; }
+  const ki = kindInfo(p.vid, r.k); const st = r.st ? `<span class="chip st"><i class="dot" style="background:${statusColor(p.vid, r.st) || '#9aa7b8'}"></i>${esc(r.st)}</span>` : '';
+  const ly = r.ly ? `<span class="chip st">${esc({x: 'Proposed', plan: 'Planned', prop: 'Proposed', now: 'Current'}[r.ly] || r.ly)}</span>` : '';
+  let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
+  const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
+  if (desc) h += `<p>${md(desc)}</p>`;
+  if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
+  const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
+  const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
+  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : md(String(f[1]))}</td></tr>`).join('')}</table>`;
+  const L = lensData();
+  const m = Object.assign({}, r.m || {});
+  if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
+    const by = L.by && (L.by[p.id] || (r.x || []).map(x => L.by[x]).find(Boolean));
+    if (by) { const tot = Object.values(by).reduce((a, b) => a + b, 0) || 1; const ent = Object.entries(by).sort((a, b) => b[1] - a[1]);
+      h += `<div class="split">${ent.map(([k, x], i) => `<i style="width:${(100 * x / tot).toFixed(1)}%;background:${PAL[i % PAL.length]}" title="${esc(k)}"></i>`).join('')}</div><div>${ent.slice(0, 8).map(([k, x], i) => `<span class="chip st"><i class="dot" style="background:${PAL[i % PAL.length]}"></i>${esc(k.replace(/^P:/, ''))} ${esc(fmtVal(x, L))}</span>`).join('')}</div>`; } }
+  const mk = Object.keys(m).filter(k => typeof m[k] === 'number');
+  if (mk.length) h += `<h2>Measures</h2><div class="stats">${mk.slice(0, 9).map(k => `<div><b>${esc(fmtVal(m[k], {}))}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
+  if (r.who && r.who.length) h += `<h2>People</h2><div>${r.who.map(id => chipFor(id, 'team')).join('')}</div>`;
+  if (r.t) h += `<p class="muted">${esc(r.t[0] === r.t[1] ? r.t[0] : r.t[0] + ' → ' + r.t[1])}</p>`;
+  const links = [];
+  if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
+  if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
+  if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
+  const also = alsoIn(p);
+  if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
+  const rel = r.r || {};
+  for (const name of Object.keys(rel)) { const items = rel[name]; if (!items.length) continue;
+    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2><div>${items.slice(0, 40).map(id => chipFor(id, p.vid)).join('')}${items.length > 40 ? `<span class="muted">+${items.length - 40} more (zoom into the box)</span>` : ''}</div>`; }
+  if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
+  if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
+  h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
+  el.innerHTML = h; wire(el);
+}
+function alsoIn(p) {
+  const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
+  for (const id of [p.id].concat(r.x || [])) {
+    for (const vid of A.xref[id] || []) if (!seen.has(vid)) { seen.add(vid); out.push([vid, id]); }
+    if (!seen.has('code') && A.views.code && (isCodeId(id) || (id.startsWith('L:') && A.code))) { seen.add('code'); out.push(['code', id]); }
+  }
+  if (r.path && !seen.has('code') && A.views.code) out.push(['code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path]);
+  return out;
+}
+function wire(el) {
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goRelated(b.dataset.go, b.dataset.v));
+  el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => openIn(b.dataset.view, b.dataset.id));
+}
+function goRelated(id, vid) {
+  // first: the same thing in a box under the selection (stay in the fractal); else its home view
+  const p = S.sel;
+  if (p) { const ks = kidsOf(p) || [];
+    for (const k of ks) { if (k.kind === 'node' && k.id === id) return flyTo(k);
+      if (k.items && k.items.indexOf(id) >= 0) { const sub = kidsOf(k) || []; const hit = findIn(sub, id); if (hit) return flyTo(hit); } } }
+  openIn(vid || homeOf(id, S.view) || S.view, id);
+}
+function findIn(ks, id) { for (const k of ks) { if (k.kind === 'node' && k.id === id) return k; if (k.kind === 'bucket' && k.items.indexOf(id) >= 0) { const h = findIn(kidsOf(k) || [], id); if (h) return h; } } return null; }
+
+// ------------------------------------------------------------------------------------------------ views and navigation
+async function pathTo(vid, id) {
+  // the chain of ids from the view root down to id, through each record's parent in that view
+  const V = A.views[vid]; await loadView(vid);
+  const chain = [id]; let cur = id, guard = 0;
+  while (guard++ < 80) {
+    let r = rec(vid, cur);
+    if (!r && V.code) { for (let t = 0; t < 40 && !r; t++) { await new Promise(res => setTimeout(res, 60)); r = rec(vid, cur); } }
+    if (!r) return null;
+    if (!r.p) break; chain.unshift(r.p); cur = r.p;
+  }
+  return chain;
+}
+async function descend(root, chain) {
+  let p = root;
+  for (let i = 1; i < chain.length; i++) {
+    let ks = kidsOf(p), t = 0;
+    while (!ks && t++ < 60) { await new Promise(res => setTimeout(res, 60)); ks = kidsOf(p); }
+    if (!ks) return p;
+    const hit = findIn(ks, chain[i]); if (!hit) return p; p = hit;
+  }
+  return p;
+}
+function rootPlace(vid) { const V = A.views[vid]; return mkPlace(null, {kind: 'node', id: V.man.root, vid, w: 1}); }
+async function showView(vid, focusIds) {
+  if (!A.views[vid]) vid = A.order[0].id;
+  S.view = vid; markTab(); fillLens();
+  $('#status').textContent = 'Loading ' + viewName(vid) + '…';
+  await loadView(vid);
+  if (A.views[vid].code && !A.code) { $('#panel').innerHTML = '<p class="muted">The Code view needs the Code Atlas files beside the page.</p>'; }
+  const root = rootPlace(vid);
+  S.anchor = root; S.ax = S.W / 2; S.ay = S.H / 2; S.ar = fitR(); S.sel = root;
+  $('#status').textContent = viewName(vid) + ' · ' + (A.views[vid].meta.count || '') + ' things';
+  try { if (location.hash.slice(1) !== vid) history.replaceState(null, '', '#' + vid); } catch (e) {}
+  try { localStorage.setItem('fa.view', vid); } catch (e) {}
+  renderPanel(); legend(); dirty = true;
+  for (const id of focusIds || []) {
+    const holds = A.views[vid].code ? (isCodeId(id) || id.startsWith('L:')) : !!(A.views[vid].recs && A.views[vid].recs[id]);
+    if (!holds) continue;
+    const chain = await pathTo(vid, id); if (!chain || chain[0] !== A.views[vid].man.root) continue;
+    const target = await descend(root, chain); flyTo(target); return true;
+  }
+  return false;
+}
+function equivalents(p) {
+  const out = []; for (let q = p; q; q = q.par) { if (q.kind !== 'node') continue; out.push(q.id); const r = rec(q.vid, q.id); if (r && r.x) out.push(...r.x); if (r && r.path) out.push('f:' + r.path, 'd:' + r.path); }
+  return out;
+}
+function openIn(vid, id) { showView(vid, [id]); }
+function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(vid, eq); }
+function markTab() { document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === S.view))); const on = document.querySelector('#tabs button[aria-selected=true]'); if (on) on.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+function buildTabs() {
+  const t = $('#tabs'); t.innerHTML = '';
+  for (const v of A.order) { const b = document.createElement('button'); b.role = 'tab'; b.dataset.v = v.id; b.title = v.blurb || ''; b.innerHTML = esc(v.name) + `<span class="n">${v.count >= 1000 ? Math.round(v.count / 1000) + 'k' : v.count || ''}</span>`; b.onclick = () => switchView(v.id); t.appendChild(b); }
+  const c = document.createElement('button'); c.textContent = 'Loop map (classic)'; c.title = 'The original Loop Atlas map, with its notes and board'; c.onclick = openClassic; t.appendChild(c);
+}
+function fillLens() {
+  const sel = $('#lens'); const cur = S.lens; sel.innerHTML = '<option value="">Kind</option>';
+  const mine = A.index.lenses.filter(l => l.view === S.view), rest = A.index.lenses.filter(l => l.view !== S.view);
+  const add = (l, grp) => { const o = document.createElement('option'); o.value = l.id; o.textContent = l.name + (grp ? ' (' + viewName(l.view) + ')' : ''); sel.appendChild(o); };
+  mine.forEach(l => add(l)); if (rest.length) { const og = document.createElement('optgroup'); og.label = 'From other views'; sel.appendChild(og); rest.forEach(l => { const o = document.createElement('option'); o.value = l.id; o.textContent = l.name + ' (' + viewName(l.view) + ')'; og.appendChild(o); }); }
+  sel.value = A.lenses[cur] ? cur : '';
+  S.lens = sel.value;
+}
+function legend() {
+  const el = $('#legend'), L = lensData();
+  if (L) { const d = lensDomain(S.view); el.innerHTML = `<b>${esc(L.name)}</b><div class="bar" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="row"><span>${esc(fmtVal(d.lo, L))}</span><span>${esc(fmtVal(d.hi, L))}</span></div><div class="muted" style="font-size:11px">grey: no value · ${esc(L.rollup && L.rollup !== 'none' ? 'parents ' + L.rollup + ' their children' : '')}</div>`; return; }
+  const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {};
+  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span><div style="margin-top:4px">${Object.entries(kinds).slice(0, 12).map(([k, x]) => `<span class="k"><i style="background:${kindColor(S.view, k)}"></i>${esc(x.label || k)}</span>`).join('')}</div>`;
+}
+function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); if (!f.src) f.src = 'loops.html'; c.style.display = 'block'; }
+$('#classicClose').onclick = () => { $('#classic').style.display = 'none'; };
+function aboutHTML() {
+  return `<h1>Froglet Atlas</h1><p id="about">One sea, many charts. Every view is a tree you can dive into forever; the same thing appears in many views, and every card says where else it lives. Colour any view by a measure from any other.</p>`;
+}
+
+// ------------------------------------------------------------------------------------------------ find
+let hits = [], hi = 0;
+async function ensureNames() {
+  if (A.names) return A.names; A.names = [];
+  for (const v of A.order) { const V = A.views[v.id]; if (V.code) continue; try { await loadView(v.id); } catch (e) { continue; }
+    for (const [id, r] of Object.entries(V.recs || {})) if (!id.startsWith('bucket:')) A.names.push([r.n.toLowerCase() + ' ' + ((r.tg || []).join(' ')).toLowerCase(), id, v.id, r.n]); }
+  if (A.code) try { const nm = await getJSON('code/names.json'); for (const [id, n] of nm) A.names.push([n.toLowerCase(), id, 'code', n]); } catch (e) {}
+  return A.names;
+}
+async function find(q) {
+  const box = $('#results'); q = q.trim().toLowerCase();
+  if (q.length < 2) { box.style.display = 'none'; return; }
+  const names = await ensureNames(); const words = q.split(/\s+/);
+  const out = [];
+  for (const row of names) { if (words.every(w => row[0].includes(w))) { out.push(row); if (out.length > 400) break; } }
+  out.sort((a, b) => (a[3].toLowerCase().startsWith(q) ? 0 : 1) - (b[3].toLowerCase().startsWith(q) ? 0 : 1) || (a[2] === S.view ? 0 : 1) - (b[2] === S.view ? 0 : 1) || a[3].length - b[3].length);
+  hits = out.slice(0, 60); hi = 0;
+  box.innerHTML = hits.length ? hits.map((h, i) => `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">${esc(viewName(h[2]))}</span><span class="t">${esc(h[3])}</span><span class="id">${esc(h[1])}</span></button>`).join('') : '<p class="muted" style="padding:10px">Nothing found.</p>';
+  box.style.display = 'block';
+  box.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i));
+}
+function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); openIn(h[2], h[1]); }
+$('#find').addEventListener('input', e => find(e.target.value));
+$('#find').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
+  if (e.key === 'Enter') pick(hi);
+  if (e.key === 'Escape') { $('#results').style.display = 'none'; e.target.blur(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('#results') && e.target.id !== 'find') $('#results').style.display = 'none'; });
+
+// ------------------------------------------------------------------------------------------------ input
+function hitAt(x, y) { let best = null; for (const d of S.drawn) { const [p, X, Y, R] = d; if (Math.hypot(x - X, y - Y) <= R && (!best || R < best[3])) best = d; } return best; }
+const ptrs = new Map(); let dragged = false, pinch0 = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); dragged = false; S.anim = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); const cur = [e.offsetX, e.offsetY]; ptrs.set(e.pointerId, cur);
+  if (ptrs.size === 1) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; if (Math.abs(dx) + Math.abs(dy) > 0.5) { if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; S.ax += dx; S.ay += dy; reanchor(); dirty = true; } }
+  else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) { zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch0); dragged = true; } pinch0 = d; }
+});
+const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) cv.classList.remove('drag'); pinch0 = 0; };
+cv.addEventListener('pointerup', e => { const was = dragged; up(e); if (!was && e.button === 0) { const h = hitAt(e.offsetX, e.offsetY); if (h) flyTo(h[0]); } });
+cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
+cv.addEventListener('dblclick', e => { zoomAt(e.offsetX, e.offsetY, 2.4); });
+cv.tabIndex = 0;
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  const p = S.sel || S.anchor; if (!p) return;
+  if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
+  else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
+  else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && p.par) { const ks = kidsOf(p.par); const i = ks.indexOf(p); const n = ks[(i + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; if (n) flyTo(n); e.preventDefault(); }
+  else if (e.key === '/') { $('#find').focus(); e.preventDefault(); }
+});
+$('#lens').onchange = e => { S.lens = e.target.value; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
+$('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
+$('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
+function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
+window.addEventListener('resize', () => { resize(); reanchor(); });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && A.views[v] && v !== S.view) switchView(v); });
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { readCSS(); dirty = true; });
+new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+// test hooks for a headless check: window.__fa.state(), .open(view, id)
+window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.label), anchor: S.anchor && (S.anchor.id || S.anchor.label), drawn: S.drawn.length}), open: openIn, views: () => Object.keys(A.views)};
+
+(async () => {
+  readCSS(); resize(); requestAnimationFrame(frame);
+  try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
+  buildTabs();
+  let start = location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
+  if (!A.views[start]) start = A.order[0].id;
+  if (S.lens) await loadLens(S.lens);
+  await showView(start, []);
+  if (S.lens) { $('#lens').value = S.lens; legend(); }
+})();
+}
+</script>
+</body>
+</html>
