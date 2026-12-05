@@ -233,3 +233,45 @@ def first_sentences(text: str, n: int = 2, limit: int = 320) -> str:
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text)
     out = " ".join(parts[:n])
     return out if len(out) <= limit else out[: limit - 1].rstrip() + "…"
+
+
+def md_section(text: str, heading: str) -> str:
+    """The body of the first markdown section whose heading matches the regex `heading` (up to the next heading of
+    the same or a higher level)."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        m = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if m and re.search(heading, m.group(2)):
+            lvl, out = len(m.group(1)), []
+            for nxt in lines[i + 1:]:
+                h = re.match(r"^(#{1,6})\s", nxt)
+                if h and len(h.group(1)) <= lvl:
+                    break
+                out.append(nxt)
+            return "\n".join(out)
+    return ""
+
+
+def md_tables(text: str) -> list[list[dict]]:
+    """Every markdown table in `text` as a list of {header: cell} rows (markdown kept in the cells)."""
+    tables, cur, head = [], [], None
+    for line in text.split("\n") + [""]:
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if head is None:
+                head = cells
+            elif all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+                continue
+            else:
+                cur.append(dict(zip(head, cells)))
+        else:
+            if head is not None:
+                tables.append(cur)
+            cur, head = [], None
+    return tables
+
+
+def plain(md: str) -> str:
+    """Markdown cell text without emphasis, code ticks and link targets."""
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md or "")
+    return re.sub(r"[*`]", "", s).strip()

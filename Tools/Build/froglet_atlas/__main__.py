@@ -160,6 +160,16 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
         for id in v.records:
             if not id.startswith("bucket:"):
                 owner.setdefault(id, []).append(v.id)
+    # an `x` twin (GM:Joust for G:Joust) resolves to the view of the record that names it, unless something holds it
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            for x in r.get("x", []):
+                if x not in owner and not x.startswith(CODE_PREFIXES):
+                    owner.setdefault("~" + x, []).append(v.id)
+    for k in [k for k in owner if k.startswith("~")]:
+        owner.setdefault(k[1:], owner.pop(k))
     byid = {v.id: v for v in views}
     unresolved = 0
     for v in views:
@@ -183,6 +193,72 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                         if id not in tr:
                             tr.append(id)
     return owner, unresolved
+
+
+def code_loop_links() -> dict:
+    """L: id -> the code ids the Code Atlas links to it (its `code` relation), read once from the shards."""
+    idx_p = fa.ATLAS / "code-out" / "index.json"
+    if not idx_p.exists():
+        return {}
+    idx = json.loads(idx_p.read_text())
+    out = {}
+    for i in range(idx.get("shards", 0)):
+        f = fa.ATLAS / "code-out" / "shards" / (idx.get("shardFile", "{n}.gz.txt").replace("{n}", f"{i:03d}"))
+        try:
+            d = json.loads(gzip.decompress(base64.b64decode(f.read_text())))
+        except (OSError, ValueError):
+            continue
+        for k, r in d.items():
+            if k.startswith("L:") and r.get("r", {}).get("code"):
+                out[k] = r["r"]["code"]
+    return out
+
+
+def lift_lenses(views: list[fa.View], code_links: dict) -> int:
+    """Give every record that names code (a `path`, a `code` relation, an `x` twin, or the Code Atlas's links for a
+    loop) the sum of a path-keyed lens over that code, so git- or size-based lenses reach loops, vessels, games and
+    docs. A record that already has its own value keeps it. Returns how many values were added."""
+    added = 0
+    recs = [(v, id, r) for v in views if not v.external for id, r in v.records.items()]
+    for v in views:
+        for lens in v.lenses:
+            vals = lens["values"]
+            if lens.get("kind", "number") != "number" or not vals:
+                continue
+            pathy = sum(1 for k in vals if k[:2] in ("f:", "d:"))
+            if pathy < len(vals) * 0.5:
+                continue
+            by = lens.get("by")
+            new, newby = {}, {}
+            for _, id, r in recs:
+                if id in vals:
+                    continue
+                cands = []
+                if r.get("path"):
+                    cands += ["f:" + r["path"].strip("/"), "d:" + r["path"].strip("/")]
+                cands += r.get("x", [])
+                cands += r.get("r", {}).get("code", [])
+                for x in [id] + r.get("x", []):
+                    cands += code_links.get(x, [])
+                seen, tot, split = set(), 0.0, {}
+                for c in cands:
+                    if c in seen or c not in vals:
+                        continue
+                    seen.add(c)
+                    tot += vals[c]
+                    if by and c in by:
+                        for pk, pv in by[c].items():
+                            split[pk] = split.get(pk, 0) + pv
+                if seen:
+                    new[id] = round(tot, 3)
+                    if split:
+                        newby[id] = {k: round(x, 3) for k, x in split.items()}
+            vals.update(new)
+            if by is not None and newby:
+                by.update(newby)
+            lens["lifted"] = len(new)
+            added += len(new)
+    return added
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -331,6 +407,9 @@ def main(argv=None) -> int:
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
         return 0
+    t1 = time.time()
+    n = lift_lenses(views, code_loop_links())
+    print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")
