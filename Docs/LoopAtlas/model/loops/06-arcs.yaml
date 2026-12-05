@@ -133,6 +133,13 @@
       two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.
     fill: Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet
       grows at the group's pace.
+  - 'on': np
+    q: 'Since 2026-11-28 a voyage''s Vessels page lists every vessel of the archetype a seat asks for, and dims the ones
+      not in the hangar ("Not in your hangar yet.", 0d1e0c988, Shombith''s pick). It is the first place the game shows
+      a vessel the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need
+      leads nowhere.'
+    fill: 'The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the
+      player cannot fill becomes the next vessel to buy.'
   src:
   - Docs/ECONOMY_AND_PRICING.md
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2c
