@@ -124,6 +124,7 @@ SCENE_FOR_MODE = {
     126: 'MinigameMarionette',
     127: 'MinigameGorge',
     128: 'MinigameTreeline',
+    129: 'MinigameUndermine',
 }
 
 

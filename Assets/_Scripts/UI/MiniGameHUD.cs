@@ -714,6 +714,10 @@ namespace CosmicShore.UI
                     // Rampage's provider: the nearest managed omni crystal (the Squirrel's bursts into a ring of shielded
                     // blocks, mass on the books). The avenues stand in plain sight.
                     return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Treeline");
+                case GameModes.Undermine:
+                    // Cave-in's answer: the densest standing hostile mass - a rival's warren or the nearest plate still
+                    // up. A soliton formed beside it swallows it; your own mass needs no arrow, you lay it where you fly.
+                    return CreateProviderComponent<HostileMassObjectiveProvider>("ObjectiveProvider_Undermine");
                 case GameModes.Stingherd:
                     // The Bends' provider: the nearest pilot this player may sting. The herd is driven, not flown, so
                     // the question is which rival hull to drive it at.
