@@ -161,6 +161,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
             if not id.startswith("bucket:"):
                 owner.setdefault(id, []).append(v.id)
     # an `x` twin (GM:Joust for G:Joust) resolves to the view of the record that names it, unless something holds it
+    twin = {}  # (view, x twin) -> the record id that names it
     for v in views:
         if v.external:
             continue
@@ -168,6 +169,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
             for x in r.get("x", []):
                 if x not in owner and not x.startswith(CODE_PREFIXES):
                     owner.setdefault("~" + x, []).append(v.id)
+                    twin[(v.id, x)] = id
     for k in [k for k in owner if k.startswith("~")]:
         owner.setdefault(k[1:], owner.pop(k))
     byid = {v.id: v for v in views}
@@ -189,7 +191,10 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                     for hv in holders:
                         if hv == v.id:
                             continue
-                        tr = byid[hv].records[t].setdefault("r", {}).setdefault(back, [])
+                        target = t if t in byid[hv].records else twin.get((hv, t))
+                        if target is None:
+                            continue
+                        tr = byid[hv].records[target].setdefault("r", {}).setdefault(back, [])
                         if id not in tr:
                             tr.append(id)
     return owner, unresolved
