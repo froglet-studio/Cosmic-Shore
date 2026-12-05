@@ -44,6 +44,12 @@
       take it back.
     fill: 'The Mentor''s first Charge tip: "That crystal is your petal. Take it back." The flower''s step and the crystal
       are the same event, so the tip points at the flower.'
+  - 'on': x
+    q: At I1 every hull starts with no petals, and only what a pilot holds above level 0 can leave, so a Charge card whose
+      verb takes held petals scores nothing until someone collects. Dustup scored zero for this reason until 2026-12-01.
+    fill: 'Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup''s
+      petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks
+      that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md.'
   src:
   - Docs/ElementalAbilitySystem/SILENCE.md section 1
   - Docs/ELEMENTAL_ECONOMY.md section 2
@@ -80,6 +86,14 @@
     target: A level moves every 10 to 20 seconds of a round, and a pilot ends most rounds above where they started.
     first: 2
     expect: In the Lesson a new pilot takes one crystal and sees the flower step and the verb grow.
+  holes:
+  - 'on': np
+    q: 'Since 2026-12-05 Charge on the Stoat sets two things: the ripple''s reach and how fast holes can be laid (0.3 s
+      between holes at rest, 0.1 s at level 10; 768418174). The Stoat''s own design call says Charge is always anti-vessel
+      and anti-fauna (STOAT_DIPOLE.md 1c), and the spawn rate is a movement lever, so one petal now buys a fight verb and
+      a flight verb.'
+    fill: Either name the spawn rate as part of the Ripple (more holes, more ripples, so it stays anti-vessel and the
+      element map says so), or move it to Space, which already owns where the swing starts.
   src:
   - Docs/ELEMENTAL_ECONOMY.md sections 1 and 3
   - Docs/claude/VESSEL_HUD_AND_ELEMENTS.md
