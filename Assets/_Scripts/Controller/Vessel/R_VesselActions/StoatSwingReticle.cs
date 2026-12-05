@@ -45,6 +45,9 @@ namespace CosmicShore.Gameplay
             public Vector3 Position, Forward, Up;
             /// <summary>The hull's eased turn rate now, axis × degrees a second (the forecast eases on from it).</summary>
             public Vector3 TurnRate;
+            /// <summary>The stick's own turn now in the hull's frame, degrees a second (x pitch, y yaw, z roll): the forecast
+            /// flies the sticks as they are held, so the exit arrow follows them (Yash, 2026-12-05).</summary>
+            public Vector3 SteerRate;
             public float Speed;
             /// <summary>LT's and RT's squeeze now, 0..1 (the live sample, not the hold's peak).</summary>
             public float SqueezeA, SqueezeB;
@@ -149,7 +152,8 @@ namespace CosmicShore.Gameplay
                 _holes[0] = a;
                 _holes[1] = b;
                 _colour = pilot.Colour;
-                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, a.Position, a.Pull, b.Position, b.Pull,
+                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, a.Position, a.Pull,
+                    b.Position, b.Pull,
                     pilot.SqueezeA, pilot.SqueezeB, pilot.Speed, rules, _look.ForecastStep, _look.ForecastSeconds, _look.TailSeconds,
                     _path, out _forecast);
                 _hasForecast = true;
@@ -511,7 +515,8 @@ namespace CosmicShore.Gameplay
             {
                 float share = Mathf.Clamp01(shares[k]);
                 float squeezeA = _fanSide == 0 ? share : pilot.SqueezeA, squeezeB = _fanSide == 1 ? share : pilot.SqueezeB;
-                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, _holes[0].Position, _holes[0].Pull,
+                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, _holes[0].Position,
+                    _holes[0].Pull,
                     _holes[1].Position, _holes[1].Pull, squeezeA, squeezeB, pilot.Speed, rules, _look.ForecastStep,
                     _look.ForecastSeconds, 0f, _fanPath, out var ray);
                 if (ray.ReleaseIndex < 0) continue;
