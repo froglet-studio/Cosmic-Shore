@@ -1,0 +1,362 @@
+{
+"databases": [
+{
+"by_month": {
+"2025-10": 31,
+"2025-11": 45,
+"2025-12": 54,
+"2026-01": 428,
+"2026-02": 81,
+"2026-03": 75,
+"2026-04": 104,
+"2026-05": 84,
+"2026-06": 73,
+"2026-07": 104,
+"2026-08": 78,
+"2026-09": 29,
+"2026-10": 36,
+"2026-11": 30,
+"2026-12": 2
+},
+"by_person": {
+"(unassigned)": 225,
+"Caleb": 320,
+"Garrett": 435,
+"Shombith": 244,
+"Yash": 143,
+"others": 114
+},
+"by_status": {
+"(none)": 119,
+"Closed": 69,
+"Done": 240,
+"In Frogress": 39,
+"Known": 113,
+"Open": 619,
+"Paused": 15,
+"Test": 40
+},
+"data_source": "2e640e33b3f5816988e8000bc1b7f812",
+"date_range": [
+"2025-10-24",
+"2026-12-02"
+],
+"id": "2e640e33b3f5814798c3c2c1995c367b",
+"notes": "Main live task/issue tracker. by_month = row creation month; Date property spans 2026-01-02..2026-10-14 (set on few rows). by_person counts each assignee on multi-assignee rows. Several assignee/reporter user ids could not be resolved to names through the Notion API (not current workspace members; likely former members, guests or contractors). 'Froglet' text column holds names of external playtesters/community contacts (e.g. ~26 distinct names, mostly 1-11 rows each); 'Froglet' milestone (92 rows) = community/playtester outreach. Jan 2026 spike (428) = bulk import (Q2 J3 milestone 419 rows). 'Project' relates to collection://a1c07b3e-188d-43b8-a4e3-5e39d2fbbaaa (Projects). Names for Yash and Charles resolved from per-person filtered board views in Caleb's Dashboard of Dashboards; that dashboard also has per-person views for froglets Andrew, Sally, Jones, Ian, Will, Philip, Jake (not fetched). Roles from the Communication Hub page.",
+"properties": {
+"(created)": "created_time",
+"Category": "select",
+"Checked": "checkbox",
+"Comments": "text",
+"Completed": "formula",
+"Date": "date",
+"Froglet": "text",
+"ID": "auto_increment_id",
+"Issue": "title",
+"Milestone": "select",
+"Place": "place",
+"Priority": "select",
+"Project": "relation -> collection://a1c07b3e-188d-43b8-a4e3-5e39d2fbbaaa",
+"Reporter": "created_by",
+"Status": "select",
+"Type": "select",
+"assignee": "person"
+},
+"rows": 1254,
+"title": "Jog Builds Table 2026",
+"url": "https://app.notion.com/p/2e640e33b3f5814798c3c2c1995c367b"
+},
+{
+"by_month": {
+"2025-01": 5,
+"2025-02": 3,
+"2025-03": 21,
+"2025-04": 10,
+"2025-05": 11,
+"2025-06": 32,
+"2025-07": 8,
+"2025-08": 16,
+"2025-09": 51,
+"2025-10": 29,
+"2025-11": 98,
+"2025-12": 9,
+"2026-01": 6,
+"2026-05": 2
+},
+"by_person": {
+"Caleb": 49,
+"Garrett": 53,
+"Shombith": 68,
+"Yash": 55,
+"others": 37
+},
+"by_status": {
+"(none)": 53,
+"Closed": 17,
+"Done": 86,
+"In Frogress": 27,
+"Known": 36,
+"Open": 56,
+"Test": 26
+},
+"data_source": "17b40e33b3f581798fc9000bdf04ff24",
+"date_range": [
+"2025-01-14",
+"2026-05-13"
+],
+"id": "17b40e33b3f580bc9169f324b7a1cc80",
+"notes": "Predecessor of the 2026 table (same schema; 'Project' is a select here, renamed 'Category' in 2026). by_month = row creation month.",
+"properties": {
+"(created)": "created_time",
+"Checked": "checkbox",
+"Comments": "text",
+"Date": "date",
+"Froglet": "text",
+"ID": "auto_increment_id",
+"Issue": "title",
+"Milestone": "select",
+"Priority": "select",
+"Project": "select",
+"Reporter": "created_by",
+"Status": "select",
+"Type": "select",
+"assignee": "person"
+},
+"rows": 301,
+"title": "Jog Builds Table 2025",
+"url": "https://app.notion.com/p/17b40e33b3f580bc9169f324b7a1cc80"
+},
+{
+"by_month": {
+"2022-04": 1,
+"2022-05": 9,
+"2022-06": 23,
+"2022-07": 5,
+"2023-08": 46,
+"2023-09": 65,
+"2023-10": 29,
+"2023-11": 43,
+"2023-12": 1,
+"2024-01": 11,
+"2024-04": 1,
+"2024-05": 25,
+"2024-06": 10,
+"2024-07": 16,
+"2024-08": 61,
+"2024-09": 11,
+"2024-10": 4,
+"2024-11": 1,
+"2024-12": 36,
+"2025-01": 2,
+"2026-05": 2
+},
+"by_person": {
+"Caleb": 21,
+"Garrett": 144,
+"others": 339
+},
+"by_status": {
+"(none)": 14,
+"Closed": 99,
+"Done": 101,
+"In Frogress": 42,
+"Known": 7,
+"Open": 126,
+"Test": 13
+},
+"data_source": "a3d3091e494a4e23bb95111f46091bb6",
+"date_range": [
+"2022-04-25",
+"2026-05-13"
+],
+"id": "019748aa83254058b24635ef0ca92e2e",
+"notes": "2022-2024 era tracker. Its rows also appear under Archive / Dashboard updates / Maybe useful / Features and Bug Tracker. Many contributors from 2023-2024 (roughly 25 distinct assignee ids) are no longer workspace members so names could not be resolved via API.",
+"properties": {
+"(created)": "created_time",
+"Comments": "text",
+"ID": "auto_increment_id",
+"Issue": "title",
+"Milestone": "select (sprint dates 2023-2024 e.g. 8/18, 9/13/24, 12/22/24, M2-M4, Q1 S1-S3, Vlater)",
+"Priority": "select",
+"Project": "select",
+"Reporter": "created_by",
+"Status": "select",
+"assignee": "person"
+},
+"rows": 402,
+"title": "Sprint Builds 2024",
+"url": "https://app.notion.com/p/019748aa83254058b24635ef0ca92e2e"
+},
+{
+"by_month": {
+"2026-07": 33,
+"2026-08": 4
+},
+"by_person": {
+"(unassigned)": 24,
+"Caleb": 3,
+"Garrett": 6,
+"Yash": 2,
+"others": 2
+},
+"by_status": {
+"Project": 24,
+"Responsibility": 13
+},
+"data_source": "3a440e33b3f5806c9241000b0f24c1c5",
+"date_range": [
+"2026-07-21",
+"2026-08-28"
+],
+"id": "3a440e33b3f580b1bc40d6822d75d401",
+"notes": "Ownership map in Caleb's Dashboard of Dashboards (Dashboard Depot). by_status here = by Type. Work Units empty on all rows. Natural seed for a contributor atlas (lane -> lead).",
+"properties": {
+"Comments": "text",
+"Lane name": "title",
+"Lead": "person (limit 1)",
+"Type": "select (Project|Responsibility)",
+"Work Units": "number"
+},
+"rows": 37,
+"title": "Swimlanes",
+"url": "https://app.notion.com/p/3a440e33b3f580b1bc40d6822d75d401"
+},
+{
+"by_month": {
+"2025-09": 2,
+"2025-10": 8,
+"2025-11": 6
+},
+"by_person": {
+"(unassigned)": 5,
+"Caleb": 3,
+"Shombith": 3,
+"Yash": 5
+},
+"data_source": "27940e33b3f580ff9ff5000b031e4f7f",
+"date_range": [
+"2025-09-26",
+"2025-11-30"
+],
+"id": "27940e33b3f580e1bd11de09058672e8",
+"notes": "Timeline (Gantt) of Fall 2025 projects with dependencies. by_month = start month. Under Project Management / Tasks and projects.",
+"properties": {
+"Blocked by": "relation (self)",
+"Blocking": "relation (self)",
+"Date": "date (range)",
+"Name": "title",
+"Project Lead": "person"
+},
+"rows": 16,
+"title": "Project timeline",
+"url": "https://app.notion.com/p/27940e33b3f580e1bd11de09058672e8"
+},
+{
+"by_status": {
+"Not started": 3
+},
+"data_source": "a1c07b3e188d43b8a4e35e39d2fbbaaa",
+"id": "ae083cfe7d5b41cfb93deeda80336be3",
+"notes": "'Canonical projects database' grouping Jog 2026 tasks; only 3 rows, all Not started, no leads/dates - newly created scaffold (2026). Under Project Management / Tasks and projects.",
+"properties": {
+"Date": "date",
+"Goal": "text",
+"Name": "title",
+"Priority": "select",
+"Progress": "rollup percent_checked",
+"Project Lead": "person",
+"Status": "select (Not started|In Frogress|Paused|Done)",
+"Tasks": "relation -> Jog Builds Table 2026",
+"Total tasks": "rollup count"
+},
+"rows": 3,
+"title": "Projects",
+"url": "https://app.notion.com/p/ae083cfe7d5b41cfb93deeda80336be3"
+},
+{
+"by_month": {
+"2024-11": 1
+},
+"by_person": {
+"Garrett": 1,
+"Yash": 1,
+"others": 1
+},
+"data_source": "419303b8f48e4b9fabf8f7ca32688f82",
+"date_range": [
+"2024-11-03",
+"2024-11-03"
+],
+"id": "13340e33b3f580b18620d79d1ccd7fbf",
+"notes": "Only entry: '3 Mantas from 3 different phones flying in the same networked scene' (2024-11-03). General teamspace.",
+"properties": {
+"Date": "date",
+"Name": "title",
+"Person": "person (achievers, supporters, witnesses)"
+},
+"rows": 1,
+"title": "Achieved Milestones",
+"url": "https://app.notion.com/p/13340e33b3f580b18620d79d1ccd7fbf"
+},
+{
+"by_month": {
+"2024-08": 2,
+"2024-09": 3,
+"2024-10": 2,
+"2024-11": 2,
+"2025-06": 1,
+"2025-09": 1
+},
+"data_source": "b80321f508214ba5ba303a8c0649e6d1",
+"date_range": [
+"2024-08-23",
+"2025-09-24"
+],
+"id": "8769e39fd8b94ceabdda1b448e9d509a",
+"notes": "Business strategy meeting notes (dates parsed from titles): Content for $$, Financial Model Focus, XP/Difficulty/Finance, Multiplayer?, Season price & ad spend, Marketing Review & Figma Model (x2), Figma Model: Player In-Game, 6/4/2025, Financial Modeling & Marketing Discussion. Path: Team Workspaces / Business - Marketing - Growth / Strategy and Implementation.",
+"properties": {
+"Name": "title"
+},
+"rows": 11,
+"title": "Strategy Meetings",
+"url": "https://app.notion.com/p/8769e39fd8b94ceabdda1b448e9d509a"
+},
+{
+"by_month": {
+"2024-09": 1
+},
+"data_source": "a9c3add794f041b2891d9c931b77f11f",
+"date_range": [
+"2024-09-10",
+"2024-09-10"
+],
+"id": "3cb01d4af1fc4d848c2b00f8fdef495b",
+"notes": "Single entry '9/10/2024'. Path: Business - Marketing - Growth / Product and Services.",
+"properties": {
+"Name": "title"
+},
+"rows": 1,
+"title": "Product Meetings",
+"url": "https://app.notion.com/p/3cb01d4af1fc4d848c2b00f8fdef495b"
+},
+{
+"data_source": "fd6531bb5f5e412c82d77e25dc8cba73",
+"date_range": [
+"2024-11-13",
+"2026-10-06"
+],
+"id": "11440e33b3f58026a9c9cd4c0e6ad726",
+"notes": "Docs: Session 1 - Goals / Leadership; Marketing Strategic Plan; User Testing; Tag lines; Indian Contractor bureaucracy; Website Messaging: Player-First Pricing (Freedom Pass). Path: Business - Marketing - Growth / Business and Marketing Materials.",
+"properties": {
+"Name": "title",
+"Tags": "multi_select (no options)"
+},
+"rows": 6,
+"title": "Business and Marketing",
+"url": "https://app.notion.com/p/11440e33b3f58026a9c9cd4c0e6ad726"
+}
+],
+"fetched": "2026-12-05T14:46:34+00:00",
+"how": "a Claude session's crawl with the Notion connector (search, fetch, query)",
+"schema": 1
+}

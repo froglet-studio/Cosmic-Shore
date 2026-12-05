@@ -217,5 +217,5 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > what each did, where, when | `people.py` | contributors thread |
 | Time | `time` | Months > weeks > days > the work done, effort per area | `time.py` | time thread |
-| Notion | `notion` | The Notion workspace, linked to loops, docs and code | `notion.py` + `views-in/notion/` | Notion thread |
-| Instrumentation | `data` | Analytics events > the loops they measure > their live numbers | `data.py` + `views-in/analytics/` | instrumentation thread |
+| Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
