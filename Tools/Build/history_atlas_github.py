@@ -58,8 +58,14 @@ def api(path: str):
                 err = str(e)
             except Exception as e:  # noqa: BLE001
                 err = str(e)
+        if "rate limit" in err.lower():
+            raise RateLimited(f"GET {path}: {err[:200]}")
         time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"GET {path} failed: {err[:300]}")
+
+
+class RateLimited(RuntimeError):
+    """The token's API budget is spent; retrying now only burns time."""
 
 
 def pages(path: str, cap: int = 200):
@@ -108,7 +114,7 @@ def one_pr(n: int) -> dict:
     }
 
 
-def fetch(full: bool, workers: int) -> int:
+def fetch(full: bool, workers: int, strict: bool = False) -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
     out = CACHE / "prs.jsonl"
     have = {}
@@ -117,13 +123,27 @@ def fetch(full: bool, workers: int) -> int:
             if line.strip():
                 r = json.loads(line)
                 have[r["number"]] = r
-    listing = list(pages(f"repos/{OWNER}/{NAME}/pulls?state=all&sort=updated&direction=desc"))
+    try:
+        listing = list(pages(f"repos/{OWNER}/{NAME}/pulls?state=all&sort=updated&direction=desc"))
+    except RateLimited as e:
+        print(f"rate limited before listing ({e}); keeping the cache as it is", file=sys.stderr)
+        return 1 if strict else 0
     todo = [p["number"] for p in listing
             if full or p["number"] not in have or have[p["number"]].get("updated") != p.get("updated_at")]
     print(f"{len(listing)} PRs listed, {len(todo)} to fetch, {workers} workers", file=sys.stderr)
-    done = 0
+    # Newest-updated first, so a run cut short by the API budget still refreshes what changed most recently;
+    # the next run picks up the rest (the cache is incremental by updated_at).
+    done, limited = 0, None
     with cf.ThreadPoolExecutor(workers) as ex:
-        for rec in ex.map(one_pr, todo):
+        futs = [ex.submit(one_pr, n) for n in todo]
+        for fut in futs:
+            try:
+                rec = fut.result()
+            except RateLimited as e:
+                limited = e
+                for other in futs:
+                    other.cancel()
+                break
             have[rec["number"]] = rec
             done += 1
             if done % 100 == 0:
@@ -134,6 +154,10 @@ def fetch(full: bool, workers: int) -> int:
             f.write(json.dumps(have[n], separators=(",", ":")) + "\n")
     tmp.replace(out)
     print(f"wrote {out.relative_to(REPO)} ({len(have)} PRs)", file=sys.stderr)
+    if limited:
+        print(f"PARTIAL: API rate limit after {done}/{len(todo)} PRs ({limited}); "
+              "the rest are fetched on the next run", file=sys.stderr)
+        return 1 if strict else 0
     return 0
 
 
@@ -143,9 +167,10 @@ def main(argv=None) -> int:
     f = sub.add_parser("fetch")
     f.add_argument("--full", action="store_true")
     f.add_argument("--workers", type=int, default=6)
+    f.add_argument("--strict", action="store_true", help="exit 1 when the API rate limit cuts the fetch short")
     a = ap.parse_args(argv)
     if a.cmd == "fetch":
-        return fetch(a.full, a.workers)
+        return fetch(a.full, a.workers, a.strict)
     return 1
 
 
