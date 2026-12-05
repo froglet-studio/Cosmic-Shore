@@ -110,6 +110,11 @@ namespace CosmicShore.ScriptableObjects
                  "3rd = how far the glow reaches, world units.")]
         [SerializeField] Vector3 latticeGlow = new(0.6f, 1.4f, 30f);
 
+        [Tooltip("THE PAIR'S ONE LATTICE (Yash, 2026-12-05): when both triggers make the pair, the first hole's lattice is not " +
+                 "joined by a second one; it eases over this many seconds into ONE lattice pinched by both holes, centred " +
+                 "between them. 0 = at once.")]
+        [SerializeField, Range(0f, 2f)] float pairMergeSeconds = 0.4f;
+
         public Material Material => material;
         public float Glow => Mathf.Clamp01(glow);
         public float ShowWithinReach => Mathf.Clamp(showWithinReach, 1f, 4f);
@@ -139,5 +144,6 @@ namespace CosmicShore.ScriptableObjects
         public float LatticeRadius => Mathf.Max(0.01f, latticeRadius);
         public Vector2 LatticeAlpha => latticeAlpha;
         public Vector3 LatticeGlow => latticeGlow;
+        public float PairMergeSeconds => Mathf.Clamp(pairMergeSeconds, 0f, 2f);
     }
 }
