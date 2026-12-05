@@ -31,6 +31,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ctl select,.ctl input{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:36px}
 .ctl input{width:min(260px,60vw)}
+.ctl input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--sel)}
 .ctl label{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center}
 :focus-visible{outline:2px solid var(--sel);outline-offset:2px}
 main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0}
@@ -445,7 +446,7 @@ function drawPlace(p, X, Y, R, depth) {
     g.strokeStyle = isSel ? CSS.sel : st || (fill || CSS.line); g.stroke();
   }
   S.drawn.push([p, X, Y, R]);
-  if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.55, (R - 26) / 120) * (R > 400 ? Math.max(0.12, 1 - (R - 400) / 500) : 1) * (dim ? 0.3 : 1)); }
+  if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
   const ks = R > 14 ? kidsOf(p) : null;
   // label
