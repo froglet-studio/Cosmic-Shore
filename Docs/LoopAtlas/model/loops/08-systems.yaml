@@ -44,6 +44,12 @@
       take it back.
     fill: 'The Mentor''s first Charge tip: "That crystal is your petal. Take it back." The flower''s step and the crystal
       are the same event, so the tip points at the flower.'
+  - 'on': x
+    q: At I1 every hull starts with no petals, and only what a pilot holds above level 0 can leave, so a Charge card whose
+      verb takes held petals scores nothing until someone collects. Dustup scored zero for this reason until 2026-12-01.
+    fill: 'Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup''s
+      petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks
+      that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md.'
   src:
   - Docs/ElementalAbilitySystem/SILENCE.md section 1
   - Docs/ELEMENTAL_ECONOMY.md section 2
