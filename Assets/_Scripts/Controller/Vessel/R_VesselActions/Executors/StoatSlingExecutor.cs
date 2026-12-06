@@ -731,6 +731,7 @@ namespace CosmicShore.Gameplay
                 Forward = hull.forward,
                 Up = hull.up,
                 TurnRate = _turnRate,
+                SteerRate = _pathfinder ? _pathfinder.StickSteerRate() : Vector3.zero,
                 Speed = FlightSpeed(),
                 SqueezeA = _holds[0].Now,
                 SqueezeB = _holds[1].Now,

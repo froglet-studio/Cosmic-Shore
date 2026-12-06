@@ -86,6 +86,10 @@ MonoBehaviour:
   momentumSeconds: 6
   steerSteadiness: 1
   steerFloor: 0.3
+  flickTurnMax: 2
+  flickTravelRate: 5
+  flickEaseSeconds: 0.15
+  swingSteerGain: 2
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
