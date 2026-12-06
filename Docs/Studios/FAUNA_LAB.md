@@ -54,6 +54,22 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 12 (2026-12-06): 24 murmuration flyers
+
+Branch `claude/murmuration-flyer-fauna` (Garrett, 2026-12-05/06: make new murmuration fauna, then "finish, ship, and merge
+all of these new creatures"). 24 flock-scale flyer bodies join the lab as `lab_export.MURMURATION_FLYERS`: murmur
+(starling), swift, silkmoth, mayfly, dragonfly, firefly, duskbat, swallow, locust, hummingbird, hobby (the falcon that
+hunts the flocks), albatross, butterfly, lacewing, owl, egret, crane, gull, cicada, hornet, flyingfish, pterosaur, puffin
+and waxwing. Each spec passes `fauna.py check`, every form is under 5,072 vertices (`elements.py --check`), and every line
+of `elements.py --silhouette <name>` (base and the four forms) is at or over 0.406; the closest are silkmoth Mass and
+flyingfish at 0.408, which a new body near them could push under. Each card (in the project files) names the flock it
+flies with; the flocks themselves are `Tools/Build/murmuration_lab/` (a numpy simulator and 24 flock behaviours).
+
+Not done: most of the 24 have no hand-written element forms (layer 3 of /fauna-maker step 6.5), so their four forms
+print ALIKE in the full silhouette run; nobody has ridden them in the lab yet; nothing is in Unity (`unity_port.py`).
+Five were renamed before shipping because `claude/predprey-fauna` adds specs with the same names (starling, bat, heron,
+kestrel, moth). Lessons: `/labmaker` L-STU-202.
+
 ## Round 11 (2026-11-21): the other four brought to the Ray's standard, and into Unity
 
 Garrett: "bring everything up to this ones standard and continue learning and updating the skills along the way so we
