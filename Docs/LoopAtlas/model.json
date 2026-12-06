@@ -890,6 +890,11 @@
      "on": "n",
      "q": "Nothing checks that the rungs are four steps for the fixed AI. Grizzly Time's AI (fb750ac38, GRIZZLYTIME.md, 24 courses) finishes I1 70 s, I2 72, I3 82, I4 83: the rungs come out as two pairs, so I2's level-5 start and I4's fauna add almost nothing for it. 2026-11-24: two more cards show it. Spearline's Legendary Swordfish AI (eda5d81aa, SPEARLINE.md) runs I1 148.5 s, I2 142.3, I3 135.2, I4 143.6, so I3 is the quickest rung, and Perch Run's reader runs 36.0, 37.8, 36.8, 30.5 s, so I4 is the quickest. Step 3 was recorded built on Spearline with that ladder. 2026-11-25: the new I4 ruins do not widen the gap for the AI either. Thornline's Legendary AI wins I4 in 44.5, 42.7 and 48.3 s with the ruins standing against 42.0 and 52.3 s with them cleared (f118062a8, THORNLINE.md), and five Headlong races show no cost in time (40074b262, HEADLONG.md). 2026-11-27: Spearline says why for a hull that cuts. Three garden changes (a longer I1 hedge, more pillars, danger pillars) moved no rung by more than the spread inside it, because the Swordfish's sword cuts any prism near the line before the hull meets it and every cut is ramp fuel: an obstacle is fuel, not a cost. The race time is set by the first lap and by Headlong's corners (c05031289, SPEARLINE.md).",
      "fill": "Judge each card's ladder by the fixed AI's time per rung (regatta_judge) and flag two neighbouring rungs closer than about 5% as a ladder to retune before step 3 signs off. A ladder steepens through the track (a corner profile per rung, which a mode may change), never by adding prisms a vessel's kit turns into fuel."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-05 a person's Stoat steers its swing twice as fast to lift it out of its plane and aim the exit, and a fast flick turns up to twice as far; the AI's turn is unchanged (cb8a1c7ac, STOAT.md). The rungs a person signs off as fun are flown with a lever the AI on the same rungs does not have, so step 3's I1-I4 times can drift from what a person feels.",
+     "fill": "Leave the AI's turn as it is (the AI complexity rule) unless the gene search finds an out-of-plane exit that is roughly as effective as the flat throw; only then give The slingshot gene a swingSteer dial. Until then, note on the Stoat's ladder sign-off that the person flew with swing steer and the AI without."
     }
    ],
    "src": [
@@ -946,6 +951,13 @@
    "plan": {
     "note": "Trains for Regatta. The arena balances mobility."
    },
+   "holes": [
+    {
+     "on": "n",
+     "q": "Since 2026-12-05 the Stoat cruises at 48, 20% slower (cb8a1c7ac), but its Time game's Slingshot course stays cut for 60 (SlingshotCourse.StoatThrottleScaler). Every corner stays flyable, yet a ~460 u leg now takes about 9.6 s at cruise instead of 7.7, so the race runs about a quarter longer and its rungs were judged at the old speed.",
+     "fill": "Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a cruise change re-times that hull's Time course in the same PR."
+    }
+   ],
    "src": [
     "Docs/ElementalLoop/STATUS.md section 3",
     "Docs/ARCADE_MATCH_LENGTH.md"
@@ -9228,7 +9240,7 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side, so left, right, left, right swims you on. The reticle draws the pair as one lattice.",
+     "does": "One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side, so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you the sticks turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle's exit arrow follows them; a fast flick of the thumb turns up to twice the stick's rate, a slow one the plain rate (2026-12-05, a person's thumb only).",
      "trigger": "Press one trigger to turn, both to warp straight, the other mid-swing to stroke",
      "scales": "More Space starts the swing from further out.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
