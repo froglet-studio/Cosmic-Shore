@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "veil_lantern",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.329,
+  "grown_iou": 0.278,
+  "stability_iou": 0.367,
+  "stability_drift": 0.001394,
+  "regen_iou": 0.375,
+  "wall_secs": 337
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.01591,
+   "iou": 0.004,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.01429,
+   "iou": 0.234,
+   "secs": 59
+  },
+  {
+   "it": 100,
+   "loss": 0.01328,
+   "iou": 0.217,
+   "secs": 111
+  },
+  {
+   "it": 150,
+   "loss": 0.01272,
+   "iou": 0.288,
+   "secs": 168
+  },
+  {
+   "it": 200,
+   "loss": 0.01213,
+   "iou": 0.302,
+   "secs": 223
+  },
+  {
+   "it": 250,
+   "loss": 0.01167,
+   "iou": 0.316,
+   "secs": 280
+  },
+  {
+   "it": 299,
+   "loss": 0.01218,
+   "iou": 0.329,
+   "secs": 335
+  }
+ ]
+}
