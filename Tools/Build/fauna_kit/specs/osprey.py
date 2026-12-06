@@ -2,7 +2,7 @@
 
 THE REAL ANIMAL (Pandion haliaetus): 1. a child draws a long crooked wing (an M, bent at the wrist), a hooked beak
 and big hooked talons thrust forward. 2. It moves by the PLUNGE: a hover, then a dive with talons flung ahead.
-3. No vessel is an osprey; the Shrike creature is a closed teardrop of folded blades, this is wide open and crooked.
+3. No vessel is an osprey; the Comet creature is a closed teardrop of folded blades, this is wide open and crooked.
 4. With no up, the crooked span repeats three times (shoulder swept back, hand flung out at the wrist), and the
 talons, which a real osprey swings down from below, sit between the spans: three grapnel arms, each ending in two
 curled hooks that reach out and curl forward, so end-on it is a six-point star of span and hooks.
@@ -144,7 +144,7 @@ SPEC = {
               "kept": ["the long crooked wing bent at the wrist", "great hooked talons thrust out", "the plunge"],
               "changed": ["three crooked spans and three grapnels between: no up",
                           "each talon is two curled hooks on a grapnel arm", "a lance sting behind"],
-              "vessel": "no hull is an osprey; the Shrike creature is a closed teardrop of folded blades"},
+              "vessel": "no hull is an osprey; the Comet creature is a closed teardrop of folded blades"},
     "spindles": [core] + limbs + [lance],
     "membranes": membranes,
     "prisms": prisms,

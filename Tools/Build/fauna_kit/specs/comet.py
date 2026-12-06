@@ -3,7 +3,7 @@
 THE REAL ANIMAL (a falcon in its stoop, and the shrike's hooked beak): 1. a child draws a hooked beak, a narrow
 teardrop of wings folded tight to the body, and (for the comet) a long bright streak behind. 2. It moves in ONE
 motion: the stoop, a straight committed dive with the wings swept back and closed, then a hard pull-out.
-3. No vessel is a shrike; the Marlin creature is a three-keeled spear with no hook and no streak, the Ray is open wings.
+3. The Shrike VESSEL exists (a hull), so this creature is named the Comet; the Marlin creature is a three-keeled spear with no hook and no streak, the Ray is open wings.
 4. With no up, the beak goes ON the axis as a closed hook: three short lobes curl forward and inward round the
 Etherion into one cone. The folded wings repeat three times as narrow swept blades hugging the body (a teardrop from
 every side), and each blade tip runs on into a comet streamer. The streak and the sting stay on the axis.
@@ -106,7 +106,7 @@ def wake():
 
 
 SPEC = {
-    "species": "Shrike",
+    "species": "Comet",
     "premise": "A Shrike Comet: a lone hunter grown round its Etherion, a hooked prow, three blades folded tight for the "
                "stoop and a comet's streak behind. It is for the thrill of the dive: one line, one strike, gone.",
     "role": "predator",
@@ -119,7 +119,7 @@ SPEC = {
               "kept": ["the hooked beak", "wings folded back for the dive", "a single committed stoop"],
               "changed": ["three folded blades round the axis: no up", "the hook is a closed cone round the Etherion",
                           "a comet streak of streamers and a lance behind"],
-              "vessel": "no hull is a shrike; the Marlin creature is a keeled spear with no hook or streak"},
+              "vessel": "the Shrike hull took the name, so this body is the Comet; the Marlin creature is a keeled spear with no hook or streak"},
     "spindles": [core] + limbs + [lance],
     "membranes": membranes,
     "prisms": prisms,

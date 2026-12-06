@@ -2,7 +2,7 @@
 
 THE REAL ANIMAL (a hawk or buzzard soaring, and its raking talons): 1. a child draws a very wide flat span of wings,
 a fanned tail, and hooked talons reaching forward. 2. It moves in ONE motion: a broad soaring glide, then a rake.
-3. No vessel is a hawk; the Ray creature is a diamond of woven wings with no hooks, the Shrike blades fold tight.
+3. No vessel is a hawk; the Ray creature is a diamond of woven wings with no hooks, the Comet creature's blades fold tight.
 4. With no up, the span opens THREE ways (N = 3): three broad woven sails round the axis, a soaring span the same from
 either face. The talons cannot hang below, so each sail root grows a hooked talon-spar curling FORWARD past the
 Etherion, three raking hooks like a grapple. The fanned tail opens as two splayed vanes per sail round the axis lance.
