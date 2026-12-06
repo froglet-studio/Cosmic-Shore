@@ -27,8 +27,9 @@ give me a vessel, ark, and prism cluster to attack."
 ## Where things stand (read this first; the rounds below are a dated log, and later rounds overrule earlier ones)
 
 - **In the lab:** seven shipped creatures (recreated from their prefabs), five grown creatures (Ray, Plume, Lantern,
-  Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), three burrowing grazers (Rootvole,
-  Glasscud, Plowsnout; round 13, no forms of their own yet), five archived round-1 proposals.
+  Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), 24 murmuration flyers (round 12),
+  three burrowing grazers (Rootvole, Glasscud, Plowsnout; round 13, no forms of their own yet), forty predator and
+  prey creatures with four forms each (round 14), five archived round-1 proposals.
 - **In Unity:** the five grown creatures, each as four element prefabs (`<Name>`, `<Name>Charge`, `<Name>Mass`,
   `<Name>Space`) on the Spawn Matrix and in no cell. One class, `GrownFauna`. No network rig. Not opened in the editor.
 - **How a grown body moves in the game:** its wave is in the spindle shader (`SpindleGrownSway`), from what each mesh
@@ -55,6 +56,47 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 14 (2026-12-06): forty predator and prey creatures (twenty pairs)
+
+Garrett, 2026-12-05: "use the new fauna skills that made the manta fauna etc."; 2026-12-06: "finish, ship, and merge
+all of these new creatures". Made with `/fauna-maker` steps 1-6.5, prey and its hunter side by side:
+
+| prey | hunter | | prey | hunter |
+|---|---|---|---|---|
+| Starling | Comet | | Midge | Harrier |
+| Mote | Pike | | Quill | Stooper |
+| Gazelle | Wolf | | Hopper | Lurker |
+| Spore | Weaver | | Ember | Cinder |
+| Krill | Whale | | Lark | Kestrel |
+| Moth | Bat | | Tern | Skua |
+| Minnow | Eel | | Wisp | Heron |
+| Dart | Mantis | | Beetle | Wasp |
+| Siskin | Osprey | | Salp | Siphon |
+| Daphne | Hydra | | Copepod | Arrow |
+
+- **Every one passes** `fauna.py check`, `celestial.py --all`, `spindle.py --budget --check` and `elements.py --check`
+  (four forms each, every form at or under 5,072 vertices; several lightened, none past x1.6). All forty are in the lab
+  (`lab_export.NEW_SPECIES`); `verify_lab.cjs` passes. The data block grew from 4.6 MB to 25 MB with them.
+- **Forms:** 160, each with its own feeling line in the spec. Against older bodies every form clears the 0.522 bar
+  except the Heron's Time / Charge / Space (0.47-0.52) and the Copepod's Charge / Space (0.46-0.51), both left after
+  their base bodies were reshaped late (below). No creature has an ALIKE pair of its own forms (closest 0.19).
+- **Renamed:** the Shrike Comet ships as `comet` (species "Comet"): the Shrike is a vessel.
+- **Outlines against each other (the open item):** each body was checked against the older bodies as it was made,
+  in parallel, so the forty were never checked against EACH OTHER until the end. The first full `silhouette.py` put
+  the closest new pair at 0.25 (Kestrel / Copepod). Five bodies were reshaped (Copepod, Tern, Beetle, Starling, Heron)
+  and the closest pair among the forty became 0.40 (Comet / Skua). Those numbers came from a sparse checkout that
+  lacked the vessel hulls (bar 0.522). On the full roster with rounds 12 and 13 merged in, the bar is 0.41 (shipped
+  bodies stand 0.20-0.52 from their nearest, median 0.36): the forty stand at median 0.44, and 13 sit under it,
+  nearly all against a murmuration flyer or another new body (closest: Orbit Kestrel / Gull 0.29). Which forty stay is Garrett's to judge on the page; the ones that win no column are the ones to cut
+  or reshape next.
+- **Behaviour:** each pair also has a learned chase / evade controller from a co-evolution run outside the repo
+  (`predprey.py` in the NCA ecology lab's Drive folder: a tiny heading-frame MLP per species, prey and hunter trained in
+  turn by `pareto_complexity.ParetoSearch`). Not wired to anything in the game or the lab.
+- **Known quirk, kept:** Ember, Stooper and Wasp add degree-sized numbers to `K.polar`'s radians in their base bodies
+  (`a + 16.0`). The bodies stay N-fold symmetric and pass every law; their limbs simply sit at a different angle than
+  the docstrings say. Fixing it reshapes them and their forms.
+- **Not done:** nothing is in Unity (`unity_port.py` waits for a person's pick); no Codex pages; the lab artifact was
+  republished only if this round's report says so.
 ## Round 13 (2026-12-06): three burrowing grazers from the ecology lab
 
 Garrett (2026-12-05): "you can also use the new fauna skills that made the manta fauna etc. they don't all need to be

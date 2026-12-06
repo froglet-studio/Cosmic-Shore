@@ -194,6 +194,13 @@ MURMURATION_FLYERS = ("murmur", "swift", "silkmoth", "mayfly", "dragonfly", "fir
                       "hummingbird", "hobby", "albatross", "butterfly", "lacewing", "owl", "egret", "crane", "gull",
                       "cicada", "hornet", "flyingfish", "pterosaur", "puffin", "waxwing")
 NEW_SPECIES = NEW_SPECIES + MURMURATION_FLYERS
+# Round 14 (2026-12-06, claude/predprey-fauna): twenty predator / prey pairs, prey then its hunter. Its own tuple,
+# appended, so other branches adding species above still merge.
+PREDATOR_PREY = ("starling", "comet", "mote", "pike", "gazelle", "wolf", "spore", "weaver", "krill", "whale",
+                 "moth", "bat", "minnow", "eel", "dart", "mantis", "midge", "harrier", "quill", "stooper",
+                 "hopper", "lurker", "ember", "cinder", "lark", "kestrel", "tern", "skua", "wisp", "heron",
+                 "beetle", "wasp", "siskin", "osprey", "salp", "siphon", "daphne", "hydra", "copepod", "arrow")
+NEW_SPECIES = NEW_SPECIES + PREDATOR_PREY
 
 
 def main(argv):
