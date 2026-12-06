@@ -27,7 +27,8 @@ give me a vessel, ark, and prism cluster to attack."
 ## Where things stand (read this first; the rounds below are a dated log, and later rounds overrule earlier ones)
 
 - **In the lab:** seven shipped creatures (recreated from their prefabs), five grown creatures (Ray, Plume, Lantern,
-  Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), five archived round-1 proposals.
+  Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), three burrowing grazers (Rootvole,
+  Glasscud, Plowsnout; round 12, no forms of their own yet), five archived round-1 proposals.
 - **In Unity:** the five grown creatures, each as four element prefabs (`<Name>`, `<Name>Charge`, `<Name>Mass`,
   `<Name>Space`) on the Spawn Matrix and in no cell. One class, `GrownFauna`. No network rig. Not opened in the editor.
 - **How a grown body moves in the game:** its wave is in the spindle shader (`SpindleGrownSway`), from what each mesh
@@ -53,6 +54,33 @@ give me a vessel, ark, and prism cluster to attack."
 | No Codex page for any grown creature | - | - |
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
+
+## Round 12 (2026-12-06): three burrowing grazers from the ecology lab
+
+Garrett (2026-12-05): "you can also use the new fauna skills that made the manta fauna etc. they don't all need to be
+NCA based"; (2026-12-06) "finish, ship, and merge all of these new creatures". Three creatures carried over from the
+burrowing-grazer ecology lab (`Tools/Build/fauna_kit/grazer_lab/`: a flora-coupled simulation where 12 learned and 113
+designed grazers/burrowers were scored on what they do to a meadow; its `BESTIARY.md` lists them all). Each takes a
+body plan the lab did not have; none is the round-1 "spine, radial limbs, tail sting" plan.
+
+| creature | plan | N | mesh (base) | silhouette (base: nearest, distance; bar 0.406) | possession |
+|---|---|---|---|---|---|
+| Rootvole | an auger: three twisted vanes woven into a cone that LEADS the heart (lead 9), three spade lobes behind | 3 | 3,216 | Grouper (vessel) 0.419 | 20 u/s, pulse bores, whip |
+| Glasscud | nested shells: four flared bands of glass, each woven from three staves, rings of light between | 3 | 3,174 | Rootvole 0.414 | 19 u/s, ram suction 18, turn 4, whip |
+| Plowsnout | plough and harrow: a two-share blade ahead of the heart (lead 6), a beam raking three tines a side | 2 | 2,129 | Goby (vessel) 0.508 | 28 u/s, whip |
+
+- **Checked:** `fauna.py check` PASS for all three; `celestial.py --all`, `spindle.py --budget --check`,
+  `elements.py --check`, `elements.py --self-test`, `recreate.py --check`, `lab_export.py --check` all exit 0;
+  `verify_lab.cjs Docs/Studios/FaunaLab.html` PASS (21 creatures; the three ride: Rootvole siege 43.1 s, Glasscud
+  graze 56.2, Plowsnout graze 235.8).
+- **The silhouette took tries:** a closed four-fold barrel Glasscud read as the Clawfish (0.28 to 0.35) and, flared,
+  the Urchin (0.39); three-fold flared bands cleared it. The Rootvole's spades were widened from 16 to 23 u to clear the
+  QuadFish (0.37 before).
+- **Not done:** no element forms of their own yet (layer 3, step 6.5): all three have the law's and the style's forms
+  only, and their four forms are ALIKE to the silhouette check (0.01 to 0.08 apart). That is enough for the lab, not
+  for Unity. Nothing is in Unity. The lab artifact was not republished from this session.
+- **For Garrett to judge:** whether each reads as its animal (an auger-snouted mole, a banded grazer, a plough-snouted
+  pack animal), and how they ride.
 
 ## Round 11 (2026-11-21): the other four brought to the Ray's standard, and into Unity
 
