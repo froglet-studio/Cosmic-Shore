@@ -47,6 +47,94 @@ prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "st
                "size": [0.6, 0.6, 6.0], "axis": [0, 0, 1]})
 membranes = [{"name": f"Ribbon{k}", "a": f"Fin{k}", "b": f"Keel{k}", "across": 4} for k in range(N)]
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Eel's own anatomy for each element (fauna-maker step 6.5) ----
+# The fin scallops out twice on each face (its two crests, about 30 u out at z -22 and -41.5: its control points 2
+# and 4). The base body is heavy (4,767 vertices), so every form adds little and Mass re-spaces the long scallops.
+sides = [(k, a, K.find(limbs, f"Fin{k}"), K.find(limbs, f"Keel{k}"), K.find(limbs, f"Vane{k}")) for k, a in enumerate(K.angles(N))]
+
+
+def flung(limb, t, out, back, lift=0.0):
+    """Points from a share t down `limb` (or from a given point t), flung `out` further from the axis and `back` along
+    it (and `lift` round it)."""
+    p = K.along(limb, t)[0] if isinstance(t, float) else t
+    r = (p[0] ** 2 + p[1] ** 2) ** 0.5
+    ux, uy = p[0] / r, p[1] / r
+    pts = []
+    for f in (0.0, 0.3, 0.6, 1.0):
+        px = p[0] + ux * out * f - uy * lift * f * f
+        py = p[1] + uy * out * f + ux * lift * f * f
+        pts.append([round(px, 6), round(py, 6), round(p[2] - back * f, 6)])
+    return pts
+
+
+def slipstream():
+    """TIME, the slipstream: delight. A long streamer flies off each pectoral vane, flung wide and back across the
+    ribbon's plane, and whips there. (Streamers off the fin crests filled the scallops in and read as the Clawfish,
+    0.45; off the vanes, the outline gains a cross and reaches 0.55. elements.py --silhouette measures it.)"""
+    add = []
+    for k, a, fin, keel, vane in sides:
+        add.append(K.grown(f"Stream{k}", vane["name"], flung(vane, vane["path"][-1], 28.0, 22.0), girth=(0.16, 0.03), design="whip",
+                           sway={"dir": [0, 0, 1], "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.0}))
+    return {"feeling": "the slipstream: delight. Streamers fly wide off its vanes.", "add": add}
+
+
+def gaff():
+    """CHARGE, the gaff: beauty with a hook in it. Each pectoral vane runs on into a long hooked fang curling forward
+    beside the crystal, a pair of jaws the eel never had; the fin crests bristle outward."""
+    add, change = [], {}
+    for k, a, fin, keel, vane in sides:
+        V = lambda r, z, a=a: K.polar(r, a - 1.5707963267948966, z)     # the vanes stand a quarter round from the fins
+        add.append(K.grown(f"Fang{k}", vane["name"], [V(12.0, -13.5), V(20.0, -15.0), V(28.0, -12.0), V(33.0, -6.0), V(32.0, -0.5)],
+                           girth=(1.2, 0.4), design="spar", barbs=False))
+        change[fin["name"]] = {"barbs": {"count": 14, "length": [2.4, 0.8], "angle": 66.0, "sides": 1, "dir": "tangent", "flutter": 0.9,
+                                         "from": 0.15, "to": 0.85}}
+    return {"feeling": "the gaff: beauty with a hook. Fanged jaws curl forward.",
+            "add": add, "change": change}
+
+
+def anchor():
+    """MASS, the anchor: old patience. A strut braces each vane out to the first scallop of the fin across from it, a
+    bowed rail vaults the fin's two crests from outside, and the tail spreads into a short broad fluke standing across
+    the ribbon. Nothing on it flutters; it waits. (Without the rail its outline was the body's, 0.09 from it, and as
+    alike as 0.14 to the Charge form; bowed outside the crests it stands 0.54 from the Nettle.)"""
+    add, change = [], {}
+    for k, a, fin, keel, vane in sides:
+        other = K.find(limbs, f"Fin{1 - k}")              # the vane's tip lies beside the OTHER face's first scallop
+        p, q = vane["path"][-1], K.along(other, 0.15)[0]
+        mid = [(p[c] + q[c]) / 2 for c in range(3)]
+        mid[2] -= 1.0
+        brace = K.grown(f"Brace{k}", vane["name"], [p, mid, q], girth=(0.45, 0.35), design="rib", step=2.0)
+        brace["to_limb"] = other["name"]
+        add.append(brace)
+        X = lambda r, z, a=a: K.polar(r, a + 1.5707963267948966, z)
+        add.append(K.grown(f"Fluke{k}", "Spine", [[0, 0, -46.0], X(6.0, -49.0), X(14.0, -54.0), X(19.0, -61.0)], girth=(0.6, 0.3),
+                           design="spar", step=2.0))
+        # a bowed rail vaults each fin's two crests from outside, like the hoop of a cask (c[2] and c[4] are the crests)
+        c = fin["path"]
+        rail = K.grown(f"Rail{k}", fin["name"], [c[2], [(c[2][0] + c[4][0]) * 0.625, (c[2][1] + c[4][1]) * 0.625, c[3][2]], c[4]],
+                       girth=(0.5, 0.4), design="rib", step=2.0)
+        rail["to_limb"] = fin["name"]
+        add.append(rail)
+        for lim in (fin, keel):
+            change[lim["name"]] = {"step": 2.2}       # the two long scallops are most of the body: rings further apart
+    return {"feeling": "the anchor: old patience. Braced, hooped, fluked; nothing flutters.",
+            "add": add, "change": change, "membranes": [{"name": "FlukeWeb", "a": "Fluke0", "b": "Fluke1", "across": 5}]}
+
+
+def wraith():
+    """SPACE, the wraith: far away. Three long threads hang from each fin, from its two crests and its trailing end,
+    each leaning a different way, with wide gaps between, like weed lifted off something that sank long ago. (Flung
+    far out from the crests they read as the Clawfish, 0.40; hung back and leaning, 0.54 from the Plume.)"""
+    add = []
+    for k, a, fin, keel, vane in sides:
+        # the joint is checked against the fin's control line, so the threads leave from its control points
+        c = fin["path"]
+        for i, (at, out, back, lift) in enumerate(((c[6], 14.0, 16.0, 8.0), (c[4], 8.0, 20.0, 0.0), (c[2], 6.0, 20.0, -6.0))):
+            add.append(K.grown(f"Drift{k}{i}", fin["name"], flung(fin, at, out, back, lift), girth=(0.12, 0.02), design="vein",
+                               sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.7 + 0.45 * i}))
+    return {"feeling": "the wraith: far away. Lone threads hang from its fins, wide apart.", "add": add}
+
+
 SPEC = {
     "species": "Eel",
     "premise": "A Feint Eel: a long ribbon grown round its Etherion, a fin on each face the whole length, one S-wave "
@@ -63,6 +151,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": slipstream(), "Charge": gaff(), "Mass": anchor(), "Space": wraith()},
     "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 6.0, "speed_ease": 1.6,
                    "feel": "A long body that wants to wave: build speed, then lash across the school and cut."},
 }

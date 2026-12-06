@@ -43,6 +43,64 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Brush", "kind": "danger", "role": "stinger", "at": [0, 0, -39.0],
                "size": [0.6, 0.6, 5.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Wolf's own anatomy for each element (/fauna-maker step 6.5) ----
+# A lunge body (law L11): no limb may end with three children. Ears carry one (the loper), lopers none.
+Q60 = lambda r, z, a, da=0.0: K.polar(r, a + 1.0471975511965976 + da, z)    # between the jaws: ears and lopers
+
+
+def chase():
+    """TIME, the chase: the joy of the run. A long streamer flies from each loper's foot, flung out and back, so the
+    pack leaves three bright tracks behind every wolf."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        add.append(K.grown(f"Stream{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(28.0, -28.5, a, 0.04), Q60(35.0, -31.0, a, 0.08), Q60(42.0, -33.0, a, 0.12), Q60(48.0, -34.5, a, 0.16)],
+                           girth=(0.2, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 0.8 * k}))
+    return {"feeling": "the chase: the joy of the run. Each foot leaves a bright track behind.", "add": add}
+
+
+def fang():
+    """CHARGE, the fang: terror. Each loper's foot hooks forward into a great dewclaw, the outline becomes three
+    reaping hooks, and hackles of thorns stand out along the lopers."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N)):
+        add.append(K.grown(f"Claw{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.5, -22.5, a), Q60(30.5, -15.5, a), Q60(30.0, -8.5, a), Q60(27.0, -3.5, a)],
+                           girth=(0.55, 0.06), design="spar", barbs=False))
+        change[f"Loper{k}"] = {"barbs": {"count": 7, "length": [2.4, 0.8], "angle": 60.0, "sides": 1, "dir": [round(v, 6) for v in Q60(1.0, 0.0, a)], "flutter": 0.1, "from": 0.15, "to": 0.9}}
+    return {"feeling": "the fang: terror. Three reaping dewclaws, hackles raised.", "add": add, "change": change}
+
+
+def elder():
+    """MASS, the elder: calm, scarred, unhurried. A collar of bone braces ear to ear round the neck, and each foot
+    spreads into a broad short paw. It does not need to run."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        here, there = K.find(limbs, f"Ear{k}"), K.find(limbs, f"Ear{(k + 1) % N}")
+        p, q = K.along(here, 0.85)[0], K.along(there, 0.85)[0]
+        mid = [(p[c] + q[c]) / 2 * 1.08 for c in range(3)]
+        collar = K.grown(f"Collar{k}", here["name"], [p, mid, q], girth=(0.55, 0.45), design="rib", step=2.0)
+        collar["to_limb"] = there["name"]
+        add.append(collar)
+        add.append(K.grown(f"PawA{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.0, -28.0, a, -0.12), Q60(31.0, -29.5, a, -0.2)], girth=(0.6, 0.35), design="spar", step=2.0))
+        add.append(K.grown(f"PawB{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.0, -28.0, a, 0.12), Q60(31.0, -29.5, a, 0.2)], girth=(0.6, 0.35), design="spar", step=2.0))
+        webs.append({"name": f"Paw{k}", "a": f"PawA{k}", "b": f"PawB{k}", "across": 4})
+    return {"feeling": "the elder: calm, scarred, unhurried. Collared in bone, broad of paw.", "add": add, "membranes": webs}
+
+
+def phantom():
+    """SPACE, the phantom: the lone wolf. Threads hang from each ear tip and twice along each loper and drift back and
+    out, apart, like breath on a cold night; the body is the law's thinned spindle."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        for i, (limb, t, drop, out) in enumerate(((f"Ear{k}", 1.0, 18.0, 9.0), (f"Loper{k}", 0.45, 18.0, 10.0), (f"Loper{k}", 0.85, 11.0, 12.0))):
+            at = K.along(K.find(limbs, limb), t)[0]
+            r, z = K.rz(at)
+            b = __import__("math").atan2(at[1], at[0])
+            Q = lambda rr, zz, da, b=b: K.polar(rr, b + da, zz)
+            add.append(K.grown(f"Breath{k}{i}", limb, [at, Q(r + out * 0.35, z - drop * 0.35, 0.04), Q(r + out * 0.7, z - drop * 0.7, 0.08), Q(r + out, z - drop, 0.12)],
+                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.6 * i + 0.5 * k}))
+    return {"feeling": "the phantom: the lone wolf. Its breath drifts behind it, apart, into the cold.", "add": add}
+
+
 SPEC = {
     "species": "Wolf",
     "premise": "The Pack Wolf: a persistence hunter grown round its Etherion, a fanged snout ahead, a crown of ears, a "
@@ -60,6 +118,7 @@ SPEC = {
     "membranes": [],
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": chase(), "Charge": fang(), "Mass": elder(), "Space": phantom()},
     "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "lunge", "turn_rate": 6.0, "speed_ease": 2.5,
                    "feel": "Tireless lope: never the fastest burst, never slows. Run the gazelle down, then lunge."},
 }

@@ -2103,3 +2103,11 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Do instead: when a control scheme shares a hand between two inputs (a face button and a stick, a trigger and a bumper), write the conflict into the AI's INPUTS, not into the model, and give the cost its own dial with 0 as the control. Otherwise the scorecard rates the scheme as if the player had a third thumb.
 - Evidence: `PumpRiderLab.html` `aiInput` (`thumbUntil`), `simStep` (`mix`); `PUMP_RIDER_LAB.md` round 2.
 - Promoted: no
+
+### L-STU-202 — Bodies made in parallel must be checked against each other, not only against what existed
+- Lab: Fauna Possession Lab round 12 (`Docs/Studios/FaunaLab.html`) · Branch: `claude/predprey-fauna` · Date: 2026-12-06
+- What happened: forty creatures were made by parallel sessions, each running `elements.py --silhouette` against the bodies on disk when it started. Every one cleared the 0.522 bar. Run together, `silhouette.py` put the closest new pair at 0.25 and flagged nearly all forty against each other.
+- Do instead: when more than one body is made at once, run `python3 Tools/Build/fauna_kit/silhouette.py` (9 s, every body against every body) after the batch and before the forms, and reshape the closest pairs first. A per-creature pass is not a batch pass.
+- Evidence: `FAUNA_LAB.md` round 12; the closest pair went 0.25 -> 0.40 after five reshapes.
+- Promoted: `/fauna-maker` step 5
+

@@ -45,6 +45,68 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Lance", "kind": "danger", "role": "stinger", "at": [0, 0, -44.0],
                "size": [0.6, 0.6, 7.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py, /fauna-maker step 6.5): the Cinder Hawk's own anatomy for each element ----
+leads = [K.find(limbs, f"Lead{k}") for k in range(N)]
+hinds = [K.find(limbs, f"Hind{k}") for k in range(N)]
+
+
+def updraft():
+    """TIME, the updraft: exhilaration. A long streamer flies back from each sail tip like a primary feather's smoke."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        r, z = K.rz(leads[k]["path"][-1])
+        add.append(K.grown(f"Stream{k}", leads[k]["name"], [P(r, z), P(r + 3.0, z - 6.5), P(r + 5.5, z - 13.0), P(r + 8.0, z - 20.0)],
+                           girth=(0.18, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.2}))
+    return {"feeling": "the updraft: exhilaration. Three sails trailing smoke as it climbs.", "add": add}
+
+
+def rake():
+    """CHARGE, the rake: a great spur juts from each sail tip, hooked forward, thorns along it; the sails go stiff."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        r, z = K.rz(leads[k]["path"][-1])
+        add.append(K.grown(f"Spur{k}", leads[k]["name"], [P(r, z), K.polar(r + 7.0, a + 0.02, z - 2.0), K.polar(r + 14.0, a + 0.06, z - 3.0),
+                                                          K.polar(r + 20.0, a + 0.14, z - 2.0), K.polar(r + 23.0, a + 0.24, z + 1.0)],
+                           girth=(0.4, 0.05), design="spar", step=2.0,
+                           barbs={"count": 4, "length": [2.0, 0.6], "angle": 60.0, "sides": 1, "dir": "tangent", "flutter": 0.2}))
+        for name in (leads[k]["name"], hinds[k]["name"], f"Talon{k}"):
+            change[name] = {"step": 2.4}
+    return {"feeling": "the rake: fierce grace. Spurred sails, every edge a hook.", "add": add, "change": change}
+
+
+def anvil():
+    """MASS, the anvil: ribs vault each sail from leading spar to hind spar, and a short broad fan spreads at its tip."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        for i, t in enumerate((0.4, 0.75)):
+            p, q = K.along(leads[k], t)[0], K.along(hinds[k], t)[0]
+            rib = K.grown(f"Rib{k}{i}", leads[k]["name"], [p, [(p[c] + q[c]) / 2 for c in range(3)], q], girth=(0.4, 0.3), design="rib", step=2.0)
+            rib["to_limb"] = hinds[k]["name"]
+            add.append(rib)
+        r, z = K.rz(hinds[k]["path"][-1])
+        add.append(K.grown(f"FanA{k}", hinds[k]["name"], [P(r, z), K.polar(r + 5.0, a + 0.16, z - 1.0), K.polar(r + 9.0, a + 0.24, z - 2.0)], girth=(0.5, 0.25), design="spar", step=2.0))
+        add.append(K.grown(f"FanB{k}", hinds[k]["name"], [P(r, z), K.polar(r + 5.0, a - 0.16, z - 1.0), K.polar(r + 9.0, a - 0.24, z - 2.0)], girth=(0.5, 0.25), design="spar", step=2.0))
+        webs.append({"name": f"Tipfan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 5})
+    return {"feeling": "the anvil: old weight. Vaulted sails, broad tips; it does not hurry.", "add": add, "membranes": webs}
+
+
+def ashfall():
+    """SPACE, the ashfall: threads of ash hang from the outer sail and drift far behind, a gap between each."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        for i, (limb, t, out, drop, turn) in enumerate(((leads[k], 1.0, 23.0, 6.0, 0.35), (hinds[k], 1.0, 19.0, 9.0, -0.35), (leads[k], 0.6, 15.0, 3.0, 0.3))):
+            r, z = K.rz(K.along(limb, t)[0] if t < 1.0 else limb["path"][-1])
+            Pt = lambda f, r=r, z=z, out=out, drop=drop, turn=turn: K.polar(r + out * f, a + turn * f, z - drop * f)
+            add.append(K.grown(f"Ash{k}{i}", limb["name"], [Pt(0.0), Pt(0.35), Pt(0.7), Pt(1.0)],
+                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.6 * i}))
+        webs.append({"name": f"Pennant{k}", "a": f"Ash{k}0", "b": f"Ash{k}1", "across": 4})
+    return {"feeling": "the ashfall: solitude. Threads of ash drifting from vast thin sails.", "add": add, "membranes": webs}
+
+
 SPEC = {
     "species": "Cinder",
     "premise": "A Cinder Hawk: a soot-dark broad span grown round its Etherion, three hooked talon-spars raking forward. "
@@ -64,6 +126,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": updraft(), "Charge": rake(), "Mass": anvil(), "Space": ashfall()},
     "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "charge", "turn_rate": 5.0, "speed_ease": 1.8,
                    "for": "brawl", "charge": {"speed_scale": 2.8, "seconds": 0.6, "rest": 2.5},
                    "feel": "Broad and soaring: circle wide with your trio, RT to rake through the swarm, then 2.5 s heavy digesting."},

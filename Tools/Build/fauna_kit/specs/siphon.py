@@ -37,6 +37,71 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Trail", "kind": "danger", "role": "stinger", "at": [0, 0, -49.0],
                "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
 
+
+def _at(name, t):
+    return K.rz(K.along(K.find(limbs, name), t)[0])
+
+
+def squall():
+    """TIME, the squall: mischief. A long streamer flies off the end of every stem, flung out and back, so the slow
+    wall suddenly has a quick bright fringe."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
+        r, z = _at(f"Stem{k}", 1.0)
+        add.append(K.grown(f"Pennant{k}", f"Stem{k}", [P(r, z, 0.10), P(r + 8.0, z - 3.0, 0.16), P(r + 15.0, z - 8.0, 0.24),
+                                                      P(r + 20.0, z - 15.0, 0.32), P(r + 23.0, z - 22.0, 0.40)],
+                           girth=(0.22, 0.03), design="whip", sway={"dir": [0, 1, 0], "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 0.5 * k}))
+    return {"feeling": "the squall: mischief. A quick bright fringe on a slow wall.", "add": add}
+
+
+def trident():
+    """CHARGE, the trident: a beautiful danger. Every stem ends in one great barbed tine swept forward, thorned on
+    its outer edge, so the drifting fan becomes three raised spears."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
+        r, z = _at(f"Stem{k}", 1.0)
+        add.append(K.grown(f"Tine{k}", f"Stem{k}", [P(r, z, 0.10), P(r + 6.0, z + 4.0, 0.08), P(r + 11.0, z + 9.0, 0.04),
+                                                   P(r + 14.0, z + 14.0, -0.02), P(r + 14.5, z + 18.0, -0.08)],
+                           girth=(0.45, 0.04), design="spar", step=2.0,
+                           barbs={"count": 3, "length": [2.2, 0.8], "angle": 55.0, "sides": 1, "dir": K.polar(1.0, a, 0.0), "flutter": 0.1}))
+        change[f"Hem{k}"] = {"step": 2.0}
+    return {"feeling": "the trident: beautiful and dangerous. Three raised spears.", "add": add, "change": change}
+
+
+def citadel():
+    """MASS, the citadel: age. The three stems are braced to one another by heavy arches, and a short broad fan
+    spreads behind the float like a keel."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
+        nxt = (k + 1) % N
+        p, q = K.along(K.find(limbs, f"Stem{k}"), 0.7)[0], K.along(K.find(limbs, f"Stem{nxt}"), 0.7)[0]
+        r, z = K.rz(p)
+        arch = K.grown(f"Arch{k}", f"Stem{k}", [p, P(r * 0.6, z + 2.0, 1.0471975511965976 + 0.1), q], girth=(0.5, 0.4), design="rib", step=2.0)
+        arch["to_limb"] = f"Stem{nxt}"
+        add.append(arch)
+        add.append(K.grown(f"FanA{k}", "Float", [[0, 0, -15.0], P(6.0, -19.0, 0.7), P(11.0, -21.0, 0.74)], girth=(0.45, 0.25), design="spar", step=2.0))
+        add.append(K.grown(f"FanB{k}", "Float", [[0, 0, -15.0], P(6.0, -19.0, 1.4), P(11.0, -21.0, 1.36)], girth=(0.45, 0.25), design="spar", step=2.0))
+        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
+    return {"feeling": "the citadel: age. Arched and braced, it waits.", "add": add, "membranes": webs}
+
+
+def abyss():
+    """SPACE, the abyss: loneliness. From the outer end of every stem and hem a thread drifts away outward, a wide
+    gap between each, as if the colony were coming apart into the dark."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
+        for i, (limb, d0, out, drop) in enumerate(((f"Stem{k}", 0.10, 14.0, 22.0), (f"Hem{k}", 0.12, 12.0, 9.0))):
+            r, z = _at(limb, 1.0)
+            add.append(K.grown(f"Drift{k}{i}", limb, [P(r, z, d0), P(r + out * 0.4, z - drop * 0.35, d0 - 0.06), P(r + out * 0.75, z - drop * 0.7, d0 - 0.12),
+                                                      P(r + out, z - drop, d0 - 0.18)],
+                               girth=(0.12, 0.02), design="vein", sway={"dir": [0, 1, 0], "amp": 4.0, "waves": 1.4, "pow": 1.2, "phase": 0.7 * k + i}))
+    return {"feeling": "the abyss: loneliness. A colony coming apart into the dark.", "add": add}
+
+
 SPEC = {
     "species": "Siphon",
     "premise": "A colonial drifter: a float, three stems swept wide, and curtains of fishing lines that sweep the "
@@ -53,6 +118,7 @@ SPEC = {
     "membranes": webs,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": squall(), "Charge": trident(), "Mass": citadel(), "Space": abyss()},
     "possession": {"top_speed": 19.0, "mouth_reach": 44.0, "attack": "whip", "turn_rate": 4.0, "speed_ease": 1.2,
                    "suction": {"shape": "all"}, "body_radius": 22.0, "aim_cone": 180.0,
                    "feel": "It drifts: slow to turn, slow to stop. Hold RT and the curtains eat on every side, far out."},

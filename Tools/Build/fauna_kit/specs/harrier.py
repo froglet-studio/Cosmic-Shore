@@ -39,6 +39,70 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -39.0],
                "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Harrier's own anatomy for each element (fauna-maker step 6.5) ----
+# The pinion tips (36 u out at z -21) are the widest part; nothing reaches behind z -35 (the sting's front).
+wings = [(k, a, K.find(limbs, f"Arm{k}"), K.find(limbs, f"Pinion{k}"), K.find(limbs, f"Strake{k}"), K.find(limbs, f"Hook{k}"))
+         for k, a in enumerate(K.angles(N))]
+QUARTER = 1.5707963267948966
+
+
+def sweep():
+    """TIME, the sweep: exhilaration. A streamer flies off each pinion tip and sweeps round behind it, the long low
+    pass written in the air."""
+    add = []
+    for k, a, arm, pinion, strake, hook in wings:
+        Q = lambda r, da, z, a=a: K.polar(r, a + da, z)
+        add.append(K.grown(f"Stream{k}", pinion["name"], [Q(36.0, 0.22, -21.0), Q(39.0, 0.42, -25.0), Q(40.0, 0.66, -29.0), Q(39.0, 0.92, -33.5)],
+                           girth=(0.16, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.2}))
+    return {"feeling": "the sweep: exhilaration. Streamers swing off it on the low pass.", "add": add}
+
+
+def scythe():
+    """CHARGE, the scythe: beautiful, and it closes on you. Each pinion tip runs on into a long scythe swept out and
+    forward, so the jaw has two blades; the strakes bristle backward."""
+    add, change = [], {}
+    for k, a, arm, pinion, strake, hook in wings:
+        Q = lambda r, da, z, a=a: K.polar(r, a + da, z)
+        add.append(K.grown(f"Scythe{k}", pinion["name"], [Q(36.0, 0.22, -21.0), Q(42.0, 0.20, -17.0), Q(45.5, 0.14, -10.0), Q(45.0, 0.06, -3.0), Q(42.0, 0.0, -0.5)],
+                           girth=(0.5, 0.05), design="spar", barbs=False))
+        change[strake["name"]] = {"barbs": {"count": 8, "length": [2.2, 0.7], "angle": 62.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.9}}
+    return {"feeling": "the scythe: beautiful, and it closes. Twin blades at each pinion.",
+            "add": add, "change": change}
+
+
+def stoop():
+    """MASS, the old hunter: unhurried weight. A strut runs from each hook's tip back to the arm's root, closing the
+    jaw into a ring, and the rump spreads into a short broad fan across the wings' plane. (Twice as wide, the fan
+    read as the QuadFish, 0.50; kept short, 0.54 from it.)"""
+    add, webs = [], []
+    for k, a, arm, pinion, strake, hook in wings:
+        Q = lambda r, da, z, a=a: K.polar(r, a + da, z)
+        X = lambda r, z, a=a: K.polar(r, a + QUARTER, z)
+        tip, root = hook["path"][-1], arm["path"][1]
+        brace = K.grown(f"Brace{k}", hook["name"], [tip, Q(16.0, -0.45, -1.5), root], girth=(0.45, 0.35), design="rib", step=2.0)
+        brace["to_limb"] = arm["name"]
+        add.append(brace)
+        add.append(K.grown(f"FanA{k}", "Core", [[0, 0, -8.0], X(5.0, -9.0), X(10.0, -11.0)], girth=(0.55, 0.35), design="spar", step=2.0))
+        add.append(K.grown(f"FanB{k}", "Core", [[0, 0, -14.0], X(3.5, -19.0), X(7.0, -23.0)], girth=(0.55, 0.35), design="spar", step=2.0))
+        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
+    return {"feeling": "the old hunter: unhurried weight. A ringed jaw, a broad fan; it waits.",
+            "add": add, "membranes": webs}
+
+
+def vigil():
+    """SPACE, the vigil: alone over the marsh. Thin threads hang from the pinion tips and the hook tips, each leaning
+    its own way, wide apart."""
+    add = []
+    for k, a, arm, pinion, strake, hook in wings:
+        Q = lambda r, da, z, a=a: K.polar(r, a + da, z)
+        for i, (lim, start, pts) in enumerate(((pinion, Q(36.0, 0.22, -21.0), [Q(38.0, 0.30, -25.0), Q(40.0, 0.40, -29.0), Q(41.0, 0.52, -33.5)]),
+                                                (pinion, Q(36.0, 0.22, -21.0), [Q(40.0, 0.16, -23.0), Q(44.0, 0.08, -26.0), Q(46.0, 0.0, -30.0)]),
+                                                (hook, hook["path"][-1], [Q(24.0, -0.55, -4.0), Q(25.0, -0.68, -9.0), Q(25.5, -0.82, -15.0)]))):
+            add.append(K.grown(f"Drift{k}{i}", lim["name"], [start] + pts, girth=(0.12, 0.02), design="vein",
+                               sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 0.7 + 0.45 * i}))
+    return {"feeling": "the vigil: alone over the marsh. Threads lean off pinion and hook.", "add": add}
+
+
 SPEC = {
     "species": "Twin Harrier",
     "premise": "A low quartering glider on two cranked pinions, each tip hooked into a pincer: its outline is a jaw. "
@@ -55,6 +119,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": sweep(), "Charge": scythe(), "Mass": stoop(), "Space": vigil()},
     "possession": {"top_speed": 32.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 3.5, "speed_ease": 0.9,
                    "feel": "It glides low and slow to answer, then the two hooks snap shut on whatever it quartered."},
 }

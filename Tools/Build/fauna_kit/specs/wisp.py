@@ -35,6 +35,71 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Whisker", "kind": "danger", "role": "stinger", "at": [0, 0, -33.0],
                "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Wisp's own anatomy for each element (/fauna-maker step 6.5) ----
+
+
+def flurry():
+    """TIME, the flurry: glee. A long streamer is flung from each fringe, far out round the spiral, so the pinwheel
+    spins three ribbons wider than itself."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        Q = lambda r, z, da, a=a: K.polar(r, a + da, z)
+        add.append(K.grown(f"Stream{k}", f"Fringe{k}", [Q(33.0, -27.0, 1.55), Q(40.0, -27.8, 1.7), Q(47.0, -28.5, 1.86), Q(54.0, -29.0, 2.02), Q(60.0, -29.4, 2.18)],
+                           girth=(0.18, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 0.9 * k}))
+    return {"feeling": "the flurry: glee. Three ribbons flung far round the pinwheel as it spins.", "add": add}
+
+
+def sting():
+    """CHARGE, the nettle-veil: lovely, and it burns. A long curved scythe leaves each leading spar and sweeps round
+    the spiral like a blade; the trailing spars grow thorns standing back. The fringes stay."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N)):
+        lead = K.find(limbs, f"Lead{k}")
+        at = K.along(lead, 0.55)[0]
+        r, z = K.rz(at)
+        b = __import__("math").atan2(at[1], at[0])
+        Q = lambda rr, zz, da, b=b: K.polar(rr, b + da, zz)
+        add.append(K.grown(f"Scythe{k}", lead["name"], [at, Q(r + 7.0, z - 1.0, 0.12), Q(r + 14.0, z - 2.5, 0.32), Q(r + 18.0, z - 4.0, 0.55), Q(r + 18.5, z - 5.0, 0.78)],
+                           girth=(0.38, 0.05), design="spar", barbs=False, step=2.0))
+        change[f"Trail{k}"] = {"barbs": {"count": 7, "length": [2.2, 0.7], "angle": 60.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.1}}
+    return {"feeling": "the nettle-veil: lovely, and it burns. Scythes sweep round its spiral.", "add": add, "change": change}
+
+
+def lantern():
+    """MASS, the paper lantern: calm and old. Ribs brace each leading spar to the next veil's trailing spar, and each
+    trailing tip opens into a broad short paddle; the pinwheel becomes a sturdy frame that turns slowly."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        Q = lambda r, z, da, a=a: K.polar(r, a + da, z)
+        here, there = K.find(limbs, f"Lead{k}"), K.find(limbs, f"Lead{(k + 1) % N}")
+        for i, t in enumerate((0.45, 0.8)):
+            p, q = K.along(here, t)[0], K.along(there, t)[0]
+            mid = [(p[c] + q[c]) / 2 * 0.95 for c in range(3)]
+            rib = K.grown(f"Rib{k}{i}", here["name"], [p, mid, q], girth=(0.4, 0.3), design="rib", step=2.2)
+            rib["to_limb"] = there["name"]
+            add.append(rib)
+        add.append(K.grown(f"PaddleA{k}", f"Trail{k}", [Q(20.0, -26.0, 1.0), Q(25.0, -27.5, 0.9), Q(29.0, -28.5, 0.82)], girth=(0.5, 0.3), design="spar", step=2.0))
+        add.append(K.grown(f"PaddleB{k}", f"Trail{k}", [Q(20.0, -26.0, 1.0), Q(25.0, -27.5, 1.12), Q(29.0, -28.5, 1.22)], girth=(0.5, 0.3), design="spar", step=2.0))
+        webs.append({"name": f"Paddle{k}", "a": f"PaddleA{k}", "b": f"PaddleB{k}", "across": 4})
+    return {"feeling": "the paper lantern: calm and old. Ribbed and paddled, it turns slowly.", "add": add, "membranes": webs}
+
+
+def mist():
+    """SPACE, the mist: solitude. Threads hang from the outer half of each leading spar and drift outward and back,
+    apart from one another; the veils behind are the law's thinned gauze."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        lead = K.find(limbs, f"Lead{k}")
+        for i, (t, drop) in enumerate(((0.45, 16.0), (0.7, 14.0), (0.92, 9.0))):
+            at = K.along(lead, t)[0]
+            r, z = K.rz(at)
+            b = __import__("math").atan2(at[1], at[0])
+            Q = lambda rr, zz, da, b=b: K.polar(rr, b + da, zz)
+            add.append(K.grown(f"Mote{k}{i}", lead["name"], [at, Q(r + 4.0, z - drop * 0.35, 0.05), Q(r + 8.0, z - drop * 0.7, 0.1), Q(r + 11.0, z - drop, 0.14)],
+                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.6 * i + 0.5 * k}))
+    return {"feeling": "the mist: solitude. Threads drift off its veils, apart, into the dark.", "add": add}
+
+
 SPEC = {
     "species": "Wisp",
     "premise": "A Dust Wisp: a knot of light trailing three spiralled gauze veils, turning slowly as it drifts. They come "
@@ -51,6 +116,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": flurry(), "Charge": sting(), "Mass": lantern(), "Space": mist()},
     "possession": {"top_speed": 22.0, "mouth_reach": 36.0, "attack": "whip", "turn_rate": 4.0, "speed_ease": 0.9,
                    "suction": {"shape": "ram", "radius": 20.0},
                    "feel": "It drifts and turns slowly; it sifts dust from round its knot as it goes, no waiting."},

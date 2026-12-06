@@ -45,6 +45,79 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -35.0],
                "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Gazelle's own anatomy for each element (fauna-maker step 6.5) ----
+# The legs stand in the angles' plane, the lyre horns a quarter round from them. Nothing reaches behind z -32 (the
+# sting's front); the fore cannon (36 u out) is the widest part.
+legs = [(k, a, K.find(limbs, f"Fore{k}"), K.find(limbs, f"Hind{k}"), K.find(limbs, f"Lyre{k}")) for k, a in enumerate(K.angles(N))]
+QUARTER = 1.5707963267948966
+
+
+def bound():
+    """TIME, the bound: glee. A streamer flies off each fore and hind hoof and sweeps round the axis, fore one way and
+    hind the other, the arc of the leap drawn behind it. (Flung straight out in the legs' plane they read as the Worm
+    Colony, 0.41; swept round, 0.56 from the Clawfish.)"""
+    add = []
+    for k, a, fore, hind, lyre in legs:
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        D = lambda r, z, tw, a=a: K.polar(r, a + tw, z)
+        add.append(K.grown(f"StreamF{k}", fore["name"], [P(36.0, -6.0), D(38.0, -10.0, 0.25), D(38.0, -16.0, 0.55), D(36.0, -22.0, 0.85)],
+                           girth=(0.16, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.0}))
+        add.append(K.grown(f"StreamH{k}", hind["name"], [P(34.0, -20.0), D(36.0, -23.0, -0.25), D(36.0, -27.0, -0.55), D(34.0, -31.0, -0.85)],
+                           girth=(0.16, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 2.2, "pow": 1.3, "phase": 1.5}))
+    return {"feeling": "the bound: glee. Streamers off every hoof draw the leap behind it.", "add": add}
+
+
+def gore():
+    """CHARGE, the gore: lovely and it will hurt you. Each lyre horn runs on into a long scimitar swept out and
+    forward, and the legs bristle outward along the cannon."""
+    add, change = [], {}
+    for k, a, fore, hind, lyre in legs:
+        H = lambda r, z, a=a: K.polar(r, a + QUARTER, z)
+        add.append(K.grown(f"Scimitar{k}", lyre["name"], [H(14.0, -19.0), H(21.0, -21.0), H(28.0, -18.0), H(32.0, -11.0), H(32.5, -4.0)],
+                           girth=(0.5, 0.05), design="spar", barbs=False))
+        out = [round(v, 6) for v in K.polar(1.0, a, 0.0)]
+        for leg in (fore, hind):
+            change[leg["name"]] = {"barbs": {"count": 8, "length": [2.2, 0.7], "angle": 62.0, "sides": 1, "dir": out, "flutter": 0.9,
+                                             "from": 0.45, "to": 0.95}}
+    return {"feeling": "the gore: lovely and it will hurt you. Scimitar horns, thorned legs.",
+            "add": add, "change": change}
+
+
+def stag():
+    """MASS, the old stag: calm weight. A strut braces each fore hock to the hind hock behind it, and the rump spreads
+    into a broad short fan across the horns' plane; it stands its ground. (Broad hooves at the fore feet stretched
+    the leg plane and read as the Worm Colony, 0.48; the rump fan stands 0.53 from the QuadFish.)"""
+    add, webs = [], []
+    for k, a, fore, hind, lyre in legs:
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        brace = K.grown(f"Brace{k}", fore["name"], [P(18.0, -12.0), P(19.0, -16.0), P(17.0, -20.0)], girth=(0.45, 0.35), design="rib", step=2.0)
+        brace["to_limb"] = hind["name"]
+        add.append(brace)
+        H = lambda r, z, a=a: K.polar(r, a + QUARTER, z)
+        add.append(K.grown(f"FanA{k}", "Core", [[0, 0, -13.0], H(8.0, -14.0), H(17.0, -16.0)], girth=(0.55, 0.35), design="spar", step=2.0))
+        add.append(K.grown(f"FanB{k}", "Core", [[0, 0, -20.0], H(8.0, -25.0), H(15.0, -29.0)], girth=(0.55, 0.35), design="spar", step=2.0))
+        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
+    return {"feeling": "the old stag: calm weight. Braced hocks, a broad rump fan; it stands.",
+            "add": add, "membranes": webs}
+
+
+def mirage():
+    """SPACE, the mirage: far off. Thin threads hang from the horn tips and the hooves, each leaning its own way,
+    wide apart, like heat over a plain it crossed long ago."""
+    add = []
+    for k, a, fore, hind, lyre in legs:
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        D = lambda r, z, tw, a=a: K.polar(r, a + tw, z)
+        H = lambda r, z, tw=0.0, a=a: K.polar(r, a + QUARTER + tw, z)
+        add.append(K.grown(f"DriftF{k}", fore["name"], [P(36.0, -6.0), D(39.0, -11.0, 0.1), D(41.0, -17.0, 0.2), D(42.0, -24.0, 0.3)],
+                           girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 0.7}))
+        add.append(K.grown(f"DriftH{k}", hind["name"], [P(34.0, -20.0), D(38.0, -23.0, -0.1), D(41.0, -27.0, -0.2), D(43.0, -31.0, -0.3)],
+                           girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 1.2}))
+        add.append(K.grown(f"DriftL{k}", lyre["name"], [H(14.0, -19.0), H(17.0, -22.0, 0.1), H(20.0, -26.0, 0.2), H(22.0, -31.0, 0.3)],
+                           girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 1.7}))
+    return {"feeling": "the mirage: far off. Lone threads lean off horn and hoof, wide apart.", "add": add}
+
+
 SPEC = {
     "species": "Gazelle",
     "premise": "The Prism Gazelle: a slim springer grown round its Etherion, two lyre horns and four sprung limbs. "
@@ -61,6 +134,7 @@ SPEC = {
     "membranes": [],
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": bound(), "Charge": gore(), "Mass": stag(), "Space": mirage()},
     "possession": {"top_speed": 26.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 8.0,
                    "motion": {"kind": "pulse", "period": 1.1, "kick": 1.9, "glide": 0.6, "glide_turn": 12.0},
                    "feel": "Nimble springer: every bound is a burst faster than the wolf, then a hang. Jink in the hang."},

@@ -14,6 +14,7 @@ THE HYPERSEA'S:
 Plan: a BARE SHAFT WITH LOADED ENDS: forward-reaching jaws in the lead, a rear cluster of fanned fins, nothing between.
 """
 import os
+import math
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,82 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -47.5],
                "size": [0.6, 0.6, 7.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Pike's own anatomy for each element, on the one body above ----
+# The Tail carries the sting: nothing hangs from it and nothing reaches behind z -44. Ahead, nothing passes the
+# lead (z 11).
+jaw_of = [K.find(jaws, f"Jaw{k}") for k in range(N)]
+lure_of = [K.find(jaws, f"Lure{k}") for k in range(N)]
+fin_of = [K.find(fins, f"FinLead{k}") for k in range(N)]
+GAP = 60.0                                         # half the step between copies: a point turned this far sits between them
+
+
+def off(limb, t, dr, dz, turn=0.0):
+    """A point dr further out and dz along from the point a share t down `limb`, turned `turn` degrees round the axis."""
+    p = K.along(limb, t)[0]
+    r, z = K.rz(p)
+    return K.polar(r + dr, math.atan2(p[1], p[0]) + math.radians(turn), z + dz)
+
+
+def bolt():
+    """TIME, the bolt: joy. A streamer flies back from every lantern lure, the widest thing it has, and whips the
+    whole length of the shaft, so the lunge leaves three bright lines behind it."""
+    add = []
+    for k in range(N):
+        u = lure_of[k]
+        add.append(K.grown(f"Stream{k}", u["name"], [off(u, 1.0, 0, 0), off(u, 1.0, 2.0, -10, 4), off(u, 1.0, 1.0, -21, 8), off(u, 1.0, 2.5, -32, 12), off(u, 1.0, 1.5, -42, 15)],
+                           girth=(0.2, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 1.3}))
+    return {"feeling": "the bolt: joy. It fires and three bright streamers write the lunge behind it.", "add": add}
+
+
+def gaff():
+    """CHARGE, the gaff: beautiful and deadly. From each rear fan's tip a great barbed gaff sweeps out and hooks
+    forward along the bare shaft, and the jaws are thorned forward."""
+    add, change = [], {}
+    for k in range(N):
+        f = fin_of[k]
+        add.append(K.grown(f"Gaff{k}", f["name"], [off(f, 1.0, 0, 0), off(f, 1.0, 6, 4, 6), off(f, 1.0, 11, 10, 12), off(f, 1.0, 13, 17, 16), off(f, 1.0, 12, 23, 18)],
+                           girth=(0.42, 0.05), design="spar", barbs=False))
+        change[jaw_of[k]["name"]] = {"barbs": {"count": 8, "length": [2.4, 0.8], "angle": 58.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.8}}
+    return {"feeling": "the gaff: beautiful and deadly. Gaffed fans, thorned jaws; it waits, and it strikes.",
+            "add": add, "change": change}
+
+
+def elder():
+    """MASS, the elder: dread grown old. Struts brace every jaw back to the shaft, and a broad short collar flares forward
+    from the middle of the bare shaft like the gill plates of an ancient fish. (Swept back, the collar read as the
+    Clawfish, 0.517 under the 0.522 bar; flared forward it clears it.) It barely moves; it does not need to."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        j = jaw_of[k]
+        brace = K.grown(f"Brace{k}", "Shaft", [P(1.2, -9.0), off(j, 0.45, 2.0, -6.0), K.along(j, 0.45)[0]], girth=(0.36, 0.26), design="rib", step=2.0)
+        brace["to_limb"] = j["name"]
+        add.append(brace)
+    for k, a in enumerate(K.angles(N, phase=90.0 + GAP)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        for h, turn in enumerate((-18.0, 18.0)):
+            Q = lambda r, z, turn=turn, a=a: K.polar(r, a + math.radians(turn * r / 14.0), z)
+            add.append(K.grown(f"Collar{k}{h}", "Shaft", [P(1.1, -15.0), Q(6.0, -14.0), Q(11.0, -13.0), Q(14.0, -12.0)], girth=(0.55, 0.2), design="spar", step=1.5))
+        webs.append({"name": f"CollarWeb{k}", "a": f"Collar{k}0", "b": f"Collar{k}1", "across": 5})
+    return {"feeling": "the elder: dread grown old. Braced jaws, a plated collar; still, and in no hurry.",
+            "add": add, "membranes": webs}
+
+
+def abyss():
+    """SPACE, the abyss: loneliness. Long threads hang back from every lure and every fan tip with gaps between them,
+    and the pike drifts in the dark like a lamp nobody is holding."""
+    add = []
+    for k in range(N):
+        sw = {"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2}
+        u, f = lure_of[k], fin_of[k]
+        for i, t in enumerate((0.6, 1.0)):
+            add.append(K.grown(f"Thread{k}{i}", u["name"], [off(u, t, 0, 0), off(u, t, 1.5, -8), off(u, t, 0.5, -17), off(u, t, 2.0, -26 + 6 * i)],
+                               girth=(0.12, 0.02), design="vein", sway=dict(sw, phase=0.8 + 0.6 * i)))
+        add.append(K.grown(f"Wisp{k}", f["name"], [off(f, 1.0, 0, 0), off(f, 1.0, 6, -1.5), off(f, 1.0, 12, -3.0), off(f, 1.0, 18, -4.0)],
+                           girth=(0.12, 0.02), design="vein", sway=dict(sw, phase=1.9)))
+    return {"feeling": "the abyss: loneliness. Threads hang from its lamps; a light nobody is holding.", "add": add}
+
+
 SPEC = {
     "species": "Pike",
     "premise": "The Lantern Pike: a long bare shaft grown back from its Etherion, three lit jaws opening round the mouth "
@@ -68,6 +145,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": bolt(), "Charge": gaff(), "Mass": elder(), "Space": abyss()},
     "possession": {"top_speed": 22.0, "mouth_reach": 40.0, "attack": "charge", "turn_rate": 4.0, "speed_ease": 1.6,
                    "for": "duel", "charge": {"speed_scale": 4.5, "seconds": 0.5, "rest": 4.0},
                    "feel": "Slow and still until RT: one huge lunge along your aim, then 4 s spent. Wait for the shot."},

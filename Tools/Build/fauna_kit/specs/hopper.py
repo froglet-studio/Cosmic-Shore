@@ -33,6 +33,76 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -45.0],
                "size": [0.6, 0.6, 6.0], "axis": [0, 0, 1]})
 
+springs = [K.find(limbs, f"Spring{k}") for k in range(N)]
+heels = [K.find(limbs, f"Heel{k}") for k in range(N)]
+
+
+def bound():
+    """TIME, the bound: mid-leap, a streamer is flung out from each heel and trails wide behind, the arc of the jump
+    drawn in the drift. The body is the body."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        r0, z0 = K.rz(heels[k]["to"])
+        add.append(K.grown(f"Stream{k}", heels[k]["name"], [P(r0, z0), P(38.0, -26.0), P(47.0, -31.0), P(55.0, -36.0), P(62.0, -41.0)],
+                           girth=(0.2, 0.03), design="whip", sway={"dir": "tangent", "amp": 5.0, "waves": 2.4, "pow": 1.3, "phase": 0.8 * k}))
+    return {"feeling": "the bound: delight. Streamers arc out from its heels mid-leap.", "add": add}
+
+
+def kick():
+    """CHARGE, the kick: each heel runs on into a long hooked claw that curls forward round the pad, the springs
+    bristle outward with thorns. The leap now ends in a strike."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        r0, z0 = K.rz(heels[k]["to"])
+        add.append(K.grown(f"Claw{k}", heels[k]["name"], [P(r0, z0), P(36.0, -20.0), P(41.0, -14.0), P(42.0, -7.0), P(38.0, -2.5)],
+                           girth=(0.5, 0.05), design="spar", barbs=False))
+        change[springs[k]["name"]] = {"barbs": {"count": 10, "length": [2.4, 0.8], "angle": 62.0, "sides": 1, "dir": K.polar(1.0, a, 0.0), "flutter": 0.1}}
+    return {"feeling": "the kick: pretty and dangerous. Its heels end in forward-hooked claws.",
+            "add": add, "change": change}
+
+
+def burrow():
+    """MASS, the burrow: braces lock each spring to the next so the three are one frame, and each heel spreads a short
+    broad web. It sits low and does not leap."""
+    import math
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        W = lambda r, z, d, a=a: K.polar(r, a + math.radians(d), z)
+        nxt = springs[(k + 1) % N]
+        p, q = K.along(springs[k], 0.6)[0], K.along(nxt, 0.6)[0]
+        mid = [(p[c] + q[c]) / 2 for c in range(2)] + [(p[2] + q[2]) / 2 - 2.0]
+        brace = K.grown(f"Brace{k}", springs[k]["name"], [p, mid, q], girth=(0.5, 0.4), design="rib", step=2.0)
+        brace["to_limb"] = nxt["name"]
+        add.append(brace)
+        r0, z0 = K.rz(heels[k]["to"])
+        for side, d in (("A", 1.0), ("B", -1.0)):
+            add.append(K.grown(f"Web{k}{side}", heels[k]["name"], [P(r0, z0), W(r0 + 3.5, z0 - 1.5, 10.0 * d), W(r0 + 6.0, z0 - 3.0, 17.0 * d)],
+                               girth=(0.5, 0.3), design="spar", step=2.0))
+        webs.append({"name": f"Foot{k}", "a": f"Web{k}A", "b": f"Web{k}B", "across": 5})
+    return {"feeling": "the burrow: calm. Braced spring to spring, broad-footed, staying put.",
+            "add": add, "membranes": webs}
+
+
+def float_():
+    """SPACE, the float: the top of a leap that never comes down. Threads hang from each spring's knee and heel and
+    drift behind, apart, like seeds."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        kr, kz = K.rz(K.along(springs[k], 0.2)[0])
+        add.append(K.grown(f"Seed{k}K", springs[k]["name"], [P(kr, kz), P(kr + 3.0, kz - 12.0), P(kr + 1.0, kz - 25.0), P(kr + 4.0, kz - 38.0)],
+                           girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 4.0, "waves": 1.4, "phase": 0.6 * k}))
+        for i, (t, off) in enumerate(((0.5, 3.0), (1.0, 7.0))):
+            hr, hz = K.rz(K.along(heels[k], t)[0])
+            add.append(K.grown(f"Seed{k}{i}", heels[k]["name"], [P(hr, hz), P(hr + off * 0.5, hz - 6.0), P(hr + off, hz - 12.0), P(hr + off * 0.8, hz - 18.0)],
+                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 4.5, "waves": 1.5, "phase": 0.9 + 0.5 * i}))
+    return {"feeling": "the float: lonely. A leap that never lands; seed-threads drift behind.",
+            "add": add}
+
+
 SPEC = {
     "species": "Hopper",
     "premise": "A Dune Hopper: a small grazer on three great folded springs that bounds from one food patch to the next. "
@@ -49,6 +119,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": bound(), "Charge": kick(), "Mass": burrow(), "Space": float_()},
     "possession": {"top_speed": 28.0, "mouth_reach": 32.0, "attack": "lunge", "turn_rate": 7.0,
                    "motion": {"kind": "pulse", "period": 1.2, "kick": 2.2, "glide": 0.45, "glide_turn": 10.0},
                    "feel": "It bounds: a hard kick, a float in which it turns sharply, a kick again. Nimble, nervous, quick to graze."},

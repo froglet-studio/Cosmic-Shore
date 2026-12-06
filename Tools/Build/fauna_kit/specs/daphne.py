@@ -51,6 +51,75 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Spine", "kind": "danger", "role": "stinger", "at": [0, 0, -34.0],
                "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py, /fauna-maker step 6.5): the Daphne's own anatomy for each element ----
+oars = [K.find(limbs, f"Oar{k}") for k in range(N)]
+rami = [[K.find(limbs, f"Ramus{k}_{j}") for j in range(2)] for k in range(N)]
+valves = [K.find(limbs, f"Valve{k}") for k in range(N)]
+RIGHT = 1.5707963267948966
+
+
+def off(base, a, out, across, back):
+    """A point from `base`: `out` along the oar's way, `across` the oars' plane (the same turn on both twins), `back` in z."""
+    o, n = K.polar(1.0, a, 0.0), K.polar(1.0, a + RIGHT, 0.0)
+    return [round(base[0] + o[0] * out + n[0] * across, 6), round(base[1] + o[1] * out + n[1] * across, 6), round(base[2] - back, 6)]
+
+
+def outward(base, d, back):
+    """A point `d` further out from the axis than `base`, on the same bearing, `back` in z."""
+    r = (base[0] ** 2 + base[1] ** 2) ** 0.5
+    return [round(base[0] * (r + d) / r, 6), round(base[1] * (r + d) / r, 6), round(base[2] - back, 6)]
+
+
+def hop():
+    """TIME, the hop: glee. A streamer flies back from the upper ramus of each oar, writing every stroke."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        w = rami[k][0]["path"][-1]
+        add.append(K.grown(f"Stream{k}", rami[k][0]["name"], [w, off(w, a, 2.0, 0.0, 6.5), off(w, a, 3.5, 0.0, 13.5), off(w, a, 4.5, 0.0, 20.0)],
+                           girth=(0.16, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 2.2, "pow": 1.3, "phase": 1.0}))
+    return {"feeling": "the hop: glee. Every stroke flings two streamers behind it.", "add": add}
+
+
+def helmet():
+    """CHARGE, the helmet: as a real water flea grows a spined helmet when hunted, each valve throws out one great
+    spike, swept back, thorns along it."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        w = K.along(valves[k], 0.3)[0]
+        add.append(K.grown(f"Helm{k}", valves[k]["name"], [w, outward(w, 6.0, 1.0), outward(w, 12.0, 3.0), outward(w, 17.0, 6.0), outward(w, 20.0, 10.0)],
+                           girth=(0.5, 0.06), design="spar",
+                           barbs={"count": 6, "length": [2.0, 0.6], "angle": 60.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.2}))
+    return {"feeling": "the helmet: lovely and armed. Each valve throws out one great spike.", "add": add}
+
+
+def keel():
+    """MASS, the keel: braces lock each oar to its valve, and each oar's elbow spreads a short broad paddle."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N)):
+        p, q = K.along(oars[k], 0.45)[0], K.along(valves[k], 0.45)[0]
+        brace = K.grown(f"Brace{k}", oars[k]["name"], [p, [(p[c] + q[c]) / 2 for c in range(3)], q], girth=(0.4, 0.3), design="rib", step=2.0)
+        brace["to_limb"] = valves[k]["name"]
+        add.append(brace)
+        w = K.along(oars[k], 0.7)[0]
+        add.append(K.grown(f"PadA{k}", oars[k]["name"], [w, off(w, a, 0.5, 5.0, 3.0), off(w, a, 1.0, 12.0, 7.0)], girth=(0.5, 0.25), design="spar", step=2.0))
+        add.append(K.grown(f"PadB{k}", oars[k]["name"], [w, off(w, a, 0.5, -5.0, 3.0), off(w, a, 1.0, -12.0, 7.0)], girth=(0.5, 0.25), design="spar", step=2.0))
+        webs.append({"name": f"Paddle{k}", "a": f"PadA{k}", "b": f"PadB{k}", "across": 5})
+    return {"feeling": "the keel: old calm. Braced oars with broad paddles; it rows, unhurried.", "add": add, "membranes": webs}
+
+
+def mote():
+    """SPACE, the mote: threads hang from the outer half of each ramus and drift off across its plane, gaps between."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        for j in range(2):
+            for i, (t, across, back) in enumerate(((0.7, 12.0, 4.0), (1.0, 16.0, 5.0))):
+                w = K.along(rami[k][j], t)[0] if t < 1.0 else rami[k][j]["path"][-1]
+                side = 1.0 if j == 0 else -1.0
+                add.append(K.grown(f"Thread{k}{j}{i}", rami[k][j]["name"], [w, off(w, a, 1.0, side * across * 0.5, back * 0.4), off(w, a, 2.0, side * across, back)],
+                                   girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.3, "pow": 1.2, "phase": 0.7 * i + 0.4 * j}))
+    return {"feeling": "the mote: solitude. A speck in the vast, threads drifting from its oars.", "add": add}
+
+
 SPEC = {
     "species": "Daphne",
     "premise": "A Daphne: a water flea grown round its Etherion, a clear bean of a shell and two enormous forked oars "
@@ -68,6 +137,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": hop(), "Charge": helmet(), "Mass": keel(), "Space": mote()},
     "possession": {"top_speed": 22.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 7.0,
                    "motion": {"kind": "pulse", "period": 1.2, "kick": 2.0, "glide": 0.45, "glide_turn": 10.0},
                    "feel": "Hop, sink, hop: every stroke of the great oars throws it forward, then it drifts and turns."},

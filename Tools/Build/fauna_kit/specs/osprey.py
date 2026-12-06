@@ -10,6 +10,7 @@ THE HYPERSEA'S: body plan "crooked span and grapnels": a long core, each span a 
 swept hand with a hind vein and membrane, three grapnel arms each ending in two curled hooks, and a lance behind.
 """
 import os
+import math
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -53,6 +54,83 @@ for k, a in enumerate(K.angles(N, phase=180.0 / N)):
 prisms.append({"name": "Sting", "spindle": "Lance", "kind": "danger", "role": "stinger", "at": [0, 0, -48.0],
                "size": [0.6, 0.6, 7.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Osprey's own anatomy for each element, on the one body above ----
+# The body is heavy (its base is near the vertex bar), so every form adds few, thin things; the Lance carries the
+# sting, so nothing hangs from it and nothing reaches behind z -44.
+hands = [K.find(limbs, f"Hand{k}") for k in range(N)]
+arms = [K.find(limbs, f"Arm{k}") for k in range(N)]
+grapnels = [K.find(limbs, f"Grapnel{k}") for k in range(N)]
+STEP = 60.0                                        # half the step between spans: a grapnel sits this far round
+
+
+def off(limb, t, dr, dz, turn=0.0):
+    """A point dr further out and dz along from the point a share t down `limb`, turned `turn` degrees round the axis."""
+    p = K.along(limb, t)[0]
+    r, z = K.rz(p)
+    return K.polar(r + dr, math.atan2(p[1], p[0]) + math.radians(turn), z + dz)
+
+
+def stoop():
+    """TIME, the stoop: joy. A streamer flies from every hand tip and whips behind it, so the plunge leaves three
+    long lines in the water. Nothing else: a Time body is the base body going faster."""
+    add = []
+    for k in range(N):
+        h = hands[k]
+        add.append(K.grown(f"Stream{k}", h["name"], [off(h, 1.0, 0, 0), off(h, 1.0, 1.5, -8, 3), off(h, 1.0, 1.0, -17, 6), off(h, 1.0, 2.0, -26, 9), off(h, 1.0, 1.5, -33, 12)],
+                           girth=(0.2, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 1.3}))
+    return {"feeling": "the stoop: joy. It plunges and three streamers write the dive behind it.", "add": add}
+
+
+def strike():
+    """CHARGE, the strike: terrible and beautiful. From every wrist a great spur sweeps out between the span and the
+    grapnel and hooks forward, the hands are thorned along their leading edge, and every prism is danger."""
+    add, change = [], {"Core": {"barbs": False}}       # no sparks on the core: the vertices go to the spurs
+    for k in range(N):
+        w = arms[k]
+        add.append(K.grown(f"Spur{k}", w["name"], [off(w, 1.0, 0, 0), off(w, 1.0, 5, 5, 12), off(w, 1.0, 9, 11, 22), off(w, 1.0, 11, 16, 30), off(w, 1.0, 10, 19.5, 34)],
+                           girth=(0.42, 0.05), design="spar", barbs=False))
+        change[hands[k]["name"]] = {"barbs": {"count": 10, "length": [2.8, 1.0], "angle": 60.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.8}}
+        change[arms[k]["name"]] = {"barbs": False}
+        change[f"Vein{k}"] = {"barbs": False}
+        change[grapnels[k]["name"]] = {"barbs": False}
+    return {"feeling": "the strike: terrible and beautiful. Spurred at every wrist, thorned; do not be below it.",
+            "add": add, "change": change}
+
+
+def elder():
+    """MASS, the elder: reverence. A strut braces every wrist to the grapnel beside it, and the lance's root spreads
+    a broad short fan. It is armoured, it is slow, and it hangs over the flock like a cathedral."""
+    add, webs = [], []
+    # the body is near the bar and Mass thickens every wire into tubes: its long limbs get rings further apart here
+    heavy = {n: {"step": 1.6} for n in ["Core"] + [f"{p}{k}" for p in ("Hand", "Grapnel", "Vein") for k in range(N)]}
+    for k in range(N):
+        g = grapnels[k]
+        brace = K.grown(f"Brace{k}", arms[k]["name"], [K.along(arms[k], 0.85)[0], off(g, 0.55, 1.0, -2.5, -6), K.along(g, 0.55)[0]],
+                        girth=(0.36, 0.26), design="rib", step=2.0)
+        brace["to_limb"] = g["name"]
+        add.append(brace)
+    for k, a in enumerate(K.angles(N, phase=90.0 + STEP)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        add.append(K.grown(f"Fluke{k}", "Core", [[0, 0, -22.0], P(4.0, -26.0), P(9.0, -31.0), P(13.0, -35.0)], girth=(0.6, 0.18), design="spar", step=1.5))
+    for k in range(N):
+        webs.append({"name": f"FlukeWeb{k}", "a": f"Fluke{k}", "b": f"Fluke{(k + 1) % N}", "across": 4})
+    return {"feeling": "the elder: reverence. Braced wrists, a fluked lance; it hangs over the flock unhurried.",
+            "add": add, "membranes": webs, "change": heavy}
+
+
+def drift():
+    """SPACE, the drift: longing. Long threads hang from every hand tip and every hook, with gaps between them, and
+    trail far behind the thinned span. It is the one you watch climb away."""
+    add = []
+    for k in range(N):
+        h = hands[k]
+        sw = {"dir": [0, 0, 1], "amp": 4.0, "waves": 1.4, "pow": 1.2}
+        for i, (t, drop) in enumerate(((0.7, 22.0), (1.0, 30.0))):
+            add.append(K.grown(f"Thread{k}{i}", h["name"], [off(h, t, 0, 0), off(h, t, 1.0, -drop * 0.33), off(h, t, -0.5, -drop * 0.68), off(h, t, 0.5, -drop)],
+                               girth=(0.12, 0.02), design="vein", sway=dict(sw, phase=0.9 + 0.6 * i)))
+    return {"feeling": "the drift: longing. Thin, vast, threads trailing from its hands; the one that climbs away.", "add": add}
+
+
 SPEC = {
     "species": "Osprey",
     "premise": "A Grapnel Osprey: a long crooked span grown round its Etherion and three great grappling arms set "
@@ -71,6 +149,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": stoop(), "Charge": strike(), "Mass": elder(), "Space": drift()},
     "possession": {"top_speed": 38.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 5.0, "speed_ease": 1.8,
                    "aim_cone": 40.0,
                    "feel": "Long, heavy and crooked: hang above a flock, then plunge and rake it with the grapnels."},

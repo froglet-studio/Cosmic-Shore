@@ -39,6 +39,82 @@ for k, a in enumerate(K.angles(N)):
 prisms.append({"name": "Sting", "spindle": "Wisp", "kind": "danger", "role": "stinger", "at": [0, 0, -26.0],
                "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
 
+# ---- THE FOUR ELEMENT FORMS (elements.py): the Ember's own anatomy for each element (fauna-maker step 6.5) ----
+# Each tongue crosses the axis and licks out on the far side (its tip about 28 u out at z -9, its spark 31 u out at
+# z -21), so a form works from where each limb really ends, never from its angle. Nothing may reach behind z -23
+# (the sting's front), and the body is heavy (4,943 vertices): every form adds a little, and Mass re-spaces it.
+tongues = [(k, K.find(limbs, f"Tongue{k}"), K.find(limbs, f"Lick{k}"), K.find(limbs, f"Spark{k}")) for k in range(N)]
+FLOOR = -22.5                                          # the furthest back anything added may reach
+
+
+def flung(p, out, back, lift=0.0):
+    """Four points from p, flung `out` further from the axis, `back` along it and `lift` round it (never past FLOOR)."""
+    r = (p[0] ** 2 + p[1] ** 2) ** 0.5
+    ux, uy = p[0] / r, p[1] / r
+    pts = []
+    for f in (0.0, 0.3, 0.6, 1.0):
+        pts.append([round(p[0] + ux * out * f - uy * lift * f * f, 6), round(p[1] + uy * out * f + ux * lift * f * f, 6),
+                    round(max(FLOOR, p[2] - back * f), 6)])
+    return pts
+
+
+def flare():
+    """TIME, the flare: delight. A streamer flies off each tongue tip, swept round the axis and whipping, so the
+    crown spins a pinwheel of light wider than its body. (Flung straight out the streamers read as the Shark, 0.50;
+    swept round, 0.55 from the Clawfish.)"""
+    add = []
+    for k, tongue, lick, spark in tongues:
+        add.append(K.grown(f"Stream{k}", tongue["name"], flung(tongue["path"][-1], 18.0, 4.0, 20.0), girth=(0.16, 0.03), design="whip",
+                           sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 2.2, "pow": 1.3, "phase": 1.0 + 0.4 * k}))
+    return {"feeling": "the flare: delight. Streamers whirl off it, a pinwheel of light.", "add": add}
+
+
+def brand():
+    """CHARGE, the brand: lovely and it burns. Each tongue tip runs on into a long hooked claw curling forward round
+    the crown, and the licks bristle outward."""
+    add, change = [], {}
+    for k, tongue, lick, spark in tongues:
+        p = tongue["path"][-1]
+        hook = flung(p, 14.0, -7.0, 8.0)[:3] + [flung(p, 12.0, -8.5, 14.0)[3]]     # out and forward, the tip turned in round the crown
+        add.append(K.grown(f"Claw{k}", tongue["name"], hook,
+                           girth=(0.45, 0.05), design="spar", barbs=False))
+        change[lick["name"]] = {"barbs": {"count": 5, "length": [2.0, 0.6], "angle": 64.0, "sides": 1, "dir": "tangent", "flutter": 0.9}}
+    return {"feeling": "the brand: lovely and it burns. Hooked claws curl off every tongue.",
+            "add": add, "change": change}
+
+
+def hearth():
+    """MASS, the hearth: old, slow heat. A strut braces each tongue tip to the next tongue's lick, so the crown is
+    a ring and not a burst, and each tip spreads into a short broad spade; nothing on it flickers."""
+    add, change, webs = [], {}, []
+    for k, tongue, lick, spark in tongues:
+        nxt = K.find(limbs, f"Lick{(k + 1) % N}")
+        p, q = tongue["path"][-1], K.along(nxt, 0.9)[0]
+        mid = [(p[c] + q[c]) / 2 * 1.08 for c in range(2)] + [(p[2] + q[2]) / 2 - 1.0]
+        brace = K.grown(f"Brace{k}", tongue["name"], [p, mid, q], girth=(0.45, 0.35), design="rib", step=2.2)
+        brace["to_limb"] = nxt["name"]
+        add.append(brace)
+        # a short broad spade at each tongue tip: two stubs splayed forward and back, webbed
+        add.append(K.grown(f"SpadeA{k}", tongue["name"], flung(p, 10.0, -5.0, 4.0)[::2] + [flung(p, 11.0, -6.0, 4.0)[3]], girth=(0.55, 0.35), design="spar", step=2.0))
+        add.append(K.grown(f"SpadeB{k}", tongue["name"], flung(p, 10.0, 9.0, -4.0)[::2] + [flung(p, 11.0, 10.0, -4.0)[3]], girth=(0.55, 0.35), design="spar", step=2.0))
+        webs.append({"name": f"Spade{k}", "a": f"SpadeA{k}", "b": f"SpadeB{k}", "across": 3})
+        for lim in (tongue, lick):
+            change[lim["name"]] = {"step": 1.8}
+    return {"feeling": "the hearth: old, slow heat. Braced into one ring; it smoulders.",
+            "add": add, "change": change, "membranes": webs}
+
+
+def cinder():
+    """SPACE, the drift: far from the fire. Two thin threads hang from each spark, leaning apart with wide gaps,
+    like ash lifted a long way off."""
+    add = []
+    for k, tongue, lick, spark in tongues:
+        for i, (at, out, back, lift) in enumerate(((spark["path"][-1], 6.0, 1.0, 14.0), (spark["path"][2], 8.0, 6.0, -14.0))):
+            add.append(K.grown(f"Drift{k}{i}", spark["name"], flung(at, out, back, lift), girth=(0.12, 0.02), design="vein",
+                               sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 0.7 + 0.45 * i + 0.3 * k}))
+    return {"feeling": "the drift: far from the fire. Lone threads lean off every spark.", "add": add}
+
+
 SPEC = {
     "species": "Ember",
     "premise": "An Ember Swarm spark: a crown of flame tongues round its Etherion, flickering through hot swarms. "
@@ -57,6 +133,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": flare(), "Charge": brand(), "Mass": hearth(), "Space": cinder()},
     "possession": {"top_speed": 32.0, "mouth_reach": 30.0, "attack": "whip", "turn_rate": 8.0, "speed_ease": 4.0,
                    "feel": "Quick and jittery: snaps to full speed and jinks hard. Flicker through the swarm, never stop."},
 }
