@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "shelf_bracket",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.347,
+  "grown_iou": 0.345,
+  "stability_iou": 0.362,
+  "stability_drift": 0.002181,
+  "regen_iou": 0.382,
+  "wall_secs": 359
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.01912,
+   "iou": 0.002,
+   "secs": 2
+  },
+  {
+   "it": 50,
+   "loss": 0.01557,
+   "iou": 0.155,
+   "secs": 62
+  },
+  {
+   "it": 100,
+   "loss": 0.01307,
+   "iou": 0.33,
+   "secs": 121
+  },
+  {
+   "it": 150,
+   "loss": 0.01298,
+   "iou": 0.338,
+   "secs": 179
+  },
+  {
+   "it": 200,
+   "loss": 0.01137,
+   "iou": 0.319,
+   "secs": 242
+  },
+  {
+   "it": 250,
+   "loss": 0.01058,
+   "iou": 0.339,
+   "secs": 302
+  },
+  {
+   "it": 299,
+   "loss": 0.01009,
+   "iou": 0.347,
+   "secs": 356
+  }
+ ]
+}
