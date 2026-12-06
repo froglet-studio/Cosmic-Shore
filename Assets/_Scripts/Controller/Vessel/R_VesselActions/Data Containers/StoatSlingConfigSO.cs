@@ -228,6 +228,23 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The least share of the stick's turn rate steerSteadiness can leave, however fast you fly.")]
         [SerializeField, Range(0.1f, 1f)] float steerFloor = 0.3f;
 
+        [Header("Aim help (Yash, 2026-12-05) - a person's thumb only")]
+        [Tooltip("Flick turn: a fast thumb turns up to this many times the stick's plain rate (\"swifting my thumbstick ... " +
+                 "should rotate more\"); a slow, steady thumb turns at the plain rate, so a small correction stays small. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float flickTurnMax = 2f;
+
+        [Tooltip("The thumb speed, in stick travel a second (both sticks, full side to centre is 1), that earns all of " +
+                 "flickTurnMax. Smoothstep below it.")]
+        [SerializeField, Range(0.5f, 20f)] float flickTravelRate = 5f;
+
+        [Tooltip("Seconds the thumb's speed is eased over, so one jittery frame is not a flick.")]
+        [SerializeField, Range(0.02f, 1f)] float flickEaseSeconds = 0.15f;
+
+        [Tooltip("While a hole swings you the sticks turn this many times as fast (\"harder to aim ... pitch up and pitch " +
+                 "down\"): lift the swing above or below its plane and aim the exit arrow. The trigger still sets how far the hole " +
+                 "turns you, up to 180 degrees. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float swingSteerGain = 2f;
+
         [Header("Autopilot swing")]
         [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
                  "turn. 0 disables the AI swing.")]
@@ -309,6 +326,10 @@ namespace CosmicShore.ScriptableObjects
         public float MomentumSeconds => Mathf.Clamp(momentumSeconds, 0f, 10f);
         public float SteerSteadiness => Mathf.Clamp(steerSteadiness, 0f, 2f);
         public float SteerFloor => Mathf.Clamp(steerFloor, 0.1f, 1f);
+        public float FlickTurnMax => Mathf.Clamp(flickTurnMax, 1f, 4f);
+        public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
+        public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
+        public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);
