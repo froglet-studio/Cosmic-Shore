@@ -26,7 +26,7 @@ import recreate as R  # noqa: E402
 
 PAGE = os.path.join(D.REPO, "Docs", "Studios", "FaunaLab.html")
 BEGIN, END = "/*FAUNA_DATA_BEGIN*/", "/*FAUNA_DATA_END*/"
-NEW_SPECIES = ("plume", "lantern", "ammon", "ray", "nettle", "manta")
+NEW_SPECIES = ("plume", "lantern", "ammon", "ray", "nettle", "manta", "rootvole", "glasscud", "plowsnout")
 # Round 1's five (Garrett, 2026-11-16: "these seem like variations on what we have"): one body plan (a spine, radial
 # limbs, a tail sting), a bare spoke star from ahead. silhouette.py puts the Teredo 0.19 from the Angler hull and the
 # Nautilus 0.29 from the Manta; the Marlin and Medusa scrape past the bar and the Basker stands apart (0.43), so
