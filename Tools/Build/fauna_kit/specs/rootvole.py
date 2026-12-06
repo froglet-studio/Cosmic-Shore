@@ -33,9 +33,9 @@ for k in range(N):
 for k, a in enumerate(K.angles(N, phase=150.0)):
     P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
     # Two short spars from the core, splayed a little round the axis, carry one spade between them.
-    fore = K.grown(f"SpadeA{k}", "Core", [P(1.2, -8.0), P(8.0, -8.0, -0.25), P(16.0, -9.5, -0.3), P(23.0, -13.0, -0.25)],
+    fore = K.grown(f"SpadeA{k}", "Core", [P(1.2, -8.0), P(10.0, -8.0, -0.25), P(20.0, -9.5, -0.3), P(29.0, -13.0, -0.25)],
                    girth=(0.7, 0.22), design="spar", sway={"dir": "radial", "amp": 2.2, "waves": 0.6, "phase": 1.3 * k})
-    hind = K.grown(f"SpadeB{k}", "Core", [P(1.2, -10.5), P(8.0, -12.5, 0.25), P(15.0, -16.5, 0.3), P(20.5, -22.0, 0.25)],
+    hind = K.grown(f"SpadeB{k}", "Core", [P(1.2, -10.5), P(10.0, -12.5, 0.25), P(19.0, -16.5, 0.3), P(26.0, -22.0, 0.25)],
                    girth=(0.7, 0.22), design="spar", sway={"dir": "radial", "amp": 2.2, "waves": 0.6, "phase": 1.3 * k + 0.4})
     limbs += [fore, hind]
     membranes.append({"name": f"Spade{k}", "a": f"SpadeA{k}", "b": f"SpadeB{k}", "across": 6})

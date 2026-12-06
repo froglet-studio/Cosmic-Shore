@@ -21,7 +21,7 @@ import _kit as K  # noqa: E402
 
 N = 3
 HOOPS = ((-4.0, 6.0), (-10.0, 18.0), (-17.0, 7.0), (-24.0, 22.0), (-31.0, 7.0), (-38.0, 18.0), (-44.0, 5.0), (-49.0, 11.0))  # (z, radius)
-SWEEP = 0.85                                                                      # radians each arc winds round the axis
+SWEEP = 0.45                                                                      # radians each arc winds round the axis
 core = K.grown("Keel", None, [[0, 0, -1.6], [0, 0, -18.0], [0, 0, -36.0], [0, 0, -50.0]], girth=(1.2, 0.5), design="core")
 limbs, membranes, prisms = [], [], []
 for j, (z, r) in enumerate(HOOPS):

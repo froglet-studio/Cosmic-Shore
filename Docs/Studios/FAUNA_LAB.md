@@ -28,7 +28,7 @@ give me a vessel, ark, and prism cluster to attack."
 
 - **In the lab:** seven shipped creatures (recreated from their prefabs), five grown creatures (Ray, Plume, Lantern,
   Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), three burrowing grazers (Rootvole,
-  Glasscud, Plowsnout; round 12, no forms of their own yet), five archived round-1 proposals.
+  Glasscud, Plowsnout; round 13, no forms of their own yet), five archived round-1 proposals.
 - **In Unity:** the five grown creatures, each as four element prefabs (`<Name>`, `<Name>Charge`, `<Name>Mass`,
   `<Name>Space`) on the Spawn Matrix and in no cell. One class, `GrownFauna`. No network rig. Not opened in the editor.
 - **How a grown body moves in the game:** its wave is in the spindle shader (`SpindleGrownSway`), from what each mesh
@@ -55,7 +55,7 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
-## Round 12 (2026-12-06): three burrowing grazers from the ecology lab
+## Round 13 (2026-12-06): three burrowing grazers from the ecology lab
 
 Garrett (2026-12-05): "you can also use the new fauna skills that made the manta fauna etc. they don't all need to be
 NCA based"; (2026-12-06) "finish, ship, and merge all of these new creatures". Three creatures carried over from the
@@ -65,22 +65,39 @@ body plan the lab did not have; none is the round-1 "spine, radial limbs, tail s
 
 | creature | plan | N | mesh (base) | silhouette (base: nearest, distance; bar 0.406) | possession |
 |---|---|---|---|---|---|
-| Rootvole | an auger: three twisted vanes woven into a cone that LEADS the heart (lead 9), three spade lobes behind | 3 | 3,216 | Grouper (vessel) 0.419 | 20 u/s, pulse bores, whip |
-| Glasscud | nested shells: four flared bands of glass, each woven from three staves, rings of light between | 3 | 3,174 | Rootvole 0.414 | 19 u/s, ram suction 18, turn 4, whip |
-| Plowsnout | plough and harrow: a two-share blade ahead of the heart (lead 6), a beam raking three tines a side | 2 | 2,129 | Goby (vessel) 0.508 | 28 u/s, whip |
+| Rootvole | an auger: three twisted vanes woven into a cone that LEADS the heart (lead 9), three spade lobes behind | 3 | 3,630 | Puffin 0.435 | 20 u/s, pulse bores, whip |
+| Glasscud | nested shells: four flared bands of glass, each woven from three narrow staves, rings of light between | 3 | 2,694 | Firefly 0.410 | 19 u/s, ram suction 18, turn 4, whip |
+| Plowsnout | plough and harrow: a two-share blade ahead of the heart (lead 6), a beam raking three tines a side | 2 | 2,129 | Flyingfish 0.444 | 28 u/s, whip |
 
 - **Checked:** `fauna.py check` PASS for all three; `celestial.py --all`, `spindle.py --budget --check`,
   `elements.py --check`, `elements.py --self-test`, `recreate.py --check`, `lab_export.py --check` all exit 0;
-  `verify_lab.cjs Docs/Studios/FaunaLab.html` PASS (21 creatures; the three ride: Rootvole siege 43.1 s, Glasscud
+  `verify_lab.cjs Docs/Studios/FaunaLab.html` PASS (45 creatures with round 12's flyers; the three ride: Rootvole siege 43.1 s, Glasscud
   graze 56.2, Plowsnout graze 235.8).
 - **The silhouette took tries:** a closed four-fold barrel Glasscud read as the Clawfish (0.28 to 0.35) and, flared,
-  the Urchin (0.39); three-fold flared bands cleared it. The Rootvole's spades were widened from 16 to 23 u to clear the
-  QuadFish (0.37 before).
+  the Urchin (0.39); three-fold flared bands cleared it, and after round 12's flyers landed the staves were narrowed
+  (0.85 to 0.45 rad) to clear the Firefly (0.395 before). The Rootvole's spades were widened from 16 to 29 u to clear
+  the QuadFish and then the Puffin (0.386 before). Distances are measured against round 12's flyers too.
 - **Not done:** no element forms of their own yet (layer 3, step 6.5): all three have the law's and the style's forms
   only, and their four forms are ALIKE to the silhouette check (0.01 to 0.08 apart). That is enough for the lab, not
   for Unity. Nothing is in Unity. The lab artifact was not republished from this session.
 - **For Garrett to judge:** whether each reads as its animal (an auger-snouted mole, a banded grazer, a plough-snouted
   pack animal), and how they ride.
+
+## Round 12 (2026-12-06): 24 murmuration flyers
+
+Branch `claude/murmuration-flyer-fauna` (Garrett, 2026-12-05/06: make new murmuration fauna, then "finish, ship, and merge
+all of these new creatures"). 24 flock-scale flyer bodies join the lab as `lab_export.MURMURATION_FLYERS`: murmur
+(starling), swift, silkmoth, mayfly, dragonfly, firefly, duskbat, swallow, locust, hummingbird, hobby (the falcon that
+hunts the flocks), albatross, butterfly, lacewing, owl, egret, crane, gull, cicada, hornet, flyingfish, pterosaur, puffin
+and waxwing. Each spec passes `fauna.py check`, every form is under 5,072 vertices (`elements.py --check`), and every line
+of `elements.py --silhouette <name>` (base and the four forms) is at or over 0.406; the closest are silkmoth Mass and
+flyingfish at 0.408, which a new body near them could push under. Each card (in the project files) names the flock it
+flies with; the flocks themselves are `Tools/Build/murmuration_lab/` (a numpy simulator and 24 flock behaviours).
+
+Not done: most of the 24 have no hand-written element forms (layer 3 of /fauna-maker step 6.5), so their four forms
+print ALIKE in the full silhouette run; nobody has ridden them in the lab yet; nothing is in Unity (`unity_port.py`).
+Five were renamed before shipping because `claude/predprey-fauna` adds specs with the same names (starling, bat, heron,
+kestrel, moth). Lessons: `/labmaker` L-STU-202.
 
 ## Round 11 (2026-11-21): the other four brought to the Ray's standard, and into Unity
 

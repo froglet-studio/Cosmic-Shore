@@ -187,6 +187,14 @@ def export():
 def block():
     return BEGIN + "\nconst DATA = " + json.dumps(export(), separators=(",", ":")) + ";\n" + END
 
+# The murmuration flyers (2026-12-06, Garrett: "finish, ship, and merge all of these new creatures"): flock-scale
+# bodies, each paired with a flock behaviour in Tools/Build/murmuration_lab/. Kept as their own tuple, appended here,
+# so other branches adding species to NEW_SPECIES above merge without touching this line.
+MURMURATION_FLYERS = ("murmur", "swift", "silkmoth", "mayfly", "dragonfly", "firefly", "duskbat", "swallow", "locust",
+                      "hummingbird", "hobby", "albatross", "butterfly", "lacewing", "owl", "egret", "crane", "gull",
+                      "cicada", "hornet", "flyingfish", "pterosaur", "puffin", "waxwing")
+NEW_SPECIES = NEW_SPECIES + MURMURATION_FLYERS
+
 
 def main(argv):
     page = open(PAGE).read()
