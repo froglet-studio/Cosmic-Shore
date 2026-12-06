@@ -1,4 +1,4 @@
-"""Moth: a dusty night-flyer of the HyperSea, the single flyer of a gyre-moth flock.
+"""Silkmoth (moth-like): a dusty night-flyer of the HyperSea, the single flyer of a gyre-moth flock.
 
 THE REAL ANIMAL: two broad soft wings a side (a big rounded forewing over a smaller hindwing), a short furred body,
 two feathery plume antennae; it flutters in loose spirals round a light.
@@ -32,7 +32,7 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
                  girth=(0.5, 0.14), design="spar", sway=dict(beat, phase=0.8))
     ht = K.grown(f"HindTrail{k}", "Core", [P(1.0, -13.0), P(4.5, -18.0), P(10.0, -21.5), P(15.0, -22.0), P(17.0, -19.5)],
                  girth=(0.4, 0.1), design="vein", sway=dict(beat, phase=1.1))
-    plume = K.grown(f"Plume{k}", "Core", [P(1.3, -1.6), P(2.6, 1.5), P(5.0, 4.0), P(8.5, 5.5)], girth=(0.35, 0.1), design="spar",
+    plume = K.grown(f"Plume{k}", "Core", [P(1.3, -1.6), P(3.8, 1.2), P(7.5, 3.6), P(12.0, 4.8)], girth=(0.35, 0.1), design="spar",
                     sway={"dir": "radial", "amp": 0.8, "waves": 0.5},
                     barbs={"count": 14, "length": [1.8, 0.6], "angle": 60.0, "sides": 2, "dir": "tangent", "flutter": 0.4})
     limbs += [fl, ft, hl, ht, plume]
@@ -60,13 +60,14 @@ def luna():
 
 
 def hawk():
-    """CHARGE: a hooked spur runs on from each forewing tip and curls forward, the hawk-moth's blade."""
+    """CHARGE: two swept blades rise off the body at right angles to the wings, the hawk-moth's knife-back."""
     add, change = [], {}
     for k, a in enumerate(K.angles(N, phase=0.0)):
         P = lambda r, z, a=a: K.polar(r, a, z)
-        add.append(K.grown(f"Spur{k}", f"ForeLead{k}", [P(26.0, -12.0), P(31.0, -11.0), P(36.0, -7.0), P(38.0, -2.5)],
-                           girth=(0.3, 0.05), design="spar", step=2.0))
-    return {"feeling": "the hawk: danger. Hooked blades curl from its wingtips.", "add": add, "change": change}
+        Q = lambda r, z, a=a: K.polar(r, a + 1.5708, z)
+        add.append(K.grown(f"Spur{k}", "Core", [Q(1.2, -9.0), Q(5.0, -12.0), Q(9.5, -17.0), Q(12.0, -24.0)],
+                           girth=(0.35, 0.05), design="spar", step=2.0))
+    return {"feeling": "the hawk: danger. Two swept blades rise off its back like knives.", "add": add, "change": change}
 
 
 def atlas():
@@ -84,20 +85,20 @@ def atlas():
 
 
 def dust():
-    """SPACE: threads of dust hang from the outer forewing edge and drift far behind, with gaps between."""
+    """SPACE: threads of dust stream from the outer forewing edge and drift far out and back, with gaps between."""
     add = []
     for k, a in enumerate(K.angles(N, phase=0.0)):
         P = lambda r, z, a=a: K.polar(r, a, z)
         ft = K.find(limbs, f"ForeTrail{k}")
         for i, (t, drop) in enumerate(((0.7, 10.0), (0.95, 18.0))):
             r, z = K.rz(K.along(ft, t)[0])
-            add.append(K.grown(f"Dust{k}{i}", ft["name"], [P(r, z), P(r + 1.5, z - drop * 0.4), P(r + 3.0, z - drop * 0.75), P(r + 3.5, z - drop)],
+            add.append(K.grown(f"Dust{k}{i}", ft["name"], [P(r, z), P(r + 5.0, z - drop * 0.25), P(r + 10.0, z - drop * 0.6), P(r + 13.0, z - drop)],
                                girth=(0.12, 0.02), design="vein", sway={"dir": [0, 1, 0], "amp": 3.5, "waves": 1.4, "phase": 0.6 * i}))
     return {"feeling": "the dust: longing. Thin threads of scale-dust drift behind it.", "add": add}
 
 
 SPEC = {
-    "species": "Moth",
+    "species": "Silkmoth",
     "premise": "A dusty night-flyer grown round its crystal: two broad woven wings a side and two feathered plumes held "
                "out ahead toward the light it carries. It is for the hush of a flock spiralling round a lamp.",
     "role": "pollinator",

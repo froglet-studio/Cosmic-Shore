@@ -22,25 +22,25 @@ import _kit as K  # noqa: E402
 N = 2
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -4.0], [0, 0, -6.5]], girth=(1.3, 0.8), design="core")
 waist = K.grown("Waist", "Core", [[0, 0, -6.5], [0, 0, -8.0], [0, 0, -9.5]], girth=(0.35, 0.3), design="spar")
-gaster = K.grown("Gaster", "Waist", [[0, 0, -9.5], [0, 0, -15.0], [0, 0, -21.0], [0, 0, -26.0]], girth=(0.6, 0.2), design="core")
-tail = K.grown("Tail", "Gaster", [[0, 0, -26.0], [0, 0, -28.0], [0, 0, -30.0]], girth=(0.3, 0.08), design="whip",
+gaster = K.grown("Gaster", "Waist", [[0, 0, -9.5], [0, 0, -15.0], [0, 0, -21.0], [0, 0, -28.0]], girth=(0.6, 0.2), design="core")
+tail = K.grown("Tail", "Gaster", [[0, 0, -28.0], [0, 0, -30.0], [0, 0, -32.0]], girth=(0.3, 0.08), design="whip",
                sway={"dir": [0, 1, 0], "amp": 0.6, "waves": 0.5})
 limbs, membranes, prisms = [], [], []
 buzz = {"dir": [0, 1, 0], "amp": 3.5, "waves": 0.5, "pow": 1.5}
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    fore = K.grown(f"ForeBlade{k}", "Core", [P(1.0, -2.2), P(6.0, -3.0), P(12.0, -6.0), P(17.0, -10.0), P(19.0, -13.0)],
+    fore = K.grown(f"ForeBlade{k}", "Core", [P(1.0, -2.2), P(5.5, -3.5), P(10.5, -6.5), P(14.5, -10.5), P(16.0, -13.5)],
                    girth=(0.5, 0.1), design="spar", sway=buzz)
-    foret = K.grown(f"ForeVein{k}", "Core", [P(1.0, -4.0), P(6.0, -6.0), P(11.0, -9.0), P(16.0, -12.0), P(19.0, -13.0)],
+    foret = K.grown(f"ForeVein{k}", "Core", [P(1.0, -4.0), P(5.5, -6.5), P(10.0, -9.0), P(13.5, -11.5), P(16.0, -13.5)],
                     girth=(0.25, 0.07), design="vein", sway=dict(buzz, phase=0.2))
-    hind = K.grown(f"HindBlade{k}", "Core", [P(1.0, -5.0), P(5.0, -7.5), P(9.0, -11.0), P(12.0, -15.0), P(13.0, -17.0)],
+    hind = K.grown(f"HindBlade{k}", "Core", [P(1.0, -5.0), P(3.5, -9.0), P(6.0, -14.0), P(8.0, -19.5), P(8.5, -23.0)],
                    girth=(0.35, 0.08), design="spar", sway=dict(buzz, phase=0.4))
     limbs += [fore, foret, hind]
     membranes.append({"name": f"ForePane{k}", "a": fore["name"], "b": foret["name"], "across": 5})
 staves = []
 for k, a in enumerate(K.angles(4, phase=45.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    s = K.grown(f"Stave{k}", "Gaster", [P(0.4, -10.0), P(4.5, -13.0), P(6.0, -17.5), P(5.0, -22.0), P(0.6, -25.5)],
+    s = K.grown(f"Stave{k}", "Gaster", [P(0.4, -10.0), P(6.5, -13.5), P(9.0, -18.5), P(7.5, -23.5), P(0.6, -27.5)],
                 girth=(0.4, 0.2), design="rib",
                 barbs={"count": 6, "length": [1.2, 1.2], "angle": 90.0, "sides": 2, "dir": "tangent", "flutter": 0.1},
                 sway={"dir": "radial", "amp": 0.3, "waves": 0.8})
@@ -56,7 +56,7 @@ for k, s in enumerate(staves):
 for k in range(N):
     at, axis = K.along(limbs[3 * k], 0.8)
     prisms.append({"name": f"Plate{k}", "spindle": limbs[3 * k]["name"], "kind": "health", "at": at, "size": [0.5, 1.2, 3.0], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -33.0],
+prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -35.0],
                "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
 
 SPEC = {

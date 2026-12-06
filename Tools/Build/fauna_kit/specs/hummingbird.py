@@ -11,6 +11,9 @@ is the bead's bright throat). The two wings are a mirrored pair (N=2) of short b
 3. Vessels: no hull is a hummingbird.
 4. No up: N=2, both faces identical. The bill keeps the animal (it is on the axis); the wings already come in a pair;
    the forked tail becomes two forks, one on each face. It still reads as the bird.
+SILHOUETTE FIX (2026-12-06): the outline read as the Ray (0.27). The blur-fans now sweep FORWARD (tips at z +4.6,
+the hover pose) and the forked tail spreads wide (tips 14 out at z -28), so from afar it is a forward crescent over a
+wide V, not a diamond on a line. Health plates moved onto the forks (a prism may not sit ahead of z -1.78).
 """
 import os
 import sys
@@ -27,19 +30,19 @@ limbs, membranes, prisms = [], [], []
 blur = {"dir": [0, 1, 0], "amp": 9.0, "waves": 0.35, "pow": 1.1}
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    lead = K.grown(f"Vane{k}", "Core", [P(1.4, -2.2), P(7.0, -1.2), P(13.0, -2.4), P(18.0, -4.6), P(20.0, -6.2)],
+    lead = K.grown(f"Vane{k}", "Core", [P(1.4, -2.2), P(7.0, -0.6), P(13.0, 1.4), P(17.5, 3.6), P(20.0, 4.6)],
                    girth=(0.6, 0.12), design="spar", sway=blur,
                    barbs={"count": 12, "length": [1.0, 3.2], "angle": 70.0, "sides": 1, "dir": [0, 0, -1], "flutter": 1.0})
-    trail = K.grown(f"VaneTrail{k}", "Core", [P(1.3, -6.0), P(7.0, -7.4), P(13.0, -7.6), P(17.5, -7.0), P(20.0, -6.2)],
+    trail = K.grown(f"VaneTrail{k}", "Core", [P(1.3, -6.0), P(7.0, -5.2), P(13.0, -2.6), P(17.5, 1.0), P(20.0, 4.6)],
                     girth=(0.3, 0.08), design="vein", sway=dict(blur, phase=0.3))
-    fork_a = K.grown(f"ForkA{k}", "Core", [P(1.0, -12.0), P(3.0, -15.0), P(5.5, -19.0), P(7.5, -23.5)],
+    fork_a = K.grown(f"ForkA{k}", "Core", [P(1.0, -12.0), P(4.0, -16.0), P(9.0, -22.0), P(14.0, -28.0)],
                      girth=(0.35, 0.1), design="vein", sway={"dir": [0, 1, 0], "amp": 1.2, "waves": 0.5})
-    fork_b = K.grown(f"ForkB{k}", "Core", [P(0.8, -13.0), P(1.8, -16.5), P(2.8, -20.0), P(3.2, -23.0)],
+    fork_b = K.grown(f"ForkB{k}", "Core", [P(0.8, -13.0), P(2.5, -17.5), P(5.0, -22.5), P(8.0, -27.0)],
                      girth=(0.3, 0.08), design="vein", sway={"dir": [0, 1, 0], "amp": 1.2, "waves": 0.5, "phase": 0.3})
     limbs += [lead, trail, fork_a, fork_b]
     membranes.append({"name": f"Blur{k}", "a": lead["name"], "b": trail["name"], "across": 4})
     membranes.append({"name": f"Fork{k}", "a": fork_a["name"], "b": fork_b["name"], "across": 4})
-    for tag, limb, t in (("a", lead, 0.75), ("b", trail, 0.85), ("c", trail, 0.55), ("d", fork_a, 0.75)):
+    for tag, limb, t in (("a", fork_b, 0.6), ("b", fork_a, 0.45), ("c", fork_b, 0.92), ("d", fork_a, 0.8)):
         at, axis = K.along(limb, t)
         prisms.append({"name": f"Plate{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at, "size": [0.5, 1.2, 2.6], "axis": axis})
 prisms.append({"name": "Sting", "spindle": "Quill", "kind": "danger", "role": "stinger", "at": [0, 0, -35.5],

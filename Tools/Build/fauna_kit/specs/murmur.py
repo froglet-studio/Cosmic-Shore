@@ -1,4 +1,4 @@
-"""Starling: the archetypal murmuration flyer, a small four-pointed star of woven deltas.
+"""Murmur (starling-like): the archetypal murmuration flyer, a small four-pointed star of woven deltas.
 
 THE REAL ANIMAL: a child draws a pointed spindle body, two sharp triangular wings, a short square tail. It flies in
 quick flutter-and-glide bursts.
@@ -38,7 +38,7 @@ prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "st
                "size": [0.5, 0.5, 4.0], "axis": [0, 0, 1]})
 
 SPEC = {
-    "species": "Starling",
+    "species": "Murmur",
     "premise": "The single flyer of a murmuration: a small pointed body with four swept deltas set as a star round its "
                "light, a stub of tail behind. Alone it is nothing much; in its hundreds it is the sky turning.",
     "role": "herbivore",

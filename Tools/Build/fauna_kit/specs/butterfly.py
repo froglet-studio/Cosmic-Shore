@@ -10,6 +10,10 @@ No up: a butterfly seen from above is already a mirrored pair; N=2 keeps it a bu
 Plan: a RIBBED FAN WING (three spars from one root, two contiguous panels, span > length) with clubbed feelers;
 distinct from the Moth (separate fore and hind wings each between its own two edges), the Dragonfly (four long thin
 vanes on a long tail) and the Mayfly (rod and filaments).
+SILHOUETTE FIX (2026-12-06): the oval sail read as the Jack hull (0.33). The forewing now sweeps FORWARD to a
+pointed tip (40 out, z +3) over a rounder hind lobe (a heart-shaped wing), two swallowtail streamers trail from the
+core (17 out at z -33, a health scale on each), the abdomen and sting are longer (-38.5) and the clubbed feelers
+longer (lead 9).
 """
 import os
 import sys
@@ -19,28 +23,30 @@ import _kit as K  # noqa: E402
 
 N = 2
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -5.0], [0, 0, -9.0], [0, 0, -12.0]], girth=(1.3, 0.5), design="core")
-tail = K.grown("Tail", "Core", [[0, 0, -12.0], [0, 0, -17.0], [0, 0, -22.0], [0, 0, -26.0]], girth=(0.5, 0.16), design="spar",
+tail = K.grown("Tail", "Core", [[0, 0, -12.0], [0, 0, -20.0], [0, 0, -28.0], [0, 0, -36.0]], girth=(0.5, 0.16), design="spar",
                sway={"dir": [0, 1, 0], "amp": 0.8, "waves": 0.5})
 limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     beat = {"dir": [0, 1, 0], "amp": 8.0, "waves": 0.4, "pow": 1.2}
-    lead = K.grown(f"LeadRib{k}", "Core", [P(1.0, -3.0), P(10.0, -0.8), P(22.0, -1.0), P(32.0, -4.0), P(36.0, -9.0)],
+    lead = K.grown(f"LeadRib{k}", "Core", [P(1.0, -3.0), P(12.0, 1.4), P(25.0, 4.6), P(35.0, 6.2), P(40.0, 3.0)],
                    girth=(0.7, 0.16), design="spar", sway=beat)
-    mid = K.grown(f"MidRib{k}", "Core", [P(1.0, -5.0), P(11.0, -9.0), P(22.0, -13.0), P(31.0, -15.0), P(36.0, -9.0)],
+    mid = K.grown(f"MidRib{k}", "Core", [P(1.0, -5.0), P(11.0, -6.5), P(21.0, -6.5), P(31.0, -3.5), P(40.0, 3.0)],
                   girth=(0.5, 0.14), design="vein", sway=dict(beat, phase=0.15))
-    hind = K.grown(f"HindRib{k}", "Core", [P(1.0, -8.0), P(6.0, -16.0), P(13.0, -22.0), P(22.0, -21.0), P(31.0, -15.0)],
+    hind = K.grown(f"HindRib{k}", "Core", [P(1.0, -8.0), P(6.0, -18.0), P(13.0, -25.0), P(22.0, -23.0), P(31.0, -3.5)],
                    girth=(0.5, 0.14), design="vein", sway=dict(beat, phase=0.3))
-    feeler = K.grown(f"Feeler{k}", "Core", [P(1.2, -1.6), P(2.5, 1.0), P(4.2, 3.2), P(6.0, 5.0)], girth=(0.25, 0.08), design="spar",
+    feeler = K.grown(f"Feeler{k}", "Core", [P(1.2, -1.6), P(3.0, 1.8), P(5.2, 5.4), P(7.5, 8.6)], girth=(0.25, 0.08), design="spar",
                      sway={"dir": "radial", "amp": 0.6, "waves": 0.5},
                      barbs={"count": 6, "length": [0.3, 1.4], "angle": 70.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.2})
-    limbs += [lead, mid, hind, feeler]
+    streamer = K.grown(f"Streamer{k}", "Core", [P(1.0, -10.0), P(8.0, -20.0), P(14.0, -27.0), P(17.0, -33.0)],
+                       girth=(0.35, 0.1), design="vein", sway=dict(beat, amp=3.0, phase=0.45))
+    limbs += [lead, mid, hind, feeler, streamer]
     membranes.append({"name": f"ForeSail{k}", "a": f"LeadRib{k}", "b": f"MidRib{k}", "across": 7})
     membranes.append({"name": f"HindSail{k}", "a": f"MidRib{k}", "b": f"HindRib{k}", "across": 6})
-    for tag, limb, t in (("a", lead, 0.8), ("b", mid, 0.7), ("c", hind, 0.62)):
+    for tag, limb, t in (("a", streamer, 0.8), ("b", mid, 0.7), ("c", hind, 0.62)):
         at, axis = K.along(limb, t)
         prisms.append({"name": f"Scale{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at, "size": [0.5, 1.8, 3.4], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -28.5],
+prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -38.5],
                "size": [0.5, 0.5, 4.5], "axis": [0, 0, 1]})
 
 SPEC = {
@@ -49,7 +55,7 @@ SPEC = {
                "is long, and two club-tipped feelers held ahead. It is for the slow river of a migrating cloud.",
     "role": "pollinator",
     "symmetry": N,
-    "lead": 6.0,
+    "lead": 9.0,
     "sway_hz": 0.6,
     "steering_up": "carried",
     "mouth": "front",

@@ -1,4 +1,4 @@
-"""Bat: a dusk roost-flyer of the murmuration, a membrane hand round a crystal.
+"""Duskbat (bat-like): a dusk roost-flyer of the murmuration, a membrane hand round a crystal.
 
 THE REAL ANIMAL: a child draws a small body and two scalloped wings, each a fan of long finger bones with skin
 stretched between them; it flies with a deep, flickering downstroke, jinking.
@@ -49,7 +49,7 @@ prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "st
                "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
 
 SPEC = {
-    "species": "Bat",
+    "species": "Duskbat",
     "premise": "A dusk flyer of the roost flocks: two hands of finger-ribs with skin scalloped between them, flickering "
                "round a small crystal. Hundreds pour out at once and jink through each other.",
     "role": "omnivore",

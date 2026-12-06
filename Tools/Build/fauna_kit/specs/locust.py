@@ -28,15 +28,15 @@ clatter = {"dir": [0, 1, 0], "amp": 4.5, "waves": 0.6, "pow": 1.4}
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     # the fore-vane: narrow, leathery, swept back
-    fl = K.grown(f"ForeLead{k}", "Core", [P(1.2, -2.4), P(8.0, -3.0), P(15.0, -6.0), P(20.0, -9.5), P(22.0, -11.5)],
+    fl = K.grown(f"ForeLead{k}", "Core", [P(1.2, -2.4), P(6.5, -4.0), P(12.0, -8.0), P(16.0, -12.5), P(17.5, -15.0)],
                  girth=(0.55, 0.12), design="spar", sway=clatter)
-    ft = K.grown(f"ForeTrail{k}", "Core", [P(1.1, -5.6), P(8.0, -7.6), P(15.0, -9.6), P(20.0, -11.0), P(22.0, -11.5)],
+    ft = K.grown(f"ForeTrail{k}", "Core", [P(1.1, -5.6), P(6.5, -8.6), P(12.0, -11.6), P(16.0, -14.0), P(17.5, -15.0)],
                  girth=(0.3, 0.08), design="vein", sway=dict(clatter, phase=0.4))
     limbs += [fl, ft]
     membranes.append({"name": f"ForePane{k}", "a": fl["name"], "b": ft["name"], "across": 7})
     # the hind-fan: four spokes from one root, webbed between neighbours (the many veins)
     spokes = []
-    for i, (r, z) in enumerate(((21.0, -12.5), (21.0, -17.0), (17.5, -21.5), (12.5, -24.5))):
+    for i, (r, z) in enumerate(((16.0, -16.0), (14.5, -21.0), (11.5, -25.5), (8.0, -28.5))):
         s = K.grown(f"Spoke{k}{i}", "Core", [P(1.2, -7.5), P(r * 0.35, -8.5 + (z + 7.5) * 0.25), P(r * 0.7, -8.0 + (z + 8.0) * 0.65),
                                              P(r, z)], girth=(0.32, 0.07), design="vein", step=2.2,
                     sway=dict(clatter, phase=0.7 + 0.12 * i))
@@ -48,9 +48,9 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     # square to the vanes (a quarter turn round), so the V is never hidden behind a fan.
     a = a + 3.141592653589793 / 2
     P = lambda r, z, a=a: K.polar(r, a, z)
-    thigh = K.grown(f"Thigh{k}", "Core", [P(1.2, -10.0), P(5.0, -13.0), P(9.0, -18.0), P(11.5, -23.5), P(12.5, -27.0)],
+    thigh = K.grown(f"Thigh{k}", "Core", [P(1.2, -10.0), P(8.0, -13.5), P(15.0, -19.0), P(20.5, -25.0), P(23.5, -30.0)],
                     girth=(0.9, 0.35), design="spar", sway={"dir": "radial", "amp": 0.8, "waves": 0.4})
-    shin = K.grown(f"Shin{k}", f"Thigh{k}", [P(12.5, -27.0), P(13.8, -23.0), P(14.2, -17.0), P(13.4, -11.0), P(12.0, -7.0)],
+    shin = K.grown(f"Shin{k}", f"Thigh{k}", [P(23.5, -30.0), P(25.3, -24.5), P(25.9, -18.0), P(24.9, -11.5), P(23.0, -6.0)],
                    girth=(0.4, 0.12), design="spar",
                    barbs={"count": 7, "length": [1.4, 0.6], "angle": 60.0, "sides": 1, "dir": K.polar(1.0, a, 0.0), "flutter": 0.2})
     limbs += [thigh, shin]

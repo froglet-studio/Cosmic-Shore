@@ -10,6 +10,6 @@ corkscrew-larks, halo-dancers); heterogeneous (herald-finches, kite-tail, pulsar
 roost-funnel, omnicrystal-orbiters); learned, ES-trained MLP controllers (learned-starling, learned-mill,
 learned-shapeshifter, learned-scatterer).
 
-Flyer bodies are fauna_kit specs (24): starling, swift, moth, mayfly, dragonfly, firefly, bat, swallow, locust,
-hummingbird, kestrel, albatross, butterfly, lacewing, owl, heron, crane, gull, cicada, hornet, flyingfish, pterosaur,
-puffin, waxwing. Lab proposals only: not in lab_export and nothing is in Unity.
+Flyer bodies are fauna_kit specs (24): murmur (starling), swift, silkmoth, mayfly, dragonfly, firefly, duskbat, swallow, locust,
+hummingbird, hobby (kestrel-like falcon), albatross, butterfly, lacewing, owl, egret, crane, gull, cicada, hornet, flyingfish, pterosaur,
+puffin, waxwing, in the Fauna Possession Lab as `lab_export.MURMURATION_FLYERS` (`Docs/Studios/FAUNA_LAB.md` round 12). Nothing is in Unity.

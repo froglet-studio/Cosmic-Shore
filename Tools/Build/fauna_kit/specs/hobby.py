@@ -1,4 +1,4 @@
-"""Kestrel: the hovering hunter of the murmurations - three sickle wings beating round a fanned tail, the shape the
+"""Hobby (kestrel-like): the hovering hunter of the murmurations - three sickle wings beating round a fanned tail, the shape the
 predator-response flocks split and fountain away from.
 
 THE REAL ANIMAL: two pointed sickle wings, a long tail fanned open, a hooked point in front; it HOVERS - wings
@@ -52,7 +52,7 @@ prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "st
                "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
 
 SPEC = {
-    "species": "Kestrel",
+    "species": "Hobby",
     "premise": "The raptor the murmurations break around: it hangs still on flickering sickles, then stoops. The feeling "
                "is the held breath before the drop.",
     "role": "predator",

@@ -33,7 +33,7 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
                     girth=(0.5, 0.12), design="spar")
     arm = K.grown(f"Arm{k}", "Core", [P(1.0, -3.0), P(4.5, -2.4), P(8.0, -3.4), P(10.0, -5.0)],
                   girth=(0.7, 0.4), design="spar", sway=beat)
-    finger = K.grown(f"Finger{k}", f"Arm{k}", [P(10.0, -5.0), P(17.0, -4.6), P(25.0, -6.5), P(32.0, -10.0), P(36.0, -14.5)],
+    finger = K.grown(f"Finger{k}", f"Arm{k}", [P(10.0, -5.0), P(19.0, -4.2), P(29.0, -5.8), P(38.0, -9.0), P(45.0, -13.5)],
                      girth=(0.45, 0.1), design="spar", sway=dict(beat, phase=0.25))
     hip = K.grown(f"Hip{k}", "Core", [P(0.9, -11.0), P(5.0, -12.5), P(12.0, -14.5), P(20.0, -15.5), P(28.0, -16.0)],
                   girth=(0.3, 0.1), design="vein", sway=dict(beat, phase=0.35))
@@ -45,6 +45,19 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
                        "size": [0.5, 1.0, 2.4], "axis": axis})
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -33.0],
                "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
+
+
+
+# ---- THE ELEMENT FORMS: the pterosaur's own anatomy where the element's style alone read as another body ----
+def raptor():
+    """CHARGE: each crest vane runs on into a long swept blade, the dimorphodon's war-crest."""
+    add = []
+    for k, a in enumerate(K.angles(N, phase=0.0)):
+        Q = lambda r, z, a=a: K.polar(r, a + 1.5708, z)
+        add.append(K.grown(f"Blade{k}", f"Crest{k}", [Q(7.0, -11.0), Q(11.0, -14.0), Q(15.0, -18.5), Q(18.0, -24.0)],
+                           girth=(0.35, 0.05), design="spar", step=2.0))
+    return {"feeling": "the war-crest: danger. Each crest vane runs on into a blade.", "add": add}
+
 
 SPEC = {
     "species": "Pterosaur",
@@ -63,6 +76,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Charge": raptor()},
     "possession": {"top_speed": 30.0, "mouth_reach": 38.0, "attack": "whip", "turn_rate": 3.0, "speed_ease": 0.9,
                    "feel": "Soaring: slow to answer, it holds its line on long sails, then the long fingers whip in."},
 }

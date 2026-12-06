@@ -26,9 +26,9 @@ limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N, phase=45.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     beat = {"dir": "radial", "amp": 2.5, "waves": 0.5, "pow": 1.3, "phase": 0.25 * k}
-    costa = K.grown(f"Costa{k}", "Core", [P(0.8, -2.4), P(5.5, -5.0), P(10.0, -11.0), P(12.5, -19.0), P(10.5, -26.0)],
+    costa = K.grown(f"Costa{k}", "Core", [P(0.8, -2.4), P(5.0, -5.0), P(9.5, -11.0), P(14.0, -19.0), P(17.5, -27.0)],
                     girth=(0.4, 0.1), design="spar", sway=beat)
-    vein = K.grown(f"Vein{k}", "Core", [P(0.8, -4.5), P(3.0, -10.0), P(6.0, -17.5), P(8.5, -23.5), P(10.5, -26.0)],
+    vein = K.grown(f"Vein{k}", "Core", [P(0.8, -4.5), P(3.0, -10.0), P(6.5, -17.5), P(11.5, -24.0), P(17.5, -27.0)],
                    girth=(0.25, 0.08), design="vein", sway=dict(beat, phase=0.25 * k + 0.1))
     limbs += [costa, vein]
     membranes.append({"name": f"Net{k}", "a": f"Costa{k}", "b": f"Vein{k}", "across": 11})
@@ -36,7 +36,7 @@ for k, a in enumerate(K.angles(N, phase=45.0)):
     prisms.append({"name": f"Glass{k}", "spindle": costa["name"], "kind": "health", "at": at, "size": [0.5, 1.2, 3.0], "axis": axis})
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    limbs.append(K.grown(f"Feeler{k}", "Core", [P(1.0, -1.6), P(1.8, 1.5), P(3.0, 4.5), P(4.5, 6.8)], girth=(0.2, 0.06), design="whip",
+    limbs.append(K.grown(f"Feeler{k}", "Core", [P(1.0, -1.6), P(2.2, 1.5), P(4.0, 4.5), P(6.5, 7.0)], girth=(0.2, 0.06), design="whip",
                          sway={"dir": "radial", "amp": 1.0, "waves": 0.8}))
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -31.0],
                "size": [0.5, 0.5, 4.0], "axis": [0, 0, 1]})
@@ -47,7 +47,7 @@ SPEC = {
                "two fine feelers ahead. It is for the shimmer of a dusk swarm seen against the light.",
     "role": "predator",
     "symmetry": N,
-    "lead": 7.0,
+    "lead": 7.2,
     "sway_hz": 1.1,
     "steering_up": "carried",
     "mouth": "front",
