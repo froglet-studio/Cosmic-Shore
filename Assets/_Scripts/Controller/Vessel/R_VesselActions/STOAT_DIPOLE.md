@@ -117,6 +117,11 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   both `swingAhead` 120 u ahead and `swingSide` 60 u aside: the straight warp of the pair. The spawn rate is Charge's
   (`swingLayCooldown` 0.3 s at rest, 0.1 s at 10; `LayReady`); the pair's second hole never waits. The reticle draws the
   pair as one lattice, eased in over `pairMergeSeconds` 0.4 s. STOAT.md §1 "Lone turn, paired warp".
+- **Slower, and easier to aim (Yash, 2026-12-05).** Every speed is 20 % slower (`DefaultThrottleScaler` 48, was 60; the
+  warp, the pair and the kicks are multiples of it and the swing turns at v / d). A fast thumb turns up to 2 × the stick's
+  rate and a slow one the plain rate (`AimGain`, `flickTurnMax`), the sticks turn 2 × as fast while a hole swings you
+  (`swingSteerGain`), and the reticle's path and exit arrow fly the sticks as held. A person's thumb only. STOAT.md §1
+  "Slower, and easier to aim".
 - **The smooth feel (Yash, 2026-12-04:** *"gradual slurping ... buttery"*). The hull's turn rate eases toward what the
   holes ask (`EaseTurn`, exponential, `swingEaseSeconds` 0.2 s, frame-rate independent) and eases out after the throw
   (`StepTurnTail`). `HoldCircle` (`swingHoldGain` 3) keeps the lagging hull on the circle, and the swing is wider and

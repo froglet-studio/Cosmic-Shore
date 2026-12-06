@@ -1,0 +1,72 @@
+# Which analytics events and KPIs measure which part of the game: the Froglet Atlas `data` view reads this.
+#
+# Events are the ones in Docs/Analytics/EVENT_SCHEMA.json (sent to Froglet Analytics and UGS) plus every loop
+# `measure.event` in model/loops/*.yaml. Ids follow Docs/LoopAtlas/VIEWS.md: `ev:<event>`, `metric:<slug>`,
+# loops `L:<loop id>`. Live numbers come from the snapshot in views-in/analytics/ (fetch_analytics.py).
+#
+# A loop's own `measure` (model/loops/*.yaml) wins for that loop; this file adds the events the game ALREADY sends.
+# Edit by hand: it records what is true of the instrumentation, so any session may fix a link it has checked.
+
+# event -> {loops: [loop ids], group: the family the data view files it under, note: what it counts}
+events:
+  game_started:          {group: play, loops: [arcade, arena], note: A match starts (countdown over). Split by game_mode, the plays reach every round loop.}
+  game_completed:        {group: play, loops: [arcade, arena], note: A match ends with a result. arcade's own measure.}
+  play_again_pressed:    {group: play, loops: [arcade, sitting], note: The rematch button; the pull of one more round inside a sitting.}
+  match_abandoned:       {group: play, loops: [arcade, arena], note: A match left before its end.}
+  repeated_game_fail:    {group: play, loops: [ladder], note: The same game failed again; where a rung is too steep.}
+  minigame_favorited:    {group: play, loops: [arcade], note: A card starred.}
+  session_started:       {group: sitting, loops: [sitting], note: The app opens (builds after 2026-11-07).}
+  session_ended:         {group: sitting, loops: [sitting], note: The app closes or is backgrounded; a sitting's length.}
+  menu_ready:            {group: sitting, loops: [sitting, arc.activation], note: Launch to menu; the first seconds of every sitting.}
+  game_first_launched:   {group: activation, loops: [arc.activation], note: The very first launch on a device.}
+  ftue_step_completed:   {group: activation, loops: [arc.activation], note: One quest-graph step (Docs/claude/FTUE_DIALOGUE_AI.md).}
+  ftue_phase_completed:  {group: activation, loops: [arc.activation], note: One FTUE phase.}
+  ftue_completed:        {group: activation, loops: [arc.activation], note: The whole FTUE.}
+  freestyle_entered:     {group: toybox, loops: [toybox, toy.fly], note: The Toybox (menu freestyle) entered.}
+  freestyle_ended:       {group: toybox, loops: [toybox, toy.fly], note: The Toybox left; minutes flown.}
+  freestyle_vessel_changed: {group: toybox, loops: [toy.changers], note: The Vessel Changer used.}
+  mode_unlocked:         {group: progress, loops: [arc.unlock], note: A game unlocked on the quest chain.}
+  intensity_unlocked:    {group: progress, loops: [ladder, arc.unlock], note: A rung (intensity) unlocked.}
+  quest_completed:       {group: progress, loops: [arc.unlock], note: A quest done.}
+  crystals_earned:       {group: economy, loops: [arc.fleet], note: Crystals paid; the source says by what.}
+  crystals_spent:        {group: economy, loops: [arc.fleet], note: Crystals spent.}
+  crystal_spend_blocked: {group: economy, loops: [arc.fleet], note: A spend refused for lack of crystals; the want the economy creates.}
+  crystal_balance_snapshot: {group: economy, loops: [arc.fleet], note: The balance, sampled.}
+  vessel_unlocked:       {group: economy, loops: [arc.fleet, fleet], note: A vessel bought or earned.}
+  friend_request_sent:   {group: social, loops: [arc.social]}
+  friend_request_received: {group: social, loops: [arc.social]}
+  friend_added:          {group: social, loops: [arc.social]}
+  party_invite_sent:     {group: social, loops: [arc.social, seat.crew]}
+  party_invite_received: {group: social, loops: [arc.social]}
+  party_joined:          {group: social, loops: [arc.social, seat.crew]}
+  share_triggered:       {group: social, loops: [arc.social, arc.replay], note: A share (clip or result).}
+  setting_changed:       {group: app, loops: [], note: A setting changed (Settings screen).}
+  ui_action:             {group: app, loops: [], note: A tracked button press.}
+  ad_impression:         {group: app, loops: [arc.support]}
+  signed_in:             {group: app, loops: [], note: A sign-in (builds after 2026-12-02).}
+  cloud_save_failed:     {group: health, loops: [], note: Cloud Save refused a write.}
+  client_exception:      {group: health, loops: [], note: An exception on a player's device (hash only, no text).}
+
+# How a match's game_mode reaches a round loop. Arena cards by name first, then the mode's genre element
+# (Tools/Analytics/server/mode_elements.json, generated from ModeGenre.cs); a mode with no element is Party.
+modes:
+  arena: {Regatta: round.regatta, Broadside: round.broadside, BroodRush: round.broodrush, AstroLeague: round.astro}
+  element: {Time: round.time, Charge: round.charge, Mass: round.ms, Space: round.ms}
+  none: round.party
+
+# KPIs: the numbers the studio steers by, where the server computes each, and the loop it reads.
+# `from` is the read route and the path into its JSON (fetch_analytics.py stores the routes' answers).
+metrics:
+  players:        {name: Players, loops: [sitting], from: overview.tiles.players, unit: players}
+  matches:        {name: Matches, loops: [arcade], from: overview.tiles.matches, unit: matches}
+  finished_pct:   {name: Matches finished, loops: [arcade], from: overview.tiles.finished_pct, unit: "%"}
+  rematch_solo_vs_ai_pct: {name: Rematch rate (solo vs AI), loops: [sitting, arcade], from: overview.tiles.rematch_solo_vs_ai_pct, unit: "%"}
+  multi_human_matches: {name: Matches with two or more humans, loops: [arc.social], from: overview.tiles.multi_human_matches, unit: matches}
+  d1_retention:   {name: Back the next day (D1), loops: [era, arc.activation], from: retention.cohorts, unit: "%", note: returned_d1 over players across the window's cohorts.}
+  d7_retention:   {name: Back after a week (D7), loops: [era], from: retention.cohorts, unit: "%", note: returned_d7 over players.}
+  ftue_finished_pct: {name: FTUE finished, loops: [arc.activation], from: ftue.finished_pct, unit: "%"}
+  crystals_earned: {name: Crystals earned, loops: [arc.fleet], from: overview.business.crystals_earned, unit: crystals}
+  crystals_spent: {name: Crystals spent, loops: [arc.fleet], from: overview.business.crystals_spent, unit: crystals}
+  invite_join_pct: {name: Invites joined, loops: [arc.social], from: social.invite_join_pct, unit: "%"}
+  friend_accept_pct: {name: Friend requests accepted, loops: [arc.social], from: social.friend_accept_pct, unit: "%"}
+  freestyle_minutes: {name: Toybox minutes, loops: [toybox], from: series.freestyle_minutes.total, unit: min}

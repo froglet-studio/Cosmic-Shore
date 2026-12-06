@@ -80,6 +80,24 @@ Every peer decides lone / pair / stroke / cooldown from the replicated presses, 
 window's edge can differ between machines (untested in multiplayer). Designed and played first on the artifact
 https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj (Yash set 100 / 20, 0.1 s and Both pull there).
 
+**Slower, and easier to aim** (Yash, 2026-12-05: "reduce the overall speed of the vessel by 20% ... normal speed 20%
+reduce, boost speed is 20% reduce"; "swifting my thumbstick ... should rotate more ... moving my thumbstick slowly ...
+slow down its rotation"; "it's harder to aim if I wanna ... pitch up and pitch down"; "I don't want to lose my freedom of
+180-degree turns"). Three changes, played first on the artifact https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj:
+- **Every speed 20 % slower.** Stoat.prefab's `DefaultThrottleScaler` is 48 (60 before). The warp, the pair's bonus and the
+  kicks are all multiples of the engine's speed, and the swing turns you at v / d, so the one cruise carries every speed
+  with it, and the swing's curve keeps its shape. The lope (`StoatAnimation.cruiseSpeed`) reads 48 too. The Slingshot
+  course stays cut for 60 (`SlingshotCourse.StoatThrottleScaler`): a slower hull turns tighter, so every corner stays flyable.
+- **Flick turn.** How fast the thumbs MOVE (`StickTravel` on the eased sticks, eased over `flickEaseSeconds` 0.15 s) raises
+  the stick's turn up to `flickTurnMax` 2 × at `flickTravelRate` 5 travel a second (smoothstep below; `AimGain`). A slow,
+  steady thumb turns at the plain rate, so a small correction stays small.
+- **Swing steer, and the arrow follows the sticks.** While a hole swings you the sticks turn `swingSteerGain` 2 × as fast,
+  so you can lift the swing out of its plane and aim the exit. The trigger still sets how far the hole turns you (up to
+  180°). The reticle's forecast (`PredictSwing` with a steer rate, `StoatSlingExecutor.StickSteerRate`) flies the sticks as
+  they are held, so the path and the exit arrow move as you steer.
+The gain folds into the one turn writer, the pathfinder's `ExternalTurnRateMultiplier`, after `SteerScale`, and only for a
+person's thumb: an AI's turn is unchanged (its speed is 20 % slower like everyone's).
+
 **The smooth feel** (Yash, 2026-12-04: "gradual slurping ... buttery"). The hull's turn rate is no longer the holes' rate
 applied at once: it eases toward it (`EaseTurn`, exponential with `swingEaseSeconds` 0.2 s, the same at any frame rate)
 and after the throw it eases out (`StepTurnTail`), so the nose never jumps. Because easing lags, a hull drifting off the
@@ -151,6 +169,8 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `timeUpgradeChains` | on | TIME 5, Chain (2026-12-04): a swing that starts while the last throw is still fading gets that throw back, holds it through the swing, and throws at the larger of its own throw and the kept one (`StoatSlingMath.ChainFlingClock`); its own throw is read from the pathfinder's `SwingClock`, without the kept speed, so linked swings never stack |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
+| `flickTurnMax` / `flickTravelRate` / `flickEaseSeconds` | 2 / 5 a second / 0.15 s | flick turn: a fast thumb turns up to 2 × the stick's rate, a slow one the plain rate; a person's thumb only (Yash, 2026-12-05) |
+| `swingSteerGain` | 2 | while a hole swings you the sticks turn this many times as fast, to aim the exit (Yash, 2026-12-05) |
 | `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
