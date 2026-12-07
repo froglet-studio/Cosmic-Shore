@@ -271,7 +271,10 @@ namespace CosmicShore.Gameplay
                     // A placed domain is never written into a count dict that lacks its key:
                     // GetBalancedDomain requires a domain in BOTH dicts, and a half-known key sets a
                     // minTotal no listed domain can then match, starving the pick to its error path.
-                    var placed = i < gameData.RequestedAIDomains.Count
+                    // A mode whose AIs are its adversary rather than seats in a team game (Friction's
+                    // hunters) ignores the placement, which would otherwise split the pack across
+                    // domains so each hunter chased the others as readily as the human.
+                    var placed = HonoursPlacedAIDomains && i < gameData.RequestedAIDomains.Count
                         ? gameData.RequestedAIDomains[i]
                         : Domains.Blue;
                     if (placed != Domains.Blue)
@@ -345,6 +348,15 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual Domains ResolveAIDomain(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts) =>
             GetBalancedDomain(totalCounts, humanCounts);
+
+        /// <summary>
+        /// Whether a domain the host placed an AI on (the launch panel's Add AI) wins over
+        /// <see cref="ResolveAIDomain"/>. Default: yes. Friction says no: its hunters are the mode's
+        /// adversary on <see cref="Domains.Blue"/>, and a lobby that placed them on Jade, Gold and
+        /// Blue (Caleb's I3 flight, 2026-12-04) made them opponents of each other, so they spent
+        /// more time chasing one another than the human.
+        /// </summary>
+        protected virtual bool HonoursPlacedAIDomains => true;
 
         /// <summary>
         /// A last word on the hull an AI spawns in, after the seating rules (template, card draw,

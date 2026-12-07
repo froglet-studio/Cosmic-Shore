@@ -433,14 +433,19 @@ namespace CosmicShore.Gameplay
                 stat.CrystalsCollected = crystalsCollected[i];
             }
 
-            gameData.WinnerName = winnerName.ToString();
-            gameData.WinnerDomain = (Domains)winnerDomain;
             _outcome = (FrictionOutcome)outcome;
             _reachedTarget = _outcome == FrictionOutcome.TargetReached;
 
             gameData.SortRoundStats(UseGolfRules);
             gameData.CalculateDomainStats(UseGolfRules);
+
+            // The winner is written AFTER SetResults: SetResults reads WinnerDomain == Blue as "the mode
+            // never set it" and fills in the top row's domain, which turned every run the clock or the
+            // hunters ended into a VICTORY for the human ranked first (Caleb's I3 flight, 2026-12-04:
+            // 18 of 30 crystals left, recorded youWon). Here Blue means nobody won, and it must stay.
             gameData.SetResults(rule.BuildResults(gameData));
+            gameData.WinnerName = winnerName.ToString();
+            gameData.WinnerDomain = (Domains)winnerDomain;
 
             TryAwardRhinoUnlock();
 

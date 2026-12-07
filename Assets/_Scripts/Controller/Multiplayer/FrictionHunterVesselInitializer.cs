@@ -36,6 +36,14 @@ namespace CosmicShore.Gameplay
         [SerializeField]
         float[] hunterSkillByIntensity = { 0f, 0.34f, 0.67f, 1f };
 
+        [Tooltip("The least throttle a hunter flies at each intensity (index 0 = intensity 1), 0-1; 0 = the " +
+                 "skill throttle alone. The Rhino autopilot's skill throttle runs 0.3-0.6, about 23-46 u/s, " +
+                 "under a Squirrel's unskimmed cruise, so without a floor no hunter ever closes on a human " +
+                 "(Caleb's I3 flight, 2026-12-04: nearest approach 142 u in 180 s). From I3 the pack is as " +
+                 "fast as a Squirrel that is not skimming: skimming is how the human gets away.")]
+        [SerializeField]
+        float[] hunterThrottleFloorByIntensity = { 0f, 0f, 0.85f, 1f };
+
         [Header("Friction Hunter Placement")]
         [Tooltip("Optional scene-placed hunter spawn transforms. When set, hunters are " +
                  "assigned these in order and every field below is ignored. Leave empty " +
@@ -70,6 +78,10 @@ namespace CosmicShore.Gameplay
         }
 
         protected override Domains ResolveAIDomain(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts) => Domains.Blue;
+
+        // Hunters are always Blue, even when the lobby placed AI seats on teams: one domain means
+        // AIPilot's same-domain skip keeps every hunter on a human.
+        protected override bool HonoursPlacedAIDomains => false;
 
         protected override float? ResolveAISkillOverride()
         {
@@ -111,6 +123,19 @@ namespace CosmicShore.Gameplay
             }
 
             aiPlayer.Vessel.SetPose(ResolveHunterPose(aiIndex, aiCount));
+            ApplyHunterThrottleFloor(aiPlayer);
+        }
+
+        // Runs after the base configured the pilot, so the floor sits on top of the skill throttle.
+        void ApplyHunterThrottleFloor(Player aiPlayer)
+        {
+            if (hunterThrottleFloorByIntensity is not { Length: > 0 }) return;
+            if (!aiPlayer.Vessel.Transform.TryGetComponent<AIPilot>(out var pilot))
+                pilot = aiPlayer.Vessel.Transform.GetComponentInChildren<AIPilot>();
+            if (!pilot) return;
+
+            int intensity = Mathf.Clamp(gameData.SelectedIntensity.Value, 1, hunterThrottleFloorByIntensity.Length);
+            pilot.SetThrottleFloor(hunterThrottleFloorByIntensity[intensity - 1]);
         }
 
         Pose ResolveHunterPose(int hunterIndex, int hunterCount)
