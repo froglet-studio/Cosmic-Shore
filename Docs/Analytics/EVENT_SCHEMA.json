@@ -368,7 +368,7 @@
             "froglet"
           ],
           "optional": true,
-          "description": "The level the AI opponents (AI on another domain than the local player's) flew, as the AIDifficulty enum names it: Easy, Medium, Hard, Legendary, or Mixed when per-seat picks differed. Sent only by the machine that seated the bots (the host, or a solo game); absent on a guest and when no AI opposed the player. Froglet Analytics only (2026-11-07): the UGS sink strips it, so UGS needs no Event Manager row."
+          "description": "The level the AI opponents (AI on another domain than the local player's) flew, as the AIDifficulty enum names it: Easy, Medium, Hard, Legendary, or Mixed when per-seat picks differed. The machine that seated the bots (the host, or a solo game) reads each pilot's stamped level; a guest, from builds after 2026-12-03, reads the level the server replicated on each pilot (Player.NetAIDifficulty) and sends nothing when any opponent carries none. Absent when no AI opposed the player. Froglet Analytics only (2026-11-07): the UGS sink strips it, so UGS needs no Event Manager row."
         },
         "behind_by": {
           "type": "float",
@@ -937,7 +937,7 @@
         "ai_difficulty": {
           "type": "string",
           "optional": true,
-          "description": "As on game_completed: the opponent AI's level, sent only by the machine that seated the bots."
+          "description": "As on game_completed: the opponent AI's level, from the host and (builds after 2026-12-03) from a guest too."
         },
         "elapsed_seconds": {
           "type": "int",

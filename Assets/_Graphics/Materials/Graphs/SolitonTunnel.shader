@@ -476,7 +476,9 @@ Shader "CosmicShore/SolitonTunnel"
                     float4 Hj = _MWHull[j];
                     if (Hj.w > 0.0) free *= smoothstep(Hj.z, MW_HULL_CALM * Hj.z, length(p - Hj.xy));
                 }
-                float reach = smoothstep(0.5 * steady, steady + MW_BEND_REACH, rho) * unbend * free;
+                // still round the tube's line AND round the middle of the screen: where the tube bends, the way ahead
+                // slides off the middle, and the middle (where the pilot looks) must not swell with it
+                float reach = smoothstep(0.5 * steady, steady + MW_BEND_REACH, min(rho, length(p))) * unbend * free;
                 float ph = 2.0 * MW_PI * (log(max(rho, 1e-3)) * _MWThroat.y - _MWHole.z);
                 float swell = _MWThroat3.x;
                 float pull = reach * (_MWThroat2.x + swell * sin(ph));

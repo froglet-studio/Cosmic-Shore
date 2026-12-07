@@ -145,22 +145,49 @@ namespace CosmicShore.Gameplay
         /// and from the COLLECT pose rather than the crystal's current one, which on a remote peer
         /// is usually its next home already. Falls back to the live-crystal registry for a crystal
         /// no cell indexes (a manager-less local mint).
+        ///
+        /// Id 0 is NOT a handle. <c>CellItem.Id</c> is only assigned by a crystal manager, so every
+        /// crystal minted without one carries 0: a toy's omni mint, a cell's core crystal, and every
+        /// free elemental crystal in the cell. Taking the first id-0 crystal handed the Squirrel's
+        /// morph a Time or Charge crystal's mesh in place of the omni cage it had collected (Bug
+        /// Ledger E-3420bf669f, E-99440b4029). So an id-0 pickup is resolved by WHERE it was
+        /// collected: the id-0 crystal standing at the collect pose, or none.
         /// </summary>
         protected static Crystal ResolveCrystal(in CrystalForgeOrigin origin)
         {
-            var cell = Cell.FindCellContaining(origin.Position) ?? Cell.FindNearestActiveCell(origin.Position);
-            var runtime = cell != null ? cell.RuntimeData : null;
-            if (runtime != null && runtime.TryGetCrystalById(origin.CrystalId, out var indexed) && indexed)
-                return indexed;
+            bool managed = origin.CrystalId != 0;
+            if (managed)
+            {
+                var cell = Cell.FindCellContaining(origin.Position) ?? Cell.FindNearestActiveCell(origin.Position);
+                var runtime = cell != null ? cell.RuntimeData : null;
+                if (runtime != null && runtime.TryGetCrystalById(origin.CrystalId, out var indexed) && indexed)
+                    return indexed;
+            }
 
+            // A managed id is unique, so its first match is the crystal wherever it now stands (it may
+            // already have respawned). An unmanaged crystal never respawns - it is destroyed at the end
+            // of the collect's frame - so the nearest one to the collect pose within reach is the one.
+            Crystal best = null;
+            float bestSqr = UnmanagedMatchRadius * UnmanagedMatchRadius;
             var live = Crystal.Active;
             for (int i = 0; i < live.Count; i++)
             {
                 var c = live[i];
-                if (c && !c.IsEmbedded && c.Id == origin.CrystalId) return c;
+                if (!c || c.IsEmbedded || c.Id != origin.CrystalId) continue;
+                if (managed) return c;
+
+                float sqr = (c.CollectPose.position - origin.Position).sqrMagnitude;
+                if (sqr > bestSqr) continue;
+                best = c;
+                bestSqr = sqr;
             }
-            return null;
+            return best;
         }
+
+        /// <summary>How far from the collect pose an unmanaged (id 0) crystal may stand and still be
+        /// the one that was collected. Zero on the collecting peer; the slack is for a remote peer's
+        /// own copy of a local mint.</summary>
+        const float UnmanagedMatchRadius = 10f;
 
         /// <summary>
         /// Copies the crystal's model renderers onto this object — sharing the crystal's meshes,

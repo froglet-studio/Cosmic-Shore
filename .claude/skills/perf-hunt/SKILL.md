@@ -48,6 +48,10 @@ python3 Tools/Build/perf_capture_report.py <capture.json> # one capture, judged 
 - **Validity first.** A capture taken in Debug code optimization, with Deep Profile, under a frame cap, with Burst
   off, with managed job time, or with a second camera enabled (the old Third Eye window; since 2026-11-01 the Third Eye drives the main camera, so only its overlays cost) is NOT a number. The reader says
   so in its first section; the sweep refuses to compare it. Ask for a clean one rather than reading a tainted one.
+- **A laptop on battery is not a number either.** When `GfxDevice*.WaitForLastPresentation.WaitForGPU` tops the self
+  times, read `diag.machine.onBattery` before blaming triangles: every battery capture from one laptop had a 53-317 ms
+  wait a frame, at any triangle count, and none on mains did (`Docs/PERFORMANCE_OPTIMIZATION.md` §4.2b). The reader
+  marks it an ERROR; `diag` itself still says CPU-bound with GPU ms near 0.
 - **An Amoebius allocation is the game's only when the engine API does not copy.** Before filing a game task from the
   Amoebius run, read the marker's code: if its bytes come from an engine stand-in that copies on every call (today:
   `Mesh.SetVertices/SetUVs/SetTriangles(List)`, because the renderer keys on array identity), it belongs in
