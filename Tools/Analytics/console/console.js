@@ -31,6 +31,7 @@
     social: { title: "Social", build: true, days: DAYS },
     errors: { title: "Errors", build: true, days: DAYS, play: false, era: true, device: true },
     signins: { title: "Sign-ins", build: true, days: DAYS, play: false, era: true, device: true },
+    pairladder: { title: "Coop ladder", build: true, days: null },
     health: { title: "Data health", build: false, days: [14, 30, 90] },
     ask: { title: "Ask Claude", build: false, days: null },
     query: { title: "Query Studio", build: true, days: DAYS, play: true, era: true, admin: true },
@@ -74,7 +75,18 @@
     "How many players came back the day after their first match, by play type?",
   ];
 
-  const state = { page: "overview", build: "release", days: 90, healthDays: 30, play: "all", era: "", device: "all", ask: null, asking: false,
+  // The game switch (Shombith, 2026-12-03): the server keeps Cosmic Shore and Tumult apart, and every read names its
+  // game (?game=, none is Cosmic Shore). /v1/me lists the games. The pages that read Cosmic Shore's own events (matches,
+  // play types, balance, quits, FTUE, economy, social) are hidden for another game, as are the Play filter and the
+  // builds it never sends.
+  const PRIMARY_GAME = "cosmic-shore";
+  const GAME_STORE = "froglet-analytics-game";
+  const COSMIC_SHORE_ONLY = ["playtypes", "matches", "balance", "quits", "ftue", "economy", "social", "pairladder"];
+  const OTHER_GAME_BUILDS = ["all", "release", "development"];
+  const otherGame = () => state.game !== PRIMARY_GAME;
+  const gameName = (id) => ((state.games || []).find((g) => g.id === id) || { name: id }).name;
+
+  const state = { game: PRIMARY_GAME, games: [], page: "overview", build: "release", days: 90, healthDays: 30, play: "all", era: "", device: "all", ask: null, asking: false,
                   profiles: false, admin: false, me: "", person: null, eras: null, milestones: [], unfiltered: [], presets: [] };
   let countryNames = null;
   try { countryNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
@@ -154,6 +166,7 @@
 
   async function api(path, body, method) {
     if (SNAPSHOT) return snapshotAnswer(path, body, method);
+    if (otherGame() && path !== "/v1/me") path += (path.includes("?") ? "&" : "?") + "game=" + encodeURIComponent(state.game);
     const verb = method || (body ? "POST" : "GET");
     const res = await fetch(API + path, {
       method: verb,
@@ -2525,6 +2538,51 @@
     ];
   }
 
+  // Coop ladder (Garrett, 2026-12-03): GET /v1/pairladder. The same two people climbing one game's AI levels together:
+  // per game, the pairs on each step (played, finished, beat it) of Easy, Medium, Hard and Legendary, and the first day
+  // any pair reached it. Counts only; the pairs stay on the server.
+  const LADDER_STEP = { played: "Played together", finished: "Finished together", won: "Beat it together" };
+  const LADDER_LEVELS = ["Easy", "Medium", "Hard", "Legendary"];
+  const ladderDay = (iso) => (iso ? `${shortDay(iso)} ${String(iso).slice(0, 4)}` : "–");
+  async function pairLadderPage() {
+    const d = await api(`/v1/pairladder?${filterQuery()}`);
+    setUpdated(d.built_ms);
+    state.unfiltered = d.unfiltered || [];
+    if (d.empty) return [empty("The coop ladder is built from the raw events each night (and when the server first starts with it). Nothing yet.")];
+    const t = d.tiles || {}, top = t.highest;
+    const none = state.build === "all" ? "No coop pair has played yet: two humans on one team against the AI."
+      : "No coop pair in this build. Garrett's ladder counts every build: switch Build to All.";
+    const byStep = (steps) => new Map((steps || []).map((s) => [`${s.ai_level}.${s.step}`, s]));
+    const cell = (s) => (s ? h("span", {}, `${fmt(s.pairs_reached)} `, h("span", { class: "small" },
+      `(${fmt(s.pairs_standing)} here) · ${ladderDay(s.first_day)}`)) : "–");
+    const ladder = (g) => {
+      const at = byStep(g.steps);
+      const reached = LADDER_LEVELS.filter((lv) => at.has(`${lv}.played`));
+      const rows = (reached.length ? reached : ["Easy"]).map((lv) => h("tr", {},
+        h("th", { scope: "row" }, lv), ...["played", "finished", "won"].map((st) => h("td", {}, cell(at.get(`${lv}.${st}`))))));
+      const loose = g.unlevelled;
+      return card(g.game_mode, g.top ? `furthest: ${g.top.ai_level}, ${LADDER_STEP[g.top.step].toLowerCase()}` : "nothing on the ladder yet",
+        table(["Level", ...["played", "finished", "won"].map((st) => LADDER_STEP[st])], rows),
+        loose ? h("p", { class: "small" }, `${fmt(loose.matches)} more match${loose.matches === 1 ? "" : "es"} (${fmt(loose.pairs)} pair${loose.pairs === 1 ? "" : "s"}) named no single AI level.`) : null);
+    };
+    const firsts = (d.firsts || []).map((f) => h("tr", {}, h("th", { scope: "row" }, `${f.ai_level}: ${LADDER_STEP[f.step].toLowerCase()}`),
+      h("td", {}, ladderDay(f.first_day)), h("td", {}, f.game_mode)));
+    return [
+      tileRow([
+        ["Coop pairs", fmt(t.pairs), "two humans, one team, vs AI", !t.pairs],
+        ["Pair matches", fmt(t.matches), t.first_day ? `since ${ladderDay(t.first_day)}` : "none yet"],
+        ["Furthest step", top ? `${top.ai_level}, ${top.step}` : "–", top ? `${top.game_mode}, ${ladderDay(top.first_day)}` : "no pair yet"],
+        ["Games with a pair", fmt(t.games), "on the ladder"],
+        ["No AI level", fmt(t.unlevelled_matches), "pair matches never named one", t.unlevelled_matches > 0],
+      ]),
+      card("First time any pair reached each step", "in ladder order, any game",
+        firsts.length ? table(["Step", "First day", "Game"], firsts) : emptyNote(none)),
+      ...(d.ladders || []).map(ladder),
+      howCounted(h("p", { class: "small" }, "Each cell: pairs that reached the step, (pairs standing on it as their highest), the first day any pair did."),
+        notesBlock(d.notes)),
+    ];
+  }
+
   // Invites, on the Social page: GET /v1/invites (attribution is worked out on the server; only counts arrive).
   async function invitesSection() {
     let v;
@@ -3122,23 +3180,52 @@
     box.replaceChildren(h("label", { class: "era-lab", for: "device-select" }, "Device"), sel);
   }
 
+  // The game switch: Cosmic Shore / Tumult, shown when the server keeps more than one game.
+  function gameSwitch() {
+    const box = $("seg-game");
+    box.hidden = (state.games || []).length < 2;
+    if (box.hidden) return;
+    segment(box, state.games.map((g) => [g.id, g.name]), state.game, pickGame);
+    for (const b of box.querySelectorAll("button")) {
+      const g = state.games.find((x) => x.name === b.textContent);
+      if (g && !g.ready) b.title = `${g.name}'s data is not open on the server yet`;
+    }
+  }
+
+  async function pickGame(game) {
+    if (game === state.game) return;
+    state.game = game;
+    store.set(GAME_STORE, game);
+    getCache.clear();
+    state.era = ""; state.eras = null; state.milestones = []; state.person = null; state.play = "all";
+    if (otherGame() && !OTHER_GAME_BUILDS.includes(state.build)) state.build = "release";
+    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) { location.hash = "#overview"; return; }
+    await loadEras();
+    await loadPresets();
+    render();
+  }
+
   const PAGE_FNS = () => ({ overview, players, cohorts, eras: erasPage, playtypes: playtypesPage, retention, matches, health,
     ftue: ftuePage, economy: economyPage, social: socialPage, query: queryPage, dashboards: dashboardsPage,
-    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, ...EXTRA_PAGES });
+    sessions: sessionsPage, balance: balancePage, quits: quitsPage, errors: errorsPage, signins: signinsPage, pairladder: pairLadderPage, ...EXTRA_PAGES });
   const EXTRA_PAGES = {};                              // pages in their own file register here (FA_CONSOLE.register)
 
   let renderTicket = 0, shownView = null;
   async function render() {
     const ticket = ++renderTicket;
+    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) state.page = "overview";
     const meta = PAGES[state.page];
-    document.title = `${meta.title} · Froglet Analytics`;
+    document.title = `${meta.title} · ${state.games.length > 1 ? gameName(state.game) + " · " : ""}Froglet Analytics`;
     $("page-title").textContent = state.page === "players" && state.person ? "Player profile" : meta.title;
     const era = state.era && meta.era && eraById(state.era);
-    const eyebrow = [meta.admin ? "admin" : null, meta.build ? `${state.build} builds` : null,
+    const eyebrow = [state.games.length > 1 ? gameName(state.game) : null, meta.admin ? "admin" : null, meta.build ? `${state.build} builds` : null,
       meta.days ? (era ? era.name : `last ${state.page === "health" ? state.healthDays : state.days} days`) : null,
       meta.play && state.play !== "all" ? GROUP_LABEL[state.play] : null,
       meta.device && state.device !== "all" ? deviceFilterLabel(state.device) : null].filter(Boolean);
     $("eyebrow").textContent = eyebrow.length ? eyebrow.join(" · ") : "Froglet Analytics";
+    gameSwitch();
+    for (const a of document.querySelectorAll(".nav")) a.hidden = otherGame() && COSMIC_SHORE_ONLY.includes(a.dataset.page);
+    for (const g of document.querySelectorAll(".nav-group")) if (g.id !== "admin-nav") g.hidden = ![...g.querySelectorAll(".nav")].some((a) => !a.hidden);
     for (const a of document.querySelectorAll(".nav")) {
       if (a.dataset.page === state.page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -3151,8 +3238,8 @@
     deviceFilter(meta);
     $("seg-build").hidden = !meta.build;
     $("seg-days").hidden = !meta.days;
-    $("seg-play").hidden = !meta.play;
-    segment($("seg-build"), BUILDS, state.build, (b) => { state.build = b; getCache.clear(); render(); });
+    $("seg-play").hidden = !meta.play || otherGame();
+    segment($("seg-build"), otherGame() ? BUILDS.filter(([b]) => OTHER_GAME_BUILDS.includes(b)) : BUILDS, state.build, (b) => { state.build = b; getCache.clear(); render(); });
     if (meta.days && era) {
       // an era REPLACES the range: show its dates where the range was, and a way back to the range
       $("seg-days").replaceChildren(h("span", { class: "era-dates num", title: "The era sets the dates; pick All time in Era to use the range again" },
@@ -3164,7 +3251,7 @@
         if (state.page === "health") state.healthDays = d; else state.days = d; getCache.clear(); render();
       });
     }
-    if (meta.play) segment($("seg-play"), PLAYS, state.play, (p) => { state.play = p; getCache.clear(); render(); });
+    if (meta.play && !otherGame()) segment($("seg-play"), PLAYS, state.play, (p) => { state.play = p; getCache.clear(); render(); });
     $("filters").hidden = ["seg-era", "seg-build", "seg-days", "seg-play", "seg-device"].every((id) => $(id).hidden);
     if (["ask", "erasure", "eras", "query", "dashboards"].includes(state.page)) setUpdated(null);
     const page = $("page");
@@ -3267,6 +3354,9 @@
       state.profiles = !!me.profiles;
       state.admin = !!me.admin;
       state.me = me.name || "";
+      state.games = me.games || [];
+      const saved = store.get(GAME_STORE, PRIMARY_GAME);
+      state.game = state.games.some((g) => g.id === saved) ? saved : PRIMARY_GAME;
       // Say the key's kind in words: a read key that happens to be named "admin" once read as an admin (2026-11-06).
       $("who-name").textContent = `${me.name} · ${me.admin ? "admin key" : me.profiles ? "read key, profiles" : "read key"}`;
     } catch (e) {}

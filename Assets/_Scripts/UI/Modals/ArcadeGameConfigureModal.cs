@@ -324,6 +324,7 @@ namespace CosmicShore.UI
             ReconcileClientLobby();
             TickArenaHullClaim();
             TickVesselSelection();
+            TickPendingDomainPick();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -2144,13 +2145,8 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null)
-            {
-                CSDebug.LogError($"[ArcadeConfigModal] Domain pick '{domain}' DROPPED - no owned local " +
-                               "Player resolved (pair-init incomplete after scene return?). " +
-                               "Pick not sent to server; tile selection unchanged.");
-                return;
-            }
+            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -3237,28 +3233,16 @@ namespace CosmicShore.UI
             // Single source of truth - GameDataSO owns the player count computation
             gameData.ConfigurePlayerCounts(config.PlayerCount, humanCount);
 
-            // The host's AI domains - one per seat, since every AI seat is a placement. The
-            // spawner seats bot i in entry i; its balanced pick past the end is a backstop for a
-            // path that never reached the lobby, not a seat the host can see.
-            ReconcileAiPlacements();
-            gameData.SetRequestedAIDomains(config.AIDomains);
-
-            // The hulls teammates picked for their ally AI, entry i for bot i. The spawner reads
-            // them for ally seats only (AIHullSeating) and re-validates each one.
-            config.SyncAIVesselSlots();
-            gameData.SetRequestedAIVessels(AllyHullPickerAvailable ? config.AIVessels : null);
+            // The AI seats exactly as the panel shows them (ArcadeSeatTerms): entry i of each list is bot i - its
+            // placed domain, an ally's picked hull, its level. Reconciled first only as a backstop; a roster that
+            // moves here is one the player never saw, and SyncLaunchRosterAsShown says so.
+            SyncLaunchRosterAsShown();
 
             // Domain count - controls how many domains AI can be assigned to
             gameData.RequestedDomainCount = config.DomainCount;
 
-            // Switchback's seed mode (ArcadeGameConfigureModal.SwitchbackSeedPicker.cs).
-            SyncSwitchbackSeedMode();
-
-            // How well the AI flies. A card that does not offer the setting launches on the
-            // default, so a value remembered on a card nobody could see never reaches a match.
-            gameData.RequestedAIDifficulty = OffersAIDifficulty ? config.AIDifficulty : AIDifficultyRules.Default;
-            // Each AI's own level (entry i for bot i, 0 = the card's), where an AI's pedestal can be selected to set it.
-            gameData.SetRequestedAIDifficulties(SeatDifficultyAvailable ? config.AIDifficulties : null);
+            // The row's intensity (what is on screen flies) and Switchback's seed mode.
+            SyncLaunchTermsFromRow();
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-2] [ArcadeConfigModal] SyncAllGameDataForLaunch - " +
                       $"Scene={selectedGame.SceneName}, Mode={selectedGame.Mode}, IsMultiplayer={selectedGame.IsMultiplayer}, " +

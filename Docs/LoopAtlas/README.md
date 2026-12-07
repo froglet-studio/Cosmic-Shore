@@ -43,9 +43,10 @@ Moving an idea between layers (propose, plan, develop, start, done, drop) goes t
 
 1. Edit the YAML. Field meanings are below; `schema.json` is the full list.
 2. `python3 Tools/Build/loop_atlas.py build` validates and rewrites `model.json` and `BOARD.md`. Commit them with the YAML.
-3. To publish the map, `python3 Tools/Build/loop_atlas.py build --html /tmp/LoopAtlas.html` and republish that file
-   to the artifact's URL. The page is the template with the model put back, so a build with no YAML change is byte for
-   byte the published page.
+3. To publish the map, `python3 Tools/Build/loop_atlas.py build --html <scratch>/loops.html` and republish that file
+   to the artifact's URL as `loops.html` (the artifact's `index.html` is the Froglet Atlas switcher, `VIEWS.md`; the
+   `/loop-atlas` skill, section 6, has the whole publish). The page is the template with the model put back, so a build
+   with no YAML change is byte for byte the published `loops.html`.
 
 `python3 Tools/Build/loop_atlas.py --check` is what CI runs (`.github/workflows/loop-atlas-check.yml`): the model is
 valid and `model.json` and `BOARD.md` match the YAML. `report` lists drift that does not fail the build yet (source docs that are not

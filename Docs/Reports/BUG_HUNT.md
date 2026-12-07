@@ -237,6 +237,14 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
+### 2026-12-03 (not compiled in Unity, no Unity tests run)
+
+- "No Player found to get domain!" (E-6e925c3b8b) came back from a fourth broadcast RPC, the silence publish, on a
+  guest still loading a scene; it also kept the window under "No-name". Earlier fixes guarded the crystal pickups and
+  the joust one at a time. The broadcast ClientRpcs on `NetworkVesselImpactor` now share one check,
+  `PilotPairedHere`, and `NetworkVesselImpactorRpcTests` fails on a broadcast RPC that skips it without a listed
+  reason. Still open: Fulmen's strike reads the igniter's domain the same way (listed, a follow-up).
+
 ### 2026-12-02 (log text only; no issue marked; not compiled, no Unity tests run)
 
 - Relay timeouts (E-4d0d17e44b, E-0a098d80df) are B36: many follow a freeze of 10 s or more, and the freezes have

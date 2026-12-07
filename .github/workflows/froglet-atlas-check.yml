@@ -1,0 +1,68 @@
+# Froglet Atlas check: every view generator in Tools/Build/froglet_atlas/views/ still builds a valid view
+# (Docs/LoopAtlas/VIEWS.md), after the build's own negative controls prove its checks refuse what they must.
+# No secrets, read-only token not kept on disk, GitHub-hosted runner, sparse checkout (no Unity binaries or LFS).
+# The Code Atlas output is not built here, so the code view is checked as a manifest only.
+name: Froglet Atlas check
+
+on:
+  pull_request:
+    paths:
+      - "Tools/Build/froglet_atlas/**"
+      - "Docs/LoopAtlas/VIEWS.md"
+      - "Docs/LoopAtlas/views.schema.json"
+      - "Docs/LoopAtlas/views-in/**"
+      - "Docs/LoopAtlas/page/froglet.template.html"
+      - ".github/workflows/froglet-atlas-check.yml"
+  push:
+    branches: [bleeding-edge]
+    paths:
+      - "Tools/Build/froglet_atlas/**"
+      - "Docs/LoopAtlas/VIEWS.md"
+      - "Docs/LoopAtlas/views-in/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: froglet-atlas-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            CLAUDE.md
+            Docs
+            Tools
+            .claude
+            .github
+            Assets/_Scripts
+            Assets/_SO_Assets
+            Assets/Resources/ElementalAbilityMaps
+            Assets/Resources/ModePreviewLibrary.asset
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML and jsonschema
+        run: python -m pip install --quiet "pyyaml==6.0.2" "jsonschema==4.23.0"
+      - name: Negative controls
+        run: python Tools/Build/froglet_atlas self-test
+      - name: Every view builds and validates
+        run: python Tools/Build/froglet_atlas check
+      - name: The page's script parses
+        run: |
+          python - <<'PY'
+          import re, pathlib
+          s = pathlib.Path("Docs/LoopAtlas/page/froglet.template.html").read_text()
+          pathlib.Path("/tmp/page.js").write_text(re.findall(r"<script>(.*?)</script>", s, re.S)[-1])
+          PY
+          node --check /tmp/page.js

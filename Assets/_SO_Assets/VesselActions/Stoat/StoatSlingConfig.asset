@@ -32,21 +32,38 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   massUpgradeShieldsLaunchTrail: 1
-  swingAhead: 150
-  swingSide: 35
+  swingAhead: 120
+  swingSide: 60
   swingHorizon: 0.8
-  swingReach: 55
-  swingCatchDegrees: 40
+  swingReach: 100
+  swingCatchDegrees: 90
   swingMinDegrees: 15
-  swingMaxDegrees: 90
-  swingDegreesPerSecond: 150
+  swingMaxDegrees: 180
+  swingDegreesPerSecond: 180
   swingSeconds: 4
   swingReleaseSeconds: 0.35
+  swimRule: 1
+  swimLeanDegrees: 20
+  swimMirrorReachShare: 0.9
+  swingEaseSeconds: 0.2
+  swingHoldGain: 3
+  loneAhead: 100
+  loneSide: 20
+  pairWindowSeconds: 0.1
+  swingLayCooldown:
+    Enabled: 1
+    Value: 0.3
+    Min: 0.3
+    Max: 0.1
+    element: 1
+    UseFloor: 1
+    Floor: 0.05
   pairSpeedBonus: 0.25
   pairFlingShare: 0.3
   pairStraighten: 0.9
   pairFullBalance: 0.5
   pairPresenceReach: 2
+  pairTriggerMargin: 0.2
   swingKickShare: 0
   aiSwingFaceDegrees: 8
   swingStartEvent:
@@ -69,9 +86,22 @@ MonoBehaviour:
   momentumSeconds: 6
   steerSteadiness: 1
   steerFloor: 0.3
+  flickTurnMax: 2
+  flickTravelRate: 5
+  flickEaseSeconds: 0.15
+  swingSteerGain: 2
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
+  holePull:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 3
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  timeUpgradeChains: 1
   rippleSeparation: 90
   slingBoostMin: 0.25
   slingBoostMax: 0.9
@@ -83,6 +113,7 @@ MonoBehaviour:
   aiSlingMinDistance: 123.282
   aiWarpMinDistance: 0
   aiWarpPressesPair: 0
+  reticle: {fileID: 11400000, guid: b2dc375d981c413b8f3db47f1b00ce3f, type: 2}
   holdStartEvent:
     Guid:
       Data1: -922617308

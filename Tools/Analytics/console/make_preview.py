@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "server"))
 
 import analytics_claude as C  # noqa: E402
+import analytics_pairs as P  # noqa: E402
 import analytics_server as A  # noqa: E402
 import analytics_store as S  # noqa: E402
 import analytics_views as V  # noqa: E402
@@ -317,6 +318,28 @@ def sample_events(seed=7):
         t = now - timedelta(days=rng.randint(4, 60), hours=rng.randint(1, 8))
         for player in (p(i + 18), p(i + 2)):
             session(player, t, "WindowsPlayer", "0.2.1", t < fixed, 0.85, humans=2, wallet=wallets[player])
+    # the coop ladder: the same two against the AI, climbing a game's levels; only the host names the level (as today)
+    climbs = ((6, 16, "SkimRace", ("Easy:lost", "Easy:won", "Medium:won", "Hard:quit", "Hard:lost")),
+              (3, 13, "Bloomrush", ("Easy:lost", "Easy:lost")),
+              (9, 19, "Cleave", ("Medium:won", "Easy:won", "Medium:lost")))
+    for n, (a, b, mode, plays) in enumerate(climbs):
+        for k, play in enumerate(plays):
+            level, how = play.split(":")
+            at = now - timedelta(days=12 - 2 * k, hours=3 + n)
+            match = f"sample-coop-{n}-{k}"
+            for player in (p(a), p(b)):
+                send(player, "game_started", at, "WindowsEditor", "0.2.1", match_id=match, game_mode=mode, intensity=1,
+                     vessel_class="Squirrel", player_count_human=2, player_count_ai=3, player_ids=[p(a), p(b)],
+                     domain="Jade", humans_on_my_domain=2, humans_on_other_domains=0, ai_on_my_domain=0,
+                     ai_on_other_domains=3, build_kind="editor")
+                level_prop = {"ai_difficulty": level} if player == p(a) else {}
+                if how == "quit":
+                    send(player, "match_abandoned", at + timedelta(minutes=2), "WindowsEditor", "0.2.1", match_id=match,
+                         reason="quit_to_menu", elapsed_seconds=120, build_kind="editor", **level_prop)
+                else:
+                    send(player, "game_completed", at + timedelta(minutes=4), "WindowsEditor", "0.2.1", match_id=match,
+                         player_won=how == "won", flight_time_seconds=200, duration_seconds=230, build_kind="editor",
+                         **level_prop)
     for i in range(20, 25):                  # release players on builds that send the solo setup (AI teammates too)
         for hours in (rng.randint(3, 60), rng.randint(70, 200)):     # phones and tablets, on builds that send device
             session(p(i), now - timedelta(hours=hours), ("Android", "IPhonePlayer")[i % 2], "0.2.1", False, 0.7,
@@ -373,6 +396,8 @@ def snapshot(store, agg):
     get = {"/v1/me": {"name": "preview", "admin": True, "profiles": True}, "/v1/digest": store.latest_digest() or {}}
     rev65(store, agg, get)
     notebook_sample.add(store, agg, get)
+    for build in BUILDS:
+        get[f"/v1/pairladder?build={build}"] = V.pair_ladder(agg, build)
     for build in BUILDS:
         for days in PAGE_DAYS:
             q = f"?build={build}&days={days}"
@@ -570,6 +595,7 @@ def main(argv):
             for i in range(0, len(new), 500):
                 store.ingest(new[i:i + 500], country=country)
         sample_presets(store)
+    P.rebuild(store)
     store.rebuild_aggregates()
     store.mark_job("rebuild", "preview")
     store.backup()                                         # so Data health shows a local backup

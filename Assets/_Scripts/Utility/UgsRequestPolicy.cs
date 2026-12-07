@@ -186,6 +186,20 @@ namespace CosmicShore.Utility
                 or UgsFailureClass.Conflict;
 
         /// <summary>
+        /// True when a lobby refused a join because it already lists this player ("player is already a member of
+        /// the lobby", a <see cref="SessionError.SessionConflict"/>). It classifies as a Conflict, but no wait cures
+        /// it: the lobby lists us until someone removes us. <c>StaleLobbyMembership</c> owns that retry, after the
+        /// removal, so the policy throws it at once instead of spending a second join request on it (B40).
+        /// </summary>
+        public static bool IsAlreadyLobbyMember(Exception e)
+        {
+            for (var current = e; current != null; current = current.InnerException)
+                if (current.Message != null && Has(current.Message, "already a member"))
+                    return true;
+            return false;
+        }
+
+        /// <summary>
         /// Maps a thrown exception to a <see cref="UgsFailureClass"/>. Structured first - the
         /// SDK's own <see cref="SessionError"/>, then <see cref="RequestFailedException.ErrorCode"/>,
         /// then the exception's type - walking the <see cref="Exception.InnerException"/> chain
@@ -672,7 +686,9 @@ namespace CosmicShore.Utility
                         UgsRequestTelemetry.CountFailure(cls);
 
                         int retriesForClass = cls == UgsFailureClass.Conflict ? 1 : Math.Max(0, _settings.maxRetries);
-                        if (!IsRetryable(cls) || attempt >= retriesForClass)
+                        // An "already a member" refusal is retried one layer up, after the stale membership is
+                        // removed (StaleLobbyMembership); a retry here would only be refused the same way (B40).
+                        if (!IsRetryable(cls) || attempt >= retriesForClass || IsAlreadyLobbyMember(e))
                             throw;
 
                         if (!TryConsumeRetryBudget())

@@ -307,6 +307,10 @@ def peer_summary(log, name=None):
     voided = f" voided {counters['benign']}" if counters.get("benign") else ""
     pushes = "".join(f" {name} pushes {counters[key]}" for key, name in
                      (("partyRosterPush", "party"), ("presencePush", "presence")) if counters.get(key))
+    # What the tester said the run was for (the editor's Play-time picker, 2026-12-04); none when nobody was asked.
+    purpose = next(((ev[1] if isinstance(ev, tuple) else ev).get("detail") for ev in events
+                    if (ev[1] if isinstance(ev, tuple) else ev).get("e") == "testPurpose"), None)
+    pushes += f" for {purpose}" if purpose else ""
     return (f"{name or log.get('peer', '?'):<10} {rec.get('role', '?'):<10} "
             f"{'CLEAN' if clean else 'DIRTY':<6} errors {con.get('errors', 0):<4} warnings {con.get('warnings', 0):<4} "
             f"reads {counters.get('lobbyReads', 0)} 429s {limits}{voided}{pushes}{stall} "
@@ -499,6 +503,12 @@ def self_test():
     check("longest freeze 12.4s" in peer_summary(froze), "a recorded freeze shows on the summary line")
     calm = parse(json.dumps(_fixture("main", "2026-10-20T19:58:24Z", "host", [(5.0, "party", "a->b")], [])), "x", "owner")
     check("freeze" not in peer_summary(calm), "...and nothing shows without one (negative control)")
+
+    # The test-purpose picker: what the tester said the run was for shows on the summary line.
+    tested = parse(json.dumps(_fixture("main", "2026-12-04T19:58:24Z", "host",
+                   [(0.2, "testPurpose", "multiplayer"), (5.0, "party", "a->b")], [])), "x", "owner")
+    check(" for multiplayer " in peer_summary(tested), "the test purpose shows on the summary line")
+    check(" for " not in peer_summary(calm), "...and nothing shows when nobody was asked (negative control)")
 
     # B36: a player's load report joins their test, and a frame near Relay's timeout is flagged.
     lt = group([at(_fixture("main", "2026-10-20T19:58:24Z", "host", [], []), "2026-10-20T20:18:28Z", "owner")])
