@@ -66,7 +66,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
 | B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Played on 5 Dec by four players (0-6 refused requests each, no save burst); not yet on Dragun's machine, where it was seen | 🟡 |
 | B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Fixed 2026-12-07 (`claude/b57-joiner-tree`): both join paths (invite accept, direct join) seed the roster from the joined session's own player list at the join (`PartyMemberService.SeedFromJoinedSession`, no extra read). `PartyJoinRosterSeedTests` (6). Not compiled in Unity; awaiting the three-player retest | 🟡 |
-| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Open (section below) | 🔴 |
+| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Fixed 2026-12-07 (`claude/b58-bounce-publish-6cd7bf`): the bounce publishes a party of one with no session at once, and the pre-flight says "no longer available" for a party it saw end. Not compiled in Unity, not played (section below) | 🟡 |
 | B59 | At a scene exit (a launch, a return to the menu) with a guest in the party, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on the guest's vessel (`Stoat(Clone)`, 14 times, Kyoki hosting, 5 Dec) | Fixed, not played: the guest's button presses still on the wire arrived after the host had taken the ship back (B53's hand-over), and Netcode's owner check logs an error for each; the vessel's owner-only ServerRpcs now check the sender themselves and drop a late one silently (`OwnerOnlyRpc`; protocol 45) | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
@@ -3419,7 +3419,7 @@ reports it; both join paths call the one seam. Not compiled in Unity and not run
 **Hand test.** Two PCs in a party, a third joins. In `net_logs.py show`, the joiner's `partyAdd` marks for every
 member come within 2 s of its `party JoiningParty->InParty`.
 
-## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, open)
+## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, fixed, awaiting its retest)
 
 **Seen in.** The same test. Caleb's Play ended at about 2328 s and the other three were bounced "Host disconnected" at
 2329.6-2330.9 s. Their rows still read "4/4 ours" on each other's lists until 2348.8-2351.3 s. Kyoki pressed Join on
@@ -3429,8 +3429,31 @@ Soncub's re-host took 17 s (bounce 2329.6 s, `InParty` 2347.0 s).
 **Cause.** The bounce publishes nothing; the presence row changes only when the new solo party is up and
 `PublishPartyStateIfChangedAsync` runs. The Join pre-flight (`JoinTargetValidator`) then reads the stale count.
 
-**Fix (to do).** On a "Host disconnected" bounce, publish party size 1 and no party session at once (one presence
-write), before the re-host; and the pre-flight refusal for a session it has seen drop says the party ended, not full.
+**Fix (2026-12-07, `claude/b58-bounce-publish-6cd7bf`; not compiled in Unity, not played).**
+- `DroppedPartySession` (new, `Controller/Party/Services/`) records the session a bounce just left.
+  `PartyInviteController.AdvertiseSoloNow` sets it and fires the usual presence publish
+  (`PublishPresenceImmediateAsync`: the lobby mutex, `LobbyPropertyWriter.SaveAsync`, `UgsRequestPolicy`) before the
+  recovery starts, from both routes where our party ends under us: `HandleHostLossAsync` ("Host disconnected") and
+  `RecoverFromSessionGoneAsync` (the session reaped server-side).
+- At that moment the roster still holds 4 and the session reference is still the dead one, so the publish reads both
+  through the record: `PublishPartyStateIfChangedAsync` takes its count from `AdvertisedCount` (1) and
+  `ResolvePublishedPartySessionId` returns `Advertised` (empty). The row stays so while the recovery holds no session,
+  and follows the new solo session as soon as it exists. One extra presence write per bounce, change-gated.
+- The Join pre-flight: for 60 s after the bounce, a row that still shows that session as full answers
+  "<name>'s party is no longer available." (`SessionChanged`), never "full". A row with a free seat is not touched,
+  so a member whose own link dropped can still Join or Rejoin the party it left.
+- A failed-join bounce is not changed: the session held there is the target's, not ours.
+
+**Not covered.** A pilot who was NOT in the dropped party still sees the old row until the bounced member's write
+reaches them (the write plus one presence push or poll, about 1-3 s), and is told "full" in that gap.
+
+**Held by.** `JoinTargetValidatorTests`, nine `B58_` tests: the row is 1 and no session at the bounce and while no
+session is held, the new session is advertised, a same-session rejoin is advertised after the recovery, the stale full
+row says ended, a full party we did not see end still says full, a party with a seat stays joinable.
+
+**Hand test.** Four in a party; the host stops Play. A Join on any other member within 30 s seats or says the party
+ended, never "full". In `net_logs.py show`, each bounced member's `onlineRow <name> 1/4` comes within about 3 s of its
+`bounce Host disconnected`.
 
 ## B59 - Netcode RPC permission errors on a guest's vessel at a scene exit (2026-12-07, fixed, not played)
 
