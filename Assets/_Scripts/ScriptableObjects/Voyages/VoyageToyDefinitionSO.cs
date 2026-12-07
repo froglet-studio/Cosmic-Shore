@@ -645,12 +645,12 @@ namespace CosmicShore.ScriptableObjects
         [Header("Voyage - Ark Race helm (Shombith, 2026-12-01: \"the ark is still too slow and their movement is not at all interesting\")")]
         [SerializeField, Range(0f, 400f), Tooltip("Every Ark's race speed at full pace, u/s (times the hull's pace, 85-115%). " +
                                                   "0 sails the Ark's own open-water speed instead.")]
-        float raceSpeed = 180f;
+        float raceSpeed = 120f;   // 180 until 2026-12-07 (Shombith: "too fast now")
         [SerializeField, Range(1f, 80f), Tooltip("How fast an Ark gathers way in the race, u/s per second: off the line at GO " +
                                                  "and out of every stop.")]
         float raceLaunch = 30f;
         [SerializeField, Range(0f, 400f), Tooltip("The speed an Ark surges to as she threads a hoop, u/s at full pace (0: no surge).")]
-        float raceSurgeSpeed = 240f;
+        float raceSurgeSpeed = 160f;
         [SerializeField, Range(0f, 6f), Tooltip("Seconds the surge after a hoop lasts.")]
         float raceSurgeSeconds = 2f;
         [SerializeField, Range(0f, 45f), Tooltip("Most an Ark banks into a turn in the race, degrees.")]
@@ -672,7 +672,7 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 20f), Tooltip("Seconds an Ark boost lasts.")]
         float raceBoostSeconds = 5f;
         [SerializeField, Range(0f, 500f), Tooltip("An Ark's speed while she boosts, u/s at full pace.")]
-        float raceBoostSpeed = 300f;
+        float raceBoostSpeed = 200f;
         [SerializeField, Range(0f, 0.2f), Tooltip("How far ahead along the course (a share of it) an Ark must get before a pass " +
                                                   "is called, so two Arks side by side do not trade the call back and forth.")]
         float racePassMargin = 0.01f;

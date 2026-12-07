@@ -24,7 +24,7 @@ https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9.
   Ark reaches the next cell. Each hoop turns slowly (`RaceHoopSpin`, `raceHoopSpin`), the squad's next one is lit lime
   as the arcade gate races light it, and a hoop an Ark threads is gone after `raceHoopRetire` seconds (round 3: "the
   hoops do not disappear like Regatta").
-- **Speed.** Every Ark sails `raceSpeed` (180, round 3: "the ark is still too slow") times the hull's pace: 85 % at the
+- **Speed.** Every Ark sails `raceSpeed` (120; 180 from round 3 until play test 8, 2026-12-07: "too fast now"; surge 160, boost 200) times the hull's pace: 85 % at the
   out line, 115 % whole; every hoop she threads gives her a surge (`raceSurgeSpeed` for `raceSurgeSeconds`). Her helm
   is the race's own while it runs (`raceLaunch`, `raceTurnRate`, `raceBank`: a quicker launch, a harder turn, a lean
   into it) and the Ark's own again after. The routes' shapes make the thicket the longest way and kaiju water the
