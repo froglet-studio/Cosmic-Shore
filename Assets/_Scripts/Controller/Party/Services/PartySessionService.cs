@@ -97,6 +97,7 @@ namespace CosmicShore.Gameplay
         private readonly HostConnectionDataSO _connectionData;
         private readonly GameDataSO _gameData;
         private readonly UgsRequestPolicy _policy;
+        private readonly IdentitySaveCoalescer _identitySave = new();
 
         /// <summary>
         /// UGS multiplayer service, resolved fresh at use time. Never cache
@@ -206,6 +207,8 @@ namespace CosmicShore.Gameplay
             _connectionData = connectionData;
             _gameData = gameData;
             _policy   = policy ?? UgsRequestPolicy.CreateDefault();
+            // What the Online list and the party tree show, marked on the test log as it changes (Play only).
+            RosterMarks.Attach(connectionData, () => ActiveSession?.Id);
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -414,10 +417,22 @@ namespace CosmicShore.Gameplay
         }
 
         /// <inheritdoc/>
-        public async UniTask UpdateLocalPlayerPropertiesAsync(string displayName, int avatarId)
+        /// <remarks>
+        /// Called on every profile change (each crystal, each spend), so a repeat of what this session already holds is
+        /// skipped and saves made while one runs are merged (<see cref="IdentitySaveCoalescer"/>, BUGS.md B56).
+        /// </remarks>
+        public UniTask UpdateLocalPlayerPropertiesAsync(string displayName, int avatarId)
         {
             var session = ActiveSession;
-            if (session == null) return;
+            if (session == null) return UniTask.CompletedTask;
+            return _identitySave.RequestAsync(session.Id,
+                string.IsNullOrEmpty(displayName) ? "Pilot" : displayName, avatarId, SaveLocalPlayerPropertiesAsync);
+        }
+
+        async UniTask<bool> SaveLocalPlayerPropertiesAsync(string sessionId, string displayName, int avatarId)
+        {
+            var session = ActiveSession;
+            if (session == null || session.Id != sessionId) return true; // left or moved on: nothing to save there
 
             try
             {
@@ -435,20 +450,21 @@ namespace CosmicShore.Gameplay
                     }
                     firstAttempt = false;
                     session.CurrentPlayer.SetProperty(DISPLAY_NAME_KEY,
-                        new PlayerProperty(string.IsNullOrEmpty(displayName) ? "Pilot" : displayName,
-                            VisibilityPropertyOptions.Public));
+                        new PlayerProperty(displayName, VisibilityPropertyOptions.Public));
                     session.CurrentPlayer.SetProperty(AVATAR_ID_KEY,
                         new PlayerProperty(avatarId.ToString(), VisibilityPropertyOptions.Public));
                     await session.SaveCurrentPlayerDataAsync().AsMainThread();
                 });
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Local player properties updated (displayName='{displayName}').");
+                return true;
             }
             catch (Exception e)
             {
-                // Non-fatal: peers keep the stale name until the next session
-                // (re)join. Never throw into the profile-change event chain.
+                // Non-fatal: peers keep the stale name until the next change or (re)join. Never throw into the
+                // profile-change event chain.
                 CSDebug.LogWarning(
                     $"[PartySessionService] UpdateLocalPlayerProperties failed ({e.GetType().Name}): {e.Message}");
+                return false;
             }
         }
 

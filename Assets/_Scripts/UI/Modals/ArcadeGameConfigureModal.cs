@@ -324,6 +324,7 @@ namespace CosmicShore.UI
             ReconcileClientLobby();
             TickArenaHullClaim();
             TickVesselSelection();
+            TickPendingDomainPick();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -2144,13 +2145,8 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null)
-            {
-                CSDebug.LogError($"[ArcadeConfigModal] Domain pick '{domain}' DROPPED - no owned local " +
-                               "Player resolved (pair-init incomplete after scene return?). " +
-                               "Pick not sent to server; tile selection unchanged.");
-                return;
-            }
+            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -3251,8 +3247,8 @@ namespace CosmicShore.UI
             // Domain count - controls how many domains AI can be assigned to
             gameData.RequestedDomainCount = config.DomainCount;
 
-            // Switchback's seed mode (ArcadeGameConfigureModal.SwitchbackSeedPicker.cs).
-            SyncSwitchbackSeedMode();
+            // The row's intensity (what is on screen flies) and Switchback's seed mode.
+            SyncLaunchTermsFromRow();
 
             // How well the AI flies. A card that does not offer the setting launches on the
             // default, so a value remembered on a card nobody could see never reaches a match.

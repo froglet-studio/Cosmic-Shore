@@ -1694,6 +1694,70 @@ def signins(agg_path, build="release", days=90, play="all", era=None, device="al
     return out
 
 
+PAIR_LADDER_NOTES = [
+    "a pair is exactly two humans, the same two, on one team against the AI (Teams vs AI with two humans); a match "
+    "counts when every game_started of it says so, and the pair is the two players who sent it (player_ids names a "
+    "partner whose events never arrived)",
+    "each game mode is its own ladder: Easy, Medium, Hard, Legendary. At each level: played together, finished "
+    "together (every one of the pair that sent the match finished it), beat it together (the team won)",
+    "a level counts as climbed only once the same pair has beaten the level below in the same game: matches at a "
+    "level before that are left off the ladder (Easy is open from the start)",
+    "standing: a pair stands on its highest step in that game; reached: every pair that got at least that far",
+    "the AI level is the opponents' level from game_completed or match_abandoned. Until the builds after 2026-12-03 "
+    "only the host sent it, so a guest's match takes the host's from the same match (both faced the same AI); "
+    "matches where neither named one level (older builds, Mixed opponents) are listed apart and never guessed",
+    "rebuilt nightly from the raw events (and at the first start of a new server); every build is in All",
+]
+
+
+def pair_ladder(agg_path, build="all", days=None, play="all", era=None, device="all"):
+    """Coop ladder page (Garrett, 2026-12-03: "how close we are to, and the date we first see, the same two people
+    climbing a game's AI levels together in coop"): per game mode, the pairs on each step of Easy..Legendary and the
+    first day any pair reached it. Counts only; the pairs themselves stay in events.db."""
+    scope = "*" if build in (None, "all", "*") else build
+    db = _open(agg_path)
+    base = {"build": build or "all", "notes": PAIR_LADDER_NOTES,
+            "unfiltered": ["page"] if (days not in (None, 90) or play != "all" or era or device != "all") else []}
+    if db is None:
+        return {**base, "empty": True}
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='pair_ladder_steps'").fetchone():
+        db.close()
+        return {**base, "empty": True}
+    games = {}
+    for r in db.execute("SELECT game_mode, ai_level, level_rank, step, step_rank, pairs_reached, pairs_standing, "
+                        "matches, first_day FROM pair_ladder_steps WHERE build_kind=? ORDER BY game_mode, level_rank, "
+                        "step_rank", (scope,)):
+        games.setdefault(r["game_mode"], []).append({k: r[k] for k in r.keys() if k != "game_mode"})
+    loose = {r[0]: {"matches": r[1], "pairs": r[2]} for r in db.execute(
+        "SELECT game_mode, matches, pairs FROM pair_ladder_unlevelled WHERE build_kind=?", (scope,))}
+    ladders = []
+    for mode in sorted(set(games) | set(loose)):
+        steps = games.get(mode, [])
+        top = steps[-1] if steps else None
+        ladders.append({"game_mode": mode, "steps": steps, "top": top, "unlevelled": loose.get(mode)})
+    # the furthest any pair has got in any game, then the most pairs: the games furthest up the ladder come first
+    ladders.sort(key=lambda g: (-(g["top"]["level_rank"] * 10 + g["top"]["step_rank"]) if g["top"] else 0,
+                                -max((s["pairs_reached"] for s in g["steps"]), default=0), g["game_mode"]))
+    firsts = {}
+    for g in ladders:
+        for s in g["steps"]:
+            key = f"{s['ai_level']}.{s['step']}"
+            if s["first_day"] and (key not in firsts or s["first_day"] < firsts[key]["first_day"]):
+                firsts[key] = {"ai_level": s["ai_level"], "level_rank": s["level_rank"], "step": s["step"],
+                               "step_rank": s["step_rank"], "first_day": s["first_day"], "game_mode": g["game_mode"]}
+    total = db.execute("SELECT pairs, matches, first_day FROM pair_ladder_totals WHERE build_kind=?",
+                       (scope,)).fetchone()
+    out = {**base, "built_ms": _built_ms(db), "ladders": ladders,
+           "firsts": sorted(firsts.values(), key=lambda f: (f["level_rank"], f["step_rank"])),
+           "tiles": {"pairs": total["pairs"] if total else 0, "matches": total["matches"] if total else 0,
+                     "first_day": total["first_day"] if total else None,
+                     "games": sum(1 for g in ladders if g["steps"]),
+                     "highest": max(firsts.values(), key=lambda f: (f["level_rank"], f["step_rank"]), default=None),
+                     "unlevelled_matches": sum(v["matches"] for v in loose.values())}}
+    db.close()
+    return out
+
+
 def digest_facts(agg_path):
     """The aggregates Claude's overnight read is written from: totals, last 7 days against the 7 before, health.
     Numbers only, no ids of any kind (match ids included)."""

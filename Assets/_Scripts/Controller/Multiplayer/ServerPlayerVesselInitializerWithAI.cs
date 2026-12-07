@@ -307,6 +307,8 @@ namespace CosmicShore.Gameplay
                 // every handicap installed later (a gate race arming its racers) reads the same one.
                 var difficulty = gameData.RequestedAIDifficultyAt(i);
                 gameData.SetAIPilotDifficulty(aiPlayer.PlayerNetId, difficulty);
+                // Replicated too, so a guest's analytics can name the level it raced (ai_difficulty).
+                aiPlayer.NetAIDifficulty.Value = (int)AIDifficultyRules.Resolve(difficulty);
                 ConfigureAIPilot(aiVesselNO, difficulty);
             }
         }

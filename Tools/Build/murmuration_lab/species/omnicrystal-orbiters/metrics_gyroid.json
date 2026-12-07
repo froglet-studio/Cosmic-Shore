@@ -1,0 +1,42 @@
+{
+ "flocklab": {
+  "polarization": 0.15248955228102287,
+  "pol_fluct": 0.033438137658018535,
+  "milling": 0.3564158381234991,
+  "spread": 12.006441443984418,
+  "speed_cv": 0.1991556093760507,
+  "nn_dist": 1.7621817184717241,
+  "wave": 0.0967323773566989,
+  "shape_change": 0.021904543438398122
+ },
+ "behavior": {
+  "radial_std_over_mean": 0.01250496766218167,
+  "tangential_fraction": 0.9922888973657047,
+  "tangential_speed": 1.4732451216657756,
+  "surface_coverage": 1.694937343358396
+ },
+ "score": 1.943166088762311,
+ "params": {
+  "N": 380,
+  "steps": 420,
+  "k": 8,
+  "w_align": 1.0,
+  "w_coh": 0.0,
+  "w_sep": 2.5,
+  "sep_r": 1.6,
+  "v0": 2.2,
+  "v_relax": 0.8,
+  "max_acc": 6.0,
+  "noise": 0.2,
+  "w_roost": 0.0,
+  "seed": 5,
+  "shell_R": 0.0,
+  "w_rad": 2.5,
+  "w_rdamp": 1.5,
+  "w_spin": 0.0,
+  "w_tanalign": 0.8,
+  "surface": "gyroid",
+  "gyro_scale": 0.35,
+  "ball_R": 14.0
+ }
+}

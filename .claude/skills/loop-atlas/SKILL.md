@@ -58,9 +58,19 @@ Drop what is no longer wanted with `drop <loop> --why "..." --by <who>`; the rea
 
 ## 6. Republish the map
 
-After a model change merges: `python3 Tools/Build/loop_atlas.py build --html /tmp/LoopAtlas.html`, then republish
-that file to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw (Artifact tool, same URL; read the artifact first, as
-it may have been edited). The page keeps its notes database. Never publish a second map.
+The map is the **Froglet Atlas** (2026-12-05): `index.html` is the view switcher (loops, code, fleet, games, docs,
+team, decisions, launch, players, tools, systems, risks, notion, data; contract `Docs/LoopAtlas/VIEWS.md`), and the
+classic loop map is served beside it as `loops.html` (the Loops view's "Classic map" opens it). After a model change
+merges:
+
+1. `python3 Tools/Build/loop_atlas.py build --html <scratch>/pub/loops.html` (the classic map).
+2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub` (writes `index.html` from
+   `Docs/LoopAtlas/page/froglet.template.html` and `views/**`; drop the `code` symlink it adds before publishing).
+3. Republish to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw with `publish_files` (patch mode, files copied under
+   the home folder, not /tmp): `index.html`, `loops.html` and every file under `views/`. Read the artifact first, as it
+   may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
+
+The page keeps its notes database. Never publish a second map.
 
 The map's **Code** rings read the Code Atlas files next to the page (`Docs/LoopAtlas/CODE.md`). To refresh them:
 `python3 Tools/Build/code_atlas.py build --strict` (about three minutes; or take the nightly `code-atlas` workflow
@@ -101,7 +111,7 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    part` in the same branch, and open it as a **draft** PR. A build that needs the Unity editor to judge stops at a
    draft with its hand test in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, never a merge. Skip this step when nothing is queued.
 7. Republish (section 6) when the model on `bleeding-edge` differs from the published page (build `--html` from
-   `bleeding-edge` and compare with an Artifact `read`). Other sessions publish the map too: if the live page's
+   `bleeding-edge` and compare with the live `loops.html`; the live `index.html` is the Froglet Atlas switcher). Other sessions publish the map too: if the live page's
    template part is not what your base builds (it carries a newer feature, such as the inspection window of
    `claude/code-atlas-inspect`), build from the newest branch that has it, or put only the new model into the live
    page; never publish an older template over a newer one. Pass no `files` unless you rebuilt them: files left out are

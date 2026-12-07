@@ -40,7 +40,7 @@ from ai_nose_lead import NoseLead, effective_gain, judge_and_want   # the AI nos
 import regatta_line_sim as L
 import course_port as CP
 
-CRUISE, TURN = 60.0, 48.0                       # Stoat.prefab DefaultThrottleScaler, Pitch/Yaw
+CRUISE, TURN = 48.0, 48.0                       # Stoat.prefab DefaultThrottleScaler (60 until 2026-12-05, 20% slower), Pitch/Yaw
 COMMIT, LEAD, THROUGH = 160.0, 180.0, 120.0     # MinigameSlingshot.unity aiCommitDistance, aiApproachLead, aiThroughDistance
 LEAD_SHARE, LEAD_INSIDE_SHARE = 0.4, 0.8        # GateRaceController.ApproachLeadShareOfLeg, the approach-point cap
 LAPS = 2                                        # EndConditionOverridesSO.slingshotGateTarget 16 = 2 x 8

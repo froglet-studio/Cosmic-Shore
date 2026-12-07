@@ -26,12 +26,32 @@ namespace CosmicShore.UI
         {
             if (!gameData) return;
 
-            if (gameData.SelectedIntensity)
-                gameData.SelectedIntensity.Value = config.Intensity;
+            SyncGameDataIntensity();
 
             if (gameData.SelectedPlayerCount)
                 gameData.SelectedPlayerCount.Value = config.PlayerCount;
 
+            SyncSwitchbackSeedMode();
+        }
+
+        /// <summary>
+        /// Writes the intensity the row SHOWS (<c>config.Intensity</c>) into GameDataSO. Called when the card opens or
+        /// the row moves, and again at the launch (SyncAllGameDataForLaunch), because the menu re-seeds that shared
+        /// field on its own schedule (MainMenuController.ConfigureMenuGameData writes menuIntensity, the reset paths
+        /// write 1): a card re-opened on a remembered Intensity 4 and started without touching LB / RB launched at 1.
+        /// Remembered, arena, weekly-challenge and quest-pinned values all live in config.Intensity already.
+        /// </summary>
+        void SyncGameDataIntensity()
+        {
+            if (gameData && gameData.SelectedIntensity && config != null)
+                gameData.SelectedIntensity.Value = config.Intensity;
+        }
+
+        /// <summary>At the launch: the intensity the row shows, and Switchback's seed mode
+        /// (ArcadeGameConfigureModal.SwitchbackSeedPicker.cs).</summary>
+        void SyncLaunchTermsFromRow()
+        {
+            SyncGameDataIntensity();
             SyncSwitchbackSeedMode();
         }
 
