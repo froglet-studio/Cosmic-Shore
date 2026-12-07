@@ -258,18 +258,38 @@ mapped, 0 drift); `colour_trace.py --check`; `check_console_logging.py`; `check_
 scripts parse. A numpy render of the new inside maths over two real game frames (`README-images/`), with a 3 s clip,
 was looked at; it is not the Unity renderer.
 
-**What did not run (the open editor was left alone):**
-- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
-- [ ] EditMode: `SolitonTunnelThroatTests` and the other Soliton tests still pass (no test names a changed field).
-- [ ] Fly it (Toybox, Meerkat, RT, ride): the world is clear the whole way, the middle of the view still; at the edges
-  prisms bow gently in slow swells; your hull is never bent or smeared; coming out has no edge. Too subtle or too
-  strong: `WORMHOLE_SHADERS.md` §21.5.
-- [ ] Ride at full speed and riding backward: the swells do not get busier with speed; the turn goes the right way.
-- [ ] A network channel: the same look, a little softer; nearing a junction space unbends.
-- [ ] Comfort `DistortionIntensity` 0 (the plain world) and 1.
-- [ ] The cost of the ride by §17.3's method, against §17's 0.5 ms; and with `InsideDispersion` 0 (two fewer reads).
-- [ ] The reticle: about half as bright at rest and while shaping; it still reads as your aim. `reticleAlpha` 1 brings
-  the old brightness back.
+**Polish pass (`claude/meerkat-ride-polish-1203`, 2026-12-03):** the reticle's per-ring change (#2555, merged) was
+reviewed and is right (same arithmetic as `Tube.Surf`, ribs only read rings the ring loop filled). One shader fix: space
+stays still round the middle of the screen as well as round the way ahead (`min(rho, |p|)` in `MWInside`), so a bend
+that slides the way out aside cannot swell the middle. A numpy port of `MWInside` was rendered over a synthetic prism
+field with the Meerkat's own camera (FOV 68, 21 u behind) along a bent 220 u tunnel; what it showed is in the list
+below. **Not run in this pass:** a shader compiler (DXC was refused by the session's permission check), Unity, the
+EditMode tests; `unity_refcompile` and the gates ran.
+
+**What only the editor can judge. Fly these, in order (Toybox, Vessel Changer: Meerkat; RT to form, fly in):**
+- [ ] `unity recompile` and the Console: `SolitonTunnel.shader` compiles with no error for both variants (open the shader's
+  inspector: no pink, no error list).
+- [ ] Test Runner, EditMode: `SolitonTunnelViewTests` (new, #2555), `SolitonTunnelThroatTests`,
+  `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` all pass.
+- [ ] **Is it visible at all?** In the render, the bend is zero inside about 0.45 screen heights of the middle (the steady
+  middle 0.2 and your hull's calm 1.6 x its disc, about 0.28 at 21 u) and full only past about 0.65: on a 16:9 screen
+  that is the left and right thirds and the corners. If the ride still reads as "nothing happens", raise `InsideLens`
+  (0.07) to 0.12 on `SolitonTunnel.asset` before anything else (§21.5); if it reads as "the edges smear", lower it.
+- [ ] **The colour split.** In the render, `InsideDispersion` 0.15 puts a visible red and blue fringe of several pixels
+  on bright prisms at the screen's side edges: the strongest thing in the frame. Judge it: keep, lower to 0.05, or 0
+  (also two fewer texture reads a pixel). Your call; it is a look change.
+- [ ] The swells: bars at the edges bow slowly; the motion runs outward from the way ahead and does not speed up when
+  you boost. Riding backward, the turn goes the other way.
+- [ ] Your hull is never bent or doubled, including when it rolls or drifts off the middle in a tight bend.
+- [ ] The middle stays still in a tight bend (this pass's fix): pick a tunnel that turns hard and watch the area just
+  round your hull.
+- [ ] Coming out: in the render the bend is already gone over the last stretch (the way out fills the view); check
+  there is no pop or edge as you leave, and the exit ripple (`ExitPop`) reads as one soft ring.
+- [ ] A network channel: the same, a little softer.
+- [ ] Comfort `DistortionIntensity` 0: the plain world, nothing bent.
+- [ ] The cost: Profiler (GPU module), riding vs. not, against §17.3's 0.5 ms; once with `InsideDispersion` 0.
+- [ ] The reticle at `reticleAlpha` 0.5: about half as bright at rest and while shaping, still readable as your aim; 1
+  restores the old brightness.
 
 ### 🔴 Meerkat: a clear glass tube to ride, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
@@ -29458,6 +29478,27 @@ in Unity: no editor test run, nothing played online. Merged as #2509 on 2026-12-
 - [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
 - [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
 
+## Meerkat: Undermine, its one Mass-Space game (2026-12-03, `claude/meerkat-undermine-7c41`)
+
+Authored headless in a cloud session; not opened or played in Unity. What ran: `author_undermine_assets.py --check`
+(watched failing on three mutations), `arcade_mode_lib --self-test`, `meerkat_games_common` self-test, the reference
+compile and the `/ship` gates (results in the commit). Doc: `Assets/_Scripts/Controller/Arcade/UNDERMINE.md`. Warren and
+Cave-in are still on this branch until Yash approves their deletion.
+- [ ] The project compiles (new: `UndermineController`, `UndermineScoringRuleSO`, `UndermineSettingsSO`, `UndermineTimeTurnMonitor`; the plate helpers in `MeerkatArcadeSteer`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`, `EnumIntegrityTests`).
+- [ ] Run `EnumIntegrityTests` (EditMode).
+- [ ] Undermine is on the Arcade grid under Mass-Space, Meerkat only, seats 2-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
+- [ ] Every pilot starts on the 780 u ring, outside the nucleus and clear of the plates, at every intensity.
+- [ ] I1 Burrow: the cell is bare. Your trail and each soliton's exit portal raise your domain box; a rival's does not.
+- [ ] Form a soliton beside a rival's trail: their prisms are swallowed and fired out, the ones that hit break, and your box climbs (VD).
+- [ ] I2 Billboards: ten plates facing out, every Meerkat starts at Space 5. A soliton formed against a plate swallows its prisms into your colour (your box climbs) and fires them out.
+- [ ] Tunnel a plate lying between you and a rival's mass: what comes out of the far side breaks their prisms.
+- [ ] I3 Shelves: stacks of three plates; Mass 5 from the start, so every exit portal is danger prisms; each team's Mass crystals are on the map.
+- [ ] I4 Reliquary: the grilles never break and are never swallowed; Mass fauna hatch in the cell's colour.
+- [ ] The hint toast shows once at the start; a lead change after 20 s posts a toast; the objective arrow points at the densest hostile mass.
+- [ ] The round ends at 90 s; the scoreboard shows each pilot's "total = built + taken" and each team's line; the winner is the team with the higher total.
+- [ ] With the ArcadeMatch log channel on, the end of a match logs one `[Undermine] record` line; copy it into `UNDERMINE.md` ("What to measure in a flight").
+- [ ] An all-AI Undermine (2 v 2) at each intensity: the AIs form solitons, raid, mine plates (I2-I4) and build, and both teams score.
+
 ## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
 
 Authored headless on Windows while the editor was in a play test. The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran:
@@ -29872,6 +29913,23 @@ switches faction messages on for everyone, which is Shombith's and Yash's call. 
 - [ ] On a checkout whose Vivox `Settings.json` is the repo's empty one: enter Play. The console has one yellow "[Vivox] Not set up on this machine..." line and no red "[Vivox]: System.ArgumentException: 'server' is null or empty". Sign-in and the menu work as before.
 - [ ] Same checkout: open the Port's FACTION MESSAGES tab. It shows the offline line as before and no new red error.
 - [ ] On a checkout whose Vivox settings are filled in (Project Settings > Services > Vivox shows the credentials): enter Play. Neither line appears.
+
+## The Squirrel's crystal morph takes the crystal it collected, not another id-0 crystal (2026-12-08, claude/nifty-goldwasser-6a558e)
+
+Bug Ledger E-3420bf669f and E-99440b4029 (Caleb's editor, 2026-12-05): "[SquirrelCrystalMorph] cannot morph this crystal
+onto the ring" naming 'TimeCrystalMesh' and 'Solid.056 (EdgeArcs)'. Those are the Time and Charge crystals' meshes. Only
+a crystal manager assigns a crystal id, so an omni crystal minted without one (a toy's mint, a cell's core crystal) and
+every free elemental crystal all carry id 0, and `CrystalMorphRunner.ResolveCrystal` took the first id-0 crystal alive.
+It now resolves an id-0 pickup by the collect pose (the id-0 crystal standing there, within 10 u, or none). Managed
+crystals (id 1 and up) resolve as before. The same lookup serves every hull's crystal morph. No mesh or import setting
+changed: neither mesh was ever meant to reach the morph. Which scene Caleb was in is not in the report.
+Verified: the gates (approvals, `check_console_logging`, `check_abstract_member_implementations`). Not run: any compile (`unity_refcompile`
+cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] Toybox, Squirrel, a cell with elemental crystals about (Time and Charge crystals from plants): collect omni crystals a toy minted (the Microscene's, a conveyor cell's core) ten times. Each one folds onto the ring of eight shielded prisms, and the console has no "[SquirrelCrystalMorph] cannot morph this crystal onto the ring".
+- [ ] While doing it, the Time and Charge crystals nearby stay as they are (none flickers or doubles when an omni is collected).
+- [ ] Any arcade game with a crystal manager (Squirrel Time), Squirrel: the omni morph looks as before.
+- [ ] One other hull with a morph (Dolphin or Scarab) in the Toybox: its omni morph still plays on the crystal collected.
 
 ## The wormhole window's frustum error, second fix (2026-12-08, claude/blissful-maxwell-a7f85e)
 
