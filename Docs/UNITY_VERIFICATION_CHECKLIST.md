@@ -65,6 +65,26 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 UGS HTTP errors in the Bug Ledger: five are the editor's own account calls, one was a missing deploy (`claude/exciting-raman-800206`, 2026-12-08, Yash) — NO GAME CODE CHANGED, READ FROM THE LEDGER AND THE SDK SOURCE, NOT PLAYED
+
+**What was found.** No call of ours is wrong, early or unguarded in any of the six, so nothing in game code changed.
+
+| Issue | Thrown by | Verdict |
+|---|---|---|
+| E-ae8d2e4fa2, E-33876f4909 `403 Forbidden` | The Vivox package's editor client (`VivoxApiClient.GetAndSetVivoxCredentials`), fetching the project's Vivox credentials with the Unity account the editor is signed in to | Editor account, not the game. Most likely the account's role on the Unity project does not allow reading the Vivox credentials (Garrett, Will, Ashle and one more machine). For Shombith: check those members' project role on the dashboard |
+| E-8e979cd5be `401 Unauthorized` | The same Vivox editor client | Editor account: the editor's Unity sign-in was refused, most likely run out (Caleb, Andrew). Sign in again in the Unity Hub |
+| E-fffbda0c5b `RequestFailedException` | `Unity.Services.Core.Editor.TokenExchange` (the Services window asking for the user's role) | Editor account, logged in the same second as the 401 above |
+| E-e0969253ac `Token Exchange failed` | `UnityEditor.Connect.TokenExchange` | Editor account; one sighting, 2026-09-10 |
+| E-930ca435ca `NotFound` (404, "Script could not be found") | Cloud Code, `launch-flags`, called once after sign-in by `LaunchFlagsService` since #2309 merged on 2026-11-21 (the first sighting) | Backend: the script was not deployed. The `launch-status` branch records the deploy to development and production on 2026-12-02 21:47 UTC; the last sighting on any of the eight machines is 20:47 UTC that day |
+
+The game already handled the 404 as designed: `UgsRequestPolicy` classes it Fatal (no retry), `LaunchFlagsService` warns
+once and keeps the default flags. The red line is the Cloud Code SDK's own `Debug.LogError` and cannot be caught.
+
+**Needs the editor.**
+- [ ] Play from the boot scene on current `bleeding-edge`, signed in. The Console shows no `NotFound` / "Script could not be found" after sign-in. With the `CloudData` log channel on, `[LaunchFlags] In force: ...` appears once.
+- [ ] If it does appear, note which script: `tumult-pilots` (called at the same moment since 2026-12-02) is the only other one a build calls with every server gate off.
+- [ ] Garrett or Will: open the project signed in to the Unity Hub. If `HTTP/1.1 403 Forbidden` from `VivoxApiClient` still appears, it is the account's project role (Shombith), not the game.
+
 ### 🔴 B59: no RPC permission errors on the host when a guest's vessel is taken back at a scene exit (`claude/b59-stoat-rpc-d0b33c`, 2026-12-07, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** The vessel's owner-only ServerRpcs (button press, release, autopilot action, set pose) check the sender
@@ -29836,6 +29856,23 @@ builds on different protocol numbers no longer meet. Verified: Roslyn compile of
 - [ ] Two machines (or MPPM), Fulmen, the guest joins while the host is already collecting crystals: when the host's bolt strikes, the guest's console has no "No Player found to get domain!", and the guest sees the same prisms burn as the host (the host's own-domain prisms stay).
 - [ ] Both machines on this build: a party join still works (protocol 46 on both).
 
+## Vivox not set up shows one warning, not an exception (2026-12-08, claude/competent-hopper-601511)
+
+Bug Ledger E-ca127debd0 ("[Vivox]: System.ArgumentException: 'server' is null or empty", five editors since 2026-10-28)
+is the Vivox package's own line, logged inside `UnityServices.InitializeAsync` because
+`ProjectSettings/Packages/com.unity.services.vivox/Settings.json` is empty in the repo: step 2 of
+`Tools/UGS/README.md` "Switching on faction messages (Vivox)" was never committed. No call of ours throws, and only the
+Port's faction messages use Vivox. `BenignLobbyLogFilter` (editor and development builds) now shows that one line as one
+warning that says Vivox is not set up and where the steps are. The settings file is not changed here: committing it
+switches faction messages on for everyone, which is Shombith's and Yash's call. Verified: the gates
+(`check_console_logging`, `check_conditional_compilation`, `check_agent_first`, approvals). Not run: any compile
+(`unity_refcompile` cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] EditMode `UgsRequestPolicyTests`: all pass (two new: `LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning`, `LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere`).
+- [ ] On a checkout whose Vivox `Settings.json` is the repo's empty one: enter Play. The console has one yellow "[Vivox] Not set up on this machine..." line and no red "[Vivox]: System.ArgumentException: 'server' is null or empty". Sign-in and the menu work as before.
+- [ ] Same checkout: open the Port's FACTION MESSAGES tab. It shows the offline line as before and no new red error.
+- [ ] On a checkout whose Vivox settings are filled in (Project Settings > Services > Vivox shows the credentials): enter Play. Neither line appears.
+
 ## The Squirrel's crystal morph takes the crystal it collected, not another id-0 crystal (2026-12-08, claude/nifty-goldwasser-6a558e)
 
 Bug Ledger E-3420bf669f and E-99440b4029 (Caleb's editor, 2026-12-05): "[SquirrelCrystalMorph] cannot morph this crystal
@@ -29845,7 +29882,7 @@ every free elemental crystal all carry id 0, and `CrystalMorphRunner.ResolveCrys
 It now resolves an id-0 pickup by the collect pose (the id-0 crystal standing there, within 10 u, or none). Managed
 crystals (id 1 and up) resolve as before. The same lookup serves every hull's crystal morph. No mesh or import setting
 changed: neither mesh was ever meant to reach the morph. Which scene Caleb was in is not in the report.
-Verified: the gates (approvals, `check_agent_first`, `check_console_logging`). Not run: any compile (`unity_refcompile`
+Verified: the gates (approvals, `check_console_logging`, `check_abstract_member_implementations`). Not run: any compile (`unity_refcompile`
 cannot run on this machine), the EditMode tests, anything in the editor.
 - [ ] Editor compiles with no `error CS`.
 - [ ] Toybox, Squirrel, a cell with elemental crystals about (Time and Charge crystals from plants): collect omni crystals a toy minted (the Microscene's, a conveyor cell's core) ten times. Each one folds onto the ring of eight shielded prisms, and the console has no "[SquirrelCrystalMorph] cannot morph this crystal onto the ring".

@@ -282,6 +282,41 @@ namespace CosmicShore.Tests
             }
             finally { UgsRequestTelemetry.Reset(); }
         }
+
+        [Test]
+        public void LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning()
+        {
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            // The shape VivoxLogger.LogException produces: Debug.unityLogger.Log(LogType.Exception, "[Vivox]", e).
+            filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Vivox]",
+                "System.ArgumentException: 'server' is null or empty\r\nParameter name: server");
+
+            Assert.AreEqual(1, shown.Lines.Count);
+            Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type);
+            Assert.AreEqual(BenignLobbyLogFilter.VivoxNotConfiguredLine, shown.Lines[0].text);
+            Assert.AreEqual(0, shown.Exceptions.Count);
+        }
+
+        [Test]
+        public void LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere()
+        {
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            // Negative controls: a set server with an empty domain, another Vivox error, the same words from our code.
+            filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Vivox]",
+                "System.ArgumentException: 'domain' is null or empty\r\nParameter name: domain");
+            filter.LogFormat(UnityEngine.LogType.Error, null, "{0}: {1}", "[Vivox]", "LoginAsync: request failed");
+            filter.LogFormat(UnityEngine.LogType.Error, null, "{0}",
+                "[Ours] System.ArgumentException: 'server' is null or empty");
+
+            Assert.AreEqual(3, shown.Lines.Count);
+            Assert.AreEqual(UnityEngine.LogType.Exception, shown.Lines[0].type);
+            Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[1].type);
+            Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[2].type);
+        }
 #endif
 
         [Test]
