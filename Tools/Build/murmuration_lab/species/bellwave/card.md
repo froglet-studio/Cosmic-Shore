@@ -1,0 +1,7 @@
+# bellwave
+*Flavor:* "Touch one edge and a dark ripple rings through the whole flock like a struck bell."
+**Rule (new vs boids):** excitable-medium startle. A hook-level striker fires every 120 steps; birds within startle_r of it "fire" a sharp turn (w_turn, along an event-wide axis perpendicular to the flock heading, away from the striker) for fire_len steps, then go refractory. Any ready bird whose k neighbours have >= thr firing gets primed and fires after `latency` steps, so the turn travels hop by hop. Colour = smoothed per-bird turn rate (pale gold = calm, deep violet = turning), drawn per frame by a local renderer.
+**Target signature / score:** reach * corr(onset time, distance from the first birds to fire) * (0.5 + polarization) * min(events, 3)/3.
+**Measured (10-sim search, best 0.76, default 0.26):** 4 events, mean reach 71% of birds, onset/distance corr 0.88 (a real travelling front), wave speed ~2.3 units/time (similar to bird speed, so visible), polarization 0.71.
+**Honest notes:** YES for the wave mechanism: the front propagates outward from the strike point and shows as a dark band. Some side clumps lose kNN contact with the main cloud and are not reached. The turn is applied as a force, so very fast fronts look smeared.
+**Unity port:** a per-boid state machine (Ready/Primed/Firing/Refractory) plus a neighbour-count threshold; `startleRadius`, `propagationThreshold`=thr, `latencyFrames`, `turnStrength`, `refractoryFrames`. Drive the material colour from angular velocity.

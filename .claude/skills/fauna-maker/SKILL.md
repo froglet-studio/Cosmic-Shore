@@ -145,6 +145,11 @@ python3 Tools/Build/fauna_kit/elements.py --silhouette <name>     # its first li
 If the base body is under the bar, change its OUTLINE now (wider, longer, limbs opened out, a different plan); the
 forms in step 6.5 cannot rescue a base that is too like another body.
 
+**Making several creatures at once?** Each check above compares your body only with what was on disk when it ran. After
+the batch, run `python3 Tools/Build/fauna_kit/silhouette.py` (9 s, every body against every body) and reshape the
+closest pairs BEFORE writing forms: forty bodies made in parallel all passed alone and stood 0.25 apart together
+(`FAUNA_LAB.md` round 14, labmaker L-STU-203).
+
 ## Step 6. Put it in the lab
 
 1. Add the name to `NEW_SPECIES` in `Tools/Build/fauna_kit/lab_export.py`.

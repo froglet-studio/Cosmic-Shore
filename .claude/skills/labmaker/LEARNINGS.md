@@ -2103,3 +2103,18 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Do instead: when a control scheme shares a hand between two inputs (a face button and a stick, a trigger and a bumper), write the conflict into the AI's INPUTS, not into the model, and give the cost its own dial with 0 as the control. Otherwise the scorecard rates the scheme as if the player had a third thumb.
 - Evidence: `PumpRiderLab.html` `aiInput` (`thumbUntil`), `simStep` (`mix`); `PUMP_RIDER_LAB.md` round 2.
 - Promoted: no
+
+### L-STU-202 — A body sheet that draws only membranes hides a wire creature; and parallel creature branches pick the same animal names
+- Lab: Fauna Possession Lab round 12 (`Docs/Studios/FaunaLab.html`) · Branch: `claude/murmuration-flyer-fauna` · Date: 2026-12-06
+- What happened: 24 flyer bodies were made by parallel sessions. `fauna.py sheet` draws membranes and prisms only, so wire-heavy bodies (a heron's S-neck and legs, a hummingbird's bill, a swift's barbs) showed as a pair of wings or nothing, and sessions judged "reads as the animal" from the wrong picture. Separately, two unmerged branches written the same day both added `starling`, `bat`, `heron`, `kestrel` and `moth` specs: an add/add conflict for whichever merged second. And `--silhouette` measured against a stale spec when a file was rewritten within the same second (`specs/__pycache__`).
+- Do instead: judge a body from `elements.py --sheet` (it draws the wire), and run the full `elements.py --silhouette <name>` on every body before export (half the batch had only run one form, and 9 of 24 were under the bar). Before naming a species, list the specs on every in-flight fauna branch (`git ls-tree origin/<branch> Tools/Build/fauna_kit/specs/`) and pick a name none uses. Clear `specs/__pycache__` before a measurement you will quote. Add a batch of species as its own tuple appended to `NEW_SPECIES`, so other branches editing that line still merge.
+- Evidence: `lab_export.py` `MURMURATION_FLYERS`; renamed specs `murmur`, `duskbat`, `egret`, `hobby`, `silkmoth`.
+- Promoted: no
+
+### L-STU-203 — Bodies made in parallel must be checked against each other, not only against what existed
+- Lab: Fauna Possession Lab round 14 (`Docs/Studios/FaunaLab.html`) · Branch: `claude/predprey-fauna` · Date: 2026-12-06
+- What happened: forty creatures were made by parallel sessions, each running `elements.py --silhouette` against the bodies on disk when it started. Every one cleared the 0.522 bar. Run together, `silhouette.py` put the closest new pair at 0.25 and flagged nearly all forty against each other.
+- Do instead: when more than one body is made at once, run `python3 Tools/Build/fauna_kit/silhouette.py` (9 s, every body against every body) after the batch and before the forms, and reshape the closest pairs first. A per-creature pass is not a batch pass.
+- Evidence: `FAUNA_LAB.md` round 14; the closest pair went 0.25 -> 0.40 after five reshapes.
+- Promoted: `/fauna-maker` step 5
+
