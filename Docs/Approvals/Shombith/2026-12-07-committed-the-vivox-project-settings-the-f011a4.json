@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-07-committed-the-vivox-project-settings-the-f011a4",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T19:43:53+00:00",
+  "area": "UGS project settings (Vivox)",
+  "summary": "Committed the Vivox project settings the editor pulled (server, domain, issuer; no token key, Test Mode off), README step 2 of switching on faction messages",
+  "why": "Yash said yes on 2026-12-08: the empty file is what made every editor log the 'server' is null or empty exception (E-ca127debd0). Nothing was changed on the dashboard; whether Vivox is enabled per environment there is still yours",
+  "branch": "claude/competent-hopper-601511",
+  "commit": "e5d0db267",
+  "paths": [
+    "ProjectSettings/Packages/com.unity.services.vivox/Settings.json"
+  ]
+}

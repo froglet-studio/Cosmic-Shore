@@ -29843,12 +29843,15 @@ is the Vivox package's own line, logged inside `UnityServices.InitializeAsync` b
 `ProjectSettings/Packages/com.unity.services.vivox/Settings.json` is empty in the repo: step 2 of
 `Tools/UGS/README.md` "Switching on faction messages (Vivox)" was never committed. No call of ours throws, and only the
 Port's faction messages use Vivox. `BenignLobbyLogFilter` (editor and development builds) now shows that one line as one
-warning that says Vivox is not set up and where the steps are. The settings file is not changed here: committing it
-switches faction messages on for everyone, which is Shombith's and Yash's call. Verified: the gates
+warning that says Vivox is not set up and where the steps are. A second commit (Yash's yes, 2026-12-08) fills the
+settings file with the server, domain and issuer the editor pulled (no token key, Test Mode off), so the warning should
+no longer appear on a fresh checkout and faction messages can connect. Verified: the gates
 (`check_console_logging`, `check_conditional_compilation`, `check_agent_first`, approvals). Not run: any compile
 (`unity_refcompile` cannot run on this machine), the EditMode tests, anything in the editor.
 - [ ] Editor compiles with no `error CS`.
 - [ ] EditMode `UgsRequestPolicyTests`: all pass (two new: `LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning`, `LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere`).
 - [ ] On a checkout whose Vivox `Settings.json` is the repo's empty one: enter Play. The console has one yellow "[Vivox] Not set up on this machine..." line and no red "[Vivox]: System.ArgumentException: 'server' is null or empty". Sign-in and the menu work as before.
 - [ ] Same checkout: open the Port's FACTION MESSAGES tab. It shows the offline line as before and no new red error.
-- [ ] On a checkout whose Vivox settings are filled in (Project Settings > Services > Vivox shows the credentials): enter Play. Neither line appears.
+- [ ] On this branch as it is (settings filled in): enter Play. Neither the red exception nor the yellow "[Vivox] Not set up" line appears. Project Settings > Services > Vivox shows the project linked and Test Mode off.
+- [ ] Same: open the Port's FACTION MESSAGES tab while signed in. It connects, or says offline with one "[FactionChat] Vivox could not be reached" warning if Vivox is not enabled for this UGS environment in the dashboard (then that is the remaining step, `Tools/UGS/README.md` step 1 or 5).
+- [ ] The three lines above about the empty settings file need `Settings.json` put back to the empty one locally (do not commit that).
