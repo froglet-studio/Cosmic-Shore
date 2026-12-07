@@ -29683,6 +29683,28 @@ Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy
 - [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
 - [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.
 
+## Arcade configure: every shown AI default plays as shown (2026-12-05, claude/configure-shown-defaults-play)
+
+Yash: Add AI showed the new AI on Gold, untouched, but the match flew it on Jade (a 1v1v1 Jade / Gold / Ruby played as
+two Jades and a Ruby). The audit of every value the panel shows found two seats that launched something other than what
+they showed, and made the third single-source:
+- AI difficulty: with one AI picked and set to its own level, every OTHER AI's pedestal named that level while it flew
+  the card's. The lineup now gets each seat's resolved level (`ArcadeSeatTerms.ShownAiDifficulty`).
+- AI pilot: the pedestal showed profile[seat] while the spawner drew a random pilot, and the in-game HUD drew another.
+  Both now seat `SO_AIProfileList.ForSeat(seat)`; the HUD looks the portrait up by the AI's name.
+- AI domain: on the host the placement list reaches the spawner unchanged, so the Gold-to-Jade path was not found by
+  reading. The lineup now draws each AI's team from the same list the launch writes, and Start logs
+  `[ArcadeLaunch] ...` as an error, with both rosters, if the roster moved at Start or the lineup showed a different one.
+Verified: the gates (approvals, check_agent_first on the changed files, check_console_logging). Not run: any compile in
+Unity or the EditMode tests (`ConfigureShownDefaultsTests`), nor anything in the editor.
+- [ ] Yash's 1v1v1: Slingshot (or any card with three teams), you on Jade. Add AI twice WITHOUT touching their teams; note what each pedestal shows (e.g. Ruby, Gold). Start: each AI flies the team its pedestal showed (scoreboard colours, vessel colour). No `[ArcadeLaunch]` error in the console.
+- [ ] Repeat the 1v1v1 five times from a fresh card, from HOME and from a re-opened card. Any `[ArcadeLaunch]` error: send it with the Bug Ledger button (it names both rosters).
+- [ ] Difficulty: a card that offers AI difficulty on Medium, two AIs. Pick AI 1 and set it to Hard; leave AI 2 untouched. With AI 1 still picked, AI 2's pedestal says "Medium AI". Start: AI 1 flies Hard, AI 2 Medium (the AI Diagnose panel, F2, names each AI's level).
+- [ ] Difficulty untouched: open a card, add an AI, Start. The AI flies the level its pedestal named.
+- [ ] Pilot: each AI pedestal's portrait is the portrait that AI wears in the match HUD, and the same pilot's name.
+- [ ] Party host with one guest: add an AI untouched, Start. Both machines see the AI on the team its pedestal showed, at the level shown.
+- [ ] A card that offers no difficulty: pedestals say "AI", the match flies the default level.
+
 ## Recycled prisms take their new size and a new creation time (2026-12-05, claude/vibrant-noether-9orp2z)
 
 Found in Caleb's Dolphin fly test with the F7 Trail section's "own prisms hit" row (branch claude/fervent-pascal-o28ftt,

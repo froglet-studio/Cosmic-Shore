@@ -1167,10 +1167,15 @@ namespace CosmicShore.UI
                 aiStatsList.Add(stats);
             }
 
+            // An AI is named after its pilot (ServerPlayerVesselInitializerWithAI seats SO_AIProfileList.ForSeat), so
+            // its portrait is that pilot's: the one its pedestal showed on the configure panel. A name the list does
+            // not hold (a template-named or Maelstrom-dealt seat) keeps a drawn portrait.
             var picked = aiProfileList.PickRandom(aiStatsList.Count);
-            for (int i = 0; i < aiStatsList.Count && i < picked.Count; i++)
+            for (int i = 0; i < aiStatsList.Count; i++)
             {
-                _assignedAIProfiles[aiStatsList[i].Name] = picked[i];
+                var own = aiProfileList.FindByName(aiStatsList[i].Name);
+                if (own.HasValue) _assignedAIProfiles[aiStatsList[i].Name] = own.Value;
+                else if (i < picked.Count) _assignedAIProfiles[aiStatsList[i].Name] = picked[i];
             }
         }
 
