@@ -25,6 +25,10 @@ namespace CosmicShore.Utility
     /// it throws the same failure to the create or join that asked (B62): ONE warning line each. The
     /// thrown copy is retried by the policy, and a caller that gives up logs its own error.</item>
     /// </list>
+    /// It also reads one line of the Vivox package's: the <see cref="ArgumentException"/>
+    /// "'server' is null or empty" it logs inside <c>UnityServices.InitializeAsync</c> on a machine whose
+    /// Vivox project settings are empty (bug ledger E-ca127debd0). Nothing failed: Vivox is not set up
+    /// there, and only the Port's faction messages use it. Shown as ONE warning that says so.
     ///
     /// The SDK reaches Unity through the <c>LogFormat</c> route
     /// (Debug.LogError / unityLogger.Log(LogType.Exception, e)) - NOT <c>LogException</c> - so we
@@ -46,6 +50,7 @@ namespace CosmicShore.Utility
             "(LobbyChannel.ProcessEvent). The SDK dropped that one event; the next lobby read brings the lobby " +
             "up to date. No request of ours was refused.";
 
+<<<<<<< HEAD
         /// <summary>The line shown for the SDK's own re-read of a lobby that no longer exists (B62).</summary>
         internal const string SdkRereadLobbyGoneLine =
             "[Lobby SDK] The SDK's own lobby re-read after a change event found the lobby gone (HTTP 404, " +
@@ -56,6 +61,24 @@ namespace CosmicShore.Utility
         internal const string SdkEventsSubscribeFailedPrefix =
             "[Lobby SDK] A lobby's events subscription failed; the create or join that asked for it gets " +
             "the same failure and is retried. The SDK said: ";
+=======
+        /// <summary>The line shown in place of the Vivox package's "'server' is null or empty" exception.</summary>
+        internal const string VivoxNotConfiguredLine =
+            "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, " +
+            "so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: " +
+            "Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".";
+
+        /// <summary>
+        /// True for the one line the Vivox package logs when its project settings are empty
+        /// (<c>VivoxServiceInternal</c>'s constructor, under the package's "[Vivox]" tag). An empty domain or
+        /// issuer beside a set server is a real misconfiguration and is not matched.
+        /// </summary>
+        internal static bool IsVivoxNotConfigured(string rendered) =>
+            rendered != null
+            && rendered.StartsWith("[Vivox]", StringComparison.Ordinal)
+            && rendered.Contains("ArgumentException")
+            && rendered.Contains("'server' is null or empty");
+>>>>>>> origin/bleeding-edge
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -112,6 +135,7 @@ namespace CosmicShore.Utility
                         ReportSdkRereadRateLimited(context);
                         return;
                     }
+<<<<<<< HEAD
                     // B62. Rendered once: both rules read the same text.
                     string rendered = Render(format, args);
                     if (IsSdkRereadLobbyGone(rendered, args))
@@ -122,6 +146,11 @@ namespace CosmicShore.Utility
                     if (UgsRequestPolicy.IsSdkLobbyEventsSubscribeFailedLine(rendered))
                     {
                         _inner.LogFormat(LogType.Warning, context, "{0}", SdkEventsSubscribeFailedPrefix + rendered);
+=======
+                    if (IsVivoxNotConfigured(Render(format, args)))
+                    {
+                        _inner.LogFormat(LogType.Warning, context, "{0}", VivoxNotConfiguredLine);
+>>>>>>> origin/bleeding-edge
                         return;
                     }
                 }
