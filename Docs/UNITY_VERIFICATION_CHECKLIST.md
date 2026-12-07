@@ -29695,3 +29695,15 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+
+## A Fulmen strike tells guests its domain (2026-12-07, claude/fulmen-strike-domain-1207)
+
+Bug Ledger E-6e925c3b8b came back on 2026-12-05 through a new path: a guest still loading a Fulmen match got the server's
+strike before the collector's pilot was paired there, `FulmenNetSync.ApplyStrike` read the domain from the hull, logged
+"No Player found to get domain!" and burned as Jade. `StrikeMsg` now carries the igniter's domain from the server, and
+the igniter's name is read only from a paired pilot. `NetworkConfig.ProtocolVersion` 43 -> 44 (the message grew a byte):
+a build on 43 and a build on 44 no longer meet. Verified: Roslyn compile of Assembly-CSharp against B:'s references
+(0 errors), the console-logging and conditional-compilation gates. Not run: the EditMode tests, any play in the editor.
+- [ ] EditMode `NetworkVesselImpactorRpcTests` and `NetProtocolTests`: all pass.
+- [ ] Two machines (or MPPM), Fulmen, the guest joins while the host is already collecting crystals: when the host's bolt strikes, the guest's console has no "No Player found to get domain!", and the guest sees the same prisms burn as the host (the host's own-domain prisms stay).
+- [ ] Both machines on this build: a party join still works (protocol 44 on both).
