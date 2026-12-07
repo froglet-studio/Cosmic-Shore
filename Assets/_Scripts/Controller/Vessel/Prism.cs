@@ -305,6 +305,7 @@ namespace CosmicShore.Gameplay
         /// is why scale alone can never prove a prism is on screen.
         /// </summary>
         public bool IsCreationComplete { get; private set; }
+        bool _parkedDead; // dead and deactivated (OnDisable re-armed it for its pool); Restore blooms it back
 
         /// <summary>Hook for a one-shot creation stamp that needs the FINAL transform and a
         /// live companion entity. Called once from the creation coroutine's completion, right
@@ -958,6 +959,10 @@ namespace CosmicShore.Gameplay
             PaintedPrey.Forget(this);  // nor a prior life's paint (every creature preferred it)
 
             PlayerName = playerName;
+            // The start of THIS life (it was stamped once, in Awake: the self-trail grace and every per-life ledger
+            // read a reused prism's first life). PrismPoolReuseTests.
+            if (prismProperties != null) prismProperties.TimeCreated = Time.time;
+            _parkedDead = false;
             blockCollider.enabled = false;
             SetRenderVisible(false);
             IsCreationComplete = false; // this life is invisible until CreateBlockCoroutine finishes
@@ -2311,6 +2316,7 @@ namespace CosmicShore.Gameplay
                 // SetupDestruction turned the scale animator off; a restored prism grows again
                 // like any live one (an Urchin's ride restores then grows) and blooms back in
                 // from zero on the clock at the size it died at (Docs/PRISM_ANIMATION.md §3.3).
+                if (_parkedDead) { _parkedDead = false; IsCreationComplete = true; scaleAnimator?.BeginGrowthAnimation(resetToZero: true); }
                 if (scaleAnimator) scaleAnimator.RearmAfterRestore();
 
                 // Restored mass weighs again — re-seed the cache (destroyed=false now).
@@ -2381,6 +2387,17 @@ namespace CosmicShore.Gameplay
             // batch flush applies it this frame at LateUpdate, before rendering.
             if (PrismRenderService.IsHandleUsable(in RenderHandle))
                 PrismRenderService.QueueVisible(in RenderHandle, false);
+
+            // A DEAD prism going back to its pool (every path ends in SetActive(false)) is re-armed BEFORE its next
+            // owner states its size ahead of Initialize: SetTargetScale is a no-op on the animator SetupDestruction
+            // switched off, so a recycled prism came back at the size it died at (a Dolphin flying straight laid 55 u
+            // drift bars; PrismPoolReuseTests). Creation goes back to incomplete so the next life blooms as a fresh one.
+            if (destroyed)
+            {
+                _parkedDead = true;
+                IsCreationComplete = false;
+                scaleAnimator?.RearmForPoolReuse();
+            }
         }
 
         private void OnDestroy()

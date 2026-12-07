@@ -120,6 +120,24 @@ namespace CosmicShore.ScriptableObjects
                  "1 + this x the drift / 90 deg. 0 = not at all.")]
         [SerializeField, Range(0f, 6f)] float swingHoldGain = 3f;
 
+        [Header("Lone turn and paired warp (Yash, 2026-12-05)")]
+        [Tooltip("ONE trigger (no partner inside pairWindowSeconds) lays ONE hole this far ahead of the hull, world units, " +
+                 "laid at once. You curl round it and come out TURNED: a gravity-assist turn, not a straight boost. The pair's " +
+                 "holes use swingAhead / swingSide.")]
+        [SerializeField, Range(0f, 300f)] float loneAhead = 100f;
+
+        [Tooltip("How far to the pressed side the lone hole is laid, world units: the radius of the turn round it.")]
+        [SerializeField, Range(5f, 150f)] float loneSide = 20f;
+
+        [Tooltip("THE PAIR: the second trigger pressed within this many seconds of the first (the first still held) turns the " +
+                 "first trigger's lone hole into the pair: both holes are laid swingAhead ahead and swingSide aside, and you " +
+                 "shoot straight between them, the warp. Later, it is a lone hole or a stroke. 0 = no pair from a press.")]
+        [SerializeField, Range(0f, 1f)] float pairWindowSeconds = 0.1f;
+
+        [Tooltip("SPAWN RATE: the least time between two holes, seconds. CHARGE shortens it (a faster spawn rate): this at rest, " +
+                 "Max at Charge level 10. A press inside it lays nothing. The pair's second hole never waits.")]
+        [SerializeField] ElementalFloat swingLayCooldown = ElementalFloat.Multiplier(0.3f, 0.1f, Element.Charge, 0.05f);
+
         [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
         [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
                  "orbitSpeedBonus, × the share of their pull that cancels (0.25 = 25% more through the exact middle).")]
@@ -210,6 +228,23 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The least share of the stick's turn rate steerSteadiness can leave, however fast you fly.")]
         [SerializeField, Range(0.1f, 1f)] float steerFloor = 0.3f;
 
+        [Header("Aim help (Yash, 2026-12-05) - a person's thumb only")]
+        [Tooltip("Flick turn: a fast thumb turns up to this many times the stick's plain rate (\"swifting my thumbstick ... " +
+                 "should rotate more\"); a slow, steady thumb turns at the plain rate, so a small correction stays small. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float flickTurnMax = 2f;
+
+        [Tooltip("The thumb speed, in stick travel a second (both sticks, full side to centre is 1), that earns all of " +
+                 "flickTurnMax. Smoothstep below it.")]
+        [SerializeField, Range(0.5f, 20f)] float flickTravelRate = 5f;
+
+        [Tooltip("Seconds the thumb's speed is eased over, so one jittery frame is not a flick.")]
+        [SerializeField, Range(0.02f, 1f)] float flickEaseSeconds = 0.15f;
+
+        [Tooltip("While a hole swings you the sticks turn this many times as fast (\"harder to aim ... pitch up and pitch " +
+                 "down\"): lift the swing above or below its plane and aim the exit arrow. The trigger still sets how far the hole " +
+                 "turns you, up to 180 degrees. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float swingSteerGain = 2f;
+
         [Header("Autopilot swing")]
         [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
                  "turn. 0 disables the AI swing.")]
@@ -242,6 +277,12 @@ namespace CosmicShore.ScriptableObjects
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
         public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
         public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
+        public float LoneAhead => Mathf.Clamp(loneAhead, 0f, 300f);
+        public float LoneSide => Mathf.Clamp(loneSide, 5f, 150f);
+        public float PairWindowSeconds => Mathf.Clamp01(pairWindowSeconds);
+        public ElementalFloat SwingLayCooldown => swingLayCooldown;
+        /// <summary>The least time between two holes now (Charge's replicated level, so every peer agrees), seconds.</summary>
+        public float LayCooldownSeconds(IVesselStatus status) => Mathf.Max(0f, swingLayCooldown.EvaluateReplicated(status));
         public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
         public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
         public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);
@@ -285,6 +326,10 @@ namespace CosmicShore.ScriptableObjects
         public float MomentumSeconds => Mathf.Clamp(momentumSeconds, 0f, 10f);
         public float SteerSteadiness => Mathf.Clamp(steerSteadiness, 0f, 2f);
         public float SteerFloor => Mathf.Clamp(steerFloor, 0.1f, 1f);
+        public float FlickTurnMax => Mathf.Clamp(flickTurnMax, 1f, 4f);
+        public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
+        public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
+        public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);

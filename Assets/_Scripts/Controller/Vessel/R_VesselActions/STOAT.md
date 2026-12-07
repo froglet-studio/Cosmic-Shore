@@ -43,12 +43,12 @@ the only speed past cruise. The black hole itself — the pull on prisms, the le
 
 | Input | What happens |
 |---|---|
-| **LT press** (`InputEvents.LeftStickAction`, 2) | a small black hole is laid `swingAhead` 150 u ahead and `swingSide` 75 u to the LEFT of where the hull is at the press, and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
+| **LT press** (`InputEvents.LeftStickAction`, 2) | a LONE black hole is laid at once `loneAhead` 100 u ahead and `loneSide` 20 u to the LEFT of where the hull is at the press (Yash, 2026-12-05: a TURN hole, see "Lone turn, paired warp" below), and stays up while LT is held; RT's hole is left alone; if the hull was holding still (X) the stance ENDS — a swing is a launch |
 | fly past it | within `swingReach` (100 u × Space) and once the hole is level with you (90° off the nose), it swings your heading toward itself (ω = v / d, ≤ 180°/s: a circle round the hole, eased in and out, see "The smooth feel" below) until you have turned the angle LT's squeeze asks (a touch 15° .. half way 97.5° .. all the way 180°, read every frame), then lets you go on that heading, keeping the swing's warp as momentum |
 | **LT release** | while it swings you: let go at once; otherwise the hole collapses `swingReleaseSeconds` 0.35 s later (held, it stays until passed or `swingSeconds` 4 s) |
 | **RT** (`RightStickAction`, 1) | the mirror: its own hole, on the right |
 | **the other trigger, mid-swing** | a SWIMMING STROKE (below): the new hole is the swinging one mirrored across your up-forward plane, a little forward, at the same distance |
-| **LT + RT** | two holes, each laid where the hull is when ITS trigger is pressed (nothing lines the second up with the first). Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The TRIGGERS lean it: squeezed within `pairTriggerMargin` 0.2 of each other they count as even; squeeze one harder and space bends its way, the softer trigger's hole dampening the bend by the difference (`PairLean`). The stick only flies the hull here |
+| **LT + RT within `pairWindowSeconds` 0.1 s** | THE PAIR: the second press moves the first trigger's lone hole and lays both `swingAhead` 120 u ahead and `swingSide` 60 u aside of where the hull is then. Fly between them: each pulls the nose its own way, so through the middle they cancel — no turn, the flight clock `pairSpeedBonus` 25% higher in the pass, and a throw `pairFlingShare` 30% faster than a single swing's. About the middle the pass flies STRAIGHT (`pairStraighten`): within about 12 u of the middle of a 70 u gap it bends under 3°, and a hole laid a moment late barely skews it. Close by one hole its bend comes back. The TRIGGERS lean it: squeezed within `pairTriggerMargin` 0.2 of each other they count as even; squeeze one harder and space bends its way, the softer trigger's hole dampening the bend by the difference (`PairLean`). The stick only flies the hull here |
 | **X** (`Button1Action`, 6) | `StoatHoldAction` — `ToggleTranslationModeActionSO` in **Sparrow** mode: stop translating and stop laying prisms; press again to move |
 
 **Swimming strokes** (Yash, 2026-12-04: "swim into the space time by spawning left right left right ... like swimming
@@ -65,6 +65,38 @@ press, because "within reach" is tracked on every peer. What happens to the old 
   Letting go of one trigger while the other swings you collapses only that hole, with no throw, and a stroke's old hole
   left 2 × its reach behind collapses alone (`StrokeDropsFar`).
 The rules touch only stroke holes: an ordinary pair laid ahead flies exactly as before.
+
+**Lone turn, paired warp** (Yash, 2026-12-05: "if only LT / RT is pressed, then we create 1 black hole only and positioned
+little closer to the ship ... to actually turn the vessel"; "Slingshot straight should be performed by LT and RT pressed
+together"). One trigger lays ONE hole at once, `loneAhead` 100 u ahead and `loneSide` 20 u to its side: you curl round it
+and come out turned by what the squeeze asks. The other trigger pressed within `pairWindowSeconds` 0.1 s, the first still
+held (`StoatSlingMath.PairPress`), makes THE PAIR: the lone hole is MOVED (not collapsed, so no Charge ripple) and both are
+laid `swingAhead` / `swingSide` from the hull's pose at the second press, for the straight warp between them. Later, the
+other trigger is a lone hole or a stroke as before. The SPAWN RATE is Charge's (`swingLayCooldown`, `LayReady`): a hole
+waits 0.3 s after the last at rest, 0.1 s at Charge 10 (floored 0.05 s); the pair's second hole never waits. The pilot's
+reticle draws the pair as ONE lattice: the first hole's lattice eases over `pairMergeSeconds` 0.4 s
+(`StoatSwingReticleConfig`) into one centred between the holes and pinched by both (`StoatSwingReticle.MergedLattice`).
+Every peer decides lone / pair / stroke / cooldown from the replicated presses, so a press whose timing lands on a
+window's edge can differ between machines (untested in multiplayer). Designed and played first on the artifact
+https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj (Yash set 100 / 20, 0.1 s and Both pull there).
+
+**Slower, and easier to aim** (Yash, 2026-12-05: "reduce the overall speed of the vessel by 20% ... normal speed 20%
+reduce, boost speed is 20% reduce"; "swifting my thumbstick ... should rotate more ... moving my thumbstick slowly ...
+slow down its rotation"; "it's harder to aim if I wanna ... pitch up and pitch down"; "I don't want to lose my freedom of
+180-degree turns"). Three changes, played first on the artifact https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj:
+- **Every speed 20 % slower.** Stoat.prefab's `DefaultThrottleScaler` is 48 (60 before). The warp, the pair's bonus and the
+  kicks are all multiples of the engine's speed, and the swing turns you at v / d, so the one cruise carries every speed
+  with it, and the swing's curve keeps its shape. The lope (`StoatAnimation.cruiseSpeed`) reads 48 too. The Slingshot
+  course stays cut for 60 (`SlingshotCourse.StoatThrottleScaler`): a slower hull turns tighter, so every corner stays flyable.
+- **Flick turn.** How fast the thumbs MOVE (`StickTravel` on the eased sticks, eased over `flickEaseSeconds` 0.15 s) raises
+  the stick's turn up to `flickTurnMax` 2 × at `flickTravelRate` 5 travel a second (smoothstep below; `AimGain`). A slow,
+  steady thumb turns at the plain rate, so a small correction stays small.
+- **Swing steer, and the arrow follows the sticks.** While a hole swings you the sticks turn `swingSteerGain` 2 × as fast,
+  so you can lift the swing out of its plane and aim the exit. The trigger still sets how far the hole turns you (up to
+  180°). The reticle's forecast (`PredictSwing` with a steer rate, `StoatSlingExecutor.StickSteerRate`) flies the sticks as
+  they are held, so the path and the exit arrow move as you steer.
+The gain folds into the one turn writer, the pathfinder's `ExternalTurnRateMultiplier`, after `SteerScale`, and only for a
+person's thumb: an AI's turn is unchanged (its speed is 20 % slower like everyone's).
 
 **The smooth feel** (Yash, 2026-12-04: "gradual slurping ... buttery"). The hull's turn rate is no longer the holes' rate
 applied at once: it eases toward it (`EaseTurn`, exponential with `swingEaseSeconds` 0.2 s, the same at any frame rate)
@@ -112,14 +144,17 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 |---|---|---|
 | `holdRampSeconds` | **1** | seconds of hold that count as a full squeeze on a device with no analog trigger |
 | `autopilotHold01` | 1 (Slingshot's copy 0.012) | the AI's squeeze (only the optional second push reads it) |
-| `swingAhead` / `swingSide` | 150 / 75 u | where the hole is laid (side 35 u before 2026-12-04) |
+| `loneAhead` / `loneSide` | 100 / 20 u | where ONE trigger's lone turn hole is laid (Yash, 2026-12-05) |
+| `pairWindowSeconds` | 0.1 s | the second trigger inside this (the first still held) makes the pair (Yash, 2026-12-05; 0.5 s on the first page) |
+| `swingLayCooldown` | Charge 0.3 s → 0.1 s at 10, floor 0.05 | CHARGE is the spawn rate: the least time between two holes; the pair's second never waits (Yash, 2026-12-05) |
+| `swingAhead` / `swingSide` | 120 / 60 u | where the PAIR's holes are laid (the only holes laid there since 2026-12-05; 20 % closer on 2026-12-05, Yash: "spawning way far"; 150 / 75 before, side 35 u before 2026-12-04) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
 | `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
 | `swingDegreesPerSecond` | 180°/s | the fastest the swing turns you; holes 75 u out at ~188 u/s turn ~145°/s, under it, so the hole stays the centre with room for the hold (2026-12-04; 360°/s on 2026-12-03, 150°/s before) |
-| `swimRule` | Hand-over | what a swimming stroke's catch does to the old hole: Hand-over collapses it, Both pull keeps it pulling as a pair |
+| `swimRule` | Both pull (2026-12-05; Hand-over before) | what a swimming stroke's catch does to the old hole: Hand-over collapses it, Both pull keeps it pulling as a pair |
 | `swimLeanDegrees` / `swimMirrorReachShare` | 20° / 0.9 | the stroke hole: the mirror leaned this far toward the nose (never past it), no further than this share of the reach |
 | `swingEaseSeconds` | 0.2 s | the turn eases in and out over this (exponential; 0 = the instant turn before 2026-12-04) |
 | `swingHoldGain` | 3 | holds the eased hull on the circle: a hole behind 90° pulls harder, one ahead softer (0.25 × .. 3 ×) |
@@ -134,6 +169,8 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `timeUpgradeChains` | on | TIME 5, Chain (2026-12-04): a swing that starts while the last throw is still fading gets that throw back, holds it through the swing, and throws at the larger of its own throw and the kept one (`StoatSlingMath.ChainFlingClock`); its own throw is read from the pathfinder's `SwingClock`, without the kept speed, so linked swings never stack |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
+| `flickTurnMax` / `flickTravelRate` / `flickEaseSeconds` | 2 / 5 a second / 0.15 s | flick turn: a fast thumb turns up to 2 × the stick's rate, a slow one the plain rate; a person's thumb only (Yash, 2026-12-05) |
+| `swingSteerGain` | 2 | while a hole swings you the sticks turn this many times as fast, to aim the exit (Yash, 2026-12-05) |
 | `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |

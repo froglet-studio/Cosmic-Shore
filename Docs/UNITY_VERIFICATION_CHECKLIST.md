@@ -29704,3 +29704,16 @@ Unity or the EditMode tests (`ConfigureShownDefaultsTests`), nor anything in the
 - [ ] Pilot: each AI pedestal's portrait is the portrait that AI wears in the match HUD, and the same pilot's name.
 - [ ] Party host with one guest: add an AI untouched, Start. Both machines see the AI on the team its pedestal showed, at the level shown.
 - [ ] A card that offers no difficulty: pedestals say "AI", the match flies the default level.
+
+## Recycled prisms take their new size and a new creation time (2026-12-05, claude/vibrant-noether-9orp2z)
+
+Found in Caleb's Dolphin fly test with the F7 Trail section's "own prisms hit" row (branch claude/fervent-pascal-o28ftt,
+Docs/Manta/POLISH.md): a dead prism returned to its pool by `PrismRecycler` came back at the size it died at (a Dolphin
+flying straight laid 55 u drift bars), and its `TimeCreated` was its first life's, so the 1 s self-trail grace never
+covered it and the hull rammed its own fresh lay. `Prism.OnDisable` now re-arms a dead prism's scale animator; `Initialize`
+stamps `TimeCreated` every life. Verified: `unity_refcompile`; Caleb flew the same fix on the trail branch (straight
+trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMode tests.
+- [ ] EditMode `PrismPoolReuseTests`, `PrismRestoreTests`: all pass.
+- [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
+- [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
+- [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.

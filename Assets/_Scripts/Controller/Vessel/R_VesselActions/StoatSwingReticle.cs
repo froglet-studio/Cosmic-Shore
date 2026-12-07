@@ -33,6 +33,8 @@ namespace CosmicShore.Gameplay
             public Vector3 Position;
             /// <summary>The hull's rotation when the hole was laid: the lattice's frame.</summary>
             public Quaternion Laid;
+            /// <summary>One of the pair laid by both triggers together: the two share one lattice.</summary>
+            public bool Pair;
             public StoatSlingMath.SwingPull Pull;
         }
 
@@ -43,6 +45,9 @@ namespace CosmicShore.Gameplay
             public Vector3 Position, Forward, Up;
             /// <summary>The hull's eased turn rate now, axis × degrees a second (the forecast eases on from it).</summary>
             public Vector3 TurnRate;
+            /// <summary>The stick's own turn now in the hull's frame, degrees a second (x pitch, y yaw, z roll): the forecast
+            /// flies the sticks as they are held, so the exit arrow follows them (Yash, 2026-12-05).</summary>
+            public Vector3 SteerRate;
             public float Speed;
             /// <summary>LT's and RT's squeeze now, 0..1 (the live sample, not the hold's peak).</summary>
             public float SqueezeA, SqueezeB;
@@ -96,6 +101,12 @@ namespace CosmicShore.Gameplay
         int _fanSide;
         Color _colour = Color.white;
         bool _hasForecast;
+        // The pair's one lattice (Yash, 2026-12-05): the first hole's lattice as it was, easing into one pinched by both.
+        bool _merging;
+        int _mergeFirst;
+        float _mergeAt;
+        Vector3 _mergeFromPos;
+        Quaternion _mergeFromRot = Quaternion.identity;
 
         public StoatSwingReticle(StoatSwingReticleConfigSO look)
         {
@@ -134,13 +145,15 @@ namespace CosmicShore.Gameplay
                 var hole = i == 0 ? a : b;
                 if (hole.Up && !_holes[i].Up) _upSince[i] = now;
             }
+            StartMerge(a, b, now);
 
             if (a.Up || b.Up)
             {
                 _holes[0] = a;
                 _holes[1] = b;
                 _colour = pilot.Colour;
-                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, a.Position, a.Pull, b.Position, b.Pull,
+                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, a.Position, a.Pull,
+                    b.Position, b.Pull,
                     pilot.SqueezeA, pilot.SqueezeB, pilot.Speed, rules, _look.ForecastStep, _look.ForecastSeconds, _look.TailSeconds,
                     _path, out _forecast);
                 _hasForecast = true;
@@ -209,8 +222,10 @@ namespace CosmicShore.Gameplay
         void Build(in Pilot pilot, in StoatSlingMath.SwingRules rules, float now, bool live)
         {
             _vc = _tc = 0;
-            for (int i = 0; i < 2; i++)
-                if (_holes[i].Up) Lattice(_lattice[i], _holes[i], i == 0 ? _forecast.ClosestA : _forecast.ClosestB);
+            if (_merging) MergedLattice(now);
+            else
+                for (int i = 0; i < 2; i++)
+                    if (_holes[i].Up) Lattice(_lattice[i], _holes[i], i == 0 ? _forecast.ClosestA : _forecast.ClosestB);
             Path();
             if (live) Fan(pilot, rules, now);
             using var _ = s_upload.Auto();
@@ -254,6 +269,79 @@ namespace CosmicShore.Gameplay
                         float near = glow.x + glow.y * Mathf.Exp(-Vector3.Distance(world[sample], closest) / Mathf.Max(1f, glow.z));
                         float alpha = discAlpha * edge * roots[sample] * near;
                         if (s > 0) CachedTube(cache, segment++, prevAlpha, alpha);
+                        prevAlpha = alpha;
+                    }
+                }
+            }
+        }
+
+        // The pair starts (both holes up, both of the pair): remember the first hole's lattice as it was LAST frame (the press
+        // that made the pair also moved that hole), so the one lattice eases out of exactly what the pilot saw.
+        void StartMerge(in Hole a, in Hole b, float now)
+        {
+            bool pair = a.Up && b.Up && a.Pair && b.Pair;
+            if (!pair)
+            {
+                _merging = false;
+                return;
+            }
+            if (_merging) return;
+            _merging = true;
+            _mergeAt = now;
+            _mergeFirst = _holes[0].Up || !_holes[1].Up ? 0 : 1;
+            if (_holes[0].Up && _holes[1].Up) _mergeFirst = _upSince[0] <= _upSince[1] ? 0 : 1;
+            var was = _holes[_mergeFirst];
+            var first = _mergeFirst == 0 ? a : b;
+            _mergeFromPos = was.Up ? was.Position : first.Position;
+            _mergeFromRot = was.Up ? was.Laid : first.Laid;
+        }
+
+        // ONE lattice for the pair. At the start it is the first hole's lattice exactly as it was; over PairMergeSeconds its
+        // centre slides to between the two holes, its frame turns to the second's, it widens by half their gap, the first
+        // hole's pinch follows that hole to where it is now and the second hole's pinch grows in. Built afresh each frame
+        // (the cache is for a still hole): the same samples, tubes and colours as Lattice.
+        void MergedLattice(float now)
+        {
+            var A = _holes[_mergeFirst];
+            var B = _holes[1 - _mergeFirst];
+            float span = Mathf.Max(1e-3f, _look.PairMergeSeconds);
+            float w = _look.PairMergeSeconds <= 0f ? 1f : Smooth01(0f, span, now - _mergeAt);
+            float reach = Mathf.Max(1f, Mathf.Max(A.Pull.Reach, B.Pull.Reach));
+            var centre = Vector3.Lerp(_mergeFromPos, 0.5f * (A.Position + B.Position), w);
+            var rotation = Quaternion.Slerp(_mergeFromRot, B.Laid, w);
+            var pinchA = Vector3.Lerp(_mergeFromPos, A.Position, w);
+            var pinchB = B.Position;
+            float ext = _look.LatticeExtent * reach + w * 0.5f * Vector3.Distance(A.Position, B.Position);
+            float pinch = _look.LatticePinch, pinchReach = _look.LatticePinchReach * reach;
+            int lines = _look.LatticeLines, samples = _look.LatticeSamples;
+            var glow = _look.LatticeGlow;
+            Vector3 closestA = _mergeFirst == 0 ? _forecast.ClosestA : _forecast.ClosestB;
+            Vector3 closestB = _mergeFirst == 0 ? _forecast.ClosestB : _forecast.ClosestA;
+            for (int disc = 0; disc < 2; disc++)
+            {
+                float discAlpha = _alpha * (disc == 0 ? _look.LatticeAlpha.x : _look.LatticeAlpha.y);
+                if (discAlpha <= 0.004f) continue;
+                for (int line = 0; line < lines; line++)
+                for (int way = 0; way < 2; way++)
+                {
+                    Vector3 prev = default;
+                    float prevAlpha = 0f;
+                    for (int s = 0; s <= samples; s++)
+                    {
+                        float u = -ext + 2f * ext * line / (lines - 1), v = -ext + 2f * ext * s / samples;
+                        float x = way == 0 ? u : v, y = way == 0 ? v : u;
+                        var local = disc == 0 ? new Vector3(x, 0f, y) : new Vector3(x, y, 0f);
+                        float r = local.magnitude, edge = Mathf.Max(0f, 1f - (r / ext) * (r / ext));
+                        var flat = centre + rotation * local;
+                        var toA = flat - pinchA;
+                        var toB = flat - pinchB;
+                        var world = flat - toA * (pinch * Mathf.Exp(-toA.magnitude / pinchReach))
+                                         - toB * (w * pinch * Mathf.Exp(-toB.magnitude / pinchReach));
+                        float nearest = Mathf.Min(Vector3.Distance(world, closestA), Vector3.Distance(world, closestB));
+                        float near = glow.x + glow.y * Mathf.Exp(-nearest / Mathf.Max(1f, glow.z));
+                        float alpha = discAlpha * edge * Mathf.Sqrt(edge) * near;
+                        if (s > 0) Tube(prev, world, prevAlpha, alpha, _look.LatticeRadius);
+                        prev = world;
                         prevAlpha = alpha;
                     }
                 }
@@ -427,7 +515,8 @@ namespace CosmicShore.Gameplay
             {
                 float share = Mathf.Clamp01(shares[k]);
                 float squeezeA = _fanSide == 0 ? share : pilot.SqueezeA, squeezeB = _fanSide == 1 ? share : pilot.SqueezeB;
-                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, _holes[0].Position, _holes[0].Pull,
+                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, _holes[0].Position,
+                    _holes[0].Pull,
                     _holes[1].Position, _holes[1].Pull, squeezeA, squeezeB, pilot.Speed, rules, _look.ForecastStep,
                     _look.ForecastSeconds, 0f, _fanPath, out var ray);
                 if (ray.ReleaseIndex < 0) continue;

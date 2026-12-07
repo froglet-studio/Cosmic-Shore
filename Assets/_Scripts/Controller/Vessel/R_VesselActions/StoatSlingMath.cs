@@ -240,6 +240,18 @@ namespace CosmicShore.Gameplay
         public static bool Strokes(bool otherUp, bool otherWasNear, float otherDistance, float otherReach) =>
             otherUp && otherWasNear && otherDistance <= 2f * Mathf.Max(0f, otherReach);
 
+        /// <summary>A press makes the PAIR (Yash, 2026-12-05: "LT and RT pressed together within ... sec"): the other
+        /// trigger's hole is a LONE hole, that trigger is still held, and it was laid at most <paramref name="window"/>
+        /// seconds ago. Then both holes are laid ahead for the straight warp. Every peer decides it from the replicated
+        /// presses.</summary>
+        public static bool PairPress(bool otherUp, bool otherLone, bool otherHeld, float sinceOtherLaid, float window) =>
+            otherUp && otherLone && otherHeld && window > 0f && sinceOtherLaid <= window;
+
+        /// <summary>A new hole may be laid (Yash, 2026-12-05: "a blackhole spawn rate ... controlled by ... charge"): at least
+        /// <paramref name="cooldown"/> seconds since the last hole was laid. The pair's second hole never waits: it is part of
+        /// the same lay.</summary>
+        public static bool LayReady(float sinceLastLay, float cooldown) => sinceLastLay >= Mathf.Max(0f, cooldown);
+
         /// <summary>
         /// Where a stroke's hole is laid (Yash, 2026-12-04: "mirrored from ... the plane of the up axis and the forward axis ...
         /// a little bit forward ... towards the direction of my current forward ... equidistant"): the other hole's offset
@@ -529,7 +541,8 @@ namespace CosmicShore.Gameplay
         /// turn (<see cref="SwingStep"/>), and a hole passed without a swing collapsing. Then
         /// <paramref name="tailSeconds"/> of straight flight on the heading it throws you on. The hull flies at
         /// <paramref name="speed"/> throughout (ω = v / d is in the same speed, so the shape does not depend on it). The
-        /// stick's own steering on top of the swing is not in the forecast. The hull's turn is eased from
+        /// stick's own steering on top of the swing is in the overload that takes a steer rate (the arrow follows the
+        /// sticks, Yash 2026-12-05); this one holds the sticks still. The hull's turn is eased from
         /// <paramref name="turnRate"/> (the executor's eased rate now) as the executor eases it (<see cref="EaseTurn"/>), held on
         /// the circle (<see cref="HoldCircle"/>), and a stroke's catch applies <see cref="SwingRules.Rule"/>; the tail goes on
         /// turning while the eased turn dies away, so <see cref="SwingForecast.ReleaseForward"/> is the heading you end up on.
@@ -537,7 +550,21 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static void PredictSwing(Vector3 position, Vector3 forward, Vector3 up, Vector3 turnRate, Vector3 holeA, SwingPull a,
             Vector3 holeB, SwingPull b, float squeezeA, float squeezeB, float speed, in SwingRules rules, float dt, float seconds,
-            float tailSeconds, Vector3[] points, out SwingForecast forecast)
+            float tailSeconds, Vector3[] points, out SwingForecast forecast) =>
+            PredictSwing(position, forward, up, turnRate, Vector3.zero, holeA, a, holeB, b, squeezeA, squeezeB, speed, rules, dt,
+                seconds, tailSeconds, points, out forecast);
+
+        /// <summary>
+        /// <see cref="PredictSwing(Vector3, Vector3, Vector3, Vector3, Vector3, SwingPull, Vector3, SwingPull, float, float, float, in SwingRules, float, float, float, Vector3[], out SwingForecast)"/>
+        /// with the sticks held as they are now: <paramref name="steerRate"/> is the stick's own turn in the hull's frame,
+        /// degrees a second (x pitch about its right, y yaw about its up, z roll about its nose, the signs
+        /// <c>VesselTransformer</c> turns by), applied every step on top of the swing and through the tail. So the path and the
+        /// exit arrow move as you steer, and you aim the throw by watching them (Yash, 2026-12-05: "aiming with that arrow is
+        /// little more sensitive and fast").
+        /// </summary>
+        public static void PredictSwing(Vector3 position, Vector3 forward, Vector3 up, Vector3 turnRate, Vector3 steerRate,
+            Vector3 holeA, SwingPull a, Vector3 holeB, SwingPull b, float squeezeA, float squeezeB, float speed, in SwingRules rules,
+            float dt, float seconds, float tailSeconds, Vector3[] points, out SwingForecast forecast)
         {
             forecast = new SwingForecast { CatchIndex = -1, ReleaseIndex = -1, ClosestA = holeA, ClosestB = holeB };
             if (points == null || points.Length == 0) return;
@@ -584,6 +611,7 @@ namespace CosmicShore.Gameplay
                                 rules.PresenceReach, step, out _, out _) / step;
                     }
                     Turn(ref rate, target, step, rules.EaseSeconds, ref fwd, ref hullUp);
+                    Steer(steerRate, step, ref fwd, ref hullUp);
                     Passed(ref a, holeA, pos, fwd);
                     Passed(ref b, holeB, pos, fwd);
                     // Nothing left to swing round: the rest is the tail.
@@ -593,6 +621,7 @@ namespace CosmicShore.Gameplay
                 {
                     if ((tail += step) > tailSeconds) break;
                     Turn(ref rate, target, step, rules.EaseSeconds, ref fwd, ref hullUp);   // the eased turn dies away
+                    Steer(steerRate, step, ref fwd, ref hullUp);
                 }
 
                 pos += fwd * (v * step);
@@ -626,6 +655,47 @@ namespace CosmicShore.Gameplay
             var turn = Quaternion.AngleAxis(degrees, rate.normalized);
             fwd = (turn * fwd).normalized;
             hullUp = (turn * hullUp).normalized;
+        }
+
+        // One step of the stick's own turn in the hull's frame (VesselTransformer's Yaw, Pitch, Roll, in that order).
+        static void Steer(Vector3 steerRate, float dt, ref Vector3 fwd, ref Vector3 hullUp)
+        {
+            if (steerRate.sqrMagnitude < 1e-8f) return;
+            if (Mathf.Abs(steerRate.y) > 1e-5f)
+                fwd = (Quaternion.AngleAxis(steerRate.y * dt, hullUp) * fwd).normalized;
+            if (Mathf.Abs(steerRate.x) > 1e-5f)
+            {
+                var pitch = Quaternion.AngleAxis(steerRate.x * dt, Vector3.Cross(hullUp, fwd).normalized);
+                fwd = (pitch * fwd).normalized;
+                hullUp = (pitch * hullUp).normalized;
+            }
+            if (Mathf.Abs(steerRate.z) > 1e-5f)
+                hullUp = (Quaternion.AngleAxis(steerRate.z * dt, fwd) * hullUp).normalized;
+        }
+
+        // ── Aim help (Yash, 2026-12-05) ─────────────────────────────────────
+
+        /// <summary>How far the thumbs moved this frame, in stick travel a second (both sticks, each 0..1 a side).</summary>
+        public static float StickTravel(Vector2 left, Vector2 right, Vector2 prevLeft, Vector2 prevRight, float dt) =>
+            dt > 1e-6f ? ((left - prevLeft).magnitude + (right - prevRight).magnitude) / dt : 0f;
+
+        /// <summary>The flick: <see cref="StickTravel"/> eased over <paramref name="easeSeconds"/>, so one jittery frame is not a
+        /// flick and a quick flick is still felt.</summary>
+        public static float EaseFlick(float flick, float travel, float dt, float easeSeconds) =>
+            Mathf.Lerp(flick, Mathf.Max(0f, travel), 1f - Mathf.Exp(-Mathf.Max(0f, dt) / Mathf.Max(1e-3f, easeSeconds)));
+
+        /// <summary>
+        /// The stick's turn gain (Yash, 2026-12-05: "swifting my thumbstick ... should rotate more ... moving my thumbstick
+        /// slowly ... slow down its rotation"; "harder to aim ... pitch up and pitch down"). A still or slow thumb turns at the
+        /// plain rate; a fast one up to <paramref name="flickMax"/> × at <paramref name="flickRate"/> travel a second (smoothstep
+        /// between). While a hole swings you the whole gain is <paramref name="swingSteer"/> × more, so the sticks can lift the
+        /// swing out of its plane and aim the exit; the trigger still sets how far the hole turns you (up to 180°).
+        /// </summary>
+        public static float AimGain(float flick, float flickMax, float flickRate, bool swinging, float swingSteer)
+        {
+            float t = flickRate > 1e-4f ? Mathf.Clamp01(flick / flickRate) : 1f;
+            float gain = 1f + (Mathf.Max(1f, flickMax) - 1f) * t * t * (3f - 2f * t);
+            return gain * (swinging ? Mathf.Max(1f, swingSteer) : 1f);
         }
 
         // A stroke caught: the other hole's part under the rule (StoatSlingExecutor.StepSwing's).
