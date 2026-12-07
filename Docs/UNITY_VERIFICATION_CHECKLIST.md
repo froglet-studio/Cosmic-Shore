@@ -29835,3 +29835,20 @@ builds on different protocol numbers no longer meet. Verified: Roslyn compile of
 - [ ] EditMode `NetworkVesselImpactorRpcTests` and `NetProtocolTests`: all pass.
 - [ ] Two machines (or MPPM), Fulmen, the guest joins while the host is already collecting crystals: when the host's bolt strikes, the guest's console has no "No Player found to get domain!", and the guest sees the same prisms burn as the host (the host's own-domain prisms stay).
 - [ ] Both machines on this build: a party join still works (protocol 46 on both).
+
+## Vivox not set up shows one warning, not an exception (2026-12-08, claude/competent-hopper-601511)
+
+Bug Ledger E-ca127debd0 ("[Vivox]: System.ArgumentException: 'server' is null or empty", five editors since 2026-10-28)
+is the Vivox package's own line, logged inside `UnityServices.InitializeAsync` because
+`ProjectSettings/Packages/com.unity.services.vivox/Settings.json` is empty in the repo: step 2 of
+`Tools/UGS/README.md` "Switching on faction messages (Vivox)" was never committed. No call of ours throws, and only the
+Port's faction messages use Vivox. `BenignLobbyLogFilter` (editor and development builds) now shows that one line as one
+warning that says Vivox is not set up and where the steps are. The settings file is not changed here: committing it
+switches faction messages on for everyone, which is Shombith's and Yash's call. Verified: the gates
+(`check_console_logging`, `check_conditional_compilation`, `check_agent_first`, approvals). Not run: any compile
+(`unity_refcompile` cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] EditMode `UgsRequestPolicyTests`: all pass (two new: `LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning`, `LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere`).
+- [ ] On a checkout whose Vivox `Settings.json` is the repo's empty one: enter Play. The console has one yellow "[Vivox] Not set up on this machine..." line and no red "[Vivox]: System.ArgumentException: 'server' is null or empty". Sign-in and the menu work as before.
+- [ ] Same checkout: open the Port's FACTION MESSAGES tab. It shows the offline line as before and no new red error.
+- [ ] On a checkout whose Vivox settings are filled in (Project Settings > Services > Vivox shows the credentials): enter Play. Neither line appears.
