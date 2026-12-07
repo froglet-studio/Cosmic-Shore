@@ -1,0 +1,210 @@
+{
+    "schemaVersion": 1,
+    "reportId": "58b85b98d09a",
+    "timestamp": "2026-12-07T21:47:34.1130178Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "voyages",
+    "gitCommitHash": "0f4dbb3775",
+    "trigger": "Return to menu — Voyage → Menu_Main",
+    "loadKind": "menuReturn",
+    "completionReason": "Aborted: play session ended",
+    "interrupted": false,
+    "sceneFrom": "Voyage",
+    "sceneTo": "Voyage",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Local",
+    "connectedClients": 0,
+    "totalMs": 18941.205078125,
+    "visualReadyMs": -1.0,
+    "waitMs": 18522.142578125,
+    "humanWaitMs": 0.0,
+    "workMs": 419.0625,
+    "unattributedMs": 419.0626525878906,
+    "framesDuringLoad": 2,
+    "avgFpsDuringLoad": 0.10558990389108658,
+    "worstFrameMs": 19265.9921875,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 419.0567932128906,
+            "endMs": 18658.875,
+            "durationMs": 18239.818359375,
+            "exclusiveMs": 18239.818359375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 18658.87890625,
+            "endMs": 18659.421875,
+            "durationMs": 0.54296875,
+            "exclusiveMs": 0.54296875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 18659.423828125,
+            "endMs": 18941.205078125,
+            "durationMs": 281.78125,
+            "exclusiveMs": 281.78125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 18522.142578125,
+            "percent": 97.78755950927735,
+            "spanCount": 3,
+            "waitMs": 18522.142578125
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 419.0626525878906,
+            "percent": 2.2124392986297609,
+            "spanCount": 0,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 18239.818359375,
+            "exclusiveMs": 18239.818359375,
+            "maxSingleMs": 18239.818359375,
+            "isWait": true
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 281.78125,
+            "exclusiveMs": 281.78125,
+            "maxSingleMs": 281.78125,
+            "isWait": true
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.54296875,
+            "exclusiveMs": 0.54296875,
+            "maxSingleMs": 0.54296875,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 18660.8984375,
+            "durationMs": 19265.9921875,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        },
+        {
+            "atMs": 443.1957092285156,
+            "durationMs": 6300.41552734375,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Return to menu — Voyage → Menu_Main"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Active prisms when load ended",
+            "value": 68574
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 23,
+            "totalMs": 2.05679988861084,
+            "maxSingleMs": 0.302700012922287
+        }
+    ],
+    "errors": [
+        {
+            "timeSeconds": 18.819822311401368,
+            "type": "Exception",
+            "message": "[ServicesCore]: System.OperationCanceledException: The operation was canceled.\r\n  at System.Threading.CancellationToken.ThrowOperationCanceledException () [0x00010] in <41d29b352f6a475ab1bf7c6628b82790>:0 \r\n  at System.T…"
+        }
+    ],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "18.5s (98%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "single-dominator",
+            "severity": 1,
+            "title": "One cost dominates this load",
+            "finding": "\"SceneLoader splash cover before load (0.1s)\" alone is 96% of the load (18.2s).",
+            "fixAdvice": "See the hot-path breakdown for its per-stage costs. Cut its workload (content/intensity tuning), pool or pre-instantiate its prefabs, or spread the work across frames.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 19.3s during \"SceneLoader splash cover before load (0.1s)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "errors-during-load",
+            "severity": 1,
+            "title": "Errors fired during the load",
+            "finding": "1 error(s)/exception(s) during load — failures often add retry waits.",
+            "fixAdvice": "Fix the errors first; they may be the hidden cause of the slow path.",
+            "matchedMarker": ""
+        }
+    ]
+}
