@@ -30055,3 +30055,15 @@ headless (four Meerkat AIs 2v2). Changed: `SentrySettingsSO` (`aiHeartAimRadius`
 - [ ] Same at I1 (three sentinels each): the judge had one of two Legendary matches end, at 177 s.
 - [ ] One Easy seat against one Legendary: the Legendary side scores clearly more (judge: about 0.25 against 4.7 zaps a seat a minute).
 - [ ] A person plays one match against Legendary wardens: is 40 zaps too long (the judge's Legendary mirrors took 102-212 s; SENTRY.md proposes about 24)?
+
+## Hangar level adoption cannot loop: no stack overflow on the arcade cards (2026-12-08, claude/hangar-level-adoption-loop-1208)
+
+`HangarUpgradeStore.GetLevel` compared the raw legacy device level with the profile's but wrote it back capped at 5, so
+a device level above 5 was adopted on every read; each adoption raised `OnProfileChanged`, the arcade cards redrew and
+read again: StackOverflowException (Bug Ledger E-7ce2c75c91, then E-a42cb07a70 and E-b208cbd1a4 on 2026-12-07,
+Shombith's editor). The device level is now capped before the comparison. The same fix was made on `Ys-bleeding-edge`
+on 2026-12-04 (255d91a65d) and never reached `bleeding-edge`; this brings it over. Verified: Roslyn compile of
+Assembly-CSharp against B:'s references: no error in the changed file (3 errors elsewhere come from that copy's older
+Data assembly, which lacks the new Undermine enum members). Not run: the EditMode tests, anything in the editor.
+- [ ] On a machine that showed the overflow (a legacy `hangar.upgrade.*` level above 5 on the device): open Menu_Main, open the Arcade grid and the Hangar. No StackOverflowException; the flowers show level 5.
+- [ ] Buy a Hangar upgrade on a fresh profile: the level goes up by one, the arcade card's flower gains a petal, and the level is still there after a restart.
