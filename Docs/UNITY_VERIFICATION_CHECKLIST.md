@@ -65,6 +65,92 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 UGS HTTP errors in the Bug Ledger: five are the editor's own account calls, one was a missing deploy (`claude/exciting-raman-800206`, 2026-12-08, Yash) — NO GAME CODE CHANGED, READ FROM THE LEDGER AND THE SDK SOURCE, NOT PLAYED
+
+**What was found.** No call of ours is wrong, early or unguarded in any of the six, so nothing in game code changed.
+
+| Issue | Thrown by | Verdict |
+|---|---|---|
+| E-ae8d2e4fa2, E-33876f4909 `403 Forbidden` | The Vivox package's editor client (`VivoxApiClient.GetAndSetVivoxCredentials`), fetching the project's Vivox credentials with the Unity account the editor is signed in to | Editor account, not the game. Most likely the account's role on the Unity project does not allow reading the Vivox credentials (Garrett, Will, Ashle and one more machine). For Shombith: check those members' project role on the dashboard |
+| E-8e979cd5be `401 Unauthorized` | The same Vivox editor client | Editor account: the editor's Unity sign-in was refused, most likely run out (Caleb, Andrew). Sign in again in the Unity Hub |
+| E-fffbda0c5b `RequestFailedException` | `Unity.Services.Core.Editor.TokenExchange` (the Services window asking for the user's role) | Editor account, logged in the same second as the 401 above |
+| E-e0969253ac `Token Exchange failed` | `UnityEditor.Connect.TokenExchange` | Editor account; one sighting, 2026-09-10 |
+| E-930ca435ca `NotFound` (404, "Script could not be found") | Cloud Code, `launch-flags`, called once after sign-in by `LaunchFlagsService` since #2309 merged on 2026-11-21 (the first sighting) | Backend: the script was not deployed. The `launch-status` branch records the deploy to development and production on 2026-12-02 21:47 UTC; the last sighting on any of the eight machines is 20:47 UTC that day |
+
+The game already handled the 404 as designed: `UgsRequestPolicy` classes it Fatal (no retry), `LaunchFlagsService` warns
+once and keeps the default flags. The red line is the Cloud Code SDK's own `Debug.LogError` and cannot be caught.
+
+**Needs the editor.**
+- [ ] Play from the boot scene on current `bleeding-edge`, signed in. The Console shows no `NotFound` / "Script could not be found" after sign-in. With the `CloudData` log channel on, `[LaunchFlags] In force: ...` appears once.
+- [ ] If it does appear, note which script: `tumult-pilots` (called at the same moment since 2026-12-02) is the only other one a build calls with every server gate off.
+- [ ] Garrett or Will: open the project signed in to the Unity Hub. If `HTTP/1.1 403 Forbidden` from `VivoxApiClient` still appears, it is the account's project role (Shombith), not the game.
+
+### 🔴 B59: no RPC permission errors on the host when a guest's vessel is taken back at a scene exit (`claude/b59-stoat-rpc-d0b33c`, 2026-12-07, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** The vessel's owner-only ServerRpcs (button press, release, autopilot action, set pose) check the sender
+themselves (`OwnerOnlyRpc`) in place of Netcode's check, so a guest's press that arrives after the host took its ship
+back at a scene exit (B53) is dropped without an error. `ProtocolVersion` 43 -> 45: host and guest must run the same build.
+
+**Proven without the editor.** `Assembly-CSharp` compiles with Unity's own Roslyn and references (0 errors).
+`OwnerOnlyRpcTests`' source checks pass on the new source and fail on the old one (run as the same regex outside Unity).
+
+**Not run.** No in-editor compile, no EditMode run (`OwnerOnlyRpcTests`, `SceneExitDespawnTests`, `CarriedInputDeviceTests`),
+`unity_refcompile` (cannot run on this machine), the peer press harness, no play.
+
+**Needs the editor.**
+1. Run `OwnerOnlyRpcTests`. Expect: 8 pass.
+2. Three players in a match, a guest on a Stoat; the guest keeps steering and pressing abilities. One guest leaves
+   mid-match. Expect: its ship flies on under AI (`leaverToAI`), and the host's console has no
+   `Rpc message received from a client without permission` line.
+3. Host + guest, the guest pressing through three launches and three returns to the menu. Expect: no such line and
+   no `[Deferred OnSpawn]` line on the host; the guest's abilities work as before in each match (the Stoat's swing unchanged).
+4. An AI-flown guest hull (hand the hull to the AI on the guest) fires its abilities on every peer as before.
+
+---
+### 🔴 Sirocco "12 fps" was the laptop on battery: re-capture on mains (`claude/distracted-lumiere-feccf5`, 2026-12-07, Yash) — NO GAME CODE CHANGED, PYTHON SELF-TESTS RUN, NO MAINS CAPTURE OF SIROCCO YET
+
+Andrew's three Sirocco captures of 2026-12-02 were all taken on battery. Every capture that laptop sent on battery
+has the main thread waiting 53-317 ms a frame for the GPU, at any triangle count; none it sent on mains has it
+(`Docs/PERFORMANCE_OPTIMIZATION.md` §4.2b). `perf_capture_report.py` now marks such a capture invalid. Nothing in the
+game changed, so there is nothing to compare before and after: this entry asks for the one clean number that is missing.
+
+**Play (Andrew's laptop, and Yash's desktop for a second machine):**
+1. Laptop plugged in, Windows power mode on Best performance. Editor in Release code optimization, Game view focused,
+   Scene view hidden behind a tab, Discord closed.
+2. Arcade > Sirocco, Tiger Moth, the same intensity as on 2 December. Fly for 150 s (the old capture was taken at 142 s),
+   let the auto-capture finish, stop Play. It sends itself.
+
+**Compare with the 2 December capture (battery):**
+
+| `diag` number | 2 December, battery | Expect on mains |
+|---|---|---|
+| `avgFps` / `p50FrameMs` / `p99FrameMs` | 12.7 / 63.5 / 249 | well above 12.7; no 200 ms frames |
+| `machine.onBattery` | true | false |
+| prof `WaitForLastPresentation.WaitForGPU` | 64.6 ms a frame | under 2 |
+| `LateBehaviourUpdate` (flora growth) | 23.0 ms | lower (the CPU was at 1.6 GHz) but still the largest row |
+| `BehaviourUpdate` (spindle LOD) | 13.1 ms | lower, second largest |
+| `tris` / `avgSetPass` / `prismEnts` | 4.79 M / 633 / 9,523 | about the same: same content |
+| `avgGcKbPerFrame` | 169 | about the same per second of play |
+
+**Then:** if Sirocco on mains still runs under about 30 fps in the editor with `LateBehaviourUpdate` and
+`BehaviourUpdate` on top, the costs in §4.2b are real and the next step is one of its same-picture levers, or the
+content question for Garrett and Yash. If it runs fine, close this with the capture's numbers.
+
+**Not proven:** that Sirocco is fast enough on mains (no such capture exists); how much of the 16 ms of growth and
+10 ms of spindle LOD was the throttled CPU; why the GPU waits on battery (the driver's battery frame cap, the
+throttled GPU or a switch to the integrated one: the capture cannot tell them apart).
+
+### 🔴 B57: a joiner's party tree shows every member at the join (`claude/b57-joiner-tree`, 2026-12-07, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+A pilot who joined a party saw only themselves and the host for 17-20 s. Both join paths (`AcceptInviteAsync`,
+`JoinPartyDirectAsync`) now seed the roster from the joined session's own player list at the join
+(`PartyMemberService.SeedFromJoinedSession`); no extra UGS read. Entry: `Docs/PartySystem/BUGS.md` B57.
+**Proven without the editor:** `check_console_logging.py` passes; `HostConnectionService.cs` is one line shorter. **Not run:** `unity_refcompile` (cannot run on this machine), `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `PartyJoinRosterSeedTests` (6) passes, and `AbsenceStrikesTests`, `PartyPushAndVoidedReadTests`, `RosterMarksTests` still pass.
+- [ ] Two PCs in one party (A hosts, B joined), then a third (C) presses Join on A's row. Expect: C's party tree shows A and B at once. In `net_logs.py show`, C has `partyAdd` for itself, A and B within 2 s of its `party JoiningParty->InParty`; no `partyAdd` of a member arrives 17-20 s later.
+- [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
+- [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
+
 ### 🔴 Stoat: swimming strokes (Hand-over and Both pull) and the smooth, eased swing (`claude/stoat-swim-strokes`, 2026-12-04, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
 The other trigger pressed mid-swing lays the swinging hole mirrored across the hull's up-forward plane, 20° forward,
@@ -172,18 +258,38 @@ mapped, 0 drift); `colour_trace.py --check`; `check_console_logging.py`; `check_
 scripts parse. A numpy render of the new inside maths over two real game frames (`README-images/`), with a 3 s clip,
 was looked at; it is not the Unity renderer.
 
-**What did not run (the open editor was left alone):**
-- [ ] The shader compiles in Unity for the editor and a player (URP includes were stubbed for `fxc`).
-- [ ] EditMode: `SolitonTunnelThroatTests` and the other Soliton tests still pass (no test names a changed field).
-- [ ] Fly it (Toybox, Meerkat, RT, ride): the world is clear the whole way, the middle of the view still; at the edges
-  prisms bow gently in slow swells; your hull is never bent or smeared; coming out has no edge. Too subtle or too
-  strong: `WORMHOLE_SHADERS.md` §21.5.
-- [ ] Ride at full speed and riding backward: the swells do not get busier with speed; the turn goes the right way.
-- [ ] A network channel: the same look, a little softer; nearing a junction space unbends.
-- [ ] Comfort `DistortionIntensity` 0 (the plain world) and 1.
-- [ ] The cost of the ride by §17.3's method, against §17's 0.5 ms; and with `InsideDispersion` 0 (two fewer reads).
-- [ ] The reticle: about half as bright at rest and while shaping; it still reads as your aim. `reticleAlpha` 1 brings
-  the old brightness back.
+**Polish pass (`claude/meerkat-ride-polish-1203`, 2026-12-03):** the reticle's per-ring change (#2555, merged) was
+reviewed and is right (same arithmetic as `Tube.Surf`, ribs only read rings the ring loop filled). One shader fix: space
+stays still round the middle of the screen as well as round the way ahead (`min(rho, |p|)` in `MWInside`), so a bend
+that slides the way out aside cannot swell the middle. A numpy port of `MWInside` was rendered over a synthetic prism
+field with the Meerkat's own camera (FOV 68, 21 u behind) along a bent 220 u tunnel; what it showed is in the list
+below. **Not run in this pass:** a shader compiler (DXC was refused by the session's permission check), Unity, the
+EditMode tests; `unity_refcompile` and the gates ran.
+
+**What only the editor can judge. Fly these, in order (Toybox, Vessel Changer: Meerkat; RT to form, fly in):**
+- [ ] `unity recompile` and the Console: `SolitonTunnel.shader` compiles with no error for both variants (open the shader's
+  inspector: no pink, no error list).
+- [ ] Test Runner, EditMode: `SolitonTunnelViewTests` (new, #2555), `SolitonTunnelThroatTests`,
+  `SolitonTunnelShapeMathTests`, `MeerkatSolitonMathTests`, `SolitonIsolationTests` all pass.
+- [ ] **Is it visible at all?** In the render, the bend is zero inside about 0.45 screen heights of the middle (the steady
+  middle 0.2 and your hull's calm 1.6 x its disc, about 0.28 at 21 u) and full only past about 0.65: on a 16:9 screen
+  that is the left and right thirds and the corners. If the ride still reads as "nothing happens", raise `InsideLens`
+  (0.07) to 0.12 on `SolitonTunnel.asset` before anything else (§21.5); if it reads as "the edges smear", lower it.
+- [ ] **The colour split.** In the render, `InsideDispersion` 0.15 puts a visible red and blue fringe of several pixels
+  on bright prisms at the screen's side edges: the strongest thing in the frame. Judge it: keep, lower to 0.05, or 0
+  (also two fewer texture reads a pixel). Your call; it is a look change.
+- [ ] The swells: bars at the edges bow slowly; the motion runs outward from the way ahead and does not speed up when
+  you boost. Riding backward, the turn goes the other way.
+- [ ] Your hull is never bent or doubled, including when it rolls or drifts off the middle in a tight bend.
+- [ ] The middle stays still in a tight bend (this pass's fix): pick a tunnel that turns hard and watch the area just
+  round your hull.
+- [ ] Coming out: in the render the bend is already gone over the last stretch (the way out fills the view); check
+  there is no pop or edge as you leave, and the exit ripple (`ExitPop`) reads as one soft ring.
+- [ ] A network channel: the same, a little softer.
+- [ ] Comfort `DistortionIntensity` 0: the plain world, nothing bent.
+- [ ] The cost: Profiler (GPU module), riding vs. not, against §17.3's 0.5 ms; once with `InsideDispersion` 0.
+- [ ] The reticle at `reticleAlpha` 0.5: about half as bright at rest and while shaping, still readable as your aim; 1
+  restores the old brightness.
 
 ### 🔴 Meerkat: a clear glass tube to ride, no rings of light, the camera stays inside (`meerkat/tunnel-warp-view`, 2026-12-03, Yash) — COMPILED WITH UNITY'S ROSLYN AND FXC, NOT RUN IN THE EDITOR, NOT FLOWN
 
@@ -723,6 +829,30 @@ and beats at its joints on the CPU.
 
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
+
+## 🔴 B58: a bounced member stops advertising the dead party at once (2026-12-07, Yash, branch `claude/b58-bounce-publish-6cd7bf`, NOT COMPILED IN UNITY, NOT PLAYED)
+
+**What landed.** When the host drops (or our party session is gone server-side), the bounce publishes a party of one
+with no session to the presence lobby before the re-host starts (`PartyInviteController.AdvertiseSoloNow`,
+`DroppedPartySession`). The Join pre-flight answers "no longer available" instead of "full" for a party this machine
+saw end in the last 60 s. `Docs/PartySystem/BUGS.md` B58.
+
+**Proven without the editor.** Nothing ran: the nine `B58_` tests in `JoinTargetValidatorTests` are written, not run.
+`check_agent_first.py` (no new finding; `HostConnectionService.cs` did not grow), `check_console_logging.py`.
+
+**Not run.** `unity_refcompile` (cannot run on this machine), the `unity` CLI, `verify_unity.sh`, the EditMode suite.
+
+**Needs the editor.**
+1. Compile, then run `JoinTargetValidatorTests`. Expect: all pass.
+2. Four in a party (each MPPM player with its own tag, or four machines). The host stops Play. Expect: within about
+   3 s each other member's row on the others' Online lists reads 1/4 and offers no Join until its new party is up.
+   Mark: in `net_logs.py show`, each bounced member's `onlineRow <name> 1/4` within about 3 s of its
+   `bounce Host disconnected`.
+3. Same setup; within 30 s of the host leaving, press Join on another bounced member. Expect: it seats, or the toast
+   says the party is no longer available; never "party is full". Mark: no `refused` line with `PartyFull` in that
+   window.
+4. After the re-host, invite and join as usual. Expect: the rows read the new party's size; nothing stays at 1/4 once
+   a second pilot is seated.
 
 ## 🔴 Lobby rate limits at boot: the SDK's own refused re-read is a counted warning, and our refresh tick stays out of the SDK's second (2026-12-01, Yash, on `Ys-bleeding-edge` from `claude/lobby-red-errors-f3c760`, NOT COMPILED IN THE EDITOR, NOT RUN IN THE TEST RUNNER)
 
@@ -29348,6 +29478,27 @@ in Unity: no editor test run, nothing played online. Merged as #2509 on 2026-12-
 - [ ] A frame of 3 s or more in that game (a long scene load will do) records a `stallFrame` mark that names at least one `<Script>.Update()` or `.LateUpdate()` marker when a script held the frame, not only `Update.ScriptRunBehaviourUpdate`.
 - [ ] Next two-machine Cleave I4 test: if the host freezes again, the `stallFrame` line in its net record names the script.
 
+## Meerkat: Undermine, its one Mass-Space game (2026-12-03, `claude/meerkat-undermine-7c41`)
+
+Authored headless in a cloud session; not opened or played in Unity. What ran: `author_undermine_assets.py --check`
+(watched failing on three mutations), `arcade_mode_lib --self-test`, `meerkat_games_common` self-test, the reference
+compile and the `/ship` gates (results in the commit). Doc: `Assets/_Scripts/Controller/Arcade/UNDERMINE.md`. Warren and
+Cave-in are still on this branch until Yash approves their deletion.
+- [ ] The project compiles (new: `UndermineController`, `UndermineScoringRuleSO`, `UndermineSettingsSO`, `UndermineTimeTurnMonitor`; the plate helpers in `MeerkatArcadeSteer`; rows in `GameModes`, `GameToastSituation`, `EndConditionOverridesSO` and its window, `MiniGameHUD`, `EnumIntegrityTests`).
+- [ ] Run `EnumIntegrityTests` (EditMode).
+- [ ] Undermine is on the Arcade grid under Mass-Space, Meerkat only, seats 2-9, intensities 1-4, and launches (if the scene is "not in the build list", run FrogletTools > Game Modes > Reconcile Build Scene List).
+- [ ] Every pilot starts on the 780 u ring, outside the nucleus and clear of the plates, at every intensity.
+- [ ] I1 Burrow: the cell is bare. Your trail and each soliton's exit portal raise your domain box; a rival's does not.
+- [ ] Form a soliton beside a rival's trail: their prisms are swallowed and fired out, the ones that hit break, and your box climbs (VD).
+- [ ] I2 Billboards: ten plates facing out, every Meerkat starts at Space 5. A soliton formed against a plate swallows its prisms into your colour (your box climbs) and fires them out.
+- [ ] Tunnel a plate lying between you and a rival's mass: what comes out of the far side breaks their prisms.
+- [ ] I3 Shelves: stacks of three plates; Mass 5 from the start, so every exit portal is danger prisms; each team's Mass crystals are on the map.
+- [ ] I4 Reliquary: the grilles never break and are never swallowed; Mass fauna hatch in the cell's colour.
+- [ ] The hint toast shows once at the start; a lead change after 20 s posts a toast; the objective arrow points at the densest hostile mass.
+- [ ] The round ends at 90 s; the scoreboard shows each pilot's "total = built + taken" and each team's line; the winner is the team with the higher total.
+- [ ] With the ArcadeMatch log channel on, the end of a match logs one `[Undermine] record` line; copy it into `UNDERMINE.md` ("What to measure in a flight").
+- [ ] An all-AI Undermine (2 v 2) at each intensity: the AIs form solitons, raid, mine plates (I2-I4) and build, and both teams score.
+
 ## Squirrel kit: Treeline (new Mass-Space game), Joust's AI seat and card, Skim Race seats (2026-12-01, claude/squirrel-games-192f41)
 
 Authored headless on Windows while the editor was in a play test. The C# was type-checked on 2026-12-01 with the editor's own compiler and the open project's references, reading this branch's sources (`csc` on a copy of `Assembly-CSharp.rsp`): the runtime assembly builds with 0 errors; the editor assembly (the tests, the End Game Conditions window) has one error, `GameModes.Treeline` in `EnumIntegrityTests`, expected because the enum is in `CosmicShore.Data`, which that check does not rebuild. It is not an in-editor compile and no test ran. What else ran:
@@ -29683,6 +29834,28 @@ Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy
 - [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
 - [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.
 
+## Arcade configure: every shown AI default plays as shown (2026-12-05, claude/configure-shown-defaults-play)
+
+Yash: Add AI showed the new AI on Gold, untouched, but the match flew it on Jade (a 1v1v1 Jade / Gold / Ruby played as
+two Jades and a Ruby). The audit of every value the panel shows found two seats that launched something other than what
+they showed, and made the third single-source:
+- AI difficulty: with one AI picked and set to its own level, every OTHER AI's pedestal named that level while it flew
+  the card's. The lineup now gets each seat's resolved level (`ArcadeSeatTerms.ShownAiDifficulty`).
+- AI pilot: the pedestal showed profile[seat] while the spawner drew a random pilot, and the in-game HUD drew another.
+  Both now seat `SO_AIProfileList.ForSeat(seat)`; the HUD looks the portrait up by the AI's name.
+- AI domain: on the host the placement list reaches the spawner unchanged, so the Gold-to-Jade path was not found by
+  reading. The lineup now draws each AI's team from the same list the launch writes, and Start logs
+  `[ArcadeLaunch] ...` as an error, with both rosters, if the roster moved at Start or the lineup showed a different one.
+Verified: the gates (approvals, check_agent_first on the changed files, check_console_logging). Not run: any compile in
+Unity or the EditMode tests (`ConfigureShownDefaultsTests`), nor anything in the editor.
+- [ ] Yash's 1v1v1: Slingshot (or any card with three teams), you on Jade. Add AI twice WITHOUT touching their teams; note what each pedestal shows (e.g. Ruby, Gold). Start: each AI flies the team its pedestal showed (scoreboard colours, vessel colour). No `[ArcadeLaunch]` error in the console.
+- [ ] Repeat the 1v1v1 five times from a fresh card, from HOME and from a re-opened card. Any `[ArcadeLaunch]` error: send it with the Bug Ledger button (it names both rosters).
+- [ ] Difficulty: a card that offers AI difficulty on Medium, two AIs. Pick AI 1 and set it to Hard; leave AI 2 untouched. With AI 1 still picked, AI 2's pedestal says "Medium AI". Start: AI 1 flies Hard, AI 2 Medium (the AI Diagnose panel, F2, names each AI's level).
+- [ ] Difficulty untouched: open a card, add an AI, Start. The AI flies the level its pedestal named.
+- [ ] Pilot: each AI pedestal's portrait is the portrait that AI wears in the match HUD, and the same pilot's name.
+- [ ] Party host with one guest: add an AI untouched, Start. Both machines see the AI on the team its pedestal showed, at the level shown.
+- [ ] A card that offers no difficulty: pedestals say "AI", the match flies the default level.
+
 ## Recycled prisms take their new size and a new creation time (2026-12-05, claude/vibrant-noether-9orp2z)
 
 Found in Caleb's Dolphin fly test with the F7 Trail section's "own prisms hit" row (branch claude/fervent-pascal-o28ftt,
@@ -29695,3 +29868,99 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+
+## Return to the menu: one full collect instead of two (2026-12-07, claude/beautiful-panini-60dc05)
+
+The 56 `menuReturn` load reports of 1-5 Dec 2026 (all from the editor) put the return at 10.7 s (median). On the host,
+`SceneLoader.LoadSceneAsync` took a full blocking `GC.Collect` before the load and `FadeFromSplashWhenSettled` took a
+second one after it. Each froze one frame, and they cost the same on each machine: 0.9 s and 1.0 s at the median, 2.2 s
+each on the slowest. A load into the menu now skips the first; the second, which is the one that frees the match, always
+runs. A launch into a game is unchanged. Verified: the gates (approvals, `check_perf_design`, `check_agent_first` on the
+changed file, `check_console_logging`). Not run: any compile (`unity_refcompile` cannot run on this machine), the
+EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] Host a match (Slingshot or ThresherTime, any intensity), play 30 s, return to the menu. Do it three times, then send with the Bug Ledger button.
+- [ ] In each new `load_Menu_Main_*.json` (`loadKind` `menuReturn`, host): take the `startMs` of the span "Scene load → activation (Menu_Main)" and the `atMs` of the mark "Netcode scene load begins: Menu_Main". The gap was 0.9 s (median of 45; 0.56-2.2 s). It should now be under 0.1 s.
+- [ ] Same reports: the span "Scene load → activation (Menu_Main)" was 3.3 s (median) and `totalMs` 10.7 s. Each should be about 0.9 s lower. `stalls` should hold one frame fewer of about 1 s near the start.
+- [ ] After the return, play a second match from the menu: no new hitch in its first minute (the one collect left still resets the heap).
+- [ ] With one guest: the guest's return is unchanged (a guest never ran the first collect).
+
+## A Fulmen strike tells guests its domain (2026-12-07, claude/fulmen-strike-domain-1207)
+
+Bug Ledger E-6e925c3b8b came back on 2026-12-05 through a new path: a guest still loading a Fulmen match got the server's
+strike before the collector's pilot was paired there, `FulmenNetSync.ApplyStrike` read the domain from the hull, logged
+"No Player found to get domain!" and burned as Jade. `StrikeMsg` now carries the igniter's domain from the server, and
+the igniter's name is read only from a paired pilot. `NetworkConfig.ProtocolVersion` -> 46 (the message grew a byte; B59 took 45 on bleeding-edge first):
+builds on different protocol numbers no longer meet. Verified: Roslyn compile of Assembly-CSharp against B:'s references
+(0 errors), the console-logging and conditional-compilation gates. Not run: the EditMode tests, any play in the editor.
+- [ ] EditMode `NetworkVesselImpactorRpcTests` and `NetProtocolTests`: all pass.
+- [ ] Two machines (or MPPM), Fulmen, the guest joins while the host is already collecting crystals: when the host's bolt strikes, the guest's console has no "No Player found to get domain!", and the guest sees the same prisms burn as the host (the host's own-domain prisms stay).
+- [ ] Both machines on this build: a party join still works (protocol 46 on both).
+
+## Play exit without a network start: no Netcode NullReferenceException (2026-12-08, claude/eager-moore-eb574a)
+
+Bug Ledger E-46ca22c3ef (Yash's editor, 5 sightings to 2026-12-05): `NullReferenceException` in
+`NetworkSceneManager.Dispose` under `NetworkManager.OnApplicationQuit`, as Play mode exits. A script reload in edit mode
+leaves the Bootstrap scene's NetworkManager holding a scene manager and a spawn manager made without their constructors
+(both types are `[Serializable]`, their collections are null); Play is entered with Reload Scene off, so they ride into
+the run, and a run that exits before the network starts disposes them. `NetcodeReloadStubGuard` (editor only) nulls both
+on the way into Play. The cause is read from the Netcode source and one editor log (a reload, then a Play run that
+stopped at Authentication, then the exception with a second one in `NetworkObject.OnDestroy`), not reproduced.
+E-4c148103f7 (the joust RPC) was already fixed on bleeding-edge by PR #2621; nothing changed for it here.
+Verified: the gates (approvals, `check_agent_first`, `check_console_logging`, `check_conditional_compilation`).
+Not run: any compile (`unity_refcompile` cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`; no "[NetcodeReloadStubGuard] ... has no setter" warning on entering Play.
+- [ ] EditMode `NetcodeReloadStubGuardTests`: all three pass.
+- [ ] The old error path: with Bootstrap open, change any script (add a space, save) and let the editor reload. Press Play, and exit Play while still on the sign-in screen (before the menu). The console has no `NullReferenceException` from `NetworkSceneManager.Dispose` or `NetworkObject.OnDestroy`. Do it three times.
+- [ ] Without the guard (rename the file away) the same steps show the exception: if they do not, the cause is another one and E-46ca22c3ef stays open.
+- [ ] A normal run still works after a reload: Play, host a match, return to the menu, exit Play. No new Netcode error.
+
+## Vivox not set up shows one warning, not an exception (2026-12-08, claude/competent-hopper-601511)
+
+Bug Ledger E-ca127debd0 ("[Vivox]: System.ArgumentException: 'server' is null or empty", five editors since 2026-10-28)
+is the Vivox package's own line, logged inside `UnityServices.InitializeAsync` because
+`ProjectSettings/Packages/com.unity.services.vivox/Settings.json` is empty in the repo: step 2 of
+`Tools/UGS/README.md` "Switching on faction messages (Vivox)" was never committed. No call of ours throws, and only the
+Port's faction messages use Vivox. `BenignLobbyLogFilter` (editor and development builds) now shows that one line as one
+warning that says Vivox is not set up and where the steps are. The settings file is not changed here: committing it
+switches faction messages on for everyone, which is Shombith's and Yash's call. Verified: the gates
+(`check_console_logging`, `check_conditional_compilation`, `check_agent_first`, approvals). Not run: any compile
+(`unity_refcompile` cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] EditMode `UgsRequestPolicyTests`: all pass (two new: `LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning`, `LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere`).
+- [ ] On a checkout whose Vivox `Settings.json` is the repo's empty one: enter Play. The console has one yellow "[Vivox] Not set up on this machine..." line and no red "[Vivox]: System.ArgumentException: 'server' is null or empty". Sign-in and the menu work as before.
+- [ ] Same checkout: open the Port's FACTION MESSAGES tab. It shows the offline line as before and no new red error.
+- [ ] On a checkout whose Vivox settings are filled in (Project Settings > Services > Vivox shows the credentials): enter Play. Neither line appears.
+
+## The Squirrel's crystal morph takes the crystal it collected, not another id-0 crystal (2026-12-08, claude/nifty-goldwasser-6a558e)
+
+Bug Ledger E-3420bf669f and E-99440b4029 (Caleb's editor, 2026-12-05): "[SquirrelCrystalMorph] cannot morph this crystal
+onto the ring" naming 'TimeCrystalMesh' and 'Solid.056 (EdgeArcs)'. Those are the Time and Charge crystals' meshes. Only
+a crystal manager assigns a crystal id, so an omni crystal minted without one (a toy's mint, a cell's core crystal) and
+every free elemental crystal all carry id 0, and `CrystalMorphRunner.ResolveCrystal` took the first id-0 crystal alive.
+It now resolves an id-0 pickup by the collect pose (the id-0 crystal standing there, within 10 u, or none). Managed
+crystals (id 1 and up) resolve as before. The same lookup serves every hull's crystal morph. No mesh or import setting
+changed: neither mesh was ever meant to reach the morph. Which scene Caleb was in is not in the report.
+Verified: the gates (approvals, `check_console_logging`, `check_abstract_member_implementations`). Not run: any compile (`unity_refcompile`
+cannot run on this machine), the EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] Toybox, Squirrel, a cell with elemental crystals about (Time and Charge crystals from plants): collect omni crystals a toy minted (the Microscene's, a conveyor cell's core) ten times. Each one folds onto the ring of eight shielded prisms, and the console has no "[SquirrelCrystalMorph] cannot morph this crystal onto the ring".
+- [ ] While doing it, the Time and Charge crystals nearby stay as they are (none flickers or doubles when an omni is collected).
+- [ ] Any arcade game with a crystal manager (Squirrel Time), Squirrel: the omni morph looks as before.
+- [ ] One other hull with a morph (Dolphin or Scarab) in the Toybox: its omni morph still plays on the crystal collected.
+
+## The hull radius no longer counts the Starling's swarm (2026-12-08, claude/inspiring-shtern-a8170d)
+
+Bug Ledger E-b9faca746a: the Starling measured a circumscribing radius of 1,710 world units and the prism occlusion
+corridor was clamped to 80. Its swarm members are skinned copies of the model parented under the vessel and flying free
+in world space, so `PrismOcclusionCorridor.MeasureCircumscribedRadius` counted them as hull. The measurement now skips
+everything under a `NotVesselHull` marker, which the swarm's root carries. The Starling's carrier hull is hidden while
+the swarm flies, so a hull still hidden after the 3 s grace is sized from its hidden meshes; the "could not measure"
+error is kept for a vessel with no hull mesh, and the out-of-band error for a hull that really is out of range.
+Verified: Assembly-CSharp and Assembly-CSharp-Editor compiled with Unity 6000.3.17f1's own Roslyn (0 errors), the
+gates (approvals, `check_perf_design`, `check_agent_first`, `check_console_logging`). Not run: an in-editor compile, the
+EditMode tests, any play.
+- [ ] EditMode `VesselHullRadiusTests`: all three pass.
+- [ ] Toybox, pick the Starling in the Vessel Changer and fly for a minute, letting the swarm spread and split: the console has no "[PrismOcclusion] vessel 'Starling(Clone)' measured a circumscribing radius" and no "[PrismOcclusion] could not measure".
+- [ ] Same flight, fly the swarm behind prism mass: the hole dissolved through the prisms is ship-sized (it was 80 units wide before, most of the view).
+- [ ] Any other hull (Squirrel, Sparrow): the corridor around it looks as it did.

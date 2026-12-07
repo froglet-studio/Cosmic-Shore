@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-07-crystalmorphrunner-resolvecrystal-resolv-d1c0be",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T19:44:43+00:00",
+  "area": "the crystal morphs (every hull's omni retirement)",
+  "summary": "CrystalMorphRunner.ResolveCrystal resolves an id-0 (unmanaged) crystal by the collect pose within 10 u instead of taking the first id-0 crystal alive; managed ids unchanged",
+  "why": "Bug Ledger E-3420bf669f and E-99440b4029: the Squirrel's morph was handed a Time or Charge crystal's mesh",
+  "branch": "claude/nifty-goldwasser-6a558e",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/CrystalMorphRunner.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Squirrel"
+    ],
+    "step": "1"
+  }
+}

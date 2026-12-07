@@ -1133,14 +1133,14 @@ namespace CosmicShore.Gameplay
 
                 connectionData.IsPartyHost = false;
 
-                _memberService.SeedLocalPlayer(clearFirst: true);
+                // B57: every member the join's own snapshot holds, now (PartyMemberService.SeedFromJoinedSession).
                 var hostData = new PartyPlayerData(invite.HostPlayerId, invite.HostDisplayName, invite.HostAvatarId);
-                connectionData.PartyMembers?.Add(hostData);
-                _eventBus.RaisePartyMemberJoined(hostData);
+                bool wholeRoster = _memberService.SeedFromJoinedSession(_partySessionService.ActiveSession, hostData);
 
-                // Give the freshly-joined session a settling period before the
-                // first member-sync refresh fires - avoids stale-session 404s.
-                _scheduler.ResetDeferred(refreshIntervalSeconds);
+                // A settling period before the first member-sync read (stale-session 404s); a snapshot
+                // that missed the host is short, so that read comes soon instead.
+                if (wholeRoster) _scheduler.ResetDeferred(refreshIntervalSeconds);
+                else _scheduler.FireAfter(LobbyRefreshScheduler.FOLLOW_UP_POLL_AFTER_JOIN_SECONDS);
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[HostConnectionService] Joined party {_partySessionService.ActiveSession?.Id}");
                 // Relay session join succeeded - we are now fully inside the party.
                 _stateMachine.TryTransition(PartyState.InParty);
@@ -1226,14 +1226,13 @@ namespace CosmicShore.Gameplay
                 connectionData.IsPartyHost  = false;
                 connectionData.IsSpectating = false;
 
-                // Seed the roster with the pilot we clicked; SyncFromSession fills in the rest
-                // of that party (and corrects identity) on the next refresh tick.
-                _memberService.SeedLocalPlayer(clearFirst: true);
+                // B57: the whole party from the join's own snapshot, now; the pilot we clicked is seeded by
+                // hand only if that snapshot is short, and the next read then comes soon.
                 var targetData = new PartyPlayerData(target.PlayerId, target.DisplayName, target.AvatarId);
-                connectionData.PartyMembers?.Add(targetData);
-                _eventBus.RaisePartyMemberJoined(targetData);
-
-                _scheduler.ResetDeferred(refreshIntervalSeconds);
+                if (_memberService.SeedFromJoinedSession(_partySessionService.ActiveSession, targetData))
+                    _scheduler.ResetDeferred(refreshIntervalSeconds);
+                else
+                    _scheduler.FireAfter(LobbyRefreshScheduler.FOLLOW_UP_POLL_AFTER_JOIN_SECONDS);
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[HostConnectionService] Joined party {_partySessionService.ActiveSession?.Id} directly (via {target.DisplayName}).");
                 _stateMachine.TryTransition(PartyState.InParty);
 
@@ -2906,7 +2905,7 @@ namespace CosmicShore.Gameplay
             // keeps the "rename always reaches the lobby" guarantee honest.
         }
 
-        private async UniTaskVoid PublishPresenceImmediateAsync()
+        internal async UniTaskVoid PublishPresenceImmediateAsync()
         {
             if (_lobbyService.ActiveLobby == null) return;
 
@@ -2930,7 +2929,7 @@ namespace CosmicShore.Gameplay
             var lobby = _lobbyService.ActiveLobby;
             if (lobby == null) return;
 
-            int    currentCount  = connectionData.PartyMembers != null ? connectionData.PartyMembers.Count : 0;
+            int    currentCount  = DroppedPartySession.AdvertisedCount(_partySessionService?.ActiveSession?.Id, connectionData.PartyMembers != null ? connectionData.PartyMembers.Count : 0); // B58
             string currentMatch  = ResolveCurrentMatchName();
             string currentName   = connectionData.LocalDisplayName ?? "Pilot";
             int    currentAvatar = connectionData.LocalAvatarId;
@@ -2999,7 +2998,7 @@ namespace CosmicShore.Gameplay
         {
             if (connectionData == null || connectionData.IsSpectating) return string.Empty;
             if (_gameData != null && _gameData.IsOfflineSession) return string.Empty;
-            return _partySessionService?.ActiveSession?.Id ?? string.Empty;
+            return DroppedPartySession.Advertised(_partySessionService?.ActiveSession?.Id); // B58: none while bounced
         }
 
         // ╔═══════════════════════════════════════════════════════════════════╗

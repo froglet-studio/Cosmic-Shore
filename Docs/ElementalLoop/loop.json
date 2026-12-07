@@ -425,6 +425,34 @@
      "date": "2026-11-19",
      "evidence": "REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta 4.0x card / 4.0x L5; Time rush at the 37.5% lever cap 3.4x, doubled 3.0x; Docs/ElementalLoop/REDESIGN.md"
     }
+   },
+   "Mass": {
+    "2": {
+     "state": "built",
+     "by": "Yash (session)",
+     "date": "2026-12-03",
+     "evidence": "Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md)"
+    },
+    "3": {
+     "state": "built",
+     "by": "Yash (session)",
+     "date": "2026-12-03",
+     "evidence": "Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md)"
+    }
+   },
+   "Space": {
+    "2": {
+     "state": "built",
+     "by": "Yash (session)",
+     "date": "2026-12-03",
+     "evidence": "Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md)"
+    },
+    "3": {
+     "state": "built",
+     "by": "Yash (session)",
+     "date": "2026-12-03",
+     "evidence": "Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md)"
+    }
    }
   },
   "Angler": {
