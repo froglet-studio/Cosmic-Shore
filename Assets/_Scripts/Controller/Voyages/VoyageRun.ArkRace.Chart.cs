@@ -49,8 +49,8 @@ namespace CosmicShore.Gameplay
                 for (int leg = 0; leg < ArkRaceRoutes.Legs; leg++)
                 {
                     Vector3 c0 = RaceCentre(leg), c1 = RaceCentre(leg + 1);
-                    Vector3 offset = RaceSide(c1 - c0) * _raceLateral[i];
-                    LayHoops(_arkRace.RouteOf(i, leg), c0 + offset, c1 + offset, _chartHoops, Outward(i));
+                    Vector3 offset = RaceSide(c1 - c0) * RaceLateral(i, leg);
+                    LayHoops(_arkRace.RouteOf(i, leg), c0 + offset, c1 + offset, _chartHoops, Outward(i, leg));
                     if (leg == 0) lane.Add(VoyageRaceChart.Project(RaceBerth(i, 0), origin, along, side));
                     int passed = HoopsPassed(i, leg);
                     for (int k = 0; k < _chartHoops.Count; k++)

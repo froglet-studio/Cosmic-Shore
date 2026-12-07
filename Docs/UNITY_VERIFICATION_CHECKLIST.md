@@ -29002,6 +29002,26 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] (Replaced by round 3's standings, below.) Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
 - [ ] (Replaced by round 3's pause race map, below.) Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
 
+## Ark Race play test 6: empty start, left/straight/right lanes, crystals on every lane, crews that collect and attack, FPS (2026-12-07, claude/project-thread-0mk0xk)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files (the edit-mode
+tests are not compiled there). Root causes read from the code and the 2026-12-04 `Voyage-slow` capture.
+
+- [ ] Tollmoor is empty at the start: no plants, creatures or drifting shards round the line (the scene cell's shards
+  come back after the race).
+- [ ] Your Ark is not always in the middle: over the three legs it sails the left, the straight and the right lane once
+  (each route keeps its side); race a few times with Gold and Jade and see the first lane change.
+- [ ] The side lanes run through the cells (lanes 1500 apart; the start line stays 2600 apart). Your Ark still stops
+  at Gullfold for the minute, at Hookwater when ordered, and at Gullbone, on its berth beside the middle.
+- [ ] Every leg, whatever the route, has loose crystals along your lane from cell to cell (30 a leg); badlands and
+  kaiju water have a couple of plants by the hoops. You can collect 50+ in a race.
+- [ ] The rival crews go after crystals (their Arks' banked counts rise) and your wingmates do too.
+- [ ] One vessel of each rival crew flies at you when you come within about 1800 u, outside the stops, and its kit
+  takes your petals.
+- [ ] The rival crews move at GO (they were left with no AI before).
+- [ ] FPS in the race is better than the 15 FPS of play test 6; a `Voyage-slow` capture lands if it is still under 20.
+- [ ] The race strip at the top: the place pins and numbers slide smoothly along the line.
+
 ## Ark Race round 5: rival crews, boost, pass calls, speed feel, race end board (2026-12-03, claude/project-thread-1gvsfb)
 
 Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files.

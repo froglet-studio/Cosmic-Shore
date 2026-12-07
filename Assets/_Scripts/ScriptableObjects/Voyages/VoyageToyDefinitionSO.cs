@@ -515,12 +515,45 @@ namespace CosmicShore.ScriptableObjects
                                  "screen should show the exact path and hypersea too\").")]
         string raceStart = "loc.tollmoor";
 
-        [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the outer lanes run, u: the Arks on " +
-                                                      "the left and right lanes sail this far off the centre line. Wide enough " +
-                                                      "that two lanes' hoops never meet (more than the two bends and a mouth). " +
-                                                      "Shombith, 2026-12-01: the Arks started too close; 2600 with every bend " +
-                                                      "turned outward keeps two lanes 2300 apart at their nearest.")]
-        float raceLaneSpread = 2600f;
+        [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the left and right lanes run, u. " +
+                                                      "Every Ark sails the left, the straight and the right lane once (a route " +
+                                                      "keeps its side; Shombith, 2026-12-07: \"I never got the left or the right " +
+                                                      "path\"). 1500 keeps the side lanes inside the cells they cross (a race " +
+                                                      "cell's membrane is about 3000; at 2600 the side lanes ran mostly in open " +
+                                                      "water: \"left, right should have had cells\"), and every bend turns " +
+                                                      "outward, so two lanes' hoops never meet.")]
+        float raceLaneSpread = 1500f;
+
+        [SerializeField, Range(100f, 4000f), Tooltip("How far apart the Arks line up at Tollmoor, u (Shombith, 2026-12-01: the " +
+                                                      "Arks started too close). Each comes in to her lane after the start.")]
+        float raceStartSpread = 2600f;
+
+        [SerializeField, Tooltip("The race starts in a quiet cell: Tollmoor grows no plants or creatures and the scene's shards " +
+                                 "are hidden while the race runs (Shombith, 2026-12-07: \"We should start on an empty cell\").")]
+        bool raceStartEmpty = true;
+
+        [SerializeField, Range(0, 120), Tooltip("Loose crystals strewn along your Ark's own lane every leg, whatever its route, " +
+                                                "for your squad to pick up and bank (Shombith, 2026-12-07: \"the player should " +
+                                                "get at least 50 elements by the end\"). Three legs of 30 and the thicket's " +
+                                                "own give a squad well over 50 to find.")]
+        int raceLegCrystals = 30;
+
+        [SerializeField, Range(0, 12), Tooltip("Plants on the inside of the bends of the badlands and kaiju water, one per hoop " +
+                                               "at most (the thicket has its own walls: Race Thicket Flora).")]
+        int raceRouteFlora = 2;
+
+        [SerializeField, Range(0, 3), Tooltip("How many of each rival crew's vessels are raiders: a raider leaves its crystals " +
+                                              "to fly at the nearest of your pilots who comes within Race Crew Hunt Range, and " +
+                                              "its kit takes their petals (Shombith, 2026-12-07: \"they are not attacking my " +
+                                              "vessel\"). Never at a stop, where the race is safe.")]
+        int raceCrewHunters = 1;
+
+        [SerializeField, Range(200f, 5000f), Tooltip("How near one of your pilots must come for a rival raider to go for them, u.")]
+        float raceCrewHuntRange = 1800f;
+
+        [SerializeField, Range(0f, 10000f), Tooltip("The other two Arks' prisms follow their hulls every other frame while the " +
+                                                    "camera is further than this from them, u (0: every frame).")]
+        float raceFarSyncDistance = 1500f;
 
         [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
         float raceArkScale = 1f;
@@ -561,9 +594,9 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The squad that flies for the second of the other two Arks.")]
         VesselClassType[] raceCrewB = { VesselClassType.Thresher, VesselClassType.Swordfish, VesselClassType.TigerMoth };
         [SerializeField, Range(0, 60), Tooltip("Loose crystals spilled along each of the other two Arks' lanes every leg, for " +
-                                               "their crews to pick up (the squad's own route has its thicket, predators " +
-                                               "and kaiju).")]
-        int raceCrewCrystals = 12;
+                                               "their crews to pick up: as many as your own lane gets (Race Leg " +
+                                               "Crystals), so both sides have as much to find.")]
+        int raceCrewCrystals = 30;
         [SerializeField, Range(500f, 8000f), Tooltip("A rival crew's vessel further than this from its own Ark is brought back " +
                                                      "beside her, u.")]
         float raceCrewLeash = 3200f;
@@ -879,6 +912,13 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>The Ark Race's plan (one difficulty).</summary>
         public VoyageArkRacePlan ArkRace => arkRace.Clamped();
         public float RaceLaneSpread => raceLaneSpread;
+        public float RaceStartSpread => raceStartSpread;
+        public bool RaceStartEmpty => raceStartEmpty;
+        public int RaceLegCrystals => raceLegCrystals;
+        public int RaceRouteFlora => raceRouteFlora;
+        public int RaceCrewHunters => raceCrewHunters;
+        public float RaceCrewHuntRange => raceCrewHuntRange;
+        public float RaceFarSyncDistance => raceFarSyncDistance;
         /// <summary>Where the Ark Race starts (a location id).</summary>
         public string RaceStart => raceStart;
         public float RaceArkScale => raceArkScale;

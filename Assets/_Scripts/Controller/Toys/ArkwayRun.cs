@@ -402,10 +402,11 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// A run's own course to the next cell (an Ark Race's hoops; Shombith, 2026-11-30: "the hoops should be there through
         /// which the voyages go"): asked each tick with the Ark's position and the next cell's centre, it answers the point
-        /// to sail for and the flat speed to make, or null to keep the corridor's own aim and pace. The Ark arrives (anchor,
-        /// advance) only once the answer is the cell's centre itself. Unset, nothing changes.
+        /// to sail for, the flat speed to make and whether that point is her arrival in the cell, or null to keep the
+        /// corridor's own aim and pace. The Ark arrives (anchor, advance) only once the answer is the cell's centre itself
+        /// or a point the run marks as her arrival (an Ark Race berth on her lane). Unset, nothing changes.
         /// </summary>
-        public System.Func<Vector3, Vector3, (Vector3 at, float speed)?> SteerVia { get; set; }
+        public System.Func<Vector3, Vector3, (Vector3 at, float speed, bool arrives)?> SteerVia { get; set; }
 
         bool _steeringVia;
 
@@ -881,7 +882,8 @@ namespace CosmicShore.Gameplay
                 _ark.SetSpeedProfile(v, v, 0f);
                 _ark.SetDestination(via.at);
                 _ark.ClearDeparture();
-                _steeringVia = (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
+                // A point the run says is the arrival (an Ark Race berth off the cell's centre) counts as the cell.
+                _steeringVia = !via.arrives && (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
                 return;
             }
             if (_cfg.ArkPacing is { } pacing)

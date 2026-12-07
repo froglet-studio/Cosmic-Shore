@@ -610,6 +610,7 @@ namespace CosmicShore.Gameplay
             if (!cell || !_active || routeIndex < 0 || _profile == null || routeIndex >= _profile.Count) return;
             NoteLegCell(cell, routeIndex);
             NoteRaceCell(cell, routeIndex);
+            if (QuietRaceStart(cell, routeIndex)) return;   // the Ark Race's empty start cell (VoyageRun.ArkRace.cs)
             // The leg's pacing, times the voyage's own life scale (its cells are big: Shombith 2026-11-17, more fauna and
             // more crystals).
             float life = _def ? Mathf.Max(0.1f, _def.CellLifeScale) : 1f;
