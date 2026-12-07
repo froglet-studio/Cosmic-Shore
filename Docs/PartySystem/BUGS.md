@@ -49,7 +49,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B37 | "Could not create presence lobby: Object reference not set..." then "[INVITE-SEND] ABORT - presence lobby is null" (Bug Ledger E-6b79cd07f1, E-ca3bc5cbe1; Gradi and Shombith, 2-11 Sep) | Fixed 2026-10-25 (cause likely, not proven: the log kept only the message): the join waits for Unity Services and a sign-in; a create failure the rejoin recovers from is a warning, anything else is logged with its stack; an invite with no presence lobby tells the player. The lobby-less session itself was fixed 2026-10-08 (the boot-time rejoin) | 🟡 |
 | B38 | "[PartyInviteController] Recovery failed" after Play stops: "This can only be used during play mode" or "Value cannot be null. Parameter name: asyncOperation" (Bug Ledger E-41b7610878, belac 19 Oct; E-0de9ec6c70, Gradi, Sep) | Root-caused & fixed 2026-10-25: the recovery and the leave-lobby flow awaited the party leave and the Netcode shutdown, and loaded Menu_Main after Play had stopped. Each step after an await now stops once Play has ended or the controller is gone | 🟡 |
 | B39 | The ONLINE list shows a player who has only pressed Play: they sit in the presence lobby 7-24 s before their menu is up (the four-player test of 2026-10-30), and an invite or join sent then goes nowhere | Fixed 2026-10-31: a player publishes `ready` the first time their lava lamp is shown (`LavaLampPresence`), and only players with it are listed. Needs a two-machine retest | 🟡 |
-| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). **Did not hold on the first press (2026-12-02, Garrett and Will):** the rejoin after the clear was refused "already a member" again, went red, and left the membership for the next press. Fixed again 2026-12-03 (section "B40 again" below): up to two clears with a 1.5 s settle, a final refusal removes us, the policy no longer retries this refusal itself, and a client leave that fails removes us. Not played | 🟡 |
+| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). **Did not hold on the first press (2026-12-02, Garrett and Will):** the rejoin after the clear was refused "already a member" again, went red, and left the membership for the next press. Fixed again 2026-12-03 (section "B40 again" below): up to two clears with a 1.5 s settle, a final refusal removes us, the policy no longer retries this refusal itself, and a client leave that fails removes us. **Held in play** (5 Dec four-player test and 4 Dec: Kyoki's three joins each cleared a stale membership and seated on the first press, no red error) | 🟢 |
 | B41 | Every machine keeps offering JOIN / SPECTATE / REJOIN into a host that froze past Relay's limit: five joins into Garrett's dead session over 4.5 min each tore down the joiner's party and bounced | Fixed 2026-10-31: "join code not found" / "allocation ID not found" classify as Gone ("That party has ended."), and a session a join found Gone is offered to nobody on that machine for 5 min (`DeadPartySessions`), the Rejoin offer included | 🟡 |
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
@@ -64,7 +64,10 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
 | B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
-| B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Not compiled in Unity, not played | 🟡 |
+| B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Played on 5 Dec by four players (0-6 refused requests each, no save burst); not yet on Dragun's machine, where it was seen | 🟡 |
+| B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Root-caused 2026-12-07 (section below): `JoinPartyDirectAsync` seeds the roster with the joiner and the clicked host and leaves the rest to "the next refresh tick", the 20 s safety poll; no push names players who were already there. Not fixed | 🟠 |
+| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Open (section below) | 🔴 |
+| B59 | After a guest left a match, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on `Stoat(Clone)` 14 times (Kyoki hosting, 5 Dec) | Open, not root-caused: the Party and NetworkFlow channels were off on the host | 🔴 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3386,3 +3389,41 @@ answers it.
 **Held by.** `IdentitySaveCoalescerTests` (5 cases; `ACrystalBurst_WithTheSameIdentity_SavesOnce` sent 300 saves before
 the fix). Not run in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B56". Read in the next test: `429s` near
 0 on every player, and no `UpdateLocalPlayerProperties failed` burst.
+
+## B57 - a joiner's party tree misses every member but the host for 17-20 s (2026-12-07, root-caused, not fixed)
+
+**Seen in.** `net_logs.py show` of `yskha+belac+owner+gradi-20261205_194756`, with the roster marks (#2584). Soncub
+joined Caleb's party at 439.5 s with `partyAdd Soncub (you)` and `partyAdd RedshirtBrownpants`; `partyAdd Lion` came at
+459.3 s. Kyoki joined at 488.3 s; Lion and Soncub came at 505.8 s. In the later party Soncub missed Lion for 17.0 s and
+Lion missed Soncub for 19.5 s. The members already there saw each joiner within 0-5 s, often before the joiner's own
+`JoiningParty->InParty`.
+
+**Root cause.** `HostConnectionService.JoinPartyDirectAsync` seeds `PartyMembers` with the local player and the pilot
+clicked, "SyncFromSession fills in the rest of that party ... on the next refresh tick". The party session raises no
+`PlayerJoined` for players who were in it before us, so the next fill is the safety poll, 20 s
+(`LobbyRefreshScheduler.SAFETY_POLL_SECONDS`).
+
+**Fix (to do).** Right after the join, run the push-path sync (`RefreshPartyMembersAsync(readFromServer: false)`) on
+the joined session's own snapshot, which `JoinByIdAsync` already holds; no extra GET. The same on the invite-accept
+and rejoin paths. Read in the next test: the joiner's `partyAdd` lines within 2 s of its `InParty`.
+
+## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, open)
+
+**Seen in.** The same test. Caleb's Play ended at about 2328 s and the other three were bounced "Host disconnected" at
+2329.6-2330.9 s. Their rows still read "4/4 ours" on each other's lists until 2348.8-2351.3 s. Kyoki pressed Join on
+Soncub at 2348.7 s and was refused "Soncub's party is full."; Soncub's row turned "1/4" on Kyoki's list 0.2 s later.
+Soncub's re-host took 17 s (bounce 2329.6 s, `InParty` 2347.0 s).
+
+**Cause.** The bounce publishes nothing; the presence row changes only when the new solo party is up and
+`PublishPartyStateIfChangedAsync` runs. The Join pre-flight (`JoinTargetValidator`) then reads the stale count.
+
+**Fix (to do).** On a "Host disconnected" bounce, publish party size 1 and no party session at once (one presence
+write), before the re-host; and the pre-flight refusal for a session it has seen drop says the party ended, not full.
+
+## B59 - Netcode RPC permission errors on a Stoat after a guest left (2026-12-07, open)
+
+**Seen in.** The same test, Kyoki hosting Lion and Soncub: `clientLeft 2` at 5396.7 s, then
+`[Netcode] [Handle][Stoat(Clone)][NetworkBehaviourId:3] Rpc message received from a client without permission to perform
+this operation!. Dropping RPC message` four times at 5397 s and ten times at 5509 s. Not root-caused: which RPC, sent by
+whom, and whether the Stoat was the leaver's ship (converted to AI and now server-owned) is not in the log, because
+Kyoki's channels were off. Next: a log with the Party, NetworkFlow and ArcadeMatch channels on.
