@@ -123,7 +123,8 @@ namespace CosmicShore.Gameplay
             pilot.Arm(_raceCrewHosts[i], seat);
             pilot.Errand = p => CrewErrand(i, p);
             pilot.GoalOf = CrewHuntGoal;
-            pilot.DutyOf = p => CrewHunting(i, p, out _) || CrewRaidingArk(i, p, out _) ? VoyageDuty.Hunt : VoyageDuty.Role;
+            pilot.DutyOf = p => CrewHunting(i, p, out _) || CrewRaidingArk(i, p, out _) || CrewGuarding(i, p, out _)
+                ? VoyageDuty.Hunt : VoyageDuty.Role;
         }
 
         /// <summary>A rival crew's errand: bank what it carries at its own Ark, else hunt crystals.</summary>
@@ -137,7 +138,8 @@ namespace CosmicShore.Gameplay
             if (carried >= bankAt || carried > 0 && _arkRace.Safe(i)) return ArkEscortErrand.Bank;
             // A raider goes for the squad's pilots when one comes near (Shombith, 2026-12-07: "the AI ... are not attacking
             // my vessel"): it flies at them and its kit takes their petals (PvP is petals only).
-            if (CrewHunting(i, pilot, out _) || CrewRaidingArk(i, pilot, out _)) return ArkEscortErrand.Goal;
+            if (CrewHunting(i, pilot, out _) || CrewRaidingArk(i, pilot, out _) || CrewGuarding(i, pilot, out _))
+                return ArkEscortErrand.Goal;
             return ArkEscortErrand.Seek;
         }
 
@@ -210,7 +212,10 @@ namespace CosmicShore.Gameplay
             if (i < 0) return here;
             if (CrewHunting(i, pilot, out var prey))
                 return prey.Transform.position + prey.Course * (prey.Speed * EscortGeneRegistry.DutyHuntLead);
-            return CrewRaidingArk(i, pilot, out var plate) ? plate : here;
+            if (CrewRaidingArk(i, pilot, out var plate)) return plate;
+            return CrewGuarding(i, pilot, out var intruder)
+                ? intruder.Transform.position + intruder.Course * (intruder.Speed * EscortGeneRegistry.DutyHuntLead)
+                : here;
         }
 
         /// <summary>A crystal one of the rival crews picked up: carried in its Ark's tally until banked. True when it was

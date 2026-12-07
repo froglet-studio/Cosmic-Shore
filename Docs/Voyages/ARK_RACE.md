@@ -115,6 +115,20 @@ vertical ... showing the whole map ... showing where we are and all these can be
   while the Arks moved; it builds them once and moves them. The other two Arks file their prisms every other frame while
   the camera is more than `raceFarSyncDistance` (1500) from them (`Ark.FarSyncDistance`).
 
+## Play test 8: raid war (Shombith, 2026-12-07: "Ark is too fast now" and "Let's do raid war")
+
+The race was not fun because nothing the player did in the moment decided it. Of four directions on the plan page
+("What makes the race fun?": tow, helm, raid war, clear the way) he picked raid war (`VoyageRun.ArkRace.Raid.cs`):
+- **Slower Arks**: `raceSpeed` 120 (was 180), surge 160, boost 200.
+- **Lanes close**: `raceLaneSpread` 1100 (was 1500), so the Arks race within raiding reach; the hoops still clear.
+- **Hull is speed**: pace runs from 0.55 at the out line (was 0.85) to 1.15 at a full hull (`VoyageArkRacePlan`).
+- **Banking repairs**: every crystal an Ark's squad banks grows `raceRepairPerCrystal` (2) broken plates back
+  (`Ark.RepairOne`, with or without a reactor). Plates otherwise stay broken.
+- **Raiders out, guards home**: each rival crew has `raceCrewHunters` (2) raiders that go for your pilots and, when none
+  is near, your Ark (`raceCrewArkRaiders` 2); its other seat guards: it flies at your pilots who come within
+  `raceCrewGuardRange` (1200) of its Ark.
+- Not built yet: your own AI wingmates still escort as before (they do not split into raiders and guards).
+
 ## Play test 7: strikes on an Ark (Shombith, 2026-12-07, pick A of the plan page's "Hits on an Ark you can see")
 
 "Struck ark, that's when I need these, not vessel." Shooting a rival Ark did nothing you could see: most of its plates are

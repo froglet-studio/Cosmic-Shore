@@ -40,6 +40,7 @@ namespace CosmicShore.Gameplay
         {
             if (!_def || _arkRace == null || !_arkRace.Moving) return;
             TickRaceBoosts();
+            TickRaceRepairs();
             if (Time.time < _racePassCheckAt) return;
             _racePassCheckAt = Time.time + RaceTickSeconds;
             TickRacePasses();
@@ -284,6 +285,7 @@ namespace CosmicShore.Gameplay
         void ClearRaceFeel()
         {
             System.Array.Clear(_raceBoostsGiven, 0, _raceBoostsGiven.Length);
+            ClearRaceRaid();
             System.Array.Clear(_raceBoostUntil, 0, _raceBoostUntil.Length);
             System.Array.Clear(_racePassAt, 0, _racePassAt.Length);
             System.Array.Clear(_racePulseUntil, 0, _racePulseUntil.Length);

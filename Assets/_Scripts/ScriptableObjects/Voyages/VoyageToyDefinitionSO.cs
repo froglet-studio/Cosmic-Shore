@@ -521,8 +521,10 @@ namespace CosmicShore.ScriptableObjects
                                                       "path\"). 1500 keeps the side lanes inside the cells they cross (a race " +
                                                       "cell's membrane is about 3000; at 2600 the side lanes ran mostly in open " +
                                                       "water: \"left, right should have had cells\"), and every bend turns " +
-                                                      "outward, so two lanes' hoops never meet.")]
-        float raceLaneSpread = 1500f;
+                                                      "outward, so two lanes' hoops never meet. Raid war (Shombith, 2026-12-07): " +
+                                                      "1100 (was 1500), so the Arks race within reach of each other's raiders " +
+                                                      "the whole way and the hoops (about 1000 across) still clear.")]
+        float raceLaneSpread = 1100f;
 
         [SerializeField, Range(100f, 4000f), Tooltip("How far apart the Arks line up at Tollmoor, u (Shombith, 2026-12-01: the " +
                                                       "Arks started too close). Each comes in to her lane after the start.")]
@@ -546,14 +548,24 @@ namespace CosmicShore.ScriptableObjects
                                               "to fly at the nearest of your pilots who comes within Race Crew Hunt Range, and " +
                                               "its kit takes their petals (Shombith, 2026-12-07: \"they are not attacking my " +
                                               "vessel\"). Never at a stop, where the race is safe.")]
-        int raceCrewHunters = 1;
+        int raceCrewHunters = 2;   // raid war (2026-12-07): two raiders, one guard
 
         [SerializeField, Range(200f, 5000f), Tooltip("How near one of your pilots must come for a rival raider to go for them, u.")]
         float raceCrewHuntRange = 1800f;
 
         [SerializeField, Range(0, 3), Tooltip("Of each rival crew's raiders, how many also go for YOUR Ark when none of your " +
                                               "pilots is near: they fly at its hull and their kit strikes its plates.")]
-        int raceCrewArkRaiders = 1;
+        int raceCrewArkRaiders = 2;
+
+        [SerializeField, Range(0f, 4000f), Tooltip("Raid war: a rival crew's vessels that are not raiders guard their own Ark. One " +
+                                                   "flies at the nearest of your pilots who comes within this of its Ark's hull, u " +
+                                                   "(0: no guards).")]
+        float raceCrewGuardRange = 1200f;
+
+        [SerializeField, Range(0, 10), Tooltip("Raid war: every crystal an Ark's squad banks grows this many of her broken plates " +
+                                              "back (0: banking repairs nothing). Hull is speed, so banking is how a beaten Ark " +
+                                              "gets her pace back.")]
+        int raceRepairPerCrystal = 2;
 
         [Header("Ark Race - strikes on an Ark")]
         [SerializeField, Tooltip("Shombith's pick A (2026-12-07, plan page \"Hits on an Ark you can see\"): a pilot's hit on " +
@@ -947,6 +959,8 @@ namespace CosmicShore.ScriptableObjects
         public float RaceCrewHuntRange => raceCrewHuntRange;
         public float RaceFarSyncDistance => raceFarSyncDistance;
         public int RaceCrewArkRaiders => raceCrewArkRaiders;
+        public float RaceCrewGuardRange => raceCrewGuardRange;
+        public int RaceRepairPerCrystal => raceRepairPerCrystal;
         public bool RaceStrikeCracks => raceStrikeCracks;
         public float RaceStrikeFlinch => raceStrikeFlinch;
         public float RaceStrikeLight => raceStrikeLight;
