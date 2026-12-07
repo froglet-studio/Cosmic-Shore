@@ -20,6 +20,8 @@ namespace CosmicShore.Gameplay
         const string PLAYER_NAME_PROPERTY_KEY = "playerName";
         const string GAME_MODE_PROPERTY_KEY   = "gameMode";
         const string MAX_PLAYERS_PROPERTY_KEY = "maxPlayers";
+        // The reason both link-loss paths (a transport failure, Relay's "not connected") hand the host-loss recovery.
+        const string ConnectionLostReason = "Connection lost";
 
         [Inject] GameDataSO gameData;
         [Inject] AuthenticationDataVariable authenticationDataVariable;
@@ -77,6 +79,12 @@ namespace CosmicShore.Gameplay
             {
                 OnAuthenticationSignedIn();
             }
+        }
+
+        // B60: Relay told this machine it is "not connected" (RelayNotConnectedWatch). One bool read on a normal frame.
+        private void Update()
+        {
+            if (RelayNotConnectedWatch.TryConsumeDrop()) OnRelaySaysNotConnected();
         }
 
         private void OnDisable()
@@ -622,6 +630,30 @@ namespace CosmicShore.Gameplay
         }
 
         // --------------------------
+        // Relay "not connected" (B60)
+        // --------------------------
+        // A client the host has already dropped (its game froze past the host's 10 s timeout, B36) does not hear
+        // about it: Netcode raises nothing, and the transport keeps sending for its own 10 s disconnect timeout while
+        // Relay answers every packet "not connected" (about 800 errors). The link cannot come back, so leave now
+        // through the same host-loss recovery the timeout would reach 10 s later. A host ignores it: it gets the
+        // same answer for a guest that has just left.
+        private void OnRelaySaysNotConnected()
+        {
+            var nm = networkManager != null ? networkManager : NetworkManager.Singleton;
+            if (nm == null || !RelayNotConnectedWatch.MeansThisClientWasDropped(nm.IsListening, nm.IsClient, nm.IsServer))
+                return;
+
+            CSDebug.LogWarning("[Net] Relay answers 'not connected': the host has already dropped this player. " +
+                               "Leaving now instead of waiting out the transport's 10 s timeout (Docs/PartySystem/BUGS.md B60).");
+            NetSessionRecorder.Mark("relayDrop", FrameStallWatch.RecordRelayDrop() + "; client, Relay answered 'not connected'");
+
+            if (PartyInviteController.Instance != null)
+                PartyInviteController.Instance.HandleHostLossAsync(ConnectionLostReason).Forget();
+            else
+                gameData.InvokeOnSessionEnded(); // fallback: legacy path, as in OnClientDisconnect
+        }
+
+        // --------------------------
         // Transport Failure Handler
         // --------------------------
         // Netcode raises this on the main thread, but the UGS awaits below hand the
@@ -646,7 +678,7 @@ namespace CosmicShore.Gameplay
                 // menu. See Docs/PartySystem/BUGS.md B10.
                 if (PartyInviteController.Instance != null)
                 {
-                    await PartyInviteController.Instance.HandleHostLossAsync("Connection lost");
+                    await PartyInviteController.Instance.HandleHostLossAsync(ConnectionLostReason);
                     return;
                 }
 

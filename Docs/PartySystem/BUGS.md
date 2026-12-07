@@ -68,6 +68,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Fixed 2026-12-07 (`claude/b57-joiner-tree`): both join paths (invite accept, direct join) seed the roster from the joined session's own player list at the join (`PartyMemberService.SeedFromJoinedSession`, no extra read). `PartyJoinRosterSeedTests` (6). Not compiled in Unity; awaiting the three-player retest | 🟡 |
 | B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Fixed 2026-12-07 (`claude/b58-bounce-publish-6cd7bf`): the bounce publishes a party of one with no session at once, and the pre-flight says "no longer available" for a party it saw end. Not compiled in Unity, not played (section below) | 🟡 |
 | B59 | At a scene exit (a launch, a return to the menu) with a guest in the party, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on the guest's vessel (`Stoat(Clone)`, 14 times, Kyoki hosting, 5 Dec) | Fixed, not played: the guest's button presses still on the wire arrived after the host had taken the ship back (B53's hand-over), and Netcode's owner check logs an error for each; the vessel's owner-only ServerRpcs now check the sender themselves and drop a late one silently (`OwnerOnlyRpc`; protocol 45) | 🟡 |
+| B60 | A client the host already dropped (its game froze about 15 s, B36) stays in a dead party for 10 more seconds while Relay answers every packet `not connected`: 811 and 803 errors in the two recorded cases (Garrett 23 Nov in Regatta, Shombith 4 Dec in the menu; Bug Ledger `E-5fa838820d`, 835 sightings) | Fixed 2026-12-08 (`claude/vibrant-montalcini-d9130c`, section below): the client leaves on the third such answer (`RelayNotConnectedWatch`), through the same host-loss recovery the timeout reached 10 s later. The freeze itself is B36 / B45 and is not fixed. Not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -2429,7 +2430,8 @@ host three times in 20 minutes, each time about 3 s after the Bloomrush scene wa
 back to the menu, once on a Bloomrush replay). Each ended in `Bouncing to solo menu: Connection lost`.
 
 **Not this bug.** The `Received error message from Relay: not connected` lines in Caleb's and Gradi's 21-23 Oct
-joins are the joiner's side of B35 (the host refused the connection).
+joins are the joiner's side of B35 (the host refused the connection). The floods of that line on 23 Nov and 4 Dec
+are B60: a client this bug's freeze had already dropped.
 
 **Cause.**
 1. Unity Relay disconnects a player it has heard nothing from for about 10 s. Our UnityTransport pings the
@@ -3495,3 +3497,53 @@ action handler has no bare `[ServerRpc]` (the regex checks fail on the old sourc
 **Hand test:** host + guest on a Stoat (two editors or machines), the guest keeps steering and pressing through three
 launches and three returns to the menu; then three players, one leaves in the lobby as the host launches. Expect: no
 `Rpc message received from a client without permission` on the host, and no `[Deferred OnSpawn]` either (B53).
+
+## B60 - a dropped client waits out 10 s of Relay "not connected" errors (2026-12-08, fixed, not played)
+
+**Seen in.** Bug Ledger `E-5fa838820d` ("Received error message from Relay: not connected.", 835 sightings on
+Shombith's ledger, last 2026-12-05). Two test logs hold almost all of them: `gradi` 2026-11-23 17:11 (a spectator in
+Regatta, 811 lines) and `shombith` 2026-12-04 00:03 (a guest in the menu, 803 lines); `shombith` 2026-12-04 00:22 has 31.
+Read with the other four signatures of the task (`E-0a098d80df` "Relay allocation is invalid", `E-e5ff2abb8c`
+"Transport failure! Relay allocation needs to be recreated", `E-e0844806c9` "allocation ID not found",
+`E-625609559e` "Client is shutting down due to network transport failure").
+
+**Symptom.** The same order each time: one frame of 15-16 s on the client, then the error about 80 times a second
+for 10 s, then `Bouncing to solo menu: Host disconnected`. For those 10 s the party looks alive and is not.
+
+**Root cause.** The freeze is B36: nothing is sent during a frozen frame, so the host's transport times the client out
+(`m_DisconnectTimeoutMS` 10000) and Relay unlinks the two. The client is not told. Its own allocation is still
+valid, so its Relay status stays `Established` and Netcode raises nothing; it keeps sending, Relay answers each packet
+with error 5, and Unity Transport 2.7.4 only logs that answer (`RelayMessageError.LogError`). The client learns it is
+out when its own 10 s disconnect timeout runs down.
+
+**The other four signatures are the same event seen from the dropped side.** 30 test logs hold a transport failure,
+with 38 `relayDrop` marks between them: 30 name a freeze of 10 s or more just before (several are an editor paused for
+minutes), 4 name a shorter one (3.2-8.1 s), and 4 name none in the 30 s before (Garrett 12 Nov, the owner's boot of
+30 Nov with "server didn't answer any BIND message", two of Yash's on 20 Nov). Those 8 are not explained here. The
+game already recovers every one (`OnTransportFailure`, B10). None is logged after a deliberate leave or a Play exit,
+so nothing is silenced.
+
+**Fix.** `RelayNotConnectedWatch` (`Assets/_Scripts/Utility/`) counts the exact error line; three inside 2 s report a
+drop once (later errors are that same drop until 5 s pass without one). `MultiplayerSetup.Update` acts on it only on a
+connected client that is not the server: one warning, a `relayDrop` mark ending "client, Relay answered 'not
+connected'", and `HandleHostLossAsync("Connection lost")`, the recovery the timeout reached anyway. A host ignores it:
+it gets the same answer for a guest that has just left. The errors are not filtered; a drop now logs a handful, not 800.
+Nothing crosses the wire differently: `ProtocolVersion` is unchanged.
+
+**What it does not cover.** The freeze. The four 4 Dec freezes (15.1-16.5 s, Menu_Main, Shombith's machine) were all
+`EarlyUpdate.ExecuteMainThreadJobs`, the step where the engine integrates async instantiates, beside
+`EnvironmentPrismPool`'s "Async clone batch (2048 prisms) not integrated" warning: a lead for B45, not proven. Garrett's
+23 Nov freeze was `Update.ScriptRunBehaviourUpdate` 15.8 s in Regatta. A pause shorter than the host's 10 s timeout
+still drops nobody. A keep-alive from another thread is not possible without changing Unity Transport (the allocation
+is bound to the transport's own socket).
+
+**Held by:** `RelayNotConnectedWatchTests` (10): the exact line and type, the line against the package's own source
+(fails if a transport update rewords it), a flood reports once, scattered errors report nothing, a later drop reports
+again, a new Play forgets an old one, only a connected client leaves. 9 of the 10 ran outside Unity on 2026-12-08
+(the package-source one needs the editor); no negative control was run.
+
+**Hand test:** two machines (or editor + MPPM Player 2), the guest in the host's party. Freeze the guest for 15-20 s
+(pause its editor, or hold its window's title bar in a build). Expect on the guest: a few `not connected` errors, the
+warning `Relay answers 'not connected'`, and the bounce to its own menu within about a second of the freeze ending,
+not 10 s later; its log has a `relayDrop` mark ending `client, Relay answered 'not connected'`. Then a guest leaves a
+three-player party normally: the host stays in its party (no bounce on the host).

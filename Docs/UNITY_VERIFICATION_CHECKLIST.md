@@ -65,6 +65,33 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B60: a client Relay calls "not connected" leaves at once, not after 10 s and 800 errors (`claude/vibrant-montalcini-d9130c`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** A guest whose game froze long enough for the host to drop it (B36) used to sit in the dead party for
+10 more seconds while Relay answered every packet `not connected` (811 and 803 errors in the two recorded cases;
+Bug Ledger `E-5fa838820d`). `RelayNotConnectedWatch` reports the drop on the third such error and `MultiplayerSetup`
+runs the usual host-loss recovery straight away. A host ignores the error. No error is filtered. Nothing on the wire
+changed (`ProtocolVersion` stays 46). The freeze itself is not fixed.
+
+**Proven without the editor.** `Assembly-CSharp` compiles with Unity's own Roslyn and references (0 errors). 9 of the
+10 `RelayNotConnectedWatchTests` pass in a runner outside Unity. The error text matches the pinned Unity Transport
+source by reading it. `check_console_logging.py` clean; `check_agent_first.py` names none of these files.
+
+**Not run.** No in-editor compile, no EditMode run in Unity (the tenth test reads the package source through
+`AssetDatabase`), `unity_refcompile` (cannot run on this machine), no negative control, no play.
+
+**Needs the editor.**
+1. Run `RelayNotConnectedWatchTests`. Expect: 10 pass.
+2. Host + guest (two machines, or the editor + MPPM Player 2), the guest in the host's party in the menu. Freeze the
+   guest 15-20 s (pause the guest's editor). Expect on the guest: a handful of `Received error message from Relay: not
+   connected` lines, then `[Net] Relay answers 'not connected'`, and its own menu back about a second after the freeze
+   ends. Its log holds `relayDrop ... client, Relay answered 'not connected'`. Before: about 800 lines and 10 s.
+3. The same during a match. Expect: the guest returns to its menu and Home offers the rejoin, as after any host loss.
+4. Three players in a party; one guest leaves normally. Expect: the host and the other guest stay in the party, and
+   the host's log has no `Relay answers 'not connected'` warning.
+
+---
+
 ### 🔴 UGS HTTP errors in the Bug Ledger: five are the editor's own account calls, one was a missing deploy (`claude/exciting-raman-800206`, 2026-12-08, Yash) — NO GAME CODE CHANGED, READ FROM THE LEDGER AND THE SDK SOURCE, NOT PLAYED
 
 **What was found.** No call of ours is wrong, early or unguarded in any of the six, so nothing in game code changed.
@@ -84,6 +111,8 @@ once and keeps the default flags. The red line is the Cloud Code SDK's own `Debu
 - [ ] Play from the boot scene on current `bleeding-edge`, signed in. The Console shows no `NotFound` / "Script could not be found" after sign-in. With the `CloudData` log channel on, `[LaunchFlags] In force: ...` appears once.
 - [ ] If it does appear, note which script: `tumult-pilots` (called at the same moment since 2026-12-02) is the only other one a build calls with every server gate off.
 - [ ] Garrett or Will: open the project signed in to the Unity Hub. If `HTTP/1.1 403 Forbidden` from `VivoxApiClient` still appears, it is the account's project role (Shombith), not the game.
+
+---
 
 ### 🔴 B59: no RPC permission errors on the host when a guest's vessel is taken back at a scene exit (`claude/b59-stoat-rpc-d0b33c`, 2026-12-07, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
