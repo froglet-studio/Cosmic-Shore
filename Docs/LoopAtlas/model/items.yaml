@@ -53,3 +53,16 @@ items:
       (checklist entry).'
   src:
   - Garrett, project chat, 2026-11-24
+- id: fauna-lab-pick
+  name: Pick the new lab creatures for the game
+  area: art
+  is: Choose which of the new lab creatures go into the game, then port them.
+  in: x
+  prop:
+    s: add
+    note: 'The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40
+      predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the
+      three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks:
+      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.'
+  src:
+  - Docs/Studios/FAUNA_LAB.md rounds 12 to 14

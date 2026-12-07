@@ -2872,9 +2872,17 @@
     "first": 4,
     "expect": "A new pilot frees and takes one heart in their first Mass-Space game."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The labs grew fast on 2026-12-06: the Fauna Lab gained about seventy bodies (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures with four forms each; FAUNA_LAB.md rounds 12 to 14) and the NCA flora labs 43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is still the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by what rule?",
+     "fill": "One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick on the lab page. The prey carries the heart and the hunter is after it too, so the step \"Wither or kill it\" becomes a race against the hunter."
+    }
+   ],
    "src": [
     "Docs/ECOSYSTEM.md",
-    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs"
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs",
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
    ]
   },
   {
@@ -2932,9 +2940,17 @@
     "first": 4,
     "expect": "A new pilot's first Mass-Space match reaches Restless."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The step \"Spawns and fauna shift with the phase\" names no shift a pilot can see. Round 14's twenty predator and prey pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round 14), wired to nothing in the game or the lab.",
+     "fill": "Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt, so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen."
+    }
+   ],
    "src": [
     "Assets/_Scripts/Data/Enums/CellPhase.cs",
-    "Assets/_Scripts/Controller/Environment/Cell.cs"
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Docs/Studios/FAUNA_LAB.md round 14"
    ]
   },
   {
@@ -11100,6 +11116,20 @@
    },
    "src": [
     "Garrett, project chat, 2026-11-24"
+   ]
+  },
+  {
+   "id": "fauna-lab-pick",
+   "name": "Pick the new lab creatures for the game",
+   "area": "art",
+   "is": "Choose which of the new lab creatures go into the game, then port them.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py."
+   },
+   "src": [
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
    ]
   }
  ],
