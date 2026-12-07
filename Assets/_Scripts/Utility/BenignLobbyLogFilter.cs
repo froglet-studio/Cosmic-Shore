@@ -19,6 +19,10 @@ namespace CosmicShore.Utility
     /// logs as a warning, and as an exception it opened the development build's error console over
     /// half the screen with one failure's 700-line async stack.</item>
     /// </list>
+    /// It also reads one line of the Vivox package's: the <see cref="ArgumentException"/>
+    /// "'server' is null or empty" it logs inside <c>UnityServices.InitializeAsync</c> on a machine whose
+    /// Vivox project settings are empty (bug ledger E-ca127debd0). Nothing failed: Vivox is not set up
+    /// there, and only the Port's faction messages use it. Shown as ONE warning that says so.
     ///
     /// The SDK reaches Unity through the <c>LogFormat</c> route
     /// (Debug.LogError / unityLogger.Log(LogType.Exception, e)) - NOT <c>LogException</c> - so we
@@ -39,6 +43,23 @@ namespace CosmicShore.Utility
             "[Lobby SDK] Rate-limited (HTTP 429) on the SDK's own lobby re-read after a change event " +
             "(LobbyChannel.ProcessEvent). The SDK dropped that one event; the next lobby read brings the lobby " +
             "up to date. No request of ours was refused.";
+
+        /// <summary>The line shown in place of the Vivox package's "'server' is null or empty" exception.</summary>
+        internal const string VivoxNotConfiguredLine =
+            "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, " +
+            "so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: " +
+            "Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".";
+
+        /// <summary>
+        /// True for the one line the Vivox package logs when its project settings are empty
+        /// (<c>VivoxServiceInternal</c>'s constructor, under the package's "[Vivox]" tag). An empty domain or
+        /// issuer beside a set server is a real misconfiguration and is not matched.
+        /// </summary>
+        internal static bool IsVivoxNotConfigured(string rendered) =>
+            rendered != null
+            && rendered.StartsWith("[Vivox]", StringComparison.Ordinal)
+            && rendered.Contains("ArgumentException")
+            && rendered.Contains("'server' is null or empty");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -88,6 +109,11 @@ namespace CosmicShore.Utility
                     if (IsSdkRereadRateLimitedLogFormat(format, args))
                     {
                         ReportSdkRereadRateLimited(context);
+                        return;
+                    }
+                    if (IsVivoxNotConfigured(Render(format, args)))
+                    {
+                        _inner.LogFormat(LogType.Warning, context, "{0}", VivoxNotConfiguredLine);
                         return;
                     }
                 }
