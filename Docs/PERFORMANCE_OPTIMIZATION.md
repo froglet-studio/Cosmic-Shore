@@ -599,6 +599,7 @@ editor window, and screenshots re-typed by hand.
 4. **`fps uncap`** in the HUD console, or a vsync-capped frame hides every change smaller than
    its idle time.
 5. **Write the commit SHA next to every number.** A measurement describes one tree.
+6. **A laptop is plugged in.** On battery it throttles its GPU and CPU, and the frame is the machine's (§4.2b).
 
 ### 4.2a When the EDITOR is slow, not the game (Yash, 2026-10-15: Regatta at 10 fps)
 
@@ -624,6 +625,40 @@ at 300 u/s moves 30 u per frame and overshoots its line, so AI (and hand) testin
 representative (`Docs/SKIM_RACE_AI.md` §8.0c). At 0.25x each frame steps what 40 fps does. `timescale off` resets
 it; a scene change releases it. A development player build is the other honest frame rate (the HUD console,
 `capture` and the AI Diagnose panel work there).
+
+### 4.2b When the LAPTOP is on battery (Sirocco "12 fps", Andrew's captures, 2026-12-02)
+
+Sirocco was reported at 12.7 fps (p50 63 ms, p99 249 ms) with `GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU`
+as the top self time: 65 ms a frame, present in a third of the frames at about 200 ms each. That is the main thread
+parked until the GPU presents. It was the laptop's power state, not Sirocco's 4.8 M triangles. The same machine's
+18 captures of 2-5 December split cleanly:
+
+| Power | Captures | GPU wait, ms a frame | Examples |
+|---|---|---|---|
+| Battery | 10 | 53 to 317 in every one | Fulmen drawing 0.01 M triangles: 167 ms wait, 6 fps. Menu 1.2 M: 105 ms, 9 fps. Sirocco 4.8 M: 65 ms, 12.7 fps |
+| Mains | 8 | 0 to 2.1 in every one | Menu 4.86 M triangles: 0.2 ms wait, 51 fps. Menu 2.4 M: 59 fps |
+
+`diag` cannot see this: its GPU ms read 0.2 and its verdict said CPU-bound. On battery the CPU also ran at 1.6 GHz,
+so the script costs in those captures are inflated as well. `perf_capture_report.py` now marks a battery capture
+with a GPU wait of 5 ms and 15 % of the frame as an ERROR (the sweep then refuses to compare it), and names a large
+wait on mains as GPU-bound.
+
+**What Sirocco's own frame holds, from the same captures** (battery clock, so they rank, they are not numbers to quote;
+there is no Sirocco capture on mains yet):
+
+| Cost | ms a frame | What it is |
+|---|---|---|
+| `FloraGrowthPump.LateUpdate` | 16 (96 in the spike frame) | Net growth: 36 clones a frame (limbs and prisms), about 430 a second. `SpindlePool` and `EnvironmentPrismPool` only cover churn, and the garden was still growing at 142 s. One `BranchingFlora` tick is not split, so it runs past the pump's 3 ms: 16 clones in the typical frame, 330 in the spike. 198 of the cell's 311 plants are that family (Cacti 143, Pine 55) |
+| `SpindleLodSystem.Update` | 10 | 54,548 limbs registered: Tick 6.5 every other frame, Drain 3.5 |
+| Render (`Inl_UniversalRenderTotal`) | 7 | 2,207 visible renderers, 633 SetPass |
+| EditorLoop | 9 to 13 | The editor's own |
+
+The content behind it: `Rampage Cell Config 2` with flora population scale 3.67 and prism scale 1.4, 311 plants,
+18,956 live prisms, 72,000 to 82,000 renderers in the scene (6,000 to 13,000 enabled). Growing less of it is a
+design change (CLAUDE.md, Performance never changes the design) and is Garrett's and Yash's call. The same-picture
+levers left are L2's other half (split a `BranchingFlora` tick across frames the way `PhyllotacticFlora` queues its
+births; warm the two pools while the scene loads) and L1 (limbs off GameObjects). None is built: each needs a mains
+capture first to show it is still worth it.
 
 ### 4.3 The same-state rule (why the spindle test failed)
 
