@@ -65,6 +65,50 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Sirocco "12 fps" was the laptop on battery: re-capture on mains (`claude/distracted-lumiere-feccf5`, 2026-12-07, Yash) — NO GAME CODE CHANGED, PYTHON SELF-TESTS RUN, NO MAINS CAPTURE OF SIROCCO YET
+
+Andrew's three Sirocco captures of 2026-12-02 were all taken on battery. Every capture that laptop sent on battery
+has the main thread waiting 53-317 ms a frame for the GPU, at any triangle count; none it sent on mains has it
+(`Docs/PERFORMANCE_OPTIMIZATION.md` §4.2b). `perf_capture_report.py` now marks such a capture invalid. Nothing in the
+game changed, so there is nothing to compare before and after: this entry asks for the one clean number that is missing.
+
+**Play (Andrew's laptop, and Yash's desktop for a second machine):**
+1. Laptop plugged in, Windows power mode on Best performance. Editor in Release code optimization, Game view focused,
+   Scene view hidden behind a tab, Discord closed.
+2. Arcade > Sirocco, Tiger Moth, the same intensity as on 2 December. Fly for 150 s (the old capture was taken at 142 s),
+   let the auto-capture finish, stop Play. It sends itself.
+
+**Compare with the 2 December capture (battery):**
+
+| `diag` number | 2 December, battery | Expect on mains |
+|---|---|---|
+| `avgFps` / `p50FrameMs` / `p99FrameMs` | 12.7 / 63.5 / 249 | well above 12.7; no 200 ms frames |
+| `machine.onBattery` | true | false |
+| prof `WaitForLastPresentation.WaitForGPU` | 64.6 ms a frame | under 2 |
+| `LateBehaviourUpdate` (flora growth) | 23.0 ms | lower (the CPU was at 1.6 GHz) but still the largest row |
+| `BehaviourUpdate` (spindle LOD) | 13.1 ms | lower, second largest |
+| `tris` / `avgSetPass` / `prismEnts` | 4.79 M / 633 / 9,523 | about the same: same content |
+| `avgGcKbPerFrame` | 169 | about the same per second of play |
+
+**Then:** if Sirocco on mains still runs under about 30 fps in the editor with `LateBehaviourUpdate` and
+`BehaviourUpdate` on top, the costs in §4.2b are real and the next step is one of its same-picture levers, or the
+content question for Garrett and Yash. If it runs fine, close this with the capture's numbers.
+
+**Not proven:** that Sirocco is fast enough on mains (no such capture exists); how much of the 16 ms of growth and
+10 ms of spindle LOD was the throttled CPU; why the GPU waits on battery (the driver's battery frame cap, the
+throttled GPU or a switch to the integrated one: the capture cannot tell them apart).
+
+### 🔴 B57: a joiner's party tree shows every member at the join (`claude/b57-joiner-tree`, 2026-12-07, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+A pilot who joined a party saw only themselves and the host for 17-20 s. Both join paths (`AcceptInviteAsync`,
+`JoinPartyDirectAsync`) now seed the roster from the joined session's own player list at the join
+(`PartyMemberService.SeedFromJoinedSession`); no extra UGS read. Entry: `Docs/PartySystem/BUGS.md` B57.
+**Proven without the editor:** `check_console_logging.py` passes; `HostConnectionService.cs` is one line shorter. **Not run:** `unity_refcompile` (cannot run on this machine), `unity recompile`, the Test Runner, any play.
+- [ ] `unity recompile`: 0 errors; Test Runner `PartyJoinRosterSeedTests` (6) passes, and `AbsenceStrikesTests`, `PartyPushAndVoidedReadTests`, `RosterMarksTests` still pass.
+- [ ] Two PCs in one party (A hosts, B joined), then a third (C) presses Join on A's row. Expect: C's party tree shows A and B at once. In `net_logs.py show`, C has `partyAdd` for itself, A and B within 2 s of its `party JoiningParty->InParty`; no `partyAdd` of a member arrives 17-20 s later.
+- [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
+- [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
+
 ### 🔴 Stoat: swimming strokes (Hand-over and Both pull) and the smooth, eased swing (`claude/stoat-swim-strokes`, 2026-12-04, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
 The other trigger pressed mid-swing lays the swinging hole mirrored across the hull's up-forward plane, 20° forward,
@@ -29683,6 +29727,28 @@ Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy
 - [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
 - [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.
 
+## Arcade configure: every shown AI default plays as shown (2026-12-05, claude/configure-shown-defaults-play)
+
+Yash: Add AI showed the new AI on Gold, untouched, but the match flew it on Jade (a 1v1v1 Jade / Gold / Ruby played as
+two Jades and a Ruby). The audit of every value the panel shows found two seats that launched something other than what
+they showed, and made the third single-source:
+- AI difficulty: with one AI picked and set to its own level, every OTHER AI's pedestal named that level while it flew
+  the card's. The lineup now gets each seat's resolved level (`ArcadeSeatTerms.ShownAiDifficulty`).
+- AI pilot: the pedestal showed profile[seat] while the spawner drew a random pilot, and the in-game HUD drew another.
+  Both now seat `SO_AIProfileList.ForSeat(seat)`; the HUD looks the portrait up by the AI's name.
+- AI domain: on the host the placement list reaches the spawner unchanged, so the Gold-to-Jade path was not found by
+  reading. The lineup now draws each AI's team from the same list the launch writes, and Start logs
+  `[ArcadeLaunch] ...` as an error, with both rosters, if the roster moved at Start or the lineup showed a different one.
+Verified: the gates (approvals, check_agent_first on the changed files, check_console_logging). Not run: any compile in
+Unity or the EditMode tests (`ConfigureShownDefaultsTests`), nor anything in the editor.
+- [ ] Yash's 1v1v1: Slingshot (or any card with three teams), you on Jade. Add AI twice WITHOUT touching their teams; note what each pedestal shows (e.g. Ruby, Gold). Start: each AI flies the team its pedestal showed (scoreboard colours, vessel colour). No `[ArcadeLaunch]` error in the console.
+- [ ] Repeat the 1v1v1 five times from a fresh card, from HOME and from a re-opened card. Any `[ArcadeLaunch]` error: send it with the Bug Ledger button (it names both rosters).
+- [ ] Difficulty: a card that offers AI difficulty on Medium, two AIs. Pick AI 1 and set it to Hard; leave AI 2 untouched. With AI 1 still picked, AI 2's pedestal says "Medium AI". Start: AI 1 flies Hard, AI 2 Medium (the AI Diagnose panel, F2, names each AI's level).
+- [ ] Difficulty untouched: open a card, add an AI, Start. The AI flies the level its pedestal named.
+- [ ] Pilot: each AI pedestal's portrait is the portrait that AI wears in the match HUD, and the same pilot's name.
+- [ ] Party host with one guest: add an AI untouched, Start. Both machines see the AI on the team its pedestal showed, at the level shown.
+- [ ] A card that offers no difficulty: pedestals say "AI", the match flies the default level.
+
 ## Recycled prisms take their new size and a new creation time (2026-12-05, claude/vibrant-noether-9orp2z)
 
 Found in Caleb's Dolphin fly test with the F7 Trail section's "own prisms hit" row (branch claude/fervent-pascal-o28ftt,
@@ -29695,6 +29761,22 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+
+## Return to the menu: one full collect instead of two (2026-12-07, claude/beautiful-panini-60dc05)
+
+The 56 `menuReturn` load reports of 1-5 Dec 2026 (all from the editor) put the return at 10.7 s (median). On the host,
+`SceneLoader.LoadSceneAsync` took a full blocking `GC.Collect` before the load and `FadeFromSplashWhenSettled` took a
+second one after it. Each froze one frame, and they cost the same on each machine: 0.9 s and 1.0 s at the median, 2.2 s
+each on the slowest. A load into the menu now skips the first; the second, which is the one that frees the match, always
+runs. A launch into a game is unchanged. Verified: the gates (approvals, `check_perf_design`, `check_agent_first` on the
+changed file, `check_console_logging`). Not run: any compile (`unity_refcompile` cannot run on this machine), the
+EditMode tests, anything in the editor.
+- [ ] Editor compiles with no `error CS`.
+- [ ] Host a match (Slingshot or ThresherTime, any intensity), play 30 s, return to the menu. Do it three times, then send with the Bug Ledger button.
+- [ ] In each new `load_Menu_Main_*.json` (`loadKind` `menuReturn`, host): take the `startMs` of the span "Scene load → activation (Menu_Main)" and the `atMs` of the mark "Netcode scene load begins: Menu_Main". The gap was 0.9 s (median of 45; 0.56-2.2 s). It should now be under 0.1 s.
+- [ ] Same reports: the span "Scene load → activation (Menu_Main)" was 3.3 s (median) and `totalMs` 10.7 s. Each should be about 0.9 s lower. `stalls` should hold one frame fewer of about 1 s near the start.
+- [ ] After the return, play a second match from the menu: no new hitch in its first minute (the one collect left still resets the heap).
+- [ ] With one guest: the guest's return is unchanged (a guest never ran the first collect).
 
 ## A Fulmen strike tells guests its domain (2026-12-07, claude/fulmen-strike-domain-1207)
 

@@ -180,10 +180,12 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Use AI profile list for names when available; fall back to aiInitializeDatas templates.
+            // Use AI profile list for names when available; fall back to aiInitializeDatas templates. Seat i flies
+            // the pilot the configure panel showed on AI seat i's pedestal (SO_AIProfileList.ForSeat, the rule
+            // ConfigureSeatLineup draws with); it used to be a random draw, so the pilot shown never played.
             List<AIProfile> profiles = null;
             if (aiProfileList != null)
-                profiles = aiProfileList.PickRandom(aiCount);
+                profiles = aiProfileList.ForSeats(aiCount);
 
             // Maelstrom: the AI roster is dealt ONCE and replayed into every later round, so the
             // party races the same named, same-coloured opponents all tournament instead of a

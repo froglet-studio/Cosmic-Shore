@@ -55,6 +55,39 @@ namespace CosmicShore.UI
             SyncSwitchbackSeedMode();
         }
 
+        // The AI seats the lineup last drew, in ordinal order (scratch for the launch's check).
+        readonly List<Domains> _shownAiDomains = new();
+
+        /// <summary>
+        /// At the launch: the AI seats go into the launch data exactly as the panel shows them
+        /// (<see cref="ArcadeSeatTerms.WriteAiSeats"/>; the lineup draws with the same rules). Every roster redraw
+        /// already reconciles the placements, so the reconcile here is a backstop that changes nothing; when it does
+        /// change something, or the lineup drew a different roster, the player is about to fly a roster they never
+        /// saw (Yash, 2026-12-05: an AI shown on Gold flew Jade), and that is said loudly with both rosters.
+        /// </summary>
+        void SyncLaunchRosterAsShown()
+        {
+            if (config == null || !gameData) return;
+
+            var before = string.Join(",", config.AIDomains);
+            if (ReconcileAiPlacements())
+                CSDebug.LogError($"[ArcadeLaunch] The AI roster moved at Start: shown [{before}], launched " +
+                                 $"[{string.Join(",", config.AIDomains)}] ({CurrentPartyHumanCount} humans, " +
+                                 $"{config.PlayerCount} seats). The panel was not redrawn after the seat count changed.");
+
+            else if (_activePanel && _activePanel.SeatLineup)
+            {
+                _shownAiDomains.Clear();
+                foreach (var seat in _lineupSeats)
+                    if (seat.Kind == ConfigureSeatLineup.SeatKind.Ai) _shownAiDomains.Add(seat.Domain);
+                if (ArcadeSeatTerms.FirstMismatch(_shownAiDomains, config.AIDomains) >= 0)
+                    CSDebug.LogError($"[ArcadeLaunch] The lineup showed AI on [{string.Join(",", _shownAiDomains)}] " +
+                                     $"but the match seats them on [{string.Join(",", config.AIDomains)}].");
+            }
+
+            ArcadeSeatTerms.WriteAiSeats(config, gameData, OffersAIDifficulty, AllyHullPickerAvailable);
+        }
+
         void SyncGameDataShip(SO_Vessel ship)
         {
             if (!gameData || !gameData.selectedVesselClass)
