@@ -123,6 +123,10 @@ namespace CosmicShore.Gameplay
             var crystal = Instantiate(prefab, at, Quaternion.identity, parent);
             float parentScale = parent ? parent.lossyScale.x : 1f;
             crystal.transform.localScale = Vector3.one * ElementalCrystalSetSO.CrystalWorldScale / Mathf.Max(1e-3f, parentScale);
+            // Anyone's to take (Blue is the free-for-all sentinel). The elemental prefabs carry no domain (-1), and an AI
+            // pilot skips any crystal whose domain is neither Blue nor its own, so no AI ever went for a loose crystal
+            // (Shombith, 2026-12-07: the rival crews "are not collecting elements").
+            crystal.ownDomain = Domains.Blue;
             crystal.enabled = true;
             crystal.gameObject.SetActive(true);
             var impactor = crystal.gameObject.AddComponent<ElementalCrystalImpactor>();

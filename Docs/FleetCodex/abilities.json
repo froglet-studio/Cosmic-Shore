@@ -615,10 +615,10 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Mass": {
-   "ability": "Heavy Launch",
-   "does": "A second push as the swing lets you go. It is switched off for now (one slingshot: the swing's own speed), so Mass changes nothing on the swing until it is turned back on.",
-   "trigger": "Passive - as a swing lets you go (off)",
-   "scales": "More Mass would make the second push harder.",
+   "ability": "Heavy Hole",
+   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
+   "trigger": "Passive - while your swing hole is up",
+   "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Space": {

@@ -1038,6 +1038,23 @@ namespace CosmicShore.Gameplay
             _followBlend = Mathf.Clamp01(blend);
         }
 
+        /// <summary>
+        /// Past this distance from the main camera the hull's prisms follow it every other frame instead of every frame
+        /// (their spatial index, shell and render matrix). 0, the default, keeps every frame. Set by a run on an Ark the
+        /// pilots watch from afar (the Ark Race's two other Arks).
+        /// </summary>
+        public float FarSyncDistance { get; set; }
+
+        Camera _farCamera;
+
+        bool IsFarFromCamera()
+        {
+            if (!_farCamera || !_farCamera.isActiveAndEnabled) _farCamera = Camera.main;
+            if (!_farCamera) return false;
+            float reach = FarSyncDistance;
+            return (_farCamera.transform.position - transform.position).sqrMagnitude > reach * reach;
+        }
+
         void Update()
         {
             if (_retiring) return;
@@ -1130,6 +1147,10 @@ namespace CosmicShore.Gameplay
             // → SetupDestruction leaves the GameObject ACTIVE with destroyed=true, hidden and
             // collider-less - so activeInHierarchy alone would keep paying sync for every prism
             // the food web has already taken.
+            // A far Ark (FarSyncDistance) files its prisms every other frame: a one-frame lag is invisible that far from the
+            // camera, and nothing it carries is near enough to a pilot to feel it.
+            if (moved && FarSyncDistance > 0f && (Time.frameCount & 1) == (GetInstanceID() & 1) && IsFarFromCamera())
+                moved = false;
             if (moved)
                 for (int i = 0; i < _prisms.Count; i++)
                 {

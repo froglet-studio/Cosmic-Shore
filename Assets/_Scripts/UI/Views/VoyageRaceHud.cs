@@ -67,6 +67,8 @@ namespace CosmicShore.UI
         float _nextRefresh, _alpha, _hold;
         bool _shown, _holdSpent;
         string _rowsKey, _ordKey, _pinsKey;
+        readonly TMP_Text[] _pinPlace = new TMP_Text[VoyageRaceChart.Arks];
+        readonly VoyageGlyph[] _pinArk = new VoyageGlyph[VoyageRaceChart.Arks];
         VoyageObjective _o;
         readonly StringBuilder _key = new(160);
 
@@ -352,46 +354,69 @@ namespace CosmicShore.UI
             VoyageKit.Set(_stripClock, _o.RaceClock);
             var chart = _o.RaceChart;
             if (chart == null) return;
-            _key.Clear();
-            for (int i = 0; i < VoyageRaceChart.Arks; i++)
-                _key.Append(Mathf.RoundToInt(chart.Share(i) * 720f)).Append(',').Append(chart.ArkPlace[i]).Append(';');
-            string key = _key.ToString();
-            if (key == _pinsKey) return;
-            _pinsKey = key;
-            Clear(_pins);
             float w = StripW - 2f * LineInset;
-            for (int k = 0; k < VoyageRaceChart.Cells; k++)
+
+            // The cells' marks and names: built once (and again only if the names change). The Arks' pins below move every
+            // refresh, so they are kept and moved instead of rebuilt (the strip rebuilt every mark, name and pin with new
+            // components ten times a second while the Arks sailed: 2026-12-04 capture, VoyageRaceHud.Update AddComponent).
+            _key.Clear();
+            for (int k = 0; k < VoyageRaceChart.Cells; k++) _key.Append(chart.CellName[k]).Append(';');
+            string key = _key.ToString();
+            if (key != _pinsKey)
             {
-                float x = LineInset + w * k / (VoyageRaceChart.Cells - 1);
-                var mark = VoyageKit.Node("Place", _pins);
-                VoyageKit.At(mark, x - 7f, LineY - 7f, 14f, 14f);
-                var ring = mark.gameObject.AddComponent<VoyageRing>();
-                ring.raycastTarget = false;
-                ring.Diamond = k == 0 || k == VoyageRaceChart.Cells - 1;
-                ring.Width = 2f;
-                ring.Set(_kit.Light, _kit.Popup);
-                var name = Place(_kit.Text(_pins, 14, VoyageHudColors.Second, TextAlignmentOptions.Center), x - 70f, LineY + 10f, 140f, 20f);
-                name.text = chart.CellName[k] ?? string.Empty;
+                _pinsKey = key;
+                Clear(_pins);
+                for (int i = 0; i < VoyageRaceChart.Arks; i++) { _pinPlace[i] = null; _pinArk[i] = null; }
+                for (int k = 0; k < VoyageRaceChart.Cells; k++)
+                {
+                    float x = LineInset + w * k / (VoyageRaceChart.Cells - 1);
+                    var mark = VoyageKit.Node("Place", _pins);
+                    VoyageKit.At(mark, x - 7f, LineY - 7f, 14f, 14f);
+                    var ring = mark.gameObject.AddComponent<VoyageRing>();
+                    ring.raycastTarget = false;
+                    ring.Diamond = k == 0 || k == VoyageRaceChart.Cells - 1;
+                    ring.Width = 2f;
+                    ring.Set(_kit.Light, _kit.Popup);
+                    var name = Place(_kit.Text(_pins, 14, VoyageHudColors.Second, TextAlignmentOptions.Center), x - 70f, LineY + 10f, 140f, 20f);
+                    name.text = chart.CellName[k] ?? string.Empty;
+                }
+                for (int i = 0; i < VoyageRaceChart.Arks; i++)
+                {
+                    var n = Place(_kit.Text(_pins, 14, _kit.Light, TextAlignmentOptions.Center), 0f, LineY - 44f, 24f, 18f);
+                    n.fontStyle = FontStyles.Bold;
+                    _pinPlace[i] = n;
+                    var pin = VoyageKit.Node("Ark", _pins);
+                    var g = pin.gameObject.AddComponent<VoyageGlyph>();
+                    g.Form = VoyageGlyph.Shape.Right;
+                    g.raycastTarget = false;
+                    _pinArk[i] = g;
+                }
             }
+
             for (int i = 0; i < VoyageRaceChart.Arks; i++)
             {
-                if (chart.ArkOut[i]) continue;
+                var n = _pinPlace[i];
+                var g = _pinArk[i];
+                if (!n || !g) continue;
+                bool shown = !chart.ArkOut[i];
                 float x = LineInset + w * chart.Share(i);
-                if (chart.ArkPlace[i] > 0)
+                bool placed = shown && chart.ArkPlace[i] > 0;
+                if (n.gameObject.activeSelf != placed) n.gameObject.SetActive(placed);
+                if (placed)
                 {
-                    var n = Place(_kit.Text(_pins, 14, _kit.Light, TextAlignmentOptions.Center), x - 12f, LineY - 44f, 24f, 18f);
-                    n.fontStyle = FontStyles.Bold;
-                    n.text = chart.ArkPlace[i].ToString();
+                    VoyageKit.At(n.rectTransform, x - 12f, LineY - 44f, 24f, 18f);
+                    VoyageKit.Set(n, PlaceText(chart.ArkPlace[i]));
                 }
-                var pin = VoyageKit.Node("Ark", _pins);
-                float s = chart.ArkYou[i] ? 16f : 13f;
-                VoyageKit.At(pin, x - s * 0.5f, LineY - 24f - s * 0.5f, s, s);
-                var g = pin.gameObject.AddComponent<VoyageGlyph>();
-                g.Form = VoyageGlyph.Shape.Right;
-                g.color = chart.ArkColor[i];
-                g.raycastTarget = false;
+                if (g.gameObject.activeSelf != shown) g.gameObject.SetActive(shown);
+                if (!shown) continue;
+                float sz = chart.ArkYou[i] ? 16f : 13f;
+                VoyageKit.At(g.rectTransform, x - sz * 0.5f, LineY - 24f - sz * 0.5f, sz, sz);
+                if (g.color != chart.ArkColor[i]) g.color = chart.ArkColor[i];
             }
         }
+
+        static readonly string[] s_places = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+        static string PlaceText(int place) => place >= 0 && place < s_places.Length ? s_places[place] : place.ToString();
 
         // ── The standings ───────────────────────────────────────────────────
 

@@ -328,6 +328,22 @@ CREATE TABLE IF NOT EXISTS presets(
     chart_id TEXT NOT NULL, series INTEGER NOT NULL, settings TEXT NOT NULL, filters TEXT NOT NULL,
     created_ms INTEGER NOT NULL, updated_ms INTEGER NOT NULL
 );
+-- The coop pair ladder (analytics_pairs.py), WITH both player ids: rebuilt nightly, erased with the player.
+CREATE TABLE IF NOT EXISTS pair_ladder(      -- rebuilt nightly by analytics_pairs.rebuild; never copied to aggregates.db
+    build_kind TEXT NOT NULL,                -- '*' (every build) or one build kind
+    game_mode TEXT NOT NULL,
+    ai_level TEXT NOT NULL,                  -- Easy | Medium | Hard | Legendary | none
+    level_rank INTEGER NOT NULL,             -- 1-4; 0 for none
+    player_a TEXT NOT NULL, player_b TEXT NOT NULL,   -- the pair, sorted
+    played INTEGER NOT NULL, finished INTEGER NOT NULL, won INTEGER NOT NULL,          -- every match at this level
+    ladder_played INTEGER NOT NULL, ladder_finished INTEGER NOT NULL, ladder_won INTEGER NOT NULL,  -- after unlocking
+    unlocked_ms INTEGER,                     -- when the level below was first beaten (Easy: 0); NULL: still locked
+    first_played_ms INTEGER, first_finished_ms INTEGER, first_won_ms INTEGER,         -- on the ladder
+    builds TEXT NOT NULL,                    -- the build kinds its matches came from, comma-joined
+    first_ms INTEGER NOT NULL                -- the first match at this level, on the ladder or not
+);
+CREATE INDEX IF NOT EXISTS pair_ladder_a ON pair_ladder(player_a);
+CREATE INDEX IF NOT EXISTS pair_ladder_b ON pair_ladder(player_b);
 """
 
 # The aggregates the dashboard and the Ask box read. Kept in one string so Claude is shown exactly this schema.
@@ -532,6 +548,21 @@ CREATE TABLE freestyle_switches( -- Toybox vessel switches by day, build, source
                                  -- 2026-10-12; time approximate, when the profile was sent), only before that
                                  -- player's first freestyle_vessel_changed, so nothing counts twice
     device TEXT                  -- as freestyle_vessels.device
+);
+CREATE TABLE pair_ladder_steps(  -- the coop pair ladder (analytics_pairs.py): pairs per step; NO player id
+    build_kind TEXT,             -- '*' (every build, each pair once) or one build kind
+    game_mode TEXT, ai_level TEXT, level_rank INTEGER,   -- Easy 1 | Medium 2 | Hard 3 | Legendary 4
+    step TEXT, step_rank INTEGER,                        -- played 1 | finished 2 | won 3
+    pairs_reached INTEGER,       -- pairs that reached this step on the ladder (the level below beaten first)
+    pairs_standing INTEGER,      -- of those, pairs whose highest step in this game is this one
+    matches INTEGER,             -- matches at this step on the ladder (played: every match; finished; won)
+    first_day TEXT               -- the first day any pair reached it
+);
+CREATE TABLE pair_ladder_unlevelled(  -- coop pair matches no event of which named one AI level; NO player id
+    build_kind TEXT, game_mode TEXT, matches INTEGER, pairs INTEGER
+);
+CREATE TABLE pair_ladder_totals(  -- coop pair matches and distinct pairs per build ('*': all); NO player id
+    build_kind TEXT, pairs INTEGER, matches INTEGER, first_day TEXT
 );
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 -- Saved query tables (Query Studio, "as table") are added after these as t_<name>, rebuilt with the rest.
@@ -1280,6 +1311,9 @@ class Store:
         deleted = self.db.execute("DELETE FROM events WHERE distinct_id=?", (distinct_id,)).rowcount
         deleted += self.db.execute("DELETE FROM people WHERE distinct_id=?", (distinct_id,)).rowcount
         deleted += self.db.execute("DELETE FROM person_snapshots WHERE distinct_id=?", (distinct_id,)).rowcount
+        # the coop pair ladder names both players: the pairs this player was in go now, not at the next nightly
+        deleted += self.db.execute("DELETE FROM pair_ladder WHERE player_a=? OR player_b=?",
+                                   (distinct_id, distinct_id)).rowcount
         # The log keeps a salted hash, never the id itself, so the record of a deletion is not a record of the player.
         self.db.execute("INSERT INTO erasures(player_hash, requested_ms, done_ms, rows_deleted, source)"
                         " VALUES(?,?,?,?,?)", (player_hash(distinct_id), requested, now_ms(), deleted, source))
@@ -1381,7 +1415,7 @@ class Store:
         local = self.backups()
         upload = self.job("backup_upload")
         return {"last_event_ms": last, "erasures_done": erasures[0], "last_erasure_ms": erasures[1],
-                "backup": self.job("backup"), "nightly": self.job("nightly"), "rebuild": self.job("rebuild"),
+                "backup": self.job("backup"), "nightly": self.job("nightly"), "rebuild": self.job("rebuild"), "pair_ladder": self.job("pair_ladder"),
                 # where the backups are: the newest local copy (the file name and size only, never a path or a key)
                 "backups": {"local_last_ms": local[0]["ms"] if local else None,
                             "local_file": local[0]["file"] if local else None,
@@ -1704,6 +1738,7 @@ class Store:
                              as_float(done_props.get("behind_by")),
                              1 if quit else 0, _label(quit_props.get("reason")), as_float(quit_props.get("elapsed_seconds")),
                              1 if since is not None and day_of(ts) >= since else 0, device, os_family_of(props)))
+        rows = _teammate_difficulty(rows)
         out.executemany(f"INSERT INTO plays VALUES({','.join('?' * 39)})", rows)
         # which modes had no element (old names, modes with no genre): Data health lists them
         missing = {}
@@ -1789,6 +1824,8 @@ class Store:
         _rebuild_frustration(reader, out, seen_any)
         _rebuild_errors(reader, out)
         _rebuild_sign_ins(reader, out)
+        import analytics_pairs as P               # here, not at the top: analytics_pairs imports this module
+        P.summarise(reader, out)
         out.execute("INSERT INTO meta VALUES('new_events', ?)", (json.dumps(new_event_health(reader)),))
         out.executemany("INSERT INTO rejects VALUES(?,?,?,?)",
                         reader.execute("SELECT day, reason, event, count FROM rejects").fetchall())
@@ -1800,6 +1837,18 @@ class Store:
         out.close()
         os.replace(tmp, self.agg_path)
         return len(rows)
+
+
+def _teammate_difficulty(rows):
+    """A guest in a teams-vs-AI match never sent ai_difficulty (only the machine that seated the bots knows it, until
+    the builds after 2026-12-03). Every human there is on one domain, so they all faced the same opponents: a play
+    with none takes a teammate's from the same match. Rows are plays rows (match_id 0, setup 23, ai_difficulty 31)."""
+    known = {}
+    for r in rows:
+        if r[23] == "teams_vs_ai" and r[31]:
+            known.setdefault(r[0], r[31])
+    return [r[:31] + (known[r[0]],) + r[32:] if r[23] == "teams_vs_ai" and not r[31] and r[0] in known else r
+            for r in rows]
 
 
 DETAIL_EVENTS = ("game_first_launched", "menu_ready", "game_started", "game_completed", "ftue_step_completed",

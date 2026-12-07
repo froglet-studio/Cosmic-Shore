@@ -1,0 +1,430 @@
+"""Froglet Atlas build: run every view generator, validate, write Docs/LoopAtlas/views-out/.
+
+  python3 Tools/Build/froglet_atlas build [--only a,b] [--html DIR] [--keep-going]
+  python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
+  python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
+  python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
+
+Contract: Docs/LoopAtlas/VIEWS.md.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import gzip
+import importlib.util
+import json
+import shutil
+import sys
+import time
+import traceback
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+
+import froglet_atlas as fa  # noqa: E402
+
+CODE_PREFIXES = ("d:", "f:", "t:", "m:", "n:", "o:", "v:", "s:", "img:", "L:", "code")
+SHARD_OVER = 12_000_000  # bytes of JSON above which a view is sharded
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# generators
+def generators(only: set[str] | None):
+    for path in sorted((HERE / "views").glob("*.py")):
+        if path.name.startswith("_"):
+            continue
+        if only and path.stem not in only:
+            continue
+        spec = importlib.util.spec_from_file_location(f"froglet_atlas.views.{path.stem}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        yield path.stem, mod
+
+
+def snapshot_views(only: set[str] | None):
+    """Ready-made views dropped in Docs/LoopAtlas/views-in/<source>/view.json (+ records.json)."""
+    for vj in sorted(fa.VIEWS_IN.glob("*/view.json")):
+        man = json.loads(vj.read_text())
+        if only and man["id"] not in only:
+            continue
+        v = fa.View(man["id"], man["name"], man["root"], blurb=man.get("blurb", ""), order=man.get("order", 80),
+                    kinds=man.get("kinds"), status=man.get("status"), rels=man.get("rels"), lens=man.get("lens"),
+                    src=man.get("src") or [fa.ATLAS.name + "/views-in/" + vj.parent.name])
+        recs = json.loads((vj.parent / man.get("records", "records.json")).read_text())
+        v.records = recs
+        for lf in sorted((vj.parent / "lenses").glob("*.json")) if (vj.parent / "lenses").exists() else []:
+            v.lenses.append(json.loads(lf.read_text()))
+        yield v
+
+
+def run(only=None, keep_going=False) -> list[fa.View]:
+    ctx = fa.Ctx()
+    views: list[fa.View] = []
+    for name, mod in generators(only):
+        t0 = time.time()
+        try:
+            out = mod.build(ctx)
+        except Exception:
+            print(f"  {name}: FAILED", file=sys.stderr)
+            traceback.print_exc()
+            if not keep_going:
+                raise SystemExit(1)
+            continue
+        out = out if isinstance(out, list) else [out]
+        for v in out:
+            if v is None:
+                continue
+            views.append(v)
+            print(f"  {v.id:<10} {len(v.records):>7} records  {len(v.lenses)} lenses  ({time.time() - t0:.1f}s)")
+    seen = {v.id for v in views}
+    for v in snapshot_views(only):
+        if v.id in seen:
+            print(f"  {v.id}: a generator and a snapshot both make this view; the generator wins", file=sys.stderr)
+            continue
+        views.append(v)
+        print(f"  {v.id:<10} {len(v.records):>7} records  (snapshot)")
+    return sorted(views, key=lambda v: (v.order, v.id))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# validation
+def validate(v: fa.View) -> list[str]:
+    errs: list[str] = []
+    if v.external:
+        return errs
+    R = v.records
+    if v.root not in R:
+        return [f"{v.id}: root {v.root} has no record"]
+    if "p" in R[v.root]:
+        errs.append(f"{v.id}: root {v.root} has a parent")
+    for id, r in R.items():
+        if not isinstance(id, str) or not fa.ID_RE.match(id):
+            errs.append(f"{v.id}: bad id {id!r}")
+        bad = set(r) - fa.RECORD_KEYS
+        if bad:
+            errs.append(f"{v.id}: {id} has unknown keys {sorted(bad)}")
+        if not isinstance(r.get("k"), str) or not isinstance(r.get("n"), str):
+            errs.append(f"{v.id}: {id} needs string k and n")
+        p = r.get("p")
+        if p is not None and (p not in R or id not in R[p].get("c", [])):
+            errs.append(f"{v.id}: {id} names parent {p} which does not hold it")
+        for c in r.get("c", []):
+            if c not in R:
+                errs.append(f"{v.id}: {id} holds {c} which has no record")
+            elif R[c].get("p") != id:
+                errs.append(f"{v.id}: {id} holds {c} whose parent is {R[c].get('p')}")
+        if len(set(r.get("c", []))) != len(r.get("c", [])):
+            errs.append(f"{v.id}: {id} holds a child twice")
+        if "ly" in r and r["ly"] not in fa.LAYERS:
+            errs.append(f"{v.id}: {id} layer {r['ly']!r} is not one of {sorted(fa.LAYERS)}")
+        if "t" in r and not (isinstance(r["t"], list) and len(r["t"]) == 2):
+            errs.append(f"{v.id}: {id} t must be [start, end]")
+        if "m" in r and not all(isinstance(x, (int, float)) for x in r["m"].values()):
+            errs.append(f"{v.id}: {id} m values must be numbers")
+        for name, lst in r.get("r", {}).items():
+            if not isinstance(lst, list) or not all(isinstance(x, str) for x in lst):
+                errs.append(f"{v.id}: {id} relation {name} must be a list of ids")
+        if "x" in r and not all(isinstance(x, str) for x in r["x"]):
+            errs.append(f"{v.id}: {id} x must be ids")
+        if "who" in r and not all(isinstance(x, str) and x.startswith("P:") for x in r["who"]):
+            errs.append(f"{v.id}: {id} who must be P: ids")
+    # reachability
+    seen, stack = set(), [v.root]
+    while stack:
+        n = stack.pop()
+        if n in seen:
+            errs.append(f"{v.id}: {n} is reached twice (a cycle in c)")
+            continue
+        seen.add(n)
+        stack.extend(c for c in R[n].get("c", []) if c in R)
+    lost = [i for i in R if i not in seen]
+    if lost:
+        errs.append(f"{v.id}: {len(lost)} records not under the root, e.g. {lost[:3]}")
+    for lens in v.lenses:
+        if not lens.get("id") or not isinstance(lens.get("values"), dict):
+            errs.append(f"{v.id}: lens without id or values")
+        elif lens.get("kind", "number") == "number" and not all(
+                isinstance(x, (int, float)) for x in lens["values"].values()):
+            errs.append(f"{v.id}: lens {lens['id']} has non-numeric values")
+    return errs
+
+
+def link_views(views: list[fa.View]) -> tuple[dict, int]:
+    """Write cross-view reverse relations; return xref and the count of unresolved relation targets."""
+    owner: dict[str, list[str]] = {}
+    for v in views:
+        if v.external:
+            continue
+        for id in v.records:
+            if not id.startswith("bucket:"):
+                owner.setdefault(id, []).append(v.id)
+    # an `x` twin (GM:Joust for G:Joust) resolves to the view of the record that names it, unless something holds it
+    twin = {}  # (view, x twin) -> the record id that names it
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            for x in r.get("x", []):
+                if x not in owner and not x.startswith(CODE_PREFIXES):
+                    owner.setdefault("~" + x, []).append(v.id)
+                    twin[(v.id, x)] = id
+    for k in [k for k in owner if k.startswith("~")]:
+        owner.setdefault(k[1:], owner.pop(k))
+    byid = {v.id: v for v in views}
+    twin = {(v.id, x): id for v in views if not v.external for id, r in v.records.items() for x in r.get("x", [])}
+    unresolved = 0
+    for v in views:
+        if v.external:
+            continue
+        for id, r in list(v.records.items()):
+            for name, lst in list(r.get("r", {}).items()):
+                back = fa.REVERSE.get(name)
+                for t in lst:
+                    holders = owner.get(t)
+                    if not holders:
+                        if not t.startswith(CODE_PREFIXES):
+                            unresolved += 1
+                        continue
+                    if not back:
+                        continue
+                    for hv in holders:
+                        if hv == v.id:
+                            continue
+                        tid = t if t in byid[hv].records else twin.get((hv, t))
+                        if tid is None or tid == id:
+                            continue
+                        tr = byid[hv].records[tid].setdefault("r", {}).setdefault(back, [])
+                        if id not in tr:
+                            tr.append(id)
+    return owner, unresolved
+
+
+def code_loop_links() -> dict:
+    """L: id -> the code ids the Code Atlas links to it (its `code` relation), read once from the shards."""
+    idx_p = fa.ATLAS / "code-out" / "index.json"
+    if not idx_p.exists():
+        return {}
+    idx = json.loads(idx_p.read_text())
+    out = {}
+    for i in range(idx.get("shards", 0)):
+        f = fa.ATLAS / "code-out" / "shards" / (idx.get("shardFile", "{n}.gz.txt").replace("{n}", f"{i:03d}"))
+        try:
+            d = json.loads(gzip.decompress(base64.b64decode(f.read_text())))
+        except (OSError, ValueError):
+            continue
+        for k, r in d.items():
+            if k.startswith("L:") and r.get("r", {}).get("code"):
+                out[k] = r["r"]["code"]
+    return out
+
+
+def lift_lenses(views: list[fa.View], code_links: dict) -> int:
+    """Give every record that names code (a `path`, a `code` relation, an `x` twin, or the Code Atlas's links for a
+    loop) the sum of a path-keyed lens over that code, so git- or size-based lenses reach loops, vessels, games and
+    docs. A record that already has its own value keeps it. Returns how many values were added."""
+    added = 0
+    recs = [(v, id, r) for v in views if not v.external for id, r in v.records.items()]
+    for v in views:
+        for lens in v.lenses:
+            vals = lens["values"]
+            if lens.get("kind", "number") != "number" or not vals:
+                continue
+            pathy = sum(1 for k in vals if k[:2] in ("f:", "d:"))
+            if pathy < len(vals) * 0.5:
+                continue
+            by = lens.get("by")
+            new, newby = {}, {}
+            for _, id, r in recs:
+                if id in vals:
+                    continue
+                cands = []
+                if r.get("path"):
+                    cands += ["f:" + r["path"].strip("/"), "d:" + r["path"].strip("/")]
+                cands += r.get("x", [])
+                cands += r.get("r", {}).get("code", [])
+                for x in [id] + r.get("x", []):
+                    cands += code_links.get(x, [])
+                seen, tot, split = set(), 0.0, {}
+                for c in cands:
+                    if c in seen or c not in vals:
+                        continue
+                    seen.add(c)
+                    tot += vals[c]
+                    if by and c in by:
+                        for pk, pv in by[c].items():
+                            split[pk] = split.get(pk, 0) + pv
+                if seen:
+                    new[id] = round(tot, 3)
+                    if split:
+                        newby[id] = {k: round(x, 3) for k, x in split.items()}
+            vals.update(new)
+            if by is not None and newby:
+                by.update(newby)
+            lens["lifted"] = len(new)
+            added += len(new)
+    return added
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# writing
+def fnv1a(s: str) -> int:
+    h = 0x811C9DC5
+    for b in s.encode("utf-8"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def write(views: list[fa.View], out: Path, xref: dict):
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "lenses").mkdir(parents=True)
+    index = {"schema": fa.SCHEMA, "built": fa.now_iso(), "views": [], "lenses": [], "xref": {}}
+    for v in views:
+        d = out / v.id
+        d.mkdir(parents=True, exist_ok=True)
+        man = v.manifest()
+        if v.external:
+            man.update(v.external_meta)
+            if v.external_meta.get("nodes"):
+                man["count"] = v.external_meta["nodes"]
+            man["records"] = v.external
+        else:
+            blob = json.dumps(v.records, separators=(",", ":"), ensure_ascii=False)
+            if len(blob) > SHARD_OVER:
+                n = max(2, len(blob) // 4_000_000)
+                shards: list[dict] = [{} for _ in range(n)]
+                for id, r in v.records.items():
+                    shards[fnv1a(id) % n][id] = r
+                (d / "shards").mkdir()
+                for i, s in enumerate(shards):
+                    raw = gzip.compress(json.dumps(s, separators=(",", ":"), ensure_ascii=False).encode(), 9)
+                    (d / "shards" / f"{i:03d}.json.txt").write_text(base64.b64encode(raw).decode())
+                man["records"] = {"shards": n, "file": f"views/{v.id}/shards/{{n}}.json.txt", "hash": "fnv1a32"}
+            else:
+                (d / "records.json").write_text(blob)
+                man["records"] = f"views/{v.id}/records.json"
+        (d / "view.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
+        index["views"].append({k: man[k] for k in ("id", "name", "blurb", "root", "order", "count", "color")
+                               if k in man} | {"file": f"views/{v.id}/view.json"})
+        for lens in v.lenses:
+            (out / "lenses" / f"{lens['id']}.json").write_text(json.dumps(lens, separators=(",", ":")))
+            index["lenses"].append({"id": lens["id"], "name": lens["name"], "unit": lens.get("unit", ""),
+                                    "kind": lens.get("kind", "number"), "view": v.id,
+                                    "file": f"views/lenses/{lens['id']}.json", "count": len(lens["values"])})
+    index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
+    (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
+    return index
+
+
+def write_html(out: Path, html_dir: Path):
+    html_dir.mkdir(parents=True, exist_ok=True)
+    tpl = fa.ATLAS / "page" / "froglet.template.html"
+    shutil.copy(tpl, html_dir / "index.html")
+    dst = html_dir / "views"
+    if dst.exists() or dst.is_symlink():
+        if dst.is_symlink():
+            dst.unlink()
+        else:
+            shutil.rmtree(dst)
+    shutil.copytree(out, dst)
+    code = fa.ATLAS / "code-out"
+    if code.exists() and not (html_dir / "code").exists():
+        (html_dir / "code").symlink_to(code)
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, views/**, and code/** if it changed;"
+          f" loops.html is `loop_atlas.py build --html`)")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def self_test() -> int:
+    ok = True
+
+    def expect(errs, word, what):
+        nonlocal ok
+        hit = any(word in e for e in errs)
+        print(("  ok   " if hit else "  FAIL ") + what)
+        ok &= hit
+
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root")
+    v.records["a"]["zz"] = 1
+    expect(validate(v), "unknown keys", "refuses an unknown key")
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root")
+    v.records["root"]["c"].append("ghost")
+    expect(validate(v), "has no record", "refuses a child with no record")
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root")
+    v.add("b", "x", "B")
+    expect(validate(v), "not under the root", "refuses a record off the tree")
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root", ly="maybe")
+    expect(validate(v), "layer", "refuses an unknown layer")
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root", who=["Garrett"])
+    expect(validate(v), "who must be", "refuses a person without P:")
+    v = fa.View("t", "T", "root")
+    v.add("a", "x", "A", "root")
+    v.lens_add("l", "L", {"a": "big"})
+    expect(validate(v), "non-numeric", "refuses a text value in a number lens")
+    a, b = fa.View("a", "A", "ra"), fa.View("b", "B", "rb")
+    a.add("P:X", "person", "X", "ra")
+    b.add("L:y", "loop", "Y", "rb")
+    b.rel("L:y", "by", "P:X")
+    link_views([a, b])
+    rev = "L:y" in a.records["P:X"].get("r", {}).get("did", [])
+    print(("  ok   " if rev else "  FAIL ") + "writes the reverse relation into the other view")
+    ok &= rev
+    good = fa.View("g", "G", "root")
+    good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
+    clean = not validate(good)
+    print(("  ok   " if clean else "  FAIL ") + "accepts a good view")
+    ok &= clean
+    return 0 if ok else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["build", "check", "list", "self-test"])
+    ap.add_argument("--only", help="comma-separated view generators to run")
+    ap.add_argument("--html", help="also write the page and its data into this folder")
+    ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
+    ap.add_argument("--out", default=str(fa.OUT))
+    a = ap.parse_args(argv)
+    if a.cmd == "self-test":
+        return self_test()
+    only = set(a.only.split(",")) if a.only else None
+    t0 = time.time()
+    views = run(only, a.keep_going)
+    errs = [e for v in views for e in validate(v)]
+    xref, unresolved = link_views(views)
+    for e in errs[:60]:
+        print("  ERROR " + e, file=sys.stderr)
+    if errs:
+        print(f"{len(errs)} errors", file=sys.stderr)
+        return 1
+    print(f"{len(views)} views, {sum(len(v.records) for v in views)} records, "
+          f"{sum(len(v.lenses) for v in views)} lenses, {unresolved} relation targets outside every view "
+          f"({time.time() - t0:.1f}s)")
+    if a.cmd == "check":
+        return 0
+    if a.cmd == "list":
+        for v in views:
+            print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
+        return 0
+    t1 = time.time()
+    n = lift_lenses(views, code_loop_links())
+    print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
+    out = Path(a.out)
+    write(views, out, xref)
+    print(f"wrote {out}")
+    if a.html:
+        write_html(out, Path(a.html))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

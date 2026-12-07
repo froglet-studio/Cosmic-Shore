@@ -43,7 +43,6 @@ namespace CosmicShore.Gameplay
         VoyageJob _arkRaceJob;
         int _raceYou;
         readonly Ark[] _raceArks = new Ark[ArkRaceRoutes.Arks];
-        readonly float[] _raceLateral = new float[ArkRaceRoutes.Arks];
         /// <summary>Each cell of the race by its index (0 Tollmoor), as the corridor stands it.</summary>
         readonly Dictionary<int, Vector3> _raceCentres = new();
         readonly Dictionary<int, Cell> _raceCells = new();
@@ -111,6 +110,7 @@ namespace CosmicShore.Gameplay
             if (!_def || !ark || job == null) return;
             _raceEnded = false;
             _arkRaceJob = job;
+            if (_def.RaceStartEmpty) QuietSceneShards(true);
 
             // The squad's colour is its Ark's (the lobby's pick); the other two Arks take the other two of the three.
             var own = ark.Domain is Domains.Jade or Domains.Ruby or Domains.Gold ? ark.Domain : Domains.Jade;
@@ -122,10 +122,7 @@ namespace CosmicShore.Gameplay
                 VoyageRules.Hash(_state.Day, job.VoyageId ?? string.Empty, "arkrace"));
             _arkRace.NeedReady(1);
 
-            // The squad's Ark sails the corridor's line; the others a lane to each side of it.
-            _raceLateral[0] = 0f;
-            _raceLateral[1] = -_def.RaceLaneSpread;
-            _raceLateral[2] = _def.RaceLaneSpread;
+            // Every Ark's lane follows its route (VoyageArkRace.SideOf): left, straight or right, a new one each leg.
             _raceArks[_raceYou] = ark;
             _raceHelmSaved = ark.Helm.Settings;
             RaceHelm(ark);
@@ -142,12 +139,47 @@ namespace CosmicShore.Gameplay
             _raceNextTick = 0f;
         }
 
+        /// <summary>The Ark Race starts in a quiet cell: Tollmoor grows no plants or creatures and has no shards (Shombith,
+        /// 2026-12-07: "in the first cell itself there's too much noise ... We should start on an empty cell"). Production
+        /// gating only, set before the cell's spawner starts. True when <paramref name="cell"/> is that cell.</summary>
+        bool QuietRaceStart(Cell cell, int routeIndex)
+        {
+            if (routeIndex != 0 || !_def || !_def.RaceStartEmpty || !IsArkRace(_state?.Current)) return false;
+            cell.SatelliteEcologyEnabled = false;
+            cell.SatelliteCytoplasmEnabled = false;
+            return true;
+        }
+
+        readonly List<GameObject> _quietedShards = new();
+
+        /// <summary>The scene's own cell keeps its cytoplasm (about 4,000 drifting shards) round the race's start line: the
+        /// race hides it while it runs, and gives it back when the race clears (Shombith, 2026-12-07: "too much noise. The
+        /// shards are there and everything is there").</summary>
+        void QuietSceneShards(bool quiet)
+        {
+            if (!quiet)
+            {
+                foreach (var go in _quietedShards)
+                    if (go) go.SetActive(true);
+                _quietedShards.Clear();
+                return;
+            }
+            foreach (var cell in FindObjectsByType<Cell>(FindObjectsSortMode.None))
+            {
+                if (!cell || cell.IsSatellite || !cell.Cytoplasm || !cell.Cytoplasm.gameObject.activeSelf) continue;
+                cell.Cytoplasm.gameObject.SetActive(false);
+                _quietedShards.Add(cell.Cytoplasm.gameObject);
+            }
+        }
+
         /// <summary>One of the other two Arks, beside the squad's on its lane, at the squad's Ark's size times
         /// <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceArkScale"/>, in its own colour.</summary>
         async UniTaskVoid LayRaceArk(int index, Ark squad, CancellationToken ct)
         {
             if (_arkCfg == null || !_arkCfg.PrismPrefab) return;
-            var at = squad.Position + RaceSide(squad.Forward) * _raceLateral[index];
+            // Beside the squad's Ark by the difference of their first lanes (the squad's own may be a side lane).
+            var at = squad.Position + RaceSide(squad.Forward)
+                * ((_arkRace.SideOf(index, 0) - _arkRace.SideOf(_raceYou, 0)) * _def.RaceStartSpread);
             var rival = Ark.Create(_root, at, Quaternion.LookRotation(squad.Forward, Vector3.up));
             _raceArks[index] = rival;
             rival.UseModel(_arkCfg.ArkModel, ToyFactory.Theme(_context));
@@ -163,6 +195,9 @@ namespace CosmicShore.Gameplay
             }
             if (!rival) return;
             rival.SetUnderway(false);
+            // Her prisms follow her hull at half rate while the camera is far from her (the race's two other Arks are most
+            // of every frame's Ark.Update; 2026-12-04 capture).
+            rival.FarSyncDistance = _def.RaceFarSyncDistance;
             LaunchRaceCrew(index, rival);
         }
 
@@ -218,9 +253,15 @@ namespace CosmicShore.Gameplay
                 if (rings[k]) rings[k].SetIsNextForLocalPilot(k == index);
         }
 
-        /// <summary>The way a lane's bends turn: away from the centre line (the centre lane's to its right), so no two lanes'
-        /// hoops lean toward each other.</summary>
-        float Outward(int ark) => _raceLateral[ark] < 0f ? -1f : 1f;
+        /// <summary>How far off the line between the cells Ark <paramref name="ark"/> sails leg <paramref name="leg"/>: her
+        /// route's side (<see cref="VoyageArkRace.SideOf"/>) times the lane spread. A route keeps its side and the Arks change
+        /// lanes with their routes, so every Ark sails the left, the straight and the right way once (Shombith, 2026-12-07).</summary>
+        float RaceLateral(int ark, int leg) =>
+            _arkRace == null || !_def ? 0f : _arkRace.SideOf(ark, leg) * _def.RaceLaneSpread;
+
+        /// <summary>The way a lane's bends turn on leg <paramref name="leg"/>: away from the centre line (the centre lane's to
+        /// its right), so no two lanes' hoops lean toward each other.</summary>
+        float Outward(int ark, int leg) => RaceLateral(ark, leg) < 0f ? -1f : 1f;
 
         /// <summary>The side a lane lies to, square to <paramref name="along"/> and level.</summary>
         static Vector3 RaceSide(Vector3 along)
@@ -253,7 +294,10 @@ namespace CosmicShore.Gameplay
         Vector3 RaceBerth(int i, int cell)
         {
             Vector3 along = cell <= 0 ? RaceCentre(1) - RaceCentre(0) : RaceCentre(cell) - RaceCentre(cell - 1);
-            float off = _raceLateral[i];
+            // The lane she comes in on (Tollmoor: her first leg's side, at the start's own spread).
+            float off = cell <= 0 && _arkRace != null && _def
+                ? _arkRace.SideOf(i, 0) * _def.RaceStartSpread
+                : RaceLateral(i, cell <= 0 ? 0 : cell - 1);
             if (cell > 0 && _def && Mathf.Abs(off) > 1f) off = Mathf.Sign(off) * Mathf.Min(Mathf.Abs(off), _def.RaceBerthSpread);
             return RaceCentre(cell) + RaceSide(along) * off;
         }
@@ -342,28 +386,29 @@ namespace CosmicShore.Gameplay
         /// <summary>The squad's Ark's course (<see cref="ArkwayRun.SteerVia"/>): through its route's hoops for the leg
         /// it sails, then on to the cell's centre, at the race's speed times its hull's pace. Null leaves the corridor's
         /// own aim (held, the race decided).</summary>
-        (Vector3 at, float speed)? RaceSteer(Vector3 arkAt, Vector3 target)
+        (Vector3 at, float speed, bool arrives)? RaceSteer(Vector3 arkAt, Vector3 target)
         {
             if (!ArkRaceOn || !_arkRace.Moving || !_def) return null;
             int targetIndex = LegCell(out _) - 1;   // the cell the corridor sails for, from 0
             int leg = targetIndex - 1;
             float speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
             // The run in to Tollmoor (the other two sail theirs at the same speed), and the cell she lies in once a leg is
-            // done: straight for the centre.
+            // done: straight for her berth there, on the lane she comes in on (the corridor counts her arrival there).
+            Vector3 berth = RaceBerth(_raceYou, Mathf.Max(0, targetIndex));
             if (targetIndex <= 0 || leg <= _ownLegDone || leg >= ArkRaceRoutes.Legs)
-                return (target, targetIndex > 0 && StopsAt(targetIndex) ? IntoBerth(arkAt, target, speed) : speed);
+                return (berth, targetIndex > 0 && StopsAt(targetIndex) ? IntoBerth(arkAt, berth, speed) : speed, true);
             if (leg != _ownHoopLeg) BeginOwnLeg(leg, RaceCentre(leg), target);
             while (_ownHoopNext < _ownHoops.Count)
             {
-                Vector3 from = _ownHoopNext == 0 ? RaceCentre(leg) : _ownHoops[_ownHoopNext - 1];
-                Vector3 next = _ownHoopNext + 1 < _ownHoops.Count ? _ownHoops[_ownHoopNext + 1] : target;
+                Vector3 from = _ownHoopNext == 0 ? RaceBerth(_raceYou, leg) : _ownHoops[_ownHoopNext - 1];
+                Vector3 next = _ownHoopNext + 1 < _ownHoops.Count ? _ownHoops[_ownHoopNext + 1] : berth;
                 if (!PassedHoop(arkAt, _ownHoops[_ownHoopNext], from, next)) break;
                 ThreadedHoop(_raceYou, _ownHoopNext);
                 _ownHoopNext++;
             }
             speed = RaceSpeedFor(_raceYou, _arkRace.PaceFor(_arkRace.Arks[_raceYou].Hull));
-            if (_ownHoopNext < _ownHoops.Count) return (_ownHoops[_ownHoopNext], speed);
-            return (target, StopsAt(targetIndex) ? IntoBerth(arkAt, target, speed) : speed);
+            if (_ownHoopNext < _ownHoops.Count) return (_ownHoops[_ownHoopNext], speed, false);
+            return (berth, StopsAt(targetIndex) ? IntoBerth(arkAt, berth, speed) : speed, true);
         }
 
         /// <summary>The squad's Ark stops in cell <paramref name="index"/>: Gullfold, Gullbone, and Hookwater when the squad
@@ -386,23 +431,48 @@ namespace CosmicShore.Gameplay
             _ownHoopLeg = leg;
             _ownHoopNext = 0;
             var route = _arkRace.RouteOf(_raceYou, leg);
-            LayHoops(route, from, to, _ownHoops, Outward(_raceYou));
+            // Her lane this leg, from the cell she leaves to the next, the way the other two lay theirs.
+            Vector3 lane = RaceSide(to - from) * RaceLateral(_raceYou, leg);
+            LayHoops(route, from + lane, to + lane, _ownHoops, Outward(_raceYou, leg));
+            from = RaceBerth(_raceYou, leg);
+            to = RaceBerth(_raceYou, leg + 1);
             RaiseRings(_raceYou, _ownHoops, from, to);
-            if (route == ArkRaceRoute.Thicket) PlantThicket(_ownHoops, from, to, leg);
+            // Every route has life and crystals on it, not only the thicket (Shombith, 2026-12-07: "spawn more flora and
+            // fauna and give me some more elements. The player should get at least 50 elements by the end").
+            if (route == ArkRaceRoute.Thicket) PlantThicket(_ownHoops, from, to, leg, _def.RaceThicketFlora, _def.RaceThicketCrystals);
+            else PlantThicket(_ownHoops, from, to, leg, _def.RaceRouteFlora, 0);
+            SpillOwnLane(from, to, leg);   // on every machine, as the thicket's crystals are
             if (Lines == null) return;
             VoyageToasts.Show(_sea, route == ArkRaceRoute.KaijuWater ? ArkwayVoyageHud.Mood.Threat : ArkwayVoyageHud.Mood.Event,
                 TemplateText.Fill(Lines.ToastRaceLeg, "route", RouteName(route).ToUpperInvariant()), RouteSub(route));
         }
 
-        /// <summary>The thicket's walls: flora planted on the inside of the bends, clear of the hoops' mouths, and loose
-        /// crystals among them for the squad to cut out.</summary>
-        void PlantThicket(List<Vector3> hoops, Vector3 from, Vector3 to, int leg)
+        /// <summary>The squad's lane for leg <paramref name="leg"/> strewn with <see cref="ScriptableObjects
+        /// .VoyageToyDefinitionSO.RaceLegCrystals"/> loose crystals, from her berth through her hoops to the next, whatever
+        /// the route.</summary>
+        void SpillOwnLane(Vector3 from, Vector3 to, int leg)
+        {
+            if (!_def || _def.RaceLegCrystals <= 0) return;
+            _ownLane.Clear();
+            _ownLane.Add(from);
+            _ownLane.AddRange(_ownHoops);
+            _ownLane.Add(to);
+            var rng = new System.Random(VoyageRules.Hash(_state.Day, _arkRaceJob?.VoyageId ?? string.Empty, "lane" + leg));
+            SpillAlong(_ownLane, _def.RaceLegCrystals, rng);
+        }
+
+        readonly List<Vector3> _ownLane = new();
+
+        /// <summary>A route's walls: <paramref name="walls"/> flora planted on the inside of the bends, clear of the hoops'
+        /// mouths, and <paramref name="crystals"/> loose crystals among them for the squad to cut out (the thicket's are its
+        /// walls; the other routes have a few plants too).</summary>
+        void PlantThicket(List<Vector3> hoops, Vector3 from, Vector3 to, int leg, int walls, int crystals)
         {
             var job = _arkRaceJob;
             var rng = new System.Random(VoyageRules.Hash(_state.Day, job?.VoyageId ?? string.Empty, "thicket" + leg));
             var host = CurrentCell;
             var profile = host && host.Config ? host.Config.SpawnProfile : null;
-            int walls = Mathf.Min(_def.RaceThicketFlora, hoops.Count);
+            walls = Mathf.Min(walls, hoops.Count);
             if (host && profile && profile.SupportedFloras is { Count: > 0 })
                 for (int k = 0; k < walls; k++)
                 {
@@ -415,9 +485,9 @@ namespace CosmicShore.Gameplay
                     Vector3 at = hoops[k] + inward.normalized * (HoopRadius * 2.5f);
                     CellLifeSpawnerBase.SpawnFlora(host, cfg.FloraPrefab, _arkRace.Arks[_raceYou].Domain, cfg, at);
                 }
-            if (_def.RaceThicketCrystals > 0 && hoops.Count > 0)
+            if (crystals > 0 && hoops.Count > 0)
             {
-                int per = Mathf.Max(1, _def.RaceThicketCrystals / hoops.Count);
+                int per = Mathf.Max(1, crystals / hoops.Count);
                 foreach (var h in hoops)
                     SpillLoose(_root, h, per, HoopRadius * 2f, rng, RaceSeekable(h));
             }
@@ -556,15 +626,18 @@ namespace CosmicShore.Gameplay
             HoldRaceVessel(LocalVessel());
             foreach (var w in _wingmates) HoldRaceVessel(Alive(w));
             foreach (var crew in _raceCrews)
-                foreach (var v in crew) HoldRaceVessel(Alive(v));
+                foreach (var v in crew) HoldRaceVessel(Alive(v), aiAfter: true);
         }
 
-        void HoldRaceVessel(IVesselStatus status)
+        /// <summary>Hold <paramref name="status"/> still until GO. <paramref name="aiAfter"/> gives it its AI at GO whether or
+        /// not one was flying it when it was held: a rival crew's vessel is held the frame it spawns, before its AI is on,
+        /// and was released at GO with no AI at all (Shombith, 2026-12-07: "the opponent AI are doing nothing").</summary>
+        void HoldRaceVessel(IVesselStatus status, bool aiAfter = false)
         {
             if (status?.Vessel == null || !status.Transform || !ArkSortie.Moves(status)) return;
             foreach (var held in _raceHeld)
                 if (ReferenceEquals(held.status, status)) return;
-            bool ai = status.AutoPilotEnabled;
+            bool ai = status.AutoPilotEnabled || aiAfter;
             if (ai) status.Vessel.ToggleAIPilot(false);
             if (status.Transform.TryGetComponent(out ArkEscortPilot escort) && escort.enabled) escort.enabled = false;
             else escort = null;
@@ -629,10 +702,10 @@ namespace CosmicShore.Gameplay
                 Vector3 c0 = RaceCentre(e.Leg), c1 = RaceCentre(e.Leg + 1);
                 // Her lane, from her place in the cell she leaves to her place in the next; the first leg starts with the
                 // run in to her place in Tollmoor.
-                Vector3 a = c0 + RaceSide(c1 - c0) * _raceLateral[i];
-                Vector3 b = c1 + RaceSide(c1 - c0) * _raceLateral[i];
+                Vector3 a = c0 + RaceSide(c1 - c0) * RaceLateral(i, e.Leg);
+                Vector3 b = c1 + RaceSide(c1 - c0) * RaceLateral(i, e.Leg);
                 var route = _arkRace.RouteOf(i, e.Leg);
-                LayHoops(route, a, b, _raceCourse[i], Outward(i));
+                LayHoops(route, a, b, _raceCourse[i], Outward(i, e.Leg));
                 // Out of her berth, wide down her lane through the hoops, and in to her berth in the next cell.
                 Vector3 from = RaceBerth(i, e.Leg), to = RaceBerth(i, e.Leg + 1);
                 RaiseRings(i, _raceCourse[i], from, to);
@@ -963,6 +1036,7 @@ namespace CosmicShore.Gameplay
             ReleaseRaceVessels();
             ClearRaceCrews();
             ClearRaceFeel();
+            QuietSceneShards(false);
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
             {
                 foreach (var ring in _raceRingsOf[i])
@@ -1058,7 +1132,7 @@ namespace CosmicShore.Gameplay
                     _arkCfg.CellGap);
                 Vector3 c = RaceCentre(target);
                 Vector3 along = target < ArkRaceRoutes.Legs ? RaceCentre(target + 1) - c : c - RaceCentre(target - 1);
-                Vector3 lane = c + RaceSide(along) * _raceLateral[i];
+                Vector3 lane = c + RaceSide(along) * RaceLateral(i, Mathf.Max(0, target - 1));
                 within = 1f - Mathf.Clamp01(Vector3.Distance(ark.Position, lane) / Mathf.Max(1f, spacing));
             }
             return VoyageCourseFix.ProgressOf(target + 1, cells, within);

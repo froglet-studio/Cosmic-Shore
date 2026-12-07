@@ -97,8 +97,10 @@ namespace CosmicShore.Gameplay
                     if (!_active || _arkRace == null || _raceArks[i] != rival) { swapper.DespawnAiCompanion(vessel); return; }
                     _raceCrews[i].Add(vessel);
                     ArmRaceCrew(i, vessel, seated);
-                    // Held at the line with everyone else until GO.
-                    if (_arkRace.State is VoyageArkRace.Phase.Held or VoyageArkRace.Phase.Countdown) HoldRaceVessel(vessel.VesselStatus);
+                    // Held at the line with everyone else until GO; its AI flies again at GO whatever it read while held.
+                    if (_arkRace.State is VoyageArkRace.Phase.Held or VoyageArkRace.Phase.Countdown)
+                        HoldRaceVessel(vessel.VesselStatus, aiAfter: true);
+                    else if (vessel.VesselStatus is { AutoPilotEnabled: false }) vessel.ToggleAIPilot(true);
                 });
             }
         }
@@ -120,8 +122,8 @@ namespace CosmicShore.Gameplay
             pilot.SeatElement = Element.None;
             pilot.Arm(_raceCrewHosts[i], seat);
             pilot.Errand = p => CrewErrand(i, p);
-            pilot.GoalOf = null;
-            pilot.DutyOf = null;
+            pilot.GoalOf = CrewHuntGoal;
+            pilot.DutyOf = p => CrewHunting(i, p, out _) ? VoyageDuty.Hunt : VoyageDuty.Role;
         }
 
         /// <summary>A rival crew's errand: bank what it carries at its own Ark, else hunt crystals.</summary>
@@ -133,7 +135,46 @@ namespace CosmicShore.Gameplay
             int carried = _raceCrewTally[i].CarriedBy(name);
             int bankAt = Mathf.Max(1, _def.WingmateBankAt);
             if (carried >= bankAt || carried > 0 && _arkRace.Safe(i)) return ArkEscortErrand.Bank;
+            // A raider goes for the squad's pilots when one comes near (Shombith, 2026-12-07: "the AI ... are not attacking
+            // my vessel"): it flies at them and its kit takes their petals (PvP is petals only).
+            if (CrewHunting(i, pilot, out _)) return ArkEscortErrand.Goal;
             return ArkEscortErrand.Seek;
+        }
+
+        /// <summary>
+        /// Is rival crew vessel <paramref name="pilot"/> one of its crew's raiders (the first
+        /// <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceCrewHunters"/> seats) with a human pilot of the squad within
+        /// <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceCrewHuntRange"/> of it, out of the stops where the race is
+        /// safe? <paramref name="prey"/> is the nearest such pilot.
+        /// </summary>
+        bool CrewHunting(int i, ArkEscortPilot pilot, out IVesselStatus prey)
+        {
+            prey = null;
+            if (!pilot || !_def || _arkRace == null || !ArkRaceOn || _arkRace.State != VoyageArkRace.Phase.Racing) return false;
+            if (pilot.Seat >= _def.RaceCrewHunters || _arkRace.Safe(i) || _arkRace.Safe(_raceYou)) return false;
+            Vector3 at = pilot.transform.position;
+            float best = _def.RaceCrewHuntRange * _def.RaceCrewHuntRange;
+            Nearer(LocalVessel(), at, ref best, ref prey);
+            foreach (var (status, _) in OtherHumans()) Nearer(status, at, ref best, ref prey);
+            return prey != null;
+        }
+
+        static void Nearer(IVesselStatus s, Vector3 at, ref float best, ref IVesselStatus pick)
+        {
+            if (s == null || !s.Transform) return;
+            float d = (s.Transform.position - at).sqrMagnitude;
+            if (d >= best) return;
+            best = d;
+            pick = s;
+        }
+
+        /// <summary>Where a hunting raider flies: at its prey, led along her course (the duties' hunt lead).</summary>
+        Vector3 CrewHuntGoal(ArkEscortPilot pilot)
+        {
+            Vector3 here = pilot ? pilot.transform.position : Vector3.zero;
+            int i = pilot && pilot.Status != null ? RaceCrewOf(pilot.Status.PlayerName) : -1;
+            if (i < 0 || !CrewHunting(i, pilot, out var prey)) return here;
+            return prey.Transform.position + prey.Course * (prey.Speed * EscortGeneRegistry.DutyHuntLead);
         }
 
         /// <summary>A crystal one of the rival crews picked up: carried in its Ark's tally until banked. True when it was
@@ -206,8 +247,29 @@ namespace CosmicShore.Gameplay
         {
             if (!_def || _def.RaceCrewCrystals <= 0 || course.Count == 0 || i == _raceYou) return;
             var rng = new System.Random(VoyageRules.Hash(_state.Day, _arkRaceJob?.VoyageId ?? string.Empty, "crew" + i + "-" + leg));
-            int per = Mathf.Max(1, _def.RaceCrewCrystals / course.Count);
-            foreach (var at in course) SpillLoose(_root, at, per, HoopRadius * 2f, rng, RaceSeekable(at));
+            SpillAlong(course, _def.RaceCrewCrystals, rng);
+        }
+
+        /// <summary><paramref name="count"/> loose crystals strewn along a lane: in clusters at each of its points and halfway
+        /// between each two, so there is something to pick up the whole way and not only at the hoops (Shombith,
+        /// 2026-12-07: "I reached the last point and I did not find any elements whatsoever").</summary>
+        void SpillAlong(List<Vector3> points, int count, System.Random rng)
+        {
+            if (count <= 0 || points == null || points.Count == 0) return;
+            int clusters = points.Count * 2 - 1;
+            int per = Mathf.Max(1, count / clusters);
+            int left = count;
+            for (int k = 0; k < points.Count && left > 0; k++)
+            {
+                int n = Mathf.Min(left, per);
+                SpillLoose(_root, points[k], n, HoopRadius * 2f, rng, RaceSeekable(points[k]));
+                left -= n;
+                if (k + 1 >= points.Count || left <= 0) continue;
+                Vector3 mid = (points[k] + points[k + 1]) * 0.5f;
+                n = Mathf.Min(left, k + 2 >= points.Count ? left : per);
+                SpillLoose(_root, mid, n, HoopRadius * 2.5f, rng, RaceSeekable(mid));
+                left -= n;
+            }
         }
 
         /// <summary>The crystals of the race cell nearest <paramref name="at"/>: a crystal spilled on a lane joins them, so

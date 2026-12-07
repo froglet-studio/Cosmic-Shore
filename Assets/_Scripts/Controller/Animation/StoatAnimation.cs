@@ -51,8 +51,8 @@ namespace CosmicShore.Gameplay
         [SerializeField, Range(0f, 1f)] float lopeSquash = 0.2f;
         [Tooltip("0..1: how much the bound quickens with speed. 0 = the same unhurried lope at every speed.")]
         [SerializeField, Range(0f, 1f)] float lopeSpeedLink = 0f;
-        [Tooltip("Speed (world u/s) treated as cruise for the speed terms. The Squirrel hull this was cloned from cruises near 60.")]
-        [SerializeField, Min(1f)] float cruiseSpeed = 60f;
+        [Tooltip("Speed (world u/s) treated as cruise for the speed terms. The Squirrel hull this was cloned from cruises near 60; the Stoat cruises at 48 since 2026-12-05.")]
+        [SerializeField, Min(1f)] float cruiseSpeed = 48f;
 
         [Header("Spine, head, tail, legs")]
         [Tooltip("How far the middle of the spine rises above the ends at a full arch, world units.")]

@@ -10,9 +10,13 @@ https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9.
 - **Arks.** Jade, Ruby and Gold. The squad's colour is its Ark's (the lobby's pick); the other two Arks get AI squads.
   No rival crews.
 - **Cells.** Four, in order: Tollmoor, Gullfold, Hookwater, Gullbone. Three legs.
-- **Routes.** Thicket, predator badlands, kaiju water. Each Ark keeps its own lane, and the route on
-  that lane swaps every leg: every Ark sails every route once, and no two Arks share a route on a leg
-  (`ArkRaceRoutes.Offsets/RouteOf/Lanes`, seeded from the day and the voyage).
+- **Routes and lanes.** Thicket, predator badlands, kaiju water. Each route keeps its side of the course for the whole
+  race (left, straight or right, dealt from the race's seed: `ArkRaceRoutes.Sides`), and every Ark sails every route
+  once, so every Ark sails the left, the straight and the right lane once and no two Arks share a lane on a leg
+  (`VoyageArkRace.SideOf`). Shombith, 2026-12-07: "the host is always getting the straight path only" (until then each
+  Ark kept one lane and the squad's was always the middle). The lanes run `raceLaneSpread` (1500) off the line between
+  the cells, so the side lanes cross the cells too ("left, right should have had cells"); the start line stays
+  `raceStartSpread` (2600) wide.
 - **Hoops.** Three a leg on every route and for every Ark, a quarter, a half and three quarters of the way from one cell's
   centre to the next (`ArkRaceRoutes.HoopsPerLeg`, `HoopAlong`), in the Ark's colour (`RaceGateRing`). The thicket's
   zigzag (out, across, out), the badlands bend in one arc, kaiju water runs straight (`ArkRaceRoutes.HoopSide` times
@@ -93,6 +97,24 @@ vertical ... showing the whole map ... showing where we are and all these can be
 - Crystals are carried and banked at the Ark the way a Crystal Run does it (`Raiding`), without a goal and without the
   leaking hold.
 
+## Play test 6 (Shombith, 2026-12-07)
+
+- **Empty start.** Tollmoor grows no plants or creatures, and the scene cell's shards (its cytoplasm) are hidden while
+  the race runs (`raceStartEmpty`; `VoyageRun.OnPrepareCell`, `QuietSceneShards`).
+- **Crystals on every lane.** `raceLegCrystals` (30) loose crystals along your lane every leg, whatever the route, in
+  clusters at each hoop and halfway between (`SpillAlong`); the rival lanes get `raceCrewCrystals` (30) the same way.
+  The badlands and kaiju water get `raceRouteFlora` plants by their hoops; the thicket keeps its walls and crystals.
+- **Loose crystals are anyone's.** A loose crystal is now Blue (the free-for-all sentinel); the elemental prefabs carry
+  no domain, and an AI pilot skips any crystal that is neither Blue nor its own colour, so no AI (crew or wingmate)
+  had ever gone for one.
+- **Crews fly at GO.** A crew vessel held at the line the frame it spawned was released with no AI; it now always flies
+  its AI at GO.
+- **Raiders.** The first `raceCrewHunters` (1) seat of each crew flies at the nearest of your pilots within
+  `raceCrewHuntRange` (1800), outside the stops, and its kit takes their petals (PvP is petals only).
+- **Frame cost.** The race HUD's strip kept rebuilding its marks, names and pins with new components ten times a second
+  while the Arks moved; it builds them once and moves them. The other two Arks file their prisms every other frame while
+  the camera is more than `raceFarSyncDistance` (1500) from them (`Ark.FarSyncDistance`).
+
 ## Round 5: the race's feel (Shombith, 2026-12-03, `VoyageRun.ArkRace.Feel.cs`, `VoyageRaceHud.Feel.cs`)
 
 - Boost: every `raceBoostEvery` (10) crystals an Ark banks buy her `raceBoostSeconds` (5) at `raceBoostSpeed`. A boost
@@ -109,7 +131,8 @@ vertical ... showing the whole map ... showing where we are and all these can be
 
 ## Tuning (Voyage.asset, "Ark Race")
 
-`arkRace` (the plan: count, stop, bank window, out line, pace), `raceStart`, `raceLaneSpread`, `raceArkScale`,
+`arkRace` (the plan: count, stop, bank window, out line, pace), `raceStart`, `raceLaneSpread`, `raceStartSpread`,
+`raceStartEmpty`, `raceLegCrystals`, `raceRouteFlora`, `raceCrewHunters`, `raceCrewHuntRange`, `raceFarSyncDistance`, `raceArkScale`,
 `raceRaiders`, `raceRaidSeconds`, `raceThicketCrystals`, `raceThicketFlora`, `raceAiBite`, `raceCrewA`, `raceCrewB`,
 `raceCrewCrystals`, `raceCrewLeash`, `raceArriveRadius`, `raceHoopMouth`, `raceThicketBend`, `raceBadlandsBend`; "Ark Race helm":
 `raceSpeed`, `raceLaunch`, `raceSurgeSpeed`, `raceSurgeSeconds`, `raceBank`, `raceTurnRate`, `raceHoopSpin`,
