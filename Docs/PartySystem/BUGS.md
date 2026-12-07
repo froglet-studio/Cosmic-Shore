@@ -65,7 +65,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
 | B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Played on 5 Dec by four players (0-6 refused requests each, no save burst); not yet on Dragun's machine, where it was seen | 🟡 |
-| B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Root-caused 2026-12-07 (section below): `JoinPartyDirectAsync` seeds the roster with the joiner and the clicked host and leaves the rest to "the next refresh tick", the 20 s safety poll; no push names players who were already there. Not fixed | 🟠 |
+| B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Fixed 2026-12-07 (`claude/b57-joiner-tree`): both join paths (invite accept, direct join) seed the roster from the joined session's own player list at the join (`PartyMemberService.SeedFromJoinedSession`, no extra read). `PartyJoinRosterSeedTests` (6). Not compiled in Unity; awaiting the three-player retest | 🟡 |
 | B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Fixed 2026-12-07 (`claude/b58-bounce-publish-6cd7bf`): the bounce publishes a party of one with no session at once, and the pre-flight says "no longer available" for a party it saw end. Not compiled in Unity, not played (section below) | 🟡 |
 | B59 | After a guest left a match, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on `Stoat(Clone)` 14 times (Kyoki hosting, 5 Dec) | Open, not root-caused: the Party and NetworkFlow channels were off on the host | 🔴 |
 
@@ -3390,7 +3390,7 @@ answers it.
 the fix). Not run in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B56". Read in the next test: `429s` near
 0 on every player, and no `UpdateLocalPlayerProperties failed` burst.
 
-## B57 - a joiner's party tree misses every member but the host for 17-20 s (2026-12-07, root-caused, not fixed)
+## B57 - a joiner's party tree misses every member but the host for 17-20 s (2026-12-07, fixed, awaiting its retest)
 
 **Seen in.** `net_logs.py show` of `yskha+belac+owner+gradi-20261205_194756`, with the roster marks (#2584). Soncub
 joined Caleb's party at 439.5 s with `partyAdd Soncub (you)` and `partyAdd RedshirtBrownpants`; `partyAdd Lion` came at
@@ -3403,9 +3403,21 @@ clicked, "SyncFromSession fills in the rest of that party ... on the next refres
 `PlayerJoined` for players who were in it before us, so the next fill is the safety poll, 20 s
 (`LobbyRefreshScheduler.SAFETY_POLL_SECONDS`).
 
-**Fix (to do).** Right after the join, run the push-path sync (`RefreshPartyMembersAsync(readFromServer: false)`) on
-the joined session's own snapshot, which `JoinByIdAsync` already holds; no extra GET. The same on the invite-accept
-and rejoin paths. Read in the next test: the joiner's `partyAdd` lines within 2 s of its `InParty`.
+**Fix (2026-12-07, `claude/b57-joiner-tree`).** `PartyMemberService.SeedFromJoinedSession` seeds the local player and
+then syncs the roster from the joined session's own player list, the snapshot `JoinByIdAsync` already holds: no extra
+GET, and it runs inside the join, so the lobby mutex and the `IsTransitioning` guard of the push path do not apply.
+`AcceptInviteAsync` and `JoinPartyDirectAsync` both call it in place of seeding two rows by hand. If the snapshot
+does not hold the pilot we joined through it is short: that pilot is seeded as before and the next safety poll comes
+5 s after the join (`FOLLOW_UP_POLL_AFTER_JOIN_SECONDS`) instead of a whole interval later. A spectator join and a
+host's own create seat only the local player, as before. There is no separate rejoin path in the party layer: a
+rejoin goes through one of these two joins.
+
+**Held by.** `PartyJoinRosterSeedTests` (6): a four-player snapshot seats four members at the join; the roster of the
+party we left is replaced; a spectator is not seated; a short or missing snapshot still seats the pilot clicked and
+reports it; both join paths call the one seam. Not compiled in Unity and not run in the Test Runner yet.
+
+**Hand test.** Two PCs in a party, a third joins. In `net_logs.py show`, the joiner's `partyAdd` marks for every
+member come within 2 s of its `party JoiningParty->InParty`.
 
 ## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, fixed, awaiting its retest)
 
