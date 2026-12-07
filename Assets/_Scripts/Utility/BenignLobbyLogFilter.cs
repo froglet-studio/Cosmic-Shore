@@ -50,7 +50,6 @@ namespace CosmicShore.Utility
             "(LobbyChannel.ProcessEvent). The SDK dropped that one event; the next lobby read brings the lobby " +
             "up to date. No request of ours was refused.";
 
-<<<<<<< HEAD
         /// <summary>The line shown for the SDK's own re-read of a lobby that no longer exists (B62).</summary>
         internal const string SdkRereadLobbyGoneLine =
             "[Lobby SDK] The SDK's own lobby re-read after a change event found the lobby gone (HTTP 404, " +
@@ -61,7 +60,7 @@ namespace CosmicShore.Utility
         internal const string SdkEventsSubscribeFailedPrefix =
             "[Lobby SDK] A lobby's events subscription failed; the create or join that asked for it gets " +
             "the same failure and is retried. The SDK said: ";
-=======
+
         /// <summary>The line shown in place of the Vivox package's "'server' is null or empty" exception.</summary>
         internal const string VivoxNotConfiguredLine =
             "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, " +
@@ -78,7 +77,6 @@ namespace CosmicShore.Utility
             && rendered.StartsWith("[Vivox]", StringComparison.Ordinal)
             && rendered.Contains("ArgumentException")
             && rendered.Contains("'server' is null or empty");
->>>>>>> origin/bleeding-edge
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -135,7 +133,6 @@ namespace CosmicShore.Utility
                         ReportSdkRereadRateLimited(context);
                         return;
                     }
-<<<<<<< HEAD
                     // B62. Rendered once: both rules read the same text.
                     string rendered = Render(format, args);
                     if (IsSdkRereadLobbyGone(rendered, args))
@@ -146,11 +143,11 @@ namespace CosmicShore.Utility
                     if (UgsRequestPolicy.IsSdkLobbyEventsSubscribeFailedLine(rendered))
                     {
                         _inner.LogFormat(LogType.Warning, context, "{0}", SdkEventsSubscribeFailedPrefix + rendered);
-=======
-                    if (IsVivoxNotConfigured(Render(format, args)))
+                        return;
+                    }
+                    if (IsVivoxNotConfigured(rendered))
                     {
                         _inner.LogFormat(LogType.Warning, context, "{0}", VivoxNotConfiguredLine);
->>>>>>> origin/bleeding-edge
                         return;
                     }
                 }
