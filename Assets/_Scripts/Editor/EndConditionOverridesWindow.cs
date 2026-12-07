@@ -171,6 +171,8 @@ namespace CosmicShore.Editor
                 "creatures or broken by hulls, wins), default " + EndConditionOverridesSO.DefaultGorgeRoundSeconds + ".\n" +
                 "  • Treeline: round length in SECONDS (timed - most volume built and taken on the volume books " +
                 "wins), default " + EndConditionOverridesSO.DefaultTreelineRoundSeconds + ".\n" +
+                "  • Undermine: round length in SECONDS (timed - most volume built and taken on the volume books " +
+                "wins), default " + EndConditionOverridesSO.DefaultUndermineRoundSeconds + ".\n" +
                 "  • Pod Hunt: blasts a DOMAIN needs - a crew's flown missile or bomb bursting on a rival " +
                 "hull is 1, default " + EndConditionOverridesSO.DefaultPodHuntBlastTarget + ".\n" +
                 "  • Ice Shelf: round length in SECONDS (timed - most mass STANDING in a domain's colour at " +
@@ -454,6 +456,7 @@ namespace CosmicShore.Editor
             int mar = Mathf.Max(0, EditorGUILayout.IntField("Marionette - Strike Target", _config.marionetteStrikeTarget));
             int grg = Mathf.Max(0, EditorGUILayout.IntField("Gorge - Round Seconds", _config.gorgeRoundSeconds));
             int trl = Mathf.Max(0, EditorGUILayout.IntField("Treeline - Round Seconds", _config.treelineRoundSeconds));
+            int udm = Mathf.Max(0, EditorGUILayout.IntField("Undermine - Round Seconds", _config.undermineRoundSeconds));
             int ph  = Mathf.Max(0, EditorGUILayout.IntField("Pod Hunt - Blast Target", _config.podHuntBlastTarget));
             int ish = Mathf.Max(0, EditorGUILayout.IntField("Ice Shelf - Round Seconds", _config.iceShelfRoundSeconds));
             int dc  = Mathf.Max(0, EditorGUILayout.IntField("Depth Charge - Prism Target", _config.depthChargePrismTarget));
@@ -555,6 +558,7 @@ namespace CosmicShore.Editor
                     _config.marionetteStrikeTarget = mar;
                     _config.gorgeRoundSeconds = grg;
                     _config.treelineRoundSeconds = trl;
+                    _config.undermineRoundSeconds = udm;
                     _config.podHuntBlastTarget = ph;
                     _config.iceShelfRoundSeconds = ish;
                     _config.depthChargePrismTarget = dc;
@@ -666,6 +670,7 @@ namespace CosmicShore.Editor
             EditorGUILayout.LabelField("Marionette", mar > 0 ? mar.ToString() : EndConditionOverridesSO.DefaultMarionetteStrikeTarget + " (default)");
             EditorGUILayout.LabelField("Gorge (seconds)", grg > 0 ? grg.ToString() : EndConditionOverridesSO.DefaultGorgeRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Treeline (seconds)", trl > 0 ? trl.ToString() : EndConditionOverridesSO.DefaultTreelineRoundSeconds + " (default)");
+            EditorGUILayout.LabelField("Undermine (seconds)", udm > 0 ? udm.ToString() : EndConditionOverridesSO.DefaultUndermineRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Pod Hunt", ph > 0 ? ph.ToString() : EndConditionOverridesSO.DefaultPodHuntBlastTarget + " (default)");
             EditorGUILayout.LabelField("Ice Shelf (seconds)", ish > 0 ? ish.ToString() : EndConditionOverridesSO.DefaultIceShelfRoundSeconds + " (default)");
             EditorGUILayout.LabelField("Depth Charge", dc > 0 ? dc.ToString() : EndConditionOverridesSO.DefaultDepthChargePrismTarget + " (default)");
@@ -792,6 +797,7 @@ namespace CosmicShore.Editor
                    "Marionette: " + Fmt(_config.marionetteStrikeTargetBuild, "default " + EndConditionOverridesSO.DefaultMarionetteStrikeTarget) + "\n" +
                    "Gorge (seconds): " + Fmt(_config.gorgeRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultGorgeRoundSeconds) + "\n" +
                    "Treeline (seconds): " + Fmt(_config.treelineRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultTreelineRoundSeconds) + "\n" +
+                   "Undermine (seconds): " + Fmt(_config.undermineRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultUndermineRoundSeconds) + "\n" +
                    "Pod Hunt: " + Fmt(_config.podHuntBlastTargetBuild, "default " + EndConditionOverridesSO.DefaultPodHuntBlastTarget) + "\n" +
                    "Ice Shelf (seconds): " + Fmt(_config.iceShelfRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultIceShelfRoundSeconds) + "\n" +
                    "Depth Charge: " + Fmt(_config.depthChargePrismTargetBuild, "default " + EndConditionOverridesSO.DefaultDepthChargePrismTarget) + "\n" +

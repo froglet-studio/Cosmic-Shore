@@ -2,8 +2,9 @@
 
 Written 2026-12-03 (Yash's ask, in the session that trained Sentry's AI, elemental loop step 3 for the Meerkat's
 Charge). Warren (Mass, 106) and Cave-in (Space, 107) are being merged into ONE Mass-Space game in a separate session,
-so **nothing here touches Warren, Cave-in or their files**. This is a list for whoever does step 3 for that game,
-after it lands. AI plan step: `mass-arcade` and `space-arcade` (the AI plan's `massspace-arena` is Brood Rush itself).
+so **nothing here touches Warren, Cave-in or their files**. That game has since landed as **Undermine**
+(GameModes 129, `UNDERMINE.md`; its AI `PickUndermine` is hand-set, nothing trained). This is a list for whoever
+trains its step 3. AI plan step: `mass-arcade` and `space-arcade` (the AI plan's `massspace-arena` is Brood Rush itself).
 
 ## The score it trains on
 

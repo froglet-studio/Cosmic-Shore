@@ -17,7 +17,7 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | Jacks | `R b b` | `b b .` | `- - -` | `b b .` | - | Broadside |
 | JewelWasp | `b b .` | `b b .` | `x x x` | `b b .` | - | - |
 | Manta | `R b ~` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
-| Meerkat | `R b b` | `b b b` | `b b .` | `b b .` | - | Broadside, BroodRush |
+| Meerkat | `R b b` | `b b b` | `b b b` | `b b b` | - | Broadside, BroodRush |
 | Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Rhino | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
 | Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
@@ -56,7 +56,7 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Jacks | Decoy Run | Stingherd | excused | Trawl |
 | JewelWasp | Burrow Run | Marionette | - | Gorge |
 | Manta | Redline | Corona | - | Bloomrush |
-| Meerkat | Warpline | Sentry | Warren | Cave-in |
+| Meerkat | Warpline | Sentry | Undermine, Warren | Cave-in |
 | Orca | Breach | Pod Hunt | Ice Shelf | Depth Charge |
 | Rhino | Headlong | Bullrush | Windrow | Landslide |
 | Scarab | Scarab Rally | Undertow | Tollway | Wrecking Ball |
@@ -97,6 +97,10 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Manta Time | 3 AI on I1-I4 | doing | Regatta plan threads | 2026-11-08 |  | Redline AI nose rate (#1844); the Soar steering should be re-searched at the new nose rates (AI_PLAN.md section 5) |
 | Meerkat Time | 1 fun (abilities + game, one intensity) | redo | Garrett | 2026-11-19 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta 4.0x card / 4.0x L5; Time rush at the 37.5% lever cap 3.4x, doubled 3.0x; Docs/ElementalLoop/REDESIGN.md |
 | Meerkat Time | 3 AI on I1-I4 | built | Garrett | 2026-11-19 |  | Burrow Run AI: run1 controller genes (shipped) + wormhole-autopilot search 2026-11-19 (time_ai_search --hull MeerkatDrive, I1-I4 + I1@T5 + W0, 12 candidates): shipped values best; Regatta 294 s card / 257 s L5 (train/Meerkat/) |
+| Meerkat Mass | 2 intensities I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md) |
+| Meerkat Mass | 3 AI on I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md) |
+| Meerkat Space | 2 intensities I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md) |
+| Meerkat Space | 3 AI on I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md) |
 | Meerkat Charge | 3 AI on I1-I4 | built | Claude | 2026-12-03 |  | Sentry AI wardens trained in the real game (Amoebius headless, sentry_judge.py / sentry_search.py, 4 Meerkat AIs 2v2, ~21 candidates on I1-I4): hold the heart always at Legendary, points within 150 u, aim error 0; aiHeartAimRadius now a ladder 400/250/190/150, aiHoldHeartChance 0.4/0.6/0.8/1. Fresh seeds 3-4, zaps a seat a minute Easy/Medium/Hard/Legendary 0.25/0.78/1.50/4.66 (shipped ladder same seeds 2.71/1.19/0.53/0.76, it ran upside down). Legendary mirrors reach 40 zaps in 102-212 s: target 40 -> ~24 proposed, not applied. Not flown in the Unity editor; plateau not proven. SENTRY.md 'AI (step 3)' |
 | Orca Time | 1 fun (abilities + game, one intensity) | redo | Claude | 2026-11-19 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): first Regatta judge 2026-11-19, shuffle 3 seeds: card 386 s (5.3x the five), L5 359 s (5.5x, 4 of 8 courses DNF); its Time lever (tank refill) at an endless tank is still ~4.2x. Docs/ElementalLoop/REDESIGN.md § Orca |
 | Orca Time | 2 intensities I1-I4 | doing | Claude | 2026-11-17 |  | Claude on Garrett's 'do your best on fun' (2026-11-17), pending his playtest: real-game ladder (time_ladder_judge.py) showed the AI Orca timing out at I3-I4 (1 of 8 finished), missing a walled ring and wandering past it; Breach now uses the gate race's re-attack steering (BREACH.md 5.1): Legendary 120/116/160/141 s, Medium 126/121/167/150, 24 of 24 finished. Open: I4 easier than I3; Medium ~ Legendary. |
