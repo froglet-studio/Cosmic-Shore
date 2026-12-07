@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-07-the-vivox-package-s-server-is-null-or-em-d527f7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T19:42:07+00:00",
+  "area": "UGS console filter (Vivox)",
+  "summary": "The Vivox package's \"'server' is null or empty\" exception at services start (Bug Ledger E-ca127debd0) is shown as one warning in the editor and development builds; the empty Vivox Settings.json is left as it is",
+  "why": "Vivox was never switched on in the repo (Tools/UGS/README.md step 2 not committed), so five editors logged a red exception on every services start; committing the settings switches faction messages on and is your call",
+  "branch": "claude/competent-hopper-601511",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Tests/Editor/UgsRequestPolicyTests.cs",
+    "Assets/_Scripts/Utility/BenignLobbyLogFilter.cs"
+  ]
+}
