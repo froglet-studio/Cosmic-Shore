@@ -551,6 +551,33 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(200f, 5000f), Tooltip("How near one of your pilots must come for a rival raider to go for them, u.")]
         float raceCrewHuntRange = 1800f;
 
+        [SerializeField, Range(0, 3), Tooltip("Of each rival crew's raiders, how many also go for YOUR Ark when none of your " +
+                                              "pilots is near: they fly at its hull and their kit strikes its plates.")]
+        int raceCrewArkRaiders = 1;
+
+        [Header("Ark Race - strikes on an Ark")]
+        [SerializeField, Tooltip("Shombith's pick A (2026-12-07, plan page \"Hits on an Ark you can see\"): a pilot's hit on " +
+                                 "an Ark's super-shielded plate steps it down to a one-hit shield, shedding the super " +
+                                 "shield as debris, so every plate wears down super, shielded, plain, broken.")]
+        bool raceStrikeCracks = true;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How hard a struck Ark's jets and wings flinch per hit (puppetry, eased back).")]
+        float raceStrikeFlinch = 0.45f;
+
+        [SerializeField, Range(0f, 40f), Tooltip("The light a hit flashes on an Ark's hull at the struck plate, in its domain's " +
+                                                 "trail highlight (0: none).")]
+        float raceStrikeLight = 10f;
+
+        [SerializeField, Range(10f, 1000f), Tooltip("That light's range, u.")]
+        float raceStrikeLightRange = 220f;
+
+        [SerializeField, Range(0.05f, 1f), Tooltip("Seconds that light takes to fade.")]
+        float raceStrikeLightSeconds = 0.3f;
+
+        [SerializeField, Tooltip("Played at the struck plate on every hit on an Ark (the crack-and-ring). Ships empty: an " +
+                                 "unwired slot is silent.")]
+        FMODUnity.EventReference raceStrikeSound;
+
         [SerializeField, Range(0f, 10000f), Tooltip("The other two Arks' prisms follow their hulls every other frame while the " +
                                                     "camera is further than this from them, u (0: every frame).")]
         float raceFarSyncDistance = 1500f;
@@ -919,6 +946,13 @@ namespace CosmicShore.ScriptableObjects
         public int RaceCrewHunters => raceCrewHunters;
         public float RaceCrewHuntRange => raceCrewHuntRange;
         public float RaceFarSyncDistance => raceFarSyncDistance;
+        public int RaceCrewArkRaiders => raceCrewArkRaiders;
+        public bool RaceStrikeCracks => raceStrikeCracks;
+        public float RaceStrikeFlinch => raceStrikeFlinch;
+        public float RaceStrikeLight => raceStrikeLight;
+        public float RaceStrikeLightRange => raceStrikeLightRange;
+        public float RaceStrikeLightSeconds => raceStrikeLightSeconds;
+        public FMODUnity.EventReference RaceStrikeSound => raceStrikeSound;
         /// <summary>Where the Ark Race starts (a location id).</summary>
         public string RaceStart => raceStart;
         public float RaceArkScale => raceArkScale;

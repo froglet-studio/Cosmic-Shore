@@ -123,7 +123,7 @@ namespace CosmicShore.Gameplay
             pilot.Arm(_raceCrewHosts[i], seat);
             pilot.Errand = p => CrewErrand(i, p);
             pilot.GoalOf = CrewHuntGoal;
-            pilot.DutyOf = p => CrewHunting(i, p, out _) ? VoyageDuty.Hunt : VoyageDuty.Role;
+            pilot.DutyOf = p => CrewHunting(i, p, out _) || CrewRaidingArk(i, p, out _) ? VoyageDuty.Hunt : VoyageDuty.Role;
         }
 
         /// <summary>A rival crew's errand: bank what it carries at its own Ark, else hunt crystals.</summary>
@@ -137,8 +137,41 @@ namespace CosmicShore.Gameplay
             if (carried >= bankAt || carried > 0 && _arkRace.Safe(i)) return ArkEscortErrand.Bank;
             // A raider goes for the squad's pilots when one comes near (Shombith, 2026-12-07: "the AI ... are not attacking
             // my vessel"): it flies at them and its kit takes their petals (PvP is petals only).
-            if (CrewHunting(i, pilot, out _)) return ArkEscortErrand.Goal;
+            if (CrewHunting(i, pilot, out _) || CrewRaidingArk(i, pilot, out _)) return ArkEscortErrand.Goal;
             return ArkEscortErrand.Seek;
+        }
+
+        /// <summary>
+        /// Show every strike on <paramref name="ark"/>'s hull (Shombith's pick A, 2026-12-07, plan page "Hits on an Ark you
+        /// can see"): shields crack a tier per hit, a flash and a flinch on the Ark, the strike sound (<see cref="ArkStrikes"/>).
+        /// </summary>
+        void ShowRaceStrikes(Ark ark)
+        {
+            if (!ark || !_def) return;
+            ArkStrikes.Arm(ark, _def.RaceStrikeCracks, _def.RaceStrikeFlinch, _def.RaceStrikeLight,
+                _def.RaceStrikeLightRange, _def.RaceStrikeLightSeconds, _def.RaceStrikeSound);
+        }
+
+        /// <summary>
+        /// Is rival crew vessel <paramref name="pilot"/> one of its crew's Ark raiders (the first
+        /// <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceCrewArkRaiders"/> seats), with none of the squad's pilots
+        /// near it and the squad's Ark's hull within <see cref="ScriptableObjects.VoyageToyDefinitionSO.RaceCrewHuntRange"/>,
+        /// out of the stops? <paramref name="at"/> is the point of the hull it flies at: the near side of the squad's Ark.
+        /// </summary>
+        bool CrewRaidingArk(int i, ArkEscortPilot pilot, out Vector3 at)
+        {
+            at = default;
+            if (!pilot || !_def || _arkRace == null || !ArkRaceOn || _arkRace.State != VoyageArkRace.Phase.Racing) return false;
+            if (pilot.Seat >= _def.RaceCrewArkRaiders || _arkRace.Safe(i) || _arkRace.Safe(_raceYou)) return false;
+            var ark = _raceArks[_raceYou];
+            if (!ark || ark.IsHullLost) return false;
+            Vector3 from = pilot.transform.position;
+            Vector3 off = from - ark.Position;
+            float hull = Mathf.Max(30f, HullHalfLength);
+            if (off.magnitude - hull > _def.RaceCrewHuntRange) return false;
+            // Aim just inside the hull's surface on the raider's side, so its guns and blades meet the plates.
+            at = ark.Position + (off.sqrMagnitude > 1e-4f ? off.normalized : ark.transform.right) * (hull * 0.9f);
+            return true;
         }
 
         /// <summary>
@@ -168,13 +201,16 @@ namespace CosmicShore.Gameplay
             pick = s;
         }
 
-        /// <summary>Where a hunting raider flies: at its prey, led along her course (the duties' hunt lead).</summary>
+        /// <summary>Where a hunting raider flies: at its prey, led along her course (the duties' hunt lead), else at the squad's
+        /// Ark's hull (<see cref="CrewRaidingArk"/>).</summary>
         Vector3 CrewHuntGoal(ArkEscortPilot pilot)
         {
             Vector3 here = pilot ? pilot.transform.position : Vector3.zero;
             int i = pilot && pilot.Status != null ? RaceCrewOf(pilot.Status.PlayerName) : -1;
-            if (i < 0 || !CrewHunting(i, pilot, out var prey)) return here;
-            return prey.Transform.position + prey.Course * (prey.Speed * EscortGeneRegistry.DutyHuntLead);
+            if (i < 0) return here;
+            if (CrewHunting(i, pilot, out var prey))
+                return prey.Transform.position + prey.Course * (prey.Speed * EscortGeneRegistry.DutyHuntLead);
+            return CrewRaidingArk(i, pilot, out var plate) ? plate : here;
         }
 
         /// <summary>A crystal one of the rival crews picked up: carried in its Ark's tally until banked. True when it was
