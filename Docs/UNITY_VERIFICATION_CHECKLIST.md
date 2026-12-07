@@ -65,6 +65,40 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B61-B64: party-layer console errors from the Bug Ledger (`claude/angry-lehmann-80850d`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Four causes behind ten ledger issues (`Docs/PartySystem/BUGS.md` B61-B64): a party session create
+that ran on after Play stopped; the Lobby SDK's own event errors, and a lost events subscription that was never
+retried; an invite pressed while the party session is being replaced; a crystal respawn RPC while the host's
+NetworkManager restarts. Also: the menu spawner's "Player or Vessel not available" now tells a pilot who left during
+the spawn (verbose) from a vessel that is missing (error, with the pilot and vessel type). Nothing on the wire
+changed: `ProtocolVersion` stays 46.
+
+**Proven without the editor.** `Assembly-CSharp` and `Assembly-CSharp-Editor` compile with Unity's own Roslyn and
+references (0 errors). Run outside Unity on those assemblies: `PartySessionCreateGuardTests` 6 of 6, and in
+`UgsRequestPolicyTests` the seven new or changed tests (the classification, the gone-lobby rule, the three filter
+tests and the negative control). `check_console_logging`, `check_conditional_compilation`, `check_perf_design` pass;
+`check_agent_first` has no finding in a file this change touches.
+
+**Not run.** No in-editor compile, no EditMode run in Unity, `unity_refcompile` (cannot run on this machine), no play.
+E-7829410568 (an editor on the WebGL build target cannot host: Relay WebSockets against a UDP transport) is not
+changed here; it is the transport's.
+
+**Needs the editor.**
+1. Run `PartySessionCreateGuardTests` and `UgsRequestPolicyTests`. Expect: all pass.
+2. B61: press Play, press Stop while the menu is still coming up (before the vessel appears); ten times. Expect: no
+   `SessionException` (`Singleton is not set`, `no allocation`) in the console after any Stop.
+3. B62: three players party up, play one game, each leaves the party from the menu in turn; three times. Expect: no
+   red `[Multiplayer]: ... lobby not found`; at most a `[Lobby SDK]` warning line.
+4. B63: two players; the guest joins, the host leaves the party, the guest presses Invite on a friend within 3 s.
+   Expect: the "Connection service not ready" toast, one `[INVITE-SEND] ABORT - no party session yet` warning, no
+   error; a second press a few seconds later sends the invite.
+5. B64: a party of two in the menu with vessels collecting crystals; cut the guest's network so the host bounces.
+   Expect: no `Rpc methods can only be invoked after starting the NetworkManager!` on the host.
+6. A normal invite, accept, launch and return with two players works as before (the join failure log moved to
+   `PartyJoinFailureLog`, text unchanged).
+
+---
 ### 🔴 B59: no RPC permission errors on the host when a guest's vessel is taken back at a scene exit (`claude/b59-stoat-rpc-d0b33c`, 2026-12-07, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** The vessel's owner-only ServerRpcs (button press, release, autopilot action, set pose) check the sender
