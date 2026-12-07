@@ -675,6 +675,12 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Grow one broken plate back now, with or without a reactor (the Ark Race's raid war repairs a hull from what its
+        /// squad banks). False when the hull is not laid, is lost, is retiring or has no empty slot.
+        /// </summary>
+        public bool RepairOne() => _layComplete && !_hullLost && !_retiring && _hullPrefab && RegrowOne();
+
+        /// <summary>
         /// Grow one prism back into the empty slot nearest the reactor, through the canonical lay (it grows in on the
         /// prism's own clock: nothing pops). A slot the food web emptied keeps its place in the hull list (the
         /// full-health count already holds it); a slot the hold emptied gets its plating back, so the full-health count
@@ -722,7 +728,7 @@ namespace CosmicShore.Gameplay
             _aliveCount = Mathf.Min(TotalCount, _aliveCount + 1);
             if (target.RidesBone && _model) _model.AddRider(prism);
 
-            FMODOneShotVolumeHelper.PlaySFXOneShot(_reactorDefinition.RegrowSound, prism.transform.position, 1f);
+            if (_reactorDefinition) FMODOneShotVolumeHelper.PlaySFXOneShot(_reactorDefinition.RegrowSound, prism.transform.position, 1f);
             HullPrismRegrown?.Invoke(prism);
             return true;
         }

@@ -37,7 +37,7 @@ namespace CosmicShore.Data
         public static VoyageArkRacePlan Default() => new()
         {
             CountdownSeconds = 3f, StopSeconds = 60f, BankSeconds = 60f, OutLine = 0.25f,
-            PaceAtOutLine = 0.85f, PaceAtFull = 1.15f,
+            PaceAtOutLine = 0.55f, PaceAtFull = 1.15f,   // raid war (2026-12-07): hull is speed; 0.85 before
         };
 
         /// <summary>This plan with every number kept in its sensible range.</summary>
