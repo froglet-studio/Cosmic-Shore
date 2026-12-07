@@ -30040,3 +30040,18 @@ EditMode tests, any play.
 - [ ] Toybox, pick the Starling in the Vessel Changer and fly for a minute, letting the swarm spread and split: the console has no "[PrismOcclusion] vessel 'Starling(Clone)' measured a circumscribing radius" and no "[PrismOcclusion] could not measure".
 - [ ] Same flight, fly the swarm behind prism mass: the hole dissolved through the prisms is ship-sized (it was 80 units wide before, most of the view).
 - [ ] Any other hull (Squirrel, Sparrow): the corridor around it looks as it did.
+
+## Sentry: the AI wardens trained, Legendary holds the heart (2026-12-03, claude/meerkat-sentry-ai)
+
+Elemental loop step 3 for the Meerkat's Charge (`Assets/_Scripts/Controller/Arcade/SENTRY.md` "AI (step 3)"). Not run in
+the editor. Verified outside Unity only: `unity_refcompile` (no errors in project code), `author_sentry_assets.py
+--check` (and watched failing on a drifted C# ladder and a non-monotone one), and the real-game judge in Amoebius
+headless (four Meerkat AIs 2v2). Changed: `SentrySettingsSO` (`aiHeartAimRadius` is now a per-level ladder;
+`aiHoldHeartChance` rises with level; Legendary aim error 0), `SentryController.PickGuardPost` (reads the radius rung),
+`SentrySettings.asset`.
+
+- [ ] The project compiles; `SentrySettings.asset` loads with four rungs on `aiHeartAimRadius` (400 / 250 / 190 / 150).
+- [ ] Sentry I2, four Legendary AI seats 2v2 (ModeSmokeLauncher, clock x4): every seat flies into the shells and orbits the heart (not parked on it), sentinels stand round the heart, and the match ends at 40 zaps. The judge's Legendary I2 took 102 s (two matches); within about 10% is the model confirmed.
+- [ ] Same at I1 (three sentinels each): the judge had one of two Legendary matches end, at 177 s.
+- [ ] One Easy seat against one Legendary: the Legendary side scores clearly more (judge: about 0.25 against 4.7 zaps a seat a minute).
+- [ ] A person plays one match against Legendary wardens: is 40 zaps too long (the judge's Legendary mirrors took 102-212 s; SENTRY.md proposes about 24)?
