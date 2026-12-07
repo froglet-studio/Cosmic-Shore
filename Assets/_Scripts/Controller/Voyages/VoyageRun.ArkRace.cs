@@ -126,6 +126,7 @@ namespace CosmicShore.Gameplay
             _raceArks[_raceYou] = ark;
             _raceHelmSaved = ark.Helm.Settings;
             RaceHelm(ark);
+            ShowRaceStrikes(ark);
             ark.SetUnderway(false);
             if (_sea) _sea.SteerVia = RaceSteer;
 
@@ -198,6 +199,7 @@ namespace CosmicShore.Gameplay
             // Her prisms follow her hull at half rate while the camera is far from her (the race's two other Arks are most
             // of every frame's Ark.Update; 2026-12-04 capture).
             rival.FarSyncDistance = _def.RaceFarSyncDistance;
+            ShowRaceStrikes(rival);
             LaunchRaceCrew(index, rival);
         }
 
@@ -1042,6 +1044,7 @@ namespace CosmicShore.Gameplay
                 foreach (var ring in _raceRingsOf[i])
                     if (ring) Destroy(ring.gameObject);
                 _raceRingsOf[i].Clear();
+                if (i == _raceYou && _raceArks[i] && _raceArks[i].TryGetComponent(out ArkStrikes strikes)) Destroy(strikes);
                 if (i != _raceYou && _raceArks[i]) _raceArks[i].RetireAsync(this.GetCancellationTokenOnDestroy()).Forget();
                 _raceArks[i] = null;
                 _raceLeg[i] = -1;

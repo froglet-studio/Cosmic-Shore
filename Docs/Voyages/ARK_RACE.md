@@ -115,6 +115,22 @@ vertical ... showing the whole map ... showing where we are and all these can be
   while the Arks moved; it builds them once and moves them. The other two Arks file their prisms every other frame while
   the camera is more than `raceFarSyncDistance` (1500) from them (`Ark.FarSyncDistance`).
 
+## Play test 7: strikes on an Ark (Shombith, 2026-12-07, pick A of the plan page's "Hits on an Ark you can see")
+
+"Struck ark, that's when I need these, not vessel." Shooting a rival Ark did nothing you could see: most of its plates are
+shielded or super-shielded, and a super shield shrugged every shot off with a small wobble. Now every Ark in the race
+shows its strikes (`ArkStrikes`, armed by `VoyageRun.ShowRaceStrikes`; the plates hear hits through
+`Prism.StrikeListener`, `Prism.Strikes.cs`):
+- **Plates wear down a tier per hit.** A pilot's hit on a super-shielded plate sheds the super shield as debris and leaves a
+  one-hit shield (`raceStrikeCracks`); the next hit pops that shield; the next breaks the plate. A broken plate's slot
+  stays empty (no healing outside cells), so a beaten Ark reads as broken from afar. Creature bites keep their own armour
+  rule; silenced pilots still deflect.
+- **The Ark reacts.** A light flashes at the struck plate in the Ark's domain colour (`raceStrikeLight`, range, seconds),
+  her jets and wings flinch away from the blow (`ArkModel.Flinch`, `raceStrikeFlinch`), and `raceStrikeSound` plays at
+  the plate (shipped empty).
+- **Raiders go for your Ark.** When none of your pilots is near, a rival crew's first `raceCrewArkRaiders` raider flies at
+  your Ark's hull within `raceCrewHuntRange` and its kit strikes the plates.
+
 ## Round 5: the race's feel (Shombith, 2026-12-03, `VoyageRun.ArkRace.Feel.cs`, `VoyageRaceHud.Feel.cs`)
 
 - Boost: every `raceBoostEvery` (10) crystals an Ark banks buy her `raceBoostSeconds` (5) at `raceBoostSpeed`. A boost

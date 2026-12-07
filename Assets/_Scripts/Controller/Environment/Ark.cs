@@ -313,6 +313,12 @@ namespace CosmicShore.Gameplay
             Helm.Use(definition ? definition.Helm : ArkHelmSettings.Default);   // the model says how its hull is sailed
         }
 
+        /// <summary>The theme this Ark's model wears (<see cref="UseModel"/>), or null.</summary>
+        public ThemeManagerDataContainerSO Theme => _theme;
+
+        /// <summary>Every prism of the hull as laid and regrown (dead ones included until their slot is refilled).</summary>
+        public IReadOnlyList<Prism> HullPrisms => _prisms;
+
         /// <summary>The model this Ark is drawn as, or null (the spindle).</summary>
         public ArkModel Model => _model;
 
