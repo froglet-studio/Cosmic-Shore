@@ -18,6 +18,12 @@ namespace CosmicShore.Utility
     /// limit and shown as ONE warning line. It is the same recoverable failure a refused read of ours
     /// logs as a warning, and as an exception it opened the development build's error console over
     /// half the screen with one failure's 700-line async stack.</item>
+    /// <item>the SDK's own re-read of a lobby that is gone (404 "lobby not found", B62), queued before
+    /// we left that lobby or its host deleted it: ONE warning line. Our own next read finds a lobby
+    /// that vanished under us and recovers;</item>
+    /// <item>the two error lines the SDK writes when a lobby's events subscription fails, just before
+    /// it throws the same failure to the create or join that asked (B62): ONE warning line each. The
+    /// thrown copy is retried by the policy, and a caller that gives up logs its own error.</item>
     /// </list>
     /// It also reads one line of the Vivox package's: the <see cref="ArgumentException"/>
     /// "'server' is null or empty" it logs inside <c>UnityServices.InitializeAsync</c> on a machine whose
@@ -43,6 +49,17 @@ namespace CosmicShore.Utility
             "[Lobby SDK] Rate-limited (HTTP 429) on the SDK's own lobby re-read after a change event " +
             "(LobbyChannel.ProcessEvent). The SDK dropped that one event; the next lobby read brings the lobby " +
             "up to date. No request of ours was refused.";
+
+        /// <summary>The line shown for the SDK's own re-read of a lobby that no longer exists (B62).</summary>
+        internal const string SdkRereadLobbyGoneLine =
+            "[Lobby SDK] The SDK's own lobby re-read after a change event found the lobby gone (HTTP 404, " +
+            "LobbyChannel). The event was queued before we left that lobby or its host deleted it. " +
+            "No request of ours failed.";
+
+        /// <summary>The prefix of the line shown for the SDK's own "events subscription failed" error (B62).</summary>
+        internal const string SdkEventsSubscribeFailedPrefix =
+            "[Lobby SDK] A lobby's events subscription failed; the create or join that asked for it gets " +
+            "the same failure and is retried. The SDK said: ";
 
         /// <summary>The line shown in place of the Vivox package's "'server' is null or empty" exception.</summary>
         internal const string VivoxNotConfiguredLine =
@@ -96,6 +113,11 @@ namespace CosmicShore.Utility
                     ReportSdkRereadRateLimited(context);
                     return;
                 }
+                if (UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(exception))
+                {
+                    _inner.LogFormat(LogType.Warning, context, "{0}", SdkRereadLobbyGoneLine);
+                    return;
+                }
                 _inner.LogException(exception, context);
             }
 
@@ -111,7 +133,19 @@ namespace CosmicShore.Utility
                         ReportSdkRereadRateLimited(context);
                         return;
                     }
-                    if (IsVivoxNotConfigured(Render(format, args)))
+                    // B62. Rendered once: both rules read the same text.
+                    string rendered = Render(format, args);
+                    if (IsSdkRereadLobbyGone(rendered, args))
+                    {
+                        _inner.LogFormat(LogType.Warning, context, "{0}", SdkRereadLobbyGoneLine);
+                        return;
+                    }
+                    if (UgsRequestPolicy.IsSdkLobbyEventsSubscribeFailedLine(rendered))
+                    {
+                        _inner.LogFormat(LogType.Warning, context, "{0}", SdkEventsSubscribeFailedPrefix + rendered);
+                        return;
+                    }
+                    if (IsVivoxNotConfigured(rendered))
                     {
                         _inner.LogFormat(LogType.Warning, context, "{0}", VivoxNotConfiguredLine);
                         return;
@@ -168,6 +202,18 @@ namespace CosmicShore.Utility
                 }
 
                 return UgsRequestPolicy.IsSdkLobbyRereadRateLimited(Render(format, args));
+            }
+
+            private static bool IsSdkRereadLobbyGone(string rendered, object[] args)
+            {
+                if (args != null)
+                {
+                    foreach (var a in args)
+                        if (a is Exception ex && UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(ex))
+                            return true;
+                }
+
+                return UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(rendered);
             }
 
             // Null when the message cannot be rendered safely: a rule that cannot read it never matches.
