@@ -66,8 +66,8 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
 | B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Played on 5 Dec by four players (0-6 refused requests each, no save burst); not yet on Dragun's machine, where it was seen | 🟡 |
 | B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Fixed 2026-12-07 (`claude/b57-joiner-tree`): both join paths (invite accept, direct join) seed the roster from the joined session's own player list at the join (`PartyMemberService.SeedFromJoinedSession`, no extra read). `PartyJoinRosterSeedTests` (6). Not compiled in Unity; awaiting the three-player retest | 🟡 |
-| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Open (section below) | 🔴 |
-| B59 | After a guest left a match, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on `Stoat(Clone)` 14 times (Kyoki hosting, 5 Dec) | Open, not root-caused: the Party and NetworkFlow channels were off on the host | 🔴 |
+| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Fixed 2026-12-07 (`claude/b58-bounce-publish-6cd7bf`): the bounce publishes a party of one with no session at once, and the pre-flight says "no longer available" for a party it saw end. Not compiled in Unity, not played (section below) | 🟡 |
+| B59 | At a scene exit (a launch, a return to the menu) with a guest in the party, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on the guest's vessel (`Stoat(Clone)`, 14 times, Kyoki hosting, 5 Dec) | Fixed, not played: the guest's button presses still on the wire arrived after the host had taken the ship back (B53's hand-over), and Netcode's owner check logs an error for each; the vessel's owner-only ServerRpcs now check the sender themselves and drop a late one silently (`OwnerOnlyRpc`; protocol 45) | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3419,7 +3419,7 @@ reports it; both join paths call the one seam. Not compiled in Unity and not run
 **Hand test.** Two PCs in a party, a third joins. In `net_logs.py show`, the joiner's `partyAdd` marks for every
 member come within 2 s of its `party JoiningParty->InParty`.
 
-## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, open)
+## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, fixed, awaiting its retest)
 
 **Seen in.** The same test. Caleb's Play ended at about 2328 s and the other three were bounced "Host disconnected" at
 2329.6-2330.9 s. Their rows still read "4/4 ours" on each other's lists until 2348.8-2351.3 s. Kyoki pressed Join on
@@ -3429,13 +3429,69 @@ Soncub's re-host took 17 s (bounce 2329.6 s, `InParty` 2347.0 s).
 **Cause.** The bounce publishes nothing; the presence row changes only when the new solo party is up and
 `PublishPartyStateIfChangedAsync` runs. The Join pre-flight (`JoinTargetValidator`) then reads the stale count.
 
-**Fix (to do).** On a "Host disconnected" bounce, publish party size 1 and no party session at once (one presence
-write), before the re-host; and the pre-flight refusal for a session it has seen drop says the party ended, not full.
+**Fix (2026-12-07, `claude/b58-bounce-publish-6cd7bf`; not compiled in Unity, not played).**
+- `DroppedPartySession` (new, `Controller/Party/Services/`) records the session a bounce just left.
+  `PartyInviteController.AdvertiseSoloNow` sets it and fires the usual presence publish
+  (`PublishPresenceImmediateAsync`: the lobby mutex, `LobbyPropertyWriter.SaveAsync`, `UgsRequestPolicy`) before the
+  recovery starts, from both routes where our party ends under us: `HandleHostLossAsync` ("Host disconnected") and
+  `RecoverFromSessionGoneAsync` (the session reaped server-side).
+- At that moment the roster still holds 4 and the session reference is still the dead one, so the publish reads both
+  through the record: `PublishPartyStateIfChangedAsync` takes its count from `AdvertisedCount` (1) and
+  `ResolvePublishedPartySessionId` returns `Advertised` (empty). The row stays so while the recovery holds no session,
+  and follows the new solo session as soon as it exists. One extra presence write per bounce, change-gated.
+- The Join pre-flight: for 60 s after the bounce, a row that still shows that session as full answers
+  "<name>'s party is no longer available." (`SessionChanged`), never "full". A row with a free seat is not touched,
+  so a member whose own link dropped can still Join or Rejoin the party it left.
+- A failed-join bounce is not changed: the session held there is the target's, not ours.
 
-## B59 - Netcode RPC permission errors on a Stoat after a guest left (2026-12-07, open)
+**Not covered.** A pilot who was NOT in the dropped party still sees the old row until the bounced member's write
+reaches them (the write plus one presence push or poll, about 1-3 s), and is told "full" in that gap.
 
-**Seen in.** The same test, Kyoki hosting Lion and Soncub: `clientLeft 2` at 5396.7 s, then
+**Held by.** `JoinTargetValidatorTests`, nine `B58_` tests: the row is 1 and no session at the bounce and while no
+session is held, the new session is advertised, a same-session rejoin is advertised after the recovery, the stale full
+row says ended, a full party we did not see end still says full, a party with a seat stays joinable.
+
+**Hand test.** Four in a party; the host stops Play. A Join on any other member within 30 s seats or says the party
+ended, never "full". In `net_logs.py show`, each bounced member's `onlineRow <name> 1/4` comes within about 3 s of its
+`bounce Host disconnected`.
+
+## B59 - Netcode RPC permission errors on a guest's vessel at a scene exit (2026-12-07, fixed, not played)
+
+**Seen in:** `yskha+belac+owner+gradi-20261205_194756`, Kyoki hosting Lion and Soncub.
 `[Netcode] [Handle][Stoat(Clone)][NetworkBehaviourId:3] Rpc message received from a client without permission to perform
-this operation!. Dropping RPC message` four times at 5397 s and ten times at 5509 s. Not root-caused: which RPC, sent by
-whom, and whether the Stoat was the leaver's ship (converted to AI and now server-owned) is not in the log, because
-Kyoki's channels were off. Next: a log with the Party, NetworkFlow and ArcadeMatch channels on.
+this operation!. Dropping RPC message` four times at 5397.1-5397.2 s and ten times at 5509.5-5509.6 s.
+
+**Symptom:** a burst of errors on the host at a scene change while a guest is in the party. Nothing visible breaks.
+
+**Root cause:** not the leaver. Both bursts are at a scene exit on the host: the launch of Slingshot (load recorded
+at 5396.8 s) and the return to the menu (5509.3 s). The guest that left (`clientLeft 2`, 5396.7 s) only happened to go
+0.1 s before the first one; at the second, nobody left. Behaviour 3 on a vessel is `R_VesselActionHandler` (after
+`NetworkRigidbody`, `ClientNetworkTransform` and `VesselController`, in the prefab's component order, which is how
+Netcode numbers them). Its `SendButtonPressed_ServerRpc` / `SendButtonReleased_ServerRpc` were owner-only by Netcode's
+check, and a pilot's vessel sends them every few frames (idle and gesture presses included). B53's fix
+(`SceneExitDespawn`, 2026-12-03) takes each guest-owned vessel back for the server at the scene exit and despawns it
+0.3-2 s later. The presses the guest had already sent arrive in that window at a host that now owns the ship; Netcode
+checks an owner-only RPC against the owner at arrival (`RpcMessages.Handle`), drops it and logs an error for each.
+B53's entry said writes in that window drop silently: true for variables and transforms, not for RPCs. The ship here
+was Lion's Stoat both times (despawned on Lion's machine 1.5 s after the others at the launch, its hand-over wait).
+Any vessel does it; Lion flew a Stoat.
+
+**Fix:** the vessel's owner-only ServerRpcs keep the rule and lose Netcode's check. `SendButtonPressed_ServerRpc`,
+`SendButtonReleased_ServerRpc`, `AutopilotAction_ServerRpc` (`R_VesselActionHandler`) and `SetPose_ServerRpc`
+(`VesselController`) are `[ServerRpc(RequireOwnership = false)]`, take `ServerRpcParams`, and begin with
+`if (!OwnerOnlyRpc.Accept(this, rpc)) return;` (`Assets/_Scripts/Controller/Multiplayer/OwnerOnlyRpc.cs`): a call from
+anyone but the current owner never runs, as before, and is dropped without a log. Senders still check `IsOwner`.
+The three action RPCs gained a parameter, which changes their Netcode method ids: `ProtocolVersion` 43 -> 45. No
+vessel's abilities change.
+
+**What it does not cover:** the same shape on rarer owner-only vessel RPCs (`VesselRearmOnPrismDestruction.PublishAmmo`,
+`ScarabJukeController.NotifyJukeFired`), which would log one error if sent in that window; none was seen. Amoebius's
+copy of the handler (`Port/`) is unchanged.
+
+**Held by:** `OwnerOnlyRpcTests` (8): the owner's call runs, a call after the hand-over and another player's call are
+dropped; each of the four RPCs has Netcode's check off and `OwnerOnlyRpc.Accept` as its first statement, and the
+action handler has no bare `[ServerRpc]` (the regex checks fail on the old source, run outside Unity 2026-12-07).
+
+**Hand test:** host + guest on a Stoat (two editors or machines), the guest keeps steering and pressing through three
+launches and three returns to the menu; then three players, one leaves in the lobby as the host launches. Expect: no
+`Rpc message received from a client without permission` on the host, and no `[Deferred OnSpawn]` either (B53).

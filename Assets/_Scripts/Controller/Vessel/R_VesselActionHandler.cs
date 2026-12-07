@@ -839,9 +839,12 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        [ServerRpc]
-        void AutopilotAction_ServerRpc(byte map, InputEvents ie, byte slot, bool start)
+        // Owner-only by OwnerOnlyRpc, not by Netcode: a call that lands after the host took the ship back at a
+        // scene exit is dropped without an error (B59).
+        [ServerRpc(RequireOwnership = false)]
+        void AutopilotAction_ServerRpc(byte map, InputEvents ie, byte slot, bool start, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();
@@ -966,9 +969,12 @@ namespace CosmicShore.Gameplay
 
         // The press travels with the device it was resolved against (CurrentDevice), and every
         // peer resolves with THAT - never with its own copy of the pilot's input status.
-        [ServerRpc]
-        private void SendButtonPressed_ServerRpc(InputEvents ie, byte device)
+        // Owner-only by OwnerOnlyRpc, not by Netcode (B59): idle presses arrive every few frames, so some are
+        // always on the wire when the host takes the ship back at a scene exit, and each must drop silently.
+        [ServerRpc(RequireOwnership = false)]
+        private void SendButtonPressed_ServerRpc(InputEvents ie, byte device, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();
@@ -1004,9 +1010,10 @@ namespace CosmicShore.Gameplay
             OnInputEventStopped?.Invoke(ie);
         }
 
-        [ServerRpc]
-        private void SendButtonReleased_ServerRpc(InputEvents ie, byte device)
+        [ServerRpc(RequireOwnership = false)]
+        private void SendButtonReleased_ServerRpc(InputEvents ie, byte device, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();

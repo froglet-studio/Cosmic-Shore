@@ -4,7 +4,7 @@
   "by": "Yash",
   "date": "2026-12-07T17:16:04+00:00",
   "area": "Multiplayer protocol version",
-  "summary": "NetworkConfig.ProtocolVersion 43 -> 44 in NetworkManager.prefab: FulmenNetSync.StrikeMsg gained a byte (the igniter's domain). Builds on 43 and 44 no longer match each other in matchmaking or party joins.",
+  "summary": "NetworkConfig.ProtocolVersion to 46 in NetworkManager.prefab (44 when written; B59 merged 45 first, so this change takes 46): FulmenNetSync.StrikeMsg gained a byte (the igniter's domain). Builds on different protocol numbers no longer match each other in matchmaking or party joins.",
   "branch": "claude/fulmen-strike-domain-1207",
   "commit": "a2f16db36"
 }
