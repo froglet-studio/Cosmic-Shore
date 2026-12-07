@@ -2906,7 +2906,7 @@ namespace CosmicShore.Gameplay
             // keeps the "rename always reaches the lobby" guarantee honest.
         }
 
-        private async UniTaskVoid PublishPresenceImmediateAsync()
+        internal async UniTaskVoid PublishPresenceImmediateAsync()
         {
             if (_lobbyService.ActiveLobby == null) return;
 
@@ -2930,7 +2930,7 @@ namespace CosmicShore.Gameplay
             var lobby = _lobbyService.ActiveLobby;
             if (lobby == null) return;
 
-            int    currentCount  = connectionData.PartyMembers != null ? connectionData.PartyMembers.Count : 0;
+            int    currentCount  = DroppedPartySession.AdvertisedCount(_partySessionService?.ActiveSession?.Id, connectionData.PartyMembers != null ? connectionData.PartyMembers.Count : 0); // B58
             string currentMatch  = ResolveCurrentMatchName();
             string currentName   = connectionData.LocalDisplayName ?? "Pilot";
             int    currentAvatar = connectionData.LocalAvatarId;
@@ -2999,7 +2999,7 @@ namespace CosmicShore.Gameplay
         {
             if (connectionData == null || connectionData.IsSpectating) return string.Empty;
             if (_gameData != null && _gameData.IsOfflineSession) return string.Empty;
-            return _partySessionService?.ActiveSession?.Id ?? string.Empty;
+            return DroppedPartySession.Advertised(_partySessionService?.ActiveSession?.Id); // B58: none while bounced
         }
 
         // ╔═══════════════════════════════════════════════════════════════════╗
