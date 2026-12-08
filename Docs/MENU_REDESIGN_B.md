@@ -11508,3 +11508,42 @@ Show me once in Frogma before implementing."
 Voyage screens: `VoyagePagesTests.Cover_ShowsThePictureWhole_InsideTheBox`), so the line-up's square close-ups sat in
 tall cards with bands above and below. The line-up would use a filling crop of its own. A Tumult pilot uses its
 callsign's painted close-up, so without the tag it looked like the dealt pilot on the same callsign.
+
+## 263. Rev 157 mockups: The Gullbone Cup in game - the race HUD three ways, every race moment, and the start, hoops and Ark fixed (2026-12-01, picked; the map is confirmed on the plan page)
+
+**Asked** (Shombith, 2026-12-01, after play-testing #2484): "The voyages start so close to each other and the hoops do not
+dissappear like see regetta or arcade time games the green loop we can make them rotating or something but the ark is still
+too slow and their movement is not at all interesting to see. For the in game UI I need mockups for everything : The opponent
+ark health, the race, the map, the controls. Show me everything and then we implement".
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 157 - The Gullbone Cup in game". Generator
+`Docs/MenuRedesignB/rounds/r157_ark_race_ingame.py`; copies `Docs/MenuRedesignB/board/R157*.dc.html`.
+- Compare: rival Ark health, the race, the map and the controls, side by side for A, B and C.
+- A Plates (recommended): a hull plate over every Ark in the world (name, hull with the 25% out line, crystals, where she is;
+  yours is the Rev 120 B plate every voyage has), one race strip on top (the four places, every Ark numbered at its place),
+  the orders bottom left. Recommended because health is read where the Ark is and it is the voyage HUD players know.
+- B Leaderboard: standings down the left (place, hull, crystals, gap), a minimap of the three lanes, the orders beside it.
+- C Ribbon: nothing over the Arks; one ribbon along the bottom is the course, each Ark in a ring of her hull; rivals off
+  screen get an edge arrow; an order shows only when it can be given.
+- A on every moment: Start (held, Ready as built), Go, Gullfold, Hookwater (hold Y to stop, or sail through), Hit (hull low,
+  a rival out), Bank (Gullbone's window), Pause (the race map, standings, the order).
+- World: Start (lanes 1500 to 2600 apart, bends turned outward: closest 900 to 2300), Hoops (Regatta's states: next lit lime
+  and turning, passed ones retire as passed, rivals' faint), Speed (108 to 180 u/s, a launch at GO of 30 u/s per second, a
+  surge to 240 through each hoop, bank 25 degrees, helm turn 40 degrees a second).
+- Notes.
+
+**Differs from the build**: the race plate top right (`VoyageRacePlate`) gives way to the picked option; the pause chart
+gains the lanes and hoops; the Hookwater order gets an on-screen hold prompt as well as the pause menu; the hoops retire one by
+one and light the next lime (`RaceGateRing.SetIsNextForLocalPilot`, `Retire`); `raceLaneSpread`, the bend sides and a race helm
+(speed, launch, surge, bank, turn) on `VoyageToyDefinitionSO`. New words (Orders, the hold prompt, Window shuts in) become
+`VoyageLines` fields. `check_mockup.py`: the world boards exceed the 60-element noise budget (the world art is drawn) and the
+next hoop is lime as Regatta's is in game; both as in Rev 134/137.
+
+**Picked** (Shombith, 2026-12-01): "I like A for the strip, B for the race map and the orders tab and also the left tabs
+showing three lanes. For Start A is okay. Everything else including pause menu is good but the image I shared is not the
+map this is wrong get the map confirmed from me using the artifact". So the build is A's race strip on top, B's standings
+rows on the left, B's corner race map and B's orders, A's Start board, and the other moments and the pause menu as drawn.
+R157APause's map is rejected. In its place, the map is the Ark Race plan page's own race chart (the "Watch a race" course:
+four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
+colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
+game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.

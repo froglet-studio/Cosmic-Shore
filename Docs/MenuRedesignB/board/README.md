@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -394,21 +394,21 @@ Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev
 
 #### Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed
 
-- `R157Compare.dc.html` (not copied yet) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
-- `R157A.dc.html` (not copied yet) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
-- `R157B.dc.html` (not copied yet) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
-- `R157C.dc.html` (not copied yet) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
-- `R157AStart.dc.html` (not copied yet) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
-- `R157AGo.dc.html` (not copied yet) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
-- `R157AGullfold.dc.html` (not copied yet) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
-- `R157AHookwater.dc.html` (not copied yet) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
-- `R157AHit.dc.html` (not copied yet) - Rev 157 AHit - A under attack: your hull low, a rival out
-- `R157ABank.dc.html` (not copied yet) - Rev 157 ABank - A at Gullbone: the bank window
-- `R157APause.dc.html` (not copied yet) - Rev 157 APause - A paused: the race map with every Ark
-- `R157WorldStart.dc.html` (not copied yet) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
-- `R157WorldHoops.dc.html` (not copied yet) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
-- `R157WorldSpeed.dc.html` (not copied yet) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
-- `R157Notes.dc.html` (not copied yet) - Rev 157 - notes: what each option changes and what is fixed in the world
+- [`R157Compare.dc.html`](R157Compare.dc.html) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
+- [`R157A.dc.html`](R157A.dc.html) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
+- [`R157B.dc.html`](R157B.dc.html) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
+- [`R157C.dc.html`](R157C.dc.html) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
+- [`R157AStart.dc.html`](R157AStart.dc.html) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
+- [`R157AGo.dc.html`](R157AGo.dc.html) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
+- [`R157AGullfold.dc.html`](R157AGullfold.dc.html) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
+- [`R157AHookwater.dc.html`](R157AHookwater.dc.html) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
+- [`R157AHit.dc.html`](R157AHit.dc.html) - Rev 157 AHit - A under attack: your hull low, a rival out
+- [`R157ABank.dc.html`](R157ABank.dc.html) - Rev 157 ABank - A at Gullbone: the bank window
+- [`R157APause.dc.html`](R157APause.dc.html) - Rev 157 APause - A paused: the race map with every Ark
+- [`R157WorldStart.dc.html`](R157WorldStart.dc.html) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
+- [`R157WorldHoops.dc.html`](R157WorldHoops.dc.html) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
+- [`R157WorldSpeed.dc.html`](R157WorldSpeed.dc.html) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
+- [`R157Notes.dc.html`](R157Notes.dc.html) - Rev 157 - notes: what each option changes and what is fixed in the world
 
 #### Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak
 

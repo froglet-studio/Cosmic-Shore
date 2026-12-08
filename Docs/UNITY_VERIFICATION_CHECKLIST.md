@@ -29214,8 +29214,89 @@ the name, archetypes and roles. Not run in Unity (cloud session): reference comp
 - [ ] Ready is the Ruby button with the A keycap under the middle of the screen, "The race starts when every pilot is ready." under it; then 3, 2, 1 in a filling hex and GO in green with the ring leaving it.
 - [ ] The run in to Tollmoor and every leg move at a real Ark pace (the Ark's open-water speed), the same for all three Arks.
 - [ ] Each leg shows exactly three hoops per Ark, evenly spread, the thicket zigzagging, badlands one arc, kaiju water straight; the lanes' hoops never touch; no hoops pile up at Gullfold; a leg's hoops wither when its Ark reaches the next cell.
-- [ ] Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
-- [ ] Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+- [ ] (Replaced by round 3's standings, below.) Top right: the race plate lists the three Arks in place order with their colour, crystals, hull and where they are (Leg 2 - Kaiju water, Safe at Gullfold - 0:42, In Gullbone, Out of the race).
+- [ ] (Replaced by round 3's pause race map, below.) Pause: the other two Arks are on the map where they have got to, in their colours, with their name and where they are.
+
+## Ark Race play test 6: empty start, left/straight/right lanes, crystals on every lane, crews that collect and attack, FPS (2026-12-07, claude/project-thread-0mk0xk)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files (the edit-mode
+tests are not compiled there). Root causes read from the code and the 2026-12-04 `Voyage-slow` capture.
+
+- [ ] Tollmoor is empty at the start: no plants, creatures or drifting shards round the line (the scene cell's shards
+  come back after the race).
+- [ ] Your Ark is not always in the middle: over the three legs it sails the left, the straight and the right lane once
+  (each route keeps its side); race a few times with Gold and Jade and see the first lane change.
+- [ ] The side lanes run through the cells (lanes 1500 apart; the start line stays 2600 apart). Your Ark still stops
+  at Gullfold for the minute, at Hookwater when ordered, and at Gullbone, on its berth beside the middle.
+- [ ] Every leg, whatever the route, has loose crystals along your lane from cell to cell (30 a leg); badlands and
+  kaiju water have a couple of plants by the hoops. You can collect 50+ in a race.
+- [ ] The rival crews go after crystals (their Arks' banked counts rise) and your wingmates do too.
+- [ ] One vessel of each rival crew flies at you when you come within about 1800 u, outside the stops, and its kit
+  takes your petals.
+- [ ] The rival crews move at GO (they were left with no AI before).
+- [ ] FPS in the race is better than the 15 FPS of play test 6; a `Voyage-slow` capture lands if it is still under 20.
+- [ ] The race strip at the top: the place pins and numbers slide smoothly along the line.
+
+## Ark Race round 5: rival crews, boost, pass calls, speed feel, race end board (2026-12-03, claude/project-thread-1gvsfb)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files.
+
+- [ ] The two rival Arks each launch three AI vessels beside them (Sparrow, Squirrel, Dolphin; Thresher, Swordfish,
+  Tiger Moth), held at the line until GO.
+- [ ] The crews fly after loose crystals on their lanes and bank them at their own Ark; their Ark's banked count only
+  rises when they bank (no count while nobody banks).
+- [ ] Your wingmates go after crystals in the race and bank them at your Ark.
+- [ ] Banking your 10th crystal: the ARK BOOST toast, a camera kick, speed lines, and your Ark visibly faster for 5 s;
+  the bar over the standings fills toward the next boost.
+- [ ] When an Ark passes another: a toast ("RUBY ARK PASSES YOU" / "YOU PASS ..."), and a ring spreading from her on the
+  minimap. Crew vessels show as dots in their Ark's colour.
+- [ ] Each of your hoops: a small camera kick and speed lines for the surge.
+- [ ] Coming into Gullbone: the finish card (GULLBONE, your place in, the time, banked, the window).
+- [ ] The end board: three Ark cards in finishing order, each with its vessels and what each collected; your card
+  outlined and your row lit; Finish and Race again work.
+- [ ] Race again and Finish leave no crew vessels behind.
+- [ ] Party (two machines): the friend's standings show the rival Arks' banked counts rising as the host's crews bank,
+  and the friend's end board lists the rival crews with their hauls.
+
+## Ark Race play test 5: your own Ark never sails on from Gullfold (2026-12-03, claude/project-thread-1gvsfb)
+
+Not run in Unity. Cause read from the code and Shombith's play-test capture (the race stood Tollmoor, Gullfold and
+Hookwater, never Gullbone): the squad's Ark came into Gullfold flat out, coasted past the arrival distance while it
+shed its way, and the corridor only ticked its anchor inside that distance, so Gullfold's minute never ended.
+
+- [ ] Ark Race, any Ark: your Ark slows into Gullfold, stops for the minute, and sails on to Hookwater and Gullbone.
+- [ ] Your Ark slows into Gullbone (and Hookwater when ordered) instead of overshooting the centre.
+- [ ] Crystal Run: the Ark still anchors at each cell and sails on when the window ends.
+
+## Ark Race play test 4: round minimap, berths in Ourobor and Orrery, cutscene and hold to GO (2026-12-01, claude/project-thread-1gvsfb)
+
+Not run in Unity. Reference compile (editor config): no error in the changed files.
+
+- [ ] The race opens with a cutscene intro every time; no vessel can be flown from the first frame until GO.
+- [ ] Gullfold stands the Ourobor and Gullbone the Orrery; both read as big structures.
+- [ ] All three Arks slow and stop inside Gullfold and Gullbone, at berths about 700 apart round the middle; none sails past.
+- [ ] The race map is a round minimap at the left: you are the arrow in the middle, it turns with the camera, the other Arks and the next stop sit on its rim when off it, your next hoop is lime.
+- [ ] The minimap's tab slides it off and back; M slides every panel.
+- [ ] Pause: the whole course at one scale with round cells, no big route washes; the race HUD is hidden behind it.
+
+## Ark Race round 3: the final race screen, faster Arks, hoops that vanish (2026-12-01, claude/project-thread-1gvsfb)
+
+Not run in Unity. The reference compile (player and editor configs) has no error in the changed files; the 30 errors it
+reports are in packages it cannot fetch here (Services Multiplayer, Friends, Vivox), as on bleeding-edge. Frogma Rev 157
+picks and the plan page's final race screen (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9).
+
+- [ ] The three Arks start well apart (raceLaneSpread 2600) and their lanes never cross.
+- [ ] The Ark is clearly faster (raceSpeed 180) and surges for a moment after every hoop; she leans into turns.
+- [ ] Every hoop turns slowly; the squad's next hoop is lime; a hoop an Ark threads is gone half a second later.
+- [ ] The strip (top centre): "Leg 2 of 3 - The thicket - hoop 2 of 3", the clock, the four places, every Ark at her place with her number.
+- [ ] The standings (left): three rows in standing order, colour stripe, route, hull bar with the red out line, crystals.
+- [ ] The race map (left, under the standings) stands on its side: Tollmoor at the bottom, Gullbone at the top, every Ark where she is, "You" beside yours, your next hoop lime.
+- [ ] Each panel's tab slides it off and back; M slides all of them off, and back.
+- [ ] Near Hookwater the hold prompt shows; holding H (D-pad up, or a finger on the prompt) for a second orders the stop; the ring fills while held; "Sail on" works the same once stopped.
+- [ ] Gullbone's window clock shows under the strip while it is open.
+- [ ] The start shows "Every vessel is held at the line until GO" under Ready's hint.
+- [ ] The pause shows the race map across, the standings top left and the hoop legend; the HyperSea map is not drawn.
+- [ ] Phone: the panels and the prompt sit inside the safe area; a finger can hold the prompt.
 
 ## The Bug Ledger's noise filter (2026-12-01)
 
@@ -29857,6 +29938,16 @@ shader and the render pass included.
 - [ ] Slingshot and Regatta with AI Stoats: they still swing at the corners and finish with catch 90° and 360°/s (the AI's turn is unchanged: it is let go once it faces its target).
 - [ ] Frame time with the reticle up on a phone (`prof`): it builds one mesh a frame (up to ~6 forecasts while the fan shows); note the cost.
 
+## Voyages: switching seats mid-voyage (2026-12-03, branch claude/project-thread-bzrb8r -> voyages)
+
+Shombith: "When I switch my seats in the game and lets say go from squirrel to sparrow then a lot of bugs happen the
+teleporting stuff happens and it is kinda weird all the AIs they keep flying weird still." `VoyageSeatSwaps` (used by
+`VoyageRun` and `ArkEscortRun`) keeps each squad hull's seat and reads who flies it every frame. Verified: unity_refcompile
+shows the same 31 sandbox package errors as without the change, none in Voyages. Not run in Unity.
+- [ ] Any voyage (the Gullbone Cup too), solo: swap Squirrel to Sparrow with D-pad left / right. Fly the Sparrow far from the Ark: it is never set back beside the Ark except by the 5-4-3-2-1 stray countdown, and then into the Sparrow's own slot.
+- [ ] After the swap, the Sparrow's abilities fire only when you press them (no presses of their own).
+- [ ] The Squirrel you left flies as a wingmate (guards the Ark, banks crystals, keeps its slot) like the AI Sparrow did before.
+- [ ] Swap back and forth a few times: each hull you leave flies as a wingmate, each hull you take is only yours; no console errors.
 ## Bug ledger: no Cell0_RetiringWorld at Play exit; a guest's remembered domain is not dropped (2026-12-04, claude/bug-ledger-top-fixes-1204)
 
 E-c703a8f80b ("Some objects were not cleaned up when closing the scene", Cell0_RetiringWorld, six machines) came back on
@@ -29966,6 +30057,29 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+
+## Ark Race play test 7: strikes on an Ark (2026-12-07, claude/project-thread-0mk0xk)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files.
+
+- [ ] Shoot a rival Ark's super-shielded plate: the super shield sheds as debris and the plate shows its plain shield;
+  the next hit pops that shield, the next breaks the plate, and the gap stays.
+- [ ] Every hit flashes a light on the struck Ark in its own colour, and its jets and wings flinch away from the shot.
+- [ ] Full-auto fire (Sparrow) does not spam: the light refreshes, the flinch stays bounded, no stutter.
+- [ ] A rival raider flies at your Ark when you are not near it, outside the stops, and your plates break the same way.
+- [ ] Other voyages and modes: a shot on any other super-shielded prism still only wobbles (nothing outside the race
+  changed).
+- [ ] Wire `raceStrikeSound` on Voyage.asset (ships empty).
+
+## Ark Race play test 8: raid war (2026-12-07, claude/project-thread-0mk0xk)
+
+Not run in Unity. Reference compile: no error in the changed files.
+
+- [ ] The Arks sail at 120 (no longer "too fast"); boosts and hoop surges are milder.
+- [ ] The three lanes are about 1100 apart: a rival Ark is a short flight away the whole race; hoops of two lanes never overlap.
+- [ ] Breaking a rival Ark's plates visibly slows it (pace 0.55 near the out line); the same for yours.
+- [ ] Banking crystals at your Ark grows broken plates back (2 a crystal) and your Ark speeds up again.
+- [ ] Two raiders of each rival crew come for you and your Ark; its third vessel chases you when you raid near its Ark.
 
 ## Return to the menu: one full collect instead of two (2026-12-07, claude/beautiful-panini-60dc05)
 
