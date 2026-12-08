@@ -1,0 +1,3927 @@
+{
+ "version": 1,
+ "generated": "2026-12-02",
+ "note": "Draft intro scripts that teach each game objective. Beat 1 is the set-up; beats 2-4 show what to do and how to win. needsAnchor names a focus the game does not have yet (focus holds the nearest one it does).",
+ "games": [
+  {
+   "mode": "ScarabScramble",
+   "name": "Scarab Scramble",
+   "list": "Arcade",
+   "kind": "Party",
+   "vessels": [
+    "Scarab"
+   ],
+   "element": "Mass",
+   "goal": "Through any glowing ring. First to 3 goals",
+   "description": "Every bright crystal you fly through becomes YOUR ball. Roll it, bat it, bank it off the walls and through any glowing ring - first team to ten. Bumping enemy balls is always safe defense, and a juke dash steals one outright. Scarab only. Easy to start, hard to stop. PARTY RULES: crystals turn into balls, and goals score instead of control of the cell.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Scarab Scramble",
+     "Fly through a bright crystal. It is your ball now.",
+     "Roll it through any hoop",
+     "Scarab"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Scarab Scramble",
+     "subtitle": "Party game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Fly through a bright crystal. It becomes your ball"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Crystal",
+     "callout": "Roll it, bat it, bank it off the walls",
+     "needsAnchor": "Ball"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Through any glowing ring. First to 3 goals"
+    }
+   ]
+  },
+  {
+   "mode": "Scurry",
+   "name": "Scurry",
+   "list": "Arcade",
+   "kind": "Party",
+   "vessels": [
+    "Sparrow",
+    "Manta",
+    "Squirrel"
+   ],
+   "element": "Mass",
+   "goal": "Collect 14 first to win",
+   "description": "Capture all crystals as fast as you can. PARTY RULES: crystals come by the dozen and every one scores, where the HyperSea has only a few omni crystals.",
+   "today": {
+    "family": "Crystal fields",
+    "words": [
+     "Scurry",
+     "Every crystal. As fast as you can.",
+     "Capture every crystal",
+     "Squirrel"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Scurry",
+     "subtitle": "Party game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Fly through the omni crystals to score"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Crystal",
+     "callout": "Crystals come by the dozen. Every one counts"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Collect 14 first to win"
+    }
+   ]
+  },
+  {
+   "mode": "AstroLeague",
+   "name": "Astro League",
+   "list": "Arena",
+   "kind": "Arena",
+   "vessels": [
+    "Swordfish",
+    "Scarab",
+    "Squirrel"
+   ],
+   "element": "Time",
+   "goal": "Slam it into their portal. First to 5",
+   "description": "Hypersea soccer, played with a sword. Swordfish only - swing the blade through the payload and slam it into the enemy portal. Tip strikes hit hardest. First to five, golden goal if it's tied. Welcome to the league.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Astro League",
+     "Hypersea soccer. Played with a sword.",
+     "Kickoff",
+     "Rhino"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Astro League",
+     "subtitle": "Arena game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Swing your blade through the payload",
+     "needsAnchor": "Ball"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Tip strikes hit hardest"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Slam it into their portal. First to 5"
+    }
+   ]
+  },
+  {
+   "mode": "Regatta",
+   "name": "Regatta",
+   "list": "Arena",
+   "kind": "Arena",
+   "vessels": [
+    "Manta",
+    "Dolphin",
+    "Rhino",
+    "Urchin",
+    "Squirrel",
+    "Serpent",
+    "Sparrow",
+    "Scarab",
+    "Thresher",
+    "Brittle Star",
+    "Swordfish",
+    "Tiger Moth",
+    "Goby",
+    "Shrike"
+   ],
+   "element": "Time",
+   "goal": "Three laps. Most gates when the first pilot finishes",
+   "description": "Every hull, one circuit, three laps. Three rails run the racing line in the three team colours - an Urchin grinds the one in its colour and a Squirrel skims it, while a Manta, a Rhino, a Scarab or a Sparrow flies beside it. Thread the rings in order - every gate anyone on your team threads counts. The race ends when the first pilot finishes; the team with the most gates wins. Pick your hull, and tap an ally's avatar to pick theirs.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Regatta",
+     "Every hull. One circuit. Three laps.",
+     "Lead runner home wins",
+     "Every hull"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Regatta",
+     "subtitle": "Arena game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Three rails, one per team. Ride yours",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Gate",
+     "callout": "Thread the rings in order. Every team gate counts"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Three laps. Most gates when the first pilot finishes"
+    }
+   ]
+  },
+  {
+   "mode": "Broadside",
+   "name": "Broadside",
+   "list": "Arena",
+   "kind": "Arena",
+   "vessels": [
+    "Scarab",
+    "Stoat",
+    "Brittle Star",
+    "Meerkat",
+    "Angler",
+    "Jacks"
+   ],
+   "element": "Charge",
+   "goal": "Pick the hull you fight best. First team to the target",
+   "description": "Every hull that can fight, loose in the Boneyard, each with the weapon it actually has - a Scarab's plate, a Stoat's joust, a Brittle Star's cord, a Meerkat's zap, an Angler's bite, the Jacks' herd. A hit is worth what it cost you to land, not what you flew: a round is 1, a contact strike 8, a debuff 12, a rocket up to 30. First team to the target wins. Pick the hull you fight best.",
+   "today": {
+    "family": "Boneyard",
+    "words": [
+     "Broadside",
+     "Every hull that can fight, each with its own weapon.",
+     "Every hit priced by the weapon that landed it",
+     "Every fighting hull"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Broadside",
+     "subtitle": "Arena game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "whip",
+     "focus": "Player",
+     "callout": "Every hull brings the weapon it really has",
+     "needsAnchor": "Pilots"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "A hit is worth what it cost to land"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Pick the hull you fight best. First team to the target"
+    }
+   ]
+  },
+  {
+   "mode": "BroodRush",
+   "name": "Brood Rush",
+   "list": "Arena",
+   "kind": "Arena",
+   "vessels": [
+    "Meerkat",
+    "Wrasse",
+    "Urchin",
+    "Honeyguide",
+    "Stoat",
+    "Sparrow",
+    "Scarab",
+    "Squirrel",
+    "Dolphin",
+    "Orca",
+    "Tiger Moth",
+    "Thresher",
+    "Shrike",
+    "Grizzly",
+    "Rhino",
+    "Swordfish",
+    "Manta"
+   ],
+   "element": "Mass",
+   "goal": "A brood every 30 seconds. First team to 3",
+   "description": "Hold the nucleus. Every brood the cell births in your color scores a point - first team to three wins.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Brood Rush",
+     "Hold the nucleus. Every brood born in your colour scores.",
+     "A brood every 30 seconds",
+     "Every domain"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Brood Rush",
+     "subtitle": "Arena game"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Center",
+     "callout": "Hold the nucleus with your team",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 3.0,
+     "camera": "orbit",
+     "focus": "Center",
+     "callout": "Every brood born in your colour scores",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "A brood every 30 seconds. First team to 3",
+     "needsAnchor": "Pilots"
+    }
+   ]
+  },
+  {
+   "mode": "Breach",
+   "name": "Breach",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Orca"
+   ],
+   "element": "Time",
+   "goal": "First pilot through the last ring takes it",
+   "description": "Orca only, and the burn is the race. The helm's burn is five times your cruise, but a burning Orca turns wide and the tank refills slowly. Burn the straights and coast the turns - a burn into a hard turn misses the ring, and on the higher levels danger walls stand before some rings, rounded on the inside of the turn, and stop a hull dead. First team to put a pilot through the last ring takes it.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Breach",
+     "subtitle": "Orca Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "The helm burns at five times cruise"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Burn the straights. Coast the turns or miss the ring"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "First pilot through the last ring takes it"
+    }
+   ]
+  },
+  {
+   "mode": "Breakwater",
+   "name": "Breakwater",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Sparrow"
+   ],
+   "element": "Time",
+   "goal": "Prisms buy rockets. First through station 15 wins",
+   "description": "Sparrows only, against fourteen walls. Every station is a dish of plates with its throat welded shut - a triple weave of danger bars around an eye barely wider than your hull. You arrive with two rockets and one choice - blow a door, stop dead and saw one open in turret stance, or thread the eye and take nothing with you. Prisms buy rockets, so the wall you just opened pays for the next one. First team to put a pilot through the last station takes it.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Breakwater",
+     "Shoot a door. Saw it open. Or thread the eye.",
+     "Fourteen stations, two laps",
+     "Sparrow"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Breakwater",
+     "subtitle": "Sparrow Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Every station is a wall with its eye welded shut"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Blow a door, saw one open, or thread the eye"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Prisms buy rockets. First through station 15 wins"
+    }
+   ]
+  },
+  {
+   "mode": "BrittleStarTime",
+   "name": "Brittle Star Time",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Brittle Star"
+   ],
+   "element": "Time",
+   "goal": "Fastest domain home wins",
+   "description": "Brittle Stars only, against the clock. Speed Mode runs you at six times cruise - but it turns wide. Most rings you take flat out; where two posts stand before a ring, let go of Speed Mode there and coast in. Gearbox, Feather slalom, Coast-in hairpins, Corkscrew - one question of Speed Mode per intensity, more laps as the shapes tighten. Fastest domain home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Brittle Star Time",
+     "Speed Mode lights all five arms.",
+     "Against the clock",
+     "Brittle Star"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Brittle Star Time",
+     "subtitle": "Brittle Star Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Speed Mode runs you at six times cruise"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Two posts before a ring? Let go and coast in"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Fastest domain home wins"
+    }
+   ]
+  },
+  {
+   "mode": "BurrowRun",
+   "name": "Burrow Run",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jewel Wasp"
+   ],
+   "element": "Time",
+   "goal": "Two laps. First lead runner through the last ring wins",
+   "description": "Jewel Wasps only, and time is everything. Thread the rings in order, eight a lap, two laps. The first domain whose lead runner clears the last ring wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Burrow Run",
+     "Eight rings a lap. Thread every one.",
+     "Lead runner home wins",
+     "Jewel Wasp"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Burrow Run",
+     "subtitle": "Jewel Wasp Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Gate",
+     "callout": "Eight rings a lap. Thread every one in order"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Your Time decides the line you can hold"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Two laps. First lead runner through the last ring wins"
+    }
+   ]
+  },
+  {
+   "mode": "DecoyRun",
+   "name": "Decoy Run",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jacks"
+   ],
+   "element": "Time",
+   "goal": "Line two rings up and one flight takes both",
+   "description": "Jacks only, and barely any flying - herding. Swap to the jacks, run them past the ring and drop a decoy beyond it, centre them behind it, take off and fly to the decoy. Line two rings up and one flight takes both. On the hard levels each pair lies on its own tilted plane, so roll onto it first. The hardest level gives a second decoy for a hairpin. First team to put a pilot through the last ring takes it.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Decoy Run",
+     "subtitle": "Jacks Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Creature",
+     "callout": "Run your jacks past the ring. Drop a decoy beyond it"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Take off and fly to the decoy"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Line two rings up and one flight takes both"
+    }
+   ]
+  },
+  {
+   "mode": "GrizzlyTime",
+   "name": "Grizzly Time",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Grizzly"
+   ],
+   "element": "Time",
+   "goal": "Your speed is your bombs. Two laps",
+   "description": "Grizzlies only, against the clock. Your speed is your bombs - squeeze LT or RT to fire, pull again to freeze it, let go to blow it, and the blast throws you away from the bomb. A powder keg stands beside every ring - open it with a bomb or Rush through it and the gate is yours. Freeze a bomb in the keg, fly just past it toward the next ring and let go, and the blast throws you down the next leg. Two laps. Fastest domain home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Grizzly Time",
+     "Your speed is your bombs.",
+     "Against the clock",
+     "Grizzly"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Grizzly Time",
+     "subtitle": "Grizzly Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "A powder keg beside every ring"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Bomb it, freeze it, let go. The blast throws you on"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Your speed is your bombs. Two laps"
+    }
+   ]
+  },
+  {
+   "mode": "Headlong",
+   "name": "Headlong",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Rhino"
+   ],
+   "element": "Time",
+   "goal": "Five laps. Fastest domain home wins",
+   "description": "Rhinos only, a stampede. Hold the throttle dead straight and the ramp winds you up to fifteen times cruise - and hedges of mass stand across every straight, so plough straight through them. Swerve and the boost dies. Thorn hedges burn your Time, so slip their window or take the burn. Top intensity starts at Time 5 - carry the corner and Momentum bulldozes the danger. Five laps. Fastest domain home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Headlong",
+     "Thread the corner flat out, or pay six seconds.",
+     "Lead runner home wins",
+     "Rhino"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Headlong",
+     "subtitle": "Rhino Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Fly dead straight. The ramp winds up your Time"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Plough straight through the hedges. Swerve and it dies"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Five laps. Fastest domain home wins"
+    }
+   ]
+  },
+  {
+   "mode": "LanternRun",
+   "name": "Lantern Run",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Angler"
+   ],
+   "element": "Time",
+   "goal": "Zoom straight through. Two laps",
+   "description": "Anglers only, and you paint your own path. Every leg holds two clusters of prism mass, one for each half of your school. Hold RT on the near one and let go to throw, paint the far one past the ring and throw again, then dash after each half and zoom straight through the ring. The clusters grow back. Two laps. Fastest domain home wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Lantern Run",
+     "subtitle": "Angler Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Paint the near cluster and throw half your school"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Paint the far one past the ring. Dash after them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Zoom straight through. Two laps"
+    }
+   ]
+  },
+  {
+   "mode": "PerchRun",
+   "name": "Perch Run",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Goby"
+   ],
+   "element": "Time",
+   "goal": "First through the last ring takes it",
+   "description": "Goby only, and every ring is a dart. Hold to charge, let go, and the Goby flies that far in one second, so the fewer darts the faster. Watch the reach ring - it shows where you will stop. Hairpins punish a full charge, coral stops a dart aimed at the centre (take the rim), and on the hardest level two rings on one line fall to a single dart. First team to put a pilot through the last ring takes it.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Perch Run",
+     "subtitle": "Goby Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Player",
+     "callout": "Hold to charge. The reach ring shows where you stop"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Gate",
+     "callout": "Let go and dart. Fewer darts, faster run"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "First through the last ring takes it"
+    }
+   ]
+  },
+  {
+   "mode": "Redline",
+   "name": "Redline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Manta"
+   ],
+   "element": "Time",
+   "goal": "Time crystals push you to the redline. Eight laps",
+   "description": "Mantas only, flat out. Soar is lit from the gun - bury both triggers for over a thousand units a second and a turning circle you can hold through most of the lap. Thread every ring through its heart to keep the streak alive, and ease both triggers only where a ring would get away from you. Time crystals make it faster still, all the way to the redline. Eight laps.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Redline",
+     "Both triggers buried is four times cruise.",
+     "Lead runner home wins",
+     "Manta"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Redline",
+     "subtitle": "Manta Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Bury both triggers. Soar is lit from the gun"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Thread every ring through its heart to keep the streak"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Time crystals push you to the redline. Eight laps"
+    }
+   ]
+  },
+  {
+   "mode": "ScarabRally",
+   "name": "Scarab Rally",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Scarab"
+   ],
+   "element": "Time",
+   "goal": "First through the last ring takes it",
+   "description": "Scarabs only, no ball - just you, your throttle and a course of rings. Hold the throttle to wind up speed, drift the hairpins to keep it, and juke into a mouth that sits off your line. Walls to weave and danger beside the fast line on the hard levels. First team to put a pilot through the last ring takes it.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Scarab Rally",
+     "Hold the throttle. Drift the hairpin. Juke in.",
+     "No ball, just rings",
+     "Scarab"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Scarab Rally",
+     "subtitle": "Scarab Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Hold the throttle to wind up speed"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Drift the hairpins. Juke into the mouth"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "First through the last ring takes it"
+    }
+   ]
+  },
+  {
+   "mode": "SerpentTime",
+   "name": "Serpentine",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Serpent"
+   ],
+   "element": "Time",
+   "goal": "Cloak past a ring and wall in whoever is behind",
+   "description": "Serpents only, and it is a dirty race through a living cell. A great shape closes every ring - coiled at first, then fanged, then an iris - and its weave burns a careless hull. Slip out through a gap, or shoot or ram its gold core and the whole shape comes apart. Cloak just past a ring and a Seed Wall grows in the way of whoever is behind you. Two laps. Fastest domain home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Serpent Time",
+     "Burn a pellet. Stack another.",
+     "Against the clock",
+     "Serpent"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Serpentine",
+     "subtitle": "Serpent Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "A great shape closes every ring. Its weave burns"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Slip a gap, or shoot its gold core and it falls apart"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Rival",
+     "callout": "Cloak past a ring and wall in whoever is behind"
+    }
+   ]
+  },
+  {
+   "mode": "Skein",
+   "name": "Skein",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Urchin"
+   ],
+   "element": "Time",
+   "goal": "Thread the rings in order. First through the last wins",
+   "description": "Urchins only, on a knot of rails that never quite closes. Latch on and the cable does the driving - your colour runs fast, theirs runs at a crawl, and every rail ENDS somewhere, aimed at another. Thread the rings in order; the first team to put a pilot through the last one takes it.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Skein",
+     "Change strands. The fast line runs inside.",
+     "Thread the last ring",
+     "Urchin"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Skein",
+     "subtitle": "Urchin Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Latch on. Your colour runs fast, theirs crawls",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.0,
+     "camera": "whip",
+     "focus": "Landmark",
+     "callout": "Every rail ends aimed at another. Change strands",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Thread the rings in order. First through the last wins"
+    }
+   ]
+  },
+  {
+   "mode": "SkimRace",
+   "name": "Skim Race",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Squirrel"
+   ],
+   "element": "Time",
+   "goal": "First to finish the course wins",
+   "description": "Find the fastest path to the crystal by skimming trails for a speed boost.",
+   "today": {
+    "family": "Crystal fields",
+    "words": [
+     "Skim Race",
+     "Skim trails for speed. Beat everyone to the crystal.",
+     "First to the crystal",
+     "Squirrel"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Skim Race",
+     "subtitle": "Squirrel Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Skim the trails to build your Time element"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Gate",
+     "callout": "Speed builds as you skim. Go through the crystal hoops"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "First to finish the course wins"
+    }
+   ]
+  },
+  {
+   "mode": "Slingshot",
+   "name": "Slingshot",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Stoat"
+   ],
+   "element": "Time",
+   "goal": "Eight rings, two laps. Fastest home wins",
+   "description": "Stoats only. You cruise slow and turn wide - your black holes take the corners. Squeeze a trigger to lay one ahead on that side, then fly past beside it and it swings you round. Steer toward the hole to turn further, away to turn less. Let go mid-swing to leave early. You come out fast, and the speed fades. Eight rings, two laps.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Slingshot",
+     "You cruise slow and turn wide. Let black holes swing you round.",
+     "Lead runner home wins",
+     "Stoat"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Slingshot",
+     "subtitle": "Stoat Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "You cruise slow. Your black holes take the corners"
+    },
+    {
+     "dur": 3.0,
+     "camera": "orbit",
+     "focus": "Landmark",
+     "callout": "Fly past beside it and it swings you round"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Eight rings, two laps. Fastest home wins"
+    }
+   ]
+  },
+  {
+   "mode": "SlipLine",
+   "name": "Slip Line",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Honeyguide"
+   ],
+   "element": "Time",
+   "goal": "Spend them well. First through the last ring wins",
+   "description": "Honeyguide only, and the rails are the race. Touch a rail of a colour your battery holds with your nose along it and you zip down it eight times faster than you fly - one charge a ride. The Ratel makes the charges, so spend them well - stubs are not worth one, leaning rails need a turn out to meet, and on the hardest level one ride chains into the next. First team to put a pilot through the last ring takes it.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Slip Line",
+     "subtitle": "Honeyguide Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Touch a rail your battery holds, nose along it",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Zip down it eight times faster. One charge a ride"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Spend them well. First through the last ring wins"
+    }
+   ]
+  },
+  {
+   "mode": "Spearline",
+   "name": "Spearline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Swordfish"
+   ],
+   "element": "Time",
+   "goal": "Five laps. First over the line wins",
+   "description": "Swordfish only. Five laps of the circuit, and the gentle rings are sealed with panes of prisms. A sealed ring counts only through a hole - your hull alone punches too small a one, so swing the bill into the pane as you go through. From level two part of every pane is shielded and only cracks - cross the bright face and swing into it. First team to put a pilot over the line wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Spearline",
+     "subtitle": "Swordfish Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "The rings are sealed with panes of prisms"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Swing the bill into the pane as you go through"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Five laps. First over the line wins"
+    }
+   ]
+  },
+  {
+   "mode": "Switchback",
+   "name": "Switchback",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Dolphin"
+   ],
+   "element": "Time",
+   "goal": "In order. First through the last gate takes it",
+   "description": "Dolphins only, through a course of rings nobody placed twice the same way. Every gate is somewhere new and facing somewhere new, and you take them in order - drift the corners, boost the straights, and go back for the one you missed. First team to put a pilot through the last gate takes it.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Switchback",
+     "Every gate in order. Every gate twisted.",
+     "Lead runner home wins",
+     "Dolphin"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Switchback",
+     "subtitle": "Dolphin Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Gate",
+     "callout": "Every ring is somewhere new, facing somewhere new"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Drift the corners. Boost the straights"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "In order. First through the last gate takes it"
+    }
+   ]
+  },
+  {
+   "mode": "Thornline",
+   "name": "Thornline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Shrike"
+   ],
+   "element": "Time",
+   "goal": "Aim through a Time crystal to reload at once",
+   "description": "Shrikes only, and no flying - slinging. Everyone starts one sling from the first thorn. Dock on a thorn, aim into the lit sight on the next, and sling through the ring between - one second at any distance, then wait out the reload. Super-shielded thorns reload faster. Aim through a Time crystal and the sling is ready the moment you dock, and on the hard levels snipe a far thorn through two rings at once. First team to put a pilot through the last ring takes it.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Thornline",
+     "subtitle": "Shrike Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Dock on a thorn. Aim into the lit sight on the next"
+    },
+    {
+     "dur": 3.0,
+     "camera": "whip",
+     "focus": "Gate",
+     "callout": "Sling through the ring between. One second, any distance"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Aim through a Time crystal to reload at once"
+    }
+   ]
+  },
+  {
+   "mode": "ThresherTime",
+   "name": "Thresher Time",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Thresher"
+   ],
+   "element": "Time",
+   "goal": "Time your sling to meet it. Two laps",
+   "description": "Threshers only, in the Belfry. Every ring swings on a chain - fly through them in order, your next one glows lime, and time your sling to meet it. Pull LT all the way to plant the ball and swing round it, RT to wind the chain in and spin up, let go to fly. Higher levels swing faster, hang maces across the straights and slide shutters across every ring. Two laps. Fastest domain home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Thresher Time",
+     "Plant the ball. Orbit it. Let go.",
+     "Against the clock",
+     "Thresher"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Thresher Time",
+     "subtitle": "Thresher Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Every ring swings on a chain. The next one glows lime"
+    },
+    {
+     "dur": 3.0,
+     "camera": "orbit",
+     "focus": "Player",
+     "callout": "Plant the ball, swing round it, wind in, let go"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Time your sling to meet it. Two laps"
+    }
+   ]
+  },
+  {
+   "mode": "Warpline",
+   "name": "Warpline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Meerkat"
+   ],
+   "element": "Time",
+   "goal": "Out the far end at full speed. Two laps",
+   "description": "Meerkats only, and time is everything. The reticle on your nose is the tunnel you would dig - bend it toward the next ring with the right stick, shorten it with LT, and pull RT to ripple it open and dive through, out the far end with the speed you went in with. Five long legs a lap, two laps.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Warpline",
+     "Bend the tunnel. Dig the line. Ride it out.",
+     "Time is everything",
+     "Meerkat"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Warpline",
+     "subtitle": "Meerkat Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Player",
+     "callout": "The reticle is the tunnel you would dig"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Gate",
+     "callout": "Bend it to the ring. Ripple it open and dive through"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Out the far end at full speed. Two laps"
+    }
+   ]
+  },
+  {
+   "mode": "Waystation",
+   "name": "Waystation",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Tiger Moth"
+   ],
+   "element": "Time",
+   "goal": "Light the lanterns in your colour. Five clusters",
+   "description": "Tiger Moths only. Weave each cluster of rings, then climb down the Drop Tower to the next: short hops through floor plates, each ring just past its plate, between two lantern posts that reach as deep as that hop can land. Tap too short and you land on the plate; land past the lanterns and the Drop is not back before the next ring. Land as deep as the lanterns reach and they light up in your colour. From intensity 2 some lanterns are short, and at the top a Time crystal hangs on the last plunge of each tower, just short of its deepest landing. The last gap is one long drop, and it leaves a wormhole for whoever follows.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Waystation",
+     "Thread the last ring on the line you want to leave on.",
+     "Lead runner home wins",
+     "Tiger Moth"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Waystation",
+     "subtitle": "Tiger Moth Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Weave each cluster of rings"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Landmark",
+     "callout": "Drop down the tower. Land as deep as the lanterns"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Light the lanterns in your colour. Five clusters"
+    }
+   ]
+  },
+  {
+   "mode": "WrasseRun",
+   "name": "Wrasse Run",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Wrasse"
+   ],
+   "element": "Time",
+   "goal": "Loop Time motes for boosts. Fastest crew home wins",
+   "description": "The Wrasse collects the rings. Grouper, fly your plane through the lit ring so the Wrasse can swing through it - the hull alone does not count. Wrasse, loop Time motes to bank boosts the Grouper spends to reach the next ring. Two laps. Fastest crew home wins.",
+   "today": {
+    "family": "Gate races",
+    "words": [
+     "Wrasse Run",
+     "The Grouper flies the plane. The Wrasse takes the ring.",
+     "Only the Wrasse counts",
+     "Wrasse and Grouper"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Wrasse Run",
+     "subtitle": "Wrasse Time training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Only the Wrasse counts through the ring"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Grouper, fly your plane through the lit ring",
+     "needsAnchor": "Teammate"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Loop Time motes for boosts. Fastest crew home wins"
+    }
+   ]
+  },
+  {
+   "mode": "Bullrush",
+   "name": "Bullrush",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Rhino"
+   ],
+   "element": "Charge",
+   "goal": "Each gore is a point. First team to 5",
+   "description": "Rhinos only - a joust in a heap of floating sticks. Ram a rival from behind while you are faster than them to gore them - each gore is one point and knocks their petals loose. A gore needs speed: fly straight to wind up the Ramp Spool, and every Charge level lowers the speed a gore needs. The plough throws the sticks aside without slowing you, so the heap is cover, and the clearings are where you build the run. Crystals float in the clearings. Higher intensities grow the heap and add red-tipped sticks that sting. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Bullrush",
+     "subtitle": "Rhino Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Fly straight in the clearings to wind up the spool"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Ram a slower rival from behind to gore them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Each gore is a point. First team to 5"
+    }
+   ]
+  },
+  {
+   "mode": "CleanerRam",
+   "name": "Cleaner Ram",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Wrasse"
+   ],
+   "element": "Charge",
+   "goal": "Every ram is a point. First team to 8",
+   "description": "Wrasse and Grouper only - a reef of Charge crystals in open water. The Wrasse loops its tail round Charge motes to power its ram; the Grouper flies a rival under the kite's board, and a charged ram knocks their petals loose. Gather Charge crystals and more Charge motes come to the board. Every ram is a point. Higher intensities thin the crystals. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Cleaner Ram",
+     "subtitle": "Wrasse Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Loop the tail round Charge motes to power the ram"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Grouper, fly a rival under the kite"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every ram is a point. First team to 8"
+    }
+   ]
+  },
+  {
+   "mode": "Corona",
+   "name": "Corona",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Manta"
+   ],
+   "element": "Charge",
+   "goal": "Dive through the gates. Touch the heart. Boom. First to 15",
+   "description": "Mantas only - shells of prisms round a heart of omni crystals, and the only way in is through the gates. Skim a shell to arm a bomb, graze a rival to plant it, then dive through the gates and touch a crystal to set every bomb you planted off at once. Every rival a bloom catches is a point that silences them. Never touch a shell with your hull - that sets your bombs off early. Higher intensities add shells, narrow the gates, rim them in danger and thin the crystals. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Corona",
+     "subtitle": "Manta Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Skim a shell to arm a bomb. Never touch it"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Graze a rival to plant it"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Dive through the gates. Touch the heart. Boom. First to 15"
+    }
+   ]
+  },
+  {
+   "mode": "DogFight",
+   "name": "Dog Fight",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Sparrow"
+   ],
+   "element": "Charge",
+   "goal": "First domain to 40 points",
+   "description": "Sparrows only, in the wreck of a world that already lost. Guns score one, rockets score fifty, and the Boneyard is full of places to disappear into - hollow hulks, leaning spires, a reactor nobody should loiter near. First domain to the point target takes it.",
+   "today": {
+    "family": "Boneyard",
+    "words": [
+     "Dog Fight",
+     "Guns score 1. Missiles score 50.",
+     "First domain to the target",
+     "Sparrow"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Dog Fight",
+     "subtitle": "Sparrow Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Landmark",
+     "callout": "The Boneyard. Places to disappear into"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Guns score 1. Rockets score 50"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "First domain to 40 points"
+    }
+   ]
+  },
+  {
+   "mode": "Dustup",
+   "name": "Dustup",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Tiger Moth"
+   ],
+   "element": "Charge",
+   "goal": "Crystals are petals. Dust whoever banks them. First to 4",
+   "description": "Tiger Moths only, loose in the Boneyard, and not a gun between them. Flip to Dust mode and your scale dust hangs below you - fly OVER a rival and it steals the petals they hold, faster with Charge. Crystals are petals, so the pilot who banks them is the one worth dusting. First team to the target wins.",
+   "today": {
+    "family": "Boneyard",
+    "words": [
+     "Dustup",
+     "No guns. Fly over them.",
+     "First domain to the target",
+     "Tiger Moth"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Dustup",
+     "subtitle": "Tiger Moth Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "No guns. Flip to Dust mode"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Fly over a rival to steal the petals they hold"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Crystals are petals. Dust whoever banks them. First to 4"
+    }
+   ]
+  },
+  {
+   "mode": "Flatline",
+   "name": "Flatline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Brittle Star"
+   ],
+   "element": "Charge",
+   "goal": "First team to 90 wins",
+   "description": "Brittle Stars only - a duel through thin panes of prisms. A pane stops your rounds, but your cords cut straight through it, so nobody is safe behind one. Fly round the loose panes, through the tunnels and into the cages. Throw your ring face-on into a pane and it bursts flat along it - get off a pane when a ring comes spinning at you. A round on a rival is one point and a cord strike is eight; the ring scores nothing. Crystals inside the rooms give you spare rings. First team to 90 wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Flatline",
+     "subtitle": "Brittle Star Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Panes stop your rounds. Your cords cut through"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "A round is 1 point. A cord strike is 8"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "First team to 90 wins"
+    }
+   ]
+  },
+  {
+   "mode": "Flitstrike",
+   "name": "Flitstrike",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Honeyguide"
+   ],
+   "element": "Charge",
+   "goal": "Charge widens the strike. First to 5",
+   "description": "Honeyguides only, loose in the Boneyard. Hold the left trigger to see the dart, let go to Flit through a rival - every strike is a point. Charge widens the strike, and the Ratel's Charge cards bank a lasso, a blink and more on the same trigger. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Flitstrike",
+     "subtitle": "Honeyguide Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Player",
+     "callout": "Hold the left trigger to see the dart"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Let go to Flit through a rival. Every strike is a point"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Charge widens the strike. First to 5"
+    }
+   ]
+  },
+  {
+   "mode": "SerpentHood",
+   "name": "Hood",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Serpent"
+   ],
+   "element": "Charge",
+   "goal": "Strip a pilot for a snipe. First to 3",
+   "description": "Serpents only - a sniper duel across a crystal heart. Hoods stand round the heart, every mouth turned to it - sit in a hood's cup and fire out through its gaps. Charge reloads your rifle faster, so the heart is where you load up, in every hood's sights. Hold LT to scope and RT to fire - a round that strips a rival pilot is one snipe. Break a hood's core and the whole hood falls, flushing whoever hid in it. Higher intensities pull the hoods in, deepen their cups and stand shutters across the heart. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Hood",
+     "subtitle": "Serpent Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Sit in a hood. Fire out through its gaps"
+    },
+    {
+     "dur": 3.0,
+     "camera": "whip",
+     "focus": "Crystal",
+     "callout": "The heart reloads you, in every hood's sights"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Rival",
+     "callout": "Strip a pilot for a snipe. First to 3"
+    }
+   ]
+  },
+  {
+   "mode": "Jackstraw",
+   "name": "Jackstraw",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Thresher"
+   ],
+   "element": "Charge",
+   "goal": "Each strike silences them. First team to 3",
+   "description": "Threshers only - a brawl in a heap of pick-up sticks floating in every direction. Each stick is about a chain long, so your swinging ball is always about to clip one, and every stick it breaks costs it speed. Run your ball or chain through a rival pilot to strike them - each strike is one point and silences them while they refuel. Crystals float in the clearings, out of the sticks' cover. Higher intensities grow the heap, cross the sticks into jacks and add red-tipped sticks. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Jackstraw",
+     "subtitle": "Thresher Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Prism",
+     "callout": "A heap of sticks, each one a chain long"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Run your ball or chain through a rival to strike"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Each strike silences them. First team to 3"
+    }
+   ]
+  },
+  {
+   "mode": "Joust",
+   "name": "Joust",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Squirrel"
+   ],
+   "element": "Charge",
+   "goal": "First domain to 2 jousts wins",
+   "description": "Joust joust joust",
+   "today": {
+    "family": "Crystal fields",
+    "words": [
+     "Joust",
+     "Fly straight at them. Hit first.",
+     "First domain to the joust target",
+     "Squirrel"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Joust",
+     "subtitle": "Squirrel Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Skim to get faster than them"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Sweep past a slower rival to joust them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "First domain to 2 jousts wins",
+     "needsAnchor": "Pilots"
+    }
+   ]
+  },
+  {
+   "mode": "Kelpwood",
+   "name": "Kelpwood",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Angler"
+   ],
+   "element": "Charge",
+   "goal": "Every bite is a point. First team to 12",
+   "description": "Anglers only - a hunt through a ball of kelp, strands reaching out from the core in every direction. Sweep your eraser onto a rival pilot to lock them - one creature leaves your school and hunts them, and every bite is a point that silences them. Tame the herds grazing the kelp, or take an omni crystal, to grow your school; dash to your other group to shake a hunter. Higher intensities thicken the kelp, thin the herds and crystals, and add danger tips and collars. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Kelpwood",
+     "subtitle": "Angler Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Sweep your eraser onto a rival to lock them"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Creature",
+     "callout": "A creature leaves your school and hunts them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every bite is a point. First team to 12"
+    }
+   ]
+  },
+  {
+   "mode": "Larder",
+   "name": "Larder",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Shrike"
+   ],
+   "element": "Charge",
+   "goal": "Every missile that lands is a point. First to 16",
+   "description": "Shrikes only - a duel in the wreckage. Every crystal you take becomes a missile plant where you took it, and every nest you leave is crowned with one. Hold the Targeting Array on a rival pilot to paint them and every plant with a missile ready launches at them; every missile that reaches them is a point. The wreckage is cover - a missile that meets a block blows on it. Higher intensities pile up more wreckage and thin the crystals. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Larder",
+     "subtitle": "Shrike Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Every crystal you take becomes a missile plant"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Paint a rival and every plant launches"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every missile that lands is a point. First to 16"
+    }
+   ]
+  },
+  {
+   "mode": "Marionette",
+   "name": "Marionette",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jewel Wasp"
+   ],
+   "element": "Charge",
+   "goal": "Every attack that lands is a point. First to 12",
+   "description": "Jewel Wasps only - a duel in the kelp. Sting a creature with a pull of RT and ride it: point it at a rival pilot and RT plays its attack, and every attack that lands is a point. Charge makes the attack ready sooner, and at Charge 5 leaving a creature bursts it on every rival near it. An omni crystal hatches a predator you ride at once. Higher intensities grow more kelp and thin the herds. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Marionette",
+     "subtitle": "Jewel Wasp Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Creature",
+     "callout": "Sting a creature and ride it"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Point it at a rival. RT plays its attack"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every attack that lands is a point. First to 12"
+    }
+   ]
+  },
+  {
+   "mode": "PodHunt",
+   "name": "Pod Hunt",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Orca"
+   ],
+   "element": "Charge",
+   "goal": "Omni crystals reload every gunner. First to 15",
+   "description": "Orcas only - a pod hunt through the Boneyard's wreckage. Every blast that reaches a rival hull is a point: a gunner's missile, or the bomb's burst. The guns score nothing, but they break the cover a rival hides behind. Take an omni crystal to reload every gunner seat, and raise the danger shield when a missile comes for you. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Pod Hunt",
+     "subtitle": "Orca Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Landmark",
+     "callout": "A pod hunt through the wreckage"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Steer a missile or burst the bomb on a rival hull"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Omni crystals reload every gunner. First to 15"
+    }
+   ]
+  },
+  {
+   "mode": "Railrush",
+   "name": "Railrush",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Urchin"
+   ],
+   "element": "Charge",
+   "goal": "Every spike in a rival is a hit. First to 20",
+   "description": "Urchins only - a joust on rails. Grind a rail where it wears your colour and you fly fast; a spike flies at its own speed plus yours, so a volley thrown off the open end of a rail reaches three times as far as one thrown at cruise. Ride, launch, and lance a rival - every spike in a rival hull is a hit. Spike the road ahead to make a hostile third yours. Higher intensities grow the burrs on the launch lines into bigger cover. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Railrush",
+     "subtitle": "Urchin Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Grind your colour. Ride fast",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Launch off the open end. The spikes fly three times as far"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every spike in a rival is a hit. First to 20"
+    }
+   ]
+  },
+  {
+   "mode": "Riposte",
+   "name": "Riposte",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Swordfish"
+   ],
+   "element": "Charge",
+   "goal": "Each strike is a point. First team to 6",
+   "description": "Swordfish only - a sword duel in a heap of pick-up sticks. Your sword lands on a rival only while you are the faster, and your ramp winds up only on a straight line, so cut a lane through the sticks - the blade cuts them and the hull rams them - wind up and run your bill through a rival. Each strike is one point. Crystals float in the clearings. Higher intensities grow the heap, cross the sticks into jacks, add red tips and ironwood that binds an unlit blade. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Riposte",
+     "subtitle": "Swordfish Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Cut a straight lane through the sticks and wind up"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Faster than them? Run your bill through"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Each strike is a point. First team to 6"
+    }
+   ]
+  },
+  {
+   "mode": "Sentry",
+   "name": "Sentry",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Meerkat"
+   ],
+   "element": "Charge",
+   "goal": "Every zap is a point. First team to 40",
+   "description": "Meerkats only - shells of prisms round a heart of omni crystals, and every pilot comes in through the gates. Press Y for Sentinel Mode and every soliton you form leaves a sentinel standing at its way in, zapping any rival who flies into its guard. Every zap is a point that silences them and shakes their petals loose. Form your solitons where rivals pass - at a gate, on the way to the heart - and tunnel through a shell where there is no gate. Higher intensities add shells and gates, rim them in danger and thin the crystals. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Sentry",
+     "subtitle": "Meerkat Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Gate",
+     "callout": "Every pilot comes in through the gates"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Sentinel Mode. Each soliton leaves a sentry behind"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Rival",
+     "callout": "Every zap is a point. First team to 40"
+    }
+   ]
+  },
+  {
+   "mode": "Shockfront",
+   "name": "Shockfront",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Stoat"
+   ],
+   "element": "Charge",
+   "goal": "Charge widens the ripple. First team to 10",
+   "description": "Stoats only, loose in the Boneyard. Squeeze a trigger to lay a black hole ahead, then fly past beside it to swing round. When the hole collapses it throws a ripple through space. Every rival its front sweeps over loses a petal of every element. Charge widens the ripple. One rival stripped is one hit; first team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Shockfront",
+     "subtitle": "Stoat Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Lay a black hole ahead. Swing round it"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Rival",
+     "callout": "When it collapses the ripple strips every rival it sweeps"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Charge widens the ripple. First team to 10"
+    }
+   ]
+  },
+  {
+   "mode": "Snap",
+   "name": "Snap",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Goby"
+   ],
+   "element": "Charge",
+   "goal": "Every ring hit is a point. First to 5",
+   "description": "Goby and Pistol only - a hunt through a ball of kelp. From the Goby, dart from strand to strand and lock a rival pilot. From the Pistol, ride the islands the Goby lays and fire a vortex ring when the locked rival is on your screen - it homes on them, and every ring hit is a point that takes their petals. Higher intensities thicken the kelp, thin the herds and crystals, and add danger tips and collars. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Snap",
+     "subtitle": "Goby Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "From the Goby, dart through the kelp and lock a rival"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Player",
+     "callout": "From the Pistol, fire a vortex ring. It homes in",
+     "needsAnchor": "Teammate"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Rival",
+     "callout": "Every ring hit is a point. First to 5"
+    }
+   ]
+  },
+  {
+   "mode": "Standoff",
+   "name": "Standoff",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Grizzly"
+   ],
+   "element": "Charge",
+   "goal": "Every rival caught is a point. First to 10",
+   "description": "Grizzlies only - square posts of prisms stand round an open centre, cover to dig in behind. Fire a trigger bomb at a rival - it flies through the posts, and when it touches their hull it sticks. Pull and release again to blow it. Every rival a blast of yours catches is a point that silences them. Dig in behind a post to aim and recharge, and charge the cannon for a bigger blast. Higher intensities add posts, an inner ring, shielded rims and danger corners. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Standoff",
+     "subtitle": "Grizzly Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Dig in behind a post to aim and recharge"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Fire a bomb. It sticks to their hull. Pull to blow it"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every rival caught is a point. First to 10"
+    }
+   ]
+  },
+  {
+   "mode": "Stingherd",
+   "name": "Stingherd",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jacks"
+   ],
+   "element": "Charge",
+   "goal": "Every sting is a point. First team to 12",
+   "description": "Jacks only - herd your danger creatures into rival hulls. Part of your herd is dangerous; run your jacks behind it and it swims away from them, toward whoever you want stung. A danger creature that touches a rival stings it - one point - and is spent, so keep your herd fed and big. The tadpoles grazing the kelp join a herd that comes near them. On the easy levels half your herd is dangerous and it goes for rivals by itself; on the hardest only a quarter, in the thickest kelp. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Stingherd",
+     "subtitle": "Jacks Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Creature",
+     "callout": "Part of your herd is dangerous"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Run your jacks behind it. It swims at the rival"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Every sting is a point. First team to 12"
+    }
+   ]
+  },
+  {
+   "mode": "Bends",
+   "name": "The Bends",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Dolphin"
+   ],
+   "element": "Charge",
+   "goal": "Three bends and your domain takes it",
+   "description": "Dolphins only, in the cactus forest, with no guns anywhere. Graze the thicket to charge your jaws, race a rival to the crystal, and put the cone on a PILOT instead of the trees - a hit strips every element they have and leaves them four seconds of being worse at all of it. Three bends and your domain takes it.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "The Bends",
+     "No guns. Only the blast.",
+     "First domain to the bend target",
+     "Dolphin"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "The Bends",
+     "subtitle": "Dolphin Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Graze the thicket to charge your jaws"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Rival",
+     "callout": "Put the cone on a pilot. Strip every element"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Three bends and your domain takes it"
+    }
+   ]
+  },
+  {
+   "mode": "Undertow",
+   "name": "Undertow",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Scarab"
+   ],
+   "element": "Charge",
+   "goal": "A pilot is 3 points, a creature 1. First to 12",
+   "description": "Scarabs only, loose in the wildlife cages, with no guns anywhere. Dash beside a rival and the cavitation plate drags them through the undertow - every element they have stripped for four seconds. Drag the swarm through it too and the creatures die. A pilot is three points, a creature one; first team to the target wins.",
+   "today": {
+    "family": "Cages",
+    "words": [
+     "Undertow",
+     "Dash beside them. Strip them bare.",
+     "Bends and kills: first domain to the target",
+     "Scarab"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Undertow",
+     "subtitle": "Scarab Charge training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "No guns. Dash beside a rival"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "The plate drags them through the undertow"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Creature",
+     "callout": "A pilot is 3 points, a creature 1. First to 12"
+    }
+   ]
+  },
+  {
+   "mode": "DenBuilder",
+   "name": "Den Builder",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Goby"
+   ],
+   "element": "Mass",
+   "goal": "Most mass standing at the whistle",
+   "description": "Goby and Pistol only - a timed build. From the Goby, dart and perch to lay the Pistol's islands. From the Pistol, jump the hills - every trail block you fly over is energy, and a fall loses it - and rest at each perch to build a den from it. Grazers eat whatever stands outside the core, and rival rings smash it. Higher intensities bring more grazers and fewer crystals. The team with the most mass standing at the whistle wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Den Builder",
+     "subtitle": "Goby Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "From the Goby, dart and perch to lay islands"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Player",
+     "callout": "From the Pistol, jump the hills and build a den",
+     "needsAnchor": "Teammate"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most mass standing at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Glasshouse",
+   "name": "Glasshouse",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Angler"
+   ],
+   "element": "Mass",
+   "goal": "Most mass standing in your colour at the whistle",
+   "description": "Anglers only - a timed garden. Every omni crystal is a creature and a seed. Let go of the lure and the seed is planted in your colour, and the lure light grows every plant in reach three times as fast. Your score is the mass standing in your colour when the clock runs out - your trail and your garden. Wild herds graze every garden outside the core, and a rival paints your plants to throw a school at them. Higher intensities thin the seeds, bring more grazers and leave less room to grow.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Glasshouse",
+     "subtitle": "Angler Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Every omni crystal is a creature and a seed"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Let go of the lure to plant it. The light grows it"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Most mass standing in your colour at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Haul",
+   "name": "Haul",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Thresher"
+   ],
+   "element": "Mass",
+   "goal": "Most volume in your colour at the whistle",
+   "description": "Threshers only - a timed steal. Bales of loose prisms hang round the core. Your ball is in Mass Mode: swing it through a bale and every prism it touches turns your colour, sweep it through your own and they armour, and it lays your trail as it flies. Swing through a rival's hoard to steal it back. An omni crystal spins the ball round you for twelve seconds. The most volume standing in your colour when the clock runs out wins. Higher intensities put the bales farther out under a shielded crust.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Haul",
+     "subtitle": "Thresher Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Swing your ball through a bale. It turns your colour"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Sweep your own to armour it. Steal theirs back"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most volume in your colour at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Hedgerow",
+   "name": "Hedgerow",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Serpent"
+   ],
+   "element": "Mass",
+   "goal": "Most volume in your colour at the whistle",
+   "description": "Serpents only - a timed steal. Hedges of loose bricks stand round the core. Fly across one and stop dead just short of it: your seed wall grows across your path and eats its way along the hedge, and every brick it takes turns your colour. Fly on and the wall stands; stop again to grow another. Walls eat a rival's trail just the same, and an omni crystal re-shields every wall you are growing. The most volume standing in your colour when the clock runs out wins. Higher intensities put longer, thicker hedges farther out.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Hedgerow",
+     "subtitle": "Serpent Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Fly at a hedge and stop dead just short"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Your seed wall eats along it, turning it your colour"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most volume in your colour at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Hijack",
+   "name": "Hijack",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Urchin"
+   ],
+   "element": "Mass",
+   "goal": "Nothing is destroyed. It changes hands. Steal 500",
+   "description": "Urchins only. Latch onto a rail and grind it - fast where it wears your colour, a stealing crawl where it does not - spike the road ahead to make it yours, then fly off the open end straight into the burr it points at and rake the whole cluster. Nothing is destroyed here; it only changes hands. First domain to steal the target wins.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Hijack",
+     "Grind your colour. Steal theirs.",
+     "Steal the prism target",
+     "Urchin"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Hijack",
+     "subtitle": "Urchin Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Grind a rail. Spike it to make it yours",
+     "needsAnchor": "Rail"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Fly off the open end into the burr it points at"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Nothing is destroyed. It changes hands. Steal 500"
+    }
+   ]
+  },
+  {
+   "mode": "Honeycomb",
+   "name": "Honeycomb",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Honeyguide"
+   ],
+   "element": "Mass",
+   "goal": "Most standing when the clock runs out",
+   "description": "Honeyguides only, in open water. Take an omni crystal and it becomes a hive - a comb of your prisms behind you, shielded while the Ratel plays the hive puzzle. Mass crystals bring the next hive sooner, and your trail counts too. Peck the others' mass down. When the clock runs out, the team with the most standing wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Honeycomb",
+     "subtitle": "Honeyguide Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Take an omni crystal. It becomes a hive"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Mass crystals bring the next hive sooner"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most standing when the clock runs out"
+    }
+   ]
+  },
+  {
+   "mode": "IceShelf",
+   "name": "Ice Shelf",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Orca"
+   ],
+   "element": "Mass",
+   "goal": "Most mass in your colour at the whistle",
+   "description": "Orcas only - a timed hold. Your score is the mass standing in your colour when the clock runs out: your trail, the fast gun's pen strokes, and your danger shield - carried round the hull, then dropped where it stands for twenty seconds. A shield dropped in the closing seconds still counts at the whistle. Rival gunners break your mass, and wild herds graze it outside the core. Higher intensities bring more grazers.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Ice Shelf",
+     "subtitle": "Orca Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Your trail and your gunner's strokes are your score"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Drop the danger shield. It stands twenty seconds"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most mass in your colour at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Longshot",
+   "name": "Longshot",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Serpent"
+   ],
+   "element": "Mass",
+   "goal": "Twelve seconds a shot. Most broken at the whistle",
+   "description": "Serpents only - a timed shoot. Lances of loose prisms hang round the core. Hold the scope and your sniper round breaks every prism on its line: line up along a lance and one shot takes the whole run, fire across it and you take a prism or two. Your rifle needs twelve seconds between shots, so make each one count - and a rival flying straight leaves a lance of their own colour behind them. The most prisms broken when the clock runs out wins. Higher intensities bend the lances into shorter runs, farther out.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Longshot",
+     "subtitle": "Serpent Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Lances of loose prisms hang round the core"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Line up along one. One round takes the whole run"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Twelve seconds a shot. Most broken at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Palisade",
+   "name": "Palisade",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Swordfish"
+   ],
+   "element": "Mass",
+   "goal": "Most standing when the clock runs out",
+   "description": "Swordfish only, and an empty sky to wall in. Light your sword and the blade leaves afterimages of itself as it cools - prism walls where you swing it. Mass crystals make them bigger. The same blade cuts a rival's walls down, so a lit run through their wall leaves yours standing in its place. When the clock runs out, the team with the most standing wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Palisade",
+     "subtitle": "Swordfish Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Light your sword. Its afterimages are walls"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "A lit run through their wall leaves yours in its place"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most standing when the clock runs out"
+    }
+   ]
+  },
+  {
+   "mode": "Reefbuild",
+   "name": "Reefbuild",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Wrasse"
+   ],
+   "element": "Mass",
+   "goal": "Most reef standing at the whistle",
+   "description": "Wrasse and Grouper only - build a reef in open water. The Wrasse loops its tail round Mass motes and a cluster of your prisms grows where the loop closed; the more motes in one loop, the far bigger the cluster. Rival kites pop and blast what you build, and yours can do the same to theirs. Gather Mass crystals and more Mass motes come to the board. Higher intensities thin the crystals. When the clock runs out, the team with the most reef standing wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Reefbuild",
+     "subtitle": "Wrasse Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Loop the tail round Mass motes"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Prism",
+     "callout": "A reef grows where the loop closed. More motes, bigger reef"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most reef standing at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Starweave",
+   "name": "Starweave",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Brittle Star"
+   ],
+   "element": "Mass",
+   "goal": "Most volume standing when the clock runs out",
+   "description": "Brittle Stars only - a timed weaving war. Creation Mode lays a trail from every corner of your ring, five at once, at half speed. Everything you leave standing is score, and every rival's guns, cords and ring are aimed at it. Mass crystals fatten your weave; Space crystals lengthen your guns for a raid. The team with the most volume standing when the clock runs out wins. Higher intensities scatter fewer crystals and start every hull with longer guns.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Starweave",
+     "subtitle": "Brittle Star Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Creation Mode lays five trails at once"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Prism",
+     "callout": "Everything you leave standing is score"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most volume standing when the clock runs out"
+    }
+   ]
+  },
+  {
+   "mode": "Tapestry",
+   "name": "Tapestry",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Tiger Moth"
+   ],
+   "element": "Mass",
+   "goal": "Most standing when the clock runs out wins",
+   "description": "Tiger Moths only, and a sky to fill. Mass mode paints a wake many keys wide - Mass crystals widen your brush. Flip to Dust mode and fly down a spool to steal its cloth, or over a rival's painting to shred it, shrink it or steal it. When the clock runs out, the team with the most standing wins.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Tapestry",
+     "Paint the sky. Raid what they paint.",
+     "Most mass standing wins",
+     "Tiger Moth"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Tapestry",
+     "subtitle": "Tiger Moth Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Mass mode paints a wake many keys wide"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Dust mode shreds or steals what they paint"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most standing when the clock runs out wins"
+    }
+   ]
+  },
+  {
+   "mode": "Thornbush",
+   "name": "Thornbush",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Shrike"
+   ],
+   "element": "Mass",
+   "goal": "Most mass in your colour at the whistle",
+   "description": "Shrikes only - build in the thorn bush. Dock on a stick and press Mass to leave a nest - a shell of super-shielded plates round a weave of twigs, crowned with a missile plant. You keep three; a fourth retires the oldest. The score is the mass standing in your colour when the clock runs out, nests and trail. Paint a rival to send your missiles at their nests and break what is under the shields. Higher intensities grow the heap and tip its sticks with danger. Most mass standing at the whistle wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Thornbush",
+     "subtitle": "Shrike Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Dock on a stick and leave a nest"
+    },
+    {
+     "dur": 3.0,
+     "camera": "orbit",
+     "focus": "Prism",
+     "callout": "Super-shielded plates, crowned with a missile plant"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most mass in your colour at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Tollway",
+   "name": "Tollway",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Scarab"
+   ],
+   "element": "Mass",
+   "goal": "Keep planting. First team to 3 tolls",
+   "description": "Plants grow in the court, and a ring can only be grafted onto one. Fly at a plant, plant your ring at its foot, then drive a ball across the court and through the mouth - and every ball that threads it, yours or theirs or a stray off the wall, pays YOU and raises a monument on the spot, so the arena gets built out of the scoring. Rings are spent when they pay, so keep planting. Scarab only. First team to 3 tolls.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Tollway",
+     "Plant a ring. Every ball through it pays you.",
+     "First domain to the toll target",
+     "Scarab"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Tollway",
+     "subtitle": "Scarab Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Plant your ring at the foot of a plant"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Crystal",
+     "callout": "Every ball through it pays you",
+     "needsAnchor": "Ball"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Gate",
+     "callout": "Keep planting. First team to 3 tolls"
+    }
+   ]
+  },
+  {
+   "mode": "Warren",
+   "name": "Warren",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Meerkat"
+   ],
+   "element": "Mass",
+   "goal": "Most standing when the clock runs out",
+   "description": "Meerkats only, in an empty cell. Everything you lay is yours - your trail, and the exit portal every soliton rings its way out with, bigger with Mass. Form a soliton beside a rival's mass and it swallows it and fires it back into the rest of it, breaking both. When the clock runs out, the team with the most standing wins. Higher intensities thin the crystals, start everyone at Mass 5 (danger portals) and then Space 5 (a soliton steals what it swallows).",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Warren",
+     "subtitle": "Meerkat Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Every tunnel rings its way out with your portal"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "A soliton beside their mass fires it back into itself"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most standing when the clock runs out"
+    }
+   ]
+  },
+  {
+   "mode": "Windrow",
+   "name": "Windrow",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Rhino"
+   ],
+   "element": "Mass",
+   "goal": "Most standing when the clock runs out",
+   "description": "Rhinos only, and an empty cell to fill. Every row of trail you lay that is still standing when the clock runs out is your score. Your plough breaks nothing it hits, but a prism it throws into another destroys both - so fly along a rival's row and throw it into itself. Mass throws further, and the triggers steer the throw: hold one and everything goes that way. Mass crystals are scarcer at higher intensities; at Mass 5 every prism you plough lands shielded, so you can bank your own rows into armour. When the clock runs out, the team with the most standing wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Windrow",
+     "subtitle": "Rhino Mass training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Every row you lay is score"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Plough their row into itself. Both prisms break"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Center",
+     "callout": "Most standing when the clock runs out"
+    }
+   ]
+  },
+  {
+   "mode": "Blastline",
+   "name": "Blastline",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Wrasse"
+   ],
+   "element": "Space",
+   "goal": "More motes, bigger blast. First to 600",
+   "description": "Wrasse and Grouper only - clean the overgrown reef. The Wrasse loops its tail round Space motes and a blast goes off where the loop closed, destroying hostile prisms and sparing yours; the more motes in the loop, the bigger the blast. Between blasts the kite's head pops what it touches. Gather Space crystals and more Space motes come to the board. Higher intensities grow a wilder forest and thin the crystals. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Blastline",
+     "subtitle": "Wrasse Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Loop the tail round Space motes"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Prism",
+     "callout": "A blast goes off where the loop closed. Yours are spared"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "More motes, bigger blast. First to 600"
+    }
+   ]
+  },
+  {
+   "mode": "Bloomrush",
+   "name": "Bloomrush",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Manta"
+   ],
+   "element": "Space",
+   "goal": "Reach a crystal and set them all off. Biggest bloom wins",
+   "description": "Mantas only, and nobody has to learn a button. Soar through the reef to arm your bombs, graze wildlife and rival rays to plant them - silently, one bomb per target, first tag takes it - then reach a crystal before the fuses burn down and set the whole board off at once. Biggest bloomed volume in 90 seconds wins it for your domain.",
+   "today": {
+    "family": "Courts and cells",
+    "words": [
+     "Bloomrush",
+     "Skim to arm. Tag to plant. Beat the fuse.",
+     "120 seconds: biggest bloom wins",
+     "Manta"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Bloomrush",
+     "subtitle": "Manta Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Soar through the reef to arm your bombs"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Rival",
+     "callout": "Graze wildlife and rivals to plant them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Reach a crystal and set them all off. Biggest bloom wins"
+    }
+   ]
+  },
+  {
+   "mode": "CaveIn",
+   "name": "Cave-in",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Meerkat"
+   ],
+   "element": "Space",
+   "goal": "Line two plates up for one tunnel. First to 1000",
+   "description": "Meerkats only - cave in the plates hanging in the cell. Flying into a plate breaks nothing. Form a soliton beside one and it swallows the prisms around it and fires them out of its far end, and every one that hits another prism breaks both. Line two plates up and one tunnel caves in both. First team to break the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Cave-in",
+     "subtitle": "Meerkat Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Flying into a plate breaks nothing"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Form a soliton beside it. It fires the prisms out"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Line two plates up for one tunnel. First to 1000"
+    }
+   ]
+  },
+  {
+   "mode": "Chum",
+   "name": "Chum",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Angler"
+   ],
+   "element": "Space",
+   "goal": "Crystals grow your school. Most eaten at the whistle",
+   "description": "Anglers only - a timed feed on a reef. Shoals of prisms hang round the core. Paint a shoal and let go, and half your school is thrown at it and eats it, then the other half. Every omni crystal is one more creature, and a grazer held in your lure light joins you too. The most prisms taken off the board when the clock runs out wins. Higher intensities put the shoals farther out, under a shielded crust only Paint Shields cracks, with more wild grazers racing you for them.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Chum",
+     "subtitle": "Angler Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Paint a shoal of prisms"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Creature",
+     "callout": "Let go and your school is thrown at it"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Crystals grow your school. Most eaten at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "Cleave",
+   "name": "Cleave",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Swordfish"
+   ],
+   "element": "Space",
+   "goal": "First to cut 600",
+   "description": "Four arenas, one blade. Angled panes, wide wavy roads, a cage of nested shells, and twisted ribbons that roll out from under you - every intensity is a different place to cut, not a bigger version of the last. Danger prisms ride the rims and the outside of the bends, so read the place before you commit.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "Cleave",
+     "Four arenas. One blade. The arena is the score.",
+     "Cut the prism target first",
+     "Rhino"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Cleave",
+     "subtitle": "Swordfish Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Prism",
+     "callout": "Four arenas. One blade"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Cut the prisms. Danger rides the rims"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "First to cut 600"
+    }
+   ]
+  },
+  {
+   "mode": "DepthCharge",
+   "name": "Depth Charge",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Orca"
+   ],
+   "element": "Space",
+   "goal": "Crystals reload every gunner. First to 1500",
+   "description": "Orcas only - a raid on the rival forest. The arena is a grown forest in every colour, and every rival prism your team breaks counts: fly a missile into a plant, throw the bomb into a cluster, and let the guns pick at what is left. Your own colour is not your score but it is your cover. Omni crystals reload every gunner seat. Higher intensities thin the forest. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Depth Charge",
+     "subtitle": "Orca Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Prism",
+     "callout": "A forest in every colour. Theirs is the target"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Fly a missile into a plant. Throw the bomb"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Crystals reload every gunner. First to 1500"
+    }
+   ]
+  },
+  {
+   "mode": "Fulmen",
+   "name": "Fulmen",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Stoat"
+   ],
+   "element": "Space",
+   "goal": "A bolt that finds a crystal bolts again. First to 1200",
+   "description": "Stoats only, in Rampage's cactus forest. Race for the omni crystals in the heart - every one you take throws a thunderbolt through the forest, and the plants it touches burn. A bolt that reaches another crystal throws another bolt. First team to burn the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Fulmen",
+     "subtitle": "Stoat Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Race for the omni crystals in the heart"
+    },
+    {
+     "dur": 3.0,
+     "camera": "crane",
+     "focus": "Prism",
+     "callout": "Each one throws a thunderbolt. The forest burns"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "A bolt that finds a crystal bolts again. First to 1200"
+    }
+   ]
+  },
+  {
+   "mode": "Gorge",
+   "name": "Gorge",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jewel Wasp"
+   ],
+   "element": "Space",
+   "goal": "A crystal hatches a predator. Most eaten at the whistle",
+   "description": "Jewel Wasps only - a timed feast on a reef. Shoals of prisms hang round the core. Sting a creature with a pull of RT, ride it to a shoal and hold RT: it sucks the prisms in. Space widens the pull, and at Space 5 it pulls from every side; every shield is food to a creature you ride. An omni crystal hatches a predator you ride at once. The most prisms taken off the board when the clock runs out wins. Higher intensities put the shoals farther out under a shielded crust, with more wild grazers racing you.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Gorge",
+     "subtitle": "Jewel Wasp Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Creature",
+     "callout": "Sting a creature and ride it"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Prism",
+     "callout": "Hold RT at a shoal. It sucks the prisms in"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "A crystal hatches a predator. Most eaten at the whistle"
+    }
+   ]
+  },
+  {
+   "mode": "GrizzlyCharge",
+   "name": "Grizzly Charge",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Grizzly"
+   ],
+   "element": "Space",
+   "goal": "Nuke them. First to 90",
+   "description": "Grizzly proving grounds. A cell full of prisms to nuke, an opponent to shove around, and room to ride your own shockwaves. Charge the cannon, dig in, rush, snipe, and burn - a test range today, a tank game tomorrow.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "Grizzly Charge",
+     "A cell full of prisms. Nuke them.",
+     "Most prisms destroyed",
+     "Grizzly"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Grizzly Charge",
+     "subtitle": "Grizzly Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Prism",
+     "callout": "A cell full of prisms"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Charge the cannon. Dig in. Ride your own shockwaves"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Nuke them. First to 90"
+    }
+   ]
+  },
+  {
+   "mode": "Harvest",
+   "name": "Harvest",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Thresher"
+   ],
+   "element": "Space",
+   "goal": "Only other colours count. First to 750",
+   "description": "Threshers only - a field of sheaves floating in every direction, each a core of blocks bristling with stalks. Press A to leave Mass Mode and break. Mow the stalks with your chain to charge the ball, then whip it into the core and the charge goes off as one blast. Only prisms that are not your colour count. Crystals in the clear centre windmill your red-hot ball round you. Higher intensities shield the cores, colour the sheaves by team and add danger stalks. First team to the harvest target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Harvest",
+     "subtitle": "Thresher Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Mow the stalks with your chain to charge the ball"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Whip it into the core. The charge goes off as one"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Only other colours count. First to 750"
+    }
+   ]
+  },
+  {
+   "mode": "Lancefall",
+   "name": "Lancefall",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Shrike"
+   ],
+   "element": "Space",
+   "goal": "First team to break 600",
+   "description": "Shrikes only - break the plates hanging in the cell. Your Void Lance breaks every block on its line, so a lance at a plate's face takes a tile, but come round to its edge and lay the lance along the plate and it breaks a whole strip. Crystals widen the beam. Higher intensities turn and stack the plates and rib them with shields. First team to break the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Lancefall",
+     "subtitle": "Shrike Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "A lance at a plate's face takes one tile"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Come round to its edge. One lance breaks a whole strip"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "First team to break 600"
+    }
+   ]
+  },
+  {
+   "mode": "Landslide",
+   "name": "Landslide",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Rhino"
+   ],
+   "element": "Space",
+   "goal": "Space widens the blade. First to 500",
+   "description": "Rhinos only - four arenas of packed prism ribs to bring down. Your plough breaks nothing it touches, but every prism it throws into another destroys both, and here the ribs sit a prism apart, so almost every throw is a strike. Space widens the blade - a wider blade catches more ribs a pass. Each intensity is a different place - angled panes, wide wavy roads, a cage, twisted bands. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Landslide",
+     "subtitle": "Rhino Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Your plough breaks nothing it touches"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Throw a prism into another and both go"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Space widens the blade. First to 500"
+    }
+   ]
+  },
+  {
+   "mode": "Rampage",
+   "name": "Rampage",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Dolphin"
+   ],
+   "element": "Space",
+   "goal": "First domain to smash 2000 prisms",
+   "description": "A cactus forest rings the membrane and there is exactly one crystal in the arena. Graze the thicket to charge your jaws, take the crystal to unleash the blast, and be the first domain to smash 2000 enemy prisms.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "Rampage",
+     "One crystal. A whole forest in the way.",
+     "First domain to the target",
+     "Dolphin"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Rampage",
+     "subtitle": "Dolphin Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Graze the thicket to charge your jaws"
+    },
+    {
+     "dur": 3.0,
+     "camera": "whip",
+     "focus": "Crystal",
+     "callout": "One crystal in the arena. Take it to unleash the blast"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "First domain to smash 2000 prisms"
+    }
+   ]
+  },
+  {
+   "mode": "Riptide",
+   "name": "Riptide",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Goby"
+   ],
+   "element": "Space",
+   "goal": "First team to 600",
+   "description": "Goby and Pistol only - wide plates of prisms hang in the cell. From the Goby, dart your islands past the plates. From the Pistol, the undertow pulls their tiles into your plane - fire vortex rings to gather them and smash them, and break what you touch. Rival trails and dens count too. Higher intensities turn the plates, stack them, and brace them with shielded ribs. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Riptide",
+     "subtitle": "Goby Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "From the Goby, dart islands past the plates"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "From the Pistol, the undertow pulls the tiles in. Smash them"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "First team to 600"
+    }
+   ]
+  },
+  {
+   "mode": "Salvo",
+   "name": "Salvo",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Sparrow"
+   ],
+   "element": "Space",
+   "goal": "Guns chip, rockets level. First to 700",
+   "description": "Sparrows only, and this time the Boneyard is the target. Guns chip, rockets level whole hulks, and every omni crystal you grab reloads the missile bays of your WHOLE team - so somebody fly the crystal line while somebody rains the salvos. First domain to tear down the prism target wins.",
+   "today": {
+    "family": "Boneyard",
+    "words": [
+     "Salvo",
+     "This time the Boneyard is the target.",
+     "First domain to the prism target",
+     "Sparrow"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Salvo",
+     "subtitle": "Sparrow Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "reveal",
+     "focus": "Landmark",
+     "callout": "This time the Boneyard is the target"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Every omni crystal reloads your whole team's rockets"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Guns chip, rockets level. First to 700"
+    }
+   ]
+  },
+  {
+   "mode": "Shatterplane",
+   "name": "Shatterplane",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Brittle Star"
+   ],
+   "element": "Space",
+   "goal": "Each crystal lines you up. First to 1600",
+   "description": "Brittle Stars only - break the plates hanging in the cell. Your guns chip any plate from any angle, but square up to a plate and throw your ring, and its flat blast erases the whole plate. A few degrees off, it only cuts a stripe. Every crystal is a spare ring and floats on the axis of a plate, so taking one lines you up. First team to break the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Shatterplane",
+     "subtitle": "Brittle Star Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Guns chip a plate from any angle"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Square up and throw your ring. The whole plate goes"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Each crystal lines you up. First to 1600"
+    }
+   ]
+  },
+  {
+   "mode": "Sirocco",
+   "name": "Sirocco",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Tiger Moth"
+   ],
+   "element": "Space",
+   "goal": "Space crystals bite deeper. First to erode 60",
+   "description": "Tiger Moths only, in the clearing of Rampage's cactus forest. Flip to Dust mode and fly down a flue - your scale dust shreds, shrinks or steals its wall and the other colours' plants, and fortifies your own. Space lengthens the dust, so every Space crystal bites a shell deeper. First team to erode the target wins.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "Sirocco",
+     "Your dust is your blade.",
+     "First domain to the prism target",
+     "Tiger Moth"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Sirocco",
+     "subtitle": "Tiger Moth Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Flip to Dust mode and fly down a flue"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Your dust shreds their walls and fortifies yours"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Crystal",
+     "callout": "Space crystals bite deeper. First to erode 60"
+    }
+   ]
+  },
+  {
+   "mode": "Trawl",
+   "name": "Trawl",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Jacks"
+   ],
+   "element": "Space",
+   "goal": "Open the fish wide. First to 300",
+   "description": "Jacks only - trawl a field of sheaves with your net. Fly your two fish through the field and the net between them catches every loose prism it crosses and drags it along; a dragged prism that hits another breaks both, and every prism you break that is not your colour scores. Open the fish wide for a bigger net, and sweep the packed cores. Shielded prisms only bounce. Higher intensities shield the cores, paint the sheaves in team colours and add danger spokes and creatures. First team to the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Trawl",
+     "subtitle": "Jacks Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Your net drags every loose prism it crosses"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "A dragged prism that hits another breaks both"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Open the fish wide. First to 300"
+    }
+   ]
+  },
+  {
+   "mode": "WildlifeLiberation",
+   "name": "Wildlife Liberation",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Sparrow"
+   ],
+   "element": "Space",
+   "goal": "First domain to 30 kills",
+   "description": "Three cages, and wildlife everywhere - swarms, big ones and worse, scattered from the open water you spawn in all the way to the core. Shoot what swims past, break in after what does not. You never know what the next one is. First domain to the kill count takes it.",
+   "today": {
+    "family": "Cages",
+    "words": [
+     "Wildlife Liberation",
+     "Three cages. Wildlife everywhere.",
+     "First pilot to the kill target",
+     "Sparrow"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Wildlife Liberation",
+     "subtitle": "Sparrow Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Landmark",
+     "callout": "Three cages. Wildlife everywhere"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Creature",
+     "callout": "Shoot what swims past. Break in after the rest"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "First domain to 30 kills"
+    }
+   ]
+  },
+  {
+   "mode": "Woodpecker",
+   "name": "Woodpecker",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Honeyguide"
+   ],
+   "element": "Space",
+   "goal": "Space adds shots. First to 150",
+   "description": "Honeyguides only, over Rampage's cactus forest. Hold the right trigger to aim, let go to fire three quick pecks - each one chips a plant that is not your colour. Space adds shots to every peck, and the Ratel's Space cards bank a lance, a grenade and more. First team to peck the target wins.",
+   "today": null,
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Woodpecker",
+     "subtitle": "Honeyguide Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Player",
+     "callout": "Hold the right trigger to aim"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Prism",
+     "callout": "Let go. Three pecks chip any plant not your colour"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Space adds shots. First to 150"
+    }
+   ]
+  },
+  {
+   "mode": "WreckingBall",
+   "name": "Wrecking Ball",
+   "list": "Arcade",
+   "kind": "Training",
+   "vessels": [
+    "Scarab"
+   ],
+   "element": "Space",
+   "goal": "Every prism it plows is yours. First to 650",
+   "description": "Scarabs only, in a walled court grown full of cacti and coral. Fly through a bright crystal and it becomes your ball - bowl it into the thickest stand and every prism it plows through is yours; flick a dash beside the forest and the cavitation plate shreds the rest. Balls bounce off the wall and come back for more. First team to the wrecking target wins.",
+   "today": {
+    "family": "Forests and demolition",
+    "words": [
+     "Wrecking Ball",
+     "Every bright crystal is a ball. Plow the forest.",
+     "First domain to the target",
+     "Scarab"
+    ]
+   },
+   "beats": [
+    {
+     "dur": 2.4,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Wrecking Ball",
+     "subtitle": "Scarab Space training"
+    },
+    {
+     "dur": 3.0,
+     "camera": "push-in",
+     "focus": "Crystal",
+     "callout": "Fly through a bright crystal. It becomes your ball"
+    },
+    {
+     "dur": 3.0,
+     "camera": "follow",
+     "focus": "Crystal",
+     "callout": "Bowl it into the thickest stand",
+     "needsAnchor": "Ball"
+    },
+    {
+     "dur": 3.4,
+     "camera": "hero",
+     "focus": "Prism",
+     "callout": "Every prism it plows is yours. First to 650"
+    }
+   ]
+  }
+ ]
+}

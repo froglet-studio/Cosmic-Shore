@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-07-b60-a-client-that-relay-answers-not-conn-74156e",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T19:50:22+00:00",
+  "area": "the Relay / UGS transport layer",
+  "summary": "B60: a client that Relay answers 'not connected' (the host already dropped it after a freeze) now leaves on the third such error through the usual host-loss recovery, not after the transport's 10 s timeout and about 800 errors",
+  "why": "Bug Ledger E-5fa838820d, 835 sightings; the error is not filtered, a host ignores it, nothing on the wire changed (ProtocolVersion stays 46)",
+  "branch": "claude/vibrant-montalcini-d9130c",
+  "lane": "netcode",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs",
+    "Assets/_Scripts/Utility/RelayNotConnectedWatch.cs"
+  ]
+}

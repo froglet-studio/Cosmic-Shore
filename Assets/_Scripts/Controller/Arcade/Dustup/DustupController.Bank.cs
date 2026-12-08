@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
+using CosmicShore.Utility;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -31,6 +32,7 @@ namespace CosmicShore.Gameplay
 
         readonly List<BankSlot> _bank = new();
         Coroutine _bankRoutine;
+        int _bankTaken, _bankRegrown;   // as this peer saw them, for the match-end line
 
         static bool IsLive(BankSlot slot) => slot.Crystal && slot.Impactor && !slot.Impactor.HasBeenCollected;
 
@@ -38,6 +40,7 @@ namespace CosmicShore.Gameplay
         void LayBank()
         {
             ClearBank();
+            _bankTaken = _bankRegrown = 0;
             int count = settings != null ? settings.CrystalCountFor(gameData.SelectedIntensity) : 0;
             if (count <= 0 || ElementalCrystalSetSO.Load() == null) return;
 
@@ -84,10 +87,16 @@ namespace CosmicShore.Gameplay
                 {
                     var slot = _bank[i];
                     if (IsLive(slot)) continue;
-                    if (slot.RegrowAt < 0f) { slot.RegrowAt = now + settings.crystalRegrowSeconds; continue; }
+                    if (slot.RegrowAt < 0f)
+                    {
+                        slot.RegrowAt = now + settings.crystalRegrowSeconds;
+                        _bankTaken++;
+                        continue;
+                    }
                     // A collected crystal destroys itself at the end of its capture; one still flying is left to finish.
                     if (now < slot.RegrowAt || slot.Crystal) continue;
                     Mint(slot);
+                    _bankRegrown++;
                 }
             }
         }
@@ -133,6 +142,34 @@ namespace CosmicShore.Gameplay
                 found = true;
             }
             return found;
+        }
+
+        /// <summary>One line when the match ends, on the [Arcade] channel (off unless switched on in FrogletTools >
+        /// Toolbox > Logging): the score, how much the bank was used, and the petals each pilot ended with.</summary>
+        void LogMatchSummary(Domains winner, float seconds)
+        {
+            if (!CSDebug.IsVerbose(CSLogChannel.ArcadeMatch)) return;
+            int intensity = gameData.SelectedIntensity != null ? gameData.SelectedIntensity.Value : 1;
+            var scores = new System.Text.StringBuilder();
+            int dc = Mathf.Clamp(gameData.RequestedDomainCount, 1, GameDataSO.ActiveDomains.Length);
+            for (int i = 0; i < dc; i++)
+            {
+                var d = GameDataSO.ActiveDomains[i];
+                scores.Append(i == 0 ? "" : ", ").Append(d).Append(' ').Append(rule.DomainValue(gameData, d));
+            }
+            var petals = new System.Text.StringBuilder();
+            var players = gameData.Players;
+            for (int i = 0; i < players.Count; i++)
+            {
+                if (players[i] == null) continue;
+                petals.Append(petals.Length == 0 ? "" : ", ").Append(players[i].Domain).Append(' ').Append(PetalsHeld(players[i]));
+            }
+            int standing = 0;
+            for (int i = 0; i < _bank.Count; i++) if (IsLive(_bank[i])) standing++;
+            CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
+                $"[Dustup] I{intensity} ended at {seconds:F0} s, {winner} won: target {gameData.CombatPointTargetCount}, " +
+                $"dustings {scores}; petal bank {_bank.Count} slots, {_bankTaken} taken, {_bankRegrown} regrown, " +
+                $"{standing} standing; petals held at the end, by pilot's team: {petals}.");
         }
 
         /// <summary>Petals <paramref name="pilot"/> holds over the four elements, the number every peer agrees on:

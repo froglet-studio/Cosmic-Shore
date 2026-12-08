@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-08-b65-a-new-lobbysocketrecovery-calls-the-243cf3",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-08T00:00:28+00:00",
+  "area": "UGS party layer (HostConnectionService)",
+  "summary": "B65: a new LobbySocketRecovery calls the lobby service's Reconnect for the party session and the presence lobby 5, 40 and 80 s after the lobby websocket logs a failure, so the service does not remove the player 120 s later (it ended a host's match twice on 2026-12-07). Three extra lobby calls per lobby per socket failure, none otherwise; switch off by emptying HostConnectionService.lobbySocketReconnectDelays. Not proven against a live drop.",
+  "branch": "claude/lobby-socket-reconnect-1208",
+  "commit": "0b34a1e5a"
+}

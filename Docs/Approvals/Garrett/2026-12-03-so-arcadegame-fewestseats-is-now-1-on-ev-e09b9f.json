@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-03-so-arcadegame-fewestseats-is-now-1-on-ev-e09b9f",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T02:11:04+00:00",
+  "area": "the arcade card seat rules (SO_ArcadeGame)",
+  "summary": "SO_ArcadeGame.FewestSeats is now 1 on every card (was min(MinPlayersAllowed, max(2, MinDomainsAllowed))): the host can remove every AI, and the party's humans are the floor. MinPlayersAllowed is still the count the launch screen opens with, so nothing opens differently. The 26 modes that cannot end with one team (Maelstrom, Joust and every mode ending on CombatPoints) hold Start until a pilot is on a second team.",
+  "why": "Yash, 2026-12-03 (\"Fix both\"): a solo host could not remove the last AI on the 63 listed cards that open with two seats.",
+  "branch": "claude/remove-every-ai",
+  "lane": "arcade-screen",
+  "commit": "45bc6a36c",
+  "paths": [
+    "Assets/_Scripts/ScriptableObjects/SO_ArcadeGame.cs",
+    "Assets/_Scripts/Tests/Editor/ArenaSeatingTests.cs"
+  ]
+}

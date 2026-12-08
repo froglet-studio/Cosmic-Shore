@@ -47,7 +47,7 @@ namespace CosmicShore.Gameplay
                 return;
 
             var impactor = impactorNetImpactor.VesselImpactor;
-            if (!vesselImpactor.IsInitializedForImpact || !impactor || !impactor.IsInitializedForImpact)
+            if (!PilotPairedHere || !impactor || !impactor.IsInitializedForImpact)
                 return;
 
             vesselImpactor.ExecuteJoustImpact(impactor);
@@ -71,7 +71,7 @@ namespace CosmicShore.Gameplay
         [ClientRpc]
         void ExecuteCrystalImpact_ClientRpc(CrystalImpactData data)
         {
-            if (!vesselImpactor.IsInitializedForImpact) return;
+            if (!PilotPairedHere) return;
             vesselImpactor.ExecuteOmniCrystalImpact(data);
         }
         
@@ -87,7 +87,7 @@ namespace CosmicShore.Gameplay
         [ClientRpc]
         void ExecuteElementalCrystalImpact_ClientRpc(CrystalImpactData data)
         {
-            if (!vesselImpactor.IsInitializedForImpact) return;   // same rule as the omni pickup above
+            if (!PilotPairedHere) return;   // same rule as the omni pickup above
             vesselImpactor.ExecuteElementalCrystalImpact(data);
         }
 
@@ -328,11 +328,25 @@ namespace CosmicShore.Gameplay
         {
             // The decider extended its own copy when it admitted the hit.
             if (NetworkManager != null && NetworkManager.LocalClientId == decidedBy) return;
+            // With no pilot paired here the window would be kept under no name ("No-name", in the Jade
+            // fallback) and log "No Player found to get domain!" (Bug Ledger E-6e925c3b8b, a guest still
+            // loading a Maelstrom, 2026-12-02). This peer's copy of the window then starts with the next
+            // hit it hears of once the pilot is paired.
+            if (!PilotPairedHere) return;
             var status = VesselStatusHere;
             if (status != null) VesselSilence.ExtendBy(status, addSeconds);
         }
 
         IVesselStatus VesselStatusHere => vesselImpactor ? vesselImpactor.Vessel?.VesselStatus : null;
+
+        /// <summary>
+        /// True once this hull's pilot is paired on THIS machine. A client still loading a scene can hold
+        /// the hull before then (ClientPlayerVesselInitializer's pending pairs), and anything that reads
+        /// the pilot - its name, its domain, whether it is the local player - then reads no pilot. Every
+        /// ClientRpc sent to all peers that reads the pilot returns early while this is false;
+        /// NetworkVesselImpactorRpcTests fails on one that does not.
+        /// </summary>
+        bool PilotPairedHere => vesselImpactor && vesselImpactor.IsInitializedForImpact;
 
         ClientRpcParams ToOwner() => new ClientRpcParams
         {

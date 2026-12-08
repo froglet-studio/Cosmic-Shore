@@ -10,18 +10,29 @@ namespace CosmicShore.UI
     // and OnStartGameClicked refuses it too.
     public partial class ArcadeGameConfigureModal
     {
-        [Header("One-team rule (Maelstrom, Riposte)")]
-        [SerializeField, Tooltip("Why Start is off in the Maelstrom or Riposte while every pilot is on one team. " +
+        [Header("One-team rule (Maelstrom, Joust and the combat-point modes)")]
+        [SerializeField, Tooltip("Why Start is off in a mode that needs an opponent while every pilot is on one team. " +
                                  "Empty shows no reason (Start still stays off).")]
         private string oneTeamStartReason = "Put a pilot on a second team to start.";
 
         /// <summary>
         /// The modes a one-team lobby can never finish. The Maelstrom draws versus modes (Corona scores only
-        /// by hitting an opponent), so its tournament never ends (Shombith, 2026-11-28). Riposte scores only
-        /// sword strikes on a rival team and has no clock, so its match never ends (Yash, 2026-12-01). Every
-        /// other card keeps its one-team lobbies: a solo race is fine.
+        /// by hitting an opponent), so its tournament never ends (Shombith, 2026-11-28). Joust ends on jousts
+        /// against a rival (<c>NetworkJoustCollisionTurnMonitor</c>), and every mode below it ends on its
+        /// vessel-vs-vessel score (<c>CombatPointTurnMonitorBase</c>, <c>IRoundStats.CombatPoints</c>) with no
+        /// clock, so none of them ends with one team (Riposte, Yash, 2026-12-01; the rest 2026-12-03, when the host
+        /// could first remove every AI). <c>OneTeamStartRuleTests</c> reads every listed card's scene and fails when a
+        /// mode on one of those monitors is missing here. Every other card keeps its one-team lobbies: a race, a
+        /// clock, prisms, tolls or waves all end with one pilot.
         /// </summary>
-        public static bool NeedsTwoTeams(GameModes mode) => mode is GameModes.Maelstrom or GameModes.Riposte;
+        public static bool NeedsTwoTeams(GameModes mode) => mode is
+            GameModes.Maelstrom or GameModes.Joust or
+            GameModes.Bends or GameModes.Broadside or GameModes.Bullrush or GameModes.CleanerRam or
+            GameModes.Corona or GameModes.DogFight or GameModes.Dustup or GameModes.Flatline or
+            GameModes.Flitstrike or GameModes.GrizzlyCharge or GameModes.Jackstraw or GameModes.Kelpwood or
+            GameModes.Larder or GameModes.Marionette or GameModes.PodHunt or GameModes.Railrush or
+            GameModes.Riposte or GameModes.Sentry or GameModes.SerpentHood or GameModes.Shockfront or
+            GameModes.Snap or GameModes.Standoff or GameModes.Stingherd or GameModes.Undertow;
 
         /// <summary>True when <paramref name="mode"/> needs an opponent and every seat in
         /// <paramref name="seatDomains"/> (humans and placed AI) is on one domain.</summary>

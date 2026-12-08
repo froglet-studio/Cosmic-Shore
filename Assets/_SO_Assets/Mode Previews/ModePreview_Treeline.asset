@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f1780f039eb88d45a9cd7a4a75f9e13, type: 3}
+  m_Name: ModePreview_Treeline
+  m_EditorClassIdentifier:
+  Mode: 128
+  Notes: 'The bare nucleus cell at each intensity. OPEN-ENDED - the avenues are laid by TreelineController at match
+    start, so a preview has none - it teaches the Boost Ring and the skim. Vessel pinned to Squirrel(6).'
+  PreviewCell: {fileID: 11400000, guid: b370723e4090922e46f11dbf1e1aab8e, type: 2}
+  PreviewCellsByIntensity:
+  - {fileID: 11400000, guid: b370723e4090922e46f11dbf1e1aab8e, type: 2}
+  - {fileID: 11400000, guid: 1923fb3dd948adce2017a0e2d5e853b2, type: 2}
+  - {fileID: 11400000, guid: a60bf5d6c1bbad9245ac6c143f269599, type: 2}
+  - {fileID: 11400000, guid: d1f9e1bcccc4f41f6c0d2d4475fdca17, type: 2}
+  StructurePrefab: {fileID: 0}
+  TrackSpawnablesByIntensity: []
+  PreviewFauna: {fileID: 0}
+  PreviewFaunaCount: 4
+  Vessel: 6
+  ObjectiveText: Fly down the avenues to steal them and lay Boost Rings - everything you build and take is score
+  ObjectiveMetric: 12
+  ObjectiveTarget: 0
+  DurationSeconds: 60
+  SpawnFromCellRing: 1
+  SpawnDistanceOutsideNucleus: 40
+  SpawnRingRadiusFloor: 450
+  SpawnRingRadiusFloorByIntensity:
+  - 450
+  - 450
+  - 450
+  - 450
+  SpawnFormation: 0
+  SpawnPoints: []

@@ -1,0 +1,36 @@
+{
+ "polarization": 0.7540256189236125,
+ "pol_fluct": 0.11740186986370033,
+ "milling": 0.5637851119420644,
+ "spread": 12.622205519600888,
+ "speed_cv": 0.03717857025330148,
+ "nn_dist": 1.0197467768555495,
+ "wave": 0.34833408569044527,
+ "shape_change": 0.07982148198515984,
+ "score": 1.0236971471228413,
+ "gather_scatter_corr": 0.3990323489306304,
+ "spread_rel_amp": 0.32517526375251665,
+ "search": {
+  "method": "OpenAI-ES antithetic, 6 pairs, sigma .15, Adam lr .06, 18 gens, rank shaping",
+  "sim_cfg": "N=150 steps=200 (render/eval: steps=300 seed 7)",
+  "chosen_H": 4,
+  "params": 57,
+  "pareto_complexity_vs_score": [
+   {
+    "H": 4,
+    "params": 57,
+    "heldout_score": 1.912540303988362,
+    "train_best": 2.476861769613802,
+    "nsims": 238
+   },
+   {
+    "H": 12,
+    "params": 161,
+    "heldout_score": 1.0119189913707594,
+    "train_best": 1.3607108381220303,
+    "nsims": 238
+   }
+  ],
+  "total_sims": 476
+ }
+}

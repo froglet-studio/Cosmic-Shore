@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-treeline-the-squirrel-s-new-mass-space-g-e0406e",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:28:56+00:00",
+  "area": "the in-game HUD and scoreboard lane",
+  "summary": "Treeline (the Squirrel's new Mass-Space game) adds one MiniGameHUD objective-provider case, one GameToastSituation member (TreelineHint = 210) and its own toast config with a GameToastLibrary row",
+  "why": "approvals.py check called it a COLLISION with your occupied lane (claude/project-thread-jyvyv6, PR #2448) because the lane matches by name. None of these files is in your PR, which changes Scoreboard.cs only. Yash decided to go ahead on 2026-12-01. Pure additions beside your work; nothing of yours is changed",
+  "branch": "claude/squirrel-games-192f41",
+  "lane": "game-hud",
+  "commit": "dde57a4ce",
+  "paths": [
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Treeline.asset",
+    "Assets/_SO_Assets/Game Toasts/GameToastLibrary.asset",
+    "Assets/_Scripts/Data/Enums/GameToastSituation.cs",
+    "Assets/_Scripts/UI/MiniGameHUD.cs"
+  ]
+}

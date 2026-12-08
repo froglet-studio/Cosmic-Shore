@@ -24,6 +24,7 @@
 // THREAD SAFETY: main-thread only. The clock is a settable delegate so tests drive it.
 // ─────────────────────────────────────────────────────────────────────────────
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Cysharp.Threading.Tasks;
 using Unity.Netcode;
@@ -46,6 +47,9 @@ namespace CosmicShore.Utility
         /// <summary>How long (seconds) after a stall a transport failure is still blamed on it.</summary>
         public const double BLAME_WINDOW_SECONDS = 30.0;
 
+        /// <summary>Reports this soon (seconds) after a drop's first report are that same drop: the handler can fire twice.</summary>
+        public const double SAME_DROP_SECONDS = 5.0;
+
         /// <summary>Seconds source. Defaults to <see cref="Time.realtimeSinceStartupAsDouble"/>; tests substitute a manual clock.</summary>
         public static Func<double> Now { get; set; } = () => Time.realtimeSinceStartupAsDouble;
 
@@ -65,8 +69,15 @@ namespace CosmicShore.Utility
         public static bool LogEveryStall;
         static double s_pendingOfflineLogSeconds;
         static string s_lastScene;
-        static double s_lastStallSeconds;
-        static double s_lastStallEndedAt = double.NegativeInfinity;
+
+        /// <summary>The stalls a drop can still be blamed on, oldest first. A stall lasts 3 s or more, so this stays short.</summary>
+        static readonly List<(double Seconds, double EndedAt)> s_recentStalls = new();
+
+        /// <summary>When the current drop was first reported. Its repeats never move this.</summary>
+        static double s_dropFirstReportedAt = double.NegativeInfinity;
+
+        /// <summary>When the drop before the current one was first reported.</summary>
+        static double s_previousDropAt = double.NegativeInfinity;
 
         /// <summary>A stall whose "stallFrame" mark waits for the next frame's marker values (0 when none).</summary>
         static double s_pendingFrameMarkSeconds;
@@ -133,8 +144,11 @@ namespace CosmicShore.Utility
                 return 0;
             }
 
-            s_lastStallSeconds = frame;
-            s_lastStallEndedAt = now;
+            // A loop, not RemoveAll: a lambda over 'now' would allocate on every frame, stall or not.
+            // Kept SAME_DROP_SECONDS past the window: a repeated report still looks back from its first report.
+            while (s_recentStalls.Count > 0 && now - s_recentStalls[0].EndedAt > BLAME_WINDOW_SECONDS + SAME_DROP_SECONDS)
+                s_recentStalls.RemoveAt(0);
+            s_recentStalls.Add((frame, now));
             if (frame > LongestStallSeconds) LongestStallSeconds = frame;
 
             string seconds = frame.ToString("0.0", CultureInfo.InvariantCulture);
@@ -152,15 +166,53 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
-        /// The <c>relayDrop</c> detail for a transport failure now: the stall it most likely followed, or
-        /// that none was seen in the last <see cref="BLAME_WINDOW_SECONDS"/>.
+        /// Records a transport failure now and returns its <c>relayDrop</c> detail
+        /// (<see cref="DescribeRecentStall"/>). Only the failure handler calls this: it moves the line before
+        /// which a stall belongs to an earlier drop. A repeated report of the same drop moves nothing.
         /// </summary>
-        public static string DescribeRecentStall()
+        public static string RecordRelayDrop()
         {
-            double since = Now() - s_lastStallEndedAt;
-            if (since > BLAME_WINDOW_SECONDS || s_lastStallSeconds <= 0)
-                return "no freeze in the last 30 s";
-            return $"after a {s_lastStallSeconds.ToString("0.0", CultureInfo.InvariantCulture)} s freeze " +
+            double now = Now();
+            string detail = Describe(now);
+            if (!IsSameDrop(now))
+            {
+                s_previousDropAt = s_dropFirstReportedAt;
+                s_dropFirstReportedAt = now;
+            }
+            return detail;
+        }
+
+        /// <summary>
+        /// What a drop reported now would say: the longest stall that ended in the last
+        /// <see cref="BLAME_WINDOW_SECONDS"/> and after the previous drop, or that there was none. Equal stalls
+        /// name the later one. Reading it changes nothing. Why the longest and not the latest: a 3.2 s stall
+        /// once hid the 21.1 s one that ended 15 s before the drop (B36).
+        /// <para>A stall that ended exactly when a drop was first reported belongs to that drop, not the next.
+        /// A repeat of the same drop answers as of its first report, so it ignores any stall recorded since.</para>
+        /// <para>Limits. This follows recorded drops, not connections: after a reconnect with no drop recorded,
+        /// an older stall can still be named. Netcode reports a drop in EarlyUpdate and a stall is recorded in
+        /// Update, so a stall just before a drop can be recorded as ending just after it. Its real order cannot
+        /// be told, and it counts toward the next drop.</para>
+        /// </summary>
+        public static string DescribeRecentStall() => Describe(Now());
+
+        static bool IsSameDrop(double now) => now - s_dropFirstReportedAt <= SAME_DROP_SECONDS;
+
+        static string Describe(double now)
+        {
+            bool repeat = IsSameDrop(now);
+            double reportedAt = repeat ? s_dropFirstReportedAt : now;
+            double previousDropAt = repeat ? s_previousDropAt : s_dropFirstReportedAt;
+            double longest = 0, since = 0;
+            foreach (var (seconds, endedAt) in s_recentStalls)
+            {
+                if (endedAt <= previousDropAt || endedAt > reportedAt) continue;
+                if (reportedAt - endedAt > BLAME_WINDOW_SECONDS || seconds < longest) continue;
+                longest = seconds;
+                since = reportedAt - endedAt;
+            }
+            if (longest <= 0) return "no freeze in the last 30 s";
+            return $"after a {longest.ToString("0.0", CultureInfo.InvariantCulture)} s freeze " +
                    $"{since.ToString("0.0", CultureInfo.InvariantCulture)} s earlier";
         }
 
@@ -197,8 +249,9 @@ namespace CosmicShore.Utility
         {
             s_lastFrameAt = double.NaN;
             s_lastScene = null;
-            s_lastStallSeconds = 0;
-            s_lastStallEndedAt = double.NegativeInfinity;
+            s_recentStalls.Clear();
+            s_dropFirstReportedAt = double.NegativeInfinity;
+            s_previousDropAt = double.NegativeInfinity;
             LongestStallSeconds = 0;
             s_asyncClonesInFlight = 0;
             s_pendingFrameMarkSeconds = 0;

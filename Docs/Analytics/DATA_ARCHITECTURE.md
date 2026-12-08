@@ -580,6 +580,12 @@ Both timestamp forms are sent deliberately: `_ms` for arithmetic, `_iso` for the
 bucketing the email asks for without a per-query conversion. UGS and Froglet Analytics both stamp their own
 ingest time — the explicit field is the *client* time and is what the email means by "at completion".
 
+`session_class` (Froglet Analytics only, 2026-12-02) is `ai-test` on every event of an automated or AI-only run
+(Froglet Compute's trainer, Mode Smoke, the soaks, the multiplayer auto-pilot, the AI Training window's Learn) and
+**absent** on a person's play, so a missing field means player data. The runner sets it (`AiTestSession`: the
+`-csAiTest` launch argument, a runner's own argument, or an editor launcher's mark), never a guess. It is not sent to
+UGS, for the schema-row reason above. Runners and gaps: `Docs/Compute/README.md` section 21.
+
 ### 7.2 `game_started` / `game_completed`
 
 ```

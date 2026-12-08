@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-01-joust-s-card-has-a-real-description-jous-72185f",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:17:10+00:00",
+  "area": "Joust and Skim Race (the Squirrel's Charge and Time games)",
+  "summary": "Joust's card has a real description; Joust and Skim Race now seat 4 (the cards said 12); the Squirrel's AI may lay its Boost Ring in Joust",
+  "why": "Both scenes have four fixed start points, so a fifth pilot was dealt a start another pilot stood on; seating 9 needs the cell-ring start (a scene change, your call). A joust needs 90 u/s and the AI's only boost was switched off in Joust, so an AI seat could not joust; Joust now flies SquirrelAIBoostPolicy_Joust. Hand-set, nothing trained, not run in Unity. Doc: JOUST.md, the last three sections",
+  "branch": "claude/squirrel-games-192f41",
+  "lane": "joust",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Joust.asset",
+    "Assets/_SO_Assets/AI Boost Policies/SquirrelAIBoostPolicy.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameJoust.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameSkimRace.asset"
+  ],
+  "loop": {
+    "vessels": [
+      "Squirrel"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "3"
+  }
+}

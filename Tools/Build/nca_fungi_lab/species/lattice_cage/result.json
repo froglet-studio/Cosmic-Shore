@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "lattice_cage",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.253,
+  "grown_iou": 0.202,
+  "stability_iou": 0.208,
+  "stability_drift": 0.007276,
+  "regen_iou": 0.212,
+  "wall_secs": 348
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.04595,
+   "iou": 0.002,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.03966,
+   "iou": 0.169,
+   "secs": 59
+  },
+  {
+   "it": 100,
+   "loss": 0.03984,
+   "iou": 0.131,
+   "secs": 115
+  },
+  {
+   "it": 150,
+   "loss": 0.03777,
+   "iou": 0.182,
+   "secs": 174
+  },
+  {
+   "it": 200,
+   "loss": 0.03514,
+   "iou": 0.253,
+   "secs": 233
+  },
+  {
+   "it": 250,
+   "loss": 0.03269,
+   "iou": 0.239,
+   "secs": 289
+  },
+  {
+   "it": 299,
+   "loss": 0.03334,
+   "iou": 0.232,
+   "secs": 345
+  }
+ ]
+}
