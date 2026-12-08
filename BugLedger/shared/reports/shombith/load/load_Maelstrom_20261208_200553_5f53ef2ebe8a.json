@@ -1,0 +1,479 @@
+{
+    "schemaVersion": 1,
+    "reportId": "5f53ef2ebe8a",
+    "timestamp": "2026-12-08T20:05:53.2999625Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "7bf311c346",
+    "trigger": "Cell swap -> Kelpwood",
+    "loadKind": "launch",
+    "completionReason": "Cell swap: the new world is laid and grown, the veil lifts",
+    "interrupted": false,
+    "sceneFrom": "Maelstrom",
+    "sceneTo": "Maelstrom",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 1120.8206787109375,
+    "visualReadyMs": -1.0,
+    "waitMs": 136.3052978515625,
+    "humanWaitMs": 0.0,
+    "workMs": 984.515380859375,
+    "unattributedMs": 3.8522911071777345,
+    "framesDuringLoad": 44,
+    "avgFpsDuringLoad": 39.25695037841797,
+    "worstFrameMs": 1036.1767578125,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: the retiring world suctions away (1.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1.0303000211715699,
+            "endMs": 137.33560180664063,
+            "durationMs": 136.3052978515625,
+            "exclusiveMs": 136.3052978515625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: 0 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 137.3437957763672,
+            "endMs": 186.28289794921876,
+            "durationMs": 48.93910217285156,
+            "exclusiveMs": 48.93910217285156,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell swap: the retired world is released (500 prisms a frame)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 186.28509521484376,
+            "endMs": 230.28480529785157,
+            "durationMs": 43.99971008300781,
+            "exclusiveMs": 43.99971008300781,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 230.96710205078126,
+            "endMs": 231.0301971435547,
+            "durationMs": 0.0630950927734375,
+            "exclusiveMs": 0.0630950927734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell environment spawn (cell 0, SpawnableKelpwood2)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 231.0384063720703,
+            "endMs": 246.5399932861328,
+            "durationMs": 15.5015869140625,
+            "exclusiveMs": 4.7089996337890629,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 4,
+            "depth": 1,
+            "label": "Spawnable node: SpawnableKelpwood2 (SpawnableKelpwood)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 235.74740600585938,
+            "endMs": 246.48629760742188,
+            "durationMs": 10.7388916015625,
+            "exclusiveMs": 1.2076873779296876,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 2,
+            "label": "Prism layout bake: SpawnableKelpwood",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 236.4167938232422,
+            "endMs": 245.7534942626953,
+            "durationMs": 9.336700439453125,
+            "exclusiveMs": 9.336700439453125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 5,
+            "depth": 2,
+            "label": "Streamed prism lay (SpawnableKelpwood2::BLOCK, 880 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 246.2917938232422,
+            "endMs": 495.84381103515627,
+            "durationMs": 249.55201721191407,
+            "exclusiveMs": 249.55201721191407,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 497.94049072265627,
+            "endMs": 1120.7962646484375,
+            "durationMs": 622.8557739257813,
+            "exclusiveMs": 618.2040405273438,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 1038.7244873046875,
+            "endMs": 1040.3177490234375,
+            "durationMs": 1.59326171875,
+            "exclusiveMs": 1.59326171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 1041.037841796875,
+            "endMs": 1042.4466552734375,
+            "durationMs": 1.4088134765625,
+            "exclusiveMs": 1.4088134765625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 1042.583740234375,
+            "endMs": 1043.627197265625,
+            "durationMs": 1.04345703125,
+            "exclusiveMs": 1.04345703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 1043.6851806640625,
+            "endMs": 1044.2913818359375,
+            "durationMs": 0.606201171875,
+            "exclusiveMs": 0.606201171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 976.0113525390625,
+            "percent": 87.08006286621094,
+            "spanCount": 8,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 136.3052978515625,
+            "percent": 12.16120433807373,
+            "spanCount": 1,
+            "waitMs": 136.3052978515625
+        },
+        {
+            "category": 7,
+            "name": "Fauna",
+            "attributedMs": 4.6517333984375,
+            "percent": 0.41502922773361208,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 3.8522911071777345,
+            "percent": 0.3437027037143707,
+            "spanCount": 0,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 622.8557739257813,
+            "exclusiveMs": 618.2040405273438,
+            "maxSingleMs": 622.8557739257813,
+            "isWait": false
+        },
+        {
+            "label": "Streamed prism lay (SpawnableKelpwood2::BLOCK, 880 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 249.55201721191407,
+            "exclusiveMs": 249.55201721191407,
+            "maxSingleMs": 249.55201721191407,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: the retiring world suctions away (1.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 136.3052978515625,
+            "exclusiveMs": 136.3052978515625,
+            "maxSingleMs": 136.3052978515625,
+            "isWait": true
+        },
+        {
+            "label": "Cell swap: 0 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 48.93910217285156,
+            "exclusiveMs": 48.93910217285156,
+            "maxSingleMs": 48.93910217285156,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: the retired world is released (500 prisms a frame)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 43.99971008300781,
+            "exclusiveMs": 43.99971008300781,
+            "maxSingleMs": 43.99971008300781,
+            "isWait": false
+        },
+        {
+            "label": "Prism layout bake: SpawnableKelpwood",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 9.336700439453125,
+            "exclusiveMs": 9.336700439453125,
+            "maxSingleMs": 9.336700439453125,
+            "isWait": false
+        },
+        {
+            "label": "Cell environment spawn (cell 0, SpawnableKelpwood2)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 15.5015869140625,
+            "exclusiveMs": 4.7089996337890629,
+            "maxSingleMs": 15.5015869140625,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 4,
+            "totalMs": 4.6517333984375,
+            "exclusiveMs": 4.6517333984375,
+            "maxSingleMs": 1.59326171875,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SpawnableKelpwood2 (SpawnableKelpwood)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 10.7388916015625,
+            "exclusiveMs": 1.2076873779296876,
+            "maxSingleMs": 10.7388916015625,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.0630950927734375,
+            "exclusiveMs": 0.0630950927734375,
+            "maxSingleMs": 0.0630950927734375,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 136.7097930908203,
+            "durationMs": 1036.1767578125,
+            "during": "Cell swap: the retiring world suctions away (1.1s)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Cell swap -> Kelpwood"
+        },
+        {
+            "atMs": 498.0574951171875,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Suction: prisms not created yet (invisible; creation cancelled)",
+            "value": 16
+        },
+        {
+            "name": "Prisms reused from the environment pool",
+            "value": 0
+        },
+        {
+            "name": "Prisms cloned by InstantiateAsync",
+            "value": 880
+        },
+        {
+            "name": "Frames an async clone batch waited to integrate",
+            "value": 3
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 880
+        },
+        {
+            "name": "Fauna spawned during load",
+            "value": 4
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 884
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism clone: InstantiateAsync batch, call to integrated (wall time)",
+            "count": 1,
+            "totalMs": 227.7635040283203,
+            "maxSingleMs": 227.7635040283203
+        },
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 884,
+            "totalMs": 39.654701232910159,
+            "maxSingleMs": 0.3546000123023987
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 880,
+            "totalMs": 11.170599937438965,
+            "maxSingleMs": 0.13860000669956208
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 880,
+            "totalMs": 3.0875000953674318,
+            "maxSingleMs": 0.02710000053048134
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 880,
+            "totalMs": 0.785099983215332,
+            "maxSingleMs": 0.017000000923871995
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 880,
+            "totalMs": 0.7336999773979187,
+            "maxSingleMs": 0.013899999670684338
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.0s during \"Cell swap: the retiring world suctions away (1.1s)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}

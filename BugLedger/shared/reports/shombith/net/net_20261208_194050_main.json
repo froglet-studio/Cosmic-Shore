@@ -1,0 +1,1256 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "role client",
+  "user": "Shombith",
+  "unityVersion": "6000.3.17f1",
+  "branch": "bleeding-edge",
+  "commit": "7bf311c346",
+  "playStartedUtc": "2026-12-08T19:40:50.2842796Z",
+  "playEndedUtc": "2026-12-08T20:09:42.7760478Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-08T19:40:54.7017178Z",
+    "durationSeconds": 1727.9527587890625,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "client",
+    "counters": {
+        "requests": 183,
+        "lobbyReads": 294,
+        "retries": 0,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 13,
+        "presencePush": 104,
+        "lobbyReadsPerSecond": 0.17014354467391969
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.00006430000212276354,
+            "e": "testPurpose",
+            "detail": "play"
+        },
+        {
+            "t": 22.27423095703125,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 22.27787971496582,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 22.281219482421876,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 26.984712600708009,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 27.154977798461915,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 29.69695472717285,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 29.697118759155275,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 29.697181701660158,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 176.15110778808595,
+            "e": "onlineAdd",
+            "detail": "Lion 1/4 no join"
+        },
+        {
+            "t": 183.15524291992188,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 208.28001403808595,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 211.7180633544922,
+            "e": "clientApproved",
+            "detail": "1"
+        },
+        {
+            "t": 219.31173706054688,
+            "e": "onlineRow",
+            "detail": "Lion 2/4 ours"
+        },
+        {
+            "t": 227.35203552246095,
+            "e": "onlineAdd",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 255.29287719726563,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 325.5948181152344,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4 no join"
+        },
+        {
+            "t": 326.07000732421877,
+            "e": "clientApproved",
+            "detail": "2"
+        },
+        {
+            "t": 327.0064697265625,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 327.0086669921875,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 329.9634704589844,
+            "e": "onlineRow",
+            "detail": "Lion 3/4 ours"
+        },
+        {
+            "t": 329.9635925292969,
+            "e": "onlineAdd",
+            "detail": "RedshirtBrownpants 1/4 no join"
+        },
+        {
+            "t": 332.8227233886719,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 334.0609436035156,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 379.36041259765627,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 381.2102355957031,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 382.11700439453127,
+            "e": "clientApproved",
+            "detail": "3"
+        },
+        {
+            "t": 385.4165344238281,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 390.9441223144531,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 400.4751892089844,
+            "e": "clientLeft",
+            "detail": "1"
+        },
+        {
+            "t": 401.43499755859377,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 no join"
+        },
+        {
+            "t": 401.43505859375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 3/4 ours"
+        },
+        {
+            "t": 402.9125671386719,
+            "e": "partyRemove",
+            "detail": "Lion"
+        },
+        {
+            "t": 405.8044738769531,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 413.5409851074219,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 454.2452697753906,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 471.5357666015625,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 473.41357421875,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 474.73779296875,
+            "e": "clientApproved",
+            "detail": "4"
+        },
+        {
+            "t": 477.52301025390627,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 477.5230712890625,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 482.8427429199219,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 497.1827392578125,
+            "e": "partyRemove",
+            "detail": "Lion"
+        },
+        {
+            "t": 497.1827392578125,
+            "e": "partyRemove",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 497.1827392578125,
+            "e": "partyRemove",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 500.3612060546875,
+            "e": "clientLeft",
+            "detail": "4"
+        },
+        {
+            "t": 500.36126708984377,
+            "e": "clientLeft",
+            "detail": "3"
+        },
+        {
+            "t": 500.36126708984377,
+            "e": "clientLeft",
+            "detail": "2"
+        },
+        {
+            "t": 506.30169677734377,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 513.4100341796875,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 513.517822265625,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 514.7001342773438,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 514.7002563476563,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 514.7003784179688,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 519.1717529296875,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 519.1793823242188,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 519.1844482421875,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 524.995849609375,
+            "e": "party",
+            "detail": "InParty->JoiningParty"
+        },
+        {
+            "t": 527.6834716796875,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 531.8477172851563,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 531.8478393554688,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 531.847900390625,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 531.8552856445313,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 539.8710327148438,
+            "e": "onlineRow",
+            "detail": "Kyoki 2/4 ours"
+        },
+        {
+            "t": 563.6006469726563,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4 no join"
+        },
+        {
+            "t": 564.4463500976563,
+            "e": "onlineRow",
+            "detail": "Lion 2/4"
+        },
+        {
+            "t": 571.134765625,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 2/4"
+        },
+        {
+            "t": 586.6824340820313,
+            "e": "party",
+            "detail": "InParty->JoiningParty"
+        },
+        {
+            "t": 589.572998046875,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 592.72021484375,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 592.7208251953125,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 592.7208862304688,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 592.7288818359375,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 592.7343139648438,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 600.7664794921875,
+            "e": "onlineRow",
+            "detail": "Lion 3/4 ours"
+        },
+        {
+            "t": 600.7669677734375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 600.7710571289063,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 3/4 ours"
+        },
+        {
+            "t": 707.1197509765625,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 711.7713012695313,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 713.6112670898438,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 715.410400390625,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 715.4104614257813,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 721.3425903320313,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 726.0831909179688,
+            "e": "bounce",
+            "detail": "Host disconnected"
+        },
+        {
+            "t": 731.2417602539063,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 738.3857421875,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 738.4954833984375,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 739.6710815429688,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 739.671875,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 739.6719360351563,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 745.9075317382813,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 745.9100952148438,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 745.9124145507813,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 749.52685546875,
+            "e": "onlineRow",
+            "detail": "Kyoki 2/4"
+        },
+        {
+            "t": 749.6682739257813,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4 no join"
+        },
+        {
+            "t": 751.5037231445313,
+            "e": "refused",
+            "detail": "RedshirtBrownpants's party is no longer available."
+        },
+        {
+            "t": 755.0546875,
+            "e": "party",
+            "detail": "InParty->JoiningParty"
+        },
+        {
+            "t": 757.6609497070313,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 761.9960327148438,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 761.9961547851563,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 761.9962158203125,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 762.0023803710938,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 762.00634765625,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 770.1057739257813,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 770.1058349609375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 3/4 ours"
+        },
+        {
+            "t": 782.4051513671875,
+            "e": "refused",
+            "detail": "RedshirtBrownpants's party is no longer available."
+        },
+        {
+            "t": 793.8574829101563,
+            "e": "refused",
+            "detail": "RedshirtBrownpants's party is no longer available."
+        },
+        {
+            "t": 796.9677124023438,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 799.4878540039063,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 800.8682250976563,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 810.451904296875,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 863.6693115234375,
+            "e": "onlineRow",
+            "detail": "Lion 3/4 ours"
+        },
+        {
+            "t": 863.6693725585938,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 863.66943359375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4 no join"
+        },
+        {
+            "t": 865.1666870117188,
+            "e": "partyRemove",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 867.5755615234375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 886.2112426757813,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 893.0109252929688,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 896.9376220703125,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 898.783203125,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 898.7832641601563,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 901.12353515625,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 1196.6876220703125,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 1202.8109130859375,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 1202.89501953125,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 1204.1240234375,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 1204.124755859375,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 1204.1248779296875,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 1209.6319580078125,
+            "e": "onlineRow",
+            "detail": "Lion 1/4 no join"
+        },
+        {
+            "t": 1209.6346435546875,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 3/4"
+        },
+        {
+            "t": 1209.6842041015625,
+            "e": "onlineRemove",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 1209.7327880859375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 1210.93408203125,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 1223.3431396484375,
+            "e": "onlineAdd",
+            "detail": "Kyoki 1/4 no join"
+        },
+        {
+            "t": 1226.877197265625,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 1236.7484130859375,
+            "e": "party",
+            "detail": "InParty->JoiningParty"
+        },
+        {
+            "t": 1239.453857421875,
+            "e": "netConfig",
+            "detail": "hash=3fcb5f80e4cdd9fc prefabs=33 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2358568326:TadPoleFauna 2437889963:Orca 2603481845:MassSharkFauna 2640575084:Jacks 2854954169:Falcon 3228241887:BeeFauna 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 1243.5543212890625,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 1243.554443359375,
+            "e": "partyAdd",
+            "detail": "Dragun (you)"
+        },
+        {
+            "t": 1243.5545654296875,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 1243.5609130859375,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 1251.612060546875,
+            "e": "onlineRow",
+            "detail": "Kyoki 2/4 ours"
+        },
+        {
+            "t": 1341.3408203125,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 1402.7742919921875,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 1404.623046875,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 1410.555908203125,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 1417.1497802734375,
+            "e": "onlineRow",
+            "detail": "Lion 3/4 ours"
+        },
+        {
+            "t": 1429.919921875,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours"
+        },
+        {
+            "t": 1432.3743896484375,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 1435.9959716796875,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours"
+        },
+        {
+            "t": 1437.7254638671875,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours"
+        },
+        {
+            "t": 1496.32861328125,
+            "e": "stall",
+            "detail": "3.5s in Menu_Main, ending in Maelstrom"
+        },
+        {
+            "t": 1496.3292236328125,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 4450 MB, managed 2117 MB, of 32657 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 1497.381591796875,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 3604 ms; EarlyUpdate.UpdatePreloading 2131 ms; Loading.UpdatePreloading 2131 ms; Application.Integrate Assets in Background 2131 ms; GC.Collect 2005 ms; Application.LoadLevelAsync Integrate 1952 ms; Destroy 534 ms; UnloadScene 492 ms"
+        },
+        {
+            "t": 1497.39404296875,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours in match"
+        },
+        {
+            "t": 1502.29345703125,
+            "e": "arenaParked",
+            "detail": "880 prisms in 0.6s"
+        },
+        {
+            "t": 1511.6063232421875,
+            "e": "onlineRow",
+            "detail": "Lion 4/4 ours in match"
+        },
+        {
+            "t": 1511.6063232421875,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 ours in match"
+        },
+        {
+            "t": 1622.1783447265625,
+            "e": "partyRemove",
+            "detail": "RedshirtBrownpants"
+        },
+        {
+            "t": 1626.0623779296875,
+            "e": "onlineRow",
+            "detail": "Lion 3/4 ours in match"
+        },
+        {
+            "t": 1626.0623779296875,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 4/4 no join"
+        },
+        {
+            "t": 1626.0623779296875,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 1628.321533203125,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4"
+        },
+        {
+            "t": 1664.25927734375,
+            "e": "onlineRow",
+            "detail": "RedshirtBrownpants 1/4 in match no join"
+        },
+        {
+            "t": 1664.7008056640625,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours in match"
+        },
+        {
+            "t": 1673.6781005859375,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 1675.045166015625,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours in match"
+        },
+        {
+            "t": 1698.040771484375,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 1699.364501953125,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours in match"
+        },
+        {
+            "t": 1705.5050048828125,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 1706.86865234375,
+            "e": "onlineRow",
+            "detail": "Kyoki 4/4 ours in match"
+        },
+        {
+            "t": 1725.6280517578125,
+            "e": "partyRemove",
+            "detail": "Lion"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 0,
+    "warnings": 177,
+    "dropped": 0,
+    "lines": [
+      {"t": 0.252, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 1.188, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 1.292, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 1.373, "type": "log", "msg": "Reflex LogLevel set to Info"},
+      {"t": 1.377, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 1.464, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 1.468, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 2.203, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 3.561, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 3.998, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 4.001, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 4.016, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 5.053, "type": "log", "msg": "Container Bootstrap (1945348377) disposed"},
+      {"t": 5.062, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 6.172, "type": "log", "msg": "[UGSDataService] Backend gate closed — vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 18.761, "type": "log", "msg": "Container Authentication (-360728497) disposed"},
+      {"t": 19.585, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.586, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.587, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.588, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.59, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.591, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.593, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.595, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 19.597, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 22.28, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 25.515, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 29.802, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 29.807, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 2ms"},
+      {"t": 29.812, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 29.812, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 29.813, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 2ms"},
+      {"t": 29.814, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 29.816, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 3ms"},
+      {"t": 29.817, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 29.818, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 1ms"},
+      {"t": 29.819, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 29.82, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 29.821, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 30.183, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 362ms waiting avg 7ms per response"},
+      {"t": 30.184, "type": "log", "msg": "QosJob: took 383ms to process 11 servers"},
+      {"t": 32.462, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 32.479, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 32.482, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 32.485, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 85.494, "type": "log", "msg": "[DiagnosticsHUD] capture S2-1min 15 → capture 'S2-1min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 100.66, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-1min_20261209_011230.json"},
+      {"t": 101.413, "type": "warning", "msg": "[NetworkSceneObjectGuard] Stripped the NetworkObject from 'MassSharkFauna(Clone)' (fauna species is not network-synced). It is a prefab instance that is never network-spawned, and Netcode would have adopted it as an in-scene object at the next host start - a second instance of the same prefab then collides in the scene-object index and breaks synchronization for every joining player. If this object is MEANT to replicate, spawn it (NetworkObject.Spawn); if it is not, remove the NetworkObject from its prefab. See Docs/PartySystem/BUGS.md B16.", "at": "CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (Unity.Netcode.NetworkObject,string,bool) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:124)"},
+      {"t": 101.954, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Orrery"},
+      {"t": 102.364, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the vessel (JewelWasp) is a TWO-stick hull — IsSingleStickControls is false, so it reads the dual-stick mix the mouse cannot drive without cross-talk. If this is a Sparrow, Serpent, Grizzly, Termite, Falcon, Shrike or Scarab, its VesselTransformer is not the SingleStick/Scarab one, or Initialize never ran on it. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 107.52, "type": "warning", "msg": "[JewelWaspCrystalMorph] 'WormColony(Clone)' was born but showed no drawn heart within 1.50s, so the crystal is fading out instead of morphing. Every creature carries its element in an embedded Crystal (Fauna.ProvisionHeart).", "at": "CosmicShore.Gameplay.FaunaBirthCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/FaunaBirthCrystalMorph.cs:313)"},
+      {"t": 112.8, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 10.83s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261208_194243_3aeb79d393f5.json"},
+      {"t": 113.065, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 48.4 ms avg (p99 289.2, max 302.3), PlayerLoop 44.1 (max 297.1) - top self: InstantiateMultiple.Awake 6.24, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 4.04, Prism.Create.Visibility 3.63 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 58.1 KB/f - saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-1min_20261209_011243.json"},
+      {"t": 113.401, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 5, fauna objects 9 | cell 0 'Orrery Cell Config' Restless spawner=RandomLifeSpawner flora 5 fauna 0 planting on\n  saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261209_011243.json"},
+      {"t": 113.533, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-1min_20261209_011243.json — type 'capture copy' and paste it"},
+      {"t": 121.108, "type": "warning", "msg": "[NetworkSceneObjectGuard] Stripped the NetworkObject from 'TadPoleFauna(Clone)' (fauna species is not network-synced). It is a prefab instance that is never network-spawned, and Netcode would have adopted it as an in-scene object at the next host start - a second instance of the same prefab then collides in the scene-object index and breaks synchronization for every joining player. If this object is MEANT to replicate, spawn it (NetworkObject.Spawn); if it is not, remove the NetworkObject from its prefab. See Docs/PartySystem/BUGS.md B16.", "at": "CosmicShore.Gameplay.NetworkSceneObjectGuard:NeutralizeStray (Unity.Netcode.NetworkObject,string,bool) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/NetworkSceneObjectGuard.cs:124)"},
+      {"t": 122.646, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-166.08, -292.30, 309.28) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (1/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 123.659, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-161.91, -219.58, 361.93) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (2/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 148.96, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-236.18, -101.25, 249.40) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (3/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 149.838, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (seed-blocked) at (-167.83, -242.19, 368.01) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (4/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 150.448, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-236.92, -280.02, 248.26) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (5/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 151.454, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-379.78, 229.05, -41.47) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (6/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 151.896, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-359.75, 248.88, -79.59) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (7/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 151.897, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-379.78, 229.07, -41.44) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (8/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 152.272, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-360.12, 249.02, -79.23) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (9/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 154.475, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-193.55, -316.64, 229.89) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (10/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 157.054, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-359.72, 248.83, -79.51) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (11/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 157.49, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-180.36, -322.39, 251.24) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (12/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 157.935, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-379.78, 229.02, -41.50) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (13/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 158.68, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-359.72, 248.83, -79.51) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (14/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 159.451, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-379.78, 229.02, -41.50) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (15/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 174.619, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-81.55, -122.77, 337.70) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (16/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 174.621, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-81.54, -122.77, 337.69) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (17/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 179.661, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-45.95, -108.93, 321.59) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (18/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 181.67, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-45.94, -108.92, 321.59) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (19/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 193.09, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-311.41, -146.34, 269.02) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (20/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 194.091, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-317.73, -111.91, 315.17) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (21/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 194.092, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-289.07, -97.56, 347.94) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (22/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 196.1, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-311.39, -146.39, 269.02) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (23/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 197.108, "type": "warning", "msg": "[GyroidColony] LATTICE MISALIGNMENT (grown-blocked) at (-289.07, -97.55, 347.95) by GyroidFlora(Clone) - an existing prism sits 3.1-5.5u away (healthy minimum is 6.6u), so the site was declined rather than grown. (24/24 logged)", "at": "CosmicShore.Gameplay.GyroidColonyDiagnostics:ReportDefect (string,UnityEngine.Vector3,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs:143)"},
+      {"t": 265.652, "type": "log", "msg": "[DiagnosticsHUD] capture S2-4min 15 → capture 'S2-4min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 280.736, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-4min_20261209_011531.json"},
+      {"t": 283.153, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 288.297, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 26.9 ms avg (p99 190.7, max 193.4), PlayerLoop 22.9 (max 189.4) - top self: Assembly-CSharp.dll!CosmicShore.Gameplay::JewelWaspExecutor.Update() [Invoke] 3.82, BehaviourUpdate 1.40, WaitForJobGroupID 0.79 - top alloc: Assembly-CSharp.dll!CosmicShore.Gameplay::FloraGrowthPump.LateUpdate() [Invoke] 1.7 KB/f - saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-4min_20261209_011538.json"},
+      {"t": 288.67, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 45, fauna objects 45 | cell 0 'Orrery Cell Config' Restless spawner=RandomLifeSpawner flora 45 fauna 23 planting on\n  saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261209_011538.json"},
+      {"t": 288.675, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-4min_20261209_011538.json — type 'capture copy' and paste it"},
+      {"t": 320.478, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 320.479, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 320.48, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 320.481, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 320.482, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 325.668, "type": "warning", "msg": "MenuAudio on 'ToyCard(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 329.936, "type": "warning", "msg": "MenuAudio on 'ToyVariantTile(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 334.691, "type": "warning", "msg": "MenuAudio on 'ToyVariantTile(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 338.438, "type": "warning", "msg": "MenuAudio on 'ToyVariantTile(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 339.385, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Manta_Charge_HullFusionBake' is STALE (it was solved for hull 'manta', the vessel draws 'manta'). Solving Manta/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 339.388, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Manta_Mass_HullFusionBake' is STALE (it was solved for hull 'manta', the vessel draws 'manta'). Solving Manta/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 339.39, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Manta_Space_HullFusionBake' is STALE (it was solved for hull 'manta', the vessel draws 'manta'). Solving Manta/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 339.392, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Manta_Time_HullFusionBake' is STALE (it was solved for hull 'manta', the vessel draws 'manta'). Solving Manta/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 400.186, "type": "log", "msg": "[StatsManager] JoustCollision recorded for 'Kyoki': 1"},
+      {"t": 489.866, "type": "warning", "msg": "MenuAudio on 'ToyVariantTile(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 495.516, "type": "warning", "msg": "MenuAudio on 'ToyVariantTile(Clone)' was never injected and is falling back to AudioSystem.Instance. A runtime-created UI object needs GameObjectInjector.InjectRecursive at its creating site - other [Inject] fields on the same object are still null.", "at": "CosmicShore.UI.MenuAudio:PlayAudio () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/MenuAudio.cs:70)"},
+      {"t": 504.533, "type": "warning", "msg": "[HostConnectionService] ClearJoinedParty did not complete within 3s - proceeding with leave (host ignores stale joined_party via the session cross-check).", "at": "CosmicShore.Gameplay.HostConnectionService/<LeavePartyAsync>d__140:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1337)"},
+      {"t": 504.568, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1086)"},
+      {"t": 505.217, "type": "log", "msg": "[DiagnosticsHUD] capture S2 15 → capture 'S2': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 507.784, "type": "log", "msg": "Container Menu_Main (-1421845079) disposed"},
+      {"t": 508.363, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.365, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.366, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.367, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.368, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.369, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.371, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.372, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 508.374, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 513.857, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 516.445, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 516.445, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 0ms"},
+      {"t": 516.447, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 516.447, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 516.448, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 1ms"},
+      {"t": 516.449, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 516.451, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 516.452, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 516.454, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 2ms"},
+      {"t": 516.455, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 516.457, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 3ms"},
+      {"t": 516.458, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 516.823, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 364ms waiting avg 7ms per response"},
+      {"t": 516.823, "type": "log", "msg": "QosJob: took 380ms to process 11 servers"},
+      {"t": 520.369, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2_20261209_011930.json"},
+      {"t": 525.577, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 17.9 ms avg (p99 48.5, max 86.8), PlayerLoop 13.6 (max 82.5) - top self: BehaviourUpdate 1.32, Profiler.FlushMemoryCounters 0.99, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.69 - top alloc: UIThemeLive.Sweep.Colours 16.3 KB/f - saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2_20261209_011935.json"},
+      {"t": 525.655, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 13, fauna objects 0 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 13 fauna 0 planting on\n  saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261209_011935.json"},
+      {"t": 525.661, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2_20261209_011935.json — type 'capture copy' and paste it"},
+      {"t": 529.416, "type": "warning", "msg": "[Multiplayer]: NetworkManagerSession.StopAsync: Called after dispose.", "at": "Unity.Services.Multiplayer.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Utils/Logger.cs:19)"},
+      {"t": 591.103, "type": "warning", "msg": "[Multiplayer]: NetworkManagerSession.StopAsync: Called after dispose.", "at": "Unity.Services.Multiplayer.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Utils/Logger.cs:19)"},
+      {"t": 596.095, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the player has no vessel yet (or it was despawned). If this is the only message you see, the player-vessel pair never resolved on this machine. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 639.874, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 730.5, "type": "warning", "msg": "[PartyInviteController] Bouncing to solo menu: Host disconnected", "at": "CosmicShore.Gameplay.PartyInviteController/<BounceToSoloMenuAsync>d__49:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:959)"},
+      {"t": 732.278, "type": "log", "msg": "Container Menu_Main (793678870) disposed"},
+      {"t": 732.87, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.871, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.872, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.873, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.874, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.875, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.878, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.879, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 732.88, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 738.774, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 741.425, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 741.426, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 741.427, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 741.428, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 741.431, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 3ms"},
+      {"t": 741.432, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 1ms"},
+      {"t": 741.434, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 741.434, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 741.436, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 2ms"},
+      {"t": 741.436, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 741.437, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 1ms"},
+      {"t": 741.438, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 741.8, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 362ms waiting avg 7ms per response"},
+      {"t": 741.801, "type": "log", "msg": "QosJob: took 376ms to process 11 servers"},
+      {"t": 755.919, "type": "warning", "msg": "[HostConnectionService] Join pre-flight refused (SessionChanged) for 'KHSx6LKMq1Dnbc4SG8hpJ3dPKm90' / session 'Eh59y6zewmwHgdcVCx54F8': RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.HostConnectionService:TryValidateJoinTarget (string,string,bool,string&) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1182)"},
+      {"t": 755.921, "type": "warning", "msg": "[PartyInviteController] Refused before teardown: RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.PartyInviteController:PreflightOrToast (string,string,bool,bool) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:491)"},
+      {"t": 759.473, "type": "warning", "msg": "[Multiplayer]: NetworkManagerSession.StopAsync: Called after dispose.", "at": "Unity.Services.Multiplayer.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Utils/Logger.cs:19)"},
+      {"t": 786.821, "type": "warning", "msg": "[HostConnectionService] Join pre-flight refused (SessionChanged) for 'KHSx6LKMq1Dnbc4SG8hpJ3dPKm90' / session 'Eh59y6zewmwHgdcVCx54F8': RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.HostConnectionService:TryValidateJoinTarget (string,string,bool,string&) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1182)"},
+      {"t": 786.822, "type": "warning", "msg": "[PartyInviteController] Refused before teardown: RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.PartyInviteController:PreflightOrToast (string,string,bool,bool) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:491)"},
+      {"t": 798.273, "type": "warning", "msg": "[HostConnectionService] Join pre-flight refused (SessionChanged) for 'KHSx6LKMq1Dnbc4SG8hpJ3dPKm90' / session 'Eh59y6zewmwHgdcVCx54F8': RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.HostConnectionService:TryValidateJoinTarget (string,string,bool,string&) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1182)"},
+      {"t": 798.274, "type": "warning", "msg": "[PartyInviteController] Refused before teardown: RedshirtBrownpants's party is no longer available.", "at": "CosmicShore.Gameplay.PartyInviteController:PreflightOrToast (string,string,bool,bool) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:491)"},
+      {"t": 1124.191, "type": "log", "msg": "[LoadInsights] ● Recording load — Netcode scene load (client) — Voyage"},
+      {"t": 1125.302, "type": "log", "msg": "Container Menu_Main (-1113020125) disposed"},
+      {"t": 1125.332, "type": "log", "msg": "Scene (Voyage) Bindings Installed"},
+      {"t": 1126.531, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2194)"},
+      {"t": 1126.577, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Dolphin_Charge_HullFusionBake' is STALE (the hull has 24821 vertices, the bake 24818). Solving Dolphin/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1126.581, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Dolphin_Mass_HullFusionBake' is STALE (the hull has 24821 vertices, the bake 24818). Solving Dolphin/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1126.583, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Dolphin_Space_HullFusionBake' is STALE (the hull has 24821 vertices, the bake 24818). Solving Dolphin/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1126.586, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Dolphin_Time_HullFusionBake' is STALE (the hull has 24821 vertices, the bake 24818). Solving Dolphin/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1126.708, "type": "log", "msg": "Font Asset [LiberationSans SDF - Fallback] Units Per EM set to 2048. Please commit the newly serialized value."},
+      {"t": 1127.561, "type": "log", "msg": "[LoadInsights] ■ Load recording ended — 3.37s · Superseded by new load (Cell swap -> Barren) → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Voyage_20261208_195937_5a03d575db51.json"},
+      {"t": 1127.562, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Barren"},
+      {"t": 1128.192, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 0.63s · Cell swap: nothing to build behind a veil → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Voyage_20261208_195938_4a9cf30e7bc3.json"},
+      {"t": 1133.089, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Charge' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1133.091, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Charge' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1133.092, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Mass' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1133.093, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Mass' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1133.094, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Space' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1133.096, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Space' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1133.096, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Time' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1133.098, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Time' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1133.189, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Charge_HullFusionBake' is STALE (the hull has 22014 vertices, the bake 22015). Solving Sparrow/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.192, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Mass_HullFusionBake' is STALE (the hull has 22014 vertices, the bake 22015). Solving Sparrow/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.194, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Space_HullFusionBake' is STALE (the hull has 22014 vertices, the bake 22015). Solving Sparrow/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.197, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Time_HullFusionBake' is STALE (the hull has 22014 vertices, the bake 22015). Solving Sparrow/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.781, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Rhino_Charge_HullFusionBake' is STALE (it was solved for hull 'fusalage.002', the vessel draws 'fusalage.002'). Solving Swordfish/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.783, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Rhino_Mass_HullFusionBake' is STALE (it was solved for hull 'fusalage.002', the vessel draws 'fusalage.002'). Solving Swordfish/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.785, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Rhino_Space_HullFusionBake' is STALE (it was solved for hull 'fusalage.002', the vessel draws 'fusalage.002'). Solving Swordfish/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.786, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Rhino_Time_HullFusionBake' is STALE (it was solved for hull 'fusalage.002', the vessel draws 'fusalage.002'). Solving Swordfish/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.872, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.875, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.877, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1133.879, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Thresher/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1172.395, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 1173.427, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 1197.042, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1086)"},
+      {"t": 1198.663, "type": "log", "msg": "Container Voyage (1535864676) disposed"},
+      {"t": 1199.293, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.295, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.296, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.297, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.298, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.299, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.303, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.305, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1199.307, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 1203.782, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 1205.874, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 1205.875, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 1205.876, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 1205.877, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 1205.88, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 3ms"},
+      {"t": 1205.88, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 1205.882, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 1205.882, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 1205.883, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 2ms"},
+      {"t": 1205.884, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 1205.886, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 3ms"},
+      {"t": 1205.887, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 1ms"},
+      {"t": 1206.242, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 354ms waiting avg 6ms per response"},
+      {"t": 1206.242, "type": "log", "msg": "QosJob: took 369ms to process 11 servers"},
+      {"t": 1241.168, "type": "warning", "msg": "[Multiplayer]: NetworkManagerSession.StopAsync: Called after dispose.", "at": "Unity.Services.Multiplayer.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Utils/Logger.cs:19)"},
+      {"t": 1355.43, "type": "log", "msg": "[ArcadeConfigSync] t=1355.3 client lobby gen=0 open=False mode=0 pc=0 humans=0 domains=0 ai=0[] -> gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1355.431, "type": "log", "msg": "[ArcadeConfigSync] Lobby open on client - gameMode=36, gen=1, subscribers=3"},
+      {"t": 1355.432, "type": "log", "msg": "[ArcadeConfigModal] HandleConfigOpenedOnClient - mode=36, intensity=3, players=2, max=4, domains=2"},
+      {"t": 1355.456, "type": "log", "msg": "[ArcadeLaunch] MaelstromLaunchPanel bound to 'Maelstrom' at intensity 3."},
+      {"t": 1355.473, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 87 All games."},
+      {"t": 1355.524, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 87 All games."},
+      {"t": 1359.549, "type": "log", "msg": "[ArcadeConfigSync] t=1359.4 client lobby gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1359.55, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 23 Charge games."},
+      {"t": 1373.885, "type": "log", "msg": "[ArcadeConfigSync] t=1373.7 client lobby gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=1 open=True mode=36 pc=3 humans=2 domains=2 ai=1[2]"},
+      {"t": 1375.717, "type": "log", "msg": "[ArcadeConfigSync] t=1375.5 client lobby gen=1 open=True mode=36 pc=3 humans=2 domains=2 ai=1[2] -> gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1378.648, "type": "log", "msg": "[ArcadeConfigSync] t=1378.5 client lobby gen=1 open=True mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=1 open=False mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1385.131, "type": "log", "msg": "[ArcadeConfigSync] t=1385.0 client lobby gen=1 open=False mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=2 open=True mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1385.131, "type": "log", "msg": "[ArcadeConfigSync] Lobby open on client - gameMode=36, gen=2, subscribers=3"},
+      {"t": 1385.131, "type": "log", "msg": "[ArcadeConfigModal] HandleConfigOpenedOnClient - mode=36, intensity=3, players=2, max=4, domains=2"},
+      {"t": 1385.143, "type": "log", "msg": "[ArcadeLaunch] MaelstromLaunchPanel bound to 'Maelstrom' at intensity 3."},
+      {"t": 1385.145, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 23 Charge games."},
+      {"t": 1385.15, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 23 Charge games."},
+      {"t": 1394.246, "type": "log", "msg": "[ArcadeConfigSync] t=1394.1 client lobby gen=2 open=True mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=2 open=False mode=36 pc=2 humans=2 domains=2 ai=0[]"},
+      {"t": 1461.36, "type": "log", "msg": "[ArcadeConfigSync] t=1461.2 client lobby gen=2 open=False mode=36 pc=2 humans=2 domains=2 ai=0[] -> gen=3 open=True mode=36 pc=4 humans=4 domains=3 ai=0[]"},
+      {"t": 1461.36, "type": "log", "msg": "[ArcadeConfigSync] Lobby open on client - gameMode=36, gen=3, subscribers=3"},
+      {"t": 1461.361, "type": "log", "msg": "[ArcadeConfigModal] HandleConfigOpenedOnClient - mode=36, intensity=3, players=4, max=4, domains=3"},
+      {"t": 1461.371, "type": "log", "msg": "[ArcadeLaunch] MaelstromLaunchPanel bound to 'Maelstrom' at intensity 3."},
+      {"t": 1461.373, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 23 Charge games."},
+      {"t": 1461.385, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 9 of 23 Charge games."},
+      {"t": 1474.08, "type": "log", "msg": "[ArcadeConfigSync] t=1473.9 client lobby gen=3 open=True mode=36 pc=4 humans=4 domains=3 ai=0[] -> gen=3 open=True mode=36 pc=4 humans=4 domains=3 ai=0[]"},
+      {"t": 1474.083, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 8 of 23 Charge games."},
+      {"t": 1474.083, "type": "log", "msg": "[ArcadeLaunch] Maelstrom intensity 2 → 8 games dealt."},
+      {"t": 1474.084, "type": "log", "msg": "[ArcadeLaunch] Maelstrom deals 8 of 23 Charge games."},
+      {"t": 1494.282, "type": "log", "msg": "[LaunchPreference] Saved Maelstrom: intensity=4, domains=2, ai=0, aiDifficulty=Medium, domain=Gold, vessel=Squirrel, host=True."},
+      {"t": 1494.284, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — Random → MinigameSkimRace"},
+      {"t": 1494.287, "type": "log", "msg": "[ArcadeConfigModal] AllPlayersReady ignored - no game selected on this modal instance (the open instance launches)."},
+      {"t": 1494.287, "type": "log", "msg": "[ArcadeConfigModal] AllPlayersReady ignored - no game selected on this modal instance (the open instance launches)."},
+      {"t": 1494.548, "type": "log", "msg": "[ArcadeConfigModal] Guest roster drifted from lobby gen 3 (drawn pc=0 ai=[], host pc=4 ai=0) - redrawing from the snapshot."},
+      {"t": 1498.184, "type": "log", "msg": "Container Menu_Main (1355574865) disposed"},
+      {"t": 1498.212, "type": "log", "msg": "Scene (Maelstrom) Bindings Installed"},
+      {"t": 1499.51, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Angler/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1499.513, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Angler/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1499.514, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Angler/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1499.516, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Angler/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1499.566, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Charge' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.567, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Mass' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.568, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Space' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.569, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Time' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.583, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Charge' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.584, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Mass' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.585, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Space' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1499.586, "type": "warning", "msg": "[VesselHUDView] AnglerHUDVariant ability icon 'Time' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1500.677, "type": "warning", "msg": "[MaelstromSceneView] The hub's MAIN MENU button is active but not visible - it is parented under an inactive root (almost certainly the Summary Panel). Until a copy of it lives under ArcadeGameConfigureModal, a player has NO way to leave a tournament between rounds.", "at": "CosmicShore.Gameplay.MaelstromSceneView:WarnIfHubExitIsUnreachable () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromSceneView.cs:1225)"},
+      {"t": 1501.816, "type": "log", "msg": "[ArcadeLaunch] MinigameLaunchPanel bound to 'Kelpwood' at intensity 2."},
+      {"t": 1501.894, "type": "log", "msg": "[LoadInsights] ■ Load recording ended — 7.61s · Superseded by new load (Cell swap -> Kelpwood) → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261208_200552_61a236f1065e.json"},
+      {"t": 1501.895, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Kelpwood"},
+      {"t": 1503.018, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 1.12s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Maelstrom_20261208_200553_5f53ef2ebe8a.json"},
+      {"t": 1508.954, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1086)"},
+      {"t": 1510.004, "type": "log", "msg": "[LoadInsights] ● Recording load — Netcode scene load (client) — MinigameKelpwood"},
+      {"t": 1510.703, "type": "log", "msg": "Container Maelstrom (275422878) disposed"},
+      {"t": 1510.815, "type": "log", "msg": "Scene (MinigameKelpwood) Bindings Installed"},
+      {"t": 1512.085, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2194)"},
+      {"t": 1512.276, "type": "warning", "msg": "<color=#0099bc><b>DOTWEEN ► </b></color>Target or field is missing/null (Void TryThrowEditorNullExceptionObject(UnityEngine.Object, System.String)) ► The object of type 'UnityEngine.RectTransform' has been destroyed but you are still trying to access it.\nYour script should either check if it is null or you should not destroy the object.\n\n  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x0006a] in <f75b90f651a84d3889ac5b03cf1fde1a>:0 \r\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00010] in <f75b90f651a84d3889ac5b03cf1fde1a>:0 \r\n  at UnityEngine.Transform.set_localScale (UnityEngine.Vector3 value) [0x00006] in <f75b90f651a84d3889ac5b03cf1fde1a>:0 \r\n  at DG.Tweening.ShortcutExtensions+<>c__DisplayClass53_0.<DOPunchScale>b__1 (UnityEngine.Vector3 x) [0x00000] in D:\\DG\\_Develop\\__UNITY_ASSETS\\_Demigiant\\__DOTween\\_DOTween.Assembly\\DOTween\\ShortcutExtensions...", "at": "DG.Tweening.Core.Debugger:LogSafeModeCapturedError (object,DG.Tweening.Tween) (at D:/DG/_Develop/__UNITY_ASSETS/_Demigiant/__DOTween/_DOTween.Assembly/DOTween/Core/Debugger.cs:62)"},
+      {"t": 1514.234, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 4.23s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameKelpwood_20261208_200604_e59437148e03.json"},
+      {"t": 1532.42, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: unknown reason. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 1552.434, "type": "warning", "msg": "[AnglerCrystalMorph] cannot land on the heart of 'Clawfish(Clone)': the heart mesh 'Solid.056 (EdgeArcs)' is not Read/Write enabled on import. The crystal will fade instead; the creature is unaffected.", "at": "CosmicShore.Gameplay.FaunaBirthCrystalMorph:TryLand () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/FaunaBirthCrystalMorph.cs:141)"},
+      {"t": 1553.937, "type": "warning", "msg": "[AnglerCrystalMorph] no creature from this vessel was born within 1.50s, so the crystal is fading out instead of morphing. The creature is born by a SIBLING effect in the vessel's VesselCrystalEffects (the Angler's AnglerTameByCrystalEffect, the Jacks' VesselSpawnFaunaByCrystalEffect), which announces it through CrystalFaunaBirth — check it is still wired. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.FaunaBirthCrystalMorph:OnGaveUp () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/FaunaBirthCrystalMorph.cs:322)"},
+      {"t": 1602.901, "type": "log", "msg": "[DiagnosticsHUD] capture MinigameKelpwood 15 → capture 'MinigameKelpwood': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 1605.448, "type": "log", "msg": "[EndGameSequencer] Winner calculated - reveal starting."},
+      {"t": 1605.451, "type": "log", "msg": "[AICinematicBehavior] Starting behavior - Spiral"},
+      {"t": 1605.453, "type": "log", "msg": "[EndGameSequencer] Reveal toast 'THAT WAS...WOW!': activeInHierarchy=True."},
+      {"t": 1605.647, "type": "log", "msg": "[HumanFlightRecorder] 688 samples (race over) -> C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\Flights\\flight_Kelpwood_Angler_20261209_013735.json"},
+      {"t": 1608.467, "type": "log", "msg": "[EndGameSequencer] Reveal over - raising the end screen."},
+      {"t": 1608.495, "type": "log", "msg": "[Scoreboard] Overlay canvases over the board: Canvas - Splash Screen(32767), DiagnosticsCanvas(32760), Canvas(32000)"},
+      {"t": 1608.496, "type": "log", "msg": "[Scoreboard] Shown: activeInHierarchy=True, rect=(1920.00, 1080.00), lossyScale=(1.00, 1.00, 1.00), canvas=GameCanvas mode=ScreenSpaceOverlay order=1 enabled=True"},
+      {"t": 1617.968, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\diag_MinigameKelpwood_MinigameKelpwood_20261209_013748.json"},
+      {"t": 1621.865, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 12.5 ms avg (p99 19.4, max 34.1), PlayerLoop 9.3 (max 30.4) - top self: Profiler.FlushMemoryCounters 0.71, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 0.42, BehaviourUpdate 0.41 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.1 KB/f - saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\prof_MinigameKelpwood_MinigameKelpwood_20261209_013752.json"},
+      {"t": 1621.904, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 0, fauna objects 44 | cell 0 'Kelpwood Cell Config 2' Calm spawner=IntensityWiseLifeSpawner flora 0 fauna 31 planting on\n  saved C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\cells_MinigameKelpwood_20261209_013752.json"},
+      {"t": 1621.908, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Shombith\\Documents\\CosmicShore Diagnostics\\capture_MinigameKelpwood_MinigameKelpwood_20261209_013752.json — type 'capture copy' and paste it"},
+      {"t": 1643.543, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1086)"},
+      {"t": 1644.497, "type": "log", "msg": "[LoadInsights] ● Recording load — Netcode scene load (client) — Maelstrom"},
+      {"t": 1644.656, "type": "log", "msg": "Container MinigameKelpwood (-24300875) disposed"},
+      {"t": 1644.666, "type": "log", "msg": "Scene (Maelstrom) Bindings Installed"},
+      {"t": 1645.764, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1645.766, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1645.768, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1645.77, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1458)"},
+      {"t": 1645.786, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Mass' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1645.787, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Space' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1645.788, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Time' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1646.021, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Mass' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1646.022, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Space' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1646.023, "type": "warning", "msg": "[VesselHUDView] HoneyguideHUDVariant ability icon 'Time' sits LEFT of the previous slot. Icons must run charge -> mass -> space -> time, left to right, matching the element flowers above them.", "at": "CosmicShore.UI.VesselHUDView:ValidateAbilityIconRow (CosmicShore.Data.VesselClassType) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/VesselHUDView.cs:846)"},
+      {"t": 1646.044, "type": "warning", "msg": "[MaelstromSceneView] The hub's MAIN MENU button is active but not visible - it is parented under an inactive root (almost certainly the Summary Panel). Until a copy of it lives under ArcadeGameConfigureModal, a player has NO way to leave a tournament between rounds.", "at": "CosmicShore.Gameplay.MaelstromSceneView:WarnIfHubExitIsUnreachable () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromSceneView.cs:1225)"},
+      {"t": 1646.143, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1646.145, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1646.616, "type": "log", "msg": "[ArcadeLaunch] MinigameLaunchPanel bound to 'Flitstrike' at intensity 2."},
+      {"t": 1646.633, "type": "log", "msg": "[LoadInsights] ■ Load recording ended — 2.13s · Superseded by new load (Cell swap -> Boneyard) → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Maelstrom_20261208_200816_823a00a98aff.json"},
+      {"t": 1646.633, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Boneyard"},
+      {"t": 1650.03, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 3.39s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Shombith/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Maelstrom_20261208_200820_c18d3da46848.json"},
+      {"t": 1662.018, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1662.019, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1662.932, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1662.933, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1677.258, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1677.259, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1722.475, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1722.476, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1722.937, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1722.938, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"},
+      {"t": 1725.698, "type": "warning", "msg": "[ToastNotificationAPI] No GameObject named 'ToastNotificationContainer' found in scene. Toasts will not display until a container is available.", "at": "CosmicShore.UI.ToastNotificationAPI:TryAssignContainer (CosmicShore.UI.ToastNotificationManager) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationAPI.cs:96)"},
+      {"t": 1725.699, "type": "warning", "msg": "[ToastNotificationManager] No container assigned. Toast dropped.", "at": "CosmicShore.UI.ToastNotificationManager:Show (string,CosmicShore.UI.ToastKind) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/ToastNotification/ToastNotificationManager.cs:92)"}
+    ]
+  }
+}

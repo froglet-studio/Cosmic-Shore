@@ -1,0 +1,448 @@
+{
+    "schemaVersion": 1,
+    "reportId": "61a236f1065e",
+    "timestamp": "2026-12-08T20:05:52.1727785Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "7bf311c346",
+    "trigger": "Game launch — Random → MinigameSkimRace",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Kelpwood)",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "MinigameSkimRace",
+    "gameMode": "Random",
+    "intensity": 2,
+    "totalPlayers": 1,
+    "humanPlayers": 1,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 7605.3193359375,
+    "visualReadyMs": 5306.875,
+    "waitMs": 1210.80322265625,
+    "humanWaitMs": 0.0,
+    "workMs": 6394.51611328125,
+    "unattributedMs": 4046.707763671875,
+    "framesDuringLoad": 160,
+    "avgFpsDuringLoad": 21.037906646728517,
+    "worstFrameMs": 3573.790283203125,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 2926.257080078125,
+            "endMs": 5180.4130859375,
+            "durationMs": 2254.156005859375,
+            "exclusiveMs": 2253.881591796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 5180.138671875,
+            "endMs": 6476.830078125,
+            "durationMs": 1296.69140625,
+            "exclusiveMs": 1210.80322265625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5222.38818359375,
+            "endMs": 5258.83056640625,
+            "durationMs": 36.4423828125,
+            "exclusiveMs": 36.4423828125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5258.865234375,
+            "endMs": 5270.1962890625,
+            "durationMs": 11.3310546875,
+            "exclusiveMs": 11.3310546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5270.22900390625,
+            "endMs": 5287.07666015625,
+            "durationMs": 16.84765625,
+            "exclusiveMs": 16.84765625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5287.11181640625,
+            "endMs": 5306.873046875,
+            "durationMs": 19.76123046875,
+            "exclusiveMs": 19.76123046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 6366.1083984375,
+            "endMs": 6367.2734375,
+            "durationMs": 1.1650390625,
+            "exclusiveMs": 1.1650390625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 6367.28466796875,
+            "endMs": 6367.62548828125,
+            "durationMs": 0.3408203125,
+            "exclusiveMs": 0.3408203125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (Clawfish)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6507.88427734375,
+            "endMs": 6511.63720703125,
+            "durationMs": 3.7529296875,
+            "exclusiveMs": 3.7529296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (Clawfish)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6522.50244140625,
+            "endMs": 6524.076171875,
+            "durationMs": 1.57373046875,
+            "exclusiveMs": 1.57373046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (Clawfish)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6535.251953125,
+            "endMs": 6536.82373046875,
+            "durationMs": 1.57177734375,
+            "exclusiveMs": 1.57177734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (Clawfish)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6536.9091796875,
+            "endMs": 6538.04931640625,
+            "durationMs": 1.14013671875,
+            "exclusiveMs": 1.14013671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 4046.707763671875,
+            "percent": 53.20891189575195,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 2253.881591796875,
+            "percent": 29.635595321655275,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 1,
+            "name": "Netcode & Sync",
+            "attributedMs": 1210.80322265625,
+            "percent": 15.920478820800782,
+            "spanCount": 1,
+            "waitMs": 1210.80322265625
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 84.38232421875,
+            "percent": 1.109517216682434,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 7,
+            "name": "Fauna",
+            "attributedMs": 8.03857421875,
+            "percent": 0.10569673776626587,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 1.505859375,
+            "percent": 0.019800079986453058,
+            "spanCount": 2,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 2254.156005859375,
+            "exclusiveMs": 2253.881591796875,
+            "maxSingleMs": 2254.156005859375,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 1296.69140625,
+            "exclusiveMs": 1210.80322265625,
+            "maxSingleMs": 1296.69140625,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 36.4423828125,
+            "exclusiveMs": 36.4423828125,
+            "maxSingleMs": 36.4423828125,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 19.76123046875,
+            "exclusiveMs": 19.76123046875,
+            "maxSingleMs": 19.76123046875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 16.84765625,
+            "exclusiveMs": 16.84765625,
+            "maxSingleMs": 16.84765625,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 11.3310546875,
+            "exclusiveMs": 11.3310546875,
+            "maxSingleMs": 11.3310546875,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (Clawfish)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 4,
+            "totalMs": 8.03857421875,
+            "exclusiveMs": 8.03857421875,
+            "maxSingleMs": 3.7529296875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 1.1650390625,
+            "exclusiveMs": 1.1650390625,
+            "maxSingleMs": 1.1650390625,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.3408203125,
+            "exclusiveMs": 0.3408203125,
+            "maxSingleMs": 0.3408203125,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 7528.54638671875,
+            "durationMs": 3573.790283203125,
+            "during": "Client scene load (Maelstrom)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — Random → MinigameSkimRace"
+        },
+        {
+            "atMs": 2.0409998893737795,
+            "label": "SceneLoader deferred scene load to server (client waits for Netcode scene pull)"
+        },
+        {
+            "atMs": 2926.25390625,
+            "label": "Netcode scene load begins: Maelstrom"
+        },
+        {
+            "atMs": 5121.626953125,
+            "label": "Unity scene loaded: Maelstrom (Single)"
+        },
+        {
+            "atMs": 5180.412109375,
+            "label": "Netcode scene load complete: Maelstrom (client 1)"
+        },
+        {
+            "atMs": 5306.8759765625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 6365.1298828125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 6367.6611328125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 7512.46142578125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 7512.73681640625,
+            "label": "Netcode scene load completed on ALL clients: Maelstrom"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Fauna spawned during load",
+            "value": 4
+        }
+    ],
+    "accumulators": [],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 3.6s during \"Client scene load (Maelstrom)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "unattributed",
+            "severity": 0,
+            "title": "A large share of the load is unattributed",
+            "finding": "4.0s (53%) had no active span.",
+            "fixAdvice": "Add LoadInsights.Measure(...) spans around the code that runs there (check the stalls list and timeline gaps for where).",
+            "matchedMarker": ""
+        }
+    ]
+}

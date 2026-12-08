@@ -1,0 +1,863 @@
+{
+    "schemaVersion": 1,
+    "reportId": "e59437148e03",
+    "timestamp": "2026-12-08T20:06:04.5150412Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "7bf311c346",
+    "trigger": "Netcode scene load (client) — MinigameKelpwood",
+    "loadKind": "launch",
+    "completionReason": "Loaded — arena complete (laid + grown), connecting screen done",
+    "interrupted": false,
+    "sceneFrom": "Maelstrom",
+    "sceneTo": "MinigameKelpwood",
+    "gameMode": "Kelpwood",
+    "intensity": 2,
+    "totalPlayers": 4,
+    "humanPlayers": 4,
+    "aiBackfill": 0,
+    "isMultiplayer": true,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 4227.12646484375,
+    "visualReadyMs": 2128.495849609375,
+    "waitMs": 960.1419677734375,
+    "humanWaitMs": 0.0,
+    "workMs": 3266.984375,
+    "unattributedMs": 505.13934326171877,
+    "framesDuringLoad": 130,
+    "avgFpsDuringLoad": 30.753751754760743,
+    "worstFrameMs": 1724.47021484375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (MinigameKelpwood)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 0.6225000023841858,
+            "endMs": 2173.05078125,
+            "durationMs": 2172.42822265625,
+            "exclusiveMs": 2046.6400146484375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 2047.2625732421875,
+            "endMs": 3068.69091796875,
+            "durationMs": 1021.4283447265625,
+            "exclusiveMs": 799.6973876953125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2048.154052734375,
+            "endMs": 2266.002685546875,
+            "durationMs": 217.8486328125,
+            "exclusiveMs": 129.091796875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 2057.120361328125,
+            "endMs": 2058.252685546875,
+            "durationMs": 1.13232421875,
+            "exclusiveMs": 1.13232421875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2081.969482421875,
+            "endMs": 2082.472412109375,
+            "durationMs": 0.5029296875,
+            "exclusiveMs": 0.5029296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2082.475830078125,
+            "endMs": 2082.615966796875,
+            "durationMs": 0.14013671875,
+            "exclusiveMs": 0.14013671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2082.6201171875,
+            "endMs": 2085.066162109375,
+            "durationMs": 2.446044921875,
+            "exclusiveMs": 2.446044921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 2086.768310546875,
+            "endMs": 2087.8271484375,
+            "durationMs": 1.058837890625,
+            "exclusiveMs": 1.058837890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Waiting for player/vessel NetworkObjects to replicate (pending pairs)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2088.327880859375,
+            "endMs": 2098.294189453125,
+            "durationMs": 9.96630859375,
+            "exclusiveMs": 9.96630859375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2098.29931640625,
+            "endMs": 2110.234619140625,
+            "durationMs": 11.935302734375,
+            "exclusiveMs": 11.935302734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Waiting for player/vessel NetworkObjects to replicate (pending pairs)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2110.24853515625,
+            "endMs": 2117.08544921875,
+            "durationMs": 6.8369140625,
+            "exclusiveMs": 6.8369140625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2117.09130859375,
+            "endMs": 2128.493896484375,
+            "durationMs": 11.402587890625,
+            "exclusiveMs": 11.402587890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Waiting for player/vessel NetworkObjects to replicate (pending pairs)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2128.947265625,
+            "endMs": 2135.560546875,
+            "durationMs": 6.61328125,
+            "exclusiveMs": 6.61328125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2135.56591796875,
+            "endMs": 2150.0654296875,
+            "durationMs": 14.49951171875,
+            "exclusiveMs": 14.49951171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Waiting for player/vessel NetworkObjects to replicate (pending pairs)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2150.072021484375,
+            "endMs": 2158.00830078125,
+            "durationMs": 7.936279296875,
+            "exclusiveMs": 7.936279296875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2158.013916015625,
+            "endMs": 2172.30029296875,
+            "durationMs": 14.286376953125,
+            "exclusiveMs": 14.286376953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 2282.42138671875,
+            "endMs": 2283.74169921875,
+            "durationMs": 1.3203125,
+            "exclusiveMs": 1.3203125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 2284.4462890625,
+            "endMs": 2285.343994140625,
+            "durationMs": 0.897705078125,
+            "exclusiveMs": 0.897705078125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 18,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 2285.519287109375,
+            "endMs": 2286.343017578125,
+            "durationMs": 0.82373046875,
+            "exclusiveMs": 0.82373046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 19,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 2286.399169921875,
+            "endMs": 2287.23974609375,
+            "durationMs": 0.840576171875,
+            "exclusiveMs": 0.840576171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 20,
+            "parentId": -1,
+            "depth": 0,
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "startMs": 3068.704345703125,
+            "endMs": 3068.71044921875,
+            "durationMs": 0.006103515625,
+            "exclusiveMs": 0.006103515625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 21,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell environment spawn (cell 0, SpawnableKelpwood2)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3144.90234375,
+            "endMs": 3193.080810546875,
+            "durationMs": 48.178466796875,
+            "exclusiveMs": 3.6015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 22,
+            "parentId": 21,
+            "depth": 1,
+            "label": "Spawnable node: SpawnableKelpwood2 (SpawnableKelpwood)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3144.910888671875,
+            "endMs": 3189.48779296875,
+            "durationMs": 44.576904296875,
+            "exclusiveMs": 0.039794921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 23,
+            "parentId": 22,
+            "depth": 2,
+            "label": "Streamed prism lay (SpawnableKelpwood2::BLOCK, 880 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3144.947998046875,
+            "endMs": 3189.485107421875,
+            "durationMs": 44.537109375,
+            "exclusiveMs": 44.537109375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 24,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3230.322509765625,
+            "endMs": 3835.0908203125,
+            "durationMs": 604.768310546875,
+            "exclusiveMs": 604.768310546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 25,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 4218.0302734375,
+            "endMs": 4218.99609375,
+            "durationMs": 0.9658203125,
+            "exclusiveMs": 0.9658203125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 2046.6400146484375,
+            "percent": 48.41681671142578,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 799.6973876953125,
+            "percent": 18.91822624206543,
+            "spanCount": 1,
+            "waitMs": 799.6973876953125
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 656.035888671875,
+            "percent": 15.519665718078614,
+            "spanCount": 7,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 505.13934326171877,
+            "percent": 11.949946403503418,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 1,
+            "name": "Netcode & Sync",
+            "attributedMs": 160.444580078125,
+            "percent": 3.7955944538116457,
+            "spanCount": 5,
+            "waitMs": 160.444580078125
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 52.123779296875,
+            "percent": 1.2330783605575562,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 7,
+            "name": "Fauna",
+            "attributedMs": 4.84814453125,
+            "percent": 0.11469125747680664,
+            "spanCount": 5,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 2.191162109375,
+            "percent": 0.05183573439717293,
+            "spanCount": 2,
+            "waitMs": 0.0
+        },
+        {
+            "category": 12,
+            "name": "Game Flow & Countdown",
+            "attributedMs": 0.006103515625,
+            "percent": 0.00014438923972193152,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (MinigameKelpwood)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 2172.42822265625,
+            "exclusiveMs": 2046.6400146484375,
+            "maxSingleMs": 2172.42822265625,
+            "isWait": false
+        },
+        {
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 1021.4283447265625,
+            "exclusiveMs": 799.6973876953125,
+            "maxSingleMs": 1021.4283447265625,
+            "isWait": true
+        },
+        {
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 604.768310546875,
+            "exclusiveMs": 604.768310546875,
+            "maxSingleMs": 604.768310546875,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 217.8486328125,
+            "exclusiveMs": 129.091796875,
+            "maxSingleMs": 217.8486328125,
+            "isWait": true
+        },
+        {
+            "label": "Streamed prism lay (SpawnableKelpwood2::BLOCK, 880 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 44.537109375,
+            "exclusiveMs": 44.537109375,
+            "maxSingleMs": 44.537109375,
+            "isWait": false
+        },
+        {
+            "label": "Waiting for player/vessel NetworkObjects to replicate (pending pairs)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 4,
+            "totalMs": 31.352783203125,
+            "exclusiveMs": 31.352783203125,
+            "maxSingleMs": 9.96630859375,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 14.49951171875,
+            "exclusiveMs": 14.49951171875,
+            "maxSingleMs": 14.49951171875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 14.286376953125,
+            "exclusiveMs": 14.286376953125,
+            "maxSingleMs": 14.286376953125,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 11.935302734375,
+            "exclusiveMs": 11.935302734375,
+            "maxSingleMs": 11.935302734375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 11.402587890625,
+            "exclusiveMs": 11.402587890625,
+            "maxSingleMs": 11.402587890625,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 5,
+            "totalMs": 4.84814453125,
+            "exclusiveMs": 4.84814453125,
+            "maxSingleMs": 1.3203125,
+            "isWait": false
+        },
+        {
+            "label": "Cell environment spawn (cell 0, SpawnableKelpwood2)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 48.178466796875,
+            "exclusiveMs": 3.6015625,
+            "maxSingleMs": 48.178466796875,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 2.446044921875,
+            "exclusiveMs": 2.446044921875,
+            "maxSingleMs": 2.446044921875,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 2,
+            "totalMs": 2.191162109375,
+            "exclusiveMs": 2.191162109375,
+            "maxSingleMs": 1.13232421875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.5029296875,
+            "exclusiveMs": 0.5029296875,
+            "maxSingleMs": 0.5029296875,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.14013671875,
+            "exclusiveMs": 0.14013671875,
+            "maxSingleMs": 0.14013671875,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SpawnableKelpwood2 (SpawnableKelpwood)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 44.576904296875,
+            "exclusiveMs": 0.039794921875,
+            "maxSingleMs": 44.576904296875,
+            "isWait": false
+        },
+        {
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "count": 1,
+            "totalMs": 0.006103515625,
+            "exclusiveMs": 0.006103515625,
+            "maxSingleMs": 0.006103515625,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 3093.9541015625,
+            "durationMs": 1724.47021484375,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        },
+        {
+            "atMs": 3267.552490234375,
+            "durationMs": 912.7711181640625,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        },
+        {
+            "atMs": 530.14208984375,
+            "durationMs": 524.935791015625,
+            "during": "Client scene load (MinigameKelpwood)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Netcode scene load (client) — MinigameKelpwood"
+        },
+        {
+            "atMs": 0.6202999949455261,
+            "label": "Netcode scene load begins: MinigameKelpwood"
+        },
+        {
+            "atMs": 2009.108642578125,
+            "label": "Unity scene loaded: MinigameKelpwood (Single)"
+        },
+        {
+            "atMs": 2025.905517578125,
+            "label": "Game controller spawned (KelpwoodController, IsServer=False)"
+        },
+        {
+            "atMs": 2057.06201171875,
+            "label": "Game config received from server"
+        },
+        {
+            "atMs": 2086.75,
+            "label": "Flora/fauna spawner started (cell 0, IntensityWiseLifeSpawner)"
+        },
+        {
+            "atMs": 2128.49658203125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2172.304931640625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2173.049560546875,
+            "label": "Netcode scene load complete: MinigameKelpwood (client 1)"
+        },
+        {
+            "atMs": 2241.62548828125,
+            "label": "Connecting panel shown (holding for arena build)"
+        },
+        {
+            "atMs": 3067.668212890625,
+            "label": "Game config received from server"
+        },
+        {
+            "atMs": 3067.701904296875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 3067.9033203125,
+            "label": "Connecting panel shown (holding for arena build)"
+        },
+        {
+            "atMs": 3068.36474609375,
+            "label": "Netcode scene load completed on ALL clients: MinigameKelpwood"
+        },
+        {
+            "atMs": 3068.774169921875,
+            "label": "Session started (app state → InGame)"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Crystals spawned during load",
+            "value": 2
+        },
+        {
+            "name": "Fauna spawned during load",
+            "value": 5
+        },
+        {
+            "name": "Prisms reused from the environment pool",
+            "value": 880
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 880
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 884
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 884,
+            "totalMs": 24.621999740600587,
+            "maxSingleMs": 0.2736000120639801
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 880,
+            "totalMs": 12.82409954071045,
+            "maxSingleMs": 0.04919999837875366
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 880,
+            "totalMs": 5.028900146484375,
+            "maxSingleMs": 0.13109999895095826
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 880,
+            "totalMs": 2.2690999507904054,
+            "maxSingleMs": 0.015599999576807022
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 880,
+            "totalMs": 0.4625999927520752,
+            "maxSingleMs": 0.01209999993443489
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "0.8s (19%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.7s during \"InitDelayMs gate before InitializeGame (1000ms)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
