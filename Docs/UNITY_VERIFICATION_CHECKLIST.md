@@ -30260,3 +30260,16 @@ YAML (a copy of the summary's Main Menu button, under the hub's Content at 1600,
 - [ ] Guest leaves mid-round from the pause menu: Home offers Rejoin; while the round still runs, Rejoin hands back their vessel from the AI (the section 103 path).
 - [ ] Guest presses Rejoin while the host is in a round they were not in: refused, they land on Home, and the offer is gone (known limit: it is not offered again when the host returns to the hub).
 - [ ] The final summary's Main Menu still answers B and still ends nothing for anyone else.
+
+## Maelstrom hub: a Settings button (2026-12-08, claude/project-thread-vwawkq)
+
+Follows PR 2641's hub Leave button. The hub gets a Settings button (X on a pad) at 1280, -992 beside Leave, and the
+scene gets the same `SettingsModal.prefab` the in-game pause menu opens (its instance copied from
+`R_Pause_Menu_Panel.prefab` with the same overrides, parented to the hub's canvas). Both were added by YAML. Not run in
+Unity. `unity_refcompile` shows no error in the changed file (this container still fails on missing UGS packages
+in untouched code).
+- [ ] Maelstrom hub: Settings sits left of Leave under the Ready caption, with no overlap, at 16:9 and on a phone.
+- [ ] Settings (click, tap or X) opens the settings window over the hub, and it draws like the pause menu's. B or its close button shuts it, and the hub works again.
+- [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
+- [ ] A change made there (e.g. volume) holds after the next round loads.
+- [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
