@@ -11697,4 +11697,4 @@ built in code by `ScreenSwitcher.Rewards.cs` with the Voyage kit, words in `Asse
 reveals as pure timelines in `RewardReveal.cs`, deals stacked up to four by `RewardCardsQueue`. No reward source is wired
 (no real rewards until Shombith names them); FrogletTools > Interface > Preview Reward Cards queues the preview deal in
 Play Mode. Spec: `Docs/UI/specs/rev173-reward-cards.md` (differs: kit gradient instead of the blue ramp, 10 px sliver,
-a squash turn in the overlay canvas). Not run in Unity yet.
+a squash turn in the overlay canvas). PR #2649. Not run in Unity yet.
