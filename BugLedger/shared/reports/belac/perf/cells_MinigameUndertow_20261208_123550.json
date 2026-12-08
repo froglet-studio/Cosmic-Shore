@@ -1,0 +1,98 @@
+{
+    "scene": "MinigameUndertow",
+    "timestamp": "2026-12-08 12:35:50",
+    "label": "",
+    "secondsSinceSceneLoad": 107.24885559082031,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 287,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Wildlife Liberation Cell Config 2",
+            "spawnProfile": "Wildlife Spawn Profile 2",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 2628183.75,
+            "liveEnvironmentVolume": 2185728.75,
+            "livePrismCount": 6812,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 11117664.0,
+            "frenzyEnterVolume": 11164064.0,
+            "frenzyExitVolume": 11154464.0,
+            "frenzyEnterCount": 16296,
+            "frenzyExitCount": 15696,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 0.0,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Gold",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 237,
+            "flora": [],
+            "fauna": [
+                {
+                    "config": "Wildlife QuadFish 2",
+                    "prefab": "QuadFish",
+                    "live": 181,
+                    "initialBatch": 383,
+                    "cap": 893,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Wildlife Brittlestar 2",
+                    "prefab": "MassBrittlestarFauna",
+                    "live": 45,
+                    "initialBatch": 99,
+                    "cap": 228,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Wildlife Shark 2",
+                    "prefab": "MassSharkFauna",
+                    "live": 4,
+                    "initialBatch": 32,
+                    "cap": 68,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Wildlife WormColony 2",
+                    "prefab": "WormColony",
+                    "live": 5,
+                    "initialBatch": 5,
+                    "cap": 9,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Wildlife Clawfish 2",
+                    "prefab": "Clawfish",
+                    "live": 2,
+                    "initialBatch": 34,
+                    "cap": 77,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
