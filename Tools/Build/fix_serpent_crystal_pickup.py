@@ -71,10 +71,16 @@ def effect_asset() -> str:
             + "  alsoAppliesToOmniCrystals: 1\n")
 
 
+# 2026-12-08 (Garrett, the batched seed wall): the catcher also wakes the Serpent's walls where it skims
+# (SkimmerWakesSerpentWallPrismEffect, SERPENT_SEED_WALL.md "Cost"). Kept here so a re-run does not drop it.
+G_WALL_WAKE = "35cf30562b19486d827b85e6308779c0"
+
+
 def container_asset() -> str:
     return (lib.header_for(REFERENCED["SkimmerImpactorDataContainerSO"], "SerpentSkimmerImpactorDataContainer")
             + "  vesselSkimmerEffectsSO: []\n"
-            + "  skimmerPrismEffectsSO: []\n"
+            + "  skimmerPrismEffectsSO:\n"
+            + f"  - {{fileID: 11400000, guid: {G_WALL_WAKE}, type: 2}}\n"
             + "  skimmerCrystalEffectsSO:\n"
             + f"  - {{fileID: 11400000, guid: {G_EFFECT}, type: 2}}\n"
             + "  skimmerLifeformCrystalEffectsSO: []\n")
