@@ -78,6 +78,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 </head>
 <body>
 <header>
+  <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
   <span class="brand">Vessel workbench</span>
   <select id="pick" aria-label="Vessel" class="btn" style="border-radius:8px"></select>
   <span class="seg" role="group" aria-label="Layer">
@@ -290,10 +291,10 @@ function names() {
 function changed() { if (S.edit) renderFleet(); else render(); names(); }
 function connect() {
   if (!window.claude || !window.claude.use) { $('#who').textContent = 'Saved copy: read and copy prompts only.'; return; }
-  const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'Board not reachable: read and copy prompts only.'; }, 10000);
+  const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'Board not connected here: open the map full page while signed in to claude.ai. You can still copy prompts.'; }, 10000);
   Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
     clearTimeout(timer); N.db = db; N.user = user;
-    if (!db) { $('#who').textContent = 'Sign in to propose. You can still copy prompts.'; return; }
+    if (!db) { $('#who').textContent = 'Board not connected here: open the map full page while signed in to claude.ai. You can still copy prompts.'; return; }
     $('#who').textContent = 'Connected to the map’s board.';
     if (user) user.me().then(m => { N.me = m; $('#who').textContent = m && m.canEdit ? 'You can plan and enact.' : 'You can propose and ask.'; render(); }).catch(() => {});
     db.collection('requests').onSnapshot(snap => { N.req = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: String(b.step || ''), target: String(b.target || ''), vessel: String(b.vessel || ''), name: String(b.name || '').slice(0, 80), note: String(b.note || '').slice(0, 2000), changes: sanitize(b.changes), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
