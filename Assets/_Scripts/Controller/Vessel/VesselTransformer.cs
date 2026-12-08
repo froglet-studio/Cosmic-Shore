@@ -226,9 +226,10 @@ public class VesselTransformer : MonoBehaviour
         ///
         /// One writer at a time, same contract as <see cref="BankIntoTurnSuppressed"/>: the
         /// setter is responsible for handing it back at 1, and <see cref="ResetTransformer"/>
-        /// clears it so an interrupted ability cannot strand a slowed turn. Its one writer today
-        /// is the Rhino's sword binding in super-shielded mass
-        /// (<c>ShieldSkimmerScaleDriver</c>, RHINO_ENERGY_SWORD.md § "Binding").
+        /// clears it so an interrupted ability cannot strand a slowed turn. Its writers today, one
+        /// per hull: the Rhino's sword binding in super-shielded mass (<c>ShieldSkimmerScaleDriver</c>,
+        /// RHINO_ENERGY_SWORD.md § "Binding"), the Tiger Moth's drop hold (<c>TigerMothDropExecutor</c>)
+        /// and the Stoat's steering at speed (<c>StoatPathfinderExecutor</c>, with its flight clock).
         /// </summary>
         public float ExternalTurnRateMultiplier { get; set; } = 1f;
 

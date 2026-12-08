@@ -107,6 +107,20 @@ namespace CosmicShore.Gameplay
             if (prism != null && prism.IsCreationComplete) BeginGrowthAnimation(resetToZero: true);
         }
 
+        /// <summary>
+        /// Re-arm a DEAD prism on its way back into a pool (<c>Prism.OnDisable</c>): on, clock cleared, scale zero, the
+        /// same re-arm <c>Prism.ResetState</c> does, done early enough that the next owner's pre-Initialize
+        /// <see cref="SetTargetScale"/> is not dropped. The stale <see cref="TargetScale"/> stays until that owner states
+        /// a new one, as on any pooled reuse. No-op while enabled.
+        /// </summary>
+        internal void RearmForPoolReuse()
+        {
+            if (enabled) return;
+            enabled = true;
+            ResetClockState();
+            transform.localScale = Vector3.zero;
+        }
+
         /// <summary>Pool-reuse reset — called from Prism.ResetState so a recycled
         /// prism can't inherit the previous life's clock state.</summary>
         internal void ResetClockState()

@@ -1164,7 +1164,10 @@ MonoBehaviour:
   _shipGeometries:
   - {fileID: 3168954648161338247}
   _domainMaterialSlot: 1
-  _domainReplacesMaterials: []
+  _domainReplacesMaterials:
+  - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &9000000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3967,21 +3970,6 @@ PrefabInstance:
       propertyPath: m_RootBone
       value: 
       objectReference: {fileID: 8878808177416813356}
-    - target: {fileID: 2144674613060260969, guid: 5db69771d02b4c24ca00998adf318137,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5e4677e2359056046839d737e79d18cc, type: 2}
-    - target: {fileID: 2144674613060260969, guid: 5db69771d02b4c24ca00998adf318137,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: f5a1f1d453134cc4193ba1adbdd49d7a, type: 2}
-    - target: {fileID: 2144674613060260969, guid: 5db69771d02b4c24ca00998adf318137,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
     - target: {fileID: 2144674613060260969, guid: 5db69771d02b4c24ca00998adf318137,
         type: 3}
       propertyPath: 'm_BlendShapeWeights.Array.data[0]'

@@ -143,7 +143,7 @@ namespace CosmicShore.Tests
             return g;
         }
 
-        // ── the fewest seats a host may reduce a match to (2026-12-01) ─────────────────────
+        // ── the fewest seats a host may reduce a match to (2026-12-01, every AI 2026-12-03) ──
 
         static SO_ArcadeGame CardNeeding(int minPlayers, int minDomains)
         {
@@ -154,16 +154,32 @@ namespace CosmicShore.Tests
             return g;
         }
 
-        [Test]
-        public void FewestSeats_IsWhatTheMatchNeeds_NotWhatTheCardOpensWith()
+        [TestCase(1, 1)]
+        [TestCase(2, 1)]
+        [TestCase(2, 2)]
+        [TestCase(4, 2)]
+        [TestCase(4, 3)]
+        public void FewestSeats_IsOne_SoTheHostCanRemoveEveryAI(int opensWith, int teamsNeeded)
         {
-            Assert.AreEqual(1, CardNeeding(1, 1).FewestSeats, "a solo card stays solo");
-            Assert.AreEqual(2, CardNeeding(2, 1).FewestSeats, "a card that opens with a rival keeps one");
-            Assert.AreEqual(2, CardNeeding(2, 2).FewestSeats);
-            Assert.AreEqual(2, CardNeeding(4, 2).FewestSeats,
-                "a card that opens with four seats and needs two teams can be brought down to a pilot a team");
-            Assert.AreEqual(3, CardNeeding(4, 3).FewestSeats, "three required teams need three pilots");
-            Assert.AreEqual(2, CardNeeding(2, 3).FewestSeats, "never above the count the card opens with");
+            Assert.AreEqual(1, CardNeeding(opensWith, teamsNeeded).FewestSeats,
+                "whatever a card opens with, the host may remove every AI; the party's humans are the floor, and a " +
+                "mode that cannot end with one team holds Start instead (Yash, 2026-12-03: a solo host could not " +
+                "remove the last AI on the 63 cards that open with two seats)");
+        }
+
+        [Test]
+        public void EveryListedCard_LetsTheHostRemoveEveryAI()
+        {
+            foreach (var listPath in new[] { "Assets/_SO_Assets/Games/GameLists/ArcadeGames.asset", ArenaGamesPath })
+            {
+                var list = AssetDatabase.LoadAssetAtPath<SO_GameList>(listPath);
+                Assert.IsNotNull(list, $"{listPath} is missing");
+                foreach (var card in list.Games)
+                {
+                    if (!card) continue;
+                    Assert.AreEqual(1, card.FewestSeats, $"'{card.DisplayName}': the host cannot remove every AI");
+                }
+            }
         }
 
         [TestCase("Assets/_SO_Assets/Games/ArcadeGameSpearline.asset")]
@@ -178,6 +194,7 @@ namespace CosmicShore.Tests
             Assert.Less(card.FewestSeats, 4,
                 "with the opening count as the floor, three people could not play a 3-pilot match: the fourth " +
                 "seat's AI had no remove button (Garrett, 2026-12-01)");
+            Assert.AreEqual(1, card.FewestSeats, "a solo host can remove every AI too (Yash, 2026-12-03)");
         }
 
         [Test]

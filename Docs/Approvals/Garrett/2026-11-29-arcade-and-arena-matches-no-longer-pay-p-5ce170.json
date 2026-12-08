@@ -1,0 +1,15 @@
+{
+  "id": "2026-11-29-arcade-and-arena-matches-no-longer-pay-p-5ce170",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-11-29T15:51:44+00:00",
+  "area": "end-of-match crystal pay (retain-economy, #2334)",
+  "summary": "Arcade and arena matches no longer pay placement crystals: Scoreboard.payPlacementCrystals is off by default, so no wallet write, no reward strip and no +N card badge. The placement table and party pay are kept for when it is turned back on.",
+  "why": "Shombith, 2026-11-29: the currency system is yet to be designed; end-of-game crystals grant nothing for now.",
+  "branch": "claude/project-thread-jyvyv6",
+  "lane": "game-hud",
+  "commit": "51e1f1afe",
+  "paths": [
+    "Assets/_Scripts/UI/Scoreboard.cs"
+  ]
+}

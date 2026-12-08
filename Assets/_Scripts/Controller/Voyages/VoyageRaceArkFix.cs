@@ -4,7 +4,7 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// One Ark of an Ark Race as the screens show it (Shombith, 2026-11-30: "We should show the Opponent ark's UI as well
-    /// somewhere, the pause menu does not have the UI"): the race plate on the HUD (<c>VoyageRacePlate</c>) and the pause
+    /// somewhere, the pause menu does not have the UI"): the race HUD's standings (<c>VoyageRaceHud</c>) and the pause
     /// chart read it from <see cref="VoyageObjective.RaceStandings"/>, in standing order. The run words
     /// <see cref="Where"/> from the authored RaceBoard* lines.
     /// </summary>
@@ -26,5 +26,7 @@ namespace CosmicShore.Gameplay
         /// <summary>How far along the course it is, on the same scale as <c>VoyageCourseFix.Progress</c>, so the pause chart
         /// places it on the same line as the squad's own Ark.</summary>
         public float Progress;
+        /// <summary>The route she sails now, worded ("Kaiju water"), or where she lies ("At the line").</summary>
+        public string Route;
     }
 }

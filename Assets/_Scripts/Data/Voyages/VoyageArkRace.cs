@@ -37,7 +37,7 @@ namespace CosmicShore.Data
         public static VoyageArkRacePlan Default() => new()
         {
             CountdownSeconds = 3f, StopSeconds = 60f, BankSeconds = 60f, OutLine = 0.25f,
-            PaceAtOutLine = 0.85f, PaceAtFull = 1.15f,
+            PaceAtOutLine = 0.55f, PaceAtFull = 1.15f,   // raid war (2026-12-07): hull is speed; 0.85 before
         };
 
         /// <summary>This plan with every number kept in its sensible range.</summary>
@@ -94,19 +94,28 @@ namespace CosmicShore.Data
         public static ArkRaceRoute RouteOf(int offset, int leg) =>
             (ArkRaceRoute)(((offset + leg) % Routes + Routes) % Routes);
 
-        /// <summary>
-        /// The lane (0 left, 1 centre, 2 right) Ark <paramref name="ark"/> sails, the whole race long. An Ark keeps its
-        /// lane and the route laid on that lane changes every leg (Shombith, 2026-11-30: "the first one now goes through
-        /// the thicket, the second the predator badlands, the third kaiju water, and again in the next one it's swapped").
-        /// </summary>
-        public static int LaneOf(int ark) => ((ark % Arks) + Arks) % Arks;
+        /// <summary>The lane (0 left, 1 centre, 2 right) each route lies on for the whole race (a shuffle of 0, 1, 2 from
+        /// <paramref name="seed"/>, indexed by route).</summary>
+        public static int[] Sides(int seed) => Shuffle(seed, "sides");
 
-        /// <summary>Leg <paramref name="leg"/>'s lanes, left to right: the route laid on each, which is its Ark's route that leg.</summary>
-        public static ArkRaceRoute[] Lanes(int[] offsets, int leg)
+        /// <summary>
+        /// The lane (0 left, 1 centre, 2 right) the Ark that starts at <paramref name="offset"/> sails on leg
+        /// <paramref name="leg"/>: the lane its route lies on. A route keeps its side of the course and the Arks change
+        /// lanes with their routes every leg, so every Ark sails the left, the straight and the right way once (Shombith,
+        /// 2026-12-07: "the host is always getting the straight path only. I never got the left or the right path").
+        /// </summary>
+        public static int LaneOf(int[] sides, int offset, int leg)
         {
-            var lanes = new ArkRaceRoute[Arks];
-            for (int ark = 0; ark < Arks; ark++)
-                lanes[LaneOf(ark)] = RouteOf(offsets != null && ark < offsets.Length ? offsets[ark] : ark, leg);
+            int route = (int)RouteOf(offset, leg);
+            return sides != null && route < sides.Length ? sides[route] : route;
+        }
+
+        /// <summary>The route on each lane, left to right (the same every leg: a route keeps its side).</summary>
+        public static ArkRaceRoute[] Lanes(int[] sides)
+        {
+            var lanes = new ArkRaceRoute[Routes];
+            for (int route = 0; route < Routes; route++)
+                lanes[sides != null && route < sides.Length ? sides[route] : route] = (ArkRaceRoute)route;
             return lanes;
         }
 
@@ -193,12 +202,14 @@ namespace CosmicShore.Data
         public float BankLeft { get; private set; }
 
         readonly HashSet<string> _ready = new();
+        readonly int[] _sides;
         int _needReady = 1;
 
         public VoyageArkRace(VoyageArkRacePlan plan, IReadOnlyList<Domains> domains, int you, int seed)
         {
             Plan = plan.Clamped();
             var offsets = ArkRaceRoutes.Offsets(seed);
+            _sides = ArkRaceRoutes.Sides(seed);
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
                 Arks.Add(new Entry
                 {
@@ -210,6 +221,12 @@ namespace CosmicShore.Data
 
         /// <summary>The route <paramref name="ark"/> sails on <paramref name="leg"/>.</summary>
         public ArkRaceRoute RouteOf(int ark, int leg) => ArkRaceRoutes.RouteOf(Arks[ark].Offset, leg);
+
+        /// <summary>The lane (0 left, 1 centre, 2 right) <paramref name="ark"/> sails on <paramref name="leg"/>.</summary>
+        public int LaneOf(int ark, int leg) => ArkRaceRoutes.LaneOf(_sides, Arks[ark].Offset, leg);
+
+        /// <summary>The side of the course <paramref name="ark"/> sails on <paramref name="leg"/>: -1 left, 0 straight, +1 right.</summary>
+        public int SideOf(int ark, int leg) => LaneOf(ark, Math.Clamp(leg, 0, ArkRaceRoutes.Legs - 1)) - 1;
 
         /// <summary>The route <paramref name="ark"/> sails now (its current leg; the last one once in Gullbone).</summary>
         public ArkRaceRoute RouteNow(int ark) => RouteOf(ark, Math.Min(ArkRaceRoutes.Legs - 1, Arks[ark].Leg));

@@ -49,7 +49,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B37 | "Could not create presence lobby: Object reference not set..." then "[INVITE-SEND] ABORT - presence lobby is null" (Bug Ledger E-6b79cd07f1, E-ca3bc5cbe1; Gradi and Shombith, 2-11 Sep) | Fixed 2026-10-25 (cause likely, not proven: the log kept only the message): the join waits for Unity Services and a sign-in; a create failure the rejoin recovers from is a warning, anything else is logged with its stack; an invite with no presence lobby tells the player. The lobby-less session itself was fixed 2026-10-08 (the boot-time rejoin) | 🟡 |
 | B38 | "[PartyInviteController] Recovery failed" after Play stops: "This can only be used during play mode" or "Value cannot be null. Parameter name: asyncOperation" (Bug Ledger E-41b7610878, belac 19 Oct; E-0de9ec6c70, Gradi, Sep) | Root-caused & fixed 2026-10-25: the recovery and the leave-lobby flow awaited the party leave and the Netcode shutdown, and loaded Menu_Main after Play had stopped. Each step after an await now stops once Play has ended or the controller is gone | 🟡 |
 | B39 | The ONLINE list shows a player who has only pressed Play: they sit in the presence lobby 7-24 s before their menu is up (the four-player test of 2026-10-30), and an invite or join sent then goes nowhere | Fixed 2026-10-31: a player publishes `ready` the first time their lava lamp is shown (`LavaLampPresence`), and only players with it are listed. Needs a two-machine retest | 🟡 |
-| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). Needs a two-machine retest | 🟡 |
+| B40 | A failed join leaves the joiner LISTED in the lobby: a Relay step that fails ("join code not found") skips the SDK's own leave, and a Play stopped without a leave keeps the old membership; every later join answers "player is already a member of the lobby" (Caleb's three joins; his presence converge failed every ~22 s for nine minutes) | Fixed 2026-10-31: `StaleLobbyMembership` removes us after a failed party join and, on "already a member", removes the stale membership and joins once more (party and presence joins). **Did not hold on the first press (2026-12-02, Garrett and Will):** the rejoin after the clear was refused "already a member" again, went red, and left the membership for the next press. Fixed again 2026-12-03 (section "B40 again" below): up to two clears with a 1.5 s settle, a final refusal removes us, the policy no longer retries this refusal itself, and a client leave that fails removes us. **Held in play** (5 Dec four-player test and 4 Dec: Kyoki's three joins each cleared a stale membership and seated on the first press, no red error) | 🟢 |
 | B41 | Every machine keeps offering JOIN / SPECTATE / REJOIN into a host that froze past Relay's limit: five joins into Garrett's dead session over 4.5 min each tore down the joiner's party and bounced | Fixed 2026-10-31: "join code not found" / "allocation ID not found" classify as Gone ("That party has ended."), and a session a join found Gone is offered to nobody on that machine for 5 min (`DeadPartySessions`), the Rejoin offer included | 🟡 |
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
@@ -61,6 +61,19 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
 | B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
 | B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
+| B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
+| B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
+| B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
+| B56 | One pilot's game floods UGS with saves of the party player record: every crystal and spend changes the profile, and every change saved name and avatar again, so Dragun's machine sent 336-456 saves in a burst, all refused (429), every session on 3-4 Dec; their presence row then stayed stale ("PARTY FULL" while in nobody's party, no JOIN) and their joins failed | Fixed 2026-12-04 (section below): a save of the same name and avatar to the same session is skipped, saves made while one runs are merged, a refused save waits 15 s before the same values are tried again, and the presence republish runs only when the shown identity differs. Played on 5 Dec by four players (0-6 refused requests each, no save burst); not yet on Dragun's machine, where it was seen | 🟡 |
+| B57 | A pilot who joins a party sees only themselves and the host in the party tree for 17-20 s; every other member appears on the next safety poll (four joins on 5 Dec, 17.0-19.8 s each) | Fixed 2026-12-07 (`claude/b57-joiner-tree`): both join paths (invite accept, direct join) seed the roster from the joined session's own player list at the join (`PartyMemberService.SeedFromJoinedSession`, no extra read). `PartyJoinRosterSeedTests` (6). Not compiled in Unity; awaiting the three-player retest | 🟡 |
+| B58 | After a host drop the bounced members keep advertising the dead party ("4/4") until their new solo party is up, 6-20 s later; a Join on one of them in that window is refused "party is full" (Kyoki on Soncub, 5 Dec, 21 s after Caleb left) | Fixed 2026-12-07 (`claude/b58-bounce-publish-6cd7bf`): the bounce publishes a party of one with no session at once, and the pre-flight says "no longer available" for a party it saw end. Not compiled in Unity, not played (section below) | 🟡 |
+| B59 | At a scene exit (a launch, a return to the menu) with a guest in the party, the host logged `[Netcode] ... Rpc message received from a client without permission to perform this operation!` on the guest's vessel (`Stoat(Clone)`, 14 times, Kyoki hosting, 5 Dec) | Fixed, not played: the guest's button presses still on the wire arrived after the host had taken the ship back (B53's hand-over), and Netcode's owner check logs an error for each; the vessel's owner-only ServerRpcs now check the sender themselves and drop a late one silently (`OwnerOnlyRpc`; protocol 45) | 🟡 |
+| B60 | A client the host already dropped (its game froze about 15 s, B36) stays in a dead party for 10 more seconds while Relay answers every packet `not connected`: 811 and 803 errors in the two recorded cases (Garrett 23 Nov in Regatta, Shombith 4 Dec in the menu; Bug Ledger `E-5fa838820d`, 835 sightings) | Fixed 2026-12-08 (`claude/vibrant-montalcini-d9130c`, section below): the client leaves on the third such answer (`RelayNotConnectedWatch`), through the same host-loss recovery the timeout reached 10 s later. The freeze itself is B36 / B45 and is not fixed. Not compiled in Unity, not played | 🟡 |
+| B61 | Play stopped while a party session was being created: the create went on in edit mode and failed with `SessionException: Cannot start when Singleton is not set.` (Bug Ledger E-81100c14a5, 14 sightings on five machines since 18 Oct, all in edit mode), `There is no allocation` (E-56cc81fb44) or a lost events subscription (E-cd8ad9dbfe on Yash's machine, 14 s before a "Singleton" one on 5 Dec) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): the create runs under `PartySessionCreateGuard`, which drops a failure that follows the stop, starts no create after it and claims no session made after it. `PartySessionCreateGuardTests` (6, run outside Unity). Not compiled in Unity, not played | 🟡 |
+| B62 | The Lobby SDK logs errors of its own that no call of ours can catch: `LobbyServiceException: lobby not found` from its event task after we left a lobby (E-0a427c50aa; Yash, 5 Dec, 0.1 s after leaving a party), and `Subscription to lobby events was lost while it was busy trying to subscribe` / `Failed to connect to lobby events` (E-cd8ad9dbfe, E-dc45515190), each logged and then thrown to the create or join. The "lost while busy" one, when it reached us unconverted, was classified Fatal and never retried | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): both subscription failures are Transient (retried by the policy); the SDK's own copies and its re-read of a gone lobby show as one warning line each (`BenignLobbyLogFilter`, editor and development builds). Tests in `UgsRequestPolicyTests` (run outside Unity). Not compiled in Unity, not played | 🟡 |
+| B63 | An invite pressed in the seconds a party session is being replaced (the party the pilot was in ended 3.7 s earlier and the solo session was not up yet): two errors (`[INVITE-SEND] ABORT - party session creation failed`, `[INVITE-SEND] ERROR: Party session unavailable.`, E-b61b021245, E-30eeaa1351; Yash, 3 Dec) and on screen the invite row just reset, with no word | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): that state is warned once (`PartySessionNotReadyException`), and the friends panel shows its authored "not ready" line, as it does for a missing presence lobby (B37). Not compiled in Unity, not played | 🟡 |
+| B64 | A crystal hit in the menu while the host restarted its NetworkManager after its party session ended: `Rpc methods can only be invoked after starting the NetworkManager!` from `NetworkCrystalManager.RespawnCrystal` (E-b616bf230d; Caleb, 3 Dec, 0.4 s after `InParty->HostingParty`) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): `RespawnCrystal` and `RelocateCrystal` do nothing with no session, the split `ExplodeCrystal` already made. Nothing on the wire changed. Not compiled in Unity, not played | 🟡 |
+| B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -2199,14 +2212,28 @@ development build that opens Unity's error console over half the screen (Yash's 
   (the fixture text is cut from `join3`'s log). Compiled with Unity's Roslyn against the editor's references and
   run on Unity's Mono outside the editor: 3 pass; with the rule switched off the first two fail. Not run in the
   editor's Test Runner.
-- **Also in that run, not changed.** One player in each of the first four games had its party create refused once
-  (`[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in: LobbyHandler.CreateLobbyAsync`,
-  retried by the policy after about 0.9 s and created). A boot makes two lobby creates, presence then party; why a
-  second create is refused in one boot of four is not known from these logs (four players behind one address is
-  the first suspect). And `join3` of the Skim Race and Spearline games each had one refused read of ours 3 to 6 s
-  after its presence lobby came up, while its party create was in flight (`Rate limited during refresh - backing
-  off`, a warning, counted, the tick backs off 3 s): most likely a paced read of ours in the same second as one of
-  the SDK's (fixed in the next item).
+- **Also in that run: the party create "refused" at boot, explained the same day.** (From the 2026-12-01 log and
+  SDK review; not checked again since.) One player in each of the four
+  games had `[UgsRequestPolicy] party:create: attempt 1 failed (RateLimited ...) Refused in:
+  LobbyHandler.CreateLobbyAsync` (retried by the policy after about 0.9 s and created). **The create itself was not
+  refused.** The stack under that line ends in `InitLobbyEventsAsync` -> `SubscribeToLobbyEventsAsync`
+  (`LobbyHandler.cs:915`) -> `WrappedLobbyService.GetLobbyAsync`: the lobby was made, the SDK subscribed, and its
+  read after subscribing got the 429 (1 GET per second per player). The other GET in that second was ours: the
+  refresh tick's first presence read. `OnPresenceLobbyJoined` asks for it 2 s after the join
+  (`FIRST_POLL_AFTER_JOIN_SECONDS`), the scheduler counts `Time.unscaledDeltaTime`, and a boot has 3 s frames, so
+  the tick fires on the very next frame, while the party create that started in the join's frame is between its
+  POST and its read. The four refusals were logged 1.6, 2.0, 2.6 and 2.8 s after "Presence lobby joined", every
+  player in its own account, so it is per player and not the four players behind one address. `join3` of the Skim
+  Race and Spearline games show the same collision lost the other way: one refused read of ours 3 to 6 s after the
+  presence lobby came up, party create in flight (`Rate limited during refresh - backing off`, a warning, counted,
+  the tick backs off 3 s). So 6 of the 16 boots had it. Reported, not checked: the next item removes our half (it
+  conflicts with that item's note about boot refusals; needs checking).
+  **What a refusal costs (read from the SDK's source, not seen on the server):** `LobbyHandler.CreateLobbyAsync`
+  throws after the lobby exists and nothing in `SessionManager.CreateAsync` leaves it, so the policy's retry makes
+  a second party lobby and the first stays on the server with this player in it: private, never queried, no
+  heartbeat, gone when the player disconnects or UGS ages it out. A join refused the same way leaves a seat, and
+  `StaleLobbyMembership` (B40) already removes that one. Not built: leaving the lobby a failed create left behind
+  (its id never reaches us; it would take a joined-lobbies read, 1 per 30 s).
   Totals for the 16 player boots read: 1 SDK re-read refused, 2 reads of ours refused, 4 party creates refused once.
 - **Third fix, for the reads of ours next to the SDK's (2026-12-01).** The pacer spaced our reads from each other
   and knew nothing of the SDK's. The SDK reads a lobby inside every session create and join (after it subscribes),
@@ -2230,7 +2257,8 @@ development build that opens Unity's error console over half the screen (Yash's 
   `EverySessionCreateAndJoinOfOurs_TellsTheReadPacer` (it scans the runtime source for an unmarked
   `CreateSessionAsync` / `JoinSessionByIdAsync`; `TheSessionCallGate_FindsAnUnmarkedCall` is its negative
   control). The tick's two lines have no test of their own. This does nothing for the SDK's two own reads
-  colliding (the item above), and nothing for the party creates refused at boot.
+  colliding (the item above). Reported, not checked: it does nothing for the party creates refused at boot (this
+  conflicts with the boot item above; needs checking).
 - **Hand test.** A development build (or the harness), four players started together: no red console for a lobby
   rate limit; if the collision happens the log has the one `[Lobby SDK] Rate-limited` warning and `net_logs.py show`
   counts it (`429s 1 (console 1)`). For the third fix: no `Rate limited during refresh - backing off` in the first
@@ -2407,7 +2435,8 @@ host three times in 20 minutes, each time about 3 s after the Bloomrush scene wa
 back to the menu, once on a Bloomrush replay). Each ended in `Bouncing to solo menu: Connection lost`.
 
 **Not this bug.** The `Received error message from Relay: not connected` lines in Caleb's and Gradi's 21-23 Oct
-joins are the joiner's side of B35 (the host refused the connection).
+joins are the joiner's side of B35 (the host refused the connection). The floods of that line on 23 Nov and 4 Dec
+are B60: a client this bug's freeze had already dropped.
 
 **Cause.**
 1. Unity Relay disconnects a player it has heard nothing from for about 10 s. Our UnityTransport pings the
@@ -2438,6 +2467,16 @@ menu load (`Docs/claude/SHADERS_AND_PERFORMANCE.md`, `/perf-hunt`) and why Bloom
 machine. If it shows "no freeze", the drop is a network fault and needs a different look.
 Tickets: T-20261025-482c (#1520, the retest) and T-20261024-0212 (#1495, Bloomrush's slow frames after the
 prism creation queue; it now also times the return to the menu).
+
+**Which freeze a drop names (2026-12-02).** `relayDrop` named the latest freeze in the last 30 s, so a 3.2 s one hid a
+21.1 s one that ended 15 s before the drop. It now names the longest that ended in those 30 s and after the previous
+recorded drop; reports within 5 s of a drop's first report are that same drop and repeat its answer
+(`FrameStallWatch.RecordRelayDrop`; `DescribeRecentStall` only reads). This changes which freeze is named, not whether
+Relay drops anyone. A Python model of the rule, replayed over 37 recorded drop reports, changes 3: one clearly better,
+two not confirmed (the logs hold no connection id). The longest freeze alone, without the previous-drop rule, named the
+wrong freeze in 2. **Limit:** it follows recorded drops, not connections, so after a reconnect with no drop recorded it
+can still name an older freeze. A freeze just before a drop can be recorded just after it (Netcode reports in
+EarlyUpdate, the watch records in Update), and then counts toward the next drop. `FrameStallWatchTests` not yet run.
 
 **The freeze, measured in Amoebius (2026-10-25).** Lever L14 in `Docs/PERFORMANCE_OPTIMIZATION.md` §3.3 has the
 numbers. After 90 s of Bloomrush on `Ys-bleeding-edge`, 26,680 laid prisms still wait for creation, each already a
@@ -3035,6 +3074,34 @@ few prisms are alive at the return, and B45's other half (the frame grows with t
 frame in a Maelstrom swap) is not exercised by this run. B45 and B36 stay open until a long match on two or more
 machines returns cleanly.
 
+### B45 in Cleave (2026-12-02): a 9.4 s frame in script Update on the editor host, not reproduced with AI alone
+
+**What happened.** Caleb's editor host (bleeding-edge `9df939b50c`, Release code) froze **9.4 s** in Cleave I4 at
+about 23:22 UTC on 2026-12-01, with Yash's editor as the guest. The record says `PlayerLoop 9499 ms;
+Update.ScriptRunBehaviourUpdate 9340 ms`. Lining the record's clock up with the console's (they differ by 14.87 s, the
+same on both stall marks), the frame began about 7.3 s after the ready gate passed, so about 3.3 s into the turn, not
+at the countdown's end. Earlier, during the same scene's load, the host spent **3.8 s** in
+`FixedUpdate.PhysicsFixedUpdate`. The guest froze in neither (no stall in its record), so both are host-side.
+
+**What a one-PC rerun showed** (2026-12-02, batchmode editor, `ModeSmokeLauncher`, Cleave I4, x1, 4 Legendary AI
+seats, offline host, `-nographics`, non-deep Profiler with a probe dumping every frame over 300 ms; records in
+`B:\CosmicShoreBuild\runs\cleave_freeze_1202\`): the match ran to a winner in 89 game seconds with **no frame over
+0.55 s** after the scene finished loading and no physics stall. The heaviest gameplay frame was the countdown's end,
+547 ms: the DOTween callback that runs `CleaveController.OnCountdownTimerEnded` (lances laid, 307 `Instantiate`,
+288 ms self) and the AI sword hand. `SwordfishSwordAutopilot.Update` costs 45-55 ms a frame across 4 AIs (its
+`QuerySphere` falls back to `PrismSpatialIndex.LinearScan` and its loop walks most of the arena), host only, every
+frame of the match. Neither explains 9 s.
+
+**So:** an AI-only host does not freeze. What the online test had and the rerun did not is two humans, one of them a
+remote vessel on the host. Not run: an online two-machine Cleave with the Profiler, which this PC cannot afford beside
+the editor (the first rerun with graphics ran out of commit memory on the scene load).
+
+**What the next freeze will say.** The stall mark could only name the player-loop phase. In the editor, every online
+session now also records each script's `Update()`, `FixedUpdate()`, `LateUpdate()`, `Start()` and trigger-callback
+markers (`StallFrameMarkers.IncludeScriptMarkers`, previously only the automatic multiplayer run), and tops the set up
+3 s after each scene opens (`StallFrameMarkers.Rescan`), so the next Cleave freeze on a tester's editor names its
+script. Built players are unchanged.
+
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 
 Run a of the table above. Timeline (UTC, 2026-11-30): all four players created their solo party at 19:43:21-35, three
@@ -3082,3 +3149,576 @@ values of the scene file (they match the scene, 26 Nov). Never seen between two 
 above log 0 such lines) or between the editor and an MPPM virtual player. Not known: which two in-scene objects,
 and why the editor's hash for them differs from the player's. It blocks only editor + exe testing, which is how a
 session checks a multiplayer change without two builds.
+
+## B53 - the host's `[Deferred OnSpawn]` timeout at every scene change (2026-12-03, fixed, not played)
+
+**Seen in:** `belac+yskha-20261201_224501` (2026-12-02; Caleb hosting in his editor, Yash the guest in his, both on
+`bleeding-edge` `9df939b50c`). The host logged 16 of these, each 10.0-10.9 s after a LoadInsights "Recording load"
+(a launch, a return to the menu, a Maelstrom hub launch), and none after the guest had left:
+`[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage associated with
+id (7), but the NetworkObject was not received within the timeout period 10 second(s).` (13 of them
+`NetworkVariableDeltaMessage`, 3 `NetworkTransformMessage`). Also seen on 2026-12-01.
+
+**Symptom:** a warning on the host once per scene change while a guest is in the party. Nothing visible breaks.
+
+**Root cause:** a guest owns its vessel and writes to it every network tick: the owner-write variables
+(`VesselController.n_Speed`, `n_Course`, `n_BlockRotation`, `InputStatus`, `R_VesselActionHandler`) and the
+owner-authoritative `ClientNetworkTransform`. At a scene change the host despawned every vessel at once
+(`SceneLoader.ClearPlayerVesselReferences`, first thing in `LoadSceneAsync`; the same in the Play Again reload,
+`MultiplayerMiniGameControllerBase.ExecuteSceneReloadReplay`). The guest kept writing until that despawn reached it,
+so what it sent in the last round trip reached a host that no longer had the object. Netcode cannot tell "already
+despawned" from "not spawned yet": it parks such messages as early arrivals (`DeferredMessageManager`) and, after
+`NetworkConfig.SpawnTimeout` (10 s), drops them with this warning. NGO 2.13.3's own source names the race
+(`NetworkVariableDeltaMessage.Handle`, "When a client-spawned NetworkObject is despawned by the owner client, the
+owner client will still get messages for deltas"). Only messages FROM a guest (the host never receives its own),
+only for objects the host had just despawned, and the warning's ids are low recycled ids: the guest's vessel.
+
+**Not B52.** B52's `[Deferred OnSpawn]` timeouts are on the GUEST, for host messages to in-scene objects whose soft
+synchronization failed (`NetworkPrefab hash was not found!`), and only with an editor host and a built guest. B53 is
+on the host, for the guest's own vessel, between two editors; no hash error is logged. Different direction and cause.
+
+**Fix (`SceneExitDespawn`, `Assets/_Scripts/Controller/Multiplayer/`):** the write is taken away before the object.
+At the scene exit the host first takes each guest-owned vessel back (`ChangeOwnership` to the server, the hand-over
+the leaver-to-AI path already uses), and despawns it only after twice the guest's round trip plus 0.2 s (0.3 s at
+least, 2 s at most; the transport's `GetCurrentRtt`). A write that lands in that window finds the object still
+spawned and owned by the server, and Netcode drops it there without a log (a variable write without permission is
+logged only at `LogLevel.Developer`; a transform update from a former owner is ignored). Vessels the host owns (its
+own, the AI's) have no remote writer and go at once, as before. `SceneLoader.LoadSceneAsync` awaits the despawn
+before the load, alongside the splash cover, the scene exit drain and the trail release it already waits for, so
+the wait adds at most what is left of it (measured as "Guest vessels' last writes landing before their despawn" in
+the load report). No wire change: no protocol bump.
+
+**What it does not cover:** a guest whose frame is frozen for longer than the wait at the very moment the hand-over
+reaches it sends its last writes after the frame ends, possibly after the despawn: one warning, as before. The other
+despawns of a guest-owned object outside a scene change (none were seen) still despawn at once.
+
+**Held by:** `SceneExitDespawnTests` (11): a guest-owned vessel is taken back and a host- or AI-owned one is not; the
+wait covers the last write in flight for round trips 0-0.85 s; its bounds; and both scene-exit despawns go through
+`SceneExitDespawn` (fails on the old source, negative control run 2026-12-03).
+
+**Hand test:** two machines (or two editors), host + guest, three launches and three returns to the menu, and one
+Play Again. Expect: the host's log has no `[Deferred OnSpawn]` line; the load report of each launch has the
+"Guest vessels' last writes landing" wait (about 0.3-1 s); the guest flies normally until the splash.
+## B54 - a read of ours in the same second as one of the SDK's own lobby reads (2026-12-03, fixed, not played; B31 family)
+
+**Seen in:** `belac+yskha-20261201_224501` (2026-12-02; Caleb hosting, Yash the guest, both on `bleeding-edge`
+`9df939b50c`). Host, +2070.9 s: `[HostConnectionService] Party session refresh rate-limited - backing off`, 10.4 s
+after the guest left (`clientLeft 1` at +2060.5 s); the host backed off and the next read went through. The guest's
+record also counts one (`rateLimited 1`). One each in 75 minutes; the B31 pacing otherwise held (922 and 605 reads).
+
+**Symptom:** one refused party read; the host backs off 3 s. Nothing visible, but each one is a read that did not
+happen, and four players make four times the reads.
+
+**Root cause:** `LobbyReadPacer` spaces every lobby GET of OURS and, since 2026-12-01, the read the SDK makes inside a
+session create or join. Two reads of the Sessions SDK (2.3.3) still went out beside it, on the same one-GET-a-second
+budget per player:
+1. `SessionManager.RegisterSession` schedules `session.RefreshAsync()` **2 s after** every create or join returns.
+   The pacer released the slot 1.05 s after the call, so a read of ours from 1.05 s to 3 s after it shared that
+   second.
+2. A pushed change whose version is not the next one makes the SDK read the lobby before it applies the change
+   (`LobbyChannel`), at any time, for every session we hold.
+
+The host made no create or join near +2070.9 s, so its 429 was case 2: the guest was re-hosting then (its own Relay
+host came up at +2070.6 s, `party HostingParty->InParty` at +2071.9 s) and republished its presence, which reached the
+host as pushes to the presence lobby. Which SDK read it was is not in the log (the reads are on a verbose channel); a
+refused read's warning now names how long ago the SDK last did something that reads a lobby.
+
+**Fix:**
+- a create or join that returns a session reserves the read slot for the SDK's refresh 2 s later
+  (`SDK_REFRESH_AFTER_CALL_SECONDS`): our next read goes no sooner than 3.05 s after the call (a refused call
+  registers nothing, so it keeps 1.05 s);
+- every `ISession.Changed` of the presence lobby (`PresencePushChannel`) and the party session
+  (`PartySessionService`) claims the slot (`LobbyReadPacer.NoteSdkSessionChanged`): the SDK's re-read ends in
+  `Changed`, and a read of ours waits a second after it. `Changed` is raised from the SDK's continuation, so it only
+  sets a flag; the main thread claims it the next time it asks for a turn;
+- both rate-limit warnings of the refresh say `(last SDK lobby activity N.Ns ago)`.
+
+**Cost:** the first read after a create or join waits up to 3.05 s instead of 1.05 s (the joined-party write a guest
+makes right after its join, which reads first, included). A read right after a push waits up to 1.05 s.
+
+**Held by** `PartyRefreshRecoveryTests`: `ReadPacer_NoReadOfOursSharesTheSdksRefreshTwoSecondsAfterAJoin`,
+`ReadPacer_ASessionChangeClaimsTheReadSlot_FromAnyThread`, `EverySessionWeRead_TellsThePacerWhenItChanges` (a source
+gate on both services), and the two pacer tests updated for the reservation. Run under Unity's Mono through a
+reflection runner (12 pass); with both fixes switched off, four fail (negative control, 2026-12-03).
+
+**Hand test:** START_HERE §5.2 row 8 (idle 5 min in the menu, two players), then a guest leaves and re-hosts and joins
+again. Expect `429s 0` on both in `net_logs.py show`; if one appears, its warning names the SDK activity next to it.
+
+## B55 - a Rejoin pressed during the boot's session create ends as a host listed in the other party (2026-12-03)
+
+Seen once, in a three-PC editor test on `bleeding-edge` (Yash, Caleb, Will; 2 Dec 20:47-21:10 UTC, 3 Dec in India).
+After Yash stopped Play and pressed Play and Rejoin, his screen said he was a host with Caleb under him, and Caleb's
+said Caleb hosted a party of three. All three logs are on the Bug Ledger (`bugledger/belac`, `bugledger/will`) and in
+Yash's `Logs/NetSessions`; the `Party`, `NetworkFlow` and `Boot` channels were off on all three.
+
+Timeline (UTC), from the three logs merged:
+- 20:55:01 Yash's Play stops. Caleb's host hands his seat to the AI. The match moves on to another game.
+- 20:55:28 Yash presses Play. 20:55:38 `party InPresenceLobby->HostingParty`: the boot's session create starts.
+  20:55:43.6 the boot's Relay host is up; the create has not returned yet.
+- **20:55:44.1 Rejoin pressed** (the menu loads before the Relay host since B36). The join asks for
+  `HostingParty -> JoiningParty`, the state machine answers `Illegal transition`, and the join carries on.
+- 20:55:46.8 the joining client starts toward Caleb's session. 20:55:47.2 a second Relay create starts.
+  20:55:49.4 Yash's NetworkManager is a host again. 20:55:50.0 Caleb's host marks `rejoinRefused`.
+- 20:55:52 `StartAsync: NetworkManager is already connected`, `Illegal transition: InParty -> InParty`. No `bounce`,
+  no toast. The Rejoin "succeeded".
+- 20:56:51 Will's next join to Caleb answers "already a member" (B40's shape), and works on the retry at 20:57:19.
+- 20:57:13 Yash logs `NetworkManager was started outside of the session` and rehosts; 20:57:35 Caleb rehosts;
+  from 20:57:51 the three screens agree.
+
+**Root cause, three parts, each needed:**
+1. **The join ignored its refusal.** `AcceptInviteAsync`, `JoinPartyDirectAsync` and `JoinAsSpectatorAsync` called
+   `TryTransition(JoiningParty)` and did not read the answer. A join pressed while this machine's own session was
+   still being created left the half-made session and joined the other one anyway.
+2. **The create did not know a join was running.** `EnsurePartySessionAsync` finished after the join and wrote the
+   host flag, a roster of one and `InParty` over the join's; the boot's Relay retry called it once more on top.
+3. **"Connected" and "ready" were satisfied by this machine's own host.** `WaitForClientConnectionAsync` accepted
+   `IsConnectedClient`, which is also true for a host, and `WaitForClientReadyAsync` accepts any local vessel, the
+   pilot's own menu vessel included. So the flow reported success and nobody left the other party's session: the
+   pilot stayed in its member list.
+
+**Fix (2026-12-03, direction B of the diagnosis; Yash's go-ahead).**
+- `PartyJoinTurns` (new, owned by `PartyStateMachine.Turns`) holds whose turn the party layer is: a join, this
+  machine's own session create, or nobody. `PartyJoinGate` (new) holds the decisions as pure functions.
+- **A join is binding.** Each of the three joins starts with `Turns.BeginJoinOrThrow`: refused while a create runs,
+  while another join runs, or from a state the table does not let reach `JoiningParty`. It throws
+  `PartyJoinRefusedException` before any session is left or joined, and marks
+  `refused <flow>: party layer <State>, own session still being created`.
+- **The pre-flight asks first.** `PartyInviteController.PartyLayerBusyToast` runs after the existing pre-flight and
+  before any teardown in Accept, Join, Spectate and Rejoin. A busy party layer costs the authored `joinFailedToast`
+  and nothing else: nothing is shut down, the invite is not declined, and the remembered match is not forgotten, so
+  Home offers the Rejoin again a few seconds later.
+- **A create stands down for a join.** `EnsurePartySessionAsync` returns at its entry and again when it gets its turn
+  if a join is in flight (`createStoodDown`), and after the create it claims the host flag and the roster only if no
+  join began meanwhile. The failed join's own recovery recreates the solo session, as before.
+- **A join lands only as a real client.** `WaitForClientConnectionAsync` returns false when the NetworkManager is a
+  server. `PartyInviteController.LandedAsClientOf` asks after the connection wait and again after the ready wait:
+  a connected client, not a server, holding the session it asked for. A no marks `joinNotLanded` and bounces with
+  `joinFailedToast`; the bounce leaves the session held and returns the pilot to a solo party.
+- **Three starts that worked only because the refusal was ignored are now legal**, so they keep working:
+  `Inviting -> JoiningParty` (a join made while an invite of ours is out), `Reconnecting -> JoiningParty`, and
+  `HostingParty -> JoiningParty` when no create is running (our own create failed, the manual retry is on screen,
+  and the pilot accepts an invite instead). `InPresenceLobby -> JoiningParty` stays illegal.
+
+**Checked and left alone:** rematch and Maelstrom rounds use no party join; `MultiplayerAutoPilot` retries a
+refused join attempt. The Amoebius copy of the party layer (`Port/`) is not changed.
+
+**What a pilot sees that they did not before.** A join or Rejoin pressed while their own session is still being
+created shows the failed-join toast instead of going on. An invite with no session id, which used to end in a quiet
+solo host and a "completed" log line, now bounces with the toast.
+
+**Not covered.** If the session this machine holds after a join is not the one it asked for, the bounce leaves the
+session held; the asked-for session's reference is gone, so a membership there would wait for B40's stale-membership
+clear. With the turns in place no path is known to reach that state. Will's "already a member" at 20:56:51 is B40
+again, from the same test; it is not changed here.
+
+Held by: `PartyJoinGateTests` (36 cases). Outside Unity, against a Roslyn build of this commit: 28 of the 28 pure
+cases pass. The 8 that drive a real `PartyStateMachine` need the editor and have not run. Marks to read in the next
+test: `refused <flow>: party layer ...`, `createStoodDown`, `joinNotLanded`; a good run has no `Illegal transition`
+line. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "B55". Stays 🟡 until that two-PC run.
+
+## B40 again - the first party join after a stale membership still went red (2026-12-03, fixed, not played)
+
+**Seen in.** `net_logs.py show` of `yskha+gradi-20261202_225332` (Garrett's join into Yash's party, +1984.7 s) and
+`belac+yskha+will-20261202_195146` (Will's join into Caleb's party, +3905.2 s). Bug Ledger E-9a3e719250, E-cb21d2ebc1,
+E-d75fe6a25e.
+
+**What happened, the same both times.** Press 1: `InParty->JoiningParty`; the join was refused "already a member";
+`Still listed in ... leaving it and joining again`; the rejoin, about 3 s later, was refused "already a member" again;
+`[HostConnectionService] JoinPartyDirect error` and `[PartyInviteController] direct-join ... failed` (red); back to a
+solo host. Press 2, about 20 s later: refused, cleared, joined. So the first clear did not take before its rejoin, and
+the failure path left the membership in place: the second try's catch skipped "already a member" on purpose.
+
+**Where the memberships came from.** Will had left Caleb's party 44 s before (`InParty->HostingParty` at 3860.9 s);
+his next join into it was refused, so that leave had not removed him from the lobby. `PartySessionService.LeaveAsync`
+logs a failed leave only on the Party channel, which was off, so the cause of the failure is not in the log. Garrett's
+was from before his Play (Yash's session had run since 22:53); the earlier Play is not in the logs.
+
+**Why the first clear did not take is not proven.** The removal logs only on the Party channel. Two shapes fit: the
+removal itself did not go through, or the rejoin's first attempt joined the lobby and failed later in the SDK's setup
+(the join starts while this machine's own host is still stopping: `NetworkManagerSession.StopAsync: Called after
+dispose`), and the policy's Conflict retry was then refused "already a member". The fix covers both.
+
+**Fix (2026-12-03, `claude/b40-first-join-clean`).**
+- `StaleLobbyMembership.JoinAsync`: on "already a member", clear and rejoin up to `MaxClears` (2) times; a clear after
+  the first waits `SettleMs` (1.5 s, unscaled) first. A refusal that outlives both clears, on a party join
+  (`leaveOnFailure`), removes us before it is thrown, so the next press starts clean. Each clear is marked
+  `staleMembership <tag>: clear n/2, removed=<bool>` in the test log, and a final refusal
+  `staleMembership <tag>: still listed after 2 clears, removed=<bool>`, so the next test shows which step did not take
+  with every channel off.
+- `UgsRequestPolicy`: "already a member" stays a Conflict for every reader of the class, but the policy no longer
+  spends its one Conflict retry on it (`IsAlreadyLobbyMember`): no wait cures it, and `StaleLobbyMembership` retries it
+  after the removal. A join round now costs one join request, not two.
+- `PartySessionService.LeaveAsync`: a client whose leave fails removes itself from that lobby (one request, only on a
+  failed leave) and marks `staleMembership PartySessionService: client leave failed, removed=<bool>`.
+- The red errors in `HostConnectionService.LogJoinFailure` and `PartyInviteController` are unchanged: they now fire
+  only when a join fails after both clears, which is a real failure.
+
+**Rate limits.** At worst a press makes three join requests and three removals in about 5 s, where it made four joins
+and one removal before; a refused (429) request is backed off by the policy as before.
+
+**Held by.** `PartyRecoveryTests` `StaleJoin_*` (5 cases; the 2026-12-02 shape,
+`StaleJoin_StillListedAfterTheFirstClear_ClearsAgainAfterASettle_AndJoins`, threw before the fix) and
+`UgsRequestPolicyTests.Execute_AlreadyAMember_IsNotRetried` (2 calls before the fix). Not run in Unity. Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` "B40 again". Marks to read: `staleMembership`; a good run has no
+`JoinPartyDirect error ... already a member`.
+
+## B56 - one pilot's game floods UGS with player-record saves, and their presence row goes stale (2026-12-04, fixed, not played)
+
+**Seen in.** `net_logs.py show` of `yskha+belac+gradi+shombith-20261203_235353` (Dragun: 2,754 refused requests, 336
+`UpdateLocalPlayerProperties failed ... request_rate_limited`, 821 errors) and `shombith-20261204_002244` (2,701
+refused, 456 refused saves bursting at +500-520 s). Another of Dragun's logs in the same test: 6,894 refused. Every
+other player of those tests: 0-4.
+
+**Symptom.** In a four-player try, Dragun's row on the others' Online lists read "PARTY FULL" with no JOIN while Dragun
+was in nobody's party, and was missing from the party tree; Dragun's own joins into Caleb's party were approved and then
+bounced "Couldn't join" about 30 s later.
+
+**Root cause.** `PlayerDataService.OnProfileChanged` fires on every crystal picked up and every spend.
+`HostConnectionService.HandleProfileChanged` answered each one with two UGS saves: a republish of name and avatar to the
+presence lobby, and `PartySessionService.UpdateLocalPlayerPropertiesAsync` to the party session. Neither checked whether
+anything had changed. A crystal-heavy minute is hundreds of saves; UGS refused them (429), the 10/min retry budget was
+spent, and the presence state writes that carry `partyCount` and the party session id had no budget left, so the
+others kept reading an old value. The flood fell in the same seconds as Dragun's long freezes (15-16 s), after which the
+Relay dropped.
+
+**Fix (2026-12-04, `claude/party-save-flood`).**
+- `IdentitySaveCoalescer` (new, `Controller/Party/Services/`): the party player record is saved only when the name,
+  avatar or session differs from the last save that landed; one save at a time, with requests made meanwhile merged so
+  only the latest follows; a refused save of the same values waits `RetryAfterFailure` (15 s) before a profile change
+  may try it again. A rename is never held back.
+- `HostConnectionService.HandleProfileChanged`: the presence republish runs only when `IdentityDiffersFromLobby` (the
+  check the post-join path already used); the per-tick reconciler stays the fallback.
+
+**Not yet explained.** Whether Dragun's "never became ready within budget" joins were caused by this flood or by the
+freezes: the Party and NetworkFlow channels were off on that machine. The next four-player test with those channels on
+answers it.
+
+**Held by.** `IdentitySaveCoalescerTests` (5 cases; `ACrystalBurst_WithTheSameIdentity_SavesOnce` sent 300 saves before
+the fix). Not run in Unity. Hand test: `Docs/UNITY_VERIFICATION_CHECKLIST.md` "B56". Read in the next test: `429s` near
+0 on every player, and no `UpdateLocalPlayerProperties failed` burst.
+
+## B57 - a joiner's party tree misses every member but the host for 17-20 s (2026-12-07, fixed, awaiting its retest)
+
+**Seen in.** `net_logs.py show` of `yskha+belac+owner+gradi-20261205_194756`, with the roster marks (#2584). Soncub
+joined Caleb's party at 439.5 s with `partyAdd Soncub (you)` and `partyAdd RedshirtBrownpants`; `partyAdd Lion` came at
+459.3 s. Kyoki joined at 488.3 s; Lion and Soncub came at 505.8 s. In the later party Soncub missed Lion for 17.0 s and
+Lion missed Soncub for 19.5 s. The members already there saw each joiner within 0-5 s, often before the joiner's own
+`JoiningParty->InParty`.
+
+**Root cause.** `HostConnectionService.JoinPartyDirectAsync` seeds `PartyMembers` with the local player and the pilot
+clicked, "SyncFromSession fills in the rest of that party ... on the next refresh tick". The party session raises no
+`PlayerJoined` for players who were in it before us, so the next fill is the safety poll, 20 s
+(`LobbyRefreshScheduler.SAFETY_POLL_SECONDS`).
+
+**Fix (2026-12-07, `claude/b57-joiner-tree`).** `PartyMemberService.SeedFromJoinedSession` seeds the local player and
+then syncs the roster from the joined session's own player list, the snapshot `JoinByIdAsync` already holds: no extra
+GET, and it runs inside the join, so the lobby mutex and the `IsTransitioning` guard of the push path do not apply.
+`AcceptInviteAsync` and `JoinPartyDirectAsync` both call it in place of seeding two rows by hand. If the snapshot
+does not hold the pilot we joined through it is short: that pilot is seeded as before and the next safety poll comes
+5 s after the join (`FOLLOW_UP_POLL_AFTER_JOIN_SECONDS`) instead of a whole interval later. A spectator join and a
+host's own create seat only the local player, as before. There is no separate rejoin path in the party layer: a
+rejoin goes through one of these two joins.
+
+**Held by.** `PartyJoinRosterSeedTests` (6): a four-player snapshot seats four members at the join; the roster of the
+party we left is replaced; a spectator is not seated; a short or missing snapshot still seats the pilot clicked and
+reports it; both join paths call the one seam. Not compiled in Unity and not run in the Test Runner yet.
+
+**Hand test.** Two PCs in a party, a third joins. In `net_logs.py show`, the joiner's `partyAdd` marks for every
+member come within 2 s of its `party JoiningParty->InParty`.
+
+## B58 - a bounced member advertises the dead party until it re-hosts (2026-12-07, fixed, awaiting its retest)
+
+**Seen in.** The same test. Caleb's Play ended at about 2328 s and the other three were bounced "Host disconnected" at
+2329.6-2330.9 s. Their rows still read "4/4 ours" on each other's lists until 2348.8-2351.3 s. Kyoki pressed Join on
+Soncub at 2348.7 s and was refused "Soncub's party is full."; Soncub's row turned "1/4" on Kyoki's list 0.2 s later.
+Soncub's re-host took 17 s (bounce 2329.6 s, `InParty` 2347.0 s).
+
+**Cause.** The bounce publishes nothing; the presence row changes only when the new solo party is up and
+`PublishPartyStateIfChangedAsync` runs. The Join pre-flight (`JoinTargetValidator`) then reads the stale count.
+
+**Fix (2026-12-07, `claude/b58-bounce-publish-6cd7bf`; not compiled in Unity, not played).**
+- `DroppedPartySession` (new, `Controller/Party/Services/`) records the session a bounce just left.
+  `PartyInviteController.AdvertiseSoloNow` sets it and fires the usual presence publish
+  (`PublishPresenceImmediateAsync`: the lobby mutex, `LobbyPropertyWriter.SaveAsync`, `UgsRequestPolicy`) before the
+  recovery starts, from both routes where our party ends under us: `HandleHostLossAsync` ("Host disconnected") and
+  `RecoverFromSessionGoneAsync` (the session reaped server-side).
+- At that moment the roster still holds 4 and the session reference is still the dead one, so the publish reads both
+  through the record: `PublishPartyStateIfChangedAsync` takes its count from `AdvertisedCount` (1) and
+  `ResolvePublishedPartySessionId` returns `Advertised` (empty). The row stays so while the recovery holds no session,
+  and follows the new solo session as soon as it exists. One extra presence write per bounce, change-gated.
+- The Join pre-flight: for 60 s after the bounce, a row that still shows that session as full answers
+  "<name>'s party is no longer available." (`SessionChanged`), never "full". A row with a free seat is not touched,
+  so a member whose own link dropped can still Join or Rejoin the party it left.
+- A failed-join bounce is not changed: the session held there is the target's, not ours.
+
+**Not covered.** A pilot who was NOT in the dropped party still sees the old row until the bounced member's write
+reaches them (the write plus one presence push or poll, about 1-3 s), and is told "full" in that gap.
+
+**Held by.** `JoinTargetValidatorTests`, nine `B58_` tests: the row is 1 and no session at the bounce and while no
+session is held, the new session is advertised, a same-session rejoin is advertised after the recovery, the stale full
+row says ended, a full party we did not see end still says full, a party with a seat stays joinable.
+
+**Hand test.** Four in a party; the host stops Play. A Join on any other member within 30 s seats or says the party
+ended, never "full". In `net_logs.py show`, each bounced member's `onlineRow <name> 1/4` comes within about 3 s of its
+`bounce Host disconnected`.
+
+## B59 - Netcode RPC permission errors on a guest's vessel at a scene exit (2026-12-07, fixed, not played)
+
+**Seen in:** `yskha+belac+owner+gradi-20261205_194756`, Kyoki hosting Lion and Soncub.
+`[Netcode] [Handle][Stoat(Clone)][NetworkBehaviourId:3] Rpc message received from a client without permission to perform
+this operation!. Dropping RPC message` four times at 5397.1-5397.2 s and ten times at 5509.5-5509.6 s.
+
+**Symptom:** a burst of errors on the host at a scene change while a guest is in the party. Nothing visible breaks.
+
+**Root cause:** not the leaver. Both bursts are at a scene exit on the host: the launch of Slingshot (load recorded
+at 5396.8 s) and the return to the menu (5509.3 s). The guest that left (`clientLeft 2`, 5396.7 s) only happened to go
+0.1 s before the first one; at the second, nobody left. Behaviour 3 on a vessel is `R_VesselActionHandler` (after
+`NetworkRigidbody`, `ClientNetworkTransform` and `VesselController`, in the prefab's component order, which is how
+Netcode numbers them). Its `SendButtonPressed_ServerRpc` / `SendButtonReleased_ServerRpc` were owner-only by Netcode's
+check, and a pilot's vessel sends them every few frames (idle and gesture presses included). B53's fix
+(`SceneExitDespawn`, 2026-12-03) takes each guest-owned vessel back for the server at the scene exit and despawns it
+0.3-2 s later. The presses the guest had already sent arrive in that window at a host that now owns the ship; Netcode
+checks an owner-only RPC against the owner at arrival (`RpcMessages.Handle`), drops it and logs an error for each.
+B53's entry said writes in that window drop silently: true for variables and transforms, not for RPCs. The ship here
+was Lion's Stoat both times (despawned on Lion's machine 1.5 s after the others at the launch, its hand-over wait).
+Any vessel does it; Lion flew a Stoat.
+
+**Fix:** the vessel's owner-only ServerRpcs keep the rule and lose Netcode's check. `SendButtonPressed_ServerRpc`,
+`SendButtonReleased_ServerRpc`, `AutopilotAction_ServerRpc` (`R_VesselActionHandler`) and `SetPose_ServerRpc`
+(`VesselController`) are `[ServerRpc(RequireOwnership = false)]`, take `ServerRpcParams`, and begin with
+`if (!OwnerOnlyRpc.Accept(this, rpc)) return;` (`Assets/_Scripts/Controller/Multiplayer/OwnerOnlyRpc.cs`): a call from
+anyone but the current owner never runs, as before, and is dropped without a log. Senders still check `IsOwner`.
+The three action RPCs gained a parameter, which changes their Netcode method ids: `ProtocolVersion` 43 -> 45. No
+vessel's abilities change.
+
+**What it does not cover:** the same shape on rarer owner-only vessel RPCs (`VesselRearmOnPrismDestruction.PublishAmmo`,
+`ScarabJukeController.NotifyJukeFired`), which would log one error if sent in that window; none was seen. Amoebius's
+copy of the handler (`Port/`) is unchanged.
+
+**Held by:** `OwnerOnlyRpcTests` (8): the owner's call runs, a call after the hand-over and another player's call are
+dropped; each of the four RPCs has Netcode's check off and `OwnerOnlyRpc.Accept` as its first statement, and the
+action handler has no bare `[ServerRpc]` (the regex checks fail on the old source, run outside Unity 2026-12-07).
+
+**Hand test:** host + guest on a Stoat (two editors or machines), the guest keeps steering and pressing through three
+launches and three returns to the menu; then three players, one leaves in the lobby as the host launches. Expect: no
+`Rpc message received from a client without permission` on the host, and no `[Deferred OnSpawn]` either (B53).
+
+## B60 - a dropped client waits out 10 s of Relay "not connected" errors (2026-12-08, fixed, not played)
+
+**Seen in.** Bug Ledger `E-5fa838820d` ("Received error message from Relay: not connected.", 835 sightings on
+Shombith's ledger, last 2026-12-05). Two test logs hold almost all of them: `gradi` 2026-11-23 17:11 (a spectator in
+Regatta, 811 lines) and `shombith` 2026-12-04 00:03 (a guest in the menu, 803 lines); `shombith` 2026-12-04 00:22 has 31.
+Read with the other four signatures of the task (`E-0a098d80df` "Relay allocation is invalid", `E-e5ff2abb8c`
+"Transport failure! Relay allocation needs to be recreated", `E-e0844806c9` "allocation ID not found",
+`E-625609559e` "Client is shutting down due to network transport failure").
+
+**Symptom.** The same order each time: one frame of 15-16 s on the client, then the error about 80 times a second
+for 10 s, then `Bouncing to solo menu: Host disconnected`. For those 10 s the party looks alive and is not.
+
+**Root cause.** The freeze is B36: nothing is sent during a frozen frame, so the host's transport times the client out
+(`m_DisconnectTimeoutMS` 10000) and Relay unlinks the two. The client is not told. Its own allocation is still
+valid, so its Relay status stays `Established` and Netcode raises nothing; it keeps sending, Relay answers each packet
+with error 5, and Unity Transport 2.7.4 only logs that answer (`RelayMessageError.LogError`). The client learns it is
+out when its own 10 s disconnect timeout runs down.
+
+**The other four signatures are the same event seen from the dropped side.** 30 test logs hold a transport failure,
+with 38 `relayDrop` marks between them: 30 name a freeze of 10 s or more just before (several are an editor paused for
+minutes), 4 name a shorter one (3.2-8.1 s), and 4 name none in the 30 s before (Garrett 12 Nov, the owner's boot of
+30 Nov with "server didn't answer any BIND message", two of Yash's on 20 Nov). Those 8 are not explained here. The
+game already recovers every one (`OnTransportFailure`, B10). None is logged after a deliberate leave or a Play exit,
+so nothing is silenced.
+
+**Fix.** `RelayNotConnectedWatch` (`Assets/_Scripts/Utility/`) counts the exact error line; three inside 2 s report a
+drop once (later errors are that same drop until 5 s pass without one). `MultiplayerSetup.Update` acts on it only on a
+connected client that is not the server: one warning, a `relayDrop` mark ending "client, Relay answered 'not
+connected'", and `HandleHostLossAsync("Connection lost")`, the recovery the timeout reached anyway. A host ignores it:
+it gets the same answer for a guest that has just left. The errors are not filtered; a drop now logs a handful, not 800.
+Nothing crosses the wire differently: `ProtocolVersion` is unchanged.
+
+**What it does not cover.** The freeze. The four 4 Dec freezes (15.1-16.5 s, Menu_Main, Shombith's machine) were all
+`EarlyUpdate.ExecuteMainThreadJobs`, the step where the engine integrates async instantiates, beside
+`EnvironmentPrismPool`'s "Async clone batch (2048 prisms) not integrated" warning: a lead for B45, not proven. Garrett's
+23 Nov freeze was `Update.ScriptRunBehaviourUpdate` 15.8 s in Regatta. A pause shorter than the host's 10 s timeout
+still drops nobody. A keep-alive from another thread is not possible without changing Unity Transport (the allocation
+is bound to the transport's own socket).
+
+**Held by:** `RelayNotConnectedWatchTests` (10): the exact line and type, the line against the package's own source
+(fails if a transport update rewords it), a flood reports once, scattered errors report nothing, a later drop reports
+again, a new Play forgets an old one, only a connected client leaves. 9 of the 10 ran outside Unity on 2026-12-08
+(the package-source one needs the editor); no negative control was run.
+
+**Hand test:** two machines (or editor + MPPM Player 2), the guest in the host's party. Freeze the guest for 15-20 s
+(pause its editor, or hold its window's title bar in a build). Expect on the guest: a few `not connected` errors, the
+warning `Relay answers 'not connected'`, and the bounce to its own menu within about a second of the freeze ending,
+not 10 s later; its log has a `relayDrop` mark ending `client, Relay answered 'not connected'`. Then a guest leaves a
+three-player party normally: the host stays in its party (no bounce on the host).
+## B61 - Play stopped while a party session was being created (2026-12-08, fixed, not played)
+
+**Seen in:** Bug Ledger E-81100c14a5 (`SessionException: Cannot start when Singleton is not set.`; five machines, 14
+sightings from 18 Oct to 5 Dec, every one logged in edit mode), E-56cc81fb44 (`There is no allocation`, edit mode,
+3 Dec) and E-cd8ad9dbfe on Yash's machine (edit mode, 5 Dec, 14 s before a "Singleton" one). None is in a net test
+record: a record ends when Play stops, and these come after it.
+
+**Symptom:** a red exception in the console after pressing Stop. Nothing in the game is affected.
+
+**Root cause:** a party session create takes seconds (Relay allocation, lobby, events subscription, NetworkManager
+start). It is started at boot, after every bounce and after every leave, and three of its callers do not await it
+(`.Forget()`). When Play stops while one runs, UniTask's editor loop still resumes it: Wire has closed the events
+connection and the NetworkManager is destroyed, so the SDK throws, the policy retries once (it reads "NetworkManager
+not initialised" as a host still shutting down) and the second failure reaches the console with nobody to catch it.
+B38's shape (a flow that runs on after Play), in the one flow B38 did not cover.
+
+**Fix:** `EnsurePartySessionAsync` runs the create through `PartySessionCreateGuard.RunAsync`
+(`Controller/Party/Services/`): no create starts once Play has stopped, a failure after the stop is dropped (one
+verbose `Party` line), and a session made after the stop is not claimed (no host flag, no `InParty`). A failure while
+Play runs is thrown as before. A built player never stops Play, so nothing changes there.
+
+**What it does not cover:** the policy's own retry inside `CreateAsync` still makes one more attempt in edit mode
+before the guard sees the failure. A session created after the stop stays in the lobby until the next Play's start
+drops it (B33's reset).
+
+**Held by:** `PartySessionCreateGuardTests` (6): a failure after the stop is dropped, a failure during Play is thrown
+(negative control), a session made after the stop is not claimed, no create starts after the stop.
+
+**Hand test:** press Play and press Stop while the menu is still coming up (before the vessel appears), ten times.
+Expect: no `SessionException` in the console after any Stop.
+
+## B62 - the Lobby SDK's own event errors, and a lost events subscription that was never retried (2026-12-08, fixed, not played)
+
+**Seen in:** `yskha+belac+owner+gradi-20261205_194756`, Yash at 2394.9 s: `[Multiplayer]: LobbyServiceException: lobby
+not found` 0.1 s after `Left party session` (E-0a427c50aa). E-cd8ad9dbfe (`Subscription to lobby events was lost
+while it was busy trying to subscribe`; Garrett four times in Play up to 3 Nov) and E-dc45515190 (`Failed to connect
+to lobby events ... Error Code[23006]`; Yash 1 Dec, Shombith twice on 3-4 Dec) are in no test record's kept lines.
+
+**Symptom:** red errors with the SDK's `[Multiplayer]:` tag. For "lost while busy" in Play, a create or join that
+failed once and was not tried again.
+
+**Root cause:** three logs the SDK writes itself.
+- *lobby not found*: a change event was queued when we left a party; the SDK re-reads the lobby for it
+  (`LobbyChannel`), the lobby is gone (we left it, or its host deleted it), and the SDK logs the exception from its
+  event task. Nothing of ours awaits that task. A lobby that vanishes under us is found by our own next read.
+- *lost while busy* and *failed to connect*: the SDK logs the line and then throws the same failure to the create or
+  join (`LobbyHandler.SubscribeToLobbyEventsAsync`). The thrown copy is ours to handle. "Failed to connect" (23006)
+  was already Transient. "Lost while busy" was not: as an unconverted `LobbyServiceException` neither its reason nor
+  its words were known to `UgsRequestPolicy.Classify`, so it was Fatal and the create or join was not retried.
+
+**Fix:** `UgsRequestPolicy.Classify` reads both subscription reasons (and the "lost or dropped while attempting to
+subscribe" words) as Transient. `BenignLobbyLogFilter` shows the SDK's own copies as one warning line each, with the
+SDK's words kept, and the SDK's re-read of a gone lobby as one warning line (`IsSdkLobbyRereadLobbyGone`: the
+not-found words and the SDK's `LobbyChannel` frame; a 404 on a read of ours has no such frame and is unchanged).
+The filter exists in the editor and development builds only, as before.
+
+**What it does not cover:** why a Wire connection drops (network, or the 429 floods of B56 on Shombith's machine on
+3-4 Dec; not established). The same event task also logged `ArgumentException: An item with the same key has already
+been added. Key: 9` from `LobbyChannel.HandleLobbyChanges` 0.4 s earlier in that test: the SDK's own queue, not
+filtered, not in the ledger list this fix worked from.
+
+**Held by:** `UgsRequestPolicyTests`: `Classify_LobbyEventsSubscriptionFailure_IsTransient` (2),
+`SdkLobbyRereadLobbyGone_MatchesOnlyTheSdkEventReadOfAGoneLobby`, `LobbyLogFilter_TurnsTheSdkRereadOfAGoneLobbyIntoOneWarning`,
+`LobbyLogFilter_TurnsTheSdkEventsSubscribeErrorIntoOneWarning` (2), and `LobbyLogFilter_LeavesEveryOtherErrorAsItWas`
+(a 404 of ours stays an error).
+
+**Hand test:** three players party up, play one game, and each leaves the party from the menu in turn; repeat three
+times. Expect: no red `[Multiplayer]: ... lobby not found`; at most a `[Lobby SDK]` warning line.
+
+## B63 - an invite pressed while the party session is being replaced fails with two errors and no word (2026-12-08, fixed, not played)
+
+**Seen in:** `belac+yskha-20261203_195237`, Yash: joined Caleb's party at 102.7 s, the session ended at 112.0 s
+(`NetworkManagerSession.StopAsync: Called after dispose`), invite pressed at 115.7 s: `[INVITE-SEND] ABORT - party
+session creation failed; cannot send invite.` and `[INVITE-SEND] ERROR: Party session unavailable.` (E-b61b021245,
+E-30eeaa1351). The `Party` channel was off in that record, so which stand-down inside `EnsurePartySessionAsync`
+answered is not recorded.
+
+**Symptom:** the invite row flips back and nothing is said; two errors in the console.
+
+**Root cause:** for the seconds between a party ending and the solo session coming up, there is no session to name
+in an invite. `SendInviteAsync` asks `EnsurePartySessionAsync` for one, which stands down when a recovery or a join
+owns the party layer (B55's turns) and returns with none. No create failed; the session arrives by itself. The same
+shape as B37 (no presence lobby yet), which already warns and tells the player.
+
+**Fix:** that state throws `PartySessionNotReadyException`, warned once with the party state in the line; the
+invite's catch no longer logs it as an error. `FriendsListPanel` shows its authored `serviceNotReadyLine` when there
+is no party session (`HostConnectionService.HasPartySession`), as it does for no presence lobby. A create that
+really fails still throws its own exception and is still an error.
+
+**What it does not cover:** the invite is not queued and sent when the session arrives; the pilot presses again.
+
+**Held by:** `PartySessionCreateGuardTests.NoPartySessionYet_IsItsOwnException_SoTheInviteWarnsAndTheUiStillResets`
+(the type and its message). The path through the panel is by hand.
+
+**Hand test:** two players; the guest joins, the host leaves the party, and the guest presses Invite on a friend
+within 3 s of the bounce. Expect: the "not ready" toast, one `[INVITE-SEND] ABORT - no party session yet` warning, no
+error; a second press a few seconds later sends the invite.
+
+## B64 - a crystal respawn RPC while the host's NetworkManager restarts (2026-12-08, fixed, not played)
+
+**Seen in:** `yskha+belac+gradi+shombith-20261203_235353`, Caleb hosting: `bounce party session gone server-side`
+at 238.8 s, `party InParty->HostingParty` at 241.4 s, `Rpc methods can only be invoked after starting the
+NetworkManager!` at 241.8 s (E-b616bf230d), the menu reloaded at 246.2 s.
+
+**Root cause:** the recovery shuts the NetworkManager down before it reloads the menu. For those seconds the menu's
+lava lamp still flies, and a vessel that takes a crystal calls `NetworkCrystalManager.RespawnCrystal`, which sent a
+ServerRpc with no session. `ExplodeCrystal` and `ReportRingThreaded` already checked `IsSpawned`; `RespawnCrystal`
+and `RelocateCrystal` did not.
+
+**Fix:** both return when the manager is not spawned. The crystal stays where it is until the scene reloads. No RPC
+signature changed; the protocol version is unchanged.
+
+**Held by:** no test (a `NetworkBehaviour` with no session; by hand).
+
+**Hand test:** host a party of two in the menu, let the vessels collect crystals, and have the guest's network cut so
+the host bounces. Expect: no `Rpc methods can only be invoked` line on the host.
+
+## B65 - the host is removed from its own party 120 s after its lobby websocket dies (2026-12-08, fixed, not proven, not played)
+
+**Seen in:** `gradi-20261207_225232`, Garrett hosting, Yash the guest, two Undertow matches (the Scarab).
+
+| | websocket failure line on the host | host removed | gap |
+|---|---|---|---|
+| 1 | 2092.6 s, in the menu | 2212.1 s, 56 s into the match | 119.5 s |
+| 2 | 2337.0 s, 16 s into the match | 2481.9 s | 145 s |
+
+The failure line is the websocket library's own: `[Wire - ws#]: ... FATAL ... startReceiving`, the second time with
+`The header part of a frame could not be read.` Those are the only two such lines in the 2,500 s record. At each removal
+the guest's editor got the push "the host left the party" and then lost its game connection; the host logged
+`clientLeft`, `Party session gone server-side (SessionException): Player is not part of an active lobby.` and
+`The presence lobby removed us or was deleted`, and both players landed in the menu. Until the removal the match ran
+normally for both: the Relay link was never the problem. The guest's log has no websocket failure.
+
+**Root cause:** every lobby a player sits in (the party session and the presence lobby) shares one websocket to the
+lobby service (the Wire package). When it drops, the service marks the player disconnected and removes them from every
+lobby after its "disconnect removal time", 120 s by default
+(`Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md`). The first gap is that time exactly; the second is that
+time plus what a server needs to notice a socket that did not close cleanly. Read in the SDK (multiplayer 2.3.3,
+wire 1.5.1):
+- Wire reconnects the socket by itself with a back-off and subscribes its channels again.
+- Nothing tells the lobby service the player is back. The Sessions layer does not listen to the lobby's
+  connection-state event, so `ISession.State` stays `Connected` and `ISession.ReconnectAsync()` returns at once.
+- No public event tells game code that the socket dropped. The only sign is the log line above.
+
+Why the socket died on the host's machine is not known (his network, or the service).
+
+**Fix:** `LobbySocketRecovery` (`Assets/_Scripts/Controller/Party/Services/`). It reads the log for a line under the
+websocket library's tag that is an error or `FATAL`, and then calls the lobby service's own Reconnect
+(`LobbyService.Instance.ReconnectToLobbyAsync`, through `UgsRequestPolicy`) for the party session and the presence
+lobby 5, 40 and 80 s after the failure (`HostConnectionService.lobbySocketReconnectDelays`; empty switches it off). Three
+tries because the service may not have marked the player yet when the first one lands. A lobby the service says we are
+no longer in ends the tries for it. The test record gets `lobbySocketLost` and one `lobbyReconnect` mark per call
+(`party ok (2/3)`, `presence refused Gone (1/3)`), and the console one warning. Nothing on the wire changed.
+
+**What it does not cover.**
+- **Not proven:** that the Reconnect call stops the removal. It is what the service's API is for, but only a live drop
+  shows it. The next record with a `lobbySocketLost` mark answers it: `lobbyReconnect ... ok` and no removal 120 s
+  later means it works; `ok` and a removal anyway means the service needs something else.
+- A socket the server closes cleanly logs nothing in a build (Wire's own logs are compiled out), so this does not
+  see it.
+- The cause of the drop itself.
+
+**Held by:** `LobbySocketRecoveryTests` (12): the trigger matches the logged line and an error under the tag and
+nothing else, its own warning included; each delay calls both lobbies once; a new failure restarts the tries; no lobby
+and no delays do nothing; a refused call does not stop the next try; "not in the lobby" for every lobby ends them.
+
+**Hand test:** two machines, a party of two in a match. On the host, cut the network for about 5 s (pull the cable or
+switch Wi-Fi off and on) so the websocket fails, then play on for three minutes. Expect: the host's console has the
+`[LobbySocketRecovery]` warning, `net_logs.py show` has `lobbySocketLost` and `lobbyReconnect party ok`, and nobody is
+sent to the menu.

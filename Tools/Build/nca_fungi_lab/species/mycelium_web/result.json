@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "mycelium_web",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.264,
+  "grown_iou": 0.236,
+  "stability_iou": 0.261,
+  "stability_drift": 0.000715,
+  "regen_iou": 0.248,
+  "wall_secs": 336
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.00985,
+   "iou": 0.009,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.00845,
+   "iou": 0.191,
+   "secs": 58
+  },
+  {
+   "it": 100,
+   "loss": 0.00785,
+   "iou": 0.195,
+   "secs": 114
+  },
+  {
+   "it": 150,
+   "loss": 0.00787,
+   "iou": 0.209,
+   "secs": 168
+  },
+  {
+   "it": 200,
+   "loss": 0.00706,
+   "iou": 0.256,
+   "secs": 228
+  },
+  {
+   "it": 250,
+   "loss": 0.00706,
+   "iou": 0.264,
+   "secs": 282
+  },
+  {
+   "it": 299,
+   "loss": 0.00685,
+   "iou": 0.249,
+   "secs": 334
+  }
+ ]
+}

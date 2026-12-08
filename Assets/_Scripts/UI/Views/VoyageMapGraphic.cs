@@ -341,7 +341,7 @@ namespace CosmicShore.UI
             }
             var r = rectTransform.rect;
             float aspect = r.height > 1f ? r.width / r.height : 1.4f;
-            float width = Mathf.Max(minWidth, (hi.x - lo.x) * margin, (hi.y - lo.y) * margin * aspect);
+            float width = CosmicShore.Utility.MathfNoAlloc.Max(minWidth, (hi.x - lo.x) * margin, (hi.y - lo.y) * margin * aspect);
             _fixCentre = (lo + hi) * 0.5f;
             _fixWidth = width;
             _flying = false;

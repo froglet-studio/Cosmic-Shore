@@ -250,6 +250,24 @@ namespace CosmicShore.ScriptableObjects
             }
             return this;
         }
+        /// <summary>As <see cref="Pick"/>, but only among the intros that take the camera (a cutscene): the Ark Race
+        /// opens with one every time (Shombith, 2026-12-01: "There is no intro cinematic playing"). This one when none
+        /// of its variants takes the camera.</summary>
+        public VoyageIntroSO PickCutscene(int roll)
+        {
+            int n = 0;
+            foreach (var v in variants)
+                if (v && v != this && v.takesCamera) n++;
+            if (n == 0) return this;
+            int k = ((roll % n) + n) % n;
+            foreach (var v in variants)
+            {
+                if (!v || v == this || !v.takesCamera) continue;
+                if (k-- == 0) return v;
+            }
+            return this;
+        }
+
         public SO_VesselList Vessels => vessels;
         public string CardLine => cardLine;
         public FMODUnity.EventReference OpeningSound => openingSound;

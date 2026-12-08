@@ -449,8 +449,17 @@ the bottom-left corner of every Scene view. It opens expanded once per editor st
 - **No Capture button** (Yash, 2026-10-15: "captures should happen automatic"). `PerfAutoCapture` runs
   `capture <label> 15` by itself in Play, once per scene per session, after the scene's time from the status file
   (S2 8 min, Skim Race 90 s, S5 2 min; any other gameplay scene 90 s under its own name). A scene whose time is
-  over 4 minutes (today only S2) also gets an early capture at 4 minutes, labelled `S2-4min`, so a shorter play test
-  still sends data (Yash, 2026-10-18); the sweep keeps its baseline apart from S2's. It skips a paused editor and
+  over 4 minutes (today only S2) also gets early captures at 1 and 4 minutes, labelled `S2-1min` and `S2-4min`, so a
+  shorter play test still sends data (Yash, 2026-10-18; the 1-minute one 2026-12-03); the sweep keeps their baselines
+  apart from S2's. The times live in `PerfCaptureSchedule`, shared with a development build's own auto-capture
+  (`PlayerPerfAutoCapture`, 2026-12-03): a development build records each scene the same way with labels ending
+  `-build` (the lava lamp as S2 at 1, 4 and 8 minutes; no Profiler hierarchy in a build), into the same
+  `Documents/CosmicShore Diagnostics` folder, where the editor's next after-play send carries them; the launch argument
+  `-noperfcapture` turns it off for one run (a timed bench). Every record names the local pilot's **vessel** and the
+  **commit** it ran on (`RunEnvironment`), because the same lava lamp runs 118 fps with the Squirrel and 83 with the
+  Meerkat. **`py Tools/Build/perf_hunt.py trend [--scene Menu_Main]`** reads them and puts each record against the one
+  before it of the same kind (scene, label, vessel, editor or build, Debug or Release, GPU), Debug ones included, with
+  the frame work against the 10 ms 100 fps allows; `--shared` adds every `bugledger/<user>` branch. It skips a paused editor and
   the boot scenes. **In Debug code optimization it writes a light record instead of standing down** (Yash,
   2026-12-01): `diag <label>-debug 15`, which is the frame statistics, the per-system timings, the stuck frames and
   the machine block below, with no Profiler recording and no renderer census. The sweep never compares a Debug
@@ -463,6 +472,36 @@ the bottom-left corner of every Scene view. It opens expanded once per editor st
 It replaced the Capture Performance window. Every other question (what regressed, what to test, what to fix next) is
 answered in Claude: the `.claude/hooks/health_status.py` hook hands any session that is asked the same status file
 (`python3 Tools/Build/perf_hunt.py status`).
+
+### The test-purpose picker: what is this play test for? (2026-12-04)
+
+Yash's idea, designed on the "Test purpose picker" artifact and confirmed before it was built. On the Play press a
+small window asks **what are you testing?** (`Editor/Diagnostics/TestPurposePicker.cs`). Keys 1-6 pick, Enter plays
+(Enter alone repeats the last choice), Esc cancels Play.
+
+| Choice | Log channels for the run | Opens at Play | Release |
+|---|---|---|---|
+| Multiplayer | + Party, NetworkFlow, ArcadeMatch, Boot | the multiplayer overlay (Ctrl+Shift+M) | optional |
+| Performance | none (every channel off: logging costs frames) | nothing | ticked |
+| Game modes | + ArcadeMatch, ArcadeLaunch, MenuUI | nothing | optional |
+| Vessels | + VesselTelemetry, Input and the vessel ability channels | nothing | optional |
+| AIs | + AITraining, VesselTelemetry | the AI Diagnose panel (F2) when a scene has one | optional |
+| Just playing | as the Logging window has them | nothing | optional |
+
+- **The channels** are the same switches as FrogletTools > Toolbox > Logging. The window's own setting is kept and
+  put back when Play stops.
+- **The choices** are editable: Create > Froglet > Test Purpose Profiles makes an asset whose rows replace the
+  built-in ones (`TestPurposeProfilesSO`).
+- **Release** ticked in a Debug editor cancels the press, switches Code Optimization to Release (a recompile, never
+  during Play) and starts Play by itself when it ends. The editor stays in Release.
+- **The label.** The run's multiplayer test log starts with `testPurpose <tag>`, and `net_logs.py show` prints
+  `for <tag>` on each player's line. Perf captures (`RunEnvironment.testPurpose`) and fun cards carry the same tag.
+- **Never asked:** batch mode, and a launcher's AI-test Play (`AiTestSession`); both are left untouched. An MPPM
+  virtual player, an unfocused editor (a script pressed Play) and "Ask every Play" off reuse the last choice.
+- **Changing it without asking:** the Bug Hunt badge shows a "Test" line and a "Change test" button, or use
+  FrogletTools > Diagnostics > Test Purpose Picker.
+- The recorders that already run on every Play (the send, the perf auto-capture, the net test log, the flight records,
+  the fun card) do not depend on the choice.
 
 ### The machine block: is it the system or the game? (2026-12-01)
 

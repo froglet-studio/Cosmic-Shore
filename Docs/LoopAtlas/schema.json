@@ -264,7 +264,23 @@
         "lean": {"type": ["string", "null"]},
         "leanWhy": {"type": ["string", "null"]},
         "combos": {"type": "array", "items": {"$ref": "#/$defs/combo"}},
-        "doc": {"type": "string"}
+        "doc": {"type": "string"},
+        "reworks": {"type": "array", "items": {"$ref": "#/$defs/rework"}}
+      }
+    },
+    "rework": {
+      "description": "An edit of the vessel's ability matrix moving through the layers (Tools/Build/vessel_rework.py, model/rework.yaml).",
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "stage", "by", "at", "changes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^rw-[a-z0-9-]+$"}, "title": {"type": "string"},
+        "stage": {"enum": ["proposed", "planned", "building", "done", "dropped"]},
+        "why": {"type": "string"}, "by": {"type": "string"}, "at": {"type": "string"}, "ref": {"type": "string"},
+        "changes": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "string"}}},
+        "plan": {"type": "object", "properties": {"by": {"type": "string"}, "at": {"type": "string"}}},
+        "build": {"type": "object", "required": ["s", "by", "at"], "properties": {"s": {"enum": ["queued", "building"]},
+                  "by": {"type": "string"}, "at": {"type": "string"}, "branch": {"type": "string"}}},
+        "now": {"type": "object", "properties": {"s": {"type": "string"}, "note": {"type": "string"}, "branch": {"type": "string"}}},
+        "dropWhy": {"type": "string"}
       }
     }
   }

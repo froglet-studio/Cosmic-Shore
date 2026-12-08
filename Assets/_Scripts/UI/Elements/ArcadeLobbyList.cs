@@ -118,6 +118,21 @@ namespace CosmicShore.UI
         [Tooltip("The ring's angles start here (degrees counter-clockwise from the right), half a step round.")]
         [SerializeField] private float firstAngle = 90f;
 
+        [Header("Rev 172 A: the crown (Docs/MENU_REDESIGN_B.md section 267)")]
+        [Tooltip("Shombith, 2026-12-08: \"I like the central halo circle feature and the tree connecting all players but the " +
+                 "text comes below the lines\". On: the host stays at the top in its halo and the ring seats stand in ONE row " +
+                 "under it, so every bond comes down into a seat from above and the names under the seats sit where no bond " +
+                 "runs; each bond starts at the host's rim and stops at the seat's ring. Off: the ring round the host.")]
+        [SerializeField] private bool crownLayout;
+        [Tooltip("From the host's avatar down to the seat row's avatars (canvas units).")]
+        [SerializeField] private float crownDrop = 150f;
+        [Tooltip("From one seat's avatar to the next along the row (canvas units).")]
+        [SerializeField] private float crownStep = 124f;
+        [Tooltip("A bond starts this far from the host avatar's centre: past its ring and halo.")]
+        [SerializeField] private float hostRim = 56f;
+        [Tooltip("A bond stops this far short of a seat avatar's centre: at its ring and halo.")]
+        [SerializeField] private float seatRim = 40f;
+
         /// <summary>Max slots rendered - the party size, <c>HostConnectionDataSO.MaxPartySlots</c> (4).</summary>
         const int MAX_SLOTS = 4;
 
@@ -487,15 +502,51 @@ namespace CosmicShore.UI
                 if (!shown || !slot || !(slot.transform is RectTransform rect)) continue;
 
                 float a = MoleculeAngle(i - 1, ring, firstAngle) * Mathf.Deg2Rad;
-                var avatar = _hostAvatar + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * ringRadius;
+                var avatar = _hostAvatar + (crownLayout
+                    ? CrownSeat(i - 1, ring, crownStep, crownDrop)
+                    : new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * ringRadius);
                 rect.anchoredPosition = avatar - new Vector2(0f, seatAvatarOffset);
                 if (bond && bond.transform is RectTransform bondRect)
                 {
-                    bondRect.anchoredPosition = _hostAvatar;
-                    bondRect.localEulerAngles = new Vector3(0f, 0f, a * Mathf.Rad2Deg);
-                    bondRect.sizeDelta = new Vector2(ringRadius, bondRect.sizeDelta.y);
+                    if (crownLayout)
+                    {
+                        BondSpan(_hostAvatar, avatar, hostRim, seatRim, out var start, out float degrees, out float length);
+                        bondRect.anchoredPosition = start;
+                        bondRect.localEulerAngles = new Vector3(0f, 0f, degrees);
+                        bondRect.sizeDelta = new Vector2(length, bondRect.sizeDelta.y);
+                    }
+                    else
+                    {
+                        bondRect.anchoredPosition = _hostAvatar;
+                        bondRect.localEulerAngles = new Vector3(0f, 0f, a * Mathf.Rad2Deg);
+                        bondRect.sizeDelta = new Vector2(ringRadius, bondRect.sizeDelta.y);
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// Rev 172 A: ring seat <paramref name="k"/> of <paramref name="n"/> in the crown, from the host's avatar: one row
+        /// <paramref name="drop"/> below it, <paramref name="step"/> apart, centred under the host. Mirrored by
+        /// author_menu_arcade.crown_seat. Pure, so it is tested without a panel.
+        /// </summary>
+        internal static Vector2 CrownSeat(int k, int n, float step, float drop) =>
+            new((k - (n - 1) * 0.5f) * step, -drop);
+
+        /// <summary>
+        /// A bond from one avatar to another that runs rim to ring: it starts <paramref name="fromRim"/> out of the first
+        /// and stops <paramref name="toRim"/> short of the second, so it never runs under an avatar or its halo.
+        /// Mirrored by author_menu_arcade.bond_span. Pure, so it is tested without a panel.
+        /// </summary>
+        internal static void BondSpan(Vector2 from, Vector2 to, float fromRim, float toRim,
+                                      out Vector2 start, out float degrees, out float length)
+        {
+            var d = to - from;
+            float dist = d.magnitude;
+            var dir = dist > 1e-4f ? d / dist : Vector2.down;
+            start = from + dir * fromRim;
+            degrees = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            length = Mathf.Max(0f, dist - fromRim - toRim);
         }
 
         /// <summary>How many seats the ring shows round the host: the other members and one open socket while a seat is free.</summary>

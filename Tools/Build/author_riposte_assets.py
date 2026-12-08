@@ -33,6 +33,7 @@ import riposte_yard_budget as yard  # noqa: E402  (the Lists: an exact mirror of
 
 MODE_ID = 97
 TOAST_HINT = 172
+TOAST_STRUCK = 403   # GameToastSituation.RiposteStruck: the Swordfish games' spare band (403-409)
 g = lib.Generator(MODE_ID, "Riposte")
 guid = lib.guid
 
@@ -166,7 +167,9 @@ DISPLAY = "Riposte"
 DESCRIPTION = """Swordfish only - a sword duel in a heap of pick-up sticks. Your sword lands on a
     rival only while you are the faster, and your ramp winds up only on a straight line, so cut a lane
     through the sticks - the blade cuts them and the hull rams them - wind up and run your bill
-    through a rival. Each strike is one point. Crystals float in the clearings. Higher intensities
+    through a rival. Each strike is one point and blunts the rival's sword for a few seconds - it lands
+    on nobody and cuts no sticks - so strike, run out and come again. Crystals float in the clearings;
+    from intensity 3 your team's own Charge crystals float there too. Higher intensities
     grow the heap, cross the sticks into jacks, add red tips and ironwood that binds an unlit blade.
     First team to the target wins."""
 
@@ -244,7 +247,11 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Riposte.asset", G_AS
              lib.toast(129, "{0} is halfway - {1}/{2} strikes", tint_domain=1, domain_names=0) +
              lib.toast(130, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
              lib.toast(TOAST_HINT, "Your sword lands only while you are the faster - cut a straight lane, wind up, "
-                       "run your bill through a rival", domain_names=0) +
+                       "run your bill through a rival. A strike blunts their sword for a few seconds",
+                       domain_names=0) +
+             # Once a match, to the pilot it lands on: what a strike took and where to go. {0} = seconds left.
+             lib.toast(TOAST_STRUCK, "Struck - for {0} s your sword lands on nobody and cuts no sticks. Run down a lane "
+                       "to the crystals", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigRiposte"])
 
@@ -439,6 +446,8 @@ if f"Riposte = {MODE_ID}," not in g.read("Assets/_Scripts/Data/Enums/GameModes.c
     errors.append(f"GameModes.Riposte is not the roster's reserved {MODE_ID}")
 if f"RiposteHint = {TOAST_HINT}," not in g.read("Assets/_Scripts/Data/Enums/GameToastSituation.cs"):
     errors.append(f"GameToastSituation.RiposteHint is not the roster's reserved {TOAST_HINT}")
+if f"RiposteStruck = {TOAST_STRUCK}," not in g.read("Assets/_Scripts/Data/Enums/GameToastSituation.cs"):
+    errors.append(f"GameToastSituation.RiposteStruck is not {TOAST_STRUCK}")
 if f"DefaultRiposteStrikeTarget = {STRIKE_TARGET};" not in g.read("Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs"):
     errors.append("EndConditionOverridesSO.DefaultRiposteStrikeTarget differs from STRIKE_TARGET")
 if "case GameModes.Riposte:" not in g.read("Assets/_Scripts/UI/MiniGameHUD.cs"):
@@ -486,6 +495,14 @@ duelist_cs = g.read(SCRIPT_PATHS["RiposteDuelist"])
 for banned in ("PerformShipControllerActions", "InputStatus", "TriggerAnalog", "SelectedIntensity", "ChangeResourceAmount"):
     if banned in duelist_cs:
         errors.append(f"RiposteDuelist uses {banned}: it steers and sets a throttle floor, and its level is the seat's AI difficulty")
+# The strike lesson and the I3 team crystals (RIPOSTE.md section 4a): the mode says what a strike took, and the team's
+# Charge crystals float in the refuel clearings instead of through the whole cell.
+if "GameToastSituation.RiposteStruck" not in ctl or "VesselSilence.VesselSilenced +=" not in ctl:
+    errors.append("RiposteController must tell the local pilot the first time a strike silences them (RiposteStruck)")
+if ("override void CollectLadderCrystalPoints(" not in ctl or "RiposteYard.TeamCrystalPoint(" not in ctl
+        or "RiposteYard.TeamCrystalClearing(" not in ctl):
+    errors.append("RiposteController must float the I3 team crystals in the refuel clearings "
+                  "(RiposteYard.TeamCrystalClearing / TeamCrystalPoint)")
 if "yard.CollectLines(" not in ctl or "CollectLines(List<RiposteLanes.Line>" not in g.read(YARD_CS):
     errors.append("RiposteController must hand its duelists the arena's lanes and rails (SpawnableRiposteYard.CollectLines)")
 for needed in ("SetExternalTargetProvider", "SetThrottleFloor", "AIDifficultyFor", "RiposteLanes.Nearest(",

@@ -88,6 +88,62 @@ namespace CosmicShore.Tests
                 "author_menu_arcade.MOL_ANGLES: the prefab's full-party ring");
         }
 
+        // ── Rev 172 A: the crown and the right verb (section 267) ──────────────────────────────
+
+        [Test]
+        public void TheCrown_StandsTheSeatsInOneRowUnderTheHost()
+        {
+            Assert.AreEqual(new UnityEngine.Vector2(0f, -150f), ArcadeLobbyList.CrownSeat(0, 1, 124f, 150f), "one seat straight below");
+            Assert.AreEqual(new UnityEngine.Vector2(-62f, -150f), ArcadeLobbyList.CrownSeat(0, 2, 124f, 150f));
+            Assert.AreEqual(new UnityEngine.Vector2(62f, -150f), ArcadeLobbyList.CrownSeat(1, 2, 124f, 150f));
+            Assert.AreEqual(new UnityEngine.Vector2(-124f, -150f), ArcadeLobbyList.CrownSeat(0, 3, 124f, 150f));
+            Assert.AreEqual(new UnityEngine.Vector2(124f, -150f), ArcadeLobbyList.CrownSeat(2, 3, 124f, 150f));
+        }
+
+        [Test]
+        public void ABond_RunsRimToRing_NeverUnderAnAvatar()
+        {
+            ArcadeLobbyList.BondSpan(UnityEngine.Vector2.zero, new UnityEngine.Vector2(0f, -150f), 56f, 40f,
+                                     out var start, out float degrees, out float length);
+            Assert.AreEqual(0f, start.x, 1e-3);
+            Assert.AreEqual(-56f, start.y, 1e-3, "it starts at the host's rim");
+            Assert.AreEqual(-90f, degrees, 1e-3, "straight down");
+            Assert.AreEqual(54f, length, 1e-3, "and stops at the seat's ring");
+        }
+
+        [Test]
+        public void YourPartyFull_ALonePilotsRow_ShowsNoJoin()
+        {
+            // Section 264, bug 1: Invite was turned off for a full party and the row fell through to JOIN.
+            Assert.AreEqual((false, false, false), KitOnlineRow.VisibleParts(true, false, true, false, preferInvite: true));
+        }
+
+        [Test]
+        public void ASentInvite_GivesWay_WhenTheyCannotTakeIt()
+        {
+            Assert.IsTrue(FriendsListPanel.InviteStillShown(Status.Online));
+            Assert.IsTrue(FriendsListPanel.InviteStillShown(Status.InLobby));
+            Assert.IsFalse(FriendsListPanel.InviteStillShown(Status.InMatch), "they started a match: Spectate, not Cancel");
+            Assert.IsFalse(FriendsListPanel.InviteStillShown(Status.LobbyFull));
+            Assert.IsFalse(FriendsListPanel.InviteStillShown(Status.InYourParty));
+        }
+
+        [Test]
+        public void TheProfileCard_LeadsWithTheRowsVerb()
+        {
+            Assert.IsTrue(FriendProfilePopup.InviteLeads(true, Status.Online, true), "alone in the menu: Invite first, Join under it");
+            Assert.IsFalse(FriendProfilePopup.InviteLeads(true, Status.InLobby, true), "in a party with room: Join first");
+            Assert.IsFalse(FriendProfilePopup.InviteLeads(true, Status.Online, false), "nothing to invite to: Join first");
+            Assert.IsFalse(FriendProfilePopup.InviteLeads(false, Status.Online, true), "off: the authored places");
+        }
+
+        [Test]
+        public void AJoin_AsksFirst_OnlyWhenItLeavesAParty()
+        {
+            Assert.IsFalse(FriendsListPanel.JoinLeavesAParty(1), "alone: nothing to leave");
+            Assert.IsTrue(FriendsListPanel.JoinLeavesAParty(2));
+        }
+
         // ── The party card's summary ───────────────────────────────────────────────────────────
 
         const string Template = "{host} - {seats}";

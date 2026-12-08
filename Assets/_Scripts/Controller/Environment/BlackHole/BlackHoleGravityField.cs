@@ -115,6 +115,8 @@ namespace CosmicShore.Gameplay
         static NativeArray<float3> _prevPoints;
         static NativeParallelHashMap<int, int> _bodyOfSlot;
         static NativeList<PrismMotion.Contact> _contacts;
+        static NativeArray<byte> _boxEligible;
+        static PrismBoxPass _boxPass;
 
         // The ladder level the body count has the contact pass on (PrismMotion.NextLevel).
         static PrismMotionLevel _level = PrismMotionLevel.Showcase;
@@ -288,25 +290,18 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The box pass: each moving body's oriented box swept over its step (its transform already
         /// stands at the end of it), other bodies met along their own step. Runs before the batch index
-        /// write, so the index's stored positions are still every body's start.
+        /// write, so the index's stored positions are still every body's start. The work is
+        /// <see cref="PrismBoxPass"/>: the same rule as <see cref="PrismMotion.TryFirstContact"/> per body,
+        /// with the query and the box tests in Burst and each neighbour's box read once (2026-12-03: this
+        /// pass was every frame spike in Slingshot, p95 16.4 ms with the bodies packed in a hole).
         /// </summary>
         static void BoxContacts(PrismSpatialIndex index, int n)
         {
-            var movers = new PrismMotion.MoverSteps(_bodyOfSlot, _prevPoints, _points);
             for (int i = 0; i < n; i++)
-            {
-                if (_valid[i] == 0) continue;
-                if ((BlackHolePhysics.Verdict)_verdicts[i] == BlackHolePhysics.Verdict.Captured) continue;
-                var p = _prisms[i];
-                if (p == null || p.destroyed) continue;
-                float3 step = _points[i] - _prevPoints[i];
-                // A body that did not move runs into nothing; one moving into it finds it.
-                if (math.lengthsq(step) < 1e-12f) continue;
-                if (!PrismMotion.TryGetBox(p, out var box)) continue;
-                box.Center -= step;
-                if (PrismMotion.TryFirstContact(index, p, in box, step, in movers, out int slot, out float t))
-                    _contacts.Add(new PrismMotion.Contact { Mover = i, Slot = slot, T = t });
-            }
+                _boxEligible[i] = (byte)(_valid[i] != 0
+                    && (BlackHolePhysics.Verdict)_verdicts[i] != BlackHolePhysics.Verdict.Captured ? 1 : 0);
+            _boxPass ??= new PrismBoxPass();
+            _boxPass.Run(index, _prisms, n, _boxEligible, _prevPoints, _points, _bodyOfSlot, _contacts);
         }
 
         static JobHandle ScheduleContacts(PrismSpatialIndex index, bool indexLive, int n, JobHandle integrate, bool spheres)
@@ -753,6 +748,7 @@ namespace CosmicShore.Gameplay
             _verdicts = new NativeArray<byte>(cap, Allocator.Persistent);
             _capturedBy = new NativeArray<int>(cap, Allocator.Persistent);
             _valid = new NativeArray<byte>(cap, Allocator.Persistent);
+            _boxEligible = new NativeArray<byte>(cap, Allocator.Persistent);
             _outputCapacity = cap;
         }
 
@@ -764,6 +760,7 @@ namespace CosmicShore.Gameplay
             if (_verdicts.IsCreated) _verdicts.Dispose();
             if (_capturedBy.IsCreated) _capturedBy.Dispose();
             if (_valid.IsCreated) _valid.Dispose();
+            if (_boxEligible.IsCreated) _boxEligible.Dispose();
             _outputCapacity = 0;
         }
 
@@ -775,6 +772,8 @@ namespace CosmicShore.Gameplay
             if (_indexIds.IsCreated) _indexIds.Dispose();
             if (_bodyOfSlot.IsCreated) _bodyOfSlot.Dispose();
             if (_contacts.IsCreated) _contacts.Dispose();
+            _boxPass?.Dispose();
+            _boxPass = null;
         }
 
         // ---------------- Lifecycle ----------------

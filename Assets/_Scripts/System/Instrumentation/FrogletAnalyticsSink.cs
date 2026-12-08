@@ -311,7 +311,7 @@ namespace CosmicShore.Core
         /// Device-scoped GUID, minted once and kept in PlayerPrefs. Deliberately device-local
         /// (not Cloud Save): it must survive sign-out, and it must NOT roam to another device.
         /// </summary>
-        static string InstallId
+        public static string InstallId
         {
             get
             {
