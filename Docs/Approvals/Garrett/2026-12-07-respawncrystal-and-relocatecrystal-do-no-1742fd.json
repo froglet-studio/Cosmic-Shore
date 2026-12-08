@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-07-respawncrystal-and-relocatecrystal-do-no-1742fd",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T19:56:59+00:00",
+  "area": "Crystals (NetworkCrystalManager)",
+  "summary": "RespawnCrystal and RelocateCrystal do nothing when the manager is not spawned (no session), as ExplodeCrystal already did; stops 'Rpc methods can only be invoked after starting the NetworkManager' while a host restarts (B64)",
+  "why": "Bug Ledger E-b616bf230d",
+  "branch": "claude/angry-lehmann-80850d",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FlowField/NetworkCrystalManager.cs"
+  ]
+}

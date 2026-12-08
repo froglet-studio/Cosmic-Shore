@@ -529,9 +529,20 @@ namespace CosmicShore.Gameplay
 
         void ActivateAutopilot(Player player)
         {
-            if (player?.Vessel == null)
+            // The pilot left while its vessel was being spawned (the base waits for replication first): Netcode
+            // has already destroyed the Player, and there is nobody to fly. Not a fault.
+            if (!player || !player.IsSpawned)
             {
-                CSDebug.LogError("[MenuServerVesselInit] Player or Vessel not available after initialization.");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[MenuServerVesselInit] The pilot left during its vessel spawn - no autopilot to start.");
+                return;
+            }
+
+            if (player.Vessel == null)
+            {
+                // The spawn above already said why (no prefab for the vessel type, a prefab without a NetworkObject
+                // or IVessel); this line names the pilot it happened to.
+                CSDebug.LogError($"[MenuServerVesselInit] No vessel after initialization for '{player.NetName.Value}' " +
+                                 $"(client {player.OwnerClientId}, vessel type {player.NetDefaultVesselType.Value}).");
                 return;
             }
 

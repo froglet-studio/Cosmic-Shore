@@ -65,9 +65,9 @@ namespace CosmicShore.UI
         [SerializeField] private float maxSeatWidth = 150f;
 
         [Header("AI portraits")]
-        [Tooltip("The AI roster (MainAIProfileList). An AI seat shows one of its portraits, the same one for " +
-                 "the same seat while the lobby is open. The match draws its own pilots when it spawns, so the " +
-                 "seat names no pilot.")]
+        [Tooltip("The AI roster (MainAIProfileList). An AI seat shows the portrait of the pilot that seat flies in " +
+                 "the match (SO_AIProfileList.ForSeat): the spawner seats the same pilot for the same seat. Must be " +
+                 "the same list the game scenes' AI spawner uses.")]
         [SerializeField] private SO_AIProfileList aiProfiles;
 
         [Header("Words")]
@@ -199,9 +199,8 @@ namespace CosmicShore.UI
         /// <summary>A stable portrait for an AI seat: the same seat shows the same face while the lobby is open.</summary>
         Sprite AiPortrait(int ordinal)
         {
-            var list = aiProfiles ? aiProfiles.AiProfiles : null;
-            if (list == null || list.Count == 0) return null;
-            return list[((ordinal % list.Count) + list.Count) % list.Count].AvatarSprite;
+            var profile = aiProfiles ? aiProfiles.ForSeat(ordinal) : null;
+            return profile?.AvatarSprite;
         }
     }
 }

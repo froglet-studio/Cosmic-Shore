@@ -523,11 +523,13 @@ namespace CosmicShore.Gameplay
         void AddSlowedShipTransformToGameData_Local() =>
             gameData?.SlowedShipTransforms.Add(transform);
 
-        // RequireOwnership is left ON: this is the "I am moving MY OWN vessel" route, and the
-        // server already has its own direct branch for moving anybody's.
-        [ServerRpc]
+        // Owner-only: this is the "I am moving MY OWN vessel" route, and the server already has its
+        // own direct branch for moving anybody's. The check is OwnerOnlyRpc's, not Netcode's, so a
+        // call that lands after the host took the ship back at a scene exit drops without an error (B59).
+        [ServerRpc(RequireOwnership = false)]
         void SetPose_ServerRpc(Pose pose, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             // Everyone but the sender, which applied the pose before it asked (see SetPose).
             ulong sender = rpc.Receive.SenderClientId;
             var ids = NetworkManager.ConnectedClientsIds;
