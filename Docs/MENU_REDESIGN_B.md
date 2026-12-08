@@ -11746,3 +11746,60 @@ leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `aut
 3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
 4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
 and Spectate's greyed state needs a reason word the board does not give.
+
+## 268. Rev 174-179 mockups: match titles - the Title Codex, profile card themes and Customize, the pre-game card intro, the scoreboard, the profile, the 10-in-a-row reward (2026-12-08, awaiting a pick)
+
+**Asked (Shombith, 2026-12-08):** "at the end of each game every user should get a tag or a title. So the player who
+wins get the MVP tag but everyone else should get different kinds of titles for the match as well. Even the player who
+played it in a worst way there should be some title like longest drift recorded, jousts done now these should be
+uploaded to a server or backend so if a user is too good at jousting they can get a title reward called the master
+squirrel jouster ... Each title will have a cool icon, background and different kind of texts and it should show up in
+the pregame screen as well." Profile card themes (bg and border glow, as Apex) in a new tab under Profile; an Apex-style
+card intro before each game with favourite vessels and titles; the scoreboard; the profile, yours and as others see you
+in faction and friends; a legendary reward of 5 omni crystals for one title ten games running. "Lets create a title codex
+first ... then rework the UIs and create 4 variations for each." He paused the scoreboard (Rev 171, section 266) for
+this.
+
+**On the canvas** (Frogma v2; copies in `Docs/MenuRedesignB/board/`; generator
+`Docs/MenuRedesignB/rounds/r174_titles.py`, which also writes `Docs/Titles/titles.json`; the codex in words is
+`Docs/Titles/TITLE_CODEX.md`). The same cast everywhere: Kestrel (you, Master Squirrel Jouster, Lance theme), Marlo,
+Vey, Orin, Sable, Tamsin with Rev 171's pilots and hulls; the Skim Race of Rev 171 hands out MVP, Long Drifter, Jouster
+and Scenic Route.
+
+### 268.1 Rev 174, tab Titles: the Title Codex (four 1920 x 2160 boards)
+- **Match**: 25 match titles in six families, how each is earned, the stat and whether it is counted today.
+- **Life**: eight lifetime ladders (Common to Legendary, Master Squirrel Jouster at 1,000 Squirrel jousts) and the
+  Unbroken streak title with its 5 omni crystals.
+- **Looks**: the title plate's anatomy (icon, background, text style, frame), the four rarity frames, the six families
+  with their banner card themes (Crown, Slipstream, Lance, Lattice, Facet, Lantern) and text styles.
+- **Flow**: match end, the host's pick, the server (`TITLE_DATA`), the ladders, ten in a row, the profile; the records;
+  four open questions.
+
+### 268.2 Rev 175, tab Profile Cards: themes and a Customize tab under Profile
+A Dressing room (recommended: the card large and live, five slots, your titles), B Theme rail, C Locker (every title,
+locked ones say how to earn them), D Front and back (the card's back with your record), Notes.
+
+### 268.3 Rev 176, tab Match Intro: the pre-game cards (Regatta 3 v 3)
+A Line-up (recommended: six banner cards team by team, inside the launch countdown), B Face-off, C One by one,
+D Hangar row (hulls on a stage, nameplates under them), Notes.
+
+### 268.4 Rev 177, tab Scoreboards: the scoreboard with titles (carries on from Rev 171)
+A Podium with titles (recommended: Rev 171 A kept, a title plate on every pedestal and the reason in one line),
+B Title reveal (each pilot's card turns to show the title), C Ranked rows, D Awards (one title a beat), Notes.
+
+### 268.5 Rev 178, tab Profile: yours and as others see you
+A Banner (recommended: card, record, displayed titles, the last ten titles as the streak strip, the ladders nearest
+their next step), B Trophy wall, C Dossier (per vessel), D Centre stage, **Seen** (each option's card in the Friends
+drawer and the faction list, the banner title under the name), Notes.
+
+### 268.6 Rev 179, tab Rewards: the same title ten matches running (5 omni crystals)
+A Ten pips (recommended: the streak fills on the scoreboard, then the Rev 173 reward cards with two Legendary cards,
+Unbroken Jouster and 5 omni crystals), B The plate ascends, C Streak header (only the popup's header changes),
+D On the profile (9 of 10 shown, paid by a toast and the cards), Notes.
+
+**Differs from the build:** nothing in the game draws or counts a title. New: a Customize tab on `ProfileScreen`, a
+banner card view (used by Customize, the intro, the scoreboard, the profile and `FriendProfilePopup`), a pre-game intro
+view in the launch countdown, title plates on the scoreboard (`author_ingame_hud.py`'s ScoreboardPanel), the
+`TITLE_DATA` record and Cloud Code to award, count and pay (Shombith first). Three stats (drift, boost, clean line) are
+counted on each pilot's own machine and must reach the host; "Never Quit" needs a score at the half. Theme glows use
+palette families as decoration: design feedback queue #21 in `Docs/UI_REDESIGN_TASKS.md`.

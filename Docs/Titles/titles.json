@@ -1,0 +1,513 @@
+{
+  "generated_by": "Docs/MenuRedesignB/rounds/r174_titles.py",
+  "families": {
+    "victory": {
+      "name": "Victory",
+      "theme": "Crown",
+      "glow": "#FFBC5D",
+      "tok": "gold-84",
+      "text": "Plate",
+      "motif": "rays"
+    },
+    "flight": {
+      "name": "Flight",
+      "theme": "Slipstream",
+      "glow": "#15E8DC",
+      "tok": "jade-84",
+      "text": "Slant",
+      "motif": "streams"
+    },
+    "combat": {
+      "name": "Combat",
+      "theme": "Lance",
+      "glow": "#FE5645",
+      "tok": "fire-68",
+      "text": "Stamp",
+      "motif": "lances"
+    },
+    "builder": {
+      "name": "Builder",
+      "theme": "Lattice",
+      "glow": "#566DFE",
+      "tok": "blue-60",
+      "text": "Outline",
+      "motif": "lattice"
+    },
+    "collector": {
+      "name": "Collector",
+      "theme": "Facet",
+      "glow": "#B9C9FA",
+      "tok": "blue-84",
+      "text": "Spaced",
+      "motif": "facets"
+    },
+    "spirit": {
+      "name": "Spirit",
+      "theme": "Lantern",
+      "glow": "#C800C3",
+      "tok": "ruby",
+      "text": "Soft",
+      "motif": "lanterns"
+    }
+  },
+  "rarity": {
+    "match": {
+      "Common": "earned once",
+      "Rare": "earned 10 times",
+      "Epic": "earned 50 times",
+      "Legendary": "10 matches running (Unbroken)"
+    },
+    "lifetime": "the ladder's step, Common to Legendary"
+  },
+  "match_titles": [
+    {
+      "id": "mvp",
+      "name": "MVP",
+      "family": "victory",
+      "how": "First place. In a team game, the best score on the winning team",
+      "stat": "Final scores (the match end report)",
+      "counted": "yes"
+    },
+    {
+      "id": "photo",
+      "name": "Photo Finish",
+      "family": "victory",
+      "how": "Second place, within 2% of the winner",
+      "stat": "Final scores",
+      "counted": "yes"
+    },
+    {
+      "id": "drifter",
+      "name": "Long Drifter",
+      "family": "flight",
+      "how": "The longest single drift of the match",
+      "stat": "VesselTelemetry.MaxDriftTime",
+      "counted": "sync"
+    },
+    {
+      "id": "burner",
+      "name": "Afterburner",
+      "family": "flight",
+      "how": "The longest unbroken boost",
+      "stat": "VesselTelemetry.MaxBoostTime",
+      "counted": "sync"
+    },
+    {
+      "id": "shave",
+      "name": "Close Shave",
+      "family": "flight",
+      "how": "The most skims past other vessels",
+      "stat": "IRoundStats.SkimmerShipCollisions",
+      "counted": "yes"
+    },
+    {
+      "id": "needle",
+      "name": "Needle Threader",
+      "family": "flight",
+      "how": "The most switches threaded",
+      "stat": "IRoundStats.SwitchesThreaded",
+      "counted": "yes"
+    },
+    {
+      "id": "clean",
+      "name": "Clean Line",
+      "family": "flight",
+      "how": "The longest run without a scrape",
+      "stat": "SquirrelVesselTelemetry.MaxCleanStreak",
+      "counted": "sync"
+    },
+    {
+      "id": "jouster",
+      "name": "Jouster",
+      "family": "combat",
+      "how": "The most jousts won",
+      "stat": "IRoundStats.JoustCollisions",
+      "counted": "yes"
+    },
+    {
+      "id": "sharp",
+      "name": "Sharpshooter",
+      "family": "combat",
+      "how": "The most shots and missiles that hit",
+      "stat": "BulletHitsLanded + MissileHitsLanded",
+      "counted": "yes"
+    },
+    {
+      "id": "petal",
+      "name": "Petal Taker",
+      "family": "combat",
+      "how": "The most petals taken from other pilots",
+      "stat": "IRoundStats.PetalsTaken",
+      "counted": "yes"
+    },
+    {
+      "id": "wrecker",
+      "name": "Wrecker",
+      "family": "combat",
+      "how": "The most rival prisms destroyed",
+      "stat": "IRoundStats.HostilePrismsDestroyed",
+      "counted": "yes"
+    },
+    {
+      "id": "hunter",
+      "name": "Lifeform Hunter",
+      "family": "combat",
+      "how": "The most lifeforms taken down",
+      "stat": "IRoundStats.LifeformsKilled",
+      "counted": "yes"
+    },
+    {
+      "id": "fuse",
+      "name": "Fuse Breaker",
+      "family": "combat",
+      "how": "The most fuses beaten",
+      "stat": "IRoundStats.FusesBeaten",
+      "counted": "yes"
+    },
+    {
+      "id": "architect",
+      "name": "Architect",
+      "family": "builder",
+      "how": "The most volume built",
+      "stat": "IRoundStats.VolumeCreated",
+      "counted": "yes"
+    },
+    {
+      "id": "thief",
+      "name": "Prism Thief",
+      "family": "builder",
+      "how": "The most prisms stolen",
+      "stat": "IRoundStats.PrismStolen",
+      "counted": "yes"
+    },
+    {
+      "id": "mender",
+      "name": "Mender",
+      "family": "builder",
+      "how": "The most volume restored",
+      "stat": "IRoundStats.VolumeRestored",
+      "counted": "yes"
+    },
+    {
+      "id": "goal",
+      "name": "Goal Getter",
+      "family": "builder",
+      "how": "The most goals scored",
+      "stat": "IRoundStats.GoalsScored",
+      "counted": "yes"
+    },
+    {
+      "id": "magpie",
+      "name": "Crystal Magpie",
+      "family": "collector",
+      "how": "The most crystals collected",
+      "stat": "IRoundStats.CrystalsCollected",
+      "counted": "yes"
+    },
+    {
+      "id": "omni",
+      "name": "Omni Seeker",
+      "family": "collector",
+      "how": "The most omni crystals collected",
+      "stat": "IRoundStats.OmniCrystalsCollected",
+      "counted": "yes"
+    },
+    {
+      "id": "keeper",
+      "name": "Element Keeper",
+      "family": "collector",
+      "how": "The most elemental crystals collected",
+      "stat": "IRoundStats.ElementalCrystalsCollected",
+      "counted": "yes"
+    },
+    {
+      "id": "scenic",
+      "name": "Scenic Route",
+      "family": "spirit",
+      "how": "Last place, and still finished",
+      "stat": "Final scores",
+      "counted": "yes"
+    },
+    {
+      "id": "neverquit",
+      "name": "Never Quit",
+      "family": "spirit",
+      "how": "Furthest behind at the half, and still flew to the end",
+      "stat": "Score at the half (new)",
+      "counted": "new"
+    },
+    {
+      "id": "wingman",
+      "name": "Wingman",
+      "family": "spirit",
+      "how": "On the winning team, with no other title",
+      "stat": "Final scores",
+      "counted": "yes"
+    },
+    {
+      "id": "busy",
+      "name": "Busy Hands",
+      "family": "spirit",
+      "how": "The most time with an ability held",
+      "stat": "IRoundStats.*AbilityActiveTime",
+      "counted": "yes"
+    },
+    {
+      "id": "first",
+      "name": "First Flight",
+      "family": "spirit",
+      "how": "Your first match of this game",
+      "stat": "MODE_STATS (games played, per mode)",
+      "counted": "yes"
+    }
+  ],
+  "lifetime_ladders": [
+    {
+      "id": "joust",
+      "family": "combat",
+      "icon": "jouster",
+      "counts": "Jousts won in a Squirrel",
+      "kept_in": "HANGAR_DATA Squirrel counter JoustsWon",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Joust Squire",
+          "at": "50",
+          "rarity": "Common"
+        },
+        {
+          "name": "Skilled Jouster",
+          "at": "250",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Expert Jouster",
+          "at": "500",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Master Squirrel Jouster",
+          "at": "1,000",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "mvps",
+      "family": "victory",
+      "icon": "mvp",
+      "counts": "MVP titles earned",
+      "kept_in": "TITLE_DATA (new): earned counts",
+      "counted": "new",
+      "steps": [
+        {
+          "name": "Contender",
+          "at": "10",
+          "rarity": "Common"
+        },
+        {
+          "name": "Champion",
+          "at": "50",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Captain of the Shore",
+          "at": "100",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Legend of the Shore",
+          "at": "500",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "family": "flight",
+      "icon": "drifter",
+      "counts": "Long Drifter titles earned",
+      "kept_in": "TITLE_DATA (new)",
+      "counted": "new",
+      "steps": [
+        {
+          "name": "Drifter",
+          "at": "10",
+          "rarity": "Common"
+        },
+        {
+          "name": "Slipstreamer",
+          "at": "50",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Drift Lord",
+          "at": "100",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Drift Sovereign",
+          "at": "250",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "hull",
+      "family": "flight",
+      "icon": "hull",
+      "counts": "Matches flown in one vessel (each vessel has its own ladder)",
+      "kept_in": "HANGAR_DATA <vessel>.GamesPlayed",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Manta Pilot",
+          "at": "25",
+          "rarity": "Common"
+        },
+        {
+          "name": "Manta Veteran",
+          "at": "100",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Manta Ace",
+          "at": "250",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Manta Master",
+          "at": "500",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "prisms",
+      "family": "combat",
+      "icon": "wrecker",
+      "counts": "Prisms damaged, every vessel",
+      "kept_in": "HANGAR_DATA TotalPrismsDamaged (sum)",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Prism Breaker",
+          "at": "1,000",
+          "rarity": "Common"
+        },
+        {
+          "name": "Shatterer",
+          "at": "10,000",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Glass Storm",
+          "at": "50,000",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Prism Reaper",
+          "at": "100,000",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "steal",
+      "family": "builder",
+      "icon": "thief",
+      "counts": "Prisms stolen in a Squirrel",
+      "kept_in": "HANGAR_DATA Squirrel counter PrismsStolen",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Pickpocket",
+          "at": "100",
+          "rarity": "Common"
+        },
+        {
+          "name": "Prism Bandit",
+          "at": "1,000",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Cat Burglar",
+          "at": "5,000",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Master Thief",
+          "at": "10,000",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "crystals",
+      "family": "collector",
+      "icon": "magpie",
+      "counts": "Crystals earned, lifetime",
+      "kept_in": "PLAYER_PROFILE Economy.LifetimeCrystalsEarned",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Collector",
+          "at": "500",
+          "rarity": "Common"
+        },
+        {
+          "name": "Hoarder",
+          "at": "5,000",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Crystal Baron",
+          "at": "25,000",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Crystal Sovereign",
+          "at": "100,000",
+          "rarity": "Legendary"
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "family": "spirit",
+      "icon": "hours",
+      "counts": "Hours flown, menu flight included",
+      "kept_in": "PLAYER_PROFILE Lifecycle.TotalFlightTimeSeconds",
+      "counted": "yes",
+      "steps": [
+        {
+          "name": "Cadet",
+          "at": "10 hours",
+          "rarity": "Common"
+        },
+        {
+          "name": "Long Hauler",
+          "at": "50 hours",
+          "rarity": "Rare"
+        },
+        {
+          "name": "Deep Sea Voyager",
+          "at": "200 hours",
+          "rarity": "Epic"
+        },
+        {
+          "name": "Tide Elder",
+          "at": "500 hours",
+          "rarity": "Legendary"
+        }
+      ]
+    }
+  ],
+  "streak": {
+    "rule": "the same match title in ten finished matches running",
+    "reward": "5 omni crystals",
+    "title": "Unbroken <title>",
+    "rarity": "Legendary",
+    "paid_by": "Cloud Code (server), never the game"
+  }
+}

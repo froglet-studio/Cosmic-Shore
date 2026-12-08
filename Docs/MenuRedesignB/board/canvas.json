@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "friends"
+    "page": "titles"
   },
   "pages": [
     {
@@ -85,6 +85,22 @@
     {
       "id": "friends",
       "name": "Friends"
+    },
+    {
+      "id": "titles",
+      "name": "Titles"
+    },
+    {
+      "id": "profile-cards",
+      "name": "Profile Cards"
+    },
+    {
+      "id": "match-intro",
+      "name": "Match Intro"
+    },
+    {
+      "id": "profile",
+      "name": "Profile"
     }
   ],
   "boards": {
@@ -2997,6 +3013,289 @@
       "h": 900,
       "page": "friends",
       "title": "Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code"
+    },
+    "R173Omni.dc.html": {
+      "x": 0,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Omni - Omni crystals: four cards, each with its own reveal (after a game) - interactive",
+      "is_interactive": true
+    },
+    "R173Pilot.dc.html": {
+      "x": 2100,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Pilot - Pilots: four cards, each with its own reveal (after sign-in) - interactive",
+      "is_interactive": true
+    },
+    "R173Artifact.dc.html": {
+      "x": 4200,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Artifact - Artifacts: four cards, each with its own reveal (after a quest) - interactive",
+      "is_interactive": true
+    },
+    "R173Notes.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 173 Notes - notes: the rarity ladder, the four reveals, what is a placeholder"
+    },
+    "R173Sheet.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 2160,
+      "page": "rewards",
+      "title": "Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities"
+    },
+    "R174Match.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 2160,
+      "page": "titles",
+      "title": "Rev 174 Match - Match titles: one for every pilot in every match, the stat that earns it and where that stat lives today"
+    },
+    "R174Life.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 2160,
+      "page": "titles",
+      "title": "Rev 174 Life - Lifetime titles: earned on the server from what you have done over every match, Common to Legendary"
+    },
+    "R174Looks.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 2160,
+      "page": "titles",
+      "title": "Rev 174 Looks - The look: icon, background, text style, rarity frame and the profile card theme each title brings"
+    },
+    "R174Flow.dc.html": {
+      "x": 0,
+      "y": 2340,
+      "w": 1920,
+      "h": 2160,
+      "page": "titles",
+      "title": "Rev 174 Flow - How a title is earned: the end of a match, the pick, the server, the 10 in a row reward, the profile"
+    },
+    "R175A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 A - Dressing room: the card large on the left, five slots on the right, your titles below (recommended)"
+    },
+    "R175B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 B - Theme rail: the card in the middle, every theme on a rail below it, titles in a column"
+    },
+    "R175C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 C - Locker: every title as a plate grouped by family, locked ones say how to earn them, the card pinned right"
+    },
+    "R175D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 D - Front and back: the card as others see it and its back with your record, edited from a drawer"
+    },
+    "R175Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 175 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R176A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 A - Line-up: six banner cards stand side by side, team by team (recommended)"
+    },
+    "R176B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 B - Face-off: Jade on the left, Ruby on the right, the cards angled in to the middle"
+    },
+    "R176C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 C - One by one: each pilot's card takes the stage in turn, the rest wait on a rail"
+    },
+    "R176D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 D - Hangar row: the hulls on a floor, each pilot's nameplate under their hull, titles above"
+    },
+    "R176Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "match-intro",
+      "title": "Rev 176 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R177A.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 A - Podium with titles: Rev 171 A's stage, a title plate under every pilot (recommended)"
+    },
+    "R177B.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 B - Title reveal: every card turns over to show its title, the score beneath"
+    },
+    "R177C.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 C - Ranked rows: the MVP featured, a title plate on every row"
+    },
+    "R177D.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 D - Awards: the titles called one by one like awards, the scores in a strip below"
+    },
+    "R177Notes.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 900,
+      "page": "scoreboards",
+      "title": "Rev 177 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R178A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 A - Banner: the card on the left, the record on the right, your last ten titles as a strip (recommended)"
+    },
+    "R178B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 B - Trophy wall: the titles you have earned are the page"
+    },
+    "R178C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 C - Dossier: the card and a column per vessel"
+    },
+    "R178D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 D - Centre stage: the card in the middle, your numbers around it"
+    },
+    "R178Seen.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 Seen - Seen by others: each option's card in the Friends drawer and in your faction's list"
+    },
+    "R178Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "profile",
+      "title": "Rev 178 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R179A.dc.html": {
+      "x": 0,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 A - Ten pips: the streak fills on the scoreboard, then the reward cards (recommended)"
+    },
+    "R179B.dc.html": {
+      "x": 2100,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 B - The plate ascends: the title's own plate turns Legendary, then the cards"
+    },
+    "R179C.dc.html": {
+      "x": 4200,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 C - Streak header: the reward cards with a streak header, the frame every reward uses"
+    },
+    "R179D.dc.html": {
+      "x": 0,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 D - On the profile: the streak shown on your card, paid when you next open it"
+    },
+    "R179Notes.dc.html": {
+      "x": 0,
+      "y": 12280,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 179 - notes: what each option changes, what is shared, what differs from the build"
     }
   },
   "order": [
@@ -3350,7 +3649,42 @@
     "R172B.dc.html",
     "R172C.dc.html",
     "R172D.dc.html",
-    "R172Notes.dc.html"
+    "R172Notes.dc.html",
+    "R173Omni.dc.html",
+    "R173Pilot.dc.html",
+    "R173Artifact.dc.html",
+    "R173Notes.dc.html",
+    "R173Sheet.dc.html",
+    "R174Match.dc.html",
+    "R174Life.dc.html",
+    "R174Looks.dc.html",
+    "R174Flow.dc.html",
+    "R175A.dc.html",
+    "R175B.dc.html",
+    "R175C.dc.html",
+    "R175D.dc.html",
+    "R175Notes.dc.html",
+    "R176A.dc.html",
+    "R176B.dc.html",
+    "R176C.dc.html",
+    "R176D.dc.html",
+    "R176Notes.dc.html",
+    "R177A.dc.html",
+    "R177B.dc.html",
+    "R177C.dc.html",
+    "R177D.dc.html",
+    "R177Notes.dc.html",
+    "R178A.dc.html",
+    "R178B.dc.html",
+    "R178C.dc.html",
+    "R178D.dc.html",
+    "R178Seen.dc.html",
+    "R178Notes.dc.html",
+    "R179A.dc.html",
+    "R179B.dc.html",
+    "R179C.dc.html",
+    "R179D.dc.html",
+    "R179Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -5312,6 +5646,30 @@
       },
       "page": "friends"
     },
+    "rev173": {
+      "kind": "title1",
+      "text": "Rev 173 - Reward cards, C picked: omni crystals, pilots and artifacts at Common, Rare, Epic and Legendary, each with its own reveal",
+      "x": 0,
+      "y": 4480,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev173": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4320,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
+    },
     "f2u-r172a": {
       "kind": "title1",
       "maxW": 1920,
@@ -5321,6 +5679,15 @@
       "x": 2100,
       "y": 1120
     },
+    "f2u-r173sheet": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "rewards",
+      "text": "Built in Unity - reward cards popup, PR #2649 (2026-12-08)",
+      "w": 240,
+      "x": 2100,
+      "y": 8340
+    },
     "f2u-r170b": {
       "kind": "title1",
       "maxW": 1920,
@@ -5329,6 +5696,150 @@
       "w": 240,
       "x": 4200,
       "y": 1120
+    },
+    "rev174": {
+      "kind": "title1",
+      "text": "Rev 174 - The Title Codex: every match title, every lifetime title, how each is earned and how it looks",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "titles"
+    },
+    "sec-rev174": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5220,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "titles"
+    },
+    "rev175": {
+      "kind": "title1",
+      "text": "Rev 175 - Profile card themes and a new Customize tab under Profile, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev175": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev176": {
+      "kind": "title1",
+      "text": "Rev 176 - The pre-game card intro: every pilot's card with their favourite vessel and titles before the match, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "match-intro"
+    },
+    "sec-rev176": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "match-intro"
+    },
+    "rev177": {
+      "kind": "title1",
+      "text": "Rev 177 - Scoreboards with match titles: every pilot leaves with a title, four ways",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "scoreboards"
+    },
+    "sec-rev177": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "scoreboards"
+    },
+    "rev178": {
+      "kind": "title1",
+      "text": "Rev 178 - Your profile and how others see you: the card, your titles and record, in Friends and your faction, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile"
+    },
+    "sec-rev178": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile"
+    },
+    "rev179": {
+      "kind": "title1",
+      "text": "Rev 179 - The legendary reward: the same title ten matches in a row pays 5 omni crystals, four ways",
+      "x": 0,
+      "y": 9360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev179": {
+      "kind": "rect",
+      "x": -160,
+      "y": 9200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
     }
   },
   "noteOrder": [
@@ -5415,6 +5926,13 @@
     "sec-rev170",
     "sec-rev171",
     "sec-rev172",
+    "sec-rev173",
+    "sec-rev174",
+    "sec-rev175",
+    "sec-rev176",
+    "sec-rev177",
+    "sec-rev178",
+    "sec-rev179",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -5494,7 +6012,16 @@
     "rev170",
     "rev171",
     "rev172",
-    "f2u-r172a"
+    "rev173",
+    "f2u-r172a",
+    "f2u-r173sheet",
+    "f2u-r170b",
+    "rev174",
+    "rev175",
+    "rev176",
+    "rev177",
+    "rev178",
+    "rev179"
   ],
   "attachments": {},
   "designSystems": []
