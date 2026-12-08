@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using CosmicShore.Utility;
@@ -693,8 +694,18 @@ namespace CosmicShore.Gameplay
         /// returns to Menu_Main, then restarts a local host so the player can send or
         /// accept new invites.
         /// </summary>
-        public async UniTask LeavePartyAndReturnToMenuAsync()
+        /// <param name="offerRejoin">
+        /// The player is leaving something that goes on without them (a running match, a Maelstrom between
+        /// rounds): remember it, so the menu offers to rejoin it (section 103, <see cref="MatchRejoin"/>) instead of
+        /// treating the press as final. A Leave pressed by accident costs a trip to the menu, not the tournament
+        /// (Shombith, 2026-12-08). Read before the teardown below clears the session.
+        /// </param>
+        public async UniTask LeavePartyAndReturnToMenuAsync(bool offerRejoin = false)
         {
+            string rejoinSessionId = offerRejoin ? gameData?.ActiveSession?.Id : null;
+            var rejoinMode = gameData != null && gameData.IsMaelstromMode ? GameModes.Maelstrom
+                           : gameData != null ? gameData.GameMode : GameModes.Maelstrom;
+
             if (_transitioning)
             {
                 CSDebug.LogWarning("[PartyInviteController] Already transitioning - ignoring leave lobby.");
@@ -719,7 +730,9 @@ namespace CosmicShore.Gameplay
                 // A spectator leaves through this very path (its overlay's close button, the
                 // watched match ending). Disarm before the solo session below starts a host.
                 SpectatorSession.EndLocal();
-                MatchRejoin.Forget();   // leaving the party on purpose: nothing to rejoin
+                // Leaving on purpose: nothing to rejoin, unless what was left goes on (offerRejoin).
+                if (!string.IsNullOrEmpty(rejoinSessionId)) MatchRejoin.Remember(rejoinSessionId, rejoinMode);
+                else MatchRejoin.Forget();
 
                 // Mirror cold-boot exactly: tear down vessel/Player/SOAP refs →
                 // leave UGS session → shut down NM → load Menu_Main locally (NM is
