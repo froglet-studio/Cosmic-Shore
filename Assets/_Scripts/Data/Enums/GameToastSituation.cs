@@ -404,6 +404,10 @@ namespace CosmicShore.Data
         // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
         TreelineHint = 210,             // once, at the start: fly down an avenue and your skimmer steals both rails
 
+        // Undermine, the Meerkat's mass-space game (_Scripts/Controller/Arcade/UNDERMINE.md). Its lead change is the shared
+        // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
+        UndermineHint = 211,            // once, at the start: build with trail and portals, tunnel to raid
+
         // END-OF-GAME LOBBY. Shared across every multiplayer mode, so 100+ rather than crowding
         // the per-mode blocks. {0} = player name, {1} = how many have asked so far, {2} = how many
         // humans are in the match.

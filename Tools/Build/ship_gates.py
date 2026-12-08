@@ -55,6 +55,9 @@ STATIC = [
     ('maelstrom_tiers_self_test', 'Tools/Build/maelstrom_tiers.py', ['--self-test']),
     ('hud_onscreen', 'Tools/Build/check_hud_onscreen.py', []),
     ('junie_skills', 'Tools/Build/check_junie_skills.py', []),
+    # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files (2026-12-03).
+    ('claude_md_size', 'Tools/Build/check_claude_md_size.py', []),
+    ('claude_md_size_self_test', 'Tools/Build/check_claude_md_size.py', ['--self-test']),
     ('retire_call_to_action', 'Tools/Build/retire_call_to_action.py', ['--check']),
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-03-entries-whose-words-moved-out-of-claude-5dc77a",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T17:39:48+00:00",
+  "area": "the principles ledger",
+  "summary": "Entries whose words moved out of CLAUDE.md now point at their topic files; principles.py --fix-lines re-anchored the drifted rest and --seed-locked added the missing entry for the Performance-never-changes-the-design rule. principles --check went from 49 failures to 1 (P-ui-36, words gone from UI_STYLE_GUIDE.md, left for its owner).",
+  "branch": "claude/modest-galileo-nbzidn",
+  "commit": "a04ae27fb",
+  "paths": [
+    "Docs/claude/PRINCIPLES.md",
+    "Docs/claude/principles.json"
+  ]
+}

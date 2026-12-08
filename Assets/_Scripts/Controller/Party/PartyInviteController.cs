@@ -888,7 +888,9 @@ namespace CosmicShore.Gameplay
                 // (section 103). A no-op when no match was remembered.
                 MatchRejoin.MarkDropped();
 
-                await BounceToSoloMenuAsync(reason);
+                AdvertiseSoloNow();
+                try { await BounceToSoloMenuAsync(reason); }
+                finally { DroppedPartySession.RecoveryEnded(); }
             }
             finally
             {
@@ -920,13 +922,31 @@ namespace CosmicShore.Gameplay
                 NetSessionRecorder.Mark("bounce", "party session gone server-side");
                 // A recovery lands on HOME, never on the launch panel of a lobby that no longer exists (MenuReturnCard).
                 CosmicShore.UI.MenuReturnCard.Clear();
-                await RecoverFromFailedTransitionAsync();
+                AdvertiseSoloNow();
+                try { await RecoverFromFailedTransitionAsync(); }
+                finally { DroppedPartySession.RecoveryEnded(); }
                 return true;
             }
             finally
             {
                 EndTransition();
             }
+        }
+
+        /// <summary>
+        /// Our party just ended under us (the host dropped, or the session is gone server-side) and the new solo party
+        /// is seconds away: tell the presence lobby NOW that we are a party of one with no session to join. Without it
+        /// the row kept the dead party ("4/4") until the re-host finished, 6-20 s later, and a Join on us in that window
+        /// was refused "party is full" (Docs/PartySystem/BUGS.md B58). One change-gated presence write through the
+        /// usual publish (the lobby mutex, <c>LobbyPropertyWriter</c>, <c>UgsRequestPolicy</c>); fire-and-forget, as
+        /// the presence lobby outlives the party teardown and the recovery must not wait on it.
+        /// </summary>
+        private static void AdvertiseSoloNow()
+        {
+            var hcs = HostConnectionService.Instance;
+            if (!hcs) return;
+            DroppedPartySession.Mark(hcs.PartySession?.Id);
+            hcs.PublishPresenceImmediateAsync().Forget();
         }
 
         /// <summary>
