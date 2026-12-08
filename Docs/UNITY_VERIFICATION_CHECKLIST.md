@@ -29131,6 +29131,19 @@ Reference compile only (editor config, 0 errors in the changed files); not opene
 - [ ] Negative control: rename `Cosmic Shore/Build/Desktop` for a moment and start a Windows build: it stops with "FMOD BANKS MISSING". Rename it back.
 - [ ] Copy `Cosmic Shore/Build/Desktop` to `Cosmic Shore/Build/Mobile` (a stand-in, not to commit), run the menu item: it says "Updated", FMOD > Edit Settings shows Android and iOS with their own Bank directory "Mobile". Delete the copy, run it again: back to the inherited Desktop. Revert `FMODStudioSettings.asset`.
 
+## The Diorama game card, Frogma Rev 132 M3 (2026-11-29, claude/project-thread-lslakw)
+
+Reference compile only (player and editor configs, 0 errors in the changed files); not opened in the Unity editor,
+edit-mode tests not run. `KitDioramaAct`, `CardActLibrarySO`, `CardActLibrary.asset`, `ArcadeGameCard.prefab`
+(`Tools/Build/author_menu_arcade.py`, `author_card_acts.py`); Docs/MENU_REDESIGN_B.md section 222.5.
+- [ ] Run the edit-mode tests `CardActLibraryTests`: both pass.
+- [ ] Menu_Main > Arcade: every card at rest shows its own level picture full bleed, the hull standing in the picture (no hull chip at the bottom right), and the prop where its act lands (Scarab Scramble's hoop, Skim Race's crystal, Dog Fight's rival, Headlong's hedge).
+- [ ] Point at Scarab Scramble: the panel slides up with the short line, the picture and the hull part (the picture drifts up-right and grows a little, the hull comes forward), and on a 2.6 s loop the Scarab flies in, the ball flies through the hoop, the hoop pulses, a soft light opens and "+1" rises. Move off: everything goes back to rest at once.
+- [ ] Skim Race (the crystal bursts, "First"), Dog Fight (a volley of three at a mirrored rival, "Hit"), Headlong (the panes fly apart, "Through"), Joust (the rival is knocked off spinning, "Joust"), a ring race such as Redline (through the ring), and a card with no act such as Maelstrom (the hull only drifts) each read right.
+- [ ] Pad focus plays the same as hover; touch shows the rest state only (a tap opens the mode).
+- [ ] A locked card: the planes part on hover but the hull does not act, and the prop is dimmed with the picture.
+- [ ] The picture never shows an edge while it parts (it grows 3% and moves 6 x 3 inside its overscan).
+- [ ] With the Arcade open on a menu screen at timeScale 0 the act still plays (unscaled time), and with nothing hovered the Profiler shows no KitDioramaAct work.
 ## Voyages: Fly with squad on the quay (2026-11-29, claude/project-thread-1uqc2m)
 
 Reference compile (0 errors in the changed files) and Amoebius (the button shows and its press reaches `VoyageLaunch.Begin`; Amoebius cannot load the voyage scene). Not opened in the Unity editor, edit-mode tests not run. `VoyageBoard.FlyWithSquad`, `VoyageQuay.DrawFly`.
@@ -29773,6 +29786,33 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] Signed in, relaunch on a slow network (throttle): the loading line stays until the saved session restores; the sign-in window never flashes.
 - [ ] Username window > Create account: the Create your pilot face opens with the username kept; a different confirm password says so; Back and Esc return to sign in; a new username creates the account and boots into the menu.
 
+## Spawn Point Codex: see, flag and set where pilots start (2026-12-02, claude/project-thread-2bc2xk)
+
+Shombith: spawns are sometimes weird (a vessel starts right in front of a crystal and the camera sees nothing else). New
+editor window **FrogletTools > Game Modes > Spawn Point Codex** (`Assets/_Scripts/Editor/SpawnCodex/`): the open mode's
+seats in the Scene view at a chosen intensity and player count, the crystal anchors or crystal zone, the nucleus and the
+membrane, automatic flags, move/rotate handles, "Look through seat camera", in Play mode the server's real
+`GameDataSO.SpawnPoses`, "Capture my vessel as seat N" and "Fly to seat N", and Export/Import JSON in the same schema as the
+web Spawn Point Codex artifact (`Docs/SpawnCodex/<Scene>.json`, recorded for Validate & Push). It changes no runtime code.
+Reference compile (editor config): 0 errors in the changed files. Not run in Unity (cloud session).
+- [ ] Open MinigameSkimRace, open the window: four seats drawn near (700, 0, -200), the ten I2 crystal anchors shown with their jitter rings; switching I1-I4 changes the anchors.
+- [ ] Select a seat, drag it with the handles: the scene is dirty, Undo puts it back, the seat row says "moved".
+- [ ] "Look through seat camera" puts the Scene view behind the seat at the chosen vessel's follow offset.
+- [ ] Open MinigameRampage: the window says the ring falls back to the scene points (4 configs, no floor) and the seats show "inside the crystal zone". "Set ring floor from the nucleus" fills the floor list and the seats move out to the ring.
+- [ ] Play Rampage (or any mode): the window lists the server's poses. Do they match what the window predicted in Edit mode? (This confirms or refutes the fallback reading.)
+- [ ] In Play: fly somewhere, "Capture my vessel as seat 1", stop playing, "Apply 1 captured seat(s)": seat 1's transform moves there.
+- [ ] Export JSON writes Docs/SpawnCodex/<Scene>.json; Import of a file exported from the web codex applies its seats and ring fields.
+
+**Spawn fix (same branch, same day).** Shombith: "implement the correct spawn points in the game". Nine ring modes
+(Rampage, Bends, Bloomrush, Sirocco, Fulmen, Woodpecker, Depth Charge, Blastline, Warren) now carry
+`spawnRingRadiusFloor` + `spawnRingRadiusFloorByIntensity` = nucleus + `spawnDistanceOutsideNucleus` per intensity
+(Rampage arena 990 / 892 / 794 / 696, Warren 542). Before, the nucleus read 0 at spawn time (four-config cell, not yet
+latched) and the server used the scene's points about 70 u from the centre, inside the nucleus. Generators and mode
+previews updated; every `author_*_assets.py --check` passes. Thresher Time and Spearline need the same (542 x4) and are
+held because Yash occupies the Thresher lane. Not run in Unity.
+- [ ] Play Rampage at I1 and I4 with 4 players: everyone starts outside the nucleus (about 990 u out at I1, 696 u at I4), facing the cell, with crystals ahead and not filling the screen. The console has no "cell nucleus radius is unavailable - using authored spawn points" warning.
+- [ ] Same quick look in Warren (542 u out) and one of Bends / Sirocco / Blastline.
+
 ## Tumult pilots join the crew (2026-12-02, claude/project-thread-6t7q8g)
 
 Not run in the editor; `unity_refcompile` reports 0 errors in the changed files (the failures it lists are elsewhere, from packages the session could not fetch). `TumultCrewTests` were run outside Unity against the compiled `CosmicShore.Data` (4 of 4 pass). Needs the setup in `Docs/Pilots/TUMULT_PILOTS.md` first.
@@ -30203,3 +30243,20 @@ Assembly-CSharp against B:'s references: no error in the changed file (3 errors 
 Data assembly, which lacks the new Undermine enum members). Not run: the EditMode tests, anything in the editor.
 - [ ] On a machine that showed the overflow (a legacy `hangar.upgrade.*` level above 5 on the device): open Menu_Main, open the Arcade grid and the Hangar. No StackOverflowException; the flowers show level 5.
 - [ ] Buy a Hangar upgrade on a fresh profile: the level goes up by one, the arcade card's flower gains a petal, and the level is still there after a restart.
+
+## Maelstrom: Leave on Y, Next for guests, a hub Leave button, rejoin (2026-12-08, claude/project-thread-vwawkq)
+
+Shombith, 2026-12-08: the scoreboard's Leave sat on B (mashed), guests had no Next, the Maelstrom scene had no way out,
+and an accidental leave could not come back. Not run in Unity. Verified outside it only: `unity_refcompile` player and
+editor configs show no error in any changed file (both configs fail on this container's missing UGS packages, e.g.
+`Unity.Services.Multiplayer`, in code this branch does not touch). Not run: the EditMode tests (`MaelstromCatchUpTests`
+is new), anything in the editor, any two-machine session. The hub's Leave button was added to `Maelstrom.unity` by
+YAML (a copy of the summary's Main Menu button, under the hub's Content at 1600, -992).
+- [ ] Any game's scoreboard (pad): Leave lobby (guest) and Main menu (host) answer Y, not B; B does nothing there.
+- [ ] Maelstrom, two machines, end of a round: the guest sees Next and Leave; Next turns to "Ready for next" and the host's Continue reads "Continue (1/2 ready)". The host's Continue still moves both.
+- [ ] Maelstrom hub: a Leave button sits bottom-right under the Ready caption, reads "End Maelstrom" on the host and "Leave" on a guest, answers Y and a click/tap, and does nothing to Y while the preview is being flown. Check it does not overlap anything at 16:9 and on a phone.
+- [ ] Guest presses Leave in the hub: lands on Home, and within a few seconds Home asks "Rejoin Maelstrom?" with the tournament line. Rejoin puts them back in the hub with the SAME round number, standings and round cards as the host, and the next round seats them.
+- [ ] Guest leaves from a round's scoreboard, then rejoins once the host is in the hub: same as above.
+- [ ] Guest leaves mid-round from the pause menu: Home offers Rejoin; while the round still runs, Rejoin hands back their vessel from the AI (the section 103 path).
+- [ ] Guest presses Rejoin while the host is in a round they were not in: refused, they land on Home, and the offer is gone (known limit: it is not offered again when the host returns to the hub).
+- [ ] The final summary's Main Menu still answers B and still ends nothing for anyone else.

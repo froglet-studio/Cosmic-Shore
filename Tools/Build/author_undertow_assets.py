@@ -283,7 +283,9 @@ scene = lib.swap_guid(scene, "  - vesselClass: 2\n    PlayerName: AI", "  - vess
 
 # THE SPAWN RING and the CRYSTAL VOLUME, both for a nucleus-less cell (see the constants).
 scene = lib.replace_block(scene,
-    "  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 500\n  spawnRingRadiusFloor: 0\n  spawnFormation: 0\n",
+    # The Bends' ring is Rampage's, stated as per-intensity floors (butterfly_games_common.RAMPAGE_RING_FLOORS).
+    "  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 500\n  spawnRingRadiusFloor: 990\n"
+    "  spawnRingRadiusFloorByIntensity:\n  - 990\n  - 892\n  - 794\n  - 696\n  spawnFormation: 0\n",
     f"  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: {SPAWN_RING['distance']}\n"
     f"  spawnRingRadiusFloor: {SPAWN_RING['floor']}\n  spawnFormation: {SPAWN_RING['formation']}\n",
     "spawn ring")

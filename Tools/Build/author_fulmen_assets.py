@@ -67,7 +67,7 @@ EXISTING["FulmenByCrystalEffect"] = lib.existing_guid(FULMEN_EFFECT)
 PRISM_TARGET = 1200   # kept in sync with EndConditionOverridesSO.DefaultFulmenPrismTarget (a first cut: nobody has flown it)
 # Comeback - a FUNCTION OF THE TARGET. A quarter behind (300 prisms) buys 1.5 element levels.
 COMEBACK_RATE = 0.005
-SPAWN = common.spawn_block(500, 0, 0)   # Rampage's own ring - 500 outside its nucleus (Sirocco's, read off The Bends)
+SPAWN = common.spawn_block(500, 0, 0, common.RAMPAGE_RING_FLOORS)   # Rampage's own ring - 500 outside its nucleus (Sirocco's, read off The Bends)
 RAMPAGE_I4_FOREST = 9830                # RAMPAGE.md / CLAUDE.md: the smallest rung's forest
 CELL_RADIUS = lib.MEMBRANE_RADIUS       # Rampage's CapsuleMembrane
 
@@ -150,7 +150,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Fulmen.asset", G_ASSET
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)

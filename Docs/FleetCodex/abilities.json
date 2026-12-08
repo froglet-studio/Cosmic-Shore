@@ -609,7 +609,7 @@
  "Stoat": {
   "Charge": {
    "ability": "Ripple",
-   "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
+   "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. More Charge also lets you lay holes faster. It never touches prisms, you or teammates.",
    "trigger": "Passive - when your hole collapses",
    "scales": "More Charge makes the ripple reach further.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
@@ -623,10 +623,10 @@
   },
   "Space": {
    "ability": "Catch Orbit",
-   "does": "Press and a small black hole is laid ahead on the side you pressed. Fly past beside it and it swings your heading round toward itself, as far as your stick asks: toward the hole the most, away the least. Then it lets you go on that heading with the swing's speed. Nothing is drawn for it.",
-   "trigger": "Press, fly past the hole; release mid-swing to leave at once",
+   "does": "One trigger lays one black hole close by on that side: fly past it and it swings you round toward it, as far as your stick asks, then lets you go on that heading with the swing's speed. Both triggers together lay two holes ahead, one each side: fly between them and they slingshot you straight forward, faster the cleaner your line through the middle; squeeze one harder to bend the pass its way. A faint wireframe reticle, seen only by you, draws the path the swing will fly and its exit.",
+   "trigger": "LT or RT for a turn; both together for the forward slingshot; release mid-swing to leave at once",
    "scales": "More Space starts the swing from further out.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md section 1b (lone turn, paired warp, the swing reticle)"
   },
   "Time": {
    "ability": "Timed Slingshot",
