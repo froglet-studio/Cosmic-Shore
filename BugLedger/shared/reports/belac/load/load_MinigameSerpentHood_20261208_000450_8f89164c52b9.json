@@ -1,0 +1,1058 @@
+{
+    "schemaVersion": 1,
+    "reportId": "8f89164c52b9",
+    "timestamp": "2026-12-08T00:04:50.9743121Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "X570S AORUS MASTER (Gigabyte Technology Co., Ltd.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "0b34a1e5aa",
+    "trigger": "Game launch — SerpentHood → MinigameSerpentHood",
+    "loadKind": "launch",
+    "completionReason": "Loaded — arena complete (laid + grown), connecting screen done",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "MinigameSerpentHood",
+    "gameMode": "SerpentHood",
+    "intensity": 4,
+    "totalPlayers": 3,
+    "humanPlayers": 3,
+    "aiBackfill": 0,
+    "isMultiplayer": true,
+    "networkRole": "Host",
+    "connectedClients": 3,
+    "totalMs": 14278.7216796875,
+    "visualReadyMs": 5880.96630859375,
+    "waitMs": 2587.668212890625,
+    "humanWaitMs": 0.0,
+    "workMs": 11691.0537109375,
+    "unattributedMs": 7637.046875,
+    "framesDuringLoad": 966,
+    "avgFpsDuringLoad": 67.65311431884766,
+    "worstFrameMs": 2611.129638671875,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 48.68220138549805,
+            "endMs": 209.6324005126953,
+            "durationMs": 160.9501953125,
+            "exclusiveMs": 160.9501953125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 209.64649963378907,
+            "endMs": 209.64920043945313,
+            "durationMs": 0.0027008056640625,
+            "exclusiveMs": 0.0027008056640625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 209.64979553222657,
+            "endMs": 882.8961791992188,
+            "durationMs": 673.2463989257813,
+            "exclusiveMs": 673.2463989257813,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 882.899169921875,
+            "endMs": 883.1942749023438,
+            "durationMs": 0.29510498046875,
+            "exclusiveMs": 0.29510498046875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (MinigameSerpentHood)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 883.1981811523438,
+            "endMs": 4143.8623046875,
+            "durationMs": 3260.6640625,
+            "exclusiveMs": 3259.29833984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 4,
+            "depth": 1,
+            "label": "Flora spawn (ArborFlora)",
+            "category": 6,
+            "categoryName": "Flora",
+            "startMs": 2704.43115234375,
+            "endMs": 2705.796875,
+            "durationMs": 1.36572265625,
+            "exclusiveMs": 1.36572265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": -1,
+            "depth": 0,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4164.10693359375,
+            "endMs": 5677.1044921875,
+            "durationMs": 1512.99755859375,
+            "exclusiveMs": 0.23486328125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 6,
+            "depth": 1,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4164.341796875,
+            "endMs": 5963.63818359375,
+            "durationMs": 1799.29638671875,
+            "exclusiveMs": 0.23681640625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 7,
+            "depth": 2,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4164.57861328125,
+            "endMs": 5947.4462890625,
+            "durationMs": 1782.86767578125,
+            "exclusiveMs": 11.9345703125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 8,
+            "depth": 3,
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4176.51318359375,
+            "endMs": 5945.89892578125,
+            "durationMs": 1769.3857421875,
+            "exclusiveMs": 1544.18212890625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5678.6611328125,
+            "endMs": 5823.2060546875,
+            "durationMs": 144.544921875,
+            "exclusiveMs": 144.544921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5823.41796875,
+            "endMs": 5880.7451171875,
+            "durationMs": 57.3271484375,
+            "exclusiveMs": 57.3271484375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 5881.48193359375,
+            "endMs": 5882.17626953125,
+            "durationMs": 0.6943359375,
+            "exclusiveMs": 0.6943359375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5883.31201171875,
+            "endMs": 5891.03173828125,
+            "durationMs": 7.7197265625,
+            "exclusiveMs": 7.7197265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5891.03369140625,
+            "endMs": 5891.16357421875,
+            "durationMs": 0.1298828125,
+            "exclusiveMs": 0.1298828125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 9,
+            "depth": 4,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5891.171875,
+            "endMs": 5892.79541015625,
+            "durationMs": 1.62353515625,
+            "exclusiveMs": 1.62353515625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 9,
+            "depth": 4,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 5932.73486328125,
+            "endMs": 6155.677734375,
+            "durationMs": 222.94287109375,
+            "exclusiveMs": 16.912109375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 16,
+            "depth": 5,
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "startMs": 5946.19677734375,
+            "endMs": 5946.20849609375,
+            "durationMs": 0.01171875,
+            "exclusiveMs": 0.01171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 18,
+            "parentId": 16,
+            "depth": 5,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5949.00244140625,
+            "endMs": 5953.4833984375,
+            "durationMs": 4.48095703125,
+            "exclusiveMs": 4.48095703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 19,
+            "parentId": 16,
+            "depth": 5,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5953.671875,
+            "endMs": 5963.40478515625,
+            "durationMs": 9.73291015625,
+            "exclusiveMs": 9.73291015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 20,
+            "parentId": 16,
+            "depth": 5,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 5963.62841796875,
+            "endMs": 6155.43359375,
+            "durationMs": 191.80517578125,
+            "exclusiveMs": 1.48486328125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 21,
+            "parentId": 20,
+            "depth": 6,
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5964.40869140625,
+            "endMs": 5968.337890625,
+            "durationMs": 3.92919921875,
+            "exclusiveMs": 3.92919921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 22,
+            "parentId": 20,
+            "depth": 6,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 5968.54833984375,
+            "endMs": 5976.7509765625,
+            "durationMs": 8.20263671875,
+            "exclusiveMs": 8.20263671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 23,
+            "parentId": 20,
+            "depth": 6,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 5976.92236328125,
+            "endMs": 6155.11083984375,
+            "durationMs": 178.1884765625,
+            "exclusiveMs": 178.1884765625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 24,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 6446.85205078125,
+            "endMs": 6996.509765625,
+            "durationMs": 549.65771484375,
+            "exclusiveMs": 507.98779296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 25,
+            "parentId": 24,
+            "depth": 1,
+            "label": "Fauna spawn (MassSharkFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6637.6259765625,
+            "endMs": 6672.681640625,
+            "durationMs": 35.0556640625,
+            "exclusiveMs": 35.0556640625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 26,
+            "parentId": 24,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6672.80078125,
+            "endMs": 6675.8115234375,
+            "durationMs": 3.0107421875,
+            "exclusiveMs": 3.0107421875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 27,
+            "parentId": 24,
+            "depth": 1,
+            "label": "Fauna spawn (MassBrittlestarFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6675.833984375,
+            "endMs": 6678.60693359375,
+            "durationMs": 2.77294921875,
+            "exclusiveMs": 2.77294921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 28,
+            "parentId": 24,
+            "depth": 1,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 6678.62060546875,
+            "endMs": 6679.451171875,
+            "durationMs": 0.83056640625,
+            "exclusiveMs": 0.83056640625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 29,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 7143.90185546875,
+            "endMs": 7144.9345703125,
+            "durationMs": 1.03271484375,
+            "exclusiveMs": 1.03271484375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 30,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 7144.94921875,
+            "endMs": 7145.7421875,
+            "durationMs": 0.79296875,
+            "exclusiveMs": 0.79296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 31,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 7652.78515625,
+            "endMs": 7653.75048828125,
+            "durationMs": 0.96533203125,
+            "exclusiveMs": 0.96533203125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 32,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 7653.76171875,
+            "endMs": 7654.37890625,
+            "durationMs": 0.6171875,
+            "exclusiveMs": 0.6171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 33,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 8160.11279296875,
+            "endMs": 8161.0458984375,
+            "durationMs": 0.93310546875,
+            "exclusiveMs": 0.93310546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 34,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "startMs": 8660.80859375,
+            "endMs": 8661.7548828125,
+            "durationMs": 0.9462890625,
+            "exclusiveMs": 0.9462890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 7637.046875,
+            "percent": 53.48550796508789,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 3259.29833984375,
+            "percent": 22.826261520385743,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 2587.668212890625,
+            "percent": 18.122549057006837,
+            "spanCount": 11,
+            "waitMs": 2587.668212890625
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 517.4609375,
+            "percent": 3.6240005493164064,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 228.2177734375,
+            "percent": 1.5983067750930787,
+            "spanCount": 6,
+            "waitMs": 0.0
+        },
+        {
+            "category": 7,
+            "name": "Fauna",
+            "attributedMs": 46.95751953125,
+            "percent": 0.32886362075805666,
+            "spanCount": 10,
+            "waitMs": 0.0
+        },
+        {
+            "category": 6,
+            "name": "Flora",
+            "attributedMs": 1.36572265625,
+            "percent": 0.00956474058330059,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 0.6943359375,
+            "percent": 0.004862731788307428,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 12,
+            "name": "Game Flow & Countdown",
+            "attributedMs": 0.01171875,
+            "percent": 0.00008207141945604235,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (MinigameSerpentHood)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 3260.6640625,
+            "exclusiveMs": 3259.29833984375,
+            "maxSingleMs": 3260.6640625,
+            "isWait": false
+        },
+        {
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 1769.3857421875,
+            "exclusiveMs": 1544.18212890625,
+            "maxSingleMs": 1769.3857421875,
+            "isWait": true
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 673.2463989257813,
+            "exclusiveMs": 673.2463989257813,
+            "maxSingleMs": 673.2463989257813,
+            "isWait": true
+        },
+        {
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 549.65771484375,
+            "exclusiveMs": 507.98779296875,
+            "maxSingleMs": 549.65771484375,
+            "isWait": false
+        },
+        {
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 592.9365234375,
+            "exclusiveMs": 196.58544921875,
+            "maxSingleMs": 222.94287109375,
+            "isWait": true
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 160.9501953125,
+            "exclusiveMs": 160.9501953125,
+            "maxSingleMs": 160.9501953125,
+            "isWait": true
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Serpent)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 3,
+            "totalMs": 152.955078125,
+            "exclusiveMs": 152.955078125,
+            "maxSingleMs": 144.544921875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 57.3271484375,
+            "exclusiveMs": 57.3271484375,
+            "maxSingleMs": 57.3271484375,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (MassSharkFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 1,
+            "totalMs": 35.0556640625,
+            "exclusiveMs": 35.0556640625,
+            "maxSingleMs": 35.0556640625,
+            "isWait": false
+        },
+        {
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 5095.16162109375,
+            "exclusiveMs": 12.40625,
+            "maxSingleMs": 1799.29638671875,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 9.73291015625,
+            "exclusiveMs": 9.73291015625,
+            "maxSingleMs": 9.73291015625,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (TadPoleFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 8,
+            "totalMs": 9.12890625,
+            "exclusiveMs": 9.12890625,
+            "maxSingleMs": 3.0107421875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 8.20263671875,
+            "exclusiveMs": 8.20263671875,
+            "maxSingleMs": 8.20263671875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 7.7197265625,
+            "exclusiveMs": 7.7197265625,
+            "maxSingleMs": 7.7197265625,
+            "isWait": false
+        },
+        {
+            "label": "Fauna spawn (MassBrittlestarFauna)",
+            "category": 7,
+            "categoryName": "Fauna",
+            "count": 1,
+            "totalMs": 2.77294921875,
+            "exclusiveMs": 2.77294921875,
+            "maxSingleMs": 2.77294921875,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 1.62353515625,
+            "exclusiveMs": 1.62353515625,
+            "maxSingleMs": 1.62353515625,
+            "isWait": false
+        },
+        {
+            "label": "Flora spawn (ArborFlora)",
+            "category": 6,
+            "categoryName": "Flora",
+            "count": 1,
+            "totalMs": 1.36572265625,
+            "exclusiveMs": 1.36572265625,
+            "maxSingleMs": 1.36572265625,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 1,
+            "totalMs": 0.6943359375,
+            "exclusiveMs": 0.6943359375,
+            "maxSingleMs": 0.6943359375,
+            "isWait": false
+        },
+        {
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.29510498046875,
+            "exclusiveMs": 0.29510498046875,
+            "maxSingleMs": 0.29510498046875,
+            "isWait": true
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.1298828125,
+            "exclusiveMs": 0.1298828125,
+            "maxSingleMs": 0.1298828125,
+            "isWait": false
+        },
+        {
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "count": 1,
+            "totalMs": 0.01171875,
+            "exclusiveMs": 0.01171875,
+            "maxSingleMs": 0.01171875,
+            "isWait": false
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.0027008056640625,
+            "exclusiveMs": 0.0027008056640625,
+            "maxSingleMs": 0.0027008056640625,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 5979.03662109375,
+            "durationMs": 2611.129638671875,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        },
+        {
+            "atMs": 2680.512451171875,
+            "durationMs": 1801.78173828125,
+            "during": "Scene load → activation (MinigameSerpentHood)"
+        },
+        {
+            "atMs": 6193.931640625,
+            "durationMs": 723.0653076171875,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
+        },
+        {
+            "atMs": 211.83970642089845,
+            "durationMs": 218.17689514160157,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — SerpentHood → MinigameSerpentHood"
+        },
+        {
+            "atMs": 1974.970458984375,
+            "label": "Netcode scene load begins: MinigameSerpentHood"
+        },
+        {
+            "atMs": 4143.9580078125,
+            "label": "Unity scene loaded: MinigameSerpentHood (Single)"
+        },
+        {
+            "atMs": 4165.15478515625,
+            "label": "Game controller spawned (SerpentHoodController, IsServer=True)"
+        },
+        {
+            "atMs": 5268.185546875,
+            "label": "Netcode scene load complete: MinigameSerpentHood (client 0)"
+        },
+        {
+            "atMs": 5880.96826171875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 5921.6650390625,
+            "label": "Flora/fauna spawner started (cell 0, IntensityWiseLifeSpawner)"
+        },
+        {
+            "atMs": 5923.85400390625,
+            "label": "Connecting panel shown (holding for arena build)"
+        },
+        {
+            "atMs": 5946.416015625,
+            "label": "Session started (app state → InGame)"
+        },
+        {
+            "atMs": 10449.8837890625,
+            "label": "Netcode scene load complete: MinigameSerpentHood (client 2)"
+        },
+        {
+            "atMs": 11535.44140625,
+            "label": "Netcode scene load complete: MinigameSerpentHood (client 1)"
+        },
+        {
+            "atMs": 11538.1591796875,
+            "label": "Netcode scene load completed on ALL clients: MinigameSerpentHood"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Flora spawned during load",
+            "value": 1
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 7340
+        },
+        {
+            "name": "Vessels spawned during load",
+            "value": 3
+        },
+        {
+            "name": "Crystals spawned during load",
+            "value": 1
+        },
+        {
+            "name": "Fauna spawned during load",
+            "value": 10
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 7357
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism lay: pool Get + component Awakes",
+            "count": 7340,
+            "totalMs": 965.8123779296875,
+            "maxSingleMs": 0.8880000114440918
+        },
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 7444,
+            "totalMs": 153.59120178222657,
+            "maxSingleMs": 0.39980000257492068
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 7340,
+            "totalMs": 52.046600341796878,
+            "maxSingleMs": 0.02280000038444996
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 7340,
+            "totalMs": 12.035300254821778,
+            "maxSingleMs": 0.03880000114440918
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 7340,
+            "totalMs": 8.832900047302246,
+            "maxSingleMs": 0.00800000037997961
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 7340,
+            "totalMs": 2.3471999168395998,
+            "maxSingleMs": 0.0010000000474974514
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "2.6s (18%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 2.6s during \"InitDelayMs gate before InitializeGame (1000ms)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "unattributed",
+            "severity": 0,
+            "title": "A large share of the load is unattributed",
+            "finding": "7.6s (53%) had no active span.",
+            "fixAdvice": "Add LoadInsights.Measure(...) spans around the code that runs there (check the stalls list and timeline gaps for where).",
+            "matchedMarker": ""
+        }
+    ]
+}
