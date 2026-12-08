@@ -114,6 +114,28 @@ once and keeps the default flags. The red line is the Cloud Code SDK's own `Debu
 
 ---
 
+### 🔴 B65: the host stays in its party after its lobby websocket drops (`claude/lobby-socket-reconnect-1208`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED, NOT PROVEN
+
+**What landed.** On 2026-12-07 a host was removed from its own party twice, 120 s after its lobby websocket died, and
+both players were sent to the menu mid-match (`Docs/PartySystem/BUGS.md` B65). `LobbySocketRecovery` now reads the
+websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby 5, 40 and 80 s
+later (`HostConnectionService` > Lobby Socket Recovery; empty switches it off). Nothing on the wire changed.
+
+**Proven without the editor.** All 18 assemblies compile with Unity's own Roslyn and references (0 errors).
+
+**Not run.** No in-editor compile, no EditMode run (`LobbySocketRecoveryTests` was compiled, not run), no play.
+**Not proven:** that the Reconnect call stops the removal; only a live drop shows it.
+
+**Needs the editor.**
+1. Run `LobbySocketRecoveryTests`. Expect: 12 pass.
+2. Two machines, a party of two in a match. On the host, cut the network for about 5 s, then play on for three
+   minutes. Expect: the `[LobbySocketRecovery]` warning on the host, `lobbySocketLost` and `lobbyReconnect party ok`
+   in `net_logs.py show`, and nobody sent to the menu. If the host is removed anyway about 120 s after the cut, say so:
+   the Reconnect call is then not enough.
+3. A normal invite, accept, launch and return with two players works as before, with no `[LobbySocketRecovery]` line.
+
+---
+
 ### 🔴 B61-B64: party-layer console errors from the Bug Ledger (`claude/angry-lehmann-80850d`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** Four causes behind ten ledger issues (`Docs/PartySystem/BUGS.md` B61-B64): a party session create

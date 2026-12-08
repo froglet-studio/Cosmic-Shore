@@ -61,6 +61,11 @@ namespace CosmicShore.Gameplay
                  "(20 s) is the net under them (Block 5 step 8).")]
         [SerializeField] private float refreshIntervalSeconds = 1.5f;
 
+        [Header("Lobby Socket Recovery (B65)")]
+        [Tooltip("Seconds after the lobby websocket fails at which the game tells Unity's lobby service it is still here (party and presence lobby). The service removes a disconnected player after 120 s: keep every value under that. Empty switches it off.")]
+        [SerializeField] private float[] lobbySocketReconnectDelays = { 5f, 40f, 80f };
+        private LobbySocketRecovery _lobbySocketRecovery; // B65: made in Start
+
         [Inject] private PlayerDataService playerDataService;
         [Inject] private GameDataSO _gameData;
 
@@ -445,6 +450,8 @@ namespace CosmicShore.Gameplay
             // the single writer of these values; the lobby service only carries
             // them across the rejoin.
             _lobbyService.LivePropertySource = BuildLivePresenceProperties;
+            // B65: the party session and the presence lobby share one websocket to the lobby service.
+            _lobbySocketRecovery = LobbySocketRecovery.StartListening(() => _partySessionService?.ActiveSession?.Id, () => _lobbyService?.ActiveLobby?.Id, lobbySocketReconnectDelays);
 
             HandleSignedInEvent();
         }
@@ -488,6 +495,7 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
+            _lobbySocketRecovery?.Tick(Time.unscaledTime); // B65: before every early return below
             if (_presenceRejoinPending)
             {
                 TryPresenceRejoin();
@@ -560,6 +568,7 @@ namespace CosmicShore.Gameplay
             // may also have un-injected (null) fields, so this also avoids
             // spurious null-guard logs.
             if (Instance != this) return;
+            _lobbySocketRecovery?.Dispose();
 
             // Unsubscribes are no-ops if we never subscribed.
             SceneManager.sceneLoaded -= OnSceneLoaded;
