@@ -77,3 +77,10 @@
   now:
     s: built
     note: Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off.
+  holes:
+  - 'on': np
+    q: 'The second phase, See what it paid, has nothing to show since 2026-12-02: the end-of-game scoreboard shows no
+      currency and pays none (abca67a8e). With no payout the pause between rounds loses its reward beat, and the next
+      step is offered without anything landing first.'
+    fill: 'Fill the beat with progress the round really made: the rung reached, the petal lit on the vessel''s flower, or
+      the daily job''s step, so the breath still pays something before it offers the next step.'

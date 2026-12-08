@@ -440,7 +440,7 @@ def animation_block() -> str:
         "  lopeArch: 0.45\n"
         "  lopeSquash: 0.2\n"
         "  lopeSpeedLink: 0\n"
-        "  cruiseSpeed: 60\n"
+        "  cruiseSpeed: 48\n"
         "  spineArchLift: 0.35\n"
         "  turnBendDegrees: 12\n"
         "  headTurnDegrees: 18\n"
@@ -492,10 +492,10 @@ def class_asset() -> str:
         f"  m_Script: {{fileID: 11500000, guid: {SO_VESSEL_SCRIPT}, type: 3}}\n"
         "  m_Name: SO_Class_Stoat\n  m_EditorClassIdentifier: Assembly-CSharp::SO_Vessel\n"
         f"  Class: {STOAT_CLASS_ID}\n  Name: Stoat\n"
-        "  Description: Never flies straight for long. In Mass mode the triggers lay a wormhole\n"
-        "    dipole ahead - a sink and a source you fly through - and a thick trail behind; in\n"
-        "    Time mode they lay an attractor to orbit and sling off a quarter-turn round. Every\n"
-        "    pair that dies throws a space-time ripple that strips rivals.\n"
+        "  Description: Never flies straight for long. Squeeze a trigger to lay a black hole ahead\n"
+        "    on that side, then fly past beside it and it swings you round. Steer toward the\n"
+        "    hole to turn further, away to turn less, and you come out fast. Every hole that\n"
+        "    collapses throws a space-time ripple that strips rivals.\n"
         "  PrimaryElement: 3\n  Element: {fileID: 0}\n"
         "  InitialResourceLevels:\n    Mass: 0\n    Charge: 0\n    Space: 0\n    Time: 0\n"
         f"  IconActive: {{fileID: 21300000, guid: {CARD_ICON_ACTIVE}, type: 3}}\n"
@@ -1676,11 +1676,11 @@ def check(files: "dict[str, str]") -> "list[str]":
             errors.append(f"{rel_map}: Time must be the Timed Slingshot")
         if "    AbilityLabel: Ripple\n" not in mp or "    UpgradeLabel: Siphon\n" not in mp:
             errors.append(f"{rel_map}: Charge must be the Ripple (level 5 Siphon)")
-        if "    AbilityLabel: Heavy Launch\n" not in mp:
-            errors.append(f"{rel_map}: Mass must be the Heavy Launch (passive since 2026-11-02)")
+        if "    AbilityLabel: Heavy Hole\n" not in mp:
+            errors.append(f"{rel_map}: Mass must be the Heavy Hole (the swing hole's weight, 2026-12-04)")
         if "    UpgradeLabel: Foresight\n" in mp:
             errors.append(f"{rel_map}: Time 5 is still Foresight (deleted with the old pathfinder, 2026-11-21)")
-        for label in ("Accretion", "Armoured Wake"):
+        for label in ("Accretion", "Armoured Wake", "Chain"):
             if f"    UpgradeLabel: {label}\n" not in mp:
                 errors.append(f"{rel_map}: the level-5 '{label}' is not declared")
     seeded = seeded_assets()
@@ -1794,7 +1794,7 @@ def self_test() -> int:
                                                                                    f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", 1)))
     fires("the retired dipole executor back", lambda f: f.__setitem__(rel, f[rel] + f"--- !u!114 &{RETIRED_DIPOLE_EXECUTOR_ID}\n"))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
-        "    UpgradeLabel: \n", "    UpgradeLabel: Foresight\n", 1)))
+        "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
     fires("ripple executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))
     fires("a dangling reference", lambda f: f.__setitem__(rel, f[rel].replace(f"  view: {{fileID: {HUD_VIEW_ID}}}\n", "  view: {fileID: 1234567}\n", 1)))
     hud_rel = os.path.relpath(HUD_VARIANT_PATH, ROOT)

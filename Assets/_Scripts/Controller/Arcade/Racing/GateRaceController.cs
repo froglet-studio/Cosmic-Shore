@@ -1561,16 +1561,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The nearest crystal this pilot may collect that costs less than
-        /// <paramref name="slack"/> (<see cref="AICrystalDetourSlackFor"/>) of extra flying between here and the next gate.
-        ///
-        /// <para>Filtered to MANAGED crystals (<c>Crystal.CrystalManager</c> is set only by
-        /// <c>CrystalManager.SpawnWithDomain</c>) for the reason RampageObjectiveProvider
-        /// records: <c>Crystal.Active</c> also holds every lifeform heart the food web drops and
-        /// every crystal a Dolphin seeds, and steering at those would take the pilot off the
-        /// course chasing whatever just died.</para>
-        /// </summary>
-        /// <summary>
         /// One racer's refuel detour (<see cref="RaceAIRefuelGenesSO"/>): while its ramp's tank is below the learned
         /// threshold, the nearest live, not super-shielded prism within the learned slack of the straight line to the
         /// gate. Re-scanned every <c>aiCrystalScanSeconds</c>; the on-the-way test is re-run every frame, so a passed
@@ -1650,6 +1640,16 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// The nearest crystal this pilot may collect that costs less than
+        /// <paramref name="slack"/> (<see cref="AICrystalDetourSlackFor"/>) of extra flying between here and the next gate.
+        ///
+        /// <para>Filtered to MANAGED crystals (<c>Crystal.CrystalManager</c> is set only by
+        /// <c>CrystalManager.SpawnWithDomain</c>) for the reason RampageObjectiveProvider
+        /// records: <c>Crystal.Active</c> also holds every lifeform heart the food web drops and
+        /// every crystal a Dolphin seeds, and steering at those would take the pilot off the
+        /// course chasing whatever just died.</para>
+        /// </summary>
         Crystal FindDetourCrystal(Vector3 self, Vector3 gate, Domains domain, float slack)
         {
             var crystals = Crystal.Active;

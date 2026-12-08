@@ -72,6 +72,30 @@ A loop's card on the map has the same buttons under "Move it along". Brainstormi
 accepted suggestions go in as they are; planning and building come only from `decisions`, which only an editor can
 write, and the steward names that editor in the ledger. Nothing a request says is a decision.
 
+## Vessel reworks: edit a vessel's ability matrix
+
+Garrett, 2026-12-08: "I want to be able to zoom into a vessel and edit its ability matrix, which then send off the
+correct prompts to begin reworking a vessel according to those changes."
+
+The map's **Vessel workbench** (`vessels.html`, opened from the switcher's tab bar or the "Edit the <vessel>'s ability
+matrix" button on any vessel or ability card) shows one vessel's matrix: its five elements against ability, what it
+does, trigger, what more of the element changes, loop shape, level-5 upgrade and what the upgrade does. Pick a layer:
+Current is the game, Planned lays planned and enacted reworks over it, Proposed lays proposals over that.
+
+| Button | Who | Writes | What happens |
+| --- | --- | --- | --- |
+| **Propose** | anyone signed in | `requests` `{step: rework, vessel, changes, name, note}` | Next steward run adds it to `fleet/<Vessel>.yaml` `reworks` as `proposed`. |
+| **Plan it** | an editor | the request, plus `decisions` `{step: plan, target: rw-<vessel>-<id>}` | It goes in as `planned`; its work order is written to `reworks/<id>.md`. |
+| **Enact** | an editor | the request, plus `decisions` `{step: develop}` | It goes in as `building` with a queued build order; the steward takes it like any build order (a draft PR). |
+| **Copy the prompts** | anyone | nothing | The whole prompt (or one work order) on the clipboard, to start the build now in your own session. |
+
+A rework's id is `rw-<vessel>-<last six letters of the map request id>`, so the page and the steward agree on it.
+The prompts come from `model/rework.yaml`: an intro plus one work order per area the change touches (design docs,
+actions and ability map, names, icon, Fleet Codex, AI genes, the atlas), each naming its skill. `loop_atlas.py done
+rw-...` in the build's PR rewrites the vessel's Current kit from the change. Steps by hand:
+`loop_atlas.py propose-rework <Vessel> --changes '{"Mass": {"ability": "Bastion"}}' --by <who>`, then
+`plan|develop|start|done|drop rw-...` as for a loop; `vessel_rework.py prompt rw-...` prints the prompts.
+
 ## The steward run
 
 A scheduled Claude session (daily) keeps the atlas moving; the `/loop-atlas` skill's "Steward run" is its routine:

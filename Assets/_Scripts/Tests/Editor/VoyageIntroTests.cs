@@ -89,6 +89,20 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void CrystalRunIntro_TitlesEveryVoyage_CrystalRunStillByItsOwnName()
+        {
+            // Every job voyage opens with this reel (Shombith, 2026-11-28): its title card names the voyage ({voyage}),
+            // and a voyage with no name of its own, Crystal Run, still reads as it did.
+            var intro = Resources.Load<VoyageIntroSO>(VoyageIntroSO.CrystalRunResourcePath);
+            Assert.IsNotNull(intro);
+            bool titled = false;
+            foreach (var shot in intro.Shots)
+                if (shot != null && shot.Title == "{voyage}") titled = true;
+            Assert.IsTrue(titled, "No shot names the voyage: Hold the Core would open titled CRYSTAL RUN.");
+            Assert.AreEqual("CRYSTAL RUN", intro.UnnamedVoyageTitle);
+        }
+
+        [Test]
         public void Orbit_AzimuthZero_IsAhead_Ninety_IsStarboard_AndLooksAtTheAim()
         {
             var frame = Quaternion.Euler(0f, 30f, 0f);
@@ -122,6 +136,83 @@ namespace CosmicShore.Tests
             Assert.Less(Vector3.Dot(pose.position, rot * Vector3.forward), 0f);
             Assert.Greater(Vector3.Dot(pose.position, rot * Vector3.up), 0f);
             Assert.Greater(Vector3.Dot(pose.rotation * Vector3.forward, rot * Vector3.forward), 0.9f);
+        }
+
+        // ── Rev 153: A, B and C at random (Shombith 2026-11-29) ──────────────
+
+        static VoyageIntroSO RunIntro()
+        {
+            var intro = Resources.Load<VoyageIntroSO>(VoyageIntroSO.CrystalRunResourcePath);
+            Assert.IsNotNull(intro);
+            return intro;
+        }
+
+        [Test]
+        public void RunIntro_PicksAmongTheThreeRev153Variants()
+        {
+            var intro = RunIntro();
+            Assert.AreEqual(3, intro.Variants.Count, "A voyage plays Stern Watch, Already Flying or Roll Call at random.");
+            var seen = new System.Collections.Generic.HashSet<VoyageIntroSO>();
+            for (int roll = -3; roll < 9; roll++)
+            {
+                var pick = intro.Pick(roll);
+                Assert.IsNotNull(pick);
+                Assert.Contains(pick, (System.Collections.ICollection)intro.Variants, "A pick outside the variants.");
+                seen.Add(pick);
+            }
+            Assert.AreEqual(3, seen.Count, "Some variant can never be picked.");
+            foreach (var v in intro.Variants)
+                Assert.AreEqual(0, v.Variants.Count, $"{v.name} lists variants of its own: the pick would not be played.");
+        }
+
+        [Test]
+        public void Pick_WithNoVariants_IsItself()
+        {
+            var intro = ScriptableObject.CreateInstance<VoyageIntroSO>();
+            Assert.AreSame(intro, intro.Pick(7));
+            Object.DestroyImmediate(intro);
+        }
+
+        [Test]
+        public void SayFor_GoesRoundTheLines_AndIsEmptyWithNone()
+        {
+            var shot = new VoyageIntroSO.Shot();
+            Assert.AreEqual(string.Empty, shot.SayFor(0));
+            shot.Says.Add("one");
+            shot.Says.Add("two");
+            Assert.AreEqual("one", shot.SayFor(0));
+            Assert.AreEqual("two", shot.SayFor(1));
+            Assert.AreEqual("one", shot.SayFor(2));
+        }
+
+        [Test]
+        public void Rev153Variants_NeverFollowAVesselOutOfTheTube_AndThePilotsSpeak()
+        {
+            foreach (var v in RunIntro().Variants)
+            {
+                bool speaks = false;
+                foreach (var shot in v.Shots)
+                {
+                    // "we do not need to follow the vessel inside the tube": a launch is always seen from the Ark's frame.
+                    if (shot.Launch)
+                        Assert.AreEqual(VoyageIntroSO.ShotFrame.Ark, shot.Frame, $"{v.name}: a launch shot follows its vessel.");
+                    if (shot.Speaker != VoyageIntroSO.ShotSpeaker.None && shot.Says.Count > 0) speaks = true;
+                }
+                Assert.IsTrue(speaks, $"{v.name}: no pilot says anything.");
+                StringAssert.Contains("{pilot}", v.VoiceName, $"{v.name}: the voice card does not name the pilot.");
+                Assert.IsNotNull(v.Vessels, $"{v.name}: no vessel list, so no vessel names.");
+                Assert.LessOrEqual(v.Duration(3), 12f, $"{v.name}: longer than 12 s for three seats.");
+            }
+        }
+
+        [Test]
+        public void AlreadyFlying_TakesNoCamera_AndLaunchesNothing()
+        {
+            VoyageIntroSO flying = null;
+            foreach (var v in RunIntro().Variants)
+                if (!v.TakesCamera) flying = v;
+            Assert.IsNotNull(flying, "No variant without a cutscene (Rev 153 B).");
+            Assert.IsFalse(flying.LaunchesSquad, "B starts the squad in its slots.");
         }
     }
 }

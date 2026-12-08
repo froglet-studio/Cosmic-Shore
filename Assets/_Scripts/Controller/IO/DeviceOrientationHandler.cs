@@ -26,13 +26,10 @@ namespace CosmicShore.Gameplay
             coroutineRunner = runner;
             // Don't enable the sensor by default - wait for explicit enable via OnToggleGyro
 
-            Screen.orientation = ScreenOrientation.LandscapeLeft;
-            Screen.autorotateToPortrait = false;
-            Screen.autorotateToPortraitUpsideDown = false;
-            Screen.autorotateToLandscapeLeft = false;
-            Screen.autorotateToLandscapeRight = false;
-            // a crew seat played upright (the Goby's Pistol) or the menu may still allow portrait
-            ScreenOrientationPolicy.Reassert();
+            // Landscape-left for flight, unless the menu, the boot or a crew seat played upright (the Goby's Pistol)
+            // allows portrait or a load holds the screen still: the policy decides, so an upright menu is no longer
+            // turned sideways and straight back (two turns in one frame) when its vessel spawns.
+            ScreenOrientationPolicy.PilotInputStarted();
         }
 
         /// <summary>

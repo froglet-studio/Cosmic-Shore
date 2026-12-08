@@ -873,16 +873,30 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// True when this limb is going with its whole world: its scene is unloading, or its plant was retired with
+        /// its world (a scene exit's drain behind the splash, a struck Arkway cell: <see cref="LifeForm.RetireWithWorld"/>).
+        /// Nothing in that world dies and none of it is drawn again, so the limb takes the unload's short way out:
+        /// no renderer restore, no word to its parent or its plant. Before this a limb destroyed by the exit drain ran
+        /// the whole death path while the unload skipped it: 16 us a limb in OnDestroy and 5.6 us in OnDisable, which
+        /// with Bloomrush's 130,000 limbs was 2.9 s of the 4.8 s drain (built player, 2026-12-01). The plant's own
+        /// flag is read first: it is a managed bool, and it stays readable after the plant's object is destroyed.
+        /// </summary>
+        bool GoingWithWorld => ((object)LifeForm != null && LifeForm.IsRetiringWithWorld) || !gameObject.scene.isLoaded;
+
         void OnDisable()
         {
+            bool goingWithWorld = GoingWithWorld;
+
             // Before anything else: whatever happens next to this limb, its renderers are its own
-            // again (a pooled or deactivated limb must come back as the authored braid).
-            UnregisterLod(restore: gameObject.scene.isLoaded);
+            // again (a pooled or deactivated limb must come back as the authored braid). A limb going
+            // with its world is never drawn again, so it only leaves the LOD's books.
+            UnregisterLod(restore: !goingWithWorld);
 
             if (deregistered) return;
 
-            // only deregister if we are truly gone (dying/perma-wither) or being unloaded
-            if (!dying && !isPermanentlyWithered && gameObject.scene.isLoaded) return;
+            // only deregister if we are truly gone (dying/perma-wither) or going with the world
+            if (!dying && !isPermanentlyWithered && !goingWithWorld) return;
 
             deregistered = true;
 
@@ -893,7 +907,8 @@ namespace CosmicShore.Gameplay
             // called at all - it evaporated the parent (re-spawning [PrismTimerManager]) and
             // killed the LifeForm (its structure exploding into a fresh [PrismDebris]), both
             // leaked into the closing scene.
-            bool sceneUnloading = !gameObject.scene.isLoaded;
+            // A world retired as a whole (GoingWithWorld) is the same case with the scene still loaded.
+            bool sceneUnloading = goingWithWorld;
 
             if (parentSpindle)
             {

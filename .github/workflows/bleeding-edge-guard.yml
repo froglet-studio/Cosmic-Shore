@@ -198,6 +198,13 @@ jobs:
           python3 Tools/Build/check_console_logging.py --self-test
           python3 Tools/Build/check_console_logging.py
 
+      # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files.
+      - name: Check CLAUDE.md stays short
+        run: |
+          set -euo pipefail
+          python3 Tools/Build/check_claude_md_size.py --self-test
+          python3 Tools/Build/check_claude_md_size.py
+
       # Fair play never locks paid content (Threat Board R14, Docs/AntiCheat/README.md 4.6): fair-play code may not
       # name the episode-token / store layer, and that layer may not name a fair-play type or record.
       - name: Check fair play never touches paid content

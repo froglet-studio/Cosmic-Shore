@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-01-risky-merge-pr-2488-feat-swordfish-slow-0442c5",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-01T01:14:50+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2488 (feat(swordfish): slow the sword camera pan so swings barely move the view) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_SO_Assets/VesselActions/Swordfish/SwordfishShieldSwipeConfig.asset",
+  "branch": "cece/youthful-cerf-974div",
+  "pr": 2488,
+  "commit": "e5871c77e",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/Swordfish/SwordfishShieldSwipeConfig.asset",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data",
+    "Containers/SwordfishShieldSwipeConfigSO.cs",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_SO_Assets/VesselActions/Swordfish/SwordfishShieldSwipeConfig.asset"
+    }
+  ]
+}

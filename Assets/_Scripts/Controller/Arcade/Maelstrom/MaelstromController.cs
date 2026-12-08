@@ -66,6 +66,15 @@ namespace CosmicShore.Gameplay
         public bool IsShowingSummary => _stateMachine.Current == MaelstromPhase.Summary;
 
         /// <summary>
+        /// Host: a pilot who LEFT this tournament may come back now (Shombith, 2026-12-08: "if someone accidentally
+        /// leaves they should still have the option to rejoin"). Only in the hub between rounds: a round has no
+        /// seat for someone who was not in it when it started, and a decided tournament has nothing left to play.
+        /// The hub then seats them like anyone else and <see cref="MaelstromCatchUp"/> hands them the standings.
+        /// </summary>
+        public bool TakesBackReturningPilot =>
+            IsActive && _stateMachine.Current == MaelstromPhase.Lobby && !_tournament.IsShuffleComplete;
+
+        /// <summary>
         /// The mode the hub has drawn and is previewing, or null before the draw lands. Read by
         /// the hub's vessel initializer (so pilots warm up in the round's own hull) and by the
         /// preview host. Authoritative on the host; on a client it is the mirror
@@ -411,6 +420,7 @@ namespace CosmicShore.Gameplay
 
             // Drawn for the seats still to fill, so a re-deal after a player leaves does not
             // re-roll the names already sitting.
+            int firstNew = seats.Count;
             var profiles = _tournament.AIProfileList != null
                 ? _tournament.AIProfileList.PickRandom(aiWanted - seats.Count)
                 : null;
@@ -429,9 +439,46 @@ namespace CosmicShore.Gameplay
                 seats.Add(new MaelstromAISeat { Name = name, Domain = domain });
             }
 
+            var humanDomains = new List<Domains>(humans.Count);
+            for (int i = 0; i < humans.Count; i++) humanDomains.Add(humans[i].NetDomain.Value);
+            if (SpreadOneTeamField(humanDomains, seats, firstNew))
+                CSDebug.LogWarning("[Maelstrom] Every pilot was on one team, which no versus round can " +
+                                   "score; the last AI dealt now flies for another team.");
+
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Maelstrom] Roster: {aiWanted} AI seat(s) - " +
                 string.Join(", ", seats.ConvertAll(s => $"{s.Name}/{s.Domain}")));
+        }
+
+        /// <summary>
+        /// The backstop for a one-team field. The launch panel keeps Start off while every pilot is
+        /// on one domain, but a guest can still change team after the host's Start, and a field
+        /// with no opponent can never clear a versus round (Corona scores only by hitting one), so
+        /// the tournament would never end (Shombith, 2026-11-28). When every human and AI is on one
+        /// domain, the LAST seat dealt in this deal (index at or past <paramref name="firstNew"/>)
+        /// moves to the first other playable domain. Seats dealt in an earlier deal are never
+        /// moved: a bot that changed team mid-tournament would turn an opponent into a team-mate.
+        /// Returns whether it moved one.
+        /// </summary>
+        public static bool SpreadOneTeamField(IReadOnlyList<Domains> humanDomains,
+                                              List<MaelstromAISeat> seats, int firstNew)
+        {
+            if (seats == null || seats.Count == 0 || firstNew >= seats.Count) return false;
+
+            var only = seats[0].Domain;
+            for (int i = 1; i < seats.Count; i++)
+                if (seats[i].Domain != only) return false;
+            if (humanDomains != null)
+                for (int i = 0; i < humanDomains.Count; i++)
+                    if (humanDomains[i] != only) return false;
+
+            foreach (var d in GameDataSO.ActiveDomains)
+            {
+                if (d == only) continue;
+                seats[seats.Count - 1].Domain = d;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -502,9 +549,9 @@ namespace CosmicShore.Gameplay
             int ceiling = Mathf.Clamp(_tournament.IntensityCeiling <= 0 ? 1 : _tournament.IntensityCeiling, 1, 4);
 
             // The lobby's intensity does TWO things: it caps each game's own intensity, and it
-            // picks WHICH bucket of games is dealt (MaelstromDataSO.IntensityTiers: 1 Beginner,
-            // 2 Great, 3 Good, 4 Floor - exclusive, not a ladder). An un-authored or empty bucket
-            // returns the whole queue, so the mode can always draw.
+            // sets how many games of the host's game set are dealt (MaelstromDataSO.GameSetSizes:
+            // 6, 8, 9, all; Shombith 2026-11-28). The launch panel deals the set; a launch that
+            // never went through it is dealt here, so the mode can always draw.
             var drawable = _tournament.GamesForIntensity(ceiling);
             if (drawable.Count == 0) return false;
 

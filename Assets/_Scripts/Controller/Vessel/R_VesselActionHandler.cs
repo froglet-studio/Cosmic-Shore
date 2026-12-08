@@ -132,7 +132,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// This hull's BASE element levels, normalized (x Charge, y Mass, z Space, w Time): the petals it holds, at a
-        /// hundredth of a petal. Owner-write. It is not for peers' outcomes (they read <see cref="NetElementLevels"/>); it is
+        /// hundredth of a petal. Owner-write. Peers' outcomes read <see cref="NetElementLevels"/>, and this only for a level
+        /// below zero, which that count cannot hold (<see cref="ElementHandover.RemoteLevel"/>). It is also
         /// what a machine that takes the hull over adopts, so the levels travel with the hull (<see cref="ElementHandover"/>,
         /// <c>R_VesselElementalAbilityHandler</c>). Protocol version 21.
         /// </summary>
@@ -838,9 +839,12 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        [ServerRpc]
-        void AutopilotAction_ServerRpc(byte map, InputEvents ie, byte slot, bool start)
+        // Owner-only by OwnerOnlyRpc, not by Netcode: a call that lands after the host took the ship back at a
+        // scene exit is dropped without an error (B59).
+        [ServerRpc(RequireOwnership = false)]
+        void AutopilotAction_ServerRpc(byte map, InputEvents ie, byte slot, bool start, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();
@@ -965,9 +969,12 @@ namespace CosmicShore.Gameplay
 
         // The press travels with the device it was resolved against (CurrentDevice), and every
         // peer resolves with THAT - never with its own copy of the pilot's input status.
-        [ServerRpc]
-        private void SendButtonPressed_ServerRpc(InputEvents ie, byte device)
+        // Owner-only by OwnerOnlyRpc, not by Netcode (B59): idle presses arrive every few frames, so some are
+        // always on the wire when the host takes the ship back at a scene exit, and each must drop silently.
+        [ServerRpc(RequireOwnership = false)]
+        private void SendButtonPressed_ServerRpc(InputEvents ie, byte device, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();
@@ -1003,9 +1010,10 @@ namespace CosmicShore.Gameplay
             OnInputEventStopped?.Invoke(ie);
         }
 
-        [ServerRpc]
-        private void SendButtonReleased_ServerRpc(InputEvents ie, byte device)
+        [ServerRpc(RequireOwnership = false)]
+        private void SendButtonReleased_ServerRpc(InputEvents ie, byte device, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             using (CosmicShore.Utility.PerformanceBenchmark.NetMarkers.RpcDispatch.Auto())
             {
                 CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountRpc();

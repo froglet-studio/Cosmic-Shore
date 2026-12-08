@@ -74,7 +74,7 @@ def emit(path: str, text: str):
     success. A --check that never compares is a false green - it reports what the script would
     do rather than whether the tree matches it."""
     full = rel(path)
-    text = aml.placeholder_sounds(path, text)  # listed placeholder sounds survive a re-run
+    text = aml.shared_fills(path, text)  # listed placeholder sounds and the card's short line survive a re-run
     existing = open(full, encoding="utf-8").read() if os.path.exists(full) else None
     state = "same" if existing == text else ("new" if existing is None else "DIFFERS")
     WRITES.append((path, state))
@@ -548,7 +548,9 @@ def main():
          META_ASSET.format(g=G["ArcadeGameSkein"]))
 
     # ── scene ───────────────────────────────────────────────────────────────
-    emit("Assets/_Scenes/Multiplayer Scenes/MinigameSkein.unity", clone_scene())
+    # The clone carries the donor's network ids; stamp the scene's own (arcade_mode_lib.own_scene_hashes).
+    emit("Assets/_Scenes/Multiplayer Scenes/MinigameSkein.unity",
+         aml.own_scene_hashes("MinigameSkein.unity", clone_scene(), G["MinigameSkein.unity"]))
     emit("Assets/_Scenes/Multiplayer Scenes/MinigameSkein.unity.meta",
          META_SCENE.format(g=G["MinigameSkein.unity"]))
 
@@ -568,13 +570,6 @@ def main():
     for path, state in WRITES:
         if state != "same":
             print(f"  {state:8s} {path}")
-
-    print("\nNOTE: the cloned scene carries the DONOR's in-scene GlobalObjectIdHash values.")
-    print("      Unity recomputes them the first time MinigameSkein.unity is opened and saved,")
-    print("      so expect that diff and commit it. It is harmless in the meantime - two game")
-    print("      scenes are never loaded at once, and NGO indexes in-scene objects by")
-    print("      (hash, sceneHandle) - but MinigameSwitchback carries distinct values only")
-    print("      because a human opened it, and Hijack shipped with Cleave's.")
 
     print("\nphase ladder, derived from skein_budget (NEVER count x 16 - a (6,6,8) prism is 288):")
     for i in (1, 2, 3, 4):

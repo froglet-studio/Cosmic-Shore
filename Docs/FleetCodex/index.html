@@ -92,19 +92,19 @@ button{font:inherit;color:inherit}
 .stats .disp{font-size:30px}
 .stats small{display:block;font-size:11px;color:var(--soft)}
 .egs{right:40px;top:40px;width:400px}
-/* the flight certificate (Rev 84 A, picked 2026-11-10, section 155 of Docs/MENU_REDESIGN_B.md): five checks read from the
+/* the flight certificate (Rev 84 A, picked 2026-11-10, section 155 of Docs/MENU_REDESIGN_B.md): seven checks read from the
    game, ink for done, Gold only for Arena Ready and an S tier (the style guide's first place); solo vessels only */
-.win.certified{height:1060px}
+.win.certified{height:1160px}
 .cert{margin-top:18px}
 .cline{display:flex;align-items:baseline;gap:14px;margin:6px 0 10px}
 .cline .disp{font-size:52px;font-variant-numeric:tabular-nums}
 .cline .gold,.fcert .gold{color:var(--fs-gold)}.cline .dim,.fcert .dim{color:var(--soft)}
-.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.seg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .seg i{display:block;height:7px;background:var(--line);opacity:.5}
 .seg i.on{background:var(--ink);opacity:1}
 .seg i.part{background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p));opacity:1}
 .seg.thin i{height:4px}
-.chks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0;list-style:none}
 .chks li{display:flex;flex-direction:column;gap:3px;padding:7px 8px;background:color-mix(in srgb,var(--deep) 70%,transparent);box-shadow:inset 0 0 0 1px var(--hair);font-size:12px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .chks li b{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px}
 .chks li span{font-size:10px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
@@ -119,10 +119,28 @@ button{font:inherit;color:inherit}
 .tier.tu{box-shadow:inset 0 0 0 1px var(--hair);color:var(--off);font-size:14px}
 .tier.tn{color:var(--off);font-size:14px}
 .tier.hot{outline:2px solid var(--sel);outline-offset:1px}
-.eg{display:grid;grid-template-columns:18px 76px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.eg{display:grid;grid-template-columns:36px 92px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .eg .flower{width:16px;height:16px}
 .eg span{font-size:11px;letter-spacing:.16em;color:var(--soft)}
 .eg.none{color:var(--off)}
+/* the core games (Yash's rule, 2026-12-02, Docs/ArcadeRestructure/PLAN.md): Time, Charge and ONE Mass-Space game; a slot
+   holding two games says so, because those are to be merged */
+.eg .fls{display:flex;gap:2px}
+.eg .fls .flower{width:16px;height:16px}
+.eg .nm small{display:block;font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.eg .tw{display:flex;gap:4px;font-weight:400}
+/* Party (no element) and the arena cards, drawn apart from the four element games (Shombith 2026-11-28) */
+.eg .pmark{display:block;width:12px;height:12px;margin:0 2px;box-shadow:inset 0 0 0 1.5px var(--soft);transform:rotate(45deg)}
+.arena{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.arena .lab{width:100%;margin-bottom:2px}
+.ar{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;font-size:13px;box-shadow:inset 0 0 0 1px var(--line)}
+.ar .flower{width:14px;height:14px}
+.ar small{font-size:10px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+/* role and archetypes, from the game's VesselArchetypes table */
+.arch{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:10px}
+.arch .role{font-family:var(--disp);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:var(--sel)}
+.arch span{font-size:14px}.arch small{font-size:10px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase;margin-left:4px}
+.farch{font-size:12px;color:var(--soft)}.farch b{color:var(--ink);font-weight:600}
 .cta{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;margin-top:18px;background:var(--cta);color:var(--fs-ground);font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:.1em;text-decoration:none;text-transform:uppercase}
 .move{left:40px;bottom:40px;width:660px}
 .move .mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -416,7 +434,8 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
   function pctCls(c){ return c.pct >= 100 ? "gold" : c.pct < 60 ? "dim" : ""; }
   function segs(c, thin){
     return '<span class="seg' + (thin ? ' thin' : '') + '" aria-hidden="true">' + c.checks.map(function(k, i){
-      return i === 1 && !k.done && c.wired ? '<i class="part" style="--p:' + (c.wired * 25) + '%"></i>' : '<i class="' + (k.done ? 'on' : '') + '"></i>'; }).join("") + '</span>';
+      var f = k.frac != null ? k.frac : (i === 1 ? c.wired / 4 : k.done ? 1 : 0);
+      return !k.done && f > 0 ? '<i class="part" style="--p:' + Math.round(f * 100) + '%"></i>' : '<i class="' + (k.done ? 'on' : '') + '"></i>'; }).join("") + '</span>';
   }
   function tierRank(t){ return t == null ? 4 : t === "-" ? 5 : TRANK[t]; }
   function tierBadge(t, el, hot){
@@ -427,12 +446,18 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
   function nextWords(c){
     if(!c.next) return "Certified for the arena";
     return "Next: " + ({"Abilities":"an ability in every element", "Level 5":"wire its level-5 upgrades", "Time game":"a Time game",
-      "Mass or Space game":"a Mass or a Space game", "Charge game":"a Charge game"}[c.next] || c.next);
+      "Mass-Space game":"a Mass-Space game", "Charge game":"a Charge game", "Party game":"a Party game",
+      "Audio and SFX":"author its audio and SFX"}[c.next] || c.next);
   }
   function certBlock(c){
     return '<div class="cert"><div class="lab">Flight certificate</div><div class="cline"><span class="disp ' + pctCls(c) + '">' + c.pct + '%</span></div>' + segs(c) +
       '<ul class="chks">' + c.checks.map(function(k){ return '<li class="' + (k.done ? '' : 'no') + '"><span>' + esc(k.name) + '</span><b>' + (k.done ? TICK + 'Done' : DASH + 'Not yet') + '</b>' + esc(k.detail) + '</li>'; }).join("") + '</ul>' +
       '<p class="next">' + esc(nextWords(c)) + '</p></div>';
+  }
+  function archBlock(v){
+    var a = v.archetypes; if(!a || !a.archetypes.length) return '';
+    return '<div class="arch"><span class="role" title="' + esc(a.role.line) + '">' + esc(a.role.name) + '</span>' + a.archetypes.map(function(x){
+      return '<span title="' + esc(x.line) + '">' + esc(x.name) + '<small>' + esc(x.rank) + '</small></span>'; }).join("") + '</div>';
   }
   function vimg(v){ return v.domainImages && v.domainImages[dom] || v.image; }
   function isCrew(v){ return v.crew && v.crew.seats > 1; }
@@ -443,7 +468,8 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     if(!query) return true;
     var hay = [v.name, crewName(v), v.key, v.description].concat(
       Object.keys(v.elements).map(function(n){ var e = v.elements[n]; return e.ability + " " + e.upgrade.label; }),
-      v.cards.map(function(c){ return c.name; }), v.omni ? [v.omni.label] : []).join(" ").toLowerCase();
+      v.cards.map(function(c){ return c.name; }), v.omni ? [v.omni.label] : [],
+      v.archetypes ? [v.archetypes.role.name].concat(v.archetypes.archetypes.map(function(x){ return x.name; })) : []).join(" ").toLowerCase();
     return query.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
   }
 
@@ -617,7 +643,17 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     var by = {};
     D.elements.forEach(function(el){ by[el] = []; });
     v.cards.forEach(function(c){ var els = c.elements || []; if(els.length && isArcade(c)) by[els[0]].push(c); });
+    by.Party = v.cards.filter(function(c){ return c.party && isArcade(c); });
+    by.Arena = v.cards.filter(function(c){ return !isArcade(c); });
     return by;
+  }
+  /* the three core-game slots (Yash's rule, 2026-12-02): Time, Charge, and Mass and Space together as one Mass-Space slot */
+  var SLOTS = [["Time", ["Time"]], ["Charge", ["Charge"]], ["Mass-Space", ["Mass", "Space"]]];
+  function slotGames(by, els){ var out = []; els.forEach(function(el){ (by[el] || []).forEach(function(c){ if(out.indexOf(c) < 0) out.push(c); }); }); return out; }
+  function inFilter(c, f){
+    var els = c.elements || [];
+    return f === "All" || (f === "Arcade" && isArcade(c)) || (f === "Arena" && !isArcade(c)) || (f === "Party" && c.party) ||
+      (f === "Mass-Space" && (els.indexOf("Mass") >= 0 || els.indexOf("Space") >= 0)) || els.indexOf(f) >= 0;
   }
   function gameLabel(c){ var els = c.elements || []; return els.length ? els.join(" + ") + (isArcade(c) ? " game" : " arena") : "Party game"; }
 
@@ -632,10 +668,16 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     var cert = v.certificate, tiers = v.tiers;
     var html = '<section class="win' + (cert ? ' certified' : '') + '" aria-label="' + esc(crewName(v)) + '">' +
       '<div class="hullbox">' + img(vimg(v), crewName(v) + " in the " + dom + " domain's livery") + '</div>' +
-      '<div class="hud brief"><div class="lab" style="color:var(--sel)">' + tag + '</div><h1 class="disp">' + esc(crewName(v)) + '</h1>' + (v.description ? '<p>' + esc(v.description) + '</p>' : '') +
+      '<div class="hud brief"><div class="lab" style="color:var(--sel)">' + tag + '</div><h1 class="disp">' + esc(crewName(v)) + '</h1>' + archBlock(v) + (v.description ? '<p>' + esc(v.description) + '</p>' : '') +
         (cert ? certBlock(cert) : '<div class="stats">' + stats.map(function(x){ return '<div><span class="disp">' + x[0] + '</span><small>' + x[1] + '</small></div>'; }).join("") + '</div>') + '</div>' +
-      '<div class="hud egs"><div class="lab">' + (tiers ? 'Its element games and tiers' : 'Its element games') + '</div><div style="margin-top:8px">' + D.elements.map(function(el){
-          var cs = by[el]; return '<div class="eg' + (cs.length ? '' : ' none') + '">' + flower(el, 5) + '<span>' + el.toUpperCase() + '</span>' + esc(cs.length ? cs.map(function(c){ return c.name; }).join(", ") : "None yet") + (tiers ? tierBadge(tiers[el], el) : '') + '</div>'; }).join("") +
+      '<div class="hud egs"><div class="lab">' + (tiers ? 'Its core games and tiers' : 'Its core games') + '</div><div style="margin-top:8px">' + SLOTS.map(function(s){
+          var cs = slotGames(by, s[1]);
+          return '<div class="eg' + (cs.length ? '' : ' none') + '"><span class="fls">' + s[1].map(function(el){ return flower(el, 5); }).join("") + '</span><span>' + s[0].toUpperCase() + '</span>' +
+            '<div class="nm">' + esc(cs.length ? cs.map(function(c){ return c.name; }).join(", ") : "None yet") + (cs.length > 1 ? '<small>' + cs.length + ' games in one slot: to merge</small>' : '') + '</div>' +
+            (tiers ? (s[1].length > 1 ? '<b class="tw">' + s[1].map(function(el){ return tierBadge(tiers[el], el); }).join("") + '</b>' : tierBadge(tiers[s[1][0]], s[1][0])) : '') + '</div>'; }).join("") +
+        '<div class="eg party' + (by.Party.length ? '' : ' none') + '"><i class="pmark" aria-hidden="true"></i><span>PARTY</span>' + esc(by.Party.length ? by.Party.map(function(c){ return c.name; }).join(", ") : "None yet") + '<i></i></div>' +
+        (by.Arena.length ? '<div class="arena"><span class="lab">Arena games</span>' + by.Arena.map(function(c){
+          return '<span class="ar">' + (c.elements || []).map(function(el){ return flower(el, 5); }).join("") + esc(c.name) + '<small>' + esc((c.elements || []).join(" + ") || "Any") + '</small></span>'; }).join("") + '</div>' : '') +
         '</div>' + (v.cards.length ? '<a class="cta" href="#missions" data-jump="missions">Play the ' + esc(crewName(v)) + '</a>' : '') + '</div>' +
       (sel ? '<div class="hud move"><div class="mhead"><span class="mic">' + iconOf(sel) + '</span><span class="disp">' + esc(lv5 && sel.e && sel.e.upgrade.label ? sel.e.upgrade.label : sel.name) + '</span><span class="trig">' + esc(trigOf(sel)) + '</span><span class="lab">' + GWORD[dv.g] + '</span>' + (sel.e && !sel.e.open ? '<button type="button" class="l5tog" id="l5tog" aria-pressed="' + lv5 + '" aria-label="Show the level 5 upgrade"' + (hasL5(sel) ? '' : ' title="Level 5 reuses this icon (lockup bloom and plate lift)"') + '>Level 5</button>' : '') + '</div>' + scene(sel.el) + dv.html + '</div>' : '') +
       '<div class="abrow" role="group" aria-label="Abilities">' + ps.map(function(p){
@@ -654,10 +696,10 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     });
 
     /* missions */
-    var shown = v.cards.filter(function(c){ var els = c.elements || []; return filt === "All" || (filt === "Arcade" && isArcade(c)) || (filt === "Arena" && !isArcade(c)) || els.indexOf(filt) >= 0; });
+    var shown = v.cards.filter(function(c){ return inFilter(c, filt); });
     shown.sort(function(a, b){ return (isArcade(b) - isArcade(a)) || D.elements.indexOf((a.elements || [])[0]) - D.elements.indexOf((b.elements || [])[0]); });
     html += '<div class="sec" id="missions"><span class="disp">Missions</span><span class="lab">Every game that seats it</span><span class="rule"></span><div class="filters" role="group" aria-label="Filter the games">' +
-      ["All"].concat(D.elements, ["Arcade", "Arena"]).map(function(x){ return '<button type="button" class="chip" data-filt="' + x + '" aria-pressed="' + (x === filt) + '">' + x + '</button>'; }).join("") + '</div></div>' +
+      ["All", "Time", "Charge", "Mass-Space", "Party", "Arcade", "Arena"].map(function(x){ return '<button type="button" class="chip" data-filt="' + x + '" aria-pressed="' + (x === filt) + '">' + x + '</button>'; }).join("") + '</div></div>' +
       (shown.length ? '<div class="games">' + shown.map(function(c){
         var els = c.elements || [];
         return '<div class="gm">' + img(c.art, "") + '<span>' + (els.length ? flower(els[0], 5) + ' ' : '') + esc(gameLabel(c)) + ' &middot; ' + (c.hullsOnCard > 1 ? c.hullsOnCard + ' hulls' : 'this hull only') + (c.intensity ? ' &middot; I' + c.intensity[0] + '&ndash;I' + c.intensity[1] : '') + '</span><span class="disp">' + esc(c.name) + '</span>' +
@@ -710,7 +752,7 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
       var ow = p.omni.words || {};
       does = '<span><span class="k">What it does</span><p>' + esc(ow.does || (p.omni.effects.length ? "Its crystal effects: " + p.omni.effects.join(", ") + "." : "No omni crystal effect of its own.")) + '</p></span>';
       more = '<span><span class="k">Omni crystal</span><p style="font-size:15px">Flown into, never pressed.</p></span>';
-      l5 = '<span class="l5"><span class="k">Level 5</span><b>No level 5</b><p>The omni crystal has no level-5 upgrade.</p></span>';
+      l5 = '<span></span>';   /* the omni crystal has no level 5, so its row shows none (Shombith 2026-11-28) */
     } else {
       var e = p.e, w = e.words || {}, u = e.upgrade, st = L5[u.status] || L5.open;
       does = '<span><span class="k">What it does</span><p>' + esc(w.does || e.description) + '</p></span>';
@@ -741,6 +783,7 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
         '<small style="margin-left:auto;align-self:center;font-size:12px;color:var(--soft)">' + v.cards.length + ' game' + (v.cards.length === 1 ? '' : 's') + '</small></span></span>' : '';
       return '<a class="fcard" href="#' + esc(v.key) + '"><span class="pic">' + img(vimg(v), "") + (isCrew(v) ? '<span class="seats">' + v.crew.seats + ' seats</span>' : '') + '</span>' +
         '<span class="fbody"><span class="fname"><span class="disp">' + esc(crewName(v)) + '</span><small>' + (isCrew(v) ? 'Crew' : 'Vessel ' + v.id) + ' &middot; L5 ' + v.status.upgradesWired + '/4</small></span>' +
+        (v.archetypes && v.archetypes.archetypes.length ? '<span class="farch"><b>' + esc(v.archetypes.role.name) + '</b> &middot; ' + v.archetypes.archetypes.map(function(x){ return esc(x.name); }).join(", ") + '</span>' : '') +
         '<span class="fab">' + ps.slice(0, 6).map(function(p){ return '<span title="' + esc(p.name) + '">' + iconOf(p) + '</span>'; }).join("") + '</span>' +
         (c ? cert : '<span class="fels">' + flowers + '<small>' + v.cards.length + ' game' + (v.cards.length === 1 ? '' : 's') + '</small></span>') + '</span></a>';
     }

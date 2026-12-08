@@ -37,6 +37,7 @@ STATIC = [
     ('validate_project', 'Tools/CI/validate_project.py', []),
     ('conditional_compilation', 'Tools/Build/check_conditional_compilation.py', ['--root', 'Assets']),
     ('console_logging', 'Tools/Build/check_console_logging.py', []),
+    ('voyage_grounds', 'Tools/Build/check_voyage_grounds.py', []),
     ('doc_summaries', 'Tools/Build/check_doc_summaries.py', []),
     ('doc_summaries_self_test', 'Tools/Build/check_doc_summaries.py', ['--self-test']),
     ('fairplay_paid_content', 'Tools/Build/check_fairplay_paid_content.py', []),
@@ -54,6 +55,9 @@ STATIC = [
     ('maelstrom_tiers_self_test', 'Tools/Build/maelstrom_tiers.py', ['--self-test']),
     ('hud_onscreen', 'Tools/Build/check_hud_onscreen.py', []),
     ('junie_skills', 'Tools/Build/check_junie_skills.py', []),
+    # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files (2026-12-03).
+    ('claude_md_size', 'Tools/Build/check_claude_md_size.py', []),
+    ('claude_md_size_self_test', 'Tools/Build/check_claude_md_size.py', ['--self-test']),
     ('retire_call_to_action', 'Tools/Build/retire_call_to_action.py', ['--check']),
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
@@ -69,12 +73,20 @@ STATIC = [
     ('ship_triage_self_test', 'Tools/Build/ship_triage.py', ['--self-test']),
     ('editor_themes', 'Tools/Build/author_editor_themes.py', ['--check']),
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),
+    ('card_short_lines', 'Tools/Build/author_card_short_lines.py', ['--check']),
+    ('card_short_lines_self_test', 'Tools/Build/author_card_short_lines.py', ['--self-test']),
+    ('card_acts', 'Tools/Build/author_card_acts.py', ['--check']),
+    ('card_acts_self_test', 'Tools/Build/author_card_acts.py', ['--self-test']),
     # Every colour comes from the colour set (Garrett, 2026-11-10, LOCKED; Docs/VesselModels/COLOR_TRACE.md): every
     # authored colour is traced, every set's values are kept apart, and every coloured texture is graded.
     ('colour_trace', 'Tools/Build/colour_trace.py', ['--check']),
     ('colour_trace_self_test', 'Tools/Build/colour_trace.py', ['--self-test']),
     ('colour_grade', 'Tools/Build/colour_grade.py', ['--check']),
     ('colour_grade_self_test', 'Tools/Build/colour_grade.py', ['--self-test']),
+    # A vessel is mostly its base material, the domain racing stripes (Garrett, 2026-12-02): every hull's team colour
+    # lands on its domain slot, read in Unity's first-use submesh order, and covers at most 30 % of it.
+    ('domain_share', 'Tools/Build/vessel_model/domain_share.py', ['--check']),
+    ('domain_share_self_test', 'Tools/Build/vessel_model/domain_share.py', ['--self-test']),
     # Every element flower is one petal sprite turned five times about its centre, so the sprite carries the layout:
     # the apex points INTO the centre, full size, matching ElementPetalGeometry's outline (Garrett, 2026-11-22, after
     # mass_petal.png sat flipped and shrunk for four weeks).

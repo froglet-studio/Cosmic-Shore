@@ -152,8 +152,8 @@ namespace CosmicShore.Utility
 
         /// <summary>
         /// Replays the Cloud Save index knows about that are NOT on this device - recorded on another
-        /// one. They can be listed but not watched here: the frames never leave the device that
-        /// recorded them.
+        /// one (<see cref="ReplaySummary.DeviceId"/> names which). They can be listed but not watched here:
+        /// the frames never leave the device that recorded them.
         /// </summary>
         public async UniTask<List<ReplaySummary>> ListFromOtherDevicesAsync()
         {
@@ -164,6 +164,8 @@ namespace CosmicShore.Utility
             foreach (var entry in _index.Data.Entries)
             {
                 if (entry == null) continue;
+                // Recorded here but its files are gone (storage cleared): not another device's, and not watchable.
+                if (ReplaySummary.RecordedOnThisDevice(entry)) continue;
                 bool here = false;
                 for (int i = 0; i < local.Count && !here; i++) here = ReplaySummary.SameReplay(local[i], entry);
                 if (!here) result.Add(entry);
@@ -418,7 +420,9 @@ namespace CosmicShore.Utility
                 GameModeName = _gameData.GameMode.ToString(),
                 SceneName = ResolveSceneName(),
                 Intensity = _gameData.SelectedIntensity != null ? _gameData.SelectedIntensity.Value : 0,
-                CoursePoolEntry = _gameData.CourseVariant >= 0 ? _gameData.CourseVariant + 1 : 0
+                CoursePoolEntry = _gameData.CourseVariant >= 0 ? _gameData.CourseVariant + 1 : 0,
+                DeviceId = ReplaySummary.ThisDeviceId,
+                DeviceModel = SystemInfo.deviceModel ?? string.Empty
             };
 
             var players = _gameData.Players;

@@ -84,6 +84,10 @@ namespace CosmicShore.Gameplay
         {
             if (factory) projectileFactory = factory;
         }
+
+        /// <summary>Whether this gun's factory, and the pool a round of this energy comes from, still
+        /// exist. A question: it reports nothing (see <see cref="ProjectileFactory.CanSupply"/>).</summary>
+        protected bool FactoryCanSupply(int energy) => projectileFactory && projectileFactory.CanSupply(energy);
         #endregion
 
         #region Public API

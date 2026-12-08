@@ -63,6 +63,8 @@ namespace CosmicShore.Data
         // ── Ark escort ──
         /// <summary>EscortSail: the escort's difficulty (1-9).</summary>
         public int Difficulty;
+        /// <summary>The named escort voyage sailed (Milestone 2), or empty.</summary>
+        public string VoyageId;
         /// <summary>EscortEnd: the host's outcome (ArkEscortReport.Outcome as an int), the leg it fell in, overrun.</summary>
         public int Result;
         public int FallenLeg = -1;
@@ -74,6 +76,13 @@ namespace CosmicShore.Data
         // ── Tally ──
         /// <summary>Tally: every seat's take on this leg (the host's count; names are the seats' player names).</summary>
         public List<VoyageRaidTally.Seat> Tally = new();
+
+        /// <summary>Tally, the Ark Race: each Ark's banked hold by its index, and every rival crew vessel's take with the
+        /// Ark it flies for (<see cref="RaceCrewArk"/>, parallel). The rival crews fly only on the host, so a friend's race
+        /// reads its rival Arks' holds and crews from here (Shombith, 2026-12-03). Empty outside the race.</summary>
+        public List<int> RaceHolds = new();
+        public List<VoyageRaidTally.Seat> RaceCrewTally = new();
+        public List<int> RaceCrewArk = new();
 
         /// <summary>The home pose as (position, rotation x/y/z/w); identity rotation when unset.</summary>
         public void SetHome(float x, float y, float z, float qx, float qy, float qz, float qw)

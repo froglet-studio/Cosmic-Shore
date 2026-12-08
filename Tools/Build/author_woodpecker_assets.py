@@ -58,7 +58,7 @@ PRISM_TARGET = 150    # kept in sync with EndConditionOverridesSO.DefaultWoodpec
 # Comeback - a FUNCTION OF THE TARGET. A quarter behind (37.5 prisms) buys 1.125 element levels, and on this hull a
 # Space level is more shots in a Peck (3 -> 6 at Space 10) and, at Space 5, rounds that pierce.
 COMEBACK_RATE = 0.03
-SPAWN = common.spawn_block(500, 0, 0)   # Rampage's own ring - 500 outside its nucleus
+SPAWN = common.spawn_block(500, 0, 0, common.RAMPAGE_RING_FLOORS)   # Rampage's own ring - 500 outside its nucleus
 
 CARD_REL = "Assets/_SO_Assets/Games/ArcadeGameWoodpecker.asset"
 
@@ -145,7 +145,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Woodpecker.asset", G_A
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)

@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-29-risky-merge-pr-2450-feat-hangar-sparrow-b548b4",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-11-29T16:35:08+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2450 (feat(hangar): Sparrow, Squirrel, Dolphin, Tiger Moth, Swordfish, Thresher lead the fleet) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset",
+  "branch": "claude/project-thread-dqlisk",
+  "pr": 2450,
+  "commit": "16c5397ae",
+  "paths": [
+    "Assets/Resources/FleetOrder.asset",
+    "Assets/Resources/FleetOrder.asset.meta",
+    "Assets/_Prefabs/UI",
+    "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset",
+    "Assets/_Scripts/ScriptableObjects/FleetOrderSO.cs",
+    "Assets/_Scripts/ScriptableObjects/FleetOrderSO.cs.meta",
+    "Assets/_Scripts/Tests/Editor/FleetOrderTests.cs",
+    "Assets/_Scripts/Tests/Editor/FleetOrderTests.cs.meta",
+    "Assets/_Scripts/UI/Elements/Arcade/KitArenaGameCard.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs",
+    "Elements/Main",
+    "Menu",
+    "Screens/Arcade/ArcadeView.prefab"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"
+    }
+  ]
+}

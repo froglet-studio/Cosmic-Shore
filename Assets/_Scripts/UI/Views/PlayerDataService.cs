@@ -28,6 +28,12 @@ namespace CosmicShore.UI
         [Header("Game Data")]
         [SerializeField] private GameDataSO gameData;
 
+        [Header("Elemental crystals")]
+        [Tooltip("Crystals of each element (Space, Charge, Mass, Time) an account starts with, given once per element " +
+                 "the first time a profile has none of that element (ProfileEconomy.GrantStartingElementalCrystals). " +
+                 "Shombith 2026-11-13: 10 for now, 0 once matches pay them out. 0 gives nothing.")]
+        [SerializeField, Min(0)] private int startingElementalCrystals = 10;
+
         [Inject] UGSDataService _ugsDataService;
         [Inject] AnalyticsServiceFacade _analytics;
 
@@ -265,13 +271,15 @@ namespace CosmicShore.UI
             catch { /* auth not ready, keep existing userId */ }
 
             CurrentProfile = cloudData;
+            // A profile saved before the starting grant (or on another device before it) gets it now, once.
+            if (GrantStartingElementalCrystals()) needsResync = true;
 
             // The avatar is one of the account's own crew (Garrett, 2026-11-19): an avatar from outside it becomes the
             // crew's pilot on the same callsign.
             if (AccountInventoryStore.IsCloudLoaded)
             {
                 int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons ? profileIcons.ProfileIcons : null,
-                    AccountInventoryStore.Current.Crew, PaintedCrewSO.Load());
+                    CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
                 if (own != CurrentProfile.Identity.AvatarId)
                 {
                     CurrentProfile.Identity.AvatarId = own;
@@ -293,7 +301,14 @@ namespace CosmicShore.UI
                 : playerId;
             CurrentProfile.Identity.DisplayName = GenerateDefaultDisplayName();
             CurrentProfile.Identity.AvatarId = GetDefaultAvatarId();
+            GrantStartingElementalCrystals();
         }
+
+        /// <summary>Gives the profile its starting elemental crystals for every element it has none of yet
+        /// (<see cref="ProfileEconomy.GrantStartingElementalCrystals"/>). Run on the local default profile and again on
+        /// the cloud profile that replaces it, so an existing account gets the grant once too.</summary>
+        bool GrantStartingElementalCrystals() =>
+            CurrentProfile?.Economy != null && CurrentProfile.Economy.GrantStartingElementalCrystals(startingElementalCrystals);
 
         static string GenerateDefaultDisplayName()
         {
@@ -424,7 +439,7 @@ namespace CosmicShore.UI
             OnProfileChanged?.Invoke(CurrentProfile);
         }
 
-        /// <summary>Sets the favourite pilot (an SO_Captain asset name; empty clears it) and saves.</summary>
+        /// <summary>Sets the favourite pilot (a crew pilot's PilotRecord.Id; empty clears it) and saves.</summary>
         public void SetFavouritePilot(string pilotKey)
         {
             if (CurrentProfile == null)
@@ -527,7 +542,7 @@ namespace CosmicShore.UI
         {
             if (CurrentProfile?.Identity == null || !profileIcons || !AccountInventoryStore.IsCloudLoaded) return;
             int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons.ProfileIcons,
-                AccountInventoryStore.Current.Crew, PaintedCrewSO.Load());
+                CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
             if (own != CurrentProfile.Identity.AvatarId) SetAvatarId(own);
         }
 

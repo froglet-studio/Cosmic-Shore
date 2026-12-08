@@ -1,22 +1,8 @@
-# Menu Redesign B - the mockup board, in git
 
-Every board of the **Menu Redesign B** canvas (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), every round,
-copied here so a parallel session can read the designs from the repo.
-The live canvas stays the source: new rounds are published there first, and this copy is refreshed by re-reading the
-canvas's `project/` files (Artifact read) into this folder.
-
-- **What a board is:** a `.dc.html` file for the claude.ai Design canvas. It renders inside the canvas (it loads the
-  canvas runtime `./support.js`), so open the link above to SEE a board; read the file here to see its layout, words,
-  sizes and colours. `canvas.json` is the canvas layout: every board's page (round), position and title.
-- **Images are not in this copy.** Boards point at `/_blob/<id>` images in the canvas's asset store (vessel renders,
-  card art, avatars, icons). A Claude session on the same account reads one with the Artifact tool
-  (`action: read`, the canvas url, `path: <id>`).
-- **What was decided:** `Docs/MENU_REDESIGN_B.md` records each round, which option was picked and what was built.
-  The pick for a round is the board the doc names, not the last one on its page.
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41 to Rev 145, 457 boards on 18 tabs. The canvas opens on the tab `toy-box`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -183,133 +169,67 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 - [`PurchaseConfirm.dc.html`](PurchaseConfirm.dc.html) - Item 10 · Purchase confirmation (blind, unreachable today)
 - [`Toasts.dc.html`](Toasts.dc.html) - Item 11 · Menu toasts · interactive, revision 2 (raise any message; lifetime drains)
 
-### Tab: Compute Console  (`compute-console`)
-
-#### Compute Console
-
-- [`R41Runs.dc.html`](R41Runs.dc.html) - Rev 41 Runs - Runs: a sent run shows at once as Starting, with a live bar and why a waiting run waits
-- [`R41NewRun.dc.html`](R41NewRun.dc.html) - Rev 41 NewRun - New run: Where defaults to the best live PC and the button says what happens
-- [`R41Computers.dc.html`](R41Computers.dc.html) - Rev 41 Computers - Computers: Starting is a status, never Working with nothing running
-- [`R41Notes.dc.html`](R41Notes.dc.html) - Rev 41 - notes: what was wrong on the live console and what each fix changes
-- [`R42Compare.dc.html`](R42Compare.dc.html) - Rev 42 - the Home page's top (the four tiles and the Needs you list) in A, B and C side by side
-- [`R42A.dc.html`](R42A.dc.html) - Rev 42 A - Marquee: each view opens on a full-width film still with the title set in it, the lists below (recommended)
-- [`R42B.dc.html`](R42B.dc.html) - Rev 42 B - Poster cards: every card wears its own still as a header band, bolder poster type
-- [`R42C.dc.html`](R42C.dc.html) - Rev 42 C - Ledger: the light edition, paper grey, stills as thin bands, dense rows
-- [`R42Notes.dc.html`](R42Notes.dc.html) - Rev 42 - notes: what each look changes against the built page, and what stays
-
 ### Tab: Menu Redesign A  (`menu-redesign-c`)
+
+#### Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account
+
+- [`R160Chooser.dc.html`](R160Chooser.dc.html) - Rev 160 Chooser - Username on top and focused, the providers locked
+- [`R160Create.dc.html`](R160Create.dc.html) - Rev 160 Create - The create-account screen
+- [`R160Taken.dc.html`](R160Taken.dc.html) - Rev 160 Taken - Create account: the username is taken
+- [`R160Account.dc.html`](R160Account.dc.html) - Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime
+- [`R160Save.dc.html`](R160Save.dc.html) - Rev 160 Save - Save this guest pilot to a username
+- [`R160Delete.dc.html`](R160Delete.dc.html) - Rev 160 Delete - Delete account, for a guest too
+- [`R160Notes.dc.html`](R160Notes.dc.html) - Rev 160 - notes: what changed from Rev 158 and what is built
+
+#### Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed
+
+- [`R159Before.dc.html`](R159Before.dc.html) - Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals
+- [`R159After.dc.html`](R159After.dc.html) - Rev 159 After - After: the same match with no currency (recommended)
+- [`R159Versus.dc.html`](R159Versus.dc.html) - Rev 159 Versus - After, a two-team match: the versus layout with no +N
+
+#### Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab
+
+- [`R158Chooser.dc.html`](R158Chooser.dc.html) - Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or
+- [`R158Window.dc.html`](R158Window.dc.html) - Rev 158 Window - Username window over the chooser: sign in or create
+- [`R158Wrong.dc.html`](R158Wrong.dc.html) - Rev 158 Wrong - Username window: the password did not match
+- [`R158Account.dc.html`](R158Account.dc.html) - Rev 158 Account - Settings > Account: the new Username row
+- [`R158Save.dc.html`](R158Save.dc.html) - Rev 158 Save - Save this pilot to a username, over the Account tab
+- [`R158SignOut.dc.html`](R158SignOut.dc.html) - Rev 158 SignOut - Guest sign-out confirm: the game closes
+- [`R158Notes.dc.html`](R158Notes.dc.html) - Rev 158 - notes: what is new against the current UI, and what the build does
+
+#### Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad
+
+- [`R147Compare.dc.html`](R147Compare.dc.html) - Rev 147 - the three game pickers side by side, and how many games each choice deals at I1-I4
+- [`R147A.dc.html`](R147A.dc.html) - Rev 147 A - Games row above Intensity, the dealt set shown with Deal again (recommended) - interactive
+- [`R147B.dc.html`](R147B.dc.html) - Rev 147 B - Category tabs on the game pool, the dealt games lit in the full list - interactive
+- [`R147C.dc.html`](R147C.dc.html) - Rev 147 C - One Games selector turned with LB / RB, curated squad as a test switch - interactive
+- [`R147Notes.dc.html`](R147Notes.dc.html) - Rev 147 - notes: what was asked, the reading, the counts, and what Garrett decides
 
 #### Rev 127 - Avatar borders that sit on the domain halo: six animated rings
 
-- [`R127Compare.dc.html`](R127Compare.dc.html) - Rev 127 - today's square avatar over its round halo, then all six rings side by side in Jade, Ruby and Gold
-- [`R127A.dc.html`](R127A.dc.html) - Rev 127 A - Breath: one ring on the avatar's edge that breathes with the halo (recommended) - interactive
-- [`R127B.dc.html`](R127B.dc.html) - Rev 127 B - Orbit: a hairline ring with one bright arc circling it - interactive
-- [`R127C.dc.html`](R127C.dc.html) - Rev 127 C - Dial: two counter-turning segmented rings - interactive
 - [`R127D.dc.html`](R127D.dc.html) - Rev 127 D - Ripple: a ring that sends a wave out to the halo's edge - interactive
-- [`R127E.dc.html`](R127E.dc.html) - Rev 127 E - Current: a turning gradient ring with its own glow - interactive
-- [`R127F.dc.html`](R127F.dc.html) - Rev 127 F - Corona: an eclipse rim, a crescent of light that slowly turns - interactive
 - [`R127Notes.dc.html`](R127Notes.dc.html) - Rev 127 - notes: the shared geometry, what each option changes in Unity, the pick
 
 #### Rev 112 - Colour sets for a growing catalog: a world preview, one scrolling list, Free and Premium apart, no empty middle
 
-- [`R112Compare.dc.html`](R112Compare.dc.html) - Rev 112 - the four layouts side by side, and how a Free and a Premium row read in each
-- [`R112A.dc.html`](R112A.dc.html) - Rev 112 A - Stage and list: a scrolling list on the left, Free then Premium; the set's world and what it repaints fill the right (recommended) - interactive
-- [`R112B.dc.html`](R112B.dc.html) - Rev 112 B - Wall: the world and what it repaints across the top; every set as a tile below, a wall that scrolls, Free and Premium as two shelves - interactive
-- [`R112C.dc.html`](R112C.dc.html) - Rev 112 C - Two shelves: Free down the left, Premium down the right, the world and what it repaints between them - interactive
 - [`R112D.dc.html`](R112D.dc.html) - Rev 112 D - The real cell: the world is the whole screen; a docked list on the right with Free / Premium filters, what it repaints along the foot - interactive
 - [`R112Notes.dc.html`](R112Notes.dc.html) - Rev 112 - notes: what was asked, the four, Free vs Premium, how it maps to the built Showroom, decisions
 
-#### Rev 54 - Colour sets in the Profile, more modern: the set's world leads
-
-- [`R54Compare.dc.html`](R54Compare.dc.html) - Rev 54 - the three sets in the new scene drawn in depth, and the four ways to pick one
-- [`R54A.dc.html`](R54A.dc.html) - Rev 54 A - Showroom: the picked set's world fills the page under a big name, a rail of sets along its foot (recommended) - interactive
-- [`R54B.dc.html`](R54B.dc.html) - Rev 54 B - Paint chips: every set as a tall chip of its rim-over-face pairs, the picked one opens wide - interactive
-- [`R54C.dc.html`](R54C.dc.html) - Rev 54 C - Plinth: one domain's three prism tiers large on a plinth, sets left, domain and pigments right - interactive
-- [`R54D.dc.html`](R54D.dc.html) - Rev 54 D - Before / after: drag a divider across one world between the set you wear and the one you try - interactive
-- [`R54Notes.dc.html`](R54Notes.dc.html) - Rev 54 - notes: what changed from Rev 51, the four, how it maps to Unity, decisions
-
 #### Rev 51 - Colour sets in the Profile: pick Photic, Nocturne or Dart Frog, and the repaint between them
 
-- [`R51Compare.dc.html`](R51Compare.dc.html) - Rev 51 - every colour set's card in each state it can show (equipped, owned; and later, when quests give sets, quest in
-- [`R51A.dc.html`](R51A.dc.html) - Rev 51 A - Profile tabs: Record | Colour sets | Audio Studio on LB / RB; the set cards beside a big live preview (recomm - interactive
-- [`R51B.dc.html`](R51B.dc.html) - Rev 51 B - Pilot card chip: the colour set sits on the pilot card and opens a Colour sets window - interactive
-- [`R51C.dc.html`](R51C.dc.html) - Rev 51 C - Shelf: a full-width row of large set cards under the pilot card, the record below it
-- [`R51Locked.dc.html`](R51Locked.dc.html) - Rev 51 Locked - Later, once quests are planned: a set its quest has not given yet - which quest, how far you are, where
-- [`R51Unlock.dc.html`](R51Unlock.dc.html) - Rev 51 Unlock - Later, once quests are planned: the quest claim in the Voyage window hands over the colour set
-- [`R51Loading.dc.html`](R51Loading.dc.html) - Rev 51 Loading - Changing colour set: the cell-change loading screen, repainting the HyperSea
 - [`R51Applied.dc.html`](R51Applied.dc.html) - Rev 51 Applied - Applied: back in the Profile, every prism, vessel and trail in the new set, the cell behind it repainte
-- [`R51Notes.dc.html`](R51Notes.dc.html) - Rev 51 - notes: what each option changes, every set unlocked for now and quests later, what the repaint does in Unity, d
-
-### Tab: Fleet Codex  (`fleet-codex`)
-
-#### Rev 84 - Flight certificate and element tiers for the solo vessels: how ready each vessel is, and how good it is in each element's game
-
-- [`R84A.dc.html`](R84A.dc.html) - Rev 84 A - On the vessel page: the certificate in the briefing, a tier beside each element game (recommended) - interactive
-- [`R84B.dc.html`](R84B.dc.html) - Rev 84 B - The whole fleet, sorted and filtered by completion and by tier, each on its own - interactive
-- [`R84C.dc.html`](R84C.dc.html) - Rev 84 C - Tier lists: one element at a time, S to C, with each vessel's certificate under its hull - interactive
-- [`R84Notes.dc.html`](R84Notes.dc.html) - Rev 84 - notes: the scoring rule, the names, the tier sheet to confirm
-
-#### Rev 69 - Fleet Codex vessel page, C in full: one vessel with every detail, calm - the desktop page and the phone
-
-- [`R69Desktop.dc.html`](R69Desktop.dc.html) - Rev 69 Desktop - C's flight-deck window, then abilities with their numbers and level 5, missions with filters, flight an - interactive
-- [`R69Phone.dc.html`](R69Phone.dc.html) - Rev 69 Phone - the same page at 390, the move under the ability row - interactive
-
-#### Rev 68 - Fleet Codex for the website: four looks, each the whole fleet and one vessel window, the controls playing beside each ability
-
-- [`R68A.dc.html`](R68A.dc.html) - Rev 68 A - Showroom: the fleet as lit hull cards; the vessel in the middle, its five abilities beside it, the picked one - interactive
-- [`R68B.dc.html`](R68B.dc.html) - Rev 68 B - Trading cards: the fleet as a deck of collectible cards; every ability a card whose face plays its own contro - interactive
-- [`R68C.dc.html`](R68C.dc.html) - Rev 68 C - Flight deck: the vessel window as the game's HUD - the hull flying on the sea lines, the four-icon row, the c - interactive
-- [`R68D.dc.html`](R68D.dc.html) - Rev 68 D - Editorial: the fleet as a big-type index; the vessel as a magazine spread, each ability a line with its contr - interactive
-- [`R68Notes.dc.html`](R68Notes.dc.html) - Rev 68 - notes: what Shombith asked, the four type pairings, what each look changes in the live codex
-
-### Tab: Froglet Analytics  (`froglet-analytics`)
-
-#### Rev 66 - Froglet Analytics, more ideas: chart switches, live now, alerts, funnels, release and player compare
-
-- [`R66Switches.dc.html`](R66Switches.dc.html) - Rev 66 Switches - Chart switches close up: one chart as Business, Marketing and Analysis set its form, measure and split
-- [`R66Live.dc.html`](R66Live.dc.html) - Rev 66 Live - Live now: who is online and in a match right now, the modes, the countries, the event ticker
-- [`R66Alerts.dc.html`](R66Alerts.dc.html) - Rev 66 Alerts - Alerts: Claude watches the numbers and raises a card with its chart and why; admins set thresholds
-- [`R66Funnel.dc.html`](R66Funnel.dc.html) - Rev 66 Funnel - Funnel builder: any events in order, conversion and drop-off, split by any dimension
-- [`R66Releases.dc.html`](R66Releases.dc.html) - Rev 66 Releases - Release compare: build A against build B - finish rate, exceptions, launch time, retention
-- [`R66PlayerCompare.dc.html`](R66PlayerCompare.dc.html) - Rev 66 PlayerCompare - Player compare: two or three players side by side, and players like this one
-- [`R66Notes.dc.html`](R66Notes.dc.html) - Rev 66 - notes: what each idea adds, what the server has, what is new
-
-#### Rev 65 - Froglet Analytics, the full tool: filters, charts, cohorts, eras and admin queries
-
-- [`R65Players.dc.html`](R65Players.dc.html) - Rev 65 Players - Players: filter bar, sortable columns, each player's play mix and lifespan
-- [`R65Profile.dc.html`](R65Profile.dc.html) - Rev 65 Profile - Player profile: charts, not lists (play-type donut, ranked modes and vessels, match timeline, crystals)
-- [`R65Lifespans.dc.html`](R65Lifespans.dc.html) - Rev 65 Lifespans - Cohorts: every player's lifespan as a Gantt, and return by cohort
-- [`R65Eras.dc.html`](R65Eras.dc.html) - Rev 65 Eras - Eras: the plan chart - Old PostHog data, Pre-beta editor testing, the betas ahead - and the eras compared
-- [`R65PlayTypes.dc.html`](R65PlayTypes.dc.html) - Rev 65 PlayTypes - Solo vs AI, Solo, Multiplayer side by side, and the Play filter
-- [`R65Query.dc.html`](R65Query.dc.html) - Rev 65 Query - Query Studio (admins): build a query, save it as a table, chart it
-- [`R65Dashboards.dc.html`](R65Dashboards.dc.html) - Rev 65 Dashboards - Dashboards (admins): pin saved queries into your own boards
-- [`R65Notes.dc.html`](R65Notes.dc.html) - Rev 65 - notes: what each board adds, what the server already answers, what is new
-
-#### Rev 50 - Froglet Analytics dashboard: our own backend replaces PostHog, three ways to read it
-
-- [`R50Compare.dc.html`](R50Compare.dc.html) - Rev 50 - the top of each option side by side: the overnight read, the console rail, the ask bar
-- [`R50A.dc.html`](R50A.dc.html) - Rev 50 A - Morning read: Claude's overnight read on top, then the numbers and charts on one page (recommended) - interac - interactive
-- [`R50B.dc.html`](R50B.dc.html) - Rev 50 B - Console: a left rail of pages (Overview, Retention, Matches, Data health, Ask, Erasure), dense overview
-- [`R50C.dc.html`](R50C.dc.html) - Rev 50 C - Ask first: one question box on top, Claude's answer with its query, pinned charts below - interactive
-- [`R50Notes.dc.html`](R50Notes.dc.html) - Rev 50 - notes: where the numbers come from, what each option costs, the open colour question
+- [`R51Loading.dc.html`](R51Loading.dc.html) - Rev 51 Loading - Changing colour set: the cell-change loading screen, repainting the HyperSea
 
 ### Tab: Portrait  (`phone`)
 
 #### Rev 78 - The UI moves with the phone: every piece travels to its upright place as the phone turns
 
-- [`R78Follow.dc.html`](R78Follow.dc.html) - Rev 78 Follow - Follow the turn (recommended): the pieces travel with the phone and stay level - interactive
 - [`R78Glide.dc.html`](R78Glide.dc.html) - Rev 78 Glide - Turn, then glide: the pieces turn with the phone, then glide into place - interactive
 - [`R78Notes.dc.html`](R78Notes.dc.html) - Rev 78 - notes: Follow vs Glide, and what only a device shows
 
 #### Rev 76 - The turn: five transitions, each on the menu and on the Goby turning into the Pistol
 
-- `R76Compare.dc.html` (not copied yet) - Rev 76 - the five transitions side by side, in time: the menu row and the Goby row
 - [`R76A.dc.html`](R76A.dc.html) - Rev 76 A - Fade through (built) - interactive
-- [`R76B.dc.html`](R76B.dc.html) - Rev 76 B - Hold steady: the UI stays level while the phone turns; the Goby's camera swings to the side - interactive
-- `R76C.dc.html` (not copied yet) - Rev 76 C - Re-form (recommended): the UI re-forms in three bands; the Pistol's square grows to fill the screen - interactive
-- `R76D.dc.html` (not copied yet) - Rev 76 D - Sliver wipe: a cut-corner slab sweeps across on the turn - interactive
-- `R76E.dc.html` (not copied yet) - Rev 76 E - Focus pull: the world softens through the turn and sharpens with the UI - interactive
-- `R76Notes.dc.html` (not copied yet) - Rev 76 - notes: the recommendation and the cost of each
 
 #### Rev 72 - The turn, drawn: the menu fades through a turn, the Goby turns into the Pistol, every other vessel stays landscape (a storyboard, not the build)
 
@@ -320,218 +240,135 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 
 #### Rev 63 - Portrait menus: the same PC UI with the phone held upright (menus only; matches stay landscape)
 
-- [`R63A.dc.html`](R63A.dc.html) - Rev 63 A - Scale to width: the PC layout as it is, shrunk to the phone's width
 - [`R63B.dc.html`](R63B.dc.html) - Rev 63 B - Re-flow, band on top: the same PC pieces laid out on a tall 1080-wide canvas (recommended)
-- [`R63C.dc.html`](R63C.dc.html) - Rev 63 C - Re-flow, band at the bottom: as B, the nav band a tab bar under the thumb
-- `R63Notes.dc.html` (not copied yet) - Rev 63 - notes: what each costs to build and how big the words are
-
-### Tab: Launch Console  (`launch-console`)
-
-#### Rev 117 - Launch Console, the release tool: six pages in one board - Mission, Pipeline, Builds, Release, Signals, Theme
-
-- `R117Console.dc.html` (not copied yet) - Rev 117 Console - Console: Mission, Pipeline, Builds, Release, Signals and Theme; the rail switches pages, the swatches switch the theme - interactive
-- `R117Notes.dc.html` (not copied yet) - Rev 117 - notes: what each page reads, what is sample data, the open questions
-
-#### Rev 58 - Launch Console in the Unity editor: the window docked, narrow, and what it reads
-
-- `R58Docked.dc.html` (not copied yet) - Rev 58 Docked - Docked at a typical size: go/no-go header, the platform panel, quality gates, Needs a human - interactiv - interactive
-- `R58Narrow.dc.html` (not copied yet) - Rev 58 Narrow - Narrow, beside the Inspector: the same answers stacked - interactive
-- `R58Notes.dc.html` (not copied yet) - Rev 58 - notes: what the window reads, the pill rule, where it departs from the artifact
+- [`R63Notes.dc.html`](R63Notes.dc.html) - Rev 63 - notes: what each costs to build and how big the words are
 
 ### Tab: Ark  (`ark`)
 
-#### Rev 141 - The Squads tab started again: the vessels in the room and on screen, press the vessel itself, a slim foot
+#### Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit
 
-- `R141Compare.dc.html` (not copied yet) - Rev 141 - one seat picked in A, B and C beside the build
-- `R141A.dc.html` (not copied yet) - Rev 141 A - Line abreast: the three hulls stand side by side across the floor; press one and the view walks up to it (recommended) - interactive
-- `R141B.dc.html` (not copied yet) - Rev 141 B - The holo table: the vessels as holograms over one table in the middle of the room - interactive
-- `R141C.dc.html` (not copied yet) - Rev 141 C - One bay: one vessel at a time, big on the centre pad, the other two seats beside it - interactive
-- `R141Notes.dc.html` (not copied yet) - Rev 141 - notes: what was broken, what each option changes, the recommendation
+- [`R156Compare.dc.html`](R156Compare.dc.html) - Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways
+- [`R156A.dc.html`](R156A.dc.html) - Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive
+- [`R156B.dc.html`](R156B.dc.html) - Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive
+- [`R156C.dc.html`](R156C.dc.html) - Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive
+- [`R156Notes.dc.html`](R156Notes.dc.html) - Rev 156 - notes: what changes, and what stays
 
-#### Rev 140 - The Artifacts tab: touch the artifacts in the room, four ways
+#### Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button
 
-- `R140Compare.dc.html` (not copied yet) - Rev 140 - Compare: what happens when you touch Hydra, in each option
-- `R140A.dc.html` (not copied yet) - Rev 140 A - Lit where it stands: touch it, its pedestal lights, the words hang beside it - interactive
-- `R140B.dc.html` (not copied yet) - Rev 140 B - Step up to it: touch it and the view walks in to its pedestal - interactive
-- `R140C.dc.html` (not copied yet) - Rev 140 C - Written on the floor: the words lie on the deck in front of it - interactive
-- `R140D.dc.html` (not copied yet) - Rev 140 D - The column shows it: touch it and the light column plays what it does (recommended) - interactive
-- `R140Notes.dc.html` (not copied yet) - Rev 140 - Notes: what changes, what stays, what each costs to build
+- [`R155Tab.dc.html`](R155Tab.dc.html) - Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale
+- [`R155Crew.dc.html`](R155Crew.dc.html) - Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)
+- [`R155Notes.dc.html`](R155Notes.dc.html) - Rev 155 - notes: the Pilots tab kept, Crew morale behind a button
 
-#### Rev 139 - The Converter redrawn: the pier stays, the UI starts again, and CONVERT plays at once
+#### Rev 154 - The Ark's Pilots tab with crew morale, four ways
 
-- `R139Compare.dc.html` (not copied yet) - Rev 139 - the convert moment of A, B and C side by side, frame by frame
-- `R139A.dc.html` (not copied yet) - Rev 139 A - Light paths: the five readings in one quiet line at the foot; on CONVERT each crystal's path lights up to the pad - interactive
-- `R139B.dc.html` (not copied yet) - Rev 139 B - Glass orb: the converter as a small glass sphere at the foot, the four inside fuse into the omni - interactive
-- `R139C.dc.html` (not copied yet) - Rev 139 C - The pad is the button: press the pier's own ring; the counts are one line at the foot (recommended) - interactive
-- `R139Notes.dc.html` (not copied yet) - Rev 139 - notes: why nothing seemed to happen on CONVERT, what each option changes in the build
+- [`R154Compare.dc.html`](R154Compare.dc.html) - Rev 154 - one restless pilot as each option draws them
+- [`R154A.dc.html`](R154A.dc.html) - Rev 154 A - Roster and file: every pilot a card, lowest morale first; the file on the right (recommended)
+- [`R154B.dc.html`](R154B.dc.html) - Rev 154 B - The muster: the crew in a line; the picked pilot slides open
+- [`R154C.dc.html`](R154C.dc.html) - Rev 154 C - The mood deck: four columns by how they feel; requests always in view
+- [`R154D.dc.html`](R154D.dc.html) - Rev 154 D - Bunks and the log: a berth plan beside the ship's log
+- [`R154Notes.dc.html`](R154Notes.dc.html) - Rev 154 - notes: what was asked, the defaults assumed, the recommendation
 
 #### Rev 110 - The Squads tab, option B with every setting; the vessels in the hangar as real models
 
-- `R110B.dc.html` (not copied yet) - Rev 110 B - The holo table with every setting: the seat, its four lists, an open seat, the squads, the light, Make, Join - interactive
-- `R110Notes.dc.html` (not copied yet) - Rev 110 - the vessels in the hangar: real models over an empty-pad video, checked
+- [`R110B.dc.html`](R110B.dc.html) - Rev 110 B - The holo table with every setting: the seat, its four lists, an open seat, the squads, the light, Make, Join - interactive
+- [`R110Notes.dc.html`](R110Notes.dc.html) - Rev 110 - the vessels in the hangar: real models over an empty-pad video, checked
 
 #### Rev 109 - The crew PDA itself, redesigned: three devices from the Ark for the hangar bench
 
-- `R109Compare.dc.html` (not copied yet) - Rev 109 - the three devices lying on the bench and held up, beside the built slab
-- `R109A.dc.html` (not copied yet) - Rev 109 A - The tidestone: a slab of clear crystal, the crew glowing inside, brass claws (recommended) - interactive
-- `R109B.dc.html` (not copied yet) - Rev 109 B - The nautilus: a chambered shell whose pearl throws the crew up as light - interactive
-- `R109C.dc.html` (not copied yet) - Rev 109 C - The light scroll: the crew stretched between two long prisms - interactive
-- `R109Notes.dc.html` (not copied yet) - Rev 109 - notes: what was asked, the three devices, the recommendation, what the build changes
-
-#### Rev 106 - The Squads tab in levels: the hangar first, one seat at a time, lit like the captains' bridges
-
-- `R106Compare.dc.html` (not copied yet) - Rev 106 - one seat at rest and open, in the build and in A, B and C
-- `R106A.dc.html` (not copied yet) - Rev 106 A - Levels: tags over the vessels, a seat opens, one choice at a time (recommended) - interactive
-- `R106B.dc.html` (not copied yet) - Rev 106 B - The holo table: the squad on a bridge console, its seat projected up - interactive
-- `R106C.dc.html` (not copied yet) - Rev 106 C - Seat by seat: one seat in type over the hangar, no panels - interactive
-- `R106Notes.dc.html` (not copied yet) - Rev 106 - notes: what was asked, the cues from the captains' bridges, words on screen
+- [`R109B.dc.html`](R109B.dc.html) - Rev 109 B - The nautilus: a chambered shell whose pearl throws the crew up as light - interactive
+- [`R109Notes.dc.html`](R109Notes.dc.html) - Rev 109 - notes: what was asked, the three devices, the recommendation, what the build changes
 
 #### Rev 105 - The Artifacts tab without cards: three levels (the hoard, one artifact, feeding it), the words on the room
 
-- `R105A.dc.html` (not copied yet) - Rev 105 A - In the room: each artifact's words hang beside it, no box - interactive
-- `R105B.dc.html` (not copied yet) - Rev 105 B - The lens: a hologram of what it does, its tracks round the rim (recommended) - interactive
-- `R105C.dc.html` (not copied yet) - Rev 105 C - One at a time: the artifact large in the room, a caption under it - interactive
-- `R105Notes.dc.html` (not copied yet) - Rev 105 - notes: no cards, three levels, real artifacts, the recommendation
+- [`R105B.dc.html`](R105B.dc.html) - Rev 105 B - The lens: a hologram of what it does, its tracks round the rim (recommended) - interactive
+- [`R105Notes.dc.html`](R105Notes.dc.html) - Rev 105 - notes: no cards, three levels, real artifacts, the recommendation
 
 #### Rev 104 - Elemental Converter without the cards: the player's real crystal balances, inside the Ark
 
-- `R104A.dc.html` (not copied yet) - Rev 104 A - Ledger on the deck: the four balances and the omni stand in one row at the foot of the pier, no panels (recommended) - interactive
-- `R104B.dc.html` (not copied yet) - Rev 104 B - Holo dais: a projection rises from the pier's edge like the bridge tables in the pilot scenes, the four round the omni - interactive
-- `R104C.dc.html` (not copied yet) - Rev 104 C - Wall gauges: each balance mounted on the pier's tiled walls, two a side, the omni count on the lintel - interactive
+- [`R104B.dc.html`](R104B.dc.html) - Rev 104 B - Holo dais: a projection rises from the pier's edge like the bridge tables in the pilot scenes, the four round the omni - interactive
 
 #### Rev 99 - The Pilots tab as a crew PDA lying in the Ark: each pilot's file and story read on it
 
-- `R99Compare.dc.html` (not copied yet) - Rev 99 - The PDA's three screens flat, and the three places it lies
-- `R99A.dc.html` (not copied yet) - Rev 99 A - The chart room: the PDA on the chart table under the Ark's great window (recommended) - interactive
-- `R99B.dc.html` (not copied yet) - Rev 99 B - The captain's cabin: the PDA on the desk under a porthole, one warm lamp - interactive
-- `R99C.dc.html` (not copied yet) - Rev 99 C - The hangar bench: the PDA on a workbench, the hangar running out to the cell - interactive
-- `R99Notes.dc.html` (not copied yet) - Rev 99 - notes: what was asked, what Garrett's tab has, what changes, the recommendation
-
-#### Rev 86 - The Artifacts room, A and B as one - the Reliquary's platform in the Gallery's hall
-
-- `R86ArtifactsAB.dc.html` (not copied yet) - Rev 86 ArtifactsAB - A + B - the Reliquary platform in the Gallery
-
-#### Rev 85 - The Artifacts room, three still mockups - A Reliquary, B Gallery, C Orrery
-
-- `R85ArtifactsA.dc.html` (not copied yet) - Rev 85 ArtifactsA - A - The Reliquary
-- `R85ArtifactsB.dc.html` (not copied yet) - Rev 85 ArtifactsB - B - The Gallery
-- `R85ArtifactsC.dc.html` (not copied yet) - Rev 85 ArtifactsC - C - The Orrery
+- [`R99C.dc.html`](R99C.dc.html) - Rev 99 C - The hangar bench: the PDA on a workbench, the hangar running out to the cell - interactive
+- [`R99Notes.dc.html`](R99Notes.dc.html) - Rev 99 - notes: what was asked, what Garrett's tab has, what changes, the recommendation
 
 #### Rev 67 - The Ark screen inside the Ark: every tab its own room, animated, in every colour set (Rev 61 C's style)
 
 - [`R67Ark.dc.html`](R67Ark.dc.html) - Rev 67 Ark - The Ark screen - Converter, Squads, Artifacts, Decor (live) - interactive
 
-#### Rev 64 - The Ark's lobby as a live scene: the hangar moving (the cell drifting, rims pulsing, haze, the doors), a separate mockup
-
-- `R64Live.dc.html` (not copied yet) - Rev 64 Live - Live scene (animated) - interactive
-
-#### Rev 62 - The Ark's lobby by the game's own light: C and E's style, portholes onto the cell, no vessels
-
-- `R62A.dc.html` (not copied yet) - Rev 62 A - The pads (recommended) - interactive
-- `R62B.dc.html` (not copied yet) - Rev 62 B - The map wall - interactive
-- `R62C.dc.html` (not copied yet) - Rev 62 C - Down the bay - interactive
-- `R62D.dc.html` (not copied yet) - Rev 62 D - The porthole row - interactive
-- `R62E.dc.html` (not copied yet) - Rev 62 E - Across the bay - interactive
-- `R62F.dc.html` (not copied yet) - Rev 62 F - At a porthole - interactive
-
-#### Rev 61 - The Ark's lobby, filmed: the real Ark and the squad's real vessels, beside it and inside (Rev 59 read as a cartoon)
-
-- `R61C.dc.html` (not copied yet) - Rev 61 C - On the pads - interactive
-- `R61E.dc.html` (not copied yet) - Rev 61 E - The map wall - interactive
-
 ### Tab: Voyages  (`voyages`)
+
+#### Rev 152 - Voyages: The Voyage briefing - the real place you sail through, three ways
+
+- [`R152A.dc.html`](R152A.dc.html) - Rev 152 A - Into the cells: the map zooms from the HyperSea down to the cells the route crosses (recommended) - interactive
+- [`R152B.dc.html`](R152B.dc.html) - Rev 152 B - Stop by stop: the pilot walks you along the route, the map flying to each stop - interactive
+- [`R152C.dc.html`](R152C.dc.html) - Rev 152 C - Chart and close-up: the route on the neighbourhood chart beside the destination's own cell - interactive
+- [`R152Notes.dc.html`](R152Notes.dc.html) - Rev 152 - notes: what each shows and what it changes in the build
+
+#### Rev 151 - Voyages: the swap, C and B mixed - the fit meter and ghost card, each seat's pilot speaking inside the seat
+
+- [`R151D.dc.html`](R151D.dc.html) - Rev 151 D - C's fit meter and ghost card, each seat's pilot speaks inside the seat (Shombith's mix) - interactive
+
+#### Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six
+
+- [`R150Compare.dc.html`](R150Compare.dc.html) - Rev 150 - the swap on all four voyage types: Salvage keep, Escort Tiger Moth for Squirrel, Bounty against the Grin, Hold keep
+- [`R150A.dc.html`](R150A.dc.html) - Rev 150 A - On the seat: the crew's swap sits on the seat it changes, Swap or Keep (recommended) - interactive
+- [`R150B.dc.html`](R150B.dc.html) - Rev 150 B - The pilot says it: the seat's pilot speaks the swap in one line under the seats - interactive
+- [`R150C.dc.html`](R150C.dc.html) - Rev 150 C - Fit meter: the line-up's fit over the seats, the swap shown as a ghost card beside the seat - interactive
+- [`R150Notes.dc.html`](R150Notes.dc.html) - Rev 150 - notes: the asks, the fits, what the swap changes
+
+#### Rev 149 - Voyages: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary
+
+- [`R149Vessels.dc.html`](R149Vessels.dc.html) - Rev 149 Vessels - Vessels: every vessel a card, the focused one in full
+- [`R149Pilots.dc.html`](R149Pilots.dc.html) - Rev 149 Pilots - Pilots: every pilot a card with their mood for this job
+- [`R149Archetypes.dc.html`](R149Archetypes.dc.html) - Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card
+- [`R149Notes.dc.html`](R149Notes.dc.html) - Rev 149 - notes: B with primary, secondary and tertiary
+
+#### Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways
+
+- [`R146A.dc.html`](R146A.dc.html) - Rev 146 A - Seat asks: three archetypes with a reason each, each seat shows the ask it fills (recommended)
 
 #### Rev 138 - Voyages: the final app shell, every screen and what you press
 
-- `R138Flow.dc.html` (not copied yet) - Rev 138 Flow - Flow: every screen, every press
-- `R138Board.dc.html` (not copied yet) - Rev 138 Board - The quay, five jobs
-- `R138Full.dc.html` (not copied yet) - Rev 138 Full - HyperSea full screen
-- `R138Seats.dc.html` (not copied yet) - Rev 138 Seats - Your Ark
-- `R138Vessels.dc.html` (not copied yet) - Rev 138 Vessels - Vessels E with hangar previews
-- `R138Pilots.dc.html` (not copied yet) - Rev 138 Pilots - Pilots
-- `R138Party.dc.html` (not copied yet) - Rev 138 Party - Party
-- `R138Notes.dc.html` (not copied yet) - Rev 138 - notes: the final shell
+- [`R138Flow.dc.html`](R138Flow.dc.html) - Rev 138 Flow - Flow: every screen, every press
+- [`R138Board.dc.html`](R138Board.dc.html) - Rev 138 Board - The quay, five jobs
+- [`R138Full.dc.html`](R138Full.dc.html) - Rev 138 Full - HyperSea full screen
+- [`R138Seats.dc.html`](R138Seats.dc.html) - Rev 138 Seats - Your Ark
+- [`R138Vessels.dc.html`](R138Vessels.dc.html) - Rev 138 Vessels - Vessels E with hangar previews
+- [`R138Pilots.dc.html`](R138Pilots.dc.html) - Rev 138 Pilots - Pilots
+- [`R138Party.dc.html`](R138Party.dc.html) - Rev 138 Party - Party
+- [`R138Notes.dc.html`](R138Notes.dc.html) - Rev 138 - notes: the final shell
 
 #### Rev 137 - Voyages: rival Arks and runaway crews, and how you beat them
 
-- `R137Chart.dc.html` (not copied yet) - Rev 137 Chart - Pause: a rival Ark and a runaway crew
-- `R137ArkMeet.dc.html` (not copied yet) - Rev 137 ArkMeet - A rival Ark arrives
-- `R137ArkOpen.dc.html` (not copied yet) - Rev 137 ArkOpen - Escorts silenced, her hull open
-- `R137ArkBreak.dc.html` (not copied yet) - Rev 137 ArkBreak - Her hold bursts
-- `R137Runaway.dc.html` (not copied yet) - Rev 137 Runaway - A runaway crew raids
-- `R137Rout.dc.html` (not copied yet) - Rev 137 Rout - They break and run
-- `R137Fall.dc.html` (not copied yet) - Rev 137 Fall - The end board: who you beat
-- `R137Notes.dc.html` (not copied yet) - Rev 137 - notes: rivals
-
-#### Rev 136 - Voyages: Vessels, a section of Your Ark in Rev 134's look (two ways)
-
-- `R136EVessels.dc.html` (not copied yet) - Rev 136 EVessels - E One class on the floor
-- `R136ESeat.dc.html` (not copied yet) - Rev 136 ESeat - E opened from Seat 3
-- `R136FVessels.dc.html` (not copied yet) - Rev 136 FVessels - F The wanted three on the floor
-- `R136FSeat.dc.html` (not copied yet) - Rev 136 FSeat - F opened from Seat 3
-- `R136Notes.dc.html` (not copied yet) - Rev 136 - notes: Vessels in Rev 134's look
-
-#### Rev 135 - Voyages: the full-screen HyperSea stays, and the vessel classes screen
-
-- `R135BoardFull.dc.html` (not copied yet) - Rev 135 BoardFull - The quay board with its Full screen control kept
-- `R135FullScreen.dc.html` (not copied yet) - Rev 135 FullScreen - The HyperSea full screen: zoom inside the map, back from full screen, the givers on the right, the voyage along the foot
-- `R135ClassesA.dc.html` (not copied yet) - Rev 135 ClassesA - Classes A: the fleet by class, how each class fares in every voyage
-- `R135ClassesB.dc.html` (not copied yet) - Rev 135 ClassesB - Classes B: this voyage's shelf, every vessel by how well it fits (recommended)
-- `R135ClassesPick.dc.html` (not copied yet) - Rev 135 ClassesPick - Classes B in the seat picker: swapping a hull, fit and pay change live
-- `R135Notes.dc.html` (not copied yet) - Rev 135 - notes: the classes screen, effectiveness and where it opens
+- [`R137Chart.dc.html`](R137Chart.dc.html) - Rev 137 Chart - Pause: a rival Ark and a runaway crew
+- [`R137ArkMeet.dc.html`](R137ArkMeet.dc.html) - Rev 137 ArkMeet - A rival Ark arrives
+- [`R137ArkOpen.dc.html`](R137ArkOpen.dc.html) - Rev 137 ArkOpen - Escorts silenced, her hull open
+- [`R137ArkBreak.dc.html`](R137ArkBreak.dc.html) - Rev 137 ArkBreak - Her hold bursts
+- [`R137Runaway.dc.html`](R137Runaway.dc.html) - Rev 137 Runaway - A runaway crew raids
+- [`R137Rout.dc.html`](R137Rout.dc.html) - Rev 137 Rout - They break and run
+- [`R137Fall.dc.html`](R137Fall.dc.html) - Rev 137 Fall - The end board: who you beat
+- [`R137Notes.dc.html`](R137Notes.dc.html) - Rev 137 - notes: rivals
 
 #### Rev 134 - The picked Milestone 2 Voyages UI on every screen and state (Board B, Seats A+B, Pause A, Vote B, Awards A), and how the world reads
 
-- `R134Board.dc.html` (not copied yet) - Rev 134 Board - The quay: the givers ask, your crew answers
-- `R134BoardRefuse.dc.html` (not copied yet) - Rev 134 BoardRefuse - A pilot refuses the job
-- `R134Seats.dc.html` (not copied yet) - Rev 134 Seats - Your Ark: A's line-up, B's pilots speaking
-- `R134SeatsRefuse.dc.html` (not copied yet) - Rev 134 SeatsRefuse - A refusing pilot holds Set sail
-- `R134Pilots.dc.html` (not copied yet) - Rev 134 Pilots - The pilot picker: mood for this job, rank
-- `R134Party.dc.html` (not copied yet) - Rev 134 Party - A friend still choosing
-- `R134Intro.dc.html` (not copied yet) - Rev 134 Intro - The intro card: the voyage's name
-- `R134Crossing.dc.html` (not copied yet) - Rev 134 Crossing - Through a membrane: the cell named
-- `R134Event.dc.html` (not copied yet) - Rev 134 Event - An event lights next door
-- `R134Vote.dc.html` (not copied yet) - Rev 134 Vote - The vote: the pilot who saw it asks
-- `R134VoteTie.dc.html` (not copied yet) - Rev 134 VoteTie - A tie: the host's vote wins
-- `R134VoteSolo.dc.html` (not copied yet) - Rev 134 VoteSolo - Solo: your call
-- `R134Detour.dc.html` (not copied yet) - Rev 134 Detour - The detour: one cell over
-- `R134Rival.dc.html` (not copied yet) - Rev 134 Rival - A rival crew arrives, racing
-- `R134Hostile.dc.html` (not copied yet) - Rev 134 Hostile - A rival attacks the Ark
-- `R134Joins.dc.html` (not copied yet) - Rev 134 Joins - A friend joins at the next cell
-- `R134Pause.dc.html` (not copied yet) - Rev 134 Pause - Pause: the chart on your lane
-- `R134Dock.dc.html` (not copied yet) - Rev 134 Dock - Docking: the hold banks
-- `R134Awards.dc.html` (not copied yet) - Rev 134 Awards - The end board: one award per seat
-- `R134Lost.dc.html` (not copied yet) - Rev 134 Lost - The Ark lost
-- `R134WorldEvents.dc.html` (not copied yet) - Rev 134 WorldEvents - The world: the five events next door
-- `R134WorldSea.dc.html` (not copied yet) - Rev 134 WorldSea - The world: zones, cells, danger
-- `R134Notes.dc.html` (not copied yet) - Rev 134 - notes: the picked mix on every screen
-
-#### Rev 133 - Milestone 2 Voyages UI, three ways: A The Chart (recommended), B The Quay, C The Ledger - the job board, seats, pause map, detour vote, role awards
-
-- `R133ABoard.dc.html` (not copied yet) - Rev 133 ABoard - The Chart: jobs as giver pins on the HyperSea (recommended)
-- `R133ASeats.dc.html` (not copied yet) - Rev 133 ASeats - The Chart: seats with class, mood and rank
-- `R133APause.dc.html` (not copied yet) - Rev 133 APause - The Chart: pause is the chart on your lane
-- `R133AVote.dc.html` (not copied yet) - Rev 133 AVote - The Chart: the detour vote
-- `R133AAwards.dc.html` (not copied yet) - Rev 133 AAwards - The Chart: role awards
-- `R133BBoard.dc.html` (not copied yet) - Rev 133 BBoard - The Quay: the givers on the quay
-- `R133BSeats.dc.html` (not copied yet) - Rev 133 BSeats - The Quay: pilot cards
-- `R133BPause.dc.html` (not copied yet) - Rev 133 BPause - The Quay: the lane as a column
-- `R133BVote.dc.html` (not copied yet) - Rev 133 BVote - The Quay: the pilot asks
-- `R133BAwards.dc.html` (not copied yet) - Rev 133 BAwards - The Quay: role awards
-- `R133CBoard.dc.html` (not copied yet) - Rev 133 CBoard - The Ledger: the job list
-- `R133CSeats.dc.html` (not copied yet) - Rev 133 CSeats - The Ledger: seats as rows
-- `R133CPause.dc.html` (not copied yet) - Rev 133 CPause - The Ledger: the course strip
-- `R133CVote.dc.html` (not copied yet) - Rev 133 CVote - The Ledger: the vote in the chip
-- `R133CAwards.dc.html` (not copied yet) - Rev 133 CAwards - The Ledger: role awards
-- `R133Notes.dc.html` (not copied yet) - Rev 133 - notes: what each direction answers
-
-### Tab: Game Mode Codex  (`game-mode-codex`)
-
-#### Rev 75 - Game Mode Codex, A and C as one: enter an element, open a game, its level in 3D; and the same level inside the builder
-
-- `R75Codex.dc.html` (not copied yet) - Rev 75 Codex - Codex: element doors and game cards (A) around a large 3D level (C), the intensities and the prompt besid
-- `R75Builder.dc.html` (not copied yet) - Rev 75 Builder - Builder: the same game opened in the builder, its I1-I4 ladder, the dials, saved layouts and the layout
-- `R75Notes.dc.html` (not copied yet) - Rev 75 - notes: what was mixed from A and C, what the builder adds, Rev 73 removed
+- [`R134Intro.dc.html`](R134Intro.dc.html) - Rev 134 Intro - The intro card: the voyage's name
+- [`R134Crossing.dc.html`](R134Crossing.dc.html) - Rev 134 Crossing - Through a membrane: the cell named
+- [`R134Event.dc.html`](R134Event.dc.html) - Rev 134 Event - An event lights next door
+- [`R134Vote.dc.html`](R134Vote.dc.html) - Rev 134 Vote - The vote: the pilot who saw it asks
+- [`R134VoteTie.dc.html`](R134VoteTie.dc.html) - Rev 134 VoteTie - A tie: the host's vote wins
+- [`R134VoteSolo.dc.html`](R134VoteSolo.dc.html) - Rev 134 VoteSolo - Solo: your call
+- [`R134Detour.dc.html`](R134Detour.dc.html) - Rev 134 Detour - The detour: one cell over
+- [`R134Rival.dc.html`](R134Rival.dc.html) - Rev 134 Rival - A rival crew arrives, racing
+- [`R134Hostile.dc.html`](R134Hostile.dc.html) - Rev 134 Hostile - A rival attacks the Ark
+- [`R134Joins.dc.html`](R134Joins.dc.html) - Rev 134 Joins - A friend joins at the next cell
+- [`R134Pause.dc.html`](R134Pause.dc.html) - Rev 134 Pause - Pause: the chart on your lane
+- [`R134Dock.dc.html`](R134Dock.dc.html) - Rev 134 Dock - Docking: the hold banks
+- [`R134Awards.dc.html`](R134Awards.dc.html) - Rev 134 Awards - The end board: one award per seat
+- [`R134Lost.dc.html`](R134Lost.dc.html) - Rev 134 Lost - The Ark lost
+- [`R134WorldEvents.dc.html`](R134WorldEvents.dc.html) - Rev 134 WorldEvents - The world: the five events next door
+- [`R134WorldSea.dc.html`](R134WorldSea.dc.html) - Rev 134 WorldSea - The world: zones, cells, danger
+- [`R134Notes.dc.html`](R134Notes.dc.html) - Rev 134 - notes: the picked mix on every screen
 
 ### Tab: Loading Screens  (`loading-screens`)
 
@@ -542,33 +379,45 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 
 #### Rev 91 - Loading screens: a smooth moving sea, one honest progress bar, and a part of the game on show
 
-- [`R91Compare.dc.html`](R91Compare.dc.html) - Rev 91 - The progress bar on its own: live, and held at each step, a slow patch and done
-- [`R91A.dc.html`](R91A.dc.html) - Rev 91 A - Squad: your three seats arrive one by one as the load moves on
-- [`R91B.dc.html`](R91B.dc.html) - Rev 91 B - The Ark: the ship drifts across the sea, its four rooms lit in turn
-- [`R91C.dc.html`](R91C.dc.html) - Rev 91 C - Pilots: one pilot stands large, the roster beside
-- [`R91D.dc.html`](R91D.dc.html) - Rev 91 D - Vessels: one hull at a time, large, the fleet beside
-- [`R91E.dc.html`](R91E.dc.html) - Rev 91 E - Toy Box: the Vessel Changer cycling hulls, the seven toys lit in turn
 - [`R91F.dc.html`](R91F.dc.html) - Rev 91 F - The tour: Squad, Ark, Pilots, Vessels and Toy Box in turn while the bar fills (recommended)
+- [`R91Compare.dc.html`](R91Compare.dc.html) - Rev 91 - The progress bar on its own: live, and held at each step, a slow patch and done
 - [`R91Notes.dc.html`](R91Notes.dc.html) - Rev 91 - notes: what is shared, what each option shows, the bar's rules, what differs from the build
 
 ### Tab: Quests  (`quests`)
 
 #### Rev 107 - Quests: B and C mixed, a colour set as each quest's reward, no episode
 
-- [`R107Compare.dc.html`](R107Compare.dc.html) - Rev 107 - the colour set reward, drawn three ways
 - [`R107D.dc.html`](R107D.dc.html) - Rev 107 D - Route on top: the course across, the quest, its reward and Claim side by side below (recommended) - interactive
-- [`R107E.dc.html`](R107E.dc.html) - Rev 107 E - Route as the list: the course down the left, the quest and its checkpoints in the middle, the reward beside Claim - interactive
 - [`R107Notes.dc.html`](R107Notes.dc.html) - Rev 107 - notes: the two mixes, the proposed reward per quest, what changed from Rev 101
 
-#### Rev 101 - Quests as a screen of its own: the episode's five quests, each one's goals, claim and what it opens
-
-- [`R101Compare.dc.html`](R101Compare.dc.html) - Rev 101 - one quest's goals and its claim, as each option draws them
-- [`R101A.dc.html`](R101A.dc.html) - Rev 101 A - Star chart: the five quests as stars on the HyperSea, joined by the current that opens them (recommended) - interactive
-- [`R101B.dc.html`](R101B.dc.html) - Rev 101 B - Quest log: a calm list on the left, the open quest's goals as a ladder in the middle - interactive
-- [`R101C.dc.html`](R101C.dc.html) - Rev 101 C - The route: the quests as stations along one course across the screen - interactive
-- [`R101Notes.dc.html`](R101Notes.dc.html) - Rev 101 - notes: where the screen opens from, what each option changes, what is real data
-
 ### Tab: Voyages playtest  (`voyages-playtest`)
+
+#### Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed
+
+- [`R157Compare.dc.html`](R157Compare.dc.html) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
+- [`R157A.dc.html`](R157A.dc.html) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
+- [`R157B.dc.html`](R157B.dc.html) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
+- [`R157C.dc.html`](R157C.dc.html) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
+- [`R157AStart.dc.html`](R157AStart.dc.html) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
+- [`R157AGo.dc.html`](R157AGo.dc.html) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
+- [`R157AGullfold.dc.html`](R157AGullfold.dc.html) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
+- [`R157AHookwater.dc.html`](R157AHookwater.dc.html) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
+- [`R157AHit.dc.html`](R157AHit.dc.html) - Rev 157 AHit - A under attack: your hull low, a rival out
+- [`R157ABank.dc.html`](R157ABank.dc.html) - Rev 157 ABank - A at Gullbone: the bank window
+- [`R157APause.dc.html`](R157APause.dc.html) - Rev 157 APause - A paused: the race map with every Ark
+- [`R157WorldStart.dc.html`](R157WorldStart.dc.html) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
+- [`R157WorldHoops.dc.html`](R157WorldHoops.dc.html) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
+- [`R157WorldSpeed.dc.html`](R157WorldSpeed.dc.html) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
+- [`R157Notes.dc.html`](R157Notes.dc.html) - Rev 157 - notes: what each option changes and what is fixed in the world
+
+#### Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak
+
+- [`R153Compare.dc.html`](R153Compare.dc.html) - Rev 153 - the pilot's line in each: where it sits, who speaks, how long the camera holds
+- [`R153A.dc.html`](R153A.dc.html) - Rev 153 A - Stern Watch: one held shot at the tube mouth, the squad bursts out past it, each pilot calls in (recommended) - interactive
+- [`R153B.dc.html`](R153B.dc.html) - Rev 153 B - Already Flying: no cutscene camera, the brief is a radio talk while you fly in formation - interactive
+- [`R153C.dc.html`](R153C.dc.html) - Rev 153 C - Roll Call: three freeze-frames outside the Ark, each pilot's portrait and line, then the title - interactive
+- [`R153D.dc.html`](R153D.dc.html) - Rev 153 D - Comms Deck: one slow wide orbit of the Ark, the briefing as a crew conversation beside it - interactive
+- [`R153Notes.dc.html`](R153Notes.dc.html) - Rev 153 - notes: why today's intro lags, and what each option changes
 
 #### Rev 120 - B On the Ark on every in-game voyage screen
 
@@ -590,45 +439,6 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 - [`R120Lost.dc.html`](R120Lost.dc.html) - Rev 120 Lost - The Ark lost
 - [`R120Notes.dc.html`](R120Notes.dc.html) - Rev 120 - notes: what each option changes, what is shared, what differs from the build
 
-#### Rev 116 - The in-game voyage UI, six ways: flight HUD, the Ark under attack, the toast spot, the raid countdown, pause, the scoreboard
-
-- [`R116A_Hud.dc.html`](R116A_Hud.dc.html) - 116A Marquee (recommended) - In flight
-- [`R116A_Attack.dc.html`](R116A_Attack.dc.html) - 116A Marquee (recommended) - The Ark under attack
-- [`R116A_Toasts.dc.html`](R116A_Toasts.dc.html) - 116A Marquee (recommended) - The toast spot
-- [`R116A_Sail.dc.html`](R116A_Sail.dc.html) - 116A Marquee (recommended) - The raid countdown
-- [`R116A_Pause.dc.html`](R116A_Pause.dc.html) - 116A Marquee (recommended) - Pause, goal met
-- [`R116A_Score.dc.html`](R116A_Score.dc.html) - 116A Marquee (recommended) - The end scoreboard
-- [`R116B_Hud.dc.html`](R116B_Hud.dc.html) - 116B Rail - In flight
-- [`R116B_Attack.dc.html`](R116B_Attack.dc.html) - 116B Rail - The Ark under attack
-- [`R116B_Toasts.dc.html`](R116B_Toasts.dc.html) - 116B Rail - The toast spot
-- [`R116B_Sail.dc.html`](R116B_Sail.dc.html) - 116B Rail - The raid countdown
-- [`R116B_Pause.dc.html`](R116B_Pause.dc.html) - 116B Rail - Pause, goal met
-- [`R116B_Score.dc.html`](R116B_Score.dc.html) - 116B Rail - The end scoreboard
-- [`R116C_Hud.dc.html`](R116C_Hud.dc.html) - 116C Console - In flight
-- [`R116C_Attack.dc.html`](R116C_Attack.dc.html) - 116C Console - The Ark under attack
-- [`R116C_Toasts.dc.html`](R116C_Toasts.dc.html) - 116C Console - The toast spot
-- [`R116C_Sail.dc.html`](R116C_Sail.dc.html) - 116C Console - The raid countdown
-- [`R116C_Pause.dc.html`](R116C_Pause.dc.html) - 116C Console - Pause, goal met
-- [`R116C_Score.dc.html`](R116C_Score.dc.html) - 116C Console - The end scoreboard
-- [`R116D_Hud.dc.html`](R116D_Hud.dc.html) - 116D Corners - In flight
-- [`R116D_Attack.dc.html`](R116D_Attack.dc.html) - 116D Corners - The Ark under attack
-- [`R116D_Toasts.dc.html`](R116D_Toasts.dc.html) - 116D Corners - The toast spot
-- [`R116D_Sail.dc.html`](R116D_Sail.dc.html) - 116D Corners - The raid countdown
-- [`R116D_Pause.dc.html`](R116D_Pause.dc.html) - 116D Corners - Pause, goal met
-- [`R116D_Score.dc.html`](R116D_Score.dc.html) - 116D Corners - The end scoreboard
-- [`R116E_Hud.dc.html`](R116E_Hud.dc.html) - 116E Edges - In flight
-- [`R116E_Attack.dc.html`](R116E_Attack.dc.html) - 116E Edges - The Ark under attack
-- [`R116E_Toasts.dc.html`](R116E_Toasts.dc.html) - 116E Edges - The toast spot
-- [`R116E_Sail.dc.html`](R116E_Sail.dc.html) - 116E Edges - The raid countdown
-- [`R116E_Pause.dc.html`](R116E_Pause.dc.html) - 116E Edges - Pause, goal met
-- [`R116E_Score.dc.html`](R116E_Score.dc.html) - 116E Edges - The end scoreboard
-- [`R116F_Hud.dc.html`](R116F_Hud.dc.html) - 116F Blocks - In flight
-- [`R116F_Attack.dc.html`](R116F_Attack.dc.html) - 116F Blocks - The Ark under attack
-- [`R116F_Toasts.dc.html`](R116F_Toasts.dc.html) - 116F Blocks - The toast spot
-- [`R116F_Sail.dc.html`](R116F_Sail.dc.html) - 116F Blocks - The raid countdown
-- [`R116F_Pause.dc.html`](R116F_Pause.dc.html) - 116F Blocks - Pause, goal met
-- [`R116F_Score.dc.html`](R116F_Score.dc.html) - 116F Blocks - The end scoreboard
-
 #### Rev 115 - Your Ark and the seat picker, five ways: hangar line-up, your seat first, pilot cards, formation, garage list
 
 - [`R115A.dc.html`](R115A.dc.html) - Rev 115 A - Ark A: Hangar line-up; the picker slides in from the right (recommended)
@@ -637,88 +447,20 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 
 #### Rev 121 - What's new: the pop-up after an update and from Settings, four ways, featuring Voyages
 
-- [`R121A.dc.html`](R121A.dc.html) - Rev 121 A - Poster: one window, the Ark over the HyperSea, three lines and Set sail (recommended) - interactive
-- [`R121B.dc.html`](R121B.dc.html) - Rev 121 B - Pages: one feature a page, paged with LB / RB, Set sail on the last - interactive
 - [`R121C.dc.html`](R121C.dc.html) - Rev 121 C - Changelog: the updates listed on the left, the picked one on the right - interactive
-- [`R121D.dc.html`](R121D.dc.html) - Rev 121 D - Card: a small card slides in over Home and opens into the window - interactive
 - [`R121Settings.dc.html`](R121Settings.dc.html) - Rev 121 Settings - Settings: the What's new row under Other opens the same window - interactive
 - [`R121Notes.dc.html`](R121Notes.dc.html) - Rev 121 - notes: what each option does, where it opens from, what the build needs
 
-### Tab: Frogma Website  (`frogma-website`)
-
-#### Rev 126: calmer, made of the HyperSea - sky, cells, galaxy, flora and fauna; the galaxy map on Voyages; Tumult's storm hero
-
-- `R126A.dc.html` (not copied yet) - Rev 126 A - Home - interactive
-- `R126B.dc.html` (not copied yet) - Rev 126 B - Vessels - interactive
-- `R126C.dc.html` (not copied yet) - Rev 126 C - Arcade - interactive
-- `R126D.dc.html` (not copied yet) - Rev 126 D - Arena - interactive
-- `R126E.dc.html` (not copied yet) - Rev 126 E - Voyages - interactive
-- `R126F.dc.html` (not copied yet) - Rev 126 F - Pilots - interactive
-- `R126G.dc.html` (not copied yet) - Rev 126 G - Studio - interactive
-- `R126Notes.dc.html` (not copied yet) - Rev 126 notes
-
-#### Rev 125: E as a site of pages, with the Fleet Codex, the Pilot Codex and a moving background
-
-- `R125A.dc.html` (not copied yet) - Rev 125 A - Home: hero, story, four ways to play, fleet teaser, Press Start, get the game, latest news - interactive
-- `R125B.dc.html` (not copied yet) - Rev 125 B - Vessels: the racing lane; every card and the button open the Fleet Codex full screen - interactive
-- `R125C.dc.html` (not copied yet) - Rev 125 C - Arcade: all 49 arcade games in the Fleet Codex look, filtered and sorted by element - interactive
-- `R125D.dc.html` (not copied yet) - Rev 125 D - Arena: its own page, the four arena games and how a match works - interactive
-- `R125E.dc.html` (not copied yet) - Rev 125 E - Voyages: the story of the HyperSea, the squad and one Ark (in development) - interactive
-- `R125F.dc.html` (not copied yet) - Rev 125 F - Pilots: the Pilot Codex, all 18 callsigns filtered by what they see - interactive
-- `R125G.dc.html` (not copied yet) - Rev 125 G - Studio: blog, the team and contact - interactive
-- `R125Notes.dc.html` (not copied yet) - Rev 125 - notes: the seven pages, Tumult, the moving background and how the codex stays current
-
-#### Frogma Website
-
-- `R123H.dc.html` (not copied yet) - Rev 123 H - Arcade Poster: the one Shombith picked to grow from (2026-11-22) - interactive
-
 ### Tab: Game Cards  (`game-cards`)
-
-#### Rev 132 - Real frames with the vessel acting
-
-- `R132Compare.dc.html` (not copied yet) - Rev 132 - Compare
-- `R132M1.dc.html` (not copied yet) - Rev 132 M1 - M1 Frame + Light trail - interactive
-- `R132M2.dc.html` (not copied yet) - Rev 132 M2 - M2 Frame + Hero shot - interactive
-- `R132M3.dc.html` (not copied yet) - Rev 132 M3 - M3 Frame + Diorama - interactive
-- `R132M4.dc.html` (not copied yet) - Rev 132 M4 - M4 Frame + Chase cam - interactive
-- `R132Notes.dc.html` (not copied yet) - Rev 132 - notes: what each option changes, what is shared, what differs from the build
-
-#### Rev 131 - Symbolic, three new ways
-
-- `R131Compare.dc.html` (not copied yet) - Rev 131 - Compare
-- `R131Y5.dc.html` (not copied yet) - Rev 131 Y5 - Y5 Light trail - interactive
-- `R131Y6.dc.html` (not copied yet) - Rev 131 Y6 - Y6 Chase cam - interactive
-- `R131Y7.dc.html` (not copied yet) - Rev 131 Y7 - Y7 Hero shot - interactive
-- `R131Notes.dc.html` (not copied yet) - Rev 131 - notes: what each option changes, what is shared, what differs from the build
-
-#### Rev 130 - The card's picture, eight more ways: real frames and signs of the play; the short line
-
-- `R130Compare.dc.html` (not copied yet) - Rev 130 - Compare
-- `R130S1.dc.html` (not copied yet) - Rev 130 S1 - S1 Frame - interactive
-- `R130S2.dc.html` (not copied yet) - Rev 130 S2 - S2 Night grade - interactive
-- `R130S3.dc.html` (not copied yet) - Rev 130 S3 - S3 Reel - interactive
-- `R130S4.dc.html` (not copied yet) - Rev 130 S4 - S4 Window - interactive
-- `R130Y1.dc.html` (not copied yet) - Rev 130 Y1 - Y1 Pictogram - interactive
-- `R130Y2.dc.html` (not copied yet) - Rev 130 Y2 - Y2 Playbook - interactive
-- `R130Y3.dc.html` (not copied yet) - Rev 130 Y3 - Y3 Diorama - interactive
-- `R130Y4.dc.html` (not copied yet) - Rev 130 Y4 - Y4 Crest - interactive
-- `R130Notes.dc.html` (not copied yet) - Rev 130 - Notes
 
 #### Rev 129 - The Poster card in our font; Skim Race's picture made to look like the cell
 
-- [`R129Compare.dc.html`](R129Compare.dc.html) - Rev 129 - Compare: the Poster card in our font, Skim Race in four pictures, at rest and hovered
 - [`R129Row.dc.html`](R129Row.dc.html) - Rev 129 Row - Row: the Arcade with Skim Race inside the cell, and every state - interactive
 - [`R129Notes.dc.html`](R129Notes.dc.html) - Rev 129 - notes: why the pictures miss the cell, the touch-ups, what a pick changes
 
 #### Rev 128 - Game cards, six ways: Skim Race's arcade card beside the card we ship - look, motion and hover, light on performance
 
-- [`R128Compare.dc.html`](R128Compare.dc.html) - Rev 128 - Compare: the shipped card and the six new ones side by side, hover each
-- [`R128A.dc.html`](R128A.dc.html) - Rev 128 A - Depth: the picture in three planes that tilt with the pointer - interactive
-- [`R128B.dc.html`](R128B.dc.html) - Rev 128 B - Racing line: a light runs the course through the rings; on hover the Squirrel flies it (recommended) - interactive
-- [`R128C.dc.html`](R128C.dc.html) - Rev 128 C - Hero hull: the Squirrel breaks out of the frame and surges on hover - interactive
-- [`R128D.dc.html`](R128D.dc.html) - Rev 128 D - Silver foil: a collectible card, foil that catches the light as it tilts - interactive
 - [`R128E.dc.html`](R128E.dc.html) - Rev 128 E - Poster: the picture full bleed under a big title; the card slides open on hover - interactive
-- [`R128F.dc.html`](R128F.dc.html) - Rev 128 F - Live loop: a still at rest, the game playing in the card on hover - interactive
 - [`R128Notes.dc.html`](R128Notes.dc.html) - Rev 128 - notes: what each one moves, what it costs in Unity, the recommendation
 
 ### Tab: Toy Box  (`toy-box`)
@@ -726,25 +468,100 @@ Copied on 2026-11-24 from canvas version `1795561163-fa75` of **Frogma**: Rev 41
 #### Rev 144 G, picked: the variation panel and Today's activity, three ways
 
 - [`R145H.dc.html`](R145H.dc.html) - Rev 145 H - Shelf tiles in Configure; Today as a banner - interactive
-- [`R145I.dc.html`](R145I.dc.html) - Rev 145 I - Slide-open list in Configure; Today with a clock ring - interactive
-- [`R145J.dc.html`](R145J.dc.html) - Rev 145 J - Pedestal and chips in Configure; Today as a live strip - interactive
 
 #### Rev 144 - The Toy Box mix with Garrett's 2D toy glyphs: flat, and with depth
 
-- [`R144F.dc.html`](R144F.dc.html) - Rev 144 F - the 2D toy glyphs, flat as drawn - interactive
 - [`R144G.dc.html`](R144G.dc.html) - Rev 144 G - the same 2D glyphs baked with depth: extruded, bevelled, tilting on hover - interactive
 
-#### Rev 143 - The Toy Box mix: D's lens cards with A's Configure, on the menu's gradient and sea lines
+### Tab: Tester What's New  (`tester-what-s-new`)
 
-- [`R143E.dc.html`](R143E.dc.html) - Rev 143 E - D's Toy Box, A's Configure inside, gradient and sea lines behind, dark glass cards - interactive
+#### Rev 148 - Tester What's New: an editor window that greets a tester with what landed on bleeding-edge, three ways
 
-#### Rev 142 - The Toy Box with motion: open, switch, spawn, and Navigate into the preview, four ways
+- [`R148Compare.dc.html`](R148Compare.dc.html) - Rev 148 - the greeting when Unity opens, and one entry drawn by each option: new, marked, removed
+- [`R148A.dc.html`](R148A.dc.html) - Rev 148 A - Feed: one column by day, everything on the card (recommended) - interactive
+- [`R148B.dc.html`](R148B.dc.html) - Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive
+- [`R148C.dc.html`](R148C.dc.html) - Rev 148 C - By place: grouped by where in the game it changes - interactive
+- [`R148Notes.dc.html`](R148Notes.dc.html) - Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local
 
-- [`R142Compare.dc.html`](R142Compare.dc.html) - Rev 142 - the toy card four ways, the same toy, at rest and pointed at
-- [`R142A.dc.html`](R142A.dc.html) - Rev 142 A - Portal: tall cards dealt in a row; the card grows into the preview; you fly through the toy's ring - interactive
-- [`R142B.dc.html`](R142B.dc.html) - Rev 142 B - Orbit: the toys on a ring around you; the card flips to Configure; warp, and a vessel built from prisms - interactive
-- [`R142C.dc.html`](R142C.dc.html) - Rev 142 C - Slide open: strips that slide open; the window splits into slats as you leave - interactive
-- [`R142D.dc.html`](R142D.dc.html) - Rev 142 D - Lens: the lens irises into a round preview with a dial; you dive through it and rise out of a ripple (recommended) - interactive
-- [`R142Notes.dc.html`](R142Notes.dc.html) - Rev 142 - notes: what was asked, the four, and what each costs in Unity
+### Tab: Ark Pilots  (`ark-pilots`)
+
+#### Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list
+
+- [`R168A.dc.html`](R168A.dc.html) - Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive
+
+#### Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand
+
+- [`R167A.dc.html`](R167A.dc.html) - Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive
+
+#### Rev 161 - The Ark's Pilots screen reworked, six ways
+
+- [`R161Compare.dc.html`](R161Compare.dc.html) - Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)
+- [`R161A.dc.html`](R161A.dc.html) - Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks
+- [`R161B.dc.html`](R161B.dc.html) - Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right
+- [`R161C.dc.html`](R161C.dc.html) - Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle
+- [`R161D.dc.html`](R161D.dc.html) - Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it
+- [`R161E.dc.html`](R161E.dc.html) - Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below
+- [`R161F.dc.html`](R161F.dc.html) - Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right
+- [`R161Notes.dc.html`](R161Notes.dc.html) - Rev 161 - notes: what each option changes, the sample data, the recommendation
+
+### Tab: Lobby and AI Seats  (`lobby-and-ai-seats`)
+
+#### Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set
+
+- [`R166B.dc.html`](R166B.dc.html) - Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set
+- [`R166Notes.dc.html`](R166Notes.dc.html) - Rev 166 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)
+
+- [`R165A.dc.html`](R165A.dc.html) - Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game
+- [`R165B.dc.html`](R165B.dc.html) - Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element
+- [`R165C.dc.html`](R165C.dc.html) - Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set
+- [`R165D.dc.html`](R165D.dc.html) - Rev 165 D - Hub, briefing card: description, vessel and element under the live preview
+- [`R165E.dc.html`](R165E.dc.html) - Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)
+- [`R165F.dc.html`](R165F.dc.html) - Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind
+- [`R165Notes.dc.html`](R165Notes.dc.html) - Rev 165 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways
+
+- [`R164AArcade.dc.html`](R164AArcade.dc.html) - Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164AArena.dc.html`](R164AArena.dc.html) - Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive
+- [`R164BArcade.dc.html`](R164BArcade.dc.html) - Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164BArena.dc.html`](R164BArena.dc.html) - Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive
+- [`R164CArcade.dc.html`](R164CArcade.dc.html) - Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive
+- [`R164CArena.dc.html`](R164CArena.dc.html) - Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive
+- [`R164DArcade.dc.html`](R164DArcade.dc.html) - Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164DArena.dc.html`](R164DArena.dc.html) - Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive
+- [`R164EArcade.dc.html`](R164EArcade.dc.html) - Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164EArena.dc.html`](R164EArena.dc.html) - Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive
+- [`R164FArcade.dc.html`](R164FArcade.dc.html) - Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164FArena.dc.html`](R164FArena.dc.html) - Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive
+- [`R164Notes.dc.html`](R164Notes.dc.html) - Rev 164 - notes: what was asked, what changed, the style guide
+
+#### Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card
+
+- [`R163AArcade.dc.html`](R163AArcade.dc.html) - Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163AArena.dc.html`](R163AArena.dc.html) - Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive
+- [`R163BArcade.dc.html`](R163BArcade.dc.html) - Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163BArena.dc.html`](R163BArena.dc.html) - Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive
+- [`R163CArcade.dc.html`](R163CArcade.dc.html) - Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163CArena.dc.html`](R163CArena.dc.html) - Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive
+- [`R163DArcade.dc.html`](R163DArcade.dc.html) - Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163DArena.dc.html`](R163DArena.dc.html) - Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive
+- [`R163EArcade.dc.html`](R163EArcade.dc.html) - Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163EArena.dc.html`](R163EArena.dc.html) - Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive
+- [`R163FArcade.dc.html`](R163FArcade.dc.html) - Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163FArena.dc.html`](R163FArena.dc.html) - Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive
+- [`R163Notes.dc.html`](R163Notes.dc.html) - Rev 163 - notes: what was asked, the six, what it changes
+
+#### Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways
+
+- [`R162Compare.dc.html`](R162Compare.dc.html) - Rev 162 - the AI seat set-up of all six, side by side
+- [`R162A.dc.html`](R162A.dc.html) - Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive
+- [`R162B.dc.html`](R162B.dc.html) - Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive
+- [`R162C.dc.html`](R162C.dc.html) - Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive
+- [`R162D.dc.html`](R162D.dc.html) - Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive
+- [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
+- [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
+- [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
 
 <!-- frogma.py readme: end -->

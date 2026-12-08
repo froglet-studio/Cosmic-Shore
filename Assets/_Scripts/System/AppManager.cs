@@ -114,6 +114,8 @@ namespace CosmicShore.Core
         // Eagerly resolved so its sign-in subscription exists from boot: the live flags (the remote kill switches, the
         // minimum version) are fetched once after sign-in (Docs/LAUNCH/LIVE_FLAGS.md).
         [Inject] LaunchFlagsService launchFlagsService;
+        // Eagerly resolved too: the player's Tumult pilots join the crew once per run (Docs/Pilots/TUMULT_PILOTS.md).
+        [Inject] TumultPilotsService tumultPilotsService;
 
         static bool _hasBootstrapped;
         bool _resolved;
@@ -178,9 +180,9 @@ namespace CosmicShore.Core
 
             ConfigureGameData();
 
-            // The browser Toybox (WebToybox) talks to no online service: no network monitor, no
-            // UGS sign-in, and so no Cloud Save, presence lobby, Friends or analytics, all of which
-            // start from OnSignedIn. The Authentication scene starts the single-player local host
+            // The browser Toybox (WebToybox) signs in to no online service: no network monitor, no
+            // UGS sign-in, and so no Cloud Save, presence lobby or Friends, all of which start from
+            // OnSignedIn. Its one connection is Froglet Analytics, after consent (below). The Authentication scene starts the single-player local host
             // and loads Menu_Main (AuthenticationSceneController.RunAuthFlowAsync).
             if (WebToybox.IsBuild)
             {
@@ -298,10 +300,10 @@ namespace CosmicShore.Core
                 // silently dropping every analytics event in the game. The overlay is persistent
                 // and non-blocking: bootstrap continues to Authentication underneath it, and
                 // granting consent starts collection whenever the player answers.
-                // The browser Toybox collects no analytics (UGS never signs in), so there is
-                // nothing to consent to and no age question to ask.
-                if (!WebToybox.IsBuild)
-                    PrivacyConsentOverlay.CreateIfNeeded(analyticsServiceFacade);
+                // The browser Toybox asks too (Shombith, 2026-12-02: web play must reach analytics): it never signs
+                // in to UGS, but it sends to Froglet Analytics as web_<install id> once the player is old enough
+                // and agrees (AnalyticsServiceFacade.StartCollectionIfReady).
+                PrivacyConsentOverlay.CreateIfNeeded(analyticsServiceFacade);
 
                 string targetScene = _sceneNames != null ? _sceneNames.AuthenticationScene : "Authentication";
                 Log($"Loading scene: {targetScene}");
@@ -542,6 +544,12 @@ namespace CosmicShore.Core
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );
+            // The player's own Tumult pilots in their crew (Docs/Pilots/TUMULT_PILOTS.md): one Cloud Code read after sign-in.
+            builder.RegisterFactory(
+                c => new TumultPilotsService(authenticationDataVariable, c.Resolve<UgsRequestPolicy>()),
+                lifetime: Lifetime.Singleton,
+                resolution: Resolution.Lazy
+            );
             builder.RegisterFactory(
                 c => new LobbyPropertyWriter(c.Resolve<UgsRequestPolicy>()),
                 lifetime: Lifetime.Singleton,
@@ -614,9 +622,14 @@ namespace CosmicShore.Core
 
             // Platform sign-in (Steam / Google / Apple) behind the sign-in UI (Docs/MENU_REDESIGN_B.md §54). The
             // login branch replaces NoPlatformSignIn - every provider unavailable - with the real providers; it keeps
-            // passing AccountDeletionService through for Delete account.
+            // passing AccountDeletionService through for Delete account. PasswordPlatformSignIn wraps it: the
+            // TEMPORARY UGS username/password cross-play sign-in (PasswordSignInConfigSO switches it off).
             builder.RegisterFactory<IPlatformSignIn>(
-                c => new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
+                c => new PasswordPlatformSignIn(
+                    new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
+                    PasswordSignInConfigSO.LoadOrDefault(),
+                    c.Resolve<AuthenticationServiceFacade>(),
+                    () => UGSDataService.Instance ? UGSDataService.Instance.FlushAllAsync() : System.Threading.Tasks.Task.CompletedTask),
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );
@@ -695,12 +708,35 @@ namespace CosmicShore.Core
                         return found;
                     }
 
+                    // Play is ending, so there is nothing left to find: not a wiring fault.
+                    if (IsLeavingPlayMode) return null;
+
                     Debug.LogError($"[AppManager] {typeof(T).Name} not found at injection time - DI resolution failed.");
                     return null;
                 },
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );
+        }
+
+        /// <summary>
+        /// True while the editor is leaving Play mode. When Play is stopped during startup, the scene
+        /// that was still loading can be activated and injected after the stop, when the managers
+        /// cannot be found. Reads the editor's own state rather than <see cref="Application.quitting"/>:
+        /// Reflex stops injecting scenes on that event, so an injection that still happens may come
+        /// before it. Always false in a player build, where a missing manager stays an error.
+        /// </summary>
+        static bool IsLeavingPlayMode
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return UnityEditor.EditorApplication.isPlaying
+                       && !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode;
+#else
+                return false;
+#endif
+            }
         }
 
         static void EnsurePersistent(Component component)

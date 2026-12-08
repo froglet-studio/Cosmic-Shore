@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using NUnit.Framework;
 using UnityEngine;
@@ -140,6 +141,72 @@ namespace CosmicShore.Tests
                     if (present > 90f) present = 180f - present;
                     Assert.LessOrEqual(present, s.AxisJitterDegrees + 0.05f,
                         $"intensity {intensity} seed {seed} hairpin gate {i} presents {present:F1} deg off the arrival.");
+                }
+            }
+        }
+
+        [Test]
+        public void TheRingAfterAHairpinFacesTheSling([Values(2, 3, 4)] int intensity)
+        {
+            var s = Settings(intensity);
+            for (int seed = 1; seed <= 50; seed++)
+            {
+                var c = Course(intensity, seed);
+                for (int i = 2; i < c.Count; i++)
+                {
+                    if (!SwitchbackCourse.IsHairpinCorner(i - 1, s)) continue;
+                    float present = SwitchbackCourse.Angle((c[i].Position - c[i - 1].Position).normalized, c[i].Axis);
+                    Assert.LessOrEqual(present, SwitchbackCourseSettings.SlingJitterDegrees + 0.05f,
+                        $"intensity {intensity} seed {seed} gate {i} presents {present:F1} deg off the sling.");
+                }
+            }
+        }
+
+        [Test]
+        public void FacingTheSlingMovesNoGateAndTurnsNoOtherRing([Values(1, 2, 3, 4)] int intensity)
+        {
+            var s = Settings(intensity);
+            var off = s;
+            off.SlingRingFacesArrival = false;
+            for (int seed = 1; seed <= 50; seed++)
+            {
+                var a = SwitchbackCourse.Generate(seed, s);
+                var b = SwitchbackCourse.Generate(seed, off);
+                Assert.AreEqual(b.Count, a.Count);
+                for (int i = 0; i < a.Count; i++)
+                {
+                    Assert.AreEqual(b[i].Position, a[i].Position, $"seed {seed} gate {i} moved.");
+                    if (!SwitchbackCourse.IsHairpinCorner(i - 1, s))
+                        Assert.AreEqual(b[i].Axis, a[i].Axis, $"seed {seed} gate {i} turned.");
+                }
+            }
+        }
+
+        [Test]
+        public void TeamCrystalsStandOnTheSlingLine([Values(3, 4)] int intensity)
+        {
+            const int perTeam = 4;
+            var s = Settings(intensity);
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                var c = Course(intensity, seed);
+                var layout = SwitchbackBlastRun.Layout(c, intensity);
+                var all = new List<Vector3>();
+                foreach (var team in new[] { Domains.Jade, Domains.Ruby, Domains.Gold })
+                    Assert.IsTrue(SwitchbackSling.CrystalPoints(c, s, layout.Stations, team, perTeam, all));
+                Assert.AreEqual(3 * perTeam, all.Count);
+
+                for (int k = 0; k < all.Count; k++)
+                {
+                    float off = float.MaxValue;
+                    for (int g = 1; g < c.Count - 1; g++)
+                        if (SwitchbackCourse.IsHairpinCorner(g, s))
+                            off = Mathf.Min(off, SwitchbackFeatures.DistanceToSegment(all[k], c[g].Position,
+                                SwitchbackSling.TargetAfter(c, layout.Stations, g)));
+                    Assert.Less(off, 0.1f, $"intensity {intensity} seed {seed}: crystal {k} is {off:F1} u off every sling line.");
+                    for (int j = 0; j < k; j++)
+                        Assert.Greater((all[k] - all[j]).magnitude, 10f,
+                            $"intensity {intensity} seed {seed}: crystals {j} and {k} stand together.");
                 }
             }
         }

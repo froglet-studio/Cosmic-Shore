@@ -286,6 +286,10 @@ namespace CosmicShore.Gameplay
             if (healthPrism) healthTracker?.Remove(healthPrism);
         }
 
+        /// <summary>True once <see cref="RetireWithWorld"/> ran: this lifeform's whole world is going, so its limbs
+        /// take the scene unload's short way out (<c>Spindle.GoingWithWorld</c>).</summary>
+        public bool IsRetiringWithWorld { get; private set; }
+
         /// <summary>
         /// The world this lifeform lives in is being retired as a whole (an Arkway cell strike):
         /// no death, no crystal drop, no death sound - the world goes, and the lifeform with it.
@@ -294,6 +298,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void RetireWithWorld()
         {
+            IsRetiringWithWorld = true;
             isCleaningUp = true;
             dying = true;
             StopAllCoroutines();

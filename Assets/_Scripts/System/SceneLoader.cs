@@ -104,12 +104,22 @@ namespace CosmicShore.Core
         // True from the host's pre-load collect until the splash fades: on a GAME entry that collect already
         // reset the heap, so the after-load one is skipped - it ran inside OnClientReady, in the very frame the
         // connecting panel appeared (Docs/MENU_REDESIGN_B.md section 99.2). Clients never reach the pre-load
-        // collect and keep their one; a return to the menu keeps both.
+        // collect and keep their one. A load INTO the menu skips the pre-load collect and always takes the
+        // after-load one (LoadSceneAsync says why).
         bool _collectedBeforeLoad;
 
         // Unscaled time the host's return to the menu began, or a negative value when none is under way. A second
         // request while it runs is dropped (ReturnToMainMenu). Cleared when any scene arrives.
         float _menuReturnStartedAt = -1f;
+
+        /// <summary>
+        /// True from <see cref="ReturnToMainMenu"/> until Menu_Main has loaded. The splash lifts on
+        /// the next <c>OnClientReady</c>, and the scene being LEFT can still raise one (the Maelstrom
+        /// hub raises it on Start and again for each vessel its hub spawns), which lifted the veil
+        /// over an arena still tearing down (Shombith, 2026-11-28). While this is set, only a ready
+        /// in the menu itself lifts it.
+        /// </summary>
+        bool _menuReturnPending;
 
         [Header("Return to menu")]
         [Tooltip("While the host's return to the menu is loading, a second request for it is dropped for this many " +
@@ -197,6 +207,7 @@ namespace CosmicShore.Core
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
             if (scene.name == menuScene)
             {
+                _menuReturnPending = false;
                 _sceneTransitionManager?.SetFadeImmediate(1f);
 
                 // Game→menu return (host AND clients — both run sceneLoaded): hold the
@@ -262,6 +273,7 @@ namespace CosmicShore.Core
             // A game launch must never inherit a menu-return settle hold that was armed
             // but not yet consumed - game entries fade in on their own flow.
             _holdVeilForMenuSettle = false;
+            _menuReturnPending = false;   // nor a menu return that never arrived
 
             // Clear any saved modal return state so no stale modal reopens after the game.
             // The ScreenSwitcher in Menu_Main reads these keys on Start() and would
@@ -321,6 +333,9 @@ namespace CosmicShore.Core
         void FadeFromSplashOnReady()
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-8] [SceneLoader] FadeFromSplashOnReady - OnClientReady fired!");
+            // A ready raised by the scene being left: keep waiting for the menu's own.
+            if (_menuReturnPending) return;
+
             gameData.OnClientReady.OnRaised -= FadeFromSplashOnReady;
             FadeFromSplashWhenSettled().Forget();
         }
@@ -434,6 +449,7 @@ namespace CosmicShore.Core
             // idempotent helper arms the fade-back on the next OnClientReady (the menu autopilot vessel).
             // Done before the client-defer guard so clients fade too.
             _sceneTransitionManager?.SetFadeImmediate(1f);
+            _menuReturnPending = true;
             ArmSplashFadeOnNextClientReady();
 
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
@@ -595,6 +611,9 @@ namespace CosmicShore.Core
             var nm = NetworkManager.Singleton;
             bool isServer = nm != null && nm.IsServer;
 
+            // A guest's vessel is taken back now and despawned once its last writes have landed (B53); awaited
+            // before the load below, which would otherwise destroy it under those writes.
+            UniTask vesselDespawn = UniTask.CompletedTask;
             if (isServer)
             {
                 // Fail OPEN: the fade-to-black is already up. If a despawn throws here
@@ -602,7 +621,7 @@ namespace CosmicShore.Core
                 // run or the player is stranded on a black screen.
                 try
                 {
-                    ClearPlayerVesselReferences();
+                    vesselDespawn = ClearPlayerVesselReferences();
                 }
                 catch (Exception e)
                 {
@@ -643,6 +662,20 @@ namespace CosmicShore.Core
                 await WaitForTrailReleaseAsync();
             }
 
+            using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay,
+                       "Guest vessels' last writes landing before their despawn", isWait: true))
+            {
+                try
+                {
+                    await vesselDespawn;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    Debug.LogError("[SceneLoader] The guest vessels' despawn threw — continuing the scene load anyway.");
+                }
+            }
+
             _sceneLoadSpan = LoadInsights.Begin(LoadInsightCategory.SceneLoad,
                 $"Scene load → activation ({sceneName})");
 
@@ -652,8 +685,15 @@ namespace CosmicShore.Core
             // a ~20ms GC.Collect spike inside a pool-refill Instantiate. Incremental
             // GC (enabled project-wide) spreads minor work but still blocks fully
             // when the heap must expand; this resets that clock at every transition.
-            GC.Collect();
-            _collectedBeforeLoad = true;
+            //
+            // Not on a load INTO the menu. The after-load collect (FadeFromSplashWhenSettled) is the one that
+            // frees the finished match, and it runs behind the same splash; this one ran with the match still
+            // alive, freed little and froze a frame of its own. In 45 host returns (1-5 Dec 2026, editor) the
+            // two cost the same on each machine: 0.9 s and 1.0 s at the median, 2.2 s each on the slowest.
+            // _collectedBeforeLoad is left false so the after-load collect always runs for the menu.
+            string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
+            _collectedBeforeLoad = sceneName != menuScene;
+            if (_collectedBeforeLoad) GC.Collect();
 
             if (isServer && nm.SceneManager != null)
             {
@@ -765,7 +805,9 @@ namespace CosmicShore.Core
                 : $"{destroyed} destroyed, {parked} parked in {took:0.0}s");
         }
 
-        void ClearPlayerVesselReferences()
+        /// <returns>The despawn of the vessels a guest owns, which waits for their writes in flight
+        /// (<see cref="SceneExitDespawn"/>); every other vessel is gone when this returns.</returns>
+        UniTask ClearPlayerVesselReferences()
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[DESPAWN] ClearPlayerVesselReferences - Players={gameData.Players.Count}, Vessels={gameData.Vessels.Count}");
 
@@ -793,15 +835,24 @@ namespace CosmicShore.Core
 
             // Despawn all vessels and destroy their GameObjects. Using destroy=true
             // ensures VesselAnimation.Update() cannot run with stale Player references
-            // during the scene transition.
-            for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
-            {
-                var vessel = gameData.Vessels[i];
-                if (vessel is VesselController vc && vc.IsSpawned)
-                    vc.NetworkObject.Despawn(true);
-            }
+            // during the scene transition. A vessel a guest owns is taken back first and
+            // goes a round trip later, once the guest's writes to it have landed (B53).
+            var despawn = SceneExitDespawn.DespawnAsync(VesselNetworkObjects(gameData.Vessels));
 
             gameData.Vessels.Clear();
+            return despawn;
+        }
+
+        /// <summary>The spawned network objects of <paramref name="vessels"/>, last first (the order the
+        /// despawn has always run in).</summary>
+        static System.Collections.Generic.List<NetworkObject> VesselNetworkObjects(
+            System.Collections.Generic.IReadOnlyList<IVessel> vessels)
+        {
+            var objects = new System.Collections.Generic.List<NetworkObject>(vessels.Count);
+            for (int i = vessels.Count - 1; i >= 0; i--)
+                if (vessels[i] is VesselController vc && vc.IsSpawned)
+                    objects.Add(vc.NetworkObject);
+            return objects;
         }
 
         #endregion

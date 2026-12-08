@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-the-codex-page-groups-each-vessel-s-game-9b0200",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T01:30:16+00:00",
+  "area": "Fleet Codex (Tools/Build/fleet_codex.py, Docs/FleetCodex)",
+  "summary": "The codex page groups each vessel's games by Yash's core game rule (2026-12-02): Time, Charge, one Mass-Space slot (Mass and Space cards together, two in a slot flagged 'to merge'), then Party; the Missions filter follows. The certificate check 'Mass or Space game' is renamed 'Mass-Space game' (same test). Generator fixes for Windows builds: repo paths with '/' (doc links and game updates were broken) and the domain-render hash ignores CRLF. abilities.json: the Rhino (Gore, Heft, Blade, Momentum), Goby Time (Dart) and Meerkat Time (Ride) entries rewritten from their maps, which had renamed them.",
+  "branch": "claude/fleet-codex-refresh-194662",
+  "commit": "45bc6a36c"
+}
