@@ -1,10 +1,18 @@
-# The Stoat's Charge level 5: the ripple hunts giants (PLAN, 2026-12-09)
+# The Stoat's Charge level 5: Big Game, the latch hunts giants (PLAN, 2026-12-09, revised the same day)
 
-**Status: a plan for Yash to confirm. Nothing here is built.** Spec (Yash): "the Charge ability moves from hunting
-small fauna to hunting giant fauna." The idea is shown in an artifact for confirmation:
-https://claude.ai/artifact/P9gvFPEGhBepfcH9twEsP8 (click the field to collapse a hole at level 4 and level 5). No game code,
-asset or test changes until Yash says yes. The swing and reticle (PR #2565) are final and this plan does not touch
-them. Fulmen (the omni crystal) is not part of this: it still burns every prism on its path.
+**Status: a plan for Yash to confirm. Nothing here is built.** No game code, asset or test changes until Yash says yes.
+
+**Revised 2026-12-09 for Yash's newer spec.** This file was first written for "the Charge ability moves from hunting
+small fauna to hunting giant fauna", with the passive Ripple as the Charge ability (a ripple that bit giants, working
+name Deep Wave; its artifact `P9gvFPEGhBepfcH9twEsP8` is superseded). Yash's spec of the same day makes the hunt a
+pressed ability: "Left trigger: the Stoat jumps to the fauna or enemy nearest the centre of the screen (the neck
+latch's aim point) and kills that prey. Charge L5 moves the hunt from small fauna to large fauna." So:
+
+- **The whole ability, the neck latch, is in [`LATCH_HUNT_PLAN.md`](LATCH_HUNT_PLAN.md)** with its artifact (https://claude.ai/artifact/CBb6Ct31LdHVQmFQRxasz7): target
+  choice, the jump, the kill, rivals under the PvP rule, the AI, the HUD, numbers, tests and open questions.
+- **This file keeps the level-5 half**: which fauna are giants, how a latch bites one, and the `IGiantBody` contract
+  the three giant anchors implement. Sections 1 and 2 are the record of what the code does today (the Ripple is still
+  the shipped Charge ability) and what the giants are. Fulmen (the omni crystal) is not part of this.
 
 ## 1. What the Charge does today (read from the shipped assets and code)
 
@@ -36,136 +44,125 @@ fauna), and NCA creatures (single bodies; revisit if one is authored at giant si
 (every swarm grows a body plan), a substrate population whose species has a body plan (today only the leviathan), and
 a worm colony. Proposed as a small interface the three anchors implement (`IGiantBody`, section 4), not a name lookup.
 
-## 3. What "hunt" means at level 5
 
-**The idea in one line: at Charge 5 the ripple's wavelength grows long. A long wave slips past small creatures and
-catches big bodies: the front takes a BITE out of every giant it crosses.**
+## 3. What "hunt" means at level 5 (Big Game)
+
+**At Charge 5 the latch's prey switches from small creatures to giants. A latch on a giant takes a BITE out of its
+body where the Stoat bites.**
 
 ### Targeting
-- The Stoat aims the way it already does: by where it lays and collapses its black holes. Nothing new to press.
-- When a level-5 ripple is born, every giant whose body the full radius reaches is a target (its members within the
-  radius, read once at birth from the population itself).
-- **Small creatures are spared** at level 5: a creature that belongs to no giant is passed over (that is the "moves
-  from" in the spec; see open question 2).
+- The Stoat aims as the latch always does: the giant nearest the middle of the screen, inside the latch's cone and
+  range (`LATCH_HUNT_PLAN.md` §3). Per frame the cone tests each giant's body SPHERE, never its members.
+- **Small creatures are passed over** at level 5 (not ringed, not latched): "moves from" in the spec
+  (`spareSmallFaunaOnBigGame`, open question 2).
+- Rivals stay targets at every level; a latch on a rival is a scored petal hit, never a kill (PvP is petals only,
+  `LATCH_HUNT_PLAN.md` §5).
 
-### Damage: a bite, not a kill
-- Each giant the front crosses loses a **bite**: `giantBiteShare` of its live members (12.5 %, at least 1, at most
-  `giantBiteMax` 24), taken nearest to the ripple's centre first, each one dying **when the front reaches it**, so the
-  bite is drawn as a ring eaten out of the body.
+### Damage: a bite, not a kill (recommended; open question 3)
+- On arrival the latch kills the giant's members nearest the latch point: `giantBiteShare` of its live members
+  (12.5 %, at least 1, at most `giantBiteMax` 24).
 - Each bitten member dies through the platform's sealed death: its proxy is forced into being on the simulating
-  machine (`TrySpawnProxy(i, force: true)`, the path the swarm and substrate already own) and then `Predated(killer)`.
-  The heart drops, the body withers; nothing pops, mass is conserved.
-- About 8 ripples fell a giant. A giant is a hunt, not a one-shot.
-- The worm: the bite is counted in segments (at most `wormBiteMax` 2 a ripple), so one ripple splits a worm once or
+  machine (`TrySpawnProxy(i, force: true)`, the path the swarm and substrate already own), then
+  `Predated(killer, stoatMouth)`. The heart drops, the body implodes into the Stoat's mouth; nothing pops, mass is
+  conserved.
+- About 8 latches fell a giant: a giant is a hunt, not a one-shot. A whole giant in one latch is the alternative; it
+  needs a data death path for members first (open question 5).
+- The worm: the bite is counted in segments (at most `wormBiteMax` 2 a latch), so one latch splits a worm once or
   twice instead of shredding it, and the worm's own rules (split, regrow the missing end) carry on as they are.
 - **The giant answers with its own rules, nothing scripted**: a swarm that loses enough of its majority element
   morphs; a worm splits and regrows; a leviathan's body loses members and its own assembly rules decide what is left.
 
 ### Reward
-- **The hearts.** Every bitten member drops its own heart (one petal each, the one crystal size). A 24-member bite
-  leaves a ring of up to 24 crystals for the Stoat to fly through. No new reward is invented (ecosystem rule:
-  endogenous, no scripted outcome).
-- Each death credits the Stoat's pilot through the ordinary kill report (`LifeformsKilled`), so a mode that scores
-  kills pays it with no new code (open question 4: whether a bite of 24 should count as 24).
-- Rivals: unchanged. The level-5 ripple still strips rivals exactly as level 1 to 4 does (one petal of each element,
-  a scored hit). Whether Siphon stays alongside is open question 1.
+- **The hearts.** Every bitten member drops its own heart (one petal each, the one crystal size): a ring of up to 24
+  crystals round the latch point. No new reward is invented (ecosystem rule: endogenous, no scripted outcome).
+- Each death credits the Stoat's pilot through the ordinary kill report (`LifeformsKilled`) (open question 4).
 
 ## 4. Wiring at level 5 (for when it is approved)
 
-All of it inside the Stoat's ripple and the three giant anchors; no shared system grows a Stoat-only knob.
+All of it inside the Stoat's latch and the three giant anchors; no shared system grows a Stoat-only knob.
 
 1. **`IGiantBody`** (new, small, in `FloraAndFauna/`): `bool IsGiant`, `Vector3 BodyCentre`, `float BodyRadius`,
-   `int LiveMembers`, `int PickBite(Vector3 centre, float radius, int max, List<GiantBiteTarget> into)` (nearest
-   first, writes index + distance, no allocation), `bool KillMember(int index, string killer)` (forces the proxy and
-   calls `Predated`, or returns false). Implemented by `SwarmFauna`, `SubstrateFauna` (`IsGiant` = its species has a
-   body plan) and `WormFauna` (members = segments; `KillMember` predates the segment).
+   `int LiveMembers`, `int PickBite(Vector3 at, int max, List<GiantBiteTarget> into)` (nearest the latch point first,
+   no allocation), `bool KillMember(int index, string killer, Transform mouth)` (forces the proxy and calls
+   `Predated`, or returns false). Implemented by `SwarmFauna`, `SubstrateFauna` (`IsGiant` = its species has a body
+   plan) and `WormFauna` (members = segments; `KillMember` predates the segment).
 2. **Finding giants without a scene search:** the giant anchors are ordinary lineage-registered fauna, so they are in
-   their cell's `LiveFauna`. The ripple's birth walks `LiveFauna` once (it already does every frame) and keeps those
-   that are `IGiantBody` with `IsGiant` and whose body sphere meets the ripple's radius. A population collapsed to its
-   macro state (`IMacroPopulation`, no pilot near) is skipped: a death needs a body (macro contract clause 3), and the
-   Stoat is near anything its ripple reaches, so this is the rare edge of a 320 u ripple.
-3. **`StoatRippleExecutor`**: when the wave is born and `config.HuntsGiants(_status)` is true, ask each giant for its
-   bite and store it on the `Wave` (pooled list, like `Candidates`). `Sweep` then kills each bite target as the front
-   passes its distance, and skips every non-giant creature. Below level 5 nothing changes.
-4. **The level-5 gate** reads the replicated bit (`IsUpgradeActive(Charge)`), like Siphon. Kills happen only on the
-   fauna's simulating machine, so every peer sees the same deaths through the existing proxy replication.
-5. **Ability map** (`Stoat.asset`, Element 1): new `UpgradeLabel` / `UpgradeDescription` (working name **Deep
-   Wave**), and the base description says "creatures" stay as they are below level 5. The fleet codex and
-   `element_ability_table.py` read it from there.
-6. **Docs:** `R_VesselActions/STOAT_DIPOLE.md` §1c, `SHOCKFRONT.md`, `Docs/ECOSYSTEM.md` (a short entry: a vessel
-   weapon that bites giants through their own proxy deaths, no carve-out needed).
+   their cell's `LiveFauna`; the latch's aim pass (which already walks `LiveFauna`) keeps those that are `IGiantBody`
+   with `IsGiant`. A population collapsed to its macro state (`IMacroPopulation`, no pilot near) is skipped: a death
+   needs a body (macro contract clause 3), and the Stoat is always near what it latches.
+3. **The latch executor** (`LATCH_HUNT_PLAN.md`): when `config.BigGame(_status)` is true, giants replace small
+   creatures in the aim pool, and on arrival the fauna's simulating machine asks the giant for its bite and kills it.
+4. **The level-5 gate** reads the replicated bit (`IsUpgradeActive(Charge)`), as Siphon does today. Kills happen only
+   on the fauna's simulating machine, so every peer sees the same deaths through the existing proxy replication.
+5. **Ability map** (`Stoat.asset`, Element 1): Charge becomes **Neck Latch**, its upgrade **Big Game** (replacing
+   Ripple and Siphon, `LATCH_HUNT_PLAN.md` §10). The fleet codex and `element_ability_table.py` read it from there.
+6. **Docs:** `R_VesselActions/STOAT.md`, `STOAT_DIPOLE.md` §1c, `SHOCKFRONT.md`, `Docs/ECOSYSTEM.md` (a short entry: a
+   vessel bite that kills giant members through their own proxy deaths, no carve-out needed).
 
-## 5. Numbers (all in `StoatRippleConfigSO`, a new header "Charge 5 - Deep Wave")
+## 5. Numbers (in `StoatLatchConfigSO`, header "Charge 5 - Big Game")
 
 | Field | Proposed | Why |
 |---|---|---|
-| `giantHuntOnChargeUpgrade` (bool) | true | the level-5 switch, like `siphonOnChargeUpgrade` |
-| `spareLoneFaunaOnHunt` (bool) | true | "moves from small to giant"; false = level 5 hunts both |
-| `giantBiteShare` (0-1) | 0.125 | about 8 ripples fell any giant, whatever its size |
+| `bigGameOnChargeUpgrade` (bool) | true | the level-5 switch |
+| `spareSmallFaunaOnBigGame` (bool) | true | "moves from small to large"; false = level 5 hunts both |
+| `giantBiteShare` (0-1) | 0.125 | about 8 latches fell any giant, whatever its size |
 | `giantBiteMin` | 1 | a nearly felled giant can still be finished |
-| `giantBiteMax` | 24 | bounds forced proxies and network spawns per ripple (section 7) |
-| `wormBiteMax` | 2 | segments are big: two splits a ripple at most |
-| `siphonOnChargeUpgrade` | open question 1 | today true |
+| `giantBiteMax` | 24 | bounds forced proxies and network spawns per latch (section 7) |
+| `wormBiteMax` | 2 | segments are big: two splits a latch at most |
 
-Charge keeps its one dial: reach (x1 to x2). The bite does not scale with Charge, so one number per job.
+Charge keeps its one dial: the latch's reach (x1 to x2). The bite does not scale with Charge, so one number per job.
 
 ## 6. AI
 
-- No new trainer and no learner run by a person (AI learning is automatic, LOCKED). The Stoat AI flies the swing
-  (`SLINGSHOT_STOAT_AI.md`); the hunt needs one belief, not a stick change: when the AI's Charge upgrade is live and
-  a giant is within reach, the giant's body becomes a candidate swing anchor, so its holes collapse on the body.
-- That candidate is a target-choice term the Charge genome can weigh; it rides the plan step `charge-arcade`
-  (`Docs/AI_SYSTEM/AI_PLAN.md` §4), whose score is petals taken: hearts from a bite are petals, so the existing score
-  already pays the hunt. Commits name `Plan step: charge-arcade`.
-- Difficulty keeps editing belief only (how soon the AI notices the giant), never the stick.
+- No new trainer and no learner run by a person (AI learning is automatic, LOCKED). At Charge 5 the AI's latch belief
+  sees giants instead of small creatures in its pool (`LATCH_HUNT_PLAN.md` §8); no stick change.
+- It rides the plan step `charge-arcade` (`Docs/AI_SYSTEM/AI_PLAN.md` §4), whose score is petals taken: hearts from a
+  bite are petals, so the existing score already pays the hunt. Commits name `Plan step: charge-arcade`.
 
 ## 7. Performance (the design is fixed; these are the costs to meet, not dials to cut)
 
-- **Per ripple, once at birth:** one walk of each in-range giant's members to pick the bite, O(members), about 1,000
-  at worst for a swarm. Ripples come seconds apart. Never per frame, never per member per frame.
-- **Per frame while the front grows (0.9 s):** a walk of at most `giantBiteMax` stored targets per giant.
-- **Colliders:** up to 24 forced proxies per giant per ripple, each one heart collider and one body prism, alive only
-  for the death (the proxy's own death visuals take over). No standing colliders added.
-- **Network:** a forced proxy is a network spawn (`FaunaNetworkSync.ServerSpawn`), so a bite is up to 24 spawns in
-  under a second on the host. Measure it in a two-machine run before tuning; if it costs too much, the answer is a
-  data death path for members (open question 5), never a smaller bite without Yash's yes (performance never changes
-  the design).
-- No logging per frame or per kill; any bring-up telemetry on a `CSLogChannel`.
-- Gates: `check_perf_design.py`, `check_agent_first.py`, `check_console_logging.py`.
+- **Aim, per frame:** a handful of giant body spheres, never their members.
+- **Per latch on a giant, once at arrival:** one walk of the giant's members to pick the bite, O(members), about
+  1,000 at worst for a swarm, seconds apart (the latch cools 1.2 s). Never per frame.
+- **Colliders:** up to 24 forced proxies per latch, each one heart collider and one body prism, alive only for the
+  death. No standing colliders added.
+- **Network:** a forced proxy is a network spawn (`FaunaNetworkSync.ServerSpawn`), so a bite is up to 24 spawns in one
+  frame on the host. Measure it in a two-machine run before tuning; if it costs too much, the answer is a data death
+  path for members (open question 5), never a smaller bite without Yash's yes (performance never changes the design).
+- No logging per frame or per kill. Gates: `check_perf_design.py`, `check_agent_first.py`, `check_console_logging.py`.
 
 ## 8. Tests
 
-EditMode (`Assets/_Scripts/Tests/Editor/StoatRippleTests.cs` and a new `GiantBiteTests.cs`):
+EditMode (`StoatLatchTests.cs`, `LATCH_HUNT_PLAN.md` §12, and a new `GiantBiteTests.cs`):
 - Bite size: share, min and max clamp (8 members -> 1, 192 -> 24, 1 -> 1).
-- Nearest first: given member distances, the bite is the nearest N and each dies at its distance on the front's clock
-  (`StoatRippleMath.Front`).
-- The gate: level 4 kills small creatures and bites nothing; level 5 bites giants and spares small creatures;
-  `spareLoneFaunaOnHunt` false bites and kills both.
+- Nearest first: given member distances from the latch point, the bite is the nearest N.
+- The gate: level 4 latches small creatures and never rings a giant; level 5 rings giants and passes small creatures
+  over; `spareSmallFaunaOnBigGame` false latches both.
 - `IsGiant`: swarm yes, substrate leviathan yes, other substrate species no, worm colony yes, a plain tadpole no.
 - Worm: a bite never exceeds `wormBiteMax` segments.
 - A silenced Stoat bites nothing.
 
 Hand tests (into `Docs/UNITY_VERIFICATION_CHECKLIST.md` once built): the Swarm cell with the Stoat at Charge 5
-(a ripple across a whale leaves a ring of hearts, about 8 ripples fell it, a swarm morphs when its majority falls);
+(a latch on a whale leaves a ring of hearts, about 8 latches fell it, a swarm morphs when its majority falls);
 a leviathan cell; a worm summoned by a Jacks omni crystal; two machines, the guest sees the same deaths; frame time
 and spawn count measured with the existing instruments.
 
 ## 9. Ecosystem principles (checked)
 
-Continuity of existence: every bitten member dies by the sealed death and withers, nothing pops. No imposed death:
-this is predation by a pilot's weapon, the same death the ripple already deals. Mass conservation: every member drops
-its own heart. No domain asymmetry: any team's giant, the ripple never reads colour. Endogenous selection: the giant's
-response (morph, split, regrow) is its own rules. Collider budget: section 7. No carve-out is needed.
+Continuity of existence: every bitten member dies by the sealed death and implodes into the Stoat's mouth, nothing
+pops. No imposed death: this is predation by a pilot, the predator's own devour death. Mass conservation: every member
+drops its own heart. No domain asymmetry: any team's giant; the latch never reads a creature's colour. Endogenous
+selection: the giant's response (morph, split, regrow) is its own rules. Collider budget: section 7. No carve-out is
+needed.
 
-## 10. Open questions for Yash
+## 10. Open questions for Yash (the level-5 half; the latch's own are in `LATCH_HUNT_PLAN.md` §13)
 
-1. **Siphon.** Charge has one level-5 upgrade. Replace Siphon with Deep Wave (recommended: one upgrade per element,
-   the four-icon row), or keep Siphon too?
-2. **Small creatures at level 5.** Spared (recommended, the spec says "moves from"), or still killed alongside?
-3. **The bite.** 12.5 % a ripple, 24 at most (about 8 ripples a giant): right feel, or should a giant fall faster?
+1. **Siphon.** Replaced by Big Game (recommended: one upgrade per element, the four-icon row)?
+2. **Small creatures at level 5.** Passed over (recommended, the spec says "moves from"), or still latched?
+3. **The bite.** 12.5 % a latch, 24 at most (about 8 latches a giant), or the whole giant in one latch?
 4. **Kill credit.** A 24-member bite is 24 `LifeformsKilled`. Fine, or count a bite as one kill?
 5. **Forced proxies.** Reuse the proxy death (recommended first; it keeps one death path), and only if the
    two-machine measurement says so, add a data death path?
-6. **Where the player meets it.** No Stoat game has a giant today (Shockfront scores rival strips only). Show it in
-   the Swarm cell for now, or add a giant to a Shockfront rung?
+6. **Where the player meets it.** No Stoat game has a giant today. Show it in the Swarm cell for now, or add a giant
+   to a Shockfront rung?
 7. **The worm.** It is only summoned by the Jacks today. Count it as a target (recommended, it is the clearest giant)?
