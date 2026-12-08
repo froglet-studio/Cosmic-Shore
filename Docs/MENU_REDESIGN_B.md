@@ -11691,3 +11691,10 @@ it rises as rays turn in, slow turn, two bursts, the crest lights pip by pip, 3.
 amounts (1, 3, 5, 10 omni crystals) and which pilot or artifact sits at which rarity.
 
 **Approved (Shombith, 2026-12-08 22:03 UTC):** "approved".
+
+**Built (2026-12-08, branch `claude/project-thread-nuzw3s`):** the popup as `RewardCardsModal` (modal `REWARDS = 23`),
+built in code by `ScreenSwitcher.Rewards.cs` with the Voyage kit, words in `Assets/Resources/RewardCards.asset`, the four
+reveals as pure timelines in `RewardReveal.cs`, deals stacked up to four by `RewardCardsQueue`. No reward source is wired
+(no real rewards until Shombith names them); FrogletTools > Interface > Preview Reward Cards queues the preview deal in
+Play Mode. Spec: `Docs/UI/specs/rev173-reward-cards.md` (differs: kit gradient instead of the blue ramp, 10 px sliver,
+a squash turn in the overlay canvas). Not run in Unity yet.

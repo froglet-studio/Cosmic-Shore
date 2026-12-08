@@ -30260,3 +30260,18 @@ YAML (a copy of the summary's Main Menu button, under the hub's Content at 1600,
 - [ ] Guest leaves mid-round from the pause menu: Home offers Rejoin; while the round still runs, Rejoin hands back their vessel from the AI (the section 103 path).
 - [ ] Guest presses Rejoin while the host is in a round they were not in: refused, they land on Home, and the offer is gone (known limit: it is not offered again when the host returns to the hub).
 - [ ] The final summary's Main Menu still answers B and still ends nothing for anyone else.
+
+## Reward cards popup, Frogma Rev 173 (2026-12-08, claude/project-thread-nuzw3s)
+
+Shombith approved Rev 173 (MENU_REDESIGN_B section 264.1) and asked for the build. Not run in Unity. Verified outside
+it only: `unity_refcompile` player and editor configs show no error in any changed file (both configs fail on this
+container's missing UGS packages in code this branch does not touch). Not run: the EditMode tests
+(`RewardRevealTests` is new), anything in the editor. Spec: `Docs/UI/specs/rev173-reward-cards.md`.
+- [ ] Menu_Main, Play Mode, menu at rest: FrogletTools > Interface > Preview Reward Cards opens the popup with four face-down cards (Common, Rare, Epic, Legendary), each taller than the last, header and "0 of 4 turned".
+- [ ] Turn turns the next card: Common flips (about half a second), Rare lifts with a sheen, Epic shakes, bursts twice and turns, Legendary rises with the others dimmed, rays and crest. Nothing keeps moving once a card rests.
+- [ ] Turn all turns the rest in order; the count reads "4 of 4 turned" and Turn / Turn all hide.
+- [ ] Continue closes the popup at any time (no Claim step); B also closes.
+- [ ] Pad: left/right walks the cards with a Cyan focus line, A turns the focused card, X turns all, down reaches the buttons.
+- [ ] Phone (390x844) and iPad: the row and the buttons fit inside the screen; words readable.
+- [ ] Run the tool twice before closing: the second deal waits and opens after Continue (stacked up to four cards per popup).
+- [ ] Opening during a guided step or with another window open: the popup waits until the menu is clear.
