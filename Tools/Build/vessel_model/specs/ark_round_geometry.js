@@ -807,10 +807,10 @@ function hullHead(M){M.a=null;RNG=81;M.latheX([[0.3,RT+0.9],[0.3,WALK_R+1.6],[-0
 function sternCap(M){M.a=null;M.latheX(fine([[STERN-1.5,rAt(STERN)-1.2],[STERN-1.5,BORE?RT+1.2:JR]],0.5),160,"hull",{tone:(i,j)=>j%6===0?0.8:1,skip:p=>inBranch(p)})}
 // the Expanse's prism placement on a drum (x0..x1, radius r): long blocks of mixed lengths down every column, gaps
 // between, a few columns left clear
-function expRows(M,x0,x1,r,o={}){const n=Math.round(2*Math.PI*r/(2.2*PC));for(let k=0;k<n;k++){const t=2*Math.PI*(k+0.5)/n,Rd=radial(t),T=tangent(t);if(o.lanes&&o.lanes(t))continue;let x=x0+0.5;
+function expRows(M,x0,x1,r,o={}){if(LAYOUT)return layoutRows(M,x0,x1,r,o);const n=Math.round(2*Math.PI*r/(2.2*PC));for(let k=0;k<n;k++){const t=2*Math.PI*(k+0.5)/n,Rd=radial(t),T=tangent(t);if(o.lanes&&o.lanes(t))continue;let x=x0+0.5;
   while(x<x1-0.8){const L=Math.min(x1-0.5-x,(1.5+rnd()*5.5)*PC),h=0.3+rnd()*0.7;if(rnd()>0.18)M.box(face(x+L/2,r+h/2,t),X,Rd,T,L/2-0.2,h/2,0.72*PC,o.lead&&x>x1-5?"super":pickTier(W_NORMAL));x+=L}}}
 // a pod with the Expanse's prism placement: long blocks in columns along it, turrets, super-shields on the leading end
-function expPod(M,P1,d,L,e1,e2,pr){M.lathe(P1,d,e1,e2,capsuleProf(0,L,pr,14),24,"hull",{tone:(i,j)=>j%6===0?0.8:1});
+function expPod(M,P1,d,L,e1,e2,pr){if(LAYOUT)return layoutPod(M,P1,d,L,e1,e2,pr);M.lathe(P1,d,e1,e2,capsuleProf(0,L,pr,14),24,"hull",{tone:(i,j)=>j%6===0?0.8:1});
   const n=Math.round(2*Math.PI*pr/(2.1*PC));for(let j=0;j<n;j++){const th=2*Math.PI*(j+0.5)/n,nn=add(mul(e1,Math.cos(th)),mul(e2,Math.sin(th))),sd=cross(d,nn);let s=3.5;
     while(s<L-3.5){const Ls=Math.min(L-3.5-s,(1.5+rnd()*5.5)*PC),h=0.3+rnd()*0.6;if(rnd()>0.16)M.box(add(add(P1,mul(d,s+Ls/2)),mul(nn,pr+h/2-0.05)),d,nn,sd,Ls/2-0.2,h/2,0.68*PC,s>L-9?"super":pickTier(W_NORMAL));s+=Ls}}
   const ring=[];for(let j=0;j<10;j++){const th=2*Math.PI*j/10,nn=add(mul(e1,Math.cos(th)),mul(e2,Math.sin(th))),c=add(add(P1,mul(d,L-1.6)),mul(nn,pr*0.62));M.box(c,norm(add(d,mul(nn,0.6))),nn,cross(d,nn),0.9,0.4,0.6,"super");ring.push(c)}
@@ -899,8 +899,25 @@ INSIDE_TXT.hall="";
 
 
 
+/* ================= the game's prism layout (Shombith, 2026-12-07: "Broken rows") =================
+   At PC 1 the page's own placement runs (above). The game lays LAYOUT instead: smaller cells than the old 2.2, uneven
+   heights that grow with the cell, widths that vary, and more gaps so the black hull shows between the blocks. Picked
+   on the layout comparison page (https://claude.ai/artifact/61rqRWqoM2nyZ2Y8HKHLVN), whose variants.js this is, verbatim. */
+const LAYOUTS={broken:{col:1.7,len:1.7,h0:0.35,h1:1.5,wj:0.35,gap:0.36}};
+let LAYOUT=null;
+function laneRun(V,k,s0,s1,place,lead){let s=s0;
+  while(s<s1-0.8){const L=Math.min(s1-0.5-s,(1.5+rnd()*5.5)*V.len),h=V.h0+rnd()*V.h1,w=0.72*V.col*(1-V.wj/2+rnd()*V.wj);
+    if(rnd()>V.gap)place(s,L,h,w,lead(s)?"super":pickTier(W_NORMAL));s+=L}}
+function layoutRows(M,x0,x1,r,o){const V=LAYOUT,n=Math.round(2*Math.PI*r/(2.2*V.col));for(let k=0;k<n;k++){const t=2*Math.PI*(k+0.5)/n,Rd=radial(t),T=tangent(t);if(o.lanes&&o.lanes(t))continue;
+  laneRun(V,k,x0+0.5,x1,(x,L,h,w,tier)=>M.box(face(x+L/2,r+h/2,t),X,Rd,T,L/2-0.2,h/2,w,tier),x=>o.lead&&x>x1-5)}}
+function layoutPod(M,P1,d,L,e1,e2,pr){const V=LAYOUT;M.lathe(P1,d,e1,e2,capsuleProf(0,L,pr,14),24,"hull",{tone:(i,j)=>j%6===0?0.8:1});
+  const n=Math.round(2*Math.PI*pr/(2.1*V.col));for(let j=0;j<n;j++){const th=2*Math.PI*(j+0.5)/n,nn=add(mul(e1,Math.cos(th)),mul(e2,Math.sin(th))),sd=cross(d,nn);
+    laneRun(V,j,3.5,L-3.5+0.8,(s,Ls,h,w,tier)=>M.box(add(add(P1,mul(d,s+Ls/2)),mul(nn,pr+h/2-0.05)),d,nn,sd,Ls/2-0.2,h/2,w*0.94,tier),s=>s>L-9)}
+  const ring=[];for(let j=0;j<10;j++){const th=2*Math.PI*j/10,nn=add(mul(e1,Math.cos(th)),mul(e2,Math.sin(th))),c=add(add(P1,mul(d,L-1.6)),mul(nn,pr*0.62));M.box(c,norm(add(d,mul(nn,0.6))),nn,cross(d,nn),0.9,0.4,0.6,"super");ring.push(c)}
+  return ring[0]}
+
 /* ================= the export the game's build reads (specs/ark_round.py) =================
-   node ark_round_geometry.js [PC]  ->  JSON on stdout, in the artifact's frame (x the nose axis, y up):
+   node ark_round_geometry.js [PC] [LAYOUT]  ->  JSON on stdout, in the artifact's frame (x the nose axis, y up):
      mats     the surface names (hull, panel, metal, trim, glass, engine, ...)
      motions  each turning part, once: {speed (radians a second about x through the origin)}
      polys    flat: [motion (-1 static), mat, n, x0, y0, z0, ... ] for every surface polygon
@@ -910,6 +927,7 @@ INSIDE_TXT.hall="";
      anchors  the page's named points (the booster's nozzles, the walkways, ...) */
 if (typeof module !== "undefined" && require.main === module) {
   PC = Number(process.argv[2] || 1);
+  LAYOUT = process.argv[3] ? LAYOUTS[process.argv[3]] : null;
   // what only the page needs: the escort drawn for scale, and the rooms and people inside the closed decks
   escort = function () {};
   room = function () {};

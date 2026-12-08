@@ -1,0 +1,357 @@
+{
+  "_about": "What each arcade card's hull does on hover (the Diorama card, Frogma Rev 132 M3, Docs/MENU_REDESIGN_B.md 222.5). kind: None, Reach, Gate, Score, Shoot, Smash or Ram; word: what rises when the act lands (empty: nothing). Written into CardActLibrary.asset by Tools/Build/author_card_acts.py.",
+  "acts": {
+    "ArcadeGameSkimRace": {
+      "kind": "Reach",
+      "word": "First"
+    },
+    "ArcadeGameJoust": {
+      "kind": "Ram",
+      "word": "Joust"
+    },
+    "ArcadeGameScurry": {
+      "kind": "Reach",
+      "word": "+1"
+    },
+    "ArcadeGameMaelstrom": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameRampage": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameCleave": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameWildlifeLiberation": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameDogFight": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameBends": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameScarabScramble": {
+      "kind": "Score",
+      "word": "+1"
+    },
+    "ArcadeGameSalvo": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameSwitchback": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameHijack": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameTollway": {
+      "kind": "Score",
+      "word": "+1"
+    },
+    "ArcadeGameHeadlong": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameBreakwater": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameSkein": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameBloomrush": {
+      "kind": "Reach",
+      "word": "First"
+    },
+    "ArcadeGameRedline": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameWreckingBall": {
+      "kind": "Score",
+      "word": "+1"
+    },
+    "ArcadeGameUndertow": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameWaystation": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameDustup": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameTapestry": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameSirocco": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameGrizzlyCharge": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameGrizzlyTime": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameSlingshot": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameWarpline": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameThresherTime": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameWrasseRun": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameBurrowRun": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameScarabRally": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameSerpentTime": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameBrittleStarTime": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameSerpentHood": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameLanternRun": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameThornline": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameDecoyRun": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGamePerchRun": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameSlipLine": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameBreach": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameJackstraw": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameFlatline": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameKelpwood": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameCorona": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameHarvest": {
+      "kind": "Score",
+      "word": "+1"
+    },
+    "ArcadeGameShatterplane": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameGlasshouse": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameChum": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameStarweave": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameHaul": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameTreeline": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameUndermine": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameHedgerow": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameLongshot": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameSpearline": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameRiposte": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGamePalisade": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameLarder": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameThornbush": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameLancefall": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameShockfront": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameFulmen": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameFlitstrike": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameHoneycomb": {
+      "kind": "Reach",
+      "word": "+1"
+    },
+    "ArcadeGameWoodpecker": {
+      "kind": "Smash",
+      "word": "+1"
+    },
+    "ArcadeGameStingherd": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameTrawl": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameDepthCharge": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameIceShelf": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGamePodHunt": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameRailrush": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameBullrush": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameWindrow": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameLandslide": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameSentry": {
+      "kind": "Gate",
+      "word": "Through"
+    },
+    "ArcadeGameWarren": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameCaveIn": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameStandoff": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameCleanerRam": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameReefbuild": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameBlastline": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameSnap": {
+      "kind": "Shoot",
+      "word": "Hit"
+    },
+    "ArcadeGameDenBuilder": {
+      "kind": "None",
+      "word": ""
+    },
+    "ArcadeGameRiptide": {
+      "kind": "Smash",
+      "word": "Through"
+    },
+    "ArcadeGameMarionette": {
+      "kind": "Ram",
+      "word": "Hit"
+    },
+    "ArcadeGameGorge": {
+      "kind": "Reach",
+      "word": "+1"
+    }
+  }
+}
