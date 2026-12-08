@@ -339,6 +339,36 @@ def replace_block(text: str, old: str, new: str, label: str) -> str:
     return text.replace(old, new, 1)
 
 
+def own_scene_hashes(rel: str, content: str, scene_guid: str) -> str:
+    """A scene cloned from a donor carries the donor's `GlobalObjectIdHash` on its in-scene
+    NetworkObjects. Two peers then disagree on the value (an editor plays the committed one, a
+    peer that validated the scene has the scene's own) and the client fails to spawn the scene's
+    Game and Cell objects. Stamp the value the Editor's first save writes, so a generated scene
+    is right before anyone opens it and matches a scene `check_network_prefab_hashes.py --fix`
+    or the Editor already corrected. Objects that come from a nested prefab are left alone."""
+    import check_network_prefab_hashes as nph
+
+    def fix(m):
+        body = m.group(3)
+        if m.group(2) or "m_PrefabInstance: {fileID: 0}" not in body or not nph.HASH_RE.search(body):
+            return m.group(0)
+        want = nph.expected_scene_hash(scene_guid, m.group(1))
+        body = nph.HASH_RE.sub(lambda h: h.group(0).replace(h.group(1), str(want)), body, count=1)
+        return f"--- !u!114 &{m.group(1)}\n{body}"
+
+    return nph.BLOCK_RE.sub(fix, content) if rel.endswith(".unity") and "GlobalObjectIdHash" in content else content
+
+
+def scene_guid_of(rel: str, files: "dict[str, str]"):
+    """The guid of a queued scene: from its queued .meta, else the .meta on disk."""
+    meta = files.get(rel + ".meta")
+    if meta is None and os.path.exists(os.path.join(ROOT, rel + ".meta")):
+        with open(os.path.join(ROOT, rel + ".meta"), encoding="utf-8") as fh:
+            meta = fh.read()
+    m = re.search(r"^guid: ([0-9a-f]{32})", meta or "", re.M)
+    return m.group(1) if m else None
+
+
 class Generator:
     """The queue of files a mode authors, plus the registrations every mode makes."""
 
@@ -493,6 +523,10 @@ class Generator:
         """Run the shared validation, then --check or write. `errors` is the mode's own list of
         failures (may be empty); `referenced` the guids it read from the repo; `minted` the guids
         it invented. Exits non-zero on any failure."""
+        for rel in [r for r in self.files if r.endswith(".unity")]:
+            sg = scene_guid_of(rel, self.files)
+            if sg:
+                self.files[rel] = own_scene_hashes(rel, self.files[rel], sg)
         errors = list(errors) + check_cards(self.files)
         if len(set(minted)) != len(minted):
             errors.append("minted GUID collision within this script")
@@ -671,6 +705,17 @@ def _self_test() -> int:
         print(("  ok    " if cond else "  FAIL  ") + what)
         if not cond:
             fails.append(what)
+
+    # A cloned scene is stamped with its own network ids, and a nested-prefab object is left alone.
+    import check_network_prefab_hashes as nph
+    sg = "0123456789abcdef0123456789abcdef"
+    donor = ("--- !u!114 &77\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 0}\n  GlobalObjectIdHash: 832162383\n"
+             "--- !u!114 &78\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 5}\n  GlobalObjectIdHash: 9\n")
+    stamped = own_scene_hashes("x.unity", donor, sg)
+    expect(f"GlobalObjectIdHash: {nph.expected_scene_hash(sg, '77')}\n" in stamped and "832162383" not in stamped,
+           "own_scene_hashes: a cloned scene's NetworkObject gets the scene's own hash, not the donor's")
+    expect("GlobalObjectIdHash: 9\n" in stamped, "own_scene_hashes: a nested-prefab NetworkObject is left alone")
+    expect(own_scene_hashes("x.unity", stamped, sg) == stamped, "own_scene_hashes: a second pass changes nothing")
 
     # A toast template with an apostrophe still parses as YAML (the single-quoted scalar doubles it).
     import yaml

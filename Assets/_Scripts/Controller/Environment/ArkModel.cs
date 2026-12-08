@@ -325,12 +325,19 @@ namespace CosmicShore.Gameplay
         /// unconverted; the body stays black in every domain.</summary>
         void PaintHullTrim(SO_ColorSet colours, DomainColorSet set)
         {
-            if (!_root) return;
+            if (_root) PaintHullTrim(_root, colours, set, _crystal);
+        }
+
+        /// <summary>The same trim on any copy of the model under <paramref name="root"/> (the Profile's colour-set
+        /// preview draws a display Ark with no <see cref="Ark"/> behind it). <paramref name="skip"/> keeps its colours.</summary>
+        public static void PaintHullTrim(Transform root, SO_ColorSet colours, DomainColorSet set, Renderer skip = null)
+        {
+            if (!root || !colours || set == null) return;
             colours.GetPrismKindColors(set, PrismKind.Plain, out var bright, out var dark);
             s_trimBlock ??= new MaterialPropertyBlock();
-            foreach (var renderer in _root.GetComponentsInChildren<Renderer>(true))
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
-                if (renderer is TrailRenderer || renderer == _crystal || !WearsTrim(renderer)) continue;
+                if (renderer is TrailRenderer || renderer == skip || !WearsTrim(renderer)) continue;
                 renderer.GetPropertyBlock(s_trimBlock);
                 s_trimBlock.SetVector(TrimFaceId, (Vector4)dark);
                 s_trimBlock.SetVector(TrimRimId, (Vector4)bright);
@@ -673,6 +680,17 @@ namespace CosmicShore.Gameplay
             TickActions(dt);
             Pose(_input * _def.Amplitude);
             PoseReactor(dt);
+        }
+
+        /// <summary>
+        /// A struck hull flinches: the puppetry jolts by <paramref name="kick"/> (pitch, yaw, roll, speed, each in
+        /// [-1, 1]) at once and eases back at the model's own response, so the jets and wings shudder with the blow.
+        /// </summary>
+        public void Flinch(Vector4 kick)
+        {
+            _input += kick;
+            _input = new Vector4(Mathf.Clamp(_input.x, -1f, 1f), Mathf.Clamp(_input.y, -1f, 1f),
+                Mathf.Clamp(_input.z, -1f, 1f), Mathf.Clamp(_input.w, -1f, 1f));
         }
 
         /// <summary>

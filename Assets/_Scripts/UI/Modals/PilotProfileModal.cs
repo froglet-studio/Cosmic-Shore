@@ -199,8 +199,11 @@ namespace CosmicShore.UI
             string word = row?.word ?? string.Empty;
             string sight = row?.meaning ?? string.Empty;
             string species = person.SpeciesCombo();
-            // The caption names who is pictured only when that is someone else: a painted pilot IS the one pictured.
-            string painted = pictured && scene.key != person.PaintedKey ? scene.painted : string.Empty;
+            // The caption names who is pictured only when that is someone else: a painted pilot IS the one pictured, and
+            // a Tumult pilot wears its own Tumult painting (PilotRecord.ArtKey).
+            bool own = pictured && (scene.key == person.PaintedKey ||
+                                    string.Equals(scene.key, person.ArtKey, System.StringComparison.OrdinalIgnoreCase));
+            string painted = pictured && !own ? scene.painted : string.Empty;
 
             int t = 1;
             _pairs[t] = name; t += 2;

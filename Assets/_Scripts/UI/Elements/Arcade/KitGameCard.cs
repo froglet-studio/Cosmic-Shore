@@ -41,7 +41,7 @@ namespace CosmicShore.UI
         protected override void DrawDetails(SO_ArcadeGame game)
         {
             if (descriptionText) descriptionText.text = game.ShortDescription;
-            if (pilotsText) pilotsText.SetText(TemplateText.Fill(pilotsLine, "pilots", Range(game.MinPlayersAllowed, game.MaxPlayersAllowed)));
+            if (pilotsText) pilotsText.SetText(TemplateText.Fill(pilotsLine, "pilots", Range(game.FewestSeats, game.MaxPlayersAllowed)));
             if (act) act.Draw(game.Mode);
         }
 

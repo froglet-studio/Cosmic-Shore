@@ -120,6 +120,11 @@ namespace CosmicShore.ScriptableObjects
         public string TakeJob = "TAKE THE JOB";
         [Tooltip("The keycap on Take the job.")]
         public string TakeJobKey = "A";
+        [Tooltip("Beside Take the job, in Ruby: sets sail at once with the Ark's active squad exactly as Your Ark built it, "
+            + "skipping the seat picking. Token {squad} (the squad's name). Blank hides the button.")]
+        public string FlyWithSquad = "FLY WITH {squad}";
+        [Tooltip("The keycap on Fly with squad.")]
+        public string FlyWithSquadKey = "X";
         [Tooltip("Opens Vessels to browse every archetype.")]
         public string SeeClasses = "SEE EVERY ARCHETYPE";
         [Tooltip("The keycap on See every archetype.")]
@@ -259,10 +264,10 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>How dangerous the sea is at <paramref name="difficulty"/> (1-9), 1 (calm) to 4 (deadly).</summary>
         public static int DangerLevel(int difficulty) => difficulty <= 2 ? 1 : difficulty <= 4 ? 2 : difficulty <= 7 ? 3 : 4;
 
-        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         /// <summary>{rank}: the word for a vessel's archetype at <paramref name="rank"/> (1 second, 2 third), or empty.</summary>
         public string Rank(int rank) => rank == 1 ? Second : rank == 2 ? Third : string.Empty;
 
+        /// <summary>The sea's danger at <paramref name="difficulty"/>, in words.</summary>
         public string Danger(int difficulty) => DangerLevel(difficulty) switch
         {
             1 => DangerCalm,

@@ -1464,6 +1464,52 @@
    "GoalPerCell": 0
   },
   {
+   "Id": "job.race.ark",
+   "Kind": 16,
+   "Faction": 0,
+   "Needs": 0,
+   "Goes": 1,
+   "Title": "{pilot}: race the Arks to {to}",
+   "Summary": "Three Arks, Jade, Ruby and Gold, race four cells to {to}. Every Ark sails the thicket, the kaiju water and the predator badlands once, in its own order. Most crystals banked at {to} wins; below a quarter hull you are out.",
+   "SuccessLine": "{pilot} brought the Ark into {to} first on crystals.",
+   "FailLine": "The Ark lost the race to {to}.",
+   "SuccessLines": [
+    "{pilot} brought the Ark into {to} first on crystals.",
+    "The Ark won the race to {to}."
+   ],
+   "FailLines": [
+    "The Ark lost the race to {to}."
+   ],
+   "Reward": 14,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 8,
+   "Goal": 0,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 3,
+   "Tier": 0,
+   "StandingDelta": 0,
+   "NotorietyDelta": 0,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Raced the Arks to {to}.",
+   "CellWorlds": [
+    "",
+    "Ourobor",
+    "",
+    "Orrery"
+   ],
+   "Always": true,
+   "CountsUnderway": false,
+   "Cells": 0,
+   "VentureGoal": 0,
+   "VentureCells": 0,
+   "GoalPerCell": 0
+  },
+  {
    "Id": "job.bounty.crew",
    "Kind": 11,
    "Faction": 5,
@@ -3502,6 +3548,22 @@
  },
  "VoyageTypes": [
   {
+   "Type": "job.race.ark",
+   "Giver": "pilot.callsign.zodiac",
+   "Say": "Three Arks, one finish line, and every one of them sails the same water you do. Keep her whole and fill her hold.",
+   "Lore": "The Ark race is sport, not work: three squads in Jade, Ruby and Gold sail their Arks from Tollmoor to Gullbone. Each leg the routes are split, so no two Arks share the thicket, the kaiju water or the badlands, and by Gullbone every Ark has sailed all three. Gullfold stops everyone for a minute; Gullbone gives a minute to bank from the first arrival. An Ark broken below a quarter of her hull is out.",
+   "Keen": [
+    11,
+    4
+   ],
+   "Reluctant": [
+    13,
+    15
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
    "Type": "job.salvage.drift",
    "Giver": "pilot.callsign.galleon",
    "Say": "The Grin will smell this field by noon. Skim fast, bank faster, and don't carry more than you can lose.",
@@ -3682,14 +3744,14 @@
    "Rival": ""
   },
   {
-   "Id": "voyage.escort.tollmoor",
-   "Type": "escort",
-   "Name": "The Tollmoor Crossing",
-   "From": "loc.harbour.jade",
-   "To": "loc.tollmoor",
-   "Difficulty": 4,
+   "Id": "voyage.race.tollmoor",
+   "Type": "job.race.ark",
+   "Name": "The Gullbone Cup",
+   "From": "",
+   "To": "loc.gullbone",
+   "Difficulty": 5,
    "Cells": 4,
-   "Line": "A whole port's worth of traders aboard, through the busiest lane in the sea.",
+   "Line": "Three Arks leave Tollmoor together, Jade, Ruby and Gold, and race through Gullfold and Hookwater to Gullbone. Every Ark sails the thicket, the kaiju water and the badlands once. The most crystals banked wins.",
    "Rival": ""
   },
   {

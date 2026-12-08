@@ -137,11 +137,11 @@
    "source": ".claude/skills/duo-vessel/references/designs/goby-and-pistol.md"
   },
   "Time": {
-   "ability": "Quick Jump",
-   "does": "Switched off: the Pistol's aimed jump is disabled in the Goby and Pistol config, so nothing fires it right now, neither a player nor the AI. Its level-5 upgrade is wired for when it returns.",
-   "trigger": "Switched off",
-   "scales": "Time has nothing to act on while the jump is off.",
-   "source": "Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset"
+   "ability": "Dart",
+   "does": "The Goby darts: a quick lunge that lays the Pistol's ground, so a quick Goby keeps the Pistol fed. A full dart takes 1 s at rest.",
+   "trigger": "Passive - the Goby darts as it flies",
+   "scales": "More Time makes each dart faster and the next one ready sooner (under half a second at level 10).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Goby.asset (the map's own prose); Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset dartPace"
   }
  },
  "Grizzly": {
@@ -305,11 +305,11 @@
    "scales": "More Space gives every tunnel more surface, so a tunnel of any length comes out fatter."
   },
   "Time": {
-   "ability": "Faster Ride",
-   "does": "You rush through every tunnel faster, your own or another Meerkat's.",
-   "trigger": "Passive - ride a tunnel",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
-   "scales": "More Time makes the rush through every tunnel stronger."
+   "ability": "Ride",
+   "does": "Fly into any soliton, your own or anyone's, and it carries you through; the Rift's void run is as fast.",
+   "trigger": "Passive - fly into a soliton",
+   "source": "Assets/Resources/ElementalAbilityMaps/Meerkat.asset (the map's own prose); Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
+   "scales": "More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through its tunnels in a blink."
   },
   "Omni": {
    "ability": "Soliton Network",
@@ -356,32 +356,32 @@
  },
  "Rhino": {
   "Charge": {
-   "ability": "Carry",
-   "does": "A prism your plough throws keeps flying past where it would land and smashes the next prism in its way - both break.",
-   "trigger": "Passive - plough",
-   "scales": "More Charge lets a thrown prism fly further on to hit another.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Gore",
+   "does": "Ram a rival vessel while moving faster than it and its petals come loose: a gore is a scored strike, once per 1.4 s per rival. A prism your plough throws flies on and smashes the next prism in its line - both break.",
+   "trigger": "Passive - ram a slower rival",
+   "scales": "More Charge lowers the ram speed a gore needs (150 u/s at rest, 50 u/s at level 10, so a cruising Rhino gores) and lets a thrown prism fly further on to hit another.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Mass": {
-   "ability": "Blade",
-   "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade.",
-   "trigger": "Passive - plough",
-   "scales": "More Mass makes the plough blade wider.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Heft",
+   "does": "Every prism your hull hits is ploughed aside, never destroyed. Pull a trigger for a shove that way; hold it and everything you plough is thrown to that side, across the centreline. Let go and each prism goes to the side it already sat on.",
+   "trigger": "Hold LT or RT to steer the plough",
+   "scales": "More Mass throws every ploughed prism further, at any speed.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Space": {
-   "ability": "Furrow",
-   "does": "Every prism your hull hits is shoved aside, never destroyed. Pull a trigger for a little shove that way; hold it and everything you plough is thrown to that side.",
-   "trigger": "Hold LT or RT to steer",
-   "scales": "More Space throws ploughed prisms further aside.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Blade",
+   "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line.",
+   "trigger": "Passive - plough",
+   "scales": "More Space makes the plough blade wider (14 u at rest, 40 u at level 10), so it reaches more mass.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Time": {
-   "ability": "Ramp Spool",
-   "does": "Fly at full throttle in a straight line and the Rhino winds up steadily toward a very high top speed. Turning bleeds it off. Prisms you ram are shoved aside and cost you no speed.",
-   "trigger": "Passive - fly flat out and straight",
-   "scales": "More Time winds you up to top speed faster; the top speed itself stays the same.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md"
+   "ability": "Momentum",
+   "does": "The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Above half its top speed danger prisms cannot drain its elements, and ploughing costs it no speed.",
+   "trigger": "Passive - fly flat out",
+   "scales": "More Time builds speed faster (x1 at rest to x2.5 at level 10); the top speed itself stays the same.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   }
  },
  "Scarab": {
@@ -522,8 +522,8 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SPARROW_AFTERBURNER.md"
   },
   "Omni": {
-   "ability": "reloads its missiles",
-   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Missiles now reload by shooting prisms, not from crystals.",
+   "ability": "wards its elements for 8 seconds",
+   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Rockets reload by shooting prisms with the guns, not from crystals.",
    "trigger": "Pick up an omni crystal",
    "source": "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/VesselWardByCrystalEffectSO.cs"
   },
@@ -615,10 +615,10 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Mass": {
-   "ability": "Heavy Launch",
-   "does": "A second push as the swing lets you go. It is switched off for now (one slingshot: the swing's own speed), so Mass changes nothing on the swing until it is turned back on.",
-   "trigger": "Passive - as a swing lets you go (off)",
-   "scales": "More Mass would make the second push harder.",
+   "ability": "Heavy Hole",
+   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
+   "trigger": "Passive - while your swing hole is up",
+   "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Space": {

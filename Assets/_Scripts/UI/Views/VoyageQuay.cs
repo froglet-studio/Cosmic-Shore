@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using CosmicShore.Core;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using TMPro;
 using UnityEngine;
@@ -40,7 +41,7 @@ namespace CosmicShore.UI
         // per asked seat (58 tall): the archetype, the giver's reason, and the squad vessel that fills it at the right.
         const float AskY = 470f, AskWidth = 1180f, QuoteY = 494f, QuoteHeight = 84f, BringY = 580f, RowY = 602f,
             RowHeight = 58f, ReasonX = 200f, CrewX = 1220f, CrewY = 531f, CrewStep = 56f, FootY = 829f, FootHeight = 56f,
-            TakeWidth = 290f, SeeX = 1220f, SeeY = 720f, SeeWidth = 350f, SeeHeight = 44f, Inset = 18f, FootShade = 190f,
+            TakeWidth = 290f, FlyWidth = 440f, FlyGap = 16f, SeeX = 1220f, SeeY = 720f, SeeWidth = 350f, SeeHeight = 44f, Inset = 18f, FootShade = 190f,
             DimPicture = 0.55f, FitWidth = 180f, CardRow = 22f;
 
         readonly VoyageBoard _board;
@@ -66,7 +67,8 @@ namespace CosmicShore.UI
         VoyageRing _fromMark, _toMark;
         VoyageChartLine _lane;
         VoyageQuayRoute _route;
-        Button _take;
+        Button _take, _fly;
+        TMP_Text _flyWords;
 
         sealed class CardView
         {
@@ -270,15 +272,36 @@ namespace CosmicShore.UI
                 _fitSegments[i] = VoyageKit.Block(At("Segment" + i, _fit, i * (seg + 4f), 24f, seg, 8f), _kit.Light);
             _fitText = Text(_fit, "Words", FitWidth + 14f, 0f, 500f, FootHeight, 15f, _kit.Light);
 
-            // Right: the pay (a crystal and the number, 24) and Take the job (A), the screen's one call to action.
+            // Right: the pay (a crystal and the number, 24), Fly with squad (X, Ruby) and Take the job (A, Lime).
             float takeX = Chart.xMax - TakeWidth;
-            _payRow = At("Pay", Root, takeX - 24f - 200f, FootY, 200f, FootHeight);
+            float flyX = takeX - FlyGap - FlyWidth;
+            _payRow = At("Pay", Root, flyX - 24f - 200f, FootY, 200f, FootHeight);
             var gem = Glyph(_payRow, 200f - 22f - 64f, 17f, 22f);
             gem.Form = VoyageGlyph.Shape.Gem;
             gem.color = _kit.Light;
             _pay = Text(_payRow, "Crystals", 200f - 56f, 0f, 56f, FootHeight, 24f, _kit.Light);
             (_take, _) = _kit.Cta(At("TakeTheJob", Root, takeX, FootY, TakeWidth, FootHeight),
                 _words ? _words.TakeJobKey : null, _words ? _words.TakeJob : null, _board.TakeJob);
+            // Fly with squad (Shombith, 2026-11-29): sets sail at once with the Ark's active squad, no seat picking. Ruby,
+            // the style guide's no-way-back commit, as Set sail is. The squad's name is filled in on every draw.
+            (_fly, _flyWords) = _kit.Commit(At("FlyWithSquad", Root, flyX, FootY, FlyWidth, FootHeight),
+                _words ? _words.FlyWithSquadKey : null, null, _board.FlyWithSquad);
+            // It carries the squad's name, so it reads a step smaller than Take the job.
+            if (_flyWords) _flyWords.fontSize = 16f;
+        }
+
+        /// <summary>Fly with squad: shown while the content has words for it and the player sails their own voyages (not a
+        /// friend in someone else's lobby), named for the Ark's active squad, pressable when the picked voyage can sail.</summary>
+        void DrawFly(VoyageBoard.Offer offer)
+        {
+            if (!_fly) return;
+            bool shown = _words && !string.IsNullOrEmpty(_words.FlyWithSquad) && !VoyageLaunch.IsPartyGuest;
+            _fly.gameObject.SetActive(shown);
+            if (!shown) return;
+            var active = VoyageSeats.Active;
+            string name = active != null ? _rules.SquadName(active) : null;
+            VoyageKit.Set(_flyWords, TemplateText.Fill(_words.FlyWithSquad, "squad", name ?? string.Empty));
+            _fly.interactable = VoyageBoard.FlyWithSquadOf(offer) != null;
         }
 
         CardView CardFor(int index)
@@ -463,6 +486,7 @@ namespace CosmicShore.UI
             _fit.gameObject.SetActive(false);
             _payRow.gameObject.SetActive(false);
             _take.interactable = offer != null;
+            DrawFly(offer);
             DrawChart(offer, difficulty);
             if (offer == null || !_words) return;
 

@@ -17,9 +17,10 @@ namespace CosmicShore.UI
     /// <item><b>The voyage</b> in the middle: its kind and pilot, its name (36), its numbers; under them the live HyperSea
     /// map walked stop by stop (<see cref="VoyageBriefChart"/>, Frogma Rev 152 B, 880 x 560), Previous / Next stop under
     /// it.</item>
-    /// <item><b>The difficulty</b> 1-9 on the right (the picked level filled, the pilot's recommendation underlined in
-    /// cyan) in three sections, Calm, Rough and Deadly, and what the HyperSea holds at the pick (Rev 152 B: the same
-    /// dangers stand on the map); the <b>rewards</b> arriving one by one under it, then Back and <b>Ready your Ark</b>.</item>
+    /// <item><b>The difficulty</b> 1-9 on the right, a gauge with the voyage's own level filled (its pilot's
+    /// recommendation, which nobody changes: Shombith, 2026-11-29, "we cannot change it", so the levels are not buttons),
+    /// in three sections, Calm, Rough and Deadly, and what the HyperSea holds there (Rev 152 B: the same dangers stand on
+    /// the map); the <b>rewards</b> arriving one by one under it, then Back and <b>Ready your Ark</b>.</item>
     /// </list>
     /// </summary>
     public sealed class VoyageBriefPage
@@ -62,7 +63,7 @@ namespace CosmicShore.UI
 
         sealed class DifficultyView
         {
-            public Image Ground, Mark;
+            public Image Ground;
             public VoyageOutline Edge;
             public TMP_Text Text;
         }
@@ -169,23 +170,16 @@ namespace CosmicShore.UI
             float w = (RightWidth - Gap * (Count - 1)) / Count;
             for (int d = VoyageDifficulty.Min; d <= VoyageDifficulty.Max; d++)
             {
-                int level = d, i = d - VoyageDifficulty.Min;
+                int i = d - VoyageDifficulty.Min;
                 var rt = At("Level" + d, RightX + i * (w + Gap), 32f, w, 44f);
                 var view = new DifficultyView();
-                var (ground, line) = _kit.Box(rt, VoyageKit.Fade(_kit.Popup, 0.7f), VoyageKit.Fade(_kit.Outline, 0.8f), hit: true);
+                // A gauge, not a picker: the voyage sails at its recommendation, so a level takes no press.
+                var (ground, line) = _kit.Box(rt, VoyageKit.Fade(_kit.Popup, 0.7f), VoyageKit.Fade(_kit.Outline, 0.8f));
                 view.Ground = ground;
                 view.Edge = line;
-                var b = rt.gameObject.AddComponent<Button>();
-                b.targetGraphic = ground;
-                b.transition = Selectable.Transition.None;
-                b.onClick.AddListener(() => _board.SetDifficulty(level));
                 view.Text = _kit.Text(rt, 18, _kit.Sub, TextAlignmentOptions.Center);
                 VoyageKit.Stretch(view.Text.rectTransform);
                 view.Text.text = d.ToString(CultureInfo.InvariantCulture);
-                // The pilot's recommendation (when another level is picked): a 2 unit cyan line along its foot.
-                var mark = VoyageKit.Node("Recommended", rt);
-                VoyageKit.Foot(mark, 0f, 2f);
-                view.Mark = VoyageKit.Block(mark, _kit.Cyan);
                 _difficulty.Add(view);
             }
 
@@ -327,9 +321,8 @@ namespace CosmicShore.UI
                 int level = i + VoyageDifficulty.Min;
                 bool on = level == difficulty;
                 view.Ground.color = on ? _kit.Light : VoyageKit.Fade(_kit.Popup, 0.7f);
-                view.Edge.enabled = !on && level != offer.Recommended;
+                view.Edge.enabled = !on;
                 view.Text.color = on ? _kit.Popup : level <= difficulty ? _kit.Light : _kit.Sub;
-                view.Mark.enabled = !on && level == offer.Recommended;
             }
             ShowMeets(offer, difficulty, giver);
 

@@ -58,12 +58,15 @@ namespace CosmicShore.Gameplay
                 _kaijuThisCrossing = 0;
                 _kaijuCrossing++;
             }
+            // The Ark Race: the kaiju lives in kaiju water, on the squad's leg there and nowhere else (VoyageRun.ArkRace.cs).
+            bool race = IsArkRace(_state.Current);
+            if (race && !ArkRaceOnRoute(ArkRaceRoute.KaijuWater)) return;
             // A named voyage's kaiju come from its difficulty: none to 4, the first crossing at 5-7, every crossing from 8.
-            if (_state.Current.IsNamed && !VoyageSea.KaijuOn(_def.SeaDanger(VoyageSea.DifficultyOf(_state.Current)), _kaijuCrossing - 1)) return;
+            if (!race && _state.Current.IsNamed && !VoyageSea.KaijuOn(_def.SeaDanger(VoyageSea.DifficultyOf(_state.Current)), _kaijuCrossing - 1)) return;
             if (_kaijuThisCrossing >= _def.KaijuPerCrossing || _kaiju.Count >= _def.KaijuMax) return;
             if (!CrossingOpen(ark, bound, out var behind)) return;
 
-            var host = GrazerCell(ark.Domain, bound, out var species);
+            var host = GrazerCell(ark.Domain, bound, out var species, anyCell: race);
             if (!host) return;
 
             Vector3 at = GapPoint(ark, behind, bound);
@@ -143,12 +146,12 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A leg cell held by a colour other than the squad's (the Ark's own cell first) and its grazers a leash
         /// can hold: a kaiju's home. Null when there is none.</summary>
-        Cell GrazerCell(Domains squad, Cell prefer, out List<FaunaConfigurationSO> species)
+        Cell GrazerCell(Domains squad, Cell prefer, out List<FaunaConfigurationSO> species, bool anyCell = false)
         {
             species = s_grazerSpecies;
-            if (TakeGrazers(prefer, squad, species)) return prefer;
+            if (TakeGrazers(prefer, squad, species, anyCell)) return prefer;
             foreach (var c in _legIndexOf.Keys)
-                if (c != prefer && TakeGrazers(c, squad, species)) return c;
+                if (c != prefer && TakeGrazers(c, squad, species, anyCell)) return c;
             return null;
         }
 
@@ -161,10 +164,10 @@ namespace CosmicShore.Gameplay
         public static bool IsKaijuSpecies(FaunaConfigurationSO f) =>
             f && f.FaunaPrefab is LightFauna { Diet: FaunaDiet.Herbivore, Leashable: true };
 
-        static bool TakeGrazers(Cell c, Domains squad, List<FaunaConfigurationSO> into)
+        static bool TakeGrazers(Cell c, Domains squad, List<FaunaConfigurationSO> into, bool anyCell = false)
         {
             into.Clear();
-            if (!c || c.ControllingDomain == squad) return false;
+            if (!c || !anyCell && c.ControllingDomain == squad) return false;
             var profile = c.Config ? c.Config.SpawnProfile : null;
             if (!profile || profile.SupportedFaunas is not { Count: > 0 }) return false;
             foreach (var f in profile.SupportedFaunas)

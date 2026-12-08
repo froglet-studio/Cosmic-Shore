@@ -59,7 +59,7 @@ namespace CosmicShore.Editor.QA
                 GUILayout.Space(16f);
                 if (FrogletEditorPalette.ColorButton("Show me", FrogletEditorPalette.Info, 96f, 26f))
                 {
-                    TesterWhatsNewWindow.Open();
+                    FrogletSourceControlWindow.OpenWhatsNew();
                     Close();
                     GUIUtility.ExitGUI();
                 }

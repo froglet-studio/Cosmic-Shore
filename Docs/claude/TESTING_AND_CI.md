@@ -1,0 +1,56 @@
+# Testing, CI and Unity verification (moved verbatim from CLAUDE.md, 2026-12-03)
+
+## Testing
+
+### Test Infrastructure
+
+- **Framework**: Unity Test Framework 1.6.0 (NUnit-based)
+- **Edit-mode tests**: `Assets/_Scripts/Tests/Editor/` — 373 C# files (2026-11-01, `find Assets/_Scripts/Tests/Editor -name '*.cs' | wc -l`; 397 under any `Tests/` folder in `Assets/_Scripts`) covering enums, data SOs, geometry utils, party data, resource collection, disposable groups, camera settings, etc.
+- **Bootstrap tests**: `Assets/_Scripts/System/Bootstrap/Tests/Editor/` — `AppManagerBootstrapTests` (file: `BootstrapControllerTests.cs`), `BootstrapConfigSOTests`, `SceneTransitionManagerTests`, `ApplicationLifecycleManagerTests`, `ApplicationStateMachineTests`, `SceneFlowIntegrationTests`
+- **Multiplayer tests**: `Assets/_Scripts/Controller/Multiplayer/Tests/Editor/`
+- **SOAP tests**: `Assets/_Scripts/Tests/Editor/SoapCoreTests.cs` (behaviour) and `SoapFormatTests.cs` (the asset format our SOAP shares with the Obvious plugin it replaced on 2026-11-06; `Docs/claude/ARCHITECTURE_CORE.md` § SOAP)
+- **Test scenes**: `Assets/_Scenes/TestInput/`, `Assets/_Scenes/Game_TestDesign/`
+
+### Build & CI
+
+Workflows in `.github/workflows/` (2026-10-29):
+
+- `unity-ci.yml` (Unity CI): compile / mono / il2cpp / static tiers. **No Unity runner has been attached since 2026-10-13**, so the `unity` job is skipped while `UNITY_RUNNER_LABEL` is unset; only the static tier does real work. A green run here is not a Unity compile.
+- `amoebius-parity-ci.yml` (Amoebius parity CI): nightly (11:17 UTC, on bleeding-edge) and by hand from the Actions tab, compiles the port, runs the engine tests and smoke-runs scenes. It stopped running on every bleeding-edge push on 2026-11-13 (Shombith): it had never passed and mailed every merger a failure.
+- `bleeding-edge-guard.yml` (Bleeding-edge guard): verifies every commit landing on `bleeding-edge` / `development` and attempts a repair. **Its compile job runs on every push that touches code (since 2026-11-01)**, on GitHub-hosted runners in GameCI's Unity image (no self-hosted runner), and fails on any `error CS`. It is a real Unity compile plus the edit-mode suite once the `unity-ci` environment holds a Unity licence; until then it runs `Tools/Build/unity_refcompile`, which catches `error CS` in project code but is not a Unity compile; the run says which (`Docs/BUILD_AND_DELIVERY.md` §10.1).
+- `build-branch-ci.yml` (Build branch CI): verifies `build/android` and `build/windows`.
+- `ios-testflight.yml` (iOS TestFlight): Xcode sign + upload, no Unity step.
+- `perf-daily.yml` (perf-daily): daily perf gates plus Amoebius allocations.
+- `sync-build-branches.yml` (Promote test build): every third Wednesday, `development` → build branches.
+- `tag-internal-build.yml` (Tag internal build): Friday tag of `bleeding-edge`.
+- `toybox-publish.yml` (Publish browser Toybox): manual, publishes WebGL to R2.
+
+Player builds themselves are still made by hand from the build profiles in `Assets/Settings/Build Profiles/`.
+
+### Unity CLI verification — the verify rule gates every C# commit (LOCKED rule)
+
+The repo carries **`com.unity.pipeline`** (`0.5.0-exp.1`, experimental) so a session can drive the
+**open** Unity Editor from the terminal via the standalone `unity` binary — real compiles, Play
+mode, in-editor verification, no human alt-tabbing and no copy-pasted console errors. Setup +
+troubleshooting: `Docs/unity-cli-setup.md`. The CLI is experimental and changes often; **`unity
+--help` for the installed version is authoritative** — never assume a command or flag from memory
+or from another machine.
+
+- **The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. `/verify-unity` is not required until that skill merges.
+- **Headless real-editor check: `bash Tools/Build/verify_unity.sh --project <full worktree> [--commit <sha>]`** compiles with the real Unity editor in batchmode and runs the EditMode tests; it prints compile errors as `file:line` and exits non-zero (1 compile, 2 tests, 3 setup, 4 no verdict). This is the runnable `/verify-unity` until that skill merges. It needs a full (non-sparse, imported) checkout, refuses when another Unity has the project open, and restores the previous HEAD after `--commit`. `--no-tests` compiles only; `--filter` narrows the tests.
+- **Never run `eval` in a loop against the open editor** (measured 2026-11-26): each call compiles on the editor's main
+  thread and freezes it 1.2 to 1.6 s with 114 MB of garbage, so a probe polled every 2 s is a stuck picture every 3.6 s
+  for the person playing. Install a probe once and read its file, wait with `editor_status`, and never switch the
+  Profiler on from an `eval` in Play (it ended the editor). `Docs/unity-cli-setup.md` § "`eval` freezes the editor".
+- **`[CliCommand]` wrappers** are the editor methods exposed to the CLI's `unity command` surface —
+  the sanctioned way to give the CLI a repo-specific operation. They are editor tooling: they live
+  under an `Editor/` folder (Assembly-CSharp-Editor), never in runtime code.
+  <!-- TODO: no [CliCommand] wrappers exist in-repo yet; when the first one lands, record its
+       location and the naming convention here. -->
+- **The runtime component never ships.** `UnityPipelineReleaseGuard`
+  (`Assets/_Scripts/Editor/Build/`) is an `IPreprocessBuildWithReport` that throws
+  `BuildFailedException` on any **non-development** build whose shipped content (build scenes,
+  prefabs they instantiate, Resources, preloaded assets) would include the `com.unity.pipeline`
+  runtime component. Development builds are exempt — that is the sanctioned way to debug the CLI
+  integration in a player. Do not weaken or bypass this guard: release builds go to paying Steam
+  customers.

@@ -55,6 +55,9 @@ STATIC = [
     ('maelstrom_tiers_self_test', 'Tools/Build/maelstrom_tiers.py', ['--self-test']),
     ('hud_onscreen', 'Tools/Build/check_hud_onscreen.py', []),
     ('junie_skills', 'Tools/Build/check_junie_skills.py', []),
+    # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files (2026-12-03).
+    ('claude_md_size', 'Tools/Build/check_claude_md_size.py', []),
+    ('claude_md_size_self_test', 'Tools/Build/check_claude_md_size.py', ['--self-test']),
     ('retire_call_to_action', 'Tools/Build/retire_call_to_action.py', ['--check']),
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
@@ -80,6 +83,10 @@ STATIC = [
     ('colour_trace_self_test', 'Tools/Build/colour_trace.py', ['--self-test']),
     ('colour_grade', 'Tools/Build/colour_grade.py', ['--check']),
     ('colour_grade_self_test', 'Tools/Build/colour_grade.py', ['--self-test']),
+    # A vessel is mostly its base material, the domain racing stripes (Garrett, 2026-12-02): every hull's team colour
+    # lands on its domain slot, read in Unity's first-use submesh order, and covers at most 30 % of it.
+    ('domain_share', 'Tools/Build/vessel_model/domain_share.py', ['--check']),
+    ('domain_share_self_test', 'Tools/Build/vessel_model/domain_share.py', ['--self-test']),
     # Every element flower is one petal sprite turned five times about its centre, so the sprite carries the layout:
     # the apex points INTO the centre, full size, matching ElementPetalGeometry's outline (Garrett, 2026-11-22, after
     # mass_petal.png sat flipped and shrunk for four weeks).

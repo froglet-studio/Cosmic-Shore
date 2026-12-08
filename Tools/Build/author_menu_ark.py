@@ -38,6 +38,7 @@ The documents this script owns are re-emitted and validated on every run, --chec
 
 import argparse
 import importlib.util
+import json
 import math
 import os
 import re
@@ -64,7 +65,7 @@ S = dict(view=C.script("ElementalConverterView"), balance=C.script("ConverterBal
          squads=C.script("ArkSquadsScreen"),
          availability=C.script("MenuAvailabilityView"), text_tab=K.kit_script("KitTextTab"),
          artifacts=C.script("ArkArtifactsPage"),
-         pilots=C.script("ArkCrewScreen"), spot=C.script("ArtifactSpot"), locked=C.script("ArkLockedRoom"))
+         pilots=C.script("ArkCrewScreen"), morale=C.script("CrewMoraleScreen"), spot=C.script("ArtifactSpot"), locked=C.script("ArkLockedRoom"))
 C.STUB_KIND.update({"balance": (114, S["balance"]), "entrance": (114, S["entrance"]), "tabs": (114, S["tabs"])})
 
 ORDER = ("Space", "Charge", "Mass", "Time")       # OmniCombineCore.Order: the fly-in order
@@ -192,6 +193,11 @@ def ystr(v):
     return v if SAFE.match(v) else "'" + v.replace("'", "''") + "'"
 
 
+def ystr(v, _plain=ystr):
+    """ystr, and words outside ASCII (the middle dot) as Unity writes them: double-quoted, escaped."""
+    return _plain(v) if v.isascii() else json.dumps(v)
+
+
 def yfield(name, v):
     return f"  {name}: {ystr(v)}\n"
 
@@ -314,7 +320,7 @@ SQUADS_SCREEN_WORDS = (
     yfield("titleWord", "Squads") + yfield("levelLine", "Level {level} of {levels}")
     + yfield("pickLevelLine", "Level {level} of {levels} / {squad}") + yfield("backToSquadsWord", "< Squads")
     + yfield("backToSeatsWord", "< Seats") + yfield("newSquadWord", "+ New squad") + yfield("removeWord", "Remove squad")
-    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next")
+    + yfield("removeConfirmWord", "Press again to remove") + yfield("sailsWord", "Sails next") + yfield("activeWord", "Active")
     + yfield("jadeWord", "Jade") + yfield("rubyWord", "Ruby") + yfield("goldWord", "Gold")
     + yfield("artifactLockedWord", "Artifact (locked)")
     + yfield("elementNote", "The element picks the seat's AI: one per vessel per element.")
@@ -339,31 +345,71 @@ def squads_page(root, veiled=VEILED):
     return page
 
 
-# The PILOTS tab, Round 2 design A (Shombith picked it 2026-11-29; section 248): "the scene is the screen". The PDA is
-# gone ("For pilots I do not want this PDA thing anymore"); ArkCrewScreen builds the screen at runtime over the page with
-# the Voyage window's kit: the pilot's own scene full screen, their facts (heritage, faction and class, sight, squad, a
-# morale stub), the crew as cards along the foot, their lore, and Give to a seat through the seat rules (VoyageSeats).
+# The PILOTS tab, Frogma Rev 161 C, the line-up (Shombith picked it 2026-12-02; section 256), over section 248's "the
+# scene is the screen": ArkCrewScreen builds the screen at runtime over the page with the Voyage window's kit: the shown
+# pilot's scene full screen and dimmed, the crew in a row of portraits with the shown one big in the middle, under them
+# name / faction / class, sight, squad and morale, then Give to a seat (VoyageSeats) and Full profile, which holds the
+# lore (no lore button or panel: "profile already shows that").
 SCENE_CATALOG = K.meta_guid("Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset")     # author_pilot_scene_assets.py
 PILOT_LINES = (
-    ("nameTemplate", "{name}"), ("heritageCaption", "Heritage"), ("heritageTemplate", "{species}"),
-    ("factionCaption", "Faction"), ("factionTemplate", "{faction}"), ("classCaption", "Class"),
-    ("classTemplate", "{class}"), ("sightCaption", "Sight"), ("sightTemplate", "Sees {brief}"),
-    ("squadCaption", "Squad"), ("squadTemplate", "{squad} / {seat} / {vessel}"), ("noSquadLine", "Not in a squad"),
-    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"), ("readLoreWord", "Read lore"),
-    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("giveCaption", "Give to a seat in {squad}"),
-    ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"), ("cannotFlyNote", "Cannot fly the {vessel}"),
-    ("notYoursNote", "Only {owner} changes this seat"), ("noSquadToGive", "Make a squad on the Squads tab first."),
-    ("cancelWord", "Cancel"), ("backWord", "< Crew"), ("loreCaption", "Lore"),
-    ("noLoreLine", "Their story is not written yet."), ("pageTemplate", "{page} / {pages}"),
+    ("identityTemplate", "{name}  ·  {faction}  ·  {class}"), ("sightTemplate", "Sees {brief}."),
+    ("squadCaption", "Squad"), ("squadTemplate", "{squad}  ·  {seat}  ·  {vessel}"), ("noSquadLine", "Not in a squad"),
+    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"), ("moraleTemplate", "{band}"),
+    ("leavingMark", "Thinking of leaving"), ("leavingCountTemplate", "{count} thinking of leaving"),
+    ("requestsCountTemplate", "{count} asking for a bunk"), ("crewMoraleWord", "Crew morale"),
+    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("previousWord", "<"), ("nextWord", ">"),
+    ("giveCaption", "Give to a seat in {squad}"), ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"),
+    ("cannotFlyNote", "Cannot fly the {vessel}"), ("notYoursNote", "Only {owner} changes this seat"),
+    ("noSquadToGive", "Make a squad on the Squads tab first."), ("cancelWord", "Cancel"),
     ("emptyLine", "No pilots yet."), ("ownerFallback", "the squad's owner"))
 # The tokens each line may name: what ArkCrewScreen fills there (its Fill helper, or the line's own TemplateText.Fill).
 PERSON_TOKENS = ("name", "given", "family", "species", "faction", "homeworld", "class", "brief", "sight")
-PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("nameTemplate", "heritageTemplate", "factionTemplate", "classTemplate",
-                                                 "sightTemplate")},
+PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("identityTemplate", "sightTemplate")},
                     squadTemplate=("squad", "seat", "vessel"), giveCaption=("squad",),
                     giveSeatTemplate=("seat", "vessel", "pilot"), cannotFlyNote=("vessel",), notYoursNote=("owner",),
-                    pageTemplate=("page", "pages"))
+                    moraleTemplate=("band", "morale"), leavingCountTemplate=("count",), requestsCountTemplate=("count",))
 PILOT_WORDS = "".join(yfield(field, words) for field, words in PILOT_LINES)
+
+
+# Crew morale (Shombith 2026-11-29, sections 248 and 251): the Pilots tab shows each pilot's own morale and a Crew morale
+# button opens the morale page (CrewMoraleScreen, Frogma Rev 154 A) in the tab's room. Every word of that page is a field.
+MORALE_ROOM = (A.ORB_CLEARANCE, 168, 1720, 872)
+MORALE_WORDS = (
+    ("kicker", "Pilots  ·  Bunks {crew} of {bunks}"), ("heading", "Crew morale"),
+    ("tabCrew", "Crew  {count}"), ("tabRequests", "Requests  {count}"), ("tabFormer", "Former crew  {count}"),
+    ("prevTabKey", "LB"), ("nextTabKey", "RB"),
+    ("crewHint", "Lowest morale first  ·  a new pilot needs a free bunk"),
+    ("requestsEmpty", "Nobody is asking for a bunk."), ("formerEmpty", "Nobody has left the Ark."),
+    ("backKey", "B"), ("back", "Back"), ("profileKey", "A"), ("profile", "Full profile"),
+    ("restKey", "X"), ("rest", "Rest next voyage"), ("restCancel", "Resting: cancel"),
+    ("letGoKey", "Y"), ("letGo", "Let go"), ("letGoConfirm", "Press again"),
+    ("welcome", "Welcome aboard"), ("turnAway", "Turn away"),
+    ("tagLeaving", "Thinking of leaving"), ("tagNew", "New"), ("tagResting", "Resting"), ("tagCaptain", "Captain"),
+    ("cardLine", "{callsign}  ·  {drive}  ·  {temper}"), ("moraleOf", "{morale} of 10"),
+    ("pilotTag", "{callsign}  ·  {house}"), ("driveLabel", "Drive  ·  {drive}"), ("temperLabel", "Temper  ·  {temper}"),
+    ("leavingNote", "{name} is thinking of leaving. One more reluctant voyage and they go when you dock. "
+                    "A voyage on the bench or a keen job brings them back."),
+    ("historyLabel", "Last voyages"), ("historyLine", "{voyage}  ·  {why}"), ("reasonJoin", ", "),
+    ("requestImpressed", "Impressed by {from}"), ("requestDefector", "Left {from}"),
+    ("requestStarts", "Starts {band} {morale}"), ("requestWaits", "Waits {count} more voyages"),
+    ("noBunk", "No free bunk"), ("formerLeft", "Left after {voyage}"), ("formerLetGo", "Let go after {voyage}"),
+    ("formerLeftAtDock", "Left at the dock"), ("formerLetGoAtDock", "Let go at the dock"),
+)
+MORALE_LISTS = (
+    ("bandNames", ("", "Restless", "Uneasy", "Content", "Devoted")),
+    ("driveNames", ("", "Glory", "Plunder", "Duty", "Wanderlust", "Kinship", "Vendetta")),
+    ("driveLines", ("", "Wants hard fights won. Glad of a win at difficulty 7 and up.", "Wants a haul. Glad of a won Salvage or Heist.",
+                    "Wants the Ark and its people safe. Glad of a won Escort or Hold.",
+                    "Wants somewhere new. Glad of a win where the last voyage did not go.",
+                    "Wants to fly with their people. Glad of a win beside their own faction.",
+                    "Wants a rival beaten. Glad of a won Bounty.")),
+    ("temperNames", ("", "Steadfast", "Fickle", "Cautious", "Proud", "Hothead", "Easygoing")),
+    ("temperLines", ("", "Every loss is halved.", "Every gain and loss is doubled.", "A voyage that is not won costs 1 more.",
+                     "Two voyages on the bench in a row cost 1.", "A voyage of difficulty 1 to 3 costs 1.",
+                     "Rests on the bench every voyage.")),
+    ("reasonWords", ("keen", "reluctant", "won", "failed", "the Ark fell", "got what they wanted", "rested on the bench",
+                     "on the bench twice in a row", "too easy", "shaken", "came aboard")),
+)
 
 
 def pilot_tokens_filled():
@@ -382,7 +428,13 @@ def pilots_page(root, veiled=VEILED):
                     f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
                     f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
                     f"  font: {ref(ctx.c('Tabs/Pilots/Label', 'tmp'))}\n"
-                    "  screenSwitcher: {fileID: 0}\n  stubMorale: 0.6\n" + PILOT_WORDS)
+                    "  screenSwitcher: {fileID: 0}\n  sceneDim: 0.78\n  stubMorale: 0.6\n"
+                    f"  morale: {ref(ctx.c('Pilots/CrewMorale', 'screen'))}\n" + PILOT_WORDS)
+    # The Crew morale page's room: empty until the button opens the page.
+    room = page.child(N("Pilots/CrewMorale", "CrewMorale", TL(*MORALE_ROOM)))
+    room.add("screen", 114, lambda ctx, go: mono(
+        go, S["morale"], f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
+        + "".join(yfield(f, w) for f, w in MORALE_WORDS) + "".join(ylist(f, w) for f, w in MORALE_LISTS)))
     page.add("logic", 114, body)
     return page
 
@@ -1355,12 +1407,12 @@ def self_test(files):
         ("the Pilots tab reading no scene catalog", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {SCENE_CATALOG}", f"guid: {PILOT_CATALOG}")))),
         ("a pilot line naming a token the screen does not fill", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad} / {seat} / {vessel}"),
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad}  ·  {seat}  ·  {vessel}"),
                                                              yfield("squadTemplate", "{squad} / {relic}")))),
          "which the screen does not fill there"),
         ("a pilot line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("readLoreWord", "Read lore"),
-                                                             yfield("readLoreWord", "Story")))),
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("giveWord", "Give to a seat"),
+                                                             yfield("giveWord", "Seat them")))),
          "is not the authored line"),
         ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),

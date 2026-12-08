@@ -127,6 +127,7 @@ namespace CosmicShore.Gameplay
             _nextTallySend = Time.unscaledTime + TallySendSeconds;
             var course = Course(VoyageCourseKind.Tally);
             course.Tally = _raid.Snapshot();
+            SendRaceCrews(course);
             VoyageCourseLink.Send(course);
         }
 
@@ -204,6 +205,7 @@ namespace CosmicShore.Gameplay
         {
             if (!_active || !_following || course == null || course.LegSerial != _legSerial) return;
             _raid.Replace(course.Tally);
+            TakeRaceCrews(course);
             CheckGoalToast();
         }
 

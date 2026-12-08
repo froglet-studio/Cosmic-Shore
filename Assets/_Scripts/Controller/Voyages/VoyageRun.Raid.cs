@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The run's banked crystals reach its goal: the Ark stops anchoring, and the pause window offers to
         /// complete the run here (Shombith, 2026-11-16).</summary>
-        bool GoalMet => Raiding && _state.Current.Goal > 0f && _raid.Total >= Mathf.CeilToInt(_state.Current.Goal);
+        bool GoalMet => Raiding && !IsArkRace(_state.Current) && _state.Current.Goal > 0f && _raid.Total >= Mathf.CeilToInt(_state.Current.Goal);
 
         /// <summary>The pause window's "Complete and set sail": the host, with the goal met, sailing a leg it has not
         /// finished.</summary>
@@ -63,7 +63,7 @@ namespace CosmicShore.Gameplay
         bool CrystalsAtRisk => !_def || _def.RaidCrystalsAtRisk;
 
         /// <summary>True while the job under way counts its work from the moment the Ark set sail.</summary>
-        bool Raiding => _state?.Current is { CountsUnderway: true };
+        bool Raiding => _state?.Current is { CountsUnderway: true } || IsArkRace(_state?.Current);
 
         // ── The leg ─────────────────────────────────────────────────────────
 
@@ -89,7 +89,7 @@ namespace CosmicShore.Gameplay
             if (!string.IsNullOrEmpty(job?.PilotId)) _runPilotId = job.PilotId;   // the way home keeps the run's pilot
             _voyageRaid.Absorb(_raid);
             _raid.Clear();
-            HookRaid(job is { CountsUnderway: true });
+            HookRaid(job is { CountsUnderway: true } || IsArkRace(job));
         }
 
         /// <summary>The corridor stood a cell: which of the leg's cells it is.</summary>
@@ -119,6 +119,8 @@ namespace CosmicShore.Gameplay
         /// <summary>A crystal came to someone: it counts when a seat of this squad took it, while the run is on.</summary>
         void OnRaidCrystal(string playerName, Element element)
         {
+            // The other Arks' crews carry theirs to their own Ark (the Ark Race), never the squad's.
+            if (_active && RaceCrewCrystal(playerName, element)) return;
             if (!_active || !Raiding || _fallen || !IsSquadSeat(playerName)) return;
             NoteSeatVessel(playerName);
             // Carried until banked at the Ark (P6), or counted at once when the settings turn that off.
@@ -159,7 +161,7 @@ namespace CosmicShore.Gameplay
         void CheckGoalToast()
         {
             var job = _state?.Current;
-            if (job == null || _goalToastShown || _raid.Total < job.Goal) return;
+            if (job == null || _goalToastShown || _raid.Total < job.Goal || IsArkRace(job)) return;
             _goalToastShown = true;
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Good, TemplateText.Fill(Lines.ToastGoalReached, "goal", Mathf.CeilToInt(job.Goal).ToString()),
                 _following ? string.Empty : Lines.ToastGoalReachedSub);
@@ -167,12 +169,18 @@ namespace CosmicShore.Gameplay
 
         // ── Complete and set sail (Shombith, 2026-11-16) ────────────────────
 
-        public string PauseActionLabel => CanComplete ? Lines.PauseCompleteAndSail : string.Empty;
+        public string PauseActionLabel => IsArkRace(_state?.Current) ? ArkRacePauseLabel
+            : CanComplete ? Lines.PauseCompleteAndSail : string.Empty;
 
         /// <summary>The run ends where the Ark is: it holds there and the scoreboard asks what next (Venture further, or
         /// Finish and sail home).</summary>
         public void OnPauseAction()
         {
+            if (IsArkRace(_state?.Current))
+            {
+                OnArkRacePause();
+                return;
+            }
             if (CanComplete) _sea.EndRouteHere();
         }
 
@@ -195,6 +203,7 @@ namespace CosmicShore.Gameplay
             }
             if (Time.time < _nextLeak) return;
             _nextLeak = Time.time + _def.RaidHullLeakSeconds;
+            if (IsArkRace(_state.Current)) return;   // the race's hull line is its out line, not a leak
             var lost = Raiding ? _raid.Leak() : Element.None;
             if (lost != Element.None) _tallyDirty = true;
             else lost = _state.LeakOwed();
@@ -251,7 +260,7 @@ namespace CosmicShore.Gameplay
         void OnRaidAnchored(float seconds)
         {
             _anchorWarned = false;
-            if (!_active) return;
+            if (!_active || IsArkRace(_state?.Current)) return;   // the race says its own stops
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event, Lines.ToastAnchored,
                 TemplateText.Fill(Lines.ToastAnchoredSub, "seconds", Mathf.CeilToInt(seconds).ToString()));
         }
@@ -259,6 +268,11 @@ namespace CosmicShore.Gameplay
         void OnRaidWeighed()
         {
             _anchorWarned = false;
+            if (IsArkRace(_state?.Current))
+            {
+                OnArkRaceWeighed();
+                return;
+            }
             if (!_active || !Raiding) return;
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event, Lines.ToastWeighed);
         }
@@ -308,7 +322,8 @@ namespace CosmicShore.Gameplay
                 string goal = Mathf.CeilToInt(job?.Goal ?? 0f).ToString(), done = _raid.Total.ToString();
                 VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Good,
                     TemplateText.Fill(Lines.ToastBanked, "count", n.ToString(), "done", done, "goal", goal),
-                    TemplateText.Fill(Lines.ToastBankedSub, "count", n.ToString(), "done", done, "goal", goal));
+                    IsArkRace(job) ? string.Empty   // the race has no goal: the hold's count is on the objective box
+                        : TemplateText.Fill(Lines.ToastBankedSub, "count", n.ToString(), "done", done, "goal", goal));
             }
             CheckGoalToast();
         }
@@ -457,6 +472,11 @@ namespace CosmicShore.Gameplay
             objective.HostileCells = new bool[Mathf.Max(0, objective.Cells)];
             for (int i = 0; i < objective.HostileCells.Length; i++) objective.HostileCells[i] = LegHostile(i);
             objective.TakeArk(Status);
+            if (IsArkRace(job))
+            {
+                FillArkRaceObjective(job, ref objective);
+                return true;
+            }
             if (IsCoreHold(job))
             {
                 FillCoreObjective(job, ref objective);

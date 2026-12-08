@@ -73,8 +73,12 @@ def main():
 
     results = []
     for k, r in rows.items():
-        identical = r["tier"] if r["px8"] == 0 else f"{r['px8']} px, at most {r.get('levels')} level"
-        results.append(dict(api=API_NAMES.get(k, k), a=r["a"], b=r["b"], ratio=r["ratio"],
+        if "px8" in r:
+            identical = r["tier"] if r["px8"] == 0 else f"{r['px8']} px, at most {r.get('levels')} level"
+        else:   # a scene candidate: one screenshot per state, compared pixel for pixel
+            identical = "bit-identical" if r.get("screen", 1) == 0 else f"{r['screen']} px differ"
+        ratio = r.get("ratio", round(r["a"] / r["b"], 3) if r.get("b") else 0)
+        results.append(dict(api=API_NAMES.get(k, k), a=r["a"], b=r["b"], ratio=ratio,
                             won=f"{round(100 * r['share'])} %", diff8=identical))
     spec = cand.get("spec", {})
     fill = {
@@ -85,6 +89,9 @@ def main():
         "FRAME_NOTE": html.escape(so.get("frameNote", "")),
         "WHAT_CHANGED": html.escape(so["whatChanged"]),
         "MEASUREMENT_NOTE": html.escape(
+            f"Milliseconds are GPU time per frame in the real scene, timed in interleaved A/B blocks of frames. Controls: a "
+            f"deliberately wrong version was caught by the pixel comparison. Verdict: {verdict['verdict']}."
+            if cand.get("kind") == "scene" else
             f"Milliseconds are per batch of {spec.get('drawsPerBatch', '?')} draws at {spec.get('width', '?')} x {spec.get('height', '?')}, "
             f"timed in interleaved A/B pairs. Controls: an unchanged copy read about 1.00x, and a deliberately wrong version "
             f"was caught by the pixel comparison. Verdict: {verdict['verdict']}."),

@@ -12,6 +12,7 @@ import time
 import unittest
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -558,6 +559,147 @@ class EveryKeyIsAdmin(unittest.TestCase):
             shutil.rmtree(work)
 
 
+TUMULT_SCHEMA = json.dumps({"events": {"session_started": {}, "mission_ended": {}, "signed_in": {}}}).encode()
+TUMULT_KEY = b"fa_in_public_tumult_test\n"
+
+
+def tumult_repo(files):
+    """A stand-in for raw.githubusercontent.com: Tumult's two files, or an error for a path it does not hold."""
+    def fetch(url):
+        for path, body in files.items():
+            if url.endswith(path):
+                if isinstance(body, Exception):
+                    raise body
+                return body
+        raise OSError("404 " + url)
+    return fetch
+
+
+class TwoGames(unittest.TestCase):
+    """One server keeps Cosmic Shore and Tumult apart (Shombith, 2026-12-03): a batch goes to the game whose key it
+    carries, a read names its game, and each game has its own store, event list and key."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        config = dict(A.DEFAULTS, data_dir=self.dir, ingest_keys=["in-key"], read_keys={"ian": "read-key"},
+                      admin_keys={"admin": "admin-key"}, extra_events=["client_exception"])
+        self.app = A.App(config)
+        self.fetch = tumult_repo({"EVENT_SCHEMA.json": TUMULT_SCHEMA, "ingest_key.public": TUMULT_KEY})
+        self.app.add_games(self.fetch)
+        self.tumult = self.app.games["tumult"]
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), A.make_handler(self.app))
+        self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        for app in self.app.games.values():
+            app.store.db.close()
+        shutil.rmtree(self.dir)
+
+    def call(self, *args, **kwargs):
+        return Http.call(self, *args, **kwargs)
+
+    def tumult_event(self, event, player, ms):
+        return {"event": event, "timestamp": iso(ms),
+                "properties": {"distinct_id": player, "session_id": "v1", "app_version": "2.148.3", "platform": "web",
+                               "build_kind": "release", "schema_version": 1}}
+
+    def test_the_files_come_from_tumults_repository_on_its_bleeding_edge(self):
+        asked = []
+        fetch = self.fetch
+        changed, error = A.refresh_game_files(A.GAMES["tumult"], os.path.join(self.dir, "x"),
+                                              lambda url: asked.append(url) or fetch(url))
+        self.assertEqual((changed, error), (True, None))
+        self.assertEqual(asked, ["https://raw.githubusercontent.com/froglet-studio/TumultTTG/bleeding-edge/docs/analytics/EVENT_SCHEMA.json",
+                                 "https://raw.githubusercontent.com/froglet-studio/TumultTTG/bleeding-edge/docs/analytics/ingest_key.public"])
+        self.assertEqual(A.refresh_game_files(A.GAMES["tumult"], os.path.join(self.dir, "x"), fetch), (False, None))
+
+    def test_a_bad_schema_keeps_the_files_there_were(self):
+        folder = self.tumult.game_dir
+        bad = tumult_repo({"EVENT_SCHEMA.json": b'{"events": {}}', "ingest_key.public": TUMULT_KEY})
+        changed, error = A.refresh_game_files(A.GAMES["tumult"], folder, bad)
+        self.assertFalse(changed)
+        self.assertIn("no events", error)
+        with open(os.path.join(folder, "EVENT_SCHEMA.json"), "rb") as handle:
+            self.assertEqual(handle.read(), TUMULT_SCHEMA)
+
+    def test_a_batch_goes_to_the_game_whose_key_it_carries(self):
+        status, out, _ = self.call("POST", "/batch/", {"api_key": "fa_in_public_tumult_test",
+                                                       "batch": [self.tumult_event("session_started", "t_1", T0)]})
+        self.assertEqual((status, out["accepted"]), (200, 1))
+        status, out, _ = self.call("POST", "/batch/", {"api_key": "in-key", "batch": [started("p1", "m1", T0)]})
+        self.assertEqual((status, out["accepted"]), (200, 1))
+        count = lambda app: app.store.db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        self.assertEqual((count(self.app), count(self.tumult)), (1, 1))
+        # a Cosmic Shore event under Tumult's key is not in Tumult's list: it never lands in either store
+        status, out, _ = self.call("POST", "/batch/", {"api_key": "fa_in_public_tumult_test", "batch": [started("p2", "m2", T0)]})
+        self.assertEqual((out["accepted"], out["rejected"]), (0, 1))
+        self.assertEqual((count(self.app), count(self.tumult)), (1, 1))
+
+    def test_tumults_page_may_send_and_never_read(self):
+        status, _, headers = self.call("POST", "/batch/", {"api_key": "fa_in_public_tumult_test", "batch": []},
+                                       origin="https://tumult.froglet.games")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://tumult.froglet.games")
+        _, _, read = self.call("GET", "/v1/overview?game=tumult", key="read-key", origin="https://tumult.froglet.games")
+        self.assertIsNone(read.get("Access-Control-Allow-Origin"))
+
+    def test_a_read_names_its_game_and_the_same_key_opens_both(self):
+        self.call("POST", "/batch/", {"api_key": "fa_in_public_tumult_test", "batch": [
+            self.tumult_event("session_started", "t_1", T0), self.tumult_event("session_started", "t_2", T0)]})
+        self.call("POST", "/batch/", {"api_key": "in-key", "batch": [started("p1", "m1", T0)]})
+        self.app.rebuild()
+        self.tumult.rebuild()
+        me = self.call("GET", "/v1/me", key="read-key")[1]
+        self.assertEqual(me["games"], [{"id": "cosmic-shore", "name": "Cosmic Shore", "ready": True},
+                                       {"id": "tumult", "name": "Tumult", "ready": True}])
+        cs = self.call("GET", "/v1/overview?build=release&days=7", key="read-key")[1]
+        tu = self.call("GET", "/v1/overview?build=release&days=7&game=tumult", key="read-key")[1]
+        self.assertEqual(cs["tiles"]["matches"], 1)
+        self.assertEqual(tu["tiles"]["matches"], 0)
+        self.assertNotEqual(cs["tiles"], tu["tiles"])
+        self.assertEqual(self.call("GET", "/v1/health?game=tumult", key="read-key")[0], 200)
+        self.assertEqual(self.call("GET", "/v1/signins?game=tumult", key="read-key")[0], 200)
+        self.assertEqual(self.call("GET", "/v1/eras?game=tumult", key="read-key")[0], 200)
+        self.assertEqual(self.call("GET", "/v1/eras?game=tumult", key="read-key")[1]["eras"], [])   # no launch plan
+        self.assertTrue(self.call("GET", "/v1/eras", key="read-key")[1]["eras"])
+        self.assertEqual(self.call("GET", "/v1/overview?game=nope", key="read-key")[0], 400)
+        self.assertEqual(self.call("GET", "/v1/overview?game=tumult")[0], 401)
+
+    def test_a_game_whose_files_cannot_be_had_waits_and_says_why(self):
+        work = tempfile.mkdtemp()
+        try:
+            app = A.App(dict(A.DEFAULTS, data_dir=work))
+            app.add_games(tumult_repo({}))
+            self.assertNotIn("tumult", app.games)
+            self.assertIn("404", app.games_waiting["tumult"])
+            self.assertEqual(app.game_list()[1], {"id": "tumult", "name": "Tumult", "ready": False})
+            app.add_games(self.fetch)            # the nightly tries again
+            self.assertIn("tumult", app.games)
+            for game in app.games.values():
+                game.store.db.close()
+        finally:
+            shutil.rmtree(work)
+
+    def test_games_off_keeps_cosmic_shore_only(self):
+        work = tempfile.mkdtemp()
+        try:
+            app = A.App(dict(A.DEFAULTS, data_dir=work, games=[]))
+            app.add_games(self.fetch)
+            self.assertEqual(list(app.games), ["cosmic-shore"])
+            self.assertEqual([g["id"] for g in app.game_list()], ["cosmic-shore"])
+            app.store.db.close()
+        finally:
+            shutil.rmtree(work)
+
+    def test_a_new_tumult_event_applies_on_the_nightly_refresh(self):
+        grown = json.dumps({"events": {"session_started": {}, "mission_ended": {}, "signed_in": {}, "pilot_saved": {}}}).encode()
+        self.tumult.refresh_own_files(tumult_repo({"EVENT_SCHEMA.json": grown, "ingest_key.public": TUMULT_KEY}))
+        self.assertIn("pilot_saved", self.tumult.store.allowed_events)
+        self.assertIsNone(self.app.refresh_own_files(self.fetch))   # Cosmic Shore's list is in this repository
+
 class Http(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -624,8 +766,11 @@ class Http(unittest.TestCase):
         for name in ("/console.js", "/console.css"):
             with urllib.request.urlopen(self.base + name) as response:
                 self.assertEqual(response.status, 200)
-        self.assertEqual(self.call("GET", "/v1/me", key="read-key")[1], {"name": "ian", "admin": False, "profiles": False})
-        self.assertEqual(self.call("GET", "/v1/me", key="admin-key")[1], {"name": "admin", "admin": True, "profiles": True})
+        me = self.call("GET", "/v1/me", key="read-key")[1]
+        self.assertEqual({k: me[k] for k in ("name", "admin", "profiles")}, {"name": "ian", "admin": False, "profiles": False})
+        self.assertEqual(me["games"][0], {"id": "cosmic-shore", "name": "Cosmic Shore", "ready": True})
+        me = self.call("GET", "/v1/me", key="admin-key")[1]
+        self.assertEqual({k: me[k] for k in ("name", "admin", "profiles")}, {"name": "admin", "admin": True, "profiles": True})
         self.assertEqual(self.call("GET", "/../analytics_server.py")[0], 401)
 
     def test_profiles_need_a_profile_readers_key(self):
@@ -704,13 +849,15 @@ class Rev65Store(StoreCase):
         self.assertEqual(sum(w["events"] for w in page["weekly"]), 4 + counts["testing"][0])
 
     def test_the_defaults_are_made_once_and_an_empty_list_stays_empty(self):
-        self.store.ingest([started("h1", "o1", S.now_ms() - 20 * DAY)], trusted=True, max_age_days=365)
+        # a fixed day before the PostHog era ends (2026-11-05): "20 days ago" passed that end on 2026-11-25
+        first = int(datetime(2026, 10, 20, 12, tzinfo=timezone.utc).timestamp() * 1000)
+        self.store.ingest([started("h1", "o1", first)], trusted=True, max_age_days=365)
         self.store.db.execute("DELETE FROM store_meta")
         self.store.db.commit()
         again = S.Store(self.dir, A.schema_events(A.REPO_SCHEMA))
         eras = {e["id"]: e for e in again.eras()}
         self.assertEqual(list(eras), ["posthog", "pre_beta", "closed_beta", "steam"])
-        self.assertEqual(eras["posthog"]["from"], day(S.now_ms() - 20 * DAY))   # the first imported day
+        self.assertEqual(eras["posthog"]["from"], "2026-10-20")   # the first imported day
         self.assertEqual((eras["closed_beta"]["kind"], eras["steam"]["colour"]), ("planned", "ruby"))
         self.assertEqual(again.milestones()[0]["name"], "Server live, PostHog off")
         again.set_eras([], None, "admin")
@@ -1692,6 +1839,46 @@ class Errors(R67Case):
         self.assertIsNone(listed[("match_abandoned", None)]["last_received_ms"])
 
 
+class SignIns(R67Case):
+    """The Sign-ins page (Shombith, 2026-12-02): signed_in by identity provider, account type, device and country, the
+    guest / username split, and every player of the range by device and country; counts only."""
+
+    def test_sign_ins_split_by_provider_account_device_and_country(self):
+        self.store.ingest([
+            ev("signed_in", "zq-g1", T0, provider="anonymous", account_type="guest", how="launch", device="iphone"),
+            ev("signed_in", "zq-g1", T0 + 60_000, provider="anonymous", account_type="guest", how="launch", device="iphone"),
+            ev("signed_in", "zq-u1", T0, provider="username", account_type="username", how="switch", device="windows"),
+            ev("session_started", "zq-old", T0, session_id="s", launch_kind="cold", device="android_phone"),
+        ], country="SE")
+        self.store.ingest([ev("signed_in", "web_abc", T0, provider="none", account_type="browser", how="launch",
+                              device="web_desktop", platform="WebGLPlayer")], country="US")
+        self.store.rebuild_aggregates()
+        page = V.signins(self.store.agg_path, "all", 30)
+        t = page["tiles"]
+        self.assertEqual((t["sign_ins"], t["players_signed_in"], t["players"]), (4, 3, 4))
+        self.assertEqual((t["guest_pct"], t["account_pct"]), (50.0, 50.0))
+        split = {r["key"]: r["players"] for r in page["account_split"]}
+        self.assertEqual(split, {"guest": 1, "username": 1, "browser": 1, "not_recorded": 1})
+        providers = {r["key"]: (r["sign_ins"], r["players"]) for r in page["by_provider"]}
+        self.assertEqual(providers, {"anonymous": (2, 1), "username": (1, 1), "none": (1, 1)})
+        self.assertEqual({r["key"]: r["sign_ins"] for r in page["by_country"]}, {"SE": 3, "US": 1})
+        self.assertEqual({r["key"]: r["sign_ins"] for r in page["by_device"]},
+                         {"iphone": 2, "windows": 1, "web_desktop": 1})
+        self.assertEqual({r["key"]: r["players"] for r in page["players_by_device"]}["android_phone"], 1)
+        self.assertEqual(sum(sum(v for k, v in d.items() if k != "day") for d in page["per_day"]), 4)
+        self.assertNotIn("zq-", self.dump())
+        self.assertNotIn("web_abc", self.dump())
+
+    def test_web_builds_and_the_device_filter_reach_the_page(self):
+        self.store.ingest([ev("signed_in", "web_x", T0, provider="none", account_type="browser", how="launch",
+                              device="web_mobile", platform="WebGLPlayer")])
+        self.store.rebuild_aggregates()
+        page = V.signins(self.store.agg_path, "web", 30, device="web")
+        self.assertEqual(page["tiles"]["sign_ins"], 1)
+        self.assertEqual(V.signins(self.store.agg_path, "release", 30)["tiles"]["sign_ins"], 0)
+        self.assertEqual(V.signins(self.store.agg_path, "web", 30, device="ios")["tiles"]["sign_ins"], 0)
+
+
 class Backups(R67Case):
     def test_a_backup_is_a_snapshot_of_both_databases_and_restores(self):
         import tarfile
@@ -1886,7 +2073,7 @@ class R67Http(unittest.TestCase):
         self.app.rebuild()
 
     def test_the_new_pages_answer_readers_and_refuse_bad_input(self):
-        for path in ("/v1/sessions", "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors"):
+        for path in ("/v1/sessions", "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/signins"):
             status, page, _ = self.call("GET", path + "?days=7", key="read-key")
             self.assertEqual(status, 200, path)
             self.assertNotIn("zq-player-7", json.dumps(page), path)
@@ -2178,7 +2365,7 @@ class DeviceHttp(unittest.TestCase):
     def test_every_read_route_takes_device_and_build_all_and_refuses_bad_values(self):
         routes = ("/v1/overview", "/v1/retention", "/v1/matches", "/v1/health", "/v1/audience", "/v1/ftue",
                   "/v1/economy", "/v1/social", "/v1/cohorts", "/v1/playtypes", "/v1/freestyle", "/v1/sessions",
-                  "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/people", "/v1/eras",
+                  "/v1/balance", "/v1/quits", "/v1/invites", "/v1/errors", "/v1/signins", "/v1/people", "/v1/eras",
                   "/v1/series?measure=players&by=device&over=week",
                   "/v1/series?measure=matches&by=os&over=none", "/v1/dashboards/tile?source=builtin:new_players")
         for path in routes:
@@ -2222,7 +2409,7 @@ class DeviceHttp(unittest.TestCase):
         _, _, headers = self.call("GET", "/v1/overview?days=7", key="read-key", origin="https://dash.example")
         self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://dash.example")
         self.assertIn("ingest_origins", A.LIVE_FIELDS)
-        self.assertEqual(A.DEFAULTS["ingest_origins"], ["https://play.froglet.games", "https://www.froglet.games"])
+        self.assertEqual(A.DEFAULTS["ingest_origins"], ["https://play.froglet.games", "https://www.froglet.games", "https://froglet.games"])
 
 
 if __name__ == "__main__":
