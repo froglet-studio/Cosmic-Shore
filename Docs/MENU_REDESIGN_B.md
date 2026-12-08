@@ -11643,7 +11643,7 @@ four cells in a row, three routes per leg with their hoops, the side cells, ever
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
 
-## 264. Rev 172 mockups: Friends - the halo and the tree kept, names clear of the lines, the game's own window, the right Join / Invite, a new profile card (2026-12-08, awaiting a pick)
+## 267. Rev 172 mockups: Friends - the halo and the tree kept, names clear of the lines, the game's own window, the right Join / Invite, a new profile card (2026-12-08; A picked and built)
 
 **Asked (Shombith, 2026-12-08):** "Friends System UI - I like the central halo circle feature and the tree connecting all
 players but the text comes below the lines and also with the blue bg it does not match the theme of other UIs in the
@@ -11694,3 +11694,14 @@ row's verb first, the other choice under it, Report and Block small at the foot.
 `KitOnlineRow.VisibleParts` (the Compare board's table, a confirm before a Join that leaves your party, Accept on the
 row), `FriendProfilePopup` (the new card) and `FriendProfileHover` (the whole row answers). B and C need a new layout
 for the list; D moves the party into its own column.
+
+**Picked (Shombith, 2026-12-08):** "Lets build A".
+
+**Built (2026-12-08, not run in Unity):** spec `Docs/UI/specs/friends-rev172a.md`. The crown (`ArcadeLobbyList.crownLayout`:
+seats in one row 150 under the host, 124 apart, bonds from the host's rim (56) to each seat's ring (40); the host 84 with
+its name and role beside it), written by `author_menu_arcade.py`; the drawer without the blue wash and the profile card
+leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `author_menu_friends_drawer.py`. Bugs fixed:
+1 (a full party shows Invite, never Join, on a lone pilot), 2 (a sent invite gives way when they leave the menu),
+3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
+4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
+and Spectate's greyed state needs a reason word the board does not give.

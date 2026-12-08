@@ -30243,3 +30243,16 @@ Assembly-CSharp against B:'s references: no error in the changed file (3 errors 
 Data assembly, which lacks the new Undermine enum members). Not run: the EditMode tests, anything in the editor.
 - [ ] On a machine that showed the overflow (a legacy `hangar.upgrade.*` level above 5 on the device): open Menu_Main, open the Arcade grid and the Hangar. No StackOverflowException; the flowers show level 5.
 - [ ] Buy a Hangar upgrade on a fresh profile: the level goes up by one, the arcade card's flower gains a petal, and the level is still there after a restart.
+
+## Friends drawer Rev 172 A: the crown, the right verb per row, the new profile card (2026-12-08, claude/project-thread-y0liks)
+
+Built from Frogma Rev 172 A (spec `Docs/UI/specs/friends-rev172a.md`, `Docs/MENU_REDESIGN_B.md` section 267) through
+`author_menu_arcade.py` and `author_menu_friends_drawer.py` (both `--check` and `--self-test` pass). Verified: refcompile
+player and editor, 0 errors in the changed files. Not run: Unity, the EditMode tests, any render of the drawer.
+- [ ] Open the Friends drawer with a party of 3: the host sits in the halo at the top with name and role beside it, the two members in one row under it, each bond runs from the halo's rim to the seat's ring and no name sits under a line. No blue wash behind the drawer.
+- [ ] Fill your party (4/4): a lone online pilot's row shows Invite (greyed or hidden), never Join.
+- [ ] Invite a pilot, then have them join another party or start a match: the row stops showing Cancel.
+- [ ] Have a pilot invite you: their online row shows Accept; pressing it joins their party.
+- [ ] While hosting a party of 2+, press Join on another pilot's party: a toast asks you to press again; a second press within 4 s joins, after 4 s it asks again.
+- [ ] Hover or press a pilot's name (not only the avatar): the profile card opens; its big button is the row's verb, the other choice under it, Report and Block small at the foot. Gamepad: the card's buttons are reachable in order.
+- [ ] Run PartyTrayTests in the Test Runner: the six Rev 172 A tests pass.
