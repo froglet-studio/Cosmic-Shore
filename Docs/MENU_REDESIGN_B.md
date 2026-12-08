@@ -11548,7 +11548,7 @@ four cells in a row, three routes per leg with their hoops, the side cells, ever
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
 
-## 264. Rev 169 mockups: the reward popup, anywhere in the app shell, four ways (2026-12-08, awaiting a pick)
+## 264. Rev 169 mockups: the reward popup, anywhere in the app shell, four ways (2026-12-08, C picked)
 
 **Asked** (Shombith, 2026-12-08): "Reward System, first up i need a reward system popup UI which can come at anytime in the
 app shell after a game, after a login or certain actions so create variations of this you can ask me questions about the
@@ -11574,3 +11574,23 @@ Every reward is a placeholder emblem, one per rarity (Common, Rare, Epic, Legend
 **Differs from the build:** nothing is built; the game has no general reward popup (`RewardDialogueView` is an FTUE
 panel and is not to be reused). Rarity has no colour token, so every option tells it by pips, rings, emblem detail and the
 size of the reveal; a rarity colour would be a design-feedback question for the style guide.
+
+**Picked (Shombith, 2026-12-08): C.** "Lets do C and show me rewards in frogma for omni crystal reward, pilots or
+artifacts reward with different card variations of common rare epic and legendary with different reveal animations".
+
+### 264.1 Rev 173: reward cards for omni crystals, pilots and artifacts, four rarities, four reveals (2026-12-08, awaiting board approval)
+
+**On the canvas:** the Rewards tab, round "Rev 173 - Reward cards, C picked". Generator
+`Docs/MenuRedesignB/rounds/r173_reward_cards.py <root> 173`; artifact icons uploaded from
+`Assets/_Graphics/Icons/Artifacts/` (Javelin, Hydra, Aftershock, Aegis).
+- **Omni**, **Pilot**, **Artifact**: C's screen dealing one card of each rarity, each kind under a different header
+  (after a game, after sign-in, after a quest). Turn, Turn all, Continue; "Deal again" replays.
+- **Sheet** (1920 x 2160): every card face up, kinds by rarities, each rarity's frame and reveal named.
+- **Notes**.
+
+The rarity ladder climbs the neutral blue ramp (no rarity colour token): Common plain edge; Rare a brighter edge, inner
+line, corner ticks; Epic a light edge, rings behind the art; Legendary the brightest edge, rays, a crest of four pips and
+a second frame. Higher rarity is a taller card. Reveals: Common Flip (0.6 s); Rare Lift and sheen (1.8 s); Epic Charge
+and burst (shake as the edge charges, fast turn, ring burst, edge traced, 2 s); Legendary Rise and crown (the others dim,
+it rises as rays turn in, slow turn, two bursts, the crest lights pip by pip, 3.3 s). Placeholders, not decisions: the
+amounts (1, 3, 5, 10 omni crystals) and which pilot or artifact sits at which rarity.

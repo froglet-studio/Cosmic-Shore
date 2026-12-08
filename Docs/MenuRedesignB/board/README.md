@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-08 from canvas version `1796765711-2f1e` of **Frogma v2**: Rev 51 to Rev 169, 330 boards on 16 tabs. The canvas opens on the tab `rewards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-08 from canvas version `1796767114-2c74` of **Frogma v2**: Rev 51 to Rev 173, 356 boards on 19 tabs. The canvas opens on the tab `rewards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -566,6 +566,14 @@ Copied on 2026-12-08 from canvas version `1796765711-2f1e` of **Frogma v2**: Rev
 
 ### Tab: Rewards  (`rewards`)
 
+#### Rev 173 - Reward cards, C picked: omni crystals, pilots and artifacts at Common, Rare, Epic and Legendary, each with its own reveal
+
+- [`R173Omni.dc.html`](R173Omni.dc.html) - Rev 173 Omni - Omni crystals: four cards, each with its own reveal (after a game) - interactive
+- [`R173Pilot.dc.html`](R173Pilot.dc.html) - Rev 173 Pilot - Pilots: four cards, each with its own reveal (after sign-in) - interactive
+- [`R173Artifact.dc.html`](R173Artifact.dc.html) - Rev 173 Artifact - Artifacts: four cards, each with its own reveal (after a quest) - interactive
+- [`R173Notes.dc.html`](R173Notes.dc.html) - Rev 173 Notes - notes: the rarity ladder, the four reveals, what is a placeholder
+- [`R173Sheet.dc.html`](R173Sheet.dc.html) - Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities
+
 #### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
 
 - [`R169Compare.dc.html`](R169Compare.dc.html) - Rev 169 - one Epic reward in each option, and the four headers
@@ -574,5 +582,41 @@ Copied on 2026-12-08 from canvas version `1796765711-2f1e` of **Frogma v2**: Rev
 - [`R169C.dc.html`](R169C.dc.html) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
 - [`R169D.dc.html`](R169D.dc.html) - Rev 169 D - Band: a toast that waits, then a band across the screen - interactive
 - [`R169Notes.dc.html`](R169Notes.dc.html) - Rev 169 - notes: what each option does, how rarity reads, when it opens
+
+### Tab: Crew Seats  (`crew-seats`)
+
+#### Rev 170 - Crew seats: four of you in one Orca, picked in the lobby, four ways
+
+- `R170Compare.dc.html` (not copied yet) - Rev 170 - the four crew pickers side by side, one shared state
+- `R170A.dc.html` (not copied yet) - Rev 170 A - Crew row on the card (recommended) - interactive
+- `R170B.dc.html` (not copied yet) - Rev 170 B - On the hull - interactive
+- `R170C.dc.html` (not copied yet) - Rev 170 C - Crew rows - interactive
+- `R170D.dc.html` (not copied yet) - Rev 170 D - Join a crew - interactive
+- `R170Notes.dc.html` (not copied yet) - Rev 170 - notes: what was asked, the four, the game-side work
+
+### Tab: Scoreboards  (`scoreboards`)
+
+#### Rev 171 - Scoreboards: the end of a game as a showcase, vessels and pilots on stage, four ways
+
+- `R171AArcade.dc.html` (not copied yet) - Rev 171 A Arcade - Podium stage: the top three on plinths, hulls turning above them, pilots beside (recommended)
+- `R171AArena.dc.html` (not copied yet) - Rev 171 A Arena - Podium stage: each team on its own three steps, best finisher in the middle (recommended)
+- `R171BArcade.dc.html` (not copied yet) - Rev 171 B Arcade - Spotlight: the winner as the hero, every pilot as a ladder card with a turning hull
+- `R171BArena.dc.html` (not copied yet) - Rev 171 B Arena - Spotlight: the winning team's photo with their hulls in formation, every place beside it
+- `R171CArcade.dc.html` (not copied yet) - Rev 171 C Arcade - Trail lanes: each pilot's hull parked along its own trail, the farthest the fastest
+- `R171CArena.dc.html` (not copied yet) - Rev 171 C Arena - Trail lanes: six trails in the team's colour, place by place
+- `R171DArcade.dc.html` (not copied yet) - Rev 171 D Arcade - Pilot cards: one tall card per pilot, the winner forward; press a card to turn it over - interactive
+- `R171DArena.dc.html` (not copied yet) - Rev 171 D Arena - Pilot cards: two fans of three, the team's best finisher forward - interactive
+- `R171Notes.dc.html` (not copied yet) - Rev 171 - notes: what each option shows, what it keeps from the built ladder, the recommendation
+
+### Tab: Friends  (`friends`)
+
+#### Rev 172 - Friends: the halo and the tree kept, names clear of the lines, the game's own window, right Join and Invite, a new profile card
+
+- `R172Compare.dc.html` (not copied yet) - Rev 172 - the seat label against the bond, today and fixed; the one verb each row shows, for every state you and they can be in
+- `R172A.dc.html` (not copied yet) - Rev 172 A - Halo crown: the host in the halo at the top of the drawer, the party hangs under it, names under each seat (recommended) - interactive
+- `R172B.dc.html` (not copied yet) - Rev 172 B - Halo trunk: one tree for everyone, the party on solid branches and online pilots on dashed ones, the profile slides open under its row - interactive
+- `R172C.dc.html` (not copied yet) - Rev 172 C - Orbit: a wider window, the party on the halo's ring and online pilots on an outer orbit, the profile in a fixed side panel - interactive
+- `R172D.dc.html` (not copied yet) - Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive
+- `R172Notes.dc.html` (not copied yet) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 <!-- frogma.py readme: end -->
