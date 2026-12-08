@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Authors the assets of DolphinMassSpace (GameModes 129), an UNRELEASED intensity-1 prototype of the Dolphin's
+Authors the assets of DolphinMassSpace (GameModes 130), an UNRELEASED intensity-1 prototype of the Dolphin's
 Mass-Space game. Design, number sources and merge blockers: Assets/_Scripts/Controller/Arcade/DOLPHINMASSSPACE.md.
 
 It reuses BroodRushController, BroodRushWaveTurnMonitor and the BroodRushScoringRuleSO class unchanged. This script owns
@@ -27,7 +27,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcade_mode_lib as lib  # noqa: E402
 
-MODE_ID = 129
+MODE_ID = 130
 MODE = "DolphinMassSpace"
 TITLE = "Dolphin Mass-Space (prototype)"
 DOLPHIN = lib.VESSEL_CLASS_ID["Dolphin"]

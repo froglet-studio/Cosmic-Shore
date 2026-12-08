@@ -710,6 +710,14 @@ namespace CosmicShore.UI
                     // Rampage's provider: the nearest managed omni crystal, which hatches a predator the wasp rides at
                     // once. The reef's shoals hang in plain sight.
                     return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Gorge");
+                case GameModes.Treeline:
+                    // Rampage's provider: the nearest managed omni crystal (the Squirrel's bursts into a ring of shielded
+                    // blocks, mass on the books). The avenues stand in plain sight.
+                    return CreateProviderComponent<RampageObjectiveProvider>("ObjectiveProvider_Treeline");
+                case GameModes.Undermine:
+                    // Cave-in's answer: the densest standing hostile mass - a rival's warren or the nearest plate still
+                    // up. A soliton formed beside it swallows it; your own mass needs no arrow, you lay it where you fly.
+                    return CreateProviderComponent<HostileMassObjectiveProvider>("ObjectiveProvider_Undermine");
                 case GameModes.Stingherd:
                     // The Bends' provider: the nearest pilot this player may sting. The herd is driven, not flown, so
                     // the question is which rival hull to drive it at.
@@ -1164,10 +1172,15 @@ namespace CosmicShore.UI
                 aiStatsList.Add(stats);
             }
 
+            // An AI is named after its pilot (ServerPlayerVesselInitializerWithAI seats SO_AIProfileList.ForSeat), so
+            // its portrait is that pilot's: the one its pedestal showed on the configure panel. A name the list does
+            // not hold (a template-named or Maelstrom-dealt seat) keeps a drawn portrait.
             var picked = aiProfileList.PickRandom(aiStatsList.Count);
-            for (int i = 0; i < aiStatsList.Count && i < picked.Count; i++)
+            for (int i = 0; i < aiStatsList.Count; i++)
             {
-                _assignedAIProfiles[aiStatsList[i].Name] = picked[i];
+                var own = aiProfileList.FindByName(aiStatsList[i].Name);
+                if (own.HasValue) _assignedAIProfiles[aiStatsList[i].Name] = own.Value;
+                else if (i < picked.Count) _assignedAIProfiles[aiStatsList[i].Name] = picked[i];
             }
         }
 

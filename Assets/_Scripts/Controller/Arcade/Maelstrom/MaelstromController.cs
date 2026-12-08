@@ -66,6 +66,15 @@ namespace CosmicShore.Gameplay
         public bool IsShowingSummary => _stateMachine.Current == MaelstromPhase.Summary;
 
         /// <summary>
+        /// Host: a pilot who LEFT this tournament may come back now (Shombith, 2026-12-08: "if someone accidentally
+        /// leaves they should still have the option to rejoin"). Only in the hub between rounds: a round has no
+        /// seat for someone who was not in it when it started, and a decided tournament has nothing left to play.
+        /// The hub then seats them like anyone else and <see cref="MaelstromCatchUp"/> hands them the standings.
+        /// </summary>
+        public bool TakesBackReturningPilot =>
+            IsActive && _stateMachine.Current == MaelstromPhase.Lobby && !_tournament.IsShuffleComplete;
+
+        /// <summary>
         /// The mode the hub has drawn and is previewing, or null before the draw lands. Read by
         /// the hub's vessel initializer (so pilots warm up in the round's own hull) and by the
         /// preview host. Authoritative on the host; on a client it is the mirror

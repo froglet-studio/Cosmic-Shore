@@ -12,6 +12,9 @@ artifact) from Docs/LoopAtlas/page/atlas.template.html with the model put where 
   python3 Tools/Build/loop_atlas.py report             # drift report: source docs that do not exist, and the rest
   python3 Tools/Build/loop_atlas.py import PAGE.html   # one-off: split a published page's model into YAML
   python3 Tools/Build/loop_atlas.py self-test          # the checks refuse what they must (negative controls)
+  python3 Tools/Build/loop_atlas.py propose-rework Sparrow --changes '{"Mass": {"ability": "Bastion"}}' --by Claude
+                                                       # brainstorm a vessel rework (an ability-matrix edit); then
+                                                       # plan / develop / start / done / drop rw-<id> like a loop
 
 Needs PyYAML and jsonschema (pip install pyyaml jsonschema). Docs/LoopAtlas/README.md explains the files and fields.
 """
@@ -32,6 +35,9 @@ try:
     import jsonschema
 except ImportError:  # pragma: no cover
     sys.exit("loop_atlas.py needs jsonschema: pip install pyyaml jsonschema")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vessel_rework  # noqa: E402  (vessel reworks: Tools/Build/vessel_rework.py)
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "Docs" / "LoopAtlas"
@@ -344,6 +350,7 @@ def validate(model: dict) -> list[str]:
         if m["event"] in events:
             errors.append(f"loop '{n['id']}' measure: event '{m['event']}' already measures '{events[m['event']]}'")
         events[m["event"]] = n["id"]
+    errors.extend(vessel_rework.check(model))
     return errors
 
 
@@ -547,6 +554,8 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         raise AtlasError("say who decided it: --by <person>")
     if re.fullmatch(r"P\d+", target):
         return _move_proposal(verb, target, by, note, branch, why, model_dir, ledger, ref)
+    if target.startswith("rw-"):
+        return _move_rework(verb, target, by, note, branch, why, status, model_dir, ledger, ref)
     path, data, n = _find_loop(target, model_dir)
     entry = {"verb": verb, "target": target, "by": by, "ref": ref}
 
@@ -642,7 +651,32 @@ def _move_proposal(verb, pid, by, note, branch, why, model_dir, ledger, ref=None
     return f"{verb} {pid}: {p['title']} is now {p.get('stage')}"
 
 
-DECISION_STEPS = ("idea", "propose", "plan", "develop", "drop")
+def _move_rework(verb, rid, by, note, branch, why, status, model_dir, ledger, ref=None) -> str:
+    try:
+        path, data, text, msg = vessel_rework.move(verb, rid, by, note=note, branch=branch, why=why, status=status,
+                                                   model_dir=model_dir)
+    except vessel_rework.ReworkError as e:
+        raise AtlasError(str(e)) from e
+    _rewrite(path, data)
+    _log({k: v for k, v in {"verb": verb, "target": rid, "by": by, "text": text, "branch": branch, "why": why,
+                             "ref": ref}.items() if v is not None}, ledger)
+    return msg
+
+
+def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: str = "", ref: str | None = None,
+                   model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
+    """Brainstorm a vessel rework: an edit of its ability matrix, on the Proposed layer (anyone, Claude included)."""
+    try:
+        path, data, r = vessel_rework.propose(vessel, changes, by, title=title, why=why, ref=ref, model_dir=model_dir)
+    except vessel_rework.ReworkError as e:
+        raise AtlasError(str(e)) from e
+    _rewrite(path, data)
+    _log({k: v for k, v in {"verb": "propose", "target": r["id"], "by": by,
+                             "text": f"{vessel} rework: {r['title']}", "ref": ref}.items() if v is not None}, ledger)
+    return f"propose {r['id']} ({vessel}): {r['title']}"
+
+
+DECISION_STEPS = ("idea", "rework", "propose", "plan", "develop", "drop")
 
 
 def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> list[dict]:
@@ -667,7 +701,10 @@ def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: 
                 raise AtlasError("the decision names nobody")
             if step in ("plan", "develop") and by.lower() == "claude":
                 raise AtlasError(f"'{step}' is a person's decision")
-            if step == "idea":
+            if step == "rework":
+                msg = propose_rework(d["vessel"], d.get("changes") or {}, by, title=d.get("name", ""),
+                                     why=d.get("note", ""), ref=did, model_dir=model_dir, ledger=ledger)
+            elif step == "idea":
                 msg = new_item(d["target"], d.get("area", ""), d.get("name", ""), d.get("note", ""), by,
                                src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger)
             else:
@@ -702,6 +739,13 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict]) -> tuple[
 
     def name(pid):
         return names.get(pid or "", "") or ""
+    # vessel reworks proposed on the workbench go in first, so a decision on one in the same run finds it
+    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
+        if rid in done or r.get("step") != "rework":
+            continue
+        out.append({"id": rid, "step": "rework", "target": vessel_rework.new_id(r.get("vessel", ""), rid),
+                    "vessel": r.get("vessel", ""), "changes": r.get("changes") or {}, "name": r.get("name", ""),
+                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
     for did, d in sorted(decs.items(), key=lambda kv: kv[1].get("at", "")):
         if did in done or d.get("step") == "decline":
             continue
@@ -754,17 +798,24 @@ def board_text(model: dict, ledger: list[dict]) -> str:
     items = model["items"]
     building += [(i["id"], area[i["area"]], i["build"]["s"], i["build"]["at"], i["build"].get("branch", ""),
                   i["build"]["what"]) for i in items if "build" in i]
+    reworks = [(name, r) for name in model["fleetOrder"] for r in model["fleet"][name].get("reworks", [])]
+    building += [(r["id"], f"{name} rework", r["build"]["s"], r["build"]["at"], r["build"].get("branch", ""),
+                  f"{r['title']} (work order reworks/{r['id']}.md)") for name, r in reworks if r["stage"] == "building"]
     table("Development: build orders", building, ["Loop or item", "Tier or area", "State", "Since", "Branch", "What to build"])
     planned = [(n["id"], term[n["tier"]], n["plan"]["note"]) for n in nodes
                if n.get("plan", {}).get("s") == "decided" and "build" not in n]
     planned += [(p["id"], "proposal", p["title"]) for p in model["proposals"] if p.get("stage") == "planned"]
     planned += [(i["id"], area[i["area"]], i["plan"]["note"]) for i in items
                 if i.get("plan", {}).get("s") == "decided" and "build" not in i]
+    planned += [(r["id"], f"{name} rework", f"{r['title']}: {r.get('why', '')}") for name, r in reworks
+                if r["stage"] == "planned"]
     table("Planning: decided, not yet building", planned, ["Loop or item", "Tier or area", "The plan"])
     proposed = [(n["id"], term[n["tier"]], n["prop"]["note"]) for n in nodes if "prop" in n]
     proposed += [(p["id"], "proposal", f"{p['title']}: {p['what']}") for p in model["proposals"]
                  if p.get("stage", "proposed") == "proposed"]
     proposed += [(i["id"], area[i["area"]], f"{i['name']}: {i['prop']['note']}") for i in items if "prop" in i]
+    proposed += [(r["id"], f"{name} rework", f"{r['title']}: {r.get('why', '')}") for name, r in reworks
+                 if r["stage"] == "proposed"]
     table("Brainstorm: proposed", proposed, ["Loop or item", "Tier or area", "The proposal"])
     holes = [(n["id"], i, h["q"], h.get("fill", "")) for n in nodes + items for i, h in enumerate(n.get("holes", []))]
     table("Holes: undecided", holes, ["Loop or item", "Hole", "Question", "Proposed fill"])
@@ -894,6 +945,12 @@ def self_test() -> int:
         "gene genome not an element (schema)": lambda m: _first_gene(m).__setitem__("genome", "Omni"),
         "gene search without the style term (schema)": lambda m: m["genes"]["search"].pop("keep"),
         "measure past activation's phases": lambda m: _first_measure(m).__setitem__("first", 99),
+        "rework of an unknown element": lambda m: m["fleet"]["Sparrow"].__setitem__("reworks", [
+            {"id": "rw-x", "title": "x", "stage": "proposed", "by": "x", "at": "x", "changes": {"Gravity": {"ability": "x"}}}]),
+        "rework with an unknown archetype": lambda m: m["fleet"]["Sparrow"].__setitem__("reworks", [
+            {"id": "rw-x", "title": "x", "stage": "proposed", "by": "x", "at": "x", "changes": {"Mass": {"arch": "telepathy"}}}]),
+        "rework stage unknown (schema)": lambda m: m["fleet"]["Sparrow"].__setitem__("reworks", [
+            {"id": "rw-x", "title": "x", "stage": "maybe", "by": "x", "at": "x", "changes": {"Mass": {"ability": "x"}}}]),
         "measure event twice": lambda m: [n for n in m["nodes"] if "measure" in n][1]["measure"].__setitem__(
             "event", _first_measure(m)["event"]),
     }
@@ -998,6 +1055,48 @@ def _lifecycle_test() -> int:
         todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger))
         if sorted((d["id"], d["step"], d["by"]) for d in todo) != [("g1", "drop", "Garrett"), ("g3", "idea", "Sam")]:
             problems.append(f"gather took the wrong moves (a request is not a decision; applied ones skip): {todo}")
+
+        # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Now
+        for coll, did, data in (("requests", "RqW1", {"step": "rework", "vessel": "Sparrow", "name": "Bastion",
+                                                      "note": "walls", "by": "u_s", "at": "2026-12-08T00:00:01",
+                                                      "changes": {"Mass": {"ability": "Bastion", "arch": "hold"}}}),
+                                ("decisions", "RqW2", {"step": "develop", "target": "rw-sparrow-rqw1", "by": "u_g",
+                                                       "at": "2026-12-08T00:00:02"})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger))
+        todo = [t for t in todo if t["id"].startswith("RqW")]
+        if [t["id"] for t in todo] != ["RqW1", "RqW2"]:
+            problems.append(f"gather did not put the rework before the decision on it: {todo}")
+        res = apply_decisions(todo, md, ledger)
+        if not all(r["ok"] for r in res):
+            problems.append(f"the workbench rework did not apply: {res}")
+        m = assemble(md)
+        rw = next((r for r in m["fleet"]["Sparrow"].get("reworks", []) if r["id"] == "rw-sparrow-rqw1"), None)
+        if not rw or rw["stage"] != "building" or rw["build"]["s"] != "queued":
+            problems.append(f"enacting the rework did not open a build order: {rw}")
+        elif "Bastion" not in vessel_rework.orders_files(m).get("rw-sparrow-rqw1.md", ""):
+            problems.append("the enacted rework has no work order")
+        try:
+            move("done", "rw-sparrow-rqw1", "Garrett", model_dir=md, ledger=ledger)
+        except AtlasError as e:
+            problems.append(f"done refused the queued rework: {e}")
+        mass = assemble(md)["fleet"]["Sparrow"]["verbs"]["Mass"]
+        if mass["ability"] != "Bastion" or mass["arch"] != "hold":
+            problems.append(f"done did not rewrite the Current kit: {mass}")
+        try:
+            move("plan", "rw-sparrow-rqw1", "Garrett", model_dir=md, ledger=ledger)
+            problems.append("MISSED  planning a rework that is done")
+        except AtlasError as e:
+            print(f"  refused  planning a rework that is done: {e}")
+        try:
+            propose_rework("Sparrow", {"Mass": {"colour": "red"}}, "Claude", model_dir=md, ledger=ledger)
+            problems.append("MISSED  a rework of a field the matrix does not have")
+        except AtlasError as e:
+            print(f"  refused  a rework of a field the matrix does not have: {e}")
+        errs = validate(assemble(md))
+        if errs:
+            problems.append(f"the model is invalid after the rework walk: {errs[0]}")
     for p in problems:
         print(f"  {p}")
     if problems:
@@ -1029,6 +1128,12 @@ def main(argv=None) -> int:
     ide.add_argument("--by", required=True)
     ap_ = sub.add_parser("apply", help="apply the moves decided on the map (a JSON list exported from `decisions`)")
     ap_.add_argument("file", type=Path)
+    pr = sub.add_parser("propose-rework", help="brainstorm: a vessel rework (an edit of its ability matrix)")
+    pr.add_argument("vessel")
+    pr.add_argument("--changes", required=True, help='JSON {element: {field: new value}}; fields in model/rework.yaml')
+    pr.add_argument("--title", default="")
+    pr.add_argument("--why", default="")
+    pr.add_argument("--by", required=True)
     ga = sub.add_parser("gather", help="the steward's input: turn the map's exported database into an apply list")
     ga.add_argument("folder", type=Path, help="where ArtifactData saved requests/, decisions/, applied/, notes/, verdicts/")
     ga.add_argument("--names", type=Path, help="JSON {person id: name} from ArtifactData profiles")
@@ -1040,7 +1145,7 @@ def main(argv=None) -> int:
                        ("done", "the game has it: rewrite Now, close the build order"),
                        ("drop", "drop a proposal or build order (--why)")):
         m = sub.add_parser(verb, help=what)
-        m.add_argument("target", help="a loop or item id, or a proposal P<n>")
+        m.add_argument("target", help="a loop or item id, a proposal P<n>, or a vessel rework rw-<id>")
         m.add_argument("--by", required=True, help="who decided it (a person, or Claude for propose)")
         m.add_argument("--note", help="the text; defaults to the layer below's")
         m.add_argument("--hole", type=int, help="plan: graduate this hole's fill (0-based)")
@@ -1059,6 +1164,9 @@ def main(argv=None) -> int:
             return self_test()
         if args.cmd == "idea":
             print(new_item(args.target, args.area, args.name, args.note, args.by, src=args.src, is_=args.is_))
+            args.cmd, args.html = "build", None
+        if args.cmd == "propose-rework":
+            print(propose_rework(args.vessel, json.loads(args.changes), args.by, title=args.title, why=args.why))
             args.cmd, args.html = "build", None
         if args.cmd == "gather":
             names = json.loads(args.names.read_text(encoding="utf-8")) if args.names else {}
@@ -1105,6 +1213,10 @@ def main(argv=None) -> int:
             if (GENES_MD.read_text(encoding="utf-8") if GENES_MD.exists() else "") != genes_md:
                 print(f"loop_atlas: {GENES_MD.relative_to(REPO)} is stale; run python3 Tools/Build/loop_atlas.py build")
                 return 1
+            stale = vessel_rework.orders_stale(model)
+            if stale:
+                print(f"loop_atlas: rework work orders are stale ({', '.join(stale)}); run python3 Tools/Build/loop_atlas.py build")
+                return 1
             render_page(model)  # the template still takes the model
             print(f"loop_atlas: model valid ({len(model['nodes'])} loops, {len(model['edges'])} edges, "
                   f"{len(model['fleet'])} vessels) and model.json up to date")
@@ -1112,6 +1224,7 @@ def main(argv=None) -> int:
         MODEL_JSON.write_text(text, encoding="utf-8")
         BOARD.write_text(board, encoding="utf-8")
         GENES_MD.write_text(genes_md, encoding="utf-8")
+        vessel_rework.write_orders(model)
         print(f"wrote {MODEL_JSON.relative_to(REPO)}, {BOARD.relative_to(REPO)} and {GENES_MD.relative_to(REPO)}")
         if args.html:
             args.html.write_text(render_page(model), encoding="utf-8")

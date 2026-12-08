@@ -37,6 +37,41 @@ namespace CosmicShore.Gameplay
         static readonly List<Color> s_tc = new();
         static readonly List<int> s_ti = new();
 
+        // Each bridge ring's centre, frame and radius, read once per ring (BridgeFrame). Every spindle on a ring and every
+        // rib that ends on it share them, so the frame is no longer recomputed for each of the ring's 21 spindles twice.
+        static RingFrame[] s_rings = new RingFrame[64];
+        static Vector3[] s_ringPts = new Vector3[64];
+
+        // A spindle's six sides around its axis: the same angles Spindle() used to take Cos/Sin of for every spindle.
+        static readonly float[] s_sideCos = SideTable(true), s_sideSin = SideTable(false);
+
+        static float[] SideTable(bool cos)
+        {
+            var t = new float[SpindleSides];
+            for (int k = 0; k < SpindleSides; k++)
+            {
+                float ang = k / (float)SpindleSides * Mathf.PI * 2f;
+                t[k] = cos ? Mathf.Cos(ang) : Mathf.Sin(ang);
+            }
+            return t;
+        }
+
+        /// <summary>A tube's centre, normal, binormal and radius at one arc length: everything <see cref="Tube.Surf"/> reads
+        /// that does not depend on the angle.</summary>
+        public struct RingFrame
+        {
+            public Vector3 P, N, B;
+            public float R;
+            public bool Set;
+
+            /// <summary>The wall point at angle phi, the same arithmetic as <see cref="Tube.Surf"/>.</summary>
+            public readonly Vector3 On(float phi)
+            {
+                float c = Mathf.Cos(phi), sn = Mathf.Sin(phi);
+                return P + N * (R * c) + B * (R * sn);
+            }
+        }
+
         /// <summary>
         /// One tube's centreline, radius and live window [S0, S1]: a tunnel's (or a reticle's) conic arc
         /// (<see cref="SolitonTunnelShapeMath"/>), or, round 26, a channel of a Soliton Network
@@ -73,6 +108,21 @@ namespace CosmicShore.Gameplay
             public float Radius(float s) => _chan != null
                 ? (float)SolitonTunnelMath.Radius(_chan, s, _tip)
                 : SolitonTunnelShapeMath.Radius(_b0, _m0, L, S0, S1, s);
+
+            /// <summary>The ring at <paramref name="s"/> with radius <paramref name="r"/>: <see cref="Surf"/>'s centre and frame,
+            /// read once for every angle on it.</summary>
+            public RingFrame Ring(float s, float r)
+            {
+                if (_chan != null)
+                {
+                    var pd = SolitonTunnelMath.At(_chan.Path, s, out _);
+                    SolitonTunnelMath.Frame(_chan.Path, s, out var nd, out var bd);
+                    return new RingFrame { P = SolitonNetwork.V(pd), N = SolitonNetwork.V(nd), B = SolitonNetwork.V(bd), R = r, Set = true };
+                }
+                var p = SolitonTunnelShapeMath.At(_a0, _t0, _side, _path, s, out _);
+                SolitonTunnelShapeMath.Frame(_t0, _side, _path, s, out var nc, out var bc);
+                return new RingFrame { P = p, N = nc, B = bc, R = r, Set = true };
+            }
 
             /// <summary>The page's <c>whSurf</c>: a point on the wall at angle phi, radius r; <paramref name="normal"/> is the wall's outward normal there.</summary>
             public Vector3 Surf(float s, float phi, float r, out Vector3 normal)
@@ -154,15 +204,21 @@ namespace CosmicShore.Gameplay
             var col = Color.Lerp(baseCol, white, SolitonTunnelShapeMath.Clamp01(whiten));
             int nR = Mathf.Max(2, cfg.BridgeRings), nS = Mathf.Max(3, cfg.BridgeSpindlesPerRing), nRib = Mathf.Max(0, cfg.BridgeRibs);
             float th = Mathf.Max(0.05f, cfg.BridgeSpindleThickness), sh = cfg.BridgeShimmer, now = Time.time;
+            if (s_rings.Length < nR) s_rings = new RingFrame[Mathf.NextPowerOfTwo(nR)];
+            if (s_ringPts.Length < nS + 1) s_ringPts = new Vector3[Mathf.NextPowerOfTwo(nS + 1)];
             for (int i = 0; i < nR; i++)
             {
+                s_rings[i].Set = false;
                 float s = SolitonTunnelShapeMath.BridgeRingS(L, i, nR), g = SolitonTunnelShapeMath.BridgeGrow(L, s0, s1, s);
                 if (g <= 0f) continue;
                 float rad = tube.Radius(s), br = A * (near + (1f - near) * s / L) * SolitonTunnelShapeMath.BridgeGlow(s / L, sh, now);
+                var ring = s_rings[i] = tube.Ring(s, rad);
+                // point j is spindle j's start and spindle j-1's end: each angle once (j = nS is the full turn, 2 pi)
+                for (int j = 0; j <= nS; j++) s_ringPts[j] = ring.On(j / (float)nS * Mathf.PI * 2f);
                 for (int j = 0; j < nS; j++)
                 {
-                    var a = tube.Surf(s, j / (float)nS * Mathf.PI * 2f, rad, out _);
-                    var b = tube.Surf(s, (j + 1) / (float)nS * Mathf.PI * 2f, rad, out _);
+                    var a = s_ringPts[j];
+                    var b = s_ringPts[j + 1];
                     Grow(ref a, ref b, g);
                     Spindle(a, b, th * g, br, col, eye, nearFrom, nearFull);
                 }
@@ -175,8 +231,9 @@ namespace CosmicShore.Gameplay
                     float s1r = SolitonTunnelShapeMath.BridgeRingS(L, i, nR), s2r = SolitonTunnelShapeMath.BridgeRingS(L, i + 1, nR);
                     float g = Mathf.Min(SolitonTunnelShapeMath.BridgeGrow(L, s0, s1, s1r), SolitonTunnelShapeMath.BridgeGrow(L, s0, s1, s2r));
                     if (g <= 0f) continue;
-                    var a = tube.Surf(s1r, phi, tube.Radius(s1r), out _);
-                    var b = tube.Surf(s2r, phi, tube.Radius(s2r), out _);
+                    // both rings grew (g > 0 above), so the ring loop read their frames
+                    var a = s_rings[i].On(phi);
+                    var b = s_rings[i + 1].On(phi);
                     Grow(ref a, ref b, g);
                     float ur = (s1r + s2r) / (2f * L);
                     Spindle(a, b, th * 0.8f * g, A * 0.8f * (near + (1f - near) * ur) * SolitonTunnelShapeMath.BridgeGlow(ur, sh, now), col, eye,
@@ -214,8 +271,7 @@ namespace CosmicShore.Gameplay
             s_tv.Add(b); s_tc.Add(c);
             for (int k = 0; k < SpindleSides; k++)
             {
-                float ang = k / (float)SpindleSides * Mathf.PI * 2f;
-                s_tv.Add(mid + (side * Mathf.Cos(ang) + side2 * Mathf.Sin(ang)) * r);
+                s_tv.Add(mid + (side * s_sideCos[k] + side2 * s_sideSin[k]) * r);
                 s_tc.Add(c);
             }
             for (int k = 0; k < SpindleSides; k++)

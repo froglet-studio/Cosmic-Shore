@@ -123,7 +123,9 @@ SCENE_FOR_MODE = {
     116: 'MinigameRiptide',
     126: 'MinigameMarionette',
     127: 'MinigameGorge',
-    129: 'MinigameDolphinMassSpace',
+    128: 'MinigameTreeline',
+    129: 'MinigameUndermine',
+    130: 'MinigameDolphinMassSpace',
 }
 
 

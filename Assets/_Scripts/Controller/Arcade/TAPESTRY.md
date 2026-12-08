@@ -195,6 +195,29 @@ AI on a 45 degree a second hull lines up on a 36 u bore; whether the model's rat
 spools are used at all at I2 to I4); whether the neutral cloth (3.5M to 6.1M volume) moves the Barren cell's phase
 (its Frenzy threshold is 640k) and what that changes; and the card's background, which shows the bare cell.
 
+## The numbers: measured, modelled, guessed (2026-12-01)
+
+| Number | Value | Standing |
+|---|---|---|
+| A painter's rate | 1,974 volume a second at Mass 0, 3,948 at Mass 5 | **Modelled** from the shipped prefab and wings asset (`author_tapestry_assets.py`), full speed assumed |
+| AI seat score, no Loom | I1 22-30k, I2-I4 160-231k (VC + VD, seeds 11-12, 4 seats) | **Measured** headless, 2026-11-21 (the table above). I1's 22k is the narrow wake's rate, unexplained |
+| A raid's take, no Loom | 0.1-0.8k against 120k painted; 2.6-6k after the wake raid | **Measured** headless, 2026-11-21 |
+| Slab volume | 6,950 / 17,000 / 23,900 / 32,100 | **Computed** from `TapestryArena` (`SlabVolume`) |
+| Slabs stolen a run | 7 / 4 / 3.3 / 2.7 | **Modelled**: one slab a ring, a third stolen, shielded rings skipped. Never seen |
+| A run's rate against painting | 1.6x / 1.1x / 1.2x / 1.3x | **Modelled** on an 18 s run cycle for a person. Decides whether spools are used at I2-I4 |
+| AI spool run every 22 s, legs of 30 s | | **Guess** |
+| Round length | 90 s | **By definition** (timed) |
+
+**What to measure in the flight.** Switch the `[Arcade]` channel on (FrogletTools > Toolbox > Logging) before the flight: when a match ends the host prints one line (`[Tapestry] I<n> ended at 90 s ...`) with: standing and stolen
+volume by team, the slab's volume, how many slabs are still neutral, held by a team, or gone, and the AI's runs
+started, through and given up. One match a rung gives:
+
+- slabs held by a team divided by the AI's runs through: slabs stolen a run, against 7 / 4 / 3.3 / 2.7;
+- stolen volume as a share of standing volume: is the Loom a side dish or the whole meal?
+- runs given up against runs started: can the AI line up on a 36 u bore at all;
+- at I1, standing volume against the model's 178k for two painters half the round: is Mass mode painting 5x wide;
+- by eye: your own run through one spool, timed mouth to mouth, and how many slabs changed colour.
+
 ## Verification status
 
 **Type-checked and its layout tested, not run.** The original scripts are in the open editor's

@@ -19,6 +19,19 @@ MonoBehaviour:
     each gunner looks out of a stabilized turret and flies the missile it releases. Every
     empty seat is flown by the AI. Keys 1-4 or the D-pad change seat.
   SeatCount: 4
+  CrewSeats:
+  - Name: Helm
+    ElementLabel: Time
+    Anchor: {x: 0.86, y: 0.47}
+  - Name: Sniper
+    ElementLabel: Space
+    Anchor: {x: 0.43, y: 0.29}
+  - Name: Fast gun
+    ElementLabel: Mass
+    Anchor: {x: 0.21, y: 0.31}
+  - Name: Bomb
+    ElementLabel: Charge
+    Anchor: {x: 0.76, y: 0.8}
   PrimaryElement: 0
   Element: {fileID: 0}
   InitialResourceLevels:

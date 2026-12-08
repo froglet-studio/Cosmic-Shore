@@ -50,6 +50,15 @@ Quote their words in the commit. Planning changes no code.
 
 Drop what is no longer wanted with `drop <loop> --why "..." --by <who>`; the reason stays in the ledger.
 
+### Vessel reworks (the workbench)
+
+A vessel's ability matrix is edited on the map's Vessel workbench (`vessels.html`); `PROCESS.md` "Vessel reworks" has
+the buttons. In the model a rework is an entry of `fleet/<Vessel>.yaml` `reworks` (`rw-<vessel>-<id>`), moved by
+`propose-rework`, `plan`, `develop`, `start`, `done`, `drop` like a loop. `done` rewrites the vessel's Current kit
+from the change. Every planned or enacted rework has a generated work order, `Docs/LoopAtlas/reworks/<id>.md`: the
+intro plus one prompt per area (`model/rework.yaml`); building one means working those orders in order with the skill
+each names. Copy the prompts on the page start the same text in any session.
+
 ## 5. Inspect
 
 - `loop_atlas.py report`: drift (missing source docs, timescales outside their tier). Report, don't "fix" a loop that
@@ -58,9 +67,20 @@ Drop what is no longer wanted with `drop <loop> --why "..." --by <who>`; the rea
 
 ## 6. Republish the map
 
-After a model change merges: `python3 Tools/Build/loop_atlas.py build --html /tmp/LoopAtlas.html`, then republish
-that file to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw (Artifact tool, same URL; read the artifact first, as
-it may have been edited). The page keeps its notes database. Never publish a second map.
+The map is the **Froglet Atlas** (2026-12-05): `index.html` is the view switcher (loops, code, fleet, games, docs,
+team, decisions, launch, players, tools, systems, risks, notion, data; contract `Docs/LoopAtlas/VIEWS.md`), and the
+classic loop map is served beside it as `loops.html` (the Loops view's "Classic map" opens it). After a model change
+merges:
+
+1. `python3 Tools/Build/loop_atlas.py build --html <scratch>/pub/loops.html` (the classic map).
+2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub` (writes `index.html` from
+   `Docs/LoopAtlas/page/froglet.template.html` and `views/**`; drop the `code` symlink it adds before publishing).
+3. Republish to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw with `publish_files` (patch mode, files copied under
+   the home folder, not /tmp): `index.html`, `loops.html`, `vessels.html` (the vessel workbench, written by step 2)
+   and every file under `views/`. Read the artifact first, as it
+   may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
+
+The page keeps its notes database. Never publish a second map.
 
 The map's **Code** rings read the Code Atlas files next to the page (`Docs/LoopAtlas/CODE.md`). To refresh them:
 `python3 Tools/Build/code_atlas.py build --strict` (about three minutes; or take the nightly `code-atlas` workflow
@@ -88,6 +108,8 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
 3. `loop_atlas.py gather <scratch>/db --names <scratch>/names.json --out <scratch>/todo.json`, then
    `loop_atlas.py apply <scratch>/todo.json`. Do the "by hand" lines it prints (an accepted kit suggestion is a hand
    edit of `fleet/<Vessel>.yaml`). A decision only ever comes from `decisions`; a request alone moves nothing.
+   Workbench reworks (`requests` with `step: rework`) come first in the list, then the decisions that plan or enact
+   them; `apply` writes them into `reworks` and the work orders.
 4. Brainstorm, at most five per run: `git log --since=<last steward run> --name-only origin/bleeding-edge -- Docs`
    for changed design docs and playtest notes, the drift `report`, and the Code Atlas (a loop with no code, code with
    no loop). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
@@ -96,12 +118,14 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
 5. If anything changed: commit (`docs(loop-atlas): steward run <date>`), open one PR against `bleeding-edge`
    (assignee gradies, the PR template's headings), then ArtifactData `batch` a `set` of `applied/<id>`
    `{ok, msg, pr: "PR #<n>", at}` for every applied or failed entry (include declines too, so they settle).
-6. Build orders: take the oldest `queued` one whose swim lane is free (`/swimlanes`), at most one per run. `start`
+6. Build orders: take the oldest `queued` one whose swim lane is free (`/swimlanes`), at most one per run. An
+   enacted vessel rework is a build order too (`BOARD.md` lists it): its prompt is `Docs/LoopAtlas/reworks/<id>.md`,
+   its branch `claude/rework-<vessel>-<id>`, and its lane the vessel's. `start`
    it on `claude/build-<target>`, build it with the area's skill and every `CLAUDE.md` rule, run `done ... --status
    part` in the same branch, and open it as a **draft** PR. A build that needs the Unity editor to judge stops at a
    draft with its hand test in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, never a merge. Skip this step when nothing is queued.
 7. Republish (section 6) when the model on `bleeding-edge` differs from the published page (build `--html` from
-   `bleeding-edge` and compare with an Artifact `read`). Other sessions publish the map too: if the live page's
+   `bleeding-edge` and compare with the live `loops.html`; the live `index.html` is the Froglet Atlas switcher). Other sessions publish the map too: if the live page's
    template part is not what your base builds (it carries a newer feature, such as the inspection window of
    `claude/code-atlas-inspect`), build from the newest branch that has it, or put only the new model into the live
    page; never publish an older template over a newer one. Pass no `files` unless you rebuilt them: files left out are

@@ -115,3 +115,78 @@ Items 1, 2, 7 and 8 are the real remaining work and only a person can do them. I
 runs left.
 
 The six-vessel view is in [`SIX_VESSEL_MATRIX.md`](SIX_VESSEL_MATRIX.md).
+
+## 6. The kit plan (2026-12-01)
+
+Yash's account of 2026-12-01 (not confirmed by Garrett): every kit is Charge, Time, ONE Mass-Space game and, later, a
+Party game; the repo's record is Yash's core game rule of 2026-12-02
+([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game rule"). A core game teaches the vessel's ability for its element. The plan was sent to Yash in the session chat. Nothing is merged,
+retired or renamed, and no ability changed. Read from code and assets; nothing was played.
+
+**Time, Spearline.** The fun: slice for ramp fuel, wind up on a straight, stroke into a sealed pane at speed. The seals
+make cutting the fast line, because a sealed ring counts only through a hole. Speed is not settled: the first lap takes
+the AI about 50 s near the 125 u/s empty-tank cap, and it peaks near 500 of 840 u/s. Time already matters, through the
+slice fuel (`SPEARLINE.md` 1, corrected). Before Regatta the AI must learn to keep the tank fed from slices, hold a
+straight, read the armour and stroke once.
+
+**Charge, Riposte.** A scored sword hit already silences the victim, so the Charge idea in that account is in the code. The game did not
+teach it; now the text does. Still missing: a cue on the silenced hull (`RIPOSTE.md` 4a).
+
+**Mass-Space (waits for a yes).** My read: a destroyer whose cuts leave walls. In Palisade about 90% of what stands is
+afterimage, but the sword lays them only after a lit blade goes out (or in a Surge). Garrett decides.
+- *Rule:* Brood Rush's (first to 3 broods), three teams, the volume books on the board. Its wave code is reused as it
+  is (Caleb's area); if it would have to change, stop and report.
+- *Place:* the nucleus starts full of neutral mass. `Cell.DominantDomain` counts Blue too, so no team should hold the
+  claim until it outweighs the neutral mass: cut that down (Space) and let afterimages take the claim (Mass). **A
+  guess, not run:** whether mass laid this way counts as neutral nucleus mass, and whether a match still ends in good
+  time.
+- *Keeps:* Palisade's picket lanes and frames as the way in; Cleave's cage and lances as the core; the sword hand both
+  games trained. *Goes:* the 90 s clock, the prism target and both scoring rules.
+- *Cards:* Palisade and Cleave stay until the new game is flown and approved, then both are deleted (`PLAN.md` ruling
+  6). It needs a new mode id, at least 129 (128 is the Squirrel's Treeline), checked again before it is claimed.
+
+**The ladder.** No card has its own starting levels, so all four use the standard table (`ElementLadder`):
+
+| Rung | Starting levels | Team crystals | Fauna | Where the cards differ |
+|---|---|---|---|---|
+| I1 | rest | none | none | Riposte and Palisade also lay their own element crystals; Spearline's cells have fauna |
+| I2 | 5 in the game's element | none | none | Spearline's cells have fauna |
+| I3 | as I2 | 4 a team, 12 s regrow | none | Riposte's were mostly outside the heap (moved, below); Cleave places its own; Spearline's cells have fauna |
+| I4 | as I2 | as I3 | the game's element | Spearline keeps the Thresher's species, with their element pinned |
+
+**Omni crystals** (scene settings, four players): Spearline 5 on every rung; Riposte and Palisade 8 / 4 / 3 / 1; Cleave
+1. *If level 5 were earned from omni crystals (an idea in Yash's account of 2026-12-01, not a ruling):* the I2 start would go, and the upgrades
+would need another unlock, because today they latch on the element's level. The AIs would have to collect omni
+crystals, and every game would need enough of them. That is a fleet-wide change: about a day for the rule, plus
+placement and AI work per game (a guess).
+
+**Party later (candidates):** a Surge chain, with omni crystals in lines that keep the ring of swords up; or
+Swordfish-only sword ball (Astro League already lets the blade strike the ball).
+
+**Build order.** Sizes are guesses.
+
+| # | Piece | Size | State |
+|---|---|---|---|
+| 1 | Riposte: team crystals in the clearings, the strike explained, a match record. Spearline: a match record, the Time correction | small | on this branch; the crystal placement passes tests outside Unity; the controller changes have not been compiled |
+| 2 | The Mass-Space game | large, about 3 sessions | waits for a yes |
+| 3 | Spearline's own cells and corner profile | medium, needs judge runs | waits for Yash |
+| 4 | The Party game | later | - |
+
+Neither game's environment changed beyond where Riposte's I3 and I4 team crystals float. Spearline's course and cells
+wait for Yash.
+
+**Decisions.** Yash or Garrett: yes or no to the merge, and the new game's name. Garrett: is it a destroyer; should
+Riposte's own crystals be Charge only and absent at I1; should a silenced hull show a cue. Yash: Spearline's cells and
+corner profile. Section 5's open decisions still stand.
+
+**Guesses:** creator or destroyer, the neutral core, 1.4 levels a strike, x2.75 fuel at Time 5, and every size. All
+race and match times are the AI's, never a person's.
+
+### Ready to fly, after a Unity compile and passing tests
+
+| Game | Rung | What changed | What to measure |
+|---|---|---|---|
+| Riposte | I1, then I2 | the card, the hint and the struck toast; a match record line | is the toast understood; seconds to 6 strikes; silences and petals lost a hit |
+| Riposte | I3, then I4 | team Charge crystals in the clearings (at I4 the fourth has no lane) | crystals taken against I2; does a struck pilot run to them |
+| Spearline | I1-I4 | a match record line only; the race is unchanged | lap times (the first one above all), mean and top speed, seals opened on the first pass, closed passes |
+| Palisade, Cleave | - | nothing | section 5 |

@@ -12,7 +12,7 @@ using UnityEngine.Serialization;
 using CosmicShore.Data;
 namespace CosmicShore.Gameplay
 {
-    public class Player : NetworkBehaviour, IPlayer
+    public partial class Player : NetworkBehaviour, IPlayer
     {
         [FormerlySerializedAs("miniGameData")] [SerializeField]
         GameDataSO gameData;
@@ -32,6 +32,15 @@ namespace CosmicShore.Gameplay
         public NetworkVariable<FixedString128Bytes> NetName = new(string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
         public NetworkVariable<ulong> NetVesselId = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
         public NetworkVariable<bool> NetIsAI = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        /// <summary>
+        /// The level this AI pilot flies (<see cref="AIDifficulty"/> as an int; 0 = not stamped: a human, or an AI
+        /// nobody seated through the launch panel's levels). Server-write, stamped beside
+        /// <see cref="GameDataSO.SetAIPilotDifficulty"/> when the bot is seated, so a GUEST can name the level of the
+        /// AI it played against on <c>game_completed</c> and <c>match_abandoned</c> (<c>ai_difficulty</c>): before it,
+        /// only the machine that seated the bots knew it, and a coop guest sent nothing. Protocol version 43.
+        /// </summary>
+        public NetworkVariable<int> NetAIDifficulty = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         /// <summary>
         /// True once THIS player's machine has finished building the arena and is past its
@@ -282,6 +291,7 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             if (IsSpawned && IsServer) KeepStationValid();
+            if (IsSpawned && IsServer) KeepCrewPick();
             if (IsSpawned && IsServer) SampleRtt();
             // the person on this machine (IsLocalPilot also covers the legacy un-networked spawn, where only their own
             // hull's seats are in the ring)
@@ -336,7 +346,9 @@ namespace CosmicShore.Gameplay
             }
 
             var move = CrewStations.Classify(this, hull, seat, gameData.Players, out var pilot);
-            if (move != CrewStations.Move.OwnSeat && !CrewStations.HullHoppingAllowed(gameData))
+            // a rider stays free to change seats on the hull they ride (a crew picked in the lobby rides in every mode)
+            bool sameRide = move == CrewStations.Move.Ride && NetStation.Value.Hull == hullId;
+            if (move != CrewStations.Move.OwnSeat && !sameRide && !CrewStations.HullHoppingAllowed(gameData))
                 move = CrewStations.Move.None;
             if (move == CrewStations.Move.None)
             {
@@ -1395,6 +1407,9 @@ namespace CosmicShore.Gameplay
                 NetMaelstromReady.Value = false;
                 NetMaelstromRound.Value = MaelstromRoundTicket.None;
                 NetArenaHullClaim.Value = VesselClassType.Random;
+                // The lobby crew pick survives (it is the next match's seating); only its use in this scene is new.
+                _crewApplied = false;
+                _crewTryUntil = 0f;
                 // The ROSTER deliberately survives: it is the tournament's, not the round's, and
                 // clearing it here would blank every client's field list on the way into a game
                 // and again on the way back out - which is the bug this channel exists to fix.

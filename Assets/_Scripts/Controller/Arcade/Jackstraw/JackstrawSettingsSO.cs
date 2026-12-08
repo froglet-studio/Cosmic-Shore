@@ -59,7 +59,26 @@ namespace CosmicShore.Gameplay
                  "preference.")]
         public float[] aiSilencedPreyFocus = { 1f, 1f, 1.5f, 2f };
 
+        [Tooltip("How far (u) the AI flies straight on after a pass before it turns in again. A longer run-out is " +
+                 "fewer passes a minute. 0 = never runs out (two such hunters lock into a chase).")]
+        public float[] aiRunOutDistance = { 420f, 340f, 260f, 200f };
+
         [Header("AI hunters - shared")]
+        [Tooltip("A pass is over once the rival is within this many units and behind the AI's nose.")]
+        [Min(10f)] public float aiPassRange = 120f;
+
+        [Tooltip("Longest (s) the AI charges one rival before it runs out anyway.")]
+        [Min(1f)] public float aiChargeSeconds = 6f;
+
+        [Tooltip("Longest (s) a run-out lasts if its point is not reached.")]
+        [Min(0.5f)] public float aiRunOutSeconds = 6f;
+
+        [Tooltip("How close (u) to the run-out point counts as there.")]
+        [Min(5f)] public float aiRunOutArrive = 60f;
+
+        [Tooltip("A run-out point is kept within this many units of the heap's centre (the largest heap is 680 u).")]
+        [Min(100f)] public float aiRunOutArenaRadius = 700f;
+
         [Tooltip("The AI flies this far (u) PAST the rival along its run, so the hull goes through and the trailing " +
                  "ball and chain sweep across them, rather than braking short.")]
         [Min(0f)] public float aiOvershoot = 60f;

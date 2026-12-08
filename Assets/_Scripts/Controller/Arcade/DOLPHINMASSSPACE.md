@@ -1,6 +1,6 @@
 # Dolphin Mass-Space (prototype)
 
-**NOT COMPILED IN UNITY, NOT TESTED, NOT PLAYED.** Unreleased. `GameModes.DolphinMassSpace = 129`, intensity 1 only.
+**NOT COMPILED IN UNITY, NOT TESTED, NOT PLAYED.** Unreleased. `GameModes.DolphinMassSpace = 130`, intensity 1 only.
 "Dolphin Mass-Space (prototype)" is a working title. **Do not make a player build from a branch that has this mode**
 (see Merge blockers).
 
@@ -94,7 +94,7 @@ one flight. A spawn band, or a shared rule for unowned prisms, would each need i
 9. The two-team target.
 10. No Unity import, compile, EditMode tests or flight. No AI, fairness, performance or two-machine result. A match
     between teams has not been tested.
-11. Check every branch, GitHub included, for ID 129 again before any push.
+11. Check every branch, GitHub included, for ID 130 again before any push.
 
 ## Checks
 

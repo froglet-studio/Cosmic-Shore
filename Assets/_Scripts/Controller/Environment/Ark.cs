@@ -313,6 +313,12 @@ namespace CosmicShore.Gameplay
             Helm.Use(definition ? definition.Helm : ArkHelmSettings.Default);   // the model says how its hull is sailed
         }
 
+        /// <summary>The theme this Ark's model wears (<see cref="UseModel"/>), or null.</summary>
+        public ThemeManagerDataContainerSO Theme => _theme;
+
+        /// <summary>Every prism of the hull as laid and regrown (dead ones included until their slot is refilled).</summary>
+        public IReadOnlyList<Prism> HullPrisms => _prisms;
+
         /// <summary>The model this Ark is drawn as, or null (the spindle).</summary>
         public ArkModel Model => _model;
 
@@ -669,6 +675,12 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Grow one broken plate back now, with or without a reactor (the Ark Race's raid war repairs a hull from what its
+        /// squad banks). False when the hull is not laid, is lost, is retiring or has no empty slot.
+        /// </summary>
+        public bool RepairOne() => _layComplete && !_hullLost && !_retiring && _hullPrefab && RegrowOne();
+
+        /// <summary>
         /// Grow one prism back into the empty slot nearest the reactor, through the canonical lay (it grows in on the
         /// prism's own clock: nothing pops). A slot the food web emptied keeps its place in the hull list (the
         /// full-health count already holds it); a slot the hold emptied gets its plating back, so the full-health count
@@ -716,7 +728,7 @@ namespace CosmicShore.Gameplay
             _aliveCount = Mathf.Min(TotalCount, _aliveCount + 1);
             if (target.RidesBone && _model) _model.AddRider(prism);
 
-            FMODOneShotVolumeHelper.PlaySFXOneShot(_reactorDefinition.RegrowSound, prism.transform.position, 1f);
+            if (_reactorDefinition) FMODOneShotVolumeHelper.PlaySFXOneShot(_reactorDefinition.RegrowSound, prism.transform.position, 1f);
             HullPrismRegrown?.Invoke(prism);
             return true;
         }
@@ -802,10 +814,14 @@ namespace CosmicShore.Gameplay
         void RetireOldestWake(int count)
         {
             count = Mathf.Min(count, _wake.Count);
+            // ONE cut: the Trail re-indexes its survivors once, not once per retired prism (a corridor
+            // retiring thousands of wake prisms was O(count x wake) dictionary writes in one frame). It
+            // walks the Trail in step with _wake exactly as the per-prism calls did, and still raises
+            // OnOldestRemoved once per prism (perf hunt 2026-12-01).
+            if (count > 0) _wakeTrail?.RemoveOldest(count);
             for (int i = 0; i < count; i++)
             {
                 var prism = _wake[i];
-                _wakeTrail?.RemoveOldest();
                 // Already gone - the food web ate it, which is the whole point of the wake being
                 // ordinary mass. Consumed prisms stay ACTIVE with destroyed = true, so the
                 // aliveness test needs both (Docs/ECOSYSTEM.md - "a devoured prism never
@@ -814,7 +830,7 @@ namespace CosmicShore.Gameplay
                 prism.TargetScale = RetiredScale;
                 _wakeWithering.Add((prism, Time.time + WitherSeconds));
             }
-            // RemoveOldest above walks the Trail in step; the list is the authority on order.
+            // RemoveOldest(count) above walks the Trail in step; the list is the authority on order.
             _wake.RemoveRange(0, count);
         }
 
@@ -1034,6 +1050,23 @@ namespace CosmicShore.Gameplay
             _followBlend = Mathf.Clamp01(blend);
         }
 
+        /// <summary>
+        /// Past this distance from the main camera the hull's prisms follow it every other frame instead of every frame
+        /// (their spatial index, shell and render matrix). 0, the default, keeps every frame. Set by a run on an Ark the
+        /// pilots watch from afar (the Ark Race's two other Arks).
+        /// </summary>
+        public float FarSyncDistance { get; set; }
+
+        Camera _farCamera;
+
+        bool IsFarFromCamera()
+        {
+            if (!_farCamera || !_farCamera.isActiveAndEnabled) _farCamera = Camera.main;
+            if (!_farCamera) return false;
+            float reach = FarSyncDistance;
+            return (_farCamera.transform.position - transform.position).sqrMagnitude > reach * reach;
+        }
+
         void Update()
         {
             if (_retiring) return;
@@ -1126,6 +1159,10 @@ namespace CosmicShore.Gameplay
             // → SetupDestruction leaves the GameObject ACTIVE with destroyed=true, hidden and
             // collider-less - so activeInHierarchy alone would keep paying sync for every prism
             // the food web has already taken.
+            // A far Ark (FarSyncDistance) files its prisms every other frame: a one-frame lag is invisible that far from the
+            // camera, and nothing it carries is near enough to a pilot to feel it.
+            if (moved && FarSyncDistance > 0f && (Time.frameCount & 1) == (GetInstanceID() & 1) && IsFarFromCamera())
+                moved = false;
             if (moved)
                 for (int i = 0; i < _prisms.Count; i++)
                 {

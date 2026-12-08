@@ -35,6 +35,30 @@ namespace CosmicShore.Gameplay
 
         void ClearArena() => _spools.Clear();
 
+        /// <summary>One line when the match ends, on the [Arcade] channel (off unless switched on in FrogletTools >
+        /// Toolbox > Logging): standing and stolen volume by team, and what became of the spools.</summary>
+        void LogMatchSummary(Domains winner, float seconds)
+        {
+            if (!CSDebug.IsVerbose(CSLogChannel.ArcadeMatch)) return;
+            int intensity = gameData.SelectedIntensity != null ? gameData.SelectedIntensity.Value : 1;
+            var scores = new System.Text.StringBuilder();
+            int dc = Mathf.Clamp(gameData.RequestedDomainCount, 1, GameDataSO.ActiveDomains.Length);
+            for (int i = 0; i < dc; i++)
+            {
+                var d = GameDataSO.ActiveDomains[i];
+                float stolen = 0f;
+                var list = gameData.RoundStatsList;
+                for (int s = 0; s < list.Count; s++)
+                    if (list[s] != null && list[s].Domain == d) stolen += list[s].VolumeStolen;
+                scores.Append(i == 0 ? "" : ", ").Append(d).Append(" standing ").Append(rule.DomainValue(gameData, d))
+                      .Append(" (stolen ").Append(Mathf.RoundToInt(stolen)).Append(')');
+            }
+            float slab = TapestryArena.SlabVolume(TapestryArena.ForIntensity(intensity));
+            CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
+                $"[Tapestry] I{intensity} ended at {seconds:F0} s, {winner} won: volume {scores}; " +
+                $"pilots {gameData.Players.Count}; a slab is {slab:F0}; spools {_spools.Summary()}.");
+        }
+
         /// <summary>
         /// A painting AI's spool run: true with the point to fly for while it is on one. A run is due every
         /// <see cref="TapestrySettingsSO.aiClaimEverySeconds"/> of painting, and at GO; <paramref name="nextClaim"/>
