@@ -11548,7 +11548,7 @@ four cells in a row, three routes per leg with their hoops, the side cells, ever
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
 
-## 264. Rev 170 mockups: crew seats, several people in one multi-seat vessel, picked in the lobby (2026-12-08, awaiting a pick)
+## 265. Rev 170 mockups: crew seats, several people in one multi-seat vessel, picked in the lobby (2026-12-08; B picked and built)
 
 **Asked** (Shombith, 2026-12-08): "There are vessels in the game which support multi seats like the orca but in the UI
 we have no way to have 4 players play the orca we have to find up a way for this". Read as: in the configure window
@@ -11577,3 +11577,14 @@ start (`CrewStations` Ride, today offered only in freestyle and a running arena 
 people while spawn points, end-condition counts and `RaceTrailCap` count hulls; scoreboard rows a hull with its crew;
 a rider who leaves gives the seat back to the AI. Not run in Unity. The repo copy's `canvas.json` / README are left to
 the next `pull` (three rounds were published in the same hour from other threads).
+
+**Picked (Shombith, 2026-12-08)**: "Lets build B".
+
+**Built (2026-12-08, branch `claude/project-thread-764a9f`)**: on the Arcade configure window's seat card, a crew stage
+under the seat header when the picked pedestal's hull has `SO_Vessel.CrewSeats` (the Orca: Helm, Sniper, Fast gun,
+Bomb, anchors from this round's `HOT`): the hull art with a face on each gun and a four-row list (seat, element, who,
+Sit here / Your seat / Taken). Spec `Docs/UI/specs/crew-seats.md`, sheet `Docs/Look/crew-seats_2026-12-08.jpg`,
+generator `Tools/Build/author_menu_configure.py` (`g_crew`, `validate_crew`). Game side: `LobbyCrew` rules (tested),
+`Player.NetCrewPick` (server-checked), a rider seated on the friend's hull at match start, an own-hull gunner seat at
+spawn. Not yet: one hull per crew (the rider's own hull flies on its AI), "Ask to swap", the CREWS row, Arena, glyphs,
+crew data for hulls other than the Orca. Not run in Unity.
