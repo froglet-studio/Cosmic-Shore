@@ -11642,3 +11642,66 @@ R157APause's map is rejected. In its place, the map is the Ark Race plan page's 
 four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 267. Rev 172 mockups: Friends - the halo and the tree kept, names clear of the lines, the game's own window, the right Join / Invite, a new profile card (2026-12-08; A picked and built)
+
+**Asked (Shombith, 2026-12-08):** "Friends System UI - I like the central halo circle feature and the tree connecting all
+players but the text comes below the lines and also with the blue bg it does not match the theme of other UIs in the
+game. Along with that the game has a lot of multiplayer errors like when the join button should show the invite button
+should up and a new profile hover view."
+
+**On the canvas:** Frogma v2, new tab **Friends** (`friends`), round "Rev 172 - Friends: ..." (copies
+`Docs/MenuRedesignB/board/R172*.dc.html`, generator `Docs/MenuRedesignB/rounds/r172_friends.py <root> 172`). Same content
+on every option: you (Anvil) host Bandit and Arilia with one seat open; Belko is in a party 2 / 4, Aane is alone in the
+menu, Athara is in Skim Race. Every option board is interactive: press a pilot for the profile card, press its verb
+(Invite turns to Cancel; Join and Spectate say what they would do).
+- **R172Compare**: the name against the bond, today (the bond runs through the seat to the name under it) and fixed (a
+  bond runs rim to ring, the name sits where no bond comes from); and the one verb a row shows for each of their states
+  (in the menu, in a party with room, party full, in a match, you invited, they invited you, in your party) against
+  yours (alone, party with room, party full), the cells that differ from the build marked.
+- **R172A Halo crown (recommended)**: the drawer keeps its place and width; the host in the central halo, the party in
+  one row under it, names under each seat; the grouped online list with one verb per row; the profile card beside the
+  drawer with a short selection-blue line to whoever it shows. Closest to the build, roomiest, least to rebuild.
+- **R172B Halo trunk**: one tree for everyone, as asked: the party on solid branches and the online pilots on dashed
+  ones down the same trunk; the profile slides open inside the row.
+- **R172C Orbit**: a full window: the party on the halo's ring, online pilots on an outer orbit with their verb beside
+  them, the profile always open on the right.
+- **R172D Edge fan**: the halo stays at the left edge where the orb lives, the party fans out from it, the list in its
+  own column, the card beside the drawer.
+- **R172Notes**: what changes, the four, and the multiplayer bugs below.
+
+**On every option:** the drawer is the Arcade window's own plate (ground at 90 %, the hairline, the sliver) over the sea,
+with no SurfaceDark wash (section 109's 0.45 blue) and no gradient; Join and Accept are Lime, Invite a Lime outline,
+Spectate and Cancel neutral, Ruby left to Play and Ready; the host's two slow ripples (Rev 127 D) are the only idle
+motion. The profile card: avatar with its domain ring, name, domain and Friend chips, what they are doing in words, the
+row's verb first, the other choice under it, Report and Block small at the foot.
+
+**Multiplayer bugs read in the code (not reproduced in a session):**
+1. Your party full: a lone pilot's row shows JOIN. `FriendsListPanel.PopulateOnlineEntry` turns Invite off for a full
+   party and `KitOnlineRow.VisibleParts` falls through to Join, which leaves your full party.
+2. A sent invite wins over everything (`VisibleParts`: cancel first): a pilot who joins another party or starts a match
+   still shows CANCEL for up to `partyInviteExpirationSeconds` (60 s).
+3. A pilot who invited you still offers Invite or Join on their online row; Accept is only in the Requests rows.
+4. Join never asks first: `ResolveJoinMode` looks only at their party, so Join while you host moves you out and leaves
+   your members.
+5. A lone pilot's row never shows Join (`preferInvite`), while their card shows Join and Invite with no word on what
+   Join does.
+6. Spectate greys out with no reason when they publish no session (`JoinMode.SpectateDisabled`).
+7. The profile card answers the pointer only on the avatar (`FriendProfileHover`), not on the name or the row.
+
+**Differs from the build:** `author_menu_friends_drawer.py` (the window tint, the card), `author_menu_arcade.py`
+(`build_panel`: the molecule's bonds rim to ring, label placement per seat), `FriendsListPanel.OneVerb` /
+`KitOnlineRow.VisibleParts` (the Compare board's table, a confirm before a Join that leaves your party, Accept on the
+row), `FriendProfilePopup` (the new card) and `FriendProfileHover` (the whole row answers). B and C need a new layout
+for the list; D moves the party into its own column.
+
+**Picked (Shombith, 2026-12-08):** "Lets build A".
+
+**Built (2026-12-08, not run in Unity):** spec `Docs/UI/specs/friends-rev172a.md`. The crown (`ArcadeLobbyList.crownLayout`:
+seats in one row 150 under the host, 124 apart, bonds from the host's rim (56) to each seat's ring (40); the host 84 with
+its name and role beside it), written by `author_menu_arcade.py`; the drawer without the blue wash and the profile card
+leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `author_menu_friends_drawer.py`. Bugs fixed:
+1 (a full party shows Invite, never Join, on a lone pilot), 2 (a sent invite gives way when they leave the menu),
+3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
+4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
+and Spectate's greyed state needs a reason word the board does not give.

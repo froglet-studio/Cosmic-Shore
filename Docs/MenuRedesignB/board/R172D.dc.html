@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E6E9FF}
+.h1{font-size:44px;line-height:1;color:#E6E9FF}
+.h2{font-size:28px;line-height:1.1;color:#E6E9FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm{font-size:14px;line-height:1.35;color:#8D95C8}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.win{background:rgba(0,4,31,.9)}
+.solid{background:rgba(0,4,31,.98);box-shadow:inset 0 0 0 1px #434C89,0 24px 60px rgba(0,1,10,.6)}
+.edge{box-shadow:inset 0 0 0 1px #434C89}
+.pic{overflow:hidden;background:#00010A}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,1,10,0) 40%,rgba(0,1,10,.92) 100%)}
+.rule{height:1px;background:#262E66}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;padding:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-sizing:border-box}
+.vb{width:120px;height:36px;font-size:14px}
+.lime{background:#99FF80;color:#00041F}
+.limeo{background:rgba(153,255,128,.08);box-shadow:inset 0 0 0 1.5px #99FF80;color:#99FF80}
+.ghost{background:rgba(0,1,10,.55);box-shadow:inset 0 0 0 1px #747BAD;color:#E6E9FF}
+.quiet{background:none;color:#747BAD;font-size:13px;letter-spacing:.14em;height:28px;padding:0 4px}
+.quiet:hover{color:#E6E9FF}
+.pick{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;box-shadow:inset 0 0 0 1px #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B9C0EE;box-sizing:border-box}
+/* the avatar: round, its ring on the edge, the halo behind at 1.3x (Rev 127 D) */
+.av{position:relative;width:var(--d);height:var(--d);flex:none}
+.av>*{position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none}
+.av .face{inset:0;width:100%;height:100%;object-fit:cover}
+.av .halo{width:calc(var(--d) * 1.3);height:calc(var(--d) * 1.3);left:calc(var(--d) * -0.15);top:calc(var(--d) * -0.15);background:radial-gradient(closest-side,var(--c) 0,var(--c) 76.9%,color-mix(in srgb,var(--c) 38%,transparent) 87.3%,transparent 100%);opacity:.45}
+.av .base{inset:0;box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c)}
+.av.on .base{box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c),0 0 0 3px #00041F,0 0 0 5px #00D4FF}
+/* the central halo: the host inside a wide soft circle and two ripples (the one idle motion on the board) */
+.crown{position:absolute;border-radius:50%;pointer-events:none}
+.crown.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent) 0,color-mix(in srgb,var(--c) 14%,transparent) 62%,transparent 100%)}
+.crown.ring{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.crown.rp{box-shadow:inset 0 0 0 2px var(--c);animation:ripple 3.2s cubic-bezier(.22,1,.36,1) infinite}
+.crown.rp2{animation-delay:-1.6s}
+@keyframes ripple{0%{transform:scale(.62);opacity:.85}100%{transform:scale(1);opacity:0}}
+.open{width:var(--d);height:var(--d);border-radius:50%;box-shadow:inset 0 0 0 1.5px #747BAD;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
+.prow{position:absolute;box-sizing:border-box}
+.prow.on{background:rgba(0,212,255,.06);box-shadow:inset 2px 0 0 #00D4FF}
+.toast{position:absolute;box-sizing:border-box;padding:0 18px;height:44px;display:flex;align-items:center;gap:12px;background:rgba(0,1,10,.92);box-shadow:inset 0 0 0 1px #434C89;font-size:15px;color:#E6E9FF}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" class="abs" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.55">
+<div class="abs row" style="left:0;top:0;width:1920px;height:84px;background:rgba(0,1,10,.7);justify-content:center;gap:64px"><span class="lab" style="font-size:17px;letter-spacing:.16em">CODEX</span><span class="lab" style="font-size:17px;letter-spacing:.16em">HANGAR</span><span class="lab w" style="font-size:17px;letter-spacing:.16em">HOME</span><span class="lab" style="font-size:17px;letter-spacing:.16em">ARK</span><span class="lab" style="font-size:17px;letter-spacing:.16em">PORT</span></div>
+<div class="abs" style="left:904px;top:100px;width:976px;height:960px">
+  <div class="abs win sl edge" style="inset:0"></div>
+  <div class="abs lab" style="left:20px;top:22px">Arcade</div>
+  <div class="abs h2" style="left:20px;top:44px">All games</div>
+  <div class="abs" style="left:20px;top:108px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/28cf5bd4248f6490eb566076c6421ba8" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Hedgerow</div></div><div class="abs" style="left:337px;top:108px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/9848eacefb549b6f2e425c373d6f0a79" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Skim Race</div></div><div class="abs" style="left:654px;top:108px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/453c644e68d8bca90284bffd0acc02ab" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Dog Fight</div></div><div class="abs" style="left:20px;top:408px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/1ad93954a8f257cb0f1fbf55a140ed96" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Joust</div></div><div class="abs" style="left:337px;top:408px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/b09f6950126434d9fb0bf0e97c4a1245" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Breakwater</div></div><div class="abs" style="left:654px;top:408px;width:301px;height:284px"><div class="abs pic sl" style="inset:0"><img src="/_blob/96e828f8d630c3f20db453f300067c09" alt=""><div class="abs shade" style="inset:0"></div></div><div class="abs sl edge" style="inset:0"></div><div class="abs h2" style="left:16px;bottom:16px;font-size:24px">Longshot</div></div>
+</div>
+
+<div class="abs win sl edge" style="left:-20px;top:100px;width:900px;height:960px"></div>
+<div class="abs lab w" style="left:40px;top:124px;font-size:15px">Party</div>
+<div class="abs lab" style="left:40px;top:148px">3 / 4 · you host</div>
+<div class="abs" style="left:500px;top:130px;width:1px;height:880px;background:#262E66"></div>
+<div class="abs lab w" style="left:524px;top:124px;font-size:15px">Online</div>
+<div class="abs lab" style="left:524px;top:148px">3 pilots</div>
+<button class="abs btn ghost sls" type="button" aria-label="Close the drawer" style="left:816px;top:122px;width:44px;height:40px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#E6E9FF" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/></svg></button>
+<div class="crown glow" style="left:-13px;top:417px;width:246px;height:246px;--c:#00D4FF"></div><div class="crown ring" style="left:-13px;top:417px;width:246px;height:246px;--c:#00D4FF"></div><div class="crown rp" style="left:-13px;top:417px;width:246px;height:246px;--c:#00D4FF"></div><div class="crown rp rp2" style="left:-13px;top:417px;width:246px;height:246px;--c:#00D4FF"></div>
+<svg class="abs" width="1920" height="1080" style="left:0;top:0;pointer-events:none"><line x1="162" y1="493" x2="225" y2="437" stroke="#747BAD" stroke-width="1.5" stroke-linecap="round"/><line x1="180" y1="540" x2="264" y2="540" stroke="#747BAD" stroke-width="1.5" stroke-linecap="round"/><line x1="162" y1="587" x2="225" y2="643" stroke="#747BAD" stroke-width="1.5" stroke-dasharray="5 7" stroke-linecap="round"/></svg>
+<div class="abs" style="left:54px;top:484px"><div class="av {{me.on}}" style="--c:{{me.c}};--d:112px"><div class="halo"></div><img class="face" src="{{me.img}}" alt="{{me.n}}"><div class="base"></div></div><button class="pick" type="button" aria-label="Profile" onClick="{{me.pick}}"></button></div><div class="abs" style="left:30px;top:674px;width:160px;text-align:center"><div class="cap" style="font-size:18px">{{me.n}}</div><div class="sm" style="margin-top:3px">{{me.role}}</div></div>
+<div class="abs" style="left:223px;top:370px"><div class="av {{bandit.on}}" style="--c:{{bandit.c}};--d:72px"><div class="halo"></div><img class="face" src="{{bandit.img}}" alt="{{bandit.n}}"><div class="base"></div></div><button class="pick" type="button" aria-label="Profile" onClick="{{bandit.pick}}"></button></div><div class="abs" style="left:313px;top:384px;width:124px;pointer-events:none"><div class="cap ell" style="font-size:16px">{{bandit.n}}</div><div class="sm ell" style="margin-top:2px">{{bandit.role}}</div></div>
+<div class="abs" style="left:274px;top:504px"><div class="av {{arilia.on}}" style="--c:{{arilia.c}};--d:72px"><div class="halo"></div><img class="face" src="{{arilia.img}}" alt="{{arilia.n}}"><div class="base"></div></div><button class="pick" type="button" aria-label="Profile" onClick="{{arilia.pick}}"></button></div><div class="abs" style="left:364px;top:518px;width:124px;pointer-events:none"><div class="cap ell" style="font-size:16px">{{arilia.n}}</div><div class="sm ell" style="margin-top:2px">{{arilia.role}}</div></div>
+<button class="abs open" type="button" aria-label="Invite a pilot to the open seat" onClick="{{invite}}" style="--d:72px;left:223px;top:638px;background:none;border:0;padding:0;cursor:pointer"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#B9C0EE" stroke-width="2" stroke-linecap="round"><path d="M13 5v16M5 13h16"/></svg></button><div class="abs" style="left:313px;top:652px;width:150px;pointer-events:none"><div class="cap" style="font-size:16px;color:#B9C0EE">Open seat</div><div class="sm" style="margin-top:2px">Invite a pilot</div></div>
+<button class="abs btn ghost sls" type="button" onClick="{{leave}}" style="left:40px;top:996px;width:150px;height:36px;font-size:12px">Leave party</button>
+<sc-for list="{{heads}}" as="g" hint-placeholder-count="3"><div class="abs lab" style="left:524px;top:{{g.y}}px;width:334px;padding-top:10px">{{g.t}}</div></sc-for>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><div class="prow {{r.on}}" style="left:512px;top:{{r.y}}px;width:358px;height:{{r.h}}px">
+  <button class="pick" type="button" aria-label="Profile" onClick="{{r.pick}}"></button>
+  <div class="abs row" style="left:12px;top:12px;gap:14px;width:210px;pointer-events:none">
+    <div class="av {{r.av}}" style="--c:{{r.c}};--d:42px"><div class="halo"></div><img class="face" src="{{r.img}}" alt="{{r.n}}"><div class="base"></div></div>
+    <div style="min-width:0"><div class="cap ell" style="font-size:16px">{{r.n}}</div><div class="sm ell" style="margin-top:3px">{{r.line}}</div></div>
+  </div>
+  <button class="abs btn vb sls {{r.verb.cls}}" type="button" onClick="{{r.go}}" style="left:242px;top:17px;width:104px">{{r.verb.w}}</button>
+</div></sc-for>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><div class="toast sls" style="left:524px;top:996px;width:334px"><span class="dot" style="background:#99FF80"></span><span class="ell">{{note}}</span></div></sc-if>
+<div class="abs" style="left:880px;top:{{card.ly}}px;width:22px;height:1px;background:#00D4FF"></div>
+<div class="abs solid sl" style="left:902px;top:{{card.top}}px;width:400px;height:400px">
+  <div class="abs row" style="left:24px;top:24px;gap:20px;width:352px">
+    <div class="av" style="--c:{{card.c}};--d:92px"><div class="halo"></div><img class="face" src="{{card.img}}" alt="{{card.name}}"><div class="base"></div></div>
+    <div style="min-width:0">
+      <div class="h2 ell">{{card.name}}</div>
+      <div class="row" style="gap:8px;margin-top:10px"><span class="chip"><span class="dot" style="background:{{card.c}}"></span>{{card.dom}}</span><sc-if value="{{card.friend}}" hint-placeholder-val="{{ true }}"><span class="chip">Friend</span></sc-if></div>
+    </div>
+  </div>
+  <div class="abs" style="left:24px;top:142px;width:352px">
+    <div class="bd" style="color:#E6E9FF">{{card.line}}</div>
+    <div class="rule" style="margin:14px 0 6px"></div>
+    <sc-for list="{{card.meta}}" as="m" hint-placeholder-count="2"><div class="row" style="justify-content:space-between;height:34px"><span class="lab">{{m.k}}</span><span class="sm" style="color:#B9C0EE">{{m.v}}</span></div></sc-for>
+    <sc-if value="{{card.hasVerb}}" hint-placeholder-val="{{ true }}"><button class="btn sl {{card.verb.cls}}" type="button" onClick="{{card.go}}" style="width:352px;height:50px;font-size:17px;margin-top:16px">{{card.verb.w}}</button></sc-if>
+    <sc-if value="{{card.hasSec}}" hint-placeholder-val="{{ true }}"><button class="btn sls {{card.sec.cls}}" type="button" onClick="{{card.go2}}" style="width:352px;height:40px;font-size:14px;margin-top:10px">{{card.sec.w}}</button></sc-if>
+    <div class="row" style="justify-content:flex-end;gap:14px;margin-top:12px"><button class="btn quiet" type="button">Report</button><button class="btn quiet" type="button">Block</button></div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+
+const AV = {"Anvil": "/_blob/32329bdc1ad63c487ed67d8d833d2d4d", "Bandit": "/_blob/571189abfac9da0c20aa08ba2f17027b", "Arilia": "/_blob/ddb198fba979f0f3a5a6742ee8a98086", "Athara": "/_blob/956a5115e35042583d2d0435f756e58e", "Belko": "/_blob/768462cb6a18c80030bdf7ac06eba0b1", "Aane": "/_blob/6ea83ab38545529821142325f57dd44c"};
+const DOM = {"jade": "#00D4FF", "ruby": "#A600FF", "gold": "#FFAE00"};
+const DN = { jade: 'Jade', ruby: 'Ruby', gold: 'Gold' };
+const OPT = 'D';
+const G = {"listTop": 178, "head": 36, "row": 70, "open": 0, "trunkTop": 0, "cardLead": 60, "cardMin": 110, "cardMax": 600, "seatY": {"Anvil": 540, "Bandit": 406, "Arilia": 540}};
+const ME = { n: 'Anvil', d: 'jade' };
+const PARTY = [{ n: 'Bandit', d: 'jade' }, { n: 'Arilia', d: 'ruby' }];
+const ONLINE = [
+  { n: 'Belko', d: 'jade', st: 'party', count: 2 },
+  { n: 'Aane', d: 'ruby', st: 'menu' },
+  { n: 'Athara', d: 'gold', st: 'match', game: 'Skim Race' },
+];
+const GROUPS = [['inv', 'You invited'], ['party', 'Join their party'], ['menu', 'In the menu'], ['match', 'In a match']];
+function stOf(p, inv) { return inv[p.n] ? 'inv' : p.st; }
+function lineOf(p, st) {
+  if (st === 'inv') return 'Invite sent, waiting';
+  if (st === 'party') return 'In a party · ' + p.count + ' / 4';
+  if (st === 'match') return 'In ' + p.game;
+  return 'In the menu';
+}
+function verbOf(st) {
+  if (st === 'inv') return { w: 'Cancel', cls: 'ghost' };
+  if (st === 'party') return { w: 'Join', cls: 'lime' };
+  if (st === 'menu') return { w: 'Invite', cls: 'limeo' };
+  return { w: 'Spectate', cls: 'ghost' };
+}
+function secondOf(st) {
+  if (st === 'menu') return { w: 'Join their game', cls: 'ghost' };
+  if (st === 'party') return { w: 'Invite to yours', cls: 'ghost' };
+  return null;
+}
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: 'Belko', inv: {}, note: '' }; }
+pick(n) { this.setState({ sel: n, note: '' }); }
+act(n) {
+  const st = this.state;
+  const p = ONLINE.find((o) => o.n === n);
+  if (!p) { this.setState({ note: 'Pick a pilot under Online to invite them to the open seat.' }); return; }
+  const s = stOf(p, st.inv);
+  const inv = Object.assign({}, st.inv);
+  if (s === 'menu') { inv[n] = true; this.setState({ inv, sel: n, note: 'Invite sent to ' + n + '. It waits 60 s.' }); return; }
+  if (s === 'inv') { inv[n] = false; this.setState({ inv, sel: n, note: 'Invite to ' + n + ' cancelled.' }); return; }
+  if (s === 'party') { this.setState({ sel: n, note: 'Join ' + n + '’s party? You leave yours; Bandit takes the host.' }); return; }
+  this.setState({ sel: n, note: 'Watching ' + n + ' in ' + p.game + '.' });
+}
+second(n) {
+  const p = ONLINE.find((o) => o.n === n);
+  if (!p) return;
+  const s = stOf(p, this.state.inv);
+  if (s === 'menu') { this.setState({ note: 'Join ' + n + '’s game? You leave your party; Bandit takes the host.' }); return; }
+  this.setState({ note: 'Invite ' + n + ' to your party? They would leave theirs.' });
+}
+seat(p, role, on) {
+  return { n: p.n, img: AV[p.n], c: DOM[p.d], role, on: on ? 'on' : '', pick: () => this.pick(p.n) };
+}
+card(rows, seats) {
+  const st = this.state;
+  const sel = st.sel;
+  const o = ONLINE.find((x) => x.n === sel);
+  let who, line, verb = null, sec = null, meta = [], anchor = 0;
+  if (o) {
+    const s = stOf(o, st.inv);
+    who = o; line = lineOf(o, s); verb = verbOf(s); sec = secondOf(s);
+    if (s === 'party') meta = [{ k: 'Party', v: o.count + ' / 4, ' + (4 - o.count) + ' seats open' }];
+    if (s === 'match') meta = [{ k: 'Playing', v: o.game }, { k: 'Watch', v: 'Spectate joins as a viewer' }];
+    if (s === 'menu') meta = [{ k: 'Party', v: 'Alone, hosting their own' }];
+    if (s === 'inv') meta = [{ k: 'Invite', v: 'Sent, clears in 60 s' }];
+    const r = rows.find((x) => x.n === sel);
+    anchor = r ? r.cy : 0;
+  } else {
+    who = sel === 'Anvil' ? ME : PARTY.find((x) => x.n === sel) || PARTY[0];
+    line = sel === 'Anvil' ? 'You · Host' : 'In your party';
+    meta = [{ k: 'Party', v: '3 / 4, 1 seat open' }];
+    const s = seats.find((x) => x.n === who.n);
+    anchor = s ? s.cy : 0;
+  }
+  const top = clamp(anchor - G.cardLead, G.cardMin, G.cardMax);
+  return {
+    name: who.n, img: AV[who.n], c: DOM[who.d], dom: DN[who.d], line,
+    friend: who.n !== 'Anvil', meta,
+    hasVerb: !!verb, verb: verb || { w: '', cls: '' }, go: () => this.act(who.n),
+    hasSec: !!sec, sec: sec || { w: '', cls: '' }, go2: () => this.second(who.n),
+    top, ly: top + clamp(anchor - top, 24, 400),
+  };
+}
+renderVals() {
+  const st = this.state;
+  // the online list: grouped by what you can do with each pilot, one verb per row
+  const heads = [], rows = [];
+  let y = G.listTop;
+  for (const [key, title] of GROUPS) {
+    const list = ONLINE.filter((p) => stOf(p, st.inv) === key);
+    if (!list.length) continue;
+    heads.push({ t: title, y });
+    y += G.head;
+    for (const p of list) {
+      const s = stOf(p, st.inv);
+      const on = st.sel === p.n;
+      const h = G.row + (on ? G.open : 0);
+      rows.push({
+        n: p.n, img: AV[p.n], c: DOM[p.d], line: lineOf(p, s), y, h, cy: y + G.row / 2,
+        on: on ? 'on' : '', av: on ? 'on' : '', open: on && G.open > 0,
+        verb: verbOf(s), go: () => this.act(p.n), pick: () => this.pick(p.n),
+        dash: s === 'inv' ? 'dashed' : 'solid',
+      });
+      y += h;
+    }
+  }
+  const seats = [this.seat(ME, 'You · Host', st.sel === 'Anvil')]
+    .concat(PARTY.map((p) => this.seat(p, 'In your party', st.sel === p.n)));
+  for (const s of seats) s.cy = G.seatY[s.n];
+  const card = this.card(rows, seats);
+  return {
+    heads, rows, me: seats[0], bandit: seats[1], arilia: seats[2], card,
+    online: ONLINE.length, listEnd: y,
+    trunkH: rows.length ? Math.max(0, rows[rows.length - 1].cy - G.trunkTop) : 0,
+    hasNote: !!st.note, note: st.note,
+    invite: () => this.act(''),
+    leave: () => this.setState({ note: 'Leave the party? Bandit takes the host and keeps Arilia.' }),
+  };
+}
+}
+
+</script>
+</body>
+</html>
