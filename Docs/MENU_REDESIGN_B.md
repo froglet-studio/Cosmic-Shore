@@ -11578,7 +11578,7 @@ size of the reveal; a rarity colour would be a design-feedback question for the 
 **Picked (Shombith, 2026-12-08): C.** "Lets do C and show me rewards in frogma for omni crystal reward, pilots or
 artifacts reward with different card variations of common rare epic and legendary with different reveal animations".
 
-### 264.1 Rev 173: reward cards for omni crystals, pilots and artifacts, four rarities, four reveals (2026-12-08, awaiting board approval)
+### 264.1 Rev 173: reward cards for omni crystals, pilots and artifacts, four rarities, four reveals (2026-12-08, approved)
 
 **On the canvas:** the Rewards tab, round "Rev 173 - Reward cards, C picked". Generator
 `Docs/MenuRedesignB/rounds/r173_reward_cards.py <root> 173`; artifact icons uploaded from
@@ -11594,3 +11594,5 @@ a second frame. Higher rarity is a taller card. Reveals: Common Flip (0.6 s); Ra
 and burst (shake as the edge charges, fast turn, ring burst, edge traced, 2 s); Legendary Rise and crown (the others dim,
 it rises as rays turn in, slow turn, two bursts, the crest lights pip by pip, 3.3 s). Placeholders, not decisions: the
 amounts (1, 3, 5, 10 omni crystals) and which pilot or artifact sits at which rarity.
+
+**Approved (Shombith, 2026-12-08 22:03 UTC):** "approved".
