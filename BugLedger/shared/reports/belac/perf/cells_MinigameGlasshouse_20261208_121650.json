@@ -1,0 +1,69 @@
+{
+    "scene": "MinigameGlasshouse",
+    "timestamp": "2026-12-08 12:16:50",
+    "label": "",
+    "secondsSinceSceneLoad": 108.22998046875,
+    "floraObjectsInScene": 12,
+    "faunaObjectsInScene": 32,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Glasshouse Cell Config 3",
+            "spawnProfile": "Glasshouse Spawn Profile 3",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 46859.8671875,
+            "liveEnvironmentVolume": 43893.13671875,
+            "livePrismCount": 3161,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 83999.0,
+            "frenzyEnterVolume": 1199983.0,
+            "frenzyExitVolume": 1019986.0,
+            "frenzyEnterCount": 7371,
+            "frenzyExitCount": 6265,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Gold",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.399999976158142,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 6,
+            "faunaLiveTotal": 19,
+            "flora": [
+                {
+                    "config": "Glasshouse I3 Cactus Flora Config Data",
+                    "prefab": "CactiFlora",
+                    "live": 6,
+                    "initialBatch": 0,
+                    "seedFloor": 0,
+                    "cap": 24,
+                    "atCap": false,
+                    "spawnProbability": 0.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Glasshouse I3 Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 19,
+                    "initialBatch": 12,
+                    "cap": 18,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
