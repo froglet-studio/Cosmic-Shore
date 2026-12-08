@@ -29810,3 +29810,23 @@ Not run in Unity. Reference compile: no error in the changed files.
 - [ ] Banking crystals at your Ark grows broken plates back (2 a crystal) and your Ark speeds up again.
 - [ ] Two raiders of each rival crew come for you and your Ark; its third vessel chases you when you raid near its Ark.
 
+## Ark Race for three squads, step 1 (2026-12-08, claude/project-thread-39pj0b-build)
+
+Not run in Unity, and not on two or three machines. Reference compile (`Tools/Build/unity_refcompile`): no error in the
+changed files. Needs a party of at least two machines; three for every squad.
+
+- [ ] Solo race: nothing changed but the end cards (podium: winner in the middle, highest) and your Ark may start on a
+  different lane (the Arks now stand Jade, Ruby, Gold on every machine).
+- [ ] Party, Your Ark page of the race: the row reads JOIN AN ARK with Jade, Ruby, Gold and a count each. Host and friend
+  each press a different Ark: both screens show the counts, and your seats show only the people of your Ark.
+- [ ] Set sail: each person's vessel and their own Ark wear their squad's colour; a friend's three Arks jump to where the
+  host's are once and then sail with them (no rubber-banding between lanes).
+- [ ] Ready: the race waits for every person; the friend's panel says the race starts when every squad is ready; the
+  countdown starts on every machine together. Host alone pressing: the race starts after 45 s anyway.
+- [ ] A friend on another Ark banks crystals at their own Ark: their Ark's hold rises on every machine; the host's
+  "Rivals" feed says "<Ark> banked N".
+- [ ] That Ark's AI crew is one vessel short per person who races for her.
+- [ ] HUD: the Rivals feed on the right (banked, passed, out, in); each standings row says "<route> - N aboard".
+- [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
+- [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
+

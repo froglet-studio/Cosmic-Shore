@@ -112,15 +112,14 @@ namespace CosmicShore.Gameplay
             _arkRaceJob = job;
             if (_def.RaceStartEmpty) QuietSceneShards(true);
 
-            // The squad's colour is its Ark's (the lobby's pick); the other two Arks take the other two of the three.
+            // The squad's colour is its Ark's (the lobby's pick). The three Arks stand in one order on every machine (Jade,
+            // Ruby, Gold), so squads racing their own Arks in a party agree on every lane (Shombith, 2026-12-08).
             var own = ark.Domain is Domains.Jade or Domains.Ruby or Domains.Gold ? ark.Domain : Domains.Jade;
-            var domains = new List<Domains> { own };
-            foreach (var d in new[] { Domains.Jade, Domains.Ruby, Domains.Gold })
-                if (d != own) domains.Add(d);
-            _raceYou = 0;
+            var domains = new List<Domains>(ArkRaceRoutes.Order);
+            _raceYou = ArkRaceRoutes.IndexOf(own);
             _arkRace = new VoyageArkRace(_def.ArkRace, domains, _raceYou,
                 VoyageRules.Hash(_state.Day, job.VoyageId ?? string.Empty, "arkrace"));
-            _arkRace.NeedReady(1);
+            BeginRaceSquads(own);
 
             // Every Ark's lane follows its route (VoyageArkRace.SideOf): left, straight or right, a new one each leg.
             _raceArks[_raceYou] = ark;
@@ -544,7 +543,7 @@ namespace CosmicShore.Gameplay
 
             // The squad's hold is what it has banked at its Ark; its hull is the Ark's.
             var own = Ark;
-            _arkRace.SetHold(_raceYou, _raid.Total);
+            _arkRace.SetHold(_raceYou, RaceOwnHold());
             if (own && _arkRace.SetHull(_raceYou, own.HealthFraction))
             {
                 ArkOut(_raceYou);
@@ -587,9 +586,10 @@ namespace CosmicShore.Gameplay
             if (_arkRace == null) return;
             var you = LocalVessel();
             _arkRace.Ready(you?.PlayerName ?? "you");
-            if (_raceGun && Lines != null && _arkRace.State == VoyageArkRace.Phase.Held)
-                _raceGun.Waiting(TemplateText.Fill(Lines.RaceReadyWaiting,
-                    "count", Mathf.Max(0, _arkRace.ReadyNeeded - _arkRace.ReadyCount).ToString()));
+            // A friend's Ready goes to the host, whose race starts every machine's (VoyageRun.ArkRace.Squads.cs).
+            if (_following) VoyageRaceLink.SendReady();
+            else _raceHostReadyAt = Time.unscaledTime;
+            ShowRaceWaiting();
         }
 
         void ShowRaceCount()
@@ -845,6 +845,7 @@ namespace CosmicShore.Gameplay
             if (ark) ark.SetUnderway(false);
             if (_raceOutToasted[i] || Lines == null) return;
             _raceOutToasted[i] = true;
+            if (i != _raceYou) RaceCall(i, TemplateText.Fill(Lines.RaceCallOut, "ark", ArkName(i)), threat: false);
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Threat,
                 TemplateText.Fill(Lines.ToastRaceArkOut, "ark", ArkName(i).ToUpperInvariant()),
                 TemplateText.Fill(Lines.ToastRaceArkOutSub, "line", Mathf.RoundToInt(_arkRace.Plan.OutLine * 100f).ToString()));
@@ -854,6 +855,7 @@ namespace CosmicShore.Gameplay
         {
             _raceInToasted[first] = true;
             if (Lines == null) return;
+            if (first != _raceYou) RaceCall(first, TemplateText.Fill(Lines.RaceCallIn, "ark", ArkName(first)), threat: true);
             VoyageToasts.Show(_sea, first == _raceYou ? ArkwayVoyageHud.Mood.Good : ArkwayVoyageHud.Mood.Threat,
                 Lines.ToastRaceBank, TemplateText.Fill(Lines.ToastRaceBankSub, "ark", ArkName(first)));
         }
@@ -862,6 +864,7 @@ namespace CosmicShore.Gameplay
         {
             if (_raceInToasted[i] || Lines == null) return;
             _raceInToasted[i] = true;
+            if (i != _raceYou) RaceCall(i, TemplateText.Fill(Lines.RaceCallIn, "ark", ArkName(i)), threat: false);
             VoyageToasts.Show(_sea, ArkwayVoyageHud.Mood.Event,
                 TemplateText.Fill(Lines.ToastRaceArkIn, "ark", ArkName(i).ToUpperInvariant()),
                 TemplateText.Fill(Lines.ToastRaceArkInSub, "time", VoyageHudColors.Clock(_arkRace.BankLeft)));
@@ -996,7 +999,7 @@ namespace CosmicShore.Gameplay
                 Succeeded = won,
                 To = PlaceName(job?.To),
                 Name = job?.Title ?? string.Empty,
-                Done = _raid.Total,
+                Done = RaceOwnHold(),
                 Cells = ArkRaceRoutes.Legs + 1,
                 Difficulty = job != null ? VoyageSea.DifficultyOf(job) : 0,
                 Seconds = _arkRace.Clock,
@@ -1038,6 +1041,7 @@ namespace CosmicShore.Gameplay
             ReleaseRaceVessels();
             ClearRaceCrews();
             ClearRaceFeel();
+            ClearRaceSquads();
             QuietSceneShards(false);
             for (int i = 0; i < ArkRaceRoutes.Arks; i++)
             {
@@ -1087,10 +1091,11 @@ namespace CosmicShore.Gameplay
                 Out = e.Out,
                 Finished = e.Finished,
                 Hull = i == _raceYou && Ark ? Ark.HealthFraction : e.Hull,
-                Hold = i == _raceYou ? _raid.Total : e.Hold,
+                Hold = i == _raceYou ? RaceOwnHold() : e.Hold,
                 Where = RaceWhere(i, job),
                 Progress = RaceProgress(i),
                 Route = RaceRouteWord(i),
+                People = _racePeople[i],
             };
         }
 
@@ -1159,8 +1164,9 @@ namespace CosmicShore.Gameplay
             objective.RaceStandings = _raceFixes;
             FillRaceStrip(ref objective);
             FillRaceFeel(ref objective);
+            FillRaceSquads(ref objective);
             var e = _arkRace.Arks[_raceYou];
-            string hold = _raid.Total.ToString();
+            string hold = RaceOwnHold().ToString();
             objective.RaceThreat = false;
             switch (_arkRace.State)
             {
