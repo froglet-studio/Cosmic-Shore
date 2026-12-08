@@ -125,6 +125,22 @@ namespace CosmicShore.ScriptableObjects
                                  "as the Ark Race.")]
         string[] groundedVoyages = { };
 
+        [SerializeField, Tooltip("Voyage types archived: kept whole (templates, rules, tests, saved records) but shown nowhere " +
+                                 "- not on the quay, not as a HyperSea pin, not in the crew's locked voyages - and refused at " +
+                                 "launch. Shombith, 2026-12-08: \"archive all the other voyages except the ark racing and stop " +
+                                 "showing them in the UI\". Take a type out of the list to bring it back. Sail home (job.return) " +
+                                 "is never archived: it is the way back, not a voyage.")]
+        string[] archivedVoyageTypes =
+        {
+            SalvageJobId, NamedVoyage.EscortType, BountyJobId, HoldJobId, HeistJobId, LeviathanJobId, CrystalRunJobId,
+        };
+
+        /// <summary>The Bounty voyages' type (Milestone 2: a rival crew to run down).</summary>
+        public const string BountyJobId = "job.bounty.crew";
+
+        /// <summary>The Hold the Core voyages' type (Milestone 2).</summary>
+        public const string HoldJobId = "job.defence.aid";
+
         /// <summary>The Tollmoor Crossing: a named escort until 2026-11-29 (grounded), the Ark Race since 2026-11-30
         /// (Shombith: "Build this and replace it with Tollmoor crossing").</summary>
         public const string TollmoorCrossingId = "voyage.race.tollmoor";
@@ -816,6 +832,23 @@ namespace CosmicShore.ScriptableObjects
             return false;
         }
 
+        /// <summary>True when the voyage type <paramref name="type"/> (a job template id, or
+        /// <see cref="NamedVoyage.EscortType"/>) is archived (<see cref="archivedVoyageTypes"/>). Sail home never is.</summary>
+        public bool IsArchived(string type)
+        {
+            if (string.IsNullOrEmpty(type) || type == VoyageRules.ReturnJobId || archivedVoyageTypes == null) return false;
+            foreach (var id in archivedVoyageTypes)
+                if (id == type) return true;
+            return false;
+        }
+
+        /// <summary><see cref="IsArchived"/> on the shipped settings; with no settings asset nothing is archived.</summary>
+        public static bool Archived(string type)
+        {
+            var settings = Load();
+            return settings && settings.IsArchived(type);
+        }
+
         /// <summary><see cref="IsGrounded"/> on the shipped settings; with no settings asset nothing is grounded.</summary>
         public static bool Grounded(string voyageId)
         {
@@ -843,11 +876,12 @@ namespace CosmicShore.ScriptableObjects
             return !settings || settings.OffersFillFromSquad;
         }
 
-        /// <summary><see cref="IsJobOpen"/> on the shipped settings; with no settings asset every job is open.</summary>
+        /// <summary><see cref="IsJobOpen"/> on the shipped settings, and its type not archived; with no settings asset every
+        /// job is open.</summary>
         public static bool JobSails(VoyageJob job)
         {
             var settings = Load();
-            return job != null && (!settings || settings.IsJobOpen(job));
+            return job != null && (!settings || !settings.IsArchived(job.TemplateId) && settings.IsJobOpen(job));
         }
 
         public float WingmateLeash => wingmateLeash;
