@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-08 from canvas version `1796765828-f628` of **Frogma v2**: Rev 51 to Rev 171, 345 boards on 18 tabs. The canvas opens on the tab `scoreboards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -563,5 +563,41 @@ Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 bo
 - [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
 - [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
 - [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
+
+### Tab: Rewards  (`rewards`)
+
+#### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
+
+- `R169Compare.dc.html` (not copied yet) - Rev 169 - one Epic reward in each option, and the four headers
+- `R169A.dc.html` (not copied yet) - Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive
+- `R169B.dc.html` (not copied yet) - Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive
+- `R169C.dc.html` (not copied yet) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
+- `R169D.dc.html` (not copied yet) - Rev 169 D - Band: a toast that waits, then a band across the screen - interactive
+- `R169Notes.dc.html` (not copied yet) - Rev 169 - notes: what each option does, how rarity reads, when it opens
+
+### Tab: Crew Seats  (`crew-seats`)
+
+#### Rev 170 - Crew seats: four of you in one Orca, picked in the lobby, four ways
+
+- `R170Compare.dc.html` (not copied yet) - Rev 170 - the four crew pickers side by side, one shared state
+- `R170A.dc.html` (not copied yet) - Rev 170 A - Crew row on the card (recommended) - interactive
+- `R170B.dc.html` (not copied yet) - Rev 170 B - On the hull - interactive
+- `R170C.dc.html` (not copied yet) - Rev 170 C - Crew rows - interactive
+- `R170D.dc.html` (not copied yet) - Rev 170 D - Join a crew - interactive
+- `R170Notes.dc.html` (not copied yet) - Rev 170 - notes: what was asked, the four, the game-side work
+
+### Tab: Scoreboards  (`scoreboards`)
+
+#### Rev 171 - Scoreboards: the end of a game as a showcase, vessels and pilots on stage, four ways
+
+- [`R171AArcade.dc.html`](R171AArcade.dc.html) - Rev 171 A Arcade - Podium stage: the top three on plinths, hulls turning above them, pilots beside (recommended)
+- [`R171AArena.dc.html`](R171AArena.dc.html) - Rev 171 A Arena - Podium stage: each team on its own three steps, best finisher in the middle (recommended)
+- [`R171BArcade.dc.html`](R171BArcade.dc.html) - Rev 171 B Arcade - Spotlight: the winner as the hero, every pilot as a ladder card with a turning hull
+- [`R171BArena.dc.html`](R171BArena.dc.html) - Rev 171 B Arena - Spotlight: the winning team's photo with their hulls in formation, every place beside it
+- [`R171CArcade.dc.html`](R171CArcade.dc.html) - Rev 171 C Arcade - Trail lanes: each pilot's hull parked along its own trail, the farthest the fastest
+- [`R171CArena.dc.html`](R171CArena.dc.html) - Rev 171 C Arena - Trail lanes: six trails in the team's colour, place by place
+- [`R171DArcade.dc.html`](R171DArcade.dc.html) - Rev 171 D Arcade - Pilot cards: one tall card per pilot, the winner forward; press a card to turn it over - interactive
+- [`R171DArena.dc.html`](R171DArena.dc.html) - Rev 171 D Arena - Pilot cards: two fans of three, the team's best finisher forward - interactive
+- [`R171Notes.dc.html`](R171Notes.dc.html) - Rev 171 - notes: what each option shows, what it keeps from the built ladder, the recommendation
 
 <!-- frogma.py readme: end -->

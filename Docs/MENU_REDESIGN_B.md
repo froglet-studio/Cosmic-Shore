@@ -11547,3 +11547,36 @@ R157APause's map is rejected. In its place, the map is the Ark Race plan page's 
 four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 266. Rev 171 mockups: the arcade and arena scoreboards as a showcase, four ways (2026-12-08, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-08): "Recreate the arcade, arena scoreboards. No more the tabular form lets do a proper
+showcase format where we show the vessels in 3d with avatar animated and the scores show etc. Do something modern and
+better with this."
+
+**On the canvas** (new tab **Scoreboards**, round "Rev 171 - Scoreboards: the end of a game as a showcase, vessels and
+pilots on stage, four ways"; copies in `Docs/MenuRedesignB/board/R171*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r171_scoreboards.py`). Each option is drawn twice: Arcade (Skim Race, four Squirrels) and
+Arena (Regatta, three Jade against three Ruby on mixed hulls). The hulls are `CardImages/<Hull>_large.png` on a slow yaw
+over a pool of the domain's colour; the pilots are `Docs/Pilots/art/sources/<pilot>.png` keyed off the green, breathing.
+- **A Podium stage** (recommended): the top three on plinths, best in the middle and highest, each pilot beside a turning
+  hull; fourth and below as one slim row. Arena: each team on its own three steps, the losing team's rims grey.
+- **B Spotlight**: the winner (or the winning team's photo with its hulls in formation) on the left half, the score at
+  104 px; every pilot as a ladder card with a small turning hull on the right. Closest to the built ladder.
+- **C Trail lanes**: each pilot's hull parked along its own trail, the farther the better; the trail grows in and the
+  hull flies in along it once. Arena: six lanes in the team's colour.
+- **D Pilot cards** (interactive): one tall card per pilot in a gentle fan, the winner forward; press a card to turn it
+  over for that pilot's own match. Arena: two fans of three.
+
+Every option keeps what the built ladder shows (section 49, Rev 159): rank, pilot, name, domain, the pilot's own count,
+the score in full (no "k" short form), the team line ("Won"), the match stats, Play again in Ruby on A and the rematch
+count. No currency. Main menu is drawn on **Y**, not B (Shombith's note on the Maelstrom end screen: B is pressed by
+reflex after a match).
+
+**Why A**: it reads in one second, every pilot and hull is seen at size, and the same stage holds two to six pilots
+without a scroll.
+
+**Differs from the build**: the ladder rows (`ScoreboardPanel` / `PlayerScoreCard` / `ScoreboardTeamHeader`,
+`author_ingame_hud.py`) become a stage. Unity needs a small stage camera rendering each seat's vessel prefab (one
+RenderTexture) and the pilot avatar's idle loop; the entrance plays once, then only the hull's turn and the pilot's
+breathing move. The words stay Scoreboard fields.
