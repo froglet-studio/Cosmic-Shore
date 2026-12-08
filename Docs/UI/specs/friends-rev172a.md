@@ -122,7 +122,8 @@ Meanwhile: a two-press guard with a toast (4 s).
 
 ## Differs from the board
 
-- The drawer keeps its 460 width.
+- The drawer keeps its 460 width; to fit the host's name beside the halo, the host stands 56 left of the seat row's centre (the board centres it).
+- Second pass: the blue sea behind the drawer is gone, the party has no box and no Invite button, every seat shows.
 - No domain chip on the card: FriendProfile carries no domain name.
 - Report and Block are small kit buttons, not text-only.
 - The card's second choice says Join / Invite, not "Join their game" / "Invite to yours" (existing words kept).

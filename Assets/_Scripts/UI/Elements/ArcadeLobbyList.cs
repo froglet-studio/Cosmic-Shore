@@ -93,10 +93,6 @@ namespace CosmicShore.UI
         [SerializeField] private string seatsOpenTemplate = "{count} seats open";
         [Tooltip("The seats phrase with every seat taken.")]
         [SerializeField] private string partyFullText = "Party full";
-        [Tooltip("The card's Invite button: moves focus into the online list, as an open seat does.")]
-        [SerializeField] private Button inviteButton;
-        [Tooltip("The Invite button's group, hidden while every seat is taken.")]
-        [SerializeField] private CanvasGroup inviteGroup;
 
         [Header("Party molecule (optional; section 45.4, made to grow in section 109)")]
         [Tooltip("Rev 6 (Docs/MENU_REDESIGN_B.md §45.4): the bond drawn from the centre seat to each seat, index-aligned " +
@@ -132,6 +128,15 @@ namespace CosmicShore.UI
         [SerializeField] private float hostRim = 56f;
         [Tooltip("A bond stops this far short of a seat avatar's centre: at its ring and halo.")]
         [SerializeField] private float seatRim = 40f;
+        [Tooltip("The seat row's centre, from the host's avatar along x (canvas units): the host stands left of the row's " +
+                 "centre so its name and role fit beside its halo, as the board draws it.")]
+        [SerializeField] private float crownRowOffset;
+        [Tooltip("On: the crown shows every seat of the party (a free one as an open seat), so the row is always whole. " +
+                 "Off: the members and one open seat, as the ring does.")]
+        [SerializeField] private bool crownEverySeat;
+        [Tooltip("The central halo round the host (Rev 172 A): its glow, disc and ring take the host's domain colour, " +
+                 "each keeping its own authored alpha.")]
+        [SerializeField] private Graphic[] hostHalo = new Graphic[0];
 
         /// <summary>Max slots rendered - the party size, <c>HostConnectionDataSO.MaxPartySlots</c> (4).</summary>
         const int MAX_SLOTS = 4;
@@ -206,8 +211,6 @@ namespace CosmicShore.UI
         {
             if (leaveButton)
                 leaveButton.onClick.AddListener(OnLeaveButtonPressed);
-            if (inviteButton)
-                inviteButton.onClick.AddListener(OnAddSlotPressed);
 
             // Wire every empty slot's add button to open the FriendsListPanel.
             if (slots != null)
@@ -491,7 +494,7 @@ namespace CosmicShore.UI
                 _hostCaptured = true;
             }
 
-            int ring = RingSeats(seatCount, slotCount);
+            int ring = crownLayout && crownEverySeat ? Mathf.Max(0, slotCount - 1) : RingSeats(seatCount, slotCount);
             for (int i = 1; i < slots.Length; i++)
             {
                 var slot = slots[i];
@@ -503,7 +506,7 @@ namespace CosmicShore.UI
 
                 float a = MoleculeAngle(i - 1, ring, firstAngle) * Mathf.Deg2Rad;
                 var avatar = _hostAvatar + (crownLayout
-                    ? CrownSeat(i - 1, ring, crownStep, crownDrop)
+                    ? CrownSeat(i - 1, ring, crownStep, crownDrop, crownRowOffset)
                     : new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * ringRadius);
                 rect.anchoredPosition = avatar - new Vector2(0f, seatAvatarOffset);
                 if (bond && bond.transform is RectTransform bondRect)
@@ -527,11 +530,11 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Rev 172 A: ring seat <paramref name="k"/> of <paramref name="n"/> in the crown, from the host's avatar: one row
-        /// <paramref name="drop"/> below it, <paramref name="step"/> apart, centred under the host. Mirrored by
+        /// <paramref name="drop"/> below it, <paramref name="step"/> apart, centred <paramref name="rowOffset"/> right of the host. Mirrored by
         /// author_menu_arcade.crown_seat. Pure, so it is tested without a panel.
         /// </summary>
-        internal static Vector2 CrownSeat(int k, int n, float step, float drop) =>
-            new((k - (n - 1) * 0.5f) * step, -drop);
+        internal static Vector2 CrownSeat(int k, int n, float step, float drop, float rowOffset = 0f) =>
+            new((k - (n - 1) * 0.5f) * step + rowOffset, -drop);
 
         /// <summary>
         /// A bond from one avatar to another that runs rim to ring: it starts <paramref name="fromRim"/> out of the first
@@ -613,8 +616,6 @@ namespace CosmicShore.UI
         void DrawPartyCard(int seatCount, int slotCount)
         {
             bool full = seatCount >= slotCount;
-            KitVisibility.SetShown(inviteGroup, !full);
-            if (inviteButton) inviteButton.interactable = !full;
             if (!partyNamesText && !partySummaryText) return;
 
             var names = new List<string>(seatCount);
@@ -905,8 +906,16 @@ namespace CosmicShore.UI
         /// </summary>
         void TintBonds()
         {
-            if (seatBonds == null || seatBonds.Length == 0) return;
             Color neutral = UITheme.Resolve(theme, UIColorToken.NeutralLightest);
+            if (hostHalo != null)
+                foreach (var halo in hostHalo)
+                {
+                    if (!halo) continue;
+                    Color tint = _drawnSeats > 0 ? _seatGlows[0] ?? neutral : neutral;
+                    tint.a = halo.color.a;
+                    halo.color = tint;
+                }
+            if (seatBonds == null || seatBonds.Length == 0) return;
             for (int i = 0; i < seatBonds.Length; i++)
             {
                 var bond = seatBonds[i];
