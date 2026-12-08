@@ -8,6 +8,7 @@ on:
     paths:
       - "Docs/LoopAtlas/**"
       - "Tools/Build/loop_atlas.py"
+      - "Tools/Build/vessel_rework.py"
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
       - ".github/workflows/loop-atlas-check.yml"
@@ -16,6 +17,7 @@ on:
     paths:
       - "Docs/LoopAtlas/**"
       - "Tools/Build/loop_atlas.py"
+      - "Tools/Build/vessel_rework.py"
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
       - ".github/workflows/loop-atlas-check.yml"
@@ -40,6 +42,7 @@ jobs:
           sparse-checkout: |
             Docs/LoopAtlas
             Tools/Build/loop_atlas.py
+            Tools/Build/vessel_rework.py
             Tools/Build/loop_timescale_sim.py
             Tools/Build/loop_journeys.py
           sparse-checkout-cone-mode: false
@@ -52,6 +55,8 @@ jobs:
         run: python Tools/Build/loop_atlas.py self-test
       - name: Model valid and model.json up to date
         run: python Tools/Build/loop_atlas.py --check
+      - name: Vessel workbench page renders
+        run: python Tools/Build/vessel_rework.py page --html "$RUNNER_TEMP/workbench"
       - name: Timescale simulation negative controls
         run: python Tools/Build/loop_timescale_sim.py self-test
       - name: Timescale simulation outputs up to date

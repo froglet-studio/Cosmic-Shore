@@ -104,11 +104,14 @@ namespace CosmicShore.UI
         [SerializeField] private ScriptableEventNoParam onClickToMainMenu;
 
         [Header("Maelstrom")]
-        [Tooltip("Continue button - HOST ONLY, shown after EVERY tournament game (incl. the last). " +
-                 "Mid-lineup it advances the party to the next game; on the last game it loads the " +
-                 "Maelstrom results screen. Wire its onClick to OnContinueButtonPressed(). " +
-                 "Leave unassigned in non-tournament scenes.")]
+        [Tooltip("Continue button, shown after EVERY tournament game (incl. the last). For the HOST it advances " +
+                 "the party (mid-lineup to the hub, on the last game to the Maelstrom results screen). For a GUEST " +
+                 "it reads Next and is a vote: the host's button counts who is ready to move on. Wire its onClick " +
+                 "to OnContinueButtonPressed(). Leave unassigned in non-tournament scenes.")]
         [SerializeField] private GameObject continueButton;
+
+        [Tooltip("Optional. The Continue button's label. Left empty, the first text under the button is used.")]
+        [SerializeField] private TMP_Text continueLabel;
 
         [Header("End-screen safety net")]
         [Tooltip("Seconds after the winner is known within which the end screen must have been raised (the reveal holds " +
@@ -152,6 +155,14 @@ namespace CosmicShore.UI
         [SerializeField] private string hostTallyLine = "Play again ({votes}/{pilots})";
         [Tooltip("A guest's button once anyone votes, before they vote. {votes} voted of {pilots}.")]
         [SerializeField] private string guestTallyLine = "Rematch? ({votes}/{pilots})";
+        [Tooltip("Maelstrom: the host's Continue button.")]
+        [SerializeField] private string continueHostLine = "Continue";
+        [Tooltip("Maelstrom: a guest's Next button (a vote to move on; the host advances the party).")]
+        [SerializeField] private string nextGuestLine = "Next";
+        [Tooltip("Maelstrom: a guest's Next button once their vote is in.")]
+        [SerializeField] private string nextSentLine = "Ready for next";
+        [Tooltip("Maelstrom: the host's Continue button once any guest has pressed Next. {votes} of {pilots}.")]
+        [SerializeField] private string continueTallyLine = "Continue ({votes}/{pilots} ready)";
 
         #endregion
 
@@ -426,10 +437,15 @@ namespace CosmicShore.UI
             // that ever let a client out was the FINAL summary. So a client who wanted to stop was
             // held until the host finished the entire race-to-N, or killed the application. A
             // tournament nobody can leave is not a tournament anybody should have to finish.
+            //
+            // A client also gets NEXT (Shombith, 2026-12-08: "there should be a next button there for
+            // clients as well not just the leave button"). The party still moves on the host's press,
+            // so a guest's Next is a vote the host's Continue counts - the rematch vote's mechanism.
             if (gameData != null && gameData.IsMaelstromMode)
             {
-                bool isHost = !isClient;
-                if (continueButton)   continueButton.SetActive(isHost);
+                _nextVoteCast = false;
+                if (continueButton)   continueButton.SetActive(true);
+                SetContinueLabel(isClient ? nextGuestLine : continueHostLine);
                 if (playAgainButton)  playAgainButton.SetActive(false);
                 if (mainMenuButton)   mainMenuButton.SetActive(false);
                 if (leaveLobbyButton) leaveLobbyButton.SetActive(isClient);
@@ -1080,7 +1096,7 @@ namespace CosmicShore.UI
             var nm = NetworkManager.Singleton;
             if (nm != null && !nm.IsServer)
             {
-                CSDebug.LogWarning("[Scoreboard] Continue ignored - only the host advances the tournament.");
+                CastNextVote();
                 return;
             }
 
@@ -1136,6 +1152,33 @@ namespace CosmicShore.UI
         }
 
         bool _rematchVoteCast;
+        bool _nextVoteCast;
+
+        /// <summary>
+        /// A guest's Next in a Maelstrom: one vote to move on, shown on the host's Continue. Locks the button's
+        /// label so the guest sees it was counted; a second press does nothing.
+        /// </summary>
+        void CastNextVote()
+        {
+            if (_nextVoteCast) return;
+            ResolveGameController();
+            var controller = gameController as MultiplayerMiniGameControllerBase;
+            if (controller == null || !controller.IsSpawned)
+            {
+                CSDebug.LogWarning("[Scoreboard] Next vote ignored - no spawned multiplayer controller.");
+                return;
+            }
+
+            controller.RequestNextRound_ServerRpc();
+            _nextVoteCast = true;
+            SetContinueLabel(nextSentLine);
+        }
+
+        void SetContinueLabel(string line)
+        {
+            if (!continueLabel && continueButton) continueLabel = continueButton.GetComponentInChildren<TMP_Text>(true);
+            if (continueLabel) continueLabel.text = line;
+        }
 
         /// <summary>
         /// Live tally on the button. The HOST is the audience that matters - it is the only peer
@@ -1144,13 +1187,22 @@ namespace CosmicShore.UI
         /// </summary>
         void HandleRematchVotesChanged(int votes, int humans)
         {
-            if (!playAgainLabel) return;
             if (votes <= 0) return;
 
             var nm = NetworkManager.Singleton;
             bool isHost = nm == null || nm.IsServer;
 
             string v = votes.ToString(), n = Mathf.Max(votes, humans).ToString();
+
+            // In a Maelstrom the same vote is a guest's Next: the count belongs on the host's Continue. A guest keeps
+            // its own label (Next, or Ready for next once it voted).
+            if (gameData != null && gameData.IsMaelstromMode)
+            {
+                if (isHost) SetContinueLabel(TemplateText.Fill(continueTallyLine, "votes", v, "pilots", n));
+                return;
+            }
+
+            if (!playAgainLabel) return;
             playAgainLabel.text = isHost
                 ? TemplateText.Fill(hostTallyLine, "votes", v, "pilots", n)
                 : (_rematchVoteCast ? rematchSentLine : TemplateText.Fill(guestTallyLine, "votes", v, "pilots", n));
@@ -1171,7 +1223,12 @@ namespace CosmicShore.UI
                 return;
             }
 
-            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync().Forget();
+            // A Maelstrom goes on after this game, so a guest who left by accident is offered it back on the menu
+            // (Shombith, 2026-12-08: "if someone accidentally leaves they should still have the option to rejoin").
+            // A finished ordinary match has nothing to go back to.
+            bool tournamentGoesOn = gameData != null && gameData.IsMaelstromMode;
+            if (tournamentGoesOn && continueButton) continueButton.SetActive(false);
+            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync(offerRejoin: tournamentGoesOn).Forget();
         }
 
         #endregion

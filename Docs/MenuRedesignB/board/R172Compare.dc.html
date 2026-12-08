@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 172 - the seat label against the bond, today and fixed; the one verb each row shows, for every state you and they can be in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E6E9FF}
+.h1{font-size:44px;line-height:1;color:#E6E9FF}
+.h2{font-size:28px;line-height:1.1;color:#E6E9FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm{font-size:14px;line-height:1.35;color:#8D95C8}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.win{background:rgba(0,4,31,.9)}
+.solid{background:rgba(0,4,31,.98);box-shadow:inset 0 0 0 1px #434C89,0 24px 60px rgba(0,1,10,.6)}
+.edge{box-shadow:inset 0 0 0 1px #434C89}
+.pic{overflow:hidden;background:#00010A}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,1,10,0) 40%,rgba(0,1,10,.92) 100%)}
+.rule{height:1px;background:#262E66}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;padding:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-sizing:border-box}
+.vb{width:120px;height:36px;font-size:14px}
+.lime{background:#99FF80;color:#00041F}
+.limeo{background:rgba(153,255,128,.08);box-shadow:inset 0 0 0 1.5px #99FF80;color:#99FF80}
+.ghost{background:rgba(0,1,10,.55);box-shadow:inset 0 0 0 1px #747BAD;color:#E6E9FF}
+.quiet{background:none;color:#747BAD;font-size:13px;letter-spacing:.14em;height:28px;padding:0 4px}
+.quiet:hover{color:#E6E9FF}
+.pick{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;box-shadow:inset 0 0 0 1px #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B9C0EE;box-sizing:border-box}
+/* the avatar: round, its ring on the edge, the halo behind at 1.3x (Rev 127 D) */
+.av{position:relative;width:var(--d);height:var(--d);flex:none}
+.av>*{position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none}
+.av .face{inset:0;width:100%;height:100%;object-fit:cover}
+.av .halo{width:calc(var(--d) * 1.3);height:calc(var(--d) * 1.3);left:calc(var(--d) * -0.15);top:calc(var(--d) * -0.15);background:radial-gradient(closest-side,var(--c) 0,var(--c) 76.9%,color-mix(in srgb,var(--c) 38%,transparent) 87.3%,transparent 100%);opacity:.45}
+.av .base{inset:0;box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c)}
+.av.on .base{box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c),0 0 0 3px #00041F,0 0 0 5px #00D4FF}
+/* the central halo: the host inside a wide soft circle and two ripples (the one idle motion on the board) */
+.crown{position:absolute;border-radius:50%;pointer-events:none}
+.crown.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent) 0,color-mix(in srgb,var(--c) 14%,transparent) 62%,transparent 100%)}
+.crown.ring{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.crown.rp{box-shadow:inset 0 0 0 2px var(--c);animation:ripple 3.2s cubic-bezier(.22,1,.36,1) infinite}
+.crown.rp2{animation-delay:-1.6s}
+@keyframes ripple{0%{transform:scale(.62);opacity:.85}100%{transform:scale(1);opacity:0}}
+.open{width:var(--d);height:var(--d);border-radius:50%;box-shadow:inset 0 0 0 1.5px #747BAD;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
+.prow{position:absolute;box-sizing:border-box}
+.prow.on{background:rgba(0,212,255,.06);box-shadow:inset 2px 0 0 #00D4FF}
+.toast{position:absolute;box-sizing:border-box;padding:0 18px;height:44px;display:flex;align-items:center;gap:12px;background:rgba(0,1,10,.92);box-shadow:inset 0 0 0 1px #434C89;font-size:15px;color:#E6E9FF}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" class="abs" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.35"><div class="abs lab w" style="left:64px;top:56px;font-size:15px">The name against the line</div><div class="abs sm" style="left:64px;top:84px;width:860px">Today a bond runs from the host’s centre to the seat and the name is drawn under the seat, on the same path. Fixed: every bond starts at the halo’s rim and stops at the seat’s ring, and each name sits where no bond comes from.</div><div class="abs lab" style="left:64px;top:170px">Today</div><div class="abs lab" style="left:530px;top:170px">Fixed (every option)</div><div class="crown glow" style="left:161px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown ring" style="left:161px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown rp" style="left:161px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown rp rp2" style="left:161px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><svg class="abs" width="1920" height="1080" style="left:0;top:0"><line x1="260" y1="330" x2="120" y2="590" stroke="#747BAD" stroke-width="2"/><line x1="260" y1="330" x2="260" y2="630" stroke="#747BAD" stroke-width="2"/><line x1="260" y1="330" x2="400" y2="590" stroke="#747BAD" stroke-width="2"/></svg><div class="abs" style="left:215px;top:285px"><div class="av " style="--c:#00D4FF;--d:90px"><div class="halo"></div><img class="face" src="/_blob/32329bdc1ad63c487ed67d8d833d2d4d" alt=""><div class="base"></div></div></div><div class="abs" style="left:200px;top:370px;width:120px;text-align:center"><div class="cap" style="font-size:16px">Anvil</div><div class="sm">You · Host</div></div><div class="abs" style="left:90px;top:490px"><div class="av " style="--c:#00D4FF;--d:60px"><div class="halo"></div><img class="face" src="/_blob/571189abfac9da0c20aa08ba2f17027b" alt=""><div class="base"></div></div></div><div class="abs" style="left:60px;top:560px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Bandit</div></div><div class="abs" style="left:230px;top:530px"><div class="av " style="--c:#A600FF;--d:60px"><div class="halo"></div><img class="face" src="/_blob/ddb198fba979f0f3a5a6742ee8a98086" alt=""><div class="base"></div></div></div><div class="abs" style="left:200px;top:600px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Arilia</div></div><div class="abs open" style="--d:60px;left:370px;top:490px"></div><div class="abs" style="left:340px;top:560px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Open</div></div><div class="crown glow" style="left:631px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown ring" style="left:631px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown rp" style="left:631px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><div class="crown rp rp2" style="left:631px;top:231px;width:198px;height:198px;--c:#00D4FF"></div><svg class="abs" width="1920" height="1080" style="left:0;top:0"><line x1="698" y1="373" x2="613" y2="489" stroke="#747BAD" stroke-width="1.5" stroke-linecap="round"/><line x1="730" y1="384" x2="730" y2="522" stroke="#747BAD" stroke-width="1.5" stroke-linecap="round"/><line x1="762" y1="373" x2="847" y2="489" stroke="#747BAD" stroke-width="1.5" stroke-linecap="round"/></svg><div class="abs" style="left:685px;top:285px"><div class="av " style="--c:#00D4FF;--d:90px"><div class="halo"></div><img class="face" src="/_blob/32329bdc1ad63c487ed67d8d833d2d4d" alt=""><div class="base"></div></div></div><div class="abs" style="left:792px;top:308px"><div class="cap" style="font-size:16px">Anvil</div><div class="sm">You · Host</div></div><div class="abs" style="left:560px;top:490px"><div class="av " style="--c:#00D4FF;--d:60px"><div class="halo"></div><img class="face" src="/_blob/571189abfac9da0c20aa08ba2f17027b" alt=""><div class="base"></div></div></div><div class="abs" style="left:530px;top:564px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Bandit</div></div><div class="abs" style="left:700px;top:530px"><div class="av " style="--c:#A600FF;--d:60px"><div class="halo"></div><img class="face" src="/_blob/ddb198fba979f0f3a5a6742ee8a98086" alt=""><div class="base"></div></div></div><div class="abs" style="left:670px;top:604px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Arilia</div></div><div class="abs open" style="--d:60px;left:840px;top:490px"></div><div class="abs" style="left:810px;top:564px;width:120px;text-align:center"><div class="cap" style="font-size:15px">Open</div></div><div class="abs lab w" style="left:980px;top:56px;font-size:15px">The one verb a row shows</div><div class="abs sm" style="left:980px;top:84px;width:860px">Their state down the side, yours across the top. A thin blue line marks a cell that differs from the build today. The profile card shows the same verb first and the other thing you could do under it.</div><div class="abs lab" style="left:1170px;top:170px">You are alone</div><div class="abs lab" style="left:1432px;top:170px">Your party has room</div><div class="abs lab" style="left:1694px;top:170px">Your party is full</div><div class="abs rule" style="left:980px;top:200px;width:956px"></div><div class="abs cap" style="left:980px;top:218px;width:170px;font-size:14px;line-height:1.3">In the menu, alone</div><div class="abs btn vb sls limeo" style="left:1170px;top:210px;width:120px">Invite</div><div class="abs sm" style="left:1170px;top:254px;width:238px;font-size:13px">Join on the card</div><div class="abs btn vb sls limeo" style="left:1432px;top:210px;width:120px">Invite</div><div class="abs sm" style="left:1432px;top:254px;width:238px;font-size:13px">Join on the card, asks first</div><div class="abs" style="left:1420px;top:210px;width:2px;height:36px;background:#00D4FF"></div><div class="abs sm" style="left:1694px;top:218px;color:#5C5F70">no button</div><div class="abs sm" style="left:1694px;top:254px;width:238px;font-size:13px">was JOIN</div><div class="abs" style="left:1682px;top:210px;width:2px;height:36px;background:#00D4FF"></div><div class="abs rule" style="left:980px;top:304px;width:956px"></div><div class="abs cap" style="left:980px;top:322px;width:170px;font-size:14px;line-height:1.3">In a party with room</div><div class="abs btn vb sls lime" style="left:1170px;top:314px;width:120px">Join</div><div class="abs btn vb sls lime" style="left:1432px;top:314px;width:120px">Join</div><div class="abs sm" style="left:1432px;top:358px;width:238px;font-size:13px">asks first: you leave yours</div><div class="abs" style="left:1420px;top:314px;width:2px;height:36px;background:#00D4FF"></div><div class="abs btn vb sls lime" style="left:1694px;top:314px;width:120px">Join</div><div class="abs sm" style="left:1694px;top:358px;width:238px;font-size:13px">asks first</div><div class="abs" style="left:1682px;top:314px;width:2px;height:36px;background:#00D4FF"></div><div class="abs rule" style="left:980px;top:408px;width:956px"></div><div class="abs cap" style="left:980px;top:426px;width:170px;font-size:14px;line-height:1.3">Their party is full</div><div class="abs sm" style="left:1170px;top:426px;color:#5C5F70">Party full</div><div class="abs sm" style="left:1170px;top:462px;width:238px;font-size:13px">dim, no button</div><div class="abs sm" style="left:1432px;top:426px;color:#5C5F70">Party full</div><div class="abs sm" style="left:1694px;top:426px;color:#5C5F70">Party full</div><div class="abs rule" style="left:980px;top:512px;width:956px"></div><div class="abs cap" style="left:980px;top:530px;width:170px;font-size:14px;line-height:1.3">In a match</div><div class="abs btn vb sls ghost" style="left:1170px;top:522px;width:120px">Spectate</div><div class="abs btn vb sls ghost" style="left:1432px;top:522px;width:120px">Spectate</div><div class="abs btn vb sls ghost" style="left:1694px;top:522px;width:120px">Spectate</div><div class="abs rule" style="left:980px;top:616px;width:956px"></div><div class="abs cap" style="left:980px;top:634px;width:170px;font-size:14px;line-height:1.3">You invited them</div><div class="abs btn vb sls ghost" style="left:1170px;top:626px;width:120px">Cancel</div><div class="abs sm" style="left:1170px;top:670px;width:238px;font-size:13px">gives way when they join a party or a match</div><div class="abs" style="left:1158px;top:626px;width:2px;height:36px;background:#00D4FF"></div><div class="abs btn vb sls ghost" style="left:1432px;top:626px;width:120px">Cancel</div><div class="abs" style="left:1420px;top:626px;width:2px;height:36px;background:#00D4FF"></div><div class="abs btn vb sls ghost" style="left:1694px;top:626px;width:120px">Cancel</div><div class="abs" style="left:1682px;top:626px;width:2px;height:36px;background:#00D4FF"></div><div class="abs rule" style="left:980px;top:720px;width:956px"></div><div class="abs cap" style="left:980px;top:738px;width:170px;font-size:14px;line-height:1.3">They invited you</div><div class="abs btn vb sls lime" style="left:1170px;top:730px;width:120px">Accept</div><div class="abs sm" style="left:1170px;top:774px;width:238px;font-size:13px">on their row, not only in Requests</div><div class="abs" style="left:1158px;top:730px;width:2px;height:36px;background:#00D4FF"></div><div class="abs btn vb sls lime" style="left:1432px;top:730px;width:120px">Accept</div><div class="abs sm" style="left:1432px;top:774px;width:238px;font-size:13px">asks first</div><div class="abs" style="left:1420px;top:730px;width:2px;height:36px;background:#00D4FF"></div><div class="abs btn vb sls lime" style="left:1694px;top:730px;width:120px">Accept</div><div class="abs sm" style="left:1694px;top:774px;width:238px;font-size:13px">asks first</div><div class="abs" style="left:1682px;top:730px;width:2px;height:36px;background:#00D4FF"></div><div class="abs rule" style="left:980px;top:824px;width:956px"></div><div class="abs cap" style="left:980px;top:842px;width:170px;font-size:14px;line-height:1.3">In your party</div><div class="abs sm" style="left:1170px;top:842px;color:#5C5F70">no button</div><div class="abs sm" style="left:1170px;top:878px;width:238px;font-size:13px">the host removes from the card</div><div class="abs sm" style="left:1432px;top:842px;color:#5C5F70">no button</div><div class="abs sm" style="left:1694px;top:842px;color:#5C5F70">no button</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

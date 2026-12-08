@@ -53,9 +53,9 @@ board:
 missing: ''
 arenas: []
 games:
-  Time: [Burrow Run, Warpline]
+  Time: [Warpline]
   Charge: [Sentry]
-  Mass: [Warren]
+  Mass: [Undermine, Warren]
   Space: [Cave-in]
 excused: []
 lean: null
@@ -116,24 +116,28 @@ combos:
 - in: x
   name: Sentry line
   t: [10, 30]
-  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
-  is: Sentinel Mode on, tunnels across a rival's path, every entrance zaps them.
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Re-aimed 2026-12-08 from the Sentry
+    AI search (Assets/_Scripts/Controller/Arcade/SENTRY.md, AI step 3, 2026-12-03): a sentinel stands where the hull
+    formed the soliton, so hunting a rival scored 0-0.02 zaps a minute and orbiting the heart at about 150 u scored
+    4.6-5.8.'
+  is: Sentinel Mode on, orbit the heart about 150 u out; every tunnel you form on the way leaves its entrance on the line
+    every rival takes to the heart.
   chain:
   - [Charge, Sentinel Mode on]
   - - Space
-    - Tunnels across a rival's path
-  - ['', Each entrance zaps them]
+    - Tunnels formed while circling the heart
+  - ['', Each entrance zaps whoever comes for it]
   drivers: [rival, make]
-  feel: A minefield with your name on it.
+  feel: A minefield with your name on it, laid round the thing they want.
   gene:
     genome: Charge
-    cue: [rival_on_line, verb_ready]
+    cue: [verb_ready]
     dials:
-    - - sentryLead
-      - seconds ahead of the rival the tunnel is formed
-      - 0.5
-      - 4
-      - s
+    - - heartOrbit
+      - distance from the heart the hull circles while it forms tunnels
+      - 80
+      - 400
+      - u
     done: A sentinel knocks a petal out of a rival.
     sight: BANDIT
 - in: x
