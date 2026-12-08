@@ -30,6 +30,9 @@ https://claude.ai/artifact/QUiM5ztvnHhkpWgsn4S43K.
 | `page/atlas.template.html` | The published page with the model taken out. The map's runtime lives here. |
 | `PROCESS.md` | **How work moves**: Proposed is brainstorming, Planned is planning, Now is development; graduation and build orders; the map's Board (anyone asks, the owner decides) and the daily steward run. |
 | `ledger.jsonl` | One line per lifecycle step (who graduated what, when). Appended by the tool. |
+| `model/rework.yaml` | Vessel reworks: the ability-matrix fields and the prompts an edit sends (work orders per area). Reworks themselves live in `fleet/<Vessel>.yaml` `reworks`. |
+| `reworks/<id>.md` | **Generated** work order (the prompts) of every planned or enacted vessel rework. |
+| `page/vessels.template.html` | The map's vessel workbench: edit a vessel's ability matrix, propose, plan or enact a rework (`PROCESS.md`, Vessel reworks). |
 | `BOARD.md` | The atlas as a work board, **generated**: build orders, decided plans, proposals, holes, recent moves. |
 | `CODE.md` | **The Code Atlas**: how the map zooms from a loop into the whole codebase down to every value (equivalent places, no links), the data model, loading, the anchored camera, the pictures. |
 | `code/links.yaml` | Hand links from loops to the code that implements them (the automatic ones need none). |
