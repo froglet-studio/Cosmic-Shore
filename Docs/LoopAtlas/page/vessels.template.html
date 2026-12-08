@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel workbench · Froglet Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The Froglet Atlas's vessel workbench: zoom into one vessel, read its ability matrix on any layer, edit it, and send
+   the edit on as a proposal, a plan or an enacted rework with the prompts that build it. Same tokens as the switcher
+   (Docs/UI/froglet.css): ground #00041F, Jade selection, Lime for the one action. Elements keep their game colours. */
+:root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--surf:#0d1236;--surf2:#222645;--line:#2c3466;--ink:#E6E9FF;--soft:#8c93c4;--off:#5C5F70;--cta:#99FF80;--sel:#00D4FF;--jade:#0EC0B6;--gold:#FFA700;--danger:#FF4B3A;--prop:#c58bff;--plan:#FFA700}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73;--prop:#7a2bc4;--plan:#a35f00}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73;--prop:#7a2bc4;--plan:#a35f00}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Chakra Petch",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:20px/1 Aldrich,sans-serif;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--soft);font-weight:600;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.sp{flex:1}
+.muted{color:var(--soft)}
+.small{font-size:12px}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+main{display:grid;grid-template-columns:210px 1fr;min-height:0}
+nav{border-right:1px solid var(--line);background:var(--deep);overflow:auto;padding:8px}
+nav button{display:flex;justify-content:space-between;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:6px 9px;cursor:pointer;color:var(--ink);gap:6px;min-height:36px;align-items:center}
+nav button:hover{border-color:var(--line)}
+nav button[aria-current=true]{background:var(--surf);border-color:var(--sel)}
+nav .n{font-size:11px;border-radius:999px;padding:0 7px;background:var(--surf2);color:var(--soft)}
+nav .n.open{background:var(--prop);color:var(--bg)}
+#body{overflow:auto;padding:16px 20px 80px}
+h1{font:28px/1.1 Aldrich,sans-serif;margin:0 0 4px}
+h2{font-size:14px;color:var(--soft);font-weight:600;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.lede{color:var(--soft);margin:0 0 12px;max-width:80ch}
+.matrix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.matrix thead th{font:16px Aldrich,sans-serif;border-bottom:2px solid var(--el,var(--line));position:sticky;top:-16px;background:var(--bg);z-index:1}
+.matrix tbody th{width:130px;color:var(--soft);font-weight:600;font-size:13px}
+.matrix td{white-space:pre-wrap;overflow-wrap:anywhere}
+.matrix td.ch{background:color-mix(in srgb,var(--tone) 14%,transparent);box-shadow:inset 3px 0 0 var(--tone)}
+.matrix td.draft{--tone:var(--cta)}
+.matrix td .was{display:block;color:var(--off);text-decoration:line-through;font-size:12px;margin-top:4px}
+.matrix td .src{display:block;font-size:11px;color:var(--tone);margin-top:4px}
+.matrix textarea,.matrix select{width:100%;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:5px 7px;resize:vertical;min-height:34px}
+.matrix textarea.on,.matrix select.on{border-color:var(--cta)}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;min-height:36px}
+.btn:hover{border-color:var(--sel)}
+.btn.cta{background:var(--cta);color:#00041F;border-color:var(--cta)}
+.btn.warn{border-color:var(--danger);color:var(--danger)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:12px 14px;margin:0 0 10px}
+.card h3{font:17px Aldrich,sans-serif;margin:0 0 4px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;white-space:nowrap}
+.chip.proposed{border-color:var(--prop);color:var(--prop)}
+.chip.planned{border-color:var(--plan);color:var(--plan)}
+.chip.building{border-color:var(--cta);color:var(--cta)}
+.chip.done{border-color:var(--jade);color:var(--jade)}
+.chip.dropped{color:var(--off)}
+ul.chg{margin:6px 0;padding-left:18px;font-size:13px}
+ul.chg b{font-weight:600}
+input.t,textarea.t{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:4px 0 8px}
+details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:6px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto}
+.order{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.order .row{justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;display:none;z-index:9}
+#draftBar{background:var(--deep);border:1px solid var(--cta);border-radius:12px;padding:12px 14px;margin-top:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:6px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:760px){main{grid-template-columns:1fr}nav{display:none}.matrix,.matrix thead,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block;width:100%}.matrix thead{display:none}.matrix tbody th{border:0;padding-bottom:0}.matrix td:before{content:attr(data-el);display:block;font-size:11px;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Vessel workbench</span>
+  <select id="pick" aria-label="Vessel" class="btn" style="border-radius:8px"></select>
+  <span class="seg" role="group" aria-label="Layer">
+    <button type="button" data-l="now" aria-pressed="true">Current</button>
+    <button type="button" data-l="plan" aria-pressed="false">Planned</button>
+    <button type="button" data-l="prop" aria-pressed="false">Proposed</button>
+  </span>
+  <span class="sp"></span>
+  <span id="who" class="muted small">Connecting to the map's board…</span>
+</header>
+<main>
+  <nav id="fleet" aria-label="Fleet"></nav>
+  <div id="body"></div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const D = /*@vessel-workbench-data*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const EL_COLOR = {Time: '#58b4f0', Charge: '#f7c948', Mass: '#e8452c', Space: '#a978f2', Omni: '#9aa7b8'};
+const SP = D.spec, FIELDS = SP.fields.map(f => ({id: f[0], label: f[1], help: f[2]})), ELS = SP.elements;
+const FLABEL = Object.fromEntries(FIELDS.map(f => [f.id, f.label]));
+const STAGE_WORD = {proposed: 'Proposed', planned: 'Planned', building: 'Enacted · building', done: 'Built', dropped: 'Dropped', map: 'Proposed on the map'};
+const S = {v: null, layer: 'now', edit: false, draft: {}, title: '', why: ''};
+const N = {db: null, me: null, names: {}, req: [], dec: {}, app: {}};
+
+// ---------------------------------------------------------------- the reworks a vessel has: the model's and the map's
+function tailOf(id) { return String(id).toLowerCase().replace(/[^a-z0-9]/g, '').slice(-6); }
+function mapId(vessel, reqId) { return 'rw-' + vessel.toLowerCase() + '-' + tailOf(reqId); }
+function reworksOf(v) {
+  const F = D.fleet[v], out = F.reworks.map(r => Object.assign({src: 'model'}, r)), have = new Set(out.map(r => r.id));
+  for (const q of N.req) {
+    if (q.step !== 'rework' || q.vessel !== v) continue;
+    const id = mapId(v, q.id); if (have.has(id)) continue;
+    out.push({id, src: 'map', req: q.id, title: q.name || 'Rework', stage: 'proposed', why: q.note, by: who(q.by), at: q.at.slice(0, 10), changes: q.changes || {}, applied: N.app[q.id]});
+  }
+  // decisions not yet in the model move the stage forward on the page, marked as pending the steward
+  for (const r of out) {
+    const ds = Object.entries(N.dec).filter(([k, d]) => d.target === r.id && !N.app[k]).sort((a, b) => a[1].at < b[1].at ? -1 : 1);
+    for (const [, d] of ds) { r.pending = d; if (d.step === 'plan' && r.stage === 'proposed') r.stage = 'planned'; if (d.step === 'develop') r.stage = 'building'; if (d.step === 'drop') r.stage = 'dropped'; }
+    r.asks = N.req.filter(q => q.target === r.id && (q.step === 'plan' || q.step === 'develop') && !N.dec[q.id]);
+  }
+  return out;
+}
+function layerValue(v, el, f, layer) {
+  const now = (D.fleet[v].now[el] || {})[f] || '';
+  if (layer === 'now') return {val: now};
+  const stages = layer === 'plan' ? ['planned', 'building'] : ['proposed', 'planned', 'building'];
+  let val = now, by = null;
+  for (const r of reworksOf(v)) if (stages.includes(r.stage) && r.changes[el] && r.changes[el][f] != null) { val = r.changes[el][f]; by = r; }
+  return {val, by, was: by ? now : null};
+}
+
+// ---------------------------------------------------------------- prompts (the same text as Tools/Build/vessel_rework.py)
+function prompts(v, r) {
+  const F = D.fleet[v], els = ELS.filter(e => r.changes[e] && Object.keys(r.changes[e]).length);
+  const touched = new Set(els.flatMap(e => Object.keys(r.changes[e])));
+  const combos = F.combos.filter(c => els.includes(c.genome) || c.els.some(e => els.includes(e))).map(c => c.name + (c.genome ? ` (${c.genome} gene)` : ''));
+  const sources = [...new Set(els.map(e => (F.now[e] || {}).source).filter(Boolean))].sort();
+  const lines = [];
+  for (const e of els) for (const [f, val] of Object.entries(r.changes[e])) { const was = (F.now[e] || {})[f]; lines.push(`- ${e} / ${FLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); }
+  const vals = {label: F.label, vessel: v, id: r.id, title: r.title || '', why: r.why || '(not given)', by: r.by || '', changes: lines.join('\n'),
+    elements: els.join(', '), combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
+    state: {proposed: 'proposed, not yet decided', planned: 'planned', building: 'enacted', done: 'built', dropped: 'dropped'}[r.stage] || r.stage,
+    sources: sources.join(', ') || "the vessel's ability docs"};
+  const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => k in vals ? String(vals[k]) : m).trim();
+  const orders = SP.orders.filter(o => o.when.some(f => touched.has(f)) && !(o.combos && !combos.length)).map(o => ({id: o.id, title: o.title, skill: o.skill, text: fill(o.text)}));
+  const intro = fill(SP.intro);
+  return {intro, orders, all: intro + '\n\n' + orders.map((o, i) => `## ${i + 1}. ${o.title} (${o.skill})\n\n${o.text}`).join('\n\n')};
+}
+function copy(text, what) { navigator.clipboard.writeText(text).then(() => toast((what || 'Prompt') + ' copied. Paste it into a Claude Code session on Cosmic-Shore.'), () => toast('Copy failed; select the text and copy it.')); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 3200); }
+
+// ---------------------------------------------------------------- render
+function renderFleet() {
+  $('#fleet').innerHTML = D.order.map(v => { const open = reworksOf(v).filter(r => ['proposed', 'planned', 'building'].includes(r.stage)).length;
+    return `<button type="button" data-v="${esc(v)}" aria-current="${v === S.v}"><span>${esc(D.fleet[v].label)}</span>${open ? `<span class="n open">${open}</span>` : ''}</button>`; }).join('');
+  $('#fleet').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#pick').value = S.v;
+}
+function draftCount() { return Object.values(S.draft).reduce((a, o) => a + Object.keys(o).length, 0); }
+function render() {
+  renderFleet();
+  const v = S.v, F = D.fleet[v], els = ELS.filter(e => F.now[e]);
+  let h = `<h1>${esc(F.label)}</h1><p class="lede">${F.lean ? esc(F.lean[0].toUpperCase() + F.lean.slice(1)) + '. ' : ''}Its ability matrix on the <b>${{now: 'Current', plan: 'Planned', prop: 'Proposed'}[S.layer]}</b> layer.
+    ${S.layer === 'now' ? 'This is what the game does today.' : S.layer === 'plan' ? 'Current, with every planned and enacted rework laid over it.' : 'Planned, with every proposal laid over it, the map’s too.'}
+    Edit it to propose a rework; an editor can plan or enact it, which sends the prompts that rebuild the vessel.</p>
+    <div class="legend"><span><i style="background:var(--prop)"></i>proposed</span><span><i style="background:var(--plan)"></i>planned or enacted</span><span><i style="background:var(--cta)"></i>your edit</span></div>
+    <div class="row" style="margin-bottom:10px">${S.edit ? `<button class="btn" id="stopEdit">Stop editing</button>` : `<button class="btn cta" id="startEdit">Edit the matrix</button>`}</div>
+    <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>`;
+  for (const f of FIELDS) {
+    h += `<tr><th title="${esc(f.help)}">${esc(f.label)}</th>`;
+    for (const e of els) {
+      const lv = layerValue(v, e, f.id, S.edit ? 'prop' : S.layer), d = (S.draft[e] || {})[f.id];
+      if (S.edit) {
+        const cur = d != null ? d : lv.val;
+        const input = f.id === 'arch' ? `<select data-e="${e}" data-f="${f.id}" class="${d != null ? 'on' : ''}">${D.archetypes.map(a => `<option ${a === cur ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>`
+          : `<textarea data-e="${e}" data-f="${f.id}" rows="${f.id === 'does' || f.id === 'upgradeDoes' ? 4 : 1}" class="${d != null ? 'on' : ''}">${esc(cur)}</textarea>`;
+        h += `<td data-el="${e}">${input}${lv.by ? `<span class="src" style="--tone:var(--${lv.by.stage === 'proposed' ? 'prop' : 'plan'})">${esc(STAGE_WORD[lv.by.stage])}: ${esc(lv.by.title)}</span>` : ''}</td>`;
+      } else {
+        const tone = lv.by ? (lv.by.stage === 'proposed' ? 'var(--prop)' : 'var(--plan)') : null;
+        h += `<td data-el="${e}" class="${lv.by ? 'ch' : ''}" ${tone ? `style="--tone:${tone}"` : ''}>${esc(lv.val) || '<span class="muted">—</span>'}${lv.by && lv.was !== lv.val ? `<span class="was">${esc(lv.was) || '(nothing)'}</span><span class="src">${esc(lv.by.title)}</span>` : ''}</td>`;
+      }
+    }
+    h += '</tr>';
+  }
+  h += `<tr><th>Its games</th>${els.map(e => `<td data-el="${e}" class="muted small">${esc((F.now[e].games || []).join(', ')) || '—'}</td>`).join('')}</tr></tbody></table>`;
+  if (S.edit) {
+    const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;
+    h += `<div id="draftBar"><b>${n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet'}</b> <span class="muted small">kept on this device until you send them</span>
+      <input class="t" id="dTitle" maxlength="80" placeholder="Name the rework (e.g. Bastion instead of Turret Stance)" value="${esc(S.title)}">
+      <textarea class="t" id="dWhy" rows="2" maxlength="2000" placeholder="Why: what the vessel lacks today, what the change gives the player">${esc(S.why)}</textarea>
+      <div class="row"><button class="btn" data-send="rework" ${n && on ? '' : 'disabled'}>Propose</button>
+      ${canEdit ? `<button class="btn" data-send="plan" ${n && on ? '' : 'disabled'}>Plan it</button><button class="btn cta" data-send="develop" ${n && on ? '' : 'disabled'}>Enact: start the rework</button>` : ''}
+      <button class="btn" id="copyDraft" ${n ? '' : 'disabled'}>Copy the prompts</button><button class="btn warn" id="clearDraft" ${n ? '' : 'disabled'}>Discard</button></div>
+      <p class="muted small" style="margin:8px 0 0">${on ? (canEdit ? 'Propose adds it to the Proposed layer. Plan decides it. Enact decides it and opens the build order: the steward writes it into the model and starts a draft build PR; Copy the prompts starts it now in your own session.' : 'Propose adds it to the Proposed layer; the model’s owner plans or enacts it.') : 'The map’s board is not reachable here (signed out or a saved copy), so you can only copy the prompts.'}</p></div>`;
+  }
+  h += `<h2>Reworks</h2>`;
+  const rs = reworksOf(v).sort((a, b) => ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(a.stage) - ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(b.stage));
+  h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the matrix to propose one.</p>`;
+  $('#body').innerHTML = h;
+  wire(v);
+}
+function reworkCard(v, r) {
+  const canEdit = !!(N.me && N.me.canEdit), P = prompts(v, r), open = ['proposed', 'planned', 'building'].includes(r.stage);
+  const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
+  const where = r.src === 'map' ? (r.applied ? (r.applied.pr ? `in ${esc(r.applied.pr)}` : esc(r.applied.msg)) : 'goes into the model on the next steward run') : `in the model · ${esc(r.at || '')}`;
+  let acts = '';
+  if (open && N.db) {
+    const steps = r.stage === 'proposed' ? ['plan', 'develop', 'drop'] : r.stage === 'planned' ? ['develop', 'drop'] : ['drop'];
+    const word = {plan: 'Plan it', develop: 'Enact', drop: 'Drop'};
+    acts = steps.map(s => canEdit ? `<button class="btn ${s === 'develop' ? 'cta' : s === 'drop' ? 'warn' : ''}" data-dec="${s}" data-id="${esc(r.id)}">${word[s]}</button>`
+      : s === 'drop' ? '' : `<button class="btn" data-ask="${s}" data-id="${esc(r.id)}">Ask to ${s === 'develop' ? 'enact' : 'plan'}</button>`).join('');
+  }
+  const pend = r.pending ? `<p class="small muted">${esc(who(r.pending.by))} decided to ${esc({plan: 'plan', develop: 'enact', drop: 'drop'}[r.pending.step] || r.pending.step)} this; the steward applies it on its next run${N.app[r.pending.id] ? '' : ''}.</p>` : '';
+  const asks = (r.asks || []).map(q => `<p class="small muted">${esc(who(q.by))} asked to ${q.step === 'develop' ? 'enact' : 'plan'} this.</p>`).join('');
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(r.title)}</h3><span class="chip ${esc(r.stage)}">${esc(STAGE_WORD[r.stage] || r.stage)}</span></div>
+    <p class="small muted" style="margin:0">${esc(r.by || '')} · ${where}${r.build && r.build.branch ? ' · branch ' + esc(r.build.branch) : ''} · <code>${esc(r.id)}</code></p>
+    ${r.why ? `<p style="margin:6px 0">${esc(r.why)}</p>` : ''}<ul class="chg">${chg}</ul>${pend}${asks}
+    <div class="row">${acts}<button class="btn" data-copy="${esc(r.id)}">Copy the prompts</button></div>
+    <details><summary>The ${P.orders.length} work orders this sends</summary>${P.orders.map(o => `<div class="order"><div class="row"><b>${esc(o.title)} <span class="muted small">${esc(o.skill)}</span></b><button class="btn small" data-copyo="${esc(r.id)}|${esc(o.id)}">Copy</button></div><pre>${esc(o.text)}</pre></div>`).join('')}
+    <div class="order"><b>Whole prompt</b><pre>${esc(P.all)}</pre></div></details></div>`;
+}
+function draftRework() { return {id: 'rw-' + S.v.toLowerCase() + '-draft', title: S.title || 'Draft rework', stage: 'proposed', why: S.why, by: (N.me && N.me.name) || 'you', changes: S.draft}; }
+function wire(v) {
+  const b = $('#body'), byId = id => reworksOf(v).find(r => r.id === id);
+  const se = $('#startEdit'); if (se) se.onclick = () => { S.edit = true; render(); };
+  const st = $('#stopEdit'); if (st) st.onclick = () => { S.edit = false; render(); };
+  b.querySelectorAll('.matrix textarea, .matrix select').forEach(inp => {
+    const e = inp.dataset.e, f = inp.dataset.f;
+    const h = () => {
+      const base = layerValue(v, e, f, 'prop').val, val = inp.value.trim();
+      S.draft[e] = S.draft[e] || {};
+      if (val === String(base).trim()) delete S.draft[e][f]; else S.draft[e][f] = val;
+      if (!Object.keys(S.draft[e]).length) delete S.draft[e];
+      inp.classList.toggle('on', S.draft[e] && f in S.draft[e]); save(); refreshBar();
+    };
+    inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', h);
+  });
+  const dt = $('#dTitle'); if (dt) dt.oninput = () => { S.title = dt.value; save(); };
+  const dw = $('#dWhy'); if (dw) dw.oninput = () => { S.why = dw.value; save(); };
+  const cd = $('#copyDraft'); if (cd) cd.onclick = () => copy(prompts(v, draftRework()).all);
+  const cl = $('#clearDraft'); if (cl) cl.onclick = () => { S.draft = {}; S.title = ''; S.why = ''; save(); render(); };
+  b.querySelectorAll('[data-send]').forEach(x => x.onclick = () => send(x.dataset.send));
+  b.querySelectorAll('[data-copy]').forEach(x => x.onclick = () => copy(prompts(v, byId(x.dataset.copy)).all));
+  b.querySelectorAll('[data-copyo]').forEach(x => x.onclick = () => { const [id, o] = x.dataset.copyo.split('|'); const p = prompts(v, byId(id)).orders.find(q => q.id === o); copy(p.text, 'Work order'); });
+  b.querySelectorAll('[data-dec]').forEach(x => x.onclick = () => decide(x.dataset.dec, byId(x.dataset.id)));
+  b.querySelectorAll('[data-ask]').forEach(x => x.onclick = () => ask(x.dataset.ask, byId(x.dataset.id)));
+}
+function refreshBar() { // keep focus in the cell: only the bar's count and buttons change while typing
+  const n = draftCount(), bar = $('#draftBar'); if (!bar) return;
+  bar.querySelector('b').textContent = n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet';
+  bar.querySelectorAll('[data-send]').forEach(x => x.disabled = !n || !N.db);
+  $('#copyDraft').disabled = !n; $('#clearDraft').disabled = !n;
+}
+function key() { return 'vessel-workbench/' + S.v; }
+function save() { try { localStorage.setItem(key(), JSON.stringify({draft: S.draft, title: S.title, why: S.why})); } catch (e) {} }
+function load() { try { const o = JSON.parse(localStorage.getItem(key()) || 'null'); S.draft = (o && o.draft) || {}; S.title = (o && o.title) || ''; S.why = (o && o.why) || ''; } catch (e) { S.draft = {}; } }
+function go(v) { if (!D.fleet[v]) return; S.v = v; load(); S.edit = draftCount() > 0; history.replaceState(null, '', '#' + v); render(); $('#body').scrollTop = 0; }
+
+// ---------------------------------------------------------------- the map's board: requests (anyone), decisions (editors)
+function stamp() { return {by: (N.me && N.me.id) || null, at: new Date().toISOString()}; }
+function who(id) { if (!id) return 'Someone'; const p = N.names[id]; return (p && p.name) || (N.me && N.me.id === id ? (N.me.name || 'You') : (typeof id === 'string' && !/^[a-z]+_/.test(id) ? id : 'Someone')); }
+async function send(step) {
+  if (!N.db || !draftCount()) return;
+  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).join(', ') + ' rework').slice(0, 80);
+  try {
+    const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
+    const id = mapId(S.v, ref.id);
+    if (step === 'plan' || step === 'develop') await N.db.collection('decisions').add({step, target: id, name: title, note: '', by: s.by, at: new Date().toISOString()});
+    S.draft = {}; S.title = ''; S.why = ''; S.edit = false; save();
+    toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
+  } catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+}
+async function decide(step, r) {
+  if (!N.db || !r) return;
+  const s = stamp(); try { await N.db.collection('decisions').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
+  catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+}
+async function ask(step, r) {
+  if (!N.db || !r) return;
+  const s = stamp(); try { await N.db.collection('requests').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); toast('Asked. The model’s owner decides it.'); }
+  catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+}
+function names() {
+  const ids = new Set(); N.req.forEach(q => q.by && ids.add(q.by)); Object.values(N.dec).forEach(d => d.by && ids.add(d.by));
+  const arr = [...ids].filter(id => !N.names[id]); if (!arr.length || !N.user) return;
+  N.user.profiles(arr).then(ps => { let ch = false; arr.forEach(id => { const nm = ps[id] && ps[id].name; if (nm) { N.names[id] = {name: nm}; ch = true; } }); if (ch && !S.edit) render(); }).catch(() => {});
+}
+function changed() { if (S.edit) renderFleet(); else render(); names(); }
+function connect() {
+  if (!window.claude || !window.claude.use) { $('#who').textContent = 'Saved copy: read and copy prompts only.'; return; }
+  const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'Board not reachable: read and copy prompts only.'; }, 10000);
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
+    clearTimeout(timer); N.db = db; N.user = user;
+    if (!db) { $('#who').textContent = 'Sign in to propose. You can still copy prompts.'; return; }
+    $('#who').textContent = 'Connected to the map’s board.';
+    if (user) user.me().then(m => { N.me = m; $('#who').textContent = m && m.canEdit ? 'You can plan and enact.' : 'You can propose and ask.'; render(); }).catch(() => {});
+    db.collection('requests').onSnapshot(snap => { N.req = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: String(b.step || ''), target: String(b.target || ''), vessel: String(b.vessel || ''), name: String(b.name || '').slice(0, 80), note: String(b.note || '').slice(0, 2000), changes: sanitize(b.changes), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
+    db.collection('decisions').onSnapshot(snap => { N.dec = {}; snap.docs.forEach(d => { const b = d.data() || {}; N.dec[d.id] = {id: d.id, step: String(b.step || ''), target: String(b.target || ''), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
+    db.collection('applied').onSnapshot(snap => { N.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; N.app[d.id] = {ok: b.ok !== false, msg: String(b.msg || ''), pr: String(b.pr || '')}; }); changed(); }, () => {});
+  }).catch(() => { clearTimeout(timer); $('#who').textContent = 'Board not reachable: read and copy prompts only.'; });
+}
+function sanitize(c) { // shared data is untrusted: keep only known elements and fields, as strings
+  const out = {}; if (!c || typeof c !== 'object') return out;
+  for (const e of ELS) { const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of FIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 1000); if (Object.keys(k).length) out[e] = k; }
+  return out;
+}
+
+// ---------------------------------------------------------------- start
+$('#pick').innerHTML = D.order.map(v => `<option value="${esc(v)}">${esc(D.fleet[v].label)}</option>`).join('');
+$('#pick').onchange = () => go($('#pick').value);
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.layer = b.dataset.l; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+window.addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (v && v !== S.v) go(v); });
+go(D.fleet[decodeURIComponent(location.hash.slice(1))] ? decodeURIComponent(location.hash.slice(1)) : D.order[0]);
+connect();
+</script>
+</body>
+</html>

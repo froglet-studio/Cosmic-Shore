@@ -534,6 +534,8 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
+  const vm = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(p.id);
+  if (vm) h += `<h2>Rework</h2><p><button class="chip go wb" data-wb="${esc(vm[1])}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">Edit the ${esc(vm[1])}'s ability matrix ↗</button></p><p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel.</p>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
@@ -556,6 +558,7 @@ function alsoIn(p) {
 function wire(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goRelated(b.dataset.go, b.dataset.v));
   el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => openIn(b.dataset.view, b.dataset.id));
+  el.querySelectorAll('[data-wb]').forEach(b => b.onclick = () => openWorkbench(b.dataset.wb));
 }
 function goRelated(id, vid) {
   // first: the same thing in a box under the selection (stay in the fractal); else its home view
@@ -621,7 +624,7 @@ function markTab() { document.querySelectorAll('#tabs button').forEach(b => b.se
 function buildTabs() {
   const t = $('#tabs'); t.innerHTML = '';
   for (const v of A.order) { const b = document.createElement('button'); b.role = 'tab'; b.dataset.v = v.id; b.title = v.blurb || ''; b.innerHTML = esc(v.name) + `<span class="n">${v.count >= 1000 ? Math.round(v.count / 1000) + 'k' : v.count || ''}</span>`; b.onclick = () => switchView(v.id); t.appendChild(b); }
-  const c = document.createElement('button'); c.textContent = 'Loop map (classic)'; c.title = 'The original Loop Atlas map, with its notes and board'; c.onclick = openClassic; t.appendChild(c);
+  const c = document.createElement('button'); c.textContent = 'Loop map (classic)'; c.title = 'The original Loop Atlas map, with its notes and board'; c.onclick = openClassic; t.appendChild(c); const w = document.createElement('button'); w.textContent = 'Vessel workbench'; w.title = 'Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework'; w.onclick = () => openWorkbench(''); t.appendChild(w);
 }
 function fillLens() {
   const sel = $('#lens'); const cur = S.lens; sel.innerHTML = '<option value="">Kind</option>';
@@ -637,7 +640,8 @@ function legend() {
   const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {};
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span><div style="margin-top:4px">${Object.entries(kinds).slice(0, 12).map(([k, x]) => `<span class="k"><i style="background:${kindColor(S.view, k)}"></i>${esc(x.label || k)}</span>`).join('')}</div>`;
 }
-function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); if (!f.src) f.src = 'loops.html'; c.style.display = 'block'; }
+function openWorkbench(v) { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Vessel workbench'; f.src = 'vessels.html' + (v ? '#' + encodeURIComponent(v) : ''); c.style.display = 'block'; }
+function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Classic loop map'; if (!/loops\.html$/.test(f.src)) f.src = 'loops.html'; c.style.display = 'block'; }
 $('#classicClose').onclick = () => { $('#classic').style.display = 'none'; };
 function aboutHTML() {
   return `<h1>Froglet Atlas</h1><p id="about">One sea, many charts. Every view is a tree you can dive into forever; the same thing appears in many views, and every card says where else it lives. Colour any view by a measure from any other.</p>`;
