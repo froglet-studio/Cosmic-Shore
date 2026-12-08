@@ -19,6 +19,10 @@ namespace CosmicShore.Engine.Networking
     {
         /// <summary>Removes <paramref name="playerId"/> from the lobby <paramref name="lobbyId"/>.</summary>
         Task RemovePlayerAsync(string lobbyId, string playerId);
+
+        /// <summary>Reconnects this player to the lobby <paramref name="lobbyId"/> after its socket dropped (original contract:
+        /// ILobbyService.ReconnectToLobbyAsync, which returns the Lobby; the game only awaits it).</summary>
+        Task ReconnectToLobbyAsync(string lobbyId);
     }
 
     /// <summary>Static access point (original contract: Unity.Services.Lobbies.LobbyService).</summary>
@@ -34,5 +38,6 @@ namespace CosmicShore.Engine.Networking
     public sealed class LocalLobbyService : ILobbyService
     {
         public Task RemovePlayerAsync(string lobbyId, string playerId) => Task.CompletedTask;
+        public Task ReconnectToLobbyAsync(string lobbyId) => Task.CompletedTask;
     }
 }
