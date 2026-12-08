@@ -11547,3 +11547,33 @@ R157APause's map is rejected. In its place, the map is the Ark Race plan page's 
 four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 264. Rev 170 mockups: crew seats, several people in one multi-seat vessel, picked in the lobby (2026-12-08, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-08): "There are vessels in the game which support multi seats like the orca but in the UI
+we have no way to have 4 players play the orca we have to find up a way for this". Read as: in the configure window
+every card opens (the lobby built in Rev 164, PR 2530 / 2534), let several people of a party sit in one multi-seat hull,
+each in a named seat, before the match starts.
+
+**On the canvas**: Frogma v2, new tab **Crew Seats**, "Rev 170 - Crew seats: four of you in one Orca, picked in the
+lobby, four ways". Copies in `Docs/MenuRedesignB/board/R170*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r170_crew_seats.py`. Drawn on Depth Charge (Orcas only, 1 - 9 pilots, 2 - 3 teams): Kestrel
+(you), Marlo, Tern and Sable all in Orca 1, Orca 2 an AI crew, one hull open. The Orca's seats are Helm (Time), Sniper
+(Space), Fast gun (Mass), Bomb (Charge), from `OrcaCrew`; the role glyphs are drawn, never element marks.
+- **Compare**: the four cards side by side at 0.7, one shared state.
+- **A (recommended)**: the built lineup stays, one pedestal a hull with its crew as four small faces; the picked hull's
+  seats are four tiles on the card. Smallest change to the built window; who sits where reads at a glance.
+- **B**: the Orca drawn on the card with a face on each gun, the seat list beside it.
+- **C**: the lineup becomes one row a hull, every seat a face in it.
+- **D**: two hull cards side by side, "join a crew"; a third peeks in and scrolls.
+- Rules on every option: press an AI seat and you take it (the AI takes the seat you left); press a friend's seat and it
+  asks them to swap (pressed again on the board stands for their yes); the host adds or removes AI hulls; Domain belongs
+  to the hull; the AI seats' difficulty shows only while the hull has an AI seat.
+
+**Differs from the build**: the lineup and seat card count hulls and seats, not one pilot a hull. Game-side work any
+option needs (on the notes board): a crew seat (hull slot + seat) per party member in the lobby's synced state with a
+swap-request RPC; one hull spawned per crew, the seat-0 person owning it and the others joining as riders at match
+start (`CrewStations` Ride, today offered only in freestyle and a running arena match); `MaxPlayersAllowed` counts
+people while spawn points, end-condition counts and `RaceTrailCap` count hulls; scoreboard rows a hull with its crew;
+a rider who leaves gives the seat back to the AI. Not run in Unity. The repo copy's `canvas.json` / README are left to
+the next `pull` (three rounds were published in the same hour from other threads).
