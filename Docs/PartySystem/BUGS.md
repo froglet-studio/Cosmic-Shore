@@ -73,6 +73,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B62 | The Lobby SDK logs errors of its own that no call of ours can catch: `LobbyServiceException: lobby not found` from its event task after we left a lobby (E-0a427c50aa; Yash, 5 Dec, 0.1 s after leaving a party), and `Subscription to lobby events was lost while it was busy trying to subscribe` / `Failed to connect to lobby events` (E-cd8ad9dbfe, E-dc45515190), each logged and then thrown to the create or join. The "lost while busy" one, when it reached us unconverted, was classified Fatal and never retried | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): both subscription failures are Transient (retried by the policy); the SDK's own copies and its re-read of a gone lobby show as one warning line each (`BenignLobbyLogFilter`, editor and development builds). Tests in `UgsRequestPolicyTests` (run outside Unity). Not compiled in Unity, not played | 🟡 |
 | B63 | An invite pressed in the seconds a party session is being replaced (the party the pilot was in ended 3.7 s earlier and the solo session was not up yet): two errors (`[INVITE-SEND] ABORT - party session creation failed`, `[INVITE-SEND] ERROR: Party session unavailable.`, E-b61b021245, E-30eeaa1351; Yash, 3 Dec) and on screen the invite row just reset, with no word | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): that state is warned once (`PartySessionNotReadyException`), and the friends panel shows its authored "not ready" line, as it does for a missing presence lobby (B37). Not compiled in Unity, not played | 🟡 |
 | B64 | A crystal hit in the menu while the host restarted its NetworkManager after its party session ended: `Rpc methods can only be invoked after starting the NetworkManager!` from `NetworkCrystalManager.RespawnCrystal` (E-b616bf230d; Caleb, 3 Dec, 0.4 s after `InParty->HostingParty`) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): `RespawnCrystal` and `RelocateCrystal` do nothing with no session, the split `ExplodeCrystal` already made. Nothing on the wire changed. Not compiled in Unity, not played | 🟡 |
+| B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3667,3 +3668,57 @@ signature changed; the protocol version is unchanged.
 
 **Hand test:** host a party of two in the menu, let the vessels collect crystals, and have the guest's network cut so
 the host bounces. Expect: no `Rpc methods can only be invoked` line on the host.
+
+## B65 - the host is removed from its own party 120 s after its lobby websocket dies (2026-12-08, fixed, not proven, not played)
+
+**Seen in:** `gradi-20261207_225232`, Garrett hosting, Yash the guest, two Undertow matches (the Scarab).
+
+| | websocket failure line on the host | host removed | gap |
+|---|---|---|---|
+| 1 | 2092.6 s, in the menu | 2212.1 s, 56 s into the match | 119.5 s |
+| 2 | 2337.0 s, 16 s into the match | 2481.9 s | 145 s |
+
+The failure line is the websocket library's own: `[Wire - ws#]: ... FATAL ... startReceiving`, the second time with
+`The header part of a frame could not be read.` Those are the only two such lines in the 2,500 s record. At each removal
+the guest's editor got the push "the host left the party" and then lost its game connection; the host logged
+`clientLeft`, `Party session gone server-side (SessionException): Player is not part of an active lobby.` and
+`The presence lobby removed us or was deleted`, and both players landed in the menu. Until the removal the match ran
+normally for both: the Relay link was never the problem. The guest's log has no websocket failure.
+
+**Root cause:** every lobby a player sits in (the party session and the presence lobby) shares one websocket to the
+lobby service (the Wire package). When it drops, the service marks the player disconnected and removes them from every
+lobby after its "disconnect removal time", 120 s by default
+(`Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md`). The first gap is that time exactly; the second is that
+time plus what a server needs to notice a socket that did not close cleanly. Read in the SDK (multiplayer 2.3.3,
+wire 1.5.1):
+- Wire reconnects the socket by itself with a back-off and subscribes its channels again.
+- Nothing tells the lobby service the player is back. The Sessions layer does not listen to the lobby's
+  connection-state event, so `ISession.State` stays `Connected` and `ISession.ReconnectAsync()` returns at once.
+- No public event tells game code that the socket dropped. The only sign is the log line above.
+
+Why the socket died on the host's machine is not known (his network, or the service).
+
+**Fix:** `LobbySocketRecovery` (`Assets/_Scripts/Controller/Party/Services/`). It reads the log for a line under the
+websocket library's tag that is an error or `FATAL`, and then calls the lobby service's own Reconnect
+(`LobbyService.Instance.ReconnectToLobbyAsync`, through `UgsRequestPolicy`) for the party session and the presence
+lobby 5, 40 and 80 s after the failure (`HostConnectionService.lobbySocketReconnectDelays`; empty switches it off). Three
+tries because the service may not have marked the player yet when the first one lands. A lobby the service says we are
+no longer in ends the tries for it. The test record gets `lobbySocketLost` and one `lobbyReconnect` mark per call
+(`party ok (2/3)`, `presence refused Gone (1/3)`), and the console one warning. Nothing on the wire changed.
+
+**What it does not cover.**
+- **Not proven:** that the Reconnect call stops the removal. It is what the service's API is for, but only a live drop
+  shows it. The next record with a `lobbySocketLost` mark answers it: `lobbyReconnect ... ok` and no removal 120 s
+  later means it works; `ok` and a removal anyway means the service needs something else.
+- A socket the server closes cleanly logs nothing in a build (Wire's own logs are compiled out), so this does not
+  see it.
+- The cause of the drop itself.
+
+**Held by:** `LobbySocketRecoveryTests` (12): the trigger matches the logged line and an error under the tag and
+nothing else, its own warning included; each delay calls both lobbies once; a new failure restarts the tries; no lobby
+and no delays do nothing; a refused call does not stop the next try; "not in the lobby" for every lobby ends them.
+
+**Hand test:** two machines, a party of two in a match. On the host, cut the network for about 5 s (pull the cable or
+switch Wi-Fi off and on) so the websocket fails, then play on for three minutes. Expect: the host's console has the
+`[LobbySocketRecovery]` warning, `net_logs.py show` has `lobbySocketLost` and `lobbyReconnect party ok`, and nobody is
+sent to the menu.
