@@ -3,6 +3,19 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-08: bleeding-edge merged in (reorient)
+
+- `claude/caleb-arena` was 1,212 commits behind bleeding-edge (last merge 2026-11-26). Merged bleeding-edge
+  `82e00ab6` on `claude/project-thread-gia69k`: no conflicts. The result differs from bleeding-edge only in this log
+  and the Mass-Space AI hand-test notes in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, so every check equals plain
+  bleeding-edge: `check_meta_files.py --tracked` the same 2 orphans; refcompile not re-run (no code differs).
+- Upstream since 2026-11-26 that moves arena baselines (re-measure before trusting the hand-off's numbers):
+  Stoat "Mass is the hole's weight, Time 5 is Chain" (`8c440f63`) and "a black hole per trigger" (`050300c5`);
+  Meerkat's Warren and Cave-in merged into one Mass-Space game, Undermine (`2e258059`); arena intros, no-currency
+  scoring, lobby seat cards. Garrett is back and committing (25 commits since 2026-11-26).
+- Stale here: checklist item 3 and line 17 above still name Warren and Cave-in (now Undermine). Left as is: Yash's
+  Arcade lane owns that item.
+
 ## 2026-11-30: Editor hand tests of the Mass-Space AI rows (Caleb)
 
 Against the six-item test list (1 Brood Rush AI rows, 2 Regatta regression, 3 those hulls' games at I1/I4,
