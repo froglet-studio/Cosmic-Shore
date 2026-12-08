@@ -1,26 +1,8 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-05 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-08 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**18 new flight(s)** since the last learn.
-
-## DenBuilder
-
-New flights: Goby 1.
-
-- **Goby: measured, not written** - its boost policy SquirrelAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Goby | I1 | 1 | 0 | - | 1 of 1 | 2026-12-05 12:25 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
+**27 new flight(s)** since the last learn.
 
 ## Dustup
 
@@ -36,7 +18,7 @@ The person, every recorded race in this mode:
 | Butterfly | I2 | 3 | 0 | - | - | 2026-10-29 01:46 |
 | Butterfly | I4 | 1 | 0 | - | 0 of 1 | 2026-10-28 22:11 |
 | TigerMoth | I1 | 1 | 0 | - | - | 2026-11-10 07:58 |
-| TigerMoth | I3 | 2 | 0 | - | 0 of 1 | 2026-12-05 15:46 |
+| TigerMoth | I3 | 3 | 0 | - | 0 of 2 | 2026-12-05 15:46 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -44,7 +26,81 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
-## Fulmen
+## Glasshouse
+
+New flights: Angler 2.
+
+- **Angler: measured, not written** - no measure for AnglerLeapfrogAIPolicySO yet (its policy AnglerAIBoostPolicy).
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Angler | I3 | 2 | 0 | - | 1 of 2 | 2026-12-09 01:46 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## Kelpwood
+
+New flights: Angler 2.
+
+- **Angler: measured, not written** - no measure for AnglerLeapfrogAIPolicySO yet (its policy AnglerAIBoostPolicy).
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Angler | I2 | 2 | 0 | - | 2 of 2 | 2026-12-09 01:37 |
+| Angler | I4 | 3 | 0 | - | 1 of 1 | 2026-11-12 21:53 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## PodHunt
+
+New flights: Orca 2.
+
+- **Orca: measured, not written** - its boost policy SparrowAIBoostPolicy (HoldBoostAIPolicySO) presses BoostActionSO, which this hull does not bind - the drive cannot act.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Orca | I2 | 2 | 0 | - | 1 of 2 | 2026-12-08 15:33 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## SerpentHood
+
+New flights: Serpent 5.
+
+- **Serpent: measured, not written** - its controller steers the AI (SerpentHoodMarksman, round the rim to a perch: SetExternalTargetProvider), not at the crystal the learner measures against, and the mode's AI is Shombith's: reported, never written.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Serpent | I1 | 2 | 0 | - | 1 of 1 | 2026-12-03 05:13 |
+| Serpent | I4 | 6 | 0 | - | 4 of 6 | 2026-12-07 19:16 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## Shockfront
 
 New flights: Stoat 1.
 
@@ -54,45 +110,7 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Stoat | I4 | 1 | 0 | - | 0 of 1 | 2026-12-05 14:44 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## Gorge
-
-New flights: JewelWasp 1.
-
-**No learner reads these yet** (the sweep's to-do): JewelWasp.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| JewelWasp | I1 | 1 | 0 | - | - | 2026-11-22 20:10 |
-| JewelWasp | I2 | 1 | 0 | - | 0 of 1 | 2026-12-05 12:19 |
-| JewelWasp | I4 | 1 | 0 | - | - | 2026-11-16 19:37 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## IceShelf
-
-New flights: Orca 1.
-
-- **Orca: measured, not written** - its boost policy SparrowAIBoostPolicy (HoldBoostAIPolicySO) presses BoostActionSO, which this hull does not bind - the drive cannot act.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Orca | I2 | 1 | 0 | - | 1 of 1 | 2026-12-05 12:22 |
+| Stoat | I2 | 1 | 0 | - | 0 of 1 | 2026-12-08 12:31 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -102,7 +120,7 @@ hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (ind
 
 ## Slingshot
 
-New flights: Stoat 10.
+New flights: Stoat 1.
 
 - **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
 
@@ -113,26 +131,28 @@ The person, every recorded race in this mode:
 | Stoat | I1 | 38 | 10 | 48 s | 10 of 38 | 2026-12-04 23:58 |
 | Stoat | I2 | 15 | 1 | 75 s | 1 of 15 | 2026-11-03 04:33 |
 | Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
-| Stoat | I4 | 37 | 0 | - | 1 of 35 | 2026-12-06 02:49 |
+| Stoat | I4 | 38 | 0 | - | 1 of 36 | 2026-12-08 05:09 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat        222     15   15.1   148       0%     1%  104/222  0: 88, 1: 38, 5: 27, 2: 20
+stoat        224     15   15.1   148       0%     1%  105/224  0: 88, 1: 38, 5: 27, 2: 20
 ```
 
-## Snap
+## Tapestry
 
-New flights: Goby 2.
+New flights: TigerMoth 2.
 
-- **Goby: measured, not written** - its boost policy SquirrelAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
+**No learner reads these yet** (the sweep's to-do): TigerMoth.
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Goby | I3 | 2 | 0 | - | - | 2026-12-06 02:40 |
+| Butterfly | I1 | 1 | 0 | - | - | 2026-10-23 14:03 |
+| TigerMoth | I1 | 3 | 0 | - | 1 of 1 | 2026-11-01 17:42 |
+| TigerMoth | I3 | 2 | 0 | - | 1 of 2 | 2026-12-09 01:44 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -140,9 +160,9 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
-## ThresherTime
+## Undertow
 
-New flights: Thresher 1.
+New flights: Scarab 10.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -151,34 +171,54 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Thresher | I1 | 13 | 5 | 65 s | 4 of 7 | 2026-11-22 07:47 |
-| Thresher | I2 | 13 | 4 | 84 s | 6 of 12 | 2026-12-04 06:28 |
-| Thresher | I3 | 1 | 0 | - | 0 of 1 | 2026-12-03 05:03 |
-| Thresher | I4 | 6 | 2 | 120 s | 3 of 6 | 2026-12-05 03:29 |
+| Scarab | I1 | 7 | 0 | - | 2 of 4 | 2026-12-08 05:03 |
+| Scarab | I2 | 3 | 0 | - | 2 of 3 | 2026-12-09 02:05 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-thresher      64     12    6.4   166       1%     0%   15/64   0: 70, 1: 46, 2: 44, 5: 34
+```
+
+## WildlifeLiberation
+
+New flights: Sparrow 1.
+
+- **Sparrow: measured, not written** - SparrowAIBoostPolicy is switched off in WildlifeLiberation (disabledInModes).
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Sparrow | I1 | 1 | 0 | - | - | 2026-12-08 00:15 |
+| Sparrow | I3 | 6 | 0 | - | 2 of 2 | 2026-11-15 02:05 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_ThresherTime.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Undertow.md`
 
-## What the sweep judged (2026-12-05)
+## What the sweep judged (2026-12-08)
 
-18 new flights. No asset under `Assets/Resources/AIBoostPolicies` changed; the learner wrote nothing into any AI asset
-(only `LEARNED_DRIVES_ThresherTime.md` refreshed). `promote_trained_drives.py --check`: OK.
+27 new flights. No asset under `Assets/Resources/AIBoostPolicies` changed; the learner wrote nothing into any AI asset
+(only `LEARNED_DRIVES_Undertow.md` is new). `promote_trained_drives.py --check`: OK.
 
-- **Thresher Time** (1 flight, I4): rivals 6.4 rings/min, 1% circling, 0% stuck, 15 of 64 finished; the person won 3
-  of 6 at I4. Slow but not stuck, as on 2026-12-03 and 12-04; nothing written.
-- **Den Builder (Goby 1), Snap (Goby 2)**: the Goby's borrowed `SquirrelAIBoostPolicy` cannot act (Waiting on); no
-  finished races.
-- **Ice Shelf (Orca 1, I2)**: the Orca's borrowed `SparrowAIBoostPolicy` cannot act (same item as Breach); the person won.
-- **Dustup (Tiger Moth 1), Gorge (Jewel Wasp 1)**: no learner yet (To build).
-- **Slingshot (Stoat 10), Fulmen (Stoat 1)**: report only; the Stoat is not judged (Yash's rule).
+- **Undertow (Scarab 10, I1 7 / I2 3)**: the Scarab snap-dash learner found too few snap dash moments in the fastest
+  3 races (0, needs 6), so nothing written. No rival rows were recorded, so the AI cannot be judged; the person won 2 of
+  4 at I1 and 2 of 3 at I2. Undertow joins the no-rival-rows recorder item (Waiting on).
+- **Pod Hunt (Orca 2, I2)**: same borrowed `SparrowAIBoostPolicy` that cannot act (Breach / Ice Shelf item); the person
+  won 1 of 2.
+- **Glasshouse (Angler 2, I3), Kelpwood (Angler 2, I2)**: no measure for `AnglerLeapfrogAIPolicySO` yet (To build);
+  the person won 1 of 2 and 2 of 2.
+- **Serpent Hood (Serpent 5)**: report only, its controller steers the AI (Shombith's); the person won 4 of 6 at I4.
+- **Dustup (Tiger Moth 1), Tapestry (Tiger Moth 2)**: no learner yet (To build).
+- **Wildlife Liberation (Sparrow 1)**: the Sparrow policy is switched off in that mode; nothing to learn.
+- **Slingshot (Stoat 1), Shockfront (Stoat 1)**: report only; the Stoat is not judged (Yash's rule).
 
 ## Waiting on
 
@@ -226,3 +266,6 @@ thresher      64     12    6.4   166       1%     0%   15/64   0: 70, 1: 46, 2: 
 - **Grizzly Time waits on jtgjones's `grizzly-v3` bomb-trigger rework** (15 unmerged commits, 2026-12-04): learn the Grizzly once it lands; its rivals finish 7 of 31 at 4.5 rings/min with most stalls at index 0-1.
 - **2026-12-05:** Ice Shelf's Orca joins the Breach item (same `SparrowAIBoostPolicy`, 1 race); Den Builder (1) and
   Snap (2) join the Goby item; Gorge adds 1 Jewel Wasp race and Dustup 1 Tiger Moth race to To build.
+- **2026-12-08:** Pod Hunt's Orca (2 races) joins the Breach item; Undertow's Scarab (10 races, no rival rows) joins
+  the no-rival-rows item; Dustup 1 and Tapestry 2 Tiger Moth races join To build; an Angler measure
+  (`AnglerLeapfrogAIPolicySO`, Glasshouse 2, Kelpwood 2 races waiting) joins To build.
