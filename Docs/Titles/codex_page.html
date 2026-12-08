@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Title Codex</title>
+<meta name="claude:search" content="The Title Codex for Cosmic Shore: every match title, lifetime title and streak title a pilot can earn, how each is earned, the stat behind it and how it looks. Browse and search the titles as plates, open one for its banner card, frames and rules, and try the title pick on a sample match. A dark, game-styled reference like an achievements list or a trophy guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game's own codex, confident and exact, every rule written down.
+   IDEA: the in-game trophy cabinet: titles as plates you can take down and turn over.
+   PICTURE: the banner card and the plate of the title in view, large, in its theme's glow.
+   COLOUR and TYPE: the game's deep sea (#00041F) with each family's glow; Aldrich and Chakra Petch, the game's fonts.
+   LAYOUT: hero card, a sticky section row, the cabinet (grid + open title), families, frames, the pick, data, questions. */
+:root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--panel:rgba(14,18,51,.72);--line:#262E66;--edge:#434C89;--ink:#E6E9FF;--soft:#B9C0EE;--mute:#8D95C8;--lab:#747BAD;--jade:#00D4FF;--ruby:#A600FF;--focus:#00D4FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:#00041F}
+body{margin:0;background:radial-gradient(ellipse 80% 50% at 70% 0,rgba(117,143,251,.12),transparent 70%),linear-gradient(180deg,var(--bg),var(--deep) 140%);background-repeat:no-repeat;color:var(--ink);font:16px/1.55 'Aldrich','Chakra Petch',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--jade)}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.02}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;color:var(--soft);max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0;border-top:1px solid var(--line)}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lab)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.dia{display:inline-block;transform:rotate(45deg);flex:none}
+.nav{position:sticky;top:0;z-index:5;background:rgba(0,1,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--soft);text-decoration:none;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;padding:10px 12px}
+.scroll a:hover{color:var(--ink)}
+@media(max-width:900px){.nav{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(32px,5vw,72px) 0 clamp(32px,4vw,56px)}
+.hero .stage{display:flex;gap:22px;align-items:flex-end;justify-content:center;min-height:520px;position:relative}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 22px}
+.stats b{display:block;font-weight:400;font-size:40px;line-height:1}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .stage{min-height:0}}
+/* plate */
+.plate{position:relative;flex:none;display:block;width:100%;text-align:left;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.plate .fr,.plate .in,.plate .wash,.plate .ring{position:absolute;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.plate .fr{inset:0}.plate .in{inset:var(--bw);background:var(--bg)}
+.plate .wash{inset:var(--bw);overflow:hidden;background:linear-gradient(90deg,var(--g25),var(--g08) 55%,transparent)}
+.plate .wash svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .tile{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.plate .txt{position:absolute;top:0;bottom:0;right:12px;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow:hidden}
+.plate .k{display:flex;gap:8px;align-items:center;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lab);white-space:nowrap}
+.plate .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;color:var(--ink)}
+.plate:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.plate.on{outline:2px solid var(--focus);outline-offset:4px}
+.sheen{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(230,233,255,.2),transparent);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.sheen{animation:none;display:none}}
+.pips{display:inline-flex;gap:4px;align-items:center}
+.pips i{width:7px;height:7px;transform:rotate(45deg);box-shadow:inset 0 0 0 1.4px var(--edge)}
+.pips i.f{background:var(--ink);box-shadow:none}
+/* text styles */
+.t-Plate{font-family:'Chakra Petch',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.2em}
+.t-Slant{display:inline-block;transform:skewX(-10deg)}
+.t-Stamp{font-family:'Chakra Petch',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.t-Outline{font-family:'Chakra Petch',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:transparent!important;-webkit-text-stroke:1px var(--ink)}
+.t-Spaced{text-transform:uppercase;letter-spacing:.26em}
+/* banner card */
+.card{position:relative;flex:none}
+.card .cl{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),50% 100%,0 calc(100% - 22px))}
+.card .pil{position:absolute;left:0;right:0;display:flex;justify-content:center;overflow:hidden}
+.card .pil img{height:100%;width:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.card .hull{position:absolute;mix-blend-mode:screen;filter:brightness(1.6) drop-shadow(0 0 12px var(--g55))}
+.card .who{position:absolute;left:16px;top:14px;right:16px}
+.card .bot{position:absolute;left:14px;right:14px}
+.badges{display:flex;gap:8px}
+.badge{position:relative;flex:none}
+/* cabinet */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 18px}
+input[type=search]{flex:1 1 260px;height:46px;padding:0 14px;font:16px 'Aldrich',sans-serif;color:var(--ink);background:rgba(0,4,31,.8);border:1px solid var(--edge);border-radius:0}
+input[type=search]:focus{outline:2px solid var(--focus);outline-offset:2px}
+.chip{height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:transparent;border:1px solid var(--edge);cursor:pointer}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:rgba(230,233,255,.06)}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 16px}
+.grid h4{grid-column:1/-1;margin:14px 0 0;font-weight:400;display:flex;gap:12px;align-items:center}
+.open{position:sticky;top:76px;padding:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--edge)}
+.open dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:18px 0 0}
+.open dt{font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lab);padding-top:3px}
+.open dd{margin:0;color:var(--soft)}
+.steps{display:grid;gap:8px;margin-top:16px}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:980px){.cab{grid-template-columns:minmax(0,1fr)}.open{position:static}}
+/* sections */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:26px}
+.rule{padding:20px 22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.rule h3{margin-bottom:8px}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:26px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lab)}
+td input{width:76px;height:40px;font:16px 'Aldrich',sans-serif;color:var(--ink);background:rgba(0,4,31,.8);border:1px solid var(--edge);padding:0 8px;text-align:right}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.why{color:var(--mute);font-size:14px;margin-top:8px}
+pre{margin:0;overflow-x:auto;padding:18px;background:rgba(0,1,10,.7);box-shadow:inset 0 0 0 1px var(--line);font:14px/1.55 ui-monospace,Menlo,monospace;color:#B9C9FA}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:24px}
+.flow{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.flow li{list-style:none;padding:18px 20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.flow b{display:block;color:var(--ink);font-weight:400;margin-bottom:6px}
+ol.q{padding-left:1.2em;max-width:80ch}ol.q li{margin-bottom:12px;color:var(--soft)}
+.btn{height:46px;padding:0 20px;font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer;color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--lab)}
+.copy{float:right}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--lab);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="lab">Cosmic Shore &#183; design reference</div>
+      <h1 style="margin-top:10px">The Title Codex</h1>
+      <p style="margin-top:18px;font-size:18px">Every pilot leaves every match with a title. The winner is MVP; everyone else gets the thing they did best, and the pilot who came last still leaves with one. Titles add up on the server into lifetime titles, and the same title ten matches running pays 5 omni crystals.</p>
+      <div class="stats" id="stats"></div>
+      <p style="font-size:14px;color:var(--mute)">Design only: nothing here is built yet. The screens that use titles are on Frogma v2 (Profile Cards, Match Intro, Scoreboards, Profile, Rewards tabs, Rev 175-179).</p>
+    </div>
+    <div class="stage" id="heroStage"></div>
+  </section>
+</div>
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#rules">The rules</a><a href="#cabinet">All titles</a><a href="#looks">Families and themes</a><a href="#frames">Frames</a><a href="#pick">The pick, tried</a><a href="#streak">Ten in a row</a><a href="#data">Data and server</a><a href="#where">Where titles show</a><a href="#questions">Open questions</a>
+</div></nav>
+<div class="wrap">
+  <section class="band" id="rules">
+    <h2>Six rules hold the whole system</h2>
+    <div class="rules">
+      <div class="rule"><h3>One title each, every match</h3><p>Arcade and arena only. Training, Toy Box and Voyages give none (drawn that way; open question 3).</p></div>
+      <div class="rule"><h3>MVP first</h3><p>First place is MVP. In a team game, the best score on the winning team.</p></div>
+      <div class="rule"><h3>Then the widest lead</h3><p>Every other title goes to the pilot who led its stat by the widest margin over the match's average, if the lead reaches the title's floor. One title per pilot; a title nobody qualifies for is not given.</p></div>
+      <div class="rule"><h3>Nobody leaves empty</h3><p>A pilot who led nothing takes a Spirit title: Scenic Route if last and finished, Wingman on a winning team, else Busy Hands or Never Quit.</p></div>
+      <div class="rule"><h3>The host picks once</h3><p>The host already sends every score in the match end report. The titles ride in the same report, so every player sees the same titles and the server can compare reports.</p></div>
+      <div class="rule"><h3>The server keeps score</h3><p>Counts, lifetime ladders and the ten-in-a-row reward are written only by the server. The game shows them; it never pays crystals itself.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="cabinet">
+    <h2>Every title</h2>
+    <p style="margin-top:12px">Press a title to open it: its banner card, its frames or ladder, the stat behind it and the modes that count it.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search titles, stats or modes" aria-label="Search titles">
+      <div id="kinds" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div id="famChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px"></div>
+    <div class="cab">
+      <div class="grid" id="grid"></div>
+      <aside class="open" id="open" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="band" id="looks">
+    <h2>Six families, six card themes</h2>
+    <p style="margin-top:12px">A title is its icon, its background, its text style and its frame. The family decides the first three and the profile card theme it unlocks: hold any title of a family and its theme is yours. The banner title sets the card's theme until you pick another in Profile, Customize.</p>
+    <div class="fams" id="fams"></div>
+    <p style="margin-top:22px;font-size:14px;color:var(--mute)">Each glow is a light step of one palette family, used here as decoration rather than its usual meaning (Fire is not danger on the Lance theme). Lime is kept out because it means a call to action. Raised in the design feedback queue (#21) for the owners to confirm.</p>
+  </section>
+
+  <section class="band" id="frames">
+    <h2>The frame says how often, or how high</h2>
+    <p style="margin-top:12px">Rarity is told without colour, in the reward cards' frames: more lines, a brighter edge, an outer ring and a slow sheen at Legendary. A match title's frame grows with the times you have earned it; a lifetime title's is its step on the ladder.</p>
+    <div class="frames" id="frameRow"></div>
+  </section>
+
+  <section class="band" id="pick">
+    <h2>The pick, tried on Rev 171's Skim Race</h2>
+    <p style="margin-top:12px">Change any number and the titles are picked again with the rules above. Place 1 is MVP; ties go to the higher place.</p>
+    <div class="scroll" style="padding:0;margin-top:20px;display:block"><table class="stack" id="sim"></table></div>
+    <div style="margin-top:14px"><button class="btn" type="button" id="reset">Back to the sample</button></div>
+    <div class="res" id="simRes"></div>
+  </section>
+
+  <section class="band" id="streak">
+    <h2>Ten in a row: Unbroken, and 5 omni crystals</h2>
+    <div class="two">
+      <div>
+        <p>Any match title, ten finished matches running. The title becomes <b style="font-weight:400;color:var(--ink)">Unbroken &lt;title&gt;</b> with the Legendary frame, and 5 omni crystals arrive in the reward cards (Rev 173, Legendary reveal), granted on Continue with no Claim step.</p>
+        <p>A match you leave breaks nothing and counts nothing: only finished matches count. The count starts again after it pays, so 20 in a row pays twice (open question 2). Once earned, an Unbroken title is yours for good, even after the streak ends.</p>
+        <p>The server pays (Cloud Code, economy.js) because it is currency. The profile shows the streak as it builds (9 of 10), so a pilot knows which match could pay.</p>
+        <div id="pipRow" style="display:flex;gap:14px;margin:22px 0 10px"></div>
+        <div class="lab">Jouster &#183; 10 of 10</div>
+      </div>
+      <div id="streakStage" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center"></div>
+    </div>
+  </section>
+
+  <section class="band" id="data">
+    <h2>What is saved, and who writes it</h2>
+    <ol class="flow">
+      <li><b>1 The match ends</b>The host adds each pilot's title stats to the match end report it already sends (MatchReporter, match-report.js).</li>
+      <li><b>2 The pick</b>The host runs the pick once; every player shows the same titles on the scoreboard.</li>
+      <li><b>3 The server</b>match-report.js compares the players' reports, as it does for scores, then writes each human's TITLE_DATA.</li>
+      <li><b>4 Ladders</b>The server checks every ladder against its own counts and the records the game already saves.</li>
+      <li><b>5 Ten in a row</b>If the last ten finished titles match, economy.js pays 5 omni crystals and marks the title Unbroken.</li>
+      <li><b>6 The profile</b>Customize saves the display picks; Friends, factions and the next match intro read them.</li>
+    </ol>
+    <div class="two">
+      <div><div class="lab" style="margin-bottom:10px">TITLE_DATA &#183; new &#183; written only by Cloud Code <button class="btn copy" type="button" data-copy="rec1" style="height:36px">Copy</button></div><pre id="rec1">{
+  "SchemaVersion": 1,
+  "Earned":  { "mvp":     { "Count": 88, "FirstUtcMs": 0, "LastUtcMs": 0 },
+               "drifter": { "Count": 41, "FirstUtcMs": 0, "LastUtcMs": 0 } },
+  "Recent":  [ "jouster", "jouster", "mvp", "jouster" ],
+  "Streak":  { "Title": "jouster", "Count": 9 },
+  "Ladders": { "joust": 3, "mvps": 1, "hull.Squirrel": 1 },
+  "Unbroken":[ "jouster" ]
+}</pre></div>
+      <div><div class="lab" style="margin-bottom:10px">PLAYER_PROFILE.Identity.Display &#183; the client writes <button class="btn copy" type="button" data-copy="rec2" style="height:36px">Copy</button></div><pre id="rec2">"Display": {
+  "Banner": "ladder.joust.3",
+  "Badges": [ "ladder.mvps.1", "match.drifter" ],
+  "Theme":  "combat",
+  "Pilot":  "Delmira",
+  "Vessel": "Squirrel"
+}</pre></div>
+    </div>
+    <div class="scroll" style="padding:0;margin-top:26px;display:block"><table class="stack">
+      <thead><tr><th>Stat</th><th>Where it lives today</th><th>Ready?</th></tr></thead>
+      <tbody>
+        <tr><td>Final scores, places</td><td>The match end report (MatchReporter, match-report.js)</td><td>Yes</td></tr>
+        <tr><td>Round stats: jousts, skims, crystals, prisms, hits, petals, goals, fuses, switches, ability time</td><td>IRoundStats, on the host</td><td>Yes</td></tr>
+        <tr><td>Longest drift, longest boost, clean line</td><td>VesselTelemetry, on each pilot's own machine</td><td>Must be sent to the host</td></tr>
+        <tr><td>Score at the half (Never Quit)</td><td>Nowhere</td><td>New</td></tr>
+        <tr><td>Jousts won and prisms stolen in a Squirrel, prisms damaged, games per vessel, favourite vessel</td><td>HANGAR_DATA (Cloud Save)</td><td>Yes</td></tr>
+        <tr><td>Crystals earned, hours flown, favourite pilot</td><td>PLAYER_PROFILE (Cloud Save)</td><td>Yes</td></tr>
+        <tr><td>MVP and Long Drifter counts, the last ten titles, the streak</td><td>TITLE_DATA</td><td>New</td></tr>
+      </tbody></table></div>
+    <p style="margin-top:18px;font-size:14px;color:var(--mute)">AI pilots get titles on screen and nothing on the server (they have no player id). A host that lies about stats is flagged the same way a lying score is today. Anything posted to the live backend goes through Shombith first.</p>
+  </section>
+
+  <section class="band" id="where">
+    <h2>Where titles show</h2>
+    <div class="rules">
+      <div class="rule"><h3>Profile, Customize</h3><p>A new tab beside Record and Colour sets: the banner title, two badges, the theme, the pilot and vessel on the card. Frogma Rev 175.</p></div>
+      <div class="rule"><h3>Before the match</h3><p>Every pilot's banner card during the launch countdown, Apex style. Frogma Rev 176.</p></div>
+      <div class="rule"><h3>The scoreboard</h3><p>A title plate on every pilot with the reason in one line, such as "Longest drift, 6.9 s". Frogma Rev 177.</p></div>
+      <div class="rule"><h3>Your profile, and others'</h3><p>Your card, your titles, the last ten as a streak strip; the same card in Friends and your faction. Frogma Rev 178.</p></div>
+      <div class="rule"><h3>The reward cards</h3><p>Unbroken and its 5 omni crystals as two Legendary cards. Frogma Rev 179.</p></div>
+    </div>
+    <p style="margin-top:18px"><a href="https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq">Open Frogma v2</a></p>
+  </section>
+
+  <section class="band" id="questions">
+    <h2>Open questions for Shombith</h2>
+    <ol class="q" style="margin-top:20px">
+      <li>Do matches against AI only count toward the streak and the ladders? Drawn: yes for the ladders, and for the streak if at least one other pilot flew.</li>
+      <li>Does a streak pay again at 20, or once per title for good? Drawn: it pays at 10 and starts again.</li>
+      <li>Training, Toy Box and Voyages give no titles? Drawn: arcade and arena only.</li>
+      <li>Once earned, is a title yours for good, such as an Unbroken streak that later ended? Drawn: yes.</li>
+      <li>Are the floors right? Each title needs its lead to reach a floor (listed on every title) so a lead of one joust does not make a Jouster.</li>
+    </ol>
+  </section>
+  <footer>Source: Docs/Titles/titles.json and Docs/Titles/TITLE_CODEX.md in the Cosmic Shore repo, built by Docs/Titles/build_codex.py. The pilots and match on this page are the sample cast of Rev 171.</footer>
+</div>
+<script>
+{
+const DATA = /*DATA*/null;
+const FAM = DATA.fam, RAR = ['Common', 'Rare', 'Epic', 'Legendary'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const rgba = (hx, a) => { const h = hx.replace('#', ''); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
+const ICON = {
+  mvp: '<polygon points="3,18 4.5,7 9,11.5 12,5 15,11.5 19.5,7 21,18"/><line x1="3" y1="21" x2="21" y2="21"/>',
+  photo: '<rect x="3" y="6" width="18" height="13"/><line x1="12" y1="3" x2="12" y2="22"/><polyline points="6,15 9,11 11,13"/>',
+  drifter: '<path d="M3 19 C 9 19, 9 6, 21 6"/><polyline points="17,3 21,6 17,9"/><line x1="3" y1="14" x2="6" y2="14"/>',
+  burner: '<polyline points="4,5 11,12 4,19"/><polyline points="12,5 19,12 12,19"/>',
+  shave: '<line x1="3" y1="9" x2="21" y2="9"/><path d="M3 15 Q 12 10 21 15"/><circle cx="12" cy="12" r="1.2"/>',
+  needle: '<line x1="4" y1="20" x2="17" y2="7"/><ellipse cx="18.5" cy="5.5" rx="2.4" ry="1.4" transform="rotate(-45 18.5 5.5)"/><path d="M3 9 Q 12 3 21 14"/>',
+  clean: '<line x1="3" y1="12" x2="21" y2="12"/><polyline points="6,9 3,12 6,15"/><polyline points="18,9 21,12 18,15"/>',
+  jouster: '<line x1="4" y1="20" x2="18" y2="6"/><line x1="20" y1="20" x2="6" y2="6"/><polyline points="15,4 20,4 20,9"/><polyline points="9,4 4,4 4,9"/>',
+  sharp: '<circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/>',
+  petal: '<path d="M12 3 C 18 8, 18 15, 12 21 C 6 15, 6 8, 12 3 Z"/><line x1="12" y1="7" x2="12" y2="17"/>',
+  wrecker: '<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><polyline points="9,4.5 12,10 9,13 13,20"/>',
+  hunter: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="18" y1="6" x2="22" y2="2"/>',
+  fuse: '<polyline points="13,2 6,13 12,13 10,22 18,10 12,10 14,2"/>',
+  architect: '<polygon points="12,3 20,7.5 12,12 4,7.5"/><polyline points="4,7.5 4,16.5 12,21 20,16.5 20,7.5"/><line x1="12" y1="12" x2="12" y2="21"/>',
+  thief: '<polygon points="10,4 17,8 10,12 3,8"/><polyline points="13,15 21,15"/><polyline points="18,12 21,15 18,18"/><polyline points="3,8 3,15 10,19"/>',
+  mender: '<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  goal: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.6"/><line x1="2" y1="12" x2="8" y2="12"/>',
+  magpie: '<polygon points="12,2 20,10 12,22 4,10"/><line x1="4" y1="10" x2="20" y2="10"/><polyline points="8,2.8 12,10 16,2.8"/>',
+  omni: '<polygon points="12,2 20,10 12,22 4,10"/><polygon points="12,7 14,11 12,16 10,11"/>',
+  keeper: '<polygon points="7,3 10,7 7,11 4,7"/><polygon points="17,3 20,7 17,11 14,7"/><polygon points="7,13 10,17 7,21 4,17"/><polygon points="17,13 20,17 17,21 14,17"/>',
+  scenic: '<path d="M3 20 C 9 20, 6 12, 12 12 S 15 4, 21 4"/><line x1="18" y1="4" x2="18" y2="10"/><polygon points="18,4 22,5.5 18,7"/>',
+  neverquit: '<line x1="6" y1="3" x2="6" y2="21"/><polygon points="6,4 19,8 6,12"/>',
+  wingman: '<polyline points="2,16 8,9 12,13"/><polyline points="22,16 16,9 12,13"/><line x1="12" y1="13" x2="12" y2="21"/>',
+  busy: '<polygon points="8,4 12,6 12,10 8,12 4,10 4,6"/><polygon points="16,8 20,10 20,14 16,16 12,14 12,10"/><polygon points="8,12 12,14 12,18 8,20 4,18 4,14"/>',
+  first: '<polygon points="12,2 14,10 22,12 14,14 12,22 10,14 2,12 10,10"/>',
+  hull: '<polygon points="12,2 21,20 12,16 3,20"/><line x1="12" y1="6" x2="12" y2="16"/>',
+  hours: '<circle cx="12" cy="12" r="9"/><polyline points="12,6 12,12 16,14"/>',
+};
+const icon = (i, s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">${ICON[i] || ICON.first}</svg>`;
+function motif(kind, w, h, col, op) {
+  const s = [];
+  if (kind === 'rays') { for (let k = 0; k < 15; k++) { const a = Math.PI * (0.12 + 0.76 * k / 14); s.push(`<line x1="${w / 2}" y1="${-h * .1}" x2="${w / 2 + Math.cos(a) * w * 2}" y2="${-h * .1 + Math.sin(a) * w * 2}" stroke-width="${1 + k % 3}"/>`); } }
+  else if (kind === 'streams') { for (let k = 0; k < 7; k++) { const y0 = h * (0.15 + 0.12 * k), amp = h * 0.06 * (1 + k % 3); let p = []; for (let x = 0; x <= w + 20; x += 20) p.push(`${x},${(y0 + amp * Math.sin(x / w * 5 + k)).toFixed(1)}`); s.push(`<polyline points="${p.join(' ')}" stroke-width="${1.2 + k % 2}"/>`); } }
+  else if (kind === 'lances') { const st = Math.max(w, h) / 7; for (let k = -8; k < 16; k++) { const x = k * st; s.push(`<line x1="${x}" y1="0" x2="${x + h}" y2="${h}" stroke-width="${k % 3 ? 1 : 2.5}"/>`); if (k % 2 === 0) s.push(`<line x1="${x + h}" y1="0" x2="${x}" y2="${h}" stroke-opacity=".5"/>`); } }
+  else if (kind === 'lattice') { const st = Math.max(36, w / 9), r = st * Math.sqrt(3) / 2, rows = Math.ceil(h / r) + 2; for (let j = 0; j < rows; j++) s.push(`<line x1="0" y1="${j * r}" x2="${w}" y2="${j * r}"/>`); for (let k = -rows; k < w / st + rows; k++) { const x = k * st; s.push(`<line x1="${x}" y1="0" x2="${x + h / Math.sqrt(3)}" y2="${h}"/><line x1="${x}" y1="0" x2="${x - h / Math.sqrt(3)}" y2="${h}"/>`); } }
+  else if (kind === 'facets') { for (const [fx, fy, fr] of [[.15, .2, .09], [.7, .12, .14], [.45, .45, .07], [.85, .55, .1], [.25, .7, .12], [.6, .82, .06], [.05, .5, .05], [.92, .9, .08]]) { const x = fx * w, y = fy * h, r = fr * Math.max(w, h); s.push(`<polygon points="${x},${y - r} ${x + r * .7},${y} ${x},${y + r * 1.3} ${x - r * .7},${y}" stroke-width="1.4"/>`); } }
+  else { for (const [fx, fy, fr] of [[.2, .25, .06], [.75, .18, .09], [.5, .5, .05], [.88, .6, .07], [.15, .72, .1], [.6, .85, .05], [.35, .1, .04], [.95, .95, .06]]) { const r = fr * Math.max(w, h); s.push(`<circle cx="${fx * w}" cy="${fy * h}" r="${r}" stroke-width="1.2"/><circle cx="${fx * w}" cy="${fy * h}" r="${r * .45}" stroke-opacity=".6"/>`); } }
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" fill="none" stroke="${col}" stroke-opacity="${op}" aria-hidden="true">${s.join('')}</svg>`;
+}
+const pips = r => `<span class="pips">${[0, 1, 2, 3].map(k => `<i class="${k <= r ? 'f' : ''}"></i>`).join('')}</span>`;
+const FRAME = [['#434C89', 1], ['#758FFB', 1.5], ['#96ACFC', 2], ['#E6E9FF', 2]];
+const EM = {Plate: .9, Slant: .66, Stamp: .74, Outline: .84, Spaced: 1.0, Soft: .64};
+// A title plate: t = {name, fam, icon, rar, kind}
+function plate(t, w, h, opt = {}) {
+  const f = FAM[t.fam], g = f.glow, [fc, bw] = FRAME[t.rar], ic = Math.max(30, h - 28);
+  const px = Math.round(Math.min(Math.max(13, h * .3), 30, (w - h - 26) / (Math.max(4, t.name.length) * EM[f.text])));
+  const extra = t.rar === 3 ? `<div class="ring" style="inset:-6px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.6)"></div>` : '';
+  const inner = t.rar >= 2 ? `<div class="ring" style="inset:${t.rar === 3 ? 6 : 5}px;box-shadow:inset 0 0 0 1px ${t.rar === 3 ? '#96ACFC' : 'rgba(150,172,252,.55)'}"></div>` : '';
+  const tag = opt.button ? 'button' : 'div';
+  const attrs = opt.button ? `type="button" data-id="${esc(opt.id)}" aria-label="${esc(t.name)}"` : '';
+  return `<${tag} class="plate${opt.on ? ' on' : ''}" ${attrs} style="height:${h}px;${opt.w ? 'width:' + w + 'px;' : ''}--bw:${bw}px;--g25:${rgba(g, .26)};--g08:${rgba(g, .08)}">${extra}
+    <div class="fr" style="background:${fc}"></div><div class="in"></div><div class="wash">${motif(f.motif, w, h, g, .3)}${t.rar === 3 ? '<div class="sheen"></div>' : ''}</div>${inner}
+    <div class="tile" style="left:${(h - ic) / 2}px;width:${ic}px;height:${ic}px;background:${rgba(g, .14)};box-shadow:inset 0 0 0 1px ${rgba(g, .7)}">${icon(t.icon, Math.round(ic * .58), g)}</div>
+    <div class="txt" style="left:${h + 4}px">${opt.kicker === false ? '' : `<span class="k">${pips(t.rar)}${esc(t.kind)}</span>`}<span class="n t-${f.text}" style="font-size:${px}px">${esc(t.name)}</span></div></${tag}>`;
+}
+function badge(t, s) {
+  const g = FAM[t.fam].glow, [fc, bw] = FRAME[t.rar];
+  return `<div class="badge sl" style="width:${s}px;height:${s}px;background:${fc}" title="${esc(t.name)}"><div class="sl" style="position:absolute;inset:${bw}px;background:var(--bg)"></div><div class="sl" style="position:absolute;inset:${bw}px;background:${rgba(g, .16)};display:flex;align-items:center;justify-content:center">${icon(t.icon, Math.round(s * .5), g)}</div></div>`;
+}
+// Every title, flattened
+const ALL = [];
+for (const m of DATA.match) ALL.push({id: 'match.' + m.id, name: m.name, fam: m.family, icon: m.id, rar: 0, kind: 'Match title', type: 'match', m});
+for (const l of DATA.life) l.steps.forEach((s, r) => ALL.push({id: `ladder.${l.id}.${r}`, name: s.name, fam: l.family, icon: l.icon, rar: r, kind: 'Lifetime', type: 'life', l, step: s}));
+ALL.push({id: 'streak.unbroken', name: 'Unbroken Jouster', fam: 'combat', icon: 'jouster', rar: 3, kind: 'Match title', type: 'streak'});
+const byName = n => ALL.find(t => t.name === n);
+function card(c, w, h, fam, over) {
+  const f = FAM[fam || c.fam], g = f.glow, pl = over || Object.assign({}, byName(c.banner) || ALL[0], {rar: c.rar});
+  const badges = (c.badges || ['Champion', 'Long Drifter']).map(n => badge(Object.assign({}, byName(n)), Math.round(w * .15))).join('');
+  return `<div class="card" style="width:${w}px;height:${h}px;filter:drop-shadow(0 0 16px ${rgba(g, .5)});--g55:${rgba(g, .55)}">
+    <div class="cl" style="background:linear-gradient(180deg,${rgba(g, .3)} 0,#0B1036 42%,#00041F 100%)"></div>
+    <div class="cl" style="overflow:hidden">${motif(f.motif, w, h, g, .3)}<div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,transparent,rgba(0,4,31,.95) 70%)"></div></div>
+    <div class="cl" style="box-shadow:inset 0 0 0 1.5px ${g}"></div>
+    <img class="hull" src="img/${c.hull}.webp" alt="${c.hull}" style="right:8px;top:${h * .16}px;width:${w * .5}px">
+    <div class="pil" style="top:${h * .12}px;height:${h * .62}px"><img src="img/${c.ava}.webp" alt=""></div>
+    <div class="who"><div class="lab" style="font-size:${Math.max(10, w * .038)}px;color:var(--ink);display:flex;gap:8px;align-items:center"><span class="dia" style="width:8px;height:8px;background:${c.dom === 'Jade' ? 'var(--jade)' : 'var(--ruby)'}"></span>${c.dom} &#183; ${c.hull[0].toUpperCase() + c.hull.slice(1)}</div><div style="font-size:${w * .095}px;line-height:1.1;margin-top:4px">${esc(c.n)}</div></div>
+    <div class="bot" style="bottom:${22 + w * .15 + 22}px">${plate(pl, w - 28, Math.max(56, w * .2))}</div>
+    <div class="bot badges" style="bottom:32px">${badges}</div></div>`;
+}
+const C = Object.fromEntries(DATA.cast.map(c => [c.n, c]));
+// hero
+document.getElementById('stats').innerHTML = [[DATA.match.length, 'match titles'], [DATA.life.length * 4, 'lifetime titles'], [6, 'card themes'], ['5', 'omni crystals for ten in a row']].map(([n, l]) => `<div><b class="num">${n}</b><span class="lab">${l}</span></div>`).join('');
+const heroStage = document.getElementById('heroStage');
+function drawHero() { const w = Math.min(330, heroStage.clientWidth * .62); heroStage.innerHTML = card(C.Kestrel, w, w * 1.68); }
+new ResizeObserver(drawHero).observe(heroStage);
+// cabinet
+let sel = 'ladder.joust.3', fam = 'all', kind = 'all';
+const KINDS = [['all', 'All'], ['match', 'Match titles'], ['life', 'Lifetime'], ['streak', 'Ten in a row']];
+document.getElementById('kinds').innerHTML = KINDS.map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${k === kind}">${l}</button>`).join('');
+document.getElementById('famChips').innerHTML = `<button class="chip" type="button" data-fam="all" aria-pressed="true">Every family</button>` + Object.entries(FAM).map(([k, f]) => `<button class="chip" type="button" data-fam="${k}" aria-pressed="false"><span class="dia" style="width:9px;height:9px;background:${f.glow}"></span>${f.name}</button>`).join('');
+function matches(t, q) {
+  if (fam !== 'all' && t.fam !== fam) return false;
+  if (kind !== 'all' && t.type !== kind) return false;
+  if (!q) return true;
+  const hay = [t.name, FAM[t.fam].name, t.m && (t.m.how + ' ' + t.m.stat + ' ' + t.m.modes), t.l && (t.l.counts + ' ' + t.l.kept_in)].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function drawGrid() {
+  const q = document.getElementById('q').value.trim().toLowerCase(), out = [];
+  const groups = [['match', 'Match titles: one per pilot, per match'], ['life', 'Lifetime titles: ladders the server keeps'], ['streak', 'Ten in a row']];
+  for (const [k, h] of groups) {
+    const list = ALL.filter(t => t.type === k && matches(t, q));
+    if (!list.length) continue;
+    out.push(`<h4><span class="lab" style="color:var(--ink)">${h}</span><span class="lab">${list.length}</span></h4>`);
+    for (const t of list) out.push(plate(t, 300, 66, {button: true, id: t.id, on: t.id === sel}));
+  }
+  document.getElementById('grid').innerHTML = out.join('') || '<p class="empty">No title matches that. Try a stat, such as drift, or a mode, such as Joust.</p>';
+}
+const COUNTED = {yes: 'Counted today', sync: 'Counted on each pilot\'s machine; must be sent to the host', new: 'New: not counted anywhere yet'};
+function drawOpen() {
+  const t = ALL.find(x => x.id === sel) || ALL[0], f = FAM[t.fam], el = document.getElementById('open');
+  const cw = Math.min(300, el.clientWidth - 44);
+  let rows = '', steps = '';
+  if (t.type === 'match') {
+    rows = `<dt>Earned by</dt><dd>${esc(t.m.how)}</dd><dt>Floor</dt><dd>${esc(t.m.floor)}</dd><dt>The stat</dt><dd><code>${esc(t.m.stat)}</code></dd><dt>Counted</dt><dd>${COUNTED[t.m.counted]}</dd><dt>Shows up in</dt><dd>${esc(t.m.modes)}</dd><dt>Ties</dt><dd>Go to the higher place</dd>`;
+    steps = ['earned once', 'earned 10 times', 'earned 50 times', 'ten matches running: Unbroken'].map((s, r) => `<div style="display:flex;gap:12px;align-items:center">${badge({...t, rar: r}, 40)}<span class="lab">${RAR[r]}</span><span style="color:var(--soft);font-size:14px">${s}</span></div>`).join('');
+  } else if (t.type === 'life') {
+    rows = `<dt>Counts</dt><dd>${esc(t.l.counts)}</dd><dt>This step</dt><dd class="num">${esc(t.step.at)}</dd><dt>Kept in</dt><dd><code>${esc(t.l.kept_in)}</code></dd><dt>Counted</dt><dd>${COUNTED[t.l.counted]}</dd><dt>Kept</dt><dd>For good, once reached</dd>`;
+    steps = t.l.steps.map((s, r) => `<div style="display:flex;gap:12px;align-items:center">${badge({...t, rar: r}, 40)}<span style="flex:1;${r === t.rar ? 'color:var(--ink)' : 'color:var(--soft)'}">${esc(s.name)}</span><span class="num" style="color:var(--mute)">${esc(s.at)}</span></div>`).join('');
+    if (t.l.id === 'hull') steps += '<p style="font-size:14px;margin-top:6px">Every vessel has its own ladder: Squirrel Pilot, Rhino Veteran, Sparrow Ace, and so on.</p>';
+  } else {
+    rows = `<dt>Earned by</dt><dd>The same match title in ten finished matches running</dd><dt>Pays</dt><dd>5 omni crystals, once per ten</dd><dt>Paid by</dt><dd>The server (economy.js), shown in the reward cards</dd><dt>Name</dt><dd>Unbroken and the title's own name; this one is Jouster's</dd>`;
+  }
+  const over = Object.assign({}, t);
+  el.innerHTML = `<div class="lab" style="display:flex;gap:10px;align-items:center"><span class="dia" style="width:9px;height:9px;background:${f.glow}"></span>${f.name} &#183; ${t.kind} &#183; ${RAR[t.rar]}</div>
+    <div style="margin:14px 0 6px">${plate(t, el.clientWidth - 44, 96)}</div>
+    ${t.m ? `<p style="font-style:italic;margin-top:12px">“${esc(t.m.flavour)}”</p>` : ''}
+    <dl>${rows}<dt>Look</dt><dd>${f.text} text, ${f.theme} background, ${f.name} glow (${f.tok})</dd><dt>Unlocks</dt><dd>The ${f.theme} card theme</dd></dl>
+    ${steps ? `<div class="lab" style="margin-top:20px">${t.type === 'life' ? 'The ladder' : 'The frame grows'}</div><div class="steps">${steps}</div>` : ''}
+    <div class="lab" style="margin-top:22px">On a banner card</div><div style="display:flex;justify-content:center;margin-top:14px">${card(C.Kestrel, cw, cw * 1.68, t.fam, over)}</div>`;
+}
+document.getElementById('cabinet').addEventListener('click', e => {
+  const p = e.target.closest('.plate[data-id]'), k = e.target.closest('[data-kind]'), fm = e.target.closest('[data-fam]');
+  if (p) { sel = p.dataset.id; drawGrid(); drawOpen(); if (innerWidth < 980) document.getElementById('open').scrollIntoView({behavior: 'smooth'}); }
+  if (k) { kind = k.dataset.kind; document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b === k)); drawGrid(); }
+  if (fm) { fam = fm.dataset.fam; document.querySelectorAll('[data-fam]').forEach(b => b.setAttribute('aria-pressed', b === fm)); drawGrid(); }
+});
+document.getElementById('q').addEventListener('input', drawGrid);
+const openObs = new ResizeObserver(() => drawOpen()); openObs.observe(document.getElementById('open'));
+drawGrid();
+// families
+const MOT = {rays: 'Rays from the crown', streams: 'Long wakes', lances: 'Crossed lances', lattice: 'A prism lattice', facets: 'Crystal facets', lanterns: 'Soft lanterns'};
+const byFam = {victory: 'Tamsin', flight: 'Marlo', combat: 'Kestrel', builder: 'Sable', collector: 'Vey', spirit: 'Orin'};
+document.getElementById('fams').innerHTML = Object.entries(FAM).map(([k, f]) => {
+  const sample = DATA.match.find(m => m.family === k);
+  return `<div><div style="display:flex;gap:10px;align-items:center"><span class="dia" style="width:10px;height:10px;background:${f.glow}"></span><h3>${f.name}</h3></div>
+    <div class="lab" style="margin-top:6px">${f.theme} theme &#183; ${f.text} text &#183; ${f.tok}</div>
+    <div style="margin:14px 0 18px"><span class="t-${f.text}" style="font-size:28px">${esc(sample.name)}</span></div>
+    <div style="display:flex;justify-content:center">${card(C[byFam[k]], 240, 400, k)}</div>
+    <p style="margin-top:16px;font-size:14px">${MOT[f.motif]}, the card's ground and its border glow. Titles: ${DATA.match.filter(m => m.family === k).map(m => esc(m.name)).join(', ')}.</p></div>`;
+}).join('');
+// frames
+document.getElementById('frameRow').innerHTML = [['earned once', 'Long Drifter'], ['earned 10 times', 'Long Drifter'], ['earned 50 times', 'Long Drifter'], ['ten matches running', 'Unbroken Long Drifter']].map(([s, n], r) =>
+  `<div>${plate({name: n, fam: 'flight', icon: 'drifter', rar: r, kind: 'Match title'}, 300, 84)}<div class="lab" style="margin-top:10px">${RAR[r]} &#183; ${s}</div></div>`).join('');
+// the pick
+const COLS = [['place', 'Place'], ['drift', 'Longest drift, s'], ['boost', 'Longest boost, s'], ['jousts', 'Jousts'], ['crystals', 'Crystals'], ['stolen', 'Prisms stolen'], ['ability', 'Ability held, s']];
+const SAMPLE = [{n: 'Kestrel', place: 1, drift: 6.4, boost: 3.1, jousts: 5, crystals: 14, stolen: 3, ability: 22}, {n: 'Marlo', place: 2, drift: 6.9, boost: 2.2, jousts: 1, crystals: 11, stolen: 2, ability: 30}, {n: 'Vey', place: 3, drift: 4.8, boost: 2.6, jousts: 7, crystals: 9, stolen: 1, ability: 18}, {n: 'Orin', place: 4, drift: 3.9, boost: 1.8, jousts: 0, crystals: 6, stolen: 0, ability: 12}];
+let SIM = JSON.parse(JSON.stringify(SAMPLE));
+const RULES = [['drift', 'Long Drifter', 3, v => `Longest drift, ${v} s`], ['boost', 'Afterburner', 4, v => `Longest boost, ${v} s`], ['jousts', 'Jouster', 2, v => `${v} jousts won`], ['crystals', 'Crystal Magpie', 3, v => `${v} crystals`], ['stolen', 'Prism Thief', 5, v => `${v} prisms stolen`]];
+function pick(rows) {
+  const got = {}, n = rows.length, byPlace = [...rows].sort((a, b) => a.place - b.place);
+  got[byPlace[0].n] = ['MVP', 'First place'];
+  const cand = [];
+  for (const [k, title, floor, why] of RULES) {
+    const sorted = [...rows].sort((a, b) => b[k] - a[k] || a.place - b.place), lead = sorted[0], mean = rows.reduce((s, r) => s + r[k], 0) / n;
+    if (lead[k] < floor) continue;
+    cand.push({who: lead.n, title, why: why(lead[k]), margin: (lead[k] - mean) / Math.max(mean, .001)});
+  }
+  cand.sort((a, b) => b.margin - a.margin);
+  for (const c of cand) if (!got[c.who]) got[c.who] = [c.title, c.why];
+  const last = byPlace[n - 1];
+  if (!got[last.n]) got[last.n] = ['Scenic Route', 'Last, and finished'];
+  const left = rows.filter(r => !got[r.n]).sort((a, b) => b.ability - a.ability);
+  left.forEach((r, i) => got[r.n] = i === 0 ? ['Busy Hands', `Ability held ${r.ability} s`] : ['Never Quit', 'Still flying at the end']);
+  return got;
+}
+const sim = document.getElementById('sim');
+function drawSimTable() {
+  sim.innerHTML = `<thead><tr><th>Pilot</th>${COLS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${SIM.map((r, i) => `<tr><td>${esc(r.n)}</td>${COLS.map(([k, l]) => `<td><input type="number" inputmode="decimal" step="${k === 'drift' || k === 'boost' ? .1 : 1}" min="${k === 'place' ? 1 : 0}" value="${r[k]}" data-r="${i}" data-k="${k}" aria-label="${esc(r.n)} ${l}"></td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function drawSim() {
+  const got = pick(SIM);
+  document.getElementById('simRes').innerHTML = [...SIM].sort((a, b) => a.place - b.place).map(r => {
+    const [title, why] = got[r.n], t = byName(title) || ALL[0];
+    return `<div><div class="lab">${r.place}. ${esc(r.n)}</div><div style="margin-top:8px">${plate({...t, rar: 0}, 300, 70)}</div><div class="why">${esc(why)}</div></div>`;
+  }).join('');
+}
+sim.addEventListener('input', e => { const i = e.target.dataset.r, k = e.target.dataset.k; if (i == null) return; const v = parseFloat(e.target.value); SIM[i][k] = isNaN(v) ? 0 : v; drawSim(); });
+document.getElementById('reset').addEventListener('click', () => { SIM = JSON.parse(JSON.stringify(SAMPLE)); drawSimTable(); drawSim(); });
+drawSimTable(); drawSim();
+// streak
+document.getElementById('pipRow').innerHTML = Array.from({length: 10}, () => '<span class="dia" style="width:20px;height:20px;background:var(--ink)"></span>').join('');
+const lc = (img, k, n, s) => `<div class="sl" style="position:relative;width:220px;height:310px;background:#E6E9FF;filter:drop-shadow(0 0 18px rgba(150,172,252,.35))"><div class="sl" style="position:absolute;inset:2px;background:linear-gradient(180deg,#14183A,#00041F);overflow:hidden"><div class="sheen"></div></div><div class="sl" style="position:absolute;inset:7px;box-shadow:inset 0 0 0 1px #96ACFC"></div><div style="position:absolute;left:0;right:0;top:34px;display:flex;justify-content:center">${img}</div><div style="position:absolute;left:20px;right:20px;bottom:20px;display:grid;gap:5px"><span class="lab" style="font-size:11px">${k}</span><span style="font-size:20px">${n}</span><span style="color:var(--mute);font-size:13px">${s}</span><span style="display:flex;gap:10px;align-items:center">${pips(3)}<span class="lab" style="font-size:11px;color:#B9C9FA">Legendary</span></span></div></div>`;
+document.getElementById('streakStage').innerHTML = lc(badge({name: 'Unbroken Jouster', fam: 'combat', icon: 'jouster', rar: 3}, 96), 'Title', 'Unbroken Jouster', 'Jouster, ten matches running') + lc('<img src="img/omni.webp" alt="Omni crystals" style="width:150px;height:150px;object-fit:contain">', 'Omni crystal &#183; x 5', 'Omni crystals', 'Ten in a row');
+// copy
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); }).catch(() => { b.textContent = 'Select and copy'; }); });
+}
+</script>
+</body>
+</html>

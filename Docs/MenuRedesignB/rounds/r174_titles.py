@@ -11,7 +11,7 @@ as well." Then: profile card themes in a new Customize tab under Profile, an Ape
 the scoreboard, the profile (yours and as others see you), and 5 omni crystals for the same title ten matches running.
 
 Six rounds, one generator, one kit (the title plate, the banner card, the theme backgrounds):
-  174 Titles tab        the Title Codex: Match, Life, Looks, Flow (1920 x 2160 each)
+  174 Titles tab        the Title Codex: moved off Frogma to its own artifact (Docs/Titles/build_codex.py, Title Codex)
   175 Profile Cards tab Customize: A Dressing room (rec), B Theme rail, C Locker, D Front and back, Notes
   176 Match Intro tab   A Line-up (rec), B Face-off, C One by one, D Hangar row, Notes
   177 Scoreboards tab   A Podium with titles (rec), B Title reveal, C Ranked rows, D Awards, Notes
@@ -1254,7 +1254,8 @@ def write_json(path):
 
 
 if __name__ == "__main__":
-    for fn in [codex_match, codex_life, codex_looks, codex_flow, r175_a, r175_b, r175_c, r175_d, r176_a, r176_b, r176_c, r176_d,
+    # The codex boards (codex_*) left Frogma for their own artifact on 2026-12-08 (Docs/Titles/build_codex.py).
+    for fn in [r175_a, r175_b, r175_c, r175_d, r176_a, r176_b, r176_c, r176_d,
                r177_a, r177_b, r177_c, r177_d, r178_a, r178_b, r178_c, r178_d, r178_seen, r179_a, r179_b, r179_c, r179_d, all_notes]:
         fn()
     if JSON_OUT:

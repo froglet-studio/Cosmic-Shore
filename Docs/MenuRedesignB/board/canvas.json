@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "titles"
+    "page": "voyages-playtest"
   },
   "pages": [
     {
@@ -85,10 +85,6 @@
     {
       "id": "friends",
       "name": "Friends"
-    },
-    {
-      "id": "titles",
-      "name": "Titles"
     },
     {
       "id": "profile-cards",
@@ -3057,38 +3053,6 @@
       "page": "rewards",
       "title": "Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities"
     },
-    "R174Match.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1920,
-      "h": 2160,
-      "page": "titles",
-      "title": "Rev 174 Match - Match titles: one for every pilot in every match, the stat that earns it and where that stat lives today"
-    },
-    "R174Life.dc.html": {
-      "x": 2100,
-      "y": 0,
-      "w": 1920,
-      "h": 2160,
-      "page": "titles",
-      "title": "Rev 174 Life - Lifetime titles: earned on the server from what you have done over every match, Common to Legendary"
-    },
-    "R174Looks.dc.html": {
-      "x": 4200,
-      "y": 0,
-      "w": 1920,
-      "h": 2160,
-      "page": "titles",
-      "title": "Rev 174 Looks - The look: icon, background, text style, rarity frame and the profile card theme each title brings"
-    },
-    "R174Flow.dc.html": {
-      "x": 0,
-      "y": 2340,
-      "w": 1920,
-      "h": 2160,
-      "page": "titles",
-      "title": "Rev 174 Flow - How a title is earned: the end of a match, the pick, the server, the 10 in a row reward, the profile"
-    },
     "R175A.dc.html": {
       "x": 0,
       "y": 0,
@@ -3296,6 +3260,196 @@
       "h": 900,
       "page": "rewards",
       "title": "Rev 179 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R180Compare.dc.html": {
+      "x": 0,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 - the choice itself, four ways, Strip her picked"
+    },
+    "R180A.dc.html": {
+      "x": 2100,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 A - The fork in the briefing: the built Voyage page, two buttons under the lore, crew and mood follow the pick (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R180B.dc.html": {
+      "x": 4200,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 B - Two offers: Karenth's contract and Jorin's whisper side by side - interactive",
+      "is_interactive": true
+    },
+    "R180C.dc.html": {
+      "x": 0,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 C - Ask the crew: a balance of pay against heart, eight pilots answer - interactive",
+      "is_interactive": true
+    },
+    "R180D.dc.html": {
+      "x": 2100,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 D - The wreck decides: LB and RB on either side of the wreck - interactive",
+      "is_interactive": true
+    },
+    "R180HudAMend.dc.html": {
+      "x": 4200,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudAMend - HUD A, Mend her: the wreck's hold keeps the tally in the world"
+    },
+    "R180HudAStrip.dc.html": {
+      "x": 0,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudAStrip - HUD A, Strip her: her prism count over her, the Lamp marked"
+    },
+    "R180HudBMend.dc.html": {
+      "x": 2100,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudBMend - HUD B, Mend her: one strip on top"
+    },
+    "R180HudBStrip.dc.html": {
+      "x": 4200,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudBStrip - HUD B, Strip her: one strip on top"
+    },
+    "R180Dock.dc.html": {
+      "x": 0,
+      "y": 41960,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 Dock - The dock, both ways: pay, the artifact or standing, every pilot's morale - interactive",
+      "is_interactive": true
+    },
+    "R180Notes.dc.html": {
+      "x": 0,
+      "y": 43220,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 180 - notes: what each option shows, the numbers proposed, what stays open"
+    },
+    "R181Compare.dc.html": {
+      "x": 0,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 - the lobby, the race HUD and the end board of A, B and C side by side"
+    },
+    "R181ALobby.dc.html": {
+      "x": 2100,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 ALobby - Docks lobby: three Arks side by side, each with its three hulls and every seat; press a seat to sit in it (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R181AHud.dc.html": {
+      "x": 4200,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 AHud - Crew on the standings: the built race HUD, each Ark's row carrying its crew's faces, names over rival people in the world (recommended)"
+    },
+    "R181AEnd.dc.html": {
+      "x": 0,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 AEnd - Podium: the three Arks on steps, each crew under its Ark with what it banked (recommended)"
+    },
+    "R181BLobby.dc.html": {
+      "x": 2100,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BLobby - Race room table: one row a squad, the room's code, who may join and the host's Start beside it"
+    },
+    "R181BHud.dc.html": {
+      "x": 4200,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BHud - Squad card: the built race HUD plus your squad's card, every seat and what it carries"
+    },
+    "R181BEnd.dc.html": {
+      "x": 0,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BEnd - Ledger: three columns, every seat's banked crystals, plates broken and hits taken, three awards"
+    },
+    "R181CLobby.dc.html": {
+      "x": 2100,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CLobby - Start line: the three Arks moored at Tollmoor, each hull a berth under her; board an Ark to join"
+    },
+    "R181CHud.dc.html": {
+      "x": 4200,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CHud - Rival calls: the built race HUD plus a feed of what rival people do to you, and brackets on them"
+    },
+    "R181CEnd.dc.html": {
+      "x": 0,
+      "y": 30040,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CEnd - Finish line: the Arks in Gullbone's order with their gaps, each crew's line-up, race again together"
+    },
+    "R181Net.dc.html": {
+      "x": 2100,
+      "y": 30040,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 Net - How it goes online: one race room, the host's authority, the messages, the steps"
+    },
+    "R181Notes.dc.html": {
+      "x": 0,
+      "y": 31300,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 181 - notes: what was asked, the three, the rules held, the recommendation"
     }
   },
   "order": [
@@ -3655,10 +3809,6 @@
     "R173Artifact.dc.html",
     "R173Notes.dc.html",
     "R173Sheet.dc.html",
-    "R174Match.dc.html",
-    "R174Life.dc.html",
-    "R174Looks.dc.html",
-    "R174Flow.dc.html",
     "R175A.dc.html",
     "R175B.dc.html",
     "R175C.dc.html",
@@ -3684,7 +3834,30 @@
     "R179B.dc.html",
     "R179C.dc.html",
     "R179D.dc.html",
-    "R179Notes.dc.html"
+    "R179Notes.dc.html",
+    "R180Compare.dc.html",
+    "R180A.dc.html",
+    "R180B.dc.html",
+    "R180C.dc.html",
+    "R180D.dc.html",
+    "R180HudAMend.dc.html",
+    "R180HudAStrip.dc.html",
+    "R180HudBMend.dc.html",
+    "R180HudBStrip.dc.html",
+    "R180Dock.dc.html",
+    "R180Notes.dc.html",
+    "R181Compare.dc.html",
+    "R181ALobby.dc.html",
+    "R181AHud.dc.html",
+    "R181AEnd.dc.html",
+    "R181BLobby.dc.html",
+    "R181BHud.dc.html",
+    "R181BEnd.dc.html",
+    "R181CLobby.dc.html",
+    "R181CHud.dc.html",
+    "R181CEnd.dc.html",
+    "R181Net.dc.html",
+    "R181Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -5697,30 +5870,6 @@
       "x": 4200,
       "y": 1120
     },
-    "rev174": {
-      "kind": "title1",
-      "text": "Rev 174 - The Title Codex: every match title, every lifetime title, how each is earned and how it looks",
-      "x": 0,
-      "y": -400,
-      "w": 240,
-      "maxW": 6120,
-      "page": "titles"
-    },
-    "sec-rev174": {
-      "kind": "rect",
-      "x": -160,
-      "y": -560,
-      "w": 6440,
-      "h": 5220,
-      "css": {
-        "background": "rgba(255, 174, 0, 0.06)",
-        "border-style": "solid",
-        "border-color": "rgba(255, 174, 0, 0.55)",
-        "border-width": "3px 3px 3px 3px",
-        "border-radius": "40px 40px 40px 40px"
-      },
-      "page": "titles"
-    },
     "rev175": {
       "kind": "title1",
       "text": "Rev 175 - Profile card themes and a new Customize tab under Profile, four ways",
@@ -5840,6 +5989,54 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "rewards"
+    },
+    "rev180": {
+      "kind": "title1",
+      "text": "Rev 180 - The Lamplighter at Lastlight: one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock",
+      "x": 0,
+      "y": 37780,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev180": {
+      "kind": "rect",
+      "x": -160,
+      "y": 37620,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 77, 77, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 77, 77, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev181": {
+      "kind": "title1",
+      "text": "Rev 181 - The Gullbone Cup for three squads: joining a squad, the race and the end board, three ways, and how it goes online",
+      "x": 0,
+      "y": 25860,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev181": {
+      "kind": "rect",
+      "x": -160,
+      "y": 25700,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
     }
   },
   "noteOrder": [
@@ -5927,12 +6124,13 @@
     "sec-rev171",
     "sec-rev172",
     "sec-rev173",
-    "sec-rev174",
     "sec-rev175",
     "sec-rev176",
     "sec-rev177",
     "sec-rev178",
     "sec-rev179",
+    "sec-rev180",
+    "sec-rev181",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6016,12 +6214,13 @@
     "f2u-r172a",
     "f2u-r173sheet",
     "f2u-r170b",
-    "rev174",
     "rev175",
     "rev176",
     "rev177",
     "rev178",
-    "rev179"
+    "rev179",
+    "rev180",
+    "rev181"
   ],
   "attachments": {},
   "designSystems": []

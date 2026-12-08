@@ -11766,14 +11766,13 @@ this.
 Vey, Orin, Sable, Tamsin with Rev 171's pilots and hulls; the Skim Race of Rev 171 hands out MVP, Long Drifter, Jouster
 and Scenic Route.
 
-### 268.1 Rev 174, tab Titles: the Title Codex (four 1920 x 2160 boards)
-- **Match**: 25 match titles in six families, how each is earned, the stat and whether it is counted today.
-- **Life**: eight lifetime ladders (Common to Legendary, Master Squirrel Jouster at 1,000 Squirrel jousts) and the
-  Unbroken streak title with its 5 omni crystals.
-- **Looks**: the title plate's anatomy (icon, background, text style, frame), the four rarity frames, the six families
-  with their banner card themes (Crown, Slipstream, Lance, Lattice, Facet, Lantern) and text styles.
-- **Flow**: match end, the host's pick, the server (`TITLE_DATA`), the ladders, ten in a row, the profile; the records;
-  four open questions.
+### 268.1 Rev 174: the Title Codex, moved to its own artifact
+Drawn first as four boards on a Titles tab; the same day Shombith asked: "Can you make the title codex as a separate
+artifact with more details and not inside frogma v2, remove from there". The boards and the tab are gone from the
+canvas; the codex is **Title Codex**, https://claude.ai/artifact/UgBjNkBR18Cp4sKYKbUi5m (every title as a plate to
+open: banner card, frames or ladder, floor, stat, modes; families and themes; frames; a live title pick on Rev 171's
+Skim Race; ten in a row; data and server; open questions), built by `Docs/Titles/build_codex.py` from
+`Docs/Titles/titles.json`.
 
 ### 268.2 Rev 175, tab Profile Cards: themes and a Customize tab under Profile
 A Dressing room (recommended: the card large and live, five slots, your titles), B Theme rail, C Locker (every title,

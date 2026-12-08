@@ -1,8 +1,8 @@
 # The Title Codex
 
 Match titles, lifetime titles and the 10-in-a-row reward (Shombith, 2026-12-08). **Design only: nothing is built.**
-Boards: Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), tab **Titles**, Rev 174 (Match, Life, Looks,
-Flow); the screens that use titles are Rev 175-179 (`Docs/MENU_REDESIGN_B.md` section 268). Data:
+The codex page: **Title Codex**, https://claude.ai/artifact/UgBjNkBR18Cp4sKYKbUi5m (built by `Docs/Titles/build_codex.py`
+from `Docs/Titles/titles.json` and `codex_page.html`). The screens that use titles are Frogma v2 Rev 175-179 (`Docs/MENU_REDESIGN_B.md` section 268). Data:
 `Docs/Titles/titles.json`, written with the boards by `Docs/MenuRedesignB/rounds/r174_titles.py` (edit the generator,
 not this table, and regenerate both).
 

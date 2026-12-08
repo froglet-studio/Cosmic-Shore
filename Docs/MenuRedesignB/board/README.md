@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 179, 386 boards on 23 tabs. The canvas opens on the tab `titles`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 181, 405 boards on 22 tabs. The canvas opens on the tab `voyages-playtest`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -298,6 +298,20 @@ Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 179, 386 bo
 
 ### Tab: Voyages  (`voyages`)
 
+#### Rev 180 - The Lamplighter at Lastlight: one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock
+
+- `R180Compare.dc.html` (not copied yet) - Rev 180 - the choice itself, four ways, Strip her picked
+- `R180A.dc.html` (not copied yet) - Rev 180 A - The fork in the briefing: the built Voyage page, two buttons under the lore, crew and mood follow the pick (recommended) - interactive
+- `R180B.dc.html` (not copied yet) - Rev 180 B - Two offers: Karenth's contract and Jorin's whisper side by side - interactive
+- `R180C.dc.html` (not copied yet) - Rev 180 C - Ask the crew: a balance of pay against heart, eight pilots answer - interactive
+- `R180D.dc.html` (not copied yet) - Rev 180 D - The wreck decides: LB and RB on either side of the wreck - interactive
+- `R180HudAMend.dc.html` (not copied yet) - Rev 180 HudAMend - HUD A, Mend her: the wreck's hold keeps the tally in the world
+- `R180HudAStrip.dc.html` (not copied yet) - Rev 180 HudAStrip - HUD A, Strip her: her prism count over her, the Lamp marked
+- `R180HudBMend.dc.html` (not copied yet) - Rev 180 HudBMend - HUD B, Mend her: one strip on top
+- `R180HudBStrip.dc.html` (not copied yet) - Rev 180 HudBStrip - HUD B, Strip her: one strip on top
+- `R180Dock.dc.html` (not copied yet) - Rev 180 Dock - The dock, both ways: pay, the artifact or standing, every pilot's morale - interactive
+- `R180Notes.dc.html` (not copied yet) - Rev 180 - notes: what each option shows, the numbers proposed, what stays open
+
 #### Rev 152 - Voyages: The Voyage briefing - the real place you sail through, three ways
 
 - [`R152A.dc.html`](R152A.dc.html) - Rev 152 A - Into the cells: the map zooms from the HyperSea down to the cells the route crosses (recommended) - interactive
@@ -391,6 +405,21 @@ Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 179, 386 bo
 - [`R107Notes.dc.html`](R107Notes.dc.html) - Rev 107 - notes: the two mixes, the proposed reward per quest, what changed from Rev 101
 
 ### Tab: Voyages playtest  (`voyages-playtest`)
+
+#### Rev 181 - The Gullbone Cup for three squads: joining a squad, the race and the end board, three ways, and how it goes online
+
+- `R181Compare.dc.html` (not copied yet) - Rev 181 - the lobby, the race HUD and the end board of A, B and C side by side
+- `R181ALobby.dc.html` (not copied yet) - Rev 181 ALobby - Docks lobby: three Arks side by side, each with its three hulls and every seat; press a seat to sit in it (recommended) - interactive
+- `R181AHud.dc.html` (not copied yet) - Rev 181 AHud - Crew on the standings: the built race HUD, each Ark's row carrying its crew's faces, names over rival people in the world (recommended)
+- `R181AEnd.dc.html` (not copied yet) - Rev 181 AEnd - Podium: the three Arks on steps, each crew under its Ark with what it banked (recommended)
+- `R181BLobby.dc.html` (not copied yet) - Rev 181 BLobby - Race room table: one row a squad, the room's code, who may join and the host's Start beside it
+- `R181BHud.dc.html` (not copied yet) - Rev 181 BHud - Squad card: the built race HUD plus your squad's card, every seat and what it carries
+- `R181BEnd.dc.html` (not copied yet) - Rev 181 BEnd - Ledger: three columns, every seat's banked crystals, plates broken and hits taken, three awards
+- `R181CLobby.dc.html` (not copied yet) - Rev 181 CLobby - Start line: the three Arks moored at Tollmoor, each hull a berth under her; board an Ark to join
+- `R181CHud.dc.html` (not copied yet) - Rev 181 CHud - Rival calls: the built race HUD plus a feed of what rival people do to you, and brackets on them
+- `R181CEnd.dc.html` (not copied yet) - Rev 181 CEnd - Finish line: the Arks in Gullbone's order with their gaps, each crew's line-up, race again together
+- `R181Net.dc.html` (not copied yet) - Rev 181 Net - How it goes online: one race room, the host's authority, the messages, the steps
+- `R181Notes.dc.html` (not copied yet) - Rev 181 - notes: what was asked, the three, the rules held, the recommendation
 
 #### Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed
 
@@ -634,15 +663,6 @@ Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 179, 386 bo
 - [`R172C.dc.html`](R172C.dc.html) - Rev 172 C - Orbit: a wider window, the party on the halo's ring and online pilots on an outer orbit, the profile in a fixed side panel - interactive
 - [`R172D.dc.html`](R172D.dc.html) - Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
-
-### Tab: Titles  (`titles`)
-
-#### Rev 174 - The Title Codex: every match title, every lifetime title, how each is earned and how it looks
-
-- [`R174Match.dc.html`](R174Match.dc.html) - Rev 174 Match - Match titles: one for every pilot in every match, the stat that earns it and where that stat lives today
-- [`R174Life.dc.html`](R174Life.dc.html) - Rev 174 Life - Lifetime titles: earned on the server from what you have done over every match, Common to Legendary
-- [`R174Looks.dc.html`](R174Looks.dc.html) - Rev 174 Looks - The look: icon, background, text style, rarity frame and the profile card theme each title brings
-- [`R174Flow.dc.html`](R174Flow.dc.html) - Rev 174 Flow - How a title is earned: the end of a match, the pick, the server, the 10 in a row reward, the profile
 
 ### Tab: Profile Cards  (`profile-cards`)
 
