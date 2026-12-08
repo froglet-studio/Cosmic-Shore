@@ -30256,3 +30256,20 @@ player and editor, 0 errors in the changed files. Not run: Unity, the EditMode t
 - [ ] While hosting a party of 2+, press Join on another pilot's party: a toast asks you to press again; a second press within 4 s joins, after 4 s it asks again.
 - [ ] Hover or press a pilot's name (not only the avatar): the profile card opens; its big button is the row's verb, the other choice under it, Report and Block small at the foot. Gamepad: the card's buttons are reachable in order.
 - [ ] Run PartyTrayTests in the Test Runner: the six Rev 172 A tests pass.
+
+## Maelstrom: Leave on Y, Next for guests, a hub Leave button, rejoin (2026-12-08, claude/project-thread-vwawkq)
+
+Shombith, 2026-12-08: the scoreboard's Leave sat on B (mashed), guests had no Next, the Maelstrom scene had no way out,
+and an accidental leave could not come back. Not run in Unity. Verified outside it only: `unity_refcompile` player and
+editor configs show no error in any changed file (both configs fail on this container's missing UGS packages, e.g.
+`Unity.Services.Multiplayer`, in code this branch does not touch). Not run: the EditMode tests (`MaelstromCatchUpTests`
+is new), anything in the editor, any two-machine session. The hub's Leave button was added to `Maelstrom.unity` by
+YAML (a copy of the summary's Main Menu button, under the hub's Content at 1600, -992).
+- [ ] Any game's scoreboard (pad): Leave lobby (guest) and Main menu (host) answer Y, not B; B does nothing there.
+- [ ] Maelstrom, two machines, end of a round: the guest sees Next and Leave; Next turns to "Ready for next" and the host's Continue reads "Continue (1/2 ready)". The host's Continue still moves both.
+- [ ] Maelstrom hub: a Leave button sits bottom-right under the Ready caption, reads "End Maelstrom" on the host and "Leave" on a guest, answers Y and a click/tap, and does nothing to Y while the preview is being flown. Check it does not overlap anything at 16:9 and on a phone.
+- [ ] Guest presses Leave in the hub: lands on Home, and within a few seconds Home asks "Rejoin Maelstrom?" with the tournament line. Rejoin puts them back in the hub with the SAME round number, standings and round cards as the host, and the next round seats them.
+- [ ] Guest leaves from a round's scoreboard, then rejoins once the host is in the hub: same as above.
+- [ ] Guest leaves mid-round from the pause menu: Home offers Rejoin; while the round still runs, Rejoin hands back their vessel from the AI (the section 103 path).
+- [ ] Guest presses Rejoin while the host is in a round they were not in: refused, they land on Home, and the offer is gone (known limit: it is not offered again when the host returns to the hub).
+- [ ] The final summary's Main Menu still answers B and still ends nothing for anyone else.

@@ -550,15 +550,25 @@ namespace CosmicShore.Gameplay
             bool rejoin = false;
             if (!isLocalHost && !spectator && MatchRejoin.TryParsePayload(request.Payload, out var rejoinUgsId))
             {
-                if (MatchRejoin.FindReclaimableSeat(gameData != null ? gameData.Players : null, rejoinUgsId) == null)
+                bool hasSeat = MatchRejoin.FindReclaimableSeat(gameData != null ? gameData.Players : null, rejoinUgsId) != null;
+                // A Maelstrom between rounds holds no seat for a pilot who left (the hub adopts nobody), but the
+                // tournament goes on: the hub takes them back as an ordinary joiner and catches them up.
+                if (!hasSeat && MaelstromController.Instance is { TakesBackReturningPilot: true })
+                {
+                    NetSessionRecorder.Mark("rejoinToHub", request.ClientNetworkId.ToString());
+                }
+                else if (!hasSeat)
                 {
                     NetSessionRecorder.Mark("rejoinRefused", request.ClientNetworkId.ToString());
                     response.Approved = false;
                     response.Reason   = "rejoin: the match has no seat to give back";
                     return;
                 }
-                rejoin = true;
-                MatchRejoin.ServerRegister(request.ClientNetworkId, rejoinUgsId);
+                else
+                {
+                    rejoin = true;
+                    MatchRejoin.ServerRegister(request.ClientNetworkId, rejoinUgsId);
+                }
             }
 
             NetSessionRecorder.Mark("clientApproved",

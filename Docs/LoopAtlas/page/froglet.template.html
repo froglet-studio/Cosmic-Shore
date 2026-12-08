@@ -640,7 +640,8 @@ function legend() {
   const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {};
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span><div style="margin-top:4px">${Object.entries(kinds).slice(0, 12).map(([k, x]) => `<span class="k"><i style="background:${kindColor(S.view, k)}"></i>${esc(x.label || k)}</span>`).join('')}</div>`;
 }
-function openWorkbench(v) { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Vessel workbench'; f.src = 'vessels.html' + (v ? '#' + encodeURIComponent(v) : ''); c.style.display = 'block'; }
+// The workbench writes to the map's board, so it opens as the page itself (a nested frame may not get the db).
+function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + encodeURIComponent(v) : ''); }
 function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Classic loop map'; if (!/loops\.html$/.test(f.src)) f.src = 'loops.html'; c.style.display = 'block'; }
 $('#classicClose').onclick = () => { $('#classic').style.display = 'none'; };
 function aboutHTML() {
