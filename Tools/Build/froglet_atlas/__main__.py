@@ -331,9 +331,16 @@ def write_html(out: Path, html_dir: Path):
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
     code = fa.ATLAS / "code-out"
+    try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
+        sys.path.insert(0, str(HERE.parent))
+        import loop_atlas
+        import vessel_rework
+        (html_dir / "vessels.html").write_text(vessel_rework.render_page(loop_atlas.assemble()), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001  the switcher still works without it
+        print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 

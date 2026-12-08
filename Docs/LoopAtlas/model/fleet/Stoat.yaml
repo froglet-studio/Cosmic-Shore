@@ -4,37 +4,44 @@ label: Stoat
 verbs:
   Time:
     ability: Timed Slingshot
-    does: While you orbit, your clock warps and you fly faster. Let go about a quarter-turn after the catch, when the dotted
-      circle turns lime, for the full slingshot kick; any other moment gives only a fraction.
-    trigger: Passive - release timing while orbiting
-    scales: More Time speeds up the orbit's warp and strengthens the slingshot kick.
+    does: 'While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings
+      you, and the swing''s speed stays with you for a few seconds afterwards. Level 5, Chain (2026-12-04): a swing caught
+      while the last one''s speed is still fading keeps that speed, never more than one swing gives.'
+    trigger: Passive - while a swing hole is up
+    scales: More Time makes the warp stronger.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
     arch: hold_release
     t: [2, 12]
   Charge:
     ability: Ripple
-    does: Whenever one of your hole pairs collapses, it throws a space-time ripple that strips a petal of every element
+    does: Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element
       from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.
-    trigger: Passive - when your pair collapses
-    scales: More Charge makes the ripple reach further.
+    trigger: Passive - when your hole collapses
+    scales: 'More Charge makes the ripple reach further and lays holes faster: 0.3 s between holes at rest, 0.1 s at level
+      10 (2026-12-05).'
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
     arch: passive
     t: [2, 15]
   Mass:
-    ability: Heavy Launch
-    does: Your launch out of an orbit hits harder. Let go or flick your steering thumb to fly out of the orbit, aimed where
-      you flick or steer, and the kick carries more momentum.
-    trigger: Passive - on every launch
-    scales: More Mass makes the launch kick harder.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
+    ability: Heavy Hole
+    does: 'Mass is the weight of your swing''s black hole: it pulls prisms harder and from further out, and swallows more
+      of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.'
+    trigger: Passive - while your swing hole is up
+    scales: 'More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.'
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
     arch: passive
     t: [2, 15]
   Space:
     ability: Catch Orbit
-    does: 'Lay a black hole and its white hole ahead, the black hole on the side you pressed. Fly past it on that side and
-      it catches you into an orbit: squeeze for a tighter circle, let go or flick to launch where you aim.'
-    trigger: Press, hold to orbit, release or flick to launch
-    scales: More Space widens the orbit your hole pair catches you into.
+    does: 'One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far
+      as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you
+      warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other
+      side, so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you
+      the sticks turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle''s exit
+      arrow follows them; a fast flick of the thumb turns up to twice the stick''s rate, a slow one the plain rate
+      (2026-12-05, a person''s thumb only).'
+    trigger: Press one trigger to turn, both to warp straight, the other mid-swing to stroke
+    scales: More Space starts the swing from further out.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
     arch: hold_release
     t: [2, 12]
@@ -61,18 +68,18 @@ games:
   Space: [Fulmen]
 excused: [Mass]
 lean: destroyer
-leanWhy: Its Mass verb touches no mass; its Mass game is excused.
+leanWhy: Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game is still excused.
 combos:
 - name: The slingshot
   t: [5, 15]
-  is: Lay it, catch it, time it, and the collapse hits everyone near.
+  is: Lay the pair, warp between it, leave fast, and the collapse hits everyone near.
   chain:
-  - [Space, Lay a hole pair ahead]
+  - [Space, Press both triggers and warp between the pair]
   - - Time
-    - Orbit, and let go when the circle turns lime
-  - [Mass, The launch kicks harder]
+    - The swing warps your clock and its speed stays with you
+  - [Mass, The heavy hole swallows prisms on the way]
   - - Charge
-    - 'The pair collapses: a ripple strips rivals'
+    - 'The hole collapses: a ripple strips rivals'
   drivers: [joy, mastery, rival]
   feel: Being flung.
   gene:
@@ -94,8 +101,39 @@ combos:
       - 0
       - 1
       - fraction
-    done: A full-kick launch (the lime release) threads the next gate.
+    done: A swing's throw threads the next gate.
     sight: NEEDLE
+- in: x
+  name: The swim
+  t: [4, 20]
+  src: 'Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md
+    section 1'
+  is: Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.
+  chain:
+  - - Space
+    - Turn round one hole, then press the other trigger mid-swing
+  - - Time
+    - Each stroke keeps the warp going (Chain carries the speed)
+  - - Charge
+    - 'Every old hole collapses behind you: a ripple per stroke'
+  drivers: [joy, mastery, rival]
+  feel: Swimming through space-time with both hands.
+  gene:
+    genome: Space
+    cue: [rival_near, verb_ready]
+    dials:
+    - - strokeAngle
+      - turn into a swing at which the AI strokes
+      - 30
+      - 150
+      - deg
+    - - weave
+      - how far the strokes lean toward rivals rather than the line
+      - 0
+      - 1
+      - fraction
+    done: Three strokes in a row, and at least one ripple strips a rival.
+    sight: BANDIT
 - in: x
   name: Ripple trap
   t: [6, 20]
