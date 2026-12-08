@@ -11548,7 +11548,7 @@ four cells in a row, three routes per leg with their hoops, the side cells, ever
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
 
-## 275. Rev 180 mockups: The Lamplighter at Lastlight - one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock (2026-12-08; A and HUD A picked, being built)
+## 275. Rev 180 mockups: The Lamplighter at Lastlight - one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock (2026-12-08; A and HUD A picked, built)
 
 **Asked** (Shombith, 2026-12-08): "There is an merchant ark broken down in the unknown region (the dark region where
 kaijus etc thrive) just at the beginning point. There can be two voyages based on the same lore ... One a salvage
@@ -11589,3 +11589,8 @@ would make one voyage carry two types and two suggested crews, and the dock boar
 (CrewMorale exists; no per-voyage-path morale yet).
 
 **Picked (Shombith, 2026-12-08 23:22 UTC, on the decision card):** "A: The fork in the briefing". HUD A picked on the card (23:32 UTC). Build: PR into `voyages`.
+
+**Built (2026-12-09, PR into `voyages`, not run in Unity):** spec `Docs/Voyages/LAMPLIGHTER.md`. The fork sits under the
+map in place of the stop buttons (the map stays; the wreck picture of board A is not drawn), the mood list under the rewards.
+HUD A: her hull regrows as a mend banks and breaks as a strip breaks her; the four petal sockets are not built. Givers are
+Merrin Tal (mend) and Cass Morrow (strip), not the mockups' Karenth and Jorin.

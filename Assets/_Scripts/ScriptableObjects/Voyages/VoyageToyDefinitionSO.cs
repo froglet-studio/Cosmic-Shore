@@ -504,6 +504,27 @@ namespace CosmicShore.ScriptableObjects
                                                   "(0 = she stays at anchor; her escorts hunt either way).")]
         float heistChaseSpeed = 40f;
 
+        [Header("Voyage - The Lamplighter at Lastlight (Docs/Voyages/LAMPLIGHTER.md; Shombith 2026-12-08)")]
+        [SerializeField, Tooltip("What the Lamplighter asks at each difficulty, 1 first: crystals of each element a mend " +
+                                 "banks in her, loose crystals her burst hold spilled across the cell, the share of her hull " +
+                                 "already gone, the hull share a strip breaks her at, what her hold bursts with then, and the " +
+                                 "seconds before the Dark takes her.")]
+        VoyageLamplighterPlan[] lamplighter = VoyageLamplighterPlan.Defaults();
+
+        [SerializeField, Range(20f, 400f), Tooltip("Mend: how close a seat flies to her centre to bank what it carries in " +
+                                                   "her hold, u.")]
+        float lampBankRadius = 180f;
+
+        [SerializeField, Range(10f, 200f), Tooltip("Strip: how close a seat flies to her loose Lamp to take it, u.")]
+        float lampGrabRadius = 45f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("Her hull length against the squad's Ark (a merchant Ark, full size).")]
+        float lampArkScale = 1f;
+
+        [SerializeField, Tooltip("Strip: the artifact her Lamp is in the squad's hold once banked (an artifact id, " +
+                                 "Assets/_SO_Assets/Pilots/Artifacts). Empty: the Lamp is no artifact.")]
+        string lampArtifact = "artifact.aegis";
+
         [Header("Voyage - Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30)")]
         [SerializeField, Tooltip("The Ark Race's numbers (one difficulty, the recommended one): the count, the Gullfold stop, " +
                                  "the Gullbone bank window from the first arrival, the out line, the pace from the hull, and " +
@@ -948,6 +969,12 @@ namespace CosmicShore.ScriptableObjects
         public float HeistBankRadius => heistBankRadius;
         public float HeistArkScale => heistArkScale;
         public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>What the Lamplighter asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageLamplighterPlan Lamplighter(int difficulty) => VoyageLamplighterPlan.At(lamplighter, difficulty);
+        public float LampBankRadius => lampBankRadius;
+        public float LampGrabRadius => lampGrabRadius;
+        public float LampArkScale => lampArkScale;
+        public string LampArtifact => lampArtifact;
         /// <summary>The Ark Race's plan (one difficulty).</summary>
         public VoyageArkRacePlan ArkRace => arkRace.Clamped();
         public float RaceLaneSpread => raceLaneSpread;

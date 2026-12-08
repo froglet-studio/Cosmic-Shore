@@ -31,6 +31,9 @@ namespace CosmicShore.Gameplay
             Leviathan = 7,
             /// <summary>The Ark Race was decided (Gullbone's window shut, or the squad's Ark went out): Finish or Race again.</summary>
             ArkRace = 8,
+            /// <summary>The Lamplighter at Lastlight was decided (mended, stripped, or taken by the Dark): the Dock end
+            /// board (Frogma Rev 180) with the crew's mood; Finish.</summary>
+            Lamplighter = 9,
         }
 
         /// <summary>One seat's row.</summary>
@@ -82,6 +85,13 @@ namespace CosmicShore.Gameplay
         /// <summary>Leviathan: the kaiju's name, and the share of its hunt the squad's trails drew off the Ark (0-1).</summary>
         public string Kaiju = string.Empty;
         public float Lured;
+        /// <summary>Lamplighter: the path sailed and its button words ("Strip her"), crystals banked in her (a mend), the
+        /// Lamp banked (a strip, won), and what the voyage does to the crew's mood by their houses (Frogma Rev 180 Dock).</summary>
+        public LampPath LampPath;
+        public string LampPathName = string.Empty;
+        public int LampBanked;
+        public bool Lamp;
+        public readonly List<CosmicShore.Core.CrewMoraleStore.ConscienceLine> LampMoods = new();
         /// <summary>Ark Race: the winning Ark's name (empty when every Ark went out), whether the squad's own Ark went out,
         /// and the standings already worded ("Jade Ark 44 / Ruby Ark 39 / Gold Ark out").</summary>
         public string RaceWinner = string.Empty;
@@ -259,6 +269,9 @@ namespace CosmicShore.Gameplay
             Leviathan = 7,
             /// <summary>The Ark Race: three Arks, three routes each, most crystals banked at the finish wins.</summary>
             ArkRace = 8,
+            /// <summary>The Lamplighter at Lastlight: reach her, then mend her (bank her hold back in her) or strip her
+            /// (break her, carry her Lamp to the Ark) before the Dark takes her.</summary>
+            Lamplighter = 9,
         }
 
         public Kind Goal;
@@ -356,6 +369,18 @@ namespace CosmicShore.Gameplay
         public bool KaijuLured;
         public float KaijuLuredShare;
         public float KaijuLeft;
+
+        /// <summary>Lamplighter (<see cref="RivalMet"/>: she is reached; <see cref="Carrier"/> and
+        /// <see cref="CarrierIsYou"/> as a Heist's): the path, where she stands, crystals banked of the goal and what you
+        /// carry (a mend), her hull and where she breaks (a strip), and the seconds before the Dark takes her.</summary>
+        public LampPath LampPath;
+        public VoyageLamplighter.Phase Lamp;
+        public int LampBanked;
+        public int LampGoal;
+        public int LampCarried;
+        public float LampHull;
+        public float LampBreakAt;
+        public float LampLeft;
 
         /// <summary>Ark Race: the squad's place among the Arks (from 1) and how many race, and the strip's line already
         /// worded from the authored templates (the run knows the route, the stop and the window), with whether it warns.</summary>

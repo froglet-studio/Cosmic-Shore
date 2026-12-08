@@ -132,6 +132,11 @@ LINES_FIELDS += [
     "ToastRaceBoost", "ToastRaceBoostSub", "RaceBoostIn", "RaceBoostOn", "ToastRacePassYou", "ToastRaceYouPass", "ToastRacePass", "ToastRacePassSub", "RacePlace1", "RacePlace2", "RacePlace3", "RacePlaceOut", "RaceFinishKicker", "RaceFinishTitle", "RaceFinishLine", "RaceEndKicker", "RaceEndTitleWon", "RaceEndTitle", "RaceEndTitleOut", "RaceEndBanked", "RaceEndBankedOut", "RaceEndIn", "RaceEndInYou", "RaceEndOut", "RaceEndSailing", "RaceEndCrew", "RaceEndCollected", "RaceEndYou", "RaceEndWingmate", "RaceEndAi", "RaceEndFriend", "RaceEndTop", "RaceEndBest",
 ]
 
+# The Lamplighter at Lastlight (Docs/Voyages/LAMPLIGHTER.md; Shombith 2026-12-08, Frogma Rev 180 A, HUD A).
+LINES_FIELDS += [
+    "ToastLampMet", "ToastLampMetMend", "ToastLampMetStrip", "ToastLampElement", "ToastLampElementSub", "ToastLampRelit", "ToastLampRelitSub", "ToastLampBroke", "ToastLampBrokeSub", "ToastLampTaken", "ToastLampTakenSub", "ToastLampDropped", "ToastLampDroppedSub", "ToastLampBanked", "ToastLampBankedSub", "ToastLampLost", "ToastLampLostSub", "ObjectiveLampGoal", "ObjectiveLampReach", "ObjectiveLampMend", "ObjectiveLampMendCarried", "ObjectiveLampStrip", "ObjectiveLampLoose", "ObjectiveLampCarried", "ObjectiveLampCarriedYou", "ObjectiveLampFigure", "ScoreLampMendTitle", "ScoreLampStripTitle", "ScoreLampLostTitle", "ScoreLampStats", "ScoreLampLamp", "ScoreLampMood", "ScoreLampMove", "ScoreLampLeaves", "BriefForkHead", "BriefForkMood", "BriefForkMove",
+]
+
 # Crystal Run's job keys (JobTemplate in VoyageContent.cs): an always-offered job counted from the moment the Ark sails.
 def crystal_run_fields(j):
     return {"Always": bool(j.get("always", False)), "CountsUnderway": bool(j.get("countsUnderway", False)),
@@ -617,6 +622,22 @@ def validate(spec):
         for k in ("say", "lore"):
             if not t.get(k, "").strip():
                 errors.append(f"voyage type {ty}: no {k}")
+    # A fork (Frogma Rev 180 A): two named voyages of one lore, one card, the briefing picks the path. Each names the
+    # other, both go to the same place under the same name, and each has its path's button words.
+    by_id = {v.get("id"): v for v in spec.get("voyages", [])}
+    for v in spec.get("voyages", []):
+        fork = v.get("fork", "")
+        if not fork:
+            continue
+        other = by_id.get(fork)
+        if other is None or other is v:
+            errors.append(f"voyage {v.get('id')}: fork {fork!r} is no other voyage")
+        elif other.get("fork") != v.get("id"):
+            errors.append(f"voyage {v.get('id')}: fork {fork} does not fork back")
+        elif other.get("to") != v.get("to") or other.get("name") != v.get("name"):
+            errors.append(f"voyage {v.get('id')}: fork {fork} goes elsewhere or by another name")
+        if not v.get("path", "").strip() or not v.get("pathLine", "").strip():
+            errors.append(f"voyage {v.get('id')}: a fork needs its path and pathLine")
     for v in spec.get("voyages", []):
         if v.get("type") not in typed:
             errors.append(f"voyage {v.get('id')}: its type {v.get('type')} has no giver")
@@ -730,7 +751,8 @@ def to_model(spec):
     # The named voyages (Milestone 2, Docs/Voyages/MILESTONE_2.md section 2).
     m["Voyages"] = [{"Id": v["id"], "Type": v["type"], "Name": v["name"], "From": v.get("from", ""), "To": v["to"],
                      "Difficulty": int(v.get("difficulty", 2)), "Cells": int(v.get("cells", 1)), "Line": v.get("line", ""),
-                     "Rival": v.get("rival", "")}
+                     "Rival": v.get("rival", ""), "Fork": v.get("fork", ""), "Path": v.get("path", ""),
+                     "PathLine": v.get("pathLine", "")}
                     for v in spec.get("voyages", [])]
     return m
 
@@ -936,6 +958,8 @@ def self_test():
         "a voyage at difficulty 10": lambda s: s["voyages"][0].update(difficulty=10),
         "a voyage of an unknown type": lambda s: s["voyages"][0].update(type="job.nope"),
         "a voyage to nowhere": lambda s: s["voyages"][0].update(to="loc.nowhere"),
+        "a fork that does not fork back": lambda s: next(v for v in s["voyages"] if v.get("fork")).update(
+            fork=next(v["id"] for v in s["voyages"] if not v.get("fork") and v["type"] != "escort")),
         "an escort from nowhere": lambda s: next(v for v in s["voyages"] if v["type"] == "escort").update(**{"from": ""}),
         "a rival with an unknown temper": lambda s: s["rivals"][0].update(temper="Sleepy"),
         "a saga chapter whose job is another type's work": lambda s: s["sagas"][0]["chapters"][0].update(job="job.courier.dispatch"),

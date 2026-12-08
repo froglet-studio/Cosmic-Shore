@@ -56,6 +56,20 @@ namespace CosmicShore.UI
         readonly List<RewardView> _rewards = new();
         RewardView _crystals, _standing, _role;
         Button _ready;
+        // The fork (Frogma Rev 180 A): a forked lore's two paths under the map, in place of the stop buttons, and the crew's
+        // mood on the open path under the rewards.
+        RectTransform _stopButtons, _fork, _moodBox;
+        TMP_Text _moodHead, _mood;
+        readonly ForkView[] _paths = new ForkView[2];
+        readonly List<CosmicShore.Core.CrewMoraleStore.ConscienceLine> _moods = new();
+
+        sealed class ForkView
+        {
+            public Image Ground;
+            public VoyageOutline Edge;
+            public TMP_Text Name, Line;
+            public VoyageBoard.Offer Offer;
+        }
 
         VoyageBoard.Offer _offer;
         string _offerKey;
@@ -90,6 +104,7 @@ namespace CosmicShore.UI
             BuildVoyage();
             BuildDifficulty();
             BuildRewards();
+            BuildMood();
             BuildButtons();
         }
 
@@ -150,9 +165,53 @@ namespace CosmicShore.UI
             // The live map, walked stop by stop, a 1 unit outline round it; Previous / Next stop under it.
             var figure = At("Course", MidX, FigureY, MidWidth, VoyageBriefChart.Height);
             var buttons = At("StopButtons", MidX, StopButtonsY, MidWidth, 44f);
+            _stopButtons = buttons;
             _chart = new VoyageBriefChart(_board, _kit, figure, buttons);
             var edge = At("Edge", MidX, FigureY, MidWidth, VoyageBriefChart.Height);
             edge.gameObject.AddComponent<VoyageOutline>().Solid(VoyageKit.Fade(_kit.Outline, 0.8f));
+            BuildFork();
+        }
+
+        // The two paths side by side, 12 apart, each its name and what it means; the open one lit.
+        void BuildFork()
+        {
+            _fork = At("Fork", MidX, FigureY + VoyageBriefChart.Height + 2f, MidWidth, Design.y - FigureY - VoyageBriefChart.Height - 2f);
+            var head = _kit.Label(_fork, 12, _kit.Sub);
+            VoyageKit.At(head.rectTransform, 0f, 0f, MidWidth, 14f);
+            VoyageKit.Set(head, _lines?.BriefForkHead);
+            const float Gap = 12f;
+            float w = (MidWidth - Gap) / 2f, top = 18f, h = Design.y - FigureY - VoyageBriefChart.Height - 2f - top;
+            for (int i = 0; i < 2; i++)
+            {
+                int k = i;
+                var rt = VoyageKit.Node("Path" + i, _fork);
+                VoyageKit.At(rt, i * (w + Gap), top, w, h);
+                var view = new ForkView();
+                (view.Ground, view.Edge) = _kit.Box(rt, VoyageKit.Fade(_kit.Popup, 0.7f), VoyageKit.Fade(_kit.Outline, 0.8f));
+                view.Ground.raycastTarget = true;
+                var button = rt.gameObject.AddComponent<Button>();
+                button.targetGraphic = view.Ground;
+                button.onClick.AddListener(() => TakePath(k));
+                view.Name = _kit.Text(rt, 18, _kit.Light, TextAlignmentOptions.TopLeft);
+                VoyageKit.At(view.Name.rectTransform, 14f, 6f, w - 28f, 22f);
+                view.Line = _kit.Text(rt, 12, _kit.Sub, TextAlignmentOptions.TopLeft);
+                view.Line.textWrappingMode = TextWrappingModes.Normal;
+                view.Line.overflowMode = TextOverflowModes.Ellipsis;
+                VoyageKit.At(view.Line.rectTransform, 14f, 28f, w - 28f, h - 32f);
+                _paths[i] = view;
+            }
+            _fork.gameObject.SetActive(false);
+        }
+
+        // A path pressed: the board opens that path's offer (the page stays the voyage).
+        void TakePath(int i)
+        {
+            var offer = _paths[i]?.Offer;
+            if (offer == null || ReferenceEquals(offer, _offer)) return;
+            int index = -1;
+            for (int k = 0; k < _board.Offers.Count; k++)
+                if (ReferenceEquals(_board.Offers[k], offer)) index = k;
+            if (index >= 0) _board.Pick(index);
         }
 
         void BuildDifficulty()
@@ -266,6 +325,19 @@ namespace CosmicShore.UI
             return view;
         }
 
+        // The crew's mood on a forked lore's open path, under the rewards (placed by StackRewards).
+        void BuildMood()
+        {
+            _moodBox = At("Mood", RightX, ButtonsY - 120f, RightWidth, 108f);
+            _moodHead = _kit.Label(_moodBox, 12, _kit.Sub);
+            VoyageKit.At(_moodHead.rectTransform, 0f, 0f, RightWidth, 14f);
+            _mood = _kit.Text(_moodBox, 15, _kit.Light, TextAlignmentOptions.TopLeft);
+            _mood.textWrappingMode = TextWrappingModes.Normal;
+            _mood.overflowMode = TextOverflowModes.Ellipsis;
+            VoyageKit.At(_mood.rectTransform, 0f, 20f, RightWidth, 88f);
+            _moodBox.gameObject.SetActive(false);
+        }
+
         void BuildButtons()
         {
             var back = At("Back", RightX, ButtonsY, 150f, 56f);
@@ -346,6 +418,50 @@ namespace CosmicShore.UI
             StackRewards();
 
             _ready.interactable = offer.SetSail != null;
+            ShowFork(offer);
+        }
+
+        // A forked lore: the two paths in the content's order (the card's first), the open one lit, and the crew's mood on
+        // the open path (Frogma Rev 180 A). One path: the stop buttons as before.
+        void ShowFork(VoyageBoard.Offer offer)
+        {
+            bool forked = offer.Fork != null;
+            _fork.gameObject.SetActive(forked);
+            _stopButtons.gameObject.SetActive(!forked);
+            _moodBox.gameObject.SetActive(false);
+            if (!forked) return;
+            bool first = !VoyageBoard.Offer.IsForkSecond(_board.Offers, IndexOf(offer));
+            _paths[0].Offer = first ? offer : offer.Fork;
+            _paths[1].Offer = first ? offer.Fork : offer;
+            foreach (var view in _paths)
+            {
+                bool on = ReferenceEquals(view.Offer, offer);
+                view.Ground.color = on ? VoyageKit.Fade(_kit.Light, 0.12f) : VoyageKit.Fade(_kit.Popup, 0.7f);
+                view.Edge.Solid(on ? _kit.Light : VoyageKit.Fade(_kit.Outline, 0.8f));
+                VoyageKit.Set(view.Name, view.Offer.Path);
+                VoyageKit.Set(view.Line, view.Offer.PathLine);
+                view.Name.color = on ? _kit.Light : _kit.Sub;
+            }
+
+            // The mood list: the pilots the open path moves, by their houses.
+            var path = VoyageLamplighter.PathOf(VoyageArchetypesSO.JobOf(offer.Key));
+            if (path == null) return;
+            CosmicShore.Core.CrewMoraleStore.PreviewConscience(path.Value, _moods);
+            if (_moods.Count == 0) return;
+            var parts = new List<string>(_moods.Count);
+            foreach (var m in _moods)
+                parts.Add(TemplateText.Fill(_lines?.BriefForkMove, "name", m.Name,
+                    "delta", m.Delta > 0 ? "+" + m.Delta : m.Delta.ToString(CultureInfo.InvariantCulture)));
+            VoyageKit.Set(_moodHead, _lines?.BriefForkMood);
+            VoyageKit.Set(_mood, string.Join("   ", parts));
+            _moodBox.gameObject.SetActive(true);
+        }
+
+        int IndexOf(VoyageBoard.Offer offer)
+        {
+            for (int k = 0; k < _board.Offers.Count; k++)
+                if (ReferenceEquals(_board.Offers[k], offer)) return k;
+            return -1;
         }
 
         // The rewards shown stand one under another from the top, 16 apart.
