@@ -1,0 +1,58 @@
+{
+    "scene": "MinigamePodHunt",
+    "timestamp": "2026-12-08 12:33:20",
+    "label": "",
+    "secondsSinceSceneLoad": 110.08621978759766,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 191,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Boneyard Cell Config 2",
+            "spawnProfile": "Boneyard Spawn Profile 2",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 626866.625,
+            "liveEnvironmentVolume": 462957.875,
+            "livePrismCount": 6856,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 1028221.0,
+            "frenzyEnterVolume": 1074621.0,
+            "frenzyExitVolume": 1065021.0,
+            "frenzyEnterCount": 19700,
+            "frenzyExitCount": 19100,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 0.0,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Ruby",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 191,
+            "flora": [],
+            "fauna": [
+                {
+                    "config": "Boneyard Scavenger 2",
+                    "prefab": "QuadFish",
+                    "live": 191,
+                    "initialBatch": 80,
+                    "cap": 200,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
