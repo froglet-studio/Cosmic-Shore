@@ -3,6 +3,12 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-08: Mass-Space AI hand test item 4, partial
+
+- Caleb, in the Unity editor with a client connected: a Sparrow's guns were seen firing on the client in the Toybox,
+  and probably in the Sparrow's Charge game too. Item 4 asks for an AI Sparrow in Brood Rush, which was not tried, so
+  the item stays open with this note in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § Mass-Space AI rows.
+
 ## 2026-12-08: bleeding-edge merged in (reorient)
 
 - `claude/caleb-arena` was 1,212 commits behind bleeding-edge (last merge 2026-11-26). Merged bleeding-edge
@@ -80,6 +86,6 @@ Does the project need them?
 
 ## Where work stopped
 
-2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test; item 3 moved to Yash's Arcade
+2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
 lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.

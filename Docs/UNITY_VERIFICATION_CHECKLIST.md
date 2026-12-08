@@ -28918,6 +28918,8 @@ compile has 0 errors in the changed files.
       **Out of Caleb's arena project (Caleb, 2026-11-30):** left to Yash's Arcade swim lane, where he already works.
 - [ ] Multiplayer host with an AI Sparrow in Brood Rush: a client sees its guns fire (AI presses replicate once #2322's
       AutopilotPressTravels lands).
+      **Partial, Caleb, 2026-12-08** (Unity editor, multiplayer): a client saw a Sparrow's guns fire in the Toybox, and
+      probably in the Sparrow's Charge game too. Not yet seen with an AI Sparrow in Brood Rush, so this stays open.
 
 ## The Sparrow's barrel roll spins continuously while held (2026-11-28)
 
