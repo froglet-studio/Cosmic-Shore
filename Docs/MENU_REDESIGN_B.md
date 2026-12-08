@@ -11547,3 +11547,30 @@ R157APause's map is rejected. In its place, the map is the Ark Race plan page's 
 four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 264. Rev 169 mockups: the reward popup, anywhere in the app shell, four ways (2026-12-08, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-08): "Reward System, first up i need a reward system popup UI which can come at anytime in the
+app shell after a game, after a login or certain actions so create variations of this you can ask me questions about the
+rewards". His answers the same day: no real rewards are shown until he says so (the old reward code, `RewardData`,
+`RewardDialogueView`, the daily reward, will not be used); bigger reveals for higher rarity; several rewards stack into one
+popup; rewards are granted on close or Continue, no Claim step; no ad or spend step; one frame, different headers or
+animations per trigger.
+
+**On the canvas:** a new tab, **Rewards** (`rewards`), round "Rev 169 - The reward popup". Copies in
+`Docs/MenuRedesignB/board/R169*.dc.html`; generator `Docs/MenuRedesignB/rounds/r169_reward_popup.py <root> 169`.
+Every reward is a placeholder emblem, one per rarity (Common, Rare, Epic, Legendary), richer as the rarity rises.
+- **Compare**: one Epic reward in each option; the same frame with four headers (after a game, sign-in with a 7-day mark,
+  a quest with its line, an action with no header animation).
+- **A Halo (recommended)**: one reward at a time on a stage of light rings; the rings lit say the rarity; Epic and
+  Legendary throw a ring outward and arrive slower and bigger. Next, Show all, Continue. Recommended because it is the one
+  place a big reveal has the whole screen, and it reads the same with one reward or four.
+- **B Drawer**: every reward in a right-side drawer over Home, each row slides open. The quietest.
+- **C Cards**: dealt face down with the rarity on the back (taller cards for higher rarity), turned one by one or all.
+- **D Band**: a toast that can wait ("Later" leaves a Rewards mark on the hub), then a band across the screen with the
+  rewards sliding in, Legendary last and slowest.
+- **Notes**.
+
+**Differs from the build:** nothing is built; the game has no general reward popup (`RewardDialogueView` is an FTUE
+panel and is not to be reused). Rarity has no colour token, so every option tells it by pips, rings, emblem detail and the
+size of the reveal; a rarity colour would be a design-feedback question for the style guide.

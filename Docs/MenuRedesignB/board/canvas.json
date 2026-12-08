@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "ark-pilots"
+    "page": "rewards"
   },
   "pages": [
     {
@@ -69,6 +69,10 @@
     {
       "id": "lobby-and-ai-seats",
       "name": "Lobby and AI Seats"
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards"
     }
   ],
   "boards": {
@@ -2751,6 +2755,58 @@
       "page": "ark-pilots",
       "title": "Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive",
       "is_interactive": true
+    },
+    "R169Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 - one Epic reward in each option, and the four headers"
+    },
+    "R169A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R169B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive",
+      "is_interactive": true
+    },
+    "R169C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive",
+      "is_interactive": true
+    },
+    "R169D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 D - Band: a toast that waits, then a band across the screen - interactive",
+      "is_interactive": true
+    },
+    "R169Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 169 - notes: what each option does, how rarity reads, when it opens"
     }
   },
   "order": [
@@ -3077,7 +3133,13 @@
     "R166B.dc.html",
     "R166Notes.dc.html",
     "R167A.dc.html",
-    "R168A.dc.html"
+    "R168A.dc.html",
+    "R169Compare.dc.html",
+    "R169A.dc.html",
+    "R169B.dc.html",
+    "R169C.dc.html",
+    "R169D.dc.html",
+    "R169Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -4942,6 +5004,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "ark-pilots"
+    },
+    "rev169": {
+      "kind": "title1",
+      "text": "Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev169": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
     }
   },
   "noteOrder": [
@@ -5024,6 +5110,7 @@
     "sec-rev165",
     "sec-rev167",
     "sec-rev168",
+    "sec-rev169",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -5098,7 +5185,8 @@
     "f2u-r166b",
     "f2u-r165d",
     "rev167",
-    "rev168"
+    "rev168",
+    "rev169"
   ],
   "attachments": {},
   "designSystems": []

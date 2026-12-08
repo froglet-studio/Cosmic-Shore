@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 169 - notes: what each option does, how rarity reads, when it opens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.sls{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;text-decoration:none;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:44px;padding:0 18px;font-size:14px}
+.commit{background:#A600FF;color:#FFFFFF}
+.cta{background:#99FF80;color:#00041F}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.glass{background:rgba(0,4,31,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hull{mix-blend-mode:screen;object-fit:contain}
+.set::before{content:attr(data-l);display:block;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD;margin-bottom:4px}
+.soft{clip-path:none;box-shadow:none;color:#E6E9FF;background:linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(230,233,255,.8) 20%,rgba(230,233,255,.8) 80%,rgba(230,233,255,0) 100%) top/100% 1px no-repeat,linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(230,233,255,.8) 20%,rgba(230,233,255,.8) 80%,rgba(230,233,255,0) 100%) bottom/100% 1px no-repeat,linear-gradient(90deg,rgba(0,4,31,0) 0,rgba(0,4,31,.86) 20%,rgba(0,4,31,.86) 80%,rgba(0,4,31,0) 100%)}
+.softcta{clip-path:none;color:#00041F;background:linear-gradient(90deg,rgba(153,255,128,0) 0,#99FF80 20%,#99FF80 80%,rgba(153,255,128,0) 100%)}
+.softwait{clip-path:none;color:#747BAD;background:linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(67,76,137,.9) 20%,rgba(67,76,137,.9) 80%,rgba(230,233,255,0) 100%) top/100% 1px no-repeat,linear-gradient(90deg,rgba(230,233,255,0) 0,rgba(67,76,137,.9) 20%,rgba(67,76,137,.9) 80%,rgba(230,233,255,0) 100%) bottom/100% 1px no-repeat}
+.dia{display:inline-block;box-sizing:border-box;transform:rotate(45deg);flex:none}
+.lit{fill:none;stroke:#E6E9FF;stroke-opacity:.75;stroke-width:2;transition:stroke-dashoffset 1.1s ease}
+.win{background:rgba(0,4,31,.96)}
+.edge{background:#434C89;padding:1px;box-sizing:border-box}
+.body{font-size:18px;line-height:1.5;color:#B8C0F0}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideL{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+.rise{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.drop{animation:drop .5s cubic-bezier(.22,1,.36,1) both}
+.tileIn{animation:slideL .6s cubic-bezier(.22,1,.36,1) both}
+.ease{transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.flipbox{perspective:1400px}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.34,1.3,.64,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs" style="left:64px;top:56px;display:flex;flex-direction:column;gap:10px"><span class="lab">Rev 169 notes</span><span style="font-size:36px">The reward popup: anywhere in the app shell, four ways</span></div><div class="abs" style="left:64px;right:64px;top:170px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:56px"><div style="display:flex;flex-direction:column;gap:14px"><span class="lab" style="color:#E6E9FF">Asked (Shombith, 2026-12-08)</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">&#8220;Reward System, first up i need a reward system popup UI which can come at anytime in the app shell after a game, after a login or certain actions so create variations of this.&#8221;</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">His answers: no real rewards shown yet; bigger reveals for higher rarity; several rewards in one popup; granted on close or Continue; no ad or spend step; one frame, different headers.</span></div><div style="display:flex;flex-direction:column;gap:14px"><span class="lab" style="color:#E6E9FF">The four</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0"><b>A Halo (recommended).</b> One reward at a time on a stage of light rings; Epic and Legendary throw a ring outward and arrive slower and bigger. The clearest place for a big reveal.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0"><b>B Drawer.</b> All rewards in one drawer at the right, Home still in view; each row slides open. The quietest.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0"><b>C Cards.</b> Dealt face down with the rarity on the back, turned one by one. The most anticipation.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0"><b>D Band.</b> A toast that can wait (Later leaves a Rewards mark on the hub), then a band across the screen.</span></div><div style="display:flex;flex-direction:column;gap:14px"><span class="lab" style="color:#E6E9FF">Rarity and the frame</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">Rarity has no colour in the style guide, so it is told without colour: pips, how many halo rings light, how rich the emblem is, and how big and slow the reveal is.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">Every reward here is a placeholder emblem, one per rarity, until the real rewards are chosen.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">The frame is the same for every trigger; only the header and its one animation change (Compare, bottom row).</span></div><div style="display:flex;flex-direction:column;gap:14px"><span class="lab" style="color:#E6E9FF">For the build</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">Opens only on a calm screen: never over a match, the start flow or a hand-off; rewards that arrive meanwhile wait and stack into one popup.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">Every word is an authored field (header, kicker, reward name, rarity word). Lime only on Continue; the selection line only on the current reward.</span><span style="font-size:18px;line-height:1.55;color:#B8C0F0">Nothing is built yet; the build waits on a pick.</span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-08 from canvas version `1796765711-2f1e` of **Frogma v2**: Rev 51 to Rev 169, 330 boards on 16 tabs. The canvas opens on the tab `rewards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -563,5 +563,16 @@ Copied on 2026-12-03 from the canvas of **Frogma v2**: Rev 51 to Rev 168, 324 bo
 - [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
 - [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
 - [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
+
+### Tab: Rewards  (`rewards`)
+
+#### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
+
+- [`R169Compare.dc.html`](R169Compare.dc.html) - Rev 169 - one Epic reward in each option, and the four headers
+- [`R169A.dc.html`](R169A.dc.html) - Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive
+- [`R169B.dc.html`](R169B.dc.html) - Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive
+- [`R169C.dc.html`](R169C.dc.html) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
+- [`R169D.dc.html`](R169D.dc.html) - Rev 169 D - Band: a toast that waits, then a band across the screen - interactive
+- [`R169Notes.dc.html`](R169Notes.dc.html) - Rev 169 - notes: what each option does, how rarity reads, when it opens
 
 <!-- frogma.py readme: end -->
