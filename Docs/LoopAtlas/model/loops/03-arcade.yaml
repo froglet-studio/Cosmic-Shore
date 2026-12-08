@@ -177,13 +177,22 @@
   repsOf: matches per arcade run
   now:
     s: built
-    note: Every vessel but the Starling has one. None has an AI trained on it and none is signed off.
+    note: Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's
+      Sentry, 2026-12-03) and none is signed off.
   plan:
     note: 'Trains for Broadside. The arena balances pvp: petals taken.'
   src:
   - Docs/ELEMENTAL_ECONOMY.md
   - Docs/ElementalAbilitySystem/SILENCE.md
   - Docs/ElementalLoop/GAME_KIT_ROSTER.md
+  - Assets/_Scripts/Controller/Arcade/SENTRY.md
+  holes:
+  - 'on': n
+    q: 'A Charge round is meant to run 60 to 180 s, but Sentry''s zap target of 40 took the trained Legendary wardens 102 to
+      212 s in mirror matches (median about 154 s, 3 of 8 still short at 240 s), and Easy and Medium never reached it in
+      240 s, so a match against a lower AI runs long whatever the person does (SENTRY.md, AI step 3, 2026-12-03).'
+    fill: Set the target from the trained wardens, about 24 zaps, after one match with a person in the lobby, and read
+      every Charge card's end count the same way once its AI is trained.
 - id: round.ms
   parent: arcade
   at: 3
