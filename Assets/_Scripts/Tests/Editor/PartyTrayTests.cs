@@ -101,6 +101,15 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheCrownRow_IsCentredUnderThePanel_WithTheHostBesideItsName()
+        {
+            // The host stands 56 left of the row's centre so its name fits beside the halo; the row stays centred.
+            Assert.AreEqual(new UnityEngine.Vector2(-68f, -170f), ArcadeLobbyList.CrownSeat(0, 3, 124f, 170f, 56f));
+            Assert.AreEqual(new UnityEngine.Vector2(56f, -170f), ArcadeLobbyList.CrownSeat(1, 3, 124f, 170f, 56f));
+            Assert.AreEqual(new UnityEngine.Vector2(180f, -170f), ArcadeLobbyList.CrownSeat(2, 3, 124f, 170f, 56f));
+        }
+
+        [Test]
         public void ABond_RunsRimToRing_NeverUnderAnAvatar()
         {
             ArcadeLobbyList.BondSpan(UnityEngine.Vector2.zero, new UnityEngine.Vector2(0f, -150f), 56f, 40f,

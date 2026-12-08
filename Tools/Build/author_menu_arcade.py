@@ -7,7 +7,7 @@ on the "Menu Redesign B" canvas).
     Assets/_Prefabs/UI Elements/Main Menu Screens/Party/        shared by every mode window (D7)
         PartySlot.prefab        one seat of the party molecule (rev 6, section 45.4): KitPartySlot
                                 (FriendInfoSlot) - the avatar in its domain ring over the name and role,
-                                the kick on its shoulder, over the "Invite a friend" tile
+                                the kick on its shoulder, over the open seat (a ring with a +)
         PartyRequestRow.prefab  one party invite / friend request: KitRequestRow (RequestInfoEntry)
         PartyOnlineRow.prefab   one online pilot: KitOnlineRow (OnlineInfoEntry) - Invite, Join /
                                 Spectate, and the cancel / kick icon button
@@ -53,6 +53,7 @@ import argparse
 import glob
 import hashlib
 import importlib.util
+import json
 import math
 import os
 import re
@@ -392,7 +393,7 @@ def selectable(nav_mode=3):
 
 
 def tile_body(ring, fill, border, sliver, primary=(), unsel_primary="TextLight", secondary=(), art=(),
-              lock=None, lock_label=None, sel_border="Selection", on_click=(), border_at_rest=True):
+              lock=None, lock_label=None, sel_border="Selection", on_click=(), border_at_rest=True, border_sprites=None):
     """KitTile, every reference a callable ctx -> fileID. border_at_rest False outlines only the pick and the pointed-at
     tile (KitTile.borderAtRest; omitted when on, its C# default, so every other tile is unchanged)."""
     def body(ctx, go):
@@ -402,8 +403,8 @@ def tile_body(ring, fill, border, sliver, primary=(), unsel_primary="TextLight",
                     + f"  theme: {K.ref(11400000, K.THEME, 2)}\n  focusRing: {ref(f(ring))}\n"
                     "  isSelected: 0\n  isLocked: 0\n"
                     f"  fillImage: {ref(f(fill))}\n  borderImage: {ref(f(border))}\n"
-                    f"  borderSelectedSprite: {K.sprite_ref(K.kit_sprite(f'kit_sliver{sliver}_line2'))}\n"
-                    f"  borderUnselectedSprite: {K.sprite_ref(K.kit_sprite(f'kit_sliver{sliver}_line1'))}\n"
+                    f"  borderSelectedSprite: {K.sprite_ref(K.kit_sprite(border_sprites[0] if border_sprites else f'kit_sliver{sliver}_line2'))}\n"
+                    f"  borderUnselectedSprite: {K.sprite_ref(K.kit_sprite(border_sprites[1] if border_sprites else f'kit_sliver{sliver}_line1'))}\n"
                     f"  selectedBorderToken: {K.TOKEN_INDEX[sel_border]}\n"
                     + ("" if border_at_rest else "  borderAtRest: 0\n")
                     + refs("primaryGraphics", [f(x) for x in primary])
@@ -613,20 +614,28 @@ MOL_ANGLES = tuple(round(ring_angle(k, PARTY_SEATS - 1), 4) for k in range(PARTY
 # and the tree connecting all players but the text comes below the lines"): the host at the top in its halo, the ring
 # seats in ONE row under it (ArcadeLobbyList.crownLayout, CrownSeat), every bond coming down into a seat from above and
 # running rim to ring (BondSpan), so no name sits on a line. The host's own name and role stand beside it, not under.
-CROWN_DROP = 150               # the host's avatar down to the seat row's avatars
+# Second pass (Shombith, 2026-12-08, over a picture of the first build: "Pretty sure this is the old friend UI"): the
+# first build only moved the seats. Now as the board draws it: the central HALO (a disc and its ring, HALO_D across) round
+# the host, the host left of the row's centre so its name and role fit beside the halo, EVERY seat of the party in the
+# row (a free one an open seat: a ring with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite
+# button (an open seat is the invite), "You host · n seats open" left with Leave party right, one header line.
+CROWN_DROP = 170               # the host's avatar down to the seat row's avatars
 CROWN_STEP = 124               # one seat's avatar to the next along the row
 HOST_AV = 84                   # the host's avatar (a member's is SOCK_AV): the central halo is drawn round it
-HOST_RIM = 56                  # a bond starts this far out of the host's avatar centre (its ring and halo, 1.3x)
+HALO_D = 176                   # the central halo round the host's avatar (the board's halo, scaled to the drawer)
+HOST_X = -56                   # the host's avatar left of the seat row's centre: its name fits beside the halo
+HOST_RIM = 52                  # a bond starts this far out of the host's avatar centre (past its ring and ripple)
 SEAT_RIM = 40                  # and stops this far short of a seat's (SOCK_AV's ring and halo)
-HOST_LABEL_X = HOST_AV / 2 + 14   # the host's name and role, beside the avatar: clear of its halo
+HOST_LABEL_X = HALO_D / 2 + 12    # the host's name and role, beside the halo, from the host's avatar centre
 HOST_LABEL_W = 140
-MOL_H = 296
-MOL_CY = MOL_H / 2 - 62        # the host's avatar, near the molecule's top (its halo fits above)
+HALO_TOP = HALO_D / 2 + 6      # the host's avatar below the molecule's top: the halo fits above it
+MOL_H = 352
+MOL_CY = MOL_H / 2 - HALO_TOP  # the host's avatar, near the molecule's top
 
 
 def crown_seat(k, n):
-    """Ring seat k of n in the crown, from the host's avatar (ArcadeLobbyList.CrownSeat)."""
-    return (k - (n - 1) * 0.5) * CROWN_STEP, -CROWN_DROP
+    """Ring seat k of n in the crown, from the host's avatar (ArcadeLobbyList.CrownSeat, rowOffset -HOST_X)."""
+    return (k - (n - 1) * 0.5) * CROWN_STEP - HOST_X, -CROWN_DROP
 
 
 def bond_span(frm, to, r0, r1):
@@ -642,15 +651,15 @@ SEAT_AVATAR_OFFSET = SOCK_H / 2 - SOCK_AV_Y   # a seat's centre sits this far be
 # CARD_H, which the game card redefines, and came out 296 tall instead of its own height.
 PCARD_PAD = 16
 PCARD_MOL_TOP = 6
-PCARD_SUMMARY_Y = PCARD_MOL_TOP + MOL_H + 2        # the summary sits under the molecule
-PCARD_ACTIONS_Y = PCARD_SUMMARY_Y + 26
-PCARD_H = PCARD_ACTIONS_Y + 32 + PCARD_PAD
+PCARD_SUMMARY_Y = PCARD_MOL_TOP + MOL_H + 8        # the summary and Leave party share one row under the molecule
+PCARD_ACTIONS_Y = PCARD_SUMMARY_Y
+PCARD_H = PCARD_ACTIONS_Y + 32 + 4
 
 
 def socket_pos(i):
     """Seat i's avatar centre in the molecule (slot 1 is the centre)."""
     if i == 0:
-        return 0.0, MOL_CY
+        return float(HOST_X), MOL_CY
     x, y = crown_seat(i - 1, PARTY_SEATS - 1)
     return round(x, 2), round(MOL_CY + y, 2)
 
@@ -679,6 +688,11 @@ def oct_nodes(parent, key, size, token, sprite_name="kit_oct_fill", y=-SOCK_AV_Y
                       K.kit_sprite(sprite_name))
 
 
+OPEN_D = SOCK_AV + 6            # an open seat's socket: a seated avatar's ring
+# The seat's role line (KitPartySlot; Rev 172 A: "You · Host", "In your party"). Label role: Chakra, which has the dot.
+SEAT_WORDS = (("youHostText", "You \u00b7 Host"), ("youText", "You"), ("hostText", "Host"), ("memberText", "In your party"))
+
+
 def build_slot():
     root = N("root", "PartySlot", R(size=(SOCK_W, SOCK_H)))
     # Motion (section 22.8): the seats rise in one after another. The request and online rows are
@@ -703,26 +717,28 @@ def build_slot():
     kick.children.append(small_button("KickButton", "KickButton", "Cancel", None, (0.5, 0.5), (0.5, 0.5),
                                       icon="chrome_close"))
 
-    # The open seat: a glass tile, an octagon socket with a + in Space (people), "Invite a friend" under it.
+    # The open seat (Rev 172 A, second pass): a round socket the size of a seated avatar's ring, a + in it, "Open seat"
+    # and "Invite a pilot" under it where a member's name and role stand - no glass tile round it. Pressing it moves
+    # focus into the online list (ArcadeLobbyList.OnAddSlotPressed), so it is the party's invite.
     empty = root.child(N("Empty", "OpenSlot", STRETCH)).add("cg", 225, canvas_group(True))
-    ring_node(empty, "Empty/FocusRing", 10)
-    fill = empty.child(N("Empty/Fill", "Fill", STRETCH))
+    disc = R((0.5, 1), None, (0, -SOCK_AV_Y), (OPEN_D, OPEN_D))
+    focus = empty.child(N("Empty/FocusRing", "FocusRing", R((0.5, 1), None, (0, -SOCK_AV_Y), (OPEN_D + 12, OPEN_D + 12))))
+    focus.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Selection"), K.kit_sprite("kit_ring_line")))
+    fill = empty.child(N("Empty/Fill", "Fill", disc))
     fill.add("cr", 222, K.canvas_renderer()) \
-        .add("img", 114, K.image(tok("SurfaceVeryDark", 0.55), K.kit_sprite("kit_sliver10_fill"), True, raycast=True))
-    bord = empty.child(N("Empty/Border", "Border", STRETCH))
-    bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"), K.kit_sprite("kit_sliver10_line1"), True))
-    oct_nodes(empty, "Empty/PlusRing", SOCK_AV - 8, "NeutralLightest")
-    oct_nodes(empty, "Empty/PlusBack", SOCK_AV - 12, "SurfaceBlack")
+        .add("img", 114, K.image(tok("SurfaceVeryDark", 0.55), K.kit_sprite("kit_ring_fill"), raycast=True))
+    bord = empty.child(N("Empty/Border", "Border", disc))
+    bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.kit_sprite("kit_ring_line")))
     plus = empty.child(N("Empty/Plus", "Plus", R((0.5, 1), None, (0, -SOCK_AV_Y), (22, 22))))
     plus.add("cr", 222, K.canvas_renderer()) \
         .add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_plus"), preserve=True))
-    lab = empty.child(N("Empty/Label", "Label", R((0, 1), (1, 1), (0, -name_top - 4), (-12, 30), (0.5, 1))))
-    lab.add("cr", 222, K.canvas_renderer()) \
-        .add("tmp", 114, ellipsis(text("Invite a friend", "Label", tok("NeutralLightest"), align="center"))) \
-        .add("kt", 114, K.kit_text("Label", "NeutralLightest", driven=True))
+    label_e(empty.child(N("Empty/Label", "Label", R((0, 1), (1, 1), (0, -name_top), (0, 20), (0.5, 1)))),
+            "Open seat", "Label", "TextLight", align="center")
+    label_e(empty.child(N("Empty/Hint", "Hint", R((0, 1), (1, 1), (0, -name_top - 22), (0, 16), (0.5, 1)))),
+            "Invite a pilot", "BodySmall", "NeutralLightest", align="center")
     empty.add("tile", 114, tile_body(c("Empty/FocusRing", "img"), c("Empty/Fill", "img"), c("Empty/Border", "img"), 10,
-                                     primary=[c("Empty/Plus", "img"), c("Empty/Label", "tmp")],
-                                     unsel_primary="NeutralLightest"))
+                                     primary=[c("Empty/Plus", "img")], unsel_primary="NeutralLightest",
+                                     border_sprites=("kit_ring_line", "kit_ring_line")))
 
     root.add("slot", 114, lambda ctx, go: mono(go, S["slot"],
              f"  avatarIcon: {ref(ctx.c('Occupied/Avatar/Icon', 'img'))}\n"
@@ -733,7 +749,7 @@ def build_slot():
              f"  emptyGroup: {ref(ctx.c('Empty', 'cg'))}\n"
              f"  kickGroup: {ref(ctx.c('Occupied/Kick', 'cg'))}\n"
              f"  roleText: {ref(ctx.c('Occupied/Role', 'kt'))}\n"
-             ))
+             + "".join(f"  {k}: {json.dumps(v) if not v.isascii() else v}\n" for k, v in SEAT_WORDS)))
     return root
 
 
@@ -851,6 +867,11 @@ def build_online_row():
 # --------------------------------------------------------------------------------------------
 
 PANEL_W = 420
+TOP_PARTY_W = 104          # "PARTY 1 / 4" on the header line; the online count follows it
+# Words outside ASCII are written as Unity writes them: double-quoted and escaped (the middle dot).
+ONLINE_ALONE = json.dumps("\u00b7 1 online")
+ONLINE_TEMPLATE = json.dumps("\u00b7 {count} online")
+SUMMARY_TEMPLATE = json.dumps("{host} \u00b7 {seats}")
 OPEN_BOND_ALPHA = 0.35     # an open seat's bond (ArcadeLobbyList.openBondAlpha)
 # Rev 40 E: the online pilots grouped by what can be done with them (FriendsListPanel.OnlineGroupKind, in its order).
 ONLINE_GROUPS = (("JoinTheirParty", 0, "JOIN THEIR PARTY"), ("InTheMenu", 1, "IN THE MENU"),
@@ -922,24 +943,33 @@ def build_panel():
     inner = root.child(N("Inner", "Inner", R((0, 0), (1, 1), (0, -2), (-44, -40))))
     inner.add("vlg", 114, K.hv_layout(True, (0, 0, 0, 0), 14, 0, (1, 1), (1, 0)))
 
-    top = inner.child(N("Top", "Top", R((0, 1), None, (0, 0), (ROW_W, 46), (0, 1))))
-    top.add("vlg", 114, K.hv_layout(True, (0, 0, 0, 0), 8, 0, (1, 1), (1, 0))).add("le", 114, le(ph=46))
-    head = top.child(N("Top/Header", "Header", R((0, 1), None, (0, 0), (ROW_W, 18), (0, 1)))).add("le", 114, le(ph=18))
-    label(head.child(N("Top/Header/Label", "Label", STRETCH)), "Your party", "Label", "NeutralLightest")
-    label(head.child(N("Top/Header/Count", "Count", STRETCH)), "1 / 4", "Label", "NeutralLightest", align="right")
-    online = top.child(N("Top/Online", "OnlineCount", R((0, 1), None, (0, -26), (ROW_W, 20), (0, 1))))
-    online.add("le", 114, le(ph=20)).add("hlg", 114, K.hv_layout(False, (1, 0, 0, 0), 10, 3, (0, 0), (0, 0)))
-    diamond = image_node(online, "Top/Online/Diamond", "Diamond", R((0, 0.5), None, (5, 0), (8, 8)), "Cta")
-    diamond.rot = 45
-    label(online.child(N("Top/Online/Text", "Text", R((0, 0.5), None, (20, 0), (300, 20), (0, 0.5)))),
-          "1 Player Online", "BodySmall", "NeutralLightest")
+    # Rev 172 A, second pass: one line under the window's title, "PARTY 1 / 4 · 2 ONLINE" (the board's), no diamond.
+    top = inner.child(N("Top", "Top", R((0, 1), None, (0, 0), (ROW_W, 18), (0, 1))))
+    top.add("le", 114, le(ph=18)).add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 6, 3, (0, 0), (0, 0)))
+    head = top.child(N("Top/Header", "Header", R((0, 0.5), None, (0, 0), (TOP_PARTY_W, 18), (0, 0.5)))) \
+        .add("le", 114, le(pw=TOP_PARTY_W, ph=18))
+    label(head.child(N("Top/Header/Label", "Label", R((0, 0.5), None, (0, 0), (60, 18), (0, 0.5)))), "Party", "Label",
+          "NeutralLightest")
+    label(head.child(N("Top/Header/Count", "Count", R((0, 0.5), None, (60, 0), (TOP_PARTY_W - 60, 18), (0, 0.5)))),
+          "1 / 4", "Label", "NeutralLightest")
+    online = top.child(N("Top/Online", "OnlineCount", R((0, 0.5), None, (0, 0), (ROW_W - TOP_PARTY_W - 6, 18), (0, 0.5))))
+    online.add("le", 114, le(pw=ROW_W - TOP_PARTY_W - 6, ph=18))
+    label(online.child(N("Top/Online/Text", "Text", STRETCH)), "1 online", "Label", "NeutralLightest")
 
     # The party card (section 109): the plasma molecule - the host in the centre, the members bonded round it, one open
     # socket, re-laid by ArcadeLobbyList as the party grows - then who hosts, then Invite and Leave.
     card = inner.child(N("Card", "Card", R((0, 1), None, (0, 0), (ROW_W, PCARD_H), (0, 1))))
     card.add("le", 114, le(ph=PCARD_H))
-    frame_nodes(card, "Card", 14, "SurfaceVeryDark", "SurfaceDark")
+    # Rev 172 A, second pass: no box round the party (the board draws none); the halo is the party's shape.
     mol = card.child(N("Molecule", "Molecule", R((0, 1), None, (0, -PCARD_MOL_TOP), (ROW_W, MOL_H), (0, 1))))
+    # The central halo round the host (the board's): a faint People disc, its ring, drawn first so all else is over it.
+    hx, hy = socket_pos(0)
+    # Neutral as authored; ArcadeLobbyList.hostHalo tints it the host's domain colour, as the bonds take theirs.
+    for key, sprite, token, alpha, d in (("Halo/Glow", "kit_ring_glow", "NeutralLightest", 0.10, HALO_D + 24),
+                                         ("Halo/Disc", "kit_ring_fill", "NeutralLightest", 0.06, HALO_D),
+                                         ("Halo/Ring", "kit_ring_line", "NeutralLightest", 0.45, HALO_D)):
+        image_node(mol, key, key.split("/")[1], R((0.5, 0.5), None, (hx, hy), (d, d)), token, K.kit_sprite(sprite),
+                   alpha=alpha)
     # Bonds first, so the seats draw over their ends; one per ring seat, index-aligned with the slots (slot 1 has none).
     for i in range(PARTY_SEATS - 1):
         start, angle, length = bond_of(i + 1)
@@ -953,12 +983,11 @@ def build_panel():
         mol.children.append(Inst(f"Slot{i + 1}", "PartySlot", f"Slot{i + 1}",
                                  R((0.5, 0.5), None, (x, round(y - SEAT_AVATAR_OFFSET, 2)), (SOCK_W, SOCK_H)),
                                  host_slot_mods() if i == 0 else ()))
-    label_e(card.child(N("Card/Summary", "Summary", R((0, 1), (1, 1), (0, -PCARD_SUMMARY_Y), (-2 * PCARD_PAD, 18), (0.5, 1)))),
-            "You host - 3 seats open", "Label", "NeutralLightest", driven=True, align="center")
-    actions = card.child(N("Card/Actions", "Actions", R((0.5, 1), None, (0, -PCARD_ACTIONS_Y), (ROW_W - 2 * PCARD_PAD, 32), (0.5, 1))))
-    actions.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 10, 4, (0, 0), (0, 0)))
-    invite = wrap_slot(actions, "Card/Actions/Invite", "InviteSlot")
-    invite.children.append(small_button("InviteButton", "InviteButton", "Cta", "INVITE"))
+    # "You host · 1 seat open" on the left, Leave party on the right, one row (the board's); no Invite button.
+    label_e(card.child(N("Card/Summary", "Summary", R((0, 1), None, (0, -PCARD_SUMMARY_Y - 16), (ROW_W - 150, 18), (0, 0.5)))),
+            "You host - 3 seats open", "Label", "NeutralLightest", driven=True, align="left")
+    actions = card.child(N("Card/Actions", "Actions", R((1, 1), None, (0, -PCARD_ACTIONS_Y), (140, 32), (1, 1))))
+    actions.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 10, 5, (0, 0), (0, 0)))
     leave = wrap_slot(actions, "Leave", "Leave", shown=False)
     leave.children.append(small_button("LeaveButton", "LeaveButton", "Cancel", "LEAVE PARTY"))
 
@@ -999,7 +1028,7 @@ def build_panel():
              f"  profileIcons: {K.ref(11400000, PROFILE_ICONS, 2)}\n"
              + refs("slots", [ctx.iref(f"Slot{i + 1}", "root#slot") for i in range(4)])
              + f"  onlineStatusText: {ref(ctx.c('Top/Online/Text', 'tmp'))}\n"
-             "  onlineAloneText: 1 Player Online\n  onlineCountTemplate: '{count} Players Online'\n"
+             f"  onlineAloneText: {ONLINE_ALONE}\n  onlineCountTemplate: {ONLINE_TEMPLATE}\n"
              f"  leaveButton: {ref(ctx.iref('LeaveButton', 'root#button'))}\n"
              f"  friendsListPanel: {ref(ctx.c('root', 'friends'))}\n"
              f"  partyCountText: {ref(ctx.c('Top/Header/Count', 'kt'))}\n"
@@ -1007,17 +1036,17 @@ def build_panel():
              "  partyNamesText: {fileID: 0}\n"
              "  namesSeparator: ', '\n"
              f"  partySummaryText: {ref(ctx.c('Card/Summary', 'kt'))}\n"
-             "  summaryTemplate: '{host} - {seats}'\n  youHostText: You host\n"
+             f"  summaryTemplate: {SUMMARY_TEMPLATE}\n  youHostText: You host\n"
              "  otherHostsTemplate: '{name} hosts'\n  oneSeatOpenText: 1 seat open\n"
              "  seatsOpenTemplate: '{count} seats open'\n  partyFullText: Party full\n"
-             f"  inviteButton: {ref(ctx.iref('InviteButton', 'root#button'))}\n"
-             f"  inviteGroup: {ref(ctx.c('Card/Actions/Invite', 'cg'))}\n"
              + refs("seatBonds", [0] + [ctx.c(f"Bond{i + 2}", "img") for i in range(PARTY_SEATS - 1)])
              + f"  openBondAlpha: {OPEN_BOND_ALPHA}\n  theme: {K.ref(11400000, K.THEME, 2)}\n"
              f"  expandingMolecule: 1\n  ringRadius: {K.f32(MOL_R)}\n  seatAvatarOffset: {K.f32(SEAT_AVATAR_OFFSET)}\n"
              f"  firstAngle: {K.f32(MOL_FIRST_ANGLE)}\n"
              f"  crownLayout: 1\n  crownDrop: {K.f32(CROWN_DROP)}\n  crownStep: {K.f32(CROWN_STEP)}\n"
-             f"  hostRim: {K.f32(HOST_RIM)}\n  seatRim: {K.f32(SEAT_RIM)}\n"))
+             f"  hostRim: {K.f32(HOST_RIM)}\n  seatRim: {K.f32(SEAT_RIM)}\n"
+             f"  crownRowOffset: {K.f32(-HOST_X)}\n  crownEverySeat: 1\n"
+             + refs("hostHalo", [ctx.c(f"Halo/{k}", "img") for k in ("Glow", "Disc", "Ring")])))
     root.add("friends", 114, lambda ctx, go: mono(go, S["friends"],
              f"  onlineContent: {ref(ctx.rt('Online/InTheMenu/Rows'))}\n"
              f"  requestsContent: {ref(ctx.rt('Requests'))}\n"
@@ -1797,7 +1826,7 @@ FIELDS = [
                                         cancelGroup=225)),
     ("PartyPanel", "root#lobby", dict(onlineStatusText=TMP, leaveButton=S["button"], friendsListPanel=S["friends"],
                                       partyCountText=S["kt"], leaveGroup=225,
-                                      partySummaryText=S["kt"], inviteButton=S["button"], inviteGroup=225)),
+                                      partySummaryText=S["kt"])),
     ("PartyPanel", "root#friends", dict(onlineContent=224, requestsContent=224, onlineEmptyLine=225)),
     ("ArcadeGameCard", "root#card", dict(GameTitle=TMP, BackgroundImage=IMG, StarImage=IMG, VesselIcon=IMG,
                                          GenrePetal=IMG, GenrePetalSecondary=IMG, AvatarSpace=224, tile=S["tile"],
@@ -1819,7 +1848,7 @@ def check_card(panel, lobby, friends, row):
     into the four groups, every group wired once to its own list."""
     V = K.FileIds("PartyPanel")
     check_molecule(panel, lobby)
-    for field, word in (("summaryTemplate", "'{host} - {seats}'"), ("youHostText", "You host"),
+    for field, word in (("summaryTemplate", SUMMARY_TEMPLATE), ("youHostText", "You host"),
                         ("otherHostsTemplate", "'{name} hosts'"), ("oneSeatOpenText", "1 seat open"),
                         ("seatsOpenTemplate", "'{count} seats open'"), ("partyFullText", "Party full")):
         assert f"  {field}: {word}\n" in lobby, f"ArcadeLobbyList.{field} lost its authored line"
@@ -1878,7 +1907,17 @@ def check_molecule(panel, lobby):
         assert abs(math.hypot(end[0] - seat[0], end[1] - seat[1]) - SEAT_RIM) < 1.0, \
             f"{key} ends at {end}, not at Slot{i + 2}'s ring ({SEAT_RIM} short of its avatar {seat})"
         assert seat[1] < centre[1] - HOST_RIM, f"Slot{i + 2} is not under the host: its bond would come up into its name"
-    assert "  onlineCountTemplate: '{count} Players Online'\n" in lobby, "the online line lost its authored template"
+    assert f"  onlineCountTemplate: {ONLINE_TEMPLATE}\n" in lobby, "the online line lost its authored template"
+    # Second pass: the halo round the host, every seat in the row, no Invite button (an open seat is the invite).
+    for key in ("Halo/Disc", "Halo/Ring"):
+        _, rt = doc_of(panel, V(f"{key}#rt"))
+        assert f"m_SizeDelta: {{x: {K.f32(HALO_D)}" in rt, f"the central halo's {key} is not {HALO_D} across"
+    assert "  crownEverySeat: 1\n" in lobby and f"  crownRowOffset: {K.f32(-HOST_X)}\n" in lobby, \
+        "the crown does not show every seat, or its row is not centred under the panel"
+    assert "  inviteButton:" not in lobby, "the party card has an Invite button again (the open seat is the invite)"
+    halo = re.findall(r"^  - \{fileID: (-?\d+)\}", lobby.split("  hostHalo:\n")[1], re.M)[:3]
+    assert halo == [str(V(f"Halo/{k}#img")) for k in ("Glow", "Disc", "Ring")], \
+        "ArcadeLobbyList.hostHalo does not hold the halo's glow, disc and ring: it would not take the host's colour"
     # It grows: ArcadeLobbyList re-lays the ring from the seats it shows, with the generator's own numbers.
     for field, value in (("expandingMolecule", "1"), ("ringRadius", K.f32(MOL_R)),
                          ("seatAvatarOffset", K.f32(SEAT_AVATAR_OFFSET)), ("firstAngle", K.f32(MOL_FIRST_ANGLE)),
