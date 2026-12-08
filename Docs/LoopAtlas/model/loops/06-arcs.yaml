@@ -103,8 +103,10 @@
   repsOf: wins per vessel (200 a win, 4000 a vessel)
   now:
     s: part
-    note: 'The economy is live: the winner is paid 200, everyone else nothing; five vessels cost 4000 each. Twenty-three
-      hulls exist; most are not priced or in the shipping list.'
+    note: 'Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since
+      2026-12-02 the scoreboard''s crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage
+      docks (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist;
+      most are not priced or in the shipping list.'
   prop:
     s: change
     note: Crystals get a second sink so the loop does not end with the last vessel.
@@ -133,6 +135,21 @@
       two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.
     fill: Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet
       grows at the group's pace.
+  - 'on': np
+    q: 'Since 2026-11-28 a voyage''s Vessels page lists every vessel of the archetype a seat asks for, and dims the ones
+      not in the hangar ("Not in your hangar yet.", 0d1e0c988, Shombith''s pick). It is the first place the game shows
+      a vessel the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need
+      leads nowhere.'
+    fill: 'The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the
+      player cannot fill becomes the next vessel to buy.'
+  - 'on': npx
+    q: 'Since 2026-12-02 winning a round pays nothing (the scoreboard''s crystal pay is deleted; RetentionPay.PayDomain
+      is kept). The loop''s first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade
+      or arena games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that
+      is gone. Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?'
+    fill: 'Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a
+      winning team, a little for finishing), or the loop''s first phase becomes Dock a voyage and the arcade feeds the
+      fleet through what it trains, not through crystals.'
   src:
   - Docs/ECONOMY_AND_PRICING.md
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2c
@@ -341,8 +358,21 @@
       fourth.'
     fill: 'P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four
       friends fit three seats.'
+  - 'on': np
+    q: Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary,
+      each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the
+      climb the studio measures is one the two players cannot see.
+    fill: 'The breath after a won coop match names the pair''s rung on that card: you two beat Medium, Hard is next, and
+      the rematch offers it. The same two people climbing together is a reason for both to come back.'
+  - 'on': n
+    q: 'Party up has no measure. In the 2-5 Dec tests a joiner saw the rest of the party only 17 to 20 s after being
+      seated (B57), and a guest bounced when the host left was told the re-hosted party was full (B58); both fixes merged
+      on 2026-12-07 (Docs/Reports/MULTIPLAYER.md).'
+    fill: 'Count party up from the join press to every member shown, with a target under 2 s (the report''s test 1), and
+      a re-host that seats a returning friend on the first Join within 30 s (test 2).'
   src:
   - Docs/claude/MULTIPLAYER_AND_SOCIAL.md
+  - Docs/Reports/MULTIPLAYER.md
   - Docs/Voyages/PARTY.md
   - Docs/LoopAtlas/sim/REPORT.md
 - id: arc.replay
