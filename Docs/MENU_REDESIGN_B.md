@@ -11548,7 +11548,7 @@ four cells in a row, three routes per leg with their hoops, the side cells, ever
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
 
-## 276. Rev 181 mockups: The Gullbone Cup for three squads - joining a squad, the race and the end, three ways, and how it goes online (2026-12-08, awaiting a pick)
+## 276. Rev 181 mockups: The Gullbone Cup for three squads - joining a squad, the race and the end, three ways, and how it goes online (2026-12-08, picked: Lobby A, HUD C, End A)
 
 **Asked** (Shombith, 2026-12-08): "For ark race, legendary idea 3 squads can play this ark racing voyage, so 3 squads
 controlling separate arks with multi seat vessel support. For all of these we might need to rework the specific UIs as
@@ -11580,3 +11580,5 @@ friend's Ready not shared). Any option needs the race room and host authority on
 standings rows / squad card / feed in `VoyageRaceHud`, and an end board per seat. `check_mockup.py`: the HUD boards keep
 Rev 157's lime next hoop (Regatta's) and every board exceeds the 60-element noise budget (the world and the seats are
 drawn), as Rev 157 did. Not built, not run in Unity.
+
+**Picked (Shombith, 2026-12-08 23:29):** "keep A and use C's HUD ... for the in game hud and endgame scoreboard can use the A again": Lobby A (Docks), HUD C (rival calls), End A (podium). Step 1 of the networking plan built as a PR into `voyages` (branch claude/project-thread-39pj0b-build; Docs/Voyages/ARK_RACE.md "Three squads, their own Arks").
