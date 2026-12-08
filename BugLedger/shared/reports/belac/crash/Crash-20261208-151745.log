@@ -1,0 +1,673 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-08 15:17:45 (next editor launch after the abnormal exit)
+session:        20261208-194049216  (pid 56120, Unity 6000.3.17f1)
+started:        2026-12-08T19:40:49.223Z UTC
+last heartbeat: 2026-12-08T23:16:13.135Z UTC
+last state:     EditMode
+main thread:    unresponsive for ~318s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\belac\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261208-194049216.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261208-194049216
+started: 2026-12-08T19:40:49.223Z UTC
+unity:   6000.3.17f1
+pid:     56120
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[11:45:40.784] ---- entering play mode ----
+[11:46:04.319] ---- play mode running ----
+[12:17:22.083] ---- leaving play mode ----
+[12:17:23.494] ---- edit mode restored ----
+[12:17:51.782] ---- entering play mode ----
+[12:17:57.325] ---- play mode running ----
+[12:36:29.455] ---- leaving play mode ----
+[12:36:31.518] ---- edit mode restored ----
+[14:49:15.108] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\belac\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261208-194049216.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[14:49:19.214] ---- domain reload begins (script compilation / play-mode transition) ----
+[14:49:32.970] ---- domain reload complete — session re-adopted ----
+[14:50:09.976] ---- entering play mode ----
+[14:50:12.454] ---- play mode running ----
+[15:10:52.193] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\belac\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261208-194049216.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[15:10:54.852] ---- leaving play mode ----
+[15:10:55.353] ---- main thread stalled ~49s and RECOVERED — slow, not hung ----
+[15:10:57.727] ---- edit mode restored ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPath (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DefaultDispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventBase:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEventQueue ()
+UnityEngine.UIElements.EventDispatcher:OpenGate ()
+UnityEngine.UIElements.EventDispatcherGate:Dispose ()
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.UIElementsUtility:DoDispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.UIElementsUtility:UnityEngine.UIElements.IUIElementsUtility.ProcessEvent (int,intptr,bool&)
+UnityEngine.UIElements.UIEventRegistration:ProcessEvent (int,intptr)
+UnityEngine.UIElements.UIEventRegistration/<>c:<.cctor>b__1_2 (int,intptr)
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+
+(Filename: Assets/_Scripts/Controller/Party/StateMachine/PartyStateMachine.cs Line: 154)
+
+[PresenceLobbyService] LeaveAsync - lobby: aS4CWmBzphh5p8qmLoZALc, IsHost: False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.PresenceLobbyService/<LeaveAsync>d__46:MoveNext () (at Assets/_Scripts/Controller/Party/Services/PresenceLobbyService.cs:362)
+CosmicShore.Gameplay.PresenceLobbyService:LeaveAsync ()
+CosmicShore.Gameplay.HostConnectionService/<LeaveForDepartureAsync>d__121:MoveNext () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:671)
+CosmicShore.Gameplay.HostConnectionService:LeaveForDepartureAsync (bool,bool)
+CosmicShore.Gameplay.HostConnectionService:HandleAppQuitRequested () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:643)
+CosmicShore.Gameplay.HostConnectionService:HandlePlayModeStateChanged (UnityEditor.PlayModeStateChange) (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:418)
+UnityEditor.EditorApplication:Internal_PlayModeStateChanged (UnityEditor.PlayModeStateChange)
+UnityEditor.EditorApplication:ExitPlaymode ()
+Unity.PlayMode.Editor.DefaultPlayModeConfiguration:ExecuteStop ()
+Unity.PlayMode.Editor.PlayModeManager:TransitionActionAsync (Unity.PlayMode.Editor.PlayModeState,Unity.PlayMode.Editor.PlayModeState,System.Threading.CancellationToken)
+Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>:MoveNext ()
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>> (Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>&)
+Unity.PlayMode.Editor.StateMachine`1<Unity.PlayMode.Editor.PlayModeState>:TransitionAsync (Unity.PlayMode.Editor.PlayModeState,System.Func`4<Unity.PlayMode.Editor.PlayModeState, Unity.PlayMode.Editor.PlayModeState, System.Threading.CancellationToken, System.Threading.Tasks.Task>,System.Threading.CancellationToken)
+Unity.PlayMode.Editor.PlayModeManager:TransitionToState (Unity.PlayMode.Editor.PlayModeState)
+Unity.PlayMode.Editor.PlayModeManager:Stop ()
+Unity.PlayMode.Editor.PlayModeButtonsView:OnPlayButtonValueChanged (UnityEngine.UIElements.ChangeEvent`1<bool>)
+UnityEngine.UIElements.EventCallbackFunctor`1<UnityEngine.UIElements.ChangeEvent`1<bool>>:Invoke (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPath (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DefaultDispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventBase:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEventQueue ()
+UnityEngine.UIElements.EventDispatcher:OpenGate ()
+UnityEngine.UIElements.EventDispatcherGate:Dispose ()
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.UIElementsUtility:DoDispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.UIElementsUtility:UnityEngine.UIElements.IUIElementsUtility.ProcessEvent (int,intptr,bool&)
+UnityEngine.UIElements.UIEventRegistration:ProcessEvent (int,intptr)
+UnityEngine.UIElements.UIEventRegistration/<>c:<.cctor>b__1_2 (int,intptr)
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+
+(Filename: Assets/_Scripts/Controller/Party/Services/PresenceLobbyService.cs Line: 362)
+
+[PartySessionService] Clearing session reference ACU3bX9tCei8ak6wtCnmSE.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.PartySessionService:ClearSession () (at Assets/_Scripts/Controller/Party/Services/PartySessionService.cs:485)
+CosmicShore.Gameplay.PartySessionService/<LeaveAsync>d__43:MoveNext () (at Assets/_Scripts/Controller/Party/Services/PartySessionService.cs:384)
+CosmicShore.Gameplay.PartySessionService:LeaveAsync ()
+CosmicShore.Gameplay.HostConnectionService/<LeaveForDepartureAsync>d__121:MoveNext () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:672)
+CosmicShore.Gameplay.HostConnectionService:LeaveForDepartureAsync (bool,bool)
+CosmicShore.Gameplay.HostConnectionService:HandleAppQuitRequested () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:643)
+CosmicShore.Gameplay.HostConnectionService:HandlePlayModeStateChanged (UnityEditor.PlayModeStateChange) (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:418)
+UnityEditor.EditorApplication:Internal_PlayModeStateChanged (UnityEditor.PlayModeStateChange)
+UnityEditor.EditorApplication:ExitPlaymode ()
+Unity.PlayMode.Editor.DefaultPlayModeConfiguration:ExecuteStop ()
+Unity.PlayMode.Editor.PlayModeManager:TransitionActionAsync (Unity.PlayMode.Editor.PlayModeState,Unity.PlayMode.Editor.PlayModeState,System.Threading.CancellationToken)
+Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>:MoveNext ()
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>> (Unity.PlayMode.Editor.StateMachine`1/<TransitionAsync>d__18<Unity.PlayMode.Editor.PlayModeState>&)
+Unity.PlayMode.Editor.StateMachine`1<Unity.PlayMode.Editor.PlayModeState>:TransitionAsync (Unity.PlayMode.Editor.PlayModeState,System.Func`4<Unity.PlayMode.Editor.PlayModeState, Unity.PlayMode.Editor.PlayModeState, System.Threading.CancellationToken, System.Threading.Tasks.Task>,System.Threading.CancellationToken)
+Unity.PlayMode.Editor.PlayModeManager:TransitionToState (Unity.PlayMode.Editor.PlayModeState)
+Unity.PlayMode.Editor.PlayModeManager:Stop ()
+Unity.PlayMode.Editor.PlayModeButtonsView:OnPlayButtonValueChanged (UnityEngine.UIElements.ChangeEvent`1<bool>)
+UnityEngine.UIElements.EventCallbackFunctor`1<UnityEngine.UIElements.ChangeEvent`1<bool>>:Invoke (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPath (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DefaultDispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventBase:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEventQueue ()
+UnityEngine.UIElements.EventDispatcher:OpenGate ()
+UnityEngine.UIElements.EventDispatcherGate:Dispose ()
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.UIElementsUtility:DoDispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.UIElementsUtility:UnityEngine.UIElements.IUIElementsUtility.ProcessEvent (int,intptr,bool&)
+UnityEngine.UIElements.UIEventRegistration:ProcessEvent (int,intptr)
+UnityEngine.UIElements.UIEventRegistration/<>c:<.cctor>b__1_2 (int,intptr)
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+
+(Filename: Assets/_Scripts/Controller/Party/Services/PartySessionService.cs Line: 485)
+
+[VESSEL] OnDestroy 'Squirrel(Clone)' - IsSpawned=False, IsServer=True, IsOwner=True, NetObjId=26
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.VesselController:OnDestroy () (at Assets/_Scripts/Controller/Vessel/VesselController.cs:63)
+
+(Filename: Assets/_Scripts/Controller/Vessel/VesselController.cs Line: 63)
+
+[VESSEL] OnDestroy 'Scarab(Clone)' - IsSpawned=False, IsServer=True, IsOwner=False, NetObjId=29
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.VesselController:OnDestroy () (at Assets/_Scripts/Controller/Vessel/VesselController.cs:63)
+
+(Filename: Assets/_Scripts/Controller/Vessel/VesselController.cs Line: 63)
+
+[Wire - ws#]: [12/7/2026 4:29:25 PM] FATAL <>c__DisplayClass169_0.<startReceiving>b__2:2577 The header part of a frame could not be read.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (string,object)
+UnityWebSocketSharp.Logger:defaultOutput (UnityWebSocketSharp.LogData,string) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/Logger.cs:231)
+UnityWebSocketSharp.Logger:output (string,UnityWebSocketSharp.LogLevel) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/Logger.cs:249)
+UnityWebSocketSharp.Logger:Fatal (string) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/Logger.cs:316)
+UnityWebSocketSharp.WebSocket/<>c__DisplayClass169_0:<startReceiving>b__2 (System.Exception) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/WebSocket.cs:2577)
+UnityWebSocketSharp.Ext/<>c__DisplayClass51_0:<ReadBytesAsync>b__0 (System.IAsyncResult) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/Ext.cs:812)
+System.Threading.Tasks.TaskToApm/<>c__DisplayClass3_0:<InvokeCallbackWhenTaskCompletes>b__0 ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<int>:TrySetResult (int)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<int>:SetResult (int)
+Mono.Net.Security.MobileAuthenticatedStream/<StartOperation>d__57:MoveNext ()
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Mono.Net.Security.AsyncProtocolResult>:TrySetResult (Mono.Net.Security.AsyncProtocolResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Mono.Net.Security.AsyncProtocolResult>:SetResult (Mono.Net.Security.AsyncProtocolResult)
+Mono.Net.Security.AsyncProtocolRequest/<StartOperation>d__23:MoveNext ()
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>:TrySetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetResult ()
+Mono.Net.Security.AsyncProtocolRequest/<ProcessOperation>d__24:MoveNext ()
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Nullable`1<int>>:TrySetResult (System.Nullable`1<int>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Nullable`1<int>>:SetResult (System.Nullable`1<int>)
+Mono.Net.Security.AsyncProtocolRequest/<InnerRead>d__25:MoveNext ()
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<int>:TrySetResult (int)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<int>:SetResult (int)
+Mono.Net.Security.MobileAuthenticatedStream/<InnerRead>d__66:MoveNext ()
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:RunOrScheduleAction (System.Action,bool,System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<int>:TrySetResult (int)
+System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask/<>c<int>:<.cctor>b__4_0 (object)
+System.Net.Sockets.Socket/AwaitableSocketAsyncEventArgs:InvokeContinuation (System.Action`1<object>,object,bool)
+System.Net.Sockets.Socket/AwaitableSocketAsyncEventArgs:OnCompleted (System.Net.Sockets.SocketAsyncEventArgs)
+System.Net.Sockets.SocketAsyncEventArgs:Complete_internal ()
+System.Net.Sockets.Socket/<>c:<.cctor>b__367_10 (System.IAsyncResult)
+System.Net.Sockets.SocketAsyncResult/<>c:<Complete>b__27_0 (object)
+System.Threading.QueueUserWorkItemCallback:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/websocket-sharp/Logger.cs Line: 231)
+
+[PartyStateMachine] Disconnected -> Disconnected
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.PartyStateMachine:TryTransition (CosmicShore.Gameplay.PartyState) (at Assets/_Scripts/Controller/Party/StateMachine/PartyStateMachine.cs:154)
+CosmicShore.Gameplay.HostConnectionService:HandleAppQuitRequested () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:642)
+CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30:MoveNext () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:137)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoidMethodBuilder:Start<CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30> (CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30&) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/AsyncUniTaskVoidMethodBuilder.cs:110)
+CosmicShore.Core.ApplicationLifecycleManager:DrainThenQuitAsync (System.Func`1<Cysharp.Threading.Tasks.UniTask>)
+CosmicShore.Core.ApplicationLifecycleManager:DeferQuitOnce () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:128)
+UnityEngine.Application:Internal_ApplicationWantsToQuit ()
+
+(Filename: Assets/_Scripts/Controller/Party/StateMachine/PartyStateMachine.cs Line: 154)
+
+[HostConnectionService] Departure leave done (lobby=True, party=False).
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.HostConnectionService/<LeaveForDepartureAsync>d__121:MoveNext () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:683)
+CosmicShore.Gameplay.HostConnectionService:LeaveForDepartureAsync (bool,bool)
+CosmicShore.Gameplay.HostConnectionService:HandleAppQuitRequested () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:643)
+CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30:MoveNext () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:137)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoidMethodBuilder:Start<CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30> (CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30&) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/AsyncUniTaskVoidMethodBuilder.cs:110)
+CosmicShore.Core.ApplicationLifecycleManager:DrainThenQuitAsync (System.Func`1<Cysharp.Threading.Tasks.UniTask>)
+CosmicShore.Core.ApplicationLifecycleManager:DeferQuitOnce () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:128)
+UnityEngine.Application:Internal_ApplicationWantsToQuit ()
+
+(Filename: Assets/_Scripts/Controller/Party/HostConnectionService.cs Line: 683)
+
+[Platform] Quit requested.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Core.DesktopPlatformServices:Quit () (at Assets/_Scripts/System/DesktopPlatformServices.cs:51)
+CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30:MoveNext () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:155)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoidMethodBuilder:Start<CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30> (CosmicShore.Core.ApplicationLifecycleManager/<DrainThenQuitAsync>d__30&) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/AsyncUniTaskVoidMethodBuilder.cs:110)
+CosmicShore.Core.ApplicationLifecycleManager:DrainThenQuitAsync (System.Func`1<Cysharp.Threading.Tasks.UniTask>)
+CosmicShore.Core.ApplicationLifecycleManager:DeferQuitOnce () (at Assets/_Scripts/System/Bootstrap/ApplicationLifecycleManager.cs:128)
+UnityEngine.Application:Internal_ApplicationWantsToQuit ()
+
+(Filename: Assets/_Scripts/System/DesktopPlatformServices.cs Line: 51)
+
+Container Menu_Main (-850292467) disposed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Core.Container:Dispose () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:63)
+Reflex.Core.Container:Dispose () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:57)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__DisposeProject|4_2 () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:55)
+UnityEngine.Application:Internal_ApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs Line: 63)
+
+Container RootContainer disposed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Core.Container:Dispose () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:63)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__DisposeProject|4_2 () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:55)
+UnityEngine.Application:Internal_ApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs Line: 63)
+
+Analytics Dispatcher is already flushing.
+0x00007ffcad404e2e (Unity) StackWalker::ShowCallstack
+0x00007ffcaec3f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffcaec3fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffcad3b587f (Unity) DebugStringToFile
+0x00007ffcad271b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x0000027c99d325fd (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x0000027c99d324c3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x0000027c99d320fb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000027e2680d1c6 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:156)
+0x0000027c99d31e80 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x0000027c99d31d48 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x0000027e2bb17b83 (Mono JIT Code) Unity.Services.Analytics.Internal.Dispatcher:Flush () (at ./Library/PackageCache/com.unity.services.analytics@84c10b70585c/Runtime/Runtime/Dispatcher.cs:52)
+0x0000027e2bb17abe (Mono JIT Code) Unity.Services.Analytics.AnalyticsServiceInstance:Flush () (at ./Library/PackageCache/com.unity.services.analytics@84c10b70585c/Runtime/AnalyticsServiceInstance.cs:298)
+0x000002815a1cd13b (Mono JIT Code) Unity.Services.Analytics.AnalyticsServiceInstance:ApplicationQuit () (at ./Library/PackageCache/com.unity.services.analytics@84c10b70585c/Runtime/AnalyticsServiceInstance.cs:326)
+0x000002815a1cd00b (Mono JIT Code) Unity.Services.Analytics.AnalyticsContainer:CleanUp () (at ./Library/PackageCache/com.unity.services.analytics@84c10b70585c/Runtime/Runtime/AnalyticsContainer.cs:111)
+0x0000027d27ef39b2 (Mono JIT Code) (wrapper delegate-invoke) <Module>:invoke_void ()
+0x000002815a1cb413 (Mono JIT Code) UnityEngine.Application:Internal_ApplicationQuit ()
+0x00000280bb221de5 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffceb6d6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffceb618984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffceb618a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffcadc3fdd4 (Unity) scripting_method_invoke
+0x00007ffcadc46c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffcadc42235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffcad11ab4b (Unity) Scripting::UnityEngine::ApplicationProxy::Internal_ApplicationQuit
+0x00007ffcadb0f689 (Unity) NotifyPlayerQuit
+0x00007ffcae47b7b2 (Unity) PlayerLoopController::ExitPlayMode
+0x00007ffcae47d4b4 (Unity) PlayerLoopController::SetIsPlaying
+0x00007ffcae47896c (Unity) Application::TickTimer
+0x00007ffcae259f7c (Unity) MainMessageLoop
+0x00007ffcae261a12 (Unity) UnityMain
+0x00007ff73f792f2a (Unity) __scrt_common_main_seh
+0x00007ffde011dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffde2319c5c (ntdll) RtlUserThreadStart
+
+[UGS Friends] Availability set: Offline
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Core.FriendsServiceFacade:Log (string) (at Assets/_Scripts/System/FriendsServiceFacade.cs:528)
+CosmicShore.Core.FriendsServiceFacade/<SetAvailabilityAsync>d__20:MoveNext () (at Assets/_Scripts/System/FriendsServiceFacade.cs:310)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Core.FriendsServiceFacade/<SetAvailabilityAsync>d__20>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetResult (Cysharp.Threading.Tasks.AsyncUnit) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:SetResult () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:204)
+CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2:MoveNext () (at Assets/_Scripts/Utility/ClassExtensions/UniTaskExtensions.cs:62)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>:TrySetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetResult ()
+Unity.Services.Friends.WrappedFriendsService/<SetPresenceAvailabilityAsync>d__50:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:247)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>:TrySetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetResult ()
+Unity.Services.Friends.WrappedFriendsApi/<SetPresenceAsync>d__21`1<object>:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsApi.cs:259)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>>:TrySetResult (Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>>:SetResult (Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>)
+Unity.Services.Friends.WrappedFriendsApi/<TryCatchRequest>d__26`2<Unity.Services.Friends.Internal.Generated.Presence.SetPresenceRequest, Unity.Services.Friends.Internal.Generated.Models.UserPresence>:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsApi.cs:364)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>>:TrySetResult (Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>>:SetResult (Unity.Services.Friends.Internal.Generated.Response`1<Unity.Services.Friends.Internal.Generated.Models.UserPresence>)
+Unity.Services.Friends.Internal.Generated.Apis.Presence.PresenceApiClient/<SetPresenceAsync>d__8:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Apis/PresenceApi.cs:140)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:SetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+Unity.Services.Friends.Internal.Generated.Http.HttpClient/<MakeRequestAsync>d__1:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Http/HttpClient.cs:41)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:SetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+Unity.Services.Friends.Internal.Generated.Http.HttpClient/<CreateWebRequestAsync>d__3:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Http/HttpClient.cs:56)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:SetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+Unity.Services.Friends.Internal.Generated.Http.HttpClient/<CreateHttpClientResponse>d__4:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Http/HttpClient.cs:85)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:SetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+Unity.Services.Friends.Internal.Generated.Http.HttpClient/<>c__DisplayClass4_0/<<CreateHttpClientResponse>b__0>d:MoveNext () (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Http/HttpClient.cs:82)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Threading.Tasks.TaskCompletionSource`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:TrySetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+System.Threading.Tasks.TaskCompletionSource`1<Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse>:SetResult (Unity.Services.Friends.Internal.Generated.Http.HttpClientResponse)
+Unity.Services.Friends.Internal.Generated.Http.UnityWebRequestHelpers/<>c__DisplayClass0_0:<GetAwaiter>b__0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/Internal/Generated/Http/UnityWebRequestHelpers.cs:34)
+UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+
+(Filename: Assets/_Scripts/System/FriendsServiceFacade.cs Line: 528)
+
+Unloading 12 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            6.780 ms
+	Integration:            872.059 ms
+	Integration of assets:  0.003 ms
+	Thread Wait Time:       0.009 ms
+	Total Operation Time:   878.850 ms
+Unloading 46769 unused Assets / (65.3 MB). Loaded Objects now: 48326.
+Memory consumption went from 5.20 GB to 5.13 GB.
+Total: 313.035700 ms (FindLiveObjects: 5.356400 ms CreateObjectMapping: 6.333900 ms MarkObjects: 264.709900 ms  DeleteObjects: 36.634400 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Uploading Crash Report
+Uploading Crash Report
+[HostConnectionService] Departure leave done (lobby=True, party=True).
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Gameplay.HostConnectionService/<LeaveForDepartureAsync>d__121:MoveNext () (at Assets/_Scripts/Controller/Party/HostConnectionService.cs:683)
+Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.HostConnectionService/<LeaveForDepartureAsync>d__121>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:189)
+Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<int>:TrySetResult (int) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.UniTask/WhenAnyPromise:TryInvokeContinuation (Cysharp.Threading.Tasks.UniTask/WhenAnyPromise,Cysharp.Threading.Tasks.UniTask/Awaiter&,int) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.WhenAny.cs:326)
+Cysharp.Threading.Tasks.UniTask/WhenAnyPromise/<>c:<.ctor>b__2_0 (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.WhenAny.cs:305)
+Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetResult (Cysharp.Threading.Tasks.AsyncUnit) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+Cysharp.Threading.Tasks.UniTask/DelayRealtimePromise:MoveNext () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.Delay.cs:1069)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:RunCore () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:203)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Update () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:145)
+Cysharp.Threading.Tasks.Internal.PlayerLoopRunner:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/Internal/PlayerLoopRunner.cs:104)
+
+(Filename: Assets/_Scripts/Controller/Party/HostConnectionService.cs Line: 683)
+
+[ServicesCore]: System.OperationCanceledException: The operation was canceled.
+  at System.Threading.CancellationToken.ThrowOperationCanceledException () [0x00010] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Threading.CancellationToken.ThrowIfCancellationRequested () [0x00008] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper unbox) System.Threading.CancellationToken.ThrowIfCancellationRequested()
+  at Unity.Services.Core.Scheduler.Internal.ActionScheduler.ExecuteExpiredActions () [0x000cc] in .\Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Scheduler\ActionScheduler.cs:116 
+0x00007ffcad404e2e (Unity) StackWalker::ShowCallstack
+0x00007ffcaec3f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffcaec3fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffcad3b587f (Unity) DebugStringToFile
+0x00007ffcad271b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x0000027c99d325fd (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x0000027c99d324c3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x0000027c99d320fb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000027e2680d1c6 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:156)
+0x000002815a22e69b (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,string,object)
+0x000002815a22e59f (Mono JIT Code) Unity.Services.Core.Internal.CoreLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.core@3464cb68d709/Runtime/Core.Internal/Logging/CoreLogger.cs:19)
+0x0000027e2bd08c1b (Mono JIT Code) Unity.Services.Core.Scheduler.Internal.ActionScheduler:ExecuteExpiredActions () (at ./Library/PackageCache/com.unity.services.core@3464cb68d709/Runtime/Scheduler/ActionScheduler.cs:121)
+0x00000280bb32a198 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffceb6d6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffceb618984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffceb618a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffcadc3fdd4 (Unity) scripting_method_invoke
+0x00007ffcadc46c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffcadaead44 (Unity) ExecutePlayerLoop
+0x00007ffcadaefc0f (Unity) PlayerLoop
+0x00007ffcae4656da (Unity) EditorPlayerLoop::Execute
+0x00007ffcae47c7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffcae47b987 (Unity) PlayerLoopController::ExitPlayMode
+0x00007ffcae47d4b4 (Unity) PlayerLoopController::SetIsPlaying
+0x00007ffcae47896c (Unity) Application::TickTimer
+0x00007ffcae259f7c (Unity) MainMessageLoop
+0x00007ffcae261a12 (Unity) UnityMain
+0x00007ff73f792f2a (Unity) __scrt_common_main_seh
+0x00007ffde011dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffde2319c5c (ntdll) RtlUserThreadStart
+
+UPID Received '3030fd69-28ab-433f-b4bd-22b9b93c5118'.
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[BugLedger] Sent to Claude automatically: 2 new console errors; 16 performance capture(s); the multiplayer test's logs from main; 4 AI training record(s): Scarab in Undertow, Serpent in SerpentHood; 6 load timing report(s). Nothing in your project or branch changed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Editor.BugHuntAutoSend:AskAfterPlay () (at Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs:146)
+CosmicShore.Editor.BugHuntAutoSend:<AskWhenPeersLanded>g__Poll|5_0 () (at Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs Line: 146)
+
+[BugLedger] Sent to Claude: 36 open error(s) and 12 report file(s) on branch bugledger/belac. Ask Claude to fix them, or wait for the daily sweep.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Editor.BugLedgerSender:SendOnce (CosmicShore.Editor.BugLedgerSender/Context,int) (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:267)
+CosmicShore.Editor.BugLedgerSender/<>c__DisplayClass13_0:<SendInBackground>b__0 () (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:91)
+CosmicShore.Editor.BugLedgerSender/<>c__DisplayClass17_0:<Start>b__0 () (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:163)
+System.Threading.ThreadHelper:ThreadStart_Context (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object)
+System.Threading.ThreadHelper:ThreadStart ()
+
+(Filename: Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs Line: 267)
+
+[BugLedger] Sent to Claude: 36 open error(s) and 12 report file(s) on branch bugledger/belac. Ask Claude to fix them, or wait for the daily sweep.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Editor.BugLedgerSender:SendOnce (CosmicShore.Editor.BugLedgerSender/Context,int) (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:267)
+CosmicShore.Editor.BugLedgerSender/<>c__DisplayClass13_0:<SendInBackground>b__0 () (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:91)
+CosmicShore.Editor.BugLedgerSender/<>c__DisplayClass17_0:<Start>b__0 () (at Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs:163)
+System.Threading.ThreadHelper:ThreadStart_Context (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object)
+System.Threading.ThreadHelper:ThreadStart ()
+
+(Filename: Assets/_Scripts/Editor/Diagnostics/BugLedgerSender.cs Line: 267)
+
+[LAYOUT] About to save layout C:\Users\belac\source\repos\Cosmic-Shore\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/belac/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+Pipeline Server stopped
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
+[INFO ] [relay] log Shutdown request received from client editor-284944-wkj6nw
+[INFO ] [relay] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+ERROR: The process "285192" not found.
+Killing ADB server in 0.047935 seconds.
+Start importing ProjectSettings/EditorBuildSettings.asset using Guid(0000000000000000b000000000000000) (LibraryAssetImporter) -> (artifact id: '71aeaa74bcb4a3cb07150a69434c2c02') in 0.0023085 seconds
+Start importing Assets/_Graphics/Materials/ArkEngineTrail.mat using Guid(a31aea53d72743d3afa7cba41a3530f5) (NativeFormatImporter) -> (artifact id: 'ea1841b9fd591211300c35b7b468e7fd') in 0.0019367 seconds
+Start importing Assets/_Graphics/Materials/Shaders/UI/Hull_Lit.mat using Guid(98a465c1ae2c92cf5f432d18040907eb) (NativeFormatImporter) -> (artifact id: 'f0ec2741d8c8217f4497c5fb93fbc6c8') in 0.0066234 seconds
+Start importing Assets/_Graphics/Materials/Shaders/UI/SelectionRim.mat using Guid(0defcded7bc8cac24aa943184e47ffed) (NativeFormatImporter) -> (artifact id: 'c6eb17bf456d738f6fca73a832419419') in 0.0015854 seconds
+Start importing Assets/Unity Assests/TextMesh Pro/Resources/Fonts & Materials/ALDRICH-REGULAR SDF.asset using Guid(6ab8eca0e6e2b7c4a8a495d9afae2053) (NativeFormatImporter) -> (artifact id: 'ababb1ce0ba86854a47f963a017641ab') in 0.0028005 seconds
+Start importing Assets/_Graphics/Fonts/ChakraPetch/ChakraPetch-SemiBold SDF.asset using Guid(9f6e2fcf98f99f3ed5ff96934bb43d6d) (NativeFormatImporter) -> (artifact id: '140134ae1aaa352cd48b2c0a8c77e485') in 0.0124705 seconds
+Refreshing native plugins compatible for Editor in 25.59 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.14 ms.
+Asset Pipeline Refresh (id=04448ccab2eb40246bb331b468ae5f73): Total: 0.221 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 180 unused Assets / (6.2 KB). Loaded Objects now: 48449.
+Memory consumption went from 5.17 GB to 5.17 GB.
+Total: 209.640200 ms (FindLiveObjects: 3.073400 ms CreateObjectMapping: 3.874500 ms MarkObjects: 202.417000 ms  DeleteObjects: 0.274200 ms)
+
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread stopped.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-belac-6000.3.17-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-belac-6000.3.17 channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Shut down.
+Cleanup mono
+abort_threads: Failed aborting id: 0000000000036E4C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000036E4C, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 5184
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796689814767,"processId":284944,"allocatedMemory":36649230,"memoryLabels":[{"Default":29317},{"Permanent":15236},{"NewDelete":464489},{"Thread":4246152},{"Manager":3119221},{"VertexData":8},{"Geometry":816},{"Texture":1248},{"Shader":93269},{"Material":24},{"GfxDevice":57912},{"GfxThread":24576},{"Audio":3040},{"FreeType":8},{"FontEngine":736},{"Physics":2090},{"Physics2D":16},{"Serialization":360784},{"Input":14984},{"JobScheduler":33024},{"TextLib":38488},{"Mono":32},{"MonoCode":1152},{"ScriptingNativeRuntime":155060},{"BaseObject":1640624},{"Resource":1336},{"Renderer":3008},{"Transform":4685},{"File":33219},{"WebCam":616},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":12084},{"DynamicArray":1284269},{"HashMap":322435},{"Utility":2662098},{"PoolAlloc":11752},{"AI":80},{"TypeTree":943337},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7792},{"Director":8240},{"CloudService":7344},{"WebRequest":35816},{"VR":47994},{"SceneManager":504},{"Video":208},{"LazyScriptCache":32},{"NativeArray":2624},{"Camera":17},{"Secure":1057},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":560},{"Hierarchy":608},{"CoreStats":13112},{"Identifiers":12960},{"Gui":240},{"EditorUtility":481123},{"VersionControl":4},{"Undo":947},{"AssetDatabase":20036594},{"EditorGi":328},{"UnityConnect":29472},{"Upm":1972},{"AssetCompliance":64},{"DrivenProperties":72},{"ChannelService":384},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2867},{"TLS":10335},{"Licensing":792},{"AssetReference":32},{"IPCStream":32}]}
+
