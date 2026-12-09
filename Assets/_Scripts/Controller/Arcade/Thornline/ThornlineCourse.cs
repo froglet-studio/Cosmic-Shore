@@ -277,7 +277,8 @@ namespace CosmicShore.Gameplay
                 if (!placed) return false;
                 k++;
             }
-            // SeatsClear: no seat's first sling (the start cone, StartPoses) meets a later thorn or ring.
+            // SeatsClear: no seat's first sling (the seat cone behind the start thorn, StartPoses) meets a later thorn or
+            // ring, and no later thorn sits on a starting nose.
             return t.Count == s.RingCount + 1 && Valid(s, t, out _) && SeatsClear(s, t, out _);
         }
 

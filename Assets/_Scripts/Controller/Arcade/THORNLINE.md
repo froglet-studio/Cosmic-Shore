@@ -255,8 +255,8 @@ card-art harness: rings, path and thorns at intensity 2). `--check` is the drift
 ## 7. In-editor verification (owed)
 
 1. Open the scene once and save it (it is a text clone); then `author_thornline_assets.py --check`.
-2. I1, one Shrike: the 17 thorns stand where the rings' lines meet; the pilots spawn on the seat cone facing the start
-   thorn and the first sling reaches it; thorn to thorn; every ring counts.
+2. I1, one Shrike: the 17 thorns stand where the rings' lines meet; the pilots spawn behind the start thorn facing it, the
+   first ring visible just past it, and the first sling reaches it; thorn to thorn; every ring counts.
 3. The sight: a dome on the next thorn's face, grey and growing while the sling reloads, Lime when ready; a press
    inside it anchors from 1,000 u at I4 (32 u thorns), a press on the drawn edge outside it does not.
 4. I2: plain thorns reload visibly slower; a shot through a rim crystal takes it at sling speed (the 25 Hz physics
