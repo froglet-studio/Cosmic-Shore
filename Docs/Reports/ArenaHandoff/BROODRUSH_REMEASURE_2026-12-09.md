@@ -44,7 +44,8 @@ Wrasse at 60 fps is 0.897, just under the bar.
 - **New problem: the Sparrow.** About 1.5 at both rates, against Garrett's 0.99 / 1.04. That is outside every run
   (lowest run 1.33). Its lever is unchanged (0.4705), and no Sparrow prefab or ability change since 2026-11-24 obviously
   explains it. It now matches what Unity read in November (1.54 / 1.55), which Garrett put down to Unity's volume books
-  not balancing for the Sparrow. The cause has not been traced.
+  not balancing for the Sparrow. **Traced (same day):** the 1.5 is real and Garrett's 0.99 was a judge artifact, a
+  Sky Burst pool that broke after each process's first match on his tree (`BROODRUSH_SPARROW_TRACE_2026-12-09.md`).
 - **The Orca fell** from 1.02 / 0.96 to 0.83 / 0.86. Expected: trunk has its lever at 0.8, not the integration tree's
   0.9784 (held lever, Garrett's open call 1).
 - **The Stoat and the Meerkat (the reworked hulls) are inside the bar** at both rates: Stoat 0.93 / 0.92 (was

@@ -3,6 +3,15 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-09: Sparrow's Brood Rush jump traced (nothing re-tuned)
+
+The Sparrow's ~1.5 is real; Garrett's 0.99 / 1.04 was a judge artifact. On his tree the Sky Burst missile's pool broke
+at every round end (`SkyBurstProjectile.prefab` round-end listener bound Until Destroy, fixed by Yash 2026-12-01 in
+`1ad3e1bd8`), so in every match after the first in a judge process the Sparrow laid no Sky Burst rays and read ~0.4.
+Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.42 / 0.68 / 2.05 / 1.65. About half
+the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
+Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
+
 ## 2026-12-09: Brood Rush re-measured (measure only)
 
 Full table and setup: [`BROODRUSH_REMEASURE_2026-12-09.md`](BROODRUSH_REMEASURE_2026-12-09.md). Judge, Medium, 3 teams
@@ -104,7 +113,8 @@ Does the project need them?
 
 ## Where work stopped
 
-2026-12-09: Brood Rush re-measured (see the entry above); next is a decision on the Sparrow and Garrett's open
-calls 1 and 3, not more measuring. 2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
+2026-12-09: Sparrow traced (entry above): its ~1.5 is real, Garrett's 0.99 was a broken Sky Burst in the judge.
+Brood Rush re-measured the same day; next is a decision on the Sparrow (Sky Burst lever or REDESIGN flag) and
+Garrett's open calls 1 and 3, not more measuring. 2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
 lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.
