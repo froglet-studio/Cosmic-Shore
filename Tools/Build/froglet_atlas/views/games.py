@@ -86,11 +86,21 @@ def build(ctx):
             r["code"] = ["f:" + rel] + ([f"f:Assets/_Scenes/{field(text, 'SceneName')}.unity"]
                                         if ctx.exists(f"Assets/_Scenes/{field(text, 'SceneName')}.unity") else [])
         counts[parent] = counts.get(parent, 0) + 1
+    # Froglet's other games in the same world: Tumult, the web tabletop game (its own view, `tumult`)
+    if ctx.exists("Docs/LoopAtlas/views-in/tumult/tumult.json"):
+        v.add("games/sister", "list", "Other games in this world", "games",
+              d="Froglet's other games set in the same world, which share Cosmic Shore's accounts and pilots.")
+        v.add("games/tumult", "game", "Tumult (tabletop)", "games/sister", x=["tumult"], st="listed",
+              d="The web tabletop game. Sign in with your Cosmic Shore account and the pilots you make there join "
+                "your crew. Open it in the Tumult view.", url="https://github.com/froglet-studio/TumultTTG",
+              tg=["Tumult", "tabletop", "TTG"], path="Docs/Pilots/TUMULT_PILOTS.md")
+        v.rel("games/tumult", "same", "tumult:link", reverse=False)
+        v.rel("games/tumult", "docs", "f:Docs/Pilots/TUMULT_PILOTS.md", reverse=False)
     # empty element buckets are still informative; drop only empty "other"
     if not v.records["games/other"].get("c"):
         v.records["games"]["c"].remove("games/other")
         del v.records["games/other"]
-    v.lens_add("game-vessels", "Vessels seated", {g: r["m"]["vessels"] for g, r in v.records.items() if r["k"] == "game"},
+    v.lens_add("game-vessels", "Vessels seated", {g: r["m"]["vessels"] for g, r in v.records.items() if r["k"] == "game" and "m" in r},
                unit="vessels")
     v.lens = "game-vessels"
     return v
