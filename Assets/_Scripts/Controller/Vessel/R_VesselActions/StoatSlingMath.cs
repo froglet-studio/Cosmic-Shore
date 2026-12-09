@@ -681,17 +681,21 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ the aim (Yash, 2026-12-09: the right stick aims the hole)
 
         /// <summary>
-        /// The reticle's place on the aim plane, in the unit disc, after a frame of the right stick (Yash, 2026-12-10: RATE,
-        /// not position): the stick pushes it at <paramref name="rate"/> plane-widths a second, by how far the stick is
-        /// past <paramref name="deadZone"/>, and it STAYS where it is left. Clamped to the disc.
+        /// Where the right stick asks the reticle to be on the aim plane, in the unit disc (Yash, 2026-12-10: POSITION, not
+        /// rate): the stick's own position, rescaled so the edge of <paramref name="deadZone"/> is the centre and full
+        /// push is the rim. Inside the dead zone it is the centre: the reticle goes back to rest, like a stick recentring.
         /// </summary>
-        public static Vector2 AimStep(Vector2 aim, Vector2 stick, float deadZone, float rate, float dt)
+        public static Vector2 AimTarget(Vector2 stick, float deadZone)
         {
             float push = stick.magnitude, dead = Mathf.Clamp(deadZone, 0f, 0.95f);
-            if (push <= dead || dt <= 0f) return Vector2.ClampMagnitude(aim, 1f);
-            float share = Mathf.Clamp01((push - dead) / (1f - dead));
-            return Vector2.ClampMagnitude(aim + stick / push * (share * Mathf.Max(0f, rate) * dt), 1f);
+            if (push <= dead) return Vector2.zero;
+            return stick / push * Mathf.Clamp01((push - dead) / (1f - dead));
         }
+
+        /// <summary>The reticle eased toward <paramref name="target"/> over about <paramref name="seconds"/>, so a twitch
+        /// does not throw the wireframe; the same at any frame rate. 0 seconds snaps.</summary>
+        public static Vector2 AimEase(Vector2 aim, Vector2 target, float dt, float seconds) =>
+            seconds <= 1e-4f ? target : Vector2.Lerp(aim, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
 
         /// <summary>The side the reticle was last pushed to: the aim's own direction once it is off the centre, else the side
         /// it had (the right before any push).</summary>

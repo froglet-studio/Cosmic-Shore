@@ -6,9 +6,9 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// The Stoat's placed hole (Yash, 2026-12-10, <c>Docs/Stoat/CONTROLS_PLAN.md</c>): the right stick moves a reticle at a
-    /// RATE and it stays where it was left; RT places the hole there; the left stick alone flies. The pure arithmetic of
-    /// the aim (<see cref="StoatSlingMath.AimStep"/>, <see cref="StoatSlingMath.AimOffset"/>,
+    /// The Stoat's placed hole (Yash, 2026-12-10, <c>Docs/Stoat/CONTROLS_PLAN.md</c>): the right stick's POSITION is the
+    /// reticle's place and letting go returns it to rest; RT places the hole there; the left stick alone flies. The pure arithmetic of
+    /// the aim (<see cref="StoatSlingMath.AimTarget"/>, <see cref="StoatSlingMath.AimOffset"/>,
     /// <see cref="StoatSlingMath.AiAim"/>) and the wiring read as text. The swing itself is unchanged by where its hole is
     /// laid: <c>StoatSlingTests</c> still covers it.
     /// </summary>
@@ -27,35 +27,57 @@ namespace CosmicShore.Tests
         static Vector3 Offset(Vector2 aim, Vector2 side, float reach = 1f) =>
             StoatSlingMath.AimOffset(aim, side, Vector3.right, Vector3.up, Ahead, SideMax, MinSide, reach);
 
-        // ------------------------------------------------------------------ the reticle moves at a rate and stays
+        // ------------------------------------------------------------------ the stick's position is the reticle's place
 
         [Test]
-        public void AimStep_TheStickMovesTheReticleAtARate_AndItStaysWhereItWasLeft()
+        public void AimTarget_TheSticksPositionIsTheReticlesPlace_AndLettingGoIsRest()
         {
-            var aim = new Vector2(0.3f, -0.2f);
-            Assert.AreEqual(aim, StoatSlingMath.AimStep(aim, Vector2.zero, 0.15f, 1.6f, 0.02f), "a stick at rest: the reticle stays");
-            Assert.AreEqual(aim, StoatSlingMath.AimStep(aim, new Vector2(0.1f, 0.1f), 0.15f, 1.6f, 0.02f), "inside the dead zone: it stays");
-            // Full right for 0.25 s at 1.6 a second: 0.4 across.
-            var moved = StoatSlingMath.AimStep(Vector2.zero, Vector2.right, 0.15f, 1.6f, 0.25f);
-            Assert.AreEqual(0.4f, moved.x, 1e-5f);
-            Assert.AreEqual(0f, moved.y, 1e-6f);
-            // Half way past the dead zone moves at half the rate.
-            var slow = StoatSlingMath.AimStep(Vector2.zero, new Vector2(0.575f, 0f), 0.15f, 1.6f, 0.25f);
-            Assert.AreEqual(0.2f, slow.x, 1e-5f);
-            // The same in any frame split: a rate, not a position.
-            var split = Vector2.zero;
-            for (int i = 0; i < 25; i++) split = StoatSlingMath.AimStep(split, Vector2.right, 0.15f, 1.6f, 0.01f);
-            Assert.AreEqual(moved.x, split.x, 1e-4f);
+            // Yash, 2026-12-10: POSITION, not rate. "Letting go of the stick returns the reticle to rest."
+            Assert.AreEqual(Vector2.zero, StoatSlingMath.AimTarget(Vector2.zero, 0.15f), "a stick at rest: the rest place");
+            Assert.AreEqual(Vector2.zero, StoatSlingMath.AimTarget(new Vector2(0.1f, 0.1f), 0.15f), "inside the dead zone: rest");
+            Assert.AreEqual(Vector2.right, StoatSlingMath.AimTarget(Vector2.right, 0.15f), "full right: the rim");
+            // The dead zone's edge is the centre, so the reticle leaves rest without a jump.
+            Assert.AreEqual(0f, StoatSlingMath.AimTarget(new Vector2(0.1501f, 0f), 0.15f).x, 1e-3f);
+            Assert.AreEqual(0.5f, StoatSlingMath.AimTarget(new Vector2(0.575f, 0f), 0.15f).x, 1e-5f, "half way past the dead zone");
+            // The direction is the stick's; a diagonal past the rim stops on it.
+            var diagonal = StoatSlingMath.AimTarget(new Vector2(1f, 1f), 0.15f);
+            Assert.AreEqual(1f, diagonal.magnitude, 1e-5f);
+            Assert.AreEqual(diagonal.x, diagonal.y, 1e-6f);
+            // No memory: the same stick is the same place, whatever came before.
+            Assert.AreEqual(StoatSlingMath.AimTarget(new Vector2(-0.4f, 0.6f), 0.15f), StoatSlingMath.AimTarget(new Vector2(-0.4f, 0.6f), 0.15f));
         }
 
         [Test]
-        public void AimStep_NeverLeavesTheUnitDisc()
+        public void AimEase_FollowsTheStick_ReturnsToRest_TheSameAtAnyFrameRate()
         {
-            var aim = Vector2.zero;
-            for (int i = 0; i < 400; i++) aim = StoatSlingMath.AimStep(aim, new Vector2(1f, 1f), 0.15f, 1.6f, 0.02f);
-            Assert.AreEqual(1f, aim.magnitude, 1e-4f, "a held diagonal stops on the rim");
-            Assert.AreEqual(aim.x, aim.y, 1e-4f);
-            Assert.LessOrEqual(StoatSlingMath.AimStep(new Vector2(3f, 0f), Vector2.zero, 0.15f, 1.6f, 0.02f).magnitude, 1f + 1e-5f);
+            Assert.AreEqual(Vector2.right, StoatSlingMath.AimEase(Vector2.zero, Vector2.right, 0.02f, 0f), "0 seconds: at once");
+            // One ease time closes 63 % of the gap.
+            Assert.AreEqual(1f - Mathf.Exp(-1f), StoatSlingMath.AimEase(Vector2.zero, Vector2.right, 0.08f, 0.08f).x, 1e-5f);
+            // Let go: it comes back to rest and is all but there after a few return times.
+            var aim = new Vector2(0.8f, -0.6f);
+            for (int i = 0; i < 60; i++) aim = StoatSlingMath.AimEase(aim, Vector2.zero, 1f / 60f, 0.15f);
+            Assert.Less(aim.magnitude, 0.01f, "a second after letting go the reticle is at rest");
+            // 30 fps and 120 fps land in the same place.
+            Vector2 slow = Vector2.zero, fast = Vector2.zero;
+            for (int i = 0; i < 6; i++) slow = StoatSlingMath.AimEase(slow, Vector2.up, 1f / 30f, 0.08f);
+            for (int i = 0; i < 24; i++) fast = StoatSlingMath.AimEase(fast, Vector2.up, 1f / 120f, 0.08f);
+            Assert.AreEqual(slow.y, fast.y, 1e-4f);
+            // Never past the target, so never off the disc.
+            Assert.LessOrEqual(StoatSlingMath.AimEase(Vector2.zero, Vector2.right, 5f, 0.08f).x, 1f);
+        }
+
+        [Test]
+        public void TheReticle_IsPosition_NotRate_AndATouchHoldKeepsItsPlaceForTheLift()
+        {
+            string exec = Read(Exec);
+            StringAssert.Contains("var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone);", exec);
+            StringAssert.Contains("atRest ? config.AimReturnSeconds : config.AimEaseSeconds", exec);
+            StringAssert.Contains("if (!(atRest && _hold.Holding && _hold.OnLift))", exec, "the lift that places the hole does not recentre it first");
+            StringAssert.DoesNotContain("AimStep", exec, "the rate reticle is back");
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  aimEaseSeconds: 0.08\n", asset);
+            StringAssert.Contains("  aimReturnSeconds: 0.15\n", asset);
+            StringAssert.DoesNotContain("aimRate", asset);
         }
 
         // ------------------------------------------------------------------ where the hole would be laid

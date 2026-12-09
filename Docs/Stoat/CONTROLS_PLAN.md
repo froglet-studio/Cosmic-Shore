@@ -288,12 +288,14 @@ less of it, and any cut needs Yash's yes.
 
 ## 14. Decisions, Yash 2026-12-10
 
-Yash confirmed the artifact and said "all recommended, let's play it", with three settlements of his own (1, 3, 6).
+Yash confirmed the artifact and said "all recommended, let's play it", with two settlements of his own (3, 6); on 1 he first chose rate, then corrected it to position the same day.
 
-1. **RATE, not position** (Yash's own; replaces section 3.1's "Position, not rate" and `aimReturnSeconds` /
-   `aimEaseSeconds`). The right stick moves the reticle across the aim plane at a rate (`aimRate`, plane widths a
-   second) and the reticle **stays where it is left**. The plane still moves with the hull, so a parked reticle is a
-   fixed place in front of the Stoat.
+1. **POSITION, not rate** (Yash's correction, 2026-12-10, after first settling on rate: the plan's own recommended
+   answer, section 3.1, stands). The right stick's position IS the hole's position on the aim plane; letting go of the
+   stick returns the reticle to rest, like a thumbstick recentring. Eased over `aimEaseSeconds` (0.08 s) while aimed
+   and back to rest over `aimReturnSeconds` (0.15 s). The rate version (`aimRate`, a reticle that stays where it is
+   left) was built first and is removed. On touch the reticle holds its last place while the RT disc is held, so the
+   lift that places the hole does not recentre it first.
 2. **Desktop: the mouse aims, WASD flies** (recommended, accepted). A one-hull exception to the one-thumb mouse map,
    asked for by the hull (`IVesselStatus.AimsWithRightStick`).
 3. **The straight warp stays, with no new button** (Yash's own): a second hole placed on the OTHER side of the nose

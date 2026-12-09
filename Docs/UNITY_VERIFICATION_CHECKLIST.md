@@ -30460,7 +30460,8 @@ the editor (0 errors), and the pure `StoatAimTests` / `StoatSlingTests` / `OneTh
   pass (the tests that build a ScriptableObject or a mesh only run in the editor).
 - [ ] Toybox, Stoat, gamepad: the LEFT stick alone flies (pitch, yaw, bank); the right stick does not turn the hull.
   The hull warps and slings as before (the flight clock still rises in a swing).
-- [ ] The right stick moves a wireframe hole ahead of the nose; let go and it stays where it was left. Up on the stick
+- [ ] The right stick moves a wireframe hole ahead of the nose: where the stick is held is where the hole is, and
+  letting go returns it to rest (the last side pushed, close to the nose) in about 0.15 s. Up on the stick
   is up on the screen while the hull is banked. It never sits on the nose line.
 - [ ] RT places a black hole exactly where the wireframe was. Tap RT and fly past: a half turn, no throw on the tap.
   Hold RT, squeeze and fly past: the squeeze picks the angle; letting go mid-swing throws you at once.
