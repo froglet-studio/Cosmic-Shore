@@ -12,8 +12,8 @@ WHAT IT MAKES (`R_VesselActions/STOAT.md`)
           (XXHash32 of the GlobalObjectId string) so the editor regenerates the same number, and
           InScenePlacedSourceGlobalObjectIdHash cleared - a disk copy keeps the donor's hash and
           Netcode then keys two prefabs on one entry (Tools/Build/check_network_prefab_hashes.py)
-        - the gamepad bindings replaced: RT (InputEvents 1) -> StoatSlingRightAction (the one hole
-          trigger since 2026-12-10; LT is free for the neck latch), X (6) -> StoatHoldAction; the touch overrides carry the
+        - the gamepad bindings replaced: LT (InputEvents 2) -> StoatLatchAction (the neck latch, 2026-12-10),
+          RT (1) -> StoatSlingRightAction (the one hole trigger since 2026-12-10), X (6) -> StoatHoldAction; the touch overrides carry the
           same entries since 2026-10-21 (the Stoat joined the mobile fleet, STOAT.md "On a phone")
         - StoatSlingExecutor + ToggleTranslationModeActionExecutor added on the ShipActions
           object and in the ActionExecutorRegistry, the stop executor wired to the hull's own
@@ -124,7 +124,14 @@ BODY_MATERIAL = "54e78ce17120fe641904833c11bc1210"   # BlueBaseVesselMaterial  (
 ACCENT_MATERIAL = "539a8c65974bf0b48aae77d83884c13b" # GreenAccentVesselMaterial (slot 1, repainted to the domain)
 # Asset guids (from the .asset.meta files).
 SLING_CONFIG = "e79a09360967428cb727002bd123383a"
-SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"
+SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"   # still authored; bound to nothing since the neck latch took LT (2026-12-10)
+# The neck latch (Charge, LT; R_VesselActions/STOAT_LATCH.md, Yash 2026-12-10). It took the ripple executor's slot on
+# the prefab (RIPPLE_EXECUTOR_ID): the ripple is retired from the kit, its files stay until the swing stops naming them.
+LATCH_ACTION = "16444c4a2aec4c85a418385f3038eca2"
+LATCH_CONFIG = "c3b3cbe7f99e4823a2ffde27b3f5926e"
+LATCH_EXECUTOR_SCRIPT = "a3a60dd84fef4cef8ef650da821e0ce4"
+LATCH_RELAY_SCRIPT = "92ae0830490148d889ecccaff3582b38"
+LATCH_RELAY_ID = "8100000000000000085"
 SLING_RIGHT = "012d65baf31c49c496d38975eba8c0be"
 HOLD = "9b50ea11259b4b1aa750eea7f1d7f781"
 STATIONARY_MODE_CHANGED = "0b48e834efdbe654ca3c7df60370ea3f"
@@ -259,14 +266,17 @@ def executor_blocks(prism_controller_id: str) -> str:
 
 
 def bindings() -> str:
-    """The SHIPPED bindings: RT places the hole at the reticle, A the hold, nothing on B, and nothing on LT (Yash,
-    2026-12-10, Docs/Stoat/CONTROLS_PLAN.md: one trigger; LT is left free for the neck latch). Since 2026-11-02 (Yash)
+    """The SHIPPED bindings: LT the neck latch (2026-12-10, R_VesselActions/STOAT_LATCH.md), RT places the hole at the
+    reticle (Yash, 2026-12-10, Docs/Stoat/CONTROLS_PLAN.md: one hole trigger), A the hold, nothing on B. Since 2026-11-02 (Yash)
     the field dipole and the B mode switch are removed from the kit (Docs/Studios/STOAT_FIELD_TRAJECTORY_PARKED.md); the
     dipole assets are still authored below, bound to nothing. The SAME entries on a phone (the owner, 2026-10-21: "the
     stoat should join the mobile fleet"; STOAT.md "On a phone"): the two orbit discs press LT and RT and the Hold disc A
     (Tools/Build/author_touch_profiles.py). A touch press carries no trigger depth, so the orbit squeezes by hold time
     there (StoatSlingMath.Hold01)."""
     entries = (
+        "  - InputEvent: 2\n"
+        "    ShipActions:\n"
+        f"    - {{fileID: 11400000, guid: {LATCH_ACTION}, type: 2}}\n"
         "  - InputEvent: 1\n"
         "    ShipActions:\n"
         f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n"
@@ -1053,8 +1063,16 @@ def mb_header(fid, go, script, ident="") -> str:
 def stage6_executor_blocks() -> str:
     return (mb_header(MODE_EXECUTOR_ID, SHIP_ACTIONS_GO, MODE_EXECUTOR_SCRIPT) +
             f"  config: {{fileID: 11400000, guid: {MODE_ACTION}, type: 2}}\n" +
-            mb_header(RIPPLE_EXECUTOR_ID, SHIP_ACTIONS_GO, RIPPLE_EXECUTOR_SCRIPT) +
-            f"  config: {{fileID: 11400000, guid: {RIPPLE_CONFIG}, type: 2}}\n")
+            mb_header(RIPPLE_EXECUTOR_ID, SHIP_ACTIONS_GO, LATCH_EXECUTOR_SCRIPT) +
+            f"  config: {{fileID: 11400000, guid: {LATCH_CONFIG}, type: 2}}\n"
+            f"  relay: {{fileID: {LATCH_RELAY_ID}}}\n")
+
+
+def latch_relay_block() -> str:
+    """StoatLatchNetworkRelay on the root: carries a bite to the machine that simulates the prey."""
+    return (mb_header(LATCH_RELAY_ID, ROOT_GO, LATCH_RELAY_SCRIPT) +
+            "  ShowTopMostFoldoutHeaderGroup: 1\n"
+            f"  executor: {{fileID: {RIPPLE_EXECUTOR_ID}}}\n")
 
 
 def hud_controller_block() -> str:
@@ -1064,6 +1082,7 @@ def hud_controller_block() -> str:
             f"  view: {{fileID: {HUD_VIEW_ID}}}\n"
             f"  mode: {{fileID: {MODE_EXECUTOR_ID}}}\n"
             f"  sling: {{fileID: {SLING_EXECUTOR_ID}}}\n"
+            f"  latch: {{fileID: {RIPPLE_EXECUTOR_ID}}}\n"
             f"  pathfinder: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n")
 
 
@@ -1516,7 +1535,10 @@ def check_stage6(files, prefab, errors):
                         (SQUIRREL_AI_POLICY, "the Squirrel's AI boost policy"), ("d2af5f5040e134141a94c2b496074a65", "the SquirrelShard pool"),
                         ("e9da6bf37f53d1f4db0421348950f8ca", "the Squirrel crystal-explosion channel"), ("f076647eb7655744997dda101929faf0", "the Squirrel animator")):
         want(sguid not in prefab, f"still references {what} ({sguid})")
-    want(stage6_executor_blocks() in prefab, "the mode / ripple executor documents are not authored as expected")
+    want(stage6_executor_blocks() in prefab, "the mode / latch executor documents are not authored as expected")
+    want(latch_relay_block() in prefab and f"  - component: {{fileID: {LATCH_RELAY_ID}}}\n" in prefab,
+         "the neck latch's network relay (StoatLatchNetworkRelay) is not on the root, wired to the latch executor")
+    want(RIPPLE_EXECUTOR_SCRIPT not in prefab, "the retired ripple executor is back on the prefab (the neck latch replaced it, 2026-12-10)")
     want(hud_controller_block() in prefab, "the HUD controller is not StoatHUDController wired to the view and its four executors")
     want(hud_instance_blocks() in prefab, "the StoatHUDVariant instance is not authored as expected")
     want(collider_blocks() in prefab, "the Stoat's own hit box (StoatBody / StoatHitbox) is not authored as expected")
@@ -1543,7 +1565,7 @@ def check_stage6(files, prefab, errors):
     want(not dangling, f"dangling local references after the surgery: {dangling[:6]}")
     reg = re.search(r"--- !u!114 &%s\n(?:.*\n)*?  _executors:\n((?:  - \{fileID: -?\d+\}\n)+)" % REGISTRY_ID, prefab)
     want(reg is not None and f"  - {{fileID: {MODE_EXECUTOR_ID}}}\n" in reg.group(1) and f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n" in reg.group(1),
-         "the mode / ripple executors are not in the ActionExecutorRegistry")
+         "the mode / latch executors are not in the ActionExecutorRegistry")
     for path, want_text in stage6_files().items():
         rel = os.path.relpath(path, ROOT)
         if files.get(rel) != sound_placeholders.fill_file(path, want_text):
@@ -1611,7 +1633,7 @@ def check(files: "dict[str, str]") -> "list[str]":
         if dm:
             want(dm.group(1) != net.group(1), "GlobalObjectIdHash still equals the Squirrel's - Netcode would key both on one entry")
 
-    want(bindings() in prefab, "gamepad bindings are not RT->the hole, A->hold, nothing on B or LT (the touch overrides the same two)")
+    want(bindings() in prefab, "gamepad bindings are not LT->neck latch, RT->the hole, A->hold, nothing on B (the touch overrides the same three)")
     want(RETIRED_DIPOLE_EXECUTOR_ID not in prefab and RETIRED_DIPOLE_EXECUTOR_SCRIPT not in prefab,
          "the retired StoatDipoleExecutor is back on the prefab (deleted 2026-11-21)")
     want(f"  - component: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" in prefab, "StoatPathfinderExecutor is not on the ShipActions object")
@@ -1672,8 +1694,8 @@ def check(files: "dict[str, str]") -> "list[str]":
             errors.append(f"{rel_map}: Space must be the slingshot (the swing; label Catch Orbit) on RT (Input 1)")
         if "    AbilityLabel: Timed Slingshot\n" not in mp:
             errors.append(f"{rel_map}: Time must be the Timed Slingshot")
-        if "    AbilityLabel: Ripple\n" not in mp or "    UpgradeLabel: Siphon\n" not in mp:
-            errors.append(f"{rel_map}: Charge must be the Ripple (level 5 Siphon)")
+        if "    AbilityLabel: Neck Bite\n" not in mp or "    UpgradeLabel: Big Game\n" not in mp:
+            errors.append(f"{rel_map}: Charge must be the Neck Bite, the neck latch (level 5 Big Game; label Garrett rw-stoat-xjdn21, behaviour Yash 2026-12-10)")
         if "    AbilityLabel: Heavy Hole\n" not in mp:
             errors.append(f"{rel_map}: Mass must be the Heavy Hole (the swing hole's weight, 2026-12-04)")
         if "    UpgradeLabel: Foresight\n" in mp:
@@ -1806,7 +1828,7 @@ def self_test() -> int:
     fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.5\n", "", 1)))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
-    fires("ripple executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))
+    fires("latch executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))
     fires("a dangling reference", lambda f: f.__setitem__(rel, f[rel].replace(f"  view: {{fileID: {HUD_VIEW_ID}}}\n", "  view: {fileID: 1234567}\n", 1)))
     hud_rel = os.path.relpath(HUD_VARIANT_PATH, ROOT)
     fires("HUD row lost its Time gauge", lambda f: f.__setitem__(hud_rel, f.get(hud_rel, "").replace("  timeGauge: {fileID: 7700000000000001233}\n", "  timeGauge: {fileID: 0}\n")))

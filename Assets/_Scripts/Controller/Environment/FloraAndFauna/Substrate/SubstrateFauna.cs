@@ -40,7 +40,7 @@ namespace CosmicShore.Gameplay
     /// platform); every agent drops one crystal (only through a proxy - an agent with no proxy cannot die).
     /// </summary>
     public class SubstrateFauna : Fauna, IVirtualFaunaOwner, IVirtualPrismBudget, ISwarmEntrySink, IMacroPopulation,
-        ISpeciesDataOverride
+        ISpeciesDataOverride, IGiantBody
     {
         /// <summary>A rider cannot steer this body (the Jewel Wasp, <see cref="IFaunaPossession"/>): no possession yet.</summary>
         protected override bool CanBePossessed => false;
@@ -443,6 +443,50 @@ namespace CosmicShore.Gameplay
         void IMacroPopulation.MacroTick(float dt) { }
 
         bool Mine(int i) => i >= _start && i < _start + _cap;
+
+        // --- IGiantBody: a species with a body plan hunted as ONE body (the leviathan; R_VesselActions/STOAT_LATCH.md) ------
+
+        static readonly GiantBite.Nearest s_bite = new();
+
+        /// <summary>A substrate population is a giant only when its species assembles a body (the leviathan today).</summary>
+        bool IGiantBody.IsGiant => _host != null && species && species.HasBodyPlan;
+        Vector3 IGiantBody.BodyCentre => new(_macroCentre.X, _macroCentre.Y, _macroCentre.Z);
+        float IGiantBody.BodyRadius => _macroExtent;
+        int IGiantBody.LiveMembers
+        {
+            get
+            {
+                if (_local == null) return 0;
+                int n = 0;
+                for (int k = 0; k < _cap; k++) if (_local[k].Alive && !_gone[k]) n++;
+                return n;
+            }
+        }
+        bool IGiantBody.MembersAreSegments => false;
+
+        /// <summary>The <paramref name="count"/> agents nearest <paramref name="at"/> become their proxies now
+        /// (<see cref="MaterialiseForHit"/>, which thaws a frozen population) and die by the sealed predation death.</summary>
+        int IGiantBody.Bite(Vector3 at, int count, string killer, Transform mouth)
+        {
+            if (_host == null || count <= 0 || !IsSimAuthority) return 0;
+            Thaw();
+            var job = _host.Job;
+            s_bite.Reset(count);
+            for (int k = 0; k < _cap; k++)
+            {
+                int i = _start + k;
+                if (_gone[k] || !job.Instances[i].Alive) continue;
+                var p = job.PoseAt(i, _host.Alpha);
+                s_bite.Offer(i, (new Vector3(p.X, p.Y, p.Z) - at).sqrMagnitude);
+            }
+            int killed = 0;
+            for (int q = 0; q < s_bite.Count; q++)
+            {
+                var m = MaterialiseForHit(s_bite[q], force: true);
+                if (m && m.Predated(killer, mouth)) killed++;
+            }
+            return killed;
+        }
 
         void MaskGone(SubstrateTickJob job)
         {

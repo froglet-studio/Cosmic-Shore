@@ -140,9 +140,10 @@ namespace CosmicShore.Tests
             StringAssert.Contains("  OnMiniGameTurnEnd: {fileID: 11400000, guid: 498a06d44bde9184f985c938c803b2a1, type: 2}\n", text);
             // Stage 6: the mode switch and the ripple.
             StringAssert.Contains("  - {fileID: 5137264980012345605}\n", registry, "mode executor registered");
-            StringAssert.Contains("  - {fileID: 5137264980012345606}\n", registry, "ripple executor registered");
+            StringAssert.Contains("  - {fileID: 5137264980012345606}\n", registry, "the neck latch's executor registered (the retired ripple's slot, 2026-12-10)");
             StringAssert.Contains("  config: {fileID: 11400000, guid: f05e7ded817a4670bb78832c9c879566, type: 2}\n", text, "the mode executor's config");
-            StringAssert.Contains("  config: {fileID: 11400000, guid: da077e9619f845c388ad5b7baf8da948, type: 2}\n", text, "the ripple executor's config");
+            StringAssert.Contains("  config: {fileID: 11400000, guid: c3b3cbe7f99e4823a2ffde27b3f5926e, type: 2}\n", text, "the latch executor's config");
+            StringAssert.DoesNotContain("guid: 1712753ee2d34c6294526e3c58d4b197", text, "the retired StoatRippleExecutor is back on the prefab");
             // The field dipole's executor was deleted on 2026-11-21: nothing on the prefab names it.
             StringAssert.DoesNotContain("guid: 6eee000b02734120a5138fb645997915", text, "StoatDipoleExecutor is back on the prefab");
             StringAssert.DoesNotContain("5137264980012345603", text, "the dipole executor's component is still referenced");
@@ -183,8 +184,9 @@ namespace CosmicShore.Tests
             StringAssert.StartsWith("  - Element: 4\n    AbilityLabel: Timed Slingshot\n", time);
             StringAssert.Contains("    Input: 0\n", time, "the warp is passive; X's hold sits outside the four abilities");
             StringAssert.Contains("    UpgradeLabel: Chain\n", time, "Time 5 is Chain (Yash, 2026-12-04); Foresight was deleted 2026-11-21");
-            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Ripple\n", charge);
-            StringAssert.Contains("    UpgradeLabel: Siphon\n", charge);
+            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Neck Bite\n", charge, "Charge is the neck latch (2026-12-10)");
+            StringAssert.Contains("    Input: 2\n", charge, "the latch is on LT");
+            StringAssert.Contains("    UpgradeLabel: Big Game\n", charge);
             StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Hole\n", mass, "Mass is the swing hole's weight (2026-12-04)");
             StringAssert.Contains("    Input: 0\n", mass, "passive: nothing on B since Mass mode was removed");
             StringAssert.Contains("    UpgradeLabel: Neutron Star\n", mass, "Mass 5 is the super-shielded stone (Yash, 2026-12-10)");

@@ -13153,3 +13153,29 @@ stands down). No mode scores on a creature's element, so the change is the varia
   headroom, none is measured yet in the editor.
 - **Not reached:** the Angler and Jacks keeper lookups and the toy Microscene still read the profile (no ladder fauna
   there by design), and `Cell.IsBareCanvas` judges the authored config.
+
+## 70. A giant can be bitten: `IGiantBody` (Yash, 2026-12-10)
+
+The Stoat's Charge-5 latch (Big Game, `R_VesselActions/STOAT_LATCH.md`) hunts a giant as a whole. A giant is a
+population whose members make up one body, read from authored data and never from a name: every swarm
+(`SwarmFauna`), a substrate population whose species has a body plan (`SubstrateSpeciesSO.HasBodyPlan`; today the
+leviathan), and the worm colony (`WormFauna`). Each anchor implements `IGiantBody`: the body's centre and radius (one
+sphere, so an aim never walks the members), its live members, and `Bite(at, count, killer, mouth)`.
+
+Which invariants it touches, and how each holds:
+
+- **Continuity of existence, wither-to-crystal, mass conservation, the lifeform-to-crystal invariant.** A bite is the
+  platform's own death, once per member: `Fauna.Predated(killer, mouth)`. The heart drops first and the body goes into
+  the mouth. A data member is made real first through the anchor's own materialise path (`MaterialiseForHit`), so
+  nothing is removed as data. The anchor itself is never killed.
+- **No imposed death.** Nothing dies on a clock. A member dies because a pilot bit it, exactly as a pilot's shot or a
+  predator's bite kills it.
+- **Endogenous selection.** The giant answers by its own rules (a swarm re-forms, a worm splits and regrows). Nothing
+  here scripts the answer.
+- **The collider budget.** No collider and no physics query were added. The aim reads each anchor's sphere.
+- **A bite's size** is the caller's: the Stoat takes one eighth of the live members, 24 at most, 2 worm segments at
+  most (`StoatLatchConfigSO`). `GiantBite.MaxBite` (64) is the ceiling of any one bite.
+
+A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
+bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
+targets a population's anchor or a creature inside its spawn grace.
