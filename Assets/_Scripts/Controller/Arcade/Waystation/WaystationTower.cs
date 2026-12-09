@@ -804,9 +804,12 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Waystation's course: Garrett's clusters (<see cref="WaystationCourse"/>, unchanged) with a Drop Tower in
-        /// every gap but the LAST, which stays the long drop - the wormhole route - and comes last so its long
-        /// recharge never costs a tower. Seeds are tried until the last gap is long enough to leave a wormhole.
+        /// Waystation's course: Garrett's clusters (<see cref="WaystationCourse"/>) with a Drop Tower in the first
+        /// <see cref="WaystationCourseSettings.TowerGaps"/> gaps, never the LAST, which stays the long drop - the
+        /// wormhole route. Seeds are tried until the last gap is long enough to leave a wormhole. Since 2026-12-09 the
+        /// shipped course lays no tower at all: every gap crosses the cell and is flown with one long Drop (Garrett:
+        /// "send players across the cell to different clumps of rings"). A course with towers (the Lantern Towers of
+        /// 2026-11-11) is <see cref="WaystationCourseSettings.EveryGap"/>.
         /// </summary>
         public static List<RaceGate> Build(int seed, WaystationCourseSettings course, int intensity, out int seedUsed)
         {
@@ -840,6 +843,7 @@ namespace CosmicShore.Gameplay
             {
                 for (int k = 0; k < per && c * per + k < best.Count; k++) laid.Add(best[c * per + k]);
                 if (c >= gaps - 1) continue;   // no gap after the last cluster; the last gap is the long drop
+                if (c >= course.TowerGaps) continue;   // a crossing flown with one long Drop (0 towers since 2026-12-09)
                 Lay(best[c * per + per - 1], best[(c + 1) * per].Position, c, s, innerLimit, outerLimit, obstacles, laid);
             }
             return laid;

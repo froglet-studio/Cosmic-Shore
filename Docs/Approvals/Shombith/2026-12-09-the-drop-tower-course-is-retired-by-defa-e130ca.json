@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-the-drop-tower-course-is-retired-by-defa-e130ca",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-09T11:00:34+00:00",
+  "area": "Tiger Moth Time's Drop Tower course",
+  "summary": "The Drop Tower course is retired by default: the shipped Waystation course is crossings between clusters with no towers. It is kept behind WithDropTowers / TowerGaps.",
+  "why": "Garrett: the Time maps should send players across the cell so the long Drop is the way between clusters.",
+  "branch": "claude/cross-cell-time-clumps",
+  "lane": "waystation",
+  "commit": "34f9aa5b1",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Waystation/WaystationCourse.cs",
+    "Docs/Studios/TIGER_MOTH_TIME.md"
+  ],
+  "loop": {
+    "vessels": [
+      "TigerMoth"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}

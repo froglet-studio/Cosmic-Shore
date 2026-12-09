@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-the-shipped-waystation-course-lays-no-to-f4a723",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T11:00:34+00:00",
+  "area": "Waystation's Lantern Towers",
+  "summary": "The shipped Waystation course lays no towers: every gap is now a 1150-1400 u crossing to a cluster across the cell (TowerGaps = 0). WithDropTowers keeps the tower course, and the tower tests and models use it.",
+  "why": "Garrett: Tiger Moth's Time maps should send players across the cell to different clumps of rings so the Drop gets used at every intensity.",
+  "branch": "claude/cross-cell-time-clumps",
+  "lane": "waystation",
+  "commit": "34f9aa5b1",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Waystation/WaystationCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Waystation/WaystationTower.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "TigerMoth"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}

@@ -38,7 +38,7 @@ build() {   # $1 = tower source, $2 = plan source, $3 = output name
   : > "$OUT/files.rsp"
   for f in "$ROOT/Tools/Build/race_course_source_harness/UnityMath.cs" "$HERE/Stubs.cs" "$HERE/NUnitShim.cs" "$HERE/TestRunner.cs" \
     "$A/Controller/Arcade/Racing/RaceCourseGeometry.cs" "$A/Controller/Arcade/Waystation/WaystationCourse.cs" \
-    "$1" "$2" "$A/Tests/Editor/WaystationTowerTests.cs" "$A/Tests/Editor/WaystationHopPlanTests.cs" \
+    "$1" "$2" "$A/Tests/Editor/WaystationTowerTests.cs" "$A/Tests/Editor/WaystationHopPlanTests.cs" "$A/Tests/Editor/WaystationCourseTests.cs" \
     "$A/Data/Enums/PrismKind.cs" "$A/Controller/Arcade/Spearline/SpearlineSeals.cs" \
     "$A/Controller/Arcade/Spearline/SpearlineRuins.cs" "${4:-$RUINS}" "$A/Tests/Editor/WaystationRuinsTests.cs"; do
     printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"

@@ -1,5 +1,11 @@
 # Waystation (`GameModes.Waystation = 58`)
 
+> **Since 2026-12-09 every gap CROSSES THE CELL and carries no tower** (Garrett: "thresher and tiger moth have abilities
+> that are fun for covering large distances at once. their time arcade maps at all intensity levels need to be designed to
+> send players across the cell to different clumps of rings"). Each cluster is flown at cruise, then ONE long Drop takes
+> the pilot to a cluster on the far side of the cell. Section "Crossings" below. The towers and their lanterns are kept
+> whole behind one number (`WaystationCourseSettings.TowerGaps`, 0); the sections about them are the record of that course.
+>
 > **Since 2026-11-11 the Drop Towers are LANTERN TOWERS** (Yash: "make the Tiger Moth's Time game super fun"). Every hop
 > stands between two dotted lantern posts that reach as deep as that hop can land; from I2 some hops are tight and their
 > lanterns visibly short; a deep landing lights its lanterns in your colour and a run of them lights the tower; at I4 a
@@ -17,8 +23,9 @@
 > exit gate faces SQUARE to the next cluster since the same day (Garrett: "keep your flow by dropping to the next
 > cluster").
 
-The **Tiger Moth's Time race**. The rings come in **clusters**, coils you weave, with a **Drop Tower** of short hops in
-every gap but the last, and one long drop to finish. Every pilot flies the same course in ORDER, and the first
+The **Tiger Moth's Time race**. The rings come in **clusters**, coils you weave, on opposite sides of the cell, and
+every gap between them is **one long Drop** across it (since 2026-12-09; a **Drop Tower** of short hops stood in every gap
+but the last from 2026-11-01). Every pilot flies the same course in ORDER, and the first
 **DOMAIN** whose **LEAD RUNNER** threads the last ring wins.
 
 | | |
@@ -30,12 +37,44 @@ every gap but the last, and one long drop to finish. Every pilot flies the same 
 | Domain fold | `ScoringMetrics.BestByDomain` (the lead runner, via `GateRaceScoringRuleSO`) |
 | Rule asset | `WaystationScoringRule.asset` — a **second asset** on `GateRaceScoringRuleSO` |
 | Turn monitor | `RaceGateTurnMonitor` — the platform's, which reads the laid course's ring count |
-| Target | `EndConditionOverridesSO.waystationClusterTarget` (5 CLUSTERS; the finish line is every ring laid, 18-41) |
+| Target | `EndConditionOverridesSO.waystationClusterTarget` (5 CLUSTERS; the finish line is every ring laid: 15-30 since 2026-12-09, 18-41 with towers) |
 | Comeback | rate **0.4** (sized on the shortest race, 15 cluster rings) |
 | Cell | `Skim Race Cell Config` — the same cell Switchback runs in |
 | Offline authority | `Tools/Build/waystation_tower_course.py` (`--check`, `--self-test`, `--compile`, `--sweep`) over `Tools/Build/waystation_course.py` (the clusters) |
 | Compile harnesses | `Tools/Build/waystation_tower_harness/` (towers; `run_tests.sh` runs the shipped `WaystationTowerTests` and `WaystationHopPlanTests` without Unity), `Tools/Build/waystation_harness/` (clusters) |
 | Generator | `Tools/Build/author_waystation_assets.py` (`--check`; it also retires the prototype's assets and registrations) |
+
+## Crossings (2026-12-09)
+
+The Tiger Moth's Drop falls at 900 u/s against a 67 u/s cruise, and since 2026-11-18 its recharge is capped at 10 s
+however far it falls. So the further a gap, the better the Drop is: a 1,400 u crossing is 21 s at cruise and under 2 s
+falling, for the same 10 s recharge as a 900 u drop. The Drop Towers filled every gap but the last with short hops, so a
+race had one long Drop in it. Now every gap is one.
+
+- **The clusters are on opposite sides of the cell.** The hop between cluster centres was 700..1150 u; it is now
+  1150..1400 u at I1 rising to 1250..1400 u at I4, on the same 713 u centre sphere (its widest chord is 1426 u), so a
+  hop is 107 to 158 degrees of it. From the exit gate to the next cluster that is 1,039 to 1,563 u (200 seeds, the
+  shipped five clusters).
+- **A new cluster lands somewhere the race has not been.** Two crossings in a row would come back toward the start, so
+  each gap draws `CrossCandidates` (10) hops and takes the one landing farthest from every cluster already laid. Ring to
+  ring, two clusters are never closer than 287 / 335 / 336 / 364 u (I1-I4). A fixed number of draws a gap, so a seed
+  is still one course on every runtime.
+- **No towers.** `TowerGaps` is 0 at every rung. Nothing else in the mode needed to change: the walls, lanterns and
+  crown gems are laid from tower rings and there are none, and Garrett's belly-aim autopilot takes every gap (all over
+  its 700 u `aiFoldMinDistance`). `WithDropTowers(intensity)` gives back the Lantern Towers course exactly (its hops, one
+  draw a gap, a tower in every gap but the last), which the towers' tests, model and harness build, so the towers stay
+  proven for the day they come back.
+- **Pacing to watch.** A cluster takes 4.7 / 7.6 / 10.0 / 12.0 s at cruise (median path, I1-I4) against the 10 s full
+  recharge (less with Time). At I1 the Drop may not be back when the exit gate is threaded; if that wait reads as dead
+  time in a flight, the lever is I1's rings per cluster (3), and nothing in the kit.
+- **Checks.** `waystation_course.py --check` gained `cross` (every gap at least 1,000 u) and `apart` (140 u ring to ring
+  between any two clusters), with negative controls (the old hops fail `cross`, one draw a gap fails `apart`);
+  `--compile` matches the C# to 0.004 u. `WaystationCourseTests.EveryGapCrossesTheCellToAClusterOfItsOwnAndCarriesNoTower`
+  holds the same on the shipped C#, and runs without Unity in `waystation_tower_harness/run_tests.sh` (36 tests).
+- **Not done.** Never flown. The trained AI was trained on the towers and relearns automatically. The race-time model
+  (`waystation_tower_course.py --sweep`) models towers, so there is no modelled race time for the crossings course yet;
+  a rough estimate from the parts is about 50 / 60 / 65 / 75 s (five clusters at cruise, four Drops with their line-up,
+  the I1 recharge wait), against 59 / 86 / 105 / 127 s for a lantern reader on the towers.
 
 ## Fun pass (2026-12-01, elemental loop step 1, on paper, on the current Time kit)
 
