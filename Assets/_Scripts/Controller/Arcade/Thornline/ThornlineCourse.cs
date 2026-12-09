@@ -151,11 +151,31 @@ namespace CosmicShore.Gameplay
 
         // ── The start (IPlayerSpawnLine) ─────────────────────────────────
 
-        /// <summary>Every seat is this far from the start thorn's centre, facing it: one sling for everyone, at the gun.</summary>
-        public const float StartSeatDistance = 640f;
+        /// <summary>Every seat is this far from the start thorn's centre, facing it: one sling for everyone, at the gun.
+        /// The sling takes one second at any distance, so this only has to clear the AI's 300 u minimum and keep the
+        /// seats, which stand behind the start thorn on the first leg's line, inside the shell (640 u on the old cone
+        /// under the pole, until 2026-12-09).</summary>
+        public const float StartSeatDistance = 500f;
 
-        /// <summary>...and this many degrees below its horizontal, spread evenly round the pole.</summary>
-        public const float StartSeatDepression = 30f;
+        /// <summary>Neighbouring seats stand this far apart, in a ring square to the first leg behind the start thorn
+        /// (two side by side, an odd count point up), so the start thorn hides the first ring from no one.</summary>
+        public const float StartSeatSpacing = 34f;
+
+        /// <summary>No seat stands nearer the first leg's line than this, a lone pilot included: on the line, the start
+        /// thorn and thorn 1 would both sit on the nose and the autopilot would hold its lance instead of slinging
+        /// (two blocks within <see cref="LanceRadiusMax"/> + <see cref="LanceCountPad"/>; the race replica's Easy I1 lost
+        /// 20 s a race to it). From here thorn 1 passes the starting nose 11 u or more off at the shortest first leg.</summary>
+        public const float StartSeatMinRing = 24f;
+
+        /// <summary>The seat cone the walk keeps clear is cut for this many pilots (the lobby's eight, and one spare).</summary>
+        public const int StartSeatsCovered = 9;
+
+        /// <summary>Each seat aims this far off the start thorn's centre, toward its own side: inside
+        /// <see cref="AnchorReach"/>, so the sling still anchors, and its line carries on through the first ring.</summary>
+        public const float StartAimOffset = LaneOffset;
+
+        /// <summary>No seat stands farther than this from the cell centre (the course's own outer shell).</summary>
+        public const float StartSeatShell = ShellMax;
 
         /// <summary>The gate races' nucleus fallback (RaceCourseSource.DefaultInnerRadiusFallback; the tests hold the two equal).</summary>
         public const float DefaultInnerRadius = 480f;
@@ -227,7 +247,8 @@ namespace CosmicShore.Gameplay
             t.Clear();
             Vector3 start = Vector3.up * StartThornDistance;
             t.Add(start);
-            // The first leg leaves the pole sideways: the spawn ring is below it, and the line must stay in the shell.
+            // The first leg leaves the pole sideways: the seats stand behind the start thorn on its line, so it must
+            // keep them inside the shell (Fits, SeatsFit), and the line must stay in the shell.
             Vector3 dir = RaceCourseGeometry.SafeNormalize(
                 RaceCourseGeometry.RotateAbout(Vector3.forward, Vector3.up, rng.Range(0f, 2f * Mathf.PI)), Vector3.forward);
             dir = RaceCourseGeometry.SafeNormalize(dir + Vector3.up * 0.15f, dir);
@@ -315,9 +336,14 @@ namespace CosmicShore.Gameplay
             Vector3 ring = (prev + next) * 0.5f;
             for (int i = 1; i < t.Count; i++)
                 if (((t[i - 1] + t[i]) * 0.5f - ring).magnitude < MinRingSeparation) return false;
-            // Off every seat's first line (StartPoses): the start cone round the pole.
-            if (DistanceToSeatCone(next) < HalfDiagonal(s.ThornSize) + HullRadius + ThornClearance) return false;
-            if (t.Count >= 2 && DistanceToSeatCone(ring) < s.RingRadius + HullRadius + 10f) return false;
+            // The first leg sets the start: the seats stand behind the start thorn on its line, so it must leave them
+            // inside the shell and their slings clear of the core.
+            if (t.Count == 1) return SeatsFit(next - prev, s);
+            // Off every seat's first line (StartPoses): the seat cone behind the start thorn.
+            Vector3 firstLeg = t[1] - t[0];
+            if (DistanceToSeatCone(next, firstLeg) < HalfDiagonal(s.ThornSize) + HullRadius + ThornClearance) return false;
+            if (DistanceToSeatCone(ring, firstLeg) < s.RingRadius + HullRadius + 10f) return false;
+            if (t.Count >= 2 && OnStartingNose(next, firstLeg)) return false;
             return true;
         }
 
@@ -530,58 +556,128 @@ namespace CosmicShore.Gameplay
 
         // ── The start (IPlayerSpawnLine) and the regrow ──────────────────
 
-        /// <summary>The start thorn's centre, cell-relative: seed-free, so the seats exist before the course does.</summary>
+        /// <summary>The start thorn's centre, cell-relative: the same on every course (the first leg is what moves).</summary>
         public static Vector3 StartThorn => Vector3.up * StartThornDistance;
 
-        /// <summary>Seats for <paramref name="count"/> pilots, cell-relative: every one <see cref="StartSeatDistance"/> from
-        /// the start thorn, <see cref="StartSeatDepression"/> below its horizontal, evenly round the pole, facing it. No
-        /// seed, no intensity, no course (the <c>IPlayerSpawnLine</c> rule).</summary>
-        public static Pose[] StartPoses(int count)
+        /// <summary>
+        /// Seats for <paramref name="count"/> pilots, cell-relative, behind the start thorn on the first leg's line
+        /// (<paramref name="firstLeg"/>: the start thorn to thorn 1, the first ring's axis). They stand in a ring square
+        /// to that line (a lone pilot just off it, two side by side, an odd count point up, <see cref="StartSeatSpacing"/> apart), every one
+        /// <see cref="StartSeatDistance"/> from the start thorn, each aimed <see cref="StartAimOffset"/> off its centre
+        /// toward its own side: the sling anchors on it at the gun, and the nose already points through the first ring
+        /// beyond it, with the second ring a little off it after the first bend.
+        /// </summary>
+        public static Pose[] StartPoses(int count, Vector3 firstLeg)
         {
             count = Mathf.Max(1, count);
             var poses = new Pose[count];
-            float dep = StartSeatDepression * Mathf.Deg2Rad;
-            float radial = StartSeatDistance * Mathf.Cos(dep), drop = StartSeatDistance * Mathf.Sin(dep);
+            Vector3 dir = RaceCourseGeometry.SafeNormalize(firstLeg, Vector3.forward);
+            SeatBasis(dir, out Vector3 up, out Vector3 right);
+            float ring = SeatRingRadius(count);
+            float along = Mathf.Sqrt(StartSeatDistance * StartSeatDistance - ring * ring);
             for (int i = 0; i < count; i++)
             {
-                float az = 2f * Mathf.PI * i / count;
-                Vector3 seat = StartThorn + new Vector3(Mathf.Cos(az) * radial, -drop, Mathf.Sin(az) * radial);
-                poses[i] = new Pose(seat, Quaternion.LookRotation(StartThorn - seat, Vector3.up));
+                Vector3 side = SeatSide(count, i, up, right);
+                Vector3 seat = StartThorn - dir * along + side * ring;
+                Vector3 aim = StartThorn + side * StartAimOffset;
+                poses[i] = new Pose(seat, Quaternion.LookRotation(aim - seat, up));
             }
             return poses;
         }
 
-        /// <summary>Where the seat line from the start thorn reaches, in the (radial, height) half-plane round the pole.</summary>
-        static void SeatLine(out float radial, out float height)
+        /// <summary>The seat ring's radius: neighbours <see cref="StartSeatSpacing"/> apart, and never nearer the line than
+        /// <see cref="StartSeatMinRing"/>.</summary>
+        public static float SeatRingRadius(int count) => Mathf.Max(StartSeatMinRing,
+            count <= 1 ? 0f : count == 2 ? StartSeatSpacing * 0.5f : StartSeatSpacing / (2f * Mathf.Sin(Mathf.PI / count)));
+
+        /// <summary>Seat <paramref name="i"/>'s direction off the line: two side by side, an odd count point up, an even
+        /// count flat on top; clockwise as the pilots see it.</summary>
+        static Vector3 SeatSide(int count, int i, Vector3 up, Vector3 right)
         {
-            float dep = StartSeatDepression * Mathf.Deg2Rad;
-            radial = StartSeatDistance * Mathf.Cos(dep);
-            height = StartThornDistance - StartSeatDistance * Mathf.Sin(dep);
+            if (count <= 1) return -right;
+            if (count == 2) return i == 0 ? -right : right;
+            float a = 2f * Mathf.PI * i / count + (count % 2 == 0 ? Mathf.PI / count : 0f);
+            return up * Mathf.Cos(a) + right * Mathf.Sin(a);
+        }
+
+        /// <summary>World up square to the first leg (the cell's outward pole when the leg is near vertical).</summary>
+        static void SeatBasis(Vector3 dir, out Vector3 up, out Vector3 right)
+        {
+            up = Vector3.up - dir * Vector3.Dot(Vector3.up, dir);
+            if (up.sqrMagnitude < 1e-4f) up = RaceCourseGeometry.Perpendicular(dir);
+            up = up.normalized;
+            right = Vector3.Cross(up, dir).normalized;
+        }
+
+        /// <summary>Does the first leg (<paramref name="firstLeg"/>, the start thorn to thorn 1) leave the seats it sets
+        /// inside <see cref="StartSeatShell"/>, every seat's sling clear of the core, and every seat's nose through the
+        /// first ring at the leg's middle (the outermost seat's line crosses the axis at the thorn and opens past it)?</summary>
+        public static bool SeatsFit(Vector3 firstLeg, in ThornlineSettings s)
+        {
+            Vector3 dir = RaceCourseGeometry.SafeNormalize(firstLeg, Vector3.forward);
+            float ring = SeatRingRadius(StartSeatsCovered);
+            float along = Mathf.Sqrt(StartSeatDistance * StartSeatDistance - ring * ring);
+            Vector3 centre = StartThorn - dir * along;
+            if (centre.magnitude + ring > StartSeatShell) return false;
+            if (DistanceToSegment(Vector3.zero, centre, StartThorn) < s.InnerRadius + CoreMargin + ring) return false;
+            float aim = StartAimOffset;
+            float atRing = Mathf.Abs(aim - (ring - aim) * (0.5f * firstLeg.magnitude) / along);
+            return atRing < s.RingRadius - HullRadius - 2f;
         }
 
         /// <summary>How far <paramref name="p"/> (cell-relative) lies from every seat's line to the start thorn: the
-        /// distance to the cone those lines sweep round the pole.</summary>
-        public static float DistanceToSeatCone(Vector3 p)
+        /// distance to the solid cone those lines fill behind it, along <paramref name="firstLeg"/> reversed.</summary>
+        public static float DistanceToSeatCone(Vector3 p, Vector3 firstLeg)
         {
-            SeatLine(out float radial, out float height);
-            float pr = Mathf.Sqrt(p.x * p.x + p.z * p.z);
-            var q = new Vector3(pr, p.y, 0f);
-            return DistanceToSegment(q, new Vector3(0f, StartThornDistance, 0f), new Vector3(radial, height, 0f));
+            Vector3 back = -RaceCourseGeometry.SafeNormalize(firstLeg, Vector3.forward);
+            Vector3 rel = p - StartThorn;
+            float x = Vector3.Dot(rel, back);
+            float y = (rel - back * x).magnitude;
+            float ring = SeatRingRadius(StartSeatsCovered);
+            float tip = Mathf.Sqrt(StartSeatDistance * StartSeatDistance - ring * ring);
+            if (x >= 0f && x <= tip && y <= ring * x / tip) return 0f;
+            var q = new Vector3(x, y, 0f);
+            float slant = DistanceToSegment(q, Vector3.zero, new Vector3(tip, ring, 0f));
+            float cap = DistanceToSegment(q, new Vector3(tip, 0f, 0f), new Vector3(tip, ring, 0f));
+            return Mathf.Min(slant, cap);
         }
 
-        /// <summary>No seat's first sling meets anything but the start thorn: every ring after the first sits clear of the
-        /// seat cone by its radius plus the hull, and every thorn after the start one by its half-diagonal plus the hull
-        /// and <see cref="ThornClearance"/>. (Ring 1 starts AT the start thorn, so it is measured from its far half.)</summary>
+        /// <summary>Does a thorn at <paramref name="p"/> lie on a starting nose past the start thorn, close enough to count
+        /// toward the lance (<see cref="LanceRadiusMax"/> + <see cref="LanceCountPad"/>, and 2 u of air)? Each seat's line
+        /// crosses the first leg's line at its aim point and opens on the far side by its ring over its distance; at any
+        /// seat count those lines lie in the band between the nearest ring and the widest, all round the line.</summary>
+        public static bool OnStartingNose(Vector3 p, Vector3 firstLeg)
+        {
+            Vector3 dir = RaceCourseGeometry.SafeNormalize(firstLeg, Vector3.forward);
+            Vector3 rel = p - StartThorn;
+            float x = Vector3.Dot(rel, dir);
+            if (x <= 0f || x > SlingRangeOfLance) return false;
+            float y = (rel - dir * x).magnitude;
+            float near = SeatRingRadius(1), wide = SeatRingRadius(StartSeatsCovered);
+            float alongNear = Mathf.Sqrt(StartSeatDistance * StartSeatDistance - near * near);
+            float alongWide = Mathf.Sqrt(StartSeatDistance * StartSeatDistance - wide * wide);
+            float c = LanceRadiusMax + LanceCountPad + 2f;
+            float lo = (near - StartAimOffset) * x / alongNear - StartAimOffset - c;
+            float hi = (wide - StartAimOffset) * x / alongWide - StartAimOffset + c;
+            return y > lo && y < hi;
+        }
+
+        /// <summary>No seat's first sling meets anything but the start thorn: every thorn after it sits clear of the seat
+        /// cone by its half-diagonal plus the hull and <see cref="ThornClearance"/>, and every ring by its radius plus
+        /// the hull; and the first leg leaves the seats inside the shell (<see cref="SeatsFit"/>).</summary>
         public static bool SeatsClear(in ThornlineSettings s, IReadOnlyList<Vector3> thorns, out string why)
         {
             why = null;
+            if (thorns.Count < 2) { why = "no first leg"; return false; }
+            Vector3 firstLeg = thorns[1] - thorns[0];
+            if (!SeatsFit(firstLeg, s)) { why = "the first leg puts the seats outside the shell or their noses off the first ring"; return false; }
             for (int k = 1; k < thorns.Count; k++)
             {
                 float clear = HalfDiagonal(s.ThornSize) + HullRadius + ThornClearance;
-                if (DistanceToSeatCone(thorns[k]) < clear) { why = $"thorn {k} is on a seat's first line"; return false; }
-                if (k < 2) continue;
+                if (DistanceToSeatCone(thorns[k], firstLeg) < clear) { why = $"thorn {k} is on a seat's first line"; return false; }
                 Vector3 ring = (thorns[k - 1] + thorns[k]) * 0.5f;
-                if (DistanceToSeatCone(ring) < s.RingRadius + HullRadius + 10f) { why = $"ring {k} is on a seat's first line"; return false; }
+                if (DistanceToSeatCone(ring, firstLeg) < s.RingRadius + HullRadius + 10f) { why = $"ring {k} is on a seat's first line"; return false; }
+                if (k >= 2 && OnStartingNose(thorns[k], firstLeg)) { why = $"thorn {k} is on a seat's nose past the start thorn"; return false; }
             }
             return true;
         }

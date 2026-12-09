@@ -30312,9 +30312,11 @@ start itself (`RaceStartGrid.ForCourse`, `GateRaceController.StartLine.cs`): the
 odd counts point on top) behind the first switch, on a line leaned toward the second switch, each aimed at its own point
 inside the first switch's mouth. The course seed is latched so the start and the course agree. Breakwater keeps its pads
 (ruins are generated clear of them) and only re-aims them; Breach, Decoy Run, Perch Run and Slip Line keep their fixed
-start lines and now aim through the start ring; Serpent Time uses the shared start; Thornline, Skein and Regatta are
-unchanged. Verified outside Unity only: `unity_refcompile` (no errors in changed files), the new and updated EditMode
-tests run through a csc harness (91 passing), `author_breakwater_assets.py --check`, `author_thornline_assets.py
+start lines and now aim through the start ring; Serpent Time uses the shared start; Skein and Regatta already faced their first ring. Thornline's seats
+now stand behind the start thorn on the first leg's line (500 u, a ring 34 u apart), so the sling on the gun still
+anchors on the start thorn and the nose points through the first ring past it (THORNLINE.md section 3). Verified outside Unity only: `unity_refcompile` (no errors in changed files), the new and updated EditMode
+tests run through a csc harness (91 passing), `thornline_course_harness/run.sh` (30 of 31; the reload-ratio test
+failed before this change too) and its AI replica (no row slower; the same four claims fail as before), `author_breakwater_assets.py --check`, `author_thornline_assets.py
 --check`, approvals. Not run: an in-editor compile, the EditMode tests in Unity, any play.
 
 - [ ] EditMode `RaceStartGridTests`, `BreachCourseTests`, `DecoyRunCourseTests`, `PerchRunCourseTests`, `SlipLineCourseTests`: all pass.
@@ -30322,4 +30324,6 @@ tests run through a csc harness (91 passing), `author_breakwater_assets.py --che
 - [ ] Same games: no pilot spawns inside ruins, barriers, a switch or the nucleus, and none at or past the membrane (9 pilots on a course whose first switch is near the membrane is the tight case).
 - [ ] Breach, Decoy Run, Perch Run, Slip Line at 1 and 6 pilots: the start formation is where it was, now aimed through the start ring.
 - [ ] Serpent Time at 1 and 4 pilots: the start still threads the first switch (seats now spread across its mouth).
+- [ ] Thornline at 1, 2, 5 and 8 pilots, I1 and I4: every vessel faces the start thorn with the first ring visible just past it; the sling on the gun docks on the start thorn for every seat; AI seats sling at once (no lance held at the start).
+- [ ] Thornline I4: no garden ruin stands between a seat and the start thorn.
 - [ ] Online, two clients: both see the same course behind the same start (the latched seed).

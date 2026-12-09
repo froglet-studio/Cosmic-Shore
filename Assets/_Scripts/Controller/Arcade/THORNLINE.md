@@ -152,10 +152,19 @@ The clock-only saving (17 / 29 / 36 %) counts no aim; the replica's 9 / 15 / 19 
 
 ## 3. Every peer lays the same course from the broadcast rings
 
-**The start (2026-11-17).** `ThornlineController` is an `IPlayerSpawnLine`: every seat sits 640 u from the start
-thorn, 30 deg below it, evenly round the pole and facing it (`ThornlineCourse.StartPoses`, seed-free), so the first
-sling is the same shot for everyone at the gun, inside sling range and the AI's 300 u minimum. The walk keeps every
-later thorn and ring off the seat cone (`Fits`, `SeatsClear`; 128 attempts, 0/400 failures at every rung).
+**The start (2026-12-09; a cone under the pole facing the start thorn from 2026-11-17).** Every seat stands behind
+the start thorn on the first leg's line, 500 u from it, in a ring square to that line (a lone pilot 24 u off it, two
+side by side, an odd count point up, 34 u apart), aimed 6.5 u off the thorn's centre toward its own side
+(`ThornlineCourse.StartPoses`). The first sling is still the same shot for everyone at the gun (it takes one second at
+any distance), but now the nose also points through the first ring past the thorn (at most 1.7 deg off its centre at
+1-8 pilots, 400 seeds a rung) and the second ring is 10-19 deg off on average (28 at worst, I4); on the cone it was
+about 60 deg off the first. No seat sits on the line itself: there the start thorn and thorn 1 would both lie on the
+nose and the autopilot would hold its lance (the replica's Easy I1 lost 20 s a race to it). The seats follow the
+course, so `ThornlineController` builds them from the latched course seed (`GateRaceController.TryStartCourse`). The
+walk keeps the first leg where its seats stay inside the shell and every seat's nose threads the first ring
+(`SeatsFit`), every later thorn and ring off the seat cone (`DistanceToSeatCone`) and every later thorn off a starting
+nose past the start thorn (`OnStartingNose`); 0/400 failures at every rung, and the legs, bends, snipes and clock are
+unchanged (`run.sh --sweep`).
 
 Only the rings are broadcast (the gate-race platform's `SyncCourse_ClientRpc`). Because each ring sits at the middle
 of its leg, a thorn is where two consecutive rings' lines meet, and the two end thorns follow from the middle
@@ -228,7 +237,7 @@ was re-cut. Raw data: `regatta-flywheel/seat-sw/shrike/thornline/`.
 | thorn and crystal regrow | scene > `ThornlineController` | 3 s / 5 s |
 | AI snipes | scene > `aiTakesSnipes` (Hard and up) | on |
 | AI aim | scene > `aiNoseLeadByDifficulty` / `aiNoseFollowByDifficulty` / `aiNoseLeadMaxExtraDegrees` (= `ThornlineAIPlan`) | 2.5, 3, 8, 16 / fleet / 10 |
-| the AI's lanes, rim mark, seats | `ThornlineCourse` (`LaneOffset`, `CrystalRimOffset`, `CrystalAlong`, `StartSeatDistance`, `StartSeatDepression`) | 6.5 u, 8 u, 0.9, 640 u, 30 deg |
+| the AI's lanes, rim mark, seats | `ThornlineCourse` (`LaneOffset`, `CrystalRimOffset`, `CrystalAlong`, `StartSeatDistance`, `StartSeatSpacing`, `StartSeatMinRing`) | 6.5 u, 8 u, 0.9, 500 u, 34 u, 24 u |
 | toasts (local pilot) | scene > `hintToast`..`overtakenToast`; text on `GameToastConfig_Thornline` | 420-426 |
 | sounds | scene > nine `...Event` slots | **empty** |
 | the sight, rival glow | scene > `sightReloadingScale`, `rivalThornGlow` | 0.35, 0.35 |

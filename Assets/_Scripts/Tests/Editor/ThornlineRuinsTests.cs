@@ -130,7 +130,7 @@ namespace CosmicShore.Tests
                 var laid = Lay(4, seed);
                 foreach (var part in laid.Parts)
                     foreach (var p in Points(part))
-                        Assert.GreaterOrEqual(ThornlineRuins.SeatDistance(laid.Thorns[0], p), SpearlineRuins.LaneRadius,
+                        Assert.GreaterOrEqual(ThornlineRuins.SeatDistance(laid.Thorns, p), SpearlineRuins.LaneRadius,
                             $"seed {seed}: a ruin prism stands on a start line");
             }
         }
