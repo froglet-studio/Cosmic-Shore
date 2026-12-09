@@ -273,6 +273,9 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
 5. Decision 12 (`claude/stoat-closer-hole`, same day, same checks ran, not flown): the hole is 85 u ahead and full
    tilt 35 u aside. Full tilt with RT held all the way turns you right round in a tighter circle; RT at rest still
    goes straight on; AI Stoats still catch their holes and finish a Slingshot race.
+6. Decision 13 (same branch): the warp at Time 10 is x4.4 (was x3.125). With no Time petals the Stoat flies as in 1-3;
+   with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
+   starts it at Time 10).
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 

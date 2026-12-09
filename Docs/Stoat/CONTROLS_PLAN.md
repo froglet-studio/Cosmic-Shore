@@ -434,6 +434,19 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     hole is still on the nose line and turns you 0 degrees. `aimMinSide` (the AI's 20 u) is unchanged, but the AI's
     hole is also laid at `aimAhead`, so it is 15 u closer too: not measured, the model has no row for it. The turn
     still needs full tilt for its whole angle; `aimBendFullTilt` (1) is the number that would give it from less tilt.
+13. **Time gives the speed back, so Regatta stays balanced** (Yash, 2026-12-10: "dont raise regatta, rather tweak
+    stoat's speed to match it"). Decision 11's slower Stoat broke Regatta's balance gate
+    (`author_regatta_assets.py --check`: the slowest counted hull may race at most 6.1 x the fastest). The Stoat starts
+    Regatta on the top Time rung and was 7.93 x the Rhino at I1 (7.30 / 6.72 / 6.64 at I2-I4). One number:
+
+    | Number (`StoatDipoleConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `boost` Max (the warp at Time 10) | x3.125 | x4.4 | Time raises the Stoat's warp further: at Time 10 a swing flies at 180 u/s (190 before decision 11, 130 after it) |
+
+    The warp at Time 0 (x2.5) is unchanged, so the Stoat with no Time petals flies exactly as decision 11 left it: 42
+    cruise, 67 with a hole laid, 106 in a swing. Each Time petal now adds more: Time 5 is 143 u/s in a swing (118
+    before this). Regatta's model: 5.86 / 5.39 / 4.96 / 4.90 x at I1-I4, under the 6.1 limit (about 5.5 before decision
+    11). x4.2 is the least that passes; x4.4 leaves a margin. Not flown at Time 10, and the AI was not raced.
 
 ---
 
