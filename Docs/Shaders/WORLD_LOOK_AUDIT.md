@@ -6,25 +6,25 @@
 
 ## Counts
 
-- Effects found: **70**: 24 carry at least one flat signal, 32 carry none, 14 could not be read (every material slot empty or unresolved: assigned at runtime)
+- Effects found: **70**: 23 carry at least one flat signal, 33 carry none, 14 could not be read (every material slot empty or unresolved: assigned at runtime)
 - Empty material slots on world renderers (the material is assigned at runtime, the shader unknown offline): 109
-- World renderers on them: 213 (MeshRenderer 177, ParticleSystem 30, TrailRenderer 3, SkinnedMeshRenderer 1, ModelInstance 1, VisualEffect 1)
+- World renderers on them: 212 (MeshRenderer 177, ParticleSystem 30, TrailRenderer 2, SkinnedMeshRenderer 1, ModelInstance 1, VisualEffect 1)
 - Particle render modes: Billboard 13, None 8, Mesh 5, Stretch 4
-- Shader kinds on their materials: none 109, shadergraph 52, shader 33, package 27, builtin 2, embedded 1
+- Shader kinds on their materials: none 109, shadergraph 52, shader 34, package 25, builtin 2, embedded 1
 - Renderers left out as UI (under a screen-space canvas): 0
-- Flat signals: **62** in all
+- Flat signals: **54** in all
 
 | signal | count | the rule |
 |---|---:|---|
-| `unlit-shader` | 24 | an Unlit, Particles/Unlit, Sprites or UI shader on a world renderer: the scene's light cannot shade it, it is a fill |
-| `unlit-by-content` | 8 | the shader reads no normal and no light (an Unlit-sub-target graph without a Normal, Fresnel or Light node, or a .shader with no lighting code): nothing in it can respond to the scene's light |
-| `additive-sheet` | 16 | an additive or transparent unlit material on a sheet (a quad or thin mesh, a billboard, a trail or line ribbon): the plain additive glow the rule names |
+| `unlit-shader` | 22 | an Unlit, Particles/Unlit, Sprites or UI shader on a world renderer: the scene's light cannot shade it, it is a fill |
+| `unlit-by-content` | 7 | the shader reads no normal and no light (an Unlit-sub-target graph without a Normal, Fresnel or Light node, or a .shader with no lighting code): nothing in it can respond to the scene's light |
+| `additive-sheet` | 13 | an additive or transparent unlit material on a sheet (a quad or thin mesh, a billboard, a trail or line ribbon): the plain additive glow the rule names |
 | `billboard-particles` | 9 | particles in Billboard, HorizontalBillboard or VerticalBillboard mode with an unlit material: camera-facing sprites read as stickers, no depth, no facets |
 | `screen-ring` | 0 | a world fact drawn as a mark on the screen (a world renderer on the HUD layer, or a ring/radius/reticle renderer inside a screen-space canvas) instead of on the thing itself |
-| `thin-mesh` | 5 | the mesh's thinnest extent is under 0.08 of its longest: a sheet, there is no depth for the light to shade |
+| `thin-mesh` | 3 | the mesh's thinnest extent is under 0.08 of its longest: a sheet, there is no depth for the light to shade |
 | `no-normals` | 0 | a serialized mesh with no normal channel: the light cannot shade its facets |
 
-Baseline (`audit_baseline.json`, written 2026-11-16): 72 known offenders; today 0 new, 10 fixed, 0 moved since.
+Baseline (`audit_baseline.json`, written 2026-11-16): 72 known offenders; today 0 new, 18 fixed, 0 moved since.
 
 ## The effects
 
@@ -79,7 +79,7 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | `Projectile/ExplodableProjectile.prefab` | MeshRenderer, ParticleSystem | `Custom/SpreadFresnelShader`; `URP/Particles/Unlit`; `SG/VesselGraph` | fbx, None +trails | `unlit-shader` |
 | `Projectile/FalconProjectile.prefab` | MeshRenderer, ParticleSystem | `SG/ProjectileGraph`; `URP/Particles/Unlit` | mesh 0.99, Billboard | `unlit-by-content`, `unlit-shader`, `additive-sheet`, `billboard-particles` |
 | `Projectile/Firework.prefab` | MeshRenderer | `SG/ExplosionGraph` | mesh 1.00 | `unlit-by-content` |
-| `Projectile/GrizzlyBomb.prefab` | MeshRenderer x4, TrailRenderer | `Custom/SpreadFresnelShader` x2; `URP/Particles/Unlit` x2; `CS/BallTrail` | mesh 0.00 x2, mesh 1.00, trail View | `additive-sheet` (3), `unlit-shader` (2), `thin-mesh` (2), `unlit-by-content` |
+| `Projectile/GrizzlyBomb.prefab` | MeshRenderer x4 | `Custom/SpreadFresnelShader` x4 | mesh 1.00 | none |
 | `Projectile/GrizzlyShell.prefab` | MeshRenderer | `Custom/SpreadFresnelShader` | mesh 1.00 | none |
 | `Projectile/GrizzlySniperProjectile.prefab` | MeshRenderer | `Custom/SpreadFresnelShader` |  | none |
 | `Projectile/Gun.prefab` | MeshRenderer | `SG/VesselGraph` | mesh 0.00 | `thin-mesh` |
@@ -107,10 +107,10 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 
 | shader | uses |
 |---|---:|
-| `Universal Render Pipeline/Particles/Unlit` | 27 |
+| `Universal Render Pipeline/Particles/Unlit` | 25 |
 | `Shader Graphs/ChargeCrystal` | 15 |
 | `Shader Graphs/RippleGraph` | 12 |
-| `Custom/SpreadFresnelShader` | 8 |
+| `Custom/SpreadFresnelShader` | 10 |
 | `Shader Graphs/InverseDynamicFresnelGraph` | 8 |
 | `Shader Graphs/CrystalGraph` | 8 |
 | `Shader Graphs/VesselGraph` | 7 |
@@ -123,7 +123,6 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | effect | signals | which |
 |---|---:|---|
 | `Environment/Materials/FX/FX_skimmer_ribbons.prefab` | 8 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
-| `Projectile/GrizzlyBomb.prefab` | 8 | `additive-sheet`, `thin-mesh`, `unlit-by-content`, `unlit-shader` |
 | `Environment/Materials/FX/FX_skimmer_greenblock.prefab` | 6 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
 | `Environment/Materials/FX/FX_skimmer_lightning.prefab` | 5 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
 | `Projectile/FalconProjectile.prefab` | 4 | `additive-sheet`, `billboard-particles`, `unlit-by-content`, `unlit-shader` |
@@ -137,6 +136,7 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | `Environment/Crystal.prefab` | 1 | `unlit-by-content` |
 | `Environment/CrystalCharge.prefab` | 1 | `unlit-by-content` |
 | `Environment/Materials/FX/fx_BlueCrackle.prefab` | 1 | `unlit-shader` |
+| `Environment/Materials/FX/fx_GreenCrackle.prefab` | 1 | `unlit-shader` |
 
 ## Offenders by renderer (what `--check` holds against the baseline)
 
@@ -187,14 +187,6 @@ Each line is `path:renderer:signal`, the form the gate prints for a NEW offender
 - `Assets/_Prefabs/Projectile/FalconProjectile.prefab:FalconProjectile/ParticleSystem:billboard-particles`
 - `Assets/_Prefabs/Projectile/FalconProjectile.prefab:FalconProjectile/ParticleSystem:unlit-shader`
 - `Assets/_Prefabs/Projectile/Firework.prefab:Firework/MeshRenderer:unlit-by-content`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:GrizzlyBomb/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:GrizzlyBomb/TrailRenderer:unlit-by-content`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Halo/MeshRenderer:additive-sheet`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Halo/MeshRenderer:thin-mesh`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Halo/MeshRenderer:unlit-shader`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Ring/MeshRenderer:additive-sheet`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Ring/MeshRenderer:thin-mesh`
-- `Assets/_Prefabs/Projectile/GrizzlyBomb.prefab:Ring/MeshRenderer:unlit-shader`
 - `Assets/_Prefabs/Projectile/Gun.prefab:Gun/MeshRenderer:thin-mesh`
 - `Assets/_Prefabs/Projectile/Projectile.prefab:Projectile/MeshRenderer:unlit-by-content`
 - `Assets/_Prefabs/Projectile/Projectile.prefab:Projectile/ParticleSystem:additive-sheet`

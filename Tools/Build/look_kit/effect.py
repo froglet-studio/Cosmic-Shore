@@ -14,11 +14,14 @@ the meshes as native Unity Mesh assets with stable guids (the /asset-surgery way
     python3 Tools/Build/look_kit/effect.py crystal_capture --check     # exit 1 if a written mesh drifted from the spec
     python3 Tools/Build/look_kit/effect.py crystal_capture --layout    # the per-shard table as JSON (for the config writer)
 
-Primitives built so far: shard_burst (a burst of prism-cut plates, each a chamfered n-gon with flat facets; R1) and
-swept_volume (a trail drawn as a volume: a prism-cut lozenge swept along the emitter's path, tapering to a point; R2,
-the line-for-line mirror of Assets/_Scripts/Controller/FX/VolumeTrailGeometry.cs). The plan's others (a ring as a
-volume, a lance, a veil) get a builder when their round comes. A swept_volume is built at runtime, so it writes no
-mesh: its --check reads the prefab instead (every VolumeTrail the spec names carries the spec's numbers).
+Primitives built so far: shard_burst (a burst of prism-cut plates, each a chamfered n-gon with flat facets; R1, and the
+Orca missile's burst in R3), swept_volume (a trail drawn as a volume: a prism-cut lozenge swept along the emitter's
+path, tapering to a point; R2, the line-for-line mirror of Assets/_Scripts/Controller/FX/VolumeTrailGeometry.cs) and
+shard_shell (prism-cut plates on the icosahedron's twenty face axes, beating in and out together: the Grizzly bomb's
+casing ping, R3). The plan's others (a ring as a volume, a lance, a veil) get a builder when their round comes. A
+swept_volume is built at runtime, so it writes no mesh: its --check reads the prefab instead (every VolumeTrail the spec
+names carries the spec's numbers). The Grizzly bomb's braided comet and the Orca missile's plume are FacetedWake.cs (R3),
+a C# wake with no spec yet.
 numpy only.
 """
 import argparse
@@ -38,7 +41,7 @@ MESH_DIR_REL = os.path.join("Assets", "_Models", "LookKit")
 sys.path.insert(0, os.path.dirname(HERE))
 import author_primitive_meshes as PM  # noqa: E402  (the Unity Mesh .asset writer: Builder, emit, fmt)
 
-PRIMITIVES = ("shard_burst", "swept_volume")
+PRIMITIVES = ("shard_burst", "swept_volume", "shard_shell")
 SHAPES = ("triangle", "square", "rhombus", "pentagon")
 MIXED_ORDER = ("triangle", "pentagon", "rhombus", "square")   # Omni: the four plates in turn
 EASES_IN = ("eased", "born_inside_owner")   # born inside its owner's volume: nothing to pop in
@@ -74,7 +77,7 @@ def validate(spec: dict) -> list:
         return out
     if spec["primitive"] not in PRIMITIVES + RING_PRIMITIVES:
         out.append(f"unknown primitive '{spec['primitive']}' (built: {', '.join(PRIMITIVES)})")
-    if spec["primitive"] == "shard_burst":
+    if spec["primitive"] in ("shard_burst", "shard_shell"):
         sh = spec.get("shards") or {}
         for k in ("shape_by_element", "count", "plate_radius", "thickness", "bevel", "seed"):
             if k not in sh:
@@ -82,6 +85,12 @@ def validate(spec: dict) -> list:
         for el, shape in (sh.get("shape_by_element") or {}).items():
             if shape not in SHAPES + ("mixed",):
                 out.append(f"shards.shape_by_element.{el}: unknown shape '{shape}'")
+    if spec["primitive"] == "shard_shell":
+        beats = (spec.get("shell") or {}).get("beats") or {}
+        for beat, keys in SHELL_BEAT_KEYS.items():
+            for k in keys:
+                if k not in (beats.get(beat) or {}):
+                    out.append(f"shell.beats.{beat}.{k} missing")
     if spec["primitive"] == "swept_volume":
         sec = spec.get("section") or {}
         for k in ("head_width_units", "depth_ratio", "width_curve_end", "max_samples", "min_vertex_distance"):
@@ -94,6 +103,10 @@ def validate(spec: dict) -> list:
         if k not in m:
             out.append(f"motion.{k} missing")
     return out
+
+
+SHELL_BEAT_KEYS = {"flight": ("hz", "born_radius", "ping_radius", "in_share"),
+                   "armed": ("hz", "from_radius", "to_radius", "in_share", "out_from")}
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -272,6 +285,60 @@ def pose(spec: dict, element: str, u: float, owner_radius: float = 1.0, course=(
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# The shell: plates on the icosahedron's twenty face axes, one beat for all (GrizzlyBombVisual mirrors this)
+# --------------------------------------------------------------------------------------------------------------------
+
+def shell_axes() -> np.ndarray:
+    """The twenty face directions of the icosahedron (the dodecahedron's vertices), in GrizzlyBombVisual.ShellAxes'
+    order: the eight cube corners, then the twelve (0, +-1/phi, +-phi) rotations."""
+    phi = (1 + 5 ** 0.5) / 2
+    axes = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    for a in (-1 / phi, 1 / phi):
+        for b in (-phi, phi):
+            axes += [(0, a, b), (a, b, 0), (b, 0, a)]
+    v = np.array(axes, dtype=np.float64)
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+
+def shell_state(spec: dict, u: float, collapsing: bool) -> tuple:
+    """(radius, plate size), both in owner radii, at beat share u in [0, 1]. GrizzlyBombVisual.ShellState, line for line.
+    Flying: a ping born just outside the spikes races out (ease-out) and its plates shrink away. Armed: a collapse from
+    wide onto the bomb (ease-in), the plates growing as they close and shrinking away just before it does."""
+    u = min(1.0, max(0.0, u))
+    b = spec["shell"]["beats"]
+    if collapsing:
+        a = b["armed"]
+        radius = a["from_radius"] + (a["to_radius"] - a["from_radius"]) * u * u
+        size = smoothstep(0.0, a["in_share"], u) * (1 - smoothstep(a["out_from"], 1.0, u)) * (0.5 + 0.5 * u)
+    else:
+        f = b["flight"]
+        radius = f["born_radius"] + (f["ping_radius"] - f["born_radius"]) * (1 - (1 - u) ** 2)
+        size = smoothstep(0.0, f["in_share"], u) * (1 - u) ** 2
+    return radius, size
+
+
+def _look_rotation(fwd: np.ndarray) -> np.ndarray:
+    up = np.array([0.0, 1.0, 0.0]) if abs(fwd[1]) < 0.95 else np.array([1.0, 0.0, 0.0])
+    right = np.cross(up, fwd)
+    right /= np.linalg.norm(right)
+    return np.column_stack([right, np.cross(fwd, right), fwd])
+
+
+def pose_shell(spec: dict, u: float, collapsing: bool = False, owner_radius: float = 1.0, centre=(0.0, 0.0, 0.0)) -> list:
+    """The shell at beat share u: a list of (triangle soup in world units, 1.0), one per plate (none when the plates
+    have shrunk to nothing)."""
+    radius, size = shell_state(spec, u, collapsing)
+    if size <= 0:
+        return []
+    shape = shard_shapes(spec, next(iter(spec["shards"]["shape_by_element"])))[0]
+    mesh = shard_mesh(spec, shape)
+    out = []
+    for axis in shell_axes():
+        soup = (mesh * size) @ _look_rotation(axis).T + axis * radius
+        out.append((soup * owner_radius + np.asarray(centre), 1.0))
+    return out
+
+
 # Geometry: the swept volume (a trail drawn as a volume; VolumeTrailGeometry.cs line for line)
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -491,7 +558,7 @@ def describe(spec: dict) -> str:
              f"  owner: {spec['owner']['what']} (every size a share of the {spec['owner']['size']})",
              f"  primitive: {spec['primitive']}, rules {', '.join(str(r) for r in spec['rules'])}",
              f"  life {spec['motion']['life_seconds']} s against a payoff of {spec['payoff_seconds']} s"]
-    if spec["primitive"] == "shard_burst":
+    if spec["primitive"] in ("shard_burst", "shard_shell"):
         for el in spec["shards"]["shape_by_element"]:
             shapes = shard_shapes(spec, el)
             tris = sum(len(shard_mesh(spec, s)) for s in shapes)

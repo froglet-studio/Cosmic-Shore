@@ -128,7 +128,7 @@ def run(spec: dict, check_meshes: bool = True) -> list:
          f"primitive {prim}" + (" (the ring IS the object)" if spec.get("ring_is_object") else ""))
     if prim == "swept_volume":
         return run_swept(spec, out, gate, check_meshes)
-    if prim != "shard_burst":
+    if prim not in ("shard_burst", "shard_shell"):
         gate("builder", "-", False, f"no builder for {prim} yet")
         return out
 
@@ -150,14 +150,17 @@ def run(spec: dict, check_meshes: bool = True) -> list:
         gate(f"{shape}: reads at the chase camera", 9, px >= FEATURE_PX_MIN,
              f"thinnest {thinnest:.2f} u on the smallest owner = {px:.1f} px at {spec['distances']['chase']} u")
 
-    for el in elements:
-        vol = burst_volume(spec, el)
-        gate(f"{el}: the burst stands out of its plane", 1, vol >= VOLUME_MIN,
-             f"thinnest/longest at mid-life {vol:.2f} (floor {VOLUME_MIN})")
-        tris = sum(len(E.shard_mesh(spec, s)) for s in E.shard_shapes(spec, el))
-        b = spec["budget"]
-        gate(f"{el}: phone budget", 10, tris <= b["triangles"] and len(E.shard_shapes(spec, el)) <= b["renderers"],
-             f"{tris} triangles (budget {b['triangles']}), {len(E.shard_shapes(spec, el))} pieces (budget {b['renderers']})")
+    if prim == "shard_shell":
+        _shell_gates(spec, gate)
+    else:
+        for el in elements:
+            vol = burst_volume(spec, el)
+            gate(f"{el}: the burst stands out of its plane", 1, vol >= VOLUME_MIN,
+                 f"thinnest/longest at mid-life {vol:.2f} (floor {VOLUME_MIN})")
+            tris = sum(len(E.shard_mesh(spec, s)) for s in E.shard_shapes(spec, el))
+            b = spec["budget"]
+            gate(f"{el}: phone budget", 10, tris <= b["triangles"] and len(E.shard_shapes(spec, el)) <= b["renderers"],
+                 f"{tris} triangles (budget {b['triangles']}), {len(E.shard_shapes(spec, el))} pieces (budget {b['renderers']})")
 
     gate("one material", 10, spec["budget"].get("materials", 1) == 1, f"{spec['budget'].get('materials')} material(s)")
 
@@ -171,15 +174,24 @@ def run(spec: dict, check_meshes: bool = True) -> list:
     m = spec["motion"]
     life, payoff = m["life_seconds"], spec["payoff_seconds"]
     gate("never outlasts its payoff", 13, life <= payoff, f"life {life} s, payoff {payoff} s")
-    rows = E.layout(spec)
-    s0 = max(E.shard_state(spec, r, 0.0)[2] for r in rows)
-    o1 = max(E.shard_state(spec, r, 1.0)[3] for r in rows)
-    gate("nothing pops", 13, m["in"] in E.EASES_IN and m["out"] in E.EASES_OUT and s0 == 0 and o1 == 0,
-         f"in '{m['in']}' (scale at birth {s0:.2f}), out '{m['out']}' (opacity at death {o1:.2f})")
-    delays = sorted(r["delay"] for r in rows)
-    gate("motion is a shape: strung out, not streaked", 6,
-         delays[-1] - delays[0] > 0 and not any(k in m for k in ("streak", "trail", "ribbon")),
-         f"departures spread over {delays[-1] - delays[0]:.2f} of the life; no streak geometry")
+    if prim == "shard_shell":
+        ends = [E.shell_state(spec, u, c)[1] for c in (False, True) for u in (0.0, 1.0)]
+        gate("nothing pops", 13, m["in"] in E.EASES_IN and m["out"] in E.EASES_OUT and max(ends) == 0,
+             f"in '{m['in']}', out '{m['out']}'; plate size at each beat's birth and end {max(ends):.2f}")
+        travel = [abs(E.shell_state(spec, 0.9, c)[0] - E.shell_state(spec, 0.1, c)[0]) for c in (False, True)]
+        gate("motion is a shape: the same plates displaced, not streaked", 6,
+             min(travel) > 0 and not any(k in m for k in ("streak", "trail", "ribbon")),
+             f"the shell's radius moves {min(travel):.2f}-{max(travel):.2f} owner radii over a beat; no streak geometry")
+    else:
+        rows = E.layout(spec)
+        s0 = max(E.shard_state(spec, r, 0.0)[2] for r in rows)
+        o1 = max(E.shard_state(spec, r, 1.0)[3] for r in rows)
+        gate("nothing pops", 13, m["in"] in E.EASES_IN and m["out"] in E.EASES_OUT and s0 == 0 and o1 == 0,
+             f"in '{m['in']}' (scale at birth {s0:.2f}), out '{m['out']}' (opacity at death {o1:.2f})")
+        delays = sorted(r["delay"] for r in rows)
+        gate("motion is a shape: strung out, not streaked", 6,
+             delays[-1] - delays[0] > 0 and not any(k in m for k in ("streak", "trail", "ribbon")),
+             f"departures spread over {delays[-1] - delays[0]:.2f} of the life; no streak geometry")
 
     keys = set(_all_keys(spec))
     gate("no colour keyed by element", 7, not keys & set(ELEMENT_COLOUR_KEYS),
@@ -196,6 +208,25 @@ def run(spec: dict, check_meshes: bool = True) -> list:
         drift = E.check(spec)
         gate("written meshes match the spec", "-", not drift, "; ".join(drift) or "every mesh current")
     return out
+
+
+def _shell_gates(spec: dict, gate) -> None:
+    """The shell's own: it stands out of every plane, it never swallows the owner, and it fits the phone."""
+    shell = E.pose_shell(spec, 0.5)
+    pts = np.concatenate([s.reshape(-1, 3) for s, _ in shell])
+    centred = pts - pts.mean(axis=0)
+    _, _, vt = np.linalg.svd(centred, full_matrices=False)
+    ext = np.ptp(centred @ vt.T, axis=0)
+    vol = float(ext.min() / max(ext.max(), 1e-9))
+    gate("the shell stands out of its plane", 1, vol >= VOLUME_MIN, f"thinnest/longest at mid-beat {vol:.2f} (floor {VOLUME_MIN})")
+    nearest = min(E.shell_state(spec, u / 50, c)[0] - E.shard_mesh(spec, "triangle").reshape(-1, 3)[:, :2].max()
+                  * E.shell_state(spec, u / 50, c)[1] for c in (False, True) for u in range(51))
+    gate("the shell clears the body", 3, nearest > 1.0,
+         f"the shell's nearest plate edge is {nearest:.2f} owner radii from the centre (the body is 1)")
+    tris = len(E.shard_mesh(spec, E.shard_shapes(spec, next(iter(spec["shards"]["shape_by_element"])))[0])) * len(E.shell_axes())
+    b = spec["budget"]
+    gate("phone budget", 10, tris <= b["triangles"] and b["renderers"] >= 1,
+         f"{tris} triangles in one mesh (budget {b['triangles']}), {b['renderers']} renderer")
 
 
 def run_swept(spec: dict, out: list, gate, check_meshes: bool) -> list:
@@ -325,6 +356,18 @@ def self_test() -> int:
     expect("a hairline", lambda s: s["owner"].update(radius_units=[0.05, 6.0]), "reads at the chase")
     expect("streaks", lambda s: s["motion"].update(streak=True), "motion is a shape")
 
+    shell = E.load_spec("grizzly_bomb_shell")
+
+    def expect_shell(label, mutate, gate_word):
+        sh = copy.deepcopy(shell)
+        mutate(sh)
+        if not _failed(sh, gate_word):
+            problems.append(f"{label}: expected '{gate_word}' to fail")
+    expect_shell("a shell that pops in", lambda sh: sh["shell"]["beats"]["flight"].update(in_share=0.0), "nothing pops")
+    expect_shell("a shell inside the bomb", lambda sh: sh["shell"]["beats"]["armed"].update(to_radius=0.6), "clears the body")
+    if not all(r[2] for r in run(shell, check_meshes=False)):
+        problems.append("the bomb shell spec fails its own gates")
+
     # a smooth, washed surface: a finely tessellated sphere has many directions but no crease contrast
     sphere = _sphere(24)
     m = piece_metrics(sphere)
@@ -356,7 +399,7 @@ def self_test() -> int:
 
     for p in problems:
         print("SELF-TEST FAIL:", p)
-    print("verify.py --self-test:", "FAIL" if problems else "ok (18 negative controls)")
+    print("verify.py --self-test:", "FAIL" if problems else "ok (20 negative controls)")
     return 1 if problems else 0
 
 
