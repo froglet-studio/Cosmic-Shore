@@ -4,8 +4,10 @@
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
+  python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
 
-Contract: Docs/LoopAtlas/VIEWS.md.
+Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
+Docs/LoopAtlas/CONTRIBUTING.md.
 """
 from __future__ import annotations
 
@@ -512,13 +514,32 @@ def self_test() -> int:
         print("  FAIL the committed workbenches.yaml: " + str(e))
         ok = False
     ok &= clean
+    from froglet_atlas import glossary as gl
+    bad = {"groups": [{"id": "g", "name": "G"}], "terms": [
+        {"id": "a", "term": "A", "group": "g", "is": "x", "see": ["ghost"]},
+        {"id": "b", "term": "a", "group": "nope", "is": "y", "avoid": [["only one"]]}]}
+    errs = gl.validate(bad)
+    expect(errs, "not a term id", "glossary refuses a see to no term")
+    expect(errs, "is the term of both", "glossary refuses one word for two terms")
+    expect(errs, "is not in groups", "glossary refuses an unknown group")
+    expect(errs, "avoid entries", "glossary refuses a malformed avoid")
+    w = "Now" + " layer"  # split so the lint does not flag its own test
+    rx = gl.avoid_rules({"terms": [{"avoid": [[w, "Current layer"]]}]})[0][0]
+    hit = bool(rx.search(f"on the {w}")) and not rx.search(w.replace(" ", "")) and not rx.search(w + "s-x")
+    print(("  ok   " if hit else "  FAIL ") + "glossary lint matches the phrase as whole words only")
+    ok &= hit
+    real = gl.validate(gl.load())
+    print(("  ok   " if not real else "  FAIL ") + "the committed glossary is valid")
+    ok &= not real
     return 0 if ok else 1
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build", "check", "list", "self-test"])
+    ap.add_argument("cmd", choices=["build", "check", "list", "self-test", "terms"])
+    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
+    ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
@@ -526,6 +547,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "self-test":
         return self_test()
+    if a.cmd == "terms":
+        from froglet_atlas import glossary
+        return glossary.run(write=a.write, strict=a.strict)
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
@@ -545,7 +569,8 @@ def main(argv=None) -> int:
           f"{sum(len(v.lenses) for v in views)} lenses, {unresolved} relation targets outside every view "
           f"({time.time() - t0:.1f}s)")
     if a.cmd == "check":
-        return 0
+        from froglet_atlas import glossary
+        return glossary.run()
     if a.cmd == "list":
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")

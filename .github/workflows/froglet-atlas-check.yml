@@ -11,7 +11,12 @@ on:
       - "Docs/LoopAtlas/VIEWS.md"
       - "Docs/LoopAtlas/views.schema.json"
       - "Docs/LoopAtlas/views-in/**"
-      - "Docs/LoopAtlas/page/froglet.template.html"
+      - "Docs/LoopAtlas/page/*.html"
+      - "Docs/LoopAtlas/glossary.yaml"
+      - "Docs/LoopAtlas/*.md"
+      - "Docs/LoopAtlas/model/vocabulary.yaml"
+      - ".claude/skills/loop-atlas/**"
+      - ".claude/skills/froglet-atlas/**"
       - "Docs/LoopAtlas/model/workbenches.yaml"
       - "Tools/Build/hud_icons.py"
       - "Tools/Build/asset_previews.py"
@@ -25,6 +30,7 @@ on:
       - "Tools/Build/froglet_atlas/**"
       - "Docs/LoopAtlas/VIEWS.md"
       - "Docs/LoopAtlas/views-in/**"
+      - "Docs/LoopAtlas/glossary.yaml"
   workflow_dispatch:
 
 permissions:
@@ -64,7 +70,7 @@ jobs:
         run: python Tools/Build/froglet_atlas self-test
       - name: Lore canon checks (ids, sources, drift from the pilots and FactionCatalog)
         run: python Tools/Build/lore.py self-test && python Tools/Build/lore.py check
-      - name: Every view builds and validates
+      - name: Every view builds and validates (and GLOSSARY.md matches glossary.yaml; phrases to avoid are warnings)
         run: python Tools/Build/froglet_atlas check
       - name: The page's script parses
         run: |
