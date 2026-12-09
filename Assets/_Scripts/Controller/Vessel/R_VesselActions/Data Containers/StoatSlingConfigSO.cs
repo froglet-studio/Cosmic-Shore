@@ -118,8 +118,8 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The reticle at the edge of its range is this far from the nose line, world units: a wide, gentle swing.")]
         [SerializeField, Range(5f, 200f)] float aimSideMax = 60f;
 
-        [Tooltip("The closest to the nose line a hole is ever placed, world units (was loneSide): the tightest turn. A hole on " +
-                 "the nose would catch you head-on, so a reticle nearer than this is pushed out to it.")]
+        [Tooltip("The closest to the nose line an AUTOPILOT places a hole, world units (was loneSide): its tightest turn. " +
+                 "A person's reticle rests ON the nose line since 2026-12-10 (see aimBendFullTilt).")]
         [SerializeField, Range(5f, 150f)] float aimMinSide = 20f;
 
         [Tooltip("Space's reach (orbitReach) also scales the three distances above: more Space, the reticle ranges further.")]
@@ -134,6 +134,12 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Below this the right stick is at rest: the reticle goes back to its rest place.")]
         [SerializeField, Range(0f, 0.6f)] float aimDeadZone = 0.15f;
+
+        [Tooltip("The bend follows the tilt (Yash, 2026-12-10: \"only bend path when the thumbstick is tilted\"). With the " +
+                 "right stick at rest the hole is on the nose line and turns you 0 degrees: you fly through it and are thrown " +
+                 "straight on. The turn grows in proportion to the tilt and reaches the trigger's whole turn at this share of " +
+                 "the stick's range (0.5 = half tilt, 30 u off the nose). 1 = the whole turn only at full tilt.")]
+        [SerializeField, Range(0.05f, 1f)] float aimBendFullTilt = 0.5f;
 
         [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
         [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Camera;
@@ -314,6 +320,7 @@ namespace CosmicShore.ScriptableObjects
         public float AimEaseSeconds => Mathf.Max(0f, aimEaseSeconds);
         public float AimReturnSeconds => Mathf.Max(0f, aimReturnSeconds);
         public float AimDeadZone => Mathf.Clamp(aimDeadZone, 0f, 0.6f);
+        public float AimBendFullTilt => Mathf.Clamp(aimBendFullTilt, 0.05f, 1f);
         public StoatSlingMath.AimFrame AimFrame => aimFrame;
         public float PlacedSqueeze => Mathf.Clamp01(placedSqueeze);
         public bool TouchPlacesOnLift => touchPlacesOnLift;

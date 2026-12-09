@@ -24,8 +24,30 @@ namespace CosmicShore.Tests
             return File.ReadAllText(path).Replace("\r\n", "\n");
         }
 
-        static Vector3 Offset(Vector2 aim, Vector2 side, float reach = 1f) =>
-            StoatSlingMath.AimOffset(aim, side, Vector3.right, Vector3.up, Ahead, SideMax, MinSide, reach);
+        static Vector3 Offset(Vector2 aim, float reach = 1f) =>
+            StoatSlingMath.AimOffset(aim, Vector3.right, Vector3.up, Ahead, SideMax, reach);
+
+        // The shipped swing (StoatSlingConfig.asset): what the reticle's forecast flies by.
+        static StoatSlingMath.SwingRules Rules => new()
+        {
+            CatchDegrees = 90f, MinDegrees = 15f, MaxDegrees = 180f, DegreesPerSecond = 360f,
+            Straighten = 0.9f, FullBalance = 0.5f, PresenceReach = 2f, EaseSeconds = 0.2f, HoldGain = 3f,
+            Rule = StoatSlingMath.SwimRule.BothPull,
+        };
+
+        // The reticle's forecast for ONE hole placed with the right stick at `aim`, flown from the origin along +z.
+        static StoatSlingMath.SwingForecast Forecast(Vector2 aim, float squeeze, float fullTilt = 0.5f)
+        {
+            var offset = Offset(aim);
+            var pull = new StoatSlingMath.SwingPull
+            {
+                Up = true, Reach = 70f, Straight = StoatSlingMath.AimStraight(offset, SideMax, 1f, fullTilt),
+            };
+            var points = new Vector3[400];
+            StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, offset, pull, Vector3.zero,
+                default, squeeze, squeeze, 60f, Rules, 0.02f, 4f, 0.6f, points, out var forecast);
+            return forecast;
+        }
 
         // ------------------------------------------------------------------ the stick's position is the reticle's place
 
@@ -83,33 +105,32 @@ namespace CosmicShore.Tests
         // ------------------------------------------------------------------ where the hole would be laid
 
         [Test]
-        public void AimOffset_AtRestIsTheLastSideAtTheLeast_FullRightIsTheMost()
+        public void AimOffset_AtRestIsOnTheNoseLine_FullRightIsTheMost()
         {
-            var rest = Offset(Vector2.zero, Vector2.right);
-            Assert.AreEqual(new Vector3(MinSide, 0f, Ahead), rest, "at rest: the lone hole's old place, 20 aside, 100 ahead");
-            Assert.AreEqual(new Vector3(-MinSide, 0f, Ahead), Offset(Vector2.zero, Vector2.left), "the side it was last pushed to");
-            Assert.AreEqual(new Vector3(SideMax, 0f, Ahead), Offset(Vector2.right, Vector2.left), "full right");
-            Assert.AreEqual(new Vector3(0f, SideMax, Ahead), Offset(Vector2.up, Vector2.right), "full up: a hole above");
+            // Yash, 2026-12-10: "when Right thumbstick is released or untouched ... the ultimate flight path will go
+            // forward straight". The rest place is on the flight line, whichever way the stick was last pushed.
+            Assert.AreEqual(new Vector3(0f, 0f, Ahead), Offset(Vector2.zero), "at rest: on the nose line, 100 ahead");
+            Assert.AreEqual(new Vector3(SideMax, 0f, Ahead), Offset(Vector2.right), "full right");
+            Assert.AreEqual(new Vector3(0f, SideMax, Ahead), Offset(Vector2.up), "full up: a hole above");
+            Assert.AreEqual(new Vector3(-0.5f * SideMax, 0f, Ahead), Offset(new Vector2(-0.5f, 0f)), "the tilt is the distance");
             // Past the rim is the rim.
-            Assert.AreEqual(Offset(new Vector2(1f, 1f).normalized, Vector2.right), Offset(new Vector2(4f, 4f), Vector2.right));
+            Assert.AreEqual(Offset(new Vector2(1f, 1f).normalized), Offset(new Vector2(4f, 4f)));
         }
 
         [Test]
-        public void AimOffset_IsNeverOnTheNose_ForAnyAim()
+        public void AimOffset_LeavesRestWithoutAJump_AlongTheSticksOwnDirection()
         {
             for (float x = -1f; x <= 1f; x += 0.125f)
             for (float y = -1f; y <= 1f; y += 0.125f)
             {
-                var p = Offset(new Vector2(x, y), Vector2.right);
-                float lateral = new Vector2(p.x, p.y).magnitude;
-                Assert.GreaterOrEqual(lateral, MinSide - 1e-3f, $"aim ({x}, {y}) lays {lateral} from the nose line");
-                Assert.LessOrEqual(lateral, SideMax + 1e-3f);
+                var p = Offset(new Vector2(x, y));
+                Assert.LessOrEqual(new Vector2(p.x, p.y).magnitude, SideMax + 1e-3f);
                 Assert.AreEqual(Ahead, p.z, 1e-4f);
             }
-            // A small push keeps its own direction: it is pushed out along itself, not snapped to the last side.
-            var up = Offset(new Vector2(0f, 0.05f), Vector2.right);
+            // A small push is a small move off the nose line (no push out to a least side any more).
+            var up = Offset(new Vector2(0f, 0.05f));
             Assert.AreEqual(0f, up.x, 1e-4f);
-            Assert.AreEqual(MinSide, up.y, 1e-4f);
+            Assert.AreEqual(0.05f * SideMax, up.y, 1e-4f);
         }
 
         [Test]
@@ -118,14 +139,12 @@ namespace CosmicShore.Tests
             // The camera rolled 30 degrees about the nose: its right and up, in the hull's frame.
             float c = Mathf.Cos(30f * Mathf.Deg2Rad), s = Mathf.Sin(30f * Mathf.Deg2Rad);
             Vector3 camRight = new Vector3(c, s, 0f), camUp = new Vector3(-s, c, 0f);
-            var p = StoatSlingMath.AimOffset(Vector2.up, Vector2.right, camRight, camUp, Ahead, SideMax, MinSide, 1f);
+            var p = StoatSlingMath.AimOffset(Vector2.up, camRight, camUp, Ahead, SideMax, 1f);
             Assert.AreEqual(camUp.x * SideMax, p.x, 1e-4f);
             Assert.AreEqual(camUp.y * SideMax, p.y, 1e-4f);
             Assert.AreEqual(Ahead, p.z, 1e-4f, "the plane's depth is the hull's nose");
-            // At the centre the rest side is read in the same frame.
-            var rest = StoatSlingMath.AimOffset(Vector2.zero, Vector2.right, camRight, camUp, Ahead, SideMax, MinSide, 1f);
-            Assert.AreEqual(camRight.x * MinSide, rest.x, 1e-4f);
-            Assert.AreEqual(camRight.y * MinSide, rest.y, 1e-4f);
+            // Rest is the nose line in any frame.
+            Assert.AreEqual(new Vector3(0f, 0f, Ahead), StoatSlingMath.AimOffset(Vector2.zero, camRight, camUp, Ahead, SideMax, 1f));
         }
 
         [Test]
@@ -133,20 +152,137 @@ namespace CosmicShore.Tests
         {
             foreach (var aim in new[] { Vector2.zero, Vector2.right, new Vector2(-0.5f, 0.5f) })
             {
-                var one = Offset(aim, Vector2.right);
-                var big = Offset(aim, Vector2.right, 1.4f);
+                var one = Offset(aim);
+                var big = Offset(aim, 1.4f);
                 Assert.AreEqual(one.x * 1.4f, big.x, 1e-3f);
                 Assert.AreEqual(one.y * 1.4f, big.y, 1e-3f);
                 Assert.AreEqual(one.z * 1.4f, big.z, 1e-3f);
             }
         }
 
+        // ------------------------------------------------------------------ the bend follows the tilt (Yash, 2026-12-10)
+
         [Test]
-        public void AimSide_KeepsTheLastPush_AndStartsOnTheRight()
+        public void AimStraight_IsOneAtRest_AndFallsWithTheTiltToTheWholeTurn()
         {
-            Assert.AreEqual(Vector2.left, StoatSlingMath.AimSide(new Vector2(-0.4f, 0f), Vector2.right), "the aim's own direction");
-            Assert.AreEqual(Vector2.up, StoatSlingMath.AimSide(Vector2.zero, Vector2.up), "back at the centre: the side it had");
-            Assert.AreEqual(Vector2.right, StoatSlingMath.AimSide(Vector2.zero, Vector2.zero), "before any push: the right");
+            Assert.AreEqual(1f, StoatSlingMath.AimStraight(Offset(Vector2.zero), SideMax, 1f, 0.5f), "at rest: no turn at all");
+            Assert.AreEqual(0.5f, StoatSlingMath.AimStraight(Offset(new Vector2(0.25f, 0f)), SideMax, 1f, 0.5f), 1e-5f, "a quarter tilt: half the turn");
+            Assert.AreEqual(0.5f, StoatSlingMath.AimStraight(Offset(new Vector2(0f, -0.25f)), SideMax, 1f, 0.5f), 1e-5f, "any direction");
+            Assert.AreEqual(0f, StoatSlingMath.AimStraight(Offset(new Vector2(0.5f, 0f)), SideMax, 1f, 0.5f), 1e-5f, "half tilt: the whole turn");
+            Assert.AreEqual(0f, StoatSlingMath.AimStraight(Offset(Vector2.right), SideMax, 1f, 0.5f), "and beyond");
+            Assert.AreEqual(0.5f, StoatSlingMath.AimStraight(Offset(new Vector2(0.5f, 0f)), SideMax, 1f, 1f), 1e-5f, "fullTilt 1: the whole turn only at the rim");
+            // Space scales the plane and the measure together: the same stick is the same share at any reach.
+            Assert.AreEqual(0.5f, StoatSlingMath.AimStraight(Offset(new Vector2(0.25f, 0f), 1.4f), SideMax, 1.4f, 0.5f), 1e-5f);
+        }
+
+        [Test]
+        public void SwingTriggers_CutEachHolesTurnByHowStraightItWasAimed()
+        {
+            var rest = new StoatSlingMath.SwingPull { Up = true, Straight = 1f };
+            var half = new StoatSlingMath.SwingPull { Up = false, Straight = 0.5f };
+            StoatSlingMath.SwingTriggers(ref rest, ref half, 0.5f, 0.5f, 15f, 180f, 0f);
+            Assert.AreEqual(0f, rest.AloneDegrees, "a rest hole turns 0 degrees at any squeeze");
+            Assert.AreEqual(0.5f * 97.5f, half.AloneDegrees, 1e-4f);
+            StoatSlingMath.SwingTriggers(ref rest, ref half, 1f, 1f, 15f, 180f, 0f);
+            Assert.AreEqual(0f, rest.AloneDegrees, "held all the way in, still straight");
+            // A hole with no Straight (every hole before 2026-12-10, and an autopilot's) keeps its whole turn.
+            var old = new StoatSlingMath.SwingPull { Up = true };
+            var none = default(StoatSlingMath.SwingPull);
+            StoatSlingMath.SwingTriggers(ref old, ref none, 0.5f, 0.5f, 15f, 180f, 0f);
+            Assert.AreEqual(97.5f, old.AloneDegrees, 1e-4f);
+        }
+
+        [Test]
+        public void AtRest_TheHoleCatchesYouAndThrowsYouStraightOn_WhateverTheSqueeze()
+        {
+            foreach (float squeeze in new[] { 0f, 0.5f, 1f })
+            {
+                var f = Forecast(Vector2.zero, squeeze);
+                Assert.GreaterOrEqual(f.CatchIndex, 0, "the hole on the flight line catches the hull as it flies through");
+                Assert.GreaterOrEqual(f.ReleaseIndex, 0, "and lets go: there is an exit arrow to draw");
+                Assert.Less(Vector3.Angle(Vector3.forward, f.ReleaseForward), 0.01f, $"squeeze {squeeze}: the exit is the heading it came in on");
+                Assert.Less(Mathf.Abs(f.ReleasePosition.x) + Mathf.Abs(f.ReleasePosition.y), 0.01f, "it never leaves the flight line");
+                Assert.AreEqual(Ahead, f.ReleasePosition.z, 60f * 0.02f * 2f, "thrown as it passes the hole");
+            }
+        }
+
+        [Test]
+        public void Tilted_ThePathBendsTowardTheTiltedSide_InProportionToTheTilt()
+        {
+            float last = 0f;
+            foreach (float tilt in new[] { 0.1f, 0.25f, 0.4f, 0.5f })
+            {
+                var right = Forecast(new Vector2(tilt, 0f), 0.5f);
+                Assert.GreaterOrEqual(right.ReleaseIndex, 0, $"tilt {tilt}");
+                float turn = Vector3.Angle(Vector3.forward, right.ReleaseForward);
+                Assert.Greater(right.ReleaseForward.x, 0f, $"tilt {tilt} right: the exit bends right");
+                Assert.Greater(turn, last, "more tilt, more bend");
+                Assert.AreEqual(97.5f * Mathf.Clamp01(tilt / 0.5f), turn, 12f, $"tilt {tilt}: its share of the tap's 97.5 degrees");
+                last = turn;
+                // The same tilt the other way, and upward, is the mirror.
+                var left = Forecast(new Vector2(-tilt, 0f), 0.5f);
+                Assert.AreEqual(-right.ReleaseForward.x, left.ReleaseForward.x, 1e-3f);
+                Assert.Greater(Forecast(new Vector2(0f, tilt), 0.5f).ReleaseForward.y, 0f, "tilt up: the exit bends up");
+            }
+            // Past the full-bend tilt the turn is the trigger's, as before: the hole only moves further out.
+            Assert.AreEqual(Vector3.Angle(Vector3.forward, Forecast(new Vector2(0.5f, 0f), 0.5f).ReleaseForward),
+                Vector3.Angle(Vector3.forward, Forecast(Vector2.right, 0.5f).ReleaseForward), 12f);
+        }
+
+        [Test]
+        public void TheReticle_MovesSmoothly_NoJumpAcrossTheNose_AndIsBuiltAfterTheHullHasMoved()
+        {
+            // Yash, 2026-12-10: the reticle was "very jaggery". Cause 1: the least-side push. Inside a third of the stick's
+            // range the hole could only sit on a 20 u ring round the nose line, so a thumb crossing the centre (or the stick
+            // bouncing as it was let go) threw the hole 40 u across the nose in one frame. Now the hole's place is
+            // continuous in the stick: a small move of the thumb is a small move of the hole, everywhere on the disc.
+            const float step = 0.01f;
+            for (float x = -1f; x <= 1f; x += step)
+            {
+                var here = Offset(new Vector2(x, 0.003f));
+                var next = Offset(new Vector2(x + step, -0.003f));
+                Assert.LessOrEqual(Vector3.Distance(here, next), SideMax * (step + 0.006f) + 1e-3f, $"a jump at stick x {x}");
+            }
+            // ...and through the dead zone's edge, from the raw stick: no jump as the thumb leaves or comes back to rest.
+            for (float x = 0f; x <= 0.4f; x += 0.002f)
+            {
+                var here = Offset(StoatSlingMath.AimTarget(new Vector2(x, 0f), 0.15f));
+                var next = Offset(StoatSlingMath.AimTarget(new Vector2(x + 0.002f, 0f), 0.15f));
+                Assert.LessOrEqual(Vector3.Distance(here, next), 0.2f, $"a jump at raw stick {x}");
+            }
+            // Cause 2: built in Update, in no set order with the input reader and the hull's transformer, the world-space
+            // reticle could be a frame behind the hull. It is built in LateUpdate.
+            string exec = Read(Exec);
+            int late = exec.IndexOf("void LateUpdate()", System.StringComparison.Ordinal);
+            Assert.Greater(late, 0, "the executor has a LateUpdate");
+            int update = exec.IndexOf("void Update()", System.StringComparison.Ordinal);
+            string updateBody = exec.Substring(update, late - update);
+            StringAssert.DoesNotContain("StepAim(", updateBody, "the aim is read after the frame's input, not in Update");
+            StringAssert.DoesNotContain("TickReticle();", updateBody, "the reticle is built after the hull has moved, not in Update");
+            string lateBody = exec.Substring(late, 400);
+            StringAssert.Contains("StepAim(_status.InputStatus, _status.AutoPilotEnabled);", lateBody);
+            StringAssert.Contains("TickReticle();", lateBody);
+        }
+
+        [Test]
+        public void ARestHole_IsOnNoSide_SoItNeverMakesThePair()
+        {
+            var rest = Offset(Vector2.zero);
+            Assert.IsFalse(StoatSlingMath.OppositeSides(rest, Offset(Vector2.right)));
+            Assert.IsFalse(StoatSlingMath.OppositeSides(Offset(Vector2.left), rest));
+            Assert.IsTrue(StoatSlingMath.OppositeSides(Offset(Vector2.left), Offset(Vector2.right)), "the pair is still two tilts across the nose");
+        }
+
+        [Test]
+        public void TheExecutor_RestsOnTheNoseLine_AndGivesEachHoleItsStraightShare()
+        {
+            string exec = Read(Exec);
+            StringAssert.DoesNotContain("_aimSide", exec, "the rest place no longer remembers a side");
+            StringAssert.Contains("_aimLocal = StoatSlingMath.AimOffset(_aim, right, up, config.AimAhead, config.AimSideMax, config.AimReach(_status));", exec);
+            StringAssert.Contains("Straight = _status.AutoPilotEnabled ? 0f : AimStraight()", exec, "a person's hole bends by the tilt; an AI's keeps its trained turn");
+            StringAssert.Contains("StoatSlingMath.AimStraight(_aimLocal, config.AimSideMax, config.AimReach(_status), config.AimBendFullTilt)", exec,
+                "read from the published offset, so every peer agrees");
+            StringAssert.Contains("  aimBendFullTilt: 0.5\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
         }
 
         // ------------------------------------------------------------------ every peer lays the same hole
@@ -158,7 +294,7 @@ namespace CosmicShore.Tests
             float h = Mathf.Sqrt(0.5f);
             var rot = new Quaternion(0f, h, 0f, h);
             var pos = new Vector3(10f, 20f, 30f);
-            var offset = Offset(new Vector2(0.5f, 0.25f), Vector2.right);
+            var offset = Offset(new Vector2(0.5f, 0.25f));
             var world = StoatSlingMath.AimWorld(pos, rot, offset);
             // Hull right (+x local) is world -z, hull forward (+z local) is world +x.
             Assert.AreEqual(pos.x + offset.z, world.x, 1e-3f);

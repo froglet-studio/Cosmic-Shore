@@ -1039,10 +1039,10 @@ namespace CosmicShore.Tests
         public void PlacedHole_ShipsYashsNumbers_AndTheExecutorUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, never closer to the nose than 20 (the
-            // lone hole's old place), the stick's position its place; the spawn rate is still Charge's.
+            // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, at rest on the nose line (aimMinSide 20
+            // is the autopilot's least now), the stick's position its place; the spawn rate is still Charge's.
             foreach (var row in new[] { "aimAhead: 100\n", "aimSideMax: 60\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
-                         "aimEaseSeconds: 0.08\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.15\n", "aimFrame: 0\n", "placedSqueeze: 0.5\n", "touchPlacesOnLift: 1\n",
+                         "aimEaseSeconds: 0.08\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.15\n", "aimBendFullTilt: 0.5\n", "aimFrame: 0\n", "placedSqueeze: 0.5\n", "touchPlacesOnLift: 1\n",
                          "aiAimSharpDegrees: 0\n",
                          "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
                 StringAssert.Contains("  " + row, text);

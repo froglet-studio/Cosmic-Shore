@@ -148,11 +148,10 @@ namespace CosmicShore.Gameplay
         // A hole still to come: up and not flown past. The press warp and the autopilot's next press read it.
         bool AnyHoleAhead => (_swing[0].Up && !_swing[0].Passed) || (_swing[1].Up && !_swing[1].Passed);
 
-        // The aim (Yash, 2026-12-09): the reticle's place on the aim plane (the unit disc), the side it was last pushed to,
-        // and the hole's place in the hull's frame if the trigger were pressed now. The owner works it out (a person from
+        // The aim (Yash, 2026-12-09): the reticle's place on the aim plane (the unit disc; the centre, on the nose line, at
+        // rest) and the hole's place in the hull's frame if the trigger were pressed now. The owner works it out (a person from
         // the right stick, an autopilot from its target) and publishes it; every other peer reads it off the wire.
         Vector2 _aim;
-        Vector2 _aimSide = Vector2.right;
         Vector3 _aimLocal;
         bool _placesOnLift;
         Vector4 _aimSent;
@@ -213,7 +212,6 @@ namespace CosmicShore.Gameplay
             _hold = default;
             _lastLaunchAt = float.NegativeInfinity;
             _aim = Vector2.zero;
-            _aimSide = Vector2.right;
             _aimSent = default;
             _aimLocal = RestAim();
             _status.AimsWithRightStick = true;   // desktop: the mouse aims, WASD flies (InputController reads it)
@@ -348,7 +346,10 @@ namespace CosmicShore.Gameplay
         /// <see cref="StoatSlingConfigSO.SwimRule"/>;</item>
         /// <item>the PAIR (Yash, 2026-12-10: the straight warp, no new button): another hole is up, not yet swinging you,
         /// and this one is on the other side of the nose: you shoot straight between them;</item>
-        /// <item>otherwise a LONE hole: you curl round it and come out turned.</item>
+        /// <item>otherwise a LONE hole: you curl round it and come out turned - by as much of the trigger's turn as the
+        /// right stick was tilted (<see cref="StoatSlingMath.AimStraight"/>; Yash, 2026-12-10). Placed with the stick at
+        /// rest it is on the nose line and turns you 0 degrees: it catches you as you fly through and throws you straight
+        /// on, the forward slingshot.</item>
         /// </list>
         /// A new hole waits <see cref="StoatSlingConfigSO.LayCooldownSeconds"/> after the last (the spawn rate, Charge). Two
         /// can be up; a third replaces the older. Held still, owned by this hull, so it pulls no vessel.
@@ -406,7 +407,8 @@ namespace CosmicShore.Gameplay
                 CapturedAtLay = hole.CapturedCount,
                 Lone = !pair && !stroke,
                 Pair = pair,
-                Pull = new StoatSlingMath.SwingPull { Stroke = stroke },
+                // An autopilot's hole keeps its whole turn (it is let go when it faces its target, StepPull).
+                Pull = new StoatSlingMath.SwingPull { Stroke = stroke, Straight = _status.AutoPilotEnabled ? 0f : AimStraight() },
                 RivalSeen = FeedCount(hole),
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
@@ -757,7 +759,6 @@ namespace CosmicShore.Gameplay
             bool analog = input != null && input.ActiveInputDevice == InputDeviceType.Gamepad;
             bool autopilot = _status.AutoPilotEnabled;
             Track(input != null ? input.RightTriggerAnalog : 0f, analog, autopilot);
-            StepAim(input, autopilot);
             // The last throw's momentum fades - except through a chained swing (Time 5), which keeps it until it throws.
             if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
@@ -765,12 +766,25 @@ namespace CosmicShore.Gameplay
             StepFeed();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
             StepTurnTail(Time.deltaTime);
-            TickReticle();
 
             ResolveSiblings();
             // The Lookout's view has its own autopilot at the stick, which presses nothing (StoatOmniHunt): no hole is placed.
             if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit) &&
                 !StoatOmniHunt.ViewUpFor(_status)) AutopilotSwing();
+        }
+
+        /// <summary>
+        /// The aim and the reticle, once everything has moved this frame (Yash, 2026-12-10: the reticle was "very
+        /// jaggery"). The reticle is one world-space mesh built from the hull's pose and the stick; this script, the input
+        /// reader and the hull's transformer all run in Update in no set order, so built there it could be drawn a frame
+        /// behind the hull it hangs in front of (and a frame behind the thumb): 100 u ahead, any turn showed as a shake.
+        /// LateUpdate reads this frame's stick, this frame's hull and this frame's swing.
+        /// </summary>
+        void LateUpdate()
+        {
+            if (config == null || _status == null) return;
+            StepAim(_status.InputStatus, _status.AutoPilotEnabled);
+            TickReticle();
         }
 
         /// <summary>
@@ -831,13 +845,19 @@ namespace CosmicShore.Gameplay
 
         // ------------------------------------------------------------------ the aim (Yash, 2026-12-09)
 
-        /// <summary>The aim before any push: the right side, <see cref="StoatSlingConfigSO.AimMinSide"/> off the nose.</summary>
-        Vector3 RestAim() => config == null ? Vector3.zero : StoatSlingMath.AimOffset(Vector2.zero, Vector2.right, Vector3.right,
-            Vector3.up, config.AimAhead, config.AimSideMax, config.AimMinSide, config.AimReach(_status));
+        /// <summary>The aim at rest (Yash, 2026-12-10): on the nose line, <see cref="StoatSlingConfigSO.AimAhead"/> ahead.
+        /// A hole placed there throws you straight on.</summary>
+        Vector3 RestAim() => config == null ? Vector3.zero : StoatSlingMath.AimOffset(Vector2.zero, Vector3.right, Vector3.up,
+            config.AimAhead, config.AimSideMax, config.AimReach(_status));
+
+        /// <summary>How straight a hole placed at the aim now would throw the hull, 0..1: 1 with the right stick at rest,
+        /// 0 from <see cref="StoatSlingConfigSO.AimBendFullTilt"/> of its range out. Read from the published offset, so
+        /// every peer agrees.</summary>
+        float AimStraight() => StoatSlingMath.AimStraight(_aimLocal, config.AimSideMax, config.AimReach(_status), config.AimBendFullTilt);
 
         /// <summary>
         /// One frame of the aim. The right stick's POSITION is the reticle's place, in the camera's frame, for the person
-        /// flying this hull here; let go and it eases back to rest
+        /// flying this hull here; let go and it eases back to rest, on the nose line
         /// (<see cref="StoatSlingMath.AimTarget"/>, <see cref="StoatSlingMath.AimEase"/>, <see cref="StoatSlingMath.AimOffset"/>); an autopilot aims in
         /// <see cref="AutopilotSwing"/>. The owner publishes the result (and whether a touch hold places on its lift) on
         /// <see cref="R_VesselActionHandler.NetStoatDipoleSink"/>; every other peer reads it there, so each lays the hole
@@ -864,7 +884,6 @@ namespace CosmicShore.Gameplay
                 // the stick, and the hole belongs where the thumb was.
                 if (!(atRest && _hold.Holding && _hold.OnLift))
                     _aim = StoatSlingMath.AimEase(_aim, target, Time.deltaTime, atRest ? config.AimReturnSeconds : config.AimEaseSeconds);
-                _aimSide = StoatSlingMath.AimSide(target, _aimSide);
                 Vector3 right = Vector3.right, up = Vector3.up;
                 var view = config.AimFrame == StoatSlingMath.AimFrame.Camera ? Camera.main : null;
                 if (view)
@@ -873,8 +892,7 @@ namespace CosmicShore.Gameplay
                     right = toHull * view.transform.right;
                     up = toHull * view.transform.up;
                 }
-                _aimLocal = StoatSlingMath.AimOffset(_aim, _aimSide, right, up, config.AimAhead, config.AimSideMax, config.AimMinSide,
-                    config.AimReach(_status));
+                _aimLocal = StoatSlingMath.AimOffset(_aim, right, up, config.AimAhead, config.AimSideMax, config.AimReach(_status));
                 _placesOnLift = config.TouchPlacesOnLift && input.ActiveInputDevice == InputDeviceType.Touch;
             }
             else if (!autopilot) _placesOnLift = false;
@@ -939,6 +957,7 @@ namespace CosmicShore.Gameplay
                 {
                     Up = true,
                     Reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status)),
+                    Straight = AimStraight(),
                 },
             }
             : new StoatSwingReticle.Hole
