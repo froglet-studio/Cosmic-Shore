@@ -67,6 +67,24 @@ MonoBehaviour:
     - Lays the long trail it chases off her hull.
     - Wears its body down plate by plate.
     - Breaks it when it turns to fight.
+  - Job: job.wreck.mend
+    Seats:
+    - 1
+    - 7
+    - 4
+    Reasons:
+    - Gathers her spilled hold fastest.
+    - Keeps the Dark's hunters off the gatherers.
+    - Clears the Dark's mass off her spilled crystals.
+  - Job: job.wreck.strip
+    Seats:
+    - 6
+    - 4
+    - 7
+    Reasons:
+    - Breaks her plates in one blow.
+    - Wears her shielded plates down.
+    - Silences what comes for the Lamp's carrier.
   voyageAsks:
   - Voyage: voyage.bounty.spear
     Seats:

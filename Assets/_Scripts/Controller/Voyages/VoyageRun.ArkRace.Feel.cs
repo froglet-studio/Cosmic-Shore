@@ -105,6 +105,10 @@ namespace CosmicShore.Gameplay
             _racePulseUntil[ahead] = Time.time + RacePulseSeconds;
             if (ahead == _raceYou) RaceKick(1f);
             if (Lines == null) return;
+            // The rival feed calls every pass another Ark makes (HUD C); yours is the toast's.
+            if (ahead != _raceYou)
+                RaceCall(ahead, TemplateText.Fill(Lines.RaceCallPass, "ark", ArkName(ahead), "other",
+                    behind == _raceYou ? Lines.RaceCallYou : ArkName(behind)), threat: behind == _raceYou);
             string line;
             var mood = ArkwayVoyageHud.Mood.Event;
             if (behind == _raceYou)
@@ -254,8 +258,10 @@ namespace CosmicShore.Gameplay
                     OutLeg = Mathf.Clamp(e.Leg + 1, 1, ArkRaceRoutes.Legs),
                     OutHull = e.Hull,
                 };
-                if (i == _raceYou) AddSquadSeats(board, ark.Crew);
+                // A friend racing for another Ark than the host's reads her crew from the host, as it reads the rivals'.
+                if (i == _raceYou && !RaceSplitSquad) AddSquadSeats(board, ark.Crew);
                 else AddRaceCrewRows(i, ark.Crew);
+                ark.People = _racePeople[i];
                 ark.Crew.Sort((a, b) => b.Crystals.CompareTo(a.Crystals));
                 board.RaceArks.Add(ark);
             }
@@ -277,6 +283,7 @@ namespace CosmicShore.Gameplay
                     Who = r.You ? VoyageScoreboard.RaceSeatKind.You
                         : wingmates.Contains(r.Name) ? VoyageScoreboard.RaceSeatKind.Wingmate : VoyageScoreboard.RaceSeatKind.Friend,
                     Crystals = (seat?.Total ?? r.Crystals) + (seat?.CarriedTotal ?? 0),
+                    Name = wingmates.Contains(r.Name) ? string.Empty : r.Name ?? string.Empty,
                 });
             }
         }

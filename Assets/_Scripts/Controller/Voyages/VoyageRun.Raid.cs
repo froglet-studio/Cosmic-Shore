@@ -492,6 +492,11 @@ namespace CosmicShore.Gameplay
                 FillHeistObjective(job, ref objective);
                 return true;
             }
+            if (IsLamplighter(job))
+            {
+                FillLampObjective(job, ref objective);
+                return true;
+            }
             if (IsLeviathan(job))
             {
                 FillLeviathanObjective(job, ref objective);
@@ -776,6 +781,7 @@ namespace CosmicShore.Gameplay
         void EndRaid()
         {
             HookRaid(false);
+            HookLamp(false);
             _raid.Clear();
             _voyageRaid.Clear();
             _legIndex.Clear();

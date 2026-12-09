@@ -11746,3 +11746,83 @@ leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `aut
 3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
 4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
 and Spectate's greyed state needs a reason word the board does not give.
+## 276. Rev 181 mockups: The Gullbone Cup for three squads - joining a squad, the race and the end, three ways, and how it goes online (2026-12-08, picked: Lobby A, HUD C, End A)
+
+**Asked** (Shombith, 2026-12-08): "For ark race, legendary idea 3 squads can play this ark racing voyage, so 3 squads
+controlling separate arks with multi seat vessel support. For all of these we might need to rework the specific UIs as
+well so show me variations baby". Read as: each of the three Arks (Jade, Ruby, Gold) can be a squad of people, a squad's
+hull can be a crew vessel with a person in every seat (Rev 170 B), and the lobby, the race HUD and the end board change
+for it. The salvage and piracy voyages in the same message are another thread.
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 181 - The Gullbone Cup for three squads". Generator
+`Docs/MenuRedesignB/rounds/r181_ark_race_three_squads.py` (it loads the Rev 157 race kit and the Rev 164 C lobby);
+copies `Docs/MenuRedesignB/board/R181*.dc.html`. Drawn with 7 people (Jade: you on the Orca's helm, Marlo its sniper,
+Tern a Sparrow; Ruby: Sable and Wren in the Goby and Pistol; Gold: Quill a Swordfish, Rook a Tiger Moth), the AI on 8 seats.
+- Compare: the nine boards at 0.29, A B C across, lobby / race / end down.
+- A (recommended): **Docks** lobby, three Ark columns, every seat a chip, press an AI seat to sit in it (interactive);
+  **crew on the standings**, the built HUD with each standings row carrying its crew's faces and rival people named over
+  their hulls; **podium**, the Arks on steps with each crew under hers. Smallest change to the built HUD.
+- B: **race room table** (one row a squad, room code, Open seats Friends / Anyone / AI only, Even them out, host's Start);
+  **squad card** in the race (every seat and what it carries); **ledger** end (banked, plates, hits per seat, three awards).
+- C: **start line** lobby (board an Ark to join); **rival calls** in the race (a feed of what rival people do to you,
+  brackets on them, people per Ark on the strip); **finish line** end (gaps into Gullbone, each crew's line-up).
+- Net: the networking plan. One race room (UGS Relay, up to 12 people, a squad is a party of up to 4); the host is the
+  authority for the three Arks, plates (strike reported by the shooter, checked by the host), crystals (seeded ids,
+  claimed through the host) and the result; route worlds stay parallel as PARTY.md does today; seven named messages; four
+  playable steps (room + Arks, strikes + crystals, crew vessels, open seats + race again); risks (12 vessels + 3 Arks on
+  phones, no host migration, nothing run on two machines).
+- Notes.
+
+**Differs from the build**: the race today seats one squad of people and two AI squads (Invite a friend hidden, a
+friend's Ready not shared). Any option needs the race room and host authority on the Net board, the lobby page, the
+standings rows / squad card / feed in `VoyageRaceHud`, and an end board per seat. `check_mockup.py`: the HUD boards keep
+Rev 157's lime next hoop (Regatta's) and every board exceeds the 60-element noise budget (the world and the seats are
+drawn), as Rev 157 did. Not built, not run in Unity.
+
+**Picked (Shombith, 2026-12-08 23:29):** "keep A and use C's HUD ... for the in game hud and endgame scoreboard can use the A again": Lobby A (Docks), HUD C (rival calls), End A (podium). Step 1 of the networking plan built as a PR into `voyages` (branch claude/project-thread-39pj0b-build; Docs/Voyages/ARK_RACE.md "Three squads, their own Arks").
+## 275. Rev 180 mockups: The Lamplighter at Lastlight - one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock (2026-12-08; A and HUD A picked, built)
+
+**Asked** (Shombith, 2026-12-08): "There is an merchant ark broken down in the unknown region (the dark region where
+kaijus etc thrive) just at the beginning point. There can be two voyages based on the same lore ... One a salvage
+mission ... collect and bank a set to fix the ark, you receive a payment from the merchant ... One a piracy mission ...
+destroy the already broken down ark by destroying its left over prisms and once it breaks all the elemental crystals
+break out and in this line you also get an artifact. So I want this rather to a choice for the user ... in the lore
+section you can decide what do you want to do and the game suggests a crew for that. Piracy mission gets you more pay
+but loses massive morale in the pilots who are not pirates but in the salvage mission pay is less and morale loss is
+also low. ... show me variations baby"
+
+**On the canvas** (Frogma v2, tab Voyages, section "Rev 180", version 1796772061-0e99; copies `Docs/MenuRedesignB/board/R180*`,
+generator `Docs/MenuRedesignB/rounds/r180_lamplighter.py`). The voyage is named **The Lamplighter at Lastlight**: the
+Lamplighter is a Brass Lantern Company Ark (Karenth's own Company), Lastlight a new cell, the last lit one before the
+Dark. The two paths are verbs, **Mend her** (Salvage, offered by Karenth) and **Strip her** (Piracy, Jorin's plan).
+- Compare: the choice itself, A-D side by side, Strip her picked.
+- A, The fork in the briefing (recommended): the built Rev 152 B Voyage page with one new block under the lore, two
+  buttons; the giver portrait, pay, the eight-pilot mood list and the three suggested seats follow the pick. Least new
+  UI. (check_mockup's noise gate flags it at 134 elements: the mood list's ten-segment bars.)
+- B, Two offers: Karenth's contract and Jorin's whisper side by side, the wreck as a banner.
+- C, Ask the crew: a pay-against-heart balance; eight pilot cards answer each pick with morale, the suggested three
+  marked "Sails · <hull>".
+- D, The wreck decides: the wreck fills the screen, LB / RB on her two sides, one tray with the rest.
+- HUD A (HudAMend, HudAStrip): the world keeps the score (the LOCKED 3D rule): four petal sockets on her hold for Mend,
+  her prism count and the Lamp marked over her for Strip; objective box, toasts, the Dark's distance at the right edge.
+- HUD B (HudBMend, HudBStrip): one strip on top where the race strip sits, the Dark as an edge meter.
+- Dock: the end board both ways (a board-only toggle): pay, standing or the Lamp, every pilot's morale, Wyvendo leaving.
+- Notes.
+
+Proposed numbers (all new, nothing built): Mend difficulty 3, pay 600, six of each element (24) banked; Strip difficulty 5,
+pay 1,500, the Lamp (an artifact) and notoriety. Morale: Pirates -1 on Mend, +2 on Strip; Karenth +2 / -5; other
+non-Pirates 0 / +1 on Mend and -2 to -4 on Strip; a pilot at 0 leaves at the dock. Suggested crews: Mend Squirrel
+(Pumper), Tiger Moth (Enhancer), Sparrow (Harraser); Strip Thresher (Nuke), Swordfish (Sapper), Dolphin (Nuke).
+Pay and artifacts have no system yet (hooks). Open: is the pick locked at set sail; does a Strip remove the Lamplighter
+for good; does the Brass Lantern Company refuse work after.
+
+**Differs from the build**: the Voyage page (VoyageBriefChart, Rev 152 B) has no choice; a voyage has one type. The pick
+would make one voyage carry two types and two suggested crews, and the dock board would show morale moves per pilot
+(CrewMorale exists; no per-voyage-path morale yet).
+
+**Picked (Shombith, 2026-12-08 23:22 UTC, on the decision card):** "A: The fork in the briefing". HUD A picked on the card (23:32 UTC). Build: PR into `voyages`.
+
+**Built (2026-12-09, PR into `voyages`, not run in Unity):** spec `Docs/Voyages/LAMPLIGHTER.md`. The fork sits under the
+map in place of the stop buttons (the map stays; the wreck picture of board A is not drawn), the mood list under the rewards.
+HUD A: her hull regrows as a mend banks and breaks as a strip breaks her; the four petal sockets are not built. Givers are
+Merrin Tal (mend) and Cass Morrow (strip), not the mockups' Karenth and Jorin.

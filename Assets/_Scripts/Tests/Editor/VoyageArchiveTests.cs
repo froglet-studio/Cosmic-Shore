@@ -12,7 +12,7 @@ namespace CosmicShore.Tests
     public class VoyageArchiveTests
     {
         [Test]
-        public void ShippedSettings_ArchiveEveryVoyageTypeButTheArkRace()
+        public void ShippedSettings_ArchiveEveryVoyageTypeButTheArkRaceAndTheLamplighter()
         {
             var settings = VoyageToyDefinitionSO.Load();
             Assert.IsNotNull(settings, "No shipped voyage settings.");
@@ -21,9 +21,10 @@ namespace CosmicShore.Tests
             foreach (var info in types)
             {
                 if (info == null) continue;
-                bool race = info.Type == VoyageToyDefinitionSO.RaceJobId;
-                Assert.AreEqual(!race, settings.IsArchived(info.Type),
-                    race ? "The Ark Race is archived." : $"{info.Type} still shows.");
+                // The Lamplighter (Mend her / Strip her) came after the archive as a new voyage, and new types show.
+                bool shown = info.Type == VoyageToyDefinitionSO.RaceJobId || VoyageLamplighter.PathOf(info.Type) != null;
+                Assert.AreEqual(!shown, settings.IsArchived(info.Type),
+                    shown ? $"{info.Type} is archived." : $"{info.Type} still shows.");
             }
         }
 
