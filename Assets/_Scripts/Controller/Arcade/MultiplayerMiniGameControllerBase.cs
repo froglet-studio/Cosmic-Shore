@@ -73,6 +73,8 @@ namespace CosmicShore.Gameplay
 
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
             if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);
+            // The generic rewards a match earns (First win, On a roll; Frogma Rev 186), on every peer.
+            MatchRewardWatcher.Attach(gameObject, gameData);
 
             // Match titles (Docs/Titles/TITLE_CODEX.md): every peer picks each pilot's title at the end and raises
             // MatchTitles.Decided; the server call inside is behind TitleReportGate.
