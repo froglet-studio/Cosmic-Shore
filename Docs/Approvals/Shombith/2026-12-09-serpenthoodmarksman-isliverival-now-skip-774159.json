@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-serpenthoodmarksman-isliverival-now-skip-774159",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-09T07:12:24+00:00",
+  "area": "Serpent Hood",
+  "summary": "SerpentHoodMarksman.IsLiveRival now skips a cloaked pilot (CloakSeedWallActionExecutor.IsCloaked), and the cloak hides the Serpent's tail and every other renderer from observers. Ported from the discarded Serpent Charge branch; closes S99's cloak half and Hood's 'AI sees cloaked pilots' limitation. Unverified in the editor.",
+  "branch": "cece/exciting-thompson-wdi3wm",
+  "commit": "2d13b99eb"
+}

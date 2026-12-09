@@ -54,6 +54,9 @@ namespace CosmicShore.Gameplay
                 var vessel = player.Vessel;
                 if (vessel == null) continue;
 
+                // A cloaked pilot is hidden from everyone, so no arrow may point at them.
+                if (CloakSeedWallActionExecutor.IsCloaked(vessel.VesselStatus)) continue;
+
                 var t = vessel.Transform;
                 if (t == null) continue;
 

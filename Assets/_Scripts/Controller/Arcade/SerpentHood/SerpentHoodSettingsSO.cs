@@ -10,8 +10,8 @@ namespace CosmicShore.Gameplay
     ///
     /// <para><b>Difficulty is the seat's AI level</b> (Easy, Medium, Hard, Legendary - index = level - 1), never the
     /// intensity: intensity is the MAP, difficulty the OPPONENT (<c>AIDifficulty.cs</c>). Every strength is a
-    /// four-rung ladder, the shape Garrett's Serpent Charge marksman uses (SERPENTCHARGE.md on
-    /// <c>cece/vibrant-archimedes-n3xn3x</c>). The skill ladders are monotone toward harder (the generator asserts
+    /// four-rung ladder, the shape Garrett's Serpent Charge marksman used (a mode discarded 2026-12-09 in
+    /// Hood's favour). The skill ladders are monotone toward harder (the generator asserts
     /// it, and that Legendary's aim error is inside the rifle's 1.5 deg cone while Easy's is outside it). The three
     /// STYLE ladders (preferred range, keep-away, hold) are monotone from Easy to Hard - the patient sniper - and
     /// Legendary breaks the pattern on purpose: it plays aggressively (closer, bolder, never parked for long).</para>

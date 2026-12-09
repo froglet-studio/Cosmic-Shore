@@ -179,8 +179,8 @@ namespace CosmicShore.Tests
             // in flight on another branch).
             // 63 -> 64 on 2026-10-25: Tandava (69), the co-op swarm hunt - authored as 62 on its branch, renumbered at
             // the merge (the seventh collision).
-            // 64 -> 65 on 2026-10-26: TandavaSevering (70), Voyage 2 - Tandava's fork with the severing work. When
-            // SerpentCharge (67) lands this becomes 66.
+            // 64 -> 65 on 2026-10-26: TandavaSevering (70), Voyage 2 - Tandava's fork with the severing work.
+            // (SerpentCharge, 67, never landed: discarded 2026-12-09, 67 retired and never reused.)
             // 65 -> 66 on 2026-10-27: BurrowRun (71), the Meerkat's time race (67 is still SerpentCharge's, in flight).
             // 66 -> 69 on 2026-10-27: ScarabRally (72), SerpentTime (73), BrittleStarTime (74) - Time races for
             // three hulls that had none (merged with BurrowRun from Ys-bleeding-edge).

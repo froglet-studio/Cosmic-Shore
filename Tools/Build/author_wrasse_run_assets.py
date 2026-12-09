@@ -2,7 +2,7 @@
 """
 Authors every serialized asset the Wrasse Run game mode needs; the mode id is READ from GameModes.cs
 rather than hardcoded (parallel branches have collided on "the next free id" six times; 67 is
-SerpentCharge's on an in-flight branch, so Wrasse Run took 68).
+SerpentCharge's on an in-flight branch, so Wrasse Run took 68; that mode was discarded 2026-12-09 and 67 is retired).
 
 Built on arcade_mode_lib: deterministic guids (md5("CosmicShore/<stable name>")), the whole result
 validated in memory before a byte is written, and --check diffs every file.

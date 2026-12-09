@@ -1048,6 +1048,9 @@ namespace CosmicShore.Gameplay
                 var candidate = player.Vessel.Transform;
                 if (candidate == null) continue; // destroyed vessel transform (Unity null)
 
+                // Nobody can see a cloaked pilot, so nobody's autopilot may pick one.
+                if (CloakSeedWallActionExecutor.IsCloaked(player.Vessel.VesselStatus)) continue;
+
                 var sqDist = Vector3.SqrMagnitude(candidate.position - transform.position);
                 if (sqDist < closestSqDist)
                 {
@@ -1294,7 +1297,17 @@ namespace CosmicShore.Gameplay
             // _targetVesselTransform is null (no opponent / destroyed) we keep the fallback target
             // the coroutine set (cell centre).
             if (seekPlayers && _targetVesselTransform != null)
-                _targetPosition = rivalRunOvershoot > 0f ? RivalRunPoint() : _targetVesselTransform.position;
+            {
+                // A pilot who CLOAKS is lost: drop the lock and hold the last place they were seen; the
+                // re-scan (playerReacquireInterval) picks someone visible.
+                if (CloakSeedWallActionExecutor.IsCloaked(_targetVesselStatus))
+                {
+                    _targetVesselTransform = null;
+                    _targetVesselStatus = null;
+                }
+                else
+                    _targetPosition = rivalRunOvershoot > 0f ? RivalRunPoint() : _targetVesselTransform.position;
+            }
 
             // External steering hook (e.g. Astro League ball striking) overrides all other
             // targeting when set - checked last so it always wins.

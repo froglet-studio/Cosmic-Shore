@@ -325,8 +325,9 @@ namespace CosmicShore.Data
         // WrasseRun (68): the Wrasse and Grouper's circuit race - Thresher Time's shape (a lapped gate
         // circuit on the shared HeadlongCircuit solver) where a ring counts only when the WRASSE (the
         // navigator's kite) threads it: the Grouper flies the plane through the next ring, the kite swings
-        // through its mouth, and Time loops save the boosts that reach the next one. 67 is SerpentCharge's
-        // on an in-flight branch. See _Scripts/Controller/Arcade/WRASSERUN.md.
+        // through its mouth, and Time loops save the boosts that reach the next one. 67 was SerpentCharge's
+        // on an in-flight branch; that mode was discarded on 2026-12-09 (Hood, 77, is the Serpent's Charge game)
+        // and 67 is RETIRED: never shipped, do not reuse. See _Scripts/Controller/Arcade/WRASSERUN.md.
         WrasseRun = 68,
 
         // Tandava (69): the co-op ARENA hunt (Squirrel / Sparrow / Rhino, every pilot on ONE domain) - one tadpole swarm
@@ -378,8 +379,8 @@ namespace CosmicShore.Data
         // sits in a hood's cup and fires out through its exits, and breaking a hood's core brings it down. Charge
         // shortens the rifle's recovery, so the heart is the risk and the reward. A snipe (a Sniper Shot that strips a
         // rival pilot) is one point; first DOMAIN to the target wins. Was SerpentGulag (same id, renamed and rebuilt in
-        // place 2026-11-09, Shombith). Beside Garrett's in-flight SerpentCharge (67, cece/vibrant-archimedes-n3xn3x),
-        // which it does not touch. See _Scripts/Controller/Arcade/SERPENTHOOD.md.
+        // place 2026-11-09, Shombith). Garrett's SerpentCharge (67) was discarded on 2026-12-09 in Hood's favour: it
+        // added no rung Hood lacks; its cloak fix was ported. 67 stays retired. See _Scripts/Controller/Arcade/SERPENTHOOD.md.
         SerpentHood = 77,
 
         // Thornline (79): the Shrike's TIME race - a chain of THORNS (one big block each) with a ring at the middle of

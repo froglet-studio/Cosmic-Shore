@@ -251,6 +251,7 @@ namespace CosmicShore.Gameplay
         {
             if (candidate == null || self == null || ReferenceEquals(candidate, self)) return false;
             if (candidate.Domain == self.Domain) return false;   // the rifle never strips a team-mate
+            if (CloakSeedWallActionExecutor.IsCloaked(candidate.Vessel?.VesselStatus)) return false;   // nobody sees a cloaked pilot
             return candidate.Vessel?.Transform != null;
         }
 

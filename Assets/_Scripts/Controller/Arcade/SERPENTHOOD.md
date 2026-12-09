@@ -190,7 +190,7 @@ holes. The hand test is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## Known limitations
 
-- **The AI sees cloaked pilots** (no public cloak state; Garrett's Serpent Charge branch carries `IsCloaked`).
+- ~~The AI sees cloaked pilots~~ **Fixed 2026-12-09** (unverified in the editor): `CloakSeedWallActionExecutor.IsCloaked` hides a cloaked pilot from the marksman, AIPilot's seek and the objective arrow, and the cloak now hides the tail and every other renderer under the vessel for observers.
 - **The AI does not shoot cores.** It shoots pilots only; flushing a rival out of a hood is a human's play for now.
 - **The rim route is one waypoint**, not a path; at I4 the AI may brush another hood on the way.
 - **The arrow gives positions away** (nearest rival, as every `BendsObjectiveProvider` mode). A sniper duel may want it

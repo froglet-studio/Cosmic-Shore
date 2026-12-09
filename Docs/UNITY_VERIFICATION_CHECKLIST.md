@@ -915,6 +915,21 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 Cloaked pilots are lost to every tracker, and the cloak hides the tail (2026-12-09, Garrett, `cece/exciting-thompson-wdi3wm`, ported from the discarded Serpent Charge branch, NOT COMPILED IN UNITY, NOT PLAYED)
+
+Reference compile clean (`Tools/Build/unity_refcompile`). Files: `CloakSeedWallActionExecutor.cs` (static `IsCloaked`,
+observer-side `HideVesselExtras` / `RestoreVesselExtras`), `AIPilot.cs` (seek skips and drops a cloaked target),
+`SerpentHoodMarksman.IsLiveRival`, `BendsObjectiveProvider`.
+
+- [ ] Hood (SerpentHood) vs one AI at I2: cloak in the AI's sight. The marksman stops tracking you within one re-scan and
+      does not fire at your hidden position; uncloak and it re-acquires.
+- [ ] Same match: while cloaked, the Serpent's tail, jets and every other renderer under the vessel vanish for the rival
+      camera (Hood is split-screen at 2 humans, or watch from the AI's spectator eye); on uncloak the tail returns
+      WITHOUT a streak along the cloaked route.
+- [ ] The decoy SerpentGhost stays visible while you are cloaked.
+- [ ] Your own view: the hull and prisms behave exactly as before (the local pilot still sees their own vessel).
+- [ ] Dog Fight with the Sparrow AI: no change in how it seeks a visible pilot (regression check for AIPilot's seek).
+
 ## 🔴 B58: a bounced member stops advertising the dead party at once (2026-12-07, Yash, branch `claude/b58-bounce-publish-6cd7bf`, NOT COMPILED IN UNITY, NOT PLAYED)
 
 **What landed.** When the host drops (or our party session is gone server-side), the bounce publishes a party of one
