@@ -1,3 +1,9 @@
+> **2026-12-10 - LT IS THE NECK LATCH; THE RIPPLE IS RETIRED (Yash).** Charge is now the neck latch, labelled Neck Bite in the game (level 5 Big Game):
+> the left trigger lunges at the creature or rival nearest the middle of the screen and bites it. `StoatRippleExecutor`
+> left the prefab, so a collapsing hole throws nothing, and LT no longer lays the left hole (`StoatSlingLeftAction` is
+> bound to nothing). Everything below that names the ripple, Siphon or the left trigger's hole describes the kit before
+> this date. As built: `STOAT_LATCH.md`.
+>
 > **2026-12-03 - A HOLE PER TRIGGER, AND THE PAIR (Yash: "if we press both LT and RT, then spawn two black holes ...
 > maneuver towards the middle of those two black holes, and that will pull us faster and then shoot us forward more
 > faster").** LT owns the left hole and RT the right; a hole is up while its trigger is held and collapses 0.35 s after it

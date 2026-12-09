@@ -302,6 +302,7 @@ GameObject:
   - component: {fileID: -6368199322473003075}
   - component: {fileID: 8100000000000000081}
   - component: {fileID: 8100000000000000083}
+  - component: {fileID: 8100000000000000085}
   m_Layer: 0
   m_Name: Stoat
   m_TagString: Player_Ship
@@ -974,7 +975,7 @@ MonoBehaviour:
   _touchActionOverrides:
   - InputEvent: 2
     ShipActions:
-    - {fileID: 11400000, guid: 5c382e0def5b45d7b1230d75e8be082b, type: 2}
+    - {fileID: 11400000, guid: 16444c4a2aec4c85a418385f3038eca2, type: 2}
   - InputEvent: 1
     ShipActions:
     - {fileID: 11400000, guid: 012d65baf31c49c496d38975eba8c0be, type: 2}
@@ -984,7 +985,7 @@ MonoBehaviour:
   _gamepadActionOverrides:
   - InputEvent: 2
     ShipActions:
-    - {fileID: 11400000, guid: 5c382e0def5b45d7b1230d75e8be082b, type: 2}
+    - {fileID: 11400000, guid: 16444c4a2aec4c85a418385f3038eca2, type: 2}
   - InputEvent: 1
     ShipActions:
     - {fileID: 11400000, guid: 012d65baf31c49c496d38975eba8c0be, type: 2}
@@ -1098,6 +1099,7 @@ MonoBehaviour:
   view: {fileID: 5137264980012345622}
   mode: {fileID: 5137264980012345605}
   sling: {fileID: 5137264980012345601}
+  latch: {fileID: 5137264980012345606}
   pathfinder: {fileID: 5137264980012345604}
 --- !u!114 &8755860699239805343
 MonoBehaviour:
@@ -1207,6 +1209,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debugLog: 0
+--- !u!114 &8100000000000000085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6417075533431866457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ae0830490148d889ecccaff3582b38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  executor: {fileID: 5137264980012345606}
 --- !u!1 &7850473780452578400
 GameObject:
   m_ObjectHideFlags: 0
@@ -1327,10 +1343,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7850473780452578400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1712753ee2d34c6294526e3c58d4b197, type: 3}
+  m_Script: {fileID: 11500000, guid: a3a60dd84fef4cef8ef650da821e0ce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  config: {fileID: 11400000, guid: da077e9619f845c388ad5b7baf8da948, type: 2}
+  config: {fileID: 11400000, guid: c3b3cbe7f99e4823a2ffde27b3f5926e, type: 2}
+  relay: {fileID: 8100000000000000085}
 --- !u!1001 &3003162917154485572
 PrefabInstance:
   m_ObjectHideFlags: 0

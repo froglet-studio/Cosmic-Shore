@@ -30450,3 +30450,34 @@ Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In th
 6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
 7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
    draws for the streaks at most.
+
+
+## 🔴 Stoat Neck Latch and Big Game (2026-12-10, branch claude/stoat-latch-build)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled `CosmicShore.Data`, `Assembly-CSharp` and
+`Assembly-CSharp-Editor` from the branch with the editor's references (0 errors); `StoatLatchTests` on a reflection
+runner (16 passed); `author_stoat_assets.py --check` and `author_shockfront_assets.py`. As built:
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md`. Affects: the Stoat prefab, its ability map and HUD
+row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. In the editor:
+
+1. EditMode: `StoatLatchTests` green (16). Console clean on entering Play with a Stoat (no missing script on
+   `Stoat.prefab`, no `[Stoat]` error about a missing config, no pink ring).
+2. Fly the Stoat where creatures live. Put one near the middle of the screen: a faceted ring in your domain colour
+   appears round it inside 300 u, tightens as you centre it, and moves to whichever creature is nearest the centre.
+3. Press LT: the Stoat flies straight to it in about a fifth of a second, its ribbon laid along the way, the creature's
+   body goes into the Stoat and its heart is left. The Stoat flies on at the speed it had. The ring is dashed for 1.2 s
+   and the Charge card's gauge refills over the same time. LT with no ring does nothing.
+4. Press LT during a swing: the hole lets go first, then the lunge.
+5. Shockfront, two pilots: the ring on a rival is the danger colour. A bite sheds one petal of each element round the
+   rival as crystals, scores one hit (toast 82 "bit a rival"), and silences the rival. The rival is not moved or
+   slowed. A teammate never wears the ring. A warded rival loses nothing and no hit scores.
+6. Charge 5 in the Swarm cell (Big Game): small creatures no longer wear the ring; a swarm does, where the crosshair
+   meets its body. A latch kills about an eighth of its members (24 at most), each leaving a heart, with nothing
+   popping. Below Charge 5 a swarm never wears the ring. Wildlife Liberation: a latch on the worm takes 2 segments.
+7. Host and client: the client's lunge shows on the host without a snap back; the creature the client bites dies on
+   both; a rival bitten by the client loses the same petals on both and the hit scores once.
+8. AI Stoats in Shockfront press the latch on a rival ahead of them and never lunge at a teammate. An AI Stoat's lunge
+   leaves it flying, never stopped.
+9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
+10. Known until the controls build lands: LT no longer lays the left hole, so only RT swings, and an AI Stoat cannot
+    swing left.

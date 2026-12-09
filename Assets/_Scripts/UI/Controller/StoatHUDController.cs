@@ -25,6 +25,8 @@ namespace CosmicShore.UI
         [SerializeField] StoatModeExecutor mode;
         [Tooltip("This vessel's slingshot, the swing (the ripple, Space-5 Accretion, the Time card).")]
         [SerializeField] StoatSlingExecutor sling;
+        [Tooltip("This vessel's neck latch (Charge, LT): the Charge gauge is its cooldown, full when LT will jump.")]
+        [SerializeField] StoatLatchExecutor latch;
         [Tooltip("This vessel's flight clock (the warp) and rings.")]
         [SerializeField] StoatPathfinderExecutor pathfinder;
 
@@ -51,12 +53,13 @@ namespace CosmicShore.UI
         void Update()
         {
             if (!_isLocalPilotHud || !view) return;
-            // Charge and Space read the swing: the ripple the open hole would throw and Space-5 Accretion on it.
-            if (sling)
+            // Charge reads the neck latch's cooldown (full when LT will jump); Space reads Space-5 Accretion on the swing.
+            if (latch)
             {
-                view.SetRipple(sling.RippleCharge01);
-                view.SetAccretion(sling.Accretion01);
+                view.SetRipple(latch.Ready01);
+                view.SetLatchState(latch.HasLock);
             }
+            if (sling) view.SetAccretion(sling.Accretion01);
             // The Mass card is Heavy Launch now: it keeps its authored icon (no mode swap) and its gauge rests.
             if (mode) view.SetMode(0f);
 

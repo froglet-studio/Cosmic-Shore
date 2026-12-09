@@ -5,6 +5,14 @@ past beside it to swing round, and when the hole collapses it throws a **ripple*
 loses one petal of every element. **Every rival stripped is one point.** The first **domain** to the target wins,
 golf-timed.
 
+> **2026-12-10 - the hit is the Neck Latch now (Yash).** The Stoat's Charge ability changed from the Ripple to the
+> Neck Latch (`R_VesselActions/STOAT_LATCH.md`): the left trigger lunges at the rival in the middle of the screen and
+> bites it, and a bitten rival loses one petal of every element. That bite is the same Debuff-class scored hit, so the
+> rule, the monitor and the target are unchanged (their names still say ripple). The card, the hint (194), toast 82
+> and the preview were re-worded by the generator, which now asserts the latch's config and executor instead of the
+> ripple's. The Boneyard's scavengers are latch prey too (a heart each, no points). **First pass only, not flown:** see
+> "After the latch" at the end. Where the text below says ripple or strip, read latch or bite.
+
 Built 2026-11-15 for Garrett's "make all the missing games" (`Docs/ElementalLoop/GAME_KIT_ROSTER.md` row 29, which
 reserved the ids: `GameModes` 119, hint toast 194).
 
@@ -73,3 +81,16 @@ density. Nothing is forked. The seat's AI difficulty is the opponent's skill, ne
 - Not flown: whether ten hits is a good race length, and whether the hunters sling close enough often enough, are the
   first two things to watch. If the AI rarely strips, lead it to a point BESIDE the rival rather than at it.
 - No offline race model: this is a Charge duel, so it is not a self-play training ground yet.
+
+## After the latch (2026-12-10): what the first pass did not do
+
+- **No rung has a giant.** The Charge-5 plan asks for a giant on a Shockfront rung so the player meets Big Game. The
+  Boneyard has no flora, and a swarm with nothing to graze starves down (`SwarmFauna.Starving`). A rung with a giant
+  needs its own cell (a fork of one Boneyard rung with a food band for the giant), and that is an ecology decision to
+  make by flying it. Until then Big Game is met in the Swarm cell.
+- **The rungs are not re-tuned.** Target 10, comeback 0.6 and the AI's retarget numbers were set for a passive ripple
+  that hit everything within reach. A latch is one aimed press per 1.2 s on one rival, so a race to 10 may run long.
+  Fly it before changing the target.
+- **The AI.** A hunter's nose is steered at its rival by this mode (unchanged), and the Stoat's own autopilot presses
+  the latch when a rival has sat inside a 9 degree cone of its nose for 0.5 s (`StoatLatchConfigSO`, belief only).
+  Whether it bites often enough is the first thing to watch.

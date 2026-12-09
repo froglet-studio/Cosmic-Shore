@@ -1,8 +1,9 @@
 # The Stoat's neck latch: the left-trigger hunt (PLAN, 2026-12-09)
 
-**Status: a plan for Yash to confirm. Nothing here is built.** Shown for confirmation in an artifact:
-https://claude.ai/artifact/CBb6Ct31LdHVQmFQRxasz7 (move the aim, press LT, toggle Charge 5). No game code, asset or test
-changes until Yash says yes.
+**Status: CONFIRMED by Yash on 2026-12-10 and BUILT** (section 13 holds his decisions; the as-built record is
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md`). The artifact he confirmed:
+https://claude.ai/artifact/CBb6Ct31LdHVQmFQRxasz7 (move the aim, press LT, toggle Charge 5). Where the text below says
+"open question N", read the decision of that number in section 13.
 
 **Yash's spec (2026-12-09):**
 - "Left trigger: the Stoat jumps to the fauna or enemy nearest the centre of the screen (the neck latch's aim point)
@@ -226,22 +227,24 @@ over, a latch on the whale leaves a ring of hearts, about 8 latches fell it); a 
 two machines, the guest sees the same deaths and the same petals; frame time and spawn count from the existing
 instruments.
 
-## 13. Open questions for Yash
+## 13. Decisions, Yash 2026-12-10
 
-1. **A giant: a bite or the whole body?** The spec says "kills that prey". Recommended: a bite (12.5 %, at most 24
-   members, about 8 latches a giant), because a whale is up to ~1,000 members. A whole-giant kill is possible, but it
-   needs the data death path first (no proxies), a larger build.
-2. **The Ripple**: retire it (recommended; the latch takes both its jobs) or keep it as a base effect of a hole's
-   collapse? Decided with the controls plan.
-3. **Siphon**: replaced by Big Game (recommended; one upgrade per element)?
-4. **The rival latch's class**: `VesselContact` (recommended, a bite is contact) or `Explosion` (the Ripple's today,
-   so the same wards keep working)?
-5. **After the bite**: leave at the pre-lunge speed along the lunge's line (recommended), or keep the lunge's speed as
-   a short burst?
-6. **A rival and a creature in the cone**: nearest the middle wins (recommended), or rivals first?
-7. **LT during a swing**: lets go of the swing and lunges (recommended), or is refused until the swing ends?
-8. **The numbers**: a 12 degree cone, 300 to 600 u, 1.2 s cooldown. Right feel?
-9. **Line of sight**: none at first (recommended), or blocked by shielded prisms?
-10. **Shockfront**: its rungs were built for a passive ripple. Re-tune them once the latch flies (step 2 of the loop),
-    or rethink the Stoat's Charge game around the latch?
-11. **The name**: Neck Latch (Charge) and Big Game (Charge 5)?
+Yash confirmed the artifact and said "all recommended, let's play it". Every recommended answer is accepted:
+
+1. **A giant: a bite.** 12.5 % of its live members a latch, at least 1, at most 24 (about 8 latches a giant). A worm
+   loses at most 2 segments a latch. No whole-giant kill.
+2. **The Ripple is retired.** The latch takes both its jobs. Its executor is off the Stoat's prefab; the `StoatRipple*`
+   classes are deleted in a follow-up once the controls build has landed (its executor still names them).
+3. **Siphon is replaced by Big Game** (one level-5 upgrade per element).
+4. **A rival latch is `ElementalDebuffSources.VesselContact`** (PvP is petals only).
+5. **After the bite** the Stoat leaves along the lunge's line at its pre-lunge speed.
+6. **A rival and a creature in the cone**: nearest the middle of the screen wins. No type priority.
+7. **LT during a swing** lets go of the swing (the swing's own release), then lunges.
+8. **The numbers**: a 12 degree cone, 300 to 600 u, a 1.2 s cooldown.
+9. **Line of sight**: none.
+10. **Shockfront**: its rungs are re-tuned once the latch flies. A first pass ships with the build (the card's words,
+    the rungs' giant); the rest is flagged in `SHOCKFRONT.md` and the verification checklist.
+11. **The names**: Neck Latch (Charge) and Big Game (Charge 5).
+
+**Built 2026-12-10** (`R_VesselActions/STOAT_LATCH.md` is the as-built record: files, numbers, the network path, the
+hand tests). Where the build differs from this plan it says so there.

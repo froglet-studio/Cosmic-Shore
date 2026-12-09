@@ -1,6 +1,8 @@
 # The Stoat's Charge level 5: Big Game, the latch hunts giants (PLAN, 2026-12-09, revised the same day)
 
-**Status: a plan for Yash to confirm. Nothing here is built.** No game code, asset or test changes until Yash says yes.
+**Status: CONFIRMED by Yash on 2026-12-10 and BUILT** (section 10 holds his decisions; the as-built record is
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md`). Where the text below says "open question N", read
+the decision of that number in section 10.
 
 **Revised 2026-12-09 for Yash's newer spec.** This file was first written for "the Charge ability moves from hunting
 small fauna to hunting giant fauna", with the passive Ripple as the Charge ability (a ripple that bit giants, working
@@ -155,14 +157,22 @@ drops its own heart. No domain asymmetry: any team's giant; the latch never read
 selection: the giant's response (morph, split, regrow) is its own rules. Collider budget: section 7. No carve-out is
 needed.
 
-## 10. Open questions for Yash (the level-5 half; the latch's own are in `LATCH_HUNT_PLAN.md` §13)
+## 10. Decisions, Yash 2026-12-10
 
-1. **Siphon.** Replaced by Big Game (recommended: one upgrade per element, the four-icon row)?
-2. **Small creatures at level 5.** Passed over (recommended, the spec says "moves from"), or still latched?
-3. **The bite.** 12.5 % a latch, 24 at most (about 8 latches a giant), or the whole giant in one latch?
-4. **Kill credit.** A 24-member bite is 24 `LifeformsKilled`. Fine, or count a bite as one kill?
-5. **Forced proxies.** Reuse the proxy death (recommended first; it keeps one death path), and only if the
-   two-machine measurement says so, add a data death path?
-6. **Where the player meets it.** No Stoat game has a giant today. Show it in the Swarm cell for now, or add a giant
-   to a Shockfront rung?
-7. **The worm.** It is only summoned by the Jacks today. Count it as a target (recommended, it is the clearest giant)?
+Every recommended answer is accepted ("all recommended, let's play it"); the two with no recommendation are decided too:
+
+1. **Siphon** is replaced by Big Game.
+2. **Small creatures at level 5** are passed over.
+3. **The bite**: 12.5 % a latch, 24 at most (about 8 latches a giant). Not the whole giant.
+4. **Kill credit**: a 24-member bite is 24 `LifeformsKilled`.
+5. **Forced proxies**: the proxy death path is reused (one death path). A data death path only if the two-machine
+   measurement asks for it.
+6. **Where the player meets it**: a giant is added to a Shockfront rung (and the Swarm cell still shows it).
+7. **The worm** is a target.
+
+Also decided for the latch as a whole (`LATCH_HUNT_PLAN.md` §13): the Ripple is retired, a rival latch is
+`VesselContact`, and Shockfront's rungs are re-tuned once the latch flies (a first pass ships with the build).
+
+**Built 2026-12-10**: `R_VesselActions/STOAT_LATCH.md` is the as-built record. The contract shipped as `IGiantBody`
+with one `Bite(at, count, killer, mouth)` call in place of the planned `PickBite` + `KillMember` pair (the anchor picks
+and kills in one walk, so no index crosses the interface).
