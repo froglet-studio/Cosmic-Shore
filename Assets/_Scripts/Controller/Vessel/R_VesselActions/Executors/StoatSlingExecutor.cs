@@ -768,7 +768,9 @@ namespace CosmicShore.Gameplay
             TickReticle();
 
             ResolveSiblings();
-            if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit)) AutopilotSwing();
+            // The Lookout's view has its own autopilot at the stick, which presses nothing (StoatOmniHunt): no hole is placed.
+            if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit) &&
+                !StoatOmniHunt.ViewUpFor(_status)) AutopilotSwing();
         }
 
         /// <summary>
