@@ -17,8 +17,8 @@ look first and bring one look, not eight.
 
 ## 1. Read before you touch
 
-- `references/LOOK_LANGUAGE.md`: the 14 rules in the owners' words (DRAFT; the one decision to confirm is what
-  "lit" means in this fleet: the facing two-tone, not Unity's Lit shader).
+- `references/LOOK_LANGUAGE.md`: the 14 rules in the owners' words (CONFIRMED by Garrett
+  2026-12-09: "lit" in this fleet is the facing two-tone, not Unity's Lit shader; lenses take the lens clause).
 - `references/VOCABULARY.md`: the effect primitives the game already owns, each with its shipped reference and
   whether it is lit or a flat offender today; the ones still to draw.
 - `references/LESSONS.md`: what each round taught, the owner's words first (the crystal capture, the Urchin cradle,
