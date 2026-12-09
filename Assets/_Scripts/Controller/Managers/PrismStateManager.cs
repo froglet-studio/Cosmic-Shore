@@ -290,15 +290,82 @@ namespace CosmicShore.Gameplay
         /// config is unavailable the shatter is refused upstream anyway, so the unit vector
         /// that falls out is inert.
         /// </summary>
-        Vector3 TimedPopBreakVelocity()
-        {
-            float speed = _popImpactSpeed > 0f
+        Vector3 TimedPopBreakVelocity() => UnityEngine.Random.onUnitSphere * TimedPopSpeed();
+
+        float TimedPopSpeed() =>
+            _popImpactSpeed > 0f
                 ? _popImpactSpeed * TimedPopImpactFraction
                 : (CosmicShore.Utility.PrismDebris.TryGetExplosionConfig(out _, out float minSpeed, out _)
                     ? minSpeed
                     : 1f);
 
-            return UnityEngine.Random.onUnitSphere * speed;
+        // ------------------------------------------------------------------
+        // AMBIENT shield (Docs/ECOSYSTEM.md 37.12)
+        // ------------------------------------------------------------------
+
+        /// <summary>True only inside <see cref="SetAmbientShield"/>: the two state SFX stand down.</summary>
+        bool _ambientTransition;
+
+        /// <summary>
+        /// Raises or drops the regular shield as an AMBIENT state change: one the world makes on
+        /// its own slow clock (the quasicrystal's star field, <c>QuasicrystalStarShields</c>), not
+        /// one a pilot, a blast or a creature caused. The STATE is the ordinary one in every
+        /// respect a rule can read: <c>IsShielded</c>, the shielded tier material, the
+        /// octahedron, the spatial index's shell, the cell's food grids and the volume books all
+        /// move exactly as <see cref="ActivateShield"/> / <see cref="DeactivateShields"/> move
+        /// them, so a grazer, a blast and a steal meet a real shield.
+        ///
+        /// <para>Two things differ, and both are about it being nobody's act:</para>
+        /// <list type="bullet">
+        /// <item>No ShieldActivate / ShieldDeactivate SFX. Both are non-spatial one-shots, so a
+        /// colony arming a strut a second on the far side of the cell would tick in the pilot's
+        /// ear for ever with nothing on screen to explain it.</item>
+        /// <item>The drop sheds along the debris band's authored FLOOR in a direction drawn from
+        /// a private sequence, never <c>UnityEngine.Random</c>: this runs on a clock no gameplay
+        /// event owns, and drawing from the shared sequence there would move every roll that
+        /// follows it by a frame-rate-dependent amount.</item>
+        /// </list>
+        /// </summary>
+        public void SetAmbientShield(bool armoured)
+        {
+            PrismTimerManager.EnsureInstance()?.CancelTimers(this);
+
+            // An ambient shield carries no blow, so nothing may pop on a stale one.
+            _popImpactSpeed = 0f;
+            _popSpeedLimit = 0f;
+
+            _ambientTransition = true;
+            try
+            {
+                if (armoured) ApplyShieldState();
+                else ApplyNormalState(AmbientShedDirection() * TimedPopSpeed(), 0f);
+            }
+            finally
+            {
+                _ambientTransition = false;
+            }
+        }
+
+        static uint s_ambientShedState = 0x9E3779B9u;
+
+        static float NextAmbientUnit()
+        {
+            // xorshift32: three shifts, no allocation, never the shared sequence.
+            uint x = s_ambientShedState;
+            x ^= x << 13;
+            x ^= x >> 17;
+            x ^= x << 5;
+            s_ambientShedState = x;
+            return (x & 0xFFFFFF) / (float)0x1000000;
+        }
+
+        /// <summary>A uniform direction on the unit sphere (Archimedes: uniform height, uniform turn).</summary>
+        static Vector3 AmbientShedDirection()
+        {
+            float z = NextAmbientUnit() * 2f - 1f;
+            float turn = NextAmbientUnit() * (2f * Mathf.PI);
+            float r = Mathf.Sqrt(Mathf.Max(0f, 1f - z * z));
+            return new Vector3(r * Mathf.Cos(turn), r * Mathf.Sin(turn), z);
         }
 
         private void ApplyShieldState()
@@ -318,7 +385,7 @@ namespace CosmicShore.Gameplay
             if (octahedronShield != null) octahedronShield.Engage(birth);
 
             SyncAOERegistryShieldState();
-            if (!birth) AudioSystem.Instance.PlayGameplaySFX(GameplaySFXCategory.ShieldActivate);
+            if (!birth && !_ambientTransition) AudioSystem.Instance.PlayGameplaySFX(GameplaySFXCategory.ShieldActivate);
         }
 
         private void ApplyNormalState(Vector3 breakVelocity = default, float debrisSpeedLimit = 0f)
@@ -351,7 +418,7 @@ namespace CosmicShore.Gameplay
             _popImpactSpeed = 0f;
             _popSpeedLimit = 0f;
 
-            if (wasShielded && !birth)
+            if (wasShielded && !birth && !_ambientTransition)
                 AudioSystem.Instance.PlayGameplaySFX(GameplaySFXCategory.ShieldDeactivate);
         }
 

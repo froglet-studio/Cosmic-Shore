@@ -495,6 +495,10 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual float ResolveShieldPeriod(float authored) => authored;
 
+        /// <summary>True when this lifeform re-armours its own prisms on a cadence (Mass by law, or an authored
+        /// period). Its shields are the law's to keep, so nothing ambient may raise or drop them.</summary>
+        public bool RunsShieldRegen => shieldPeriod > 0;
+
         // Scratch + cached yield for ShieldRegenCoroutine. This runs forever on every SHIELDED
         // lifeform, and Mass floors every Mass plant at a 1 s period (ElementalArmour.ShieldPeriod),
         // so the old body allocated a fresh List per cycle AND a WaitForSeconds PER PRISM - on a
