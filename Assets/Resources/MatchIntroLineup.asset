@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64ea5500b77c4406a66b4df29feb8174, type: 3}
+  m_Name: MatchIntroLineup
+  m_EditorClassIdentifier: 
+  enabled: 1
+  minimumPilots: 2
+  stagger: 0.15
+  rise: 0.45
+  hold: 2.6
+  fadeOut: 0.35
+  riseDistance: 60
+  cardSize: {x: 244, y: 395}
+  cardGap: 42
+  teamGap: 52
+  margin: 72
+  rowTop: 236
+  contextTemplate: "{game} · {teams} · {sizes}"
+  versusSeparator: ' v '
+  heading: The pilots
+  jadeName: Jade
+  rubyName: Ruby
+  blueName: Blue
+  goldName: Gold
+  headingFont: {fileID: 11400000, guid: 6ab8eca0e6e2b7c4a8a495d9afae2053, type: 2}
+  labelFont: {fileID: 11400000, guid: 9f6e2fcf98f99f3ed5ff96934bb43d6d, type: 2}
+  headingFontSize: 44
+  labelFontSize: 15
+  backdrop: 0.55
