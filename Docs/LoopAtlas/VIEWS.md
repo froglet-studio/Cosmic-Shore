@@ -68,6 +68,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
 | `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
 | `qa:` `playtest:` `build:` `test:` `ci:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests` | tests view |
+| `metric:atlas/` | one of the atlas's own measures (Studio view) | `metric:atlas/prs-naming` | studio view |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
@@ -141,7 +142,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
   node has none of its own), and optionally sizes circles by it. A lens keyed by `f:`/`d:` paths also reaches every
   node with a `path` or a `code` relation, so an effort lens made from git reaches loops, vessels and docs.
 - **Layers**: Current / Planned / Proposed filters dim records whose `ly` is not on the chosen layer.
-- **Time**: records with `t` can be filtered to a date window (the time slider) and laid out on a time axis.
+- **Time**: the When slider fades every record whose `t` starts after the chosen day (§5.7).
 - **Find**: one box over every loaded view's names, tags and ids.
 
 ### 5.1 The visual key (shape, fill, halo, edges, form)
@@ -238,6 +239,18 @@ colours every loop, vessel and folder by the suites covering its code: what is u
 run per workflow on bleeding-edge comes from a committed snapshot (`python3 Tools/Build/fetch_ci.py`, gh api; the
 steward refreshes it) and is the halo on each `wf:` node in the Tools view and each `ci:` node here.
 
+### 5.7 The live studio
+
+The Studio view shows today: every open pull request under the person who opened it (`pr:<n>`, halo = CI on its
+head, `code` = the files it changes) and the atlas's own measures (PRs that name an atlas id, map moves per week,
+Proposed to Current time, Current loops nothing measures, game C# files no suite names, people changing the
+atlas). It comes from a committed snapshot (`python3 Tools/Build/fetch_studio.py`, gh api: titles, branches,
+logins, file paths, states; no bodies or diffs), refreshed before a republish. On every view the page loads it at
+start: a card whose path, `code` relation or `x` meets a file an open PR changes carries gold tokens circling its
+rim (one per PR, up to six) and lists the PRs under **In flight**. The **When** slider in the header is a time
+scrubber over every view: dragged back, everything dated (`t`) after the chosen day fades. Live telemetry lenses
+wait on the analytics key (§9, Instrumentation).
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -326,4 +339,5 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs | `tests.py` + `views-in/ci/` (`fetch_ci.py`) | built |
+| Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

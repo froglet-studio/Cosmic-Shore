@@ -18,6 +18,7 @@ on:
       - "Tools/Build/fbx_scene.py"
       - "Tools/Build/lore.py"
       - "Tools/Build/fetch_ci.py"
+      - "Tools/Build/fetch_studio.py"
       - "Docs/QA/**"
       - "Docs/Lore/**"
       - ".github/workflows/froglet-atlas-check.yml"

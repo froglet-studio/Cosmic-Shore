@@ -122,6 +122,7 @@ a{color:var(--sel)}
     <input id="find" type="search" placeholder="Find anything: a loop, file, vessel, person…" autocomplete="off" aria-label="Find">
     <label>Colour <select id="lens" aria-label="Colour by"></select></label>
     <label><input id="sizeby" type="checkbox"> size</label>
+    <label title="Drag back to see the map as it was: things dated after the chosen day fade">When <input id="when" type="range" min="0" max="1000" value="1000" aria-label="Time scrubber" style="width:110px"><span id="whenlbl" class="muted">now</span></label>
     <label>Layer <select id="layer" aria-label="Layer"><option value="all">All</option><option value="now">Current</option><option value="plan">Planned</option><option value="prop">Proposed</option></select></label>
   </div>
 </header>
@@ -484,7 +485,9 @@ let CSS = {};
 function readCSS() { const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'deep', 'surf', 'line', 'ink', 'soft', 'off', 'sel', 'cta']) CSS[k] = s.getPropertyValue('--' + k).trim(); }
 function resize() { const r = $('#stage').getBoundingClientRect(); S.dpr = Math.min(2, devicePixelRatio || 1); S.W = r.width; S.H = r.height; cv.width = r.width * S.dpr; cv.height = r.height * S.dpr; dirty = true; }
 function dimmed(p) {
-  if (S.layer === 'all' || p.kind !== 'node') return false;
+  if (p.kind !== 'node') return false;
+  if (S.when) { const r0 = rec(p.vid, p.id); if (r0 && r0.t && r0.t[0] && r0.t[0] > S.when) return true; }
+  if (S.layer === 'all') return false;
   const r = rec(p.vid, p.id); const ly = r && r.ly;
   if (S.layer === 'now') return ly === 'x' || ly === 'plan' || ly === 'prop';
   if (S.layer === 'plan') return ly === 'x' || ly === 'prop';
@@ -988,6 +991,33 @@ function drawTrack(p, X, Y, R) {
   if (R > 120) g.fillText('next', X + pts[0][0] * R, Y + (pts[0][1] - (p.kids[0] ? p.kids[0].r : 0.05) - 0.02) * R);
   g.restore();
 }
+// live: open pull requests (the Studio view) as tokens circling every card whose code they change
+const LIVE = {by: null, prs: {}};
+async function loadLive() {
+  if (!A.views.studio) return;
+  try { await loadView('studio'); } catch (e) { return; }
+  const recs = A.views.studio.recs || {}, by = new Map();
+  for (const [id, r] of Object.entries(recs)) { if (r.k !== 'pr') continue; LIVE.prs[id] = r;
+    for (const f of (r.r && r.r.code) || []) { const add = k => { if (!by.has(k)) by.set(k, new Set()); by.get(k).add(id); }; add(f);
+      const parts = f.slice(2).split('/'); for (let i = 1; i < parts.length; i++) add('d:' + parts.slice(0, i).join('/')); } }
+  LIVE.by = by; LIVE.memo = new Map(); dirty = true; if (S.sel) renderPanel();
+}
+function livePRs(p) {
+  if (!LIVE.by || p.kind !== 'node' || p.vid === 'studio') return [];
+  if (LIVE.memo.has(p.id)) return LIVE.memo.get(p.id);
+  const r = rec(p.vid, p.id), out = new Set(), take = k => { const s = LIVE.by.get(k); if (s) s.forEach(x => out.add(x)); };
+  take(p.id); if (r) { if (r.path) { take('f:' + r.path); take('d:' + r.path); } for (const c of (r.r && r.r.code) || []) take(c); for (const x of r.x || []) take(x); }
+  const list = [...out]; if (r) LIVE.memo.set(p.id, list); return list;
+}
+function drawLive(p, X, Y, R) {
+  const n = livePRs(p).length; if (!n) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, t = still ? 0 : performance.now() / 1000; if (!still) pulseOn = true;
+  const k = Math.min(n, 6), sz = Math.max(2.5, Math.min(6, R / 22));
+  g.save(); g.fillStyle = '#FFA700'; g.strokeStyle = CSS.bg || '#fff'; g.lineWidth = 1.2;
+  for (let i = 0; i < k; i++) { const a = -Math.PI / 2 + t * 0.6 + i * 2 * Math.PI / k; g.beginPath(); g.arc(X + R * Math.cos(a), Y + R * Math.sin(a), sz, 0, 6.2832); g.fill(); g.stroke(); }
+  if (n > 6 && R > 40) { g.font = '600 ' + Math.max(9, sz * 2) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'left'; g.fillText('+' + (n - 6), X + R * 0.74, Y - R * 0.74); }
+  g.restore();
+}
 function drawTree(p, X, Y, R) {
   g.save(); g.strokeStyle = 'rgba(91, 211, 138, 0.55)'; g.lineCap = 'round';
   g.lineWidth = Math.min(7, Math.max(1.5, R * 0.018)); g.beginPath(); g.moveTo(X, Y + R * 0.9); g.lineTo(X, Y + R * (TREE_BASE - 0.18)); g.stroke();
@@ -1096,6 +1126,7 @@ function drawPlace(p, X, Y, R, depth) {
     } else if (R > 16) { g.font = '600 ' + Math.max(9, R / 4) + 'px Aldrich, sans-serif'; g.fillText(wrap(name, R * 1.7, 1)[0] || '', X, Y); }
   }
   if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
+  if (R > 12) drawLive(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
@@ -1174,6 +1205,8 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
+  const live = livePRs(p);
+  if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? '#e8452c' : q.st === 'pass' ? '#5bd38a' : '#f7c948'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
@@ -1537,6 +1570,9 @@ document.addEventListener('keydown', e => {
 $('#lens').onchange = e => { S.lens = e.target.value; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
 $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
 $('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
+// the time scrubber: 2022-01-01 .. today; the right end is "now" (nothing fades)
+const WHEN0 = Date.UTC(2022, 0, 1);
+$('#when').oninput = e => { const v = +e.target.value; if (v >= 1000) { S.when = null; $('#whenlbl').textContent = 'now'; } else { const d = new Date(WHEN0 + (Date.now() - WHEN0) * v / 1000).toISOString().slice(0, 10); S.when = d; $('#whenlbl').textContent = d; } dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
 window.addEventListener('resize', () => { resize(); reanchor(); });
 window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
@@ -1550,7 +1586,7 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
   readCSS(); resize(); requestAnimationFrame(frame);
   loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
-  buildTabs();
+  buildTabs(); loadLive();
   // #<view>/<id> opens one thing (the workbench links to an asset this way)
   const h0 = decodeURIComponent(location.hash.slice(1)), cut = h0.indexOf('/'), deep = cut > 0 && A.views[h0.slice(0, cut)] ? h0.slice(cut + 1) : null;
   let start = deep ? h0.slice(0, cut) : location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
