@@ -64,6 +64,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
+| `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
@@ -155,6 +156,14 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
   as edges from verb to verb in the element colours; selecting the combo lights its chain.
 
+### 5.2 Workbenches and the card's action bar
+
+Every card has an action bar (Read, Edit, Propose, Test, Ask, Measure) and the workbenches that match it, both from
+`model/workbenches.yaml` (written to `views/workbenches.json` by the build, checked by `froglet_atlas check`). A
+workbench either opens a page (the vessel and game workbenches in `vessels.html`) or is a form on the card that writes
+one `requests` row with step `idea` and an `items.yaml` area, which the daily steward turns into a Proposed item. Each
+form also copies a prompt, so the work can start in a Claude session at once. Add a workbench by adding an entry.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -238,5 +247,6 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| Assets | `assets` | Materials by shader (colours as swatches, numbers, textures), shaders, models, prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

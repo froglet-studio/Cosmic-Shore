@@ -68,6 +68,10 @@ aside p{margin:0 0 8px}
 .chip.st{cursor:default}
 .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip.go{border-color:var(--cta);color:var(--cta)}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
+.wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
+#toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
 table.facts{width:100%;border-collapse:collapse;font-size:13px}
 table.facts td{padding:4px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow-wrap:anywhere}
 table.facts td:first-child{color:var(--soft);width:38%;padding-right:10px}
@@ -119,6 +123,7 @@ a{color:var(--sel)}
     <canvas id="cv" aria-label="Zoomable atlas. Use the arrow keys: Up to the ring above, Down into the first ring, Left and Right through siblings."></canvas>
     <div id="legend"></div>
     <div id="status">Loading…</div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
     <div id="crumbs"></div>
     <div id="dock" aria-live="polite"></div>
@@ -481,6 +486,7 @@ function images(p) {
   if (p.kind !== 'node' || !A.code) return null;
   if (p.vid === 'code' || isCodeId(p.id)) { const r = A.codeRecs[p.id]; if (r && r.im) return r.im; }
   const r = rec(p.vid, p.id); if (r && r.im) return r.im;
+  if (r && r.path && p.vid !== 'code') { const c = codeRec('f:' + r.path); if (c && c.im) return c.im; }
   const ids = [p.id].concat((r && r.x) || []);
   for (const id of ids) { if (id.startsWith('L:') && A.code.loopImages) { const li = A.code.loopImages[id.slice(2)]; if (li) return li; } }
   return null;
@@ -562,6 +568,7 @@ function shapeMark(sh, X, Y, R) {
   g.restore();
 }
 const RISK_RED = '#FF4B3A';
+function matColor(r) { const c = (r.f || []).find(x => /^#[0-9a-f]{6}/.test(String(x[1])) && !/^#000000/.test(x[1])); return c ? String(c[1]).slice(0, 7) : null; }
 function rimRisks(X, Y, R, n) {
   // risks pinned to the rim of the node they threaten: they take no slot in the pack
   const t = Math.max(5, Math.min(14, R * 0.12)), a = -Math.PI / 4;
@@ -728,7 +735,7 @@ function drawPlace(p, X, Y, R, depth) {
   if (p.kind === 'box') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
   else {
     const Rs = sh === 'circle' || p.kind !== 'node' ? R : R * 0.94;
-    const tone = sh === 'risk' ? RISK_RED : fill;
+    const tone = sh === 'risk' ? RISK_RED : (r && r.k === 'material' && matColor(r)) || fill;
     shapePath(p.kind === 'node' ? sh : 'circle', X, Y, Rs);
     if (sh === 'question') { g.fillStyle = CSS.bg; g.globalAlpha = (dim ? 0.25 : 1) * 0.5; g.fill(); }
     else if (ly !== 'prop') { g.fillStyle = tone ? tone : CSS.surf; g.globalAlpha = (dim ? 0.25 : 1) * (tone ? (R > 60 ? 0.16 : 0.32) * (ly === 'plan' ? 0.55 : 1) * (sh === 'risk' ? 1.6 : 1) : 0.25); g.fill(); }
@@ -814,11 +821,12 @@ function renderPanel() {
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (desc) h += `<p>${md(desc)}</p>`;
+  h += actionsHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
   const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
-  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : md(String(f[1]))}</td></tr>`).join('')}</table>`;
+  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
   if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
@@ -841,7 +849,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el);
+  el.innerHTML = h; wire(el); wireActs(el, p, r);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -994,6 +1002,86 @@ function dock() {
   else h = `<button data-wb="games/${esc(b.el || 'all')}" title="Every game here in one table: vessel, pitch, the ability it teaches, players, scoring">▶ Compare ${b.el ? esc(b.el) + ' ' : 'these '}games · ${b.gs.length}</button>`;
   el.innerHTML = h; el.querySelectorAll('[data-wb]').forEach(x => x.onclick = () => openWorkbench(x.dataset.wb));
 }
+// ------------------------------------------------------------------------------------------------ the card's action bar and workbenches
+// Docs/LoopAtlas/model/workbenches.yaml (views/workbenches.json): Read, Edit, Propose, Test, Ask, Measure on every card,
+// and form workbenches that write one `requests` row (step idea) to the atlas database; the daily steward applies it.
+const WB = {data: null, open: null, db: null, me: null};
+async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenches.json'); } catch (e) { WB.data = {actions: [], workbenches: []}; } }
+function connectDb() {
+  if (!window.claude || !window.claude.use) return;
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => { WB.db = db || null; if (user) user.me().then(m => { WB.me = m; }).catch(() => {}); }).catch(() => {});
+}
+function wbMatches(w, p, r) {
+  const f = w.for || {};
+  if (f.kinds && r && f.kinds.includes(r.k)) return true;
+  if (f.ids) { try { return new RegExp(f.ids).test(p.id); } catch (e) { return false; } }
+  return false;
+}
+function wbFor(p, r) { return ((WB.data && WB.data.workbenches) || []).filter(w => wbMatches(w, p, r)); }
+function toastMsg(t) { const el = $('#toast'); if (el) { el.textContent = t; el.style.opacity = 1; clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => { el.style.opacity = 0; }, 5000); } }
+function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toastMsg('Prompt copied: paste it into a Claude session.'), () => { prompt('Copy this prompt', t); }); }
+function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : ''}; }
+function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
+function actionsHTML(p, r) {
+  if (p.kind !== 'node' || !WB.data) return '';
+  const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request');
+  const lens = A.index.lenses.find(l => l.view === p.vid);
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, test: true, ask: true, measure: !!lens};
+  const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
+  const forms = wbs.filter(w => w.fields).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
+  let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
+  if (WB.open && WB.open.p === p) h += wbFormHTML(WB.open.w, p, r);
+  return h;
+}
+function optList(ids, vid) { return ids.map(id => `<option value="${esc(labelOf(homeOf(id, vid) || vid, id))}">`).join(''); }
+function wbFormHTML(w, p, r) {
+  const ctx = cardCtx(p, r), rel = (r && r.r) || {};
+  const prefabs = r && r.k === 'prefab' ? [] : (rel.usedBy || []).filter(id => /\.prefab$/.test(id));
+  const mats = r && r.k === 'material' ? [] : (rel.uses || []).filter(id => /\.mat$/.test(id));
+  const allMats = Object.entries((A.views.assets && A.views.assets.recs) || {}).filter(([, x]) => x.k === 'material');
+  const shader = r && (r.f || []).find(x => x[0] === 'Shader');
+  allMats.sort((a, b) => (((b[1].f || [])[0] || [])[1] === (shader && shader[1])) - (((a[1].f || [])[0] || [])[1] === (shader && shader[1])) || a[1].n.localeCompare(b[1].n));
+  const field = f => {
+    let v = '', list = '';
+    if (f.from === 'card-name') v = ctx.name;
+    if (f.from === 'card-prefab') { if (r && r.k === 'prefab') v = r.n; else list = optList(prefabs, p.vid); }
+    if (f.from === 'card-material') { if (r && r.k === 'material') v = r.n; else list = optList(mats, p.vid); }
+    if (f.pick === 'material') list = allMats.slice(0, 400).map(([, x]) => `<option value="${esc(x.n)}">${esc(((x.f || [])[0] || [])[1] || '')}</option>`).join('');
+    const dl = list ? `wbl-${w.id}-${f.id}` : '';
+    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="3">${esc(v)}</textarea>`
+      : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
+      : `<input data-f="${esc(f.id)}" value="${esc(v)}"${dl ? ` list="${dl}"` : ''}>${dl ? `<datalist id="${dl}">${list}</datalist>` : ''}`;
+    return `<label>${esc(f.label)}${inp}</label>`;
+  };
+  const who = WB.db ? (WB.me && WB.me.canEdit ? 'Sends a proposal; you can plan and enact it on the loop map.' : 'Sends a proposal to the atlas; its owner decides it.') : 'The atlas database is not connected here (open the atlas full page, signed in). You can still copy the prompt.';
+  return `<div class="wbform" data-w="${esc(w.id)}"><b>${esc(w.name)}</b> <span class="muted">${esc(w.does || '')}</span>${(w.fields || []).map(field).join('')}
+    <div class="row"><button class="act" data-wbsend${WB.db ? '' : ' disabled'}>Propose</button><button class="act" data-wbcopy>Copy prompt</button><button class="act" data-wbclose>Close</button></div><p class="muted" style="font-size:11px">${esc(who)}</p></div>`;
+}
+function wbVals(el, p, r) { const v = cardCtx(p, r); el.querySelectorAll('[data-f]').forEach(x => { v[x.dataset.f] = x.value.trim().slice(0, 2000); }); return v; }
+function slugId(t) { return (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
+async function sendIdea(name, area, note) {
+  if (!WB.db) { toastMsg('Not connected to the atlas database: copy the prompt instead.'); return false; }
+  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Proposed. It joins the Proposed layer at the next steward run.'); return true; }
+  catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); return false; }
+}
+const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
+function wireActs(el, p, r) {
+  el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act, ctx = cardCtx(p, r);
+    if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
+    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
+    if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
+    if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
+    if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
+    if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
+  });
+  el.querySelectorAll('[data-wbf]').forEach(b => b.onclick = () => { WB.open = {p, w: wbFor(p, r).find(w => w.id === b.dataset.wbf)}; if (!(A.views.assets && A.views.assets.recs) && A.views.assets) loadView('assets').then(() => renderPanel()); renderPanel(); });
+  const f = el.querySelector('.wbform'); if (!f || !WB.open) return;
+  const w = WB.open.w;
+  f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
+  f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v))) { WB.open = null; renderPanel(); } };
+}
 function benchHTML(p) {
   // the card's workbench section: what you can open from here, and a vessel's matrix at a glance
   const b = benchFor(p); if (!b || b.at !== p) return '';
@@ -1084,6 +1172,7 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
 
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);
+  loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
   buildTabs();
   let start = location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
