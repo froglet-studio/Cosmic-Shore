@@ -121,6 +121,9 @@ namespace CosmicShore.Gameplay
         // A phone: both thumbs off a planted spin read as both triggers full (the aimed launch, ThresherTouchLaunch).
         ThresherTouchLaunch _touchLaunch;
         bool _massMode;
+        readonly ThresherBallTrail _ballPath = new ThresherBallTrail();   // where and how the ball trail's tiles go
+        readonly List<(Vector3 pos, Vector3 facing, Vector3 up)> _ballTiles = new();
+        float _plantTime = -1f, _plantFreshUntil;   // ThresherBallTrail.FreshAtPlant
         float _energy;
         /// <summary>The launch direction the AIM camera chose for the pending plant release, taken
         /// by the transformer on the release edge (<see cref="TryConsumeReleaseDirection"/>).</summary>
@@ -129,7 +132,6 @@ namespace CosmicShore.Gameplay
         // Mass Mode: the ball's own trail. A container of our own so the prisms it lays are a ribbon
         // (rideable, identity-testable) and never members of the hull's wake.
         readonly Trail _ballTrail = new Trail();
-        float _trailOwed;
 
         int _lastStepFrame = -1;
         Vector3 _lastShipPosition;
@@ -278,7 +280,8 @@ namespace CosmicShore.Gameplay
             _massMode = true;   // the default (Garrett, 2026-10-21): A leaves it for the breaking ball
             _energy = 0f;
             _releaseDirection = null;
-            _trailOwed = 0f;
+            _ballPath.Reset();
+            _plantTime = -1f;
             _combo = 0;
             _touching.Clear();
             _touchingNext.Clear();
@@ -476,7 +479,8 @@ namespace CosmicShore.Gameplay
         public void ToggleMassMode()
         {
             _massMode = !_massMode;
-            _trailOwed = 0f;
+            _ballPath.Reset();
+            HoldTrailPen(TrailPenWanted(LaunchViewUp));
         }
 
         /// <summary>An omni crystal: the ball windmills round the ship (<c>windmillSeconds</c>).
@@ -552,7 +556,9 @@ namespace CosmicShore.Gameplay
             _lastShipPosition = shipPosition;
             _lastShipVelocity = result.ShipVelocity;
 
-            if (result.Planted) PlayAt(plantEvent, _solver.Pivot);
+            if (result.Planted) { PlayAt(plantEvent, _solver.Pivot); _plantTime = Time.time; }
+            if (_plantTime >= 0f && (_solver.Mode == ThresherMode.Pivot || _solver.LaunchArmed))
+                _plantFreshUntil = Time.time + OwnGrace;
             if (result.Launched)
             {
                 _releaseDirection = result.LaunchDirection;
@@ -561,7 +567,7 @@ namespace CosmicShore.Gameplay
             if (_solver.Mode != ThresherMode.Pivot)
             {
                 SweepBall(result.BallFrom, _solver.BallPosition);
-                if (_massMode) LayBallTrail(result.BallFrom, _solver.BallPosition, shipPosition);
+                if (_massMode && !BothTriggersHeld) LayBallTrail(result.BallFrom, _solver.BallPosition, shipPosition);
             }
             HitVesselsAlong(result.BallFrom, _solver.BallPosition, _settings.BallRadius, _solver.BallVelocity);
 
@@ -593,7 +599,7 @@ namespace CosmicShore.Gameplay
             _lastShipPosition += delta;
             if (_solver.Mode == ThresherMode.Pivot) return;
             SweepBall(from, _solver.BallPosition);
-            if (_massMode) LayBallTrail(from, _solver.BallPosition, _lastShipPosition);
+            if (_massMode && !BothTriggersHeld) LayBallTrail(from, _solver.BallPosition, _lastShipPosition);
             HitVesselsAlong(from, _solver.BallPosition, _settings.BallRadius, _solver.BallVelocity);
         }
 
@@ -698,8 +704,13 @@ namespace CosmicShore.Gameplay
                 else _launchViewDropTime = 0f;
             }
             LaunchViewUp = up;
-            HoldTrailPen(up);
+            HoldTrailPen(TrailPenWanted(up));
         }
+
+        /// <summary>Both triggers held (the launch wind-up): nothing lays prisms, in either mode (Caleb, 2026-11-18).</summary>
+        public bool BothTriggersHeld => LeftTriggerDepth > TriggerEdges.Deadzone && RightTriggerDepth > TriggerEdges.Deadzone;
+        /// <summary>The hull's pen is up in the launch view, in Mass Mode (the ball lays the trail), and on both triggers.</summary>
+        bool TrailPenWanted(bool launchView) => launchView || _massMode || BothTriggersHeld;
 
         /// <summary>Drop the launch view and hand the trail pen back (disable, re-init).</summary>
         void ClearLaunchView()
@@ -712,7 +723,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The hull lays no trail while the launch view is up: a spin that circles in front of the
-        /// crosshair would otherwise wall its own launch path in prisms. Pen-up
+        /// crosshair would otherwise wall its own launch path in prisms. Nor in Mass Mode, where the
+        /// BALL lays the trail (the kit: "the ball steals rival prisms, shields yours and lays your
+        /// trail"); the hull laid its twin rails beside the ball's line as well (Caleb, 2026-11-18). Pen-up
         /// (<see cref="VesselPrismController.SetSpawnerPaused"/>, the Fold's lever) only gates block
         /// creation, never the spawn loop an ability owns. It is one last-writer flag shared with the
         /// cell's spawner pause and the painting toys, so it is written on EDGES only, never per frame.
@@ -793,7 +806,7 @@ namespace CosmicShore.Gameplay
                 var prism = _hits[i].prism;
                 if (!prism || prism.destroyed) continue;
                 // The fleet's one own-trail rule: a vessel never hits mass it laid moments ago.
-                if (SelfTrailContactConfigSO.SuppressesSkimContact(prism, _status)) continue;
+                if (OwnFresh(prism)) continue;
 
                 _touchingNext.Add(prism);
                 if (_touching.Contains(prism))
@@ -922,28 +935,22 @@ namespace CosmicShore.Gameplay
             var channel = spawner ? spawner.PrismSpawnChannel : null;
             if (!config || !channel) return;
 
-            Vector3 path = to - from;
-            float travelled = path.magnitude;
-            if (travelled < 1e-4f) return;
-            Vector3 dir = path / travelled;
-
-            float spacing = config.MassTrailSpacing;
-            _trailOwed += travelled;
-            int lays = Mathf.Min(Mathf.FloorToInt(_trailOwed / spacing), config.MassTrailMaxPerFrame);
-            if (lays <= 0) return;
-            _trailOwed = Mathf.Min(_trailOwed - lays * spacing, spacing);
-
-            Vector3 up = Vector3.ProjectOnPlane(shipPosition - to, dir);
-            if (up.sqrMagnitude < 1e-6f) up = Vector3.ProjectOnPlane(Vector3.up, dir);
-            if (!SafeLookRotation.TryGet(dir, up.normalized, out var rot, this, logError: false)) return;
-
-            for (int i = 0; i < lays; i++)
-            {
-                // Spread this frame's lays back along its path, newest at the ball.
-                Vector3 pos = Vector3.Lerp(from, to, (i + 1f) / lays);
-                LayTrailPrism(channel, spawner.SpawnPrismType, pos, rot);
-            }
+            Quaternion shipRot = _status.Transform ? _status.Transform.rotation : Quaternion.identity;
+            _ballTiles.Clear();
+            _ballPath.Plan(from, to, config.MassTrailSpacing, config.MassTrailMaxPerFrame, shipRot, shipPosition, _ballTiles);
+            foreach (var (pos, facing, up) in _ballTiles)
+                if (SafeLookRotation.TryGet(facing, up, out var rot, this, logError: false))
+                    LayTrailPrism(channel, spawner.SpawnPrismType, pos, rot);
         }
+
+        static float OwnGrace => SelfTrailContactConfigSO.Instance ? SelfTrailContactConfigSO.Instance.SkimGraceSeconds : 1f;
+
+        /// <summary>The fleet's own-trail rule for the ball and chain, held across a planted spin
+        /// (<see cref="ThresherBallTrail.FreshAtPlant"/>).</summary>
+        bool OwnFresh(Prism prism) =>
+            SelfTrailContactConfigSO.SuppressesSkimContact(prism, _status) ||
+            (prism.ownerID == _status.PlayerName && prism.prismProperties != null &&
+             ThresherBallTrail.FreshAtPlant(prism.prismProperties.TimeCreated, _plantTime, _plantFreshUntil, OwnGrace, Time.time));
 
         /// <summary>One ball-trail prism. MASS sizes it (<c>massTrailScale</c>, every axis, read at
         /// lay time); Mass L5 "Armoured Trail" lays it shielded (per-lay snapshot of the unlock bit).</summary>
@@ -1141,7 +1148,7 @@ namespace CosmicShore.Gameplay
                 {
                     var prism = _candidates[i];
                     if (!prism || prism.destroyed || _cutThisFrame.Contains(prism)) continue;
-                    if (SelfTrailContactConfigSO.SuppressesSkimContact(prism, _status)) continue;
+                    if (OwnFresh(prism)) continue;
 
                     Vector3 centre = prism.transform.position;
                     float t = abLenSq > 1e-8f ? Mathf.Clamp01(Vector3.Dot(centre - a, ab) / abLenSq) : 0f;
