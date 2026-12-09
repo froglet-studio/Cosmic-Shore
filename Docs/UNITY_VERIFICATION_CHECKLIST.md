@@ -1184,6 +1184,21 @@ anything: `SlipLineController.Ruins.cs` and the three lines added to `SlipLineCo
 - [ ] Leave the race and start another: the old ruins are gone and the new course has its own.
 - [ ] Frame time at I4 with about 660 more prisms in the cell (not measured).
 
+## 🔴 Headlong: starting debris on the flown line (2026-12-09, Claude for Garrett; raced headless, never opened in Unity)
+
+Rubble laid once down every leg so lap 1 has mass to plough (`Assets/_Scripts/Controller/Arcade/HEADLONG.md` section
+0b), and the AI steers down it. Run without Unity: `HeadlongDebrisTests` 7 of 7 with the hedge and ruin tests
+(`bash Tools/Build/headlong_course_harness/run.sh --self-test`, four debris negative controls), `unity_refcompile` (0
+errors in changed files), and the race judge in Amoebius headless (Legendary and Medium, I1-I4, seeds 1-3: every race
+finished, Legendary lap 1 48-57 s -> 22-27 s at I1, I2, I4). Not run: a Unity compile or play.
+
+1. Open `MinigameHeadlong`, play I1 as a Rhino: rubble lies in clumps down the middle of every leg, none in a ring's
+   mouth, a hedge or a crystal. Ploughing through it throws blocks aside and the ramp climbs past 125 u/s in lap 1.
+2. Lap 2: the rubble you threw aside stays where it landed; the hedges stand back up, the rubble does not.
+3. An AI Rhino flies down the rubble and through it, then threads the ring; at I3 it still swerves for thorn windows.
+4. I4: the rubble keeps out of the ruins and the wheel. Note the frame rate (about 1300 more prisms a lap).
+5. Look: does the rubble read as the line to follow, and as mass to hit?
+
 ## 🟡 Headlong: garden ruins at I4 (2026-11-24, Yash, compiled, tested and AI-raced in the editor; the look is a person's)
 
 Headlong lays Spearline's ruins round its own circuit on I4, less what would stand in a hedge or on a Time crystal

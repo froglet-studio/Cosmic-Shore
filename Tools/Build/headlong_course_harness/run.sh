@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Compile the SHIPPED Headlong stampede code (RaceCourseGeometry, HeadlongCircuit, RedlineTimeCrystals.Apex, HeadlongHedges),
-# its I4 garden ruins (HeadlongRuins, on Spearline's SpearlineRuins) and their SHIPPED edit-mode tests (HeadlongHedgesTests,
-# HeadlongRuinsTests) against race_course_source_harness's Unity math stub and an NUnit
+# its I4 garden ruins (HeadlongRuins, on Spearline's SpearlineRuins), its starting debris (HeadlongDebris) and their SHIPPED edit-mode tests (HeadlongHedgesTests,
+# HeadlongRuinsTests, HeadlongDebrisTests) against race_course_source_harness's Unity math stub and an NUnit
 # shim with Roslyn, and RUN every [Test] - the 400-seed ladder in a few seconds, no Unity.
 #
 #   bash Tools/Build/headlong_course_harness/run.sh                 # every test; exit 0 = all passed
 #   bash Tools/Build/headlong_course_harness/run.sh --self-test     # ...plus negative controls that must FAIL
 #   bash Tools/Build/headlong_course_harness/run.sh --sweep         # the stampede ladder per intensity (400 seeds)
+#   bash Tools/Build/headlong_course_harness/run.sh --debris        # the starting debris over 400 seeds: blocks, lap-1 fuel
 #   bash Tools/Build/headlong_course_harness/run.sh --ruins         # the I4 garden ruins over 400 seeds: prisms, wheels
 #   bash Tools/Build/headlong_course_harness/run.sh --export I S... # JSON lines: gates, hedges, crystals (the model's input)
 #
@@ -30,17 +31,18 @@ mkdir -p "$OUT"
 
 HEDGES="$A/Controller/Arcade/Headlong/HeadlongHedges.cs"
 RUINS="$A/Controller/Arcade/Headlong/HeadlongRuins.cs"
+DEBRIS="$A/Controller/Arcade/Headlong/HeadlongDebris.cs"
 
 native() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
 
-build() {   # $1 = hedges source, $2 = output name, $3 = ruins source (default: the shipped one)
+build() {   # $1 = hedges source, $2 = output name, $3 = ruins source, $4 = debris source (default: the shipped ones)
   : > "$OUT/refs.rsp"
   for d in "$REFDIR"/*.dll; do printf -- '-r:"%s"\n' "$(native "$d")" >> "$OUT/refs.rsp"; done
   : > "$OUT/files.rsp"
   for f in "$ROOT/Tools/Build/race_course_source_harness/UnityMath.cs" "$HERE/NUnitShim.cs" "$HERE/Runner.cs" \
     "$A/Data/Enums/PrismKind.cs" "$A/Controller/Arcade/Racing/RaceCourseGeometry.cs" \
     "$A/Controller/Arcade/Headlong/HeadlongCircuit.cs" "$A/Controller/Arcade/Redline/RedlineTimeCrystals.cs" \
-    "$A/Controller/Arcade/Spearline/SpearlineSeals.cs" "$A/Controller/Arcade/Spearline/SpearlineRuins.cs"     "$1" "${3:-$RUINS}" "$A/Tests/Editor/HeadlongHedgesTests.cs" "$A/Tests/Editor/HeadlongRuinsTests.cs"; do
+    "$A/Controller/Arcade/Spearline/SpearlineSeals.cs" "$A/Controller/Arcade/Spearline/SpearlineRuins.cs"     "$1" "${3:-$RUINS}" "${4:-$DEBRIS}" "$A/Tests/Editor/HeadlongHedgesTests.cs" "$A/Tests/Editor/HeadlongRuinsTests.cs" "$A/Tests/Editor/HeadlongDebrisTests.cs"; do
     printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"
   done
   "$DOTNET" "$CSC" -nologo -langversion:latest -nostdlib -noconfig -optimize+ "@$(native "$OUT/refs.rsp")" \
@@ -57,6 +59,7 @@ build "$HEDGES" headlong
 case "${1:-}" in
   --sweep)  run headlong --sweep; exit 0 ;;
   --ruins)  run headlong --ruins; exit 0 ;;
+  --debris) run headlong --debris; exit 0 ;;
   --export) run headlong "$@"; exit 0 ;;
 esac
 
@@ -64,6 +67,13 @@ set +e; run headlong > "$OUT/result.txt"; rc=$?; set -e
 cat "$OUT/result.txt"
 [ $rc -eq 0 ] || exit $rc
 [ "${1:-}" = "--self-test" ] || exit 0
+
+# HeadlongDebris.FuelPerPrism is the plough's fuel a prism (the tests price lap 1 with it): held to the asset.
+asset_fuel=$(sed -n 's/^ *_resourceAmount: *//p' "$ROOT/Assets/_SO_Assets/Effects/Vessel Prism Effects/RhinoPloughFuelByPrismEffect.asset")
+code_fuel=$(sed -n 's/.*public const float FuelPerPrism = \([0-9.]*\)f;.*/\1/p' "$DEBRIS")
+python3 -c "import sys; sys.exit(0 if abs(float('$asset_fuel') - float('$code_fuel')) < 1e-9 else 1)" \
+  || { echo "HeadlongDebris.FuelPerPrism $code_fuel != RhinoPloughFuelByPrismEffect $asset_fuel"; exit 1; }
+echo "fuel a prism matches the asset: $code_fuel"
 
 # Negative controls: each mutated copy must make the tests fail.
 negative() {   # $1 = label, $2 = hedges source
@@ -93,4 +103,16 @@ mutate_ruins "ruins on the easy levels" 's/SpearlineRuins.ForIntensity(intensity
 mutate_ruins "ruins standing in the hedges" 's/if (Clearance(parts\[i\], hedges, crystals) < 0f) laid\[i\] = false;/if (false) laid[i] = false;/' 'if (false) laid'
 mutate_ruins "a wheel turning through a hedge" 's/if (!WheelMeets(wheel, hedges, crystals)) continue;/continue;/' '^                continue;'
 mutate_ruins "ruins on the Time crystals" 's/best = Mathf.Min(best, (p - crystals\[c\]).magnitude - half - CrystalGap);/{ }/' '^                { }'
+mutate_debris() {   # $1 = label, $2 = sed expression, $3 = probe the mutated copy must contain
+  sed "$2" "$DEBRIS" > "$OUT/HeadlongDebris_neg.cs"
+  grep -q "$3" "$OUT/HeadlongDebris_neg.cs" || { echo "the mutation did not apply: $1"; exit 1; }
+  build "$HEDGES" neg "$RUINS" "$OUT/HeadlongDebris_neg.cs"
+  set +e; run neg > "$OUT/neg.txt"; local nrc=$?; set -e
+  if [ $nrc -eq 0 ]; then echo "NEGATIVE CONTROL DID NOT FIRE: $1"; exit 1; fi
+  echo "negative control fired: $1 ($(grep -c '^FAIL' "$OUT/neg.txt") failing test(s))"
+}
+mutate_debris "debris spread off the line" 's/public const float DriftRadius = 20f;/public const float DriftRadius = 90f;/' 'DriftRadius = 90f'
+mutate_debris "debris too thin to fuel lap 1" 's/PiecesPerClumpByIntensity = { 22, 20, 19, 18 }/PiecesPerClumpByIntensity = { 6, 6, 6, 6 }/' '{ 6, 6, 6, 6 }'
+mutate_debris "debris in the hedges" 's/if (HeadlongRuins.PointClearance(piece.Position, half, hedges, crystals) < 0f) return false;/{ }/' '^            { }'
+mutate_debris "debris in a ring's approach" 's/public const float RingClearance = 120f;/public const float RingClearance = 20f;/' 'RingClearance = 20f'
 echo "headlong_course_harness self-test: ok"

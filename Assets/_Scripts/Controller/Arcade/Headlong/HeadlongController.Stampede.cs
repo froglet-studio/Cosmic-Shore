@@ -92,6 +92,7 @@ namespace CosmicShore.Gameplay
 
             HeadlongHedges.PlaceCrystals(_course, Intensity, _hedgeScratch, _crystalScratch);
             LayRuins(_hedgeScratch, _crystalScratch);
+            LayDebris(_hedgeScratch, _crystalScratch);
             if (_crystalScratch.Count > 0 && ElementalCrystalSetSO.Load() == null)
             {
                 CSDebug.LogWarning("[Headlong] no ElementalCrystalSet in Resources - the stampede has no Time crystals.");
@@ -104,7 +105,8 @@ namespace CosmicShore.Gameplay
                 Mint(slot);
             }
             CSDebug.Log($"[Headlong] STAMPEDE intensity {Intensity}: {_hedges.Count} hedges " +
-                        $"({_hedgeScratch.FindAll(x => x.Danger).Count} danger), {_stampedeCrystals.Count} Time crystals.");
+                        $"({_hedgeScratch.FindAll(x => x.Danger).Count} danger), {_stampedeCrystals.Count} Time crystals, " +
+                        $"{_debrisPrisms.Count} debris blocks.");
         }
 
         Prism Lay(StandingHedge standing, int k, bool forReveal)
@@ -233,21 +235,35 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// An AI Rhino swerves for a thorn hedge's plain window when the hedge is on its leg, ahead of it and within
         /// <see cref="aiWindowRunUp"/>, on every lap but the last: the choice <c>headlong_stampede_model.py</c>'s reading
-        /// pilot makes on most early laps (a burn costs every wind-up left in the race, so the last lap ploughs). A
-        /// choice of the mode's AI, not of the vessel.
+        /// pilot makes on most early laps (a burn costs every wind-up left in the race, so the last lap ploughs). Else,
+        /// while its leg still has starting debris lying ahead, it steers down the rubble (<see cref="TryDebrisAim"/>).
+        /// Choices of the mode's AI, not of the vessel.
         /// </summary>
         protected override bool TryOverrideAim(IPlayer pilot, out Vector3 target)
         {
             target = default;
-            if (!aiTakesThornWindows || _hedges.Count == 0 || _course.Count == 0) return false;
+            if (_course.Count == 0) return false;
             var tf = pilot?.Vessel?.Transform;
             if (tf == null) return false;
             int threaded = pilot.RoundStats?.SwitchesThreaded ?? 0;
             if (threaded <= 0 || threaded >= RaceLength) return false;
             int n = _course.Count;
-            if (threaded >= RaceLength - n) return false;   // the last lap ploughs
             int leg = (RingIndexFor(threaded) - 1 + n) % n;
             Vector3 self = tf.position;
+            if (TryThornAim(threaded, leg, self, out target))
+            {
+                _aimingAtDebris.Remove(pilot);
+                return true;
+            }
+            return TryDebrisAim(pilot, self, leg, out target);
+        }
+
+        /// <summary>The thorn window ahead on <paramref name="leg"/>, on every lap but the last (see above).</summary>
+        bool TryThornAim(int threaded, int leg, Vector3 self, out Vector3 target)
+        {
+            target = default;
+            if (!aiTakesThornWindows || _hedges.Count == 0) return false;
+            if (threaded >= RaceLength - _course.Count) return false;   // the last lap ploughs
             for (int h = 0; h < _hedges.Count; h++)
             {
                 var hedge = _hedges[h].Hedge;
@@ -262,6 +278,7 @@ namespace CosmicShore.Gameplay
 
         void ClearStampede()
         {
+            ClearDebris();
             ClearRuins();
             for (int h = 0; h < _hedges.Count; h++)
             {
