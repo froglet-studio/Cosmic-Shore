@@ -39,6 +39,7 @@ CHASE_FOV_DEG = 60.0        # the chase camera's vertical FOV (vessel-model SKIL
 SCREEN_PX = 1080            # a 1080 p screen's height
 FEATURE_PX_MIN = 2.0        # LOOK_LANGUAGE rule 9: the feature is at least 2 px on the tile
 VIEWS = 96
+SECTION_DEPTH_MIN = 0.3     # a swept volume's short diagonal / its long one: under this it is a ribbon seen edge-on
 FORBIDDEN_KEYS = ("presets", "looks", "variants", "look_switch")                     # rule 11
 ELEMENT_COLOUR_KEYS = ("colour_by_element", "color_by_element", "element_colour", "element_color")  # rule 7
 
@@ -125,6 +126,8 @@ def run(spec: dict, check_meshes: bool = True) -> list:
     prim = spec["primitive"]
     gate("not a ring", 5, prim not in E.RING_PRIMITIVES or spec.get("ring_is_object"),
          f"primitive {prim}" + (" (the ring IS the object)" if spec.get("ring_is_object") else ""))
+    if prim == "swept_volume":
+        return run_swept(spec, out, gate, check_meshes)
     if prim not in ("shard_burst", "shard_shell"):
         gate("builder", "-", False, f"no builder for {prim} yet")
         return out
@@ -226,6 +229,78 @@ def _shell_gates(spec: dict, gate) -> None:
          f"{tris} triangles in one mesh (budget {b['triangles']}), {b['renderers']} renderer")
 
 
+def run_swept(spec: dict, out: list, gate, check_meshes: bool) -> list:
+    """The gates for a trail drawn as a volume (R2): every one measures the streak effect.py sweeps along the
+    sample swing, the same geometry VolumeTrailGeometry.cs builds."""
+    sec, m, own = spec["section"], spec["motion"], spec["owner"]
+    sw = spec["swing"]
+    mid = 0.5 * sw["seconds"] + 0.5 * m["life_seconds"] * 0.5
+    soup = E.swept_pose(spec, min(mid, sw["seconds"]), 1.0)
+    if len(soup) == 0:
+        gate("a volume, not a sheet", 1, False, "the sample swing built nothing")
+        return out
+    # measured on the BUILT head section, not read off the spec: its extent across the swing over its extent down the blade
+    t_mid = min(mid, sw["seconds"])
+    head_p, head_axis = E.swing_state(spec, t_mid, 1.0)
+    pts = soup.reshape(-1, 3)
+    near = pts[np.linalg.norm(pts - head_p, axis=1) <= sec["head_width_units"]]
+    down = np.ptp(near @ head_axis) if len(near) else 0.0
+    across = np.ptp(near[:, 1]) if len(near) else 0.0     # the sample swing yaws about Y, so across the swing is Y
+    ratio = across / down if down > 1e-9 else 0.0
+    gate("the section is a volume, not a ribbon", 1, ratio >= SECTION_DEPTH_MIN,
+         f"built head section {across:.2f} u across the swing / {down:.2f} u down the blade = {ratio:.2f} "
+         f"(floor {SECTION_DEPTH_MIN}; a camera-facing ribbon is 0)")
+    pm = piece_metrics(soup)
+    gate("faceted", 4, pm["facet_directions"] >= FACET_DIRECTIONS_MIN,
+         f"{pm['facet_directions']} facet directions (floor {FACET_DIRECTIONS_MIN})")
+    gate("facet contrast", 4, pm["crease_contrast"] >= CREASE_CONTRAST_MIN,
+         f"mean tone step across a crease {pm['crease_contrast']:.2f} (floor {CREASE_CONTRAST_MIN})")
+    gate("tone range", 4, pm["tone_range"] >= TONE_RANGE_MIN,
+         f"p90/p10 tone {pm['tone_range']:.2f}x (floor {TONE_RANGE_MIN}x; the switch ring ~5.5x)")
+
+    head, depth = sec["head_width_units"], sec["head_width_units"] * sec["depth_ratio"]
+    share = head / own["thickness_units"]
+    gate("size is a share of the owner", 3, abs(share - sec.get("head_width_share", -1)) < 0.01 and share < 1.0,
+         f"head {head} u = {share:.2f} of the blade's {own['thickness_units']} u (spec says {sec.get('head_width_share')})")
+    px = px_at(depth, spec["distances"]["chase"])
+    gate("reads at the chase camera", 9, px >= FEATURE_PX_MIN,
+         f"its thinnest ({depth:.2f} u deep) = {px:.1f} px at {spec['distances']['chase']} u "
+         f"(across: {px_at(head, spec['distances']['chase']):.1f} px)")
+
+    b = spec["budget"]
+    worst = E.max_triangles(spec)
+    built = max(len(E.swept_pose(spec, t, 1.0)) for t in np.linspace(0.0, sw["seconds"] + m["life_seconds"], 12))
+    gate("phone budget", 10, worst <= b["triangles"] and built <= worst and spec["prefab"]["count"] <= b["renderers"],
+         f"at most {worst} triangles per streak (budget {b['triangles']}; the sample swing peaks at {built}), "
+         f"{spec['prefab']['count']} streaks (budget {b['renderers']})")
+    gate("one material", 10, b.get("materials", 1) == 1, f"{b.get('materials')} material(s)")
+
+    gate("never outlasts its payoff", 13, m["life_seconds"] <= spec["payoff_seconds"],
+         f"life {m['life_seconds']} s, payoff {spec['payoff_seconds']} s")
+    born_inside = m["in"] != "born_inside_owner" or head < own["thickness_units"]
+    gate("nothing pops", 13,
+         m["in"] in E.EASES_IN and m["out"] in E.EASES_OUT and born_inside
+         and (m["out"] != "taper" or sec["width_curve_end"] == 0.0),
+         f"in '{m['in']}' (head {head} u inside a {own['thickness_units']} u owner: {born_inside}), "
+         f"out '{m['out']}' (width at the tail {sec['width_curve_end']})")
+    gate("motion is a shape: one volume smeared along its path", 6,
+         sec["depth_ratio"] >= SECTION_DEPTH_MIN and not any(k in m for k in ("streak", "ribbon", "lines")),
+         "the same lozenge all along, tapering; no line or ribbon geometry")
+
+    keys = set(_all_keys(spec))
+    gate("no colour keyed by element", 7, not keys & set(ELEMENT_COLOUR_KEYS), "colour: " + str(spec["colour"])[:70])
+    gate("one look", 11, not keys & set(FORBIDDEN_KEYS), "no preset, look switch or variant")
+    d = spec["distances"]
+    far_px = px_at(head, d["far"])
+    gate("names what the far view keeps", 9, far_px >= FEATURE_PX_MIN or bool(d.get("far_note")),
+         f"the streak is {far_px:.1f} px at {d['far']} u" + ("; far_note given" if d.get("far_note") else ""))
+    gate("names the card", 9, bool(d.get("card")), str(d.get("card"))[:70])
+    if check_meshes:
+        drift = E.check(spec)
+        gate("the prefab carries the spec", "-", not drift, "; ".join(drift) or "every VolumeTrail current")
+    return out
+
+
 def _all_keys(d):
     if isinstance(d, dict):
         for k, v in d.items():
@@ -303,9 +378,28 @@ def self_test() -> int:
     if not all(r[2] for r in run(base, check_meshes=False)):
         problems.append("the crystal capture spec fails its own gates")
 
+    # the swept volume (R2): a broken copy of the Swordfish's blade trail fails the gate that names why
+    trail = E.load_spec("swordfish_blade_trail")
+
+    def expect_t(label, mutate, gate_word):
+        s = copy.deepcopy(trail)
+        mutate(s)
+        if not _failed(s, gate_word):
+            problems.append(f"{label}: expected '{gate_word}' to fail")
+    expect_t("the old camera-facing ribbon", lambda s: s["section"].update(depth_ratio=0.02), "a volume, not a ribbon")
+    expect_t("the old 0.5 u hairline, flattened", lambda s: s["section"].update(head_width_units=0.1, head_width_share=0.01),
+             "reads at the chase")
+    expect_t("a fade that ends wide (a pop)", lambda s: s["section"].update(width_curve_end=0.6), "nothing pops")
+    expect_t("wider than the blade", lambda s: s["section"].update(head_width_units=14, head_width_share=1.4),
+             "size is a share")
+    expect_t("a streak that outlasts the swing", lambda s: s["motion"].update(life_seconds=0.6), "never outlasts")
+    expect_t("over budget", lambda s: s["section"].update(max_samples=64), "phone budget")
+    if not all(r[2] for r in run(trail, check_meshes=False)):
+        problems.append("the Swordfish blade trail spec fails its own gates")
+
     for p in problems:
         print("SELF-TEST FAIL:", p)
-    print("verify.py --self-test:", "FAIL" if problems else "ok (14 negative controls)")
+    print("verify.py --self-test:", "FAIL" if problems else "ok (20 negative controls)")
     return 1 if problems else 0
 
 

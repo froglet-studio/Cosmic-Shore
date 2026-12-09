@@ -201,6 +201,23 @@ R1.4. **What the video showed but the PR left out.** The 3.5 % hull swell and th
 R1.5. **An element is a shape.** Each element's shards are the plate the omni crystal is cut from for it (Mass
    triangle, Charge pentagon, Time rhombus, Space square): the element reads with no colour (rule 7).
 
+## 2026-12-09 - round R2, the Swordfish's blade tracers (Garrett's order: R1 the crystal capture, R2 the Swordfish's blades, R3 the Orca's missile and Grizzly bomb; on R1: "a bit more juice, but i don't want to over do it")
+
+R2.1. **A trail is a volume swept along its path, not a ribbon turned to the lens.** The five 0.5 u TrailRenderers
+   became five `VolumeTrail`s: a square diamond (four flat facets at right angles) swept along the emitter's path,
+   opaque, writing depth, in the facing two-tone. Everything the sword's FX already did stayed: the comb of five, the
+   seats and end inset, the 0.15 s life, the taper, the live blade colour through the MaterialPropertyBlock.
+R2.2. **It tapers out; it does not fade.** A point is laid exactly where the oldest sample ages out, at width zero,
+   so the tail closes to nothing on the clock, and the volume never needs the transparent queue (rule 13).
+R2.3. **A flatter lozenge is closer to a ribbon, and the gate can tell.** 0.55 deep measured 1.97x p90/p10 tone and
+   failed the 2.5x floor; equal diagonals measured 2.64x. Four facets at right angles is the trail's section.
+R2.4. **The gate for a trail measures the section, not the streak's extent.** A swing's arc is long and lies in its
+   swing plane, so "thinnest / longest" of the whole streak is near zero for any trail; the gate measures the BUILT
+   head section across the swing over down the blade.
+R2.5. **The template for the other ribbons.** `VolumeTrail` (+ `VolumeTrailGeometry`, `CosmicShore/VolumeTrail`)
+   takes any emitter: the owner places it, sets `WidthAxis` and tints it. The Manta, Sparrow and Thresher ribbons
+   and the sniper beam are the next users; each gets a spec under `look_kit/specs/` and passes `verify.py`.
+
 ## 2026-12-09 - round R3, the Orca's missile and the Grizzly bomb (Garrett: "do both of the next changes, /ship them and merge them", with R1's "a bit more juice, but i don't want to over do it")
 
 R3.1. **Keep the beat, change what draws it.** The bomb's ping, collapse and arming flash each had its meaning written
@@ -218,4 +235,3 @@ R3.4. **"Cheap" had already been answered; what was left was time.** The missile
 R3.5. **Pick a seed for the burst's shape, not just its numbers.** Six shards in a cone came out nearly planar with the
    first seed (thinnest/longest 0.15 against a 0.25 floor); a search over seeds found a round one (0.42). With few
    pieces, the seed is part of the look.
-

@@ -6,25 +6,25 @@
 
 ## Counts
 
-- Effects found: **70**: 24 carry at least one flat signal, 33 carry none, 13 could not be read (every material slot empty or unresolved: assigned at runtime)
+- Effects found: **70**: 23 carry at least one flat signal, 33 carry none, 14 could not be read (every material slot empty or unresolved: assigned at runtime)
 - Empty material slots on world renderers (the material is assigned at runtime, the shader unknown offline): 109
-- World renderers on them: 217 (MeshRenderer 177, ParticleSystem 30, TrailRenderer 7, SkinnedMeshRenderer 1, ModelInstance 1, VisualEffect 1)
+- World renderers on them: 212 (MeshRenderer 177, ParticleSystem 30, TrailRenderer 2, SkinnedMeshRenderer 1, ModelInstance 1, VisualEffect 1)
 - Particle render modes: Billboard 13, None 8, Mesh 5, Stretch 4
-- Shader kinds on their materials: none 109, shadergraph 52, shader 39, package 25, builtin 2, embedded 1
+- Shader kinds on their materials: none 109, shadergraph 52, shader 34, package 25, builtin 2, embedded 1
 - Renderers left out as UI (under a screen-space canvas): 0
-- Flat signals: **64** in all
+- Flat signals: **54** in all
 
 | signal | count | the rule |
 |---|---:|---|
 | `unlit-shader` | 22 | an Unlit, Particles/Unlit, Sprites or UI shader on a world renderer: the scene's light cannot shade it, it is a fill |
-| `unlit-by-content` | 12 | the shader reads no normal and no light (an Unlit-sub-target graph without a Normal, Fresnel or Light node, or a .shader with no lighting code): nothing in it can respond to the scene's light |
-| `additive-sheet` | 18 | an additive or transparent unlit material on a sheet (a quad or thin mesh, a billboard, a trail or line ribbon): the plain additive glow the rule names |
+| `unlit-by-content` | 7 | the shader reads no normal and no light (an Unlit-sub-target graph without a Normal, Fresnel or Light node, or a .shader with no lighting code): nothing in it can respond to the scene's light |
+| `additive-sheet` | 13 | an additive or transparent unlit material on a sheet (a quad or thin mesh, a billboard, a trail or line ribbon): the plain additive glow the rule names |
 | `billboard-particles` | 9 | particles in Billboard, HorizontalBillboard or VerticalBillboard mode with an unlit material: camera-facing sprites read as stickers, no depth, no facets |
 | `screen-ring` | 0 | a world fact drawn as a mark on the screen (a world renderer on the HUD layer, or a ring/radius/reticle renderer inside a screen-space canvas) instead of on the thing itself |
 | `thin-mesh` | 3 | the mesh's thinnest extent is under 0.08 of its longest: a sheet, there is no depth for the light to shade |
 | `no-normals` | 0 | a serialized mesh with no normal channel: the light cannot shade its facets |
 
-Baseline (`audit_baseline.json`, written 2026-11-16): 72 known offenders; today 0 new, 8 fixed, 0 moved since.
+Baseline (`audit_baseline.json`, written 2026-11-16): 72 known offenders; today 0 new, 18 fixed, 0 moved since.
 
 ## The effects
 
@@ -96,7 +96,7 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | `Spacevessels/Components/Jet/jet - old.prefab` | ParticleSystem x5 | `GAPH Custom Shader/Shader_IntegradedEffect` x5 | Mesh x5 | none |
 | `Spacevessels/Components/VesselTail.prefab` | TrailRenderer | `Particles/Standard Unlit?` | trail View | none |
 | `Spacevessels/Rhino.prefab` | ParticleSystem x2 | `(none)` x2 | Billboard x2 | (unreadable) |
-| `Spacevessels/Swordfish.prefab` | TrailRenderer x5, ParticleSystem x2 | `Custom/ViewAngleBasedColorBlendHDR` x5; `(none)` x2 | trail View x5, Billboard x2 | `unlit-by-content` (5), `additive-sheet` (5) |
+| `Spacevessels/Swordfish.prefab` | ParticleSystem x2 | `(none)` x2 | Billboard x2 | (unreadable) |
 | `Trails/ExplosionBlock.prefab` | MeshRenderer | `SG/ExplodingBlockGraph` | mesh 1.00 | none |
 | `Trails/Prisms With Pools/Sparrow Projectile Prism.prefab` | MeshRenderer | `SG/BlockGraph` | mesh 1.00 | none |
 | `Trails/TrailChevron.prefab` | MeshRenderer | `SG/BlockGraph` | fbx | none |
@@ -115,14 +115,13 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | `Shader Graphs/CrystalGraph` | 8 |
 | `Shader Graphs/VesselGraph` | 7 |
 | `GAPH Custom Shader/Shader_IntegradedEffect` | 5 |
-| `Custom/ViewAngleBasedColorBlendHDR` | 5 |
 | `Shader Graphs/SpikeGraph` | 3 |
+| `Custom/CrystalChargeArcsShader` | 2 |
 
 ## The effects with the most signals (the audit's "does not read" set)
 
 | effect | signals | which |
 |---|---:|---|
-| `Spacevessels/Swordfish.prefab` | 10 | `additive-sheet`, `unlit-by-content` |
 | `Environment/Materials/FX/FX_skimmer_ribbons.prefab` | 8 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
 | `Environment/Materials/FX/FX_skimmer_greenblock.prefab` | 6 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
 | `Environment/Materials/FX/FX_skimmer_lightning.prefab` | 5 | `additive-sheet`, `billboard-particles`, `unlit-shader` |
@@ -137,6 +136,7 @@ One row per prefab (or scene) that draws an effect in the world. `renderers` cou
 | `Environment/Crystal.prefab` | 1 | `unlit-by-content` |
 | `Environment/CrystalCharge.prefab` | 1 | `unlit-by-content` |
 | `Environment/Materials/FX/fx_BlueCrackle.prefab` | 1 | `unlit-shader` |
+| `Environment/Materials/FX/fx_GreenCrackle.prefab` | 1 | `unlit-shader` |
 
 ## Offenders by renderer (what `--check` holds against the baseline)
 
@@ -196,16 +196,6 @@ Each line is `path:renderer:signal`, the form the gate prints for a NEW offender
 - `Assets/_Prefabs/Projectile/ProjectileFX.prefab:ProjectileFX/ParticleSystem:billboard-particles`
 - `Assets/_Prefabs/Projectile/ProjectileFX.prefab:ProjectileFX/ParticleSystem:unlit-shader`
 - `Assets/_Prefabs/Projectile/SkyBurstProjectile.prefab:SkyBurstProjectile/ParticleSystem:unlit-shader`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer0/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer0/TrailRenderer:unlit-by-content`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer1/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer1/TrailRenderer:unlit-by-content`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer2/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer2/TrailRenderer:unlit-by-content`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer3/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer3/TrailRenderer:unlit-by-content`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer4/TrailRenderer:additive-sheet`
-- `Assets/_Prefabs/Spacevessels/Swordfish.prefab:RhinoSwordBladeTracer4/TrailRenderer:unlit-by-content`
 
 ## What the heuristics could not decide
 
@@ -224,6 +214,7 @@ Effects nothing could be read on (no signal, and not one material resolved: the 
 - `Projectile/SkyBurstAOE.prefab`
 - `Projectile/fxriptidecone.prefab`
 - `Spacevessels/Rhino.prefab`
+- `Spacevessels/Swordfish.prefab`
 
 - Assets/_Prefabs/Environment/Crystal Explosion Dummy.prefab:Crystal Explosion Dummy/MeshRenderer: mesh in an FBX: extents not readable offline (thin-mesh / no-normals skipped)
 - Assets/_Prefabs/Environment/CrystalCharge.prefab:chargeShell/MeshRenderer: mesh in an FBX: extents not readable offline (thin-mesh / no-normals skipped)
