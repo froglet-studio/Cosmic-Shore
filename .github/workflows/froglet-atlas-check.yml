@@ -11,10 +11,18 @@ on:
       - "Docs/LoopAtlas/VIEWS.md"
       - "Docs/LoopAtlas/views.schema.json"
       - "Docs/LoopAtlas/views-in/**"
-      - "Docs/LoopAtlas/page/froglet.template.html"
+      - "Docs/LoopAtlas/page/*.html"
+      - "Docs/LoopAtlas/glossary.yaml"
+      - "Docs/LoopAtlas/*.md"
+      - "Docs/LoopAtlas/model/vocabulary.yaml"
+      - ".claude/skills/loop-atlas/**"
+      - ".claude/skills/froglet-atlas/**"
       - "Docs/LoopAtlas/model/workbenches.yaml"
       - "Tools/Build/hud_icons.py"
       - "Tools/Build/asset_previews.py"
+      - "Tools/Build/fbx_scene.py"
+      - "Tools/Build/lore.py"
+      - "Docs/Lore/**"
       - ".github/workflows/froglet-atlas-check.yml"
   push:
     branches: [bleeding-edge]
@@ -22,6 +30,7 @@ on:
       - "Tools/Build/froglet_atlas/**"
       - "Docs/LoopAtlas/VIEWS.md"
       - "Docs/LoopAtlas/views-in/**"
+      - "Docs/LoopAtlas/glossary.yaml"
   workflow_dispatch:
 
 permissions:
@@ -59,7 +68,9 @@ jobs:
         run: python -m pip install --quiet "pyyaml==6.0.2" "jsonschema==4.23.0"
       - name: Negative controls
         run: python Tools/Build/froglet_atlas self-test
-      - name: Every view builds and validates
+      - name: Lore canon checks (ids, sources, drift from the pilots and FactionCatalog)
+        run: python Tools/Build/lore.py self-test && python Tools/Build/lore.py check
+      - name: Every view builds and validates (and GLOSSARY.md matches glossary.yaml; phrases to avoid are warnings)
         run: python Tools/Build/froglet_atlas check
       - name: The page's script parses
         run: |
