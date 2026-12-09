@@ -3498,6 +3498,54 @@
       "h": 900,
       "page": "profile-cards",
       "title": "Rev 182 - notes: what each card keeps, sizes, what to confirm"
+    },
+    "R183Compare.dc.html": {
+      "x": 0,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 - Epic and Legendary borders side by side"
+    },
+    "R183A.dc.html": {
+      "x": 2100,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 A - Living edge: the effect runs the whole way round (recommended)"
+    },
+    "R183B.dc.html": {
+      "x": 4200,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 B - Corners: the effect gathers at the corners"
+    },
+    "R183C.dc.html": {
+      "x": 0,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 C - Aura: mist and snow, heat and rising flame, over the card"
+    },
+    "R183D.dc.html": {
+      "x": 2100,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks"
+    },
+    "R183Notes.dc.html": {
+      "x": 0,
+      "y": 12280,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 183 - notes: the effects, the colours, what to pick"
     }
   },
   "order": [
@@ -3911,7 +3959,13 @@
     "R182B.dc.html",
     "R182C.dc.html",
     "R182D.dc.html",
-    "R182Notes.dc.html"
+    "R182Notes.dc.html",
+    "R183Compare.dc.html",
+    "R183A.dc.html",
+    "R183B.dc.html",
+    "R183C.dc.html",
+    "R183D.dc.html",
+    "R183Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -6115,6 +6169,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "profile-cards"
+    },
+    "rev183": {
+      "kind": "title1",
+      "text": "Rev 183 - Rarity borders with effects: cold to fire, four ways",
+      "x": 0,
+      "y": 9360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev183": {
+      "kind": "rect",
+      "x": -160,
+      "y": 9200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -6210,6 +6288,7 @@
     "sec-rev180",
     "sec-rev181",
     "sec-rev182",
+    "sec-rev183",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6300,7 +6379,8 @@
     "rev179",
     "rev180",
     "rev181",
-    "rev182"
+    "rev182",
+    "rev183"
   ],
   "attachments": {},
   "designSystems": []

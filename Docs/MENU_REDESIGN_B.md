@@ -11803,7 +11803,7 @@ view in the launch countdown, title plates on the scoreboard (`author_ingame_hud
 counted on each pilot's own machine and must reach the host; "Never Quit" needs a score at the half. Theme glows use
 palette families as decoration: design feedback queue #21 in `Docs/UI_REDESIGN_TASKS.md`.
 
-### 268.7 Rev 182, tab Profile Cards: the banner card redrawn (2026-12-09, awaiting a pick)
+### 268.7 Rev 182, tab Profile Cards: the banner card redrawn (2026-12-09; A Standard picked by Shombith)
 
 **Asked (Shombith, 2026-12-09):** "This is cool I like them. 1. yes for the ladders 2. Once per title is good but there
 can be ladders like 50 jousts 500 1000 3. Yes arcade and arena only for now 4. Yes for me good 5. Lets create it agaian
@@ -11824,3 +11824,20 @@ title plate is gone (the title sits straight on the card).
 **Next:** after a pick, redraw Rev 175-179's five screens with the card (customise, match intro, scoreboards, profile in
 friends and factions, rewards). The rewards screen gains the generic rewards (welcome, FTUE complete, 5 matches in one
 session), and every reward goes through the app shell's reward cards (Rev 173 C).
+
+**Picked (Shombith, 2026-12-09): A Standard** (decision card).
+
+### 268.8 Rev 183, tab Profile Cards: rarity borders with effects, cold to fire (2026-12-09, awaiting a pick)
+
+**Asked (Shombith, 2026-12-09):** "Do something with the borders bro like fiery for legendary etc cold vibes freezing
+effects effects as well. Draw these first". The five screens (drafted in `rounds/r184_title_screens.py`) wait on this pick.
+
+**On the canvas:** "Rev 183 - Rarity borders with effects" (generator `rounds/r183_borders.py`; it sets
+`r182_cards.BORDER`). The ladder runs Common a clean line, Rare cold (frost breath), Epic freezing (ice), Legendary fire.
+- **A Living edge (recommended):** the effect runs the whole way round: frost, ice shards, flames with embers.
+- **B Corners:** the effect gathers at the four corners, so it is quietest where many cards sit together.
+- **C Aura:** mist and falling snow, then heat glow and flames rising off the top.
+- **D Fracture:** a band of material: steel, frosted steel, cracked ice, lava with glowing cracks.
+
+Colours are palette steps only (ice: blue-84, blue-76, jade-92, ink; fire: fire-44 to gold-92). Rarity is now told by
+colour as well as frame, which departs from Rev 173's "rarity without colour". This is design feedback queue row #22.

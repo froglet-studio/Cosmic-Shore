@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796836278-640c` of **Frogma v2**: Rev 51 to Rev 182, 411 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796836828-64d5` of **Frogma v2**: Rev 51 to Rev 183, 417 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -665,6 +665,15 @@ Copied on 2026-12-09 from canvas version `1796836278-640c` of **Frogma v2**: Rev
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 183 - Rarity borders with effects: cold to fire, four ways
+
+- [`R183Compare.dc.html`](R183Compare.dc.html) - Rev 183 - Epic and Legendary borders side by side
+- [`R183A.dc.html`](R183A.dc.html) - Rev 183 A - Living edge: the effect runs the whole way round (recommended)
+- [`R183B.dc.html`](R183B.dc.html) - Rev 183 B - Corners: the effect gathers at the corners
+- [`R183C.dc.html`](R183C.dc.html) - Rev 183 C - Aura: mist and snow, heat and rising flame, over the card
+- [`R183D.dc.html`](R183D.dc.html) - Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks
+- [`R183Notes.dc.html`](R183Notes.dc.html) - Rev 183 - notes: the effects, the colours, what to pick
 
 #### Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens
 

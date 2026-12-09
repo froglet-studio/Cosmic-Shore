@@ -51,8 +51,15 @@ def title_block(t, width, cap, floor):
     return "".join(f'<div style="{tstyle(t["fam"], size)};line-height:1.02">{esc(ln)}</div>' for ln in lines)
 
 
+BORDER = None  # Rev 183: a rarity border effect, (w, h, rar, glow) -> (behind, in front); None = the Rev 173 frames
+
+
 def frame_shell(w, h, rar, inner, g, glow=True):
     """The rarity frame (reward cards' frames) round a clipped inner layer."""
+    if BORDER:
+        back, front = BORDER(w, h, rar, g)
+        return (f'<div style="position:relative;width:{w}px;height:{h}px;flex:none">{back}'
+                f'<div class="abs sls" style="inset:0;overflow:hidden;background:#00041F">{inner}</div>{front}</div>')
     filt = f"filter:drop-shadow(0 0 {max(6, int(w * .045))}px {rgba(g, .45)})" if glow else ""
     return (f'<div style="position:relative;width:{w}px;height:{h}px;flex:none;{filt}">{FRAME[rar]()}'
             f'<div class="abs sls" style="inset:2px;overflow:hidden">{inner}</div>'
@@ -60,15 +67,17 @@ def frame_shell(w, h, rar, inner, g, glow=True):
             + '</div>')
 
 
-def who(name):
+def who(name, title=None):
     p = CAST[name]
-    t = p["banner"]
+    t = title or p["banner"]
     return p, t, FAM[t["fam"]], FAM[t["fam"]]["glow"]
 
 
 # ------------------------------------------------------------------------------------------------ A: Standard
-def card_a(name, w=400, h=648, rar=None):
-    p, t, f, g = who(name)
+def card_a(name, w=400, h=648, rar=None, title=None, you=False, track=None):
+    """Card A, Standard (picked by Shombith, 2026-12-09). title: a match title in place of the banner (scoreboard);
+    track: the three trackers in place of the pilot's own."""
+    p, t, f, g = who(name, title)
     rar = t["rar"] if rar is None else rar
     small = w < 170
     pad = max(8, int(w * .055))
@@ -78,7 +87,7 @@ def card_a(name, w=400, h=648, rar=None):
     ic = max(14, int(w * .075))
     bs = max(16, int(w * .11))
     trk = "".join(f'<div style="flex:1;min-width:0"><div class="lab ell" style="font-size:{max(8, int(w * .028))}px">{esc(k)}</div>'
-                  f'<div class="num" style="font-size:{max(11, int(w * .06))}px;line-height:1.2">{v}</div></div>' for k, v in TRACK[name])
+                  f'<div class="num" style="font-size:{max(11, int(w * .06))}px;line-height:1.2">{v}</div></div>' for k, v in (track or TRACK[name]))
     inner = (
         f'<div class="abs" style="inset:0;background:linear-gradient(180deg,{rgba(g, .34)} 0,#0B1036 {int(hz / h * 100)}%,#00041F 100%)"></div>'
         f'<div class="abs" style="left:0;top:0;width:{w}px;height:{hz}px;overflow:hidden">{motif(f["motif"], w, hz, g, .32)}</div>'
@@ -88,7 +97,7 @@ def card_a(name, w=400, h=648, rar=None):
         f'<img src="{AVA[p["ava"]]}" alt="{p["ava"]}" style="height:100%;width:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))"></div>'
         f'<div class="abs" style="left:{pad}px;top:{pad}px;right:{pad}px;display:flex;justify-content:space-between;align-items:flex-start">'
         f'<div><div class="lab" style="font-size:{max(8, int(w * .03))}px;color:#E6E9FF;display:flex;gap:6px;align-items:center"><span class="dia" style="width:{max(5, int(w * .018))}px;height:{max(5, int(w * .018))}px;background:{DOM[p["dom"]]}"></span>{p["dom"]}</div>'
-        f'<div style="font-size:{max(12, int(w * .08))}px;line-height:1.1;margin-top:2px">{esc(name)}</div></div>'
+        f'<div style="font-size:{max(12, int(w * .08))}px;line-height:1.1;margin-top:2px;display:flex;gap:8px;align-items:center">{esc(name)}{'<span class="you">You</span>' if you and not small else ""}</div></div>'
         f'<div style="display:flex;flex-direction:column;gap:{max(3, int(w * .015))}px">{"" if small else "".join(badge(b, bs) for b in p["badges"])}</div></div>'
         f'<div class="abs" style="left:{pad}px;right:{pad}px;top:{hz + int(h * .035)}px">'
         f'<div style="display:flex;gap:{max(5, int(w * .02))}px;align-items:center">{"" if small else icon(t["icon"], ic, g)}'
