@@ -1,14 +1,14 @@
 # Spec titles-rev186-seen: the title card in your profile, the Friends drawer and the faction
 
 Board: Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), Profile Cards tab, Rev 186 `R186Profile.dc.html` (4a Your profile) and `R186Seen.dc.html` (4b Seen by others), read at the Rev 186 publish (branch claude/project-thread-7shmu9, commit e566e3c4b)
-Status: draft (the card is picked: Rev 182 A, Rev 184 A, Rev 185 B; the Rev 186 screens await Shombith's approval, MENU_REDESIGN_B 268.11)
+Status: built, branch claude/project-thread-rtzb1g (the card picked: Rev 182 A, 184 A, 185 B; Q2 and the Stats tab decided by Shombith 2026-12-09; the screens await his approval on Frogma)
 Allowed overrides: 0
-Generators: author_menu_friends_drawer.py, author_menu_profile_window.py
+Generators: author_menu_friends_drawer.py, author_menu_port.py, author_menu_profile.py
 
 ## Target
 
 Three places show the one finished title card (card A Standard, rarity as a colour set in Nocturne, Depth ground):
-1. **Your profile** (4a): the card at the left of the profile record (`ProfileRecordWindow`, Menu_Main, `author_menu_profile_window.py`), beside the record numbers, last ten match titles, the streak, the three ladders closest to their next step and the count by rarity.
+1. **Your profile** (4a): the card at the left of the Profile's Record tab (`ProfileTitlesPanel` in `ProfileView.prefab`, `author_menu_profile.py`; the old record moves to a new Stats tab, Shombith 2026-12-09), beside the record numbers, last ten match titles, the streak, the three ladders closest to their next step and the count by rarity.
 2. **Friends drawer** (4b, left): each row (`KitOnlineRow`) carries the friend's banner title in its family's type under the name; opening a row shows the friend's full card beside the drawer (`FriendProfilePopup`, `author_menu_friends_drawer.py`), with the row's verb (Join or Invite) and Profile under it.
 3. **Faction** (4b, right): a roster of cards by role, captain first. The game has no roster today (one global faction, All Pilots, a Vivox chat in the Port's Faction tab): where it goes is Q2.
 
@@ -113,10 +113,21 @@ Meanwhile: SurfaceDark, NeutralLightest, TextLight.
 | Friend's card payload published with presence | `FriendPresenceActivity.cs` (+1 optional DataMember) | code | every client's presence (additive, old clients ignore it) |
 | Row banner line | `KitOnlineRow.cs`, `author_menu_friends_drawer.py` | Menu_Main drawer | Menu_Main only |
 | Card in the popup, Profile button | `FriendProfilePopup.cs`, `author_menu_friends_drawer.py` | Menu_Main drawer | Menu_Main only |
-| Card and the 4a panels in the record | `ProfileRecordWindow.cs`, `author_menu_profile_window.py` | Menu_Main | Menu_Main only |
+| Card and the 4a panels on the Record tab; Stats tab | `ProfileTitlesPanel.cs`, `ProfileColorSetsPanel.cs`, `author_menu_profile.py` | ProfileView.prefab | Menu_Main only |
 | Faction: a sender's card from the chat | `FactionMessageRow.cs`, `FactionMessagesPane.cs`, `FactionChatService` | Port, Menu_Main | Menu_Main only |
 
 ## Differs from the board
 
 - The board's drawer is drawn at 560 wide; the built drawer is 460 (Rev 172 A second pass). The card sits beside it at the board's size.
 - "Profile" under the card opens the friend's record, which does not exist for another player yet: it opens their card full size until a read of another player's record exists.
+- The drawer card stacks the title card (360x583) over the existing body (state, game, the row's verb, Report /
+  Block), so it is 400 x 883, taller than the board's card + two buttons. No Profile (Y) button: another player's record
+  cannot be read yet.
+- A friend's card only: a pilot online who is not your friend has no card in the drawer (presence is the friends
+  service's). The card goes out with presence when it is set (sign-in, menu, party, match), not on every save.
+- Faction: no roster (Q2); a sender's card opens beside Report / Mute. Messages from an older build carry none, and an
+  older build shows a new message's sender name followed by the card text (the metadata grew): flagged in the PR.
+- 4a: no "Wins" or "Favourite" numbers (not recorded) and no "last ten matches" row: TITLE_DATA keeps the current run
+  (title and length), not a history. Shown instead: Sessions, Titles held, Best rarity, and the streak line.
+- Proof: `Docs/Look/rev186-seen_2026-12-09.jpg`, `Docs/Look/rev186-profile_2026-12-09.jpg` (board beside a layout
+  simulation from the generators' constants; the card itself is the foundation's TitleCardView, drawn as a box).
