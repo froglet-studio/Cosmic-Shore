@@ -365,7 +365,7 @@ def write(views: list[fa.View], out: Path, xref: dict):
 
 
 def copy_record_images(out: Path, html_dir: Path) -> int:
-    """Records whose `img` is icons/<path under Assets/> get that file copied beside the page."""
+    """Each record's pictures and mesh (`img`, `tx`, `mesh`) are copied beside the page."""
     n = 0
     for rj in out.glob("*/records.json"):
         try:
@@ -373,15 +373,38 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
         except ValueError:
             continue
         for r in recs.values() if isinstance(recs, dict) else []:
-            img = r.get("img") if isinstance(r, dict) else None
-            if not (isinstance(img, str) and img.startswith("icons/")) or ".." in img:
-                continue
-            src, dst = fa.REPO / "Assets" / img[len("icons/"):], html_dir / img
-            if src.exists() and not dst.exists():
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(src, dst)
-                n += 1
+            for key in ("img", "mesh", "tx"):
+                n += _copy_pic(r.get(key) if isinstance(r, dict) else None, html_dir)
     return n
+
+
+def _copy_pic(img, html_dir: Path) -> int:
+    """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
+    if not (isinstance(img, str) and img.startswith(("icons/", "previews/", "meshes/"))) or ".." in img:
+        return 0
+    src = fa.REPO / "Assets" / img[len("icons/"):] if img.startswith("icons/") else fa.ATLAS / "previews-out" / img
+    dst = html_dir / img
+    if not src.exists() or dst.exists():
+        return 0
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return 1
+
+
+def bundle_previews(html_dir: Path) -> None:
+    """previews/*.png -> previews.json (data URLs) and meshes/*.json -> meshes.json, keyed by their served path: the
+    map artifact holds at most 512 files, so the ~550 asset previews ship as two files the page fetches when needed."""
+    import base64
+    for folder, bundle, read in (
+            ("previews", "previews.json", lambda f: "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()),
+            ("meshes", "meshes.json", lambda f: json.loads(f.read_text()))):
+        root = html_dir / folder
+        if not root.exists():
+            continue
+        out = {f"{folder}/{f.name}": read(f) for f in sorted(root.iterdir()) if f.is_file()}
+        (html_dir / bundle).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        shutil.rmtree(root)
+        print(f"bundled {len(out)} files into {bundle}")
 
 
 def write_html(out: Path, html_dir: Path):
@@ -395,9 +418,12 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    for old in ("previews", "meshes"):  # bundled below; a stale folder must not be published by mistake
+        shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
     if n:
-        print(f"copied {n} record pictures into {html_dir / 'icons'}")
+        print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
+    bundle_previews(html_dir)
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
