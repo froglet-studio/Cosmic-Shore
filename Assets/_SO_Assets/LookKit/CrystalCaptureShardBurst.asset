@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d1e7c94b2f4e6a8c5d0b9f1e2a7c63, type: 3}
+  m_Name: CrystalCaptureShardBurst
+  m_EditorClassIdentifier: 
+  lifeSeconds: 0.36
+  inShare: 0.15
+  outFrom: 0.55
+  shards:
+  - direction: {x: 0.8109, y: 0.47469, z: -0.34222}
+    reach: 0.8103
+    delay: 0
+    spinAxis: {x: 0.65375, y: -0.73067, z: 0.19681}
+    revolutions: -0.5715
+    startAxis: {x: 0.2295, y: 0.11811, z: -0.96612}
+    startAngleDegrees: 300.96326
+  - direction: {x: 0.44106, y: 0.86955, z: -0.22214}
+    reach: 0.6161
+    delay: 0.05
+    spinAxis: {x: -0.94091, y: -0.32639, z: 0.09035}
+    revolutions: -0.9044
+    startAxis: {x: 0.89494, y: -0.33244, z: 0.29761}
+    startAngleDegrees: 167.2441
+  - direction: {x: -0.47062, y: 0.77881, z: -0.4147}
+    reach: 0.7872
+    delay: 0.1
+    spinAxis: {x: -0.25943, y: -0.58202, z: -0.77068}
+    revolutions: 0.6389
+    startAxis: {x: -0.9709, y: 0.08541, z: -0.22373}
+    startAngleDegrees: 87.42763
+  - direction: {x: -0.77268, y: 0.44229, z: -0.45536}
+    reach: 0.8635
+    delay: 0.15
+    spinAxis: {x: 0.85311, y: 0.46349, z: -0.23953}
+    revolutions: -0.701
+    startAxis: {x: 0.69678, y: 0.34376, z: -0.62954}
+    startAngleDegrees: 65.19973
+  - direction: {x: -0.6306, y: -0.20728, z: -0.74791}
+    reach: 1.1417
+    delay: 0.2
+    spinAxis: {x: 0.68443, y: 0.71619, z: -0.1365}
+    revolutions: -1.0591
+    startAxis: {x: -0.0416, y: -0.91651, z: 0.39785}
+    startAngleDegrees: 221.6745
+  - direction: {x: -0.25756, y: -0.59198, z: -0.76369}
+    reach: 0.9182
+    delay: 0.25
+    spinAxis: {x: -0.96303, y: -0.26056, z: -0.06846}
+    revolutions: 0.5861
+    startAxis: {x: -0.09511, y: -0.38281, z: 0.91892}
+    startAngleDegrees: 97.64232
+  - direction: {x: 0.13051, y: -0.96693, z: -0.2191}
+    reach: 1.0714
+    delay: 0.3
+    spinAxis: {x: 0.33563, y: -0.08528, z: -0.93813}
+    revolutions: 0.9933
+    startAxis: {x: -0.82267, y: 0.43854, z: 0.3618}
+    startAngleDegrees: 292.49094
+  - direction: {x: 0.85743, y: -0.42876, z: -0.28456}
+    reach: 0.6828
+    delay: 0.35
+    spinAxis: {x: -0.63289, y: -0.55552, z: 0.5393}
+    revolutions: 0.8482
+    startAxis: {x: 0.44075, y: 0.52425, z: -0.72863}
+    startAngleDegrees: 46.466877

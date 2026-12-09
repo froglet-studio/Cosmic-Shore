@@ -12,6 +12,9 @@ What exists:
              the owner, phone budget, life within the payoff, no pop, no element colour, one look), with negative controls.
   sheet.py   the offline look sheet: today's effect beside the redraw at the chase camera's distance (not Unity's
              renderer; the editor is the final judge).
+  clip.py    the offline side-by-side video (today | the redraw, real speed then quarter speed).
+  wire_crystal_capture.py  R1's writer: the specs into the game (shard-burst configs, the husk prefabs rebuilt in
+             place keeping their ids, the omni burst and its pool, the fusion's mate spark). --check is its drift gate.
 
 Built in round R1 (the crystal capture, 2026-12-09). Still to come: the ring-as-volume, lance, trail and veil builders.
 """

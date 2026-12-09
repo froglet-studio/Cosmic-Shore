@@ -109,7 +109,7 @@ owner flies it, LESSONS before the next.
 | Round | What | Status |
 |---|---|---|
 | R0 | the audit, the baseline gate, the language, the vocabulary, the lessons, the skill | **built 2026-11-07**; the language confirmed 2026-12-09 |
-| R1 | the crystal capture ("looks terrible") | **picked first** (Garrett 2026-12-09) |
+| R1 | the crystal capture ("looks terrible") | **built 2026-12-09**, PR open, not yet flown in the editor. Garrett: keep every vessel's own omni morph and elemental hull fusion, "a bit more juice, but i don't want to over do it"; side-by-side video approved ("this seems fine"). Shipped: a contrast flare on the shared capture and at every fusion's mate, the flat husk replaced by 8 prism-cut shards (the element's own omni plate) gone in 0.36 s, a 5-shard spark at the mate. The kit grew `effect.py`, `verify.py` (12 negative controls), `sheet.py`, `clip.py` and `wire_crystal_capture.py`. Held back: the hull swell and hull light from the video (they need the editor, LESSONS R1.4) |
 | R2 | a trail: the Swordfish's sword-blade ribbons (the audit's worst, 10 signals; the Rhino's until #1968) | **picked second** (Garrett 2026-12-09); the first trail as a volume, the template for the Manta, Sparrow and Thresher ribbons and the sniper beam |
 | R3 | the Orca's missile and bomb ("feel cheap"; the GrizzlyBomb's halo and ring quads are the audit's third worst) | **picked third** (Garrett 2026-12-09) |
 | R4 | the black hole's vortex ring (the flat ring of 2026-10-24) | proposed (the lens clause's first test) |
