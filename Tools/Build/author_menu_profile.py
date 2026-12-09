@@ -63,7 +63,16 @@ S = dict(
     nowplaying=C.script("NowPlayingCard"), cbp=C.script("ControllerButtonPress"),
     tab=K.kit_script("KitTextTab"), colours=C.script("ProfileColorSetsPanel"),
     customise=C.script("ProfileCustomisePanel"), title_row=C.script("ProfileTitleRowView"),
+    title_card=C.script("TitleCardView"), title_line=C.script("TitleLineView"), title_badge=C.script("TitleBadgeView"),
 )
+# The title foundation's card style (Docs/Titles/UNITY_API.md): every title component on the Customize page reads it.
+TITLE_STYLE = "Assets/Resources/Titles/TitleCardStyle.asset"
+
+
+def title_comp(node, kind, extra=""):
+    """The title foundation's TitleCardView / TitleLineView / TitleBadgeView on a node, wired to the card style."""
+    node.add(kind, 114, lambda ctx, go: mono(go, S[kind], f"  style: {asset_ref(TITLE_STYLE)}\n" + extra))
+    return node
 # Rev 10 (section 56): the pilot record window's data.
 VESSEL_LIST = "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"   # the Hangar's roster (HangarScreen.ShipList)
 # The painted pilots' close-ups: the favourite pilot's portrait and the picker's tiles (the crew, 2026-11-29).
@@ -814,6 +823,7 @@ CU_SLOTS = (("Banner", "Banner title"), ("Badges", "Badges"), ("Theme", "Theme")
 CU_LIST_X, CU_LIST_W, CU_ROW_H = 1300 + CU_DX, 548, 64
 CU_FILTERS = ("All", "Common", "Rare", "Epic", "Legendary")
 CU_VALUE_X = 160                     # the slots' value column (the board's label column is 120 + 18 + 20 padding)
+CU_BADGE = 52
 CU_TRACKER_W, CU_TRACKER_GAP = 112, 8   # three chips end before CHANGE (asserted in build_slot)
 # Unity writes a non-ASCII string double-quoted with its escape: the middle dot is \u00B7 in the YAML.
 CU_DOT = '\\u00B7'
@@ -832,6 +842,7 @@ def build_customise(root):
     x, y, w, h = CU_CARD
     mount = pg.child(N(f"{k0}/CardMount", "CardMount", TL(x, y, w, h)))
     mount.add("in", 114, M.entrance("Rise"))
+    title_comp(mount, "title_card")
     label(pg.child(N(f"{k0}/Seen", "Seen", TL(x, y + h + 18, 900, 18))), "This is what Friends, your faction and the match intro see",
           "Label", "NeutralLightest")
     for i, (key, caption) in enumerate(CU_SLOTS):
@@ -857,13 +868,14 @@ def build_slot(pg, k, key, caption, r):
     label(t.child(N(f"{k}/Change", "Change", TR(20, (CU_SLOT_H - 18) // 2, 100, 18))), "Change", "Label", "NeutralLightest",
           align="right")
     vw = CU_SLOT_W - CU_VALUE_X - 130
-    if key in ("Banner", "Theme"):
-        t.child(N(f"{k}/Line", "Line", TL(CU_VALUE_X, 18, vw, 48)))
+    if key == "Banner":
+        title_comp(t.child(N(f"{k}/Line", "Line", TL(CU_VALUE_X, 18, vw, 48))), "title_line", "  alignment: 513\n")
     elif key == "Badges":
-        bw = (vw - 2 * 12) // 3
+        # The foundation's TitleBadgeView, square, as the board's 52 px badges (added at run time).
         for b in range(3):
-            t.child(N(f"{k}/Line{b}", f"Line{b}", TL(CU_VALUE_X + b * (bw + 12), 24, bw, 36)))
-    elif key == "Pilot":
+            title_comp(t.child(N(f"{k}/Badge{b}", f"Badge{b}", TL(CU_VALUE_X + b * (CU_BADGE + 18), (CU_SLOT_H - CU_BADGE) // 2,
+                                                                   CU_BADGE, CU_BADGE))), "title_badge")
+    elif key in ("Pilot", "Theme"):
         label(t.child(N(f"{k}/Value", "Value", TL(CU_VALUE_X, (CU_SLOT_H - 28) // 2, vw, 28))), "", "Body", "TextLight")
     else:
         change_x = CU_SLOT_W - 20 - K.label_width("CHANGE", "Label")
@@ -917,11 +929,13 @@ def build_title_row(content, k):
     row = content.child(N(k, "RowTemplate", R((0, 1), None, (0, 0), (w, CU_ROW_H), (0, 1)), active=False))
     row.add("le", 114, le(ph=CU_ROW_H))
     tile_nodes(row, k, 10)
-    row.child(N(f"{k}/Line", "Line", TL(16, 8, w - 180, 30)))
-    pips = row.child(N(f"{k}/Pips", "Pips", TL(16, 44, 44, 8)))
+    title_comp(row.child(N(f"{k}/Badge", "Badge", TL(12, (CU_ROW_H - 44) // 2, 44, 44))), "title_badge")
+    tx = 12 + 44 + 14
+    title_comp(row.child(N(f"{k}/Line", "Line", TL(tx, 8, w - tx - 160, 30))), "title_line", "  alignment: 513\n")
+    pips = row.child(N(f"{k}/Pips", "Pips", TL(tx, 44, 44, 8)))
     for i in range(4):
         pip_nodes(pips, f"{k}/Pips", i)
-    label(row.child(N(f"{k}/Rarity", "Rarity", TL(68, 40, w - 240, 16))), "", "Label", "NeutralLightest")
+    label(row.child(N(f"{k}/Rarity", "Rarity", TL(tx + 52, 40, w - tx - 212, 16))), "", "Label", "NeutralLightest")
     label(row.child(N(f"{k}/Note", "Note", TR(16, (CU_ROW_H - 20) // 2, 150, 20), active=False)), "", "BodySmall", "TextLight",
           align="right")
     row.add("tile", 114, A.tile_body(c(f"{k}/FocusRing", "img"), c(f"{k}/Frame/Fill", "img"), c(f"{k}/Frame/Border", "img"), 10))
@@ -929,6 +943,7 @@ def build_title_row(content, k):
     row.add("scroll", 114, lambda ctx, go: mono(go, SCROLL_INTO, "  target: {fileID: 0}\n  margin: 12\n"))
     row.add("row", 114, lambda ctx, go: mono(go, S["title_row"],
             f"  tile: {ref(ctx.c(k, 'tile'))}\n  lineMount: {ref(ctx.rt(f'{k}/Line'))}\n"
+            f"  badgeMount: {ref(ctx.rt(f'{k}/Badge'))}\n"
             f"  rarityText: {ref(ctx.c(f'{k}/Rarity', 'tmp'))}\n"
             "  pipsLit:\n" + "".join(f"  - {ref(ctx.go(f'{k}/Pips/Pip{i}/Lit'))}\n" for i in range(4))
             + f"  noteText: {ref(ctx.c(f'{k}/Note', 'tmp'))}\n"))
@@ -944,9 +959,10 @@ def customise_body(ctx):
             f"  cardMount: {ref(ctx.rt(f'{k0}/CardMount'))}\n"
             + seq("slots", [ctx.c(f"{k0}/Slot{key}", "tile") for key, _ in CU_SLOTS])
             + f"  bannerLine: {ref(ctx.rt(f'{k0}/SlotBanner/Line'))}\n"
-            + seq("badgeLines", [ctx.rt(f"{k0}/SlotBadges/Line{b}") for b in range(3)])
-            + f"  themeLine: {ref(ctx.rt(f'{k0}/SlotTheme/Line'))}\n"
+            + seq("badgeLines", [ctx.rt(f"{k0}/SlotBadges/Badge{b}") for b in range(3)])
+            + f"  themeText: {ref(ctx.c(f'{k0}/SlotTheme/Value', 'tmp'))}\n"
             f"  pilotText: {ref(ctx.c(f'{k0}/SlotPilot/Value', 'tmp'))}\n"
+            f"  vessels: {asset_ref(VESSEL_LIST)}\n"
             + seq("trackerChips", [ctx.go(f"{tr}/Chip{i}") for i in range(3)])
             + seq("trackerLabels", [ctx.c(f"{tr}/Chip{i}/Label", "tmp") for i in range(3)])
             + seq("trackerValues", [ctx.c(f"{tr}/Chip{i}/Value", "tmp") for i in range(3)])

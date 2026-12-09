@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
+using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Titles;
 
 namespace CosmicShore.UI
@@ -20,11 +23,7 @@ namespace CosmicShore.UI
         }
 
         /// <summary>The titles the player has earned, each once, at the best rarity earned.</summary>
-        public static IReadOnlyList<TitleRef> Earned()
-        {
-            var data = TitleDataService.Current;
-            return data != null ? data.Earned : Array.Empty<TitleRef>();
-        }
+        public static IReadOnlyList<TitleRef> Earned() => TitleDataService.Earned ?? Array.Empty<TitleRef>();
 
         /// <summary>How many titles there are to earn (the "12 of 157" line).</summary>
         public static int CatalogueCount()
@@ -37,7 +36,42 @@ namespace CosmicShore.UI
         public static bool IsLifetime(TitleRef title)
         {
             var catalog = TitleCatalogSO.Load();
-            return catalog && catalog.Describe(title).IsLadder;
+            return catalog && catalog.TryDescribe(title, out var words) && words.IsLadder;
+        }
+
+        /// <summary>
+        /// The theme a title gives the card: its family, as ProfileDisplay.Theme keeps it (the family's name in lower
+        /// case). Empty when the title is unknown.
+        /// </summary>
+        public static string ThemeOf(string key)
+        {
+            var catalog = TitleCatalogSO.Load();
+            if (!catalog || !TryEarned(key, out var title) || !catalog.TryDescribe(title, out var words)) return string.Empty;
+            return words.Family.ToString().ToLowerInvariant();
+        }
+
+        /// <summary>The theme's family name as the catalogue words it ("Combat" family's own name); empty for none.</summary>
+        public static string ThemeName(string theme)
+        {
+            var catalog = TitleCatalogSO.Load();
+            return catalog && !string.IsNullOrEmpty(theme) && Enum.TryParse(theme, true, out TitleFamily family)
+                ? catalog.FamilyName(family)
+                : string.Empty;
+        }
+
+        /// <summary>The favourite pilot's name (the crew the favourite-pilot picker lists); empty for none.</summary>
+        public static string PilotName(string pilotKey) =>
+            !string.IsNullOrEmpty(pilotKey) && PilotLoadoutStore.TryGetPilot(pilotKey, out var pilot) && pilot != null
+                ? pilot.DisplayName()
+                : string.Empty;
+
+        /// <summary>The vessel's name as the Hangar's roster gives it; empty when the roster does not list it.</summary>
+        public static string VesselName(SO_VesselList roster, VesselClassType vessel)
+        {
+            if (roster == null || roster.VesselList == null) return string.Empty;
+            foreach (var v in roster.VesselList)
+                if (v && v.Class == vessel) return v.Name;
+            return string.Empty;
         }
 
         /// <summary>The card picks on the profile now.</summary>
@@ -58,9 +92,9 @@ namespace CosmicShore.UI
         public static ProfileDisplay ToDisplay(ProfileCardDraft draft) => new()
         {
             Banner = draft.Banner,
-            Badges = new List<string>(draft.Badges).ToArray(),
+            Badges = new List<string>(draft.Badges),
             Theme = draft.Theme,
-            Trackers = new List<string>(draft.Trackers).ToArray(),
+            Trackers = new List<string>(draft.Trackers),
         };
 
         /// <summary>The local player's card as the draft would make it (the page previews before SAVE).</summary>

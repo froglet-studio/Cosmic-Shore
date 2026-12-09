@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Titles;
 using TMPro;
 using UnityEngine;
@@ -39,11 +40,13 @@ namespace CosmicShore.UI
         [SerializeField] private KitTile[] slots = new KitTile[5];
         [Tooltip("The banner title in its family's type.")]
         [SerializeField] private RectTransform bannerLine;
-        [Tooltip("The badges, each title in its own type (up to three).")]
+        [Tooltip("The badges, each as the title foundation's badge (TitleBadgeView, added at run time if missing).")]
         [SerializeField] private RectTransform[] badgeLines = new RectTransform[ProfileCardDraft.MaxBadges];
-        [Tooltip("The theme's title in its family's type.")]
-        [SerializeField] private RectTransform themeLine;
+        [Tooltip("The theme: the family's name (a title's press sets the card's halo to its family).")]
+        [SerializeField] private TMP_Text themeText;
         [SerializeField] private TMP_Text pilotText;
+        [Tooltip("The Hangar's roster: the vessel's name for the pilot slot.")]
+        [SerializeField] private SO_VesselList vessels;
         [Tooltip("{pilot} the favourite pilot, {vessel} the vessel on the card.")]
         [SerializeField] private string pilotTemplate = "{pilot}  ·  {vessel}";
         [Tooltip("The three tracker chips; a chip with no tracker hides.")]
@@ -95,9 +98,9 @@ namespace CosmicShore.UI
 
         readonly ProfileCardDraft _draft = new();
         readonly List<ProfileTitleRowView> _rows = new();
-        readonly TitleLineView[] _badgeViews = new TitleLineView[ProfileCardDraft.MaxBadges];
+        readonly TitleBadgeView[] _badgeViews = new TitleBadgeView[ProfileCardDraft.MaxBadges];
         TitleCardView _card;
-        TitleLineView _bannerView, _themeView;
+        TitleLineView _bannerView;
         ProfileCardDraft.Slot _slot = ProfileCardDraft.Slot.Banner;
         int _filter;   // 0 All, then 1 + (int)TitleRarity
         int _used;     // rows in use: the first _used of _rows, in list order
@@ -181,9 +184,12 @@ namespace CosmicShore.UI
             Refresh();
         }
 
+        // The theme is a family (ProfileDisplay.Theme), so a title's press gives its family.
+        string PickValue(string key) => _slot == ProfileCardDraft.Slot.Theme ? ProfileCustomiseSource.ThemeOf(key) : key;
+
         void Pick(string key)
         {
-            if (_draft.Pick(_slot, key)) Refresh();
+            if (_draft.Pick(_slot, PickValue(key))) Refresh();
         }
 
         void ResetDraft()
@@ -244,7 +250,7 @@ namespace CosmicShore.UI
                 bool has = i < _used;
                 bool shows = has && (_filter == 0 || (int)row.Rarity == _filter - 1);
                 row.gameObject.SetActive(shows);
-                if (shows) row.SetNote(_draft.Uses(_slot, row.Key) ? onCardNote : null);
+                if (shows) row.SetNote(_draft.Uses(_slot, PickValue(row.Key)) ? onCardNote : null);
             }
             for (int f = 0; f < filters.Length; f++)
             {
@@ -267,7 +273,12 @@ namespace CosmicShore.UI
             _card.Show(in data);
 
             if (pilotText)
-                pilotText.text = TemplateText.Fill(pilotTemplate, "pilot", data.PilotName ?? string.Empty, "vessel", data.VesselName ?? string.Empty);
+            {
+                var profile = PlayerDataService.Instance ? PlayerDataService.Instance.CurrentProfile : null;
+                pilotText.text = TemplateText.Fill(pilotTemplate,
+                    "pilot", ProfileCustomiseSource.PilotName(profile?.Identity.FavouritePilot),
+                    "vessel", ProfileCustomiseSource.VesselName(vessels, data.Vessel));
+            }
             int n = data.Trackers?.Length ?? 0;
             for (int i = 0; i < ProfileCardDraft.MaxTrackers; i++)
             {
@@ -284,9 +295,20 @@ namespace CosmicShore.UI
             for (int i = 0; i < slots.Length; i++)
                 if (slots[i]) slots[i].IsSelected = i == (int)_slot;
             ShowLine(bannerLine, ref _bannerView, _draft.Banner);
-            ShowLine(themeLine, ref _themeView, _draft.Theme);
+            if (themeText) themeText.text = ProfileCustomiseSource.ThemeName(_draft.Theme);
             for (int i = 0; i < badgeLines.Length && i < _badgeViews.Length; i++)
-                ShowLine(badgeLines[i], ref _badgeViews[i], i < _draft.Badges.Count ? _draft.Badges[i] : null);
+                ShowBadge(badgeLines[i], ref _badgeViews[i], i < _draft.Badges.Count ? _draft.Badges[i] : null);
+        }
+
+        static void ShowBadge(RectTransform mount, ref TitleBadgeView view, string key)
+        {
+            if (!mount) return;
+            bool has = !string.IsNullOrEmpty(key) && ProfileCustomiseSource.TryEarned(key, out _);
+            mount.gameObject.SetActive(has);
+            if (!has) return;
+            if (!view && !mount.TryGetComponent(out view)) view = mount.gameObject.AddComponent<TitleBadgeView>();
+            ProfileCustomiseSource.TryEarned(key, out var title);
+            view.Show(title);
         }
 
         static void ShowLine(RectTransform mount, ref TitleLineView view, string key)

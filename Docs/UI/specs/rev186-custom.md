@@ -32,14 +32,15 @@ build never draws a second card.
 | Customize tab | third header tab | NeutralLightest / ControlActive underline | button | after Colour sets, +36 | no | KitTextTab Tabs/CustomiseTab |
 | card | the player's card | the colour set's (foundation) | - | 400 x 648 at 58,176 page | - | TitleCardView on CardMount |
 | slot | a pick | SurfaceVeryDark fill, SurfaceDark border, ControlActive selected | label word, CHANGE | 620 x 84, pitch 96 | 10 | KitTile Slot{Banner,Badges,Theme,Pilot,Trackers} |
-| banner / theme value | a title in its type | the foundation's | - | 160 in, 48 tall | - | TitleLineView on Line |
-| badges value | up to three titles | the foundation's | - | three of 102 | - | TitleLineView on Line0-2 |
+| banner value | a title in its type | the foundation's | - | 160 in, 48 tall | - | TitleLineView on Line |
+| badges value | up to three badges | the foundation's | - | 52 square, gap 18 | - | TitleBadgeView on Badge0-2 |
+| theme value | the halo family's name | TextLight | body | 160 in | - | TMP themeText |
 | pilot value | pilot and vessel | TextLight | body | 160 in | - | TMP, pilotTemplate |
 | tracker chip | label and number | SurfaceBlack fill, SurfaceDark line, NeutralLightest label, TextLight value | label, data | 112 x 60, gap 8 | 10 | Chip0-2 |
 | RESET | put the saved picks back | kit Default, outline | button | left of SAVE, 16 gap | kit | KitButton CustomiseReset |
 | SAVE | write the picks | kit Cta | button | 260 wide | kit | KitButton CustomiseSave |
 | filter | rarity filter with count | NeutralLightest / ControlActive underline | label | width of "LEGENDARY 99", gap 8 | no | KitTextTab Filter{All,...} |
-| title row | an earned title | KitTile; pips NeutralLightest line, TextLight lit | title line, label | 540 x 64, gap 8 | 10 | ProfileTitleRowView template |
+| title row | an earned title | KitTile; pips NeutralLightest line, TextLight lit | title line, label | 540 x 64, gap 8 | 10 | ProfileTitleRowView template: TitleBadgeView 44, TitleLineView |
 
 ## States
 
@@ -57,7 +58,7 @@ the rarity line template, "On the card", the pilot template. Titles' names are t
 
 ## Icons
 
-None of the page's own. The badge icons drawn on the board's Badges slot and list rows are the foundation's (Q2).
+None of the page's own. Badges in the slot and on every row are the foundation's TitleBadgeView (a monogram until titles have glyphs).
 
 ## Motion
 
@@ -93,13 +94,14 @@ Board: every slot says CHANGE; only the banner's behaviour is drawn ("press one 
 Meanwhile: one list does every pick: the pressed slot becomes the open slot, the hint says what a press does, and a
 press sets the banner or the theme, or adds or takes off a badge or a tracker (three each, a full row drops its oldest).
 
-Q2. Badge icons in the Badges slot and the rows.
-Board: a badge square beside each badge and each row.
-Meanwhile: each badge is shown as its title line; rows have no badge square. Asked of the foundation (TitleBadgeView).
+Q2. Badge glyphs.
+Board: an icon in each badge square.
+Meanwhile: the foundation's TitleBadgeView draws a monogram until titles have glyphs.
 
 Q3. The theme swatches.
 Board: a theme name ("Lance") and six family swatches.
-Meanwhile: the theme slot shows the theme's title in its type; the theme is a title key (ProfileDisplay.Theme).
+Meanwhile: the theme is a family (ProfileDisplay.Theme, lower case); pressing a title in the Theme slot wears its
+family, and the slot shows the family's name. No swatches.
 
 Q4. Pilot and vessel.
 Board: "Delmira · Squirrel" with CHANGE.
@@ -123,7 +125,7 @@ Meanwhile: the built header is kept ("Your pilot", BACK and MY REPLAYS); only th
 
 - The header keeps the built Profile's words and buttons (Q5).
 - x is the board's less 32 (the Profile's 40 margin against the board's 72); y is the board's less 84 (page-local).
-- No badge squares and no theme swatches yet (Q2, Q3).
+- Badges are monograms; no theme swatches (Q2, Q3).
 - The list scrolls; the board shows ten rows.
 - The sheet `Docs/Look/rev186-custom_2026-12-09.jpg` is an offline simulation drawn from the generator's rects with the
-  board's sample data, not a Unity render; the card is a placeholder box there.
+  board's sample data, not a Unity render; the card there is cropped from the board (in the game it is TitleCardView).

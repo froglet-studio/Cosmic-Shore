@@ -18,6 +18,8 @@ namespace CosmicShore.UI
         [SerializeField] private KitTile tile;
         [Tooltip("Where the title is drawn in its family's type (a TitleLineView is added here at run time if missing).")]
         [SerializeField] private RectTransform lineMount;
+        [Tooltip("Where the title's badge is drawn (a TitleBadgeView is added here at run time if missing).")]
+        [SerializeField] private RectTransform badgeMount;
         [Tooltip("Rarity and kind under the title, filled from the panel's template.")]
         [SerializeField] private TMP_Text rarityText;
         [Tooltip("The four rarity pips' lit marks, Common first: one lit for Common, four for Legendary.")]
@@ -26,6 +28,7 @@ namespace CosmicShore.UI
         [SerializeField] private TMP_Text noteText;
 
         TitleLineView _line;
+        TitleBadgeView _badge;
 
         public KitTile Tile => tile;
 
@@ -42,6 +45,11 @@ namespace CosmicShore.UI
             {
                 if (!_line && !lineMount.TryGetComponent(out _line)) _line = lineMount.gameObject.AddComponent<TitleLineView>();
                 _line.Show(title);
+            }
+            if (badgeMount)
+            {
+                if (!_badge && !badgeMount.TryGetComponent(out _badge)) _badge = badgeMount.gameObject.AddComponent<TitleBadgeView>();
+                _badge.Show(title);
             }
             if (rarityText) rarityText.text = rarityLine ?? string.Empty;
             for (int i = 0; i < pipsLit.Length; i++)
