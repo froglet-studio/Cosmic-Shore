@@ -92,9 +92,34 @@ namespace CosmicShore.Gameplay
         [Tooltip("Rotation catch-up rate while a recruited prism is in flight.")]
         [SerializeField, Min(0.1f)] private float pullRotateRate = 8f;
 
+        [Header("Serpent lattice - cost (constant batches, whatever the wall's size)")]
+        [Tooltip("Side of an edge chunk, in lattice sites. A sweep visits whole chunks of the wall's edge, one " +
+                 "spatial query each, sized by the chunk and the steal radius, never by the wall.")]
+        [SerializeField, Min(1)] private int edgeChunkSites = 3;
+        [Tooltip("Most HOT chunks a sweep visits: chunks whose edge just changed (a claim opened new edge, a " +
+                 "brick was shot out) or that the Serpent's skimmer just passed. This is where a wall creeping " +
+                 "along a trail keeps creeping.")]
+        [SerializeField, Min(0)] private int hotChunksPerSweep = 3;
+        [Tooltip("Chunks of the rest of the edge a sweep also visits, round-robin, so a trail passing a quiet " +
+                 "stretch of the edge is still found. 0: the wall grows only where it is woken (its own claims, " +
+                 "a lost brick, or the Serpent's skimmer: SkimmerWakesSerpentWallPrismEffectSO).")]
+        [SerializeField, Min(0)] private int coldChunksPerSweep = 1;
+        [Tooltip("Standing bricks checked each frame, round-robin, for having been shot out. A lost brick's site " +
+                 "reopens as edge when its turn comes.")]
+        [SerializeField, Min(1)] private int lostBrickChecksPerFrame = 24;
+        [Tooltip("Lockdown panels checked each sweep, round-robin, for having been shot out. A lost panel's hole " +
+                 "is queued to be sealed again.")]
+        [SerializeField, Min(1)] private int panelChecksPerSweep = 16;
+        [Tooltip("Most bricks the crystal shield ripple shields in one frame, across EVERY wall. The ripple is a " +
+                 "slow wave: each ring waits shieldRippleStep, and a ring bigger than this spreads over frames.")]
+        [SerializeField, Min(1)] private int shieldsPerFrame = 6;
+        [Tooltip("Most Lockdown danger panels laid in one frame, across EVERY wall. Holes fill over time.")]
+        [SerializeField, Min(1)] private int panelsPerFrame = 2;
+
         [Header("Serpent lattice - omni crystal re-shield")]
-        [Tooltip("Seconds between rings of the shield ripple, outward from the seed.")]
-        [SerializeField, Min(0f)] private float shieldRippleStep = 0.08f;
+        [Tooltip("Seconds between rings of the shield ripple, outward from the seed. A slow-motion wave: the " +
+                 "shields also go up at most shieldsPerFrame a frame.")]
+        [SerializeField, Min(0f)] private float shieldRippleStep = 0.2f;
         [Tooltip("How long each crystal-to-seed beam is drawn (the sniper's tracer, in the " +
                  "Serpent's domain colour). 0 draws no beam; the shield ripple still runs.")]
         [SerializeField, Min(0f)] private float beamSeconds = 0.35f;
@@ -140,6 +165,13 @@ namespace CosmicShore.Gameplay
         public float OwnPullSpeed => ownPullSpeed;
         public float OpponentPullSpeed => opponentPullSpeed;
         public float PullRotateRate => pullRotateRate;
+        public int EdgeChunkSites => edgeChunkSites;
+        public int HotChunksPerSweep => hotChunksPerSweep;
+        public int ColdChunksPerSweep => coldChunksPerSweep;
+        public int LostBrickChecksPerFrame => lostBrickChecksPerFrame;
+        public int PanelChecksPerSweep => panelChecksPerSweep;
+        public int ShieldsPerFrame => shieldsPerFrame;
+        public int PanelsPerFrame => panelsPerFrame;
         public float ShieldRippleStep => shieldRippleStep;
         public float BeamSeconds => beamSeconds;
         public float BeamWidth => beamWidth;
