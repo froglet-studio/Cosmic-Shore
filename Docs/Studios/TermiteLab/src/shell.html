@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Termite Lab</title>
+<meta name="claude:search" content="A playable design lab for the Termite, a commander vessel: fly the queen, lay pheromone lanes and play a four-slot deck of termite castes in a race, a duel and a nucleus fight. A dark earthen arena seen from above, with a pheromone bar and four card slots under it, plus a headless scorecard, intensity ladder and decision log. Like a real-time card battler crossed with a flying game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a designer's lab; the arena is the picture
+   IDEA a termite mound at night seen from above: soil, amber pheromone trails, the rival in cool glass
+   PICTURE the live arena canvas, with the Clash-style hand (pheromone bar + four slots) docked under it
+   COLOUR soil #17120d ground, amber #f2b33d (you), teal #4fc3d9 (rival), moss #6d7a5e (wild)
+   TYPE system sans throughout, tabular figures
+   LAYOUT laptop: stage + right dock + bottom dock; phone: stage, hand, then the docks stacked */
+:root { --bg:#f4f1ec; --panel:#fffdf9; --ink:#1d1812; --muted:#6b6257; --line:#e0d9cf; --accent:#b8780f; --warn:#b4560b; --ok:#2f7a43; --stage:#17120d; --you:#f2b33d; --rival:#4fc3d9; --wild:#6d7a5e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#100d0a; --panel:#18140f; --ink:#ece6dc; --muted:#a59a8b; --line:#2c251d; --accent:#f2b33d; --warn:#f0a050; --ok:#5cc98a; } }
+:root[data-theme="dark"] { --bg:#100d0a; --panel:#18140f; --ink:#ece6dc; --muted:#a59a8b; --line:#2c251d; --accent:#f2b33d; --warn:#f0a050; --ok:#5cc98a; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; overflow: hidden; }
+#app { display: grid; height: 100%; grid-template-columns: minmax(0,1fr) 350px; grid-template-rows: auto minmax(0,1fr) auto 210px; grid-template-areas: "head head" "stage dock" "hand dock" "bottom dock"; }
+header { grid-area: head; display: flex; gap: 8px 10px; align-items: center; padding: 7px 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0 6px 0 0; }
+header .meta { color: var(--muted); }
+header .spacer { flex: 1; }
+#diff { color: var(--accent); }
+select, .btn, input[type=text], textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.btn { cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+#stageWrap { grid-area: stage; position: relative; min-height: 0; background: var(--stage); touch-action: none; }
+#stage { width: 100%; height: 100%; display: block; cursor: crosshair; }
+#hud { position: absolute; left: 12px; top: 10px; color: #e9dcc6; font: 12px/1.5 ui-monospace, monospace; pointer-events: none; white-space: pre; }
+#banner { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+#banner div { background: rgba(23,18,13,.86); color: #f6ead6; border: 1px solid #4a3c2c; border-radius: 10px; padding: 14px 20px; font-size: 15px; text-align: center; max-width: 80%; }
+#hand { grid-area: hand; background: #201911; color: #f6ead6; padding: 8px 12px 10px; display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; border-top: 1px solid #3a2e21; }
+#pherBar { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 3px; height: 14px; }
+#pherBar i { display: block; border-radius: 3px; background: #3a2e21; position: relative; overflow: hidden; }
+#pherBar i b { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#ffd27a, #e08f12); }
+#slots { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.slot { border: 1px solid #4a3c2c; border-radius: 8px; background: #2a2117; padding: 6px 8px; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 6px; text-align: left; color: inherit; font: inherit; }
+.slot.ok { border-color: var(--you); box-shadow: inset 0 0 0 1px rgba(242,179,61,.35); }
+.slot.off { opacity: .45; cursor: default; }
+.slot .el { font-size: 11px; color: #c9b79c; }
+.slot .nm { font-weight: 650; font-size: 14px; }
+.slot .cost { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 700 18px ui-monospace, monospace; color: #ffd27a; }
+.slot .nx { grid-column: 1 / -1; font-size: 11px; color: #a8977e; }
+#hint { font-size: 11px; color: #a8977e; }
+#dock { grid-area: dock; border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 8px 14px 16px; }
+#bottom { grid-area: bottom; border-top: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 8px 16px; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.row { display: grid; grid-template-columns: 1fr 64px; gap: 2px 8px; margin: 8px 0; }
+.row label .key { color: var(--muted); font: 11px ui-monospace, monospace; margin-left: 6px; }
+.row input[type=range] { grid-column: 1 / -1; width: 100%; }
+.row output { text-align: right; font-variant-numeric: tabular-nums; }
+.row output.changed { color: var(--accent); text-decoration: underline; }
+.row .tip { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 3px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.wrap { white-space: normal; }
+.best { font-weight: 700; color: var(--ok); }
+.hint { color: var(--muted); }
+.status-ok { color: var(--ok); } .status-warn { color: var(--warn); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; margin: 6px 0; }
+.card h4 { margin: 0 0 2px; font-size: 13px; }
+.card p { margin: 0; color: var(--muted); }
+textarea { width: 100%; }
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  #app { display: block; height: auto; }
+  #stageWrap { aspect-ratio: 1 / 1; max-height: 78vh; width: 100%; }
+  header, #dock, #bottom { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  #dock, #bottom { border: 0; border-top: 1px solid var(--line); }
+  #slots { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Termite Lab</h1>
+    <select id="selRound" aria-label="Round"></select>
+    <select id="selGame" aria-label="Game"></select>
+    <select id="selI" aria-label="Intensity"><option value="1">I1 intro</option><option value="2">I2 fun</option><option value="3">I3 challenging</option><option value="4">I4 very hard</option></select>
+    <select id="selMode" aria-label="Mode"><option value="play">You fly the amber queen</option><option value="watch">Watch: expert vs rival</option></select>
+    <button class="btn primary" id="restart">Restart</button>
+    <button class="btn" id="pause">Pause</button>
+    <span id="diff"></span>
+    <span class="spacer"></span>
+    <span class="meta" id="platform"></span>
+    <button class="btn" id="resetAll">Shipped</button>
+  </header>
+  <div id="stageWrap"><canvas id="stage"></canvas><div id="hud"></div><div id="banner" hidden><div id="bannerText"></div></div></div>
+  <div id="hand">
+    <div id="pherBar"></div>
+    <div id="slots"></div>
+    <div id="hint">Point or drag on the arena to fly the queen. Keys 1-4 (or tap a card) play a slot; Shift+1-4 turns a slot over for 1 pheromone. A unit card played on your fresh trail marches back along it.</div>
+  </div>
+  <aside id="dock"><div class="tabs" id="dockTabs" role="tablist"></div><div id="dockBody"></div></aside>
+  <section id="bottom"><div class="tabs" id="bottomTabs" role="tablist"></div><div id="bottomBody"></div></section>
+</div>
+<script>/*CORE*/</script>
+<script>/*BOTS*/</script>
+<script>/*BATCH*/</script>
+<script>
+{
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const C = TermiteCore, B = TermiteBots, T = TermiteBatch;
+  const LAB = { name: 'Termite Lab', branch: 'cece/exciting-thompson-wdi3wm', round: 6, doc: 'Docs/Studios/TERMITE_LAB.md' };
+  const SHIPPED = C.SHIPPED;
+  // [group, key, min, max, step, label, tooltip]. Every key is a SHIPPED key; core.js names where each came from.
+  const SPEC = [
+    ['Pheromone', 'maxPheromone', 6, 14, 1, 'Pheromone cap', 'The bar. Clash Royale caps elixir at 10.'],
+    ['Pheromone', 'startPheromone', 0, 10, 1, 'Starting pheromone', 'What the queen starts a match with.'],
+    ['Pheromone', 'regen', 0.15, 0.8, 0.005, 'Regen at Time 0 (/s)', 'Old TermitePheromoneActionSO. 0.357 = one pip per 2.8 s, Clash Royale\'s pace.'],
+    ['Pheromone', 'regenAt10', 0.3, 1.4, 0.01, 'Regen at Time 10 (/s)', 'Time is the economy element: it raises regen.'],
+    ['Queen', 'cruise', 40, 140, 1, 'Cruise at Time 0 (u/s)', 'The commander flies slowly: placement over speed.'],
+    ['Queen', 'cruiseAt10', 60, 200, 1, 'Cruise at Time 10 (u/s)', 'Time also speeds the queen.'],
+    ['Queen', 'turnRate', 1, 5, 0.1, 'Turn rate (rad/s)', 'Lab only: the old commander braked on arrival; not modelled.'],
+    ['Lanes', 'pherLife', 5, 40, 1, 'Lane life (s)', 'How long a trail point stays fresh enough to march on.'],
+    ['Lanes', 'laneSnap', 30, 200, 5, 'Lane snap (u)', 'A unit card played this close to a fresh lane point marches it.'],
+    ['Lanes', 'trailGap', 10, 50, 1, 'Trail spacing (u)', 'One trail prism per N u flown. Alates break on rival trail (R5+).'],
+    ['Castes', 'maxDrones', 12, 60, 1, 'Live unit cap', 'Old TermiteDeckExecutor.maxLiveDrones.'],
+    ['Castes', 'maxMounds', 1, 6, 1, 'Mound cap', 'Old TermiteDeckExecutor.maxMounds.'],
+    ['Castes', 'blastDiam', 30, 140, 5, 'Autothysis blast (u)', 'Diameter at Charge 0 (doubles at Charge 10).'],
+    ['Rules', 'latch', 0.5, 5, 0.1, 'Hit latch (s)', 'BROADSIDE.md: one attacker scores a victim at most once per window.'],
+    ['Rules', 'silenceCap', 2, 12, 1, 'Silence cap (s)', 'SILENCE.md: 1 s a petal, capped at 8 s.'],
+    ['Rules', 'broodEvery', 10, 60, 1, 'Brood every (s)', 'Brood Rush: the nucleus claim hatches a brood this often.'],
+    ['Rules', 'nucleusR', 120, 400, 10, 'Nucleus radius (u)', 'Lab only.'],
+  ];
+  const CARD_TEXT = {
+    alates: 'Fast winged fliers. Bite rival hulls (petal hits) and clear wild plugs. Break on any rival mass, so a queen can drag them through her wake (R5+).',
+    surge: 'Your queen and her units run 1.6x / 1.8x for 4-8 s, and the queen ignores prism slow.',
+    soldiers: 'Slow mandibles. Guard where they land; on a lane they march it, and at its end press any rival hull within 320 u (R6).',
+    autothysis: 'Soldiers burst. A blast at the queen plus every engaged soldier within reach ruptures; 2x on alates; never breaks prisms (R4+).',
+    workers: 'Graze opposing and wild mass and carry it home to a mound: the Mass of the nucleus fight.',
+    mound: 'Found a mound here: seed prisms, hatches workers (R3+). Up to 3.',
+    sappers: 'Tough and slow. Walk to rival mounds and structures and break 3-6 prisms a strike (Space scales it).',
+    tunnel: 'Burrow: the queen jumps 250-500 u ahead and the next unit card comes out of the hole (R3+).',
+    autothysis_r1: 'Old rule: escorts within reach rupture; none near, the queen bursts.', teamCrystal: 'Old: plants a crystal only your team can take.',
+    queenDrones: 'Old: escorts that orbit the queen and break rival mass within 70 u.', moundDrones: 'Old: workers from a mound.',
+    teleport: 'Old: the queen blinks 220-440 u.', newMound: 'Old: a new mound with 24-48 seed prisms.',
+  };
+  const ROUND_NOTES = {
+    r1: 'The 2026-09 deck. Found: no way to land a hit in the duel; placement count about 0; Team Crystal dead; Time slot passive.',
+    r2: 'Lanes + the caste deck. Found: cards matter now, but bites spammed into silence lock; alates were heat-seekers.',
+    r3: 'Counters + living mounds. Found: control between the Starlings and the Angler, but spam beat the expert and Autothysis won the nucleus.',
+    r4: 'Element purity, turn-over, crystal tempo. Found: spam still beat the expert 27 to 10 in the duel by cycling Alates + Surge.',
+    r5: 'The wake breaks the swarm, Surge costs 2. Found: spam loses everywhere (0.17-0.30); pushing beats trickling; flying now decides 0.8 of the duel.',
+    r6: 'A push lands: soldiers at a lane end press a rival hull. Found: expert beats rookie 0.70 in the duel; I3-I4 raiders still swamp the deck (open).',
+  };
+
+  const LS = 'termiteLab:';
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(LS + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { /* private window */ } };
+  const P = Object.assign({}, SHIPPED, lsGet('P', {}));
+  for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
+  const diffOnly = () => { const o = {}; for (const k of Object.keys(SHIPPED)) if (Math.abs(P[k] - SHIPPED[k]) > 1e-9) o[k] = P[k]; return o; };
+
+  // ---------- platform ----------
+  function detectPlatform() {
+    const host = window.__labHost || {}, ua = navigator.userAgent || '';
+    const mobileUA = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const coarseOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+    return { shell: host.shell || 'web', device: host.device || ((mobileUA || coarseOnly) ? 'phone' : 'pc') };
+  }
+  const PLATFORM = detectPlatform();
+  $('platform').textContent = (PLATFORM.shell === 'web' ? 'Web' : PLATFORM.shell) + ' · ' + (PLATFORM.device === 'phone' ? 'Phone' : 'PC');
+
+  // ---------- selectors ----------
+  for (const r of C.ROUND_ORDER) $('selRound').add(new Option(C.ROUNDS[r].name, r));
+  for (const g of C.GAME_ORDER) $('selGame').add(new Option(C.GAMES[g].name + ' · ' + C.GAMES[g].el, g));
+  const sel = lsGet('sel', { round: 'r6', game: 'duel', I: 2, mode: 'play' });
+  if (!C.ROUNDS[sel.round]) sel.round = 'r6';
+  $('selRound').value = sel.round; $('selGame').value = sel.game; $('selI').value = String(sel.I); $('selMode').value = sel.mode;
+  const cur = () => ({ round: $('selRound').value, game: $('selGame').value, I: +$('selI').value, mode: $('selMode').value });
+
+  // ---------- the model on the page ----------
+  let w = null, me = null, seed = 7, paused = false, ended = false;
+  function reset(s) {
+    if (s != null) seed = s >>> 0;
+    const c = cur(); lsSet('sel', c); ended = false; $('banner').hidden = true;
+    w = C.makeWorld({ game: c.game, intensity: c.I, seed, round: c.round, P: diffOnly(), styles: [c.mode === 'watch' ? 'expert' : 'human', C.LADDER[c.game][c.I - 1].rival || 'expert'] });
+    const queens = w.vessels.filter((v) => v.kind === 'queen');
+    me = queens[0];
+    if (c.mode === 'watch') B.init(w, queens[0], 'expert', seed);
+    if (queens[1]) B.init(w, queens[1], C.LADDER[c.game][c.I - 1].rival || 'expert', seed + 1000);
+    me.input.tx = me.x + Math.cos(me.hd) * 200; me.input.ty = me.y + Math.sin(me.hd) * 200;
+    buildHand(); render();
+  }
+  // One step: bots write inputs (the human's input is written by the pointer and keys), then the pure core steps.
+  function simStep(dt) {
+    if (w.over) return;
+    for (const v of w.vessels) if (v.kind === 'queen' && v.bot) B.decide(w, v, dt);
+    C.step(w, dt);
+    if (w.over && !ended) { ended = true; showEnd(); }
+  }
+  function score() { const s = C.summary(w); return { t: s.t, winner: s.winner, margin: +s.margin.toFixed(2), hitsDealt: s.hitsDealt, hitsTaken: s.hitsTaken, broods: s.broods, playsPerMin: +s.playsPerMin.toFixed(2) }; }
+  function showEnd() {
+    const s = C.summary(w), g = w.game;
+    const res = s.winner === 0 ? 'You win' : s.winner === 1 ? 'The rival wins' : 'Draw';
+    const detail = g === 'race' ? (s.finished > 0 ? 'Three laps in ' + s.finished.toFixed(1) + ' s' : 'Out of time') : g === 'duel' ? 'Hits ' + s.hitsDealt + ' to ' + s.hitsTaken : 'Broods ' + s.broods[0] + ' to ' + s.broods[1];
+    $('bannerText').textContent = res + ' · ' + detail + ' · ' + s.playsPerMin.toFixed(1) + ' cards a minute. Restart for another seed.';
+    $('banner').hidden = false;
+  }
+
+  // ---------- input: pointer flies, keys and cards play ----------
+  const canvas = $('stage'), ctx = canvas.getContext('2d');
+  let view = { sc: 1, ox: 0, oy: 0 };
+  function toWorld(ev) { const r = canvas.getBoundingClientRect(), dpr = canvas.width / r.width; return { x: ((ev.clientX - r.left) * dpr - view.ox) / view.sc, y: ((ev.clientY - r.top) * dpr - view.oy) / view.sc }; }
+  let dragging = false;
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } steerTo(e); });
+  canvas.addEventListener('pointermove', (e) => { if (dragging || e.pointerType === 'mouse') steerTo(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  function steerTo(e) { if (!w || cur().mode !== 'play') return; const p = toWorld(e); me.input.tx = p.x; me.input.ty = p.y; }
+  addEventListener('keydown', (e) => {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const n = +e.key; const shifted = { '!': 1, '@': 2, '#': 3, '$': 4 }[e.key];
+    if (shifted || (e.shiftKey && n >= 1 && n <= 4)) { turn((shifted || n) - 1); e.preventDefault(); }
+    else if (n >= 1 && n <= 4) { playSlot(n - 1); e.preventDefault(); }
+    else if (e.key === ' ') { togglePause(); e.preventDefault(); }
+  });
+  function playSlot(i) { if (cur().mode === 'play' && w && !w.over) me.input.play = i; }
+  function turn(i) { if (cur().mode === 'play' && w && !w.over) me.input.turn = i; }
+
+  // ---------- the hand (pheromone + four slots) ----------
+  function buildHand() {
+    const bar = $('pherBar'); bar.replaceChildren(); for (let i = 0; i < Math.round(P.maxPheromone); i++) { const pip = document.createElement('i'); pip.appendChild(document.createElement('b')); bar.appendChild(pip); }
+    bar.style.gridTemplateColumns = 'repeat(' + Math.round(P.maxPheromone) + ', minmax(0,1fr))';
+    const box = $('slots'); box.replaceChildren();
+    C.ELS.forEach((el, i) => { const b = document.createElement('button'); b.className = 'slot'; b.innerHTML = '<span class="el"></span><span class="cost"></span><span class="nm"></span><span class="nx"></span>'; b.onclick = (ev) => (ev.shiftKey ? turn(i) : playSlot(i)); box.appendChild(b); });
+  }
+  function updateHand() {
+    const v = me; if (!v) return;
+    const pips = $('pherBar').children;
+    for (let i = 0; i < pips.length; i++) pips[i].firstChild.style.width = Math.max(0, Math.min(1, v.ph - i)) * 100 + '%';
+    const hand = C.hand(w, v), slots = $('slots').children;
+    hand.forEach((h, i) => {
+      const s = slots[i]; if (!s) return;
+      s.querySelector('.el').textContent = (i + 1) + ' · ' + h.el + ' ' + (v.el[h.el] || 0);
+      s.querySelector('.nm').textContent = h.card ? h.card.name : 'passive';
+      s.querySelector('.cost').textContent = h.card ? C.cost(w, h.id) : '';
+      s.querySelector('.nx').textContent = h.next && h.next !== h.id ? 'next: ' + C.CARDS[h.next].name : '';
+      s.className = 'slot ' + (h.ok && cur().mode === 'play' ? 'ok' : h.card ? '' : 'off');
+      s.title = h.id ? (CARD_TEXT[h.id] || '') : '';
+    });
+  }
+
+  // ---------- drawing ----------
+  const COL = ['#f2b33d', '#4fc3d9', '#6d7a5e'], ELCOL = { Time: '#e9c46a', Charge: '#e76f51', Mass: '#8ab17d', Space: '#9b8cff', Omni: '#ffffff' };
+  function resize() { const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); const cw = Math.max(1, Math.round(r.width * dpr)), ch = Math.max(1, Math.round(r.height * dpr)); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; } }
+  function render() {
+    if (!w) return;
+    const W = canvas.width, H = canvas.height, R = w.P.arenaR, sc = Math.min(W, H) / (R * 2.12);
+    view = { sc, ox: W / 2, oy: H / 2 };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#17120d'; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(sc, 0, 0, sc, W / 2, H / 2);
+    const px = 1 / sc, U = Math.max(1, 0.5 / sc); // U: shapes keep a readable size on screen
+    // soil disc, nucleus
+    ctx.fillStyle = '#211a12'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#3d3022'; ctx.lineWidth = 2 * px; ctx.stroke();
+    if (w.game === 'brood') { ctx.fillStyle = 'rgba(242,179,61,.06)'; ctx.beginPath(); ctx.arc(0, 0, w.P.nucleusR, 0, 7); ctx.fill(); ctx.setLineDash([8 * px, 8 * px]); ctx.strokeStyle = '#6b5639'; ctx.stroke(); ctx.setLineDash([]); }
+    // race switches
+    w.switches.forEach((s, i) => { const nx = me && i === me.nextSwitch; ctx.strokeStyle = nx ? '#ffd27a' : '#5a4a36'; ctx.lineWidth = (nx ? 4 : 2) * px; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.stroke(); ctx.fillStyle = '#8f7b5f'; ctx.font = 14 * px + 'px system-ui'; ctx.fillText(String(i + 1), s.x - 4 * px, s.y + 5 * px); });
+    // lanes (fresh pheromone points, fading with age)
+    for (const v of w.vessels) if (v.kind === 'queen') {
+      const first = C.firstFresh(w, v); ctx.lineWidth = 3 * px;
+      for (let i = Math.max(first, 1); i < v.lane.length; i++) { const a = v.lane[i - 1], b = v.lane[i], age = 1 - (w.t - b.t) / w.P.pherLife; ctx.strokeStyle = (v.dom ? 'rgba(79,195,217,' : 'rgba(242,179,61,') + (0.08 + 0.32 * age).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    // prisms
+    for (const b of w.grid.m.values()) for (const p of b) { ctx.fillStyle = p.sh ? '#d9e2ea' : COL[p.dom]; ctx.globalAlpha = p.dom === 2 ? 0.7 : 0.9; const q = 2.6 * Math.min(U, 2); ctx.fillRect(p.x - q, p.y - q, 2 * q, 2 * q); }
+    ctx.globalAlpha = 1;
+    // mounds, tunnels, crystals
+    for (const m of w.mounds) if (m.alive > 0) { ctx.strokeStyle = COL[m.dom]; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(m.x, m.y, 14 + Math.sqrt(m.alive) * 2.6, 0, 7); ctx.stroke(); }
+    for (const t of w.tunnels) if (t.life > 0) { ctx.fillStyle = '#0b0806'; ctx.strokeStyle = COL[t.owner.dom]; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(t.x, t.y, 12, 0, 7); ctx.fill(); ctx.stroke(); }
+    for (const c of w.crystals) { ctx.fillStyle = ELCOL[c.el] || '#fff'; ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(Math.PI / 4); ctx.scale(U, U); ctx.fillRect(-6, -6, 12, 12); ctx.restore(); }
+    // blasts
+    for (const b of w.blasts) { const age = w.t - b.t; if (age > 0.6) continue; ctx.strokeStyle = 'rgba(231,111,81,' + (1 - age / 0.6).toFixed(2) + ')'; ctx.lineWidth = 3 * px; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * (0.6 + age), 0, 7); ctx.stroke(); }
+    // units by caste
+    for (const d of w.drones) {
+      if (d.dead) continue; const c = COL[d.dom]; ctx.save(); ctx.translate(d.x, d.y); ctx.scale(U, U); ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 1.5;
+      if (d.type === 'soldier') { ctx.fillRect(-5, -5, 10, 10); ctx.beginPath(); ctx.moveTo(-5, -5); ctx.lineTo(-9, -10); ctx.moveTo(5, -5); ctx.lineTo(9, -10); ctx.stroke(); }
+      else if (d.type === 'alate') { ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(4, 0); ctx.lineTo(0, 5); ctx.lineTo(-4, 0); ctx.fill(); ctx.beginPath(); ctx.moveTo(-11, -3); ctx.lineTo(11, -3); ctx.stroke(); }
+      else if (d.type === 'sapper') { ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill(); }
+      else if (d.type === 'escort') { ctx.beginPath(); ctx.arc(0, 0, 5, 0, 7); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
+    // hulls
+    for (const v of w.vessels) {
+      const c = COL[v.dom] || '#ccc'; ctx.save(); ctx.translate(v.x, v.y); ctx.rotate(v.hd); ctx.scale(U, U);
+      if (v.kind === 'queen') { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(-10, 0, 22, 12, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(16, 0, 8, 0, 7); ctx.fill(); ctx.strokeStyle = '#17120d'; ctx.lineWidth = 2; for (let k = -24; k < 6; k += 7) { ctx.beginPath(); ctx.moveTo(k, -11); ctx.lineTo(k, 11); ctx.stroke(); } }
+      else if (v.kind === 'raider') { ctx.fillStyle = v.dom === 2 ? '#c9a7ff' : c; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, 9); ctx.lineTo(-5, 0); ctx.lineTo(-10, -9); ctx.fill(); }
+      else { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.fill(); }
+      ctx.restore();
+      if (v.silence > 0) { ctx.strokeStyle = 'rgba(220,220,220,.8)'; ctx.lineWidth = 2 * px; ctx.beginPath(); ctx.arc(v.x, v.y, 30 * U, -Math.PI / 2, -Math.PI / 2 + 6.283 * Math.min(1, v.silence / w.P.silenceCap)); ctx.stroke(); }
+    }
+    // the steer target
+    if (me && cur().mode === 'play' && me.input.tx != null) { ctx.strokeStyle = 'rgba(255,210,122,.6)'; ctx.lineWidth = 1.5 * px; ctx.beginPath(); ctx.arc(me.input.tx, me.input.ty, 10, 0, 7); ctx.stroke(); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const s = C.summary(w), g = w.game;
+    const line = g === 'race' ? 'lap ' + Math.min(3, w.laps[0] + 1) + '/3  switch ' + (me.nextSwitch + 1) + '/' + w.switches.length : g === 'duel' ? 'hits you ' + s.hitsDealt + ' · rival ' + s.hitsTaken + '  (120 s)' : 'broods you ' + w.broods[0] + ' · rival ' + w.broods[1] + '  (first to ' + w.P.broodTarget + ')';
+    $('hud').textContent = C.GAMES[g].name + ' · I' + w.I + ' · ' + w.roundId.toUpperCase() + '\n' + 't ' + w.t.toFixed(1) + ' s   ' + line + '\npheromone ' + me.ph.toFixed(1) + (me.silence > 0 ? '   SILENCED ' + me.silence.toFixed(1) + ' s' : '') + (paused ? '   [paused]' : '');
+    updateHand();
+  }
+
+  // ---------- docks ----------
+  const outputs = {};
+  const fmt = (v, step) => { const dec = step < 1 ? Math.min(3, String(step).split('.')[1].length) : 0; return Number(v).toFixed(dec); };
+  function refreshDiff() {
+    const n = Object.keys(diffOnly()).length;
+    $('diff').textContent = n ? n + ' setting' + (n > 1 ? 's differ' : ' differs') + ' from shipped' : 'shipped numbers';
+    for (const [, key, , , step] of SPEC) { const o = outputs[key]; if (!o) continue; o.out.textContent = fmt(P[key], step); o.out.classList.toggle('changed', Math.abs(P[key] - SHIPPED[key]) > 1e-9); o.out.title = 'shipped ' + SHIPPED[key] + ' · yours ' + P[key]; }
+  }
+  function setParam(key, v) { P[key] = v; lsSet('P', diffOnly()); refreshDiff(); }
+  function makeTabs(barId, bodyId, tabs, key) {
+    const bar = $(barId), body = $(bodyId), want = lsGet(key, tabs[0].name);
+    function show(name) { for (const b of bar.children) b.setAttribute('aria-selected', String(b.dataset.name === name)); body.replaceChildren(tabs.find((t) => t.name === name).build()); lsSet(key, name); }
+    for (const t of tabs) { const b = document.createElement('button'); b.textContent = t.name; b.dataset.name = t.name; b.setAttribute('role', 'tab'); b.onclick = () => show(t.name); bar.appendChild(b); }
+    show(tabs.some((t) => t.name === want) ? want : tabs[0].name);
+    return show;
+  }
+  function sliderGroup(group) {
+    const box = document.createElement('div');
+    const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Changes apply on Restart. Underlined = differs from shipped.'; box.appendChild(p);
+    for (const [g, key, lo, hi, step, label, tip] of SPEC) {
+      if (g !== group) continue;
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<label><span></span><span class="key"></span></label><output></output><input type="range"><div class="tip"></div>';
+      row.querySelector('label span').textContent = label; row.querySelector('.key').textContent = key; row.querySelector('.tip').textContent = tip;
+      const inp = row.querySelector('input'); Object.assign(inp, { min: lo, max: hi, step, value: P[key] });
+      inp.oninput = () => setParam(key, parseFloat(inp.value));
+      outputs[key] = { out: row.querySelector('output'), inp }; box.appendChild(row);
+    }
+    queueMicrotask(refreshDiff); return box;
+  }
+  function cardsPanel() {
+    const box = document.createElement('div'), r = C.ROUNDS[cur().round];
+    const h = document.createElement('p'); h.className = 'hint'; h.textContent = r.name + '. Each slot holds a pair that flips on play.'; box.appendChild(h);
+    for (const el of C.ELS) {
+      const pair = r.deck[el];
+      const d = document.createElement('div'); d.className = 'card';
+      const t = document.createElement('h4'); t.textContent = el + (pair ? ': ' + pair.map((id) => C.CARDS[id].name + ' (' + (r.costs && r.costs[id] != null ? r.costs[id] : C.CARDS[id].cost) + ')').join(' ↔ ') : ': passive (pheromone clock)'); d.appendChild(t);
+      for (const id of pair || []) { const p = document.createElement('p'); p.textContent = C.CARDS[id].name + ': ' + (cur().round === 'r1' && id === 'autothysis' ? CARD_TEXT.autothysis_r1 : CARD_TEXT[id] || ''); d.appendChild(p); }
+      box.appendChild(d);
+    }
+    const n = document.createElement('p'); n.className = 'hint'; n.textContent = 'Counters (R3+): soldiers 2x on workers and sappers; alates 2x on soldiers and escorts; Autothysis 2x on alates. The full ability matrix with level-5 upgrades is in the write-up.'; box.appendChild(n);
+    return box;
+  }
+  function table(rows, cols, bestCol) {
+    const wrap = document.createElement('div'); wrap.className = 'scroll';
+    const t = document.createElement('table'); const hr = document.createElement('tr');
+    for (const c of cols) { const th = document.createElement('th'); th.textContent = c; hr.appendChild(th); } t.appendChild(hr);
+    const best = bestCol ? Math.max(...rows.map((r) => r[bestCol])) : null;
+    for (const r of rows) { const tr = document.createElement('tr'); for (const c of cols) { const td = document.createElement('td'); td.textContent = r[c] == null ? '' : r[c]; if (c === bestCol && r[c] === best) td.className = 'best'; tr.appendChild(td); } t.appendChild(tr); }
+    wrap.appendChild(t); return wrap;
+  }
+  function runBatch(opts) {
+    opts = opts || {}; const c = cur();
+    return T.scorecard({ round: opts.round || c.round, intensity: opts.intensity || c.I, games: opts.games || [c.game], seeds: opts.seeds || [1, 2], styles: opts.styles || ['expert', 'none', 'spam'], P: diffOnly() });
+  }
+  function scorecardPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p><button class="btn primary" id="scRun">Score every style</button> <span class="hint">this game, round and rung; 4 seeds; the rival is the rung\'s. Takes a few seconds.</span></p><div id="scOut"></div>';
+    box.querySelector('#scRun').onclick = () => {
+      const out = box.querySelector('#scOut'); out.textContent = 'running…';
+      setTimeout(() => {
+        const rows = runBatch({ seeds: [1, 2, 3, 4], styles: ['expert', 'rookie', 'spam', 'bank', 'none', 'autopilot', 'scatter'] });
+        const ctl = T.control(rows)[cur().game] || {};
+        out.replaceChildren(table(rows, ['style', 'win', 'margin', 'plays', 'choice', 'leak', 'qhits', 'taken', 'units', 'lane', 'swings', 'silenced'], 'margin'));
+        const p = document.createElement('p'); p.className = 'hint';
+        p.textContent = 'Control index (share of the expert\'s edge over "no cards" that each skill decides): flying ' + ctl.flying + ', placing ' + ctl.placing + '. Spam must lose; the expert must beat the rookie; "none" is the ability-off baseline.';
+        out.appendChild(p);
+      }, 30);
+    };
+    return box;
+  }
+  function ladderPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p><button class="btn primary" id="ldRun">Run I1-I4</button> <span class="hint">expert, rookie and no cards at every rung of this game; 3 seeds.</span></p><div id="ldOut"></div>';
+    box.querySelector('#ldRun').onclick = () => {
+      const out = box.querySelector('#ldOut'); out.textContent = 'running…';
+      setTimeout(() => { const rows = []; for (let I = 1; I <= 4; I++) for (const r of runBatch({ intensity: I, seeds: [1, 2, 3], styles: ['expert', 'rookie', 'none'] })) rows.push(Object.assign({ I: 'I' + I }, r)); out.replaceChildren(table(rows, ['I', 'style', 'win', 'margin', 'time', 'plays', 'qhits', 'taken', 'fights', 'silenced'])); }, 30);
+    };
+    return box;
+  }
+  function roundsPanel() {
+    const box = document.createElement('div');
+    for (const r of C.ROUND_ORDER) { const d = document.createElement('div'); d.className = 'card'; const h = document.createElement('h4'); h.textContent = C.ROUNDS[r].name; const p = document.createElement('p'); p.textContent = ROUND_NOTES[r] || ''; d.append(h, p); box.appendChild(d); }
+    return box;
+  }
+  // ---------- decision log (artifact db, browser fallback) ----------
+  let db = null, who = '', remote = [], localLog = lsGet('log', []);
+  const snapshot = () => Object.assign({ round: cur().round, game: cur().game, I: cur().I, seed, changed: diffOnly() }, w ? { last: score() } : {});
+  async function record(topic, choice, note) {
+    const doc = { topic, choice, note: note || '', createdAt: Date.now(), by: who, settings: snapshot() };
+    if (db) { try { await db.collection('decisions').add(doc); return 'shared'; } catch (e) { /* fall back */ } }
+    localLog.push(doc); lsSet('log', localLog); return 'local';
+  }
+  function logPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p id="logStatus"></p><input type="text" id="logTopic" placeholder="Topic (e.g. Duel feel, Alates price)"><textarea id="logChoice" rows="2" placeholder="Your decision"></textarea><p><button class="btn primary" id="logSave">Record decision</button> <button class="btn" id="logCopy">Copy log</button></p><div id="logTable"></div>';
+    const st = box.querySelector('#logStatus');
+    st.textContent = db ? 'Shared log: saved with the lab, readable by Claude.' : 'Kept in this browser (Copy log to send it).'; st.className = db ? 'status-ok' : 'status-warn';
+    box.querySelector('#logChoice').value = 'Round ' + cur().round + ', ' + cur().game + ' I' + cur().I + '. Settings: ' + (Object.keys(diffOnly()).length ? JSON.stringify(diffOnly()) : 'shipped');
+    box.querySelector('#logSave').onclick = async () => { const where = await record(box.querySelector('#logTopic').value || 'General', box.querySelector('#logChoice').value); st.textContent = where === 'shared' ? 'Recorded in the shared log.' : 'Recorded in this browser.'; renderLog(box); };
+    box.querySelector('#logCopy').onclick = () => { const t = remote.concat(localLog).map((d) => new Date(d.createdAt).toISOString() + ' · ' + d.topic + ': ' + d.choice + ' ' + JSON.stringify(d.settings)).join('\n'); try { navigator.clipboard.writeText(t); } catch (e) { /* needs a click */ } };
+    renderLog(box); return box;
+  }
+  function renderLog(box) {
+    const el = (box || document).querySelector('#logTable'); if (!el) return;
+    const rows = remote.concat(localLog).sort((a, b) => b.createdAt - a.createdAt).slice(0, 50).map((d) => ({ When: new Date(d.createdAt).toLocaleString(), Topic: d.topic, Decision: d.choice }));
+    el.replaceChildren(table(rows, ['When', 'Topic', 'Decision']));
+  }
+  (async function connect() {
+    const c = window.claude; if (!c || typeof c.use !== 'function') return;
+    try { db = await c.use('db'); } catch (e) { db = null; }
+    try { const u = await c.use('user'); if (u) who = (await u.id()) || ''; } catch (e) { who = ''; }
+    if (!db) return;
+    try { db.collection('decisions').orderBy('createdAt', 'desc').limit(300).onSnapshot((snap) => { remote = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderLog(); }, () => { db = null; }); } catch (e) { db = null; }
+  })();
+  function aboutPanel() {
+    const box = document.createElement('div');
+    box.innerHTML = '<p id="abHead"></p><p><b>What this lab does NOT model:</b> a 2D top-down stand-in for a 3D cell; raiders and builders are stand-ins for fleet hulls, not real Sparrows; no fauna eats trail; no prism shields beyond a flag; the real hull, its camera and the Unity commander controls; frame time on a phone; network latency. The numbers marked "lab" in the source have no game field yet: they are proposals.</p><p class="hint">Your decisions are read at the start of every round. The vessel is a spaceship inspired by the termite: the queen commands, the castes are its drones.</p>';
+    box.querySelector('#abHead').textContent = LAB.name + ' · round ' + LAB.round + ' · ' + LAB.branch + ' · write-up ' + LAB.doc;
+    return box;
+  }
+  makeTabs('dockTabs', 'dockBody', [{ name: 'Cards', build: cardsPanel }, ...[...new Set(SPEC.map((r) => r[0]))].map((g) => ({ name: g, build: () => sliderGroup(g) }))], 'dock');
+  makeTabs('bottomTabs', 'bottomBody', [{ name: 'Scorecard', build: scorecardPanel }, { name: 'Ladder', build: ladderPanel }, { name: 'Rounds', build: roundsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }], 'bottom');
+
+  function togglePause() { paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause'; }
+  $('pause').onclick = togglePause;
+  $('restart').onclick = () => reset(seed + 1);
+  for (const id of ['selRound', 'selGame', 'selI', 'selMode']) $(id).onchange = () => reset();
+  $('resetAll').onclick = () => { Object.assign(P, SHIPPED); lsSet('P', {}); for (const k in outputs) outputs[k].inp.value = P[k]; refreshDiff(); reset(); };
+
+  addEventListener('resize', resize);
+  let manualClock = false, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    if (!manualClock) { resize(); if (!paused) simStep(dt); render(); }
+    requestAnimationFrame(frame);
+  }
+  resize(); reset(); refreshDiff(); requestAnimationFrame(frame);
+
+  window.__lab = {
+    LAB, SHIPPED, SPEC, P, PLATFORM, CORE: C,
+    set manualClock(v) { manualClock = !!v; }, get manualClock() { return manualClock; },
+    tick(dt, n) { dt = dt || 1 / 30; n = n || 1; for (let i = 0; i < n; i++) simStep(dt); resize(); render(); },
+    reset, score, runBatch, setParam, record, playSlot, turn,
+    state: () => ({ t: w.t, seed, game: w.game, round: w.roundId, I: w.I, ph: me.ph, drones: w.drones.filter((d) => !d.dead).length, over: w.over }),
+  };
+}
+</script>
+</body>
+</html>

@@ -955,6 +955,20 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Evidence: this session: the fragment (TimeoutError at the phone screenshot, twice) against the wrapped page (45 s, `desktop.png` + `phone.png`); round 2 from `385d3018c` fails the same font check and scrolls 1727 px on desktop (round 3: 2590 px), so the ring lab has never been on §2.7's no-scroll layout.
 - Promoted: no
 
+### L-STU-204 — A card battler's scorecard needs a head-to-head table, because the rival IS one of the styles being tuned
+- Lab: Termite Lab (`Docs/Studios/TermiteLab.html`) · Branch: `cece/exciting-thompson-wdi3wm` · By: Garrett's session, 2026-12-09 · Date: 2026-12-09
+- What happened: the scorecard ran every style against the rung's rival, and the rival at I3 is the expert. Changing the expert's spending (trickle -> push) changed the rival too, so the whole table moved (the expert's mirror went from +3.1 to -3.5) and no row could be compared with the round before. A seat-swapped head-to-head (`h2h.js`: every style against every style, both seats, 10 seeds) with the OLD expert kept as a fixed `trickle` style answered it: push beat trickle 0.55 / 0.75, spam fell from 0.95 to 0.13-0.40. A self-match reads 0.40-0.60, which is the noise band.
+- Do instead: when a lab's opponent is built from the same bot as the player, keep each superseded bot as a named fixed style and judge a round on a seat-swapped round-robin, not on "style vs the rung's rival".
+- Evidence: `Docs/Studios/TERMITE_LAB.md` R5/R6 tables; `Docs/Studios/TermiteLab/src/bots.js` STYLES.trickle.
+- Promoted: no
+
+### L-STU-205 — The spam control found the hole: a cheap cycle with no answer the player can FLY
+- Lab: Termite Lab · Branch: `cece/exciting-thompson-wdi3wm` · By: Garrett's session · Date: 2026-12-09
+- What happened: for three rounds the "spam" control (any affordable card, at random) beat the expert, and better expert heuristics did not close it. Its card counts showed why: 145 Alates and 140 Surges a match, the Time slot cycling a 2-cost heat-seeking swarm and a 1-cost buff. The fix was a rule the queen flies (alates break on rival mass, so she drags them through her wake) plus a price (Surge 1 -> 2), not a smarter bot.
+- Do instead: print each control's card or action histogram, not only its score. When the dumbest control wins, the design has a degenerate loop; look for an answer the vessel's own movement gives before re-tuning the AI.
+- Evidence: `Docs/Studios/TERMITE_LAB.md` R4/R5; `core.js` ROUNDS.r5 (`wake`, `costs`).
+- Promoted: no
+
 ## NCA — swarm / neural-CA research rigs (Tools/NCA)
 
 ### L-STU-146 — A combine bolted onto autonomous vessels has no loop; design the parts so neither phase can do the other's work
