@@ -30633,7 +30633,7 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
 
-### Profile > Customize, the title card and its picks (Frogma Rev 186 Custom, 2026-12-09, NOT RUN IN EDITOR)
+## Profile > Customize, the title card and its picks (Frogma Rev 186 Custom, 2026-12-09, NOT RUN IN EDITOR)
 
 Built by `author_menu_profile.py` into `ProfileView.prefab` (spec `Docs/UI/specs/rev186-custom.md`); the card and title
 lines are the title foundation's (`TitleCardView`, `TitleLineView`, PR #2655). Checked offline only: the generator's
