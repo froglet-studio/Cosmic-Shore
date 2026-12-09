@@ -237,7 +237,7 @@ function viewName(vid) { const V = A.views[vid]; return V ? V.meta.name : vid; }
 function kindInfo(vid, k) { const V = A.views[vid]; const ki = V && V.man && V.man.kinds && V.man.kinds[k]; return ki || {}; }
 function kindColor(vid, k) { const ki = kindInfo(vid, k); if (ki.color) return ki.color; let h = 0; for (const c of k || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; }
 function statusColor(vid, st) { const V = A.views[vid]; return st && V && V.man && V.man.status && V.man.status[st] || null; }
-function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of'}[name] || name); }
+function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of'}[name] || name); }
 
 // ------------------------------------------------------------------------------------------------ lenses
 const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
@@ -1078,6 +1078,32 @@ function drawTogether(p, X, Y, R) {
     g.fillStyle = '#c2185b'; g.fillText(String(pins.length), x, y + 0.5); }
   g.restore();
 }
+// station 9: a planned or building task shows its PR, the suites that test the PR's code, and its measure
+function taskHTML(p, r) {
+  const prs = (r && r.r && r.r.prs) || []; if (!prs.length) return '';
+  const S2 = A.views.studio && A.views.studio.recs; if (!S2) return '';
+  const fact = (x, k) => ((x.f || []).find(f => f[0] === k) || [])[1] || '';
+  return `<h2>The task · ${prs.length} PR${prs.length > 1 ? 's' : ''}</h2>` + prs.map(id => { const x = S2[id]; if (!x) return '';
+    const suites = (x.r && x.r.checkedBy) || [], ci = x.st || 'none', meas = fact(x, 'Measure') || (r.f || []).map(f => f[0] === 'Measure' ? f[1] : '').filter(Boolean)[0] || '';
+    return `<div class="prop-row"><b><a data-go="${esc(id)}" data-v="studio" style="cursor:pointer">${esc(x.n)}</a></b><span class="stg">CI ${esc(ci)}</span>
+      <div class="muted">Tests: ${suites.length ? suites.slice(0, 6).map(s => esc(s.slice(5))).join(', ') + (suites.length > 6 ? ` +${suites.length - 6}` : '') : 'no suite names its code'}</div>
+      <div class="muted">Measure: ${meas ? esc(meas) : 'none yet: a task with no measure cannot show it helped'}</div></div>`; }).join('');
+}
+// station 9: every view (container) has a keeper; its root card says what the view was built from and copies the
+// keeper's prompt (Tools/Build/atlas_keeper.py prompt <view> prints the same)
+function keeperHTML(p) {
+  const V = A.views[p.vid], m = V && V.man; if (!m || p.id !== m.root) return '';
+  const k = m.kept || {}, built = String(m.built || '').slice(0, 16).replace('T', ' ');
+  const snapOld = k.snapshot && (Date.now() - Date.parse(k.snapshot + 'Z')) > 3 * 864e5;
+  return `<h2>Keeper</h2><p class="muted">Built ${esc(built)} UTC${k.commit ? ` from sources up to ${esc(k.commit.slice(0, 9))} (${esc(String(k.at || '').slice(0, 10))})` : ''}.${k.snapshot ? ` Snapshot ${esc(k.snapshot.slice(0, 10))}${snapOld ? ', older than 3 days: refresh it' : ''}.` : ''}</p>
+    <div class="row" style="display:flex;gap:4px"><button class="act" id="keepcopy">Copy keeper prompt</button></div>`;
+}
+function keeperPrompt(m) {
+  const k = m.kept || {}, steps = [];
+  if (k.refresh) steps.push(`refresh its input with \`${k.refresh}\` and commit the snapshot if it is committed`);
+  steps.push('rebuild the atlas (`cd Tools/Build && python3 -m froglet_atlas --html <site dir> build`)', 'read the live views/atlas.json from the atlas artifact and keep every view, xref entry and lens your build lacks (other sessions publish views that are not in the repo)', `republish only views/atlas.json and views/${m.id}/** (plus index.html if the page changed)`);
+  return `Keep the Froglet Atlas's ${m.name} view current (https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw). In froglet-studio/Cosmic-Shore on bleeding-edge: run \`python3 Tools/Build/atlas_keeper.py report\` to see why it is stale; then ${steps.join('; ')}. Read Docs/LoopAtlas/VIEWS.md sections 5.9 and 8 first. Say plainly what you republished.`;
+}
 function pinsHTML(p) {
   const list = TOG.pinBy.get(p.id) || [];
   let h = `<h2>Comments${list.length ? ' · ' + list.length : ''}</h2>`;
@@ -1309,6 +1335,8 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
+  h += taskHTML(p, r);
+  h += keeperHTML(p);
   h += pinsHTML(p);
   const live = livePRs(p);
   if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? '#e8452c' : q.st === 'pass' ? '#5bd38a' : '#f7c948'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
@@ -1320,7 +1348,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -1533,11 +1561,23 @@ function proposalsHTML(p) {
     return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
 }
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
+// station 9: the atlas and the Unity editor speak ids both ways. The Unity button copies "atlas:<id> <path>"; the
+// Froglet Atlas window in Unity (FrogletTools > Atlas) reads it and selects the asset. From Unity, #go/<id> opens here.
+function unityPath(p, r) {
+  const path = (r && r.path) || (isCodeId(p.id) ? p.id.slice(2) : (p.id.startsWith('asset:') ? p.id.slice(6) : ''));
+  return /^(Assets|Packages|ProjectSettings)\//.test(path) ? path : '';
+}
+function goId(id) {
+  const vs = A.xref[id] || [];
+  const vid = vs.find(v => A.views[v]) || (isCodeId(id) ? 'code' : null);
+  if (vid) { openIn(vid, id); return true; }
+  toastMsg('No view holds ' + id + '.'); return false;
+}
 function actionsHTML(p, r) {
   if (p.kind !== 'node' || !WB.data) return '';
   const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request' && !w.action);
   const lens = A.index.lenses.find(l => l.view === p.vid);
-  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens};
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens, unity: !!unityPath(p, r)};
   const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
   const forms = wbs.filter(w => w.fields && !w.action).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
@@ -1586,6 +1626,7 @@ function wireActs(el, p, r) {
     if (a === 'test' && wbFor(p, r).find(x => x.action === 'test')) { WB.open = {p, w: Object.assign({}, wbFor(p, r).find(x => x.action === 'test'))}; renderPanel(); }
     else if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
     if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
+    if (a === 'unity') { const up = unityPath(p, r); if (up) { const s = `atlas:${p.id} ${up}`; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toastMsg('Copied for Unity: the Froglet Atlas window (FrogletTools > Atlas) selects it.'), () => toastMsg(s)); } }
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
   });
   el.querySelectorAll('[data-wbf]').forEach(b => b.onclick = () => { WB.open = {p, w: wbFor(p, r).find(w => w.id === b.dataset.wbf)}; if (!(A.views.assets && A.views.assets.recs) && A.views.assets) loadView('assets').then(() => renderPanel()); renderPanel(); });
@@ -1684,7 +1725,7 @@ const WHEN0 = Date.UTC(2022, 0, 1);
 $('#when').oninput = e => { const v = +e.target.value; if (v >= 1000) { S.when = null; $('#whenlbl').textContent = 'now'; } else { const d = new Date(WHEN0 + (Date.now() - WHEN0) * v / 1000).toISOString().slice(0, 10); S.when = d; $('#whenlbl').textContent = d; } dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
 window.addEventListener('resize', () => { resize(); reanchor(); });
-window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (h.startsWith('go/')) { goId(h.slice(3)); return; } if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { readCSS(); dirty = true; });
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
@@ -1704,6 +1745,7 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
   await showView(start, []);
   if (S.lens) { $('#lens').value = S.lens; legend(); }
   if (deep) openIn(start, deep);
+  else if (h0.startsWith('go/')) goId(h0.slice(3));
 })();
 }
 </script>

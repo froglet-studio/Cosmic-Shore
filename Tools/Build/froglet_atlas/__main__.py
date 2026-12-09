@@ -333,6 +333,13 @@ def write(views: list[fa.View], out: Path, xref: dict):
         d = out / v.id
         d.mkdir(parents=True, exist_ok=True)
         man = v.manifest()
+        try:  # the view's keeper: what it was built from (Tools/Build/atlas_keeper.py, VIEWS.md 5.9)
+            import atlas_keeper  # noqa: PLC0415
+            kept = atlas_keeper.keeper_facts(v.id, v.src)
+            if kept:
+                man["kept"] = kept
+        except ImportError:
+            pass
         if v.external:
             man.update(v.external_meta)
             if v.external_meta.get("nodes"):

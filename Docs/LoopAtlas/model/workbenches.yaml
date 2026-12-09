@@ -21,6 +21,7 @@ actions:  # the card's action bar, in this order
   - {id: test, label: Test, does: "Queue a test of this thing (a unit test, a playtest, a verification pass, a clip), or copy the prompt to start one now."}
   - {id: ask, label: Ask, does: "Copy a prompt that asks a Claude session about this thing, with its id and path."}
   - {id: measure, label: Measure, does: "Colour the map by one of this thing's measures."}
+  - {id: unity, label: Unity, does: "Copy this thing for the Unity editor: the Froglet Atlas window (FrogletTools > Atlas) picks it up and selects the asset. Shown when the thing is a file in the Unity project."}
 
 # The skills a prompt calls for, by the asset it changes (first match wins; the asset's path is tested). An enacted
 # change to a Unity file goes through /asset-surgery (edit the YAML, keep every guid, validate) plus the skill that

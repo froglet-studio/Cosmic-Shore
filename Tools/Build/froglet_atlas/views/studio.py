@@ -43,10 +43,11 @@ def build(ctx):
                 kinds={"pr": {"label": "Open pull request", "color": "#ffa700", "shape": "circle"},
                        "person": {"label": "Person", "color": "#ff7ac0", "shape": "pill"},
                        "measure": {"label": "Atlas measure", "color": "#0ec0b6", "shape": "diamond"},
+                       "task": {"label": "Planned task", "color": "#b48cff", "shape": "pill"},
                        "group": {"label": "Group"}},
                 status={"pass": "#5bd38a", "fail": "#e8452c", "running": "#f7c948", "none": "#9aa7b8",
-                        "good": "#5bd38a", "watch": "#f7c948", "low": "#e8452c"},
-                rels={"code": "Changes", "by": "By", "did": "Opened"},
+                        "good": "#5bd38a", "watch": "#f7c948", "low": "#e8452c", "planned": "#9aa7b8", "building": "#f7c948"},
+                rels={"code": "Changes", "by": "By", "did": "Opened", "task": "Builds", "prs": "Pull requests building it", "checkedBy": "Suites that test its code"},
                 src=["Docs/LoopAtlas/views-in/studio/studio.json", "Docs/LoopAtlas/ledger.jsonl",
                      "Docs/LoopAtlas/model.json"], color="#ffa700")
     snap = ctx.json("Docs/LoopAtlas/views-in/studio/studio.json", {}) or {}
@@ -78,6 +79,7 @@ def build(ctx):
             v.rel(pid, "by", f"P:{who}", reverse=False)
     for b in people.values():
         v.records[b].setdefault("m", {})["prs"] = len(v.records[b].get("c", []))
+    tasks_of_prs(ctx, v, snap.get("open", []))
 
     # ------------------------------------------------------------------ the atlas's own measures
     ms = v.bucket("studio", "measures", "The atlas's own measures", d="The tool held to the same standard as the game "
@@ -167,3 +169,85 @@ def build(ctx):
                                                     for f in (r.get("r") or {}).get("code", [])},
                unit="PRs", src="Docs/LoopAtlas/views-in/studio/studio.json")
     return v
+
+
+def planned_tasks(ctx) -> list[dict]:
+    """Every planned or building thing on the map, with the atlas id of its card: loops and items with a plan or a
+    build order, and proposals past Proposed. {id, key, name, branch, measure, stage}."""
+    import yaml  # noqa: PLC0415
+    model = ctx.model
+    out = []
+    for n in model.get("nodes", []):
+        if n.get("build") or (n.get("plan") or {}).get("s") == "decided":
+            out.append({"id": f"L:{n['id']}", "key": n["id"], "name": n.get("name", n["id"]),
+                        "branch": (n.get("build") or {}).get("branch", ""), "measure": n.get("measure") or "",
+                        "stage": "building" if n.get("build") else "planned"})
+    items = (yaml.safe_load(ctx.read("Docs/LoopAtlas/model/items.yaml", "")) or {}).get("items", []) or []
+    for i in items:
+        if i.get("build") or (i.get("plan") or {}).get("s") == "decided":
+            out.append({"id": f"I:{i['id']}", "key": i["id"], "name": i.get("name", i["id"]),
+                        "branch": (i.get("build") or {}).get("branch", ""), "measure": i.get("measure") or "",
+                        "stage": "building" if i.get("build") else "planned"})
+    for p in model.get("proposals", []):
+        if p.get("stage") in ("planned", "building"):
+            out.append({"id": f"I:{p['id']}", "key": p["id"], "name": p.get("title", p["id"]),
+                        "branch": p.get("branch", ""), "measure": p.get("measure") or "", "stage": p["stage"]})
+    return out
+
+
+def suite_files(ctx) -> dict:
+    """{suite id: set of repo files it covers}, by the same rule as the Tests view (types a suite names)."""
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location("fa_tests_view_s", fa.REPO / "Tools/Build/froglet_atlas/views/tests.py")
+    T = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(T)
+    types = T.type_index(ctx)
+    out = {}
+    for p in ctx.files("Assets", "*Tests.cs"):
+        rel = ctx.rel(p)
+        if "/Editor/" not in rel:
+            continue
+        text = p.read_text(errors="replace")
+        found = {types[p.stem[:-5]]} if p.stem[:-5] in types else set()
+        found |= {types[n] for n in T.IDENT.findall(text) if n in types}
+        out[f"test:{p.stem}"] = found
+    return out
+
+
+def tasks_of_prs(ctx, v, prs: list) -> None:
+    """Station 9: zooming into a planned task shows its PR, the suites that test the PR's code and its measure. A PR
+    builds a task when its branch is the task's build branch, or its title or branch names the task's id."""
+    tasks = planned_tasks(ctx)
+    suites = suite_files(ctx)
+    tb = v.bucket("studio", "tasks", "Planned tasks", d="Everything planned or being built on the map, each with the "
+                  "pull request building it, the suites that test that PR's code, and the measure that will show it helped.")
+    tid = {}
+    for t in tasks:
+        tid[t["id"]] = f"task:{t['key']}"
+        v.add(tid[t["id"]], "task", t["name"], tb, x=[t["id"]], st=t["stage"],
+              d=f"{t['stage'].capitalize()}" + (f" on {t['branch']}" if t["branch"] else "") + ".",
+              f=[["Stage", t["stage"]], ["Build branch", t["branch"] or "none yet"],
+                 ["Measure", t["measure"] or "none yet: a task with no measure cannot show it helped"]])
+    for p in prs:
+        pid = f"pr:{p['n']}"
+        hay = f"{p.get('title', '')} {p.get('branch', '')}"
+        hit = [t for t in tasks if (t["branch"] and t["branch"] == p.get("branch"))
+               or (len(t["key"]) >= 4 and re.search(r"(?<![\w.-])" + re.escape(t["key"]) + r"(?![\w-])", hay))]
+        files = {f for f in p.get("files", []) if f.endswith(".cs")}
+        checked = sorted(s for s, fs in suites.items() if fs & files)
+        rec = v.records[pid]
+        if hit:
+            v.rel(pid, "task", [t["id"] for t in hit], reverse=False)
+            for t in hit:
+                v.rel(tid[t["id"]], "prs", pid)
+                if checked:
+                    v.rel(tid[t["id"]], "checkedBy", checked[:40], reverse=False)
+            rec.setdefault("f", []).append(["Builds", ", ".join(f"{t['name']} ({t['stage']})" for t in hit)])
+            ms = [t["measure"] for t in hit if t["measure"]]
+            if ms:
+                rec["f"].append(["Measure", "; ".join(ms)])
+        if checked:
+            v.rel(pid, "checkedBy", checked[:40], reverse=False)
+            rec.setdefault("f", []).append(["Suites testing its code", str(len(checked))])
+        elif files:
+            rec.setdefault("f", []).append(["Suites testing its code", "none name its types"])

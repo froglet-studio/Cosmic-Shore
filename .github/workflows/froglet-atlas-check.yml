@@ -19,6 +19,7 @@ on:
       - "Tools/Build/lore.py"
       - "Tools/Build/fetch_ci.py"
       - "Tools/Build/fetch_studio.py"
+      - "Tools/Build/atlas_keeper.py"
       - "Docs/QA/**"
       - "Docs/Lore/**"
       - ".github/workflows/froglet-atlas-check.yml"
@@ -67,6 +68,8 @@ jobs:
         run: python Tools/Build/froglet_atlas self-test
       - name: Lore canon checks (ids, sources, drift from the pilots and FactionCatalog)
         run: python Tools/Build/lore.py self-test && python Tools/Build/lore.py check
+      - name: The view keepers (stale views, keeper prompts)
+        run: python Tools/Build/atlas_keeper.py self-test
       - name: Every view builds and validates
         run: python Tools/Build/froglet_atlas check
       - name: The page's script parses
