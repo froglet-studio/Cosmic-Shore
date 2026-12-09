@@ -307,7 +307,8 @@ def workbenches(path: Path | None = None) -> dict:
         if not w.get("opens") and not w.get("fields"):
             raise ValueError(f"workbenches.yaml: {wid} needs opens or fields")
         if w.get("fields"):
-            if w.get("area") not in {"game", "app", "ai", "art", "launch", "tooling"}:
+            areas = {x["id"] for x in (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("areas", [])}
+            if w.get("area") not in areas:
                 raise ValueError(f"workbenches.yaml: {wid} writes an idea, so it needs an items.yaml area")
             ids = set()
             for fl in w["fields"]:
@@ -373,14 +374,17 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
         except ValueError:
             continue
         for r in recs.values() if isinstance(recs, dict) else []:
-            for key in ("img", "mesh", "tx"):
+            for key in ("img", "mesh", "tx", "big"):
                 n += _copy_pic(r.get(key) if isinstance(r, dict) else None, html_dir)
     return n
 
 
+BUNDLED = ("previews/", "meshes/", "portraits/", "scenes/")  # from previews-out, each folder sent as one bundle
+
+
 def _copy_pic(img, html_dir: Path) -> int:
     """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
-    if not (isinstance(img, str) and img.startswith(("icons/", "previews/", "meshes/"))) or ".." in img:
+    if not (isinstance(img, str) and img.startswith(("icons/",) + BUNDLED)) or ".." in img:
         return 0
     src = fa.REPO / "Assets" / img[len("icons/"):] if img.startswith("icons/") else fa.ATLAS / "previews-out" / img
     dst = html_dir / img
@@ -395,9 +399,10 @@ def bundle_previews(html_dir: Path) -> None:
     """previews/*.png -> previews.json (data URLs) and meshes/*.json -> meshes.json, keyed by their served path: the
     map artifact holds at most 512 files, so the ~550 asset previews ship as two files the page fetches when needed."""
     import base64
-    for folder, bundle, read in (
-            ("previews", "previews.json", lambda f: "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()),
-            ("meshes", "meshes.json", lambda f: json.loads(f.read_text()))):
+    pic = lambda f: ("data:image/jpeg;base64," if f.suffix == ".jpg" else "data:image/png;base64,") + \
+        base64.b64encode(f.read_bytes()).decode()  # noqa: E731
+    for folder, bundle, read in (("previews", "previews.json", pic), ("portraits", "portraits.json", pic),
+                                 ("scenes", "scenes.json", pic), ("meshes", "meshes.json", lambda f: json.loads(f.read_text()))):
         root = html_dir / folder
         if not root.exists():
             continue
@@ -418,7 +423,7 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
-    for old in ("previews", "meshes", "full"):  # bundled below; a stale folder must not be published by mistake
+    for old in ("previews", "meshes", "full", "portraits", "scenes"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
     if n:

@@ -64,6 +64,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
+| `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
@@ -191,6 +192,21 @@ Unity. Models are read as a scene (`Tools/Build/fbx_scene.py`, node transforms a
 `full/<n>.json` bundles and the material catalogue in `modelmats.json`, both fetched only when a viewer opens. A
 browser without WebGL gets the thinned mesh. Textures ignore tiling and offset.
 
+### 5.4 Lore
+
+The world's canon lives as YAML in `Docs/Lore/` (Garrett, 2026-12-09: lore in the repo, not Notion): `world.yaml`
+(the ideas: the HyperSea, cells, Etherion, elements, domains, factions, crews, prisms, petals, lifeforms ...),
+`factions.yaml` and `places.yaml` (seeded from the pilots by `python3 Tools/Build/lore.py seed`; hand edits survive,
+`--force` reseeds). Pilots are read from `Docs/Pilots/art/scenes/people.json`, the file the game ships. Every entry
+names its `sources` and the things it is `shown_in` (assets, docs, scenes); `lore.py check` (CI) fails on a broken
+id, a missing source, non-ASCII text, or drift from `FactionCatalog.cs` and the pilots. Canon is Current; speculation
+is a Proposed item in the `lore` area of `model/items.yaml`, dashed on the map until it graduates. `lore.py questions`
+finds stories that contradict canon (a pilot naming another faction's word); they sit as `?` rings on the rim of what
+they question. The world bucket uses `form: web`: a force layout of its sibling links inside the circle. A pilot's
+circle shows the portrait; the card shows the whole painted scene (`big`), both bundled as `portraits.json` and
+`scenes.json` (`lore.py pictures`, run before `froglet_atlas build --html`). The lore workbench edits an entry,
+proposes a new one, or asks a question.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -276,4 +292,5 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

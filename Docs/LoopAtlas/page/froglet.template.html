@@ -75,6 +75,7 @@ aside p{margin:0 0 8px}
 .viewer{flex-direction:column;align-items:stretch;gap:6px}.viewer canvas{width:100%;aspect-ratio:1;max-width:340px;align-self:center;cursor:grab;touch-action:none;border-radius:8px}
 .viewer canvas:active{cursor:grabbing}.viewer .chip.on{background:var(--cta);color:#00041F;border-color:var(--cta)}
 .vmats select{max-width:100%;font:inherit;font-size:12px}.vmats details{margin-top:4px}.vslot{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px;align-items:center;margin:3px 0;font-size:12px}.viewer .vbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.plate.scene{padding:0;overflow:hidden}.plate.scene img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .plate figure{margin:0;text-align:center;font-size:11px;color:#9aa7b8}.plate figure img{display:block;background:repeating-conic-gradient(#1a2236 0 25%,#0d1322 0 50%) 0 0/16px 16px;border-radius:6px}
 .stg{display:inline-block;font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);margin-left:6px}
 .prop-row{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}
@@ -428,7 +429,7 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { p.form = 'pack'; layoutKids(out); }
+  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; }
   p.kids = out; return out;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
@@ -506,11 +507,15 @@ function sheet(i) {
 const OWN = {};
 let ICONS = null; const iconsReady = fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
 // asset previews and meshes ride in two bundles (the artifact holds at most 512 files), each fetched when first needed
-let PV = null, pvLoad = null;
+// previews/ (asset stills), portraits/ (pilot avatars, on the map) and scenes/ (pilot scenes, on the card) each ride in
+// their own bundle, fetched the first time one of its pictures is needed: detail rises as you zoom in.
+const PICS = {}, picLoad = {};
 function picURL(src) {
-  if (String(src).startsWith('previews/')) {
-    if (PV) return PV[src] || '';
-    if (!pvLoad) pvLoad = fetch('previews.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { PV = j; ping(); if (typeof S !== 'undefined' && S.sel && document.querySelector('.plate img[src=""]')) renderPanel(); });
+  const m = /^(previews|portraits|scenes)\//.exec(String(src));
+  if (m) {
+    const b = m[1];
+    if (PICS[b]) return PICS[b][src] || '';
+    if (!picLoad[b]) picLoad[b] = fetch(b + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { PICS[b] = j; ping(); if (typeof S !== 'undefined' && S.sel && document.querySelector('#panel img[src=""], .plate img[src=""]')) renderPanel(); });
     return '';
   }
   return (ICONS && ICONS[src]) || (ICONS ? src : '');
@@ -807,6 +812,13 @@ function rimRisks(X, Y, R, n) {
   if (n > 1 && t > 7) { g.fillStyle = '#fff'; g.font = '700 ' + (t * 0.9) + 'px "Chakra Petch"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), x, y + t * 0.18); }
   g.restore();
 }
+function rimQuestions(X, Y, R, n) {
+  // open questions: a hollow ring with "?" on the rim (top left), never a slot among the children
+  const t = Math.max(5, Math.min(14, R * 0.12)), a = -Math.PI * 3 / 4, x = X + (R + t * 0.2) * Math.cos(a), y = Y + (R + t * 0.2) * Math.sin(a);
+  g.save(); g.globalAlpha = 0.95; g.fillStyle = CSS.bg; g.strokeStyle = '#E8B83A'; g.lineWidth = Math.max(1.2, t * 0.16); g.beginPath(); g.arc(x, y, t, 0, 6.2832); g.fill(); g.stroke();
+  g.fillStyle = '#E8B83A'; g.font = '700 ' + (t * 1.1) + 'px Aldrich, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n > 1 && t > 8 ? n + '?' : '?', x, y + t * 0.06);
+  g.restore();
+}
 function lyOf(r) { return !r || !r.ly ? 'now' : r.ly === 'x' ? 'prop' : r.ly; }
 // Edges by relation, drawn only between siblings you can see; a link that leaves the container ends in a rim stub with a count.
 const EDGE = {
@@ -903,6 +915,27 @@ function layoutOrbit(p, out) {
   p.rho = rho; p.ringN = n; p.ring = ring; p.flow = !kit;
   return true;
 }
+// web: things that link to anything (lore, systems). Start from the pack, then let links pull linked siblings
+// together and every pair push apart, inside the parent's circle; the edges between siblings are drawn as usual.
+function layoutWeb(out) {
+  const ns = out.filter(k => k.kind === 'node'); if (ns.length < 3 || ns.length > 160) return false;
+  const at = new Map(ns.map((k, i) => [k.id, i])), links = [];
+  ns.forEach((k, i) => { const r = rec(k.vid, k.id); if (!r || !r.r) return; for (const nm in r.r) for (const t of r.r[nm]) { const j = at.get(t); if (j != null && j !== i) links.push([i, j]); } });
+  if (!links.length) return false;
+  for (const k of out) k.r *= 0.6;
+  const LIM = 0.86;
+  for (let it = 0; it < 220; it++) {
+    const cool = 1 - it / 240;
+    for (let a = 0; a < out.length; a++) for (let b = a + 1; b < out.length; b++) {
+      // labels are wider than their circles: measure side-by-side gaps at 1/2.2 so names do not overprint
+      const A = out[a], B = out[b]; let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx / 2.2, dy) || 1e-3; const want = (A.r + B.r) * 1.25;
+      if (d < want) { const f = (want - d) / d * 0.5 * Math.max(cool, 0.3); A.x -= dx * f; A.y -= dy * f; B.x += dx * f; B.y += dy * f; }
+    }
+    if (it < 190) for (const [i, j] of links) { const A = ns[i], B = ns[j], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-3, rest = (A.r + B.r) * 1.9; if (d > rest) { const f = (d - rest) / d * 0.02 * cool; A.x += dx * f; A.y += dy * f; B.x -= dx * f; B.y -= dy * f; } }
+    for (const k of out) { const d = Math.hypot(k.x, k.y - 0.06); if (d + k.r > LIM) { const f = (LIM - k.r) / d; k.x *= f; k.y = 0.06 + (k.y - 0.06) * f; } }
+  }
+  return true;
+}
 function chainOfCombo(r) {
   const c = r && (r.f || []).find(x => x[0] === 'Chain'); if (!c || !c[1]) return [];
   return c[1].split('→').map(s => (/^\s*(Time|Charge|Mass|Space|Omni)\b/.exec(s) || [])[1]).filter(Boolean);
@@ -976,6 +1009,7 @@ function drawPlace(p, X, Y, R, depth) {
     if (st && R > 5 && p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.85; g.lineWidth = Math.max(1, Math.min(2.5, R / 40)); shapePath(sh, X, Y, Rs + Math.max(2, Math.min(6, R * 0.05))); g.strokeStyle = st; g.stroke(); }
     if (p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.9; g.strokeStyle = tone || CSS.line; shapeMark(sh, X, Y, Rs); }
     const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
+    const qk = r && r.r && r.r.questions; if (qk && qk.length && R > 6) rimQuestions(X, Y, Rs, qk.length);
   }
   S.drawn.push([p, X, Y, R]);
   if (r && r.img && R > 8) paintOwn(r.img, X, Y, R);
@@ -1056,6 +1090,7 @@ function renderPanel() {
     <div class="vbar"><button class="chip on" data-vw="mat">Materials</button><button class="chip" data-vw="clay">Clay</button><button class="chip" data-vw="wire">Wireframe</button><button class="chip" data-vw="spin">Pause turning</button><button class="chip" data-vw="reset">Reset</button></div>
     <div class="vinfo muted"></div><div class="vmats"></div><span class="muted">Drag to turn, wheel or pinch to zoom.</span></div>`;
   else if (r.img && r.k === 'material') h += `<div class="plate"><figure><img src="${esc(picURL(r.img))}" width="160" height="160" alt="${esc(r.n)}">Preview</figure>${r.tx ? `<figure><img src="${esc(picURL(r.tx))}" width="128" height="128" alt="">Texture</figure>` : ''}</div><p class="muted">The preview is drawn from the colours and texture this material's shader reads. Its own shader effects (fresnel, scrolling, dissolve) show only in Unity.</p>`;
+  else if (r.big) h += `<div class="plate scene"><img src="${esc(picURL(r.big))}" alt="${esc(r.n)}"></div>`;
   else if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += actionsHTML(p, r);
   h += benchHTML(p);
