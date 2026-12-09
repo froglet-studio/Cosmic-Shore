@@ -54,6 +54,41 @@ namespace CosmicShore.UI
         /// <c>PilotRecord.Id</c>. Before 2026-11-29 this held an SO_Captain asset name, which now names nobody. Empty: none picked.
         /// </summary>
         public string FavouritePilot = "";
+
+        /// <summary>
+        /// What the player's title card shows (Profile > Customize, Docs/MENU_REDESIGN_B.md 268): the banner title,
+        /// badges, theme and trackers, all title keys from the title catalog. Rarity is not stored: a title shows at
+        /// the best rarity the player holds. Written by <see cref="PlayerDataService.SetTitleDisplay"/>.
+        /// </summary>
+        public ProfileDisplay Display = new();
+    }
+
+    /// <summary>The player's picks for their title card. Every entry is a title catalog key ("mvp", "ladder.joust").</summary>
+    [Serializable]
+    public class ProfileDisplay
+    {
+        /// <summary>The title across the card's band. Empty: none picked (the card shows the best held title).</summary>
+        public string Banner = "";
+
+        /// <summary>Up to three titles shown as badges under the banner.</summary>
+        public List<string> Badges = new();
+
+        /// <summary>The halo theme: a family's name in lower case ("combat"). Empty: the banner's family.</summary>
+        public string Theme = "";
+
+        /// <summary>Up to three ladders or titles whose progress the card's trackers show.</summary>
+        public List<string> Trackers = new();
+
+        public const int MaxBadges = 3;
+        public const int MaxTrackers = 3;
+
+        public ProfileDisplay Clone() => new()
+        {
+            Banner = Banner ?? string.Empty,
+            Badges = new List<string>(Badges ?? new List<string>()),
+            Theme = Theme ?? string.Empty,
+            Trackers = new List<string>(Trackers ?? new List<string>()),
+        };
     }
 
     /// <summary>Balances and entitlements. Loss here is player-visible, so writes must not be dropped.</summary>

@@ -30632,3 +30632,34 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
+
+## 🔴 Match titles foundation (2026-12-09, branch claude/project-thread-7shmu9, PR #2655)
+
+Not run in Unity. Ran outside it: the reference compile (`Tools/Build/unity_refcompile/run.sh`: 0 errors in the
+changed files), `node Tools/UGS/CloudCode/titles.test.cjs` (7 passed), `author_title_catalog.py --check`. API:
+`Docs/Titles/UNITY_API.md`. Affects: `MultiplayerMiniGameControllerBase` (attaches `MatchTitleReporter`), `Player`
+(`NetTitleCard`), `PlayerProfileData` (`Identity.Display`), `PlayerDataService.SetTitleDisplay`. In the editor:
+
+1. EditMode: `TitleSystemTests` green (15). The project imports `TitleCatalog.asset`, `TitleCardStyle.asset` and the
+   `CosmicShore/UI/TitleCard` shader without errors (pink means the shader failed to compile).
+2. Put a `TitleCardView` on a 400x648 rect and `Show` a card at each rarity: the halo in the family colour outside,
+   the band in steel / Blue / Jade / Fire with gold corners, the Depth ground moving, frost (Rare), ice cracks (Epic)
+   and fire veins with embers (Legendary) kept off the words. Change the colour set in Profile: the card follows.
+   At 160 px wide the badges, trackers and kind words go.
+3. Finish an arcade match with AI: `MatchTitles.Last` holds one title per pilot, MVP first place; the same titles on a
+   client as on the host.
+4. Two humans in a match: each sees the other's `NetTitleCard` filled (their banner), AI players empty.
+5. With `TitleReportGate.Enabled` still false nothing calls the `titles` endpoint (no Cloud Code warnings).
+
+## 🔴 Match intro title-card line-up (2026-12-09, branch claude/project-thread-si5cuu, builds on PR #2655)
+
+Frogma Rev 186 "Match intro" (Docs/MENU_REDESIGN_B.md 268.11). Checked offline only: `unity_refcompile` (0 errors in
+changed files; the 32 it reports are the packages this cloud session cannot fetch) and the layout's edit-mode tests
+were written, not run. No Unity compile or play ran.
+- [ ] Edit-mode tests `MatchIntroLineupTests` pass; the `Resources/MatchIntroLineup` asset loads with its fonts.
+- [ ] Regatta 3 v 3 (or any match with 2+ pilots, AI included): after the camera intro the captions go, the cards
+      rise one beat apart, Jade first, you first in your team, the line holds about 3.5 s, then fades as the camera
+      settles behind the vessel; Ready appears after.
+- [ ] Skip (button or A) during the camera intro or the line-up skips both.
+- [ ] AI pilots show the AI tag and their profile avatar; a remote human with a published card shows their banner.
+- [ ] A solo run (one pilot) shows no line-up. A 21:9 screen keeps the row centred.

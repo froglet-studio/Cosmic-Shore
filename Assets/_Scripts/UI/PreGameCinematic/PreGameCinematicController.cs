@@ -26,6 +26,11 @@ namespace CosmicShore.UI
     /// step 2 is one of that family's intros, picked at random (never the same one twice in a
     /// row), with the mode's own title, tagline and objective over it and letterbox bars. A mode
     /// in no family keeps the orbit below. Docs/IntroCameras/README.md.
+    ///
+    /// Line-up: when the HUD hands over the match's pilots (<see cref="SetLineup"/>), the camera intro ends
+    /// on the title-card line-up (<see cref="MatchIntroLineup"/>, Frogma Rev 186 "Match intro"): every
+    /// pilot's card rises in turn, Jade first, the line holds, and it fades as the camera settles
+    /// behind the vessel. Skip skips it with the rest of the intro.
     /// </summary>
     public class PreGameCinematicController : MonoBehaviour
     {
@@ -52,6 +57,10 @@ namespace CosmicShore.UI
         [Tooltip("The family intros and each mode's words. Empty loads Resources/IntroCameraLibrary.")]
         [SerializeField] private IntroCameraLibrarySO introLibrary;
 
+        [Tooltip("The title-card line-up at the end of the intro. Empty loads Resources/MatchIntroLineup; none " +
+                 "there (or switched off in it) and the intro hands straight to the vessel as before.")]
+        [SerializeField] private MatchIntroLineupSO lineupStyle;
+
         [Tooltip("Longest step the intro clock takes in one frame, in seconds. A long frame (a GC, a first " +
                  "shader use) then slows the camera for that frame instead of jumping it - the clock used to " +
                  "take the raw frame time, so a 1.5 s hitch read as a 0.33 s lurch in the flythrough.")]
@@ -74,6 +83,9 @@ namespace CosmicShore.UI
         private Vector3 _playerCameraFollowOffset = new(0f, 10f, 0f);
         private float _playerFov;
         private IntroCameraOverlay _overlay;
+        private MatchIntroLineup _lineup;
+        private readonly List<TitleCardData> _lineupPilots = new();
+        private Func<Domains, Color> _lineupTeamColour;
 
         // What Prepare made ready behind the loading screen, used by the next Play for the same mode.
         private bool _prepared;
@@ -115,6 +127,19 @@ namespace CosmicShore.UI
                 skipButton.onClick.AddListener(Skip);
 
             SetSkipButtonVisible(false);
+        }
+
+        /// <summary>
+        /// The pilots the next <see cref="Play"/> lines up after its camera intro, one title card each, and each
+        /// team's colour. Fewer pilots than the line-up's minimum (a solo run) and there is no line-up. The list is
+        /// copied; call before Play, once per match.
+        /// </summary>
+        public void SetLineup(IReadOnlyList<TitleCardData> pilots, Func<Domains, Color> teamColour)
+        {
+            _lineupPilots.Clear();
+            if (pilots != null)
+                for (int i = 0; i < pilots.Count; i++) _lineupPilots.Add(pilots[i]);
+            _lineupTeamColour = teamColour;
         }
 
         /// <summary>
@@ -330,8 +355,16 @@ namespace CosmicShore.UI
                     yield return new WaitForSeconds(waypointPauseTime);
             }
 
+            // The title-card line-up, over the orbit's last frame
+            float lineupFade = 0f;
+            if (BeginLineup(null))
+            {
+                yield return StartCoroutine(RunLineup(null));
+                lineupFade = FadeSecondsFor(_skipped ? 0.3f : transitionToPlayerTime);
+            }
+
             // Transition to player camera position
-            yield return StartCoroutine(TransitionToPlayer());
+            yield return StartCoroutine(TransitionToPlayer(p => FadeLineup(p, lineupFade)));
 
             FinishCinematic();
         }
@@ -353,15 +386,73 @@ namespace CosmicShore.UI
                 yield return null;
             }
 
-            // The hand-off: the bars open and the lower third holds while the camera settles.
+            // The title-card line-up: the camera holds the last shot's end, the captions go, the bars stay.
+            bool lineup = BeginLineup(words);
+            if (lineup)
+                yield return StartCoroutine(RunLineup(_ => DrawOverlay(shots, null, -1f, 1f, float.MaxValue)));
+
+            // The hand-off: the bars open and the lower third holds while the camera settles (after a line-up,
+            // the line-up fades instead: it has already named the pilots).
             float handoff = _skipped ? 0.3f : transitionToPlayerTime;
+            float lineupFade = lineup ? FadeSecondsFor(handoff) : 0f;
             yield return StartCoroutine(TransitionToPlayer(p =>
             {
-                if (_skipped) DrawOverlay(shots, null, -1f, 1f - p, float.MaxValue);
+                if (_skipped || lineup) DrawOverlay(shots, null, -1f, 1f - p, float.MaxValue);
                 else DrawOverlay(shots, words, total + p * handoff, 1f - p, lowerFrom);
+                FadeLineup(p, lineupFade);
             }));
 
             FinishCinematic();
+        }
+
+        // Lays out the line-up for the pilots SetLineup gave; false (nothing to show) when there is no style, it is
+        // switched off, too few pilots fly, or the intro was skipped.
+        private bool BeginLineup(IntroModeWords words)
+        {
+            if (_skipped) return false;
+            if (!lineupStyle) lineupStyle = MatchIntroLineupSO.Load();
+            if (!lineupStyle || !lineupStyle.Enabled || _lineupPilots.Count < lineupStyle.MinimumPilots) return false;
+
+            if (!_lineup)
+            {
+                Transform parent = _overlay ? _overlay.transform.parent : skipButton ? skipButton.transform.parent : null;
+                if (parent == null) return false;
+                int sibling = skipButton != null && skipButton.transform.parent == parent ? skipButton.transform.GetSiblingIndex() : -1;
+                _lineup = MatchIntroLineup.Create(parent, sibling, lineupStyle,
+                                                  introLibrary ? introLibrary.CaptionFont : null,
+                                                  introLibrary ? introLibrary.DetailFont : null);
+            }
+            _lineup.gameObject.SetActive(true);
+            _lineup.Show(_lineupPilots, words?.Title, _lineupTeamColour);
+            _lineup.Draw(0f, 0f);
+            return _lineup.CardCount > 0;
+        }
+
+        // Every card rises in turn and the line holds; drawBehind redraws what is under it (the bars) each frame.
+        private IEnumerator RunLineup(Action<float> drawBehind)
+        {
+            float total = lineupStyle.Duration(_lineup.CardCount);
+            float fadeIn = Mathf.Max(0.01f, lineupStyle.Rise);
+            float t = 0f;
+            while (t < total && !_skipped)
+            {
+                t += ClockStep;
+                drawBehind?.Invoke(t);
+                _lineup.Draw(t, Mathf.Clamp01(t / fadeIn));
+                yield return null;
+            }
+        }
+
+        // The line-up's fade-out as a fraction of the hand-off (its seconds over the hand-off's).
+        private float FadeSecondsFor(float handoff) =>
+            handoff > 0f ? Mathf.Clamp01(lineupStyle.FadeOut / handoff) : 0f;
+
+        // The line-up at hand-off progress p: gone once p passes the fade's share of the hand-off.
+        private void FadeLineup(float p, float fadeShare)
+        {
+            if (!_lineup || !_lineup.gameObject.activeSelf) return;
+            float alpha = fadeShare > 0f ? 1f - Mathf.Clamp01(p / fadeShare) : 0f;
+            _lineup.Draw(float.MaxValue, alpha);
         }
 
         private static IntroPose PoseAt(IReadOnlyList<IntroShot> shots, float t, IntroCameraScene scene)
@@ -568,6 +659,12 @@ namespace CosmicShore.UI
         private void ReleaseIntroLook()
         {
             if (_mainCamera) _mainCamera.fieldOfView = _playerFov;
+            _lineupPilots.Clear();
+            if (_lineup)
+            {
+                _lineup.Clear();
+                _lineup.gameObject.SetActive(false);
+            }
             if (!_overlay) return;
             _overlay.Clear();
             _overlay.gameObject.SetActive(false);
