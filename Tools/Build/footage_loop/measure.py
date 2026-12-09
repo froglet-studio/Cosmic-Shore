@@ -150,6 +150,15 @@ def largest_blob(mask):
 def subject(rgb):
     sal = saliency(rgb)
     mask = sal > max(3.0 * sal.mean(), 0.15)
+    # spectral residual skips large smooth regions, so a hull that fills the frame reads as nothing (Gbox E008,
+    # 2026-12-09): a bright, solid region well above the frame's median brightness also counts as the subject
+    y = luma(rgb)
+    g = resize_mean(y, SAL_W, SAL_H)
+    grad = np.zeros_like(y)
+    grad[1:-1, 1:-1] = np.abs(y[1:-1, 2:] - y[1:-1, :-2]) + np.abs(y[2:, 1:-1] - y[:-2, 1:-1])
+    detail = box(resize_mean(grad, SAL_W, SAL_H), 1)          # a hull has panels and edges; a nebula smear has none
+    solid = (box(g, 1) > max(0.32, float(np.median(g)) + 0.18)) & (detail > 0.03)
+    mask = mask | solid
     area, cen = largest_blob(mask)
     big = np.kron(mask, np.ones((math.ceil(H / SAL_H), math.ceil(W / SAL_W)), bool))[:H, :W] \
         if rgb.shape[:2] == (H, W) else None
