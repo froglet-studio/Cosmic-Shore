@@ -37,7 +37,8 @@ namespace CosmicShore.Gameplay
     /// server credits its own directly; a client forwards the index and the server re-validates
     /// it against its own copy of the count, so a pilot can neither skip a gate nor be paid
     /// twice for one. A hull with a second threading body (<see cref="IRingThreadProbe"/>: the
-    /// Thresher's ball) threads its gate with either, tested the same way, one credit a frame.</para>
+    /// Thresher's ball) threads its gate with either, tested the same way, one credit a frame; so does every body
+    /// of an <see cref="IRingThreadProbeSet"/> (the Orca's flown missiles, one a gunner seat).</para>
     ///
     /// <para>A subclass supplies two things and inherits the rest: the mode's NAME (for logs)
     /// and its COURSE SOURCE (<see cref="CreateCourseSource"/>) - the one definition of the
@@ -1127,7 +1128,7 @@ namespace CosmicShore.Gameplay
 
                 Vector3 cur = t.position;
                 // Sampled every frame, ahead of every skip below, so the probe's next segment is one frame long.
-                bool probeFlew = run.Probe.Advance(vessel, maxStepSqr, out var probePrev, out var probeCur);
+                int probesFlew = run.Probe.Advance(vessel, maxStepSqr);
                 if (!run.HasLastPosition)
                 {
                     run.LastPosition = cur;
@@ -1166,7 +1167,9 @@ namespace CosmicShore.Gameplay
                 int ringNo = RingIndexFor(index);
                 if (!_rings[ringNo]) continue;
                 bool hullThreads = HullThreadsWhileProbeLive || !run.Probe.Live;
-                if (!(hullThreads && ThreadsGate(ringNo, prev, cur)) && !(probeFlew && ThreadsGate(ringNo, probePrev, probeCur))) continue;
+                if (!(hullThreads && ThreadsGate(ringNo, prev, cur))
+                    && !(probesFlew > 0 && run.Probe.AnyCrossed((race: this, ringNo), static (s, a, b) => s.race.ThreadsGate(s.ringNo, a, b))))
+                    continue;
 
                 run.Optimistic = index + 1;
                 run.LastReportTime = Time.time;

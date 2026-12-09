@@ -343,7 +343,7 @@ namespace CosmicShore.Gameplay
 
                 Vector3 cur = t.position;
                 // Sampled every frame, ahead of every skip below, so the probe's next segment is one frame long.
-                bool probeFlew = sample.Probe.Advance(vessel, maxStepSqr, out var probePrev, out var probeCur);
+                int probesFlew = sample.Probe.Advance(vessel, maxStepSqr);
                 int teleports = TeleportCountOf(vessel);
                 if (!sample.HasLastPosition || teleports != sample.TeleportCount)
                 {
@@ -365,7 +365,9 @@ namespace CosmicShore.Gameplay
                 // The crystal's own domain rule. A pilot it would refuse threads nothing.
                 if (impactor && !impactor.AcceptsDomain(collector.OwnDomain)) continue;
 
-                if (!_ring.CrossedMouth(prev, cur) && !(probeFlew && _ring.CrossedMouth(probePrev, probeCur))) continue;
+                if (!_ring.CrossedMouth(prev, cur)
+                    && !(probesFlew > 0 && sample.Probe.AnyCrossed(_ring, static (ring, a, b) => ring.CrossedMouth(a, b))))
+                    continue;
 
                 _reportedAt = Time.time;
                 latched = true;

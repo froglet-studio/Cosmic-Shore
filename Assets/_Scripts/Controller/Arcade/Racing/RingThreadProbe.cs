@@ -25,59 +25,143 @@ namespace CosmicShore.Gameplay
     public interface ISwitchThreadProbe : IRingThreadProbe { }
 
     /// <summary>
+    /// SEVERAL bodies a vessel threads race rings with, each on its own slot: the Orca's flown missiles, one a gunner seat
+    /// (Garrett, 2026-12-09: "the guided missiles fired by the weapon seats could go through the rings so the orca doesn't
+    /// have to slowly fly through them itself"). Each body is an <see cref="IRingThreadProbe"/> with an epoch of its own
+    /// (a new missile is a re-seed, so the gap between the last one's burst and the next one's launch threads nothing).
+    /// These bodies ADD to the hull: unlike the vessel's own second body they never stand in for it, so
+    /// <see cref="RingThreadProbeSample.Live"/> does not count them (Wrasse Run's kite rule is about the kite alone).
+    /// </summary>
+    public interface IRingThreadProbeSet
+    {
+        /// <summary>The slots, fixed for the vessel's life; a slot answers false while it has no body in flight.</summary>
+        System.Collections.Generic.IReadOnlyList<IRingThreadProbe> RingProbes { get; }
+    }
+
+    /// <summary>
     /// One pilot's probe samples, held by each ring system beside its hull sample
-    /// (<see cref="GateRaceController"/>, <see cref="CrystalRaceRing"/>, <see cref="ModePreviewGateCourse"/>).
-    /// <see cref="Advance"/> is called once per frame for every pilot, whatever the hull test then does, so
-    /// the next segment is always one frame long.
+    /// (<see cref="GateRaceController"/>, <see cref="CrystalRaceRing"/>, <see cref="ModePreviewGateCourse"/>): the
+    /// vessel's own second body (<see cref="IRingThreadProbe"/>) and every slot of its <see cref="IRingThreadProbeSet"/>s.
+    /// <see cref="Advance(IVessel, float)"/> is called once per frame for every pilot, whatever the hull test then does, so
+    /// each body's next segment is always one frame long; <see cref="AnyCrossed{T}"/> then asks whether any of them flew
+    /// through a ring.
     /// </summary>
     public sealed class RingThreadProbeSample
     {
-        IVessel _vessel;
-        IRingThreadProbe _probe;
-        Vector3 _last;
-        int _epoch;
-        bool _has;
-
-        /// <summary>Drop the last sample: the next frame seeds instead of testing.</summary>
-        public void Forget() => _has = false;
-
-        /// <summary>True when the last <see cref="Advance(IVessel, float, out Vector3, out Vector3)"/> found a live probe:
-        /// the vessel threads with a second body this frame.</summary>
-        public bool Live => _has;
-
-        /// <summary>
-        /// Sample <paramref name="vessel"/>'s probe and return the segment it flew since the last frame.
-        /// False on the first sample, after an epoch change, for a hull with no probe, and for a step longer
-        /// than <paramref name="maxStepSqr"/> allows (a respawn or a hitch is not a flight).
-        /// </summary>
-        public bool Advance(IVessel vessel, float maxStepSqr, out Vector3 prev, out Vector3 cur)
+        sealed class Body
         {
-            if (!ReferenceEquals(vessel, _vessel))
+            public IRingThreadProbe Probe;
+            public Vector3 Last, Prev;
+            public int Epoch;
+            public bool Has, Flew;
+
+            public bool Advance(IRingThreadProbe probe, float maxStepSqr, out Vector3 prev, out Vector3 cur)
             {
-                // A swapped or respawned hull is a new body: resolved once, a hull without one cached as null.
-                _vessel = vessel;
-                _probe = vessel is { Transform: var t } && t ? t.GetComponentInChildren<IRingThreadProbe>(true) : null;
-                _has = false;
+                prev = cur = default;
+                Flew = false;
+                if (probe == null || probe is Object uo && !uo || !probe.TryGetRingProbe(out cur, out int epoch))
+                {
+                    Has = false;
+                    return false;
+                }
+
+                Flew = Has && epoch == Epoch && (cur - Last).sqrMagnitude <= maxStepSqr;
+                prev = Prev = Last;
+                Last = cur;
+                Epoch = epoch;
+                Has = true;
+                return Flew;
             }
-            return Advance(_probe, maxStepSqr, out prev, out cur);
         }
 
-        /// <summary>The same, for a probe already in hand (the tests drive this one).</summary>
-        public bool Advance(IRingThreadProbe probe, float maxStepSqr, out Vector3 prev, out Vector3 cur)
-        {
-            prev = cur = default;
-            if (probe == null || probe is Object uo && !uo || !probe.TryGetRingProbe(out cur, out int epoch))
-            {
-                _has = false;
-                return false;
-            }
+        object _owner;                                                    // the vessel (or set) the bodies were found on
+        bool _resolved;
+        Body _own;                                                       // the vessel's own second body, or null
+        readonly System.Collections.Generic.List<Body> _bodies = new();   // _own first, then every set's slots
+        readonly Body _inHand = new();                                    // the probe-in-hand overload's (the tests')
 
-            bool flew = _has && epoch == _epoch && (cur - _last).sqrMagnitude <= maxStepSqr;
-            prev = _last;
-            _last = cur;
-            _epoch = epoch;
-            _has = true;
-            return flew;
+        /// <summary>Drop every last sample: the next frame seeds instead of testing.</summary>
+        public void Forget()
+        {
+            foreach (var b in _bodies) b.Has = b.Flew = false;
+            _inHand.Has = _inHand.Flew = false;
+        }
+
+        /// <summary>True when the last sample found the vessel's OWN second body live (the Thresher's ball, the Wrasse's
+        /// kite): the vessel threads with it this frame. A set's bodies (the Orca's missiles) never count here.</summary>
+        public bool Live => (_own?.Has ?? false) || _inHand.Has;
+
+        /// <summary>
+        /// Sample every body of <paramref name="vessel"/> and return how many flew a segment since the last frame (false
+        /// for a body on its first sample, after its epoch changed, or for a step longer than <paramref name="maxStepSqr"/>
+        /// allows: a respawn or a hitch is not a flight).
+        /// </summary>
+        public int Advance(IVessel vessel, float maxStepSqr)
+        {
+            if (!_resolved || !ReferenceEquals(vessel, _owner)) Resolve(vessel);
+            return Step(maxStepSqr);
+        }
+
+        /// <summary>The same, for a set of bodies already in hand (the tests drive this one).</summary>
+        public int Advance(IRingThreadProbeSet set, float maxStepSqr)
+        {
+            if (!_resolved || !ReferenceEquals(set, _owner))
+            {
+                Begin(set);
+                AddSlots(set);
+            }
+            return Step(maxStepSqr);
+        }
+
+        int Step(float maxStepSqr)
+        {
+            int flown = 0;
+            foreach (var b in _bodies)
+                if (b.Advance(b.Probe, maxStepSqr, out _, out _)) flown++;
+            return flown;
+        }
+
+        /// <summary>
+        /// Did any body flown in the last <see cref="Advance(IVessel, float)"/> cross a ring? <paramref name="crossed"/> is
+        /// the ring system's own test of one segment (pass a static lambda: <paramref name="state"/> carries what it needs,
+        /// so nothing is allocated per frame).
+        /// </summary>
+        public bool AnyCrossed<T>(T state, System.Func<T, Vector3, Vector3, bool> crossed)
+        {
+            foreach (var b in _bodies)
+                if (b.Flew && crossed(state, b.Prev, b.Last)) return true;
+            return false;
+        }
+
+        /// <summary>The same as one body, for a probe already in hand (the tests drive this one).</summary>
+        public bool Advance(IRingThreadProbe probe, float maxStepSqr, out Vector3 prev, out Vector3 cur) =>
+            _inHand.Advance(probe, maxStepSqr, out prev, out cur);
+
+        // A swapped or respawned hull is a new set of bodies: resolved once, a hull without any cached as none.
+        void Resolve(IVessel vessel)
+        {
+            Begin(vessel);
+            var t = vessel is { Transform: var tf } && tf ? tf : null;
+            if (!t) return;
+            var own = t.GetComponentInChildren<IRingThreadProbe>(true);
+            if (own != null) _bodies.Add(_own = new Body { Probe = own });
+            foreach (var set in t.GetComponentsInChildren<IRingThreadProbeSet>(true)) AddSlots(set);
+        }
+
+        void Begin(object owner)
+        {
+            _owner = owner;
+            _resolved = true;
+            _own = null;
+            _bodies.Clear();
+        }
+
+        void AddSlots(IRingThreadProbeSet set)
+        {
+            var slots = set?.RingProbes;
+            if (slots == null) return;
+            for (int i = 0; i < slots.Count; i++)
+                if (slots[i] != null) _bodies.Add(new Body { Probe = slots[i] });
         }
     }
 

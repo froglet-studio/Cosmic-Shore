@@ -30394,3 +30394,19 @@ in-editor compile, the EditMode tests in Unity, any Unity play, any networked ma
 - [ ] Brood Rush online, two clients, one an Urchin or a Thresher that steals: the thief's VC and VD and the victim's loss match on the host's scoreboard; the host log shows no books warning for either.
 - [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
 - [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
+
+## Orca missiles thread race rings; AI gunners take ring shots in Breach and Regatta (2026-12-09, claude/orca-missile-rings)
+
+Garrett, 2026-12-09: "the guided missiles fired by the weapon seats could go through the rings so the orca doesn't have to
+slowly fly through them itself." Each gunner seat's flown missile is a slot of an `IRingThreadProbeSet`
+(`OrcaCrew.RingProbes.cs`); `RingThreadProbeSample` now samples every body under a hull, and `GateRaceController`,
+`CrystalRaceRing` and `ModePreviewGateCourse` test each. Ran: `unity_refcompile` player and editor (0 errors in changed
+files; the rest are the proxy's unfetchable packages), `approvals.py check`, `check_console_logging.py`. Not run: an
+in-editor compile, the EditMode tests in Unity, any Unity play, any networked match, a Breach or Regatta judge.
+
+- [ ] EditMode `RingThreadProbeTests` (five new set tests) and `RingProbeReplayTests`: all pass.
+- [ ] Breach I1, a person at a gunner seat: a missile flown through the lit next ring threads it (the next ring lights, the count rises); steered on, it takes the ring after too.
+- [ ] Breach I3: a missile flown at a walled ring bursts on the wall and breaks it.
+- [ ] Breach and Regatta with an AI Orca: its gunners send missiles through the next ring once it is in reach, one at a time; the hull's AI steering moves on to the following ring.
+- [ ] Thresher in a gate race, Wrasse in Wrasse Run: the ball and the kite thread exactly as before (the shared sampler changed).
+- [ ] Regatta online, two clients, a client flying the Orca: a missile through the ring is credited on the host.

@@ -226,6 +226,15 @@ namespace CosmicShore.Gameplay
         [Tooltip("How often an AI gunner re-picks its target (s; the lab's 0.4).")]
         [SerializeField, Min(0.05f)] float aiRetargetSeconds = 0.4f;
 
+        [Header("AI gunners: ring shots (a race's coach names the rings; Garrett 2026-12-09)")]
+        [Tooltip("In a race whose coach names the rings (Breach, Regatta), an AI gunner sends a missile through the hull's next " +
+                 "ring, and steers it on through the rings after while its fuse lasts: a flown missile threads a ring for the " +
+                 "hull. One ring missile in the air a crew. Off = the gunners only fight, as before 2026-12-09.")]
+        [SerializeField] bool aiRingShots = true;
+        [Tooltip("An AI gunner leaves a ring nearer the hull than this (u) to the hull, and keeps the missile: at cruise " +
+                 "(~30 u/s) the hull is there in a few seconds anyway.")]
+        [SerializeField, Min(0f)] float aiRingShotMinDistance = 150f;
+
         [Header("AI helm: the burn (a race's coach overrides it; Breach's coach is this rule plus its turns and walls)")]
         [Tooltip("Whether the AI helm burns at all outside a coached race. Off = the AI flies at cruise, as it did before 2026-11-07.")]
         [SerializeField] bool aiBurns = true;
@@ -305,6 +314,8 @@ namespace CosmicShore.Gameplay
         public float HullRadius => hullRadius;
         public float BoostTank => boostTank;
         public bool AIBurns => aiBurns;
+        public bool AIRingShots => aiRingShots;
+        public float AIRingShotMinDistance => aiRingShotMinDistance;
         public float AIBurnAlignDegrees => aiBurnAlignDegrees;
         public float AIBurnMinDistance => aiBurnMinDistance;
         public float AIBurnMinTank => aiBurnMinTank;

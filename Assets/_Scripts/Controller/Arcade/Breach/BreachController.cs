@@ -200,6 +200,19 @@ namespace CosmicShore.Gameplay
             return BreachCourse.BurnWanted(hull.position, hull.forward, _course, next, Settings(), crew.BoostTankSeconds, crew.Boosting);
         }
 
+        /// <summary>The coached hull's <paramref name="ahead"/>-th ring still to thread, for its AI gunners' missiles (a flown
+        /// missile threads a ring for its hull: <c>OrcaCrew.RingProbes.cs</c>). A wall in front of it bursts the missile, and
+        /// the burst breaks the wall.</summary>
+        public bool TryGetRingAhead(OrcaCrew crew, int ahead, out RaceGate ring)
+        {
+            ring = default;
+            if (!crew || !_coached.TryGetValue(crew, out var pilot) || pilot?.RoundStats == null || _course.Count == 0) return false;
+            int index = pilot.RoundStats.SwitchesThreaded + ahead;
+            if (index < 0 || index >= RaceLength) return false;
+            ring = _course[RingIndexFor(index)];
+            return true;
+        }
+
         bool TryNext(IPlayer pilot, out int next, out Transform hull)
         {
             next = -1;

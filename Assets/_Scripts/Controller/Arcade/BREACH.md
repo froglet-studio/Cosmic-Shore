@@ -143,7 +143,13 @@ The AI flies the gate race's own steering, with two things from the coach:
    none with the nose more than 8 degrees off the aim; none within 150 u of a hard turn's ring; none into a walled ring
    before the wall is passed, or within 180 u of it.
 
-The Orca's own helm spends the tank. The gunners are the shipped AI gunners.
+The Orca's own helm spends the tank. The gunners are the shipped AI gunners, plus **ring shots**
+(Garrett, 2026-12-09):
+- A flown missile threads a ring for its hull (`ORCA_CREW.md`, "Missiles thread race rings").
+- The coach names the next rings (`TryGetRingAhead`), and an AI gunner sends a missile through the next one once it
+  is in reach.
+- A wall in front of the ring bursts the missile, and the burst breaks the wall.
+- The ladder's numbers in §2 and §5.1 predate this: they need a fresh judge.
 
 ### 5.1 Re-attack after a missed ring, from the real game (2026-11-17, elemental loop step 2)
 

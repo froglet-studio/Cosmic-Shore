@@ -8,7 +8,8 @@ namespace CosmicShore.Gameplay
     /// The Orca's race coach in Regatta (<see cref="IOrcaRaceCoach"/>, the seam Breach built). Without one an AI Orca helm
     /// keeps its fight-mode burn rule (8 deg, 250 u), which rarely fires on a course, so it cruised at ~30 u/s (2026-11-19,
     /// 5.3x the field). With it the helm charges every leg its nose is on, and coasts the last stretch before a sharp ring
-    /// so the charge's wide turn is spent on the straight. Inputs only: the coach says when to hold the charge, the tank
+    /// so the charge's wide turn is spent on the straight, and it names the rings for the AI gunners, whose missiles thread
+    /// them for the hull (<see cref="TryGetRingAhead"/>). Inputs only: the coach says when to hold the charge, the tank
     /// says whether it burns. Every other hull is untouched (only a hull with an <see cref="OrcaCrew"/> is coached).
     /// </summary>
     [Serializable]
@@ -47,6 +48,17 @@ namespace CosmicShore.Gameplay
             foreach (var crew in _coached.Keys)
                 if (crew && ReferenceEquals(crew.RaceCoach, this)) crew.RaceCoach = null;
             _coached.Clear();
+        }
+
+        /// <summary>The coached hull's <paramref name="ahead"/>-th ring still to thread, for its AI gunners' missiles (a flown
+        /// missile threads a ring for its hull: <c>OrcaCrew.RingProbes.cs</c>, Garrett 2026-12-09).</summary>
+        public bool TryGetRingAhead(OrcaCrew crew, int ahead, out RaceGate ring)
+        {
+            ring = default;
+            if (!crew || _ringAhead == null || !_coached.TryGetValue(crew, out var pilot)) return false;
+            if (_ringAhead(pilot, ahead) is not RaceGate gate) return false;
+            ring = gate;
+            return true;
         }
 
         public bool HelmBurns(OrcaCrew crew)
