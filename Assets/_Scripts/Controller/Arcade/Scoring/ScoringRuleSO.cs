@@ -25,8 +25,36 @@ namespace CosmicShore.Gameplay
         [Tooltip("Golf rules: lowest score wins (e.g. finish time). Off: highest score wins (e.g. points).")]
         [SerializeField] protected bool golfRules = true;
 
+        [Header("Wildlife (the Charge standard)")]
+        [Tooltip("Creatures a pilot must kill for one wildlife payout. The Charge standard (Garrett, 2026-12-09): " +
+                 "every Charge game pays a small share for fauna so a match between two defensive teams still ends, " +
+                 "while a hit on a pilot stays clearly worth more. 0 = creatures score nothing here (every non-Charge " +
+                 "mode). Written by Tools/Build/author_charge_wildlife.py; never hand-tuned per game.")]
+        [Min(0)] [SerializeField] protected int creaturesPerPayout = 0;
+
+        [Tooltip("Points one wildlife payout is worth: the game's signature hit on a pilot, so N creatures " +
+                 "(creaturesPerPayout) are worth exactly one hit. Paid into CombatPoints on the server " +
+                 "(CombatHitScoring.CreditCreatureKill), so the HUD, the end condition and the scoreboard read it " +
+                 "with every hit. Only a rule whose metric is CombatPoints pays it.")]
+        [Min(0)] [SerializeField] protected int creaturePayoutPoints = 0;
+
         public ScoringMetric Metric => metric;
         public bool GolfRules => golfRules;
+        public int CreaturesPerPayout => creaturesPerPayout;
+        public int CreaturePayoutPoints => creaturePayoutPoints;
+
+        /// <summary>True when creatures score in this mode (the Charge standard).</summary>
+        public bool PaysForCreatures =>
+            metric == ScoringMetric.CombatPoints && creaturesPerPayout > 0 && creaturePayoutPoints > 0;
+
+        /// <summary>
+        /// Points a pilot earns for the kill that brought their tally to <paramref name="killsSoFar"/>: one payout
+        /// on every <see cref="creaturesPerPayout"/>th creature, nothing between. Whole payouts rather than a
+        /// fractional point per creature, because <see cref="IRoundStats.CombatPoints"/> is an int every hit
+        /// already pays into, and a game's win target and its "N strikes left" line stay in hits.
+        /// </summary>
+        public int PointsForCreatureKill(int killsSoFar) =>
+            PaysForCreatures && killsSoFar > 0 && killsSoFar % creaturesPerPayout == 0 ? creaturePayoutPoints : 0;
 
         /// <summary>The metric value for one player - what the HUD card shows.</summary>
         public int LiveMetric(IRoundStats stats) => ScoringMetrics.Read(stats, metric);
