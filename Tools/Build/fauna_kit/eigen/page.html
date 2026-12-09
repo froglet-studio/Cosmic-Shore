@@ -82,6 +82,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
       <div class="lab"><label for="pa">First parent</label></div><select id="pa"></select>
       <div class="lab" style="margin-top:8px"><label for="pb">Second parent</label></div><select id="pb"></select>
       <div class="lab" style="margin-top:8px"><label for="bt">Blend</label><output id="bto"></output></div><input type="range" id="bt" min="0" max="100" value="50">
+      <div class="lab" style="margin-top:8px">Route</div><div class="seg" id="route"></div>
+      <p class="small" id="routeNote" style="margin:6px 0 0"></p>
       <div class="row" style="margin-top:8px"><button class="btn" id="mut">Nudge it</button><button class="btn" id="unmut">Clear the nudge</button></div>
     </div>
     <div class="grp" id="gDials"></div>
@@ -235,13 +237,26 @@ function surfaceNet(F, sh, iso) {
 
 /* ---------- a body: bones + fields -> world meshes */
 function slotOf(x, s) { const o = 4 + s * NSL, d = {}; SK.forEach((k, i) => (d[k] = x[o + i])); d.canon = []; for (let i = 0; i < PTS; i++) d.canon.push([d['x' + i], d['y' + i], d['z' + i]]); return d; }
+const sstep = (a, b, v) => { const t = clip((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const lerpP = (A, B, t) => A.map((p, i) => p.map((v, k) => (1 - t) * v + t * B[i][k]));
+/* The plan's labels (is the ring there, how many copies, a mirrored pair?) are drawn continuously, so a walk never
+   pops a limb in: a ring grows out of its root as "present" rises, a fractional count spaces the copies evenly and
+   grows the last one in, and a pair turns smoothly into its mirror image. */
 function planBones(y, lab) {
   const x = y.slice(0, DIM), e = y.slice(DIM), L = Math.exp(x[0]), slots = [];
   for (let s = 0; s < SL; s++) {
-    const d = slotOf(x, s); if (lab) [d.present, d.count, d.mirror] = lab[s]; if (d.present < 0.5 || d.count < 1.2) continue;
-    const n = Math.max(2, Math.round(d.count)), mir = d.mirror > 0.5 && n === 2, th = Math.atan2(d.ps, d.pc) / n, canon = d.canon.map((q) => q.map((v) => v * L));
-    const copies = mir ? (() => { const a = rotz(canon, th); return [{ P: a, sign: 1 }, { P: mirx(a), sign: -1 }]; })() : Array.from({ length: n }, (_, k) => ({ P: rotz(canon, th + 2 * Math.PI * k / n), sign: 1 }));
-    slots.push({ s, n, mir, copies, box: [e[4 + 2 * s], e[5 + 2 * s]] });
+    const d = slotOf(x, s); if (lab) [d.present, d.count, d.mirror] = lab[s];
+    const w = sstep(0.3, 0.7, d.present) * sstep(0.9, 1.3, d.count); if (w < 0.03) continue;
+    const n = Math.max(1, d.count), whole = Math.floor(n + 1e-6), frac = n - whole, many = whole + (frac > 0.03 ? 1 : 0);
+    const th = Math.atan2(d.ps, d.pc) / n, canon = d.canon.map((q) => q.map((v) => v * L));
+    const mw = sstep(0.3, 0.7, d.mirror) * Math.max(0, 1 - Math.abs(n - 2));
+    const first = rotz(canon, th), copies = [];
+    for (let k = 0; k < many; k++) {
+      let P = rotz(canon, th + 2 * Math.PI * k / n), sign = 1;
+      if (k === 1 && mw > 0) { P = lerpP(P, mirx(first), mw); sign = mw > 0.5 ? -1 : 1; }
+      copies.push({ P, sign, s: w * (k === whole ? frac : 1) });
+    }
+    slots.push({ s, n: many, mir: mw > 0.5, copies, box: [e[4 + 2 * s], e[5 + 2 * s]] });
   }
   return { L, tbox: e.slice(0, 4), slots };
 }
@@ -257,7 +272,7 @@ function buildBody(bones, tcode, lcodes, K, tocc, locc) {
     const code = lcodes[sl.s]; if (!code) return;
     const LF = field(LB, code, K), net = surfaceNet(LF, GL, isoFor(LF, locc && locc[sl.s])), ra = Math.max(sl.box[0], 1e-3) * L, rb = Math.max(sl.box[1], 1e-3) * L;
     const loc = []; for (let i = 0; i < net.V.length; i += 3) loc.push([G.S0 + (G.S1 - G.S0) * net.V[i] / (GL[0] - 1), -ra + 2 * ra * net.V[i + 1] / (GL[1] - 1), -rb + 2 * rb * net.V[i + 2] / (GL[2] - 1)]);
-    sl.copies.forEach((cp) => { const F = centreline(cp.P); let n = 0; add(net.V, net.I, () => { const q = loc[n++]; return fromLocal(q[0], q[1], q[2], F, cp.sign); }, PART_COL[1 + (sl.s % 4)]); });
+    sl.copies.forEach((cp) => { const g = cp.s == null ? 1 : cp.s; if (g < 0.03) return; const P0 = cp.P[0], F = centreline(g === 1 ? cp.P : cp.P.map((p) => p.map((v, k) => P0[k] + g * (v - P0[k])))); let n = 0; add(net.V, net.I, () => { const q = loc[n++]; return fromLocal(q[0], g * q[1], g * q[2], F, cp.sign); }, PART_COL[1 + (sl.s % 4)]); });
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -323,7 +338,7 @@ tank.addEventListener('pointerup', () => (view.drag = null));
 /* ---------- state and controls */
 const C = D.corpus, idxOf = (n) => C.findIndex((c) => c.name === n), JN = D.joint, AX = D.axes, NA = AX.length;
 const st = { mode: 'rebuild', pick: idxOf('Shark'), K: 24, real: 'both', pa: idxOf('Shark'), pb: idxOf('Brittlestar'), t: 0.5, nudge: null, born: 0,
-  walk: new Array(NA).fill(0), ax: 0, ay: 1, colby: 'family' };
+  walk: new Array(NA).fill(0), ax: 0, ay: 1, colby: 'family', wway: 'manifold', route: 'straight' };
 const MODES = { rebuild: 'Rebuild', walk: 'Walk the axes', breed: 'Breed two', born: 'A newborn' };
 $('mode').innerHTML = Object.entries(MODES).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
 $('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mode = b.dataset.k; render(); } });
@@ -343,22 +358,72 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v)
 $('mut').addEventListener('click', () => { st.nudge = Array.from({ length: 8 }, () => gauss() * 0.35); render(); });
 $('unmut').addEventListener('click', () => { st.nudge = null; render(); });
 const NW = Math.min(NA, 12);
-$('gDials').innerHTML = '<div class="lab">Start from the lifeform above, then walk it along the eigenlifeforms</div>' + AX.slice(0, NW).map((a, k) => '<div class="dial" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 3em"><label for="w' + k + '"><small class="small">' + (k + 1) + '</small> ' + a.name[0] + ' ↔ ' + a.name[1] + '</label><input type="range" id="w' + k + '" min="-300" max="300" value="0"><output id="ow' + k + '"></output></div>').join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="wzero">Back to the lifeform</button><button class="btn" id="wrand">Somewhere new</button></div>';
+$('gDials').innerHTML = '<div class="lab">Start from the lifeform above, then walk it along the eigenlifeforms</div><div class="seg" id="wway" style="margin-bottom:8px"></div>' + AX.slice(0, NW).map((a, k) => '<div class="dial" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 3em"><label for="w' + k + '"><small class="small">' + (k + 1) + '</small> ' + a.name[0] + ' ↔ ' + a.name[1] + '</label><input type="range" id="w' + k + '" min="-300" max="300" value="0"><output id="ow' + k + '"></output></div>').join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="wzero">Back to the lifeform</button><button class="btn" id="wrand">Somewhere new</button></div>';
 for (let k = 0; k < NW; k++) $('w' + k).addEventListener('input', (e) => { st.walk[k] = +e.target.value / 100; st.mode = 'walk'; render(); });
 $('wzero').addEventListener('click', () => { st.walk.fill(0); render(); });
 $('wrand').addEventListener('click', () => { st.walk = st.walk.map((_, k) => (k < NW ? gauss() * 0.9 : 0)); render(); });
+const WWAY = { manifold: 'Along real lifeforms', straight: 'Straight line' }, ROUTE = { straight: 'Straight blend', path: 'Through the lifeforms between' };
+const segs = (id, opts, key) => { $(id).innerHTML = Object.entries(opts).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join(''); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st[key] = b.dataset.k; render(); } }); };
+segs('wway', WWAY, 'wway'); segs('route', ROUTE, 'route');
+/* codes of several lifeforms, weighted: plan, trunk, every limb (a missing limb is the average limb), labels, bulk */
+function blend(list) {
+  let W = 0; list.forEach(([, w]) => (W += w));
+  const pc = new Array(JN.kp).fill(0), tc = new Array(JN.kt).fill(0), lc = Array.from({ length: SL }, () => new Array(JN.kl).fill(0));
+  const lab = Array.from({ length: SL }, () => [0, 0, 0]), lo = new Array(SL).fill(0), lw = new Array(SL).fill(0); let tocc = 0;
+  list.forEach(([i, w]) => {
+    const c = C[i], f = w / W;
+    c.plan.forEach((v, k) => (pc[k] += f * v)); c.trunk.forEach((v, k) => (tc[k] += f * v)); tocc += f * c.tocc;
+    for (let s = 0; s < SL; s++) {
+      if (c.limbs[s]) { c.limbs[s].forEach((v, k) => (lc[s][k] += f * v)); lo[s] += f * c.locc[s]; lw[s] += f; }
+      for (let q = 0; q < 3; q++) lab[s][q] += f * c.lab[s][q];
+    }
+  });
+  return { pc, tc, lc, lab, tocc, lo: lo.map((v, s) => (lw[s] ? v / lw[s] : 0.05)) };
+}
+const plus = (A, B, Z) => ({ pc: A.pc.map((v, k) => v + B.pc[k] - Z.pc[k]), tc: A.tc.map((v, k) => v + B.tc[k] - Z.tc[k]), lc: A.lc.map((l, s) => l.map((v, k) => v + B.lc[s][k] - Z.lc[s][k])),
+  lab: A.lab.map((l, s) => l.map((v, q) => v + B.lab[s][q] - Z.lab[s][q])), tocc: A.tocc, lo: A.lo });
+/* the lifeforms near a point of the joint space, every one weighted by a Gaussian of one fixed width (twice the typical
+   distance to a lifeform's fourth nearest), so the weights, and the body, change smoothly as the point moves */
+let H2 = 0;
+const d2 = (a, z) => { let s = 0; for (let k = 0; k < NA; k++) { const u = a[k] - z[k]; s += u * u; } return s; };
+function near(z) {
+  if (!H2) { const q = C.map((c) => C.map((e) => d2(e.j, c.j)).sort((a, b) => a - b)[4]).sort((a, b) => a - b); H2 = 2 * q[q.length >> 1]; }
+  const d = C.map((c) => d2(c.j, z)), m = Math.min(...d);
+  return d.map((v, i) => [i, Math.exp(-(v - m) / (2 * H2))]).filter(([, w]) => w > 1e-4);
+}
 function walked(c) {   // the lifeform's own codes plus a step along the joint axes, split back into plan, trunk and limbs
-  const pc = c.plan.slice(), tc = c.trunk.slice(), lc = c.limbs.map((l) => (l ? l.slice() : new Array(JN.kl).fill(0)));
+  const own = blend([[C.indexOf(c), 1]]);
+  if (st.wway === 'manifold') {   // the step is taken by the lifeforms that live there: what changes between their neighbourhoods
+    const z = c.j.slice(); for (let k = 0; k < NW; k++) z[k] += st.walk[k] * JN.sd[k];
+    return plus(own, blend(near(z)), blend(near(c.j)));
+  }
+  const w = own;
   for (let k = 0; k < NW; k++) {
     const z = st.walk[k]; if (!z) continue; const m = JN.modes[k], a = z * JN.sd[k];
-    for (let i = 0; i < JN.kp; i++) pc[i] += a * m[i] * JN.norm[0];
-    for (let i = 0; i < JN.kt; i++) tc[i] += a * m[JN.kp + i] * JN.norm[1];
-    for (let s = 0; s < SL; s++) for (let i = 0; i < JN.kl; i++) lc[s][i] += a * m[JN.kp + JN.kt + s * JN.kl + i] * JN.norm[2];
+    for (let i = 0; i < JN.kp; i++) w.pc[i] += a * m[i] * JN.norm[0];
+    for (let i = 0; i < JN.kt; i++) w.tc[i] += a * m[JN.kp + i] * JN.norm[1];
+    for (let s = 0; s < SL; s++) for (let i = 0; i < JN.kl; i++) w.lc[s][i] += a * m[JN.kp + JN.kt + s * JN.kl + i] * JN.norm[2];
   }
-  const lo = c.locc.map((o) => o || c.locc.find((x) => x) || 0.05);
-  return { pc, tc, lc, lo };
+  w.lab = null; return w;
 }
-const mix = (a, b, t) => (a && b ? a.map((v, i) => (1 - t) * v + t * b[i]) : a || b);
+/* the route between two lifeforms through the ones between: the shortest path on a graph that joins each lifeform to its
+   eight nearest, each hop costing its length squared, so the route takes many small steps over one big jump */
+let GRAPH = null;
+function graph() {
+  if (GRAPH) return GRAPH;
+  const n = C.length, adj = Array.from({ length: n }, () => new Map()), dist = (a, b) => { let s = 0; for (let k = 0; k < NA; k++) { const u = C[a].j[k] - C[b].j[k]; s += u * u; } return s; };
+  for (let a = 0; a < n; a++) { const d = []; for (let b = 0; b < n; b++) if (b !== a) d.push([b, dist(a, b)]); d.sort((x, y) => x[1] - y[1]); d.slice(0, 8).forEach(([b, s]) => { adj[a].set(b, s); adj[b].set(a, s); }); }
+  return (GRAPH = adj);
+}
+const PATHS = {};
+function route(a, b) {
+  const key = a + ':' + b; if (PATHS[key]) return PATHS[key];
+  const adj = graph(), n = C.length, D = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), done = new Uint8Array(n); D[a] = 0;
+  for (;;) { let u = -1, best = Infinity; for (let i = 0; i < n; i++) if (!done[i] && D[i] < best) { best = D[i]; u = i; } if (u < 0 || u === b) break; done[u] = 1; adj[u].forEach((s, v) => { if (D[u] + s < D[v]) { D[v] = D[u] + s; prev[v] = u; } }); }
+  const p = []; for (let v = b; v >= 0; v = prev[v]) p.unshift(v); if (p[0] !== a) p.splice(0, p.length, a, b);
+  const len = [0]; for (let i = 1; i < p.length; i++) len.push(len[i - 1] + Math.sqrt(adj[p[i - 1]].get(p[i]) ?? 1));
+  return (PATHS[key] = { p, len });
+}
 function bodyOf() {
   if (st.mode === 'born') {
     const b = D.born[st.born];
@@ -366,19 +431,29 @@ function bodyOf() {
     return { bones, tcode: b.trunk, lcodes: b.limbs, tocc: b.tocc, locc: b.locc, K: KMAX, name: b.name, real: null };
   }
   if (st.mode === 'breed') {
-    const A = C[st.pa], B = C[st.pb], t = st.t, pc = mix(A.plan, B.plan, t).slice();
-    if (st.nudge) st.nudge.forEach((z, k) => (pc[k] += z * D.plan.sd[k]));
-    const lc = [], lo = [];
-    for (let s = 0; s < SL; s++) {
-      lc.push(mix(A.limbs[s], B.limbs[s], t) || A.limbs[0] || B.limbs[0]);
-      lo.push(A.limbs[s] && B.limbs[s] ? (1 - t) * A.locc[s] + t * B.locc[s] : A.locc[s] || B.locc[s] || A.locc[0] || B.locc[0]);
-    }
-    return { bones: planBones(planY(pc, pc.length)), tcode: mix(A.trunk, B.trunk, t), lcodes: lc, tocc: (1 - t) * A.tocc + t * B.tocc, locc: lo, K: KMAX, name: A.name + ' × ' + B.name, real: null };
+    const t = st.t; let w, via = null;
+    if (st.route === 'path') {
+      // the waypoints blended by a Gaussian along the route, a hop and a half wide, so no hop is taken in one go;
+      // the ends are pinned to the two parents themselves
+      const R = route(st.pa, st.pb), Lr = R.len[R.len.length - 1], sg = 1.5 * Lr / Math.max(1, R.p.length - 1);
+      const at = (T) => blend(R.p.map((q, i) => [q, Math.exp(-((R.len[i] - T) ** 2) / (2 * sg * sg)) + 1e-9]));
+      const A = blend([[st.pa, 1]]), Bq = blend([[st.pb, 1]]), w0 = at(0), w1 = at(Lr), wt = at(t * Lr);
+      w = {};
+      ((W, a, A_, Z0, b_, B_, Z1) => {
+        W.pc = wt.pc.map((v, k) => v + a * (A_.pc[k] - Z0.pc[k]) + b_ * (B_.pc[k] - Z1.pc[k])); W.tc = wt.tc.map((v, k) => v + a * (A_.tc[k] - Z0.tc[k]) + b_ * (B_.tc[k] - Z1.tc[k]));
+        W.lc = wt.lc.map((l, s) => l.map((v, k) => v + a * (A_.lc[s][k] - Z0.lc[s][k]) + b_ * (B_.lc[s][k] - Z1.lc[s][k])));
+        W.lab = wt.lab.map((l, s) => l.map((v, q) => v + a * (A_.lab[s][q] - Z0.lab[s][q]) + b_ * (B_.lab[s][q] - Z1.lab[s][q])));
+        W.tocc = wt.tocc + a * (A_.tocc - Z0.tocc) + b_ * (B_.tocc - Z1.tocc); W.lo = wt.lo;
+      })(w, 1 - t, A, w0, t, Bq, w1);
+      via = R;
+    } else w = blend([[st.pa, 1 - t + 1e-9], [st.pb, t + 1e-9]]);
+    if (st.nudge) st.nudge.forEach((z, k) => (w.pc[k] += z * D.plan.sd[k]));
+    return { bones: planBones(planY(w.pc, w.pc.length), w.lab), tcode: w.tc, lcodes: w.lc, tocc: w.tocc, locc: w.lo, K: KMAX, name: C[st.pa].name + ' × ' + C[st.pb].name, real: null, via };
   }
   const c = C[st.pick];
   if (st.mode === 'walk') {
     const w = walked(c);
-    return { bones: planBones(planY(w.pc, w.pc.length)), tcode: w.tc, lcodes: w.lc, tocc: c.tocc, locc: w.lo, K: KMAX, name: st.walk.some((z) => z) ? c.name + ', walked' : c.name, real: null };
+    return { bones: planBones(planY(w.pc, w.pc.length), w.lab), tcode: w.tc, lcodes: w.lc, tocc: c.tocc, locc: w.lo, K: KMAX, name: st.walk.some((z) => z) ? c.name + ', walked' : c.name, real: null };
   }
   return { bones: planBones(planY(c.plan, st.K), c.lab), tcode: c.trunk, lcodes: c.limbs, tocc: c.tocc, locc: c.locc, K: st.K, name: c.name, real: realGeom(c.name) };
 }
@@ -389,6 +464,7 @@ function render() {
   $('gK').style.display = st.mode === 'rebuild' ? '' : 'none';
   $('gBreed').style.display = st.mode === 'breed' ? '' : 'none';
   $('gDials').style.display = st.mode === 'walk' ? '' : 'none';
+  document.querySelectorAll('#wway button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === st.wway))); document.querySelectorAll('#route button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === st.route)));
   $('pick').value = st.pick; $('pa').value = st.pa; $('pb').value = st.pb; $('kK').value = st.K; $('bt').value = Math.round(st.t * 100);
   $('kKo').textContent = st.K + ' of ' + KMAX; $('bto').textContent = Math.round((1 - st.t) * 100) + ' : ' + Math.round(st.t * 100);
   for (let k = 0; k < NW; k++) { const z = st.walk[k]; $('w' + k).value = Math.round(z * 100); $('ow' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
@@ -414,10 +490,15 @@ function render() {
     if (e) note += 'Surface error against its game mesh ' + (e[st.K] == null ? 'not measured' : e[st.K].toFixed(1) + '% of its length') + ' (every sample kept: ' + D.err.full[c.name].toFixed(1) + '%).';
     else note += C[st.pick].kind === 'flora' ? 'A plant: no bones, so the trunk field carries all of it, the growth axis as its spine.' : C[st.pick].plan_free ? 'No measured bones: the trunk field carries all of it.' : 'A grown body: its mesh is braids of spindles, so the rebuild is their envelope.';
   } else if (st.mode === 'breed') {
-    big = 'Blend ' + Math.round(st.t * 100) + '%'; note = 'Plan, trunk and limb codes walked between the two parents' + (st.nudge ? ', then nudged along the first eight plan eigenfauna' : '') + '. Not judged by the laws here; the newborns below were.';
+    big = 'Blend ' + Math.round(st.t * 100) + '%';
+    if (B.via) { const T = st.t * B.via.len[B.via.len.length - 1]; let at = 0; B.via.len.forEach((l, i) => { if (Math.abs(l - T) < Math.abs(B.via.len[at] - T)) at = i; });
+      note = 'Through ' + (B.via.p.length - 2) + ' lifeform' + (B.via.p.length === 3 ? '' : 's') + ' between them, nearest now: ' + C[B.via.p[at]].name + '. The route blends the waypoints along the way, so the body passes through forms that exist.';
+      $('routeNote').textContent = B.via.p.map((i) => C[i].name).join(' → ');
+    } else { note = 'Plan, trunk and limb codes blended in a straight line between the two parents.'; $('routeNote').textContent = ''; }
+    note += (st.nudge ? ' Nudged along the first eight plan axes.' : '') + ' Not judged by the laws here; the newborns below were.';
   } else if (st.mode === 'walk') {
     const c = C[st.pick]; big = st.walk.some((z) => z) ? 'Walked' : c.name;
-    note = 'Each dial steps along one eigenlifeform, in standard deviations of all ' + C.length + ' lifeforms, from where the ' + c.name + ' sits. Off the map, a body is the space\u2019s guess, not judged by any law.';
+    note = 'Each dial steps along one eigenlifeform, in standard deviations of all ' + C.length + ' lifeforms, from where the ' + c.name + ' sits. ' + (st.wway === 'manifold' ? 'Along real lifeforms: the step is what changes between the lifeforms living where the dials point, so the body stays among forms that exist and changes smoothly.' : 'Straight line: the axis itself, which leaves the lifeforms behind past about one standard deviation.') + ' Not judged by any law.';
   } else {
     const b = D.born[st.born]; big = b.name; note = 'Bred from the ' + b.parents[0] + ' and the ' + b.parents[1] + ' (' + Math.round(b.t * 100) + '% of the way), nudged. Lawful: every celestial law, ' + b.verts.toLocaleString() + ' mesh vertices, outline ' + b.dist.toFixed(2) + ' from the ' + b.near + '. Symmetry ' + b.sym + '.';
   }
@@ -513,6 +594,7 @@ function tick(now) {
 render();
 requestAnimationFrame(tick);
 setTimeout(() => thumbs(0), 400);
+window.__ef = { st, bodyOf, buildBody, C };   /* for the headless checks (smoothness, rebuilds) */
 }
 </script>
 </body>

@@ -51,7 +51,14 @@ def rows(refresh=False):
     """Every lifeform with its fields. Cached; the plan vector is cheap and re-read every time for grown fauna."""
     if os.path.exists(CACHE) and not refresh:
         with open(CACHE, "rb") as f:
-            return pickle.load(f)
+            R = pickle.load(f)
+        import lifeforms as LF          # families are re-read: they are labels, not fields
+        for r in R:
+            if r["kind"] == "fauna" and not r["shipped"]:
+                r["family"] = LF.family_of(r["file"])
+            elif r["family"].startswith("Alpine flora"):
+                r["family"] = "Alpine flora (the untested cell)"
+        return R
     import lifeforms as LF
     from multiprocessing import get_context
     _R[:] = LF.all_lifeforms()
@@ -402,8 +409,8 @@ def export(path):
     for r in R:
         if r["family"] not in fams:
             fams.append(r["family"])
-    order = ["Shipped fauna (in the game)", "The Manta and the species it led to", "Murmuration flyers (the Manta's method)",
-             "Predators and prey (the Manta's method)", "Grown fauna", "Archived round 1", "Alpine flora (in the game)", "Reef flora (NCA lab, not in the game)"]
+    order = ["Shipped fauna (in the game)", "The untested cell's fauna (alpine family)", "The Manta and the species it led to", "Murmuration flyers (the Manta's method)",
+             "Predators and prey (the Manta's method)", "Grown fauna", "Archived round 1", "Alpine flora (the untested cell)", "Reef flora (NCA lab, not in the game)"]
     fams = [f for f in order if f in fams] + [f for f in fams if f not in order]
     r4 = lambda a, n=4: [round(float(c), n) for c in a]
     corpus = []

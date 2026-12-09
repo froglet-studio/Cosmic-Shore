@@ -42,9 +42,34 @@ REPO = os.path.abspath(os.path.join(BUILD, "..", ".."))
 PREFABS = os.path.join(REPO, "Assets", "_Prefabs", "FloraAndFauna")
 
 
-def family_of(file):
+UNTESTED_CELL = "Assets/_SO_Assets/Cell Configs/Untested Lifeforms Cell"
+UNTESTED_FAMILY = "The untested cell's fauna (alpine family)"
+
+
+def untested_fauna():
+    """The fauna seated in the Untested Lifeforms Cell beside the alpine flora, read from its configs (on disk, or on
+    origin/bleeding-edge when a sparse checkout leaves the folder out)."""
+    import re
+    import subprocess
+    d = os.path.join(REPO, UNTESTED_CELL)
+    if os.path.isdir(d):
+        names = os.listdir(d)
+    else:
+        try:
+            names = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", "origin/bleeding-edge", UNTESTED_CELL + "/"],
+                                   capture_output=True, text=True, check=True).stdout.split("\n")
+        except Exception:
+            names = []
+    return {m.group(1).lower() for n in names for m in [re.search(r"Untested (\w+) Fauna Time Config Data\.asset$", n)] if m}
+
+
+def family_of(file, _untested=[]):
     import lab_export as LE
     base = file.lower()
+    if not _untested:
+        _untested.append(untested_fauna())
+    if base in _untested[0]:
+        return UNTESTED_FAMILY
     if base == "manta" or base in LE.NEW_SPECIES[:9]:
         return "The Manta and the species it led to"
     if base in LE.MURMURATION_FLYERS:
@@ -207,7 +232,7 @@ def alpine_flora():
                 v = up_to_back(v)
                 label = f"{name} {e}" if e != "Time" else name
                 out.append({**bones_free(f"{label}, {int(st * 100)}% grown", v, t), "species": name, "file": name, "kind": "flora",
-                            "family": "Alpine flora (in the game)", "element": e, "stage": st, "in_game": True, "shipped": False})
+                            "family": "Alpine flora (the untested cell)", "element": e, "stage": st, "in_game": True, "shipped": False})
     return out
 
 
