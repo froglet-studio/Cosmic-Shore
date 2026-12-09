@@ -915,6 +915,26 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 The Termite's own hull and drone (2026-12-09, Garrett, `cece/exciting-thompson-wdi3wm`, NOT IMPORTED IN UNITY, NOT FLOWN)
+
+`Assets/_Models/Vessel Models/Termite.fbx` (`specs/termite.py`, a queen on the Manta's rig: same armature, bones, node,
+geometry, slot and shape names) replaces the Manta hull in `Termite.prefab` by a guid swap; the prefab's six hold bones and
+`Wing.L` are reset to the rig's bind (the Manta clone swung its wings 18° forward and flipped its fins into an X).
+`Assets/_Models/Fauna/TermiteDrone.fbx` (`specs/termitedrone.py`, a worker, mesh `BezierCurve.001`) replaces the spindle
+braid in `TermiteDrone.prefab`; its body transform's (3.5, 2.5, 1) stretch is reset to (1, 1, 1). The four Termite fusion
+bakes now name the Termite mesh. Offline: three readers, `rest_compare` 0.0000 against the Manta, 15 clusters in order,
+7/7 parts float (2.4-3.6 %), `domain_share` 5 % / base 89 %, `build.py --check` and `render_cards.py Termite --check` pass.
+- [ ] Reimport both FBXs; the Termite in the Toybox Vessel Changer draws the queen (banded abdomen, swept vanes, beaded
+      antennae), never a Manta, and nothing floats at the origin (a lost bone binding).
+- [ ] Fly it: roll and pitch move the body, boost twists the vanes (MantaAnimation's LeftWing / RightWing), the four
+      nacelles follow yaw; no vane cuts through the abdomen at full deflection.
+- [ ] `FrogletTools > Vessels > Audits > Audit Vessel Elemental Morphs`: Mass swells the abdomen, charge grows the mandibles
+      and head, space reaches the antennae and spreads the vanes, time sweeps the vanes back and draws out the nacelles.
+- [ ] `Audit Vessel Construction`, `Audit Vessel Tails and Jets`; then re-bake `Bake Crystal Hull Fusions` for the Termite
+      (its four bakes were made against the Manta mesh).
+- [ ] Team colour: Ruby then Gold, the stripes (spine, crown, costae, mandible edges, nacelle collars) carry it, the body stays dark.
+- [ ] Deploy drones: each drone draws a small worker (head, thorax, ringed abdomen) about the size the braid was, its prism trailing.
+
 ## 🔴 Cloaked pilots are lost to every tracker, and the cloak hides the tail (2026-12-09, Garrett, `cece/exciting-thompson-wdi3wm`, ported from the discarded Serpent Charge branch, NOT COMPILED IN UNITY, NOT PLAYED)
 
 Reference compile clean (`Tools/Build/unity_refcompile`). Files: `CloakSeedWallActionExecutor.cs` (static `IsCloaked`,

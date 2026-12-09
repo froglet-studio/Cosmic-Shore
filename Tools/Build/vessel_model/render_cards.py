@@ -96,6 +96,8 @@ VESSELS = {
     "Thresher": {"fbx": MODELS + "Thresher.fbx", "roles": FLEET_SLOTS},
     "Grizzly": {"fbx": MODELS + "Grizzly.fbx", "roles": FLEET_SLOTS},
     "Goby": {"fbx": MODELS + "Goby.fbx", "roles": FLEET_SLOTS, "class_owner": "Tools/Build/author_goby_assets.py"},
+    # the Termite flies the Manta's rig with its own hull (specs/termite.py): the artist slot names, the queen's look
+    "Termite": {"fbx": MODELS + "Termite.fbx", "roles": ARTIST_SLOTS},
     # the Jacks' card is one jack (the marlin's model waits for its own swordsman class, 2026-10-21)
     "Jacks": {"fbx": MODELS + "Jack.fbx", "roles": FLEET_SLOTS, "class_owner": "Tools/Build/author_jacks_assets.py"},
     "JewelWasp": {"fbx": MODELS + "JewelWasp.fbx", "roles": FLEET_SLOTS, "class_owner": "Tools/Build/author_jewel_wasp_assets.py"},

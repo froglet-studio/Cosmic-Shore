@@ -185,5 +185,7 @@ latency. Numbers marked "lab" in `core.js` have no game field yet.
 2. **The R7 direction for I3-I4:** castes that matter against hulls (a soldier press silences a gunner), or gunners
    that hunt the nucleus instead of the queen.
 3. **The four L5s** above (Second Flight, Last Bite, Royal Chamber, Galleries): keep, change or strike.
-4. **The models:** the queen hull and the castes come from `/vessel-model` (P-vessel-05); a spaceship inspired by a
-   termite queen (a long segmented abdomen as the hull, the head as the cockpit).
+4. **The models (built 2026-12-09, awaiting your flight):** the queen hull (`Termite.fbx`, `specs/termite.py`, on the
+   Manta's rig, swapped into `Termite.prefab` by guid) and the worker drone (`TermiteDrone.fbx`, `specs/termitedrone.py`,
+   swapped into `TermiteDrone.prefab`). The game has one drone today, so the soldier, alate and sapper castes get models
+   when the caste mechanic is decided (R7 above), not before: an unwired model is a dead asset.

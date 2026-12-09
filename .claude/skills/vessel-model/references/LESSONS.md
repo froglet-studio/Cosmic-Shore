@@ -705,3 +705,16 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
     (`propertyPath: 'm_Materials.Array.data[0]'`). A reader matching only the unquoted form saw no override on the
     Squirrel and the Goby, so the first pass named GreenAccent as the Squirrel's domain while its slot wears
     RedAccent (red on every team). Match `'?...'?` and negative-control a reader on a prefab that has overrides.
+
+57. **A borrowed rig's PREFAB can re-pose the rig, and a clone inherits it (2026-12-09, the Termite, `specs/termite.py`).**
+    Termite.prefab was a Manta clone, and the Manta's live hull copy carries re-posed hold bones (Docs/VesselModels/Manta.md
+    3.2: wings swung 18 degrees forward, the T and B fins flipped into an X). A new hull modelled in the bind would be drawn
+    in that pose. Two choices: model the in-game pose (and fail the size gates, which measure the bind), or reset the holds
+    to the bind in the clone's prefab, which is what the Termite did (the pristine values are in the prefab's own inactive
+    `mantis` copy). Check the live renderer's `m_Bones` names before editing: the prefab RENAMED the fin holds
+    (`WingBottomhold.Left` is the FBX's `WingThold.L`). Also: a borrowed Manta hull must keep the Manta's FIRST-USE polygon
+    order (BASE, windsheild, accent, N) so the prefab's renderer array needs no edit; sort the joined faces by a temporary
+    material remap (`bpy.ops.mesh.sort_elements(type="MATERIAL")`) and assert the order. A part helper that paints the
+    whole part (`new(obj, slot)`) must not run after the part painted its own stripes; and a superellipse's flat top
+    spaces its points widely, so a stripe predicate narrower than the top face's half-width selects nothing: raise `n`.
+
