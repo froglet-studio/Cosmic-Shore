@@ -11842,7 +11842,7 @@ effects effects as well. Draw these first". The five screens (drafted in `rounds
 Colours are palette steps only (ice: blue-84, blue-76, jade-92, ink; fire: fire-44 to gold-92). Rarity is now told by
 colour as well as frame, which departs from Rev 173's "rarity without colour". This is design feedback queue row #22.
 
-### 268.9 Rev 184, tab Profile Cards: rarity as a colour set, inside the card; the theme outside (2026-12-09, awaiting a pick)
+### 268.9 Rev 184, tab Profile Cards: rarity as a colour set, inside the card; the theme outside (2026-12-09; A Nocturne liked for Epic and Legendary)
 
 **Asked (Shombith, 2026-12-09, on Rev 183):** "D I find somewhat cool, bro you can do so much better inside the card
 with the theme outside the card come on look at our color set rule and make it like that, I am not down with this".
@@ -11854,3 +11854,17 @@ edges), Epic the Jade rim (ice grows from the corners), Legendary the Fire rim w
 veins, flames at the foot, embers). The face is the set's own face pigment. The title's family theme is now a halo
 plate OUTSIDE the card. The same design is drawn in four shipped sets: **A Nocturne (recommended, the default set)**,
 B Neon Noir, C Ukiyo-e, D Nacre. The card would follow the set the player wears. No new colour.
+
+**Feedback (Shombith, 2026-12-09):** "I like A for the epic and legendary make the common and rare better too not just a
+green background I guess, the colored backgrounds for all can have a updgrade".
+
+### 268.10 Rev 185, tab Profile Cards: better Common and Rare, an upgraded ground under every tier (2026-12-09, awaiting a pick)
+
+Generator `rounds/r185_grounds.py`. Epic and Legendary are Rev 184 A. Common and Rare leave Nocturne's Blue face
+(Spruce, the green) for the Blue family's own voice (colour set rule 6, family): Common is a steel grey-navy and Rare a
+deep cold blue. Every face gains a ground: the rim's light from the top and a vignette, plus each option's texture.
+- **A Lantern (recommended):** grain. Common is brushed steel with a sheen; Rare has cold breath drifting over frost and snow.
+- **B Depth:** caustic light moving through the face, with motes; Rare's water freezes at the edges.
+- **C Etched:** a pattern per tier: hex plate, frost flowers, ice facets, ember scales.
+
+The five screens move to Rev 186 (`rounds/r186_title_screens.py`, drafted, not published).

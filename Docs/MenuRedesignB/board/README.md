@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796837387-772a` of **Frogma v2**: Rev 51 to Rev 184, 423 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796838122-ca92` of **Frogma v2**: Rev 51 to Rev 185, 428 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -665,6 +665,14 @@ Copied on 2026-12-09 from canvas version `1796837387-772a` of **Frogma v2**: Rev
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 185 - Better Common and Rare, and an upgraded ground under every tier
+
+- [`R185Compare.dc.html`](R185Compare.dc.html) - Rev 185 - Common and Rare before and after, three ways
+- [`R185A.dc.html`](R185A.dc.html) - Rev 185 A - Lantern: light from the top, vignette, grain (recommended)
+- [`R185B.dc.html`](R185B.dc.html) - Rev 185 B - Depth: caustic light moving through the face
+- [`R185C.dc.html`](R185C.dc.html) - Rev 185 C - Etched: a pattern per tier
+- [`R185Notes.dc.html`](R185Notes.dc.html) - Rev 185 - notes: Common and Rare, and the ground under every tier
 
 #### Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band
 
