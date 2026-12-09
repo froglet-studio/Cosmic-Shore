@@ -110,12 +110,13 @@ placing vessel's own executor (`SeedAssemblerActionExecutor.SnapshotWallShape`, 
 shared by every Serpent) and **snapshotted into the wall**: the elemental state when the seed is
 placed decides how that wall assembles, and a later change in the pilot's Mass does not touch it.
 
-## Crystals re-shield every active wall
+## Omni crystals re-shield every active wall
 
-`SerpentWallShieldByCrystalEffectSO` sits in the Serpent's omni crystal effects AND all four
-elemental crystal lists (since 2026-10-10: the first playtest collected a crystal and nothing
-happened, and in most modes the crystals on offer are elemental). When the Serpent collects any
-crystal:
+`SerpentWallShieldByCrystalEffectSO` sits in the Serpent's OMNI crystal effects only (Garrett, 2026-12-09: "only the
+omnicrystal should shield the walls, but all crystals are doing it"). From 2026-10-10 it also sat in all four elemental
+crystal lists (the first playtest collected a crystal and nothing happened, and in most modes the crystals on offer are
+elemental); an elemental crystal now pays its element and nothing more. `SerpentCrystalPickupTests` holds it. When the
+Serpent collects an omni crystal:
 
 1. The crystal morphs into beams: one `SniperBeam` tracer (the rifle's pooled, fading line, in the
    Serpent's domain colour) from the crystal to the seed of **every** active wall that Serpent

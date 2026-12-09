@@ -30320,3 +30320,4 @@ anything in the editor, a Profiler capture, any two-machine session.
 - [ ] Mass 5 on a big wall: the danger panels fill in over a few seconds, none in one frame, each the old size and tilt. A shot-out panel comes back. Panels are never pulled into the wall as bricks.
 - [ ] Collect an omni crystal after the Mass upgrade on a big wall: beam to each seed, then the shield ripples out ring by ring in visible slow motion, no frame spike. A second crystal right after restarts the ripple and does not replay the shield sound on bricks already shielded.
 - [ ] Two machines: both copies of a wall grow and shield the same way (timing may differ by a frame or two, as before).
+- [ ] (2026-12-09) Collect an elemental crystal (Mass, Charge, Space or Time) with a wall standing: the element levels up, and NO beam or shield ripple reaches the wall. An omni crystal still beams and shields.

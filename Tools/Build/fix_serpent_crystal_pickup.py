@@ -213,12 +213,16 @@ def validate(prefab: str, errors: list):
         errors.append("the catcher's Rigidbody / SkimmerImpactor / ImpactCollider differ from the authored blocks")
     if f"_farFieldSkimmer: {{fileID: {SKIMMER}}}" not in prefab:
         errors.append("VesselStatus far field does not point at VacuumSkimmer")
-    # The hull's own chain still re-shields on every crystal (the effect this fix exists to keep).
+    # The hull's own chain still re-shields its walls on an OMNI crystal (the effect this fix exists to keep; since
+    # 2026-12-09, Garrett: "only the omnicrystal should shield the walls", it is in the omni list alone).
     vessel = lib.ROOT + "/Assets/_SO_Assets/Effects/Effect Containers/VesselContainers/SerpentImpactorDataContainer.asset"
     with open(vessel, encoding="utf-8") as fh:
         vtext = fh.read()
-    if vtext.count("d68872316d5041e29b58ce917bffb015") != 5:
-        errors.append("SerpentImpactorDataContainer no longer carries the wall re-shield in all five crystal lists")
+    omni = re.search(r"  vesselCrystalEffects:\n((?:  - .*\n)*)", vtext)
+    if not omni or "d68872316d5041e29b58ce917bffb015" not in omni.group(1):
+        errors.append("SerpentImpactorDataContainer no longer carries the wall re-shield in its omni crystal list")
+    if vtext.count("d68872316d5041e29b58ce917bffb015") != 1:
+        errors.append("SerpentImpactorDataContainer carries the wall re-shield outside its omni list (omni only)")
 
 
 def main():

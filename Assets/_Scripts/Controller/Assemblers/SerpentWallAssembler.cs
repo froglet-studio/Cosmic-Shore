@@ -49,8 +49,8 @@ namespace CosmicShore.Gameplay
     /// size and spacing from the Mass level. A wall keeps the size it was born with even if the
     /// pilot's Mass moves afterwards.</para>
     ///
-    /// <para><b>Crystals</b> (<see cref="SerpentWallShieldByCrystalEffectSO"/>, omni and every
-    /// element) draw a beam from the crystal to the seed of every active wall the collecting
+    /// <para><b>Omni crystals</b> (<see cref="SerpentWallShieldByCrystalEffectSO"/>, omni only since
+    /// 2026-12-09; elemental crystals no longer shield) draw a beam from the crystal to the seed of every active wall the collecting
     /// Serpent owns and ripple a shield through each wall, ring by ring, in slow motion: ring r
     /// comes due r x <see cref="SeedWallActionSO.ShieldRippleStep"/> after the crystal, and at most
     /// <see cref="SeedWallActionSO.ShieldsPerFrame"/> bricks go up in a frame across every wall. That
