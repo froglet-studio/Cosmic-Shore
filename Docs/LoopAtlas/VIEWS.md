@@ -52,6 +52,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `skill:` | a Claude skill in `.claude/skills/` | `skill:loop-atlas` | tools view |
 | `tool:` | a build tool, `Tools/Build/<name>` without extension | `tool:loop_atlas` | tools view |
 | `wf:` | a CI workflow file name | `wf:loop-atlas-check.yml` | tools view |
+| `lab:` | a lab, studio, research page or rig (`labmaker/CATALOG.md` row or a page under `Docs/Studios/`, `Tools/NCA/`, `Tools/Ecology/`) | `lab:eco-living-cell`, `lab:rig/nca/creature_port` | labs view |
 | `asm:` | an assembly definition | `asm:CosmicShore.Game` | systems view |
 | `sys:` | an architecture system (a `Docs/claude/` topic or a key system) | `sys:soap` | systems view |
 | `rule:` | a LOCKED rule or a decision with its date | `rule:pvp-is-petals-only` | decisions view |
@@ -64,7 +65,6 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
-| `lab:` | a lab, studio, research page or rig (`labmaker/CATALOG.md` row or a page under `Docs/Studios/`, `Tools/NCA/`, `Tools/Ecology/`) | `lab:eco-living-cell`, `lab:rig/nca/creature_port` | labs view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
