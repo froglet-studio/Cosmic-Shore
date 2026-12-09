@@ -1674,8 +1674,8 @@ def check(files: "dict[str, str]") -> "list[str]":
             errors.append(f"{rel_map}: Space must be the slingshot (the swing; label Catch Orbit) on the triggers (Input 2)")
         if "    AbilityLabel: Timed Slingshot\n" not in mp:
             errors.append(f"{rel_map}: Time must be the Timed Slingshot")
-        if "    AbilityLabel: Ripple\n" not in mp or "    UpgradeLabel: Siphon\n" not in mp:
-            errors.append(f"{rel_map}: Charge must be the Ripple (level 5 Siphon)")
+        if "    AbilityLabel: Neck Bite\n" not in mp or "    UpgradeLabel: Siphon\n" not in mp:
+            errors.append(f"{rel_map}: Charge must be the Neck Bite, the ripple (level 5 Siphon; renamed 2026-12-09, rw-stoat-xjdn21)")
         if "    AbilityLabel: Heavy Hole\n" not in mp:
             errors.append(f"{rel_map}: Mass must be the Heavy Hole (the swing hole's weight, 2026-12-04)")
         if "    UpgradeLabel: Foresight\n" in mp:

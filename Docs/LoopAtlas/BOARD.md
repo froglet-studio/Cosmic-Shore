@@ -9,7 +9,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | --- | --- | --- | --- | --- | --- |
 | era.tide | Era | building | 2026-11-20 | claude/build-era.tide | This and the quest chain should take over the two little windows under the profile on the home screen. |
 | P14 | proposal | building |  | claude/retain-makers | A puzzle-first door |
-| rw-stoat-xjdn21 | Stoat rework | queued | 2026-12-09 |  | Change the name to reflect the new ability direction (work order reworks/rw-stoat-xjdn21.md) |
+| rw-stoat-xjdn21 | Stoat rework | building | 2026-12-09 | claude/rework-stoat-xjdn21 | Change the name to reflect the new ability direction (work order reworks/rw-stoat-xjdn21.md) |
 
 ## Planning: decided, not yet building (2)
 
@@ -143,6 +143,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | start | rw-stoat-xjdn21 | Claude | Change the name to reflect the new ability direction |
 | 2026-12-09 | propose | arc.social | Claude | A crew vessel's empty seat is the invite: 'fly the kite on my Wrasse'. Since 2026-12-08 the Arcade configure window shows the picked hull with a face on each seat and lets a friend pick one, checked by the server (Rev 170 B, e70c69715), but only the Orca lists its seats (SO_Vessel.CrewSeats). Put an Invite on every empty seat face and give the Wrasse, Goby and Honeyguide their seat lists, so the seat card is where a party starts, and count a seat picked by a friend as the party-up measure the hole below asks for. |
 | 2026-12-09 | develop | rw-stoat-xjdn21 | Garrett | Change the name to reflect the new ability direction |
 | 2026-12-09 | propose | rw-stoat-xjdn21 | Garrett | Stoat rework: Change the name to reflect the new ability direction |
@@ -167,4 +168,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-11-21 | develop | arc.unlock | Garrett | A quest clears at I2, so the chain is about four to eight wins, and I3 and I4 stay the ladder's challenge after the Hangar. |
 | 2026-11-21 | plan | arc.unlock | Garrett | A quest clears at I2, so the chain is about four to eight wins, and I3 and I4 stay the ladder's challenge after the Hangar. |
 | 2026-11-21 | start | breath | Garrett |  |
-| 2026-11-21 | develop | breath | Garrett | Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off. |

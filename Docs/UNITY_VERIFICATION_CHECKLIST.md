@@ -65,6 +65,11 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The Stoat's Charge ability reads "Neck Bite" (was "Ripple") (`claude/rework-stoat-xjdn21`, 2026-12-09, Garrett's atlas rework rw-stoat-xjdn21) — LABEL AND ONE TEST STRING, NOT COMPILED (no .NET SDK in the session), NOT OPENED IN UNITY
+
+- **Landed:** `Stoat.asset` Charge `AbilityLabel: Neck Bite`; `StoatSlingTests` expects it; `author_stoat_assets.py --check` passes; Fleet Codex row renamed. Mechanic, code names and icon (`Stoat_Ripple.png`) unchanged.
+- **Verify in editor:** run the edit-mode `StoatSlingTests`; Toybox > Stoat: the ability row and the pause/controls page name the Charge ability "Neck Bite".
+
 ### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
 
 **What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),

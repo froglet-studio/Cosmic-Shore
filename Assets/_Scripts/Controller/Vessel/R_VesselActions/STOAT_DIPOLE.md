@@ -1,4 +1,4 @@
-# Stoat — the Swing (Space), the Warp (Time), the Heavy Hole (Mass) and the Ripple (Charge)
+# Stoat — the Swing (Space), the Warp (Time), the Heavy Hole (Mass) and the Neck Bite (Charge)
 
 The Stoat's kit as it ships. The file keeps its old name (it began as the round-15 field dipole) so the links into it
 hold; §1b is still the swing's section number.
@@ -18,7 +18,7 @@ hold; §1b is still the swing's section number.
 |---|---|---|---|---|
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
 | **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
-| **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
+| **Charge** | Neck Bite (the ripple) | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
 ## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming and the smooth feel 2026-12-04)
@@ -170,7 +170,12 @@ hole"*. One black hole, no white hole, no orbit, no shell. `StoatSlingExecutor`,
   (`Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`: 154° / 11.5 u warp presses, `promote_trained_drives.py`).
   The Regatta and Warpline copies carry the same swing rows. Model: `Tools/Build/stoat_orbit_sim.py --swing`.
 
-## 1c. The Ripple — Charge, passive
+## 1c. The Neck Bite (the ripple) — Charge, passive
+
+**Renamed 2026-12-09 (rework rw-stoat-xjdn21, enacted by Garrett on the atlas workbench):** the ability players read as
+"Ripple" is now "Neck Bite": *"This ability should reflect the real life stoat's attack."* Only the name has changed so
+far; what it does below is unchanged, and the code keeps its `StoatRipple*` names. How the ability itself moves toward a
+stoat's bite is open: `Docs/LoopAtlas/reworks/rw-stoat-xjdn21.md`.
 
 The design call: *"charge should always be focused on anti vessel/fauna gameplay ... it should look like a cool space time
 ripple."* Every time this hull's swing hole collapses, it throws a ripple from where the hole was. Its front expands with an

@@ -181,7 +181,7 @@ namespace CosmicShore.Tests
             StringAssert.StartsWith("  - Element: 4\n    AbilityLabel: Timed Slingshot\n", time);
             StringAssert.Contains("    Input: 0\n", time, "the warp is passive; X's hold sits outside the four abilities");
             StringAssert.Contains("    UpgradeLabel: Chain\n", time, "Time 5 is Chain (Yash, 2026-12-04); Foresight was deleted 2026-11-21");
-            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Ripple\n", charge);
+            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Neck Bite\n", charge);
             StringAssert.Contains("    UpgradeLabel: Siphon\n", charge);
             StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Hole\n", mass, "Mass is the swing hole's weight (2026-12-04)");
             StringAssert.Contains("    Input: 0\n", mass, "passive: nothing on B since Mass mode was removed");
