@@ -151,6 +151,19 @@ FAUNA = [
     ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
+    ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
+    ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
+    ("Plowsnout", [f"Lifeforms/Plowsnout Fauna {e}.asset" for e in ELEMENTS]),
+    ("Wisp", [f"Lifeforms/Wisp Fauna {e}.asset" for e in ELEMENTS]),
+    ("Whale", [f"Lifeforms/Whale Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spore", [f"Lifeforms/Spore Fauna {e}.asset" for e in ELEMENTS]),
+    ("Weaver", [f"Lifeforms/Weaver Fauna {e}.asset" for e in ELEMENTS]),
+    ("Salp", [f"Lifeforms/Salp Fauna {e}.asset" for e in ELEMENTS]),
+    ("Beetle", [f"Lifeforms/Beetle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Heron", [f"Lifeforms/Heron Fauna {e}.asset" for e in ELEMENTS]),
+    ("Copepod", [f"Lifeforms/Copepod Fauna {e}.asset" for e in ELEMENTS]),
+    ("Tern", [f"Lifeforms/Tern Fauna {e}.asset" for e in ELEMENTS]),
 ]
 
 FLORA = [
@@ -280,6 +293,18 @@ DESCRIPTIONS = {
     "Nettle": "A woven bell that swims in pulses, eight stinging tendrils hanging from its rim and four frilled arms "
               "beneath. It eats on every side and whips a vessel anywhere inside its tendrils. Each element is its "
               "own body.",
+    "Rootvole": "A burrower grown from woven wire: a three-vane auger bores ahead of its crystal and three spade lobes dig behind. It shoves forward in bores and whips its feelers. Untested: each element is its own body.",
+    "Glasscud": "A herd grazer whose body is four flared glass bands with light between them. Slow and steady, it eats a wide swath as it rolls through. Untested: each element is its own body.",
+    "Plowsnout": "A pack grazer with a two-share plough for a snout and a harrow of tines behind. Quick and low, it shoves a lane open and whips the harrow. Untested: each element is its own body.",
+    "Wisp": "A drifting veil: three gauze ribbons spiral round its crystal like a scarf in the wind, each ending in a fringe. Untested: each element is its own body.",
+    "Whale": "A vast slow filter feeder whose whole front is a mouth, with a long taper and a fluke. It lunges through a swarm. Untested: each element is its own body.",
+    "Spore": "A sluggish cloud of fuzzy puffballs round its crystal, trailing wisps of spore. It barely moves. Untested: each element is its own body.",
+    "Weaver": "A slow hunter whose body is its web: a wheel of spokes with rings of thread spread across its path. Untested: each element is its own body.",
+    "Salp": "A wheel of clear jet-pulsing barrels linked round one short hub. It swims in pulses. Untested: each element is its own body.",
+    "Beetle": "An armoured grazer shut inside two great clamshell plates. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
+    "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
+    "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
+    "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "
