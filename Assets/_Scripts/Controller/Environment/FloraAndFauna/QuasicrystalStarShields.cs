@@ -37,6 +37,11 @@ namespace CosmicShore.Gameplay
     /// plant that runs its own shield regen (Mass) is left to it, and a danger prism (Charge)
     /// is never armed, because a shield would clear the danger.</para>
     ///
+    /// <para><b>Who is in the field.</b> Every colony when the switch is on (the config's, or
+    /// the session override); otherwise only the colonies whose own config asked for it
+    /// (<see cref="QuasicrystalLatticeFrame.StarShields"/>), so one cell can hold a colony that
+    /// wears the stars beside one that does not. An override of OFF silences those too.</para>
+    ///
     /// <para>No allocation after the registry's array has grown to the population's size.</para>
     /// </summary>
     public static class QuasicrystalStarShields
@@ -57,15 +62,20 @@ namespace CosmicShore.Gameplay
             public float Slack;
             public byte Axis;
             public byte State;
+            public bool Stars;    // its colony asked for the star shields itself
+            public bool Drifts;   // its colony asked for the phason drift itself
         }
 
         static Strut[] _struts = new Strut[512];
         static int _count;
         static int _cursor;
         static int _raised;
+        static int _starColonists;
+        static int _driftColonists;
 
         static double _phase;
         static Vector3 _offset;
+        static Vector3 _offsetDrifted;
         static bool _offsetResolved;
         static float _sinceAdvance;
         static float _ration;
@@ -98,14 +108,27 @@ namespace CosmicShore.Gameplay
         /// <summary>Where the field is on its loop, 0 to 1.</summary>
         public static double Phase => _phase;
 
-        /// <summary>The field's current offset in perp space, window-centred, in edge units.</summary>
+        /// <summary>
+        /// The field's current offset in perp space, in edge units, from the centre of the
+        /// SHIPPED window. A strut whose colony is under the phason drift reads the field from
+        /// the centre of the window where it stands, which is this plus the drift's offset.
+        /// </summary>
         public static Vector3 Offset => _offset;
+
+        /// <summary>Registered struts whose colony asked for the star shields by its own config.</summary>
+        public static int StarColonistCount => _starColonists;
+
+        /// <summary>Registered struts whose colony asked for the phason drift by its own config.</summary>
+        public static int DriftColonistCount => _driftColonists;
 
         /// <summary>Whole sweeps of the population completed this session.</summary>
         public static int SweepCount => _sweeps;
 
-        /// <summary>True when the field is on, from the override or the config.</summary>
-        public static bool IsOn => EnabledOverride ?? Config.Enabled;
+        /// <summary>
+        /// True when the field has anything to light: the override says so, or else the config's
+        /// switch is on or some colony here asked for the stars itself.
+        /// </summary>
+        public static bool IsOn => EnabledOverride ?? (Config.Enabled || _starColonists > 0);
 
         /// <summary>
         /// Tuning. Falls back to the SO's own defaults (which are OFF) when no
@@ -170,12 +193,19 @@ namespace CosmicShore.Gameplay
                 Slack = (float)System.Math.Min(QuasicrystalLatticeData.AcceptMargin(edge.MinusEnd),
                                                QuasicrystalLatticeData.AcceptMargin(edge.PlusEnd)),
                 Axis = (byte)edge.Axis,
-                State = Idle
+                State = Idle,
+                Stars = assembler.Frame is { StarShields: true },
+                Drifts = assembler.Frame is { PhasonDrift: true }
             };
+            if (fresh.Stars) _starColonists++;
+            if (fresh.Drifts) _driftColonists++;
 
             int slot = assembler.StarSlot;
             if (slot >= 0 && slot < _count && ReferenceEquals(_struts[slot].Assembler, assembler))
             {
+                // Re-addressed: it may have been issued to a colony that chose differently.
+                if (_struts[slot].Stars) _starColonists--;
+                if (_struts[slot].Drifts) _driftColonists--;
                 // Same component, a new life. A prism that went back to the pool wearing a star shield still
                 // carries the flag, and Initialize (which runs after this) raises a shield from it: that shield
                 // is still the field's, so the field keeps it on its books and drops it when it should.
@@ -204,7 +234,7 @@ namespace CosmicShore.Gameplay
         /// is written; the two sweeps share the constants and nothing else.
         /// </summary>
         internal static bool TryReadStrut(int index, out HealthPrism prism, out Vector3 minusEndPerp,
-                                          out int axis, out float slack)
+                                          out int axis, out float slack, out bool colonyDrifts)
         {
             if (index < 0 || index >= _count)
             {
@@ -212,6 +242,7 @@ namespace CosmicShore.Gameplay
                 minusEndPerp = default;
                 axis = 0;
                 slack = 0f;
+                colonyDrifts = false;
                 return false;
             }
             ref var strut = ref _struts[index];
@@ -219,6 +250,7 @@ namespace CosmicShore.Gameplay
             minusEndPerp = strut.Perp;
             axis = strut.Axis;
             slack = strut.Slack;
+            colonyDrifts = strut.Drifts;
             return true;
         }
 
@@ -247,7 +279,10 @@ namespace CosmicShore.Gameplay
             // Off with nothing of ours standing: the whole system is this one branch.
             if (!on && _raised == 0) return;
 
-            float weight = on ? config.Weight * Mathf.Clamp01(RuntimeWeight) : 0f;
+            // Every colony (the override, else the config's switch), or - with no override - only those that asked.
+            bool everyone = EnabledOverride ?? config.Enabled;
+            bool colonists = !EnabledOverride.HasValue;
+            float weight = config.Weight * Mathf.Clamp01(RuntimeWeight);
             float armAt = config.ArmAt;
             float dropAt = config.DropAt;
 
@@ -327,9 +362,13 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
-                float field = skeleton
-                    ? 0f
-                    : weight * QuasicrystalStarField.AtStrut(strut.Perp, strut.Axis, _offset);
+                // Outside the field (its colony did not ask and the switch is off) reads as dark, so a shield the
+                // field raised there comes down by the same ration as any other.
+                bool lit = !skeleton && (everyone || (colonists && strut.Stars));
+                float field = lit
+                    ? weight * QuasicrystalStarField.AtStrut(strut.Perp, strut.Axis,
+                          QuasicrystalPhasonDrift.Carries(strut.Drifts) ? _offsetDrifted : _offset)
+                    : 0f;
 
                 switch (strut.State)
                 {
@@ -399,11 +438,12 @@ namespace CosmicShore.Gameplay
 
         static void ResolveOffset(QuasicrystalStarShieldConfigSO config)
         {
-            // Measured from the window's centre WHERE IT IS NOW: under a phason drift the window has moved, and
-            // the twelve-coordinated vertices the stars form round have moved with it (Docs/ECOSYSTEM.md 37.13).
-            // At rest the drift's offset is zero and this is the field as it shipped.
-            _offset = QuasicrystalStarField.OffsetAt(_phase, config.PathRadius, config.PathFrequencies, config.PathPhases) +
-                      QuasicrystalPhasonDrift.Offset;
+            // A colony under a phason drift reads the field from the window's centre WHERE IT IS NOW: its window
+            // has moved, and the twelve-coordinated vertices the stars form round have moved with it
+            // (Docs/ECOSYSTEM.md 37.13). A colony the drift does not carry reads it from the shipped centre, and
+            // at rest the drift's offset is zero and the two are one.
+            _offset = QuasicrystalStarField.OffsetAt(_phase, config.PathRadius, config.PathFrequencies, config.PathPhases);
+            _offsetDrifted = _offset + QuasicrystalPhasonDrift.Offset;
             _offsetResolved = true;
         }
 
@@ -426,6 +466,8 @@ namespace CosmicShore.Gameplay
         {
             ref var gone = ref _struts[index];
             if (gone.State == Raised) _raised--;
+            if (gone.Stars) _starColonists--;
+            if (gone.Drifts) _driftColonists--;
             if (gone.Assembler) gone.Assembler.StarSlot = -1;
 
             int last = --_count;
@@ -443,8 +485,10 @@ namespace CosmicShore.Gameplay
             var config = Config;
             string switchText = EnabledOverride.HasValue
                 ? (EnabledOverride.Value ? "ON (forced)" : "OFF (forced)")
-                : (config.Enabled ? "ON (config)" : "OFF (config)");
-            return $"quasistars {switchText}; struts {_count}, star-shielded {_raised}; " +
+                : (config.Enabled ? "ON (config)"
+                    : _starColonists > 0 ? "ON for the colonies that asked (config off)" : "OFF (config)");
+            return $"quasistars {switchText}; struts {_count} ({_starColonists} in colonies that asked), " +
+                   $"star-shielded {_raised}; " +
                    $"loop {_phase:0.0000}{(_phaseHeld ? " (held)" : string.Empty)}, offset " +
                    $"({_offset.x:0.000}, {_offset.y:0.000}, {_offset.z:0.000}) |u| {_offset.magnitude:0.000}; " +
                    $"weight {config.Weight * Mathf.Clamp01(RuntimeWeight):0.00}, arm {config.ArmAt:0.00} drop {config.DropAt:0.00}; " +
@@ -477,8 +521,11 @@ namespace CosmicShore.Gameplay
             _count = 0;
             _cursor = 0;
             _raised = 0;
+            _starColonists = 0;
+            _driftColonists = 0;
             _phase = 0.0;
             _offset = Vector3.zero;
+            _offsetDrifted = Vector3.zero;
             _offsetResolved = false;
             _sinceAdvance = 0f;
             _ration = 0f;

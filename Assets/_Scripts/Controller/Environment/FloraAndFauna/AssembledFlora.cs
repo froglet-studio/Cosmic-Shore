@@ -288,6 +288,10 @@ namespace CosmicShore.Gameplay
             if (tuning.LatticeScale > 0f) _latticeScaleOverride = tuning.LatticeScale;
             // A quasicrystal element's heart seat (absolute units - crystals do not scale with the lattice).
             if (tuning.HeartSeatInset > 0f) _heartSeatOverride = tuning.HeartSeatInset;
+            // A quasicrystal colony's own opt-in to the star shields and the phason drift. Only ever switched ON
+            // here: the cell-level override block is applied after this one and carries neither.
+            _quasiStars |= tuning.QuasicrystalStarShields;
+            _quasiDrift |= tuning.QuasicrystalPhasonDrift;
 
             // Pacing overrides - the prefab's throttles are shared by every biome's plants,
             // so a cell that wants a different pace authors it in config instead.
@@ -659,6 +663,7 @@ namespace CosmicShore.Gameplay
 
         float _latticeScaleOverride = -1f;
         float _heartSeatOverride = -1f;
+        bool _quasiStars, _quasiDrift;
         float? _latticeScaleCached;
 
         /// <summary>
@@ -772,6 +777,7 @@ namespace CosmicShore.Gameplay
             {
                 if (_latticeScaleOverride > 0f) quasi.ApplyLatticeScale(_latticeScaleOverride);
                 if (_heartSeatOverride > 0f) quasi.ConfigureHeartSeat(_heartSeatOverride);
+                quasi.ConfigureAnimation(_quasiStars, _quasiDrift);
                 quasi.ConfigureStrutLength(LeafSize.x);
                 return;
             }
@@ -2027,10 +2033,9 @@ namespace CosmicShore.Gameplay
             }
             else
             {
-                // Shell measured from the CELL CENTRE (Flora.ResolvePlantCenter), not the
-                // crystal - see BranchingFlora.Plant.
-                float radius = ResolvePlantRadius(legacyRadius: 200f);
-                transform.position = ResolvePlantCenter() + radius * Random.onUnitSphere;
+                // Shell measured from the CELL CENTRE (Flora.ResolvePlantCenter), not the crystal - see
+                // BranchingFlora.Plant - or the config's planting pen, when it authors one.
+                transform.position = ResolveDispersalPoint(legacyRadius: 200f);
             }
 
             // The move above dragged the seed prism (a child) with it, but the prism REGISTERED

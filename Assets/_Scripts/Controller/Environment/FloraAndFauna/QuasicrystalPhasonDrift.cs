@@ -36,6 +36,13 @@ namespace CosmicShore.Gameplay
     /// the same bounded step, the sweep clears what the shipped lattice does not hold, and then
     /// <see cref="IsActive"/> falls and growth reads the static window again, to the bit.</para>
     ///
+    /// <para><b>Who drifts.</b> Every colony when the switch is on (the config's, or the
+    /// session override); otherwise only the colonies whose own config asked for it
+    /// (<see cref="QuasicrystalLatticeFrame.PhasonDrift"/>), so one cell can hold a colony that
+    /// re-tiles beside one that stands as shipped. There is one window, so they all ride the
+    /// same path. Once the switch has carried everyone out, everyone stays with the window
+    /// until it has come home to rest - a colony is never dropped from a window that is away.</para>
+    ///
     /// <para>Flora grow on each client separately, so the drift is local too: every player sees
     /// a valid quasicrystal re-tiling, not necessarily the same one.</para>
     /// </summary>
@@ -55,6 +62,7 @@ namespace CosmicShore.Gameplay
         static float _offsetLength;
         static float _layMargin = 0.004f;
         static bool _active;
+        static bool _everyone;
         static bool _phaseHeld;
         static float _sinceAdvance;
         static float _ration;
@@ -80,8 +88,18 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static float RuntimeWeight { get; set; } = 1f;
 
-        /// <summary>True when the drift is switched on, from the override or the config.</summary>
-        public static bool IsOn => EnabledOverride ?? Config.Enabled;
+        /// <summary>
+        /// True when the window should be out on its path: the override says so, or else the
+        /// config's switch is on or some colony here asked for the drift itself.
+        /// </summary>
+        public static bool IsOn =>
+            EnabledOverride ?? (Config.Enabled || QuasicrystalStarShields.DriftColonistCount > 0);
+
+        /// <summary>
+        /// Whether the window carries a colony right now: every colony while the switch has them
+        /// all out, otherwise only one that asked (<paramref name="colonyAsked"/>). False at rest.
+        /// </summary>
+        internal static bool Carries(bool colonyAsked) => _active && (_everyone || colonyAsked);
 
         /// <summary>
         /// True while the window is away from home or still settling there. False means the
@@ -150,12 +168,13 @@ namespace CosmicShore.Gameplay
         /// the one question the assembler's territory test asks. With the drift at rest this is
         /// the static window test exactly. With it active the vertex must lie inside the shifted
         /// window by the lay margin; the shipped margin (memoised) settles all but the vertices
-        /// near a face without touching the shifted window at all.
+        /// near a face without touching the shifted window at all. A colony the window does not
+        /// carry (<see cref="Carries"/>) is asked the static test whatever the window is doing.
         /// </summary>
-        public static bool Admits(QuasicrystalVertex v)
+        public static bool Admits(QuasicrystalVertex v, bool colonyAsked = false)
         {
             double depth = QuasicrystalLatticeData.AcceptMargin(v);
-            if (!_active) return depth > 0.0;
+            if (!Carries(colonyAsked)) return depth > 0.0;
 
             // A window moved by |u| changes no vertex's depth by more than |u|.
             if (depth > _offsetLength + _layMargin) return true;
@@ -175,6 +194,7 @@ namespace CosmicShore.Gameplay
             {
                 if (!on) return;
                 _active = true;
+                _everyone = false;
                 _cursor = 0;
                 _strays = 0;
                 _sinceAdvance = 0f;
@@ -183,6 +203,8 @@ namespace CosmicShore.Gameplay
 
             var config = Config;
             _sinceAdvance += deltaTime;
+            // The switch carries every colony, and keeps them until the window is home and at rest.
+            if (EnabledOverride ?? config.Enabled) _everyone = true;
 
             // The ration banks half a second at most, and a frame spends one dissolve at most.
             float rate = config.MaxDissolvesPerSecond;
@@ -199,7 +221,8 @@ namespace CosmicShore.Gameplay
             int budget = Mathf.Min(config.StrutsPerFrame, count);
             for (int n = 0; n < budget; n++)
             {
-                if (!QuasicrystalStarShields.TryReadStrut(_cursor, out var prism, out var perp, out int axis, out float slack))
+                if (!QuasicrystalStarShields.TryReadStrut(_cursor, out var prism, out var perp, out int axis,
+                                                          out float slack, out bool colonyAsked))
                 {
                     EndSweep(config, on);   // past the end: this picture of the window is fully drawn
                     if (!_active || QuasicrystalStarShields.StrutCount == 0) return;
@@ -215,8 +238,10 @@ namespace CosmicShore.Gameplay
                 }
 
                 // Deeper in the shipped window than the window has moved: it cannot be outside. This is most
-                // of the lattice, and it is decided on two floats already in hand.
-                if (slack > _offsetLength)
+                // of the lattice, and it is decided on two floats already in hand. For a colony the window does
+                // not carry the window has not moved at all, and its shipped depth is the whole answer.
+                bool carried = _everyone || colonyAsked;
+                if (slack > (carried ? _offsetLength : 0f))
                 {
                     _cursor++;
                     continue;
@@ -230,7 +255,7 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
-                if (QuasicrystalPhasonWindow.StrutMargin(perp, axis, _offset) >= 0f)
+                if ((carried ? QuasicrystalPhasonWindow.StrutMargin(perp, axis, _offset) : slack) >= 0f)
                 {
                     _cursor++;
                     continue;
@@ -308,7 +333,11 @@ namespace CosmicShore.Gameplay
             _offsetLength = _offset.magnitude;
 
             // Off, home, and a whole sweep at home found nothing left outside the shipped window: at rest.
-            if (!on && sweptAtHome && _offsetLength == 0f && _lastStrays == 0) _active = false;
+            if (!on && sweptAtHome && _offsetLength == 0f && _lastStrays == 0)
+            {
+                _active = false;
+                _everyone = false;
+            }
         }
 
         /// <summary>A unit direction for a dissolved strut's debris, from a private generator so that nothing
@@ -335,13 +364,17 @@ namespace CosmicShore.Gameplay
             var config = Config;
             string switchText = EnabledOverride.HasValue
                 ? (EnabledOverride.Value ? "ON (forced)" : "OFF (forced)")
-                : (config.Enabled ? "ON (config)" : "OFF (config)");
+                : (config.Enabled ? "ON (config)"
+                    : QuasicrystalStarShields.DriftColonistCount > 0
+                        ? "ON for the colonies that asked (config off)" : "OFF (config)");
             string stateText = _active ? (_offsetLength > 0f ? "drifting" : "settling at home") : "at rest";
-            return $"quasiphason {switchText}, {stateText}; window " +
+            string whoText = !_active ? string.Empty : _everyone ? ", carrying every colony" : ", carrying only the colonies that asked";
+            return $"quasiphason {switchText}, {stateText}{whoText}; window " +
                    $"({_offset.x:0.0000}, {_offset.y:0.0000}, {_offset.z:0.0000}) |u| {_offsetLength:0.0000} of " +
                    $"{config.DriftRadius * config.Weight * Mathf.Clamp01(RuntimeWeight):0.000}; " +
                    $"loop {_phase:0.0000}{(_phaseHeld ? " (held)" : string.Empty)}; " +
-                   $"struts {QuasicrystalStarShields.StrutCount}, dissolved {_dissolved}, left standing {_lastStrays}; " +
+                   $"struts {QuasicrystalStarShields.StrutCount} ({QuasicrystalStarShields.DriftColonistCount} in colonies " +
+                   $"that asked), dissolved {_dissolved}, left standing {_lastStrays}; " +
                    $"budget {config.StrutsPerFrame} struts/frame, {config.MaxDissolvesPerSecond:0.##} dissolves/s; " +
                    $"sweeps {_sweeps}";
         }
@@ -371,6 +404,7 @@ namespace CosmicShore.Gameplay
             _offsetLength = 0f;
             _layMargin = 0.004f;
             _active = false;
+            _everyone = false;
             _phaseHeld = false;
             _sinceAdvance = 0f;
             _ration = 0f;

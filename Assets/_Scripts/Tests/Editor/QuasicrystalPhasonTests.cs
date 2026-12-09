@@ -200,7 +200,39 @@ namespace CosmicShore.Tests
             QuasicrystalPhasonDrift.ResetState();
             Assert.IsFalse(QuasicrystalPhasonDrift.IsActive);
             foreach (var v in WithNeighbours(PatchVertices(PatchRadius)))
+            {
                 Assert.AreEqual(QuasicrystalLatticeData.IsAccepted(v), QuasicrystalPhasonDrift.Admits(v));
+                // A colony that asks for the drift itself (FloraVariantTuning.QuasicrystalPhasonDrift) is asked the
+                // same thing while the window is at rest.
+                Assert.AreEqual(QuasicrystalLatticeData.IsAccepted(v), QuasicrystalPhasonDrift.Admits(v, true));
+            }
+        }
+
+        [Test]
+        public void WithNoColonyAsking_BothSystemsFollowTheirSwitches()
+        {
+            QuasicrystalStarShields.ResetState();
+            QuasicrystalPhasonDrift.ResetState();
+            try
+            {
+                // The shipped switches are off, and nothing registered has asked: both are off.
+                Assert.AreEqual(0, QuasicrystalStarShields.StarColonistCount);
+                Assert.AreEqual(0, QuasicrystalStarShields.DriftColonistCount);
+                Assert.AreEqual(QuasicrystalStarShields.Config.Enabled, QuasicrystalStarShields.IsOn);
+                Assert.AreEqual(QuasicrystalPhasonDrift.Config.Enabled, QuasicrystalPhasonDrift.IsOn);
+
+                // Switched on, the window carries EVERY colony, asked or not.
+                QuasicrystalPhasonDrift.EnabledOverride = true;
+                for (int i = 0; i < 200; i++) QuasicrystalPhasonDrift.Tick(1f);
+                Assert.Greater(QuasicrystalPhasonDrift.Offset.magnitude, 0f);
+                foreach (var v in WithNeighbours(PatchVertices(PatchRadius)))
+                    Assert.AreEqual(QuasicrystalPhasonDrift.Admits(v, true), QuasicrystalPhasonDrift.Admits(v, false));
+            }
+            finally
+            {
+                QuasicrystalPhasonDrift.ResetState();
+                QuasicrystalStarShields.ResetState();
+            }
         }
 
         [Test]

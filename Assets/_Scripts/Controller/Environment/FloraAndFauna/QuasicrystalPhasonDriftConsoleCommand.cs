@@ -8,7 +8,9 @@
 //
 //   quasiphason              where the window is and what the sweep has done
 //   quasiphason on | off     force the drift on or off for this session, whatever the config asset says
-//   quasiphason auto         back to the config asset's switch
+//   quasiphason auto         back to the config asset's switch, plus any colony whose own config asks for the drift
+//                            (the Quasicrystal Lab cell's upper ring). After an `on`, every colony stays with the
+//                            window until an `off` has walked it home: none is dropped from a window that is away.
 //   quasiphason hold 0.25    walk the window to a quarter of the way round its path and keep it there
 //   quasiphason run          let a held window drift again
 //   quasiphason weight 0.5   gameplay's dial (QuasicrystalPhasonDrift.RuntimeWeight), 0 to 1, on the radius

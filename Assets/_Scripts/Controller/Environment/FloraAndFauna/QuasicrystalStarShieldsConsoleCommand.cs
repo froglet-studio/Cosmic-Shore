@@ -8,7 +8,8 @@
 //
 //   quasistars              what the field is doing now
 //   quasistars on | off     force it on or off for this session, whatever the config asset says
-//   quasistars auto         back to the config asset's switch
+//   quasistars auto         back to the config asset's switch, plus any colony whose own config asks for the stars
+//                           (the Quasicrystal Lab cell's upper ring)
 //   quasistars hold 0.25    pin the field a quarter of the way round its loop (a still)
 //   quasistars run          let a held field run again
 //   quasistars weight 0.5   gameplay's dial (QuasicrystalStarShields.RuntimeWeight), 0 to 1

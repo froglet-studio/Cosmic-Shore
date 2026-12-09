@@ -36,6 +36,18 @@ namespace CosmicShore.Gameplay
         public float HeartSeatInset;
 
         /// <summary>
+        /// This colony wears the star shields (Docs/ECOSYSTEM.md 37.12) and re-tiles under the
+        /// phason drift (37.13) by its own config's choice, whatever the global switches say
+        /// (FloraVariantTuning.QuasicrystalStarShields / QuasicrystalPhasonDrift). Stamped by
+        /// the founder and never changed: a daughter shares the frame, so a colony is in or out
+        /// as a whole, and two colonies in one cell can differ.
+        /// </summary>
+        public bool StarShields;
+
+        /// <inheritdoc cref="StarShields"/>
+        public bool PhasonDrift;
+
+        /// <summary>
         /// The cell this lattice was anchored in, stamped by the founding plant. The colony's
         /// claim book is cleared per cell (a Cell-Selector world swap must drop ITS lattices
         /// without silencing another cell's colony), and a frame is the only object that knows
@@ -191,6 +203,19 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Receives the colony's own opt-in to the star shields and the phason drift from the
+        /// flora (FloraVariantTuning). Read once, when the founder seeds the lattice; a grown
+        /// or seeded strut already wears its colony's frame, and the frame is what is asked.
+        /// </summary>
+        public void ConfigureAnimation(bool starShields, bool phasonDrift)
+        {
+            wantsStarShields |= starShields;
+            wantsPhasonDrift |= phasonDrift;
+        }
+
+        bool wantsStarShields, wantsPhasonDrift;
+
+        /// <summary>
         /// Receives the species' authored plain strut length (leafSize.x) from the flora.
         /// Must be pushed at every creation site (AssembledFlora.ApplyLatticeSpacing does),
         /// because the strut pose math needs it BEFORE the first growth probe - and a
@@ -270,7 +295,7 @@ namespace CosmicShore.Gameplay
         {
             if (frame == null) return null;
 
-            var seedEdge = SeedEdge(heart);
+            var seedEdge = SeedEdge(heart, frame.PhasonDrift);
             EdgeSpan(frame, seedEdge, out var center, out var rotation, out _);
 
             return new QuasicrystalGrowthInfo
@@ -293,14 +318,14 @@ namespace CosmicShore.Gameplay
         /// was never seen with fewer than six rays at any radius the drift allows (37.13), so
         /// the fallback is not expected in play; it is the static seed.
         /// </summary>
-        static QuasicrystalEdge SeedEdge(QuasicrystalVertex heart)
+        static QuasicrystalEdge SeedEdge(QuasicrystalVertex heart, bool colonyDrifts)
         {
             for (int axis = 0; axis < QuasicrystalLatticeData.AxisCount; axis++)
             {
-                if (QuasicrystalPhasonDrift.Admits(heart.Step(axis, 1)))
+                if (QuasicrystalPhasonDrift.Admits(heart.Step(axis, 1), colonyDrifts))
                     return new QuasicrystalEdge(heart, axis);
                 var inward = heart.Step(axis, -1);
-                if (QuasicrystalPhasonDrift.Admits(inward))
+                if (QuasicrystalPhasonDrift.Admits(inward, colonyDrifts))
                     return new QuasicrystalEdge(inward, axis);
             }
             return new QuasicrystalEdge(heart, 0);
@@ -373,8 +398,8 @@ namespace CosmicShore.Gameplay
         /// </summary>
         bool IsMineToLay(QuasicrystalEdge candidate)
         {
-            if (!QuasicrystalPhasonDrift.Admits(candidate.MinusEnd)) return false;
-            if (!QuasicrystalPhasonDrift.Admits(candidate.PlusEnd)) return false;
+            if (!QuasicrystalPhasonDrift.Admits(candidate.MinusEnd, frame.PhasonDrift)) return false;
+            if (!QuasicrystalPhasonDrift.Admits(candidate.PlusEnd, frame.PhasonDrift)) return false;
             return QuasicrystalLatticeData.TryGetOwningHeart(candidate.MinusEnd, out var owner) &&
                    owner.Equals(heart);
         }
@@ -469,7 +494,9 @@ namespace CosmicShore.Gameplay
                                 Quaternion.Inverse(QuasicrystalLatticeData.StrutRotationLocal(0)),
                 WorldEdgeLength = edgeLength,
                 PlainStrutLength = plainStrutLength,
-                HeartSeatInset = heartSeatInset
+                HeartSeatInset = heartSeatInset,
+                StarShields = wantsStarShields,
+                PhasonDrift = wantsPhasonDrift
             };
 
             // The prism sits at the CENTRE of the seed edge's visible span (which is

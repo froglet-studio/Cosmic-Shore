@@ -341,6 +341,16 @@ namespace CosmicShore.Utility
                  "Tools/Build/fit_quasicrystal_strut_sizes.py (Docs/ECOSYSTEM.md 65). -1 = keep prefab.")]
         public float HeartSeatInset = -1f;
 
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config wears the STAR SHIELDS (Docs/ECOSYSTEM.md 37.12) " +
+                 "whether or not the global switch in Resources/QuasicrystalStarShieldConfig is on. The founder stamps it " +
+                 "on the colony's lattice, so every daughter has it too. Off = follow the global switch.")]
+        public bool QuasicrystalStarShields = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config re-tiles under the PHASON DRIFT " +
+                 "(Docs/ECOSYSTEM.md 37.13) whether or not the global switch in Resources/QuasicrystalPhasonDriftConfig " +
+                 "is on. Stamped on the colony's lattice by the founder. Off = follow the global switch.")]
+        public bool QuasicrystalPhasonDrift = false;
+
         [Tooltip("PHYLLOTACTIC species only: scales the WHOLE plant uniformly - every segment, every whorl " +
                  "and every prism's cross-section - so its shape and prism count are identical and its volume is " +
                  "x PlantScale^3. It is how a cell grows more food without more plants or colliders (Docs/ECOSYSTEM.md " +
