@@ -87,6 +87,7 @@ aside p{margin:0 0 8px}
 .plate figure{margin:0;text-align:center;font-size:11px;color:#9aa7b8}.plate figure img{display:block;background:repeating-conic-gradient(#1a2236 0 25%,#0d1322 0 50%) 0 0/16px 16px;border-radius:6px}
 .stg{display:inline-block;font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);margin-left:6px}
 .prop-row{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}
+.scn{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}.scn .row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}.scn a.act{text-decoration:none}.scn ul{margin:4px 0 0 16px;padding:0}.scn label.ck{display:block;color:var(--soft);font-size:12px}.scn label.ck input{width:auto;display:inline;margin-right:6px}.buildrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
 table.facts{width:100%;border-collapse:collapse;font-size:13px}
 table.facts td{padding:4px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow-wrap:anywhere}
@@ -1315,6 +1316,7 @@ function renderPanel() {
   else if (r.big) h += `<div class="plate scene"><img src="${esc(picURL(r.big))}" alt="${esc(r.n)}"></div>`;
   else if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += actionsHTML(p, r);
+  h += scenesHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
   const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
@@ -1348,7 +1350,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -1514,7 +1516,8 @@ function dock() {
 // Docs/LoopAtlas/model/workbenches.yaml (views/workbenches.json): Read, Edit, Propose, Test, Ask, Measure on every card,
 // and form workbenches that write one `requests` row (step idea) to the atlas database; the daily steward applies it.
 const WB = {data: null, open: null, db: null, me: null, req: [], dec: [], app: {}};
-async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenches.json'); } catch (e) { WB.data = {actions: [], workbenches: []}; } }
+async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenches.json'); } catch (e) { WB.data = {actions: [], workbenches: []}; }
+  try { SC.data = await getJSON('views/scenes.json'); } catch (e) { SC.data = {scenes: [], checks: []}; } }
 function connectDb() {
   if (!window.claude || !window.claude.use) return;
   Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
@@ -1577,11 +1580,11 @@ function actionsHTML(p, r) {
   if (p.kind !== 'node' || !WB.data) return '';
   const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request' && !w.action);
   const lens = A.index.lenses.find(l => l.view === p.vid);
-  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens, unity: !!unityPath(p, r)};
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens, unity: !!unityPath(p, r), build: true};
   const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
   const forms = wbs.filter(w => w.fields && !w.action).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
-  if (WB.open && WB.open.p === p) h += wbFormHTML(WB.open.w, p, r);
+  if (WB.open && WB.open.p === p) h += WB.open.w.id === 'build' ? buildHTML(p, r) : wbFormHTML(WB.open.w, p, r);
   return h + proposalsHTML(p);
 }
 function optList(ids, vid) { return ids.map(id => `<option value="${esc(labelOf(homeOf(id, vid) || vid, id))}">`).join(''); }
@@ -1627,6 +1630,7 @@ function wireActs(el, p, r) {
     else if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
     if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
     if (a === 'unity') { const up = unityPath(p, r); if (up) { const s = `atlas:${p.id} ${up}`; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toastMsg('Copied for Unity: the Froglet Atlas window (FrogletTools > Atlas) selects it.'), () => toastMsg(s)); } }
+    if (a === 'build') { WB.open = WB.open && WB.open.p === p && WB.open.w.id === 'build' ? null : {p, w: {id: 'build'}}; renderPanel(); }
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
   });
   el.querySelectorAll('[data-wbf]').forEach(b => b.onclick = () => { WB.open = {p, w: wbFor(p, r).find(w => w.id === b.dataset.wbf)}; if (!(A.views.assets && A.views.assets.recs) && A.views.assets) loadView('assets').then(() => renderPanel()); renderPanel(); });
@@ -1635,11 +1639,96 @@ function wireActs(el, p, r) {
   el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
   el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('decisions').add({step: b.dataset.dec, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); if (b.dataset.dec === 'develop') copyText(promptOf(q)); toastMsg(b.dataset.dec === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : 'Planned.'); } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. An editor decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
-  const f = el.querySelector('.wbform'); if (!f || !WB.open) return;
+  el.querySelectorAll('[data-bcopy]').forEach(b => b.onclick = () => {
+    const ss = scenesFor(p), ids = ss.filter(s => s.i === 2 || ss.length <= 2).slice(0, 4).map(s => s.id).join(' ') || 'changed';
+    if (b.dataset.bcopy === 'scenes') (navigator.clipboard ? navigator.clipboard.writeText(ids) : Promise.reject()).then(() => toastMsg('Scene ids copied: paste them in the workflow\'s scenes box.'), () => toastMsg(ids));
+    else copyText(`In froglet-studio/Cosmic-Shore, make an Android dev build for testing ${cardCtx(p, r).name} (${p.id}): /androidbuild from the branch it is on (bleeding-edge unless a PR names another), and post the link. Its Amoebius test scenes: ${ids}.`);
+  });
+  const bc = el.querySelector('[data-bclose]'); if (bc) bc.onclick = () => { WB.open = null; renderPanel(); };
+  const f = el.querySelector('.wbform:not([data-scform])'); if (!f || !WB.open || WB.open.w.id === 'build') return;
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
   f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
+}
+// ------------------------------------------------------------------------------------------------ build and test from the card
+// Amoebius test scenes (views/scenes.json from Port/tools/amoebius_scenes.py): every arcade and arena card at each
+// intensity. A card shows its scenes: Fly (the amoebius:// link opens Amoebius.exe at that scene), Copy link, and Sign
+// off (one `requests` row, step `signoff`, on the scene; Tools/Build/scene_signoffs.py keeps them in
+// Docs/QA/scene_signoffs.jsonl). The Build action opens the Amoebius build-and-scenes workflow, the Android build
+// prompt or the Unity batch tests.
+const SC = {data: null, open: null};
+const SO_WORD = {right: 'Feels right', off: 'Something is off', broken: 'Broken'};
+const SO_COL = {right: '#5bd38a', off: '#f7c948', broken: '#e8452c'};
+function scenesFor(p) {
+  const all = (SC.data && SC.data.scenes) || []; if (!all.length || !p || !p.id) return [];
+  if (p.id.startsWith('scene:')) return all.filter(s => 'scene:' + s.id === p.id);
+  if (p.id.startsWith('G:')) return all.filter(s => s.g === p.id);
+  if (p.id.startsWith('V:')) {
+    const G = A.views.games; if (!G || !G.recs) { if (G && !G.loading) loadView('games').then(() => { if (S.sel === p) renderPanel(); }).catch(() => {}); return []; }
+    const gs = new Set(Object.entries(G.recs).filter(([id, r]) => id.startsWith('G:') && ((r.r || {}).vessels || []).includes(p.id)).map(([id]) => id));
+    return all.filter(s => gs.has(s.g));
+  }
+  return [];
+}
+function liveSignoffs(sid) { return WB.req.filter(q => q.step === 'signoff' && q.on === 'scene:' + sid).sort((a, b) => a.at < b.at ? -1 : 1); }
+function lastSignoff(s) {
+  const live = liveSignoffs(s.id), q = live[live.length - 1];
+  if (q) return {verdict: q.fields.verdict, build: q.fields.build, at: q.at, note: q.note, live: true};
+  return s.so || null;
+}
+function sceneRow(s, p) {
+  const so = lastSignoff(s), dot = so ? `<span style="color:${SO_COL[so.verdict] || '#9aa7b8'}">●</span> ${esc(SO_WORD[so.verdict] || so.verdict)} on ${esc(so.build || '?')} <span class="muted">${esc(String(so.at || '').slice(0, 10))}</span>` : '<span class="muted">Not signed off yet</span>';
+  const run = s.run ? ` · <span class="muted">stills ${s.run.verdict === 'pass' ? 'pass' : 'fail'} on ${esc(s.run.build || '?')}</span>` : '';
+  const fly = s.link ? `<a class="act" href="${esc(s.link)}" title="Opens Amoebius.exe at this scene (start an updated Amoebius once so it knows these links)">▶ Fly in Amoebius</a><button class="act" data-sclink="${esc(s.id)}">Copy link</button>` : '';
+  let h = `<div class="scn"><b>${esc(s.n)}</b><div>${dot}${run}</div><div class="row">${fly}<button class="act" data-scsign="${esc(s.id)}">Sign off</button></div>`;
+  if (SC.open === s.id) {
+    const checks = (s.c || []).map(i => (SC.data.checks || [])[i]).filter(Boolean);
+    h += `<div class="wbform" data-scform="${esc(s.id)}"><b>Sign off ${esc(s.n)}</b> <span class="muted">after flying it: what you felt, for one build</span>
+      <label>Build you flew (branch @ commit, as Amoebius's PLAY page shows it)<input data-sf="build" placeholder="bleeding-edge @ 1a2b3c4"></label>
+      <label>Verdict<select data-sf="verdict"><option value="right">Feels right: nothing breaks</option><option value="off">Something is off</option><option value="broken">Broken</option></select></label>
+      ${checks.map((c, i) => `<label class="ck"><input type="checkbox" data-ck="${i}" checked>${esc(c)}</label>`).join('')}
+      <label>Notes (what felt off, where, what you would change)<textarea data-sf="note" rows="3"></textarea></label>
+      <div class="row"><button class="act" data-scsend${WB.db ? '' : ' disabled'}>Sign off</button><button class="act" data-sccopy>Copy as a QA note</button><button class="act" data-scclose>Close</button></div>
+      <p class="muted" style="font-size:11px">${WB.db ? 'Recorded on the atlas at once; the daily steward keeps it in Docs/QA/scene_signoffs.jsonl. Something off or broken also becomes a test request on the queue.' : 'The atlas database is not connected here (open the atlas full page, signed in). You can still copy it.'}</p></div>`;
+  }
+  return h + '</div>';
+}
+function scenesHTML(p, r) {
+  if (p.kind !== 'node') return '';
+  const ss = scenesFor(p); if (!ss.length) return '';
+  const signed = ss.filter(s => lastSignoff(s)).length, wf = (SC.data && SC.data.workflow) || '';
+  const shown = ss.length > 4 && !p.id.startsWith('G:') ? ss.filter(s => s.i === 2 || s.i === 0 || ss.length < 5).slice(0, 6) : ss;
+  return `<h2>Test scenes · ${ss.length}${signed ? ` · ${signed} signed off` : ''}</h2><p class="muted">Fly it in Amoebius (no Unity) for a feel check, look, and sign the build off. ${wf ? `<a href="${esc(wf)}" target="_blank" rel="noopener">Render stills on GitHub ↗</a>` : ''}</p>` +
+    shown.map(s => sceneRow(s, p)).join('') + (shown.length < ss.length ? `<p class="muted">${ss.length - shown.length} more at other intensities: open a game card.</p>` : '');
+}
+function wireScenes(el, p, r) {
+  const byId = id => ((SC.data && SC.data.scenes) || []).find(s => s.id === id);
+  el.querySelectorAll('[data-sclink]').forEach(b => b.onclick = () => { const s = byId(b.dataset.sclink); if (s && s.link) (navigator.clipboard ? navigator.clipboard.writeText(s.link) : Promise.reject()).then(() => toastMsg('Link copied: paste it in a browser or Run box to open Amoebius at this scene.'), () => toastMsg(s.link)); });
+  el.querySelectorAll('[data-scsign]').forEach(b => b.onclick = () => { SC.open = SC.open === b.dataset.scsign ? null : b.dataset.scsign; renderPanel(); });
+  const f = el.querySelector('[data-scform]'); if (!f) return;
+  const s = byId(f.dataset.scform); if (!s) return;
+  const vals = () => { const v = {}; f.querySelectorAll('[data-sf]').forEach(x => { v[x.dataset.sf] = x.value.trim().slice(0, 2000); }); const checks = (s.c || []).map(i => (SC.data.checks || [])[i]); v.missed = [...f.querySelectorAll('[data-ck]')].filter(x => !x.checked).map(x => checks[+x.dataset.ck]).join(' | '); return v; };
+  const text = v => `${SO_WORD[v.verdict]}: ${s.n} (scene:${s.id}) on ${v.build || 'an unnamed build'}.${v.missed ? ' Failed checks: ' + v.missed + '.' : ''}${v.note ? ' ' + v.note : ''}`;
+  f.querySelector('[data-scclose]').onclick = () => { SC.open = null; renderPanel(); };
+  f.querySelector('[data-sccopy]').onclick = () => copyText(`In froglet-studio/Cosmic-Shore, add this Amoebius test-scene result to the QA records (/qa-backlog): ${text(vals())} Link: ${s.link || '-'}`);
+  f.querySelector('[data-scsend]').onclick = async () => {
+    const v = vals(); if (!WB.db) return;
+    try {
+      await WB.db.collection('requests').add({step: 'signoff', target: 'scene:' + s.id, on: 'scene:' + s.id, name: s.n.slice(0, 80), area: 'qa', wb: 'signoff', note: text(v).slice(0, 2000),
+        fields: {verdict: v.verdict, build: v.build, missed: v.missed, mode: s.mode || '', game: s.g || ''}, by: (WB.me && WB.me.id) || null, at: new Date().toISOString()});
+      if (v.verdict !== 'right') await sendIdea(`Fix ${s.n}: ${(v.note || v.missed || SO_WORD[v.verdict]).slice(0, 60)}`, 'qa', text(v), {on: s.g || 'scene:' + s.id, wb: 'test', fields: {kind: 'A playtest in the editor', check: v.missed || v.note, pass: 'The scene signs off as Feels right in Amoebius, and the Unity batch tests stay green'}});
+      SC.open = null; toastMsg(v.verdict === 'right' ? 'Signed off.' : 'Signed off as ' + SO_WORD[v.verdict] + '; a test request joined the queue.'); renderPanel();
+    } catch (e) { toastMsg('Could not sign off: ' + (e && e.message || e)); }
+  };
+}
+// The Build action: start a build of what this card is in, and its tests
+function buildHTML(p, r) {
+  const ss = scenesFor(p), wf = (SC.data && SC.data.workflow) || '', ids = ss.filter(s => s.i === 2 || ss.length <= 2).slice(0, 4).map(s => s.id).join(' ') || 'changed';
+  return `<div class="wbform"><b>Build and test</b> <span class="muted">from ${esc(r ? r.n : p.id)}</span>
+    <div class="buildrow"><a class="act" href="${esc(wf)}" target="_blank" rel="noopener" title="GitHub Actions: Run workflow, pick the branch, paste the scenes">Amoebius build + test scenes ↗</a><button class="act" data-bcopy="scenes" title="${esc(ids)}">Copy scene ids</button></div>
+    <p class="muted" style="font-size:11px">Builds the game in Amoebius from the branch you pick, renders ${esc(ids)} and says whether each loads and runs; the stills land in the run's artifact. Then fly them from Test scenes below and sign off.</p>
+    <div class="buildrow"><button class="act" data-bcopy="android">Android dev build (prompt)</button><a class="act" href="https://github.com/froglet-studio/Cosmic-Shore/actions/workflows/unity-ci.yml" target="_blank" rel="noopener">Unity batch tests ↗</a><button class="act" data-bclose>Close</button></div></div>`;
 }
 function benchHTML(p) {
   // the card's workbench section: what you can open from here, and a vessel's matrix at a glance

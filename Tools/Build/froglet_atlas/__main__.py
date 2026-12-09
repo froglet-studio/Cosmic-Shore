@@ -371,6 +371,13 @@ def write(views: list[fa.View], out: Path, xref: dict):
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
+    # Amoebius test scenes for the cards' Test scenes section (the tests view's generator owns the catalogue)
+    tests = sys.modules.get("froglet_atlas.views.tests")
+    if tests is None:
+        spec = importlib.util.spec_from_file_location("froglet_atlas.views.tests", Path(__file__).parent / "views" / "tests.py")
+        tests = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tests)
+    (out / "scenes.json").write_text(json.dumps(tests.scenes_json(fa.REPO), separators=(",", ":"), ensure_ascii=False))
     return index
 
 

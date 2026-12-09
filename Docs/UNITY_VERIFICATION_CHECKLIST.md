@@ -30406,3 +30406,14 @@ an in-editor compile, the EditMode tests in Unity, the window itself.
 - [ ] On the atlas, a Fleet vessel card's Unity button, then focus Unity with the window open: the Squirrel ability map is selected and pinged; "From the atlas" lists it.
 - [ ] Typing `test:AtlasIdsTests` into Go selects the test file; `L:era` says nothing in this project.
 
+## Amoebius test scenes: fly a scene from the atlas and sign it off (2026-12-09, claude/amoebius-test-scenes + claude/atlas-build-test)
+
+Garrett's "build and test from the atlas". Ran: `amoebius_scenes.py check` (357 scenes, 92 modes), the atlas build and a
+headless page test (Build panel, Test scenes, sign-off form), `scene_signoffs.py --self-test`, the isolation check. Not
+run here (no .NET in the session): the launcher and player builds and `TestSceneLinkTests`; the `amoebius-scenes`
+workflow on PR #2711 builds and renders SkimRace/I2.
+
+- [ ] Windows: update Amoebius, start it once, then click *Fly in Amoebius* on the atlas's Skim Race card (I2): Amoebius opens, PLAY builds, the Skim Race card opens at I2 and starts; GO is yours to press.
+- [ ] A bad link (`amoebius://play/Skim%20Race`) is refused with a line in Amoebius's log and starts nothing.
+- [ ] Sign off a scene on the live atlas: it shows at once under Test scenes; "Something is off" also adds a test request on the game.
+

@@ -67,7 +67,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
 | `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
 | `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
-| `qa:` `playtest:` `build:` `test:` `ci:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests` | tests view |
+| `qa:` `playtest:` `build:` `test:` `ci:` `scene:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`), an Amoebius test scene (`scene:<Mode>/I<n>`, one card at one intensity) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests`, `scene:SkimRace/I2` | tests view |
 | `metric:atlas/` | one of the atlas's own measures (Studio view) | `metric:atlas/prs-naming` | studio view |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
@@ -286,6 +286,23 @@ when its branch is the task's build branch, or its title or branch names the tas
 that name types in its C# (`checkedBy`), and the task's card gets a section with each PR, its CI, those suites and the
 task's measure (or says it has none).
 
+
+### Build and test from a card (Amoebius test scenes)
+
+Garrett, 2026-12-09: "we should be able to build and test from the atlas ... different test scenes are produced using
+amoebius and links are provided for quick and convenient testing where a human can do a feel check ... sign off that
+nothing breaks." Every arcade and arena card at each intensity it offers is an **Amoebius test scene**
+(`Port/tools/amoebius_scenes.py`, from the cards; checks per element and mode in `Port/tools/amoebius_scenes.yaml`).
+The build writes `views/scenes.json`; a game card, a vessel card (through the games it seats) and a `scene:` record show
+**Test scenes**: *Fly in Amoebius* (the `amoebius://` link opens Amoebius.exe at that scene), *Copy link*, *Sign off*.
+A sign-off is one `requests` row, `step: signoff`, `on: scene:<id>`, `fields: {verdict: right|off|broken, build,
+missed}`; the page shows it at once, and the steward keeps it in `Docs/QA/scene_signoffs.jsonl`
+(`Tools/Build/scene_signoffs.py ingest`). "Something is off" or "Broken" also queues a test request on the card's game.
+The **Build** action opens the `amoebius-scenes.yml` workflow (build the game in Amoebius from a branch, render the
+scenes, a pass/fail smoke verdict and stills per scene), the Android dev build prompt, or the Unity batch tests. The
+Unity batch tests still run; a scene signed off in Amoebius is risk they no longer carry alone. Lens `scene-signoffs`
+(keyed by `G:`) counts signed-off scenes per game.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -373,6 +390,6 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
-| Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs | `tests.py` + `views-in/ci/` (`fetch_ci.py`) | built |
+| Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs, Amoebius test scenes by element and game with their last sign-off | `tests.py` + `views-in/ci/` (`fetch_ci.py`) + `Port/tools/amoebius_scenes.py` + `Docs/QA/scene_signoffs.jsonl` | built |
 | Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
