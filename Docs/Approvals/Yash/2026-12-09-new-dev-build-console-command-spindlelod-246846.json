@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-new-dev-build-console-command-spindlelod-246846",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T10:45:23+00:00",
+  "area": "DiagnosticsHUD console and phone ingest",
+  "summary": "New dev-build console command 'spindlelod near|on' (SpindleLodBenchSwitch, registered beside 'freeze') for an on-device spindle LOD A/B; android_logs_report.py ingest now also carries the HUD's ab_*.json/txt results to the data branch (and clears them from the phone like captures). Reference phone for perf is now the Galaxy Z Fold 8 (Docs/perf/PHONE_BENCH.md).",
+  "branch": "claude/spindle-lod-phone-ab",
+  "commit": "1fbdcaf25"
+}

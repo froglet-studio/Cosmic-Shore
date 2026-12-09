@@ -178,6 +178,25 @@ namespace CosmicShore.Gameplay
         static SpindleLodSystem s_instance;
         static bool s_unavailable;     // the profile is missing, off or broken: stop asking
 
+        // ── Bench switch (the `spindlelod` console command, Docs/SPINDLE_LOD.md §4) ───────────────
+        /// <summary>
+        /// True while every registered limb is held on its NEAR form (the braid on its own renderer,
+        /// nothing batched, nothing culled): the look the profile's <c>lodEnabled = false</c> restores,
+        /// but reversible in place, so an on-device A/B (the HUD's <c>ab</c>) can alternate it with the
+        /// LOD in the same grown world. Bodies keep their depth material in both arms. Never set by the
+        /// game; only the bench sets it, and it resets on domain reload.
+        /// </summary>
+        public static bool BenchAllNear { get; private set; }
+
+        /// <summary>Holds every limb near (<paramref name="allNear"/>) or hands them back to the LOD.
+        /// Transitions go through the ordinary budgeted drain, so the swap spreads over a few frames.</summary>
+        public static string SetBenchAllNear(bool allNear)
+        {
+            BenchAllNear = allNear;
+            if (s_instance) s_instance._nextTickAt = 0f;
+            return (allNear ? "spindle LOD held: every limb near | " : "spindle LOD running | ") + Describe();
+        }
+
         // ── Telemetry (EcosystemPerfProbe, the `renderers` census) ──────────────────────────────
         public static int RegisteredCount => s_instance ? s_instance._entries.Count : 0;
         public static int NearCount { get; private set; }
@@ -355,6 +374,7 @@ namespace CosmicShore.Gameplay
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
+            BenchAllNear = false;
             s_instance = null;
             s_unavailable = false;
             NearCount = MidCount = FarRendererCount = FarBatchedCount = CulledCount = 0;
@@ -775,6 +795,15 @@ namespace CosmicShore.Gameplay
             {
                 PublishGlobals();
                 int n = _entries.Count;
+                if (BenchAllNear)
+                {
+                    // The bench's B arm: queue every limb that is not already its own near braid.
+                    _pending.Clear();
+                    _pendingCursor = 0;
+                    for (int i = 0; i < n; i++)
+                        if (_entries[i].tier != Tier.Near || _entries[i].batched) _pending.Add(_entries[i].handle);
+                    return;
+                }
                 var desired = new NativeArray<byte>(n, Allocator.TempJob, NativeArrayOptions.UninitializedMemory);
                 var action = new NativeArray<byte>(n, Allocator.TempJob, NativeArrayOptions.UninitializedMemory);
                 s_classifyMarker.Begin();
@@ -850,8 +879,8 @@ namespace CosmicShore.Gameplay
                     }
                     // Re-derive from the pass's verdict, which _tier does not yet hold for a limb
                     // still waiting: recompute it here from the pose the pass read.
-                    var want = Classify(i, camPos);
-                    bool wantBatch = _profile.BatchFarThreads && IsFarFamily(want) && (_flags[i] & FlagStill) != 0 && !e.fading;
+                    var want = BenchAllNear ? Tier.Near : Classify(i, camPos);
+                    bool wantBatch = !BenchAllNear && _profile.BatchFarThreads && IsFarFamily(want) && (_flags[i] & FlagStill) != 0 && !e.fading;
                     if (want == e.tier && wantBatch == e.batched) continue;
                     Apply(i, want, wantBatch);
                     budget--;

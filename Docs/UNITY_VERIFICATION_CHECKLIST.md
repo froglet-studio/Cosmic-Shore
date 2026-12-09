@@ -214,6 +214,20 @@ back at a scene exit (B53) is dropped without an error. `ProtocolVersion` 43 -> 
 4. An AI-flown guest hull (hand the hull to the AI on the guest) fires its abilities on every peer as before.
 
 ---
+### 🔴 Spindle LOD on-device A/B switch (`claude/spindle-lod-phone-ab`, 2026-12-09, Garrett) — REFCOMPILE CLEAN FOR THE CHANGED FILES, NOT COMPILED IN UNITY, NOT PLAYED
+
+New development-build console command `spindlelod near | on` (`SpindleLodBenchSwitch`): holds every spindle limb on
+its near braid in place, or hands them back to the LOD, so the LOD's frame cost can be A/B'd on the reference phone
+(Galaxy Z Fold 8) with `freeze on` then `ab "spindlelod near" "spindlelod on" 20 6`. Steps: `Docs/perf/PHONE_BENCH.md`.
+**Proven without the editor:** `unity_refcompile` reports 0 errors in the changed files (the 33 it reports are
+pre-existing on bleeding-edge); `check_conditional_compilation.py` OK; `check_console_logging.py` 0 problems.
+
+**Needs the editor or a development build:**
+1. Menu_Main, HUD console `spindlelod`: prints the census and the usage line.
+2. `spindlelod near`: within about a second every limb draws its full braid (census: near = registered, 0 instanced,
+   0 culled). `spindlelod on`: the census returns to its mixed tiers. No limb flickers or vanishes during either swap.
+3. Load another scene while held: the console warns that the hold was released, and the census is mixed again.
+
 ### 🔴 Sirocco "12 fps" was the laptop on battery: re-capture on mains (`claude/distracted-lumiere-feccf5`, 2026-12-07, Yash) — NO GAME CODE CHANGED, PYTHON SELF-TESTS RUN, NO MAINS CAPTURE OF SIROCCO YET
 
 Andrew's three Sirocco captures of 2026-12-02 were all taken on battery. Every capture that laptop sent on battery
