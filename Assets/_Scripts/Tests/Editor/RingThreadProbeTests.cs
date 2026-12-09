@@ -98,5 +98,32 @@ namespace CosmicShore.Tests
             Assert.IsTrue(sample.Advance(probe, MaxStepSqr, out var prev, out var cur));
             Assert.AreEqual(GatePlaneCrossing.InsideMouth, RaceGateRing.PlaneCrossing(prev, cur, centre, axis, radius), "the ball");
         }
+
+        // ── The step guard: a low frame rate is still flight (RingStepGuard) ──
+
+        [Test]
+        public void A_long_frame_measured_on_the_short_frame_after_it_is_still_flight()
+        {
+            // A Manta on Soar at 1100 u/s with Redline's 1400 u/s guard: a 0.2 s frame (5 fps) carries it 220 u.
+            // A ring system that runs before the mover sees that step on the NEXT frame, which may be 0.02 s long.
+            const float speed = 1100f, guard = 1400f, longFrame = 0.2f, shortFrame = 0.02f;
+            float step = speed * longFrame;
+            Assert.Greater(step, guard * shortFrame * 2f + 5f, "the old guard (this frame's delta alone) refused it");
+            Assert.LessOrEqual(step, RingStepGuard.MaxStep(guard, shortFrame, longFrame), "a real flight across a slow frame");
+            Assert.LessOrEqual(step, RingStepGuard.MaxStep(guard, longFrame, shortFrame), "whichever order the frames came in");
+        }
+
+        [Test]
+        public void A_jump_is_still_refused_at_a_steady_frame_rate()
+        {
+            // A respawn across the arena (2000 u) at 60 fps is no flight.
+            Assert.Greater(2000f, RingStepGuard.MaxStep(1400f, 1f / 60f, 1f / 60f));
+        }
+
+        [Test]
+        public void The_guard_is_the_old_one_when_both_frames_are_equal()
+        {
+            Assert.AreEqual(400f * 0.05f * 2f + 5f, RingStepGuard.MaxStep(400f, 0.05f, 0.05f), 1e-4f);
+        }
     }
 }

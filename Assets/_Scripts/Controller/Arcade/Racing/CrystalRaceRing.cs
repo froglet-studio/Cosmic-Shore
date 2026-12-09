@@ -310,7 +310,7 @@ namespace CosmicShore.Gameplay
             // is one frame long rather than the whole latch window.
             bool latched = Time.time - _reportedAt < reportRetrySeconds;
 
-            float maxStep = maxPlausibleSpeed * Time.deltaTime * 2f + 5f;
+            float maxStep = RingStepGuard.MaxStep(maxPlausibleSpeed);
             float maxStepSqr = maxStep * maxStep;
 
             var players = gameData.Players;

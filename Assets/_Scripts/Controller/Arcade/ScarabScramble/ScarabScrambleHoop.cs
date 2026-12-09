@@ -143,7 +143,7 @@ namespace CosmicShore.Gameplay
 
                 // Teleport guard: a segment longer than the ball's own top speed allows in a
                 // frame is a spawn/reset jump, not flight (the AstroLeagueGoal guard).
-                float maxStep = ball.MaxSpeed * Time.deltaTime * 2f + 5f;
+                float maxStep = RingStepGuard.MaxStep(ball.MaxSpeed);
                 if ((cur - prev).sqrMagnitude > maxStep * maxStep) continue;
 
                 if (!CrossedMouth(prev, cur)) continue;

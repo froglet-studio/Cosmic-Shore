@@ -186,6 +186,31 @@ namespace CosmicShore.Tests
             Assert.GreaterOrEqual(_cfg.SelfLaunchEdgeStrength, 0f, "a negative edge strength would pull you INTO the bomb");
             Assert.LessOrEqual(_cfg.SelfLaunchEdgeStrength, 1f, "the edge of a blast must not throw harder than its heart");
         }
+
+        [Test]
+        public void TheBlastCatchesAHullThatFlewThroughItDuringTheLastFrame()
+        {
+            // A blast of radius 30 at the origin; the hull was 40 u short of it at the frame before last and is 40 u
+            // past it now - outside at both ends, straight through it in between (a low frame rate at speed).
+            Vector3 bomb = Vector3.zero, from = new Vector3(0f, 0f, -40f), now = new Vector3(0f, 0f, 40f);
+            Assert.Greater(Vector3.Distance(now, bomb), 30f, "a point test misses it");
+            Assert.AreEqual(0f, GrizzlyTriggerBombExecutor.ClosestApproach(bomb, from, now), 1e-4f);
+        }
+
+        [Test]
+        public void ThePathTestIsThePointTestForAHullStandingStill()
+        {
+            var at = new Vector3(3f, 4f, 0f);
+            Assert.AreEqual(5f, GrizzlyTriggerBombExecutor.ClosestApproach(Vector3.zero, at, at), 1e-4f);
+        }
+
+        [Test]
+        public void AHullFlyingPastTheBlastIsNotCaught()
+        {
+            // A pass 50 u to the side of the bomb comes no closer than 50 u.
+            Assert.AreEqual(50f, GrizzlyTriggerBombExecutor.ClosestApproach(Vector3.zero,
+                new Vector3(50f, 0f, -100f), new Vector3(50f, 0f, 100f)), 1e-4f);
+        }
     }
 
     /// <summary>

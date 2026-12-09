@@ -25,6 +25,43 @@ namespace CosmicShore.Gameplay
     public interface ISwitchThreadProbe : IRingThreadProbe { }
 
     /// <summary>
+    /// The longest step a hull may take between two samples and still be FLYING rather than jumping (a respawn, an
+    /// eject). Every ring system that tests a segment against <c>maxPlausibleSpeed</c> asks here, so they agree.
+    ///
+    /// <para><b>Why the last TWO frames.</b> A ring system samples the hull in its own <c>Update</c>, and the hull
+    /// moves in <c>VesselTransformer.Update</c>; Unity runs the two in no set order. When the ring system runs first,
+    /// the step it sees is the move the hull made LAST frame, with last frame's delta time. Measured against this
+    /// frame's delta alone, a long frame followed by a short one - what a low or uneven frame rate is made of -
+    /// refused a real flight as a "hitch", and a boosting Manta flew through switch rings that never counted
+    /// (Garrett, 2026-12-09). The larger of the two deltas covers the move whichever order ran.</para>
+    /// </summary>
+    public static class RingStepGuard
+    {
+        static int s_frame = -1;
+        static float s_delta, s_previousDelta;
+
+        /// <summary>The longest plausible step for a body no faster than <paramref name="maxSpeed"/> u/s, given this
+        /// frame's and the previous frame's delta time: twice the distance at that speed over the longer frame, plus 5.</summary>
+        public static float MaxStep(float maxSpeed, float delta, float previousDelta) =>
+            maxSpeed * Mathf.Max(delta, previousDelta) * 2f + 5f;
+
+        /// <summary><see cref="MaxStep(float, float, float)"/> for the current frame. The previous frame's delta is
+        /// remembered here; when the previous frame was not seen (the first call of a turn) this frame's stands in,
+        /// which is the guard as it was.</summary>
+        public static float MaxStep(float maxSpeed)
+        {
+            int frame = Time.frameCount;
+            if (frame != s_frame)
+            {
+                s_previousDelta = s_frame == frame - 1 ? s_delta : Time.deltaTime;
+                s_delta = Time.deltaTime;
+                s_frame = frame;
+            }
+            return MaxStep(maxSpeed, s_delta, s_previousDelta);
+        }
+    }
+
+    /// <summary>
     /// One pilot's probe samples, held by each ring system beside its hull sample
     /// (<see cref="GateRaceController"/>, <see cref="CrystalRaceRing"/>, <see cref="ModePreviewGateCourse"/>).
     /// <see cref="Advance"/> is called once per frame for every pilot, whatever the hull test then does, so

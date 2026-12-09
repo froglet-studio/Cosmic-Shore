@@ -918,7 +918,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void DetectRingCrossings()
         {
-            float maxStep = settings.MaxPlausibleSpeed * Time.deltaTime * 2f + 5f;
+            float maxStep = RingStepGuard.MaxStep(settings.MaxPlausibleSpeed);
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
             {
