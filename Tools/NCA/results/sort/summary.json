@@ -1,0 +1,301 @@
+{
+ "cross": {
+  "mass": {
+   "mass": 1.29,
+   "space": 68.66,
+   "charge": 55.07,
+   "time": 76.27
+  },
+  "space": {
+   "mass": 73.47,
+   "space": 2.72,
+   "charge": 60.73,
+   "time": 71.43
+  },
+  "charge": {
+   "mass": 54.94,
+   "space": 55.53,
+   "charge": 0.51,
+   "time": 69.46
+  },
+  "time": {
+   "mass": 83.05,
+   "space": 74.78,
+   "charge": 76.66,
+   "time": 2.84
+  }
+ },
+ "census": {
+  "mass": {
+   "n": 181,
+   "target_n": 192,
+   "elements": [
+    17,
+    119,
+    24,
+    21
+   ],
+   "target_elements": [
+    19,
+    126,
+    25,
+    22
+   ],
+   "majority": "Mass",
+   "domains": [
+    100,
+    81,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "space": {
+   "n": 83,
+   "target_n": 88,
+   "elements": [
+    22,
+    2,
+    52,
+    7
+   ],
+   "target_elements": [
+    25,
+    2,
+    54,
+    7
+   ],
+   "majority": "Space",
+   "domains": [
+    38,
+    45,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "charge": {
+   "n": 169,
+   "target_n": 179,
+   "elements": [
+    122,
+    1,
+    16,
+    30
+   ],
+   "target_elements": [
+    131,
+    1,
+    16,
+    31
+   ],
+   "majority": "Charge",
+   "domains": [
+    84,
+    85,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "time": {
+   "n": 72,
+   "target_n": 76,
+   "elements": [
+    2,
+    3,
+    18,
+    49
+   ],
+   "target_elements": [
+    2,
+    3,
+    18,
+    53
+   ],
+   "majority": "Time",
+   "domains": [
+    40,
+    6,
+    26
+   ],
+   "deaths": 0,
+   "mutants": 0
+  }
+ },
+ "steps": 240,
+ "cross_geo": {
+  "mass": {
+   "mass": 1.06,
+   "space": 20.68,
+   "charge": 11.94,
+   "time": 25.23
+  },
+  "space": {
+   "mass": 25.28,
+   "space": 2.05,
+   "charge": 17.78,
+   "time": 27.9
+  },
+  "charge": {
+   "mass": 12.3,
+   "space": 13.89,
+   "charge": 0.64,
+   "time": 19.4
+  },
+  "time": {
+   "mass": 25.14,
+   "space": 22.52,
+   "charge": 18.15,
+   "time": 2.42
+  }
+ },
+ "switch": {
+  "mass": {
+   "to": "space",
+   "done": true,
+   "cross": {
+    "mass": 73.19,
+    "space": 2.71,
+    "charge": 60.74,
+    "time": 71.82
+   },
+   "majority": "space",
+   "census": {
+    "n": 83,
+    "target_n": 88,
+    "elements": [
+     22,
+     2,
+     52,
+     7
+    ],
+    "target_elements": [
+     25,
+     2,
+     54,
+     7
+    ],
+    "majority": "Space",
+    "domains": [
+     38,
+     45,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "space": {
+   "to": "charge",
+   "done": true,
+   "cross": {
+    "mass": 54.76,
+    "space": 55.77,
+    "charge": 0.54,
+    "time": 69.72
+   },
+   "majority": "charge",
+   "census": {
+    "n": 169,
+    "target_n": 179,
+    "elements": [
+     122,
+     1,
+     16,
+     30
+    ],
+    "target_elements": [
+     131,
+     1,
+     16,
+     31
+    ],
+    "majority": "Charge",
+    "domains": [
+     83,
+     86,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "charge": {
+   "to": "time",
+   "done": true,
+   "cross": {
+    "mass": 78.41,
+    "space": 68.75,
+    "charge": 70.82,
+    "time": 6.2
+   },
+   "majority": "time",
+   "census": {
+    "n": 72,
+    "target_n": 76,
+    "elements": [
+     1,
+     3,
+     18,
+     50
+    ],
+    "target_elements": [
+     2,
+     3,
+     18,
+     53
+    ],
+    "majority": "Time",
+    "domains": [
+     27,
+     45,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "time": {
+   "to": "mass",
+   "done": true,
+   "cross": {
+    "mass": 76.45,
+    "space": 8.47,
+    "charge": 63.91,
+    "time": 73.23
+   },
+   "majority": "space",
+   "census": {
+    "n": 83,
+    "target_n": 192,
+    "elements": [
+     23,
+     2,
+     51,
+     7
+    ],
+    "target_elements": [
+     19,
+     126,
+     25,
+     22
+    ],
+    "majority": "Space",
+    "domains": [
+     22,
+     40,
+     21
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  }
+ },
+ "meta": {
+  "tag": "sort",
+  "params": "params.json",
+  "tests_passed": 7,
+  "note": "Emergent cell sorting: per-type positional-information wells + fate commitment + local adhesion/swaps; class homeostat."
+ }
+}

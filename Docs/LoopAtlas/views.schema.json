@@ -54,7 +54,7 @@
         "t": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
         "tg": {"type": "array", "items": {"type": "string"}},
         "w": {"type": "number"},
-        "path": {"type": "string"}, "url": {"type": "string"}, "src": {"type": "string"}, "body": {"type": "string"},
+        "path": {"type": "string"}, "url": {"type": "string"}, "run": {"type": "string"}, "src": {"type": "string"}, "body": {"type": "string"},
         "im": {"type": "array", "items": {"type": "integer"}}
       }
     },

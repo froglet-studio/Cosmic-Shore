@@ -1,0 +1,317 @@
+{
+ "cross": {
+  "mass": {
+   "mass": 15.33,
+   "space": 69.34,
+   "charge": 56.43,
+   "time": 75.3
+  },
+  "space": {
+   "mass": 46.29,
+   "space": 40.17,
+   "charge": 26.95,
+   "time": 64.3
+  },
+  "charge": {
+   "mass": 65.59,
+   "space": 59.76,
+   "charge": 30.07,
+   "time": 48.96
+  },
+  "time": {
+   "mass": 99.5,
+   "space": 92.64,
+   "charge": 87.39,
+   "time": 22.75
+  }
+ },
+ "census": {
+  "mass": {
+   "n": 280,
+   "target_n": 192,
+   "elements": [
+    43,
+    194,
+    10,
+    33
+   ],
+   "target_elements": [
+    19,
+    126,
+    25,
+    22
+   ],
+   "majority": "Mass",
+   "domains": [
+    121,
+    159,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 5
+  },
+  "space": {
+   "n": 280,
+   "target_n": 88,
+   "elements": [
+    127,
+    50,
+    63,
+    40
+   ],
+   "target_elements": [
+    25,
+    2,
+    54,
+    7
+   ],
+   "majority": "Charge",
+   "domains": [
+    116,
+    164,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "charge": {
+   "n": 280,
+   "target_n": 179,
+   "elements": [
+    144,
+    8,
+    13,
+    115
+   ],
+   "target_elements": [
+    131,
+    1,
+    16,
+    31
+   ],
+   "majority": "Charge",
+   "domains": [
+    218,
+    62,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 1
+  },
+  "time": {
+   "n": 280,
+   "target_n": 76,
+   "elements": [
+    3,
+    2,
+    38,
+    237
+   ],
+   "target_elements": [
+    2,
+    3,
+    18,
+    53
+   ],
+   "majority": "Time",
+   "domains": [
+    31,
+    3,
+    246
+   ],
+   "deaths": 0,
+   "mutants": 1
+  }
+ },
+ "steps": 240,
+ "cross_geo": {
+  "mass": {
+   "mass": 3.28,
+   "space": 19.66,
+   "charge": 10.7,
+   "time": 23.25
+  },
+  "space": {
+   "mass": 12.84,
+   "space": 10.86,
+   "charge": 4.62,
+   "time": 17.75
+  },
+  "charge": {
+   "mass": 16.73,
+   "space": 17.52,
+   "charge": 7.06,
+   "time": 10.77
+  },
+  "time": {
+   "mass": 27.63,
+   "space": 24.25,
+   "charge": 19.52,
+   "time": 6.33
+  }
+ },
+ "switch": {
+  "mass": {
+   "to": "space",
+   "done": true,
+   "cross": {
+    "mass": 54.16,
+    "space": 54.92,
+    "charge": 26.59,
+    "time": 53.33
+   },
+   "majority": "charge",
+   "census": {
+    "n": 280,
+    "target_n": 88,
+    "elements": [
+     139,
+     26,
+     23,
+     92
+    ],
+    "target_elements": [
+     25,
+     2,
+     54,
+     7
+    ],
+    "majority": "Charge",
+    "domains": [
+     96,
+     184,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 6
+   }
+  },
+  "space": {
+   "to": "charge",
+   "done": false,
+   "cross": {
+    "mass": 45.09,
+    "space": 43.6,
+    "charge": 28.08,
+    "time": 65.93
+   },
+   "majority": "charge",
+   "census": {
+    "n": 280,
+    "target_n": 179,
+    "elements": [
+     127,
+     50,
+     63,
+     40
+    ],
+    "target_elements": [
+     131,
+     1,
+     16,
+     31
+    ],
+    "majority": "Charge",
+    "domains": [
+     116,
+     164,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "charge": {
+   "to": "time",
+   "done": true,
+   "cross": {
+    "mass": 69.2,
+    "space": 63.22,
+    "charge": 42.87,
+    "time": 38.45
+   },
+   "majority": "time",
+   "census": {
+    "n": 280,
+    "target_n": 76,
+    "elements": [
+     107,
+     13,
+     15,
+     145
+    ],
+    "target_elements": [
+     2,
+     3,
+     18,
+     53
+    ],
+    "majority": "Time",
+    "domains": [
+     216,
+     64,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 1
+   }
+  },
+  "time": {
+   "to": "mass",
+   "done": true,
+   "cross": {
+    "mass": 90.19,
+    "space": 46.05,
+    "charge": 81.88,
+    "time": 65.88
+   },
+   "majority": "space",
+   "census": {
+    "n": 280,
+    "target_n": 192,
+    "elements": [
+     5,
+     4,
+     249,
+     22
+    ],
+    "target_elements": [
+     19,
+     126,
+     25,
+     22
+    ],
+    "majority": "Space",
+    "domains": [
+     96,
+     3,
+     181
+    ],
+    "deaths": 0,
+    "mutants": 5
+   }
+  }
+ },
+ "scale_inv": 0,
+ "meta": {
+  "device": "cpu",
+  "step": 2000,
+  "tag": "swarm_coevo_f1",
+  "overrides": {
+   "per_kind": "2",
+   "pool": "24",
+   "seed_every": "6",
+   "roll_min": "48",
+   "roll_max": "96",
+   "bptt": "28",
+   "sticky_plan": "1",
+   "p_switch": "0.25",
+   "switch_cooldown": "240",
+   "p_ratio": "0.5",
+   "margin": "0.15",
+   "w_over": "1"
+  },
+  "note": "Trained on cpu (swarm_coevo_f1), snapshot 2000."
+ },
+ "rule": "rule_02000.pt"
+}

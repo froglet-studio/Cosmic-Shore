@@ -520,6 +520,7 @@ function renderPanel() {
   const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
   if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : md(String(f[1]))}</td></tr>`).join('')}</table>`;
+  if (r.run) h += `<h2>Run</h2><p><button class="chip go" data-run="${esc(r.run)}" data-title="${esc(r.n)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">Run it here ▶</button> <button class="chip go" data-full="${esc(r.run)}">Open as a full page ↗</button></p><p class="muted">Runs beside the atlas. A lab that keeps a shared decision log saves it only as a full page or at its own link; in here it keeps the log in this browser.</p>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
   if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
@@ -559,7 +560,16 @@ function wire(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goRelated(b.dataset.go, b.dataset.v));
   el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => openIn(b.dataset.view, b.dataset.id));
   el.querySelectorAll('[data-wb]').forEach(b => b.onclick = () => openWorkbench(b.dataset.wb));
+  el.querySelectorAll('[data-run]').forEach(b => b.onclick = () => runLab(b.dataset.run, b.dataset.title));
+  el.querySelectorAll('[data-full]').forEach(b => b.onclick = () => { location.href = b.dataset.full; });
 }
+// Labs view: run a lab page published beside the atlas (labs/<slug>.html) in the overlay the classic map uses
+function runLab(src, title) {
+  const c = $('#classic'), f = c.querySelector('iframe');
+  f.title = title || 'Lab'; f.setAttribute('allow', 'fullscreen; gamepad; autoplay'); f.allowFullscreen = true;
+  f.src = src; c.style.display = 'block';
+}
+$('#classicClose').addEventListener('click', () => { const f = $('#classic iframe'); if (!/loops\.html$/.test(f.src)) f.src = 'about:blank'; });
 function goRelated(id, vid) {
   // first: the same thing in a box under the selection (stay in the fractal); else its home view
   const p = S.sel;

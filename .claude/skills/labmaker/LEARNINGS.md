@@ -2132,3 +2132,11 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Evidence: `FAUNA_LAB.md` round 14; the closest pair went 0.25 -> 0.40 after five reshapes.
 - Promoted: `/fauna-maker` step 5
 
+
+### L-GEN-20 — A lab that lives only on a session branch is lost when the branch is pruned; the atlas's Labs view is where a finished lab lands
+- Lab: NCA swarm labs and the Living Ecology Lab (`Tools/NCA/`, `Tools/Ecology/`) · Branch: `cece/exciting-thompson-wdi3wm` · By: session_01A5DhvAyzxdbubNgFyoeq84 for Garrett · Date: 2026-12-09
+- What happened: the whole NCA and ecology research (1610 files on `cece/gifted-curie-x2cpd0`) never merged. When its branches were pruned it survived only as a local ref in one container, while about 10 C# headers, two docs, a compute job and six build tools (`author_nca_creatures.py`, `swarm_plans.py`, the swarm and substrate harnesses) still read it by branch name. 741 files were restored to the repo: source, briefs, write-ups, every `results/**/NOTE.md`, trained weights and configs, and the 12 explorable viewers. That is 95 MB, all under 16 MB per page. The 395 MB of rollouts, logs and showcase renders that can be regenerated were left out. Every page now runs from the Froglet Atlas Labs view.
+- Do instead: when a lab's research ends, merge its source, write-ups, weights and viewers, even if the bulk results stay behind. Make sure the lab has a row in `CATALOG.md` that names a page; the Labs view (`Tools/Build/froglet_atlas/views/labs.py`) reads that row and makes the page runnable when it is one self-contained file. Do not pin a tool to a session branch's commit: read a path in the repo.
+- Trap: `fa.md_tables` (like most markdown readers) ends a table at a blank line, so the rows after one CATALOG gap were parsed with the next row as their header. The Labs view joins them back together.
+- Evidence: `views/labs.py` `catalog_rows`, `run_files`; template `runLab`; headless run of `lab:eco-flora`, `lab:termite-lab`, `lab:nca-play` and `lab:eco-living-cell` inside the atlas (each frame loaded, with canvas and no errors).
+- Promoted: no

@@ -64,6 +64,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
+| `lab:` | a lab, studio, research page or rig (`labmaker/CATALOG.md` row or a page under `Docs/Studios/`, `Tools/NCA/`, `Tools/Ecology/`) | `lab:eco-living-cell`, `lab:rig/nca/creature_port` | labs view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
@@ -94,6 +95,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `w` | number | layout weight (default: the square root of its descendant count, at least 1) |
 | `path` | string | a repo path (opened as the Code Atlas node `f:`/`d:` of that path) |
 | `url` | string | an outside link (Notion, GitHub, a dashboard, an artifact); shown as a link on the card |
+| `run` | string | a page published beside the atlas (`labs/<slug>.html`) that the page runs in place, or opens as a full page |
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
@@ -219,3 +221,4 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
+| Labs | `labs` | Research (NCA and ecology: the pages, rigs by direction, results, write-ups), studios, look and colour, models and editor labs, pages the catalog misses; each runnable page runs in the atlas (`run`) | `labs.py` (from `labmaker/CATALOG.md`, `Tools/NCA/`, `Tools/Ecology/`, `Docs/Studios/`) | built |

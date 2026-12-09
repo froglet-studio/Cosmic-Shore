@@ -1,0 +1,110 @@
+<title>Living Ecology Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#f3f4f8;--panel:#ffffff;--fg:#151826;--mute:#5b6280;--line:#dde0ea;--acc:#1f6fd1;--warm:#c4521a;--ok:#1d8a52;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a0c13;--panel:#121725;--fg:#dde1f2;--mute:#8a92b6;--line:#232b44;--acc:#7fc4ff;--warm:#ff9a5c;--ok:#5fd394;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0c13;--panel:#121725;--fg:#dde1f2;--mute:#8a92b6;--line:#232b44;--acc:#7fc4ff;--warm:#ff9a5c;--ok:#5fd394;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 Barlow,system-ui,sans-serif;padding-inline:16px}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px}
+h1{font:700 clamp(28px,5vw,44px)/1.05 "Chakra Petch",system-ui,sans-serif;letter-spacing:.01em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 28px}
+.k{font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{font:700 20px/1.2 "Chakra Petch",system-ui,sans-serif;margin:0}
+.card p{margin:0;color:var(--fg)}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pick{font-size:14px;color:var(--mute)}
+.pick b{color:var(--warm);font-weight:500}
+a.go{margin-top:auto;align-self:flex-start;font:600 14px/1 "Chakra Petch",system-ui,sans-serif;color:var(--bg);background:var(--acc);text-decoration:none;padding:10px 14px;border-radius:7px}
+a.go:hover{filter:brightness(1.1)}
+section{margin-top:40px}
+h3{font:700 18px/1.2 "Chakra Petch",system-ui,sans-serif;margin:0 0 10px}
+ul{margin:0;padding-left:20px;max-width:72ch}
+li{margin:4px 0}
+.note{border-left:3px solid var(--warm);padding:4px 0 4px 14px;color:var(--mute);max-width:72ch}
+</style>
+<div class="wrap">
+  <div class="k">Cosmic Shore · Living Ecology program · rounds 1–2</div>
+  <h1>Living Ecology Lab</h1>
+  <p class="lede"><b>New overnight: the flight sim has stakes.</b> Danger strikes in a hostile cell burn your petals for good, kills drop crystals that grow them back, and two learned bodies from phase 1 now live in the cell: a tadpole swarm that morphs with its diet and a 3D neural-automaton lizard that regrows what you cut. Round 1 was six research directions on fauna and flora that behave without behaviour trees: local rules, shared fields, quorum switches and swarms that assemble into bodies. Each is scored against scripted pilots on telegraph, counterplay, variety and payoff, and every run audits conserved mass. Open any viewer to fly the camera among the results. The recorded viewers open in <b>pilot view</b>, over the pilot's shoulder at whatever it is facing; 1–4 switch between pilot, chase, orbit and fly cameras, and clicking a creature follows it.</p>
+
+  <div class="grid" style="margin-bottom:16px">
+    <div class="card"><div class="k">H · flight · round 2</div><h2>Fly the ecology</h2>
+      <p>Pilot a vessel through the cell, one species at a time or all ten together, on a JS port of the exact code that was scored. <b>Stakes:</b> your four-element petal flower burns on every danger strike in a hostile cell (O switches to your own cell, where strikes only sting); fly through crystals to regrow. Pick "Big creatures" to meet the morphing tadpole swarm and the NCA lizard, or <b>"Siege"</b> for the scariest tier: a swarm that surrounds you, glows, and dives in from every side at once. Break out through the shrinking gap before it closes.</p>
+      <div class="num">opens on the <b>showcase</b>: every species, the siege, both creatures · skilled pilot loses 0.06 petals/min vs careless 3.25 · every burn telegraphed · the lurker no longer punishes a pilot who swerves · siege: a skilled pilot escapes 99% of encounters unburned vs 6.5 petals lost careless</div>
+      <div class="pick">Recommended burn: <b>1 petal per element</b>; the shipped 5 strips a careless pilot in 5–37 s</div>
+      <a class="go" href="flight.html">Fly the showcase</a></div>
+
+    <div class="card"><div class="k">G · living cell · round 2</div><h2>Everything in one cell</h2>
+      <p>Every round-1 pick sharing one conserved cell under the hierarchical LOD. The naive sum was a siege; niches and hunger-gated predators made it livable. A recorded 5-minute explorer flight with an encounter timeline.</p>
+      <div class="num">0 pop-ins at LOD 520/760/680 · audit ≤ 1.1e-5 vol · 10/10 negative controls fire</div>
+      <div class="pick">Swarm colour finding: <b>newborns take the colour of the food that paid for them</b></div>
+      <a class="go" href="living_cell.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">NCA · four swarm species · 2026-10-07</div><h2>Designed to emergent</h2>
+      <p>The same tadpole swarm four ways: the designed field swarm in the game, the hybrid shapeshifter, a purely local jellyfish, and predator and prey swarms co-evolved against each other.</p>
+      <div class="num">hybrid 51/52 under the bar · local jellyfish 8.9 (2/4 seeds under 8, no pulse) · arms race 0/560 cycles, prey school under selfish-herd selection</div>
+      <div class="pick">Watch: <b>the a9 school against packing predators</b></div>
+      <a class="go" href="species.html">Compare the species</a></div>
+
+    <div class="card"><div class="k">NCA · where the week began</div><h2>The NCA bestiary</h2>
+      <p>The animated 3D neural cellular automata, up close. One small network runs in every voxel and reads only its neighbours; nothing stores the shape. Grow a body from a single cell in slow motion, bite chunks out of it and watch them knit back, or let it swim its learned stroke. The whale and jellyfish are in, now fully trained (whale 6,000 steps, jellyfish 5,600).</p>
+      <div class="num">10k parameters · grows from one cell in about 40 NCA steps · a bite out of the middle regrows in seconds · WASM SIMD kernel, about 3 ms a frame</div>
+      <div class="pick">Same bodies that swim in the flight showcase</div>
+      <a class="go" href="nca.html">Open the bestiary</a></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="k">A · substrate</div><h2>One sim, many species</h2>
+      <p>Agents, fields, quorum and bodies. Six species are just parameter sets of one simulation, and a loose school condenses into a leviathan and dissolves again, with no script.</p>
+      <div class="num">1.2 ms / 10k agents · 11 ms / 100k · mass drift ≤ 4e-16</div>
+      <div class="pick">Port pick: <b>Burst layer every species runs on</b></div>
+      <a class="go" href="substrate.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">B · bestiary</div><h2>Threat fauna</h2><div class="num">now in the 3D viewer standard</div>
+      <p>Eight species, cute to terrifying: thieves that tail your trail, pack hunters that ring and strike, locusts that flip from shy to storm.</p>
+      <div class="num">all 8 pass telegraph ≥ 0.7 s · counterplay · variety · payoff</div>
+      <div class="pick">Port picks: <b>thieves, pack hunters, locusts</b></div>
+      <a class="go" href="bestiary.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">C · emotion</div><h2>Reading feeling from motion</h2>
+      <p>A probe that names cute, playful, eerie, majestic, menacing or terrifying from motion and size alone, then a search toward each.</p>
+      <div class="num">held-out families 0.75 · sealed sets 0.78 / 0.91</div>
+      <div class="pick">Needs: <b>a 5-rater blind pass</b> (below)</div>
+      <a class="go" href="emotion.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">D · builders</div><h2>Builders and thieves</h2>
+      <p>Colonies that steal trail and build with it. Cut the fortress wall and the colony swarms the wound and knits it thicker, out of your own prisms.</p>
+      <div class="num">mass audit 0.000 every run · ≤ 100 moving prisms/s</div>
+      <div class="pick">Port pick: <b>the fortress</b></div>
+      <a class="go" href="builders.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">E · hierarchy</div><h2>Macro to individual</h2><div class="num">now in the 3D viewer standard</div>
+      <p>Far from players a population is a set of cohorts; near them it expands into individuals. It conserves mass exactly, nothing pops in, and the predator–prey cycles never die out.</p>
+      <div class="num">8 h cycles · 18.8k–163k grazers · drift 5.3e-15</div>
+      <div class="pick">Port pick: <b>regions in the Cell, a stomach for the starvation clock</b></div>
+      <a class="go" href="hierarchy.html">Open viewer</a></div>
+
+    <div class="card"><div class="k">F · threat flora</div><h2>Plants that hunt</h2><div class="num">now in the 3D viewer standard</div>
+      <p>A snap-trap clump that slowly turns to face your routes, and a slime-mould network whose danger pulses run down cables it grew from what it ate.</p>
+      <div class="num">snap trap R 0.97 · physarum telegraph 3.6 s</div>
+      <div class="pick">Port picks: <b>snap trap, then physarum</b></div>
+      <a class="go" href="flora.html">Open sandbox</a></div>
+  </div>
+
+  <section>
+    <h3>In progress now</h3>
+    <ul>
+      <li><b>New in the flight sim (Oct 8):</b> it now flies the game's own Manta flight model: drift on Space, Soar on Shift, the Manta's trigger turns on Z/X and Yastri by lifting a thumb on touch, with Time and Mass petals scaling Soar and your wake (G switches back to the old arcade model). A "scored populations" picker builds the cell at the populations the species were scored at. The whole cell now has a Python twin: 93 of 93 measures and 7 of 7 "remove one species" effects agree.</li>
+      <li><b>Verdict in (Oct 8):</b> you flew the showcase and the siege is scary. It is being ported into the game cell next.</li>
+      <li><b>Salvaged into the lab (Oct 8):</b> three results that only lived on side branches. An evolved swarm that passes all 16 held-out seeds, a learned swarm that opens a tunnel around a predator (kills per pass 13.4 to 3.6), and the designed-composition-over-learned-body recommendation. See <span class="num">Tools/NCA/DISCOVERIES.md</span>, "Salvaged results".</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>One step only people can take</h3>
+    <p class="note">The emotion probe's agreement numbers compare it with archetypes drawn from the literature, not with human ratings. In the emotion viewer, turn on blind mode and rate a handful of runs; five raters turn the probe into evidence. The viewer's export button can't download inside this page, so rate there and send the tallies, or run it from <span class="num">Tools/Ecology/emotion/results/</span> locally to export.</p>
+  </section>
+</div>
+

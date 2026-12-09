@@ -338,9 +338,18 @@ def write_html(out: Path, html_dir: Path):
         (html_dir / "vessels.html").write_text(vessel_rework.render_page(loop_atlas.assemble()), encoding="utf-8")
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
+    try:  # the Labs view's runnable pages, beside the atlas as labs/<slug>.html (views/labs.py run_files)
+        spec = importlib.util.spec_from_file_location("froglet_atlas.views.labs", HERE / "views" / "labs.py")
+        labs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(labs)
+        for dst, src in labs.run_files().items():
+            (html_dir / dst).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(fa.REPO / src, html_dir / dst)
+    except Exception as e:  # noqa: BLE001  the switcher still works without them
+        print(f"labs/ not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, labs/** and code/** if they changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 

@@ -1,0 +1,301 @@
+{
+ "cross": {
+  "mass": {
+   "mass": 2.9,
+   "space": 68.7,
+   "charge": 53.39,
+   "time": 75.5
+  },
+  "space": {
+   "mass": 74.02,
+   "space": 3.63,
+   "charge": 60.84,
+   "time": 71.01
+  },
+  "charge": {
+   "mass": 55.56,
+   "space": 54.89,
+   "charge": 1.39,
+   "time": 69.39
+  },
+  "time": {
+   "mass": 87.75,
+   "space": 80.47,
+   "charge": 80.45,
+   "time": 6.14
+  }
+ },
+ "census": {
+  "mass": {
+   "n": 181,
+   "target_n": 192,
+   "elements": [
+    18,
+    120,
+    22,
+    21
+   ],
+   "target_elements": [
+    19,
+    126,
+    25,
+    22
+   ],
+   "majority": "Mass",
+   "domains": [
+    98,
+    83,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "space": {
+   "n": 83,
+   "target_n": 88,
+   "elements": [
+    22,
+    2,
+    52,
+    7
+   ],
+   "target_elements": [
+    25,
+    2,
+    54,
+    7
+   ],
+   "majority": "Space",
+   "domains": [
+    46,
+    37,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "charge": {
+   "n": 169,
+   "target_n": 179,
+   "elements": [
+    122,
+    1,
+    16,
+    30
+   ],
+   "target_elements": [
+    131,
+    1,
+    16,
+    31
+   ],
+   "majority": "Charge",
+   "domains": [
+    84,
+    85,
+    0
+   ],
+   "deaths": 0,
+   "mutants": 0
+  },
+  "time": {
+   "n": 72,
+   "target_n": 76,
+   "elements": [
+    1,
+    3,
+    17,
+    51
+   ],
+   "target_elements": [
+    2,
+    3,
+    18,
+    53
+   ],
+   "majority": "Time",
+   "domains": [
+    25,
+    3,
+    44
+   ],
+   "deaths": 0,
+   "mutants": 0
+  }
+ },
+ "steps": 240,
+ "cross_geo": {
+  "mass": {
+   "mass": 1.75,
+   "space": 19.44,
+   "charge": 10.79,
+   "time": 24.01
+  },
+  "space": {
+   "mass": 25.46,
+   "space": 2.99,
+   "charge": 17.66,
+   "time": 27.22
+  },
+  "charge": {
+   "mass": 12.72,
+   "space": 13.16,
+   "charge": 1.5,
+   "time": 19.52
+  },
+  "time": {
+   "mass": 26.54,
+   "space": 22.91,
+   "charge": 17.8,
+   "time": 4.26
+  }
+ },
+ "switch": {
+  "mass": {
+   "to": "space",
+   "done": true,
+   "cross": {
+    "mass": 73.76,
+    "space": 3.59,
+    "charge": 61.71,
+    "time": 70.64
+   },
+   "majority": "space",
+   "census": {
+    "n": 83,
+    "target_n": 88,
+    "elements": [
+     22,
+     2,
+     52,
+     7
+    ],
+    "target_elements": [
+     25,
+     2,
+     54,
+     7
+    ],
+    "majority": "Space",
+    "domains": [
+     37,
+     46,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "space": {
+   "to": "charge",
+   "done": true,
+   "cross": {
+    "mass": 54.62,
+    "space": 55.27,
+    "charge": 1.36,
+    "time": 70.17
+   },
+   "majority": "charge",
+   "census": {
+    "n": 169,
+    "target_n": 179,
+    "elements": [
+     123,
+     1,
+     16,
+     29
+    ],
+    "target_elements": [
+     131,
+     1,
+     16,
+     31
+    ],
+    "majority": "Charge",
+    "domains": [
+     87,
+     82,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "charge": {
+   "to": "time",
+   "done": true,
+   "cross": {
+    "mass": 76.83,
+    "space": 67.91,
+    "charge": 69.41,
+    "time": 7.31
+   },
+   "majority": "time",
+   "census": {
+    "n": 72,
+    "target_n": 76,
+    "elements": [
+     1,
+     3,
+     18,
+     50
+    ],
+    "target_elements": [
+     2,
+     3,
+     18,
+     53
+    ],
+    "majority": "Time",
+    "domains": [
+     30,
+     42,
+     0
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  },
+  "time": {
+   "to": "mass",
+   "done": true,
+   "cross": {
+    "mass": 74.11,
+    "space": 5.5,
+    "charge": 61.17,
+    "time": 70.58
+   },
+   "majority": "space",
+   "census": {
+    "n": 83,
+    "target_n": 192,
+    "elements": [
+     22,
+     2,
+     52,
+     7
+    ],
+    "target_elements": [
+     19,
+     126,
+     25,
+     22
+    ],
+    "majority": "Space",
+    "domains": [
+     38,
+     43,
+     2
+    ],
+    "deaths": 0,
+    "mutants": 0
+   }
+  }
+ },
+ "meta": {
+  "tag": "evofate",
+  "params": "params.json",
+  "tests_passed": 7,
+  "note": "The evolved rule (G2 + evo genome) with a sticky FATE: newborns commit to an under-occupied positional-information well of their (element, region) type and a designed term steers them to it; composition designed (sort's homeostat + molting), learned death suppressed."
+ }
+}
