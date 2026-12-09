@@ -269,6 +269,16 @@ terms:
   group: work
   is: The step a session takes when it begins building a build order on a branch.
   code: "`loop_atlas.py start --branch`"
+- id: start-in-claude
+  term: Start in Claude
+  group: work
+  is: >-
+    The button that starts a Claude Code cloud session with an item's prompt in one click, instead of copying the prompt to
+    paste. Enact presses it for you; every "Prompt copied" bar offers it. It fires one scheduled task per person
+    ("Froglet Atlas: start from the atlas"), made on their first click; never delete that task, it would delete every
+    session it started.
+  code: "`Docs/LoopAtlas/page/start.js` (`window.FrogletStart`); the artifact's `mcp` declaration (Claude Code Remote)"
+  see: [enact, start]
 - id: done
   term: done
   group: work

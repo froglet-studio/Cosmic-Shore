@@ -497,6 +497,7 @@ def main(argv=None) -> int:
         return 0
     a.html.mkdir(parents=True, exist_ok=True)
     (a.html / "vessels.html").write_text(render_page(model), encoding="utf-8")
+    (a.html / "start.js").write_bytes((ATLAS / "page" / "start.js").read_bytes())  # Start in Claude
     print(f"copied {copy_icons(page_data(model), a.html)} icons into {a.html / 'icons'}; icons.json holds {bundle_icons(a.html)}")
     print(f"wrote {a.html / 'vessels.html'}")
     return 0

@@ -139,6 +139,7 @@ a{color:var(--sel)}
   </div>
   <aside id="panel" aria-live="polite"><p class="muted">Loading the atlas…</p></aside>
 </main>
+<script src="start.js"></script>
 <script>
 {
 'use strict';
@@ -1309,7 +1310,10 @@ function wbMatches(w, p, r) {
 }
 function wbFor(p, r) { return ((WB.data && WB.data.workbenches) || []).filter(w => wbMatches(w, p, r)); }
 function toastMsg(t) { const el = $('#toast'); if (el) { el.textContent = t; el.style.opacity = 1; clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => { el.style.opacity = 0; }, 5000); } }
-function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toastMsg('Prompt copied: paste it into a Claude session.'), () => { prompt('Copy this prompt', t); }); }
+// every copied prompt can also be started as a Claude Code session in one click (start.js, the Start in Claude bar)
+const START = () => window.FrogletStart && window.FrogletStart.available() ? window.FrogletStart : null;
+function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { if (!(START() && START().offer(t, 'Prompt copied.'))) toastMsg('Prompt copied: paste it into a Claude session.'); }, () => { prompt('Copy this prompt', t); }); }
+function runPrompt(t) { if (START()) START().run(t); else copyText(t); }
 function skillsFor(path) { for (const k of (WB.data && WB.data.skills) || []) { try { if (new RegExp(k.match).test(path || '')) return k.use.join(' and '); } catch (e) {} } return '/asset-surgery where it edits a Unity file'; }
 function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : '', skills: skillsFor((r && r.path) || p.id)}; }
 // A form workbench's proposals are staged like a vessel rework: sent > on the atlas (Proposed) > Planned > Enacted
@@ -1327,7 +1331,7 @@ function proposalsHTML(p) {
   const ed = WB.me && WB.me.canEdit;
   return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'proposed' || st.k === 'planned';
     const btn = (step, label) => ed ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}">Ask to ${label.toLowerCase()}</button>`;
-    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div><div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div><div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', START() ? 'Enact and start' : 'Enact') : ''}${st.k === 'enacted' && START() ? `<button class="act" data-qstart="${esc(q.id)}" title="Start a Claude Code session with this item's prompt">▶ Start in Claude</button>` : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
 }
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 function actionsHTML(p, r) {
@@ -1387,7 +1391,8 @@ function wireActs(el, p, r) {
   const qOf = id => WB.req.find(q => q.id === id);
   const promptOf = q => { const w = ((WB.data && WB.data.workbenches) || []).find(x => x.id === q.wb) || (WB.open && WB.open.w) || {}; return fillT(w.prompt || q.note, Object.assign(cardCtx(p, r), q.fields)) + `\n\nAtlas item: ${q.target} (enact it on the atlas when it is built).`; };
   el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
-  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('decisions').add({step: b.dataset.dec, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); if (b.dataset.dec === 'develop') copyText(promptOf(q)); toastMsg(b.dataset.dec === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : 'Planned.'); } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
+  el.querySelectorAll('[data-qstart]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qstart); if (q) runPrompt(promptOf(q)); });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('decisions').add({step: b.dataset.dec, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); if (b.dataset.dec !== 'develop') toastMsg('Planned.'); else if (START()) START().run(promptOf(q)); else { copyText(promptOf(q)); toastMsg('Enacted. The prompt is copied: paste it into a Claude session to start now.'); } } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. An editor decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
   const f = el.querySelector('.wbform'); if (!f || !WB.open) return;
   const w = WB.open.w;
@@ -1486,6 +1491,7 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);
   loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
+  if (window.FrogletStart) window.FrogletStart.ready.then(ok => { if (ok && S.sel) renderPanel(); });
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
   buildTabs();
   // #<view>/<id> opens one thing (the workbench links to an asset this way)
