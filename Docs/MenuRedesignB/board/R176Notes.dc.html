@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 176 - notes: what each option changes, what is shared, what differs from the build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.sls{clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.dia{display:inline-block;box-sizing:border-box;transform:rotate(45deg);flex:none}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;box-sizing:border-box;border:1px solid currentColor;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:44px;padding:0 18px;font-size:14px}
+.commit{background:#A600FF;color:#FFFFFF}
+.cta{background:#99FF80;color:#00041F}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.88);box-shadow:inset 0 0 0 1px #434C89}
+.you{color:#E6E9FF;box-shadow:inset 0 0 0 1px #E6E9FF;padding:2px 6px;font-size:11px;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.hull{display:block;width:100%;height:auto;mix-blend-mode:screen;filter:brightness(1.7) drop-shadow(0 0 14px var(--g))}
+.sel{box-shadow:inset 0 0 0 2px #00D4FF}
+.tab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD;padding:0 0 10px}
+.tab.on{color:#E6E9FF;box-shadow:inset 0 -2px 0 #00D4FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm:not(.btn){font-size:14px;line-height:1.4;color:#8D95C8}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes sheen{0%,55%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+.sheen{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(230,233,255,0),rgba(230,233,255,.22),rgba(230,233,255,0));animation:sheen 4.5s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+.slidein{animation:slidein .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes turn{0%,100%{transform:perspective(1100px) rotateY(-18deg) rotateX(8deg)}50%{transform:perspective(1100px) rotateY(18deg) rotateX(-4deg) translateY(-10px)}}
+.turn{animation:turn 11s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ava{display:block;height:100%;width:auto;transform-origin:50% 100%;animation:breathe 5.5s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.65))}
+@keyframes fill{from{transform:scale(.2);opacity:.2}to{transform:rotate(45deg) scale(1);opacity:1}}
+.pipfill{animation:fill .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes flipin{from{transform:perspective(1200px) rotateY(90deg)}to{transform:perspective(1200px) rotateY(0)}}
+.flipin{animation:flipin .7s cubic-bezier(.25,1,.5,1) both}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,4,31,.55) 0%,rgba(0,4,31,.8) 60%,rgba(0,1,10,.95) 100%)"></div><svg aria-hidden="true" width="1920" height="900" style="position:absolute;left:0;top:0"><polyline points="0,270.0 32,271.9 64,273.8 96,275.7 128,277.4 160,279.2 192,280.7 224,282.2 256,283.6 288,284.7 320,285.8 352,286.6 384,287.2 416,287.7 448,287.9 480,288.0 512,287.8 544,287.5 576,286.9 608,286.2 640,285.2 672,284.1 704,282.8 736,281.4 768,279.9 800,278.2 832,276.5 864,274.7 896,272.8 928,270.9 960,268.9 992,267.0 1024,265.2 1056,263.4 1088,261.6 1120,260.0 1152,258.4 1184,257.0 1216,255.8 1248,254.7 1280,253.8 1312,253.0 1344,252.5 1376,252.1 1408,252.0 1440,252.1 1472,252.3 1504,252.8 1536,253.5 1568,254.3 1600,255.4 1632,256.6 1664,257.9 1696,259.4 1728,261.0 1760,262.7 1792,264.5 1824,266.4 1856,268.3 1888,270.2 1920,272.1" fill="none" stroke="#758FFB" stroke-opacity="0.14" stroke-width="1.5"></polyline><polyline points="0,493.4 32,492.5 64,491.4 96,490.2 128,488.8 160,487.3 192,485.7 224,483.9 256,482.1 288,480.3 320,478.3 352,476.4 384,474.5 416,472.6 448,470.8 480,469.0 512,467.4 544,465.8 576,464.4 608,463.1 640,461.9 672,461.0 704,460.2 736,459.6 768,459.2 800,459.0 832,459.0 864,459.3 896,459.7 928,460.3 960,461.1 992,462.1 1024,463.2 1056,464.6 1088,466.0 1120,467.6 1152,469.3 1184,471.1 1216,472.9 1248,474.8 1280,476.7 1312,478.6 1344,480.5 1376,482.4 1408,484.2 1440,485.9 1472,487.5 1504,489.0 1536,490.4 1568,491.6 1600,492.6 1632,493.5 1664,494.2 1696,494.6 1728,494.9 1760,495.0 1792,494.9 1824,494.5 1856,494.0 1888,493.3 1920,492.4" fill="none" stroke="#96ACFC" stroke-opacity="0.14" stroke-width="1.5"></polyline><polyline points="0,661.4 32,660.2 64,659.2 96,658.4 128,657.7 160,657.3 192,657.0 224,657.0 256,657.2 288,657.5 320,658.1 352,658.9 384,659.8 416,660.9 448,662.2 480,663.6 512,665.2 544,666.9 576,668.6 608,670.4 640,672.3 672,674.2 704,676.1 736,678.0 768,679.9 800,681.7 832,683.5 864,685.1 896,686.6 928,688.0 960,689.3 992,690.4 1024,691.3 1056,692.0 1088,692.5 1120,692.9 1152,693.0 1184,692.9 1216,692.6 1248,692.2 1280,691.5 1312,690.6 1344,689.6 1376,688.4 1408,687.0 1440,685.5 1472,683.9 1504,682.2 1536,680.4 1568,678.5 1600,676.6 1632,674.7 1664,672.8 1696,670.9 1728,669.1 1760,667.3 1792,665.6 1824,664.0 1856,662.6 1888,661.3 1920,660.1" fill="none" stroke="#B9C9FA" stroke-opacity="0.14" stroke-width="1.5"></polyline></svg><div class="abs lab" style="left:72px;top:54px;font-size:13px;color:#747BAD;">Notes</div><div class="abs" style="left:72px;top:78px;font-size:52px;line-height:1">Notes: what each option changes, what is shared, what differs from the build</div><div class="abs" style="left:72px;top:170px;width:408px"><div class="lab w" style="font-size:15px;margin-bottom:14px">Shared</div><p class="bd" style="margin:0 0 12px;font-size:16px">Every pilot's banner card: theme, favourite pilot and vessel, banner title, two badges. AI pilots get a card too (their own pilot art, a title from the AI pool).</p><p class="bd" style="margin:0 0 12px;font-size:16px">Drawn for Regatta 3 v 3; Arcade is the same with four cards in one row. Plays during the existing launch countdown, never longer; Hold A skips.</p></div><div class="abs" style="left:528px;top:170px;width:408px"><div class="lab w" style="font-size:15px;margin-bottom:14px">A Line-up (recommended)</div><p class="bd" style="margin:0 0 12px;font-size:16px">All six cards readable at once, team by team: the simplest to build (a row of card views), works for 2 to 9 pilots by shrinking the cards.</p></div><div class="abs" style="left:984px;top:170px;width:408px"><div class="lab w" style="font-size:15px;margin-bottom:14px">B, C, D</div><p class="bd" style="margin:0 0 12px;font-size:16px">B is the most dramatic for team games, weaker for free-for-all arcade. C gives each pilot a moment (1.2 s each), but six pilots is seven seconds. D shows the vessels in 3D (Rev 171's stage), the card shrinks to a nameplate.</p></div><div class="abs" style="left:1440px;top:170px;width:408px"><div class="lab w" style="font-size:15px;margin-bottom:14px">Against the build</div><p class="bd" style="margin:0 0 12px;font-size:16px">Today the match starts from the lobby's countdown with no pilot intro. The pre-game cards are new: a full-screen view the countdown opens, fed by each player's Display (sent with the lobby seat).</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

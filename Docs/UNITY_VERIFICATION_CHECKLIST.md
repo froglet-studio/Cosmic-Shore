@@ -1025,6 +1025,17 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 Title scoreboard: every pilot's title card on the arcade and arena scoreboard (2026-12-09, Shombith, branch `claude/project-thread-wu5f87`, NOT COMPILED IN UNITY, NOT PLAYED)
+
+Spec `Docs/UI/specs/r186-title-scoreboard.md`; reference compile clean on the changed files only. In the editor:
+1. Play a Skim Race with 3 AI. At the end, four title cards show in finishing order (the winner's bigger), each flipping
+   in one after another; the ladder, the stats row are hidden; Main menu (Y) and Play again (A) sit lower (top 974).
+2. Your card shows "You", your reason line and your count ("First time" / "12th time: Rare"); AI cards show the AI tag
+   and no count.
+3. Play again: the cards clear, the buttons return to 784, the next end screen draws again.
+4. Play a 3v3 arena match (Brood Rush): six cards fit the row; the versus layout is hidden.
+5. A mode without titles (Voyage, Toybox freestyle): the ladder shows as before, buttons at 784.
+6. Phone (390x844 class): nine cards draw the small card; nothing overlaps the buttons.
 ## 🔴 B58: a bounced member stops advertising the dead party at once (2026-12-07, Yash, branch `claude/b58-bounce-publish-6cd7bf`, NOT COMPILED IN UNITY, NOT PLAYED)
 
 **What landed.** When the host drops (or our party session is gone server-side), the bounce publishes a party of one
@@ -30632,3 +30643,21 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
+
+## 🔴 Match titles foundation (2026-12-09, branch claude/project-thread-7shmu9, PR #2655)
+
+Not run in Unity. Ran outside it: the reference compile (`Tools/Build/unity_refcompile/run.sh`: 0 errors in the
+changed files), `node Tools/UGS/CloudCode/titles.test.cjs` (7 passed), `author_title_catalog.py --check`. API:
+`Docs/Titles/UNITY_API.md`. Affects: `MultiplayerMiniGameControllerBase` (attaches `MatchTitleReporter`), `Player`
+(`NetTitleCard`), `PlayerProfileData` (`Identity.Display`), `PlayerDataService.SetTitleDisplay`. In the editor:
+
+1. EditMode: `TitleSystemTests` green (15). The project imports `TitleCatalog.asset`, `TitleCardStyle.asset` and the
+   `CosmicShore/UI/TitleCard` shader without errors (pink means the shader failed to compile).
+2. Put a `TitleCardView` on a 400x648 rect and `Show` a card at each rarity: the halo in the family colour outside,
+   the band in steel / Blue / Jade / Fire with gold corners, the Depth ground moving, frost (Rare), ice cracks (Epic)
+   and fire veins with embers (Legendary) kept off the words. Change the colour set in Profile: the card follows.
+   At 160 px wide the badges, trackers and kind words go.
+3. Finish an arcade match with AI: `MatchTitles.Last` holds one title per pilot, MVP first place; the same titles on a
+   client as on the host.
+4. Two humans in a match: each sees the other's `NetTitleCard` filled (their banner), AI players empty.
+5. With `TitleReportGate.Enabled` still false nothing calls the `titles` endpoint (no Cloud Code warnings).
