@@ -14,6 +14,10 @@ namespace CosmicShore.Gameplay
     [RequireComponent(typeof(NetworkVesselImpactor))]
     public class VesselImpactor : ImpactorBase
     {
+        /// <summary>Raised on every hull-to-prism contact that reaches the prism effects (after the self-trail grace
+        /// and the shell guard), on the peer that runs the contact. A diagnostic hook: listeners only read.</summary>
+        public static event System.Action<IVesselStatus, Prism> PrismHullContact;
+
         // Vessels can carry more than one hull collider (the Squirrel has two
         // BoxColliders), so a single crystal pass raises OnTriggerEnter once per
         // collider pair and the whole crystal effect chain used to run twice.
@@ -35,6 +39,7 @@ namespace CosmicShore.Gameplay
         public override Domains OwnDomain => Vessel.VesselStatus.Domain;
 
         IHullContactGate _contactGate;
+        IHullPrismFilter _prismFilter;
 
         /// <summary>
         /// Whether this hull's TOUCH takes a crystal now (<see cref="IHullContactGate"/>; true for a hull without a gate).
@@ -46,11 +51,16 @@ namespace CosmicShore.Gameplay
         /// both halves of a prism contact.</summary>
         public bool TakesPrismsByContact => _contactGate == null || _contactGate.TakesPrismsByContact;
 
+        /// <summary>Whether this hull's TOUCH meets <paramref name="prism"/> now: <see cref="TakesPrismsByContact"/>, and no
+        /// <see cref="IHullPrismFilter"/> leaves this one alone. Read by both halves of a prism contact.</summary>
+        public bool TouchesPrism(Prism prism) => TakesPrismsByContact && (_prismFilter == null || !_prismFilter.LeavesAlone(prism));
+
         private void Awake()
         {
             Vessel ??= GetComponent<IVessel>();
             networkVesselImpactor ??= GetComponent<NetworkVesselImpactor>();
             TryGetComponent(out _contactGate);
+            TryGetComponent(out _prismFilter);
         }
 
         // Shell-tier probes: the hull colliders whose trigger events land on THIS
@@ -120,7 +130,7 @@ namespace CosmicShore.Gameplay
             switch (impactee)
             {
                 case PrismImpactor prismImpactee:
-                    if (!IsSweepDispatch && !TakesPrismsByContact) return;   // the Jacks' net takes it instead
+                    if (!IsSweepDispatch && !TouchesPrism(prismImpactee.Prism)) return;   // the Jacks' net takes it instead; the Goby leaves the pair's own alone
                     // A pilot does not ram the ribbon still coming out of their own ship. Sits
                     // above the SFX and the whole effect loop, because a self-ram used to cost
                     // real gameplay: VesselDamagePrismEffect shreds your own fresh trail, and on
@@ -139,6 +149,9 @@ namespace CosmicShore.Gameplay
                     if (!IsShellDispatch && PrismShellContactManager.ShellOwnsContact(prismImpactee.Prism))
                         return;
                     if (!DoesEffectExist(vesselImpactorDataContainerSO.VesselPrismEffects)) return;
+                    // A real hull contact (past the self-trail and shell guards): modes that count hits listen
+                    // (Switchback's SwitchbackHitStats). Null when nobody listens; reads only.
+                    PrismHullContact?.Invoke(Vessel?.VesselStatus, prismImpactee.Prism);
                     // SkimRace's track is built from indestructible, environment-owned prisms
                     // (no player name) rather than destructible player trails. Hitting the
                     // track gets its own SFX in SkimRace; every other prism collision (and all
@@ -168,6 +181,7 @@ namespace CosmicShore.Gameplay
                 case OmniCrystalImpactor omniCrystalImpactee:
                 {
                     if (!IsSweepDispatch && !TakesCrystalsByContact) break;   // the Jacks' net takes it instead
+                    if (!IsSweepDispatch && SolitonIsolation.Sealed(omniCrystalImpactee.Crystal)) break;   // carried in a tube
                     if (!TryLatchCrystalImpact(omniCrystalImpactee.Crystal)) break;
                     audioSystem?.PlayGameplaySFX(GameplaySFXCategory.CrystalCollect, transform.position);
                     VesselCameraFeel.Pickup(Vessel?.VesselStatus);
@@ -182,6 +196,10 @@ namespace CosmicShore.Gameplay
 
                 case ElementalCrystalImpactor elementalCrystalImpactee:
                 {
+                    // A hull inside a Soliton Tunnel touches no crystal, a lifeform's heart included, and a crystal a
+                    // tunnel carries is touched by nobody (SolitonIsolation). A sweep (a race ring) still lands.
+                    if (!IsSweepDispatch && (SolitonIsolation.Sealed(Vessel?.VesselStatus)
+                                             || SolitonIsolation.Sealed(elementalCrystalImpactee.Crystal))) break;
                     // A LIVING lifeform's embedded crystal (its heart) is a JOUST surface, not a
                     // pickup: skip the collect chain and run the lifeform-crystal effects instead
                     // (e.g. Squirrel Space-5 Crystal Joust). Local-only - the ecosystem sim is local.
@@ -220,6 +238,9 @@ namespace CosmicShore.Gameplay
                     // SkimmerImpactor.AcceptImpactee.
                     if (skimmerImpactee.Skimmer
                         && ReferenceEquals(skimmerImpactee.Skimmer.VesselStatus, Vessel?.VesselStatus)) return;
+                    // a hull inside a Soliton Tunnel and a skimmer outside it never meet (SolitonIsolation)
+                    if (skimmerImpactee.Skimmer
+                        && SolitonIsolation.Apart(skimmerImpactee.Skimmer.VesselStatus, Vessel?.VesselStatus)) return;
                     var skimmerEffects = vesselImpactorDataContainerSO.VesselSkimmerEffects;
                     if (!DoesEffectExist(skimmerEffects)) return;
                     audioSystem?.PlayGameplaySFX(GameplaySFXCategory.VesselImpact, transform.position);

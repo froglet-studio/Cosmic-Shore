@@ -27,11 +27,12 @@ namespace CosmicShore.Gameplay
     /// renders is derived from one synchronised <c>ServerTime</c> instant, so no peer ticks a
     /// clock of its own and two machines cannot disagree about how long is left.</para>
     ///
-    /// <para><b>The two countdowns are one countdown.</b> "Auto-start after 30s" and "everyone is
-    /// ready, go in 3" are the same deadline at different values: readying up SNAPS the deadline
-    /// in to <see cref="allReadySeconds"/>. That is why the hub can show its 3-2-1 with a single
-    /// rule - <c>SecondsRemaining &lt;= 3</c> - and why an unready lobby gets exactly the same
-    /// final three seconds as a ready one, which is what the design asked for.</para>
+    /// <para><b>No clock between matches (Shombith, 2026-12-02: "remove the ready timer in maelstrom
+    /// between matches").</b> The round launches when every pilot has pressed READY, at once: no
+    /// auto-start and no 3-2-1. All three fields below ship at 0, which is "off"; a value above 0
+    /// brings that clock back (the auto-start and the all-ready delay are one deadline, readying
+    /// up SNAPS it in to <see cref="allReadySeconds"/>). The cost is stated: a pilot who never
+    /// readies holds the party in the hub.</para>
     ///
     /// <para>Only ever active in <see cref="MaelstromPhase.Lobby"/> (the opening lobby and the
     /// between-round hub). It stays idle on the summary/stats screen, which shares the scene.</para>
@@ -43,25 +44,32 @@ namespace CosmicShore.Gameplay
         [SerializeField] MaelstromDataSO tournamentData;
 
         [Header("Countdown (seconds)")]
-        [Tooltip("Auto-start delay when NOT everyone is ready. The countdown text only appears " +
-                 "for the last few seconds of it - see CountdownVisibleSeconds.")]
-        [SerializeField, Min(1f)] float autoStartSeconds = 30f;
+        [Tooltip("Auto-start delay when NOT everyone is ready. 0 = never: the hub waits until every " +
+                 "pilot has readied.")]
+        [SerializeField, Min(0f)] float autoStartSeconds = 0f;
 
-        [Tooltip("Start delay once EVERY connected player has readied. The deadline SNAPS in to " +
-                 "this, so readying up is what turns the wait into a 3-2-1.")]
-        [SerializeField, Min(1f)] float allReadySeconds = 3f;
+        [Tooltip("Start delay once EVERY connected player has readied. 0 = launch at once.")]
+        [SerializeField, Min(0f)] float allReadySeconds = 0f;
 
-        [Tooltip("How many seconds out the GAME STARTS IN counter becomes visible. Matches " +
-                 "allReadySeconds so an all-ready start and the tail of an auto-start read " +
-                 "identically.")]
-        [SerializeField, Min(1f)] float countdownVisibleSeconds = 3f;
+        [Tooltip("How many seconds out the GAME STARTS IN counter becomes visible. 0 = never shown.")]
+        [SerializeField, Min(0f)] float countdownVisibleSeconds = 0f;
+
+        [Header("Hand-over to the round")]
+        [Tooltip("Longest the host holds the round's scene load, after the countdown reaches zero, " +
+                 "while the hub's arena is handed to the prism pool for the round to reuse (that " +
+                 "includes waiting for a preview still being laid). The arena eases away meanwhile. " +
+                 "The load starts as soon as the hand-over finishes; at this limit it starts anyway " +
+                 "and the round clones what was not parked. 0 does not wait.")]
+        [SerializeField, Min(0f)] float parkArenaMaxSeconds = 5f;
 
         // The host's authoritative copy. Mirrored onto every Player so peers can read it; held
         // here as well so a player object spawning late can be caught up (see PublishTicket).
         MaelstromRoundTicket _authoritative = MaelstromRoundTicket.None;
 
         bool _armed;      // server: deadline set for this hub visit
-        bool _started;    // server: BeginNextRound already fired (one-shot)
+        bool _started;    // server: the countdown reached zero and the launch began (one-shot)
+        bool _launchHeld; // server: zero reached, BeginNextRound waits on the arena hand-over
+        float _launchHoldDeadline;   // unscaled time at which a held launch goes anyway
 
         readonly List<IPlayer> _humans = new();
 
@@ -97,7 +105,8 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>True while the 3-2-1 should be on screen - the last few seconds either way.</summary>
-        public bool ShowFinalCountdown => Ticket.IsArmed && SecondsRemaining <= Mathf.CeilToInt(countdownVisibleSeconds);
+        public bool ShowFinalCountdown => countdownVisibleSeconds > 0f && Ticket.IsArmed &&
+                                          SecondsRemaining <= Mathf.CeilToInt(countdownVisibleSeconds);
 
         /// <summary>This peer's own ready state.</summary>
         public bool LocalReady
@@ -191,7 +200,8 @@ namespace CosmicShore.Gameplay
                     GameIndex = (short)Mathf.Clamp(tournamentData != null ? tournamentData.PendingGameIndex : -1,
                                                    -1, short.MaxValue),
                     Intensity = (byte)Mathf.Clamp(tournamentData != null ? tournamentData.PendingIntensity : 0, 0, 255),
-                    StartServerTime = nm.ServerTime.Time + autoStartSeconds,
+                    // Unarmed (0) without an auto-start: only everyone readying sets the instant.
+                    StartServerTime = autoStartSeconds > 0f ? nm.ServerTime.Time + autoStartSeconds : 0d,
                 };
                 _armed = true;
                 ClearReadyFlags();
@@ -208,7 +218,7 @@ namespace CosmicShore.Gameplay
             // to the roster in this hub.
             if (!_started) EnsureHubBots();
 
-            if (!_started && nm.ServerTime.Time >= _authoritative.StartServerTime)
+            if (!_started && _authoritative.IsArmed && nm.ServerTime.Time >= _authoritative.StartServerTime)
             {
                 _started = true;
 
@@ -217,8 +227,50 @@ namespace CosmicShore.Gameplay
                 // BeginNextRound, which loads the scene.
                 ResolveHubInitializer()?.DespawnHubBots();
 
-                tc.BeginNextRound();
+                // Hand the previewed arena to the prism pool BEFORE the load: the round lays the
+                // same world, and prisms parked now are re-issued there instead of cloned again
+                // (two full lays a round, each a long frame with Relay live, is where a host
+                // dropped the party: Docs/Reports/MAELSTROM_MULTIPLAYER_RUNS.md finding 1). Every
+                // peer starts its own hand-over at zero (MaelstromSceneView); only the host can
+                // hold the load for it, and only for parkArenaMaxSeconds.
+                var preview = ResolvePreviewHost();
+                if (preview) preview.ParkArenaForRound();
+                _launchHeld = true;
+                _launchHoldDeadline = Time.unscaledTime + parkArenaMaxSeconds;
             }
+
+            if (_launchHeld)
+            {
+                var preview = ResolvePreviewHost();
+                bool handOverRunning = preview && preview.IsParkingArena;
+                if (ShouldLaunchNow(handOverRunning, Time.unscaledTime, _launchHoldDeadline))
+                {
+                    _launchHeld = false;
+                    // Still running at the limit: the round clones what was not parked. Say so in the
+                    // test log, or a run with "Prisms reused 0" has nothing that explains it.
+                    if (handOverRunning)
+                        NetSessionRecorder.Mark("arenaParkCutShort", $"{parkArenaMaxSeconds:0.0}s");
+                    tc.BeginNextRound();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Does a launch held for the arena hand-over go now? When the hand-over is no longer
+        /// running (finished, or there was nothing to hand over), or at the deadline whatever it is
+        /// doing - a hand-over that stalls must never hold the party on the launch sheet.
+        /// </summary>
+        internal static bool ShouldLaunchNow(bool handOverRunning, float now, float deadline) =>
+            !handOverRunning || now >= deadline;
+
+        MaelstromPreviewHost _previewHost;
+
+        /// <summary>The hub's preview panel, found once. Null in a hub with none: nothing to hand over.</summary>
+        MaelstromPreviewHost ResolvePreviewHost()
+        {
+            if (_previewHost) return _previewHost;
+            _previewHost = FindFirstObjectByType<MaelstromPreviewHost>(FindObjectsInactive.Include);
+            return _previewHost;
         }
 
         MaelstromHubVesselInitializer _hubInitializer;
@@ -263,7 +315,7 @@ namespace CosmicShore.Gameplay
                 if (!_humans[i].IsMaelstromReady) return;
 
             double snap = nm.ServerTime.Time + allReadySeconds;
-            if (snap < _authoritative.StartServerTime)
+            if (!_authoritative.IsArmed || snap < _authoritative.StartServerTime)
                 _authoritative.StartServerTime = snap;
         }
 
@@ -462,6 +514,7 @@ namespace CosmicShore.Gameplay
 
             _armed = false;
             _started = false;
+            _launchHeld = false;
             _authoritative = MaelstromRoundTicket.None;
             Ticket = MaelstromRoundTicket.None;
 

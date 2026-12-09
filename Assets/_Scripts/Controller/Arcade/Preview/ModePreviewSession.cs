@@ -291,7 +291,15 @@ namespace CosmicShore.Gameplay
             bool sameCard = _definition == definition &&
                             _state is State.Standing or State.Showing or State.Live;
             bool sameArena = !definition || !definition.ArenaDiffers(intensity, _intensity);
-            if (sameCard && sameArena)
+
+            // ...but a gate race's MODEL is its course, and every course setting is per-intensity
+            // even where the cell is shared (all the vessel Time games run one cell at every
+            // rung). The model costs a mesh, not a cell build, so while the card is only being
+            // looked at a new rung re-stands it; in flight the rings alone follow, below.
+            bool modelCourseChanges = sameCard && intensity != _intensity &&
+                                      (_state is State.Standing or State.Showing) &&
+                                      definition && RaceCourseSource.For(definition.Mode) != null;
+            if (sameCard && sameArena && !modelCourseChanges)
             {
                 bool courseChanges = intensity != _intensity && _gateCourse && _gateCourse.IsRaised;
                 _intensity = intensity;
@@ -494,8 +502,8 @@ namespace CosmicShore.Gameplay
                 // arena camera only stands down once the gameplay one has the texture, so the
                 // surface never has a frame with nobody drawing into it - which is the white
                 // rectangle this window is built to never show.
-                if (!HandCameraToWindow())
-                    throw new InvalidOperationException("no gameplay camera to lend");
+                if (!HandCameraToWindow(out var missing))
+                    throw new InvalidOperationException($"no gameplay camera to lend ({missing})");
                 _arena.EndArenaCamera();
                 _arena.StrikeModel();     // the real world is up; the model has nothing left to say
 
@@ -827,7 +835,12 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void SetLocalTrailPaused(bool paused)
         {
-            var controller = gameData?.LocalPlayer?.Vessel?.VesselStatus?.VesselPrismController;
+            // Alive() first: a launch mid-preview destroys the menu vessel while LocalPlayer still
+            // names it, and `?.` on the interface-typed chain cannot see that (bug ledger
+            // E-1f2ed4d48a / E-43417aef52, "Unwinding the ... preview hit: VesselStatus destroyed").
+            var vessel = gameData?.LocalPlayer?.Vessel;
+            if (!Alive(vessel)) return;
+            var controller = vessel.VesselStatus?.VesselPrismController;
             if (controller) controller.SetSpawnerPaused(paused);
         }
 
@@ -1152,14 +1165,30 @@ namespace CosmicShore.Gameplay
             await SwapVessel(target, remember: false, ct);
         }
 
-        bool HandCameraToWindow()
+        /// <summary>
+        /// Lends the gameplay camera to the preview window. On failure <paramref name="missing"/>
+        /// names the ONE piece that was not there: five different absences used to share the
+        /// message "no gameplay camera to lend" (ledger E-1eea72bc60, four machines), so the
+        /// report could not say which to fix. Diagnostic text only - it reaches the log, never
+        /// the player.
+        /// </summary>
+        bool HandCameraToWindow(out string missing)
         {
             var manager = CameraManager.Instance;
             var vessel = gameData?.LocalPlayer?.Vessel;
             var texture = _window ? _window.LiveTexture : null;
-            if (!manager || !Alive(vessel) || vessel.VesselStatus == null || !texture) return false;
+            missing = !manager ? "no CameraManager"
+                : !Alive(vessel) ? "the local vessel is gone"
+                : vessel.VesselStatus == null ? "the vessel has no status"
+                : !_window ? "the preview window is gone"
+                : !texture ? "the preview window has no live texture"
+                : null;
+            if (missing != null) return false;
 
-            return manager.BeginWindowedPlayerCamera(vessel.VesselStatus.CameraFollowTarget, texture) != null;
+            if (manager.BeginWindowedPlayerCamera(vessel.VesselStatus.CameraFollowTarget, texture) != null)
+                return true;
+            missing = "CameraManager would not start a windowed player camera";
+            return false;
         }
 
         // ── The drill (Lesson + Mentor) ─────────────────────────────────────

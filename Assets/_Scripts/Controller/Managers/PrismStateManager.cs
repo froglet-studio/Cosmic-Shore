@@ -33,6 +33,12 @@ namespace CosmicShore.Gameplay
 
         public BlockState CurrentState { get; private set; } = BlockState.Normal;
 
+        /// <summary>Shielded with no deactivation pending: <see cref="ActivateShield"/> with no duration would
+        /// change nothing but replay the shield's sound and material swap.</summary>
+        public bool HoldsUntimedShield =>
+            prism != null && prism.prismProperties is { IsShielded: true } &&
+            !(PrismTimerManager.Instance != null && PrismTimerManager.Instance.HasShieldTimer(this));
+
         /// <summary>
         /// Magnitude of the impact vector that CAUSED this temporary shield, and the
         /// true-velocity ceiling that came with it — carried from the shielding blow to
@@ -369,6 +375,9 @@ namespace CosmicShore.Gameplay
             // grids on every shield transition. The cell no-ops when the classification
             // did not actually change, so re-applying an existing shield costs a compare.
             PrismSpatialIndex.Instance?.ForwardShieldChangeToCell(prism.SpatialIndexId);
+
+            // The shell's volume is the owner's (Garrett, 2026-11-18): book it as it goes up or comes off.
+            prism.BookShieldVolume();
         }
 
         private void OnDisable()

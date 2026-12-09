@@ -30,15 +30,64 @@ namespace CosmicShore.UI
         [SerializeField] private string spectateWord = "Spectate";
         [SerializeField] private string inviteWord = "Invite";
         [SerializeField] private string invitedWord = "Invited";
+        [Tooltip("The join slot's word on the row of a pilot who invited you (Rev 172 A, section 267): pressing it accepts.")]
+        [SerializeField] private string acceptWord = "Accept";
         [SerializeField] private CanvasGroup inviteGroup;
         [SerializeField] private CanvasGroup joinGroup;
         [SerializeField] private CanvasGroup cancelGroup;
 
+        [Header("One verb (Rev 40 E, Docs/MENU_REDESIGN_B.md section 107)")]
+        [Tooltip("Show at most ONE button: Cancel while our invite is out, else Join / Spectate, else Invite. The " +
+                 "three share one fixed slot, so a row can never draw two buttons over each other (2026-10-31: " +
+                 "INVITE and SPECTATE overlapped). The pending invite shows Cancel, not a dimmed Invited.")]
+        [SerializeField] private bool oneVerbPerRow;
+
+        bool _wantInvite, _wantJoin, _wantCancel;
+        bool _accept;
+
+        /// <summary>
+        /// This pilot invited you: the row's one verb is Accept, in the join slot (FriendsListPanel routes the press to the
+        /// invite). Set before <see cref="OnlineInfoEntry.Populate"/>, which draws the join slot's word.
+        /// </summary>
+        public void SetAccept(bool accept)
+        {
+            _accept = accept;
+            ApplyParts();
+        }
+
         protected override void SetPartShown(Component part, bool shown)
         {
-            if (part == InviteButton) KitVisibility.SetShown(inviteGroup, shown);
-            else if (part == JoinButton) KitVisibility.SetShown(joinGroup, shown);
-            else if (part == CancelButton) KitVisibility.SetShown(cancelGroup, shown);
+            if (part == InviteButton) _wantInvite = shown;
+            else if (part == JoinButton) _wantJoin = shown;
+            else if (part == CancelButton) _wantCancel = shown;
+            else return;
+            ApplyParts();
+        }
+
+        void ApplyParts()
+        {
+            var (invite, join, cancel) = VisibleParts(oneVerbPerRow, _wantInvite, _wantJoin, _wantCancel,
+                                                      preferInvite: CurrentStatus == Status.Online && !_accept);
+            KitVisibility.SetShown(inviteGroup, invite);
+            KitVisibility.SetShown(joinGroup, join);
+            KitVisibility.SetShown(cancelGroup, cancel);
+        }
+
+        /// <summary>
+        /// Which buttons show, from the ones the row asked for. With one verb a row shows a single button: Cancel wins,
+        /// then Join / Spectate, then Invite - except for a pilot alone in the menu (<paramref name="preferInvite"/>),
+        /// whose row says Invite while Join stays on offer in their profile card. Pure, so it is tested without a row.
+        /// </summary>
+        internal static (bool invite, bool join, bool cancel) VisibleParts(bool oneVerb, bool invite, bool join, bool cancel,
+                                                                           bool preferInvite = false)
+        {
+            if (!oneVerb) return (invite, join, cancel);
+            if (cancel) return (false, false, true);
+            // A pilot alone in the menu: Invite, or nothing when you cannot invite (your party is full). Never Join on the
+            // row: that would leave your own party (section 267, bug 1); their profile card still offers it.
+            if (preferInvite) return (invite, false, false);
+            if (join) return (false, true, false);
+            return (invite, false, false);
         }
 
         protected override void DrawLabel(Status status, bool pending, string text, Color color)
@@ -60,7 +109,7 @@ namespace CosmicShore.UI
             // Not pressable reads as the kit's Inactive look through the button's own interactable flag.
             if (JoinButton is KitButton button)
                 button.Variant = spectate ? KitButtonVariant.Default : KitButtonVariant.Play;   // joining is the call to action; watching is neutral
-            if (joinLabel) joinLabel.SetText(spectate ? spectateWord : joinWord);
+            if (joinLabel) joinLabel.SetText(spectate ? spectateWord : _accept ? acceptWord : joinWord);
         }
 
         // The kit row has no tinted background: the status line carries the state.
@@ -68,9 +117,11 @@ namespace CosmicShore.UI
 
         protected override void OnInvitePendingChanged(bool pending)
         {
-            if (pending && InviteButton)
+            // With one verb the pending row shows only its Cancel (ApplyParts); otherwise the Invite stays, dimmed.
+            if (pending && InviteButton && !oneVerbPerRow)
             {
-                KitVisibility.SetShown(inviteGroup, true);
+                _wantInvite = true;
+                ApplyParts();
                 InviteButton.interactable = false;
             }
             if (inviteLabel) inviteLabel.SetText(pending ? invitedWord : inviteWord);

@@ -18,9 +18,10 @@ written (author_urchin_hud.py, whose YAML pieces this imports):
 
 2. `GobyHUDVariant.prefab`, a Prefab VARIANT of `VesselHUDPrefab.prefab` (never a copy): the base root's dead
    missing-script component removed, `GobyPistolHUDView` on the root with BOTH seats' icons per card, and per element
-   a bare host + icon (authored at the lockup's icon box, so the derived scale is 1), plus two gauges, each under the
+   a bare host + icon (authored at the lockup's icon box, so the derived scale is 1), plus three gauges, each under the
    card it reports on and bound twice (the view writes, the lockup adopts):
 
+     Mass card   gauge = massGauge    the Pistol's energy (Garrett, 2026-10-29: "the energy should be shown on its mass icon")
      Time card   gauge = timeGauge    the Goby's dart charge, or the Pistol's speed
      Space card  gauge = spaceGauge   how far the undertow reaches (both seats)
 
@@ -185,13 +186,35 @@ def icons():
         yield p
 
 
+# The ability-icon kit owns the PNGs now (Tools/Build/icon_kit/specs/goby.py, the 2026-11-07 roster pass: each seat's
+# cards drawn from the real Goby and Pistol hulls). This generator keeps the guids it gave them (the metas) and the
+# variant's bindings; the placeholder drawings above stay only as the record of what the kit replaced.
+KIT_OWNS_PNGS = True
+OMNI_PNG = "Core/Goby_OmniCrystal.png"
+
+
+# Each card's level-5 picture (the fleet pass, 2026-11-13), on the seat whose act the upgrade changes: None keeps that
+# seat's card through the upgrade (the card's rim and bloom still mark it). element -> (Goby's, Pistol's)
+UPGRADED = {1: (None, "Pistol_VortexSteal"), 2: (None, "Pistol_Fortress"), 3: ("Goby_DeepUndertow", None),
+            4: ("Goby_PhaseDart", None)}
+
+
+def kit_ref(name):
+    return f"{{fileID: 21300000, guid: {kit_guid(name)}, type: 3}}" if name else "{fileID: 0}"
+
+
+def kit_guid(name: str) -> str:
+    """The icon kit's deterministic guid for a NEW icon (icon_kit/author.py guid_for): the omni card's sprite."""
+    return hashlib.md5(f"CosmicShore/IconKit/Goby/{name}".encode()).hexdigest()
+
+
 def icon_writes() -> dict:
-    for png, fn in icons():
-        c = coverage(fn)
-        assert 0.08 <= c <= 0.45, f"{png}: coverage {c:.3f} outside the readable band"
     out = {ICON_DIR + ".meta": folder_meta(guid_for("Goby.folder"))}
     for png, fn in icons():
-        out[f"{ICON_DIR}/{png}"] = render(fn)
+        if not KIT_OWNS_PNGS:
+            c = coverage(fn)
+            assert 0.08 <= c <= 0.45, f"{png}: coverage {c:.3f} outside the readable band"
+            out[f"{ICON_DIR}/{png}"] = render(fn)
         out[f"{ICON_DIR}/{png}.meta"] = sprite_meta(guid_for(png))
     return out
 
@@ -212,7 +235,9 @@ V_VIEW = 7881000000000000002
 V_BASE = 7881000000000001000
 TIME_GAUGE = dict(go=V_BASE + 200, rt=V_BASE + 201, cr=V_BASE + 202, img=V_BASE + 203)
 SPACE_GAUGE = dict(go=V_BASE + 210, rt=V_BASE + 211, cr=V_BASE + 212, img=V_BASE + 213)
-GAUGE_ON = {"Time": ("DartAndSpeedGauge", TIME_GAUGE), "Space": ("UndertowReachGauge", SPACE_GAUGE)}
+MASS_GAUGE = dict(go=V_BASE + 220, rt=V_BASE + 221, cr=V_BASE + 222, img=V_BASE + 223)
+GAUGE_ON = {"Time": ("DartAndSpeedGauge", TIME_GAUGE), "Space": ("UndertowReachGauge", SPACE_GAUGE),
+            "Mass": ("PistolEnergyGauge", MASS_GAUGE)}
 GAUGE_FILL = "{r: 0.22, g: 0.51, b: 1, a: 0.55}"
 READY = "{r: 0.96, g: 0.96, b: 1, a: 0.5}"
 
@@ -259,7 +284,9 @@ def variant_text() -> str:
                         f"    gauge: {{fileID: {gauge[1]['img'] if gauge else 0}}}\n")
         seat_icons.append(f"  - element: {element}\n"
                           f"    goby: {sprite_ref(gpng)}\n"
-                          f"    pistol: {sprite_ref(ppng)}\n")
+                          f"    pistol: {sprite_ref(ppng)}\n"
+                          f"    gobyUpgraded: {kit_ref(UPGRADED[element][0])}\n"
+                          f"    pistolUpgraded: {kit_ref(UPGRADED[element][1])}\n")
 
     head = f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
@@ -308,7 +335,7 @@ MonoBehaviour:
   highlights: []
   abilityIcons:
 {"".join(bindings)}  coreAbilities: []
-  omniAbilitySprite: {{fileID: 0}}
+  omniAbilitySprite: {{fileID: 21300000, guid: {kit_guid("Goby_OmniCrystal")}, type: 3}}
   upgradeHighlightScale: 1.15
   upgradePunchScale: 1.35
   upgradePunchDuration: 0.35
@@ -320,6 +347,7 @@ MonoBehaviour:
   seatIcons:
 {"".join(seat_icons)}  timeGauge: {{fileID: {TIME_GAUGE['img']}}}
   spaceGauge: {{fileID: {SPACE_GAUGE['img']}}}
+  massGauge: {{fileID: {MASS_GAUGE['img']}}}
   gaugeColor: {GAUGE_FILL}
   gaugeFullColor: {READY}
 """
@@ -527,6 +555,13 @@ def check_variant(text: str):
             errs.append(f"GobyHUDVariant: the {name} card does not carry both seats' icons ({gpng}, {ppng})")
     if len(set(guid_for(p) for p, _ in icons())) != 8:
         errs.append("GobyHUDVariant: two cards share an icon")
+    for name, (_, g) in GAUGE_ON.items():
+        element = next(e for e, n, _, _ in CARDS if n == name)
+        if f"  - element: {element}\n    icon: {{fileID: {host_ids([n for _, n, _, _ in CARDS].index(name))['icon_img']}}}\n" \
+                f"    upgradedSprite: {{fileID: 0}}\n    gauge: {{fileID: {g['img']}}}\n" not in text:
+            errs.append(f"GobyHUDVariant: the {name} card does not bind its gauge")
+    if f"  massGauge: {{fileID: {MASS_GAUGE['img']}}}\n" not in text:
+        errs.append("GobyHUDVariant: the view does not write the Mass card's energy gauge")
     return errs
 
 
@@ -579,6 +614,10 @@ def self_test() -> int:
         fails.append(f"the variant fails: {check_variant(v)}")
     if not check_variant(v.replace(sprite_ref("Pistol_Dive.png"), sprite_ref("Goby_Dart.png"))):
         fails.append("check_variant did not fire on a card with one seat's icon")
+    if not check_variant(v.replace(f"  massGauge: {{fileID: {MASS_GAUGE['img']}}}\n", "  massGauge: {fileID: 0}\n")):
+        fails.append("check_variant did not fire on the energy gauge unwritten")
+    if not check_variant(v.replace(f"    gauge: {{fileID: {MASS_GAUGE['img']}}}\n", "    gauge: {fileID: 0}\n")):
+        fails.append("check_variant did not fire on the Mass card's gauge unbound")
     for f in fails:
         print("SELF-TEST FAIL:", f)
     print("author_goby_hud self-test:", "ok" if not fails else f"{len(fails)} failure(s)")
@@ -600,7 +639,7 @@ def main(argv) -> int:
         return 1 if drift or errs else 0
     print(f"wrote {len(drift)} file(s)" + "".join(f"\n  {d}" for d in drift))
     for png, fn in icons():
-        print(f"  {png:20} guid {guid_for(png)}  coverage {coverage(fn):.3f}")
+        print(f"  {png:20} guid {guid_for(png)}  (drawn by icon_kit/specs/goby.py)")
     return 1 if errs else 0
 
 

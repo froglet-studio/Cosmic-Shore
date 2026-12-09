@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using CosmicShore.Utility;
+using CosmicShore.ScriptableObjects;
 
 namespace CosmicShore.UI
 {
@@ -78,6 +79,15 @@ namespace CosmicShore.UI
         [Header("Words")]
         [SerializeField] private string lockedWord = "Locked";
         [SerializeField] private string ownedWord = "Owned";
+        [Tooltip("The header's kicker above the vessel's name on OVERVIEW (roles and archetypes, Shombith 2026-11-26): " +
+                 "{role} is the vessel's role, {archetypes} its archetypes primary first, {state} the owned / locked word. " +
+                 "Upper-cased. Empty shows nothing.")]
+        [SerializeField] private string kickerTemplate = "{role} · {archetypes} · {state}";
+        [Tooltip("The kicker for a vessel the archetype board gives no role yet; {state} is the owned / locked word. " +
+                 "Upper-cased. Empty shows nothing.")]
+        [SerializeField] private string roleLessKickerTemplate = "VESSEL · {state}";
+        [Tooltip("Between the archetypes in {archetypes} (primary, then secondary, then tertiary).")]
+        [SerializeField] private string archetypeSeparator = " / ";
         [Tooltip("The unlock button; {cost} is filled in.")]
         [SerializeField] private string unlockTemplate = "UNLOCK - {cost}";
         [SerializeField] private string unlockFreeWord = "UNLOCK - FREE";
@@ -86,7 +96,7 @@ namespace CosmicShore.UI
         [Tooltip("The popup's confirm button; {cost} is filled in.")]
         [SerializeField] private string confirmTemplate = "CONFIRM - {cost}";
         [Tooltip("The shortfall line; {amount} is filled in.")]
-        [SerializeField] private string shortfallTemplate = "You need {amount} more crystals.";
+        [SerializeField] private string shortfallTemplate = "You need {amount} more OmniCrystals.";
 
         SO_Vessel _currentShip;
 
@@ -163,6 +173,12 @@ namespace CosmicShore.UI
 
             bool isLocked = _currentShip.IsLocked;
             int cost = _currentShip.UnlockCost;
+
+            // Rev 24: the header above the vessel belongs to the tabs (it follows the tab); OVERVIEW shows this one.
+            if (tabs)
+                tabs.SetVesselHeader(HangarArchetypeWords.Kicker(VesselArchetypesSO.Load(), _currentShip.Class, kickerTemplate,
+                                         roleLessKickerTemplate, archetypeSeparator, isLocked ? lockedWord : ownedWord),
+                                     _currentShip.CardName.ToUpperInvariant(), _currentShip.Description);
 
             if (chipLabel)
             {

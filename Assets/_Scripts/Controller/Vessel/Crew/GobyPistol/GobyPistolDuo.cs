@@ -13,16 +13,24 @@ namespace CosmicShore.Gameplay
     /// that represents a goby and synergizes with the pistol and its kit" - the watchman goby and the near-blind pistol
     /// shrimp that share a burrow. The design: <c>.claude/skills/duo-vessel/references/designs/goby-and-pistol.md</c> §11.
     /// <list type="bullet">
-    /// <item><b>The Goby</b> never cruises. It perches, aims, and DARTS like the Shrike slings itself: hold Dart to charge
-    /// the distance, let go, and it flies there in <c>dartSeconds</c>, stopping on the first block on its line (Time 5: it
-    /// passes through prisms). A dart into open space makes its own perch. Each dart lays the Pistol's ground. It LOCKS
-    /// rival vessels (then fauna) in its nose's cone.</item>
+    /// <item><b>The Goby</b> never flies (Garrett, 2026-11-24: "its only movement [is] stretches of different length
+    /// between perches ... only shoot itself from perch to perch"). It sits where it landed, the two thumbs turning the
+    /// hull (and so the Pistol's plane), and DARTS like the Shrike slings itself: hold Dart to charge the distance (a tap
+    /// is a short hop), let go, and it flies there in <c>dartSeconds</c>, stopping on the first block on its line (Time 5:
+    /// it passes through prisms). A dart into open space makes its own perch. A landing far enough from the last island's
+    /// end lays the Pistol's next island. It LOCKS rival vessels (then fauna) in its nose's cone.</item>
     /// <item><b>The Pistol</b> rides the ground from perch to perch on a FLAT plane through the dart, downhill whichever
     /// way it goes (<see cref="PistolPlane"/>), Tiny Wings style. At each perch it rests and builds a DEN of prisms and
-    /// shielded prisms (Mass 5: danger and super-shielded too), as many as the distance it travelled since its last den
-    /// and Mass make; it may ride back to an old den to add to it. Mass beside its plane is pulled into it (Space; Space
-    /// 5: shielded too). Its Snap fires a vortex ring; with the Goby locked on a rival that is on the Pistol's screen, the
-    /// ring homes on it and takes petals (Charge). Time is its jump's cooldown.</item>
+    /// shielded prisms (Mass 5: danger and super-shielded too), as many as its ENERGY and Mass make; it may ride back to an
+    /// old den to add to it. Energy comes from the blocks of its ground it flies over instead of riding, the nth block of a
+    /// flight more than the last, and each block flown over grows across the trail, is shielded once full, or is restored
+    /// if it was destroyed (Garrett, 2026-10-29). Mass beside its plane is pulled into it, and crystals too, which it
+    /// collects (Space; Space 5: shielded too); the path map weighs each island's two sides (one ridden ahead, the other
+    /// back) by the unshielded opposing mass on it. Its Snap fires a vortex ring; with the Goby locked on a rival that is on the Pistol's screen,
+    /// the ring homes on it and takes petals (Charge). Time is its jump's cooldown. Where a block of its ground was
+    /// destroyed the ground is a hole it must clear (<see cref="PistolGround"/>); one that falls in restores the gap's blocks
+    /// it got past, loses its energy, and comes out of a vortex-ring portal on the standing ground beyond the gap
+    /// (2026-10-29), so a gap shrinks with every pass.</item>
     /// </list>
     ///
     /// <para>One human flies one half and the seat's AI the other; the swap is the arena's gesture (D-pad left / right,
@@ -33,7 +41,7 @@ namespace CosmicShore.Gameplay
     /// <para>It lives on <c>Goby.prefab</c> and wakes only on the LOCAL pilot's hull while a human flies it (CrewSeat):
     /// the Pistol, the dens, the pull and the rings are simulated on that one machine until the crew is networked.</para>
     /// </summary>
-    public sealed class GobyPistolDuo : MonoBehaviour, ICrewSeat, ICrewButtons, IHullParkAware, ICrewStations, ICrewRelay
+    public sealed class GobyPistolDuo : MonoBehaviour, ICrewSeat, ICrewButtons, IHullParkAware, ICrewStations, ICrewRelay, IUprightSeat, IHullPrismFilter
     {
         enum Half { Goby = 0, Pistol = 1 }
 
@@ -57,6 +65,11 @@ namespace CosmicShore.Gameplay
         readonly List<Den> _perches = new();                 // perch k: where the Goby sat, and the den the Pistol builds there
         readonly List<PlaneSegment> _segments = new();
         readonly List<PistolPlane.HillTrack> _tracks = new();   // each island's ground, built from its perches' seed (the same on every machine)
+        // which of each island's ground blocks still stand (a destroyed one is a hole the Pistol must clear), and the blocks
+        // themselves, where this machine laid them or found them (a rider's machine finds them as the Pistol nears)
+        readonly List<PistolGround> _grounds = new();
+        readonly List<Prism[]> _groundBlocks = new();
+        float _bindAt;
         readonly Trail _trail = new();
 
         // the Goby: its dart and its lock
@@ -67,13 +80,14 @@ namespace CosmicShore.Gameplay
         Transform _lockTarget; IVesselStatus _lockVessel; bool _lockIsVessel;
 
         // the Goby's own AI (while the human flies the Pistol): it aims the hull and darts by the same calls the buttons make
-        Vector3 _aiDir; float _aiDecideAt, _aiIslandGoal; bool _aiHasDir;
+        Vector3 _aiDir; float _aiDecideAt, _aiIslandGoal; bool _aiHasDir; int _aiPerchesSeen;
         // its route: the island it means to lay next, aimed where the most opposing prisms are (PistolPaths.BestHeading)
         readonly List<Vector3> _routePts = new();
         uint _misjudgeSeed;
         Vector3 _aiRouteEnd; bool _aiHasRoute; int _aiRouteCount;
         const int RoutePointsMax = 2048;   // the opposing prisms a route is weighed against (sampled evenly beyond that)
-        // perched: pinned on the end of an island, aiming, until the perch time is up (it cruises between perches)
+        // perched at an island's end: the AI Goby aims there for the perch time before it darts on (the hull is pinned
+        // throughout: it never flies)
         bool _perched; float _perchT;
         PistolAI.Mulberry32 _aiRng;
 
@@ -81,15 +95,39 @@ namespace CosmicShore.Gameplay
         PistolBodyMath.State _p; PistolBodyMath.Settings _body; VortexRing.Settings _vs;
         PistolPlane.Frame _f; PistolAI _ai;
         int _seg = -1, _dir = 1, _at, _travelDir = 1;
-        bool _resting = true; float _restT, _waitT, _travelled; int _restQueue, _restSpawned;
+        bool _resting = true; float _restT, _waitT; int _restQueue, _restSpawned;
+        // the Pistol's ENERGY (Garrett, 2026-10-29): every block it flies over instead of riding gives some, the nth of one
+        // flight more (big jumps pay); a den is built from it, and a fall through a hole loses it all
+        float _energy; int _flightBlocks;
+        readonly List<int> _skipped = new();
+        readonly Dictionary<Crystal, float> _crystalTakenAt = new();
         bool _touchGhost, _touchSnap, _backPressed;
         float _dive;
+        // a fall into a gap in the trail (Garrett, 2026-10-29): two vortex-ring portals, where it fell in and where it comes
+        // out beyond the gap, for fallPopSeconds; the Pistol spins out of the second
+        float _popT = -1f; Vector3 _popOutAt, _popInAt;
+        VortexRing _popOut, _popIn;
+        // the juice of a rewarded block (Garrett, 2026-10-29: "there should be some good juice associated with growing,
+        // restoring, and shielding prisms"): lit faceted shards and a flash shrinking onto the block, for the Pistol's camera
+        enum Juice { Grow = 0, Shield = 1, Restore = 2 }
+        struct Burst { public Vector3 At, R, Up, M, Scale; public Quaternion Rot; public float Born; public Juice Kind; public uint Seed; }
+        readonly List<Burst> _bursts = new();
+        readonly List<Matrix4x4>[] _juicePieces = { new(), new(), new() };
+        Material[] _juiceMats;
+        readonly float[] _juiceSoundAt = new float[3];
+        uint _burstSeed;
+        Domains _juiceDomain;
+        const int MaxBursts = 128;
+        // the blocks flown over this flight, rewarded when it lands (Garrett, 2026-10-29: "lets get the juice on landing
+        // instead of as its happening"): released as a ripple running back from where it came down, juiceRippleSpeed u/s
+        struct Reward { public int Island, Slot; public float S, Due; }
+        readonly List<Reward> _flightRewards = new(), _dueRewards = new();
         // the choice at a perch (PistolPaths, Garrett 2026-10-25): every island's opposing prisms, kept one island at a time;
         // the map the person picks a den and a direction on; the cursor and how the dive confirms it
         readonly List<PathChoice> _options = new();
-        readonly List<int> _pathScore = new();
+        readonly List<float> _pathScore = new();
         readonly HashSet<Prism> _scoreSeen = new();
-        int _scoreCursor, _pathScoreMax; float _scoreAt;
+        int _scoreCursor; float _pathScoreMax, _scoreAt;
         bool _choosing, _diveWasDown; PathChoice _choice; float _chooseT; Vector2 _stickWas;
         MapPointer _mapPointer;
         float _mapRadius = 1f, _mapYaw, _mapPitch;   // the person's spin of the map, kept from perch to perch
@@ -108,7 +146,7 @@ namespace CosmicShore.Gameplay
         readonly GobyPistolButtons _buttons = new();
         CrewViewRender _render;
         GameObject _view, _bodyGo; Camera _cam; bool _camLive; Quaternion _camRot; Vector3 _camPos, _camWindow; float _camWidth;
-        Mesh _torus; Material _lockMat, _bodyMat;
+        Mesh _torus; Material _lockMat, _reachMat, _bodyMat;
         // the Pistol's model (Pistol.fbx): its scale, which way it faces along the plane, the claw it snaps and the tail it
         // curls on a dive, each turned about the model's own right axis from its rest pose
         bool _bodyIsModel; float _bodyScale = 1f, _facing = 1f, _snapAt = -10f, _tailCurl; Material _bodyDomain;
@@ -153,19 +191,52 @@ namespace CosmicShore.Gameplay
         public int PerchCount => _perches.Count;
         public int DenPrisms { get { int n = 0; foreach (var d in _perches) n += d.Placed; return n; } }
         public bool PistolResting => _resting;
+        /// <summary>True for the moment the Pistol sinks into a gap in its trail, before it is set down beyond it.</summary>
+        public bool Falling => _p != null && _p.falling;
+        /// <summary>True while it comes out of the portal beyond a gap it fell into.</summary>
+        bool Popping => _popT >= 0f && _popT < Config.FallPopSeconds;
         public bool HasLock => _lockTarget;
         public bool DartReady => !_darting && _t >= _dartReadyAt;
         public bool HeadingBack => _travelDir < 0;
         /// <summary>True while the Pistol, at a perch, waits for its person to pick a den and a direction (the path map).</summary>
         public bool Choosing => _choosing;
         /// <summary>The opposing prisms the vortex ring could reach along island <paramref name="segment"/>, last counted.</summary>
-        public int PathScore(int segment) => segment >= 0 && segment < _pathScore.Count ? _pathScore[segment] : 0;
+        public float PathScore(int segment) => PathScore(segment, 1) + PathScore(segment, -1);
+        /// <summary>The opposing mass a vortex ring could destroy on one HALF of island <paramref name="segment"/> (the side
+        /// the Pistol plays riding it <paramref name="dir"/>, +1 ahead, -1 back; <see cref="PistolPaths.Half(int, int)"/>):
+        /// the summed volume of the unshielded prisms of other domains there, last counted.</summary>
+        public float PathScore(int segment, int dir)
+        {
+            int h = PistolPaths.Half(segment, dir);
+            return segment >= 0 && h < _pathScore.Count ? _pathScore[h] : 0f;
+        }
+        /// <summary>The Pistol's energy: what the blocks it flew over gave it, spent on its next den.</summary>
+        public float Energy => _energy;
+        /// <summary>The Pistol's energy as a share of the most it holds (its Mass card's gauge).</summary>
+        public float Energy01 => Config ? Mathf.Clamp01(_energy / Mathf.Max(1f, Config.EnergyMax)) : 0f;
         // what each seat's four cards read (GobyPistolHUDController): 1 the instant a move is spent, 0 when it is ready
         public bool LockHeld => _lockHeld && _human == Half.Goby;
-        public float DartCooldown01 => _darting || _t >= _dartReadyAt ? 0f : Mathf.Clamp01((_dartReadyAt - _t) / Mathf.Max(0.01f, Config.DartCooldown));
+        public float DartCooldown01 => _t >= _dartReadyAt ? 0f : Mathf.Clamp01((_dartReadyAt - _t) / Mathf.Max(0.01f, Config.DartCooldownFor(_status)));
         public float SnapCooldown01 => _p == null || _t >= _p.vortexAt ? 0f : Mathf.Clamp01((_p.vortexAt - _t) / Mathf.Max(0.01f, _body.pVortexCd));
         public float GhostCooldown01 => _p == null || _t >= _p.ghostAt ? 0f : Mathf.Clamp01((_p.ghostAt - _t) / Mathf.Max(0.01f, _body.pGhostCd));
         public bool SnapHeld => _p != null && _p.prevVortex;
+
+        /// <summary>
+        /// The pair's OMNI-CRYSTAL ability, the <b>restock</b> (2026-11-17, the design brief's "crystals restock both halves
+        /// fully" plus the Pistol's "ability cooldowns reset"): the Pistol's energy fills to the most it holds, and the
+        /// Goby's dart, the Pistol's snap and ghost, and every jump charge are ready at once. Called by <see cref="GobyOmniCrystalEffectSO"/>
+        /// on the machine that decides this hull (the same rule <see cref="CollectCrystal"/> takes the omni crystal by).
+        /// </summary>
+        public void OnOmniCrystal()
+        {
+            if (!Config) return;
+            _energy = Config.EnergyMax;
+            _dartReadyAt = Mathf.Min(_dartReadyAt, _t);
+            if (_p == null) return;
+            _p.vortexAt = Mathf.Min(_p.vortexAt, _t);
+            _p.ghostAt = Mathf.Min(_p.ghostAt, _t);
+            _p.launch = Mathf.Max(_p.launch, Mathf.FloorToInt(_body.pLaunchCharges));
+        }
         public bool Ghosting => _p != null && _t < _p.ghostUntil;
         public bool Diving => _dive > 0.5f;
         /// <summary>The Pistol's speed as a share of its top speed (pMaxSpeed), 0..1.</summary>
@@ -211,8 +282,13 @@ namespace CosmicShore.Gameplay
             if (!config) config = ScriptableObject.CreateInstance<GobyPistolConfigSO>();
             _body = Config.Body; _vs = Config.Vortex;
             _t = 0f; _swapReadyAt = 0f; _human = Half.Goby;
-            _perches.Clear(); _segments.Clear(); _tracks.Clear(); _rings.Clear(); _held.Clear();
-            _pathScore.Clear(); _scoreCursor = 0; _pathScoreMax = 0; _choosing = false; _mapYaw = _mapPitch = 0f; _mapPointer = default;
+            _perches.Clear(); _segments.Clear(); _tracks.Clear(); _grounds.Clear(); _groundBlocks.Clear(); _rings.Clear(); _held.Clear();
+            StopPops(); _bindAt = 0f; _flightRewards.Clear(); _dueRewards.Clear();
+            // a dead ground block goes back to its pool after its death effect (PrismRecycler): a gap is re-laid with new
+            // blocks (RestoreBlock), never brought back from the dead
+            _trail.RecycleDestroyedMembers = true;
+            _pathScore.Clear(); _scoreCursor = 0; _pathScoreMax = 0f; _choosing = false; _mapYaw = 0f; _mapPitch = Config.MapStartTilt; _mapPointer = default;
+            _energy = 0f; _flightBlocks = 0; _crystalTakenAt.Clear();
             _darting = _charging = false; _dartReadyAt = 0f; ClearLock();
             _aiRng = new PistolAI.Mulberry32(20261022u); _ai = new PistolAI(31337u + 17u);
             _home = _gt.position; _aiHasDir = false; _aiIslandGoal = 0f; _perched = false; _perchT = 0f;
@@ -234,7 +310,7 @@ namespace CosmicShore.Gameplay
             _p = new PistolBodyMath.State { launch = Mathf.RoundToInt(_body.pLaunchCharges) };
             _f = WaitingFrame();
             PistolBodyMath.PlaceAtStart(_p, _f, _body.pMinSpeed);
-            _seg = -1; _at = 0; _travelDir = 1; _resting = true; _restT = 0f; _restQueue = _restSpawned = 0; _travelled = 0f; _waitT = 0f;
+            _seg = -1; _at = 0; _travelDir = 1; _resting = true; _restT = 0f; _restQueue = _restSpawned = 0; _waitT = 0f;
             if (!_aiCrew) BuildView();   // an AI crew draws nothing: no person here watches it
         }
 
@@ -250,16 +326,19 @@ namespace CosmicShore.Gameplay
             _stoppedAutopilot = false;
             _buttons.Dispose();
             ReleaseAllRings();
+            StopPops();
             Pin(false); HoldPen(false);
             _render?.Dispose(); _render = null; _pip.Dispose();
             TwoDCameraSky.Unregister(_cam);
             if (_view) Destroy(_view);
             if (_bodyGo) Destroy(_bodyGo);
-            foreach (var o in new Object[] { _torus, _lockMat, _bodyMat, _cube, _pickMat }) if (o) Destroy(o);
+            foreach (var o in new Object[] { _torus, _lockMat, _reachMat, _bodyMat, _cube, _pickMat }) if (o) Destroy(o);
             if (_heatMats != null) foreach (var m in _heatMats) if (m) Destroy(m);
+            if (_juiceMats != null) foreach (var m in _juiceMats) if (m) Destroy(m);
+            _juiceMats = null; _bursts.Clear(); _flightRewards.Clear(); _dueRewards.Clear();
             _heatMats = null; _choosing = false; _pathScore.Clear();
             _claw = _tail = null; _bodyIsModel = false; _bodyDomain = null;
-            _perches.Clear(); _segments.Clear(); _tracks.Clear(); ClearLock();
+            _perches.Clear(); _segments.Clear(); _tracks.Clear(); _grounds.Clear(); _groundBlocks.Clear(); ClearLock();
             _goby = null; _status = null; _gt = null; _cam = null; _view = null; _bodyGo = null; _camLive = false;
         }
 
@@ -267,8 +346,8 @@ namespace CosmicShore.Gameplay
 
         void OnDestroy() => Unbind();
 
-        /// <summary>Translation pinned (the fleet's restricted stance) while the Goby is perched or darting: perched it only
-        /// aims, darting it is moved along the dart; between perches it cruises on its own flight.</summary>
+        /// <summary>Translation pinned (the fleet's restricted stance) the whole time the Goby is bound (Garrett, 2026-11-24:
+        /// "it should never fly"): sitting it only turns, darting it is moved along the dart.</summary>
         void Pin(bool on)
         {
             if (_pinned == on || _status == null) return;
@@ -303,7 +382,7 @@ namespace CosmicShore.Gameplay
             if (_goby != null && (rider != _rider || aiCrew != _aiCrew)) Unbind();   // the seat changed hands: seat it afresh
             if (_goby == null) { _rider = rider; _aiCrew = aiCrew; Bind(vessel); }
             // the platform autopilot would fly the pinned Goby like its donor; the AI crew's own Goby AI flies it instead
-            if (_aiCrew && _status.AutoPilotEnabled) { _goby.ToggleAIPilot(false); _stoppedAutopilot = true; }
+            if (_aiCrew && _status.AutoPilotEnabled) { _goby.ToggleAIPilot(false); _stoppedAutopilot = true; ReleaseStick(); }
             float dt = Time.deltaTime; if (dt <= 0f) return;
             _t += dt;
             _body.pLaunchCd = Mathf.Max(0.1f, Config.JumpCooldown.EvaluateReplicated(_status));
@@ -342,6 +421,17 @@ namespace CosmicShore.Gameplay
             StepRings(dt);
         }
 
+        /// <summary>The stopped autopilot leaves the stick where it last held it, and the hull's transformer goes on turning
+        /// by it every frame: in Regatta that was a full pitch (YSum -1), which spun the AI Goby's nose faster than its own
+        /// turn could bring it round, so it never lined up a dart (2026-11-19). The seat's Goby AI steers the hull itself,
+        /// so it lets go of the stick.</summary>
+        void ReleaseStick()
+        {
+            var input = _status?.InputStatus;
+            if (input == null) return;
+            input.XSum = 0f; input.YSum = 0f; input.XDiff = 0f; input.YDiff = 0f;
+        }
+
         // the level-5 upgrades, each read where it acts (named literally so the element ability table finds every gate)
         R_VesselElementalAbilityHandler Abilities => _status?.ElementalAbilityHandler;
 
@@ -369,6 +459,20 @@ namespace CosmicShore.Gameplay
             _prevLockHeld = _lockHeld;
         }
 
+        /// <summary>Where the dart the person is charging would stop now: the charged length along the nose, or the first
+        /// block on its line (none with the Time upgrade, which phases through). False while nothing charges.</summary>
+        public bool TryDartReach(out Vector3 at)
+        {
+            at = default;
+            if (_goby == null || !_gt || _aiCrew || _human != Half.Goby || !_charging) return false;
+            float dist = Mathf.Lerp(Config.DartMinRange, Config.DartRange, Mathf.Clamp01(_chargeT / Config.DartChargeSeconds));
+            Vector3 o = _gt.position, f = _gt.forward;
+            bool phase = Abilities && Abilities.IsUpgradeActive(Element.Time);
+            if (!phase && FirstOnLine(o, f, dist, out float along)) dist = Mathf.Max(0f, along);
+            at = o + f * dist;
+            return true;
+        }
+
         /// <summary>The charge the dart button holds, 0..1 (for the HUD).</summary>
         public float DartCharge01 => _charging ? Mathf.Clamp01(_chargeT / Config.DartChargeSeconds) : 0f;
 
@@ -384,7 +488,9 @@ namespace CosmicShore.Gameplay
             if (!_dartPhase && FirstOnLine(o, f, dist, out float along)) go = Mathf.Max(0f, along);
             if (go < 6f) return;
             _darting = true; _dartDir = f; _dartUp = _gt.up; _dartDist = go; _dartWent = 0f;
-            _dartSpeed = go / Mathf.Max(0.05f, Config.DartSeconds);
+            _dartSpeed = go / Mathf.Max(0.05f, Config.DartSecondsFor(_status));   // Time: the dart's pace
+            // the cooldown runs from launch, not landing, so a longer charge costs no extra wait (Will, 2026-11-24)
+            _dartReadyAt = _t + Config.DartCooldownFor(_status);
             _perched = false; Pin(true);
         }
 
@@ -407,6 +513,11 @@ namespace CosmicShore.Gameplay
 
         bool Perchable(Prism prism) => prism && !prism.destroyed && prism.prismProperties != null && prism.ownerID != _status.PlayerName;
 
+        /// <summary>The Goby's hull leaves the pair's own prisms alone (<see cref="IHullPrismFilter"/>): its perch pads, the
+        /// Pistol's dens and the ground all sit where it perched, and turning away from a perch rammed or bounced off them
+        /// (Will, 2026-11-24). Its darts already ignore them (<see cref="Perchable"/>).</summary>
+        public bool LeavesAlone(Prism prism) => prism && _status != null && prism.ownerID == _status.PlayerName;
+
         void StepDart(float dt)
         {
             if (!_darting) return;
@@ -418,11 +529,11 @@ namespace CosmicShore.Gameplay
             _dartWent += move;
             if (_dartWent < _dartDist - 0.01f) return;
             _darting = false;
-            _dartReadyAt = _t + Config.DartCooldown;
             Vector3 at = _gt.position;
             var prev = _perches[_perches.Count - 1];
-            // a dash, not a perch: too close to the last perch for an island, or the Pistol already has its islands ahead
-            if (!GobyIslands.Reaches(prev.Pos, at, Config.IslandMinLength) || IslandsAhead >= Config.IslandQueue) { Pin(false); return; }
+            // a hop: too close to the last island's end to lay the next, or the Pistol already has its islands ahead. The
+            // Goby sits where it landed (it never flies) and darts on from there
+            if (!GobyIslands.Reaches(prev.Pos, at, Config.IslandMinLength) || IslandsAhead >= Config.IslandQueue) return;
             // a perch: the end of an island (a long gap is laid as several, each a perch of its own), pinned for the perch time
             bool onBlock = NearBlock(at, Config.HullRadius + 4f);
             int pieces = GobyIslands.Pieces(prev.Pos, at, Config.IslandMaxLength);
@@ -435,7 +546,8 @@ namespace CosmicShore.Gameplay
                 var seg = new PlaneSegment(from, pos, (fromUp + up).normalized);
                 _segments.Add(seg);
                 _tracks.Add(TrackFor(seg, _segments.Count - 1));
-                LayGround(seg, _tracks[_tracks.Count - 1]);
+                AddGround(seg);
+                LayGround(seg, _tracks[_tracks.Count - 1], _segments.Count - 1);
                 from = pos; fromUp = up;
             }
             _perched = true; _perchT = 0f; _aiHasDir = false;
@@ -444,17 +556,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Islands laid ahead of the one the Pistol is on (none counted while it flies on another machine).</summary>
         int IslandsAhead => _remotePistol ? 0 : GobyIslands.Ahead(_perches.Count, _resting, _at, _seg, _dir);
 
-        /// <summary>Perched, the Goby aims for <c>perchSeconds</c> (longer while a person charges a dart from it), then lifts
-        /// off and cruises on its own flight.</summary>
+        /// <summary>At an island's end the AI Goby aims for <c>perchSeconds</c> before it darts on. A person's Goby is never
+        /// held there (Will, 2026-11-24: the hold read as getting stuck after a dart): the island, its ground and its den
+        /// are laid the frame the dart lands, so the Pistol loses nothing. The hull stays pinned either way.</summary>
         void StepPerch(float dt)
         {
             if (_perched)
             {
                 _perchT += dt;
-                bool charging = _human == Half.Goby && !_aiCrew && _charging;
-                if (_perchT >= Config.PerchSeconds && !charging) _perched = false;
+                bool personFlies = _human == Half.Goby && !_aiCrew;
+                if (personFlies || _perchT >= Config.PerchSeconds) _perched = false;
             }
-            Pin(_perched || _darting);
+            Pin(true);
         }
 
         bool NearBlock(Vector3 at, float r)
@@ -493,34 +606,245 @@ namespace CosmicShore.Gameplay
         /// <summary>An island's ground from its perches (<see cref="PistolPlane.IslandSeed"/>): the rider's machine builds the same.</summary>
         PistolPlane.HillTrack TrackFor(in PlaneSegment seg, int island) => PistolPlane.HillTrack.Build(seg.L, PistolPlane.IslandSeed(seg.A, seg.B), Config.HillSpec, island);
 
-        /// <summary>The island's ground: a trail block every <c>trailBlockGap</c> along the line, on the hills the Pistol rides.</summary>
-        void LayGround(in PlaneSegment seg, PistolPlane.HillTrack track)
+        /// <summary>An island's ground blocks, all standing (<see cref="PistolGround"/>): one slot per <c>trailBlockGap</c>.</summary>
+        void AddGround(in PlaneSegment seg)
+        {
+            var ground = new PistolGround(seg.L, Mathf.Max(2f, Config.TrailBlockGap));
+            _grounds.Add(ground);
+            _groundBlocks.Add(new Prism[ground.Count]);
+        }
+
+        PistolGround GroundOf(int island) => island >= 0 && island < _grounds.Count ? _grounds[island] : null;
+
+        /// <summary>The island's ground: a trail block every <c>trailBlockGap</c> along the line, on the hills the Pistol rides.
+        /// Each block is kept in its slot of the island's <see cref="PistolGround"/>: when it is destroyed the ground there is
+        /// a hole.</summary>
+        void LayGround(in PlaneSegment seg, PistolPlane.HillTrack track, int island)
+        {
+            if (seg.L < 1f) return;
+            float gap = Mathf.Max(2f, Config.TrailBlockGap);
+            var ground = GroundOf(island); var blocks = island >= 0 && island < _groundBlocks.Count ? _groundBlocks[island] : null;
+            for (float s = gap * 0.5f; s < seg.L; s += gap)
+            {
+                var prism = LayBlock(seg, track, s);
+                if (prism && ground != null && blocks != null) blocks[ground.SlotAt(s)] = prism;
+            }
+        }
+
+        /// <summary>One ground block at <paramref name="s"/> along the island's line, on its hills, the pair's own.</summary>
+        Prism LayBlock(in PlaneSegment seg, PistolPlane.HillTrack track, float s)
         {
             var prisms = _status.VesselPrismController;
             var channel = prisms ? prisms.PrismSpawnChannel : null;
-            if (!channel || seg.L < 1f) return;
-            float gap = Mathf.Max(2f, Config.TrailBlockGap);
+            if (!channel) return null;
             Vector3 scale = Config.TrailBlockScale;
-            for (float s = gap * 0.5f; s < seg.L; s += gap)
+            Vector3 pos = seg.Ground(s, track);
+            Vector3 along = seg.S + seg.N * track.Slope(s);
+            if (!SafeLookRotation.TryGet(along, seg.N, out var rot, this, logError: false)) return null;
+            var ret = channel.RaiseEvent(new PrismEventData
             {
-                Vector3 pos = seg.Ground(s, track);
-                Vector3 along = seg.S + seg.N * track.Slope(s);
-                if (!SafeLookRotation.TryGet(along, seg.N, out var rot, this, logError: false)) continue;
-                var ret = channel.RaiseEvent(new PrismEventData
+                ownDomain = _status.Domain, Rotation = rot, SpawnPosition = pos, Scale = scale, PrismType = prisms.SpawnPrismType,
+            });
+            if (!ret.SpawnedObject || !ret.SpawnedObject.TryGetComponent(out Prism prism)) return null;
+            prism.TargetScale = scale;
+            prism.ownerID = _status.PlayerName;
+            prism.ChangeTeam(_status.Domain);
+            _trail.Add(prism);
+            prism.prismProperties.Index = (ushort)Mathf.Min(_trail.TrailList.Count - 1, ushort.MaxValue);
+            prism.Initialize(_status.PlayerName);
+            prism.AdmitTargetScale(scale);
+            prism.TargetScale = scale;
+            prism.AssignTrail(_trail);   // AFTER Initialize: pool reuse clears trail membership
+            return prism;
+        }
+
+        /// <summary>
+        /// Which blocks of the island the Pistol rides still stand (Garrett, 2026-10-28: "when the goby's trail is destroyed
+        /// the shrimp should have to clear the destroyed section. if they fall they should not hit phantom prisms"). A block is
+        /// ground while it stands where the Goby laid it (a rival's steal leaves it standing, so it stays ground); a destroyed
+        /// (or carried off, or recycled) block is a hole until a new one is laid in its slot. A block this machine never laid or found is
+        /// ground: on a rider's machine the blocks are found as the Pistol nears them.
+        /// </summary>
+        void RefreshGround()
+        {
+            if (_seg < 0 || _seg >= _grounds.Count || _seg >= _groundBlocks.Count) return;
+            var ground = _grounds[_seg]; var blocks = _groundBlocks[_seg]; var seg = _segments[_seg]; var track = _tracks[_seg];
+            bool bind = _rider && _t >= _bindAt;
+            if (bind) _bindAt = _t + 0.25f;
+            float near = PistolPlane.LineS(_f, _p.x / Mathf.Max(1e-4f, _f.Cos)), tol = 0.5f * ground.Gap;
+            for (int i = 0; i < blocks.Length; i++)
+            {
+                float s = ground.BlockS(i);
+                if (s >= seg.L) break;
+                if (ReferenceEquals(blocks[i], null))
                 {
-                    ownDomain = _status.Domain, Rotation = rot, SpawnPosition = pos, Scale = scale, PrismType = prisms.SpawnPrismType,
-                });
-                if (!ret.SpawnedObject || !ret.SpawnedObject.TryGetComponent(out Prism prism)) continue;
-                prism.TargetScale = scale;
-                prism.ownerID = _status.PlayerName;
-                prism.ChangeTeam(_status.Domain);
-                _trail.Add(prism);
-                prism.prismProperties.Index = (ushort)Mathf.Min(_trail.TrailList.Count - 1, ushort.MaxValue);
-                prism.Initialize(_status.PlayerName);
-                prism.AdmitTargetScale(scale);
-                prism.TargetScale = scale;
-                prism.AssignTrail(_trail);   // AFTER Initialize: pool reuse clears trail membership
+                    if (!bind || Mathf.Abs(s - near) > GroundBindWindow) continue;
+                    blocks[i] = FindGroundBlock(seg.Ground(s, track), tol);
+                    if (ReferenceEquals(blocks[i], null)) continue;
+                }
+                ground.SetGone(i, !Stands(blocks[i], _seg, i));
             }
+        }
+
+        // how far along its island ahead of and behind the Pistol a rider's machine looks for the blocks it was not sent, u
+        const float GroundBindWindow = 90f;
+
+        /// <summary>The pair's own block laid at <paramref name="at"/> (a rider's machine was not sent the hull machine's).</summary>
+        Prism FindGroundBlock(Vector3 at, float r)
+        {
+            var index = PrismSpatialIndex.Instance;
+            if (!index || !index.IsAvailable) return null;
+            index.QuerySphere(at, r, _q2);
+            Prism best = null; float bestD = r * r;
+            foreach (var prism in _q2)
+            {
+                if (!prism || prism.destroyed || prism.ownerID != _status.PlayerName) continue;
+                float d = (prism.transform.position - at).sqrMagnitude;
+                if (d <= bestD) { bestD = d; best = prism; }
+            }
+            _q2.Clear();
+            return best;
+        }
+
+        /// <summary>
+        /// The blocks the Pistol flew over between frame-x <paramref name="fromX"/> and <paramref name="toX"/> instead of
+        /// riding them (Garrett, 2026-10-29: "every time prisms are not ridden because the pistol is off trail then grow those
+        /// prisms. if they are max size ... then shield them. if they are destroyed, restore them. this reward the player for
+        /// making big jumps. the more prisms are skipped the more energy the pistol should collect"): each gives energy, the
+        /// nth of the flight more than the last (<see cref="GobyDen.EnergyFor"/>) at once, and is rewarded
+        /// (<see cref="RewardBlock"/>) when the flight comes down (<see cref="ReleaseFlightRewards"/>).
+        /// </summary>
+        void SkipOver(float fromX, float toX)
+        {
+            var ground = GroundOf(_seg);
+            if (ground == null) return;
+            _skipped.Clear();
+            ground.BlocksBetween(PistolPlane.LineAt(_f, fromX), PistolPlane.LineAt(_f, toX), _skipped);
+            foreach (int slot in _skipped)
+            {
+                _energy = Mathf.Min(Config.EnergyMax, _energy + GobyDen.EnergyFor(_flightBlocks++, Config.EnergyPerSkippedBlock, Config.EnergyFlightBonus));
+                _flightRewards.Add(new Reward { Island = _seg, Slot = slot, S = ground.BlockS(slot) });
+            }
+            _skipped.Clear();
+        }
+
+        /// <summary>
+        /// The flight's rewards fall due as it comes down at <paramref name="atS"/> along the island's line (a landing, a fall
+        /// into a gap, a perch): a ripple running back from there toward the takeoff at <c>juiceRippleSpeed</c>, so the jump's
+        /// blocks grow, shield and come back one after another with their juice (Garrett, 2026-10-29: "lets get the juice on
+        /// landing instead of as its happening").
+        /// </summary>
+        void ReleaseFlightRewards(float atS)
+        {
+            float speed = Mathf.Max(1f, Config.JuiceRippleSpeed);
+            foreach (var r in _flightRewards)
+            {
+                var due = r;
+                due.Due = _t + Mathf.Abs(r.S - atS) / speed;
+                _dueRewards.Add(due);
+            }
+            _flightRewards.Clear();
+        }
+
+        void ApplyDueRewards()
+        {
+            for (int i = 0; i < _dueRewards.Count; i++)
+            {
+                if (_dueRewards[i].Due > _t) continue;
+                RewardBlock(_dueRewards[i].Island, _dueRewards[i].Slot);
+                _dueRewards.RemoveAt(i--);
+            }
+        }
+
+        /// <summary>A block the Pistol flew over: a destroyed one is restored (its hole is ground again); a standing one grows
+        /// OUT OF THE PLANE only, across the trail (its local x, <c>skipGrowStep</c> a skip up to <c>skipGrowMax</c>); one
+        /// already that wide is shielded. A block carried off its spot is not the island's any more and is left alone.</summary>
+        void RewardBlock(int island, int slot)
+        {
+            if (island < 0 || island >= _groundBlocks.Count || slot < 0 || slot >= _groundBlocks[island].Length) return;
+            var prism = _groundBlocks[island][slot];
+            if (ReferenceEquals(prism, null)) return;   // never laid or found here
+            if (!Stands(prism, island, slot)) { RestoreBlock(island, slot); return; }   // gone: a new block in its slot
+            var target = prism.TargetScale;
+            float max = Mathf.Max(Config.TrailBlockScale.x, Config.SkipGrowMax);
+            if (target.x < max - 1e-3f)
+            {
+                target.x = Mathf.Min(max, target.x + Config.SkipGrowStep);
+                prism.AdmitTargetScale(target);
+                prism.TargetScale = target;
+                AddJuice(prism, Juice.Grow, target);
+                return;
+            }
+            if (prism.prismProperties.IsShielded) return;
+            prism.ActivateShield();
+            AddJuice(prism, Juice.Shield, target);
+        }
+
+        /// <summary>
+        /// A rewarded block's juice: a burst for the Pistol's camera (<see cref="DrawJuice"/>) and its sound, the kind's own
+        /// FMOD field (empty: silent), at most one of a kind per <c>juiceSoundSpacing</c> (a long jump rewards a block every
+        /// few frames). Grown and shielded blocks throw their shards out; a restored one draws them in. Nothing for an AI
+        /// crew: no person here watches it.
+        /// </summary>
+        void AddJuice(Prism prism, Juice kind, Vector3 scale)
+        {
+            if (_aiCrew || !prism) return;
+            var tr = prism.transform;
+            if (_bursts.Count >= MaxBursts) _bursts.RemoveAt(0);
+            _bursts.Add(new Burst
+            {
+                At = tr.position, Rot = tr.rotation, Scale = scale, R = _f.R, Up = _f.Up, M = _f.M, Born = _t, Kind = kind,
+                Seed = unchecked(++_burstSeed * 2654435761u),
+            });
+            int k = (int)kind;
+            var sound = kind switch { Juice.Grow => Config.GrowEvent, Juice.Shield => Config.ShieldEvent, _ => Config.RestoreEvent };
+            if (_t < _juiceSoundAt[k]) return;
+            _juiceSoundAt[k] = _t + Config.JuiceSoundSpacing;
+            PlaySound(sound, tr.position);
+        }
+
+        static void PlaySound(FMODUnity.EventReference sound, Vector3 at)
+        {
+            if (sound.IsNull) return;
+            var audio = CosmicShore.Core.AudioSystem.Instance;
+            if (audio) audio.PlaySFXEvent(sound, at);
+        }
+
+        /// <summary>
+        /// Brings island <paramref name="island"/>'s block <paramref name="slot"/> back when it is gone, as a NEW block laid in
+        /// its slot (<see cref="LayBlock"/>). Never <c>Prism.Restore</c> (Garrett, 2026-10-29: "I did not see any restores"):
+        /// it refuses a DEVASTATED prism for good (collisions of moved prisms, the Rhino, the Thresher, the Shrike's lance and
+        /// black holes devastate), so such a gap never came back; and the dead block may already be back in its pool. (Until
+        /// 2026-10-29 a restored prism also could never grow again; <c>PrismScaleAnimator.RearmAfterRestore</c> fixed that
+        /// for every caller.) The dead block is the recycler's: the trail opts
+        /// in (<see cref="Trail.RecycleDestroyedMembers"/>), and this seat checks a block's trail and spot, not its identity.
+        /// False when the block stands, or on a rider's machine (the hull's machine owns the pair's trail).
+        /// </summary>
+        bool RestoreBlock(int island, int slot)
+        {
+            if (_rider || island < 0 || island >= _groundBlocks.Count || slot < 0 || slot >= _groundBlocks[island].Length) return false;
+            var blocks = _groundBlocks[island];
+            if (ReferenceEquals(blocks[slot], null)) return false;   // never laid here
+            var ground = _grounds[island];
+            if (Stands(blocks[slot], island, slot)) return false;
+            var fresh = LayBlock(_segments[island], _tracks[island], ground.BlockS(slot));
+            if (!fresh) return false;
+            blocks[slot] = fresh;
+            ground.SetGone(slot, false);
+            AddJuice(fresh, Juice.Restore, Config.TrailBlockScale);
+            return true;
+        }
+
+        /// <summary>Is <paramref name="prism"/> still island <paramref name="island"/>'s block <paramref name="slot"/>: alive,
+        /// in this trail (a recycled prism laid again by anyone is in another), where the Goby laid it? A rival's steal leaves
+        /// it standing. A rider's machine found its blocks in the world and checks only life and spot.</summary>
+        bool Stands(Prism prism, int island, int slot)
+        {
+            if (!prism || prism.destroyed || (!_rider && prism.Trail != _trail)) return false;
+            var ground = _grounds[island];
+            Vector3 at = _segments[island].Ground(ground.BlockS(slot), _tracks[island]);
+            float tol = 0.5f * ground.Gap;
+            return (prism.transform.position - at).sqrMagnitude <= tol * tol;
         }
 
         // ================================ the Goby: lock ================================
@@ -587,20 +911,21 @@ namespace CosmicShore.Gameplay
 
         // ================================ the Goby's AI (while the human flies the Pistol) ================================
 
-        /// <summary>The seat's Goby (Garrett, 2026-10-23: "the goby is barely cruising around at all"): it CRUISES at
-        /// <c>aiCruiseSpeed</c>, steering toward a locked rival or wandering within reach of home, and darts once its island
-        /// is as long as it planned (a length between <c>islandMinLength</c> and <c>islandMaxLength</c>), so the dart's end
-        /// is the next perch. While the Pistol already has <c>islandQueue</c> islands ahead it lays none and stays near the
-        /// last perch. Perched, it aims at where it will go next. It acts through the calls the Goby's buttons make, and
-        /// moves the hull itself (the pilot's input is paused while it flies).</summary>
+        /// <summary>The seat's Goby. It never flies (Garrett, 2026-11-24): it turns where it sits and hops <c>aiDartLength</c>
+        /// at a time along the island it means to lay (<see cref="AiPlanRoute"/>), toward a locked rival, or home when it
+        /// strays. A landing <c>islandMinLength</c> from the last island's end lays the Pistol's next island, and it waits
+        /// there <c>perchSeconds</c>. While the Pistol already has <c>islandQueue</c> islands ahead it sits and aims. It acts
+        /// through the calls the Goby's buttons make (the pilot's input is paused while it flies).</summary>
         void GobyAI(float dt)
         {
             if (_darting) return;
+            if (_coach != null) { RaceAI(dt); return; }
             var lvl = Difficulty();
             if (!_lockTarget || !_lockIsVessel) AiLockNearestRival();
-            if (_aiIslandGoal <= 0f)
+            if (_aiIslandGoal <= 0f || _perches.Count != _aiPerchesSeen)
             {
                 // a new island: how long, and how the easier AIs will misread the field this time
+                _aiPerchesSeen = _perches.Count;
                 _aiIslandGoal = Mathf.Lerp(Config.IslandMinLength, Config.IslandMaxLength, _aiRng.Next());
                 _misjudgeSeed = (uint)(_aiRng.Next() * uint.MaxValue);
                 _aiHasDir = false;
@@ -608,20 +933,73 @@ namespace CosmicShore.Gameplay
             if (!_aiHasDir || _t >= _aiDecideAt)
             {
                 AiPlanRoute(lvl);
-                _aiDir = AiCruiseDirection(lvl); _aiHasDir = true;
+                _aiDir = AiHopDirection(lvl); _aiHasDir = true;
                 _aiDecideAt = _t + Config.AiRethinkSeconds * (0.7f + 0.6f * _aiRng.Next()) + lvl.Late;
             }
             Quaternion.FromToRotation(_gt.forward, _aiDir).ToAngleAxis(out float deg, out var axis);
             if (deg > 0.05f && axis.sqrMagnitude > 1e-8f && IsAuthority())
                 _status.VesselTransformer.ApplyRotation(Mathf.Min(deg, Config.AiTurnRate * dt), axis);
-            if (_perched) return;   // aims from the perch; it lifts off when the perch time is up (StepPerch)
-            if (IsAuthority()) _status.VesselTransformer.TranslateShip(_gt.forward * (Config.AiCruiseSpeed * dt));
-            float from = Vector3.Distance(_gt.position, _perches[_perches.Count - 1].Pos);
-            if (DartReady && deg < 25f && IslandsAhead < Config.IslandQueue && from + 0.5f * Config.AiDartLength >= _aiIslandGoal)
+            if (_perched || IslandsAhead >= Config.IslandQueue) return;   // sits and aims: at an island's end, or the Pistol is behind
+            if (DartReady && deg < 3f)
             {
                 FireDart(Config.AiDartLength);
-                if (_darting) _aiIslandGoal = 0f;
+                if (_darting) _aiHasDir = false;   // the next hop is aimed from where this one lands
             }
+        }
+
+        /// <summary>
+        /// A race's coach for this Goby's AI (Perch Run). Set: the seat's Goby AI races on the coach's darts instead of
+        /// laying islands for the Pistol, through the same calls (it turns the hull where it sits at <c>aiTurnRate</c> and
+        /// fires the dart the button fires, at the coach's length, once the nose is on the coach's aim; it never flies).
+        /// Null: the shipped AI. A person's Goby ignores it. The Pistol is unchanged either way.
+        /// </summary>
+        public IGobyRaceCoach RaceCoach
+        {
+            get => _coach;
+            set => _coach = value;
+        }
+
+        IGobyRaceCoach _coach;
+
+        /// <summary>The nose of the hull the coach reads (the dart flies along it).</summary>
+        public Transform RaceHull => _gt;
+
+        /// <summary>The dart is ready (its cooldown is up and it is not mid-dart).</summary>
+        public bool RaceDartReady => _goby != null && DartReady;
+
+        /// <summary>Perched at an island's end for its time (it still turns).</summary>
+        public bool RacePerched => _perched;
+
+        /// <summary>The dart's charge range, shortest and longest (u), for a coach that plans its length.</summary>
+        public float RaceDartMinRange => Config ? Config.DartMinRange : 140f;
+        public float RaceDartRange => Config ? Config.DartRange : 600f;
+
+        /// <summary>The seat AI's turn rate where it sits (deg/s).</summary>
+        public float RaceTurnRate => Config ? Config.AiTurnRate : 90f;
+
+        /// <summary>
+        /// Where a dart fired from <paramref name="from"/> along <paramref name="dir"/> (unit) for <paramref name="length"/>
+        /// would stop on a block: the same test <see cref="FireDart"/> makes. False when the line is clear, or when the
+        /// dart phases through (the Time upgrade). A read for a race coach (Regatta's dart plan); it changes nothing.
+        /// </summary>
+        public bool RaceDartStops(Vector3 from, Vector3 dir, float length, out float along)
+        {
+            along = float.MaxValue;
+            if (_goby == null || _status == null) return false;
+            if (Abilities && Abilities.IsUpgradeActive(Element.Time)) return false;
+            return FirstOnLine(from, dir, length, out along);
+        }
+
+        void RaceAI(float dt)
+        {
+            if (!_coach.TryRaceAim(this, out Vector3 aim, out float dartLength)) return;   // no aim: it sits
+            Vector3 want = aim - _gt.position;
+            if (want.sqrMagnitude < 1e-4f) return;
+            Quaternion.FromToRotation(_gt.forward, want.normalized).ToAngleAxis(out float deg, out var axis);
+            if (deg > 0.01f && axis.sqrMagnitude > 1e-8f && IsAuthority())
+                _status.VesselTransformer.ApplyRotation(Mathf.Min(deg, Config.AiTurnRate * dt), axis);
+            // it sits while the dart reloads or the nose comes round (it never flies)
+            if (dartLength > 0f && DartReady && deg < 0.5f) FireDart(dartLength);
         }
 
         void AiLockNearestRival()
@@ -657,7 +1035,7 @@ namespace CosmicShore.Gameplay
             index.QuerySphere(last, goal + radius, _q);
             _routePts.Clear();
             int stride = Mathf.Max(1, Mathf.CeilToInt(_q.Count / (float)RoutePointsMax));
-            for (int i = 0; i < _q.Count; i += stride) if (Opposing(_q[i])) _routePts.Add(_q[i].transform.position);
+            for (int i = 0; i < _q.Count; i += stride) if (Destroyable(_q[i])) _routePts.Add(_q[i].transform.position);
             _q.Clear();
             bool found = PistolPaths.BestHeading(last, goal, radius, _routePts, _home, Config.AiHomeRadius, _gt.forward,
                 lvl.Mis * 10f, _misjudgeSeed, out var heading, out _aiRouteCount);
@@ -667,15 +1045,13 @@ namespace CosmicShore.Gameplay
             _aiHasRoute = true;
         }
 
-        /// <summary>Where the cruising Goby AI heads next: back toward the last perch while the Pistol's islands are full (it
-        /// circles there instead of laying more); along its route, where the island will pass the most opposing prisms;
-        /// else at a locked rival in reach; home when it strays; else a wander off the nose. Easy and Medium misjudge it by a
-        /// few degrees.</summary>
-        Vector3 AiCruiseDirection(PistolAI.Difficulty lvl)
+        /// <summary>Where the Goby AI hops next: along its route, where the island will pass the most opposing prisms; else at
+        /// a locked rival in reach; home when it strays; else a wander off the nose. Easy and Medium misjudge it by a few
+        /// degrees.</summary>
+        Vector3 AiHopDirection(PistolAI.Difficulty lvl)
         {
-            Vector3 pos = _gt.position, last = _perches[_perches.Count - 1].Pos, dir;
-            if (IslandsAhead >= Config.IslandQueue && (last - pos).magnitude > 0.5f * Config.IslandMinLength) dir = last - pos;
-            else if (_aiHasRoute && (_aiRouteEnd - pos).sqrMagnitude > 1f) dir = _aiRouteEnd - pos;
+            Vector3 pos = _gt.position, dir;
+            if (_aiHasRoute && (_aiRouteEnd - pos).sqrMagnitude > 1f) dir = _aiRouteEnd - pos;
             else if (_lockTarget && (_lockTarget.position - pos).sqrMagnitude < Config.LockRange * Config.LockRange) dir = _lockTarget.position - pos;
             else if ((pos - _home).magnitude > 0.7f * Config.AiHomeRadius) dir = _home - pos;
             else dir = Quaternion.AngleAxis((_aiRng.Next() - 0.5f) * 120f, _gt.up) * Quaternion.AngleAxis((_aiRng.Next() - 0.5f) * 50f, _gt.right) * _gt.forward;
@@ -702,23 +1078,71 @@ namespace CosmicShore.Gameplay
         void StepPistol(float dt)
         {
             ScorePaths();
+            if (_popOut != null) { _popT += dt; if (_popT >= Config.FallPopSeconds) StopPops(); }
+            ApplyDueRewards();
             if (_resting) { Rest(dt); return; }
+            RefreshGround();
             var inp = _human == Half.Pistol ? HumanPistol() : AIPistol();
             _dive = inp.Dive;
             var ev = PistolBodyMath.Step(_p, _f, _t, dt, inp, _body);
-            _travelled += ev.Travelled;
+            if (ev.Flew && !_p.falling) SkipOver(ev.FlewFrom, ev.FlewTo);
+            if (ev.Landed || ev.FellIn) ReleaseFlightRewards(PistolPlane.LineAt(_f, _p.x));
+            if (_p.grounded) _flightBlocks = 0;
             if (ev.FireSnap) { FireRing(ev.SnapAim); _snapAt = _t; }
-            if (_p.x >= _f.EndX - Config.ArriveDistance) Arrive(_dir > 0 ? _seg + 1 : _seg);
+            if (ev.FellIn) FallThrough();
+            if (!_p.falling && _p.x >= _f.EndX - Config.ArriveDistance) Arrive(_dir > 0 ? _seg + 1 : _seg);
+        }
+
+        /// <summary>
+        /// The Pistol sank into a gap in its trail (Garrett, 2026-10-29: "there is an unfun state where the best paths are no
+        /// longer crossable. so lets have falling still restore the path up to what wasn't touched if the trail was still
+        /// there, but once crossing where the trail should be they teleport to the next section of undestroyed trail, leaving
+        /// the rest of the gap and loosing all energy. this way they can keep going and they restore some trail to try again on
+        /// the next pass. this also still rewards them for how far they make it before failing without taking the thrill out
+        /// of succeeding."): the gap's blocks it got past are restored (<see cref="PistolGround.AfterGap"/>), its energy is
+        /// gone, and it comes out of a vortex-ring portal on the next standing ground beyond the gap, riding on at the speed it
+        /// had; the rest of the gap stays for the next pass. A gap that runs to the perch sets it at the perch, where it
+        /// arrives with no energy, so the den grows nothing.
+        /// </summary>
+        void FallThrough()
+        {
+            var ground = GroundOf(_seg);
+            float s = PistolPlane.LineAt(_f, _p.x), land = s;
+            _skipped.Clear();
+            if (ground != null) land = ground.AfterGap(s, _dir, _skipped);
+            foreach (int slot in _skipped) RestoreBlock(_seg, slot);
+            _skipped.Clear();
+            _energy = 0f; _flightBlocks = 0;
+            float u = Mathf.Clamp(_dir > 0 ? land : _f.L - land, 0f, _f.L);
+            float speed = Mathf.Max(_body.pMinSpeed, Mathf.Abs(_p.vx));
+            if (_body.pMaxSpeed > 0f) speed = Mathf.Min(speed, _body.pMaxSpeed);
+            _popOutAt = _p.wpos;
+            PistolBodyMath.PlaceOnGround(_p, _f, PistolPlane.GroundPoint(_f, u).x, speed);
+            _popInAt = _p.wpos;
+            StopPops();
+            _popOut = new VortexRing(_popOutAt, _f.M, Config.FallPopSeconds);
+            _popIn = new VortexRing(_popInAt, _f.M, Config.FallPopSeconds);
+            _popT = 0f;
+            if (!_aiCrew) PlaySound(Config.FallThroughEvent, _popInAt);
+        }
+
+        void StopPops()
+        {
+            if (_popOut != null) VortexRingLens.Remove(_popOut);
+            if (_popIn != null) VortexRingLens.Remove(_popIn);
+            _popOut = _popIn = null; _popT = -1f;
         }
 
         /// <summary>The Pistol reaches perch <paramref name="perch"/>: it rests there and builds its den, as many prisms as
-        /// the distance it travelled since its last den and the pair's Mass make (GobyDen).</summary>
+        /// its energy and the pair's Mass make (GobyDen), and spends that energy; what the den could not take is kept.</summary>
         void Arrive(int perch)
         {
             _resting = true; _at = Mathf.Clamp(perch, 0, _perches.Count - 1); _restT = 0f; _waitT = 0f; _restSpawned = 0;
             var den = _perches[_at];
-            _restQueue = GobyDen.PrismsFor(_travelled, Config.DenUnitsPerPrism, Config.DenMassScale.EvaluateReplicated(_status), den.Placed, Config.DenMax);
-            _travelled = 0f;
+            if (_flightRewards.Count > 0) ReleaseFlightRewards(PistolPlane.LineAt(_f, _p.x));   // came down on the perch
+            float mass = Config.DenMassScale.EvaluateReplicated(_status);
+            _restQueue = GobyDen.PrismsFor(_energy, Config.EnergyPerDenPrism, mass, den.Placed, Config.DenMax);
+            _energy = Mathf.Max(0f, _energy - GobyDen.EnergySpent(_restQueue, Config.EnergyPerDenPrism, mass));
             _p.x = _f.EndX; _p.y = PistolPlane.Ground(_f, _p.x); _p.wpos = den.Pos; _p.grounded = true;
         }
 
@@ -751,22 +1175,22 @@ namespace CosmicShore.Gameplay
         void Ride(int seg, int dir)
         {
             _seg = seg; _dir = dir; _resting = false;
-            _f = PistolPlane.For(_segments[seg], dir, Config.SlopeDegrees, _tracks[seg]);
+            _f = PistolPlane.For(_segments[seg], dir, Config.SlopeDegrees, _tracks[seg], GroundOf(seg));
             // from a standstill: the Pistol rested at the perch, so it sets off at the ride's least speed and gathers it on
             // the way down, never carrying its arrival speed into the first hump and flying off the perch (Garrett,
             // 2026-10-22: "it should not launch from the perch each time")
             PistolBodyMath.PlaceAtStart(_p, _f, _body.pMinSpeed);
+            RefreshGround();
         }
 
-        /// <summary>Sets off on <paramref name="c"/>: from another perch it TELEPORTS there first, which grows no den (only the
-        /// distance ridden does, counted from here: Garrett, 2026-10-25).</summary>
+        /// <summary>Sets off on <paramref name="c"/>: from another perch it TELEPORTS there first, which grows no den (Garrett,
+        /// 2026-10-25); its energy goes with it, for the den it next rides to.</summary>
         void SetOff(PathChoice c)
         {
             if (!PistolPaths.Ready(c, _segments.Count)) return;
             if (c.Perch != _at)
             {
                 _at = Mathf.Clamp(c.Perch, 0, _perches.Count - 1);
-                _travelled = 0f;
                 _p.wpos = _perches[_at].Pos;
                 _camLive = false;   // a cut, not a pan, to the den it jumped to
             }
@@ -896,8 +1320,9 @@ namespace CosmicShore.Gameplay
             return best;
         }
 
-        /// <summary>The path a tap at <paramref name="screen"/> lands on (anywhere along its glowing bar, within
-        /// <c>mapPickPixels</c>), starting from the den at the end nearer the tap; the head's "ahead" by its pointer.</summary>
+        /// <summary>The path a tap at <paramref name="screen"/> lands on, within <c>mapPickPixels</c>: on a HALF PLANE's wing,
+        /// that half (the way it is ridden, from the den it sets off from); on the trail itself, from the den at the end nearer
+        /// the tap; the head's "ahead" by its pointer.</summary>
         bool PickNear(Vector2 screen, out PathChoice picked)
         {
             picked = _choice;
@@ -905,28 +1330,14 @@ namespace CosmicShore.Gameplay
             float reach = Config.MapPickPixels * Mathf.Max(1f, Screen.dpi / 160f), bestD = reach * reach;
             bool any = false;
             for (int k = 0; k < _segments.Count; k++)
-            {
-                var seg = _segments[k]; var track = _tracks[k];
-                const int n = 12;
-                Vector3 a = _cam.WorldToScreenPoint(seg.Ground(0f, track));
-                for (int i = 1; i <= n; i++)
+                for (int side = -1; side <= 1; side++)
                 {
-                    Vector3 b = _cam.WorldToScreenPoint(seg.Ground(seg.L * i / n, track));
-                    if (a.z > 0f && b.z > 0f)
-                    {
-                        Vector2 ab = (Vector2)(b - a);
-                        float t = ab.sqrMagnitude > 1e-4f ? Mathf.Clamp01(Vector2.Dot(screen - (Vector2)a, ab) / ab.sqrMagnitude) : 0f;
-                        float d = (screen - ((Vector2)a + ab * t)).sqrMagnitude;
-                        if (d < bestD)
-                        {
-                            bestD = d; any = true;
-                            float along = (i - 1 + t) / n;
-                            picked = along <= 0.5f ? new PathChoice(k, 1) : new PathChoice(k + 1, -1);
-                        }
-                    }
-                    a = b;
+                    float d = ScreenDistance2(screen, k, side, out float along);
+                    if (d >= bestD) continue;
+                    bestD = d; any = true;
+                    if (side == 0) picked = along <= 0.5f ? new PathChoice(k, 1) : new PathChoice(k + 1, -1);
+                    else picked = side > 0 ? new PathChoice(k, 1) : new PathChoice(k + 1, -1);
                 }
-            }
             foreach (var c in _options)
             {
                 if (PistolPaths.Ready(c, _segments.Count)) continue;
@@ -937,25 +1348,79 @@ namespace CosmicShore.Gameplay
             return any;
         }
 
+        /// <summary>Squared screen distance from <paramref name="screen"/> to island <paramref name="k"/>'s trail
+        /// (<paramref name="side"/> 0) or to the middle of its wing on the half ridden <paramref name="side"/> (+1 ahead, -1
+        /// back); <paramref name="along"/> 0..1 from A.</summary>
+        float ScreenDistance2(Vector2 screen, int k, int side, out float along)
+        {
+            along = 0f;
+            const int n = 12;
+            float best = float.MaxValue;
+            Vector3 a = _cam.WorldToScreenPoint(MapLinePoint(k, side, 0f));
+            for (int i = 1; i <= n; i++)
+            {
+                Vector3 b = _cam.WorldToScreenPoint(MapLinePoint(k, side, (float)i / n));
+                if (a.z > 0f && b.z > 0f)
+                {
+                    Vector2 ab = (Vector2)(b - a);
+                    float t = ab.sqrMagnitude > 1e-4f ? Mathf.Clamp01(Vector2.Dot(screen - (Vector2)a, ab) / ab.sqrMagnitude) : 0f;
+                    float d = (screen - ((Vector2)a + ab * t)).sqrMagnitude;
+                    if (d < best) { best = d; along = (i - 1 + t) / n; }
+                }
+                a = b;
+            }
+            return best;
+        }
+
+        /// <summary>A point <paramref name="u"/> (0..1 from A) along island <paramref name="k"/>'s trail (<paramref name="side"/>
+        /// 0), or along the middle of the wing of its half ridden <paramref name="side"/>.</summary>
+        Vector3 MapLinePoint(int k, int side, float u)
+        {
+            var seg = _segments[k];
+            Vector3 p = seg.Ground(seg.L * Mathf.Clamp01(u), _tracks[k]);
+            if (side == 0) return p;
+            return p + HalfSide(k, side) * (MapSpine + 0.5f * WingReach(HalfHeat(k, side)));
+        }
+
+        /// <summary>Which way out of island <paramref name="k"/>'s plane its half ridden <paramref name="dir"/> lies: the side
+        /// that ride's frame calls +z (<see cref="PistolPaths.Half(int, int)"/>).</summary>
+        Vector3 HalfSide(int k, int dir)
+        {
+            var f = PistolPlane.For(_segments[k], 1, Config.SlopeDegrees, null);
+            return dir > 0 ? f.M : -f.M;
+        }
+
+        /// <summary>A half plane's share of the most destroyable opposing mass any half holds, 0..1.</summary>
+        float HalfHeat(int k, int dir) => _pathScoreMax > 0f ? Mathf.Clamp01(PathScore(k, dir) / _pathScoreMax) : 0f;
+
+        /// <summary>How far a half's wing reaches out of the trail on the map, from a sliver (empty) to <c>mapWingReach</c>.</summary>
+        float WingReach(float heat) => _mapRadius * Config.MapWingReach * Mathf.Lerp(0.2f, 1f, heat);
+
+        /// <summary>The trail's own thickness on the map.</summary>
+        float MapSpine => _mapRadius * Config.MapPathThickness * Config.MapPathThinShare;
+
         /// <summary>Where an option is picked on the map: a little way along its island from its den (the head's "ahead",
         /// which waits for the next island, a little way along the Goby's nose).</summary>
         Vector3 OptionAnchor(PathChoice c)
         {
             if (!PistolPaths.Ready(c, _segments.Count))
                 return _perches[Mathf.Clamp(c.Perch, 0, _perches.Count - 1)].Pos + (_gt ? _gt.forward : Vector3.forward) * _mapRadius * 0.12f;
-            var seg = _segments[c.Segment];
-            float s = c.Dir > 0 ? seg.L * 0.18f : seg.L * 0.82f;
-            return seg.Ground(s, _tracks[c.Segment]);
+            return MapLinePoint(c.Segment, c.Dir, c.Dir > 0 ? 0.18f : 0.82f);
         }
 
-        /// <summary>One island's score at a time: the opposing prisms (not the pair's domain, never super-shielded or still
-        /// growing: what the vortex ring can catch) over it, within the undertow's reach of its plane and
-        /// <c>pathScoreBand</c> of its ground. Every frame while the map is open, every <c>pathScoreInterval</c> otherwise.</summary>
+        /// <summary>One island's two scores at a time, one per HALF PLANE (Garrett, 2026-10-29: the side the Pistol plays
+        /// riding it ahead, and the other side riding it back, <see cref="PistolPaths.Half(int, int)"/>): "how much unshielded
+        /// mass of opposing domains is available to be destroyed by vortex rings" on that side, the summed VOLUME of the
+        /// prisms <see cref="Destroyable"/> counts, within the undertow's reach of its plane and <c>pathScoreBand</c> of its
+        /// ground (mass in the plane counts on both). Only the score is by half: the other side is harder to reach, not out of
+        /// reach, and the rings and the undertow act on both. Every frame while the map is open, every
+        /// <c>pathScoreInterval</c> otherwise.</summary>
         void ScorePaths()
         {
-            while (_pathScore.Count < _segments.Count) _pathScore.Add(0);
-            if (_pathScore.Count > _segments.Count) _pathScore.RemoveRange(_segments.Count, _pathScore.Count - _segments.Count);
-            if (_segments.Count == 0) { _pathScoreMax = 0; return; }
+            int halves = _segments.Count * 2;
+            while (_pathScore.Count < halves) _pathScore.Add(0f);
+            if (_pathScore.Count > halves) _pathScore.RemoveRange(halves, _pathScore.Count - halves);
+            if (_segments.Count == 0) { _pathScoreMax = 0f; return; }
             if (!_choosing && _t < _scoreAt) return;
             _scoreAt = _t + Config.PathScoreInterval;
             var index = PrismSpatialIndex.Instance;
@@ -966,29 +1431,35 @@ namespace CosmicShore.Gameplay
             var f = PistolPlane.For(seg, 1, Config.SlopeDegrees, _tracks[k]);
             float reach = Mathf.Max(1f, Config.PullReach.EvaluateReplicated(_status)), band = Config.PathScoreBand;
             float step = Mathf.Max(reach, band) * 1.5f, r = Mathf.Sqrt(reach * reach + band * band + step * step * 0.25f);
-            int count = 0;
+            float ahead = 0f, back = 0f;
             _scoreSeen.Clear();
             for (float s = 0f; s <= seg.L + step * 0.5f; s += step)
             {
                 index.QuerySphere(seg.Ground(Mathf.Min(s, seg.L), _tracks[k]), r, _q2);
                 foreach (var prism in _q2)
                 {
-                    if (!_scoreSeen.Add(prism) || !Opposing(prism)) continue;
+                    if (!_scoreSeen.Add(prism) || !Destroyable(prism)) continue;
                     Vector3 fr = f.ToFrame(prism.transform.position);
-                    if (PistolPaths.InBand(fr, f.EndX, PistolPlane.Ground(f, Mathf.Clamp(fr.x, 0f, f.EndX)), reach, band)) count++;
+                    float ground = PistolPlane.Ground(f, Mathf.Clamp(fr.x, 0f, f.EndX)), mass = Mathf.Max(1e-3f, prism.Volume);
+                    // the back frame's +z is this frame's -z: the other side
+                    if (PistolPaths.InHalf(fr, f.EndX, ground, reach, band)) ahead += mass;
+                    if (PistolPaths.InHalf(new Vector3(fr.x, fr.y, -fr.z), f.EndX, ground, reach, band)) back += mass;
                 }
                 _q2.Clear();
             }
             _scoreSeen.Clear();
-            _pathScore[k] = count;
-            _pathScoreMax = 0;
-            foreach (int n in _pathScore) _pathScoreMax = Mathf.Max(_pathScoreMax, n);
+            _pathScore[PistolPaths.Half(k, 1)] = ahead;
+            _pathScore[PistolPaths.Half(k, -1)] = back;
+            _pathScoreMax = 0f;
+            foreach (float n in _pathScore) _pathScoreMax = Mathf.Max(_pathScoreMax, n);
         }
 
-        /// <summary>A prism the vortex ring could take that is not the pair's: another domain, breakable, not super-shielded,
-        /// not still growing (the ring's own capture rule, StepRings).</summary>
-        bool Opposing(Prism prism) => Breakable(prism) && !prism.IsGrowing && !prism.prismProperties.IsSuperShielded
-                                      && prism.Domain != _status.Domain;
+        /// <summary>A prism a vortex ring can DESTROY that is not the pair's (Garrett, 2026-10-29: "unshielded mass of opposing
+        /// domains"): another domain, breakable, not shielded or super-shielded (a ring's collapse only knocks a shield off),
+        /// not still growing. What the path map weighs and the Goby AI routes through; the rings themselves take whatever
+        /// they catch (StepRings).</summary>
+        bool Destroyable(Prism prism) => Breakable(prism) && !prism.IsGrowing && !prism.prismProperties.IsShielded
+                                         && !prism.prismProperties.IsSuperShielded && prism.Domain != _status.Domain;
 
         void LayDenPrism(Den den)
         {
@@ -1160,9 +1631,12 @@ namespace CosmicShore.Gameplay
         // ================================ the undertow, the body, the rings ================================
 
         /// <summary>Space: mass either side of the Pistol's plane is pulled into it - never danger, super-shielded, a
-        /// lifeform's body or the pair's own prisms; shielded ones only with the Space upgrade.</summary>
+        /// lifeform's body or the pair's own prisms; shielded ones only with the Space upgrade (Garrett, 2026-10-29: "the
+        /// vortex rings are free to affect whatever they will": the path map's score counts one side, nothing here does).
+        /// Crystals are drawn in too (<see cref="PullCrystals"/>).</summary>
         void Undertow(float dt)
         {
+            if (Falling) return;   // nothing is pulled into a plane the Pistol has fallen out of
             var index = PrismSpatialIndex.Instance;
             if (!index || !index.IsAvailable) return;
             float reach = Mathf.Max(0f, Config.PullReach.EvaluateReplicated(_status)), window = Config.PullWindow;
@@ -1183,6 +1657,55 @@ namespace CosmicShore.Gameplay
                 moved++;
             }
             _q.Clear();
+            if (!_rider) PullCrystals(dt, reach, window);
+        }
+
+        /// <summary>
+        /// Crystals beside the Pistol's plane drift into it, either side, within the undertow's reach and window (Garrett,
+        /// 2026-10-29: "crystals are also attracted to the plane so pistol can collect them"), and one the Pistol's body
+        /// touches is the pair's: an elemental crystal through the hull's skimmer, the omni crystal through the hull where it
+        /// is decided (the Jacks' net's collect, <c>JacksNet.CollectByJacks</c>). The hull's machine only: a rider's machine
+        /// would take a crystal its hull's machine never saw taken.
+        /// </summary>
+        void PullCrystals(float dt, float reach, float window)
+        {
+            var active = Crystal.Active;
+            for (int i = active.Count - 1; i >= 0; i--)
+            {
+                if (i >= active.Count) continue;
+                var c = active[i];
+                if (!c || !c.isActiveAndEnabled || c.IsExploding || c.IsEmbedded || !c.CanBeCollected(_status.Domain)) continue;
+                var tr = c.transform;
+                Vector3 fr = _f.ToFrame(tr.position);
+                if (Mathf.Abs(fr.x - _p.x) > window || Mathf.Abs(fr.z) > reach) continue;
+                if (Mathf.Abs(fr.z) > 0.25f) tr.position -= _f.M * (Mathf.Sign(fr.z) * Mathf.Min(Mathf.Abs(fr.z), Config.CrystalPullSpeed * dt));
+                var size = tr.lossyScale;
+                float touch = Config.BodyR + Config.CrystalTouchPad + 0.5f * Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+                float dx = fr.x - _p.x, dy = fr.y - _p.y;
+                if (Mathf.Abs(fr.z) <= touch && dx * dx + dy * dy <= touch * touch) CollectCrystal(c);
+            }
+        }
+
+        void CollectCrystal(Crystal c)
+        {
+            if (_crystalTakenAt.TryGetValue(c, out float at) && _t - at < 0.5f) return;
+            var impactor = c.GetComponentInChildren<CrystalImpactor>(true);
+            if (impactor is ElementalCrystalImpactor elemental && !elemental.HasBeenCollected)
+            {
+                var skimmerOwner = _status.NearFieldSkimmer;
+                var skimmer = skimmerOwner ? skimmerOwner.GetComponentInChildren<SkimmerImpactor>(true) : null;
+                if (!skimmer) return;
+                _crystalTakenAt[c] = _t;
+                elemental.CollectBy(skimmer);
+            }
+            else if (impactor is OmniCrystalImpactor omni && ElementalTransfer.IsDecidedHere(_status) && c.CrystalManager)
+            {
+                var hull = _gt ? _gt.GetComponentInChildren<VesselImpactor>(true) : null;
+                if (!hull) return;
+                _crystalTakenAt[c] = _t;
+                hull.AcceptImpacteeFromSweep(omni);
+                c.CrystalManager.ReportRingThreaded(c.Id, c.transform.position, hull);
+            }
         }
 
         bool Pullable(Prism prism, bool shieldedToo)
@@ -1199,7 +1722,8 @@ namespace CosmicShore.Gameplay
 
         void BodyHits()
         {
-            if (_resting || _t < _p.ghostUntil) return;
+            // sinking into a gap it touches nothing: no phantom hits
+            if (_resting || _t < _p.ghostUntil || Falling) return;
             var index = PrismSpatialIndex.Instance;
             if (!index || !index.IsAvailable) return;
             index.QuerySphere(_p.wpos, Config.BodyR + Config.BodyHalfDepth + 6f, _q);
@@ -1233,7 +1757,7 @@ namespace CosmicShore.Gameplay
             for (int i = _rings.Count - 1; i >= 0; i--)
             {
                 var run = _rings[i]; var ring = run.Ring;
-                if (run.Target != null && UnityLiveness.Alive(run.Target.Transform)) ring.Steer(run.Target.Transform.position, Config.HomingTurnRate * Mathf.Deg2Rad * dt);
+                if (run.Target != null && UnityLiveness.Alive(run.Target.Transform)) ring.Steer(run.Target.Transform.position, Config.HomingTurnRate * Mathf.Max(0f, Config.RingHomingScale.EvaluateReplicated(_status)) * Mathf.Deg2Rad * dt);
                 bool alive = ring.Advance(dt, _vs);
                 if (index && index.IsAvailable && !ring.Full(_vs))
                 {
@@ -1279,14 +1803,18 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>A ring on a rival hull under the LOCKED PvP rule (petals only): admitted through the one gate every
-        /// scored hit passes, it takes <c>ringPetals</c> (Charge) from each of the victim's elements, and raises the score.</summary>
+        /// scored hit passes, it takes <c>ringPetals</c> (Charge) from each of the victim's elements, and raises the score. At
+        /// Charge 5 (Vortex Steal) the petals are stolen onto the pair rather than ejected.</summary>
         void ScoreRingHit(IVesselStatus victim, Vector3 velocity)
         {
             if (!ElementalTransfer.IsDecidedHere(_status)) return;
             var hitClass = Config.RingHitClass;
             if (!CombatHitDrain.TryAdmit(victim, _status, hitClass, Config.HitCooldown, ElementalDebuffSources.Other, out int superseded)) return;
             float petals = Mathf.Max(0f, Config.RingPetals.EvaluateReplicated(_status));
-            ElementalTransfer.ApplyAllAuthoritative(ElementalTransferForm.Eject, victim, _status, petals * CombatHitDrain.NormalizedPerLevel,
+            // Charge 5 VORTEX STEAL (2026-11-13): the hit's petals land on the pair instead of being knocked loose,
+            // read through the replicated unlock bit at the moment of the hit
+            var form = Abilities && Abilities.IsUpgradeActive(Element.Charge) ? ElementalTransferForm.Steal : ElementalTransferForm.Eject;
+            ElementalTransfer.ApplyAllAuthoritative(form, victim, _status, petals * CombatHitDrain.NormalizedPerLevel,
                 velocity, ElementalDebuffSources.Other);
             if (Config.OnCombatHitLanded)
                 Config.OnCombatHitLanded.Raise(new CombatHitStats
@@ -1317,6 +1845,10 @@ namespace CosmicShore.Gameplay
 
         /// <inheritdoc cref="ICrewStations.LocalSeat"/>
         public int LocalSeat => _goby != null && !_rider && !_aiCrew ? (_human == Half.Pistol ? 1 : 0) : -1;
+
+        /// <inheritdoc cref="IUprightSeat.UprightSeat"/>: the Pistol. Its side view is the one played with the phone held
+        /// upright (Shombith, 2026-11-08); turning the phone back to landscape returns the person to the Goby.
+        public int UprightSeat => 1;
 
         /// <inheritdoc cref="ICrewStations.HostsRiders"/>: the Pistol seat. It runs on the rider's machine, on the perches
         /// and the lock the hull's machine sends (<see cref="ICrewRelay"/>).
@@ -1379,11 +1911,16 @@ namespace CosmicShore.Gameplay
             }
             if (_perches.Count > count) _perches.RemoveRange(count, _perches.Count - count);
             // the darts between them; the one the Pistol rides keeps its frame
-            if (_segments.Count > count - 1) { _segments.RemoveRange(count - 1, _segments.Count - (count - 1)); _tracks.RemoveRange(count - 1, _tracks.Count - (count - 1)); }
+            if (_segments.Count > count - 1)
+            {
+                int keep = count - 1, drop = _segments.Count - keep;
+                _segments.RemoveRange(keep, drop); _tracks.RemoveRange(keep, drop); _grounds.RemoveRange(keep, drop); _groundBlocks.RemoveRange(keep, drop);
+            }
             for (int k = _segments.Count; k < count - 1; k++)
             {
                 _segments.Add(new PlaneSegment(_perches[k].Pos, _perches[k + 1].Pos, (_perches[k].Up + _perches[k + 1].Up).normalized));
                 _tracks.Add(TrackFor(_segments[k], k));
+                AddGround(_segments[k]);
             }
             if (_at >= _perches.Count) _at = _perches.Count - 1;
             if (_seg >= _segments.Count) { _seg = -1; _resting = true; }
@@ -1446,8 +1983,13 @@ namespace CosmicShore.Gameplay
             _cam.clearFlags = CameraClearFlags.Skybox; _cam.orthographic = false; _cam.nearClipPlane = 0.5f; _cam.farClipPlane = 6000f;
             _torus = BuildRingMesh(VortexRing.Tube, 24, 6);
             // the lock is a lit, faceted volume (nothing in the world looks flat); the vortex ring is no mesh at all but a
-            // toroidal warp of what lies behind it (VortexRingLens, Garrett 2026-10-24: "loose the flat effect")
-            _lockMat = Lit(new Color32(255, 92, 108, 255), new Color32(80, 16, 22, 255), 0.5f);
+            // toroidal warp of what lies behind it (VortexRingLens, Garrett 2026-10-24: "loose the flat effect"). Both
+            // materials are born in the worn colour set; a set worn later repaints them in place (WorldColorTrace).
+            _lockMat = Lit(ColorTrace.Retrace(ColorTrace.World, new Color32(255, 92, 108, 255)),
+                           ColorTrace.Retrace(ColorTrace.World, new Color32(80, 16, 22, 255)), 0.5f);
+            // the dart's reach while it charges: where the Goby will stop (Perch Run, 2026-11-07)
+            _reachMat = Lit(ColorTrace.Retrace(ColorTrace.World, new Color32(214, 240, 255, 255)),
+                            ColorTrace.Retrace(ColorTrace.World, new Color32(40, 64, 80, 255)), 0.6f);
             BuildBody();
             _render = new CrewViewRender(_cam, RenderLook);
             TwoDCameraSky.Register(_cam);   // a 2D camera: no sky cell net glued to the side view (TwoDCameraSky)
@@ -1477,6 +2019,7 @@ namespace CosmicShore.Gameplay
             Vector3 wantPos = _f.ToWorld(_p.x, centre.y) - _f.M * D, wantWindow = _f.ToWorld(centre.x, centre.y);
             var wantRot = Quaternion.LookRotation(_f.M, _f.Up);
             float k = Mathf.Clamp01(Time.deltaTime * 4f), kp = Mathf.Clamp01(Time.deltaTime * 6f);
+            if (Popping) kp = Mathf.Clamp01(Time.deltaTime * 12f);   // out of the portal beyond the gap: the view catches up quickly
             _camRot = _camLive ? Quaternion.Slerp(_camRot, wantRot, k) : wantRot;
             _camPos = _camLive ? Vector3.Lerp(_camPos, wantPos, kp) : wantPos;
             _camWindow = _camLive ? Vector3.Lerp(_camWindow, wantWindow, kp) : wantWindow;
@@ -1552,10 +2095,15 @@ namespace CosmicShore.Gameplay
         {
             if (!_bodyGo) return;
             float ghost = _t < _p.ghostUntil ? 0.6f : 1f;
+            // out of the portal beyond a gap it spins end over end, slowing to upright
+            bool tumbling = Popping;
+            float spin = tumbling ? Config.FallSpinDegrees * (1f - Mathf.SmoothStep(0f, 1f, _popT / Config.FallPopSeconds)) : 0f;
             if (!_bodyIsModel)
             {
                 float r = Config.BodyR;   // the capsule: its long axis on the frame's x
-                _bodyGo.transform.SetPositionAndRotation(_p.wpos, Quaternion.LookRotation(_f.M, _f.R));
+                var capsule = Quaternion.LookRotation(_f.M, _f.R);
+                if (tumbling) capsule = Quaternion.AngleAxis(spin, _f.M) * capsule;
+                _bodyGo.transform.SetPositionAndRotation(_p.wpos, capsule);
                 _bodyGo.transform.localScale = new Vector3(r * 2f, r * 1.6f, r * 2f) * ghost;
                 return;
             }
@@ -1567,7 +2115,9 @@ namespace CosmicShore.Gameplay
             if (d.sqrMagnitude < 1e-4f) d = new Vector2(_facing, 0f);
             Vector3 fwd = (_f.R * d.x + _f.Up * d.y).normalized;
             var root = _bodyGo.transform;
-            root.SetPositionAndRotation(_p.wpos, Quaternion.LookRotation(fwd, _f.Up));
+            var pose = Quaternion.LookRotation(fwd, _f.Up);
+            if (tumbling) pose = Quaternion.AngleAxis(spin, _f.M) * pose;
+            root.SetPositionAndRotation(_p.wpos, pose);
             root.localScale = Vector3.one * (_bodyScale * ghost);
 
             // the claw: shut on the Snap, held, then re-cocked (its hinge turns about the model's right axis)
@@ -1635,48 +2185,95 @@ namespace CosmicShore.Gameplay
             DrawMap();
         }
 
-        /// <summary>The paths as facts in the world, for the Pistol's camera only: a lit, faceted bar along each island's
-        /// ground, thicker and from the neutral blue toward the call-to-action lime as it holds more opposing prisms; the
-        /// highlighted path in white, with a pointer at its den along the way it rides.</summary>
+        /// <summary>
+        /// The paths as facts in the world, for the Pistol's camera only, by HALF PLANE (Garrett, 2026-10-29: "the pistol
+        /// should see the plane it should show one side of the trail when traveling one way and pass on the other side when
+        /// traveling the other direction. the two different half planes available should signal their mass separately in a
+        /// more 3d effect that obeys the no flat hypersea rule"): each island's trail is a thin lit spine, and each of its two
+        /// halves a terraced WING of lit, faceted blocks standing out of the trail on its own side, wider and in more tiers
+        /// (one to <see cref="WingTiers"/>) and from the neutral blue toward the call-to-action lime as that side holds more
+        /// opposing prisms. The picked half is white, with a pointer at its den along the way it rides.
+        /// </summary>
         void DrawMap()
         {
             EnsureMapAssets();
             foreach (var list in _heatPieces) list.Clear();
             _pickPieces.Clear();
-            float thick = _mapRadius * Config.MapPathThickness;
+            float spine = MapSpine;
             bool pickReady = PistolPaths.Ready(_choice, _segments.Count);
             for (int k = 0; k < _segments.Count; k++)
             {
-                float heat = _pathScoreMax > 0 ? (float)PathScore(k) / _pathScoreMax : 0f;
-                int level = Mathf.Clamp(Mathf.RoundToInt(heat * (_heatPieces.Length - 1)), 0, _heatPieces.Length - 1);
-                float w = thick * Mathf.Lerp(Config.MapPathThinShare, 1f, heat);
-                bool picked = pickReady && _choice.Segment == k;
-                AddPath(k, w, picked ? _pickPieces : _heatPieces[level], picked ? w * 1.35f : w);
+                AddPath(k, spine, _heatPieces[0], spine);
+                for (int dir = -1; dir <= 1; dir += 2)
+                {
+                    float heat = HalfHeat(k, dir);
+                    int level = Mathf.Clamp(Mathf.RoundToInt(heat * (_heatPieces.Length - 1)), 0, _heatPieces.Length - 1);
+                    bool picked = pickReady && PistolPaths.Half(_choice) == PistolPaths.Half(k, dir);
+                    AddWing(k, dir, heat, picked ? _pickPieces : _heatPieces[level]);
+                }
             }
             // the pointer: at the picked den, along the way it rides (the head's "ahead" waits for the Goby's next island)
+            float thick = _mapRadius * Config.MapPathThickness;
             Vector3 den = _perches[Mathf.Clamp(_choice.Perch, 0, _perches.Count - 1)].Pos, tip = OptionAnchor(_choice);
-            Vector3 dir = tip - den;
-            if (dir.sqrMagnitude > 1e-4f)
+            Vector3 dir2 = tip - den;
+            if (dir2.sqrMagnitude > 1e-4f)
             {
-                float len = Mathf.Min(dir.magnitude, _mapRadius * 0.1f), head = thick * 4f;
-                var rot = Quaternion.LookRotation(dir.normalized, _cam ? -_cam.transform.forward : Vector3.up);
-                _pickPieces.Add(Matrix4x4.TRS(den + dir.normalized * (len - head * 0.5f), rot, new Vector3(head, head * 0.4f, head)));
+                float len = Mathf.Min(dir2.magnitude, _mapRadius * 0.1f), head = thick * 4f;
+                var rot = Quaternion.LookRotation(dir2.normalized, _cam ? -_cam.transform.forward : Vector3.up);
+                _pickPieces.Add(Matrix4x4.TRS(den + dir2.normalized * (len - head * 0.5f), rot, new Vector3(head, head * 0.4f, head)));
                 _pickPieces.Add(Matrix4x4.TRS(den, Quaternion.identity, Vector3.one * thick * 3f));   // the den it sets off from
             }
             var rp = new RenderParams(_heatMats[0]) { camera = _cam, shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off, receiveShadows = false };
             for (int i = 0; i < _heatPieces.Length; i++)
             {
-                if (_heatPieces[i].Count == 0) continue;
                 rp.material = _heatMats[i];
-                Graphics.RenderMeshInstanced(rp, _cube, 0, _heatPieces[i]);
+                DrawPieces(rp, _heatPieces[i]);
             }
-            if (_pickPieces.Count > 0)
+            rp.material = _pickMat;
+            DrawPieces(rp, _pickPieces);
+        }
+
+        // the most blocks one instanced draw takes
+        const int InstanceBatch = 1023;
+
+        void DrawPieces(RenderParams rp, List<Matrix4x4> pieces)
+        {
+            for (int start = 0; start < pieces.Count; start += InstanceBatch)
+                Graphics.RenderMeshInstanced(rp, _cube, 0, pieces, Mathf.Min(InstanceBatch, pieces.Count - start), start);
+        }
+
+        /// <summary>The most tiers a half's wing steps up in (its fullest).</summary>
+        const int WingTiers = 4;
+
+        /// <summary>One half's wing along island <paramref name="k"/>: per piece of the island, <c>1 + heat (tiers - 1)</c>
+        /// stacked slabs out of the trail on the half's side, each tier narrower and higher than the one below (a terrace
+        /// that rises toward the trail), so a heavier half is a wider, taller volume.</summary>
+        void AddWing(int k, int dir, float heat, List<Matrix4x4> into)
+        {
+            var seg = _segments[k]; var track = _tracks[k];
+            Vector3 side = HalfSide(k, dir);
+            float reach = WingReach(heat), spine = MapSpine, tierH = Mathf.Max(spine, reach * 0.22f);
+            int tiers = 1 + Mathf.RoundToInt(heat * (WingTiers - 1));
+            int pieces = Mathf.Clamp(Mathf.CeilToInt(seg.L / 80f), 4, 16);
+            Vector3 a = seg.Ground(0f, track);
+            for (int i = 1; i <= pieces; i++)
             {
-                rp.material = _pickMat;
-                Graphics.RenderMeshInstanced(rp, _cube, 0, _pickPieces);
+                Vector3 b = seg.Ground(seg.L * i / pieces, track), d = b - a;
+                if (d.sqrMagnitude > 1e-4f)
+                {
+                    var rot = Quaternion.LookRotation(d, side);   // local y out of the plane, z along the island
+                    for (int t = 0; t < tiers; t++)
+                    {
+                        float w = reach * (1f - t / (float)(tiers + 1));
+                        Vector3 centre = (a + b) * 0.5f + side * (spine + 0.5f * w) + seg.N * (tierH * (t + 0.5f));
+                        into.Add(Matrix4x4.TRS(centre, rot, new Vector3(tierH, w, d.magnitude * 0.92f)));
+                    }
+                }
+                a = b;
             }
         }
 
+        /// <summary>Island <paramref name="k"/>'s trail on the map: a thin lit bar along its ground.</summary>
         void AddPath(int k, float w, List<Matrix4x4> into, float drawW)
         {
             var seg = _segments[k]; var track = _tracks[k];
@@ -1696,7 +2293,7 @@ namespace CosmicShore.Gameplay
         void EnsureMapAssets()
         {
             if (_heatMats != null) return;
-            _cube = CubeMesh();
+            if (!_cube) _cube = CubeMesh();
             _heatMats = new Material[_heatPieces.Length];
             for (int i = 0; i < _heatMats.Length; i++)
             {
@@ -1716,12 +2313,107 @@ namespace CosmicShore.Gameplay
             return mesh;
         }
 
+        /// <summary>
+        /// The bursts of rewarded blocks, for the Pistol's camera: each block flashes (a lit shell
+        /// <c>juicePulseScale</c> its size shrinking onto it over the first 40 %) and throws <c>juiceShards</c> lit, faceted
+        /// shards in the Pistol's plane, spinning and shrinking as they fly <c>juiceReach</c> out; a restored block's shards
+        /// fly IN and land on it. Grown and restored in the pair's domain colour, lit; shielded in the call-to-action lime
+        /// (Garrett, 2026-10-29: "cyan = jade which is a domain color. use Lime for shield. a lit domain color for grow and
+        /// restore"); emissive so they bloom. The flight's blocks are rewarded when it lands, as a ripple back over the jump.
+        /// </summary>
+        void DrawJuice()
+        {
+            if (_bursts.Count == 0 || !_cam) return;
+            EnsureJuiceAssets();
+            foreach (var list in _juicePieces) list.Clear();
+            float life = Mathf.Max(0.05f, Config.JuiceSeconds), reach = Config.JuiceReach, size = Config.JuiceShardSize;
+            int shards = Config.JuiceShards;
+            for (int i = _bursts.Count - 1; i >= 0; i--)
+            {
+                var b = _bursts[i];
+                float age = _t - b.Born;
+                if (age >= life || age < 0f) { _bursts.RemoveAt(i); continue; }
+                float k = age / life, outE = 1f - (1f - k) * (1f - k);
+                var into = _juicePieces[(int)b.Kind];
+                if (k < 0.4f) into.Add(Matrix4x4.TRS(b.At, b.Rot, b.Scale * Mathf.Lerp(Config.JuicePulseScale, 1.02f, k / 0.4f)));
+                bool inward = b.Kind == Juice.Restore;
+                for (int j = 0; j < shards; j++)
+                {
+                    // spread over the upper half of the plane (the side the Pistol sees above its ground), a little jitter
+                    float a = Mathf.PI * ((j + 0.5f) / shards) + (Hash01(b.Seed, j) - 0.5f) * 0.6f;
+                    float far = reach * (0.6f + 0.4f * Hash01(b.Seed, j + 31));
+                    Vector3 dir = b.R * Mathf.Cos(a) + b.Up * Mathf.Sin(a);
+                    float d = inward ? far * (1f - outE) : far * outE;
+                    float sz = size * (inward ? Mathf.Lerp(0.5f, 1f, outE) * (k < 0.85f ? 1f : (1f - k) / 0.15f) : 1f - k);
+                    if (sz <= 1e-3f) continue;
+                    var rot = Quaternion.AngleAxis((inward ? -1f : 1f) * 720f * age + 57f * j, b.M) * Quaternion.LookRotation(dir, b.M);
+                    into.Add(Matrix4x4.TRS(b.At + dir * d, rot, Vector3.one * sz));
+                }
+            }
+            var rp = new RenderParams(_juiceMats[0]) { camera = _cam, shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off, receiveShadows = false };
+            for (int i = 0; i < _juicePieces.Length; i++)
+            {
+                rp.material = _juiceMats[i];
+                DrawPieces(rp, _juicePieces[i]);
+            }
+        }
+
+        void EnsureJuiceAssets()
+        {
+            if (!_cube) _cube = CubeMesh();
+            if (_juiceMats == null)
+            {
+                _juiceMats = new Material[3];
+                for (int i = 0; i < 3; i++) _juiceMats[i] = Lit(Color.white, Color.white, 0.7f);
+                PaintJuice(_juiceMats[(int)Juice.Shield], Config.JuiceShieldColor);
+                _juiceDomain = (Domains)(-1);
+            }
+            // grown and restored mass is the PAIR's: lit in its domain's colour (the palette's one accessor for a light that
+            // wears its owner's domain), repainted when the pair changes domain; shielding is the call-to-action lime
+            var domain = _status != null ? _status.Domain : Domains.Blue;
+            if (domain == _juiceDomain) return;
+            _juiceDomain = domain;
+            var tint = PrismLit.DomainTint(domain);
+            PaintJuice(_juiceMats[(int)Juice.Grow], tint);
+            PaintJuice(_juiceMats[(int)Juice.Restore], tint);
+        }
+
+        static void PaintJuice(Material m, Color c)
+        {
+            m.color = c;
+            if (m.HasProperty(s_baseColor)) m.SetColor(s_baseColor, c);
+            if (m.HasProperty(s_emission)) m.SetColor(s_emission, c * 1.6f);
+        }
+
+        static float Hash01(uint seed, int i)
+        {
+            uint h = unchecked(seed ^ ((uint)i * 0x9E3779B1u));
+            h ^= h >> 15; h = unchecked(h * 0x2C1B3C6Du); h ^= h >> 12; h = unchecked(h * 0x297A2D39u); h ^= h >> 15;
+            return (h & 0xFFFFFF) / 16777216f;
+        }
+
         void Draw3D()
         {
+            DrawJuice();
             // each vortex ring bends the light behind it round its core: a subtle toroidal lens, the black holes' kin
             foreach (var run in _rings)
                 VortexRingLens.Set(run.Ring, run.Ring.C, run.Ring.N, _vs.pVortexR, _vs.pVortexR * VortexRing.Tube,
                     VortexRingLens.LifeFade(run.Ring.Age, run.Ring.Life), VortexRingLens.DefaultTint, _vs.pVortexSpin);
+            // the portals of a fall through a gap: where it went in and where it came out, facing the side view
+            if (_popOut != null)
+            {
+                float life = Config.FallPopSeconds, r = Config.FallRingRadius, fade = VortexRingLens.LifeFade(_popT, life - _popT, 0.08f, 0.3f);
+                VortexRingLens.Set(_popOut, _popOutAt, _f.M, r, r * VortexRing.Tube * 2f, fade, VortexRingLens.DefaultTint, _vs.pVortexSpin);
+                VortexRingLens.Set(_popIn, _popInAt, _f.M, r, r * VortexRing.Tube * 2f, fade, VortexRingLens.DefaultTint, -_vs.pVortexSpin);
+            }
+            // where a charging dart will stop is a fact in the world too (Perch Run, 2026-11-07: the length of a dart is the
+            // Goby's whole skill, and the charge gauge alone says how much, not where): a small lit ring there, at the
+            // charged length or on the first block on the line, facing the Goby
+            if (TryDartReach(out Vector3 reach))
+            {
+                Vector3 back = _gt.position - reach;
+                if (back.sqrMagnitude > 1e-4f) Draw(_torus, Matrix4x4.TRS(reach, Quaternion.LookRotation(back.normalized), Vector3.one * 6f), _reachMat);
+            }
             // the lock is a fact in the world, so it is drawn there: a lit ring round the locked target, facing the Goby
             if (_lockTarget)
             {

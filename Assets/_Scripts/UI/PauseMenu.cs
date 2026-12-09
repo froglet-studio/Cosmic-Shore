@@ -5,7 +5,7 @@ using CosmicShore.UI;
 using UnityEngine;
 using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
-using Obvious.Soap;
+using CosmicShore.Soap;
 using Reflex.Attributes;
 using Unity.Netcode;
 using UnityEngine.Serialization;
@@ -242,7 +242,7 @@ namespace CosmicShore.UI
             // Settings is a window ON the pause window now: closing it goes back to the pause
             // window, never straight into the match - with the pad back on Settings.
             SetWindowInteractable(true);
-            Select(settingsButton);
+            if (_stage == null) Select(settingsButton);
         }
 
         /// <summary>Settings (X): the Settings window, over the pause window.</summary>
@@ -256,9 +256,55 @@ namespace CosmicShore.UI
         void SetWindowInteractable(bool on)
         {
             if (!windowGroup) return;
-            windowGroup.interactable = on;
-            windowGroup.blocksRaycasts = on;
+            // A game's own pause screen stands in for the window: the window stays hidden and silent, and the screen
+            // steps aside while Settings is over it.
+            bool live = on && _stage == null;
+            windowGroup.interactable = live;
+            windowGroup.blocksRaycasts = live;
+            _stage?.Cover(!on);
         }
+
+        // ── A game's own pause screen (PauseMenuStage: a voyage's chart, Frogma Rev 134 Pause A) ──
+
+        IPauseMenuStage _stage;
+
+        /// <summary>When the running game has its own pause screen, it opens in place of the window: the window is hidden
+        /// and silenced (its pad shortcuts with it), and the screen's buttons call this menu's Resume, Settings and Leave,
+        /// so pausing, Settings and leaving behave exactly as they do from the window.</summary>
+        void OpenStage()
+        {
+            _stage = windowGroup && PauseMenuStage.Current is { Wanted: true } stage ? stage : null;
+            if (_stage == null) return;
+            // Show() just enabled the panel, so the window's KitEntrance is fading it in: Play() wrote alpha 0 and
+            // will fade up to the alpha it captured (1). Writing 0 over its own 0 is not seen as a change, so the
+            // entrance would carry on and bring the window back up behind the voyage chart (both pauses on screen).
+            // Finish it first, as KitEntrance asks of any code that zeroes its group.
+            if (windowGroup.TryGetComponent(out KitEntrance entrance)) entrance.Finish();
+            windowGroup.alpha = 0f;
+            SetWindowInteractable(true);
+            _stage.Open(this);
+        }
+
+        void CloseStage()
+        {
+            var stage = _stage;
+            _stage = null;
+            if (windowGroup) windowGroup.alpha = 1f;
+            stage?.Close();
+        }
+
+        /// <summary>Leave reads "Leave party" for a guest (the window's own rule), for a game's own pause screen.</summary>
+        public bool LeavesParty
+        {
+            get
+            {
+                var nm = NetworkManager.Singleton;
+                return nm != null && nm.IsListening && !nm.IsServer;
+            }
+        }
+
+        /// <summary>Anyone else shares this session, so time is not frozen while this pilot looks.</summary>
+        public static bool SharedSession => InNetworkedSession();
 
         /// <summary>
         /// Toggles the Master Volume On/Off
@@ -399,8 +445,11 @@ namespace CosmicShore.UI
                 return;
             }
 
+            // The match goes on without this guest (the AI takes the vessel; a Maelstrom deals the next round), so
+            // the menu offers it back: a Leave pressed by accident is not the end of the match (section 103).
+            bool goesOn = gameData != null && (gameData.IsMaelstromMode || gameData.IsTurnRunning);
             Hide();
-            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync().Forget();
+            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync(offerRejoin: goesOn).Forget();
         }
 
         public void Show()
@@ -412,8 +461,10 @@ namespace CosmicShore.UI
             // Settings no longer opens with the pause: it is the X button's window. A prefab with no
             // style-B window still gets the old behaviour, so nothing is left with no screen at all.
             if (!windowGroup && settingsModalWindowManager != null) settingsModalWindowManager.ModalWindowIn();
+            ShowGameAction();
             LinkDpadNavigation();
             Select(resumeButton);
+            OpenStage();
             audioSystem.PlayGameplaySFX(GameplaySFXCategory.PauseOpen);
         }
 
@@ -423,10 +474,49 @@ namespace CosmicShore.UI
         /// keycaps still work alongside. Explicit, not automatic: automatic navigation could step
         /// off the window onto the HUD behind it.
         /// </summary>
+        // ── The game's own choice (PauseMenuAction: a voyage's "Complete and set sail") ──
+
+        UnityEngine.UI.Button _gameActionButton;
+
+        /// <summary>The running game's one extra choice, under Resume: a copy of the Resume button (so it wears the
+        /// window's own look) labelled with the provider's authored words, hidden when there is none.</summary>
+        void ShowGameAction()
+        {
+            string label = PauseMenuAction.Label;
+            bool on = !string.IsNullOrEmpty(label) && resumeButton;
+            if (on && !_gameActionButton)
+            {
+                _gameActionButton = Instantiate(resumeButton, resumeButton.transform.parent);
+                _gameActionButton.name = "GameActionButton";
+                _gameActionButton.transform.SetSiblingIndex(resumeButton.transform.GetSiblingIndex() + 1);
+                // Resume's pad shortcut must not fire twice: the copy is reached with the D-pad and A only.
+                foreach (var pad in _gameActionButton.GetComponentsInChildren<ControllerButtonPress>(true)) Destroy(pad);
+                _gameActionButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+                _gameActionButton.onClick.AddListener(OnClickGameAction);
+            }
+            if (!_gameActionButton) return;
+            _gameActionButton.gameObject.SetActive(on);
+            if (!on) return;
+            foreach (var text in _gameActionButton.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                // The button's words, not a one-glyph pad hint beside them.
+                if (text.text == null || text.text.Length <= 1) continue;
+                text.text = label;
+                break;
+            }
+        }
+
+        void OnClickGameAction()
+        {
+            var action = PauseMenuAction.Current;
+            OnClickResumeGameButton();
+            action?.OnPauseAction();
+        }
+
         void LinkDpadNavigation()
         {
-            var chain = new System.Collections.Generic.List<UnityEngine.UI.Selectable>(3);
-            foreach (var b in new[] { resumeButton, settingsButton, leaveButton })
+            var chain = new System.Collections.Generic.List<UnityEngine.UI.Selectable>(4);
+            foreach (var b in new[] { resumeButton, _gameActionButton, settingsButton, leaveButton })
                 if (b && b.gameObject.activeInHierarchy) chain.Add(b);
             for (int i = 0; i < chain.Count; i++)
             {
@@ -530,6 +620,7 @@ namespace CosmicShore.UI
             if (settingsModalWindowManager != null) settingsModalWindowManager.ModalWindowOut();
             isHidingFromCode = false;
 
+            CloseStage();
             if (Panel != null) Panel.SetActive(false);
             audioSystem.PlayGameplaySFX(GameplaySFXCategory.PauseClose);
         }

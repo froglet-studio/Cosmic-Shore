@@ -1,5 +1,7 @@
 # Network Diagnostics — TODOs
 
+> The prioritised multiplayer list is [`Docs/Multiplayer/TODO.md`](../Multiplayer/TODO.md). This file holds the detail for this system's items.
+
 Deferred improvements to the overlay. Each entry has enough context
 that it can be picked up cold.
 
@@ -41,7 +43,7 @@ read per tick.
 |---|---|
 | `Assets/_Scripts/System/AuthenticationServiceFacade.cs` | `SignInAnonymouslyAsync` catches — would distinguish offline auth from quota/UGS errors |
 | `Assets/_Scripts/System/FriendsServiceFacade.cs` | Friend-request, presence-set catches — UGS Friends service can drop the same way |
-| `Assets/_Scripts/System/Instrumentation/CSAnalyticsManager.cs` | Analytics upload catches |
+| `Assets/_Scripts/System/Instrumentation/AnalyticsServiceFacade.cs` | Analytics upload catches (`CSAnalyticsManager` was retired for this facade) |
 | `Assets/_Scripts/System/IAPManager.cs` | Purchase failure paths |
 
 **Pattern.** Identical to the party-side decoration — one appended log

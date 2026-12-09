@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toy configure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.slf{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.btn{appearance:none;border:0;padding:1px;cursor:pointer;background:var(--bc);font-family:'Chakra Petch',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn>span{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bf);color:var(--bt);padding:9px 16px;font-size:14px;white-space:nowrap;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.big>span{padding:14px 28px;font-size:18px}
+.btn:focus,.card:focus,.tile:focus{outline:none}
+.btn:disabled{cursor:default}
+.card,.tile{appearance:none;cursor:pointer;font:inherit;color:inherit;border:0;text-align:left;padding:0}
+.tab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#434C89 transparent}
+@keyframes csRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes csDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes csFade{from{opacity:0}to{opacity:1}}
+@keyframes csGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes csGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes csSparkX{from{left:-48px}to{left:100%}}
+@keyframes csSparkY{from{top:-36px}to{top:100%}}
+@keyframes csFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes csSweep{0%{left:-80px}55%,100%{left:110%}}
+@keyframes csPan{from{transform:scale(1.04) translate(-1%,0)}to{transform:scale(1.09) translate(1.2%,-1%)}}
+@keyframes csBlink{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes csPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes csGlow{0%,100%{box-shadow:0 0 18px rgba(153,255,128,.22)}50%{box-shadow:0 0 34px rgba(153,255,128,.5)}}
+@keyframes csShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes csSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes csSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes csDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes csCeremony{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tile,.card{transition:filter 120ms ease-out}
+.tile:hover,.card:hover{filter:brightness(1.18)}
+.grid{background-color:#00041F;background-image:linear-gradient(#0A0F33 1px,transparent 1px),linear-gradient(90deg,#0A0F33 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00010A; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+  <img src="/_blob/6d7fff28fd9bbc2498d7147bc3ae6650" alt="" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover">
+  <div style="position: absolute; left: 0; top: 84px; width: 1920px; height: 996px; background: rgba(0, 1, 10, 0.72)"></div>
+  <nav aria-label="Menu screens" style="position: absolute; left: 0; top: 0; width: 1920px; height: 84px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 56px; background: rgba(0, 4, 31, 0.6); border-bottom: 1px solid rgba(67, 76, 137, 0.7)">
+    <span class="sls" style="display: inline-flex; background: #434C89; padding: 1px"><span class="sls lab" style="background: #00041F; padding: 4px 12px">LT</span></span>
+    <span class="tab" style="color: #747BAD">HANGAR</span>
+    <span class="tab" style="color: #747BAD">ARK</span>
+    <span class="tab" style="color: #00D4FF; padding: 8px 0 6px; border-bottom: 2px solid #00D4FF">HOME</span>
+    <span class="tab" style="color: #5C5F70; display: flex; align-items: center; gap: 8px"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7V5a4 4 0 018 0v2"></path><path d="M1.5 7h11v8h-11z"></path></svg>PORT</span>
+    <span class="tab" style="color: #747BAD">PROFILE</span>
+    <span class="sls" style="display: inline-flex; background: #434C89; padding: 1px"><span class="sls lab" style="background: #00041F; padding: 4px 12px">RT</span></span>
+  </nav>
+  <div style="position: absolute; left: 0; top: 0; width: 1920px; height: 84px; background: rgba(0, 1, 10, 0.5)"></div>
+  <header style="position: absolute; left: 40px; top: 108px; width: 1840px; height: 64px; display: flex; align-items: flex-end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span class="lab">{{eyebrow}}</span>
+      <h1 style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.1">{{title}}</h1>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px"><button class="btn" type="button" style="--bc: #00D4FF; --bf: #001D3A; --bt: #E6E9FF"><span><span class="sls" style="display: inline-flex; background: #434C89; padding: 1px"><span class="sls" style="background: #00041F; padding: 1px 8px; color: #747BAD; font-size: 12px">B</span></span>Back</span></button></div>
+  </header>
+
+  <section aria-label="Preview" class="sl" style="position: absolute; left: 40px; top: 196px; width: 900px; height: 506px; background: #222645; padding: 1px; box-sizing: border-box">
+    <div class="sl grid" style="position: relative; height: 100%; overflow: hidden"><span aria-hidden="true" style="position: absolute; top: 10px; left: 10px; width: 22px; height: 22px; border-top: 1px solid #434C89; border-left: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-top: 1px solid #434C89; border-right: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; bottom: 10px; left: 10px; width: 22px; height: 22px; border-bottom: 1px solid #434C89; border-left: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; bottom: 10px; right: 10px; width: 22px; height: 22px; border-bottom: 1px solid #434C89; border-right: 1px solid #434C89; pointer-events: none"></span>
+      <span style="position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 400px; height: 400px; animation: csFloat 4s ease-in-out infinite"><img src="{{art}}" alt="" style="width: 400px; height: 400px; object-fit: contain; animation: csSway 9s ease-in-out infinite"></span>
+      <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: rgba(0, 1, 10, 0.72)">
+        <span class="lab" style="color: #E6E9FF">Live preview</span><span class="lab">{{previewTag}}</span>
+      </span>
+    </div>
+  </section>
+  <section aria-label="About" class="sl" style="position: absolute; left: 40px; top: 722px; width: 900px; height: 318px; background: #222645; padding: 1px; box-sizing: border-box">
+    <div class="sl" style="height: 100%; box-sizing: border-box; background: #00041F; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+      <span class="lab" style="color: #E6E9FF">{{aboutTitle}}</span>
+      <span style="font-size: 18px; line-height: 1.5">{{about}}</span>
+    </div>
+  </section>
+
+  <section aria-label="Variations" class="sl" style="position: absolute; left: 980px; top: 196px; width: 900px; height: 844px; background: #222645; padding: 1px; box-sizing: border-box; animation: csRise 320ms cubic-bezier(.22,1,.36,1) 40ms both">
+    <div class="sl grid" style="position: relative; height: 100%; box-sizing: border-box; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><span aria-hidden="true" style="position: absolute; top: 10px; left: 10px; width: 22px; height: 22px; border-top: 1px solid #434C89; border-left: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-top: 1px solid #434C89; border-right: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; bottom: 10px; left: 10px; width: 22px; height: 22px; border-bottom: 1px solid #434C89; border-left: 1px solid #434C89; pointer-events: none"></span><span aria-hidden="true" style="position: absolute; bottom: 10px; right: 10px; width: 22px; height: 22px; border-bottom: 1px solid #434C89; border-right: 1px solid #434C89; pointer-events: none"></span>
+      <div style="display: flex; align-items: center; justify-content: space-between; min-height: 40px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <sc-if value="{{inBranch}}" hint-placeholder-val="{{ false }}"><button class="btn" type="button" onClick="{{up}}" style="--bc: #747BAD; --bf: #0E1230; --bt: #E6E9FF"><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 2L4 7l5 5"></path></svg>Back</span></button></sc-if>
+          <span class="lab" style="color: #E6E9FF">{{crumb}}</span>
+        </div>
+        <span class="lab num">{{count}}</span>
+      </div>
+      <div class="scroll" style="flex: 1; min-height: 0; padding-right: 6px">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+            <button class="tile sls" type="button" aria-label="{{r.n}}" onClick="{{r.pick}}" style="display: block; width: 100%; background: {{r.border}}; padding: {{r.bw}}; cursor: {{r.cursor}}; animation: csRise 320ms cubic-bezier(.22,1,.36,1) {{r.d}}ms both">
+              <span class="sls" style="display: flex; align-items: center; gap: 12px; height: {{r.h}}px; box-sizing: border-box; padding: 0 14px; background: {{r.fill}}">
+                <sc-if value="{{r.hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{r.icon}}" alt="" style="width: 44px; height: 44px; object-fit: contain; flex: none"></sc-if>
+                <sc-if value="{{r.hasSwatch}}" hint-placeholder-val="{{ false }}"><span style="width: 8px; height: 40px; background: {{r.swatch}}; flex: none"></span></sc-if>
+                <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+                  <span style="font-size: 17px; color: {{r.nameColor}}">{{r.n}}</span>
+                  <span style="font-size: 13px; color: {{r.dColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.d}}</span>
+                </span>
+                <sc-if value="{{r.branch}}" hint-placeholder-val="{{ false }}"><span style="color: #747BAD; display: flex"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 2l5 5-5 5"></path></svg></span></sc-if>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="height: 1px; background: #222645; flex: none"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; flex: none">
+        <span style="font-size: 17px; color: #747BAD">{{status}}</span>
+        <div style="display: flex; gap: 14px">
+          <sc-if value="{{showCommit}}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{canCommit}}" hint-placeholder-val="{{ false }}"><button class="btn big" type="button" onClick="{{commit}}" style="--bc: #99FF80; --bf: #99FF80; --bt: #00010A"><span style="position: relative; overflow: hidden; padding: 14px 30px; font-size: 18px">{{verb}}<span aria-hidden="true" style="position: absolute; top: 0; left: -80px; width: 70px; height: 100%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); animation: csSweep 2.8s ease-in-out infinite"></span></span></button></sc-if>
+            <sc-if value="{{noCommit}}" hint-placeholder-val="{{ true }}"><button class="btn big" type="button" disabled="disabled" style="--bc: #5C5F70; --bf: #5C5F70; --bt: #25262D"><span>{{verb}}</span></button></sc-if>
+          </sc-if>
+          <button class="btn big" type="button" onClick="{{navigate}}" style="--bc: #00D4FF; --bf: #001D3A; --bt: #E6E9FF"><span>Navigate</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 0; right: 0; top: 112px; display: flex; justify-content: center; z-index: 5; animation: csDrop 320ms cubic-bezier(.22,1,.36,1) both"><div class="sl" style="background: #434C89; padding: 1px">
+      <div class="sl" style="background: #00041F; padding: 12px 22px; font-size: 17px">{{toastText}}</div>
+    </div></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1080}, "start": {"editor": null}}'>
+const DEFS = {"vessel": {"name": "Vessel Changer", "group": "Pilot", "art": "/_blob/81dab023c0586cefacc8af3f99a4cbc9", "verb": "Switch", "desc": "Fly through to swap your ship.", "rows": [{"n": "Manta", "d": "", "icon": "/_blob/f70b38ac8eda05fd84a2ff8380b6d31e", "fixed": false}, {"n": "Dolphin", "d": "", "icon": "/_blob/d05ad89614c51dfeefe0624b9a431df2", "fixed": false}, {"n": "Rhino", "d": "", "icon": "/_blob/05015b0300fbdf0cd63ca5a8067c9009", "fixed": false}, {"n": "Squirrel", "d": "flying", "icon": "/_blob/d761675724a87ab7c002c5248cd0c403", "fixed": true}, {"n": "Serpent", "d": "", "icon": "/_blob/a5b0f21d2c0357ec7466eb9c7ce381d9", "fixed": false}, {"n": "Sparrow", "d": "", "icon": "/_blob/32d03160f5c9f1eb982f28c158874e4e", "fixed": false}, {"n": "Urchin", "d": "", "icon": "/_blob/f7b5feac4d6e22dec64ac6d09ba81918", "fixed": false}, {"n": "Scarab", "d": "", "icon": "/_blob/53dee251aa65d5ab9c7da71109bbe0f3", "fixed": false}, {"n": "Butterfly", "d": "", "icon": "/_blob/02ffa8bd5145d0a0de5628e26dcec82c", "fixed": false}, {"n": "Grizzly", "d": "", "icon": "/_blob/3ed9f470573f78e748d8ed85225a989a", "fixed": false}, {"n": "Thresher", "d": "", "icon": "/_blob/cecfd0a049285b37cf18409f0feb356a", "fixed": false}, {"n": "Stoat", "d": "", "icon": "/_blob/d761675724a87ab7c002c5248cd0c403", "fixed": false}]}, "paint": {"name": "Connect the Dots", "group": "Creation", "art": "/_blob/d6430e83efa2aff3d55b0cc4bf05f5c7", "verb": "Start", "desc": "Connect the dots to paint 3D masterpieces with your trail.", "rows": [{"n": "Almighty Mountain", "d": "", "icon": "/_blob/e5f9d71724b7591fab5128a374eebefa", "verb": ""}, {"n": "Buckyball", "d": "", "icon": "", "verb": ""}, {"n": "Double Helix", "d": "", "icon": "/_blob/d5ad33087a6a0f8dd21b1435ba0587cf", "verb": ""}, {"n": "Lion's Head", "d": "", "icon": "", "verb": ""}, {"n": "Lotus", "d": "64% - paused", "icon": "/_blob/60688158ab0e77358230f5412f10a181", "verb": "Resume"}, {"n": "Nautilus", "d": "", "icon": "/_blob/b4cc9a7a42dc4bc225f511190516b85b", "verb": ""}, {"n": "Peacock", "d": "", "icon": "/_blob/ff557d99609db428208ed606a22a3c93", "verb": ""}, {"n": "Phoenix", "d": "", "icon": "/_blob/a551f9834477ad4dc3d51d442b5f0ac1", "verb": ""}, {"n": "Rainbow", "d": "", "icon": "/_blob/e1b38064f31e3320ee2746b331f13977", "verb": ""}, {"n": "Rose", "d": "painted x2", "icon": "/_blob/c9c1db88ff982ad45c404a3fca8d1300", "verb": ""}, {"n": "Saturn", "d": "", "icon": "/_blob/4eca34e9caf0c43715662aec4d86fd58", "verb": ""}, {"n": "Spiral Galaxy", "d": "", "icon": "/_blob/d1fd89ebb26fcac174d82576b526d844", "verb": ""}, {"n": "Star", "d": "", "icon": "/_blob/d92cabac6e03bb499caf6f67de43d8f1", "verb": ""}, {"n": "Starry Night", "d": "masterpiece", "icon": "/_blob/7d9ce2658446d2e161fbe14e4e6fb656", "verb": ""}, {"n": "Taj Mahal", "d": "", "icon": "/_blob/7e1215e5655fa2dacfdccaaf754f5461", "verb": ""}, {"n": "Torus Knot", "d": "", "icon": "/_blob/ee9e11e8a6b443ca467e769dac26f6ec", "verb": ""}]}, "cell": {"name": "Cell Selector", "group": "World", "art": "/_blob/ed473a595d6b139cc8d7e2ee72d5291e", "verb": "Switch", "desc": "The freestyle world picker - and the freestyle reset. Fly the one you are already in to reset it.", "rows": [{"n": "Lattice", "d": "you are here - choose it again to reset", "icon": ""}, {"n": "Yggdra", "d": "", "icon": ""}, {"n": "Daedala", "d": "", "icon": ""}, {"n": "Orrery", "d": "", "icon": ""}, {"n": "Zephyr", "d": "", "icon": ""}, {"n": "Caldera", "d": "", "icon": ""}, {"n": "Geode", "d": "", "icon": ""}, {"n": "Ourobor", "d": "", "icon": ""}, {"n": "Hesperides", "d": "", "icon": ""}, {"n": "Barren", "d": "", "icon": ""}, {"n": "Garland", "d": "", "icon": ""}, {"n": "Arboretum", "d": "", "icon": ""}, {"n": "Swarm", "d": "", "icon": ""}]}, "domain": {"name": "Domain Changer", "group": "Pilot", "art": "/_blob/6e4392915502012c43002c616a41ddd8", "verb": "", "desc": "Fly through to change your team colour.", "rows": [{"n": "Jade", "d": "current", "icon": "", "swatch": "#00D4FF"}, {"n": "Ruby", "d": "", "icon": "", "swatch": "#A600FF"}, {"n": "Gold", "d": "", "icon": "", "swatch": "#FFAE00"}]}, "spawn": {"name": "Spawn Matrix", "group": "Creation", "art": "/_blob/296b6ca5a8c783bb4ef7f2e66299f49c", "verb": "Spawn", "desc": "The release bench. Fly through for the three kingdoms - Fauna, Flora, Vessels. A kingdom opens its species row; a species opens its four elements; a variant spawns it live.", "rows": [{"n": "Fauna", "d": "23 species", "branch": true}, {"n": "Flora", "d": "27 species", "branch": true}, {"n": "Vessels", "d": "12 hulls", "branch": true}], "fauna": [{"n": "Tadpole", "d": "", "icon": "/_blob/9fa58dfd3e27772acfdcaf717bc66903", "branch": true, "desc": "A small flock of tiny fish that hunt the densest mass, eat any team's trail and breed a new tadpole every 20 bites. Starves in about 90s without trail."}, {"n": "Brittlestar", "d": "", "icon": "/_blob/6bb833d72213d2e922c85d294e6c4dcb", "branch": true, "desc": "A slow starfish with swaying, dangling arms that grazes loose mass. Easy prey for sharks; shoot its arms or joust it for its crystal. Starves in 30s without mass or trail."}, {"n": "Shark", "d": "", "icon": "/_blob/576d62086820b8b9b01ec52a2a68abb5", "branch": true, "desc": "An armoured hunter that ignores prisms and stalks other creatures in bursts, snapping its jaws. Drops a big crystal. Eats only grazers: release brittlestars or quadfish first."}, {"n": "QuadFish", "d": "", "icon": "/_blob/26cbe8c7e682a0509e5901dd3f827eff", "branch": true, "desc": "A bending fish body with four stroking fin prisms. Schools and grazes mass for a quick, mid-size crystal. Starves in 30s without mass or trail."}, {"n": "Clawfish", "d": "", "icon": "/_blob/70a6b723d98a92f9d1f82a1d05c7da40", "branch": true, "desc": "A hollow, open-mouthed horn with two tail flukes; its heart sits just inside the mouth. Grazes mass. Starves in 30s without mass or trail."}, {"n": "Worm Colony", "d": "", "icon": "/_blob/30f58d719e697ac4bad8223c9b24320f", "branch": true, "desc": "A segmented giant worm that hunts mass and lunges at ships with fanged jaws. Cut it in two and you get two worms; every segment drops a crystal. Sheds segments when starved."}, {"n": "Piranha", "d": "", "icon": "", "branch": true, "desc": "A fast pack of eight tiny, always-hungry fish that eat any team's trail and pull toward the middle of the cell. Charge crystals. Starves in 40s without trail."}, {"n": "Swarm", "d": "", "icon": "", "branch": true, "desc": "The SORT swarm: about 240 tadpoles that sort themselves into one animal per element (Charge pufferfish, Mass whale, Space jellyfish, Time dragonfly). Kill its main element and it molts into another. Eats flora only."}, {"n": "Swarm Field", "d": "", "icon": "", "branch": true, "desc": "The FIELD swarm model: designed attractor fields where every tadpole owns a slot, so the animal reads crisp and exact. Smaller bodies than the Sort swarm. Eats flora only."}, {"n": "Swarm Grid", "d": "", "icon": "", "branch": true, "desc": "The GRID swarm model: each tadpole reads only the morphogen at its own position, so the animal is looser and more organic than Field. Smaller bodies than Sort. Eats flora only."}, {"n": "Swarm EvoFate", "d": "", "icon": "", "branch": true, "desc": "The EVOFATE swarm model: a learned network moves every tadpole, with a light pull toward its chosen place. The most alive texture and the most expensive. Eats flora only."}, {"n": "Pack Hunter", "d": "", "icon": "", "branch": true, "desc": "Six long hunters that ring your ship, close in and strike together, then tire for 3s. They also hunt locusts by scent. Time crystals."}, {"n": "Locust", "d": "", "icon": "", "branch": true, "desc": "Lone, bobbing grazers that flip into a fast biting swarm when crowded and hungry, and breed from the plants they eat. Space crystals. Needs flora."}, {"n": "Lurker", "d": "", "icon": "", "branch": true, "desc": "Looks like a plant's crystal. It creeps toward you while you look away, freezes when you look, then gapes and snaps. Best among flora, which it mimics and eats."}, {"n": "Stampede", "d": "", "icon": "", "branch": true, "desc": "Grazing herds where every fourth animal is a bull that lowers its head and charges a nearby ship. Mass crystals. Needs flora."}, {"n": "Mobber", "d": "", "icon": "", "branch": true, "desc": "Roosting birds that mob a slow ship or one near their roost: they circle, dive and peck to drain you. Time crystals."}, {"n": "Leech", "d": "", "icon": "", "branch": true, "desc": "Drifting puddles that pounce on a ship within 140u, latch on and slowly drain it. Turn hard to fling them off. Charge crystals. Needs flora."}, {"n": "Leviathan", "d": "", "icon": "", "branch": true, "desc": "A shoal of grazers that assembles into a 120u manta when fed, opens its jaws and surges into a ship ahead of it. Space crystals. Falls apart unfed: needs flora."}, {"n": "Fortress Builders", "d": "", "icon": "", "branch": true, "desc": "48 workers that steal loose prisms and your trail to wall in their nest. A cut wall knits shut and defenders sting. Mass crystals. Fly a trail to feed them."}, {"n": "Thief Nest", "d": "", "icon": "", "branch": true, "desc": "Magpies that nest on a plant, tail your ship, snatch your fresh trail and fly it home to a visible hoard. Space crystals. Fly a trail near them."}, {"n": "Wearer Builders", "d": "", "icon": "", "branch": true, "desc": "Hearts that steal your trail and wear it as a body, fuse together, then rear and lunge. Ram one to strip the prisms back. Fly a trail to feed them."}, {"n": "Shoal", "d": "", "icon": "", "branch": true, "desc": "120 small fish that school as the lab's evolved herd: tight, aligned schools that swerve round a hunter or a ship. Harmless; ram them. Time crystals. Needs flora."}, {"n": "Harrier", "d": "", "icon": "", "branch": true, "desc": "8 sprinters that hunt the shoal as a pack. A hunter streaks out when it bursts and can burn only after 0.4 s of it. Charge crystals. Spawn with a Shoal or it scavenges flora."}], "elements": [{"n": "Charge", "d": "release a creature into this cell", "icon": "/_blob/9e45e8177972b667ff5a2ffa418c943c"}, {"n": "Mass", "d": "release a creature into this cell", "icon": "/_blob/abd5b5d6f82296631f747396bd28e5db"}, {"n": "Space", "d": "release a creature into this cell", "icon": "/_blob/7eb151ccc5fbb766845b23c93330d171"}, {"n": "Time", "d": "release a creature into this cell", "icon": "/_blob/497f7b971324f72b07105f7b549b9704"}]}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const s = Object.assign({ toy: 'vessel', path: [], sel: null }, props.start || {});
+    this.state = { toy: s.toy, path: s.path.slice(), sel: s.sel, toast: '' };
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
+  say(text) {
+    if (this.timer) clearTimeout(this.timer);
+    this.setState({ toast: text });
+    this.timer = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  renderVals() {
+    const st = this.state, t = DEFS[st.toy], path = st.path;
+    let list = t.rows;
+    if (st.toy === 'spawn' && path.length >= 1) list = path[0] === 'Fauna' ? t.fauna : [];
+    if (st.toy === 'spawn' && path.length >= 2) list = t.elements;
+    const leaf = !(st.toy === 'spawn' && path.length < 2);
+    const selRow = list.find((r) => r.n === st.sel);
+    const rows = list.map((r, i) => {
+      const on = r.n === st.sel, fixed = !!r.fixed;
+      return { d: 120 + Math.min(i, 8) * 40, n: r.n, d: r.d || '', icon: r.icon || '', hasIcon: !!r.icon, swatch: r.swatch || '', hasSwatch: !!r.swatch,
+               branch: !!r.branch, h: r.icon ? 72 : 64,
+               border: on ? '#E6E9FF' : '#222645', bw: on ? '2px' : '1px', fill: on ? '#222645' : '#00041F',
+               nameColor: fixed ? '#747BAD' : '#E6E9FF', dColor: r.d === 'flying' || r.d === 'current' ? '#99FF80' : '#747BAD',
+               cursor: fixed ? 'default' : 'pointer',
+               pick: () => {
+                 if (fixed) return;
+                 if (r.branch) { this.setState({ path: path.concat([r.n]), sel: null }); return; }
+                 if (st.toy === 'domain') { this.say('You fly ' + r.n + ' now.'); return; }
+                 this.setState({ sel: r.n });
+               } };
+    });
+    const crumb = [t.name].concat(path).join('  /  ');
+    const verb = (selRow && selRow.verb) || t.verb;
+    const about = selRow && selRow.desc ? selRow.desc : (st.toy === 'spawn' && path.length >= 2 ? (DEFS.spawn.fauna.find((f) => f.n === path[1]) || {}).desc || t.desc : t.desc);
+    return {
+      eyebrow: 'Toy Box - ' + t.group, title: t.name,
+      art: (st.toy === 'spawn' && path.length >= 2 && (DEFS.spawn.fauna.find((f) => f.n === path[1]) || {}).icon) || (st.toy === 'paint' && selRow && selRow.icon) || t.art,
+      previewTag: st.sel || (path.length ? path[path.length - 1] : ''),
+      aboutTitle: path.length >= 2 ? path[1] : 'About', about,
+      inBranch: path.length > 0, up: () => this.setState({ path: path.slice(0, -1), sel: null }),
+      crumb, count: list.length ? String(list.length) : '', rows,
+      status: st.toy === 'domain' ? 'Tap a domain to fly it at once.' : (st.sel ? st.sel + ' selected' : (leaf ? 'Pick a variation.' : 'Pick a branch.')),
+      showCommit: !!t.verb, canCommit: !!st.sel, noCommit: !st.sel, verb,
+      commit: () => this.say(verb + ': ' + st.sel + '. The window closes and you fly out.'),
+      navigate: () => this.say('Navigate flies you to the ' + t.name + ' station.'),
+      toast: !!st.toast, toastText: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the SHIPPED voyage data and rules (Assets/_Scripts/Data/Voyages, pure C#) with their edit-mode suites
+       against UnityStub.cs and runs them with NUnitLite; the scorecard switch plays thousands of voyages headless and prints
+       the depth scorecard (Docs/Voyages/DEPTH.md section 11). Nothing under Assets/ is copied or edited: files are
+       included by path. UNITY_EDITOR is defined so the suites' #if guards admit them; VOYAGE_HARNESS marks this build. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>CS8981;CS0162;CS1591;CS0108;CS0414;CS0649;CS0169</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR;VOYAGE_HARNESS</DefineConstants>
+    <WarningLevel>1</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="UnityStub.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/Domains.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/Element.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Inventory/UniqueId.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Inventory/SeededRandom.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Inventory/FactionCatalog.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/HyperSea.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageChart.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageCourse.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageEnums.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageContent.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageState.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageRules.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageWorld.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageRivals.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Structs/SavedSquad.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Structs/SquadSlot.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/VesselClassType.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/SquadSeat.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageRaid.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageSea.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageCoreHold.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageBounty.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageHeist.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageArkRace.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageLeviathan.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageWingmateDuties.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/VesselArchetype.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageNeighbours.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/PilotMood.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageCourseFix.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageDifficulty.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageScreens.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Voyages/VoyageWaypoint.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageRulesTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageSeaTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageCoreHoldTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageBountyTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageHeistTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageArkRaceTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageNeighboursTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageScreensTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs" Condition="Exists('../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs')" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageDepthHarness.cs" Condition="Exists('../../../Assets/_Scripts/Tests/Editor/VoyageDepthHarness.cs')" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnitLite" Version="3.14.0" />
+  </ItemGroup>
+</Project>

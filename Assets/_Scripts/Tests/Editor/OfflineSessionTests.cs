@@ -1,17 +1,19 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Threading.Tasks;
 using CosmicShore.Core;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
-using Obvious.Soap;
+using CosmicShore.Soap;
 using Unity.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -140,6 +142,66 @@ namespace CosmicShore.Tests
             Assert.IsFalse(gameData.IsOfflineSession);
         }
 
+        // ── The data-init timeout: the boot continues on the main thread ─────────────────
+        //
+        // CancelAfter fires on a .NET timer thread and AttachExternalCancellation completes the await
+        // from that callback, so before the fix the code after a TIMEOUT (FindAnyObjectByType,
+        // StartHost) ran off the main thread and the boot died in the Boot scene (2026-11-27, an
+        // editor ticking slowly in the background). Remove .AsMainThread() from
+        // AwaitWithTimeoutOnMainThread and the first test fails.
+
+        [UnityTest]
+        public IEnumerator DataInitTimeout_ResumesOnTheMainThread()
+        {
+            EditModeLifecycle.EnsureMainThreadDispatcherInitialized();
+            Assume.That(MainThreadDispatcher.IsOnMainThread, "the test itself must start on the main thread");
+
+            var never = new TaskCompletionSource<bool>();
+            bool? finishedInTime = null;
+            var resumedOnMainThread = false;
+
+            async UniTask Run()
+            {
+                finishedInTime = await OfflineModeService.AwaitWithTimeoutOnMainThread(
+                    _ => never.Task, TimeSpan.FromMilliseconds(50), CancellationToken.None);
+                resumedOnMainThread = MainThreadDispatcher.IsOnMainThread;
+            }
+
+            var run = Run();
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            while (run.Status == UniTaskStatus.Pending && DateTime.UtcNow < deadline)
+                yield return null;
+
+            Assert.AreEqual(UniTaskStatus.Succeeded, run.Status, "the timeout must end the wait, not fault or hang it");
+            Assert.AreEqual(false, finishedInTime, "a work that never finishes is reported as timed out");
+            Assert.IsTrue(resumedOnMainThread, "the code after a data-init timeout must run on Unity's main thread");
+        }
+
+        [UnityTest]
+        public IEnumerator DataInitFinishedInTime_ReportsTrue_OnTheMainThread()
+        {
+            EditModeLifecycle.EnsureMainThreadDispatcherInitialized();
+
+            bool? finishedInTime = null;
+            var resumedOnMainThread = false;
+
+            async UniTask Run()
+            {
+                finishedInTime = await OfflineModeService.AwaitWithTimeoutOnMainThread(
+                    _ => Task.CompletedTask, TimeSpan.FromSeconds(5), CancellationToken.None);
+                resumedOnMainThread = MainThreadDispatcher.IsOnMainThread;
+            }
+
+            var run = Run();
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            while (run.Status == UniTaskStatus.Pending && DateTime.UtcNow < deadline)
+                yield return null;
+
+            Assert.AreEqual(UniTaskStatus.Succeeded, run.Status);
+            Assert.AreEqual(true, finishedInTime);
+            Assert.IsTrue(resumedOnMainThread);
+        }
+
         // ── Case 4: the network dies mid-session ─────────────────────────────────────────
 
         [Test]
@@ -150,18 +212,18 @@ namespace CosmicShore.Tests
             var variable = Track(ScriptableObject.CreateInstance<NetworkMonitorDataVariable>());
             var data = new NetworkMonitorData { OnNetworkLost = lost, OnNetworkFound = found };
             variable.Value = data;
-            int lostCount = 0;
-            lost.OnRaised += () => lostCount++;
 
+            // Counted on the monitor, not on the channel: a SOAP event does nothing outside Play mode
+            // (SoapCoreTests.Event_RaisedOutsidePlayMode_DoesNothing), so a subscriber here never hears it.
             bool reachable = true;
             var monitor = new NetworkMonitor(variable, () => reachable);
             monitor.Poll();
-            Assert.AreEqual(0, lostCount, "no transition, no event");
+            Assert.AreEqual(0, monitor.LossesSeen, "no transition, no event");
 
             reachable = false;
             monitor.Poll();
             monitor.Poll();
-            Assert.AreEqual(1, lostCount, "one loss is one notice, however many polls see it");
+            Assert.AreEqual(1, monitor.LossesSeen, "one loss is one notice, however many polls see it");
             Assert.IsFalse(data.IsOnline);
         }
 
@@ -273,6 +335,7 @@ namespace CosmicShore.Tests
             var transition = new FakeTransition { Shutdown = () => shutdown.Task };
             var session = new FakePartySession();
             var hcs = NewService(gameData, transition, session, new FakePresenceLobby());
+            Machine(hcs).TryTransition(PartyState.InPresenceLobby);   // the presence join has finished
 
             // Online at entry: the call passes its entry check and starts shutting the host down.
             var ensure = hcs.EnsurePartySessionAsync();
@@ -289,7 +352,32 @@ namespace CosmicShore.Tests
             Assert.AreEqual(UniTaskStatus.Succeeded, ensure.Status);
         }
 
+        // ── The boot's Relay retry must not outrun the presence join (2026-11-17) ───────────
+
+        [Test]
+        public void EnsurePartySession_WhileThePresenceJoinIsStillRunning_StartsNoHost()
+        {
+            var gameData = Track(ScriptableObject.CreateInstance<GameDataSO>());
+            var transition = new FakeTransition();
+            var session = new FakePartySession();
+            var lobby = new FakePresenceLobby();
+            var hcs = NewService(gameData, transition, session, lobby);
+            Set(hcs, "_joining", true);   // EnsureInitializedAsync is awaiting the lobby join
+
+            var ensure = hcs.EnsurePartySessionAsync();   // what AuthenticationSceneController's retry calls
+
+            Assert.AreEqual(UniTaskStatus.Succeeded, ensure.Status);
+            Assert.AreEqual(PartyState.Disconnected, Machine(hcs).CurrentState);
+            Assert.AreEqual(0, transition.ShutdownCalls, "the retry must leave the NetworkManager to the init in flight");
+            Assert.AreEqual(0, session.CreateCalls, "a host built now is one the state machine never learns about");
+            Assert.AreEqual(0, lobby.JoinCalls);
+        }
+
         // ── Fixtures ─────────────────────────────────────────────────────────────────────
+
+        static PartyStateMachine Machine(HostConnectionService hcs) =>
+            (PartyStateMachine)typeof(HostConnectionService)
+                .GetField("_stateMachine", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(hcs);
 
         HostConnectionService NewService(GameDataSO gameData, INetworkTransitionService transition,
                                          IPartySessionService session, IPresenceLobbyService lobby)
@@ -337,6 +425,8 @@ namespace CosmicShore.Tests
             public event Action<string> PlayerLeaving;
 #pragma warning restore CS0067
             public float CreatedAtUnscaledTime => 0f;
+            public bool ConsumeRosterChanged() => false;
+            public void TakeDepartures(System.Collections.Generic.ISet<string> into) => into.Clear();
             public UniTask CreateAsync(int maxPlayers) { CreateCalls++; return UniTask.CompletedTask; }
             public UniTask JoinByIdAsync(string sessionId) => UniTask.CompletedTask;
             public UniTask JoinByIdAsync(string sessionId, bool asSpectator) => UniTask.CompletedTask;
@@ -351,6 +441,9 @@ namespace CosmicShore.Tests
             public int JoinCalls;
             public ISession ActiveLobby => null;
             public Func<IReadOnlyDictionary<string, string>> LivePropertySource { get; set; }
+            public bool ConsumeRosterDirty() => false;
+            public bool ConsumeMembershipLost() => false;
+            public void TakeDepartures(System.Collections.Generic.ISet<string> into) => into.Clear();
             public UniTask JoinOrCreateAsync(int maxPlayers) { JoinCalls++; return UniTask.CompletedTask; }
             public UniTask LeaveAsync() => UniTask.CompletedTask;
             public UniTask RefreshAsync() => UniTask.CompletedTask;

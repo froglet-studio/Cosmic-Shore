@@ -1,317 +1,118 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-10-25 23:40 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-01 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**167 new flight(s)** since the last learn.
+**3 new flight(s)** since the last learn.
 
-## Bloomrush
+## BroodRush
 
-New flights: Manta 7.
+New flights: Manta 1.
 
-- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Bloomrush.asset.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-## Breakwater
-
-New flights: Sparrow 7.
-
-- `learn_drives_from_flights --write`: OK. nothing.
+- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_BroodRush.asset, Assets/Resources/AIBoostPolicies/MantaSoarAITuning_BroodRush.asset.
 - `learn_drives_from_flights --check`: OK. check: OK
 
 The person, every recorded race in this mode:
 
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Sparrow | I1 | 5 | 4 | 84 s | 2026-10-26 03:35 |
-| Sparrow | I4 | 2 | 2 | 89 s | 2026-10-20 16:35 |
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Dolphin | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
+| Dolphin | I2 | 9 | 0 | - | 1 of 3 | 2026-11-23 13:14 |
+| Manta | I1 | 3 | 0 | - | 1 of 1 | 2026-11-02 16:18 |
+| Manta | I2 | 3 | 0 | - | 1 of 3 | 2026-11-30 15:13 |
+| Rhino | I1 | 1 | 0 | - | 1 of 1 | 2026-11-02 16:21 |
+| Sparrow | I2 | 2 | 0 | - | 1 of 2 | 2026-11-14 21:35 |
+| Squirrel | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
+| Swordfish | I2 | 5 | 0 | - | 0 of 2 | 2026-11-19 20:17 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-sparrow        9     12    6.1    37      41%     3%    0/9    0: 11, 1: 6, 3: 3, 5: 2
 ```
 
-## Broadside
+## Spearline
 
-New flights: Manta 2.
+New flights: Swordfish 2.
 
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-## DogFight
-
-New flights: Sparrow 4.
-
-- **Sparrow: measured, not written** - SparrowAIBoostPolicy is switched off in DogFight (disabledInModes).
-
-## Dustup
-
-New flights: Butterfly 1.
-
-- **Butterfly: measured, not written** - its AI's one choice, Mass or Dust, is made by each Butterfly mode's controller (ButterflyAutopilotModeDriver) in code, and the recorder logs no Dust-mode bit: nothing to learn into yet.
-
-## GrizzlyCharge
-
-New flights: Grizzly 7.
-
-- **Grizzly: measured, not written** - its AI bombs through GrizzlyTriggerBombConfigSO's autopilot fields, which do not load per mode, and jtgjones's grizzly-v3 is reworking the bomb triggers (15 unmerged commits): learn it once that lands.
-
-## Hijack
-
-New flights: Urchin 1.
-
-- **Urchin: measured, not written** - the Urchin's riding is its modes' scene fields, not a drive asset (reported).
-
-## Joust
-
-New flights: Squirrel 1.
-
-- **Squirrel: measured, not written** - SquirrelAIBoostPolicy is switched off in Joust (disabledInModes).
-
-## Regatta
-
-New flights: Dolphin 1, Manta 13, Rhino 6, Scarab 3, Serpent 2, Sparrow 6, Squirrel 49, Stoat 2, Urchin 6.
-
-- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Regatta.asset.
-- `learn_drives_from_flights --check`: OK. check: OK
-- `author_race_lines --check`: OK. author_race_lines --check: OK (7 hulls, 4 learned)
-- `learn_from_flights --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS.md
-
-- **Urchin: measured, not written** - the Urchin's riding is its modes' scene fields, not a drive asset (reported).
+- **Swordfish: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy SwordfishAIBoostPolicy).
 
 The person, every recorded race in this mode:
 
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Dolphin | I1 | 1 | 0 | - | 2026-10-22 23:55 |
-| Manta | I1 | 6 | 5 | 29 s | 2026-10-20 17:33 |
-| Manta | I3 | 2 | 1 | 51 s | 2026-10-20 17:48 |
-| Manta | I4 | 5 | 3 | 75 s | 2026-10-20 17:45 |
-| Rhino | I1 | 1 | 1 | 36 s | 2026-10-20 17:54 |
-| Rhino | I3 | 5 | 1 | 61 s | 2026-10-20 18:02 |
-| Scarab | I2 | 3 | 0 | - | 2026-10-25 21:56 |
-| Serpent | I3 | 2 | 1 | 164 s | 2026-10-17 04:54 |
-| Sparrow | I1 | 3 | 1 | 64 s | 2026-10-23 00:24 |
-| Sparrow | I3 | 1 | 0 | - | 2026-10-23 00:14 |
-| Sparrow | I4 | 2 | 0 | - | 2026-10-23 00:10 |
-| Squirrel | I1 | 38 | 2 | 104 s | 2026-10-17 01:34 |
-| Squirrel | I3 | 11 | 4 | 117 s | 2026-10-17 01:44 |
-| Stoat | I2 | 2 | 0 | - | 2026-10-26 00:13 |
-| Unknown | I1 | 4 | 0 | - | 2026-10-16 17:39 |
-| Urchin | I1 | 2 | 2 | 55 s | 2026-10-17 03:18 |
-| Urchin | I3 | 4 | 1 | 76 s | 2026-10-20 17:51 |
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Swordfish | I1 | 6 | 0 | - | 1 of 2 | 2026-11-30 19:31 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-urchin        23     24   23.6   301       8%     7%   12/23   1: 3, 4: 3, 5: 3, 2: 2
-stoat          3     24   19.0   209       0%     0%    3/3    
-squirrel      35     20   13.8   152       5%     1%    9/35   3: 7, 5: 5, 1: 4, 2: 3
-serpent       15     16    9.3   157      11%     0%    1/15   6: 7, 7: 4, 0: 3, 3: 3
-manta         58     14    7.9   266       2%     0%    1/58   3: 44, 1: 33, 4: 31, 5: 31
-dolphin       50     13    7.2    76      11%    11%    0/50   5: 58, 4: 47, 3: 44, 2: 34
-sparrow       11     12    6.4    76      15%     7%    0/11   1: 14, 5: 13, 2: 11, 7: 10
-rhino         13     10    6.3   130      14%     0%    0/13   1: 12, 2: 11, 4: 8, 5: 6
-scarab         2      5    5.5   322       0%     0%    0/2    1: 1, 4: 1, 5: 1
+swordfish     15      9   11.5   128       0%     0%    2/15   0: 16, 4: 3, 2: 1, 1: 1
 ```
-
-## ScarabScramble
-
-New flights: Scarab 2.
-
-- **Scarab: measured, not written** - ScarabAIBoostPolicy is switched off in ScarabScramble (disabledInModes).
-
-## Scurry
-
-New flights: Squirrel 9.
-
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-## Skein
-
-New flights: Urchin 1.
-
-- **Urchin: measured, not written** - the Urchin's riding is its modes' scene fields, not a drive asset (reported).
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Unknown | I1 | 1 | 0 | - | 2026-10-16 13:09 |
-| Unknown | I3 | 1 | 0 | - | 2026-10-16 18:29 |
-| Urchin | I3 | 1 | 0 | - | 2026-10-16 18:35 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-urchin         3      4    1.7    64      21%     1%    0/3    1: 1, 2: 1, 3: 1, 4: 1
-```
-
-## SkimRace
-
-New flights: Squirrel 7.
-
-- `learn_from_flights --mode SkimRace --write`: OK. No Skim Race Squirrel flights with their track yet (the recorder copies Skim Race's track since 2026-10-26).
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Squirrel | I1 | 1 | 0 | - | 2026-10-19 10:27 |
-| Squirrel | I2 | 6 | 0 | - | 2026-10-22 22:37 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-squirrel      15      0    0.0   183       8%     1%    0/15   0: 15
-```
-
-## Switchback
-
-New flights: Dolphin 15.
-
-- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_Switchback.asset, Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_Switchback_I1.asset, Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_Switchback_I2.asset, Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_Switchback_I4.asset.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Dolphin | I1 | 6 | 5 | 60 s | 2026-10-26 04:06 |
-| Dolphin | I2 | 5 | 5 | 80 s | 2026-10-26 01:46 |
-| Dolphin | I4 | 4 | 3 | 120 s | 2026-10-26 04:09 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-dolphin       32     10    3.7    75      19%     1%    2/32   0: 32, 6: 8, 3: 7, 7: 7
-```
-
-## Tapestry
-
-New flights: Butterfly 1.
-
-- **Butterfly: measured, not written** - its AI's one choice, Mass or Dust, is made by each Butterfly mode's controller (ButterflyAutopilotModeDriver) in code, and the recorder logs no Dust-mode bit: nothing to learn into yet.
-
-## ThresherTime
-
-New flights: Thresher 2.
-
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Thresher | I1 | 2 | 1 | 127 s | 2026-10-22 23:29 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-thresher       2      8    6.6   116      16%     0%    0/2    2: 2, 1: 1, 0: 1, 4: 1
-```
-
-## Warpline
-
-New flights: Stoat 6.
-
-**On hold, not written:** the Stoat's AI waits for Garrett's configuration (issue 1198).
-
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Stoat | I1 | 4 | 4 | 87 s | 2026-10-25 07:33 |
-| Stoat | I2 | 2 | 2 | 86 s | 2026-10-25 07:38 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat         12      4    2.7   144      41%     0%    0/12   0: 13, 2: 8, 3: 7, 1: 6
-```
-
-## Waystation
-
-New flights: Butterfly 2.
-
-- **Butterfly: measured, not written** - its AI's one choice, Mass or Dust, is made by each Butterfly mode's controller (ButterflyAutopilotModeDriver) in code, and the recorder logs no Dust-mode bit: nothing to learn into yet.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Butterfly | I1 | 2 | 1 | 205 s | 2026-10-21 15:32 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-butterfly      2      0    0.0    50      44%     3%    0/2    0: 2
-```
-
-## WrasseRun
-
-New flights: Wrasse 3.
-
-- **Wrasse: measured, not written** - its boost is the crew's: KiteNavigator spends a saved boost while the next ring is aiBoostRingDistance away (AIPilotWantsBoost, KiteNavigatorConfig), which does not load per mode; its AIPilot names no policy.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | Last raced |
-|---|---|---:|---:|---:|---|
-| Wrasse | I1 | 3 | 1 | 94 s | 2026-10-22 23:13 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-wrasse         3     16    8.4   113       7%     1%    2/3    0: 4, 7: 3, 3: 1
-```
-
-## WreckingBall
-
-New flights: Scarab 1.
-
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
 
 ## Files the learners changed
 
-- `Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Bloomrush.asset`
-- `Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Bloomrush.asset.meta`
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Bloomrush.md`
+- none kept: the learner proposed the four Brood Rush files below, and the sweep dropped them (see "What the sweep judged")
+  - `Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_BroodRush.asset`
+  - `Assets/Resources/AIBoostPolicies/MantaSoarAITuning_BroodRush.asset` (+ `.meta`)
+  - `Docs/AI_SYSTEM/LEARNED_DRIVES_BroodRush.md`
 
-## What the sweep judged (2026-10-25 23:30-00:15 UTC)
+## What the sweep judged (2026-12-01)
 
-Only races flown after the AI last changed count. Flight times are the recorder's local clock (+05:30).
+3 new flights, all on `bleeding-edge` builds (no AI asset under `Assets/Resources/AIBoostPolicies` changed since the
+last sweep, so every one flew the current AI):
 
-- **Switchback (Dolphin): fixed what numbers could not.** The three races after the steering fix and the hard turn
-  (04:04-04:09, 22:34-22:39 UTC): AI Dolphins 8.8 rings/min, 0 of 6 finished, circling 23 s at I4; Yash 17-20 at I1.
-  The learner's one Switchback drive was I1's numbers, which miss I4's 20 u mouths (offline: 232 s, 31 misses; with
-  I4's own numbers 148 s, 12). Now one drive per intensity: `DolphinAIBoostPolicy_Switchback_I1` / `_I2` / `_I4`
-  (`AIBoostPolicySO.ForMode(policy, mode, intensity)`; `MINIGAME_TRAINING_PLAN.md` §3.6). Not run in Unity.
-- **Breakwater (Sparrow):** its newest races (03:23, 03:35) came before the Sparrow AI changed (22:12 UTC): nothing to
-  judge yet.
-- **Bloomrush (Manta):** two new I3 races carry real Soaring; the Manta's Bloomrush bands are written.
-- **Regatta, Skim Race, Thresher Time, Warpline, Waystation, Wrasse Run, Skein:** every race in them came before their
-  AI's last change (or the hull is on hold or report only): nothing to judge yet.
+- **Brood Rush, Manta, I2, Legendary rivals** (Caleb's ledger, build `84cb271c84`, 2026-11-30 15:13): 90 s, the person
+  placed 6th of 6 (7,939 against the winning AI's 93,337; every AI seat scored 17,129 to 93,337). The AIs beat the
+  person by a wide margin, so there is nothing for numbers to fix. The learner rewrote `DolphinAIBoostPolicy_BroodRush`
+  (`stickBand` 0.291 -> 0.909, `engageRunwaySeconds` 1.795 -> 0.659, `alignDegrees` 90 -> 87.24, `spendAtCharge01`
+  0.92 -> 0.96; no new Dolphin race, the same proposal as 2026-11-25) and wrote a first `MantaSoarAITuning_BroodRush`
+  with the 0.025 Soar band the Manta AI cannot fly (the Bloomrush item below). **Both dropped**: Brood Rush is an
+  arena game whose hold is still Yash's and Garrett's call ("Waiting on"), and a first Manta variant must be checked
+  against how the Manta AI aims, which this band fails. The flight is marked seen.
+- **Spearline, Swordfish, I1** (Caleb's ledger, build `5d215267e1`, Hard rivals; and gradi's ledger, build
+  `d194207375`, Legendary): the Ruby AIs won the first at 2:10.5 with the person 23 gates short; in the second the
+  person's Jade team won at 1:54.7 and both Gold AIs ended 2 gates short of 40. Report only (no measure for
+  `RampBoostAIPolicySO` yet). The rival report still reads 0 of 15 rings past index 0 for 16 stalls, against AIs
+  that finish or end 2-3 gates short in the results table, so it is the ring-progress recorder gap below, not a
+  stuck AI.
+- `promote_trained_drives.py --check`: OK. No promoted drive was touched.
 
 ## Waiting on
 
-- Warpline: the Stoat's configuration (Garrett, issue 1198).
-- Grizzly Charge: jtgjones's `grizzly-v3` bomb rework.
-
-## To build
-
-- Butterfly (Dustup, Tapestry, Waystation): the recorder logs no Dust-mode bit, so its one choice cannot be learned.
-- Urchin, Wrasse: their riding / crew boost do not load per mode.
+- **Brood Rush and Broadside are arena games the learner writes into** (2026-11-23, Yash's call on `ai_learn.py`,
+  Garrett's on the plan): add them to `HOLD` beside Regatta, or say the committed `DolphinAIBoostPolicy_BroodRush`
+  variant stays. Until then the sweep keeps no new Brood Rush or Broadside numbers (2026-11-25: a full relearn proposed Dolphin
+  `stickBand` 0.291 -> 0.909, `engageRunwaySeconds` 1.795 -> 0.659, and a first `MantaSoarAITuning_BroodRush`; both
+  dropped; 2026-12-01: the same Dolphin numbers and a first `MantaSoarAITuning_BroodRush` (`BoostStickBand` 0.025,
+  `YawsteryStickBand` 0.425) proposed again from one new Manta race, both dropped again).
+- **The Manta learner writes a Soar band the AI cannot fly** (`BoostStickBand` 0.025 in Bloomrush, proposed again for
+  Brood Rush, 2026-11-23): the person's band is measured on the person's stick, and the AI's stick is never that
+  still. This is most likely why **Bloomrush's Manta AI never soars** (0.00 of 545 samples, 76 vs 6074 volume at I1,
+  2026-11-20; again 0.00 of 576 samples on 2026-11-26): diagnose with `/vessel-ai` in the Manta's Soar autopilot and the learner's Manta measure together;
+  whoever owns the Manta AI.
+- **Corona's Manta AI does not finish** (9 blooms left at Medium I1 when the person finished in 472 s, 2026-11-21, one
+  match): look at it together with the Bloomrush item; more matches before anything is written.
+- **Brood Rush's AI seats took 0 broods in both matches with a result** (2026-11-23, Medium and Legendary, I2): two
+  matches, so watch; if it holds, it is a `massspace-arena` balance finding for Garrett, not a number to learn.
+- **The Shrike, the Meerkat and the Goby carry a borrowed boost policy that cannot act** (2026-11-22; the Goby's `SquirrelAIBoostPolicy` in Perch Run added 2026-11-24): the Shrike's
+  `SparrowAIBoostPolicy` presses `BoostActionSO` and the Meerkat's `StoatAIBoostPolicy` presses `SquirrelTubeActionSO`,
+  and neither hull binds that action. Their AIs race on their trained controllers (the Shrike won Thornline), so this
+  is a missing piece, not a broken race; whoever owns those hulls in the elemental loop gives each its own policy
+  (or none) before a learner can measure it.
+- **Skim Race rival ring progress is not recorded** (0 rings, 0 of 68 finished, while the rivals won 6 of 7, 2026-11-28): same recorder fix as below. Spearline's Swordfish rivals read the same way (index 0 stalls in 15 races while they finish or end 2-3 gates short, 2026-12-01).
+- **Rival velocity is not recorded for the Jacks and the Shrike** (0 u/s in every sample, 2026-11-22), so the rival
+  report calls a winning AI stuck; a recorder fix in a normal session.
+- **Headlong's Rhino AI (Garrett, the AI plan's promoted drive):** 4 of 40 rings in 146 s at Legendary I4 in the real
+  game (2026-11-13); diagnose in the real game before the next round grows from this genome.
+- **Hood and Jackstraw's AIs (Shombith):** report only while their controllers steer the AI.
+- **Trained drives against races (Garrett, the AI plan):** when a promoted variant should learn from people again.
+- The Breakwater rocket max range (about 679 u, past its 229 u reach) waits on whoever owns the Breakwater rocket.
+- **Perch Run's Goby rivals read 65% stuck at 0 u/s** (13 races, 2026-11-25; 12% on 2026-11-24): the 0 u/s says
+  rival velocity is not recorded for the Goby either, so add the Goby to the recorder item above before judging it
+  stuck. They finished 8 of 13 and the person won 4 of 9 at I1.
+- **No measure for `RampBoostAIPolicySO` yet:** Swordfish (Brood Rush 5, Spearline 6 races waiting) and Jacks (Decoy
+  Run 1, Trawl 3).
+- **Switchback's Dolphin AI stalls at ring 0** (132 stalls at index 0 over 139 rival races, 28 finished, 2026-11-26; 134 of 142, 29 finished, 2026-11-27):
+  look at the start leg with `/vessel-ai` before more numbers are written; whoever owns the Dolphin AI in Switchback.
+- **To build:** a Tiger Moth learner (Tapestry, Waystation, Dustup, Sirocco), a Jewel Wasp learner (Gorge 2, Marionette 1) and a
+  Brittle Star measure (`BrittleStarSpeedModeAIPolicySO`, Flatline 4 races waiting).

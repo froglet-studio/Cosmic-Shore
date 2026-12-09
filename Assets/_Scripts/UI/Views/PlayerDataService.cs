@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
@@ -27,6 +28,12 @@ namespace CosmicShore.UI
         [Header("Game Data")]
         [SerializeField] private GameDataSO gameData;
 
+        [Header("Elemental crystals")]
+        [Tooltip("Crystals of each element (Space, Charge, Mass, Time) an account starts with, given once per element " +
+                 "the first time a profile has none of that element (ProfileEconomy.GrantStartingElementalCrystals). " +
+                 "Shombith 2026-11-13: 10 for now, 0 once matches pay them out. 0 gives nothing.")]
+        [SerializeField, Min(0)] private int startingElementalCrystals = 10;
+
         [Inject] UGSDataService _ugsDataService;
         [Inject] AnalyticsServiceFacade _analytics;
 
@@ -45,14 +52,21 @@ namespace CosmicShore.UI
             Instance = this;
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
+            // A colour set bought in the Profile (Rev 112 D) is one of the player's unlocked rewards.
+            ColorSetCatalogSO.Purchased = id => IsRewardUnlocked(ColorSetCatalogSO.RewardId(id));
 
             CreateLocalDefaultProfile(null);
+            AccountInventoryStore.CrewReady += KeepAvatarInCrew;
         }
 
         void OnDestroy()
         {
             if (Instance == this)
+            {
                 Instance = null;
+                ColorSetCatalogSO.Purchased = null;
+            }
+            AccountInventoryStore.CrewReady -= KeepAvatarInCrew;
 
             var ds = _ugsDataService;
             if (ds != null)
@@ -99,7 +113,8 @@ namespace CosmicShore.UI
             MergeCloudProfile();
             StampSessionLifecycle();
             ApplyPendingDebugCrystals();
-            if (ServerEconomyGate.Enabled) ConfirmWithServer(ServerEconomy.StateAsync());
+            if (ServerEconomyGate.IsActive) ConfirmWithServer(ServerEconomy.StateAsync());
+            if (ServerEntitlementGate.IsActive) EpisodeTokenService.RefreshFromServer().Forget();
 
             if (_ugsDataService.ProfileRepo != null)
             {
@@ -256,6 +271,21 @@ namespace CosmicShore.UI
             catch { /* auth not ready, keep existing userId */ }
 
             CurrentProfile = cloudData;
+            // A profile saved before the starting grant (or on another device before it) gets it now, once.
+            if (GrantStartingElementalCrystals()) needsResync = true;
+
+            // The avatar is one of the account's own crew (Garrett, 2026-11-19): an avatar from outside it becomes the
+            // crew's pilot on the same callsign.
+            if (AccountInventoryStore.IsCloudLoaded)
+            {
+                int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons ? profileIcons.ProfileIcons : null,
+                    CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
+                if (own != CurrentProfile.Identity.AvatarId)
+                {
+                    CurrentProfile.Identity.AvatarId = own;
+                    needsResync = true;
+                }
+            }
 
             if (needsResync)
             {
@@ -271,7 +301,14 @@ namespace CosmicShore.UI
                 : playerId;
             CurrentProfile.Identity.DisplayName = GenerateDefaultDisplayName();
             CurrentProfile.Identity.AvatarId = GetDefaultAvatarId();
+            GrantStartingElementalCrystals();
         }
+
+        /// <summary>Gives the profile its starting elemental crystals for every element it has none of yet
+        /// (<see cref="ProfileEconomy.GrantStartingElementalCrystals"/>). Run on the local default profile and again on
+        /// the cloud profile that replaces it, so an existing account gets the grant once too.</summary>
+        bool GrantStartingElementalCrystals() =>
+            CurrentProfile?.Economy != null && CurrentProfile.Economy.GrantStartingElementalCrystals(startingElementalCrystals);
 
         static string GenerateDefaultDisplayName()
         {
@@ -402,7 +439,7 @@ namespace CosmicShore.UI
             OnProfileChanged?.Invoke(CurrentProfile);
         }
 
-        /// <summary>Sets the favourite pilot (an SO_Captain asset name; empty clears it) and saves.</summary>
+        /// <summary>Sets the favourite pilot (a crew pilot's PilotRecord.Id; empty clears it) and saves.</summary>
         public void SetFavouritePilot(string pilotKey)
         {
             if (CurrentProfile == null)
@@ -439,6 +476,74 @@ namespace CosmicShore.UI
             entry.Level = level;
             OnProfileChanged?.Invoke(CurrentProfile);
             ScheduleSave();
+        }
+
+        // ---------------------------------------------------------------- elemental crystals (section 97)
+
+        /// <summary>The player's crystals of one element, or null when they have never had any.</summary>
+        public ElementalCrystalBalance GetElementalCrystals(Element element)
+        {
+            var list = CurrentProfile?.Economy?.ElementalCrystals;
+            if (list == null) return null;
+            foreach (var b in list)
+                if (b != null && b.Element == (int)element) return b;
+            return null;
+        }
+
+        /// <summary>How many crystals of <paramref name="element"/> the player holds now.</summary>
+        public int GetElementalCrystalsHeld(Element element) => GetElementalCrystals(element)?.Held ?? 0;
+
+        /// <summary>How many crystals of <paramref name="element"/> the player has spent, ever.</summary>
+        public long GetElementalCrystalsSpent(Element element) => GetElementalCrystals(element)?.Spent ?? 0;
+
+        /// <summary>
+        /// Credits elemental crystals. Client-side for now, like the OmniCrystal balance before its server gate:
+        /// nothing calls it yet, because how a match pays them out is the owner's call (section 97 lists it).
+        /// </summary>
+        public int AddElementalCrystals(Element element, int amount, string source = null)
+        {
+            if (CurrentProfile?.Economy == null || amount <= 0 || !IsElement(element)) return GetElementalCrystalsHeld(element);
+            var b = ElementalBalanceFor(element);
+            b.Held += amount;
+            b.Earned += amount;
+            OnProfileChanged?.Invoke(CurrentProfile);
+            ScheduleSave();
+            CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PlayerDataService] Added {amount} {element} crystals ({source}). Held: {b.Held}");
+            return b.Held;
+        }
+
+        /// <summary>Spends elemental crystals if the player holds enough; false (and nothing changes) otherwise.</summary>
+        public bool TrySpendElementalCrystals(Element element, int amount, string source = null)
+        {
+            if (CurrentProfile?.Economy == null || amount <= 0 || !IsElement(element)) return false;
+            var b = GetElementalCrystals(element);
+            if (b == null || b.Held < amount) return false;
+            b.Held -= amount;
+            b.Spent += amount;
+            OnProfileChanged?.Invoke(CurrentProfile);
+            ScheduleSave();
+            CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PlayerDataService] Spent {amount} {element} crystals ({source}). Held: {b.Held}");
+            return true;
+        }
+
+        ElementalCrystalBalance ElementalBalanceFor(Element element)
+        {
+            var list = CurrentProfile.Economy.ElementalCrystals ??= new List<ElementalCrystalBalance>();
+            var b = GetElementalCrystals(element);
+            if (b == null) list.Add(b = new ElementalCrystalBalance { Element = (int)element });
+            return b;
+        }
+
+        static bool IsElement(Element e) => e is Element.Charge or Element.Mass or Element.Space or Element.Time;
+
+        /// <summary>Once the account's crew is known (<see cref="AccountInventoryStore.CrewReady"/>), an avatar from
+        /// outside it becomes the crew's pilot on the same callsign (<see cref="CrewAvatars.Consistent"/>).</summary>
+        void KeepAvatarInCrew()
+        {
+            if (CurrentProfile?.Identity == null || !profileIcons || !AccountInventoryStore.IsCloudLoaded) return;
+            int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons.ProfileIcons,
+                CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
+            if (own != CurrentProfile.Identity.AvatarId) SetAvatarId(own);
         }
 
         public void SetAvatarId(int avatarId)
@@ -607,11 +712,38 @@ namespace CosmicShore.UI
             OnProfileChanged?.Invoke(CurrentProfile);
             _analytics?.RecordCrystalsEarned(amount, source, CurrentProfile.Economy.CrystalBalance);
             CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PlayerDataService] Added {amount} crystals. Balance: {CurrentProfile.Economy.CrystalBalance}");
-            if (ServerEconomyGate.Enabled) ConfirmWithServer(ServerEconomy.EarnAsync(source ?? DebugSource, amount));
+            if (ServerEconomyGate.IsActive) ConfirmWithServer(ServerEconomy.EarnAsync(source ?? DebugSource, amount));
             return CurrentProfile.Economy.CrystalBalance;
         }
 
-        public bool TrySpendCrystals(int amount, string source = null)
+        /// <summary>
+        /// Buys a vessel: the crystals leave the local wallet at once and, with the server wallet on, the server sells
+        /// it (<c>economy.js unlockVessel</c>), charging its own price and recording the vessel in the same write, so an
+        /// edited save can neither unlock it for free nor keep it. The server's answer replaces the local wallet and
+        /// vessels (<see cref="ApplyServerWallet"/>).
+        /// </summary>
+        public bool TryBuyVessel(string vesselName, int cost)
+        {
+            if (!ServerEconomyGate.IsActive) return cost <= 0 || TrySpendCrystals(cost, "vessel_unlock");
+            if (cost > 0 && !TrySpendCrystals(cost, "vessel_unlock", reportToServer: false)) return false;
+            ConfirmWithServer(ServerEconomy.UnlockVesselAsync(vesselName));
+            return true;
+        }
+
+        /// <summary>Buys the next Hangar level, the server way when its wallet is on (<see cref="TryBuyVessel"/>).</summary>
+        public bool TryBuyHangarLevel(int vessel, int element, int cost)
+        {
+            if (!ServerEconomyGate.IsActive) return TrySpendCrystals(cost, "hangar_upgrade");
+            if (!TrySpendCrystals(cost, "hangar_upgrade", reportToServer: false)) return false;
+            ConfirmWithServer(ServerEconomy.UpgradeHangarAsync(vessel, element));
+            return true;
+        }
+
+        public bool TrySpendCrystals(int amount, string source = null) => TrySpendCrystals(amount, source, reportToServer: true);
+
+        /// <param name="reportToServer">False when the caller sends the server its own request for this purchase (a
+        /// vessel or a Hangar level), so the server is asked once.</param>
+        public bool TrySpendCrystals(int amount, string source, bool reportToServer)
         {
             if (CurrentProfile == null || amount <= 0) return false;
             if (CurrentProfile.Economy.CrystalBalance < amount)
@@ -627,7 +759,22 @@ namespace CosmicShore.UI
             OnProfileChanged?.Invoke(CurrentProfile);
             _analytics?.RecordCrystalsSpent(amount, source, CurrentProfile.Economy.CrystalBalance);
             CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PlayerDataService] Spent {amount} crystals. Balance: {CurrentProfile.Economy.CrystalBalance}");
-            if (ServerEconomyGate.Enabled) ConfirmWithServer(ServerEconomy.SpendAsync(source ?? DebugSource, amount, source));
+            if (ServerEconomyGate.IsActive && reportToServer) ConfirmWithServer(ServerEconomy.SpendAsync(source ?? DebugSource, amount, source));
+            return true;
+        }
+
+        /// <summary>
+        /// Buys the colour set <paramref name="setId"/> for <paramref name="price"/> crystals (the Profile's Unlock,
+        /// Rev 112 D): the crystals are spent and the set kept as an unlocked reward. True when the player owns it
+        /// afterwards (already bought included); false, and nothing spent, when the balance is short.
+        /// </summary>
+        public bool TryUnlockColorSet(string setId, int price)
+        {
+            if (string.IsNullOrEmpty(setId)) return false;
+            var reward = ColorSetCatalogSO.RewardId(setId);
+            if (IsRewardUnlocked(reward)) return true;
+            if (price > 0 && !TrySpendCrystals(price, "colour_set")) return false;
+            UnlockReward(reward);
             return true;
         }
 
@@ -660,7 +807,7 @@ namespace CosmicShore.UI
             if (CurrentProfile == null || string.IsNullOrEmpty(rewardId) || IsRewardUnlocked(rewardId))
                 return;
 
-            if (!ServerEconomyGate.Enabled)
+            if (!ServerEconomyGate.IsActive)
             {
                 UnlockReward(rewardId);
                 if (crystals > 0) AddCrystals(crystals, source);
@@ -726,6 +873,7 @@ namespace CosmicShore.UI
             economy.LifetimeCrystalsEarned = wallet.lifetimeCrystalsEarned;
             economy.LifetimeCrystalsSpent = wallet.lifetimeCrystalsSpent;
             economy.UnlockedRewardIds = wallet.unlockedRewardIds ?? new List<string>();
+            ApplyServerUnlocks(wallet);
 
             ScheduleSave(); // PLAYER_PROFILE keeps a display copy; the server ignores it
             if (changed)
@@ -734,6 +882,41 @@ namespace CosmicShore.UI
                 OnCrystalBalanceChanged?.Invoke(economy.CrystalBalance);
             }
             OnProfileChanged?.Invoke(CurrentProfile);
+        }
+
+        bool _unlockMigrationSent;
+
+        /// <summary>
+        /// The server's unlock records replace the client's (fair play T3). Until this account's old unlocks have been
+        /// brought across once (<c>migrateUnlocks</c>), the local ones are sent instead and nothing is overwritten, so
+        /// the first server answer can never take away something the player had.
+        /// </summary>
+        void ApplyServerUnlocks(ServerEconomyResult wallet)
+        {
+            if (!wallet.unlocksMigrated)
+            {
+                if (_unlockMigrationSent) return;
+                _unlockMigrationSent = true;
+                ConfirmWithServer(ServerEconomy.MigrateUnlocksAsync(VesselUnlockSystem.LocallyBoughtVesselNames(), LocalHangarLevels()));
+                return;
+            }
+
+            var levels = CurrentProfile.Economy.HangarUpgrades ??= new List<HangarUpgradeLevel>();
+            levels.Clear();
+            foreach (var h in wallet.hangar ?? new List<ServerHangarLevel>())
+                if (h != null && h.level > 0)
+                    levels.Add(new HangarUpgradeLevel { Vessel = h.vessel, Element = h.element, Level = h.level });
+
+            VesselUnlockSystem.ApplyServerOwnership(wallet.vessels ?? new List<string>());
+        }
+
+        List<ServerHangarLevel> LocalHangarLevels()
+        {
+            var list = new List<ServerHangarLevel>();
+            foreach (var h in CurrentProfile?.Economy?.HangarUpgrades ?? new List<HangarUpgradeLevel>())
+                if (h != null && h.Level > 0)
+                    list.Add(new ServerHangarLevel { vessel = h.Vessel, element = h.Element, level = h.Level });
+            return list;
         }
 
         /// <summary>
@@ -769,7 +952,7 @@ namespace CosmicShore.UI
             {
                 CurrentProfile.Economy.CrystalBalance += pending;
                 ScheduleSave();
-                if (ServerEconomyGate.Enabled) ConfirmWithServer(ServerEconomy.EarnAsync(DebugSource, pending));
+                if (ServerEconomyGate.IsActive) ConfirmWithServer(ServerEconomy.EarnAsync(DebugSource, pending));
                 OnCrystalBalanceChanged?.Invoke(CurrentProfile.Economy.CrystalBalance);
                 CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PlayerDataService] Applied {pending} pending debug crystals. Balance: {CurrentProfile.Economy.CrystalBalance}");
             }

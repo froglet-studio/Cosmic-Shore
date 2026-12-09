@@ -54,7 +54,7 @@ namespace CosmicShore.Gameplay
     /// <item><term>Space</term><description><c>Button1Action</c> (pad A)</description></item>
     /// <item><term>T</term><description><c>Button2Action</c> (pad B; R until 2026-10-14, now the studio's reset)</description></item>
     /// <item><term>Q <i>or</i> MMB</term><description><c>Button3Action</c> (pad X)</description></item>
-    /// <item><term>E</term><description><c>FlipAction</c> + the manual-throttle channel</description></item>
+    /// <item><term>E</term><description><c>PayloadAction</c> (pad RB) + the manual-throttle channel</description></item>
     /// </list>
     /// The keys sit in the <b>QWERT + Space</b> cluster so one resting left hand reaches every one
     /// of them without leaving the mouse, and they are assigned in REVERSE priority order: the two
@@ -117,6 +117,7 @@ namespace CosmicShore.Gameplay
         bool prevButton2;
         bool prevButton3;
         bool prevButton4;
+        bool prevPayload;
 
         bool fullSpeedStraightEffectsStarted;
         bool minimumSpeedStraightEffectsStarted;
@@ -196,7 +197,7 @@ namespace CosmicShore.Gameplay
 
             UpdateStick(pixelDelta);
             ProcessButtons(mouse, keyboard);
-            Publish(KeyboardStick(keyboard));
+            Publish(KeyboardStick(keyboard), KeyboardRightStick(keyboard));
             PerformSpeedAndDirectionalEffects();
 
             // DEAD LAST, and isolated. Everything above is flight input; everything here is a
@@ -421,15 +422,10 @@ namespace CosmicShore.Gameplay
             EdgeFire(qKey || mouse.middleButton.isPressed, ref prevButton3, InputEvents.Button3Action);
             EdgeFire(fKey, ref prevButton4, InputEvents.Button4Action);   // the pad's Y, as in KeyboardInputStrategy
 
-            // FlipAction has no held state to track beyond the key itself, and the manual-throttle
-            // channel rides the same key, exactly as KeyboardInputStrategy wires it.
-            if (keyboard != null)
-            {
-                if (keyboard.eKey.wasPressedThisFrame)
-                    inputStatus.OnButtonPressed.Raise(InputEvents.FlipAction);
-                if (keyboard.eKey.wasReleasedThisFrame)
-                    inputStatus.OnButtonReleased.Raise(InputEvents.FlipAction);
-            }
+            // E is the payload (the pad's RB), edge-detected like every other key so a release lost
+            // to a device switch or pause is still sent; the manual-throttle channel rides the same
+            // key, exactly as KeyboardInputStrategy wires it.
+            EdgeFire(eKey, ref prevPayload, InputEvents.PayloadAction);
             inputStatus.Throttle = eKey ? 1f : 0f;
 
             // ONE boolean per side from BOTH sources — see the class doc on why two edge
@@ -532,7 +528,22 @@ namespace CosmicShore.Gameplay
                 (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f));
         }
 
-        void Publish(Vector2 keys)
+        /// <summary>
+        /// P ; L ' as the one-thumb hull's RIGHT stick, read exactly as <see cref="KeyboardInputStrategy"/>
+        /// reads its right stick (' / L is x, P / ; is y, each digital), so a key does the same thing
+        /// on both desktop schemes. The mouse only flies the left stick; the right stick is what the
+        /// Sparrow's barrel roll (BarrelRollController) and the Scarab's juke read, so without these
+        /// keys neither exists for a mouse pilot. Clamped to the unit circle like every stick.
+        /// </summary>
+        static Vector2 KeyboardRightStick(Keyboard keyboard)
+        {
+            if (keyboard == null) return Vector2.zero;
+            return Vector2.ClampMagnitude(new Vector2(
+                (keyboard.quoteKey.isPressed ? 1f : 0f) - (keyboard.lKey.isPressed ? 1f : 0f),
+                (keyboard.pKey.isPressed ? 1f : 0f) - (keyboard.semicolonKey.isPressed ? 1f : 0f)), 1f);
+        }
+
+        void Publish(Vector2 keys, Vector2 rightKeys)
         {
             // InvertY is applied HERE, at the source, rather than to YSum the way DualStickMix
             // does it — because a one-thumb vessel never reads YSum. Its pitch, its hull puppetry
@@ -553,12 +564,13 @@ namespace CosmicShore.Gameplay
             inputStatus.EasedLeftJoystickPosition = new Vector2(Ease(2f * aimed.x), Ease(2f * aimed.y));
             inputStatus.LeftNormalizedJoystickPosition = aimed;
 
-            // The right stick is genuinely absent, so it publishes as centred rather than being
-            // left at whatever the previous strategy wrote. A stale right stick would keep the
-            // Scarab's juke armed and keep any polled right-stick read alive with no control
-            // behind it.
-            inputStatus.EasedRightJoystickPosition = Vector2.zero;
-            inputStatus.RightNormalizedJoystickPosition = Vector2.zero;
+            // The right stick is the P ; L ' keys only (the mouse never drives it), published every
+            // frame - centred when no key is held - rather than left at whatever the previous
+            // strategy wrote. A stale right stick would keep the Scarab's juke armed and roll the
+            // Sparrow with no control behind it. It feeds no flight term below: a one-thumb hull
+            // steers off the left stick alone.
+            inputStatus.EasedRightJoystickPosition = new Vector2(Ease(2f * rightKeys.x), Ease(2f * rightKeys.y));
+            inputStatus.RightNormalizedJoystickPosition = rightKeys;
 
             inputStatus.XSum = Ease(aimed.x);   // yaw
             inputStatus.YSum = -Ease(aimed.y);  // pitch
@@ -621,6 +633,7 @@ namespace CosmicShore.Gameplay
             EdgeFire(false, ref prevButton2, InputEvents.Button2Action);
             EdgeFire(false, ref prevButton3, InputEvents.Button3Action);
             EdgeFire(false, ref prevButton4, InputEvents.Button4Action);
+            EdgeFire(false, ref prevPayload, InputEvents.PayloadAction);
 
             if (fullSpeedStraightEffectsStarted)
             {

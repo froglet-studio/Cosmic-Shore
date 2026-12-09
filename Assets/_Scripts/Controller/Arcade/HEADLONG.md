@@ -1,5 +1,7 @@
 # Headlong — the Rhino-only circuit race
 
+> **2026-11-07: the Rhino has no sword.** The Rhino split in two (`R_VesselActions/SWORDFISH.md`): the sword went to the Swordfish, and the Rhino is the plough with its new kit (`RHINO_PLOUGH.md` § "The plough kit"). Headlong stays the Rhino's. Where this doc says the sword is the interference or the AI swings it, that is no longer true. Watch item: the Mass Blade adds a 14 u plough blade at the nose at rest (40 u at Mass 10), wider than the hull the Stampede hedge model measured.
+
 > `GameModes.Headlong = 49`. A closed loop of switch rings is cut through the cell and every
 > pilot flies **laps** of it in order; the first **domain** whose **lead runner** threads the
 > last gate of the last lap wins.
@@ -13,6 +15,108 @@
 > unchanged. Every table below that quotes 1200 u/s or a 332/356 u radius is the PRE-retune record;
 > the live curve is in `RHINO_RAMP_BOOST.md`'s retune note. ⚠ Needs a playtest — the easiest
 > level now asks for two lifts per lap where it asked for one.
+
+## 0. The stampede (2026-11-07) - NOT editor-verified
+
+Garrett, 2026-11-07: every Time game should be "a distinct and fun game that suits that vessel", like Switchback for
+the Dolphin and Skim Race for the Squirrel. Headlong asked one question per corner (how much boost is it worth?) on an
+empty circuit; it scored lowest of the fleet (4.8, `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`) and its only feedback was
+the speed readout. It now stands **hedges of mass** across the straights (`HeadlongHedges`, laid by
+`HeadlongController.Stampede.cs`), because the Rhino is the one hull that goes THROUGH a wall:
+
+- **The plough.** The hull shoves a rammed prism aside and loses no speed (`RHINO_PLOUGH.md`: it carries no
+  `VesselChangeSpeedByPrismEffect`), while the ramp pays only on a straight line. So a plain hedge is free if you hold
+  the line and costs ramp if you swerve round it. Drive through, never round.
+- **The burn.** A danger slab costs the Rhino no speed either, but burns one petal of every element (the Tuned
+  `PetalBurnRule`, one contact a second, so one per hedge). On the Rhino Time is Ramp Spool (x1 at Time 0, x2.5 at 10,
+  x0.5 floor), so a burned Rhino winds up slower out of every corner for the rest of the race.
+- **Momentum** (Time L5): at Time 5 or more and above 70% of top speed (588 u/s) the burn does not land.
+
+| | The place | What stands | The question |
+|---|---|---|---|
+| I1 | **Open range** | plain hedges on the 4 longest legs | drive through, never round |
+| I2 | **Grazing** | 6 plain hedges; 2 Time crystals inside the tightest apexes (`RedlineTimeCrystals.Apex`) | a tighter exit now for a faster spool for the rest of the race |
+| I3 | **Thorns** | 8 hedges; the 3 longest legs' are danger, 160 u wide, each with a 32 u plain window 110 u off the line | swerve through the window (ramp now) or plough the thorns (spool later) |
+| I4 | **Stampede** | start at Time 5 (the card's `StartingElements`); full danger hedges just past the 3 costing corners | carry the corner: each stands where a PERFECT exit first reaches 588 u/s, plus 30 u, so an exit about 16% slow is burned below Time 5 and loses Momentum until a crystal brings it back |
+
+Measured on 400 seeds a level (`bash Tools/Build/headlong_course_harness/run.sh --sweep`): 4 / 6 / 8 / 8 hedges a lap,
+0 / 0 / 3 / 3 danger, about 780 / 1170 / 2000 / 1530 prisms a lap (Switchback lays 1200-3400).
+`HeadlongHedgesTests` (9 tests, run offline by the harness, four negative controls with `--self-test`) hold the
+ladder, that the line through the rings meets every hedge, that no hedge crowds another leg or a ring's approach, the
+windows, the stampede distance from the Rhino's own corner curve, the crystals and the budget.
+
+**Is every choice real?** `python3 Tools/Build/headlong_stampede_model.py` races the shipped course and hedges with
+`regatta_balance.py`'s competent Rhino (corner speeds off the prefab, the ramp's wind-up x Ramp Spool, the burn and
+Momentum), under four fixed habits and a pilot who reads the race (each choice decided by rolling the rest of the race
+out both ways). Five laps, 40 courses a level, seconds:
+
+| | plough all | window all | crystals + plough | crystals + window | reads the race | reading beats the best habit by |
+|---|---|---|---|---|---|---|
+| I1 | 30.9 | 30.9 | 30.9 | 30.9 | 30.9 | 0% (nothing to choose: learn the ramp) |
+| I2 | 31.9 | 31.9 | 31.8 | 31.8 | 31.4 | 1.1% (takes about half the crystals) |
+| I3 | 37.6 | 37.7 | 39.1 | 36.6 | 35.2 | 3.9% (about 6 windows and 2 burns: early laps swerve, late laps plough) |
+| I4 | 41.2 | 41.2 | 38.2 | 38.2 | 36.5 | 4.4% (a crystal at Time 5 is a spare level, so a burn keeps Momentum) |
+
+At I3 ploughing and swerving are equally good as habits (37.6 and 37.7 s), which is what makes the choice worth
+reading. The model is a competent pilot, not the AI and not a playtest: its race is 31-37 s against the editor
+Rhinos' ~36-50 s in Regatta (`Docs/AI_SYSTEM/VESSEL_MODE_CHART.md` §3).
+
+**The AI** ploughs every plain hedge (the waypoint line meets them all) and, at I3, swerves through a thorn's window
+on every lap but the last (`aiTakesThornWindows`, `TryOverrideAim`), the choice the reading pilot makes on most early
+laps. It does not steer for the crystals. **Hedges stand back up** 2.5 s after the last hull leaves them
+(`hedgeRestandSeconds`; displaced slabs are re-posed, cut ones re-laid, 40 a frame), so every lap meets every hedge
+whole; each peer stands its own hedges from what it saw, as Serpentine's shapes regrow.
+
+**The vessel is not changed** (LOCKED, Shombith 2026-10-31): the plough, the burn, Ramp Spool and Momentum are the
+Rhino's shipped kit. The mode lays mass on its own track and a starting Time level on its own card.
+
+**To check in the editor** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`): open and save `MinigameHeadlong` once; at I1 a
+plain hedge sprays aside with no speed lost; at I3 a thorn burns a petal (the Time card's level drops) and its window
+lets a Rhino through clean; at I4 the race starts at Time 5, a fast exit bulldozes a stampede hedge with no burn, a
+slow one burns; ploughed hedges are whole again on the next lap; an AI Rhino swerves through windows before its last lap.
+
+## 0a. Garden ruins at I4 (`HeadlongRuins`, `HeadlongController.Ruins.cs`; Yash, 2026-11-24) - compiled and AI-raced in the editor, not looked at by a person
+
+The environment update Spearline got (`SPEARLINE.md` §2a), on Headlong's circuit. `HeadlongRuins.Lay` CALLS
+`SpearlineRuins.Lay` with the lap's gates (the generator is not copied and no Spearline file is changed): one ruin on
+each leg between gates except the leg into gate 0, the seven kinds taking turns (pergola, flower head, vines, a wall
+with a doorway, a tunnel, a 3D maze, a turning wheel), every prism at least 8 u thick, a 60 u clear lane down the
+flown line (the I4 gate is 46 u), nothing within 120 u of a gate, only on legs of 380 u or more, I4 only.
+
+**What Headlong adds: the ruins keep off the stampede.** At I4 a hedge already stands across nearly every leg, about
+where a ruin stands. So a ruin prism that would reach within 14 u of a hedge's disc (`HedgeGap`), or within 50 u of a
+Time crystal (`CrystalGap`), is left out and the Blue hedge shows whole through its ruin. The wheel is laid whole or
+not at all: it is left out where its sweep would turn through a hedge or a crystal.
+
+Measured on 400 I4 courses (`bash Tools/Build/headlong_course_harness/run.sh --ruins`): 563 to 806
+ruin prisms a lap, median 680 (803 before the hedges take their share), on top of the hedges' ~1530; 6 or 7 ruins a
+lap; a wheel on 67 of the 400 courses (186 before the hedges: most I4 legs carry a hedge where the wheel would turn).
+
+Each ruin is one domain colour, Jade, Ruby and Gold in turn round the lap, so they read apart from the Blue hedges
+(`ruinDomains` on the controller; empty = Blue). They are laid in the hedges' prism by every peer from the broadcast
+course and returned to the pool with the stampede. Decoration, with the game's own prism rules and nothing else: the
+mode reads and writes no vessel.
+
+**In the editor, 2026-11-24:** it compiles, `HeadlongRuinsTests` pass 8 of 8, and three AI Rhinos finished two I4
+races (169 and 197 game seconds, 630 and 647 ruin prisms laid, no wheel on either course) with no error in the match.
+A second pass on one fixed course (seed -652407953, 633 ruin prisms, one wheel): I1 to I3 lay none; no ruin prism
+centre is nearer than 22 u to a hedge prism, 64 u to a Time crystal or 184 u to a gate; the wheel's prisms sit exactly
+where `SpearlineRuins.Pose` puts them on the network clock; the hedges stand back up and the ruins do not; the ruins
+are gone at game over. With the ruins removed the same course took 145, 175 and 193 game seconds against 160, 170, 178
+and 195 with them, and the editor ran 48 to 72 fps against 46 to 78: no difference those races can show.
+Details and what a person still has to look at: `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Open, not measured:**
+- A Rhino ploughs a ruin as it ploughs any prism, and since #2233 ploughed prisms feed the ramp's fuel. So on Headlong
+  the ruins are not neutral scenery the way they are for a hull that avoids prisms: a line through a ruin is fuel and a
+  spray of prisms. That is the Rhino's shipped kit meeting more prisms, not a mode rule, but the I4 times and the AI's
+  drive (`RhinoAIBoostPolicy_Headlong`) were measured without them.
+- The hedges stand back up each lap; the ruins do not (nothing re-lays them), so lap 1 meets them whole and later laps
+  meet what is left.
+- A ruin in a pilot's own domain is that pilot's colour (as on Spearline).
+- Frame rate with the ruins' prisms on top of the hedges' ~1530.
+
+Held by `HeadlongRuinsTests` (8, offline in the harness with four negative controls of their own).
 
 ## 1. What the mode is asking
 
@@ -345,7 +449,7 @@ leaving them as an absence.
   ramps**: `RampBoostAIPolicySO` (`RhinoAIBoostPolicy.asset`) ramps on a straight that pays the
   wind-up back, brakes on the ramp to a corner speed and lets go at sharp corners
   (`AI/AI_BOOST.md`, Ramp), so AI lap times change completely and the approach/commit distances above are
-  now load-bearing rather than theoretical. The AI also swings the sword (`RhinoSwordAutopilot`),
+  now load-bearing rather than theoretical. The AI also swings the sword (`SwordfishSwordAutopilot`),
   so it now interferes with a rival's line. (2) **Momentum** (Time L5) — above 588 u/s (70% of
   840) danger prisms cannot drain the Rhino. The card authors no Time row, so only the comeback
   levels or an omni Surge (+2 levels) can reach L5 here; it matters only where a danger prism sits

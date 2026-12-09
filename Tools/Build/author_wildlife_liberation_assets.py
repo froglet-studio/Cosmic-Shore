@@ -42,6 +42,7 @@ POPULATION_ONLY = "--population" in sys.argv
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wildlife_cage_budget as budget  # noqa: E402
+import arcade_mode_lib as aml  # noqa: E402  - card_short_line (the card's short line)
 
 
 def guid(name: str) -> str:
@@ -238,7 +239,7 @@ files: "dict[str, str]" = {}
 
 
 def emit(rel: str, content: str):
-    files[rel] = content
+    files[rel] = aml.card_short_line(rel, content)  # the card's short line, card_short_lines.json
 
 
 # ── 1. .cs.meta for the four new scripts ─────────────────────────────────────
@@ -383,7 +384,7 @@ emit("Assets/_SO_Assets/Games/ArcadeGameWildlifeLiberation.asset",
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Sparrow']}, type: 2}}
   MinPlayersAllowed: 1
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
@@ -419,17 +420,20 @@ def fauna_asset_path(species, intensity):
 
 
 # The tadpole swarm keeps the authored Blob expression (small body, long tail prisms, 90s
-# starvation clock, forager). Everything else keeps its prefab as authored.
+# starvation clock, forager). Everything else keeps its prefab as authored. The body and its
+# body-relative lengths are x 3.55/1.737, matching the one heart size (Docs/ECOSYSTEM.md 64.4).
 TADPOLE_VARIANT = f"""  Variant:
     Enabled: 1
-    BaseBodyScale: 0.4
+    BaseBodyScale: 0.8175
     BodyPrismScale: {{x: 0.8, y: 0.8, z: 7}}
     BodyMaterial: {{fileID: 2100000, guid: {EXISTING['TadpoleBodyMat']}, type: 2}}
     StarvationSeconds: 90
     Forager: 1
-    CohesionRadius: 50
+    CohesionRadius: 102.2
     BehaviorUpdateRate: 1.5
-    TrailBlockInteractionRadius: 30
+    TrailBlockInteractionRadius: 61.31
+    SeparationRadius: 30.66
+    FeedingClusterRadius: 20.44
     GoalWeight: 3
     MinSpeed: 10
     MaxSpeed: 15

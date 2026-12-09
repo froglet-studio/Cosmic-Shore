@@ -28,6 +28,21 @@ namespace UnityEngine
         public static Vector3 Lerp(Vector3 a, Vector3 b, float t) { t = t < 0 ? 0 : (t > 1 ? 1 : t); return a + (b - a) * t; }
         public static Vector3 ClampMagnitude(Vector3 v, float max) { float m = v.magnitude; return m > max ? v * (max / m) : v; }
         public static Vector3 ProjectOnPlane(Vector3 v, Vector3 n) { float d = Dot(n, n); return d < 1e-15f ? v : v - n * (Dot(v, n) / d); }
+        // Unity's: turn `current` toward `target` by at most maxRadians, its length by at most maxMagnitude.
+        public static Vector3 RotateTowards(Vector3 current, Vector3 target, float maxRadians, float maxMagnitude)
+        {
+            float cm = current.magnitude, tm = target.magnitude;
+            if (cm < 1e-5f || tm < 1e-5f) { var d0 = target - current; float m0 = d0.magnitude; return m0 <= maxMagnitude || m0 < 1e-5f ? target : current + d0 * (maxMagnitude / m0); }
+            Vector3 c = current / cm, t = target / tm;
+            float dot = Dot(c, t); dot = dot < -1f ? -1f : (dot > 1f ? 1f : dot);
+            float ang = (float)Math.Acos(dot);
+            float len = tm > cm ? Math.Min(tm, cm + maxMagnitude) : Math.Max(tm, cm - maxMagnitude);
+            if (ang <= maxRadians || ang < 1e-5f) return t * len;
+            Vector3 axis = Cross(c, t);
+            if (axis.sqrMagnitude < 1e-10f) axis = Cross(c, Math.Abs(c.y) < 0.9f ? up : right);
+            axis = axis.normalized;
+            return (c * (float)Math.Cos(maxRadians) + Cross(axis, c) * (float)Math.Sin(maxRadians)).normalized * len;
+        }
         public override string ToString() => $"({x:F2},{y:F2},{z:F2})";
     }
     public static class Mathf

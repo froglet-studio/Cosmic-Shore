@@ -36,6 +36,15 @@ namespace CosmicShore.Engine.Services
         event System.Action SignedOut;
         event System.Action Expired;
         System.Threading.Tasks.Task SignInAnonymouslyAsync(SignInOptions options = null);
+
+        // Username-password accounts (original contract). The local engine has no account store, so each refuses with
+        // InvalidParameters, which the game shows as a refused request.
+        System.Threading.Tasks.Task SignInWithUsernamePasswordAsync(string username, string password)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(AuthenticationErrorCodes.InvalidParameters, "no username-password accounts in the local engine"));
+        System.Threading.Tasks.Task SignUpWithUsernamePasswordAsync(string username, string password)
+            => SignInWithUsernamePasswordAsync(username, password);
+        System.Threading.Tasks.Task AddUsernamePasswordAsync(string username, string password)
+            => SignInWithUsernamePasswordAsync(username, password);
         void SignOut(bool clearCredentials = false);
         void ClearSessionToken();
         void SwitchProfile(string profile);
@@ -49,6 +58,13 @@ namespace CosmicShore.Engine.Services
         System.Threading.Tasks.Task<PlayerInfo> GetPlayerInfoAsync();
         System.Threading.Tasks.Task SignInWithSteamAsync(string sessionTicket, string identity, SignInOptions options = null);
         System.Threading.Tasks.Task LinkWithSteamAsync(string sessionTicket, string identity, LinkOptions options = null);
+
+        // Game Center and Play Games sign-in (GameCenterSignIn, PlayGamesSignIn). Amoebius runs on neither platform,
+        // so their platform plugins never return an identity and these are not reached in practice.
+        System.Threading.Tasks.Task SignInWithAppleGameCenterAsync(string signature, string teamPlayerId, string publicKeyURL, string salt, ulong timestamp, SignInOptions options = null);
+        System.Threading.Tasks.Task LinkWithAppleGameCenterAsync(string signature, string teamPlayerId, string publicKeyURL, string salt, ulong timestamp, LinkOptions options = null);
+        System.Threading.Tasks.Task SignInWithGooglePlayGamesAsync(string authCode, SignInOptions options = null);
+        System.Threading.Tasks.Task LinkWithGooglePlayGamesAsync(string authCode, LinkOptions options = null);
     }
 
     public class SignInOptions { public bool CreateAccount { get; set; } = true; }
@@ -62,6 +78,26 @@ namespace CosmicShore.Engine.Services
         public string Id { get; set; } = string.Empty;
         public string SteamId { get; set; } = string.Empty;
         public string GetSteamId() => SteamId;
+
+        /// <summary>Original contract: the account's username-password sign-in name, or null when it has none.</summary>
+        public string Username { get; set; }
+
+        /// <summary>Original contract: every external identity linked to the account.</summary>
+        public System.Collections.Generic.List<Identity> Identities { get; set; } = new();
+
+        /// <summary>Original contract: the linked Play Games id, or null.</summary>
+        public string GetGooglePlayGamesId()
+        {
+            foreach (var i in Identities) if (i?.TypeId == "playgames.com") return i.UserId;
+            return null;
+        }
+    }
+
+    /// <summary>One external identity on an account (original: Unity.Services.Authentication.Identity).</summary>
+    public class Identity
+    {
+        public string TypeId { get; set; }
+        public string UserId { get; set; }
     }
 
     /// <summary>Original: Unity.Services.Authentication.AuthenticationException.</summary>
@@ -73,6 +109,7 @@ namespace CosmicShore.Engine.Services
     /// <summary>The codes the game reads (original: Unity.Services.Authentication.AuthenticationErrorCodes).</summary>
     public static class AuthenticationErrorCodes
     {
+        public static readonly int InvalidParameters = 10002;
         public static readonly int AccountAlreadyLinked = 10003;
     }
 
@@ -194,6 +231,19 @@ namespace CosmicShore.Engine.Services
 
         public virtual System.Threading.Tasks.Task LinkWithSteamAsync(string sessionTicket, string identity, LinkOptions options = null)
             => System.Threading.Tasks.Task.FromException(new AuthenticationException(0, "Steam is not available in Amoebius."));
+
+        /// <summary>No Game Center or Play Games in Amoebius: refused as Steam is.</summary>
+        public virtual System.Threading.Tasks.Task SignInWithAppleGameCenterAsync(string signature, string teamPlayerId, string publicKeyURL, string salt, ulong timestamp, SignInOptions options = null)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(0, "Game Center is not available in Amoebius."));
+
+        public virtual System.Threading.Tasks.Task LinkWithAppleGameCenterAsync(string signature, string teamPlayerId, string publicKeyURL, string salt, ulong timestamp, LinkOptions options = null)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(0, "Game Center is not available in Amoebius."));
+
+        public virtual System.Threading.Tasks.Task SignInWithGooglePlayGamesAsync(string authCode, SignInOptions options = null)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(0, "Play Games is not available in Amoebius."));
+
+        public virtual System.Threading.Tasks.Task LinkWithGooglePlayGamesAsync(string authCode, LinkOptions options = null)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(0, "Play Games is not available in Amoebius."));
 
         /// <summary>Harness entry: raise <see cref="SignInFailed"/> as the SDK would.</summary>
         public void NotifySignInFailed(RequestFailedException e) => SignInFailed?.Invoke(e);

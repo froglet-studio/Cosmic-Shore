@@ -89,6 +89,38 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public float AnalyticSettleTime => _clockActive ? _clockSettleTime : 0f;
 
+        /// <summary>
+        /// Re-arm after <c>Prism.Restore</c> (Docs/PRISM_ANIMATION.md §3.3): <c>SetupDestruction</c> turns this animator off
+        /// (dead mass must stop scaling and weighing), and nothing turned it back on for a RESTORED prism, so every later
+        /// <see cref="SetTargetScale"/>, <see cref="Grow"/> and <c>Prism.GrowAlong</c> on it was a silent no-op - the Urchin's
+        /// ride payoff restores a prism and then grows it, and the growth (and the Mass-5 shield after it) never happened.
+        /// Now the restored prism keeps the size it died at (<see cref="TargetScale"/> is untouched), grows again like any
+        /// live prism, and blooms back in from zero on the clock instead of popping in - the bloom §3.3 planned for Restore,
+        /// one stamp, gameplay final at once. A prism killed inside its spawn window never completed creation and gets no
+        /// stamp (CreateBlockCoroutine owns that state), as with any pre-creation grow. No-op while already enabled.
+        /// </summary>
+        internal void RearmAfterRestore()
+        {
+            if (enabled) return;
+            enabled = true;
+            ResetClockState();
+            if (prism != null && prism.IsCreationComplete) BeginGrowthAnimation(resetToZero: true);
+        }
+
+        /// <summary>
+        /// Re-arm a DEAD prism on its way back into a pool (<c>Prism.OnDisable</c>): on, clock cleared, scale zero, the
+        /// same re-arm <c>Prism.ResetState</c> does, done early enough that the next owner's pre-Initialize
+        /// <see cref="SetTargetScale"/> is not dropped. The stale <see cref="TargetScale"/> stays until that owner states
+        /// a new one, as on any pooled reuse. No-op while enabled.
+        /// </summary>
+        internal void RearmForPoolReuse()
+        {
+            if (enabled) return;
+            enabled = true;
+            ResetClockState();
+            transform.localScale = Vector3.zero;
+        }
+
         /// <summary>Pool-reuse reset — called from Prism.ResetState so a recycled
         /// prism can't inherit the previous life's clock state.</summary>
         internal void ResetClockState()
@@ -376,6 +408,9 @@ namespace CosmicShore.Gameplay
 
             if (!prism) return;
 
+            // A shielded prism that grew carries a bigger shell: the books follow (VolumeLedger).
+            prism.BookShieldVolume();
+
             if (CheckIfIsLargest())
             {
                 prism.ActivateShield();
@@ -386,6 +421,21 @@ namespace CosmicShore.Gameplay
             {
                 prism.IsSmallest = true;
             }
+        }
+
+        /// <summary>
+        /// Reports a change in this prism's SHIELD volume (Prism.BookShieldVolume) on the volume-modified channel.
+        /// <see cref="PrismStats.Volume"/> stays 0 so every legacy VolumeCreated reader is unmoved; only the volume
+        /// books read <see cref="PrismStats.ShieldVolume"/>.
+        /// </summary>
+        internal void RaiseShieldVolumeDelta(float delta)
+        {
+            onPrismVolumeModified.Raise(new PrismStats
+            {
+                Volume = 0f,
+                ShieldVolume = delta,
+                OwnName = prism ? prism.PlayerName : null,
+            });
         }
 
         private bool CheckIfIsLargest() =>

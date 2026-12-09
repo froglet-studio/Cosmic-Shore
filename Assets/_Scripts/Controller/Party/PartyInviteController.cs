@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using CosmicShore.Utility;
@@ -46,6 +47,27 @@ namespace CosmicShore.Gameplay
         [Tooltip("Toast after a join whose party ended before we got in (its lobby is gone: the host left or the invite was stale). Empty shows no toast.")]
         [SerializeField, TextArea] private string partyEndedToast = "That party has ended.";
 
+        [Tooltip("Toast when a join did not finish: no answer within the join time limit, the connection never came up, or the game never became ready. Empty shows nothing.")]
+        [SerializeField, TextArea] private string joinFailedToast = "Couldn't join - returned to your menu.";
+
+        [Tooltip("Toast when a HOST with other pilots in their party presses Join or Spectate on someone else. Joining tears " +
+                 "down this machine's host, which ended the party for everyone in it without a word (2026-10-30: Caleb's " +
+                 "spectate bounced Shombith, his join bounced two more). Empty shows no toast (the join is still refused).")]
+        [SerializeField, TextArea] private string leavePartyFirstToast = "You are hosting a party. Leave it first - joining another one would end it for everyone in it.";
+
+        [Tooltip("Toast when the party we tried to join runs a different version of the game: its members publish another " +
+                 "Netcode protocol, or none (a build from before the version gate). Tokens: {name} (the other pilot), " +
+                 "{otherVersion} (their protocol, or the label below), {yourVersion} (ours). Empty shows no toast " +
+                 "(the join is still refused).")]
+        [SerializeField, TextArea] private string protocolMismatchToast =
+            "{name} is on a different version of the game ({otherVersion}; yours is {yourVersion}). Update your game to play together.";
+
+        [Tooltip("{otherVersion} in the toast above when the other build publishes no version at all (it is older than the version gate).")]
+        [SerializeField] private string protocolUnpublishedLabel = "an older version";
+
+        [Tooltip("{name} in the toast above when the other pilot's name is not known.")]
+        [SerializeField] private string protocolUnknownPilotName = "That pilot";
+
         [Header("Timing")]
         // The initializers below equal what PartyServices.prefab SERIALIZES (5 / 10 / 30), so a reader
         // of this file is not misled: a serialized field's initializer is not its shipped value.
@@ -76,6 +98,24 @@ namespace CosmicShore.Gameplay
 
         // _transitioning is reflected by tests - field name must not change.
         private bool _transitioning;
+
+        /// <summary>
+        /// A host loss (transport failure, the host leaving) reported WHILE another transition ran. It used to be dropped
+        /// ("HandleHostLoss ignored - already transitioning"): on 2026-10-30 Garrett's re-host died ("server didn't answer
+        /// any BIND message") inside his own bounce, the drop was ignored, and he sat in a dead party until he joined
+        /// someone by hand. Now it is kept and acted on when the running transition ends (<see cref="EndTransition"/>).
+        /// </summary>
+        private string _pendingHostLoss;
+
+        /// <summary>Times of the bounces <see cref="EndTransition"/> started, so a Relay that keeps refusing us cannot loop for ever.</summary>
+        private readonly System.Collections.Generic.Queue<float> _queuedBounceTimes = new();
+        private const int   MaxQueuedBouncesPerWindow = 3;
+        private const float QueuedBounceWindowSeconds = 90f;
+
+        [Tooltip("Seconds a Join, Spectate or Rejoin pressed while another transition (most often a bounce back to the menu) " +
+                 "is running waits for it to finish before giving up. It used to be ignored at once: the Rejoin offer appears " +
+                 "the moment a guest is bounced, and pressing it then did nothing (2026-10-30).")]
+        [SerializeField] private float waitForTransitionSeconds = 20f;
 
         /// <summary>
         /// True while a host-to-client transition is in progress.
@@ -143,12 +183,15 @@ namespace CosmicShore.Gameplay
             // Pre-flight BEFORE any teardown: a stale invite (sender left, party filled, session
             // recreated) is resolved with a toast while our own session and menu are still intact,
             // instead of after the shutdown + join failure + scene-reload bounce.
-            if (!PreflightOrToast(invite.HostPlayerId, invite.PartySessionId, asSpectator: false))
+            if (!PreflightOrToast(invite.HostPlayerId, invite.PartySessionId, asSpectator: false, fromInvite: true))
             {
                 if (HostConnectionService.Instance != null)
                     await HostConnectionService.Instance.DeclineInviteAsync(); // clears the stale row
                 return;
             }
+            // B55: the invite is good but the party layer cannot begin a join yet. The invite is kept (not
+            // declined, not resolved), so it can be accepted again a moment later.
+            if (PartyLayerBusyToast("accept")) return;
 
             _transitioning = true;
             _cts?.Cancel();
@@ -157,7 +200,7 @@ namespace CosmicShore.Gameplay
             var ct = _cts.Token;
 
             // TODO(NetworkMonitor.BoostPolling): if a NetworkMonitor.BoostPolling(int s)
-            // hook is added (mirroring LobbyRefreshScheduler.Boost()), call it here
+            // hook is added, call it here
             // to tighten reachability polling for the duration of the accept flow.
             // Improves the `sinceChange=...` resolution in any NetDiag log emitted
             // by a catch in this flow. Exception classification works without it.
@@ -221,7 +264,12 @@ namespace CosmicShore.Gameplay
                 if (!connected)
                 {
                     CSDebug.LogError("[PartyInviteController] Netcode client never connected - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
+                    return;
+                }
+                if (!LandedAsClientOf(invite.PartySessionId, "accept, after connect"))
+                {
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
                 CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Netcode client connected.");
@@ -238,7 +286,14 @@ namespace CosmicShore.Gameplay
                 if (!ready)
                 {
                     CSDebug.LogError("[PartyInviteController] OnClientReady never fired within budget - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
+                    return;
+                }
+                // B55: "ready" is any local vessel, this machine's own menu vessel included. Asked again, so a
+                // NetworkManager that became our own host during the wait does not count as a join.
+                if (!LandedAsClientOf(invite.PartySessionId, "accept, after ready"))
+                {
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -263,6 +318,30 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Accept flow cancelled.");
             }
+            catch (ProtocolMismatchException pm)
+            {
+                // The inviter's party runs another version of the game (NetProtocol): left before the Netcode
+                // connection, so the player is told to update instead of seeing a generic bounce.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                await BounceToSoloMenuAsync(ProtocolMismatchMessage(pm));
+            }
+            catch (UgsCallTimedOutException timedOut)
+            {
+                // B51: the join never answered within its time limit (PartySessionService.JoinByIdAsync). Back to
+                // our own menu, told why, instead of a "joining" that never ends.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {timedOut.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
+            }
+            catch (PartyJoinRefusedException refused)
+            {
+                // B55: the party layer became busy between the pre-flight and the join (PartyJoinTurns.
+                // BeginJoinOrThrow). The other party was never touched; our own host is already down, so back to
+                // our own menu with the failed-join line.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {refused.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
+            }
             catch (Exception e) when (UgsRequestPolicy.Classify(e) is UgsFailureClass.Full or UgsFailureClass.Gone)
             {
                 // Full: the party filled between our pre-flight and the join (two players pressing Join
@@ -271,6 +350,7 @@ namespace CosmicShore.Gameplay
                 // ("SessionNotFound: lobby not found"). Both are expected refusals, not faults - back to
                 // our own menu with the reason.
                 await UniTask.Yield(PlayerLoopTiming.Update);
+                if (UgsRequestPolicy.Classify(e) == UgsFailureClass.Gone) MarkSessionDead(invite.PartySessionId, "accept");
                 await BounceToSoloMenuAsync(UgsRequestPolicy.Classify(e) == UgsFailureClass.Full ? partyFullToast : partyEndedToast);
             }
             catch (Exception e)
@@ -286,7 +366,7 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
-                _transitioning = false;
+                EndTransition();
             }
         }
 
@@ -311,11 +391,13 @@ namespace CosmicShore.Gameplay
         {
             if (!PreflightOrToast(target.PlayerId, target.PartySessionId, asSpectator: false))
                 return UniTask.CompletedTask;
+            if (PartyLayerBusyToast("join")) return UniTask.CompletedTask;
             return RunClientJoinAsync(
                 $"direct-join -> {target.DisplayName}",
                 expectLocalVessel: true,
                 joinSession: () => HostConnectionService.Instance.JoinPartyDirectAsync(target),
-                afterConnected: null);
+                afterConnected: null,
+                targetSessionId: target.PartySessionId);
         }
 
         /// <summary>
@@ -331,6 +413,7 @@ namespace CosmicShore.Gameplay
         {
             if (!PreflightOrToast(target.PlayerId, target.PartySessionId, asSpectator: true))
                 return UniTask.CompletedTask;
+            if (PartyLayerBusyToast("spectate")) return UniTask.CompletedTask;
             return RunClientJoinAsync(
                 $"spectate -> {target.DisplayName}",
                 expectLocalVessel: false,
@@ -343,7 +426,48 @@ namespace CosmicShore.Gameplay
                 {
                     var controller = SpectatorController.Begin(target, gameData, _sceneTransitionManager, _sceneNames);
                     return controller.WaitUntilWatchingAsync(spectateReadyTimeoutSeconds, ct);
-                });
+                },
+                targetSessionId: target.PartySessionId);
+        }
+
+        /// <summary>
+        /// REJOIN a running match this player dropped out of (Docs/MENU_REDESIGN_B.md section 103): join the session
+        /// <paramref name="member"/> is still playing, announcing the rejoin in the approval payload so the host hands
+        /// back the seat the AI has been flying (<see cref="MatchRejoin"/>). The same shutdown → join → connect → ready
+        /// → bounce sequence as Join; "ready" is the reclaimed pair resolving as this machine's own. A refusal (the seat
+        /// is gone) lands back on Home like any failed join, and the remembered match is forgotten either way.
+        /// </summary>
+        public async UniTask RejoinMatchAsync(PartyPlayerData member, string ugsPlayerId)
+        {
+            if (!PreflightOrToast(member.PlayerId, member.PartySessionId, asSpectator: false))
+            {
+                MatchRejoin.Forget();
+                return;
+            }
+            // B55: a Rejoin pressed while this machine's own party session is still being created (the first
+            // seconds after boot). Nothing is torn down and the match stays remembered, so Home offers it again.
+            if (PartyLayerBusyToast("rejoin")) return;
+            long startedTicks = DateTime.UtcNow.Ticks;
+            try
+            {
+                await RunClientJoinAsync(
+                    $"rejoin -> {member.DisplayName}",
+                    expectLocalVessel: true,
+                    joinSession: () =>
+                    {
+                        MatchRejoin.ArmApprovalPayload(ugsPlayerId);
+                        return HostConnectionService.Instance.JoinPartyDirectAsync(member);
+                    },
+                    afterConnected: null,
+                    targetSessionId: member.PartySessionId);
+            }
+            finally
+            {
+                MatchRejoin.ClearApprovalPayload();
+                // A seat handed back re-remembers the match (ClientPlayerVesselInitializer.ClaimReclaimedSeatAsync); a
+                // record still older than this attempt means the rejoin did not land, so it is not offered again.
+                if (!MatchRejoin.TryLoad(out var after) || after.savedAtUtcTicks < startedTicks) MatchRejoin.Forget();
+            }
         }
 
         /// <summary>
@@ -352,14 +476,61 @@ namespace CosmicShore.Gameplay
         /// on the live menu's toast and returns false with NOTHING torn down. No service is
         /// treated as a refusal - the flow then surfaces the real error itself.
         /// </summary>
-        private bool PreflightOrToast(string targetPlayerId, string sessionId, bool asSpectator)
+        private bool PreflightOrToast(string targetPlayerId, string sessionId, bool asSpectator, bool fromInvite = false)
         {
             var hcs = HostConnectionService.Instance;
             if (hcs == null) return true;
+            if (!fromInvite && WouldEndOwnParty(connectionData))
+            {
+                CSDebug.LogWarning("[PartyInviteController] Refused before teardown: we host a party with other pilots in it.");
+                NetSessionRecorder.Mark("refused", "hosting a party with others");
+                if (!string.IsNullOrEmpty(leavePartyFirstToast)) bounceToastChannel?.ShowPrefix(leavePartyFirstToast);
+                return false;
+            }
             if (hcs.TryValidateJoinTarget(targetPlayerId, sessionId, asSpectator, out var refusal)) return true;
             CSDebug.LogWarning($"[PartyInviteController] Refused before teardown: {refusal}");
             NetSessionRecorder.Mark("refused", refusal);
             bounceToastChannel?.ShowPrefix(refusal);
+            return false;
+        }
+
+        /// <summary>
+        /// B55: asked after <see cref="PreflightOrToast"/> and before any teardown. True when the party layer cannot
+        /// begin a join right now (<see cref="PartyJoinTurns.CanBeginJoin"/>: this machine's own party session
+        /// is still being created, or another join is in flight). The press then costs the authored failed-join
+        /// toast and nothing else: no shutdown, no session left, and the invite or the rejoin offer is kept.
+        /// </summary>
+        private bool PartyLayerBusyToast(string flow)
+        {
+            var hcs = HostConnectionService.Instance;
+            if (hcs == null || hcs.StateMachine.Turns.CanBeginJoin) return false;
+            var state = hcs.StateMachine.CurrentState;
+            CSDebug.LogWarning($"[PartyInviteController] {flow} refused before teardown: the party layer cannot begin a join yet ({state}).");
+            NetSessionRecorder.Mark("refused", $"{flow}: party layer {state}");
+            if (!string.IsNullOrEmpty(joinFailedToast)) bounceToastChannel?.ShowPrefix(joinFailedToast);
+            return true;
+        }
+
+        /// <summary>
+        /// B55: whether the join really landed (<see cref="PartyJoinGate.JoinedAsClientOf"/>): this machine is a
+        /// Netcode client, not a server, and the session it holds is the one it asked for. The connection wait and
+        /// the ready wait both passed on 2026-12-03 for a machine that was its own host again. A false is logged
+        /// here; the caller bounces, which leaves the session held and returns the pilot to a solo menu.
+        /// </summary>
+        private bool LandedAsClientOf(string targetSessionId, string label)
+        {
+            var nm = NetworkManager.Singleton;
+            bool connectedClient = nm != null && nm.IsConnectedClient;
+            bool server          = nm != null && nm.IsServer;
+            string heldId        = gameData.ActiveSession?.Id;
+            if (PartyJoinGate.JoinedAsClientOf(connectedClient, server, heldId, targetSessionId)) return true;
+
+            bool otherSession = !string.IsNullOrEmpty(heldId) && !string.IsNullOrEmpty(targetSessionId) &&
+                                !string.Equals(heldId, targetSessionId, StringComparison.Ordinal);
+            CSDebug.LogError(
+                $"[PartyInviteController] {label}: not a client of the party it joined " +
+                $"(connectedClient={connectedClient}, server={server}, holdsAnotherSession={otherSession}) - bouncing to solo menu.");
+            NetSessionRecorder.Mark("joinNotLanded", $"{label}: connectedClient={connectedClient} server={server} otherSession={otherSession}");
             return false;
         }
 
@@ -372,11 +543,12 @@ namespace CosmicShore.Gameplay
             string label,
             bool expectLocalVessel,
             Func<UniTask> joinSession,
-            Func<CancellationToken, UniTask<bool>> afterConnected)
+            Func<CancellationToken, UniTask<bool>> afterConnected,
+            string targetSessionId = null)
         {
-            if (_transitioning)
+            if (_transitioning && !await WaitForTransitionEndAsync(waitForTransitionSeconds))
             {
-                CSDebug.LogWarning($"[PartyInviteController] Already transitioning - ignoring {label}.");
+                CSDebug.LogWarning($"[PartyInviteController] Still transitioning after {waitForTransitionSeconds:0} s - ignoring {label}.");
                 return;
             }
 
@@ -404,7 +576,7 @@ namespace CosmicShore.Gameplay
                 if (HostConnectionService.Instance == null)
                 {
                     CSDebug.LogError("[PartyInviteController] HostConnectionService not available.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -416,7 +588,12 @@ namespace CosmicShore.Gameplay
                 if (!connected)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: Netcode client never connected - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
+                    return;
+                }
+                if (!LandedAsClientOf(targetSessionId, $"{label}, after connect"))
+                {
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -426,7 +603,13 @@ namespace CosmicShore.Gameplay
                 if (!ready)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: never became ready within budget - bouncing to solo menu.");
-                    await BounceToSoloMenuAsync("Couldn't join - returned to your menu.");
+                    await BounceToSoloMenuAsync(joinFailedToast);
+                    return;
+                }
+                // B55: asked again after the ready wait (any local vessel passes it, our own menu vessel included).
+                if (!LandedAsClientOf(targetSessionId, $"{label}, after ready"))
+                {
+                    await BounceToSoloMenuAsync(joinFailedToast);
                     return;
                 }
 
@@ -451,6 +634,28 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] {label} cancelled.");
             }
+            catch (ProtocolMismatchException pm)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                await BounceToSoloMenuAsync(ProtocolMismatchMessage(pm));
+            }
+            catch (UgsCallTimedOutException timedOut)
+            {
+                // B51: the join never answered within its time limit (PartySessionService.JoinByIdAsync). Back to
+                // our own menu, told why, instead of a "joining" that never ends.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {timedOut.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
+            }
+            catch (PartyJoinRefusedException refused)
+            {
+                // B55: the party layer became busy between the pre-flight and the join (PartyJoinTurns.
+                // BeginJoinOrThrow). The other party was never touched; our own host is already down, so back to
+                // our own menu with the failed-join line.
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                CSDebug.LogWarning($"[PartyInviteController] {refused.Message}");
+                await BounceToSoloMenuAsync(joinFailedToast);
+            }
             catch (Exception e) when (UgsRequestPolicy.Classify(e) is UgsFailureClass.Full or UgsFailureClass.Gone)
             {
                 // Full: the party filled between our pre-flight and the join (two players pressing Join
@@ -459,6 +664,7 @@ namespace CosmicShore.Gameplay
                 // ("SessionNotFound: lobby not found"). Both are expected refusals, not faults - back to
                 // our own menu with the reason.
                 await UniTask.Yield(PlayerLoopTiming.Update);
+                if (UgsRequestPolicy.Classify(e) == UgsFailureClass.Gone) MarkSessionDead(targetSessionId, label);
                 await BounceToSoloMenuAsync(UgsRequestPolicy.Classify(e) == UgsFailureClass.Full ? partyFullToast : partyEndedToast);
             }
             catch (Exception e)
@@ -470,7 +676,7 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
-                _transitioning = false;
+                EndTransition();
             }
         }
 
@@ -488,8 +694,18 @@ namespace CosmicShore.Gameplay
         /// returns to Menu_Main, then restarts a local host so the player can send or
         /// accept new invites.
         /// </summary>
-        public async UniTask LeavePartyAndReturnToMenuAsync()
+        /// <param name="offerRejoin">
+        /// The player is leaving something that goes on without them (a running match, a Maelstrom between
+        /// rounds): remember it, so the menu offers to rejoin it (section 103, <see cref="MatchRejoin"/>) instead of
+        /// treating the press as final. A Leave pressed by accident costs a trip to the menu, not the tournament
+        /// (Shombith, 2026-12-08). Read before the teardown below clears the session.
+        /// </param>
+        public async UniTask LeavePartyAndReturnToMenuAsync(bool offerRejoin = false)
         {
+            string rejoinSessionId = offerRejoin ? gameData?.ActiveSession?.Id : null;
+            var rejoinMode = gameData != null && gameData.IsMaelstromMode ? GameModes.Maelstrom
+                           : gameData != null ? gameData.GameMode : GameModes.Maelstrom;
+
             if (_transitioning)
             {
                 CSDebug.LogWarning("[PartyInviteController] Already transitioning - ignoring leave lobby.");
@@ -514,6 +730,9 @@ namespace CosmicShore.Gameplay
                 // A spectator leaves through this very path (its overlay's close button, the
                 // watched match ending). Disarm before the solo session below starts a host.
                 SpectatorSession.EndLocal();
+                // Leaving on purpose: nothing to rejoin, unless what was left goes on (offerRejoin).
+                if (!string.IsNullOrEmpty(rejoinSessionId)) MatchRejoin.Remember(rejoinSessionId, rejoinMode);
+                else MatchRejoin.Forget();
 
                 // Mirror cold-boot exactly: tear down vessel/Player/SOAP refs →
                 // leave UGS session → shut down NM → load Menu_Main locally (NM is
@@ -565,8 +784,22 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
-                _transitioning = false;
+                EndTransition();
             }
+        }
+
+        /// <summary>
+        /// Settings > REGION: re-creates this player's SOLO party session in the Relay region now chosen
+        /// (<see cref="RelayRegionPreference"/>). A Relay allocation cannot change region, so the session is rebuilt
+        /// through the one cold-boot sequence a solo host already takes when it leaves a party (fade, leave the
+        /// session, shut Netcode down, reload Menu_Main, create the session again; <see cref="LeavePartyAndReturnToMenuAsync"/>).
+        /// The caller checks that nobody else is in the party: a guest would be dropped.
+        /// </summary>
+        public UniTask MoveSoloHostToChosenRegionAsync()
+        {
+            CSDebug.LogVerbose(CSLogChannel.Party,
+                $"[PartyInviteController] Moving the solo party session to region {(RelayRegionPreference.IsAuto ? "auto" : RelayRegionPreference.RegionId)}.");
+            return LeavePartyAndReturnToMenuAsync();
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -614,7 +847,11 @@ namespace CosmicShore.Gameplay
 
                 using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
-                await tcs.Task.AttachExternalCancellation(timeoutCts.Token);
+                // CancelAfter fires on a timer thread, so a timeout would resume the caller there and its bounce
+                // (NetSessionRecorder, the toast, the scene) would throw off the main thread. Found by the
+                // automatic host/join run of 2026-11-22: "get_realtimeSinceStartupAsDouble can only be called
+                // from the main thread", and the joiner never got back to its own menu.
+                await tcs.Task.AttachExternalCancellation(timeoutCts.Token).AsMainThread();
                 return true;
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -643,7 +880,9 @@ namespace CosmicShore.Gameplay
         {
             if (_transitioning)
             {
-                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] HandleHostLoss ignored - already transitioning ({reason}).");
+                // Kept, not dropped: EndTransition acts on it if the link is still down when this transition ends.
+                _pendingHostLoss = reason;
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] HandleHostLoss queued - a transition is running ({reason}).");
                 return;
             }
 
@@ -658,12 +897,69 @@ namespace CosmicShore.Gameplay
                 // recovery must not block on the write. See Docs/PartySystem/BUGS.md B10.
                 HostConnectionService.Instance?.ClearJoinedPartyAsync().Forget();
 
-                await BounceToSoloMenuAsync(reason);
+                // A guest whose link broke mid-match keeps the match it was in, so Home can offer to rejoin it
+                // (section 103). A no-op when no match was remembered.
+                MatchRejoin.MarkDropped();
+
+                AdvertiseSoloNow();
+                try { await BounceToSoloMenuAsync(reason); }
+                finally { DroppedPartySession.RecoveryEnded(); }
             }
             finally
             {
-                _transitioning = false;
+                EndTransition();
             }
+        }
+
+        /// <summary>
+        /// Entry for a DEFINITE server-side loss of this machine's own party session
+        /// (<c>HostConnectionService.HandleDefiniteSessionGoneAsync</c>): rebuild the solo session the same way every
+        /// other route back to a solo menu does (<see cref="RecoverFromFailedTransitionAsync"/>: the player and vessel
+        /// destroyed, the runtime data reset, the network shut down, Menu_Main reloaded, THEN the solo session).
+        ///
+        /// <para>It used to restart the host IN PLACE on the live menu. The scene's spawner then never caught the new
+        /// host Player (<c>FindUnprocessedPlayerByOwnerClientId(0) returned NULL</c>), so nothing paired it and
+        /// <c>gameData</c> kept the dead session's players. Launched from that menu, a Thresher Time match seated the
+        /// pilot who had picked Jade on Gold, with no Jade column on the scoreboard (Yash, 2026-11-07; BUGS.md B48).</para>
+        ///
+        /// <para>Silent: a solo player whose session was reaped has nothing to be told (the caller raises the
+        /// host-connection-lost notice when a real party dropped). False when a transition is already running: it owns
+        /// the session and makes its own.</para>
+        /// </summary>
+        public async UniTask<bool> RecoverFromSessionGoneAsync()
+        {
+            if (_transitioning) return false;
+            _transitioning = true;
+            try
+            {
+                NetSessionRecorder.Mark("bounce", "party session gone server-side");
+                // A recovery lands on HOME, never on the launch panel of a lobby that no longer exists (MenuReturnCard).
+                CosmicShore.UI.MenuReturnCard.Clear();
+                AdvertiseSoloNow();
+                try { await RecoverFromFailedTransitionAsync(); }
+                finally { DroppedPartySession.RecoveryEnded(); }
+                return true;
+            }
+            finally
+            {
+                EndTransition();
+            }
+        }
+
+        /// <summary>
+        /// Our party just ended under us (the host dropped, or the session is gone server-side) and the new solo party
+        /// is seconds away: tell the presence lobby NOW that we are a party of one with no session to join. Without it
+        /// the row kept the dead party ("4/4") until the re-host finished, 6-20 s later, and a Join on us in that window
+        /// was refused "party is full" (Docs/PartySystem/BUGS.md B58). One change-gated presence write through the
+        /// usual publish (the lobby mutex, <c>LobbyPropertyWriter</c>, <c>UgsRequestPolicy</c>); fire-and-forget, as
+        /// the presence lobby outlives the party teardown and the recovery must not wait on it.
+        /// </summary>
+        private static void AdvertiseSoloNow()
+        {
+            var hcs = HostConnectionService.Instance;
+            if (!hcs) return;
+            DroppedPartySession.Mark(hcs.PartySession?.Id);
+            hcs.PublishPresenceImmediateAsync().Forget();
         }
 
         /// <summary>
@@ -688,8 +984,100 @@ namespace CosmicShore.Gameplay
             if (!string.IsNullOrEmpty(toastMessage)) bounceToastChannel?.ShowPrefix(toastMessage);
         }
 
-        /// <summary>Whether Play is running. Tests substitute it; it is Unity's own flag otherwise.</summary>
-        internal static Func<bool> IsPlaying { get; set; } = () => Application.isPlaying;
+        /// <summary>The authored "update your game" line for a party that runs another protocol (empty template: no toast).</summary>
+        private string ProtocolMismatchMessage(ProtocolMismatchException pm) =>
+            TemplateText.Fill(protocolMismatchToast,
+                "name",         string.IsNullOrEmpty(pm.RemoteName) ? protocolUnknownPilotName : pm.RemoteName,
+                "otherVersion", string.IsNullOrEmpty(pm.RemoteVersion) ? protocolUnpublishedLabel : pm.RemoteVersion,
+                "yourVersion",  pm.LocalVersion);
+
+        /// <summary>
+        /// Ends a transition. A host loss reported while it ran is acted on now if the link is still down (the transition
+        /// itself may have replaced the dead link, in which case there is nothing to do).
+        /// </summary>
+        private void EndTransition()
+        {
+            _transitioning = false;
+            if (_pendingHostLoss == null) return;
+            string reason = _pendingHostLoss;
+            _pendingHostLoss = null;
+            if (!IsPlaying() || this == null) return;
+            if (IsNetworkLinkUp())
+            {
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] Queued host loss ({reason}) needs nothing: the link is up again.");
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            while (_queuedBounceTimes.Count > 0 && now - _queuedBounceTimes.Peek() > QueuedBounceWindowSeconds)
+                _queuedBounceTimes.Dequeue();
+            if (_queuedBounceTimes.Count >= MaxQueuedBouncesPerWindow)
+            {
+                CSDebug.LogWarning($"[PartyInviteController] The link dropped again ({reason}) after {MaxQueuedBouncesPerWindow} " +
+                                   $"recoveries in {QueuedBounceWindowSeconds:0} s - stopping here; the party presence rejoin keeps trying.");
+                return;
+            }
+            _queuedBounceTimes.Enqueue(now);
+            CSDebug.LogWarning($"[PartyInviteController] The link dropped during a transition ({reason}) and is still down - recovering now.");
+            HandleHostLossAsync(reason).Forget();
+        }
+
+        /// <summary>True while this machine's Netcode link is live: a listening host, or a client still connected to one.</summary>
+        internal static bool IsNetworkLinkUp()
+        {
+            var nm = NetworkManager.Singleton;
+            if (nm == null || !nm.IsListening || nm.ShutdownInProgress) return false;
+            return nm.IsServer || nm.IsConnectedClient;
+        }
+
+        /// <summary>Waits up to <paramref name="seconds"/> (unscaled) for the running transition to end. True when it did.</summary>
+        private async UniTask<bool> WaitForTransitionEndAsync(float seconds)
+        {
+            CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Another transition is running - waiting for it to finish.");
+            float until = Time.unscaledTime + Mathf.Max(0f, seconds);
+            while (_transitioning && Time.unscaledTime < until)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                if (!IsPlaying() || this == null) return false;
+            }
+            return !_transitioning;
+        }
+
+        /// <summary>
+        /// A join into <paramref name="sessionId"/> found its party gone (its lobby deleted, or a Relay allocation that died
+        /// with a frozen host): stop offering it on this machine (<see cref="DeadPartySessions"/>) and refresh the online list.
+        /// </summary>
+        private static void MarkSessionDead(string sessionId, string label)
+        {
+            if (string.IsNullOrEmpty(sessionId)) return;
+            DeadPartySessions.Mark(sessionId);
+            CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] {label}: session {sessionId} is gone - no longer offered here.");
+            HostConnectionService.Instance?.ForceRefreshNow();
+        }
+
+        /// <summary>
+        /// True when a no-invite join (Join, Spectate, Rejoin) from this machine would end a party other pilots are in:
+        /// we host it and it holds more than us. Pure on the party data, so it is tested without a network.
+        /// </summary>
+        internal static bool WouldEndOwnParty(HostConnectionDataSO data) =>
+            data != null && data.IsPartyHost && !data.IsSpectating &&
+            data.PartyMembers != null && data.PartyMembers.Count > 1;
+
+        /// <summary>
+        /// Whether Play is running. Tests substitute it; it is Unity's own flag otherwise. In the editor a Stop that
+        /// is already requested counts as ended: <c>Application.isPlaying</c> stays true until Play has torn down,
+        /// and in that window UniTask resumes the awaiting flow from the editor's update loop, where a scene load
+        /// returns null (Bug Ledger E-0de9ec6c70 again on belac's 2026-11-06 Regatta, past the B38 guard).
+        /// </summary>
+        internal static Func<bool> IsPlaying { get; set; } = UnityIsPlaying;
+
+        internal static bool UnityIsPlaying()
+        {
+#if UNITY_EDITOR
+            if (!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return false;
+#endif
+            return Application.isPlaying;
+        }
 
         /// <summary>
         /// True once Play has stopped or this controller is gone, so the flow that awaited must stop

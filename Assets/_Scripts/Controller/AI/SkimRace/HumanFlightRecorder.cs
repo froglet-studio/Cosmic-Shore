@@ -111,8 +111,9 @@ namespace CosmicShore.Gameplay
             public int State;                    // State* bits
             public float LvC, LvM, LvS, LvT;     // element levels, 0..1 (charge, mass, space, time)
             public float M0, M1, M2, M3;         // the hull's first four resource meters (CurrentAmount), -1 if absent
-            public int TimeMode;                 // the Stoat's mode: 1 Time (catch sling), 0 Mass (field dipole), -1 another hull
-            public bool Held;                    // the AI held the hull (the You / AI toggle)
+            public int TimeMode;                 // the Stoat's mode: 2 Drive (warp pair), 1 Time (catch sling), 0 Mass (field dipole), -1 another hull
+            public bool Held;                    // the AI held the hull (the You / AI toggle, or the AI trainer)
+            public bool Trainer;                 // the AI trainer flew it (an AI Training run; Held is set too)
             public Vector3 CamPos, CamFwd, CamUp;    // forward + up = the camera's full rotation
             public float Fov, Aspect;            // vertical field of view (degrees), width / height
             public int CamMode;                  // CameraSettingsSO.mode of the active player camera, -1 if none
@@ -159,11 +160,21 @@ namespace CosmicShore.Gameplay
         StoatModeExecutor _stoatMode;
         ScriptableEventInputEvents _pressed, _released;
         GameDataSO _gameData;
+        GameDataSO[] _gameDataAssets;
         Player _player;
         float _nextSample, _nextLook, _raceStart, _frameSum, _prevSampleT;
         Quaternion _prevRot;
         bool _havePrevRot;
         int _frames, _startRings, _ownRail = -1, _courseSeed, _courseIntensity;
+        // The course family the race flew: Switchback is Blast Run only since 2026-10-29, and older flights (no field) flew
+        // the retired Classic ladder, so the learners keep them apart (learn_drives_from_flights.py SHIPPED_FAMILY).
+        // Empty in a mode without families. The JSON key stays "funType" so old and new flights read the same.
+        string _funType = "";
+        // The build the race was flown on (git HEAD of this editor, read once a session): the learners keep a race only
+        // when its build has the hull's current kit (learn_drives_from_flights.py KIT_SINCE: the Stoat's trampoline
+        // reached bleeding-edge two days after it was committed, so a flight's date cannot say which kit it raced).
+        // Editor only: a player build has no checkout, and a device must not spawn git.
+        static string s_buildCommit, s_buildBranch;
         bool _recording, _turnWasRunning;
         // A match that ended by its own rules is stored once its RESULT is in (GameDataSO.Results, which the mode fills at
         // game end, a frame or a ClientRpc after the turn stops), or after ResultWaitSeconds without one.
@@ -174,6 +185,10 @@ namespace CosmicShore.Gameplay
         // data reset (leaving to the menu mid-race wrote a flight with hull "Unknown" and raceTarget 0, 2026-10-16).
         string _hullName = "Unknown", _modeName = "Unknown", _domainName = "";
         int _target, _intensity;
+        // Skim Race: the race has no ring target. It ends when a team's summed crystals reach CrystalTargetCount, so
+        // that is the flight's raceTarget and the pilot's team's crystals are its "rings" (Yash, 2026-11-23).
+        bool _teamCrystalRace;
+        int _teamCrystals;
         string _waiting = "waiting for a match", _railWhy = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -269,7 +284,11 @@ namespace CosmicShore.Gameplay
         {
             if (_gameData && _gameData.Players != null && _gameData.Players.Count > 0) return;
             _gameData = null;
-            var all = Resources.FindObjectsOfTypeAll<GameDataSO>();
+            // The search walks every loaded object (about 190 ms with a scene's prisms alive, measured 2026-11-21), so it
+            // runs once and the assets it found are kept: a GameDataSO is an asset that outlives every scene.
+            if (_gameDataAssets == null || _gameDataAssets.Length == 0 || !_gameDataAssets[0])
+                _gameDataAssets = Resources.FindObjectsOfTypeAll<GameDataSO>();
+            var all = _gameDataAssets;
             for (int i = 0; i < all.Length && !_gameData; i++)
                 if (all[i] && all[i].LocalPlayer != null) _gameData = all[i];
             for (int i = 0; i < all.Length && !_gameData; i++)
@@ -296,7 +315,13 @@ namespace CosmicShore.Gameplay
             if (!_gameData) return;
             _modeName = _gameData.GameMode.ToString();
             if (_gameData.SwitchTargetCount > 0) _target = _gameData.SwitchTargetCount;
+            // Before this a Skim Race flight was written with raceTarget 0, so it could never be marked finished
+            // (the chart read 0 of 33 finished, 2026-11-22).
+            // Sticky for the race: the game data may already be reset when the last sample is taken.
+            _teamCrystalRace |= _gameData.GameMode == GameModes.SkimRace && _gameData.SwitchTargetCount <= 0;
+            if (_teamCrystalRace && _gameData.CrystalTargetCount > 0) _target = _gameData.CrystalTargetCount;
             if (_gameData.SelectedIntensity != null && _gameData.SelectedIntensity.Value > 0) _intensity = _gameData.SelectedIntensity.Value;
+            _funType = _gameData.GameMode == GameModes.Switchback ? "BlastRun" : "";
         }
 
         void ListenToButtons()
@@ -329,6 +354,19 @@ namespace CosmicShore.Gameplay
 
         int LastRings() => _samples.Count > 0 ? _samples[_samples.Count - 1].Rings : 0;
 
+        /// <summary>The pilot's team's summed crystals this round: Skim Race's progress, the same sum
+        /// <c>SkimRaceObjective.SharedProgress</c> and the scoring rule read. Never falls back once read, so a round's
+        /// stats being cleared before the last sample cannot un-finish a race.</summary>
+        int TeamCrystals()
+        {
+            if (!_gameData || !_player || _gameData.RoundStatsList == null) return _teamCrystals;
+            var list = _gameData.RoundStatsList;
+            int sum = 0;
+            for (int i = 0; i < list.Count; i++)
+                if (list[i] != null && list[i].Domain == _player.Domain) sum += list[i].CrystalsCollected;
+            return Mathf.Max(_teamCrystals, sum);
+        }
+
         bool TryFindLocalHuman()
         {
             if (_gameData.LocalPlayer is Player local && local && !local.IsInitializedAsAI && local.Vessel != null)
@@ -357,6 +395,7 @@ namespace CosmicShore.Gameplay
             if (input == null || !tf) return;
             float t = now - _raceStart;
             NameRace();
+            if (_teamCrystalRace) _teamCrystals = TeamCrystals();
             int rivalStart = _rivals.Count, crystalStart = _crystals.Count;
             RecordRivals();
             RecordKite(tf, _ownKite);
@@ -398,10 +437,11 @@ namespace CosmicShore.Gameplay
                 LvC = Level(resources, Element.Charge), LvM = Level(resources, Element.Mass),
                 LvS = Level(resources, Element.Space), LvT = Level(resources, Element.Time),
                 M0 = Meter(resources, 0), M1 = Meter(resources, 1), M2 = Meter(resources, 2), M3 = Meter(resources, 3),
-                TimeMode = _stoatMode ? (_stoatMode.IsTimeMode ? 1 : 0) : -1,
+                TimeMode = _stoatMode ? (int)_stoatMode.Current : -1,
                 // The AI holding this hull (the Third Eye's You / AI toggle) is not the human's flight: kept, marked,
                 // and skipped by every learner (situation_features.py, situation.js, learn_from_flights.py).
                 Held = PilotControl.IsHeldByAI(_player),
+                Trainer = PilotControl.IsHeldByTrainer(_player),
                 CamPos = camPos, CamFwd = camFwd, CamUp = camUp, Fov = fov, Aspect = aspect, CamMode = camMode, RearView = rearView,
                 CrystalStart = crystalStart, CrystalCount = (_crystals.Count - crystalStart) / 4,
             });
@@ -545,25 +585,35 @@ namespace CosmicShore.Gameplay
             _ownRail = -1;
             try
             {
-                List<Trail> trails;
+                // One list per LANE: a Regatta gap cuts a lane into several trails, and a neutral stretch can be a lane's
+                // first prism (RegattaCourseFeatures), so the Regatta lanes come from SpawnableRegattaRails.LanePrisms
+                // with the lane's team colour; a Skim Race track's trails are its lanes.
+                var lists = new List<List<Prism>>();
+                var laneDomains = new List<Domains?>();
                 if (_gameData && _gameData.GameMode == GameModes.SkimRace)
                 {
                     var track = FindAnyObjectByType<SpawnableWaypointTrack>();
                     if (!track) { _railWhy = "no Skim Race track in the scene yet"; return false; }
-                    trails = track.GetTrails();
+                    var trails = track.GetTrails();
+                    if (trails != null)
+                        foreach (var trail in trails) { lists.Add(trail?.TrailList); laneDomains.Add(null); }
                 }
                 else
                 {
                     if (!RegattaCourseSource.TryResolveLiveRails(out var rails, out _railWhy)) return false;
                     _courseSeed = rails.CourseSeed;
                     _courseIntensity = rails.CourseIntensity;
-                    trails = rails.GetTrails();
+                    for (int lane = 0; lane < rails.LaneCount; lane++)
+                    {
+                        lists.Add(rails.LanePrisms(lane));
+                        laneDomains.Add(SpawnableRegattaRails.LaneDomain(lane));
+                    }
                 }
-                if (trails == null || trails.Count == 0) { _railWhy = "the rails have no lanes"; return false; }
+                if (lists.Count == 0) { _railWhy = "the rails have no lanes"; return false; }
                 Domains domain = _player ? _player.Domain : Domains.Jade;
-                for (int t = 0; t < trails.Count; t++)
+                for (int t = 0; t < lists.Count; t++)
                 {
-                    var list = trails[t]?.TrailList;
+                    var list = lists[t];
                     if (list == null) continue;
                     var copy = new RailCopy();
                     for (int i = 0; i < list.Count; i++)
@@ -573,12 +623,13 @@ namespace CosmicShore.Gameplay
                         var tr = prism.transform;
                         if (copy.Prisms.Count == 0)
                         {
-                            copy.Domain = prism.Domain.ToString();
+                            Domains railDomain = laneDomains[t] ?? prism.Domain;
+                            copy.Domain = railDomain.ToString();
                             Vector3 scale = prism.TargetScale.sqrMagnitude > 1e-8f
                                 ? (tr.parent ? Vector3.Scale(prism.TargetScale, tr.parent.lossyScale) : prism.TargetScale)
                                 : tr.lossyScale;
                             copy.ShellHalf = scale * SkimRaceShell.SuperShieldHalfScale;
-                            if (_ownRail < 0 && prism.Domain == domain) _ownRail = _rails.Count;
+                            if (_ownRail < 0 && railDomain == domain) _ownRail = _rails.Count;
                         }
                         copy.Prisms.Add(prism);
                         copy.Points.Add(tr.position);
@@ -622,12 +673,15 @@ namespace CosmicShore.Gameplay
             _ringData.Clear();
             _ownRail = -1;
             _courseSeed = _courseIntensity = 0;
+            _funType = "";
             _railWhy = "";
             _havePrevRot = false;
             _prevSampleT = 0f;
             _hullName = _modeName = "Unknown";
             _domainName = "";
             _target = _intensity = 0;
+            _teamCrystalRace = false;
+            _teamCrystals = 0;
         }
 
         /// <summary>Every other pilot's hull this sample: position, velocity and rings threaded, in the match's player order (the
@@ -734,8 +788,35 @@ namespace CosmicShore.Gameplay
         {
             _recording = false;
             _awaitingResult = false;
-            int byHand = 0;
-            for (int i = 0; i < _samples.Count; i++) if (!_samples[i].Held) byHand++;
+            // Once the AI trainer flew part of a match, the whole match is its: the turn runs on through the replay's fade
+            // after an episode ends (half a second of real time, seconds of game time at a run's time scale), with the
+            // trainer released and nobody else at the sticks. Those samples are marked held, never hand-flown.
+            int first = -1, last = -1;
+            for (int i = 0; i < _samples.Count; i++)
+                if (_samples[i].Trainer) { if (first < 0) first = i; last = i; }
+            if (first >= 0)
+                for (int i = 0; i < _samples.Count; i++)
+                {
+                    if (i >= first && i <= last) continue;
+                    var m = _samples[i];
+                    m.Held = true;
+                    m.Trainer = true;
+                    _samples[i] = m;
+                }
+            int byHand = 0, byTrainer = 0;
+            for (int i = 0; i < _samples.Count; i++)
+            {
+                if (!_samples[i].Held) byHand++;
+                if (_samples[i].Trainer) byTrainer++;
+            }
+            if (byHand < 2 * SampleHz && byTrainer > 0)
+            {
+                // An AI Training match (the AI Training window, Froglet Compute): the trainer flew it, nobody's flight.
+                CSDebug.LogVerbose(CSLogChannel.AITraining,
+                    $"[HumanFlightRecorder] not stored ({why}): the AI trainer flew it ({byTrainer} of {_samples.Count} samples).");
+                ClearRace();
+                return;
+            }
             if (byHand < 2 * SampleHz)
             {
                 Debug.LogWarning($"[HumanFlightRecorder] AI training record not stored ({why}): only {byHand} hand-flown samples.");
@@ -774,7 +855,9 @@ namespace CosmicShore.Gameplay
             for (int r = 0; r < _rails.Count; r++) railPrisms += _rails[r].Points.Count;
             var sb = new StringBuilder(64 * 1024 + railPrisms * 60 + _samples.Count * 400 + _crystals.Count * 6);
             int target = _target;
-            int rings = _samples[_samples.Count - 1].Rings;
+            // A Skim Race flight's "rings" is its team's crystals (see _teamCrystalRace); the per-sample "rings" column
+            // stays the pilot's own gates threaded, which is 0 there.
+            int rings = _teamCrystalRace ? _teamCrystals : _samples[_samples.Count - 1].Rings;
             int ringCount = _ringData.Count / 8;
             int intensity = _intensity;
             sb.Append("{\n");
@@ -782,11 +865,22 @@ namespace CosmicShore.Gameplay
             sb.Append("\"mode\":\"").Append(_modeName).Append("\",\"hull\":\"").Append(hull).Append("\",");
             sb.Append("\"source\":\"unity\",\"hullKey\":\"").Append(hull.ToLowerInvariant()).Append("\",");
             sb.Append("\"training\":\"").Append(TrainingType).Append("\",");
+            // Who flew it, for every learner (learn_from_flights.not_a_person): "human", or "mixed" when the AI held the
+            // hull for part of it (those samples carry held = 1). A flight the AI flew alone is never stored (Finish).
+            bool anyHeld = false;
+            for (int i = 0; i < _samples.Count && !anyHeld; i++) anyHeld = _samples[i].Held;
+            sb.Append("\"pilot\":\"").Append(anyHeld ? "mixed" : "human").Append("\",");
             sb.Append("\"domain\":\"").Append(_domainName).Append("\",");
             sb.Append("\"intensity\":").Append(intensity).Append(',');
             sb.Append("\"rivalDifficulty\":\"").Append(_gameData ? _gameData.RequestedAIDifficulty.ToString() : "").Append("\",");
+            AppendRivalDifficulties(sb);
             sb.Append("\"build\":\"").Append(Esc(Application.version)).Append("\",\"unity\":\"").Append(Esc(Application.unityVersion)).Append("\",");
             sb.Append("\"courseSeed\":").Append(_courseSeed).Append(",\"courseIntensity\":").Append(_courseIntensity).Append(',');
+            // The course-pool entry the host drew (Regatta's RegattaCoursePoolSO; -1 for a mode with no pool). Intensity
+            // no longer picks Regatta's circuit, so this plus courseSeed / courseIntensity (the laid prefab's) names it.
+            sb.Append("\"courseVariant\":").Append(_gameData ? _gameData.CourseVariant : -1).Append(',');
+            if (_funType.Length > 0) sb.Append("\"funType\":\"").Append(_funType).Append("\",");
+            AppendBuild(sb);
             sb.Append("\"date\":\"").Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", c)).Append("\",");
             sb.Append("\"ended\":\"").Append(why).Append("\",");
             sb.Append("\"raceTarget\":").Append(target).Append(",\"rings\":").Append(rings).Append(',');
@@ -1032,6 +1126,41 @@ namespace CosmicShore.Gameplay
                 }
             }
             sb.Append(']');
+        }
+
+        /// <summary>
+        /// Each AI rival's own level ("rivalDifficulties": {name: level}): AI pilots can race at different levels in
+        /// one match since 2026-10-27 (picked per seat), so the match's "rivalDifficulty" alone would mislabel a race.
+        /// </summary>
+        void AppendRivalDifficulties(StringBuilder sb)
+        {
+            sb.Append("\"rivalDifficulties\":{");
+            bool first = true;
+            var players = _gameData ? _gameData.Players : null;
+            if (players != null)
+                foreach (var p in players)
+                {
+                    if (p == null || !p.IsInitializedAsAI) continue;
+                    if (!first) sb.Append(',');
+                    first = false;
+                    sb.Append('"').Append(Esc(p.Name)).Append("\":\"").Append(_gameData.AIDifficultyFor(p).ToString()).Append('"');
+                }
+            sb.Append("},");
+        }
+
+        /// <summary>Writes "gitCommitHash" and "gitBranch" (the editor's checkout) once read; nothing in a player build or when
+        /// git cannot answer, so a learner treats the race as one with no known build.</summary>
+        static void AppendBuild(StringBuilder sb)
+        {
+            if (!Application.isEditor) return;
+            if (s_buildCommit == null)
+            {
+                s_buildCommit = BenchmarkReport.TryRunGit("rev-parse --short=10 HEAD");
+                s_buildBranch = BenchmarkReport.TryRunGit("rev-parse --abbrev-ref HEAD");
+            }
+            if (string.IsNullOrEmpty(s_buildCommit) || s_buildCommit == "unknown") return;
+            sb.Append("\"gitCommitHash\":\"").Append(Esc(s_buildCommit)).Append("\",");
+            sb.Append("\"gitBranch\":\"").Append(Esc(s_buildBranch ?? "")).Append("\",");
         }
 
         static string Esc(string s) => string.IsNullOrEmpty(s) ? "" : s.Replace("\\", "\\\\").Replace("\"", "\\\"");

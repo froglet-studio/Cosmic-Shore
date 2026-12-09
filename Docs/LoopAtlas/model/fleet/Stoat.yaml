@@ -1,0 +1,190 @@
+# Loop Atlas model: vessel Stoat. Docs/LoopAtlas/README.md explains the fields.
+# Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
+label: Stoat
+verbs:
+  Time:
+    ability: Timed Slingshot
+    does: 'While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings
+      you, and the swing''s speed stays with you for a few seconds afterwards. Level 5, Chain (2026-12-04): a swing caught
+      while the last one''s speed is still fading keeps that speed, never more than one swing gives.'
+    trigger: Passive - while a swing hole is up
+    scales: More Time makes the warp stronger.
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+    arch: hold_release
+    t: [2, 12]
+  Charge:
+    ability: Ripple
+    does: Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element
+      from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.
+    trigger: Passive - when your hole collapses
+    scales: 'More Charge makes the ripple reach further and lays holes faster: 0.3 s between holes at rest, 0.1 s at level
+      10 (2026-12-05).'
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+    arch: passive
+    t: [2, 15]
+  Mass:
+    ability: Heavy Hole
+    does: 'Mass is the weight of your swing''s black hole: it pulls prisms harder and from further out, and swallows more
+      of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.'
+    trigger: Passive - while your swing hole is up
+    scales: 'More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.'
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+    arch: passive
+    t: [2, 15]
+  Space:
+    ability: Catch Orbit
+    does: 'One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far
+      as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you
+      warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other
+      side, so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you
+      the sticks turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle''s exit
+      arrow follows them; a fast flick of the thumb turns up to twice the stick''s rate, a slow one the plain rate
+      (2026-12-05, a person''s thumb only).'
+    trigger: Press one trigger to turn, both to warp straight, the other mid-swing to stroke
+    scales: More Space starts the swing from further out.
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
+    arch: hold_release
+    t: [2, 12]
+  Omni:
+    ability: Fulmen
+    does: Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch
+      reaches sends off a smaller bolt of its own.
+    trigger: Pick up an omni crystal
+    scales: ''
+    source: Assets/_Scripts/Controller/Environment/Fulmen/README.md
+    arch: omni
+    t: [10, 60]
+board:
+  Time: b b b
+  Charge: b b .
+  Mass: '- - -'
+  Space: b b .
+missing: ''
+arenas: []
+games:
+  Time: [Slingshot]
+  Charge: [Shockfront]
+  Mass: []
+  Space: [Fulmen]
+excused: [Mass]
+lean: destroyer
+leanWhy: Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game is still excused.
+combos:
+- name: The slingshot
+  t: [5, 15]
+  is: Lay the pair, warp between it, leave fast, and the collapse hits everyone near.
+  chain:
+  - [Space, Press both triggers and warp between the pair]
+  - - Time
+    - The swing warps your clock and its speed stays with you
+  - [Mass, The heavy hole swallows prisms on the way]
+  - - Charge
+    - 'The hole collapses: a ripple strips rivals'
+  drivers: [joy, mastery, rival]
+  feel: Being flung.
+  gene:
+    genome: Time
+    cue: [gate_next, verb_ready]
+    dials:
+    - - holeLead
+      - distance ahead the hole pair is laid
+      - 30
+      - 200
+      - u
+    - - releaseAngle
+      - turn after the catch at which the AI lets go
+      - 60
+      - 120
+      - deg
+    - - squeeze
+      - how tight the orbit is squeezed
+      - 0
+      - 1
+      - fraction
+    done: A swing's throw threads the next gate.
+    sight: NEEDLE
+- in: x
+  name: The swim
+  t: [4, 20]
+  src: 'Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md
+    section 1'
+  is: Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.
+  chain:
+  - - Space
+    - Turn round one hole, then press the other trigger mid-swing
+  - - Time
+    - Each stroke keeps the warp going (Chain carries the speed)
+  - - Charge
+    - 'Every old hole collapses behind you: a ripple per stroke'
+  drivers: [joy, mastery, rival]
+  feel: Swimming through space-time with both hands.
+  gene:
+    genome: Space
+    cue: [rival_near, verb_ready]
+    dials:
+    - - strokeAngle
+      - turn into a swing at which the AI strokes
+      - 30
+      - 150
+      - deg
+    - - weave
+      - how far the strokes lean toward rivals rather than the line
+      - 0
+      - 1
+      - fraction
+    done: Three strokes in a row, and at least one ripple strips a rival.
+    sight: BANDIT
+- in: x
+  name: Ripple trap
+  t: [6, 20]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Lay the pair across a rival's path and let it collapse as they cross.
+  chain:
+  - - Space
+    - Lay a hole pair across a rival's path
+  - - ''
+    - Let it collapse as they cross
+  - - Charge
+    - The ripple strips a petal of every element
+  drivers: [rival, mastery]
+  feel: A trap only you can see coming.
+  gene:
+    genome: Charge
+    cue: [rival_on_line, verb_ready]
+    dials:
+    - - trapLead
+      - seconds ahead of the rival the pair is laid
+      - 0.5
+      - 4
+      - s
+    done: A ripple strips a rival's petals.
+    sight: BANDIT
+- in: x
+  name: Fulmen
+  t: [10, 30]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: 'Orbit near the omni crystals, launch through one: the bolt branches at the rest.'
+  chain:
+  - [Space, Orbit near omni crystals]
+  - [Mass, Heavy launch through one]
+  - - Omni
+    - The bolt burns prisms and branches at other omni crystals
+  drivers: [break, find]
+  feel: Lightning that finds its own way.
+  gene:
+    genome: Space
+    cue: [omni_near, rival_mass_ahead]
+    dials:
+    - - chainCount
+      - omni crystals in reach before one is taken
+      - 1
+      - 5
+      - count
+    - - squeeze
+      - how tight the orbit is squeezed
+      - 0
+      - 1
+      - fraction
+    done: The bolt branches at least once and burns rival prisms.
+    sight: OPAL
+doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md

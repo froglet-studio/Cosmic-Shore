@@ -5,6 +5,8 @@ using CosmicShore.Utility;
 using Cysharp.Threading.Tasks;
 using Reflex.Attributes;
 using TMPro;
+using CosmicShore.Gameplay;
+using CosmicShore.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -68,6 +70,8 @@ namespace CosmicShore.UI
         [SerializeField] string notReadyLine = "Not ready in this build";
         [SerializeField] string linkingLine = "Linking...";
         [SerializeField] string linkFailedLine = "Did not link. Try again.";
+        [Tooltip("Toast when Link is pressed on a provider this build cannot use yet. Empty shows nothing.")]
+        [SerializeField] string notReadyToast = "{provider} sign-in is not available yet.";
         [Tooltip("{provider} is the provider's name.")]
         [SerializeField] string conflictEyebrow = "Link {provider}";
         [SerializeField] string conflictTitle = "This {provider} account already has a pilot";
@@ -85,6 +89,10 @@ namespace CosmicShore.UI
         [SerializeField] string deleteTitle = "Delete your account?";
         [SerializeField] string deleteBody = "Your pilot, crystals and vessels are deleted from our servers for good. This cannot be undone.";
         [SerializeField] string deleteConfirm = "Delete account";
+        [Tooltip("Shown when an in-app deletion did not complete. The account is still there and nothing was wiped.")]
+        [SerializeField] string deleteFailedTitle = "Your account was not deleted";
+        [SerializeField] string deleteFailedBody = "We could not reach our servers. Check your connection and try again.";
+        [SerializeField] string closeLabel = "Close";
 
         [Inject] IPlatformSignIn _signIn;
         [Inject] AuthenticationServiceFacade _auth;
@@ -94,10 +102,13 @@ namespace CosmicShore.UI
         bool _busy;
         CancellationTokenSource _cts;
         IPlatformSignIn _subscribed;
+        /// <summary>The authored rows, plus the TEMPORARY username and password row while it is switched on.</summary>
+        AccountRow[] _rows;
 
         void Awake()
         {
-            foreach (var r in rows)
+            _rows = WithPasswordRow(rows);
+            foreach (var r in _rows)
             {
                 var provider = r.provider;
                 if (r.linkButton) r.linkButton.onClick.AddListener(() => LinkAsync(provider).Forget());
@@ -106,6 +117,7 @@ namespace CosmicShore.UI
                 {
                     r.mark.sprite = mark;
                     r.mark.enabled = mark;
+                    ColorGrade.KeepAsAuthored(r.mark);   // the provider's own mark: its brand fixes its colours
                 }
             }
             if (signOutButton) signOutButton.onClick.AddListener(ConfirmSignOut);
@@ -169,18 +181,24 @@ namespace CosmicShore.UI
 
             bool anyLinked = false;
             float y = rowsTop;
-            foreach (var r in rows)
+            foreach (var r in _rows ?? rows)
             {
                 if (!r.root) continue;
                 bool linked = _signIn != null && _signIn.IsLinked(r.provider);
                 anyLinked |= linked;
-                bool shown = linked || (providers && providers.Shows(r.provider, _signIn));
+                bool password = r.provider == SignInProvider.UsernamePassword;
+                bool shown = linked || (password
+                    ? _signIn != null && _signIn.IsAvailable(r.provider)
+                    : providers && providers.Shows(r.provider, _signIn));
                 r.root.gameObject.SetActive(shown);
                 if (!shown) continue;
                 r.root.anchoredPosition = new Vector2(r.root.anchoredPosition.x, -y);
                 y += rowPitch;
                 bool available = _signIn != null && _signIn.IsAvailable(r.provider);
-                Set(r.line, linked ? LinkedLine(r.provider) : available ? notLinkedLine : notReadyLine);
+                Set(r.line, linked ? LinkedLine(r.provider)
+                    : !available ? notReadyLine
+                    : password ? PasswordSignInConfigSO.LoadOrDefault().NotSavedLine
+                    : notLinkedLine);
                 if (r.linkedMark) r.linkedMark.SetActive(linked);
                 if (r.linkButton)
                 {
@@ -216,6 +234,8 @@ namespace CosmicShore.UI
             if (_signIn == null || !_signIn.IsAvailable(provider))
             {
                 Set(row.line, notReadyLine);
+                var toast = TemplateText.Fill(notReadyToast, "provider", NameOf(provider));
+                if (!string.IsNullOrEmpty(toast)) ToastNotificationAPI.Show(toast, ToastKind.Refusal);
                 return;
             }
             _busy = true;
@@ -282,18 +302,95 @@ namespace CosmicShore.UI
         void ConfirmSignOut()
         {
             if (!prompt || _signIn == null || !_menu) return;
-            prompt.ShowConfirm(signOutTitle, signOutBody, signOutConfirm, () => _signIn.SignOutAsync(CancellationToken.None).Forget(), cancelLabel);
+            System.Action signOut = () => _signIn.SignOutAsync(CancellationToken.None).Forget();
+            var words = PasswordSignInConfigSO.LoadOrDefault();
+            if (!AnyLinked())
+            {
+                // A guest leaves the pilot behind for good (the temporary username sign-in lets them do it).
+                prompt.ShowConfirm(words.GuestSignOutTitle, words.GuestSignOutBody, words.GuestSignOutConfirm, signOut, cancelLabel);
+                return;
+            }
+            bool onlyPassword = true;
+            foreach (var r in _rows ?? rows)
+                if (r.provider != SignInProvider.UsernamePassword && _signIn.IsLinked(r.provider)) onlyPassword = false;
+            prompt.ShowConfirm(signOutTitle, onlyPassword ? words.SignOutBody : signOutBody, signOutConfirm, signOut, cancelLabel);
+        }
+
+        bool AnyLinked()
+        {
+            foreach (var r in _rows ?? rows)
+                if (_signIn.IsLinked(r.provider)) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Adds the TEMPORARY username and password row (PasswordSignInConfigSO), FIRST, as a copy of the first authored row: its
+        /// name, line, LINK button and Linked mark found by the authored child names, its mark hidden (no provider
+        /// logo). Returns <paramref name="authored"/> unchanged while the option is off or nothing can be copied.
+        /// </summary>
+        AccountRow[] WithPasswordRow(AccountRow[] authored)
+        {
+            var words = PasswordSignInConfigSO.LoadOrDefault();
+            if (!words.Enabled || authored == null || authored.Length == 0 || !authored[0].root) return authored;
+            var go = Instantiate(authored[0].root.gameObject, authored[0].root.parent, false);
+            go.name = "UsernamePassword";
+            var root = (RectTransform)go.transform;
+            var row = new AccountRow
+            {
+                provider = SignInProvider.UsernamePassword,
+                root = root,
+                mark = Child<Image>(root, "Mark"),
+                line = Child<TMP_Text>(root, "Line"),
+                linkButton = root.Find("Link") ? root.Find("Link").GetComponentInChildren<Button>(true) : null,
+                linkedMark = root.Find("Linked") ? root.Find("Linked").gameObject : null,
+            };
+            var name = Child<TMP_Text>(root, "Name");
+            if (name) name.text = words.ProviderName;
+            if (row.linkButton)
+            {
+                row.linkButton.onClick.RemoveAllListeners();
+                // Its button saves this pilot to a username: the config's Save word, not the providers' LINK (Rev 159).
+                var caption = row.linkButton.GetComponentInChildren<TMP_Text>(true);
+                if (caption) caption.text = words.SaveLabel;
+            }
+            // The one way to keep a guest pilot while the providers are locked, so it is the first row (Rev 159).
+            var all = new AccountRow[authored.Length + 1];
+            all[0] = row;
+            authored.CopyTo(all, 1);
+            return all;
+        }
+
+        static T Child<T>(Transform root, string name) where T : Component
+        {
+            var t = root.Find(name);
+            return t && t.TryGetComponent(out T c) ? c : null;
         }
 
         void ConfirmDelete()
         {
             if (!prompt || _signIn == null || !_menu) return;
-            prompt.ShowConfirm(deleteTitle, deleteBody, deleteConfirm, () => _signIn.DeleteAccountAsync(CancellationToken.None).Forget(), cancelLabel);
+            prompt.ShowConfirm(deleteTitle, deleteBody, deleteConfirm, () => DeleteAsync().Forget(), cancelLabel);
+        }
+
+        /// <summary>On success the boot chain restarts the game as a new guest, so this view goes with the scene; it only
+        /// has something to say when the deletion did not complete. Not cancelled when Settings closes: a deletion that
+        /// has started should finish.</summary>
+        async UniTaskVoid DeleteAsync()
+        {
+            _busy = true;
+            Refresh();
+            var status = await _signIn.DeleteAccountAsync(CancellationToken.None);
+            await MainThreadDispatcher.SwitchToMainThreadAsync();
+            if (!this) return;
+            _busy = false;
+            Refresh();
+            if (status != AccountDeletionStatus.Deleted && prompt)
+                prompt.ShowConfirm(deleteFailedTitle, deleteFailedBody, string.Empty, null, closeLabel);
         }
 
         AccountRow Row(SignInProvider provider)
         {
-            foreach (var r in rows)
+            foreach (var r in _rows ?? rows)
                 if (r.provider == provider) return r;
             return default;
         }
@@ -303,6 +400,7 @@ namespace CosmicShore.UI
             SignInProvider.Steam => steamName,
             SignInProvider.Google => googleName,
             SignInProvider.Apple => appleName,
+            SignInProvider.UsernamePassword => PasswordSignInConfigSO.LoadOrDefault().ProviderName,
             _ => string.Empty,
         };
 

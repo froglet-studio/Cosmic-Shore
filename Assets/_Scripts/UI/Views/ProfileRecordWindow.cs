@@ -50,7 +50,8 @@ namespace CosmicShore.UI
 
         [Header("Data")]
         [SerializeField] SO_VesselList vessels;
-        [SerializeField] SO_CaptainList captains;
+        [Tooltip("Each painted pilot's close-up (Tools/Build/author_pilot_scene_assets.py), the favourite pilot's portrait.")]
+        [SerializeField] PilotSceneCatalogSO scenes;
         [Tooltip("What a by-vessel bar fills in (neutral: Docs/UI_COLOR_RULES.md, no element colours in the UI).")]
         [SerializeField] CosmicShore.UI.UIColorToken vesselBarTint = CosmicShore.UI.UIColorToken.ControlActive;
 
@@ -93,9 +94,8 @@ namespace CosmicShore.UI
         [SerializeField] string noVesselLine = "Fly any vessel and your favourite shows here.";
         [SerializeField] string noPilotName = "None picked";
         [SerializeField] string noPilotLine = "Pick the pilot you fly for.";
-        [Tooltip("Under the favourite pilot. {element} and {vessel}.")]
-        [SerializeField] string pilotLineTemplate = "The {element} {vessel}";
-        [SerializeField] string[] elementNames = { "Charge", "Mass", "Space", "Time" };
+        [Tooltip("Under the favourite pilot and on each picker tile. {callsign}, {species} (the two animals' blend) and {faction}.")]
+        [SerializeField] string pilotLineTemplate = "{callsign} - {faction}";
         [SerializeField] string noFlightText = "Your fly time per vessel appears after your first flight.";
         [Tooltip("The time column of a hull not flown yet.")]
         [SerializeField] string notFlownText = "Not flown yet";
@@ -111,7 +111,17 @@ namespace CosmicShore.UI
         PlayerDataService Profiles => PlayerDataService.Instance;
         GameObject _returnFocus;
 
-        public bool IsOpen => group && group.alpha > 0f;
+        /// <summary>True while the record is open, including while the Colour sets tab hides it (§126).</summary>
+        public bool IsOpen => _open;
+
+        /// <summary>Raised when the record opens (the Profile coming up) and when it closes (the Profile going).</summary>
+        public event System.Action Opened, Closed;
+
+        bool _open;
+        bool _hidden;
+
+        /// <summary>True while the favourite-pilot picker is up (it owns LB / RB then).</summary>
+        public bool IsPickerOpen => picker && picker.IsOpen;
 
         void Awake()
         {
@@ -143,6 +153,7 @@ namespace CosmicShore.UI
             Refresh();
             SetShown(true);
             if (events && changePilotButton) events.SetSelectedGameObject(changePilotButton.gameObject);
+            Opened?.Invoke();
         }
 
         public void Close()
@@ -151,6 +162,17 @@ namespace CosmicShore.UI
             SetShown(false);
             var events = EventSystem.current;
             if (events && _returnFocus) events.SetSelectedGameObject(_returnFocus);
+            Closed?.Invoke();
+        }
+
+        /// <summary>
+        /// Hides the open record without closing it: the Profile's Colour sets tab shows the cell where the record was
+        /// (Rev 54 A, §126). The record stays open (<see cref="IsOpen"/>), so leaving the Profile still closes it.
+        /// </summary>
+        public void SetHidden(bool hidden)
+        {
+            _hidden = hidden;
+            SetShown(_open);
         }
 
         /// <summary>Closes the favourite-pilot picker if it is open; true when it was (Back answers the picker first).</summary>
@@ -258,24 +280,21 @@ namespace CosmicShore.UI
         void RefreshPilot(string key)
         {
             var pilot = FindPilot(key);
-            if (!pilot)
+            if (pilot == null)
             {
                 Set(favouritePilotName, noPilotName);
                 Set(favouritePilotLine, noPilotLine);
                 SetSprite(favouritePilotPortrait, null);
                 return;
             }
-            Set(favouritePilotName, pilot.Name);
+            Set(favouritePilotName, pilot.DisplayName());
             Set(favouritePilotLine, PilotLine(pilot));
-            SetSprite(favouritePilotPortrait, pilot.Image);
+            SetSprite(favouritePilotPortrait, scenes && scenes.TryGetFor(pilot, out var entry) ? entry.closeUp : null);
         }
 
-        public string PilotLine(SO_Captain pilot)
-        {
-            int e = (int)pilot.PrimaryElement - 1;
-            string element = e >= 0 && e < elementNames.Length ? elementNames[e] : string.Empty;
-            return TemplateText.Fill(pilotLineTemplate, "element", element, "vessel", pilot.Vessel ? pilot.Vessel.Name : string.Empty);
-        }
+        public string PilotLine(PilotRecord pilot) =>
+            TemplateText.Fill(pilotLineTemplate, "callsign", pilot.CallsignWord(), "species", pilot.SpeciesBlend(),
+                "faction", pilot.FactionName ?? string.Empty);
 
         public string FlightTime(float seconds) => ProfileScreen.FormatFlightTime(seconds, hoursTemplate, minutesTemplate);
 
@@ -287,20 +306,18 @@ namespace CosmicShore.UI
             return null;
         }
 
-        SO_Captain FindPilot(string key)
-        {
-            if (string.IsNullOrEmpty(key) || captains == null || captains.CaptainList == null) return null;
-            foreach (var c in captains.CaptainList)
-                if (c && c.name == key) return c;
-            return null;
-        }
+        /// <summary>The crew's person the favourite names (a pilot id); null for none, or for a pick saved before the
+        /// picker listed the crew (an old captain asset name names nobody in it).</summary>
+        static PilotRecord FindPilot(string key) => PilotLoadoutStore.TryGetPilot(key, out var pilot) ? pilot : null;
 
         void SetShown(bool on)
         {
+            _open = on;
             if (!group) return;
-            group.alpha = on ? 1f : 0f;
-            group.interactable = on;
-            group.blocksRaycasts = on;
+            bool visible = on && !_hidden;
+            group.alpha = visible ? 1f : 0f;
+            group.interactable = visible;
+            group.blocksRaycasts = visible;
         }
 
         static void Set(TMP_Text t, string s)

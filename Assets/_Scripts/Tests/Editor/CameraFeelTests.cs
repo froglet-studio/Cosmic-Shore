@@ -46,7 +46,7 @@ namespace CosmicShore.Tests
         /// <summary>Fly the framed point for <paramref name="seconds"/> from <paramref name="start"/> at
         /// <paramref name="velocity"/>, accelerating at <paramref name="accel"/>; returns where it ended.</summary>
         Vector3 Fly(CameraFeel feel, float seconds, Vector3 start, Vector3 velocity, Vector3 accel,
-            float gForce = 1f, float drift = 0f)
+            float gForce = 1f, float drift = 0f, bool drifting = false)
         {
             Vector3 p = start, v = velocity;
             int frames = Mathf.RoundToInt(seconds / Dt);
@@ -54,7 +54,7 @@ namespace CosmicShore.Tests
             {
                 v += accel * Dt;
                 p += v * Dt;
-                feel.Step(_config, Dt, p, Quaternion.identity, Distance, gForce, 1f, drift);
+                feel.Step(_config, Dt, p, Quaternion.identity, Distance, gForce, 1f, drift, drifting: drifting);
             }
             return p;
         }
@@ -239,53 +239,87 @@ namespace CosmicShore.Tests
         // ---------------------------------------------------------------- drift
 
         [Test]
-        public void AFullDrift_SlidesTheHullOut_AndTheNeckLeans_ThenSettlesBack()
+        public void ADrift_NeverMovesTheHullOnScreen()
         {
+            // Garrett 2026-11-02: the game is truly 3D with no "up", so the hull's place in the frame is the pilot's
+            // reference for position, speed and orientation. A drift (course locked, nose swinging) rumbles, but
+            // never offsets the camera or leans it.
             var feel = new CameraFeel();
             Set("driftRumble", 0f);
             Vector3 cruise = new(0f, 0f, 2f * _config.DriftFullSpeed * Distance);   // well above drift speed
-            Vector3 p = Fly(feel, 3f, Vector3.zero, cruise, Vector3.zero, drift: 1f);
-            float slide = CameraFeel.SoftClamp(new Vector3(_config.DriftSlide, 0f, 0f), _config.MaxGOffset).x;
-            Assert.AreEqual(-slide, feel.LocalOffset.x, 1e-3f, "A full drift slides the hull off the centre by DriftSlide.");
-            Assert.AreEqual(_config.GRoll * slide / _config.MaxGOffset, feel.LocalAngles.z, 0.02f,
-                "The same G leans the camera like the pilot's neck.");
-            Fly(feel, 4f, p, cruise, Vector3.zero, drift: 0f);
-            Assert.Less(feel.LocalOffset.magnitude, 1e-3f);
-            Assert.Less(feel.LocalAngles.magnitude, 1e-2f);
+            Vector3 p = Fly(feel, 0.5f, Vector3.zero, cruise, Vector3.zero);
+            p = Fly(feel, 3f, p, cruise, Vector3.zero, drift: 1f);
+            Assert.Less(feel.LocalOffset.magnitude, 1e-4f, "A full drift must not displace the hull on screen.");
+            Assert.Less(feel.LocalAngles.magnitude, 1e-3f, "A full drift must not lean the camera.");
+            Fly(feel, 1f, p, cruise, Vector3.zero, drift: -1f);
+            Assert.Less(feel.LocalOffset.magnitude, 1e-4f, "Nor a drift to the other side.");
         }
 
         [Test]
-        public void ADrift_BuildsWithAnAcceleratingStart_AndSwingsALittlePast()
+        public void ADrift_StillRumbles()
         {
-            // Not an ease along a straight line: the slide starts still, gathers speed, overshoots and settles,
-            // the way a head is thrown and caught.
             var feel = new CameraFeel();
+            Set("driftRumble", 1f);
             Vector3 cruise = new(0f, 0f, 2f * _config.DriftFullSpeed * Distance);
             Vector3 p = Fly(feel, 0.5f, Vector3.zero, cruise, Vector3.zero);
-            float previous = 0f, previousStep = 0f, deepest = 0f;
-            bool accelerated = false;
-            for (int i = 0; i < 180; i++)
+            float most = 0f;
+            for (int i = 0; i < 120; i++)
             {
                 p += cruise * Dt;
                 feel.Step(_config, Dt, p, Quaternion.identity, Distance, 1f, 1f, 1f);
-                float x = -feel.LocalOffset.x;
-                if (i > 0 && i < 4 && x - previous > previousStep + 1e-7f) accelerated = true;
-                previousStep = x - previous;
-                previous = x;
-                deepest = Mathf.Max(deepest, x);
+                most = Mathf.Max(most, feel.LocalAngles.magnitude);
+                Assert.Less(feel.LocalOffset.magnitude, 1e-4f, "The rumble wobbles the view; it never moves the hull.");
             }
-            Assert.IsTrue(accelerated, "The slide must gather speed over its first frames, not start at full speed.");
-            Assert.Greater(deepest, previous * 1.01f, "With damping below 1 it swings a little past and settles back.");
+            Assert.Greater(most, 0.05f * _config.RumbleAngle, "A drift is still felt as a rumble.");
+        }
+
+        /// <summary>Where the hull settles on screen under a steady sideways push (a drift's grip turning momentum
+        /// onto the nose), drifting or not.</summary>
+        float SidewaysShift(bool drifting)
+        {
+            var feel = new CameraFeel();
+            Vector3 cruise = new(0f, 0f, 100f);
+            Vector3 push = new(0.2f * _config.FullLagAcceleration * Distance, 0f, 0f);   // well inside the soft clamp
+            Vector3 p = Fly(feel, 0.5f, Vector3.zero, cruise, Vector3.zero, drifting: drifting);
+            Fly(feel, 3f, p, cruise, push, drifting: drifting);
+            return Mathf.Abs(feel.LocalOffset.x);
         }
 
         [Test]
-        public void ADriftAtACrawl_SlidesLess()
+        public void ADriftsGrip_ShiftsTheHullATenthOfWhatItWas()
         {
-            var slow = new CameraFeel();
-            var fast = new CameraFeel();
-            Fly(slow, 3f, Vector3.zero, new Vector3(0f, 0f, 0.3f * _config.DriftFullSpeed * Distance), Vector3.zero, drift: 1f);
-            Fly(fast, 3f, Vector3.zero, new Vector3(0f, 0f, 2f * _config.DriftFullSpeed * Distance), Vector3.zero, drift: 1f);
-            Assert.Less(Mathf.Abs(slow.LocalOffset.x), 0.5f * Mathf.Abs(fast.LocalOffset.x));
+            // Garrett 2026-12-01: the Squirrel still shifted on screen through a drift and sprang back on release.
+            // The grip turning momentum onto the nose is a steady sideways push; a drift keeps DriftGShare of its G.
+            Assert.AreEqual(0.1f, _config.DriftGShare, 1e-6f);
+            float full = SidewaysShift(false), drift = SidewaysShift(true);
+            Assert.Greater(full, 1e-3f, "Without a drift, the same push moves the hull (the G lag of a turn).");
+            Assert.AreEqual(0.1f, drift / full, 0.01f, "A drift moves the hull a tenth as far.");
+        }
+
+        [Test]
+        public void ADriftsEnd_SnapOntoTheNose_IsHeldToo()
+        {
+            // At a drift's end the momentum snaps back onto the nose in a frame or two. The hold lets go slowly
+            // enough that this snap is held as well, so the hull does not lurch on release.
+            float Peak(bool driftFirst)
+            {
+                var feel = new CameraFeel();
+                Vector3 v = new(0f, 0f, 100f);
+                Vector3 p = Fly(feel, 1f, Vector3.zero, v, Vector3.zero, drifting: driftFirst);
+                v += new Vector3(30f, 0f, 0f);   // the snap, on the first frame out of the drift
+                float most = 0f;
+                for (int i = 0; i < 90; i++)
+                {
+                    p += v * Dt;
+                    feel.Step(_config, Dt, p, Quaternion.identity, Distance, 1f, 1f, 0f);
+                    most = Mathf.Max(most, Mathf.Abs(feel.LocalOffset.x));
+                }
+                return most;
+            }
+
+            float plain = Peak(false), released = Peak(true);
+            Assert.Greater(plain, 1e-3f);
+            Assert.Less(released, 0.35f * plain, "The snap out of a drift is held near the drift's own share.");
         }
 
         [Test]

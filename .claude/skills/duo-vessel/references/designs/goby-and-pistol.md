@@ -7,15 +7,17 @@
 >
 > - "it should not have the squirrels abilities or be anything like the squirrel. it should be a goby with its own kit
 >   that represents a goby and synergizes with the pistol and its kit" **[stated]**
-> - "The goby should dart and perch similar to the way the shrike shoots itself" **[stated]**. **[read]:** the Goby is
->   CRUISES between perches, as the Shrike does between docks (2026-10-23; it was always pinned until then, which left it
->   "barely cruising around at all"): a person on the hull's own two-thumb flight, the seat's AI at `aiCruiseSpeed` 100.
->   Hold Dart to charge the distance (`dartMinRange` 140 -> `dartRange` 600 over 0.8 s), let go, and it flies there in
+> - "The goby should dart and perch similar to the way the shrike shoots itself" **[stated]**. **[read]:** the Goby
+>   NEVER FLIES (Garrett, 2026-11-24: "I want the goby's only movement to be stretches of different length between
+>   perches. it should never fly. only shoot itself from perch to perch. it can charge up its distance so it can still go
+>   short distances. it should have two thumb controls so it can orient the shrimp's plane." **[stated]**). It cruised
+>   between perches from 2026-10-23 to 2026-11-24; now it is pinned always and turns where it sits on the two thumbs,
+>   which sets the Pistol's plane at the next launch. Hold Dart to charge the distance (`dartMinRange` 140 -> `dartRange` 600 over 0.8 s), let go, and it flies there in
 >   `dartSeconds` 1 (the Shrike's distance / 1 s), stopping on the first block on its line. The dart's end is a PERCH
 >   (the end of the Pistol's next island) once it is `islandMinLength` 900 from the last perch, while fewer than
 >   `islandQueue` 3 islands wait ahead of the Pistol; a longer gap is laid as islands of at most `islandMaxLength` 1800.
->   Otherwise the dart is a dash and it cruises on. Perched, it is pinned and aims for `perchSeconds` 1.5 (longer while a
->   dart charges), then lifts off (`GobyIslands`).
+>   Otherwise the landing still holds the Goby still (it lays no island). Perched, it aims for `perchSeconds` 1.5 (longer
+>   while a dart charges) (`GobyIslands`).
 > - "the goby may shoot into open space and make its own perch" **[stated]**. **[read]:** a dart that reaches nothing
 >   lays a small pad of its own blocks under the Goby there.
 > - "the slope from one perch to another should be a fun downhill for the shrimp" **[stated]**. **[read]:** each dart
@@ -46,6 +48,65 @@
 >   **[stated]** (jump 9 s -> 3 s).
 >   **[open] since 2026-10-22:** the aimed jump is off ("launching intentionally was wierd"), so Time's base card has
 >   nothing to drive until Garrett names what Time does on the Pistol (or turns `aimedJump` back on).
+> - "when the goby's trail is destroyed the shrimp should have to clear the destroyed section. if they fall they should
+>   not hit phantom prisms. they should fall into a fun animation that brings them back to a den, but without the mass
+>   creation." **[stated]** (2026-10-28). **[read]:** a destroyed ground block is a HOLE in the Pistol's ground
+>   (`PistolGround`; a stolen block still stands, a restored one is ground again): the ride rolls off its edge, flies
+>   over it if high and fast enough, and lands only on ground; sunk `pEdgeGrace` 1.2 u under the line it has fallen in and
+>   lands on nothing after (no phantom ground). The AI floats or dives to land on ground when it can. (The fall's first
+>   answer, a vortex ring carrying it back to the den it set off from, was replaced the next day: below.)
+> - "there is an unfun state where the best paths are no longer crossable. so lets have falling still restore the path up
+>   to what wasn't touched if the trail was still there, but once crossing where the trail should be they teleport to the
+>   next section of undestroyed trail, leaving the rest of the gap and loosing all energy. this way they can keep going and
+>   they restore some trail to try again on the next pass. this also still rewards them for how far they make it before
+>   failing without taking the thrill out of succeeding." **[stated]** (2026-10-29). **[read]:** the moment it falls in
+>   (`Events.FellIn`), the gap's blocks it touched, from the gap's start through the one it fell into, are restored
+>   (`PistolGround.AfterGap`; at least one a fall, so no pass is wasted), its energy is lost, and it comes out of a
+>   vortex-ring portal (`fallPopSeconds` 0.5, spinning upright) a quarter block into the next standing ground beyond the
+>   gap, riding on at the speed it had; a gap that runs to the perch sets it at the perch, where it arrives with no energy
+>   and builds nothing. A jump over gap blocks also restores them as it passes (the skip reward). Measured headless on the
+>   shipped ride: the AI clears a 300 u gap in 3-9 passes and a 500 u gap in 5-9; a rider sloppy 30 % of the time, every
+>   gap up to 150 u in 3-20 passes, and every pass shrinks it. The AI's "leave the island it fell on" is retired: it
+>   keeps going.
+> - "every time prisms are not ridden because the pistol is off trail then grow those prisms. if they are max size (which
+>   should only grow out of plane.) then shield them. if they are destroyed, restore them. this reward the player for
+>   making big jumps. the more prisms are skipped the more energy the pistol should collect. the amount the pistol builds
+>   when reaching the den is based on energy collected. energy is lost when falling through a hole. that is why it doesn't
+>   build, because it has no energy. the energy should be shown on its mass icon. crystals are also attracted to the plane
+>   so pistol can collect them. when choosing paths in the den, the pistol should see the plane it should show one side of
+>   the trail when traveling one way and pass on the other side when traveling the other direction. the two different
+>   half planes available should signal their mass separately in a more 3d effect that obeys the no flat hypersea rule."
+>   **[stated]** (2026-10-29). **[read]:** a block is SKIPPED when the Pistol flies over it (in the air at least `pMinAir`,
+>   above the ground's line, not fallen in: `Events.Flew`). Each skipped block grows ACROSS the trail only (its x, out of
+>   the plane; `skipGrowStep` 0.8 u to `skipGrowMax` 8 u); one already that wide is shielded; a destroyed one is restored
+>   (so a jump over a hole heals it). Energy: the nth block of a flight gives 1 + 0.2 n (`energyFlightBonus`), up to
+>   `energyMax` 640; a den takes one prism per 8 energy (`energyPerDenPrism`, x Mass) and keeps the rest; a fall zeroes it;
+>   a teleport keeps it. Measured headless on the shipped ride: the Tiny Wings rider (the AI) flies over ~65 % of an
+>   island's blocks and builds ~23 prisms on 900 u and ~48 on 1800 u (the old distance rule's 22 / 45), a sloppy rider 4-7,
+>   one that never flies none. The Mass card's new gauge is the energy (Pistol seat; empty flying the Goby). Crystals beside
+>   the plane drift in within the undertow's reach (`crystalPullSpeed` 30) and the Pistol takes one it touches, as the
+>   Jacks' net does, on the hull's machine only. The HALF PLANE: riding an island ahead the Pistol plays the side its frame
+>   calls +z (the far side from its camera), riding it back the other side, and the path map scores and draws each half on
+>   its own: a lit, terraced wing of faceted blocks standing out of the trail on its side, wider and in more tiers (1-4)
+>   and bluer -> limer as it holds more; the picked half white; the map opens tilted `mapStartTilt` 35 deg so the two
+>   halves part on screen; a tap on a wing picks that half. **[open]:** whether a block at full width that is already
+>   shielded should go further (super-shield).
+> - "i don't see prisms growing as I jump them. there should be some good juice associated with growing, restoring, and
+>   shielding prisms. the trail should also be designed to support shielding. when i rode a shielded trail it had awkward
+>   crossing spikes on my slopes. the mass calculation should be about how much unshielded mass of opposing domains is
+>   available to be destroyed by vortex rings. the vortex rings are free to affect whatever they will ... the otherside is
+>   just hard to reach so i figured that it shouldn't be included in the mass used to decide which trail to ride."
+>   **[stated]** (2026-10-29). **[read]:** the growth was happening but is out of the plane, square to the side camera, so
+>   it cannot be seen from the Pistol's seat: every reward now has JUICE for the Pistol's camera (a lit flash shrinking
+>   onto the block and `juiceShards` 6 lit faceted shards in the plane: grown lime, shielded cyan, restored white, the
+>   restored one's shards flying IN) and its own empty FMOD slot (`growEvent`, `shieldEvent`, `restoreEvent`, and
+>   `fallThroughEvent` for the portal), one of a kind per `juiceSoundSpacing` 0.07 s. The crossing spikes were the
+>   shields: a shield is the block's circumscribing octahedron at 3x its half-extents, so the 5.5 u blocks on a 6 u gap
+>   reached 8.25 u each way and crossed their neighbours; a block is now `trailBlockGap` / 3 x `trailShieldFill` 0.9 long
+>   (1.8 u; `trailBlockSection` 1.4 x 0.5), so a shielded trail is a chain of diamonds tip to tip (the unshielded trail
+>   reads as beads). The path score is the summed VOLUME of unshielded, non-super-shielded prisms of other domains on the
+>   half (the Goby AI routes by the same rule); the undertow is back to pulling from both sides (only the score is by
+>   side; the rings were never limited).
 > - The primer, heat and flares are RETIRED (they were the Goby's old kit). Charge has no level-5 upgrade yet **[open]**.
 > - Controls: Goby Dart = pad RT / X, key Q, phone Dart button (hold, let go); Lock = pad LT / Y, key F, phone Lock.
 >   Pistol (since 2026-10-24, on the fleet's four labelled face buttons so each card's chip names its control from the
@@ -100,7 +161,7 @@
 >   Squirrel effects are stripped through the Goby's own containers; it still collects crystals), and an AI-flown Goby
 >   that the seat does not run on (backfill, other machines) flies the platform AIPilot without the kit. Team tasks.
 
-## The ability matrix: both seats, every platform (2026-10-25)
+## The ability matrix: both seats, every platform (2026-10-25; brought up to date 2026-10-29)
 
 Garrett, 2026-10-25: "ability matrix should now include controls like that. table with all three platforms. please give
 me an ability matrix for both seats." Columns run in the 2D characters' control priority: **mobile, gamepad,
@@ -116,23 +177,24 @@ table in step with `GobyPistolDuo` (`HumanPistol`, `Choose`), the hull's binding
 | Mass | **Perches** (the Pistol's dens) | Passive: a dart's end becomes a perch once it is 900 u from the last one; the Pistol builds its den there. The card counts them and flashes on each. | (Fortress, on the Pistol's dens) | passive | passive | passive |
 | Space | **Undertow** (the Pistol's) | Passive: mass beside the Pistol's plane is pulled into it; the card's gauge is the reach (40 -> 200 u with Space). | (Deep Undertow) | passive | passive | passive |
 | Time | **Dart** | Hold to charge the distance (140 -> 600 u over 0.8 s), let go to dart; it stops on the first block on its line. The gauge is the charge, the veil the cooldown. | **Phase Dart**: darts pass through prisms | Dart button: hold, let go | X or RT: hold, let go | Q: hold, let go |
-| (flight) | the hull's own flight | Cruises; perched, it is pinned and aims. | | two thumbs | both sticks | the desktop flight scheme |
+| (turn) | the hull's own two-thumb turn | Never flies: pinned on every landing, the thumbs turn it (and the Pistol's plane). | | two thumbs | both sticks | the desktop flight scheme |
 
 **The Pistol seat** (the 2D sidescroller that rides the islands, Tiny Wings style):
 
 | Card | Ability | What it does, and how its element scales it | Level 5 | Mobile | Gamepad | Mouse / keyboard |
 |---|---|---|---|---|---|---|
 | Charge | **Snap** -> **Vortex Sting** | Fires a vortex ring (the toroidal lens) that gathers prisms round its core; with the Goby's lock on screen it homes, and a rival hull it passes through loses petals from each element (1 -> 3 with Charge). The veil is its cooldown. | none yet **[open]** | Snap button | X | Q (or E) |
-| Mass | **Dens**, and **Back** | At each perch it rests and builds a den: one prism per 40 u ridden since the last den, x1 -> x2.5 with Mass, at most 80. Teleporting grows none. The card counts the den prisms; Back, pressed while riding, turns the next perch's pick round. | **Fortress**: danger and super-shielded prisms too | Back button | Y (or LB) | F (or the B key) |
-| Space | **Ghost** (and the Undertow, passive) | Ghost: a moment of passing through prisms, then a cooldown (the veil). The Undertow pulls mass beside the plane into it, 40 -> 200 u with Space; the card's gauge is that reach. | **Deep Undertow**: shielded prisms pulled too | Ghost button | B | T (or G) |
+| Mass | **Dens** (from **energy**), and **Back** | At each perch it rests and builds a den from its ENERGY: one prism per 8 energy, x1 -> x2.5 with Mass, at most 80; what the den cannot take is kept. Energy comes from the trail blocks it flies over instead of riding (the nth block of a flight gives 1 + 0.2 n, so big jumps pay); a fall into a gap loses it all; teleporting keeps it and grows nothing. The card counts the den prisms and its gauge is the energy; Back, pressed while riding, turns the next perch's pick round. | **Fortress**: danger and super-shielded prisms too | Back button | Y (or LB) | F (or the B key) |
+| Space | **Ghost** (and the Undertow, passive) | Ghost: a moment of passing through prisms, then a cooldown (the veil). The Undertow pulls mass beside the plane into it, either side, 40 -> 200 u with Space, and crystals too, which the Pistol collects on touch; the card's gauge is that reach. (Only the path map's score is by side.) | **Deep Undertow**: shielded prisms pulled too | Ghost button | B | T (or G) |
 | Time | **the dive** (and the aimed jump, off) | Hold to press into the hill; let go on an upslope and it throws the Pistol. The gauge is its speed. With `aimedJump` on, a dragged jump whose cooldown Time shortens (9 -> 3 s); off since 2026-10-22, so Time's card on the Pistol is **[open]**. | (Phase Dart is the Goby's) | finger held on the view (aimed jump: drag) | A or LT (aimed jump: RT + right stick) | Space, S, down, or mouse held (aimed jump: J) |
+| (the ride) | **Jumps reward the trail**; **gaps** | Passive, no card of its own (it feeds Mass's energy). Every block a flight passes over is rewarded when the flight comes down, as a ripple back from the landing (160 u/s): grown across the trail (out of the plane, 0.8 u a jump to 8 u), shielded once full, or brought back if destroyed (a NEW block laid in its slot: `Prism.Restore` refuses devastated prisms and leaves the ones it restores unable to grow); each with juice for the Pistol's camera, a lit flash and shards, the pair's domain colour for grow and restore (restore's fly in), lime for shield, and its own (empty) FMOD slot. A destroyed block is a gap: sink 1.2 u into one and the blocks you touched come back, your energy is gone, and you come out of a vortex-ring portal on the trail beyond it, at your speed. Trail blocks are spaced 3x their length so a shielded trail is a chain of diamonds. | | (the dive) | (the dive) | (the dive) |
 
 **The path map** (the Pistol seat, at a perch after its rest; picking another den teleports there):
 
 | Move | Mobile | Gamepad | Mouse / keyboard |
 |---|---|---|---|
 | Spin the map | drag | right stick | drag, or Q / E |
-| Pick a path (from the den at the nearer end) | tap its glowing bar | left stick (the next path that way on screen) | click its bar, or A / D |
+| Pick a path: an island ridden one way plays one side of the trail (one half plane), the other way the other side; each half's terraced wing is sized and coloured by the UNSHIELDED rival mass on its side (what a vortex ring can destroy) | tap the half's wing (or the trail, from the den at the nearer end) | left stick (the next path that way on screen) | click its wing, or A / D |
 | Ride it (or teleport, then ride) | tap the picked path again | A or LT | Space (or S, down), or click the picked path |
 | Turn it round at its den | tap the den's other path (or the Back button) | Y | F |
 | Ride on without stopping | keep the finger down, still | keep A or LT held | keep Space held |
@@ -146,6 +208,7 @@ Since 2026-10-25 `/vessel` §4.ac3 (LOCKED, Garrett) says a vessel draws no cont
 | Move | Mobile | Gamepad | Mouse / keyboard |
 |---|---|---|---|
 | Swap seats | two-finger swipe, or double tap the small view | D-pad left / right | left / right arrows |
+| Pistol / Goby by turning the phone | hold the phone upright: the Pistol's view; back to landscape: the Goby (Shombith, 2026-11-08; `IUprightSeat`, `CrewOrientation`) | - | - |
 
 **Status (2026-10-18):** in the game as a prototype, not yet flown in the editor. The Goby is vessel class 18 (card
 "Goby and Pistol"), flyable from the Toybox's Vessel Changer, built from the shared crew pieces (SKILL.md "One notion
@@ -914,3 +977,12 @@ the line it settled.
   to 64 sampled opposing prisms, the one whose island passes the most within the Pistol's reach, its end inside the home
   radius; Easy and Medium misread the counts (up to +-50 % / +-22 %, rolled per island). It chases a rival only when no
   opposing prism is in reach. **[proposed]** the corridor (the undertow's reach, or `pathScoreBand` when wider).
+- 2026-11-07, Garrett: "we need all of the times games to have fun and interesting intensity levels and be distinct and
+  fun games that suit that vessel ... if it is a problem with the vessel ... propose fixes to the vessel". The Goby's Time
+  card is **Perch Run** (`GameModes.PerchRun = 81`, `Controller/Arcade/PERCH_RUN.md`): a dart costs one second whatever its
+  length, so the race is how few darts a course takes; hairpins test the dart's length, coral blockers its line, doubles
+  both. Two Goby changes came with it: **the reach ring** (a lit ring where a charging dart will stop: the charged length,
+  or the first block on the line; `TryDartReach`), because the gauge says how much but not where, and the length is the
+  Goby's whole skill; and **a race coach for the AI** (`IGobyRaceCoach`, `RaceCoach`), which with a coach set fires the
+  same dart the button fires at the coach's line and length. Null coach: the shipped AI. **[proposed]** the reach ring's
+  size (6 u) and colour (pale blue-white, lit), and that it shows only to the person flying the Goby.

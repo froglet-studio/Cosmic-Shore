@@ -45,6 +45,19 @@ namespace CosmicShore.Gameplay
         void SeedLocalPlayer(bool clearFirst = true);
 
         /// <summary>
+        /// B57: seed the roster right after joining someone else's party session. The local player, then
+        /// every member the join's own snapshot of <paramref name="session"/> holds (no read), so the
+        /// joiner's party tree is whole at once and not on the next safety poll: the session raises no
+        /// PlayerJoined for the players who were there before us.
+        /// </summary>
+        /// <param name="clicked">The pilot we joined through (the inviter, or the row pressed).</param>
+        /// <returns>
+        /// False when the snapshot did not hold <paramref name="clicked"/> (it is short): that pilot is
+        /// then seeded by hand and the caller brings the next server read forward.
+        /// </returns>
+        bool SeedFromJoinedSession(ISession session, PartyPlayerData clicked);
+
+        /// <summary>
         /// Diffs <paramref name="session"/>.Players against the current
         /// <see cref="HostConnectionDataSO.PartyMembers"/> list:
         /// <list type="bullet">
@@ -60,7 +73,17 @@ namespace CosmicShore.Gameplay
         /// <param name="localPlayerId">
         /// The local player's UGS ID.  Excluded from the diff - always retained.
         /// </param>
-        IReadOnlyList<string> SyncFromSession(ISession session, string localPlayerId);
+        /// <param name="departed">
+        /// Players the session's push said left (<see cref="IPartySessionService.TakeDepartures"/>):
+        /// removed at once when absent. Null for none.
+        /// </param>
+        /// <param name="serverRead">
+        /// True when <paramref name="session"/>'s Players came from a GET this tick. Any other absence
+        /// needs <see cref="AbsenceStrikes.ReadsBeforeRemoval"/> consecutive server reads before the
+        /// member is removed (Block 5 step 7); a re-read of the SDK's copy adds no strike.
+        /// </param>
+        IReadOnlyList<string> SyncFromSession(ISession session, string localPlayerId,
+            ISet<string> departed = null, bool serverRead = true);
 
         /// <summary>
         /// Silently clears <see cref="HostConnectionDataSO.PartyMembers"/> with no

@@ -74,8 +74,9 @@ MODES = [
     ("Salvo", "Salvo", "MinigameSalvo", "Sparrow",
      "Tear the wreckage apart",
      "PrismsDestroyed",
-     "Dog Fight's Boneyard referenced outright - the cell is per-arena, not per-mode, so the "
-     "four intensities are Dog Fight's four. Prisms destroyed fires solo, so the objective "
+     "The Boneyard's arena script on Salvo's own four yards (Stockpile, Yard, Lattice, Pickings: "
+     "author_salvo_assets.py SALVO_YARDS), so the preview shows the yard the rung flies. "
+     "Prisms destroyed fires solo, so the objective "
      "COUNTS: the guns and the skyburst both pay here, and every hostile prism refills the "
      "missile bay. No nucleus, so SpawnRingRadiusFloor carries the whole standoff."),
     ("Switchback", "Switchback", "MinigameSwitchback", "Dolphin",
@@ -128,7 +129,8 @@ MODES = [
      "SwitchesThreaded",
      "Headlong's solver cut to the Manta's full-boost circle: the FLIGHT phase stands that "
      "circuit (same RaceCourseSource, card-art seed), laps it, and starts the pilot behind gate "
-     "1. It teaches the Soar/Yastri trigger trade. One cell serves every intensity."),
+     "1. It teaches Soar, the Time ability, alone - both triggers buried, eased together for a "
+     "corner (REDLINE.md section 1). One cell serves every intensity."),
 ]
 
 def course_structure(scene_name: str) -> str:

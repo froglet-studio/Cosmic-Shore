@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad20952585fac3e8c1cc8a82e63f65a2, type: 3}
+  m_Name: RiposteSettings
+  m_EditorClassIdentifier:
+  progressSampleSeconds: 0.5
+  crystalsPerClearing: 3
+  clearingFill: 0.5
+  crystalRegrowSeconds: 8
+  crystalSeed: 97
+  aiRetargetSeconds:
+  - 1.2
+  - 0.9
+  - 0.6
+  - 0.4
+  aiHuntRange:
+  - 600
+  - 800
+  - 1000
+  - 1400
+  aiLeadSeconds:
+  - 0
+  - 0.15
+  - 0.3
+  - 0.45
+  aiMissRadius:
+  - 24
+  - 14
+  - 6
+  - 0
+  aiRefuelWhenSilencedChance:
+  - 0
+  - 0.5
+  - 1
+  - 1
+  aiSilencedPreyFocus:
+  - 1
+  - 1
+  - 1.5
+  - 2
+  aiOvershoot: 120
+  aiHumanFocus: 2
+  duelThrottleFloor:
+  - 0.7
+  - 0.85
+  - 1
+  - 1
+  duelReapBelowFuel:
+  - 0
+  - 0.03
+  - 0.06
+  - 0.1
+  duelReapUntilFuel:
+  - 0
+  - 0.08
+  - 0.15
+  - 0.25
+  duelChargeOvershoot:
+  - 150
+  - 250
+  - 350
+  - 450
+  duelExtendDistance:
+  - 120
+  - 220
+  - 320
+  - 420
+  duelLaneUse:
+  - 0.25
+  - 0.5
+  - 0.85
+  - 1
+  duelPassRadius: 240
+  duelPhaseSeconds: 6
+  duelReapSpreadDegrees: 35
+  duelArriveRadius: 90
+  duelLineUpRadius: 40
+  duelMouthConeDegrees: 60
+  duelLaneBreakDistance: 320
+  duelRailDryGain: 0.02

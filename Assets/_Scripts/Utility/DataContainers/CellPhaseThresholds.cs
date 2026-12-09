@@ -97,6 +97,28 @@ namespace CosmicShore.Utility
             if (t.FrenzyExitVolume <= 0f) t.FrenzyExitVolume = t.FrenzyExit * NominalPrismVolume;
             return t;
         }
+
+        /// <summary>
+        /// Returns this table with every boundary raised by <paramref name="volume"/> (the volume fields) and
+        /// <paramref name="prisms"/> (the count backstop): the ladder of a cell whose environment laid that much more
+        /// than its config was measured on (<c>ICellPhaseBaseline</c>). Volume fields are derived first, so a legacy
+        /// count-only table is raised on its derived scale.
+        /// </summary>
+        public CellPhaseThresholds Raised(float volume, int prisms)
+        {
+            var t = WithDerivedVolumeScale();
+            volume = Mathf.Max(0f, volume);
+            prisms = Mathf.Max(0, prisms);
+            t.RestlessEnterVolume += volume;
+            t.RestlessExitVolume += volume;
+            t.FrenzyEnterVolume += volume;
+            t.FrenzyExitVolume += volume;
+            t.RestlessEnter += prisms;
+            t.RestlessExit += prisms;
+            t.FrenzyEnter += prisms;
+            t.FrenzyExit += prisms;
+            return t;
+        }
     }
 
     public static class CellPhaseRules
@@ -120,17 +142,28 @@ namespace CosmicShore.Utility
         /// backstop then forces Frenzy - with its own hysteresis on the count exit -
         /// when sheer prism count is a perf hazard even at low volume.
         /// </summary>
-        public static CellPhase Compute(float volume, int count, CellPhase current, in CellPhaseThresholds thresholds)
+        public static CellPhase Compute(float volume, int count, CellPhase current, in CellPhaseThresholds thresholds) =>
+            Compute(volume, volume, count, current, in thresholds);
+
+        /// <summary>
+        /// The same ladder with a separate measure for the Frenzy rung: <paramref name="volume"/> (the whole cell)
+        /// decides Restless, <paramref name="frenzyVolume"/> decides Frenzy - entering at FrenzyEnterVolume and leaving
+        /// below FrenzyExitVolume, so the buffer is the same one. A mode under <c>CellFrenzyMeasure.LargestDomain</c>
+        /// passes its largest single domain's volume (<c>Cell.LargestDomainVolume</c>); passing the whole cell's
+        /// volume twice is the platform rule exactly.
+        /// </summary>
+        public static CellPhase Compute(float volume, float frenzyVolume, int count, CellPhase current,
+            in CellPhaseThresholds thresholds)
         {
             int idx = IndexOf(current);
             if (idx < 0) idx = 0;
 
             while (idx + 1 < Order.Length &&
-                   volume >= thresholds.GetEnterVolume(Order[idx + 1]))
+                   MeasureFor(Order[idx + 1], volume, frenzyVolume) >= thresholds.GetEnterVolume(Order[idx + 1]))
                 idx++;
 
             while (idx > 0 &&
-                   volume < thresholds.GetExitVolume(Order[idx]))
+                   MeasureFor(Order[idx], volume, frenzyVolume) < thresholds.GetExitVolume(Order[idx]))
                 idx--;
 
             var phase = Order[idx];
@@ -145,6 +178,9 @@ namespace CosmicShore.Utility
 
             return phase;
         }
+
+        static float MeasureFor(CellPhase rung, float volume, float frenzyVolume) =>
+            rung == CellPhase.Frenzy ? frenzyVolume : volume;
 
         static int IndexOf(CellPhase phase)
         {

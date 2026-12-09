@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
@@ -33,6 +34,12 @@ namespace CosmicShore.Core
         [Header("Words (empty shows nothing)")]
         [Tooltip("Under the pilot-name field when the name could not be set. {error} is the reason.")]
         [SerializeField] string usernameFailedLine = "Failed to set username: {error}";
+        [Tooltip("The status line while the player is being signed in.")]
+        [SerializeField] string signingInLine = "Signing in…";
+        [Tooltip("The status line when there is no connection and the game starts offline.")]
+        [SerializeField] string offlineLine = "No connection. Starting offline…";
+        [Tooltip("The status line while the signed-in player's profile loads.")]
+        [SerializeField] string loadingProfileLine = "Loading profile…";
 
         [Header("Panels")]
         [SerializeField] private GameObject authPanel;
@@ -57,7 +64,7 @@ namespace CosmicShore.Core
         [SerializeField] private TMP_Text usernameStatusText;
 
         [Header("Timeouts")]
-        [SerializeField, Tooltip("Seconds to wait for cached auth before showing UI.")]
+        [SerializeField, Tooltip("Seconds before the boot notes that a saved session is still signing in. The sign-in window waits for that attempt either way (bounded by the safety timeout), so a signed-in player never sees it.")]
         private float cachedAuthTimeout = 3f;
 
         [SerializeField, Tooltip("Seconds to wait for PlayerDataService init after auth.")]
@@ -174,7 +181,7 @@ namespace CosmicShore.Core
                 return;
             }
 
-            ShowLoading(IsOffline ? "No connection. Starting offline…" : "Signing in…");
+            ShowLoading(IsOffline ? offlineLine : signingInLine, BootStep.SigningIn);
 
             try
             {
@@ -241,8 +248,9 @@ namespace CosmicShore.Core
             try
             {
                 // Destroy() without Finish() would never raise the event; poll the instance
-                // as the backstop so the wait cannot outlive the overlay.
-                while (!done.Task.Status.IsCompleted() && PrivacyConsentOverlay.Current == overlay)
+                // as the backstop so the wait cannot outlive the overlay. The overlay's own null test
+                // matters: once destroyed, Current is null and Unity calls null equal to a destroyed overlay.
+                while (!done.Task.Status.IsCompleted() && overlay != null && PrivacyConsentOverlay.Current == overlay)
                     await UniTask.Yield(PlayerLoopTiming.Update, ct);
             }
             finally
@@ -251,7 +259,7 @@ namespace CosmicShore.Core
             }
 
             CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] Privacy flow resolved - resuming sign-in.");
-            ShowLoading(IsOffline ? "No connection. Starting offline…" : "Signing in…");
+            ShowLoading(IsOffline ? offlineLine : signingInLine, BootStep.SigningIn);
         }
 
         async UniTask RunAuthFlowCoreAsync(CancellationToken ct)
@@ -347,23 +355,27 @@ namespace CosmicShore.Core
 
         async UniTask<bool> TrySignInCachedWithTimeoutAsync(CancellationToken ct)
         {
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromSeconds(cachedAuthTimeout));
-
             try
             {
-                return await _facade.TrySignInCachedAsync().AsMainThread()
-                    .AttachExternalCancellation(timeoutCts.Token);
+                // The facade answers false AT ONCE when there is no saved session, so an attempt still running after
+                // the short wait is a saved session being restored. Giving up on it then showed the sign-in window to
+                // a player who was signed in a moment later (and the late-sign-in net only took it away again after
+                // it had been seen). So the short wait only decides whether to say so; the window waits for the
+                // attempt, and the safety timeout in RunAuthFlowAsync still bounds the whole boot.
+                var attempt = _facade.TrySignInCachedAsync();
+                var first = await Task.WhenAny(attempt, Task.Delay(TimeSpan.FromSeconds(cachedAuthTimeout), ct)).AsMainThread();
+                ct.ThrowIfCancellationRequested();
+                if (first != attempt)
+                    CSDebug.LogVerbose(CSLogChannel.Boot,
+                        $"[AuthScene] Saved session still signing in after {cachedAuthTimeout}s - holding the sign-in window until it ends.");
+
+                // .AsMainThread() inside the cancellation: the caller goes on to touch UI and PlayerPrefs (BH-1.3).
+                return await attempt.AsMainThread().AttachExternalCancellation(ct);
             }
             catch (OperationCanceledException)
             {
-                // The timeout is raised by CancelAfter's TIMER thread, and AttachExternalCancellation
-                // sits OUTSIDE AsMainThread(), so this catch resumes on that thread - not the main
-                // one. The caller goes on to touch UI/PlayerPrefs, which throws
-                // EnsureRunningOnMainThread off-thread (BH-1.3, Docs/THREADING.md).
                 await MainThreadDispatcher.SwitchToMainThreadAsync();
-                CSDebug.LogWarning("[AuthScene] Cached auth timed out.");
-                return false;
+                throw;   // only the scene leaving cancels now
             }
             catch (Exception ex)
             {
@@ -422,7 +434,7 @@ namespace CosmicShore.Core
             _awaitingPlayerInput = false;   // they acted - this is no longer a parked boot
             if (guestLoginButton) guestLoginButton.interactable = false;
             ClearStatusMessages();
-            ShowLoading("Signing in…");
+            ShowLoading(signingInLine, BootStep.SigningIn);
 
             try
             {
@@ -525,6 +537,12 @@ namespace CosmicShore.Core
                 return;
             }
 
+            // The username and password window is the game's own: closing it is a plain "back", not a failure.
+            if (provider == SignInProvider.UsernamePassword && outcome.Status == SignInStatus.Cancelled)
+            {
+                ShowAuthPanel();
+                return;
+            }
             CSDebug.LogWarning($"[AuthScene] {provider} sign-in ended {outcome.Status}: {outcome.Reason}");
             if (silent)
             {
@@ -551,7 +569,7 @@ namespace CosmicShore.Core
 
         async UniTask HandlePostAuthFlowAsync(CancellationToken ct)
         {
-            ShowLoading("Loading profile…");
+            ShowLoading(loadingProfileLine, BootStep.LoadingProfile);
 
             // Wait for PlayerDataService to initialize, with a timeout.
             if (_playerDataService != null && !_playerDataService.IsInitialized)
@@ -814,8 +832,9 @@ namespace CosmicShore.Core
             }
         }
 
-        void ShowLoading(string text = "Loading…")
-            => bootStatusEvent?.Raise(new BootStatusRequest(BootStatusMode.Status, text));
+        // `step` is the boot milestone this status starts (the splash bar's percentage counts from it).
+        void ShowLoading(string text, BootStep step = BootStep.None)
+            => bootStatusEvent?.Raise(new BootStatusRequest(BootStatusMode.Status, text, step));
 
         void HideLoading()
             => bootStatusEvent?.Raise(new BootStatusRequest(BootStatusMode.Hide));
@@ -873,13 +892,22 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
-        /// Waits for HostConnectionService to confirm a live Relay session (state InParty),
-        /// then loads Menu_Main through Netcode.  Retries up to 3 times; each attempt waits
-        /// up to <see cref="networkHostTimeout"/> seconds.
+        /// Brings the player into Menu_Main with a session. Online (the Relay path), the menu loads
+        /// FIRST, locally, and the Relay host starts after it (B36, Docs/PartySystem/BUGS.md): Relay
+        /// drops a host it has not heard from for about 10 s, and this load froze one frame for
+        /// 10-62 s (cold and warm boots). That is the order the leave-party and bounce paths already use. Then it waits
+        /// for HostConnectionService to confirm a live Relay session (state InParty), up to 3 attempts
+        /// of <see cref="networkHostTimeout"/> seconds each, and falls back to the offline local host.
+        /// Without Relay attempts (offline chosen, no network, the browser Toybox) it starts the
+        /// loopback host first and loads the menu through Netcode, as before: a loopback host
+        /// cannot time out.
         ///
-        /// Keeps the splash overlay opaque until Menu_Main starts loading - the overlay
-        /// stays opaque through the scene transition and is released by
+        /// The splash stays opaque throughout and is released by
         /// <see cref="SceneLoader.FadeFromSplashOnReady"/> when <c>OnClientReady</c> fires.
+        ///
+        /// On the Relay path the menu load destroys this controller, so everything after it runs
+        /// on <see cref="Application.exitCancellationToken"/> (cancelled when Play stops, B38) and
+        /// touches only persistent services, SOAP assets and Unity-null-checked scene fields.
         /// </summary>
         async UniTaskVoid LoadMainMenuNetworkedAsync(CancellationToken ct)
         {
@@ -903,6 +931,30 @@ namespace CosmicShore.Core
 
             if (offlinePreferred)
                 CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] Offline preferred by the player - going straight to the local host.");
+
+            // B36: load the menu before the Relay host exists. HostConnectionService holds the party
+            // session until Menu_Main has loaded and starts it from there. If a host is somehow already
+            // listening (a session started before the hold existed for it), loading the menu locally
+            // would pull the scene out from under it, so that case keeps the Netcode load below.
+            bool menuFirst = LoadsMenuBeforeHost(attemptRelay, NetworkManager.Singleton is { IsListening: true });
+            if (menuFirst)
+            {
+                _sceneTransitionManager?.SetFadeImmediate(1f);
+                CSDebug.LogVerbose(CSLogChannel.Boot, $"[AuthScene] Loading {menuScene} before the Relay host starts (B36)...");
+                CosmicShore.Utility.PerformanceBenchmark.LoadInsights.BeginBootLoad(
+                    $"Boot - {SceneManager.GetActiveScene().name} -> {menuScene}");
+                // This scene and its cancellation source end with this load; the rest of the boot lives
+                // as long as Play does.
+                ct = Application.exitCancellationToken;
+                try
+                {
+                    await SceneManager.LoadSceneAsync(menuScene, LoadSceneMode.Single).ToUniTask(cancellationToken: ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    return; // Play stopped during the load
+                }
+            }
 
             for (int attempt = 1; attempt <= maxAttempts && !networkReady && attemptRelay; attempt++)
             {
@@ -1033,14 +1085,31 @@ namespace CosmicShore.Core
                 }
             }
 
+            // On the Relay path the menu is already loaded: the host that just came up spawns the
+            // player's vessel into it, and SceneLoader fades the splash on OnClientReady.
+            if (menuFirst) return;
+
             // Keep the splash opaque through the scene transition.  SceneLoader.OnSceneLoaded
             // will re-assert this on the Menu_Main side and subscribe FadeFromSplashOnReady
             // to OnClientReady so the overlay fades once the vessel spawns.
             _sceneTransitionManager?.SetFadeImmediate(1f);
 
             CSDebug.LogVerbose(CSLogChannel.Boot, $"[AuthScene] Loading {menuScene} via network scene management...");
+            // Timed when online: before the menu-first boot (B36) this load ran with the Relay host already up, and
+            // on 26 Oct one frame of it lasted 10.4 s and Relay dropped the host. Now it runs over a loopback host
+            // (or a host that was already up). SceneLoader ends the recording when the menu shows.
+            CosmicShore.Utility.PerformanceBenchmark.LoadInsights.BeginBootLoad(
+                $"Boot - {SceneManager.GetActiveScene().name} -> {menuScene}");
             NetworkManager.Singleton.SceneManager.LoadScene(menuScene, LoadSceneMode.Single);
         }
+
+        /// <summary>
+        /// B36: whether the boot loads Menu_Main locally BEFORE any host starts. Only on the Relay path (a
+        /// Relay host drops after ~10 s without traffic; a loopback host cannot), and only while no host is
+        /// listening yet (a live host must get its menu through Netcode's scene manager).
+        /// </summary>
+        internal static bool LoadsMenuBeforeHost(bool attemptRelay, bool hostListening)
+            => attemptRelay && !hostListening;
 
         /// <summary>What the boot gate does about the network. See <see cref="PlanBootNetwork"/>.</summary>
         internal readonly struct BootNetworkPlan

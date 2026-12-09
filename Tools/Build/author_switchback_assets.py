@@ -64,7 +64,6 @@ G_SCRIPT = {
     # The I3 skim walls and I4 danger prisms (MINIGAME_TRAINING_PLAN.md §3.3, 2026-10-26).
     "SwitchbackFeatures":          guid("script/SwitchbackFeatures"),
     "SpawnableSwitchbackFeatures": guid("script/SpawnableSwitchbackFeatures"),
-    "SwitchbackFeaturesTests":     guid("script/SwitchbackFeaturesTests"),
 }
 
 # ── New asset GUIDs ──────────────────────────────────────────────────────────
@@ -106,20 +105,22 @@ PF_GO, PF_TR, PF_MB = 5330000000000101, 5330000000000102, 5330000000000103
 
 # Gates in the course. This is BOTH the end-game target and the number of rings laid - the
 # controller and the turn monitor read the same EndConditionOverridesSO getter - so a course can
-# never be a different length from the thing counting it. 20 gates at the shipped leg lengths is
-# ~8.9-10.2k units of flying; at a Dolphin's 68 u/s cruise and 347 u/s boost that is a 2-3 minute
-# race with room for misses. Kept in sync with EndConditionOverridesSO.DefaultSwitchbackGateTarget.
-GATE_TARGET = 20
+# never be a different length from the thing counting it. Kept in sync with
+# EndConditionOverridesSO.DefaultSwitchbackGateTarget. 20 until 2026-10-26, when the measured
+# editor races put an experienced intensity-1 run at 58-75 s (~10 s to the first gate, then
+# 2.6-3.6 s a gate); 26 lands that run near 85 s.
+GATE_TARGET = 26
 
 # The comeback strength, and it is a FUNCTION OF THE TARGET - `bonusLevels = deficit x rate` - so
 # a rate only means anything next to the scale of deficits the mode produces. This is the trap
 # DOGFIGHT.md, BENDS.md and WILDLIFE_LIBERATION.md have now each recorded independently, so the
 # assert below fails the build rather than trusting the number.
 #
-# At 0.5: five gates behind (a quarter of the course) buys 2.5 element levels, ten behind buys 5.
+# At 0.385: six and a half gates behind (a quarter of the course) buys 2.5 element levels, the
+# 2.5 that 0.5 bought on the old 20-gate course.
 # It matters here because the deficit is measured on the LEAD RUNNER - a trailing domain is
 # genuinely behind on the same course, with no teammate's progress to hide in.
-COMEBACK_RATE = 0.5
+COMEBACK_RATE = 0.385
 
 # The donor's Cell block, and the one the clone replaces it with. Rampage runs four cactus-forest
 # configs as an IntensityWise ladder (cellTypeChoiceOptions: 1); Switchback runs ONE barren race
@@ -243,7 +244,6 @@ SCRIPT_PATHS = {
     "SwitchbackFeatures":          "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackFeatures.cs",
     "SpawnableSwitchbackFeatures":
         "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableSwitchbackFeatures.cs",
-    "SwitchbackFeaturesTests":     "Assets/_Scripts/Tests/Editor/SwitchbackFeaturesTests.cs",
 }
 for k, p in SCRIPT_PATHS.items():
     emit(p + ".meta", meta(G_SCRIPT[k]))
@@ -261,11 +261,11 @@ emit("Assets/_Scripts/Controller/Arcade/Switchback.meta",
      f"  assetBundleVariant:\n")
 
 
-# ── 1b. The course-features prefab (intensity 3 skim walls, intensity 4 danger prisms) ─────
+# ── 1b. The course-features prefab (Blast Run's doors and block fields) ─────
 #
 # domain 3 = Domains.Blue, as Breakwater: a feature of the course hands no domain anything.
 # layAcrossFrames 0: the walls are part of the course and must exist when the race starts.
-# The layout is a pure function of the course (SwitchbackFeatures.Layout), so the prefab carries
+# The layout is a pure function of the course (SwitchbackBlastRun.Layout), so the prefab carries
 # only the base spawnable fields; the seed is never consulted.
 emit("Assets/_Prefabs/Spawnables/SpawnableSwitchbackFeatures.prefab", f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
@@ -362,7 +362,7 @@ emit("Assets/_SO_Assets/Games/ArcadeGameSwitchback.asset",
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Dolphin']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

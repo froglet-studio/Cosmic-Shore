@@ -80,8 +80,10 @@ for i in range(1, 5):
 # the plate's container and what it already carries (edited in place, never minted)
 CONTAINER_PATH = ("Assets/_SO_Assets/Effects/Effect Containers/Explosion Containers/"
                   "ScarabCavitationExplosionImpactorDataContainer.asset")
+# The Scarab's own shove debuff since the 2026-10-29 recut (e846e71e8, Garrett): its bite is Charge-scaled, so it left
+# the shared ScarabCavitationDebuffByExplosionEffect (now the Dolphin cone's) for an asset of its own.
 EXISTING["ScarabCavitationDebuffEffect"] = lib.existing_guid(
-    "Assets/_SO_Assets/Effects/Vessel Explosion Effects/ScarabCavitationDebuffByExplosionEffect.asset")
+    "Assets/_SO_Assets/Effects/Vessel Explosion Effects/ScarabShoveDebuffByExplosionEffect.asset")
 EXISTING["ScarabBallForgeEffect"] = lib.existing_guid(
     "Assets/_SO_Assets/Effects/Explosion Crystal Effects/ScarabBallForgeByExplosionEffect.asset")
 # the SOAP channel a landed vessel-vs-vessel hit travels on
@@ -195,7 +197,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameUndertow.asset", G_ASSET["Arcade
   Vessels:
   - {{fileID: 11400000, guid: {EXISTING['Vessel_Scarab']}, type: 2}}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
@@ -281,7 +283,9 @@ scene = lib.swap_guid(scene, "  - vesselClass: 2\n    PlayerName: AI", "  - vess
 
 # THE SPAWN RING and the CRYSTAL VOLUME, both for a nucleus-less cell (see the constants).
 scene = lib.replace_block(scene,
-    "  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 500\n  spawnRingRadiusFloor: 0\n  spawnFormation: 0\n",
+    # The Bends' ring is Rampage's, stated as per-intensity floors (butterfly_games_common.RAMPAGE_RING_FLOORS).
+    "  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 500\n  spawnRingRadiusFloor: 990\n"
+    "  spawnRingRadiusFloorByIntensity:\n  - 990\n  - 892\n  - 794\n  - 696\n  spawnFormation: 0\n",
     f"  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: {SPAWN_RING['distance']}\n"
     f"  spawnRingRadiusFloor: {SPAWN_RING['floor']}\n  spawnFormation: {SPAWN_RING['formation']}\n",
     "spawn ring")

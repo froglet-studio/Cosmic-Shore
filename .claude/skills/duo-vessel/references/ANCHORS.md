@@ -44,7 +44,7 @@ one-Player-one-Vessel assumption. Do not start A without Garrett's call.
     `GetBalancedDomain`, static `ConfigureAIPilotForMode(AIPilot, GameDataSO)`.
   - **This is where a duo's AI half is spawned beside its human half.**
 - **Hull per AI seat:** `C/Multiplayer/AIHullSeating.cs`.
-- **Prefabs:** `Assets/_Scripts/ScriptableObjects/SOAP/VesselPrefabContainer.cs`
+- **Prefabs:** `Assets/_Scripts/ScriptableObjects/SOAPGameplay/VesselPrefabContainer.cs`
   (`TryGetShipPrefab`).
 - **Class SO:** `Assets/_Scripts/ScriptableObjects/SO_Vessel.cs`, with assets in
   `Assets/_SO_Assets/Classes/SO_Class_*.asset`.
@@ -191,7 +191,7 @@ one-Player-one-Vessel assumption. Do not start A without Garrett's call.
 | Co-op offer/accept handshake (two humans trading halves; `PilotSwap` only trades a human with an AI) | **generic** | `PilotSwap.TryValidateServer` |
 | One element meter shared by two hulls that two machines may own | **generic** | `ResourceSystem`; levels do not replicate today |
 | Party/lobby: two players share one seat | **generic** | `PartySessionService`, `MaxPartySlots` |
-| A shared cooldown / charges component | **generic, fleet-wide** | none; cooldowns are private per executor. `RateLimitCooldown.cs` is the only shared one |
+| A shared cooldown / charges component | **generic, fleet-wide** | none; cooldowns are private per executor |
 | "Restock everything" on a crystal (charges + cooldowns) | generic once the above exists | `VesselChangeResourceByCrystalEffectSO` |
 | Per-viewer rendering of prisms or a curve | **generic** | the Serpent cloak's `IsLocalUser` alpha |
 | Speed gauge on the HUD | generic | `ThresherHUDView` fill |

@@ -6,223 +6,370 @@ using UnityEngine;
 namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
-    /// The Stoat's SLINGSHOT (<c>R_VesselActions/STOAT.md</c>): every number behind a trigger that lays
-    /// an attractor–repulsor wormhole pair beside the hull. The pair itself is the black hole's
-    /// (<c>Docs/BLACK_HOLE.md</c> §11) — this file only decides where, how big and how long.
+    /// The Stoat's SLINGSHOT, the SWING (<c>R_VesselActions/STOAT.md</c>, <c>STOAT_DIPOLE.md</c> §1b): every number behind a
+    /// trigger that lays a small black hole ahead on its own side (one per trigger, up while the trigger is held), which swings
+    /// the hull round it by the angle the stick asks and lets it go on that heading; with both up, a pass between them is
+    /// thrown straight on, faster. The hole itself is the black hole's (<c>Docs/BLACK_HOLE.md</c>); this file
+    /// only decides where, how big, how long and how it turns you.
     ///
-    /// <para><b>Time mode — the catch</b> (2026-10-14, the studio's dipole sling: <c>STOAT_DIPOLE.md</c> §1b). PRESS lays a
-    /// LIGHT attractor <see cref="CatchAhead"/> ahead and <see cref="CatchSide"/> to the trigger's side, the repulsor
-    /// mirrored on the other — in front of the hull, where the camera sees it. Two rings are drawn round it: the ORBIT
-    /// radius (the squeeze sets it live: harder = tighter, <see cref="OrbitRadiusWide"/> → <see cref="OrbitRadiusTight"/>)
-    /// and the DETECTION radius (<see cref="CatchReach"/> × the orbit). Fly past it and it CATCHES you onto the orbit;
-    /// hold and you go round; RELEASE and you slingshot out along the tangent, the kick timed to a quarter-turn. It cannot
-    /// suck you in: the orbit radius is many horizons wide and it catches you at it. The pair then falls together at
-    /// <see cref="DriftSpeed"/> and annihilates.</para>
-    ///
-    /// <para><b>The crystal style</b> (<c>BlackHoleConfig.crystalPairs</c>, §13) still lays its pair on
-    /// RELEASE, sized by the squeeze between <see cref="MinStrength"/> and <see cref="MaxStrength"/>, at
-    /// <see cref="AheadHorizons"/> / <see cref="HalfGapHorizons"/>.</para>
+    /// <para><b>Retired 2026-11-21</b> (Yash): the catch orbit and its aimed exit, the skim sling, the trampoline and the
+    /// crystal style, and every row they read. The swing is the only Time-mode slingshot, for every pilot. The drawn reach
+    /// ring and exit line, and their rows, went on 2026-11-22. ONE cue came back on purpose on 2026-12-03 (Yash): the swing
+    /// reticle (<see cref="reticle"/>, <c>StoatSwingReticle</c>), drawn for the pilot flying this hull and nobody else.</para>
     /// </summary>
     [CreateAssetMenu(fileName = "StoatSlingConfig", menuName = "ScriptableObjects/Vessel Actions/Stoat Sling Config")]
     public sealed class StoatSlingConfigSO : ScriptableObject
     {
         [Header("Squeeze")]
-        [Tooltip("Squeeze curve exponent: 1 = linear, >1 keeps a light squeeze wide and makes the last bit of travel count.")]
-        [SerializeField, Range(0.5f, 4f)] float holdExponent = 1.5f;
-
         [Tooltip("Keyboard / mouse / touch have no analog trigger: seconds of hold that count as a full squeeze.")]
         [SerializeField, Range(0.1f, 5f)] float holdRampSeconds = 3f;
 
-        [Tooltip("The autopilot writes no trigger; its every sling is this fraction of a full squeeze.")]
+        [Tooltip("The autopilot writes no trigger; its every swing is this fraction of a full squeeze.")]
         [SerializeField, Range(0f, 1f)] float autopilotHold01 = 0.5f;
 
-        [Header("Time mode - the catch (press lays it ahead, fly past and it catches you, hold orbits, release slings)")]
-        [Tooltip("How far AHEAD of the hull the pair is laid, world units (the studio's dpAhead) - in front, where you see it.")]
-        [SerializeField, Range(20f, 400f)] float catchAhead = 150f;
+        [Header("The SWING (Yash, 2026-11-11: a lone black hole, the angle from the stick)")]
+        [Tooltip("How far ahead of the hull the black hole is laid, world units.")]
+        [SerializeField, Range(40f, 400f)] float swingAhead = 150f;
 
-        [Tooltip("How far to the pressed side the attractor is laid (the repulsor the same to the other side), world units " +
-                 "(the studio's dpSide). Flying straight, about how close you pass it.")]
-        [SerializeField, Range(0f, 200f)] float catchSide = 45f;
+        [Tooltip("How far to the pressed side of your line the black hole is laid, world units: flying on, you pass it this close.")]
+        [SerializeField, Range(5f, 150f)] float swingSide = 35f;
 
-        [Tooltip("The DETECTION radius as a multiple of the orbit radius (the studio's dpCaptureX): pass inside it, with the " +
-                 "attractor off your nose by at least catchDegrees, and it catches you. Inside the orbit radius it always does.")]
-        [SerializeField, Range(1f, 3f)] float catchReach = 1.5f;
+        [Tooltip("The black hole's horizon, world units: its size on screen.")]
+        [SerializeField, Range(0.2f, 10f)] float swingHorizon = 0.8f;
 
-        [Tooltip("It catches you only once it is at least this far off the nose (the studio's dpCatchDeg): AS you pass it, " +
-                 "not while it is still dead ahead.")]
-        [SerializeField, Range(0f, 90f)] float catchDegrees = 50f;
+        [Tooltip("The swing starts once you are this close to the hole, world units (× Space's reach)...")]
+        [SerializeField, Range(10f, 300f)] float swingReach = 70f;
 
-        [Tooltip("Once caught, how fast the nose eases onto the orbit's tangent, per second (the studio's dpSettle).")]
-        [SerializeField, Range(0.1f, 20f)] float settleRate = 3f;
+        [Tooltip("...and the hole is at least this far off your nose, degrees (you are passing beside it, not flying into it). " +
+                 "90 (Yash, 2026-12-03: \"the black hole need to be the epicenter\"): the turn starts when the hole is level with " +
+                 "you, so the swing circles the hole at your closest distance.")]
+        [SerializeField, Range(0f, 90f)] float swingCatchDegrees = 90f;
 
-        [Tooltip("The longest orbit, degrees round the attractor (the studio's dpMaxTurn): past it you are let go on your own.")]
-        [SerializeField, Range(90f, 1080f)] float maxOrbitDegrees = 360f;
+        [Tooltip("The least a swing turns you, degrees: its trigger only just pressed (Yash, 2026-12-03: the trigger's squeeze " +
+                 "picks the turn, StoatSlingMath.SwingTriggerDegrees).")]
+        [SerializeField, Range(0f, 180f)] float swingMinDegrees = 15f;
 
-        [Tooltip("Orbit radius at the lightest squeeze, world units: a wide, gentle turn.")]
-        [SerializeField, Min(1f)] float orbitRadiusWide = 150f;
+        [Tooltip("The most a swing turns you, degrees: its trigger all the way in. 180 = a full turn back the way you came.")]
+        [SerializeField, Range(0f, 180f)] float swingMaxDegrees = 180f;
 
-        [Tooltip("Orbit radius fully squeezed, world units: the tightest turn.")]
-        [SerializeField, Min(1f)] float orbitRadiusTight = 40f;
+        [Tooltip("The fastest a swing turns you, degrees a second (it turns at your speed over your distance from the hole, up " +
+                 "to this). Below speed / distance the cap widens the circle past the hole. 180 (Yash, 2026-12-04: \"I don't " +
+                 "want super fast movement\"): a hole 75 u aside turns a swing's ~188 u/s at ~145 deg/s, under the cap, so the " +
+                 "hole stays the centre and swingHoldGain has room to pull a drifting hull back.")]
+        [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 360f;
 
-        [Tooltip("Space is reach: a multiplier on both orbit radii (and so the detection radius) - more Space, wider.")]
-        [SerializeField] ElementalFloat orbitReach = ElementalFloat.Multiplier(1f, 1.4f, Element.Space, 1f);
+        [Tooltip("The longest a black hole stays up with its trigger held and nobody swinging round it, seconds.")]
+        [SerializeField, Range(0.5f, 15f)] float swingSeconds = 4f;
 
-        [Tooltip("How fast the orbit radius follows a changing squeeze, per second.")]
-        [SerializeField, Range(0.1f, 20f)] float radiusFollowRate = 3f;
+        [Tooltip("A hole lives while its trigger is held. Let go, it collapses this many seconds later (unless it is swinging " +
+                 "you by then: it then stays until it lets you go).")]
+        [SerializeField, Range(0f, 3f)] float swingReleaseSeconds = 0.35f;
 
-        [Tooltip("How hard a caught hull is held on the orbit's radius, per second.")]
-        [SerializeField, Range(0.1f, 20f)] float radialCorrectionRate = 5f;
+        [Tooltip("The share of a second push paid when a swing lets you go (the hold's squeeze × Mass, under the caps). 0 " +
+                 "(Yash, 2026-11-19: \"I want only one slingshot, the first one\"): the swing's own speed-up is the one slingshot, " +
+                 "kept as momentum, and you leave on the dotted line's heading with no second push to overshoot your target.")]
+        [SerializeField, Range(0f, 1f)] float swingKickShare = 0f;
 
-        [Header("Time mode - the poles (LIGHTER than Mass mode's)")]
-        [Tooltip("The attractor's (and repulsor's) horizon, world units. Mass mode's dipole poles are 2.1 u; Time mode's " +
-                 "pull nothing it orbits - the catch flies the orbit - so they are light (the user, 2026-10-14).")]
-        [SerializeField, Range(0.2f, 10f)] float poleHorizon = 1.6f;
+        [Tooltip("The autopilot lets a swing throw it once it faces its target within this many degrees (after swingMinDegrees), " +
+                 "or at swingMaxDegrees.")]
+        [SerializeField, Range(1f, 45f)] float aiSwingFaceDegrees = 8f;
 
-        [Tooltip("The poles' gravitational parameter (what prisms feel). Mass mode's are 50 000; Time mode's are lighter.")]
+        [Tooltip("Space is reach: a multiplier on swingReach - more Space, the swing starts from further out.")]
+        [SerializeField] ElementalFloat orbitReach = ElementalFloat.Multiplier(1f, 1.4f, Element.Space, 0.5f);
+
+        [Tooltip("The hole's gravitational parameter at rest (what prisms feel). Mass scales it (holePull).")]
         [SerializeField, Min(0f)] float poleGM = 20000f;
 
-        [Header("Time mode - the rings (drawn for the pilot in place of the path)")]
-        [Tooltip("Dots of each ring are laid this many world units apart.")]
-        [SerializeField, Range(1f, 40f)] float ringDotSpacing = 5f;
+        [Tooltip("MASS on the Stoat, the heavier hole (Yash, 2026-12-04): a multiplier on poleGM, so more Mass pulls more prisms " +
+                 "from further out and swallows more of them (more for Space-5 Accretion). x1 at rest -> x3 at level 10. Read at " +
+                 "the press from the REPLICATED level, so every peer lays the same hole. It moves no vessel: a hole you own pulls " +
+                 "no vessel, and the swing's turn (omega = v / d) has no GM in it.")]
+        [SerializeField] ElementalFloat holePull = ElementalFloat.Multiplier(1f, 3f, Element.Mass, 0.5f);
 
-        [Tooltip("Each ring dot's size, world units (never smaller on screen than the path dots' minimum).")]
-        [SerializeField, Range(0.1f, 5f)] float ringDotSize = 0.9f;
+        [Tooltip("The Charge ripple a collapsing hole throws reads this separation, world units (StoatRippleConfig's reach).")]
+        [SerializeField, Min(0f)] float rippleSeparation = 90f;
 
-        [Tooltip("The detection ring's opacity against the orbit ring's (faint: it is where it CAN catch you).")]
-        [SerializeField, Range(0f, 1f)] float detectionRingAlpha = 0.35f;
+        [Tooltip("Played when a swing starts. Empty = silent.")]
+        [SerializeField] EventReference swingStartEvent;
 
-        [Tooltip("The orbit ring's opacity before the catch (it brightens to full once you are on it).")]
-        [SerializeField, Range(0f, 1f)] float orbitRingAlpha = 0.6f;
+        [Tooltip("Played when a swing lets you go. Empty = silent.")]
+        [SerializeField] EventReference swingFlingEvent;
 
-        [Header("Slingshot (on release - only once caught)")]
-        [Tooltip("Boost on release at the lightest squeeze, as a fraction of the orbit speed.")]
+        [Header("Swimming strokes and the smooth feel (Yash, 2026-12-04)")]
+        [Tooltip("What a STROKE does: a hole laid while the other trigger's hole is near you is laid as its mirror and catches " +
+                 "you. HandOver: the old hole lets go then and the swing goes on round the new one. BothPull: the two pull " +
+                 "together under the pair's rules; letting go of one trigger collapses only its hole. Only a stroke hole does " +
+                 "this: two holes laid ahead before either catches still make the pair pass.")]
+        [SerializeField] StoatSlingMath.SwimRule swimRule = StoatSlingMath.SwimRule.HandOver;
+
+        [Tooltip("A stroke's hole is the other hole mirrored across your up-forward plane, then turned this many degrees toward " +
+                 "where you face now, at the same distance (\"a little bit forward\"). More lean, the stroke is laid further " +
+                 "ahead and catches you later.")]
+        [SerializeField, Range(0f, 60f)] float swimLeanDegrees = 20f;
+
+        [Tooltip("A stroke's hole is never laid further than this share of its reach (the swing drifts out a little each turn): " +
+                 "inside its reach it always catches.")]
+        [SerializeField, Range(0.3f, 1f)] float swimMirrorReachShare = 0.9f;
+
+        [Tooltip("SMOOTH (\"gradual slurping ... buttery\"): the hull's turn rate eases toward what the holes ask over this " +
+                 "many seconds - into a swing, from hole to hole on a stroke, and back to straight after the throw. 0 = the turn " +
+                 "starts and stops in one frame (before 2026-12-04). Longer is softer but lets the hull drift off the circle.")]
+        [SerializeField, Range(0f, 1f)] float swingEaseSeconds = 0.2f;
+
+        [Tooltip("How hard a hull the ease has let drift outside the circle is pulled back onto it (StoatSlingMath.HoldCircle): " +
+                 "1 + this x the drift / 90 deg. 0 = not at all.")]
+        [SerializeField, Range(0f, 6f)] float swingHoldGain = 3f;
+
+        [Header("Lone turn and paired warp (Yash, 2026-12-05)")]
+        [Tooltip("ONE trigger (no partner inside pairWindowSeconds) lays ONE hole this far ahead of the hull, world units, " +
+                 "laid at once. You curl round it and come out TURNED: a gravity-assist turn, not a straight boost. The pair's " +
+                 "holes use swingAhead / swingSide.")]
+        [SerializeField, Range(0f, 300f)] float loneAhead = 100f;
+
+        [Tooltip("How far to the pressed side the lone hole is laid, world units: the radius of the turn round it.")]
+        [SerializeField, Range(5f, 150f)] float loneSide = 20f;
+
+        [Tooltip("THE PAIR: the second trigger pressed within this many seconds of the first (the first still held) turns the " +
+                 "first trigger's lone hole into the pair: both holes are laid swingAhead ahead and swingSide aside, and you " +
+                 "shoot straight between them, the warp. Later, it is a lone hole or a stroke. 0 = no pair from a press.")]
+        [SerializeField, Range(0f, 1f)] float pairWindowSeconds = 0.1f;
+
+        [Tooltip("SPAWN RATE: the least time between two holes, seconds. CHARGE shortens it (a faster spawn rate): this at rest, " +
+                 "Max at Charge level 10. A press inside it lays nothing. The pair's second hole never waits.")]
+        [SerializeField] ElementalFloat swingLayCooldown = ElementalFloat.Multiplier(0.3f, 0.1f, Element.Charge, 0.05f);
+
+        [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
+        [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
+                 "orbitSpeedBonus, × the share of their pull that cancels (0.25 = 25% more through the exact middle).")]
+        [SerializeField, Range(0f, 1f)] float pairSpeedBonus = 0.25f;
+
+        [Tooltip("A pass between two holes throws you at the swing's flight clock raised by this share × the pull that " +
+                 "cancelled (0.3 = 30% faster than a single swing through the exact middle), never past speedCapShare × it.")]
+        [SerializeField, Range(0f, 1f)] float pairFlingShare = 0.3f;
+
+        [Tooltip("STRAIGHTEN (Yash, 2026-12-03: \"passing through them from an approximate middle position should always slingshot " +
+                 "straight\"). With both holes up and near, the share of the turn taken away when they pull evenly: 0 = the raw sum " +
+                 "of the two pulls, 1 = dead straight. One hole alone always bends in full.")]
+        [SerializeField, Range(0f, 1f)] float pairStraighten = 0.9f;
+
+        [Tooltip("How evenly the two holes must pull (the weaker over the stronger) for the full straightening; less fades it " +
+                 "smoothly. 0.5 = within about a sixth of the gap either side of the middle.")]
+        [SerializeField, Range(0.05f, 1f)] float pairFullBalance = 0.5f;
+
+        [Tooltip("A hole counts toward straightening once the hull is within this × its reach, pulling or not yet: so a hole " +
+                 "laid a moment after the other still straightens the approach.")]
+        [SerializeField, Range(1f, 4f)] float pairPresenceReach = 2f;
+
+        [Tooltip("TRIGGER LEAN (Yash, 2026-12-03): with both holes up, squeezes this close (0..1 of a trigger's travel) count as " +
+                 "even, so a pass between them flies straight. Past it the harder trigger's hole bends space its way and the " +
+                 "softer one's pull is dampened by the difference (StoatSlingMath.PairLean).")]
+        [SerializeField, Range(0f, 0.6f)] float pairTriggerMargin = 0.2f;
+
+        [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power too")]
+        [Tooltip("MASS's second dial on the Stoat (the first is holePull): how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
+                 "the simulating machine.")]
+        [SerializeField] ElementalFloat launchPower = ElementalFloat.Multiplier(1f, 2.5f, Element.Mass, 0.5f);
+
+        [Tooltip("MASS level 5, Armoured Wake: the prisms laid for slingBoostSeconds after a swing arrive SHIELDED. Gated on the " +
+                 "replicated unlock bit; every peer runs it from the replicated release.")]
+        [SerializeField] bool massUpgradeShieldsLaunchTrail = true;
+
+        [Tooltip("The push at the lightest squeeze, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMin = 0.25f;
 
-        [Tooltip("Boost on release at the deepest squeeze of the hold, as a fraction of the orbit speed.")]
+        [Tooltip("The push at the deepest squeeze of the hold, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMax = 0.9f;
 
-        [Tooltip("Seconds the boost takes to fade.")]
+        [Tooltip("Seconds the push takes to fade - and how long Armoured Wake shields the trail after a swing.")]
         [SerializeField, Range(0.1f, 5f)] float slingBoostSeconds = 1.5f;
 
-        [Header("Timing (Time mode — the 90° slingshot)")]
-        [Tooltip("The release a quarter-turn round the attractor pays the full kick: degrees of orbit swept at the centre of the " +
-                 "window (the playtest's 90°, 2026-10-13 — out on a tangent square to the heading you came in on).")]
-        [SerializeField, Range(10f, 360f)] float sweetSpotDegrees = 90f;
+        [Tooltip("The hard cap: a push never takes the hull past this × its speed at the fling.")]
+        [SerializeField, Range(1f, 3f)] float speedCapShare = 1.6f;
 
-        [Tooltip("Degrees either side of the sweet spot that still pay the WHOLE kick.")]
-        [SerializeField, Range(0f, 90f)] float sweetSpotHalfWidth = 15f;
+        [Tooltip("The push runs on the warped flight clock: warp × push is never past this × cruise (the engine's speed).")]
+        [SerializeField, Range(1f, 6f)] float warpKickCapCruise = 3f;
 
-        [Tooltip("Degrees past the full window over which the kick eases (smoothstep) down to the miss share.")]
-        [SerializeField, Range(1f, 180f)] float sweetSpotFalloff = 30f;
+        [Header("Space 5 - Accretion on the swing")]
+        [Tooltip("Each prism the hole steals adds this share to the reach of the ripple it throws.")]
+        [SerializeField, Range(0f, 0.2f)] float accretionPerPrism = 0.04f;
+        [Tooltip("Accretion's ceiling on the ripple's reach bonus (0.4 = +40%).")]
+        [SerializeField, Range(0f, 1f)] float accretionMax = 0.4f;
 
-        [Tooltip("Share of the kick a release OUTSIDE the window still gets (0 = the timing is everything).")]
-        [SerializeField, Range(0f, 1f)] float missKickShare = 0.2f;
+        [Header("Time 5 - Chain (Yash, 2026-12-04)")]
+        [Tooltip("TIME level 5, Chain: a swing that starts while the last throw's speed is still fading (momentumSeconds) gets " +
+                 "that speed back, and throws at the larger of its own throw and the kept one - never more than one swing gives. " +
+                 "Gated on the replicated unlock bit; the swing and its clock run on the simulating machine.")]
+        [SerializeField] bool timeUpgradeChains = true;
 
-        [Tooltip("Played on every peer when a release lands inside the full window. Ships empty until a sound is chosen.")]
-        [SerializeField] EventReference sweetSpotEvent;
-
-        [Header("Pace (Time mode — the field's warp while the pair holds you)")]
-        [Tooltip("The studio's dpWarp (2026-10-14: \"both mechanics similarly paced\"). While a Time-mode pair is held, the hull's " +
-                 "flight clock warps exactly as the field trajectory's lime path does (StoatDipoleConfig boost, boostRise, " +
-                 "boostFadeSeconds), to this share of that boost: 1 = the same warp, 0 = none. Measured in the studio's batch race " +
-                 "at 1.15: catch-sling circuit 56 s best against the field's 60 s.")]
+        [Header("Pace (the flight clock's warp while the hole is up; StoatPathfinderExecutor writes it)")]
+        [Tooltip("While the hole is up the hull's flight clock warps toward this share of StoatDipoleConfig's boost: 1 = the same " +
+                 "warp, 0 = none.")]
         [SerializeField, Range(0f, 1.5f)] float catchWarpShare = 1.15f;
 
-        [Tooltip("The studio's dpWarpHeld: the warp starts as soon as the pair is laid and held (flying at the black hole is " +
-                 "already fast, as any bend of the field's path is). Off = only once the attractor has caught the hull.")]
+        [Tooltip("The warp starts as soon as the hole is laid (at pressWarpShare of it). Off = only once it swings you.")]
         [SerializeField] bool catchWarpFromPress = true;
 
-        [Header("Life")]
-        [Tooltip("How fast the two holes CLOSE on each other once let go (u/s); they annihilate where the horizons touch.")]
-        [SerializeField, Range(0f, 200f)] float driftSpeed = 40f;
+        [Tooltip("Before the swing starts, a laid hole warps the flight to only this share of the swing's warp.")]
+        [SerializeField, Range(0f, 1f)] float pressWarpShare = 0.5f;
 
-        [Tooltip("The longest a pair may be held, seconds; past it the pair lets go on its own and the hull slings.")]
-        [SerializeField, Range(0.5f, 30f)] float lifetime = 12f;
+        [Tooltip("While the swing turns the hull, it flies this much faster than the swing's warp alone (0.15 = 15% more).")]
+        [SerializeField, Range(0f, 1f)] float orbitSpeedBonus = 0.15f;
 
-        [Header("Crystal style (BlackHoleConfig.crystalPairs on — laid on release)")]
-        [Tooltip("Strength of the slung crystal pair at the lightest press. Throat = strength × BlackHoleConfig.horizonPerStrength.")]
-        [SerializeField] float minStrength = 2f;
+        [Tooltip("A swing keeps its warp as MOMENTUM, fading to nothing over this many seconds. It never stacks with a held " +
+                 "hole's warp: the flight runs at the larger of the two.")]
+        [SerializeField, Range(0f, 10f)] float momentumSeconds = 6f;
 
-        [Tooltip("Strength of the slung crystal pair at a fully buried trigger.")]
-        [SerializeField] float maxStrength = 12f;
+        [Tooltip("Steering at speed (Yash, 2026-12-03: \"the faster the vessels move, the more controlled its orientation should " +
+                 "be\"). The warp runs the stick's turn faster too; the stick keeps clock^-this of its rate. 0 = the warp speeds the " +
+                 "turn up as before; 1 = the stick turns you as many degrees a second at any warp as at cruise; above 1, slower still. " +
+                 "A person's thumb only: an AI pilot keeps the warped turn.")]
+        [SerializeField, Range(0f, 2f)] float steerSteadiness = 1f;
 
-        [Tooltip("How far ahead of the hull the crystal pair's midpoint is laid, in throat radii.")]
-        [SerializeField, Range(0f, 20f)] float aheadHorizons = 4f;
+        [Tooltip("The least share of the stick's turn rate steerSteadiness can leave, however fast you fly.")]
+        [SerializeField, Range(0.1f, 1f)] float steerFloor = 0.3f;
 
-        [Tooltip("How far to either side each crystal pole sits, in throat radii. Space scales it. Floored so the two can never overlap.")]
-        [SerializeField] ElementalFloat halfGapHorizons = ElementalFloat.Multiplier(6f, 9f, Element.Space, 1.5f);
+        [Header("Aim help (Yash, 2026-12-05) - a person's thumb only")]
+        [Tooltip("Flick turn: a fast thumb turns up to this many times the stick's plain rate (\"swifting my thumbstick ... " +
+                 "should rotate more\"); a slow, steady thumb turns at the plain rate, so a small correction stays small. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float flickTurnMax = 2f;
 
-        [Header("Autopilot sling")]
-        [Tooltip("An autopilot slings when its target is at least this many degrees off the nose, to the side it wants to turn. 0 disables the AI sling.")]
+        [Tooltip("The thumb speed, in stick travel a second (both sticks, full side to centre is 1), that earns all of " +
+                 "flickTurnMax. Smoothstep below it.")]
+        [SerializeField, Range(0.5f, 20f)] float flickTravelRate = 5f;
+
+        [Tooltip("Seconds the thumb's speed is eased over, so one jittery frame is not a flick.")]
+        [SerializeField, Range(0.02f, 1f)] float flickEaseSeconds = 0.15f;
+
+        [Tooltip("While a hole swings you the sticks turn this many times as fast (\"harder to aim ... pitch up and pitch " +
+                 "down\"): lift the swing above or below its plane and aim the exit arrow. The trigger still sets how far the hole " +
+                 "turns you, up to 180 degrees. 1 = off.")]
+        [SerializeField, Range(1f, 4f)] float swingSteerGain = 2f;
+
+        [Header("Autopilot swing")]
+        [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
+                 "turn. 0 disables the AI swing.")]
         [SerializeField, Range(0f, 180f)] float aiSlingMinTurnDegrees = 30f;
 
-        [Tooltip("Once caught, the autopilot lets go when its target is within this many degrees of the nose.")]
-        [SerializeField, Range(1f, 90f)] float aiReleaseConeDegrees = 20f;
-
-        [Tooltip("The autopilot lets go of a pair that has not caught it after this many seconds.")]
-        [SerializeField, Range(0.5f, 10f)] float aiCatchGiveUpSeconds = 4f;
-
-        [Tooltip("Seconds between an autopilot's slings — one pair at a time, so roughly its lifetime.")]
+        [Tooltip("Seconds between an autopilot's presses — one hole at a time.")]
         [SerializeField, Range(0.5f, 20f)] float aiSlingIntervalSeconds = 3f;
 
-        [Tooltip("An autopilot does not sling at a target closer than this (world units) — a turn that short is the stick's.")]
+        [Tooltip("An autopilot does not press for a turn at a target closer than this (world units) — a turn that short is the stick's.")]
         [SerializeField, Min(0f)] float aiSlingMinDistance = 120f;
+
+        [Tooltip("An autopilot also presses for the WARP alone, its target at any bearing, while it is at least this far away " +
+                 "(0 = it presses only to turn).")]
+        [SerializeField, Min(0f)] float aiWarpMinDistance = 0f;
+
+        [Tooltip("When an autopilot presses for the WARP alone (aiWarpMinDistance) it presses BOTH triggers and flies between " +
+                 "the two holes for the forward slingshot. Off: it presses one side, as the trained rows did.")]
+        [SerializeField] bool aiWarpPressesPair;
+
+        [Header("The swing reticle (Yash, 2026-12-03) - drawn for the pilot flying this hull only")]
+        [Tooltip("The look of the swing reticle: the faded space-time lattice round each hole, the forecast path, the exit ray " +
+                 "and the fan of exits while the stick moves. Empty = no reticle.")]
+        [SerializeField] StoatSwingReticleConfigSO reticle;
 
         [Header("Audio (FMOD) — slots shipped EMPTY, wire in the inspector")]
         [Tooltip("Played once when a squeeze begins (the wind-up). Empty = silent.")]
         [SerializeField] EventReference holdStartEvent;
 
-        [Tooltip("Played once when the pair is slung. Empty = silent.")]
-        [SerializeField] EventReference slingEvent;
-
-        public float MinStrength => Mathf.Max(0.01f, Mathf.Min(minStrength, maxStrength));
-        public float MaxStrength => Mathf.Max(MinStrength, maxStrength);
-        public float HoldExponent => Mathf.Clamp(holdExponent, 0.5f, 4f);
         public float HoldRampSeconds => Mathf.Clamp(holdRampSeconds, 0.1f, 5f);
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
-        public float OrbitRadiusWide => Mathf.Max(1f, orbitRadiusWide);
-        public float OrbitRadiusTight => Mathf.Clamp(orbitRadiusTight, 1f, OrbitRadiusWide);
+        public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
+        public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
+        public float LoneAhead => Mathf.Clamp(loneAhead, 0f, 300f);
+        public float LoneSide => Mathf.Clamp(loneSide, 5f, 150f);
+        public float PairWindowSeconds => Mathf.Clamp01(pairWindowSeconds);
+        public ElementalFloat SwingLayCooldown => swingLayCooldown;
+        /// <summary>The least time between two holes now (Charge's replicated level, so every peer agrees), seconds.</summary>
+        public float LayCooldownSeconds(IVesselStatus status) => Mathf.Max(0f, swingLayCooldown.EvaluateReplicated(status));
+        public float SwingHorizon => Mathf.Clamp(swingHorizon, 0.2f, 10f);
+        public float SwingReach => Mathf.Clamp(swingReach, 10f, 300f);
+        public float SwingCatchDegrees => Mathf.Clamp(swingCatchDegrees, 0f, 90f);
+        public float SwingMinDegrees => Mathf.Clamp(Mathf.Min(swingMinDegrees, swingMaxDegrees), 0f, 180f);
+        public float SwingMaxDegrees => Mathf.Clamp(Mathf.Max(swingMinDegrees, swingMaxDegrees), 0f, 180f);
+        public float SwingDegreesPerSecond => Mathf.Clamp(swingDegreesPerSecond, 30f, 720f);
+        public float SwingSeconds => Mathf.Clamp(swingSeconds, 0.5f, 15f);
+        public float SwingReleaseSeconds => Mathf.Clamp(swingReleaseSeconds, 0f, 3f);
+        public float PairSpeedBonus => Mathf.Clamp01(pairSpeedBonus);
+        public float PairFlingShare => Mathf.Clamp01(pairFlingShare);
+        public float PairStraighten => Mathf.Clamp01(pairStraighten);
+        public float PairFullBalance => Mathf.Clamp(pairFullBalance, 0.05f, 1f);
+        public float PairPresenceReach => Mathf.Clamp(pairPresenceReach, 1f, 4f);
+        public float PairTriggerMargin => Mathf.Clamp(pairTriggerMargin, 0f, 0.6f);
+        public StoatSlingMath.SwimRule SwimRule => swimRule;
+        public float SwimLeanDegrees => Mathf.Clamp(swimLeanDegrees, 0f, 60f);
+        public float SwimMirrorReachShare => Mathf.Clamp(swimMirrorReachShare, 0.3f, 1f);
+        public float SwingEaseSeconds => Mathf.Clamp(swingEaseSeconds, 0f, 1f);
+        public float SwingHoldGain => Mathf.Clamp(swingHoldGain, 0f, 6f);
+        public bool AiWarpPressesPair => aiWarpPressesPair;
+        public float SwingKickShare => Mathf.Clamp01(swingKickShare);
+        public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
         public ElementalFloat OrbitReach => orbitReach;
-        public float CatchAhead => Mathf.Clamp(catchAhead, 20f, 400f);
-        public float CatchSide => Mathf.Clamp(catchSide, 0f, 200f);
-        public float CatchReach => Mathf.Clamp(catchReach, 1f, 3f);
-        public float CatchDegrees => Mathf.Clamp(catchDegrees, 0f, 90f);
-        public float SettleRate => Mathf.Clamp(settleRate, 0.1f, 20f);
-        public float MaxOrbitDegrees => Mathf.Clamp(maxOrbitDegrees, 90f, 1080f);
-        public float PoleHorizon => Mathf.Clamp(poleHorizon, 0.2f, 10f);
         public float PoleGM => Mathf.Max(0f, poleGM);
-        public float RingDotSpacing => Mathf.Clamp(ringDotSpacing, 1f, 40f);
-        public float RingDotSize => Mathf.Clamp(ringDotSize, 0.1f, 5f);
-        public float DetectionRingAlpha => Mathf.Clamp01(detectionRingAlpha);
-        public float OrbitRingAlpha => Mathf.Clamp01(orbitRingAlpha);
-        public float AiReleaseConeDegrees => Mathf.Clamp(aiReleaseConeDegrees, 1f, 90f);
-        public float AiCatchGiveUpSeconds => Mathf.Clamp(aiCatchGiveUpSeconds, 0.5f, 10f);
-        public float RadiusFollowRate => Mathf.Clamp(radiusFollowRate, 0.1f, 20f);
-        public float RadialCorrectionRate => Mathf.Clamp(radialCorrectionRate, 0.1f, 20f);
+        public ElementalFloat HolePull => holePull;
+        public float RippleSeparation => Mathf.Max(0f, rippleSeparation);
+        public EventReference SwingStartEvent => swingStartEvent;
+        public EventReference SwingFlingEvent => swingFlingEvent;
+        public ElementalFloat LaunchPower => launchPower;
         public float SlingBoostMin => Mathf.Clamp(slingBoostMin, 0f, 3f);
         public float SlingBoostMax => Mathf.Clamp(slingBoostMax, 0f, 3f);
         public float SlingBoostSeconds => Mathf.Clamp(slingBoostSeconds, 0.1f, 5f);
-        public float AheadHorizons => Mathf.Clamp(aheadHorizons, 0f, 20f);
-        public ElementalFloat HalfGapHorizons => halfGapHorizons;
-        public float DriftSpeed => Mathf.Clamp(driftSpeed, 0f, 200f);
-        public float Lifetime => Mathf.Clamp(lifetime, 0.5f, 30f);
+        public float SpeedCapShare => Mathf.Clamp(speedCapShare, 1f, 3f);
+        public float WarpKickCapCruise => Mathf.Clamp(warpKickCapCruise, 1f, 6f);
+        public float AccretionPerPrism => Mathf.Clamp(accretionPerPrism, 0f, 0.2f);
+        public float AccretionMax => Mathf.Clamp01(accretionMax);
+        public float CatchWarpShare => Mathf.Clamp(catchWarpShare, 0f, 1.5f);
+        public bool CatchWarpFromPress => catchWarpFromPress;
+        public float PressWarpShare => Mathf.Clamp01(pressWarpShare);
+        public float OrbitSpeedBonus => Mathf.Clamp01(orbitSpeedBonus);
+        public float MomentumSeconds => Mathf.Clamp(momentumSeconds, 0f, 10f);
+        public float SteerSteadiness => Mathf.Clamp(steerSteadiness, 0f, 2f);
+        public float SteerFloor => Mathf.Clamp(steerFloor, 0.1f, 1f);
+        public float FlickTurnMax => Mathf.Clamp(flickTurnMax, 1f, 4f);
+        public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
+        public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
+        public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);
+        public float AiWarpMinDistance => Mathf.Max(0f, aiWarpMinDistance);
         public EventReference HoldStartEvent => holdStartEvent;
-        public EventReference SlingEvent => slingEvent;
-        public float SweetSpotDegrees => Mathf.Clamp(sweetSpotDegrees, 10f, 360f);
-        public float SweetSpotHalfWidth => Mathf.Clamp(sweetSpotHalfWidth, 0f, 90f);
-        public float SweetSpotFalloff => Mathf.Clamp(sweetSpotFalloff, 1f, 180f);
-        public float MissKickShare => Mathf.Clamp01(missKickShare);
-        public EventReference SweetSpotEvent => sweetSpotEvent;
-        public float CatchWarpShare => Mathf.Clamp(catchWarpShare, 0f, 1.5f);
-        public bool CatchWarpFromPress => catchWarpFromPress;
+        public StoatSwingReticleConfigSO Reticle => reticle;
 
-        /// <summary>The catch's warp target for the field's <paramref name="fieldBoost"/>: 1 + (boost − 1) × the share.</summary>
+        /// <summary>The swing's numbers as one value, for <see cref="StoatSlingMath.PredictSwing"/>.</summary>
+        public StoatSlingMath.SwingRules SwingRules => new()
+        {
+            CatchDegrees = SwingCatchDegrees,
+            MinDegrees = SwingMinDegrees,
+            MaxDegrees = SwingMaxDegrees,
+            DegreesPerSecond = SwingDegreesPerSecond,
+            Straighten = PairStraighten,
+            FullBalance = PairFullBalance,
+            PresenceReach = PairPresenceReach,
+            PairMargin = PairTriggerMargin,
+            EaseSeconds = SwingEaseSeconds,
+            HoldGain = SwingHoldGain,
+            Rule = SwimRule,
+        };
+
+        /// <summary>Whether a swing's trail is laid shielded right now (Mass 5, the replicated unlock bit).</summary>
+        public bool ShieldsLaunchTrail(IVesselStatus status)
+        {
+            if (!massUpgradeShieldsLaunchTrail) return false;
+            var abilities = status?.ElementalAbilityHandler;
+            return abilities && abilities.IsUpgradeActive(Element.Mass);
+        }
+
+        /// <summary>Whether a swing chains right now (Time 5, the replicated unlock bit).</summary>
+        public bool ChainsSwings(IVesselStatus status)
+        {
+            if (!timeUpgradeChains) return false;
+            var abilities = status?.ElementalAbilityHandler;
+            return abilities && abilities.IsUpgradeActive(Element.Time);
+        }
+
+        /// <summary>The swing's warp target for the field's <paramref name="fieldBoost"/>: 1 + (boost − 1) × the share.</summary>
         public float CatchWarpTarget(float fieldBoost) => 1f + (Mathf.Max(1f, fieldBoost) - 1f) * CatchWarpShare;
-        /// <summary>How well a release after <paramref name="sweptDegrees"/> of orbit is timed, 0..1.</summary>
-        public float SweetSpot(float sweptDegrees) =>
-            StoatSlingMath.SweetSpot(sweptDegrees, SweetSpotDegrees, SweetSpotHalfWidth, SweetSpotFalloff);
     }
 }

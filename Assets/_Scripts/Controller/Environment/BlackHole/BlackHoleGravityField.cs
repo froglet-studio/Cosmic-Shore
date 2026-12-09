@@ -62,7 +62,9 @@ namespace CosmicShore.Gameplay
     /// (<see cref="PrismMotion.NextLevel"/>, <c>PrismMotionConfigSO</c>): its exact oriented BOX on the
     /// main thread at levels 1 and 2 — with a collision burst on the ultra-high-res prism at level 1 —
     /// and the sphere of its volume in a fourth Burst job (<see cref="PrismMotion.ContactJob"/>) at level
-    /// 3. The main thread annihilates each pair, scored to the hole that moved the body. Bodies already
+    /// 3. The main thread annihilates each pair, scored to the hole that moved the body, and DRAWS each as the hole
+    /// eating it: the same suction into the hole a horizon capture and a creature's meal use
+    /// (<see cref="PrismMotion.AnnihilateInto"/>, 2026-11-22; it was an explosion before). Bodies already
     /// touching when the step began (a trail's neighbours falling together) are at rest, not a
     /// collision. A collision outranks a verdict on the same frame.</para>
     ///
@@ -113,6 +115,8 @@ namespace CosmicShore.Gameplay
         static NativeArray<float3> _prevPoints;
         static NativeParallelHashMap<int, int> _bodyOfSlot;
         static NativeList<PrismMotion.Contact> _contacts;
+        static NativeArray<byte> _boxEligible;
+        static PrismBoxPass _boxPass;
 
         // The ladder level the body count has the contact pass on (PrismMotion.NextLevel).
         static PrismMotionLevel _level = PrismMotionLevel.Showcase;
@@ -155,6 +159,10 @@ namespace CosmicShore.Gameplay
         /// <summary>Bodies that ran into a prism and were destroyed with it (prism motion's collision
         /// rule) since the last reset (session total).</summary>
         public static int CollisionsTotal { get; private set; }
+
+        /// <summary>Bodies that ran into a prism with a shield on either side and bounced (nothing destroyed) since the
+        /// last reset (session total).</summary>
+        public static int BouncesTotal { get; private set; }
 
         /// <summary>Prisms carried through a dipole's throat since the last reset (session total).</summary>
         public static int ThroatTransitsTotal { get; private set; }
@@ -282,25 +290,18 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The box pass: each moving body's oriented box swept over its step (its transform already
         /// stands at the end of it), other bodies met along their own step. Runs before the batch index
-        /// write, so the index's stored positions are still every body's start.
+        /// write, so the index's stored positions are still every body's start. The work is
+        /// <see cref="PrismBoxPass"/>: the same rule as <see cref="PrismMotion.TryFirstContact"/> per body,
+        /// with the query and the box tests in Burst and each neighbour's box read once (2026-12-03: this
+        /// pass was every frame spike in Slingshot, p95 16.4 ms with the bodies packed in a hole).
         /// </summary>
         static void BoxContacts(PrismSpatialIndex index, int n)
         {
-            var movers = new PrismMotion.MoverSteps(_bodyOfSlot, _prevPoints, _points);
             for (int i = 0; i < n; i++)
-            {
-                if (_valid[i] == 0) continue;
-                if ((BlackHolePhysics.Verdict)_verdicts[i] == BlackHolePhysics.Verdict.Captured) continue;
-                var p = _prisms[i];
-                if (p == null || p.destroyed) continue;
-                float3 step = _points[i] - _prevPoints[i];
-                // A body that did not move runs into nothing; one moving into it finds it.
-                if (math.lengthsq(step) < 1e-12f) continue;
-                if (!PrismMotion.TryGetBox(p, out var box)) continue;
-                box.Center -= step;
-                if (PrismMotion.TryFirstContact(index, p, in box, step, in movers, out int slot, out float t))
-                    _contacts.Add(new PrismMotion.Contact { Mover = i, Slot = slot, T = t });
-            }
+                _boxEligible[i] = (byte)(_valid[i] != 0
+                    && (BlackHolePhysics.Verdict)_verdicts[i] != BlackHolePhysics.Verdict.Captured ? 1 : 0);
+            _boxPass ??= new PrismBoxPass();
+            _boxPass.Run(index, _prisms, n, _boxEligible, _prevPoints, _points, _bodyOfSlot, _contacts);
         }
 
         static JobHandle ScheduleContacts(PrismSpatialIndex index, bool indexLive, int n, JobHandle integrate, bool spheres)
@@ -340,7 +341,9 @@ namespace CosmicShore.Gameplay
         /// Every contact the pass found: both prisms destroyed, scored to the hole nearest the
         /// body (the one whose pull moved it). A pair two bodies both reported, or a prism an
         /// earlier contact this frame already destroyed, is a no-op. The destroyed bodies leave
-        /// the ledger in <see cref="ApplyVerdicts"/>.
+        /// the ledger in <see cref="ApplyVerdicts"/>. A contact a shielded prism is part of
+        /// BOUNCES instead (<see cref="PrismMotion.Bounces(Prism, Prism)"/>): nothing is destroyed and
+        /// the bodies' velocities rebound off the contact (<see cref="Bounce"/>).
         /// </summary>
         static void ApplyContacts(PrismSpatialIndex index, float dt, PrismMotionLevel level)
         {
@@ -360,15 +363,44 @@ namespace CosmicShore.Gameplay
                 if (_bodyOfSlot.TryGetValue(contact.Slot, out int j) && j < _prisms.Count)
                     velocity -= (Vector3)((_points[j] - _prevPoints[j]) / dt);
 
+                if (PrismMotion.Bounces(mover, struck))
+                {
+                    Bounce(mover, struck, contact.Slot, velocity);
+                    BouncesTotal++;
+                    continue;
+                }
+
                 var hole = NearestHole(mover.transform.position);
                 bool owned = hole != null && !string.IsNullOrEmpty(hole.CaptureOwnerName);
-                PrismMotion.Annihilate(mover, struck, velocity,
-                    owned ? hole.CaptureDomain : Domains.Blue,
-                    owned ? hole.CaptureOwnerName : ConsumerName,
-                    level);
+                var domain = owned ? hole.CaptureDomain : Domains.Blue;
+                string name = owned ? hole.CaptureOwnerName : ConsumerName;
+                // Both are destroyed (prism motion's collision rule), and drawn as the hole eating them: the fauna's
+                // suction into the hole, not an explosion (Yash, 2026-11-22).
+                if (hole != null) PrismMotion.AnnihilateInto(mover, struck, hole.transform, domain, name);
+                else PrismMotion.Annihilate(mover, struck, velocity, domain, name, level);
                 CollisionsTotal++;
             }
             _contacts.Clear();
+        }
+
+        /// <summary>
+        /// A shielded contact: the mover's velocity rebounds off the contact normal. When the struck prism is another
+        /// body under gravity the two share the impulse equally (equal and opposite); a prism that is not a body keeps still.
+        /// </summary>
+        static void Bounce(Prism mover, Prism struck, int slot, Vector3 relativeVelocity)
+        {
+            var normal = PrismBounce.Normal(mover.transform.position, struck.transform.position, relativeVelocity);
+            bool both = _bodyOfSlot.TryGetValue(slot, out int j) && j >= 0 && j < _prisms.Count && _prisms[j] == struck;
+            var dv = PrismBounce.Impulse(relativeVelocity, normal, PrismMotion.BounceRestitution, both ? 0.5f : 1f);
+            AddVelocity(mover, dv);
+            if (both) AddVelocity(struck, -dv);
+        }
+
+        static void AddVelocity(Prism p, Vector3 dv)
+        {
+            if (dv.sqrMagnitude < 1e-12f || !PrismRenderService.TryGetGravityBody(in p.RenderHandle, out var body)) return;
+            body.Velocity += (float3)dv;
+            PrismRenderService.SetGravityBody(in p.RenderHandle, in body, enabled: true);
         }
 
         static BlackHole NearestHole(Vector3 position)
@@ -716,6 +748,7 @@ namespace CosmicShore.Gameplay
             _verdicts = new NativeArray<byte>(cap, Allocator.Persistent);
             _capturedBy = new NativeArray<int>(cap, Allocator.Persistent);
             _valid = new NativeArray<byte>(cap, Allocator.Persistent);
+            _boxEligible = new NativeArray<byte>(cap, Allocator.Persistent);
             _outputCapacity = cap;
         }
 
@@ -727,6 +760,7 @@ namespace CosmicShore.Gameplay
             if (_verdicts.IsCreated) _verdicts.Dispose();
             if (_capturedBy.IsCreated) _capturedBy.Dispose();
             if (_valid.IsCreated) _valid.Dispose();
+            if (_boxEligible.IsCreated) _boxEligible.Dispose();
             _outputCapacity = 0;
         }
 
@@ -738,6 +772,8 @@ namespace CosmicShore.Gameplay
             if (_indexIds.IsCreated) _indexIds.Dispose();
             if (_bodyOfSlot.IsCreated) _bodyOfSlot.Dispose();
             if (_contacts.IsCreated) _contacts.Dispose();
+            _boxPass?.Dispose();
+            _boxPass = null;
         }
 
         // ---------------- Lifecycle ----------------
@@ -776,6 +812,7 @@ namespace CosmicShore.Gameplay
             CapturedThisSecond = 0;
             ThroatTransitsTotal = 0;
             CollisionsTotal = 0;
+            BouncesTotal = 0;
             _level = PrismMotionLevel.Showcase;
             DisposeLedger();
             DisposeOutputs();

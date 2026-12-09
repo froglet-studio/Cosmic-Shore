@@ -20,6 +20,10 @@ namespace CosmicShore.Engine
         public int width, height, msaaSamples, volumeDepth, mipCount, depthBufferBits;
         public RenderTextureFormat colorFormat;
         public bool sRGB, useMipMap, autoGenerateMips, enableRandomWrite, bindMS;
+        /// <summary>Original contract: the colour format as a GraphicsFormat. Recorded; the port allocates from <see cref="colorFormat"/>.</summary>
+        public CosmicShore.Engine.Experimental.Rendering.GraphicsFormat graphicsFormat { get; set; }
+        /// <summary>Original contract: the depth-stencil format (None: no depth). Recorded only.</summary>
+        public CosmicShore.Engine.Experimental.Rendering.GraphicsFormat depthStencilFormat { get; set; }
         public RenderTextureDescriptor(int width, int height) : this(width, height, RenderTextureFormat.Default, 0) { }
         public RenderTextureDescriptor(int width, int height, RenderTextureFormat colorFormat, int depthBufferBits)
         {
@@ -50,6 +54,13 @@ namespace CosmicShore.Engine
         public RenderTextureMemoryless memorylessMode { get; set; }
         public bool isPowerOfTwo { get; set; }
         public int Version { get; private set; }
+
+        /// <summary>
+        /// Amoebius only (no Unity member): pixels a CPU producer wrote into this target - a VideoPlayer's decoded frame
+        /// (<see cref="CosmicShore.Engine.Video.VideoPlayer.FrameDecoder"/>). The renderer draws a target no camera rendered
+        /// from it; null shows nothing new.
+        /// </summary>
+        public Texture2D cpuFrame { get; set; }
         public RenderTextureDescriptor descriptor
         {
             get => new(width, height, format, depth) { msaaSamples = antiAliasing, sRGB = sRGB, useMipMap = useMipMap, enableRandomWrite = enableRandomWrite };

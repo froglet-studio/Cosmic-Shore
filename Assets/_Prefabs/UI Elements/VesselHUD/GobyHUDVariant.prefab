@@ -172,7 +172,7 @@ MonoBehaviour:
   - element: 2
     icon: {fileID: 7881000000000001115}
     upgradedSprite: {fileID: 0}
-    gauge: {fileID: 0}
+    gauge: {fileID: 7881000000000001223}
   - element: 3
     icon: {fileID: 7881000000000001125}
     upgradedSprite: {fileID: 0}
@@ -182,7 +182,7 @@ MonoBehaviour:
     upgradedSprite: {fileID: 0}
     gauge: {fileID: 7881000000000001203}
   coreAbilities: []
-  omniAbilitySprite: {fileID: 0}
+  omniAbilitySprite: {fileID: 21300000, guid: e03847ac72acca153a9ad5ebed011e24, type: 3}
   upgradeHighlightScale: 1.15
   upgradePunchScale: 1.35
   upgradePunchDuration: 0.35
@@ -195,17 +195,26 @@ MonoBehaviour:
   - element: 1
     goby: {fileID: 21300000, guid: c800cffcb3c323d2b40c0b31e143ca80, type: 3}
     pistol: {fileID: 21300000, guid: 2f4ed38e1439e9286a3cab32ded186d9, type: 3}
+    gobyUpgraded: {fileID: 0}
+    pistolUpgraded: {fileID: 21300000, guid: 38c198ee16a6f0c4f0ca77d7abd6e801, type: 3}
   - element: 2
     goby: {fileID: 21300000, guid: b9a4dab02bd4c4da7e78cb9ce35cf242, type: 3}
     pistol: {fileID: 21300000, guid: 5e2c67481aefb6fa224dd99648dfd7ab, type: 3}
+    gobyUpgraded: {fileID: 0}
+    pistolUpgraded: {fileID: 21300000, guid: 0a5019527318a505cf54ed0cce230388, type: 3}
   - element: 3
     goby: {fileID: 21300000, guid: 0bd93aecdf1715c37c0ee8e887888ad1, type: 3}
     pistol: {fileID: 21300000, guid: 9de4b8518ebfa1ef0bbc36a48f5af60c, type: 3}
+    gobyUpgraded: {fileID: 21300000, guid: ad6839521a72a9a8ad1f8b052c7bec22, type: 3}
+    pistolUpgraded: {fileID: 0}
   - element: 4
     goby: {fileID: 21300000, guid: b40f0c9dcf80aff353c978ffef5e08ba, type: 3}
     pistol: {fileID: 21300000, guid: 3fa5c9fbcc1c01efc8c644899d61a475, type: 3}
+    gobyUpgraded: {fileID: 21300000, guid: a0dd35aca3924e520df672ac25408f37, type: 3}
+    pistolUpgraded: {fileID: 0}
   timeGauge: {fileID: 7881000000000001203}
   spaceGauge: {fileID: 7881000000000001213}
+  massGauge: {fileID: 7881000000000001223}
   gaugeColor: {r: 0.22, g: 0.51, b: 1, a: 0.55}
   gaugeFullColor: {r: 0.96, g: 0.96, b: 1, a: 0.5}
 --- !u!1 &7881000000000001100
@@ -348,6 +357,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7881000000000001113}
+  - {fileID: 7881000000000001221}
   m_Father: {fileID: 4008663166261383075}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -426,6 +436,81 @@ MonoBehaviour:
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7881000000000001220
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7881000000000001221}
+  - component: {fileID: 7881000000000001222}
+  - component: {fileID: 7881000000000001223}
+  m_Layer: 5
+  m_Name: PistolEnergyGauge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7881000000000001221
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881000000000001220}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7881000000000001111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 60, y: 60}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7881000000000001222
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881000000000001220}
+  m_CullTransparentMesh: 1
+--- !u!114 &7881000000000001223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881000000000001220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0

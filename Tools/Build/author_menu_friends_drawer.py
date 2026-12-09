@@ -14,10 +14,10 @@ section 45.4; the owner chose option A, "Orb", over the bond rail).
        |                            three party members on the inner ring, "N online" under it
        |                            (KitPresenceOrb); pressing it opens the drawer
        '- Window                    panel that slides in from the left and takes the whole left side
-          |                         under the top nav (460 wide, maximised 720; section 68): over a hub
+          |                         under the top nav (460 wide; section 68): over a hub
           |                         window it docks and the cards move right (FriendsDrawerDock); over a
           |                         game's configure or Settings it never opens. The lattice is behind it:
-          |                         the Space glyph and title, a minimise (slide back) and a maximise
+          |                         the people glyph and title, and a minimise (slide back) - no maximise
           '- PartyPanel             THE shared party panel (item 3's prefab, instanced - never copied),
                                     drawn as the party molecule since rev 6 (author_menu_arcade.py)
 
@@ -68,19 +68,20 @@ MODAL_WINDOWS_RT = "6818916199485298600"
 
 # §68 (Shombith, 2026-10-25): the window takes the whole left side, from under the top nav (DOCK_TOP) to the bottom,
 # flush with the screen edge, so its height follows the screen; over a hub window it docks and the cards move right
-# (FriendsDrawerDock, author_menu_arcade.drawer_dock). Only the widths are fixed.
+# (FriendsDrawerDock, author_menu_arcade.drawer_dock). Only the width is fixed (no maximise since 2026-10-26).
 NORMAL_W = 460
-MAXIMISED_W = 720
 DOCK_TOP, DOCK_BOTTOM = 84, 0
 INSET = 0
 BTN = 28
+MIN_HIT, MIN_PLATE = 48, 36        # the friends drawer minimise: hit area, visible plate
 
 # The presence orb (section 45.4). Its place is author_menu_arcade.ORB_* (the windows' gutter gate reads it too);
 # its member seats sit on the shader's inner ring at author_ui_lattice.ORB_MEMBER_ANGLES.
 ORB = AR.ORB_SIZE
 YOU = 30            # your avatar's ring
 MEMBER = 22         # a member's ring
-COUNT_H = 18
+COUNT_H = 24         # the count line is the top menu's size (Button, 18); "99 ONLINE" is ~101 wide: wider than the orb
+COUNT_W = 104
 MAX_DOTS = 8
 
 
@@ -101,10 +102,14 @@ class Patch(HM.Patch):
 
 
 def seat_nodes(parent, key, size, pos=(0, 0)):
-    """An avatar in an octagon: the ring KitPresenceOrb paints the pilot's domain colour, a dark gap, the icon."""
+    """An avatar seat: the icon, which KitPresenceOrb / FriendProfilePopup wrap in the round avatar border
+    (AvatarRippleBorder, Rev 127 D, section 217) in the pilot's domain colour. The octagon Ring and Gap it used to sit
+    in stay as disabled Images, so the scripts' legacy ring fields keep their references."""
     for part, inset, colour in (("Ring", 0, tok("NeutralLightest")), ("Gap", 3, tok("SurfaceVeryDark"))):
         n = parent.child(N(f"{key}/{part}", part, R(pos=pos, size=(size - inset, size - inset))))
-        n.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(colour, K.kit_sprite("kit_oct_fill")))
+        img = K.image(colour, K.kit_sprite("kit_oct_fill"))
+        n.add("cr", 222, K.canvas_renderer()).add(
+            "img", 114, lambda ctx, go, img=img: img(ctx, go).replace("  m_Enabled: 1\n", "  m_Enabled: 0\n", 1))
     icon = parent.child(N(f"{key}/Avatar", "Avatar", R(pos=pos, size=(size - 5, size - 5))))
     icon.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 1.0), AR.AVATAR_PLACEHOLDER, preserve=True))
 
@@ -132,8 +137,9 @@ def orb_node(parent):
         seat_nodes(m, f"Drawer/Orb/Member{i + 1}", MEMBER)
     you = o.child(N("Drawer/Orb/You", "You", R(size=(YOU, YOU))))
     seat_nodes(you, "Drawer/Orb/You", YOU)
-    count = o.child(N("Drawer/Orb/Count", "Count", R((0, 0), (1, 0), (0, -4), (0, COUNT_H), (0.5, 1))))
-    AR.label_e(count, "Friends", "Label", "NeutralLightest", driven=True, align="center")
+    # Left-aligned on the orb's left edge and wider than the orb (the 16 px margin to the wall stays the margin).
+    count = o.child(N("Drawer/Orb/Count", "Count", R((0, 0), None, (0, -4), (COUNT_W, COUNT_H), (0, 1))))
+    AR.label_e(count, "Friends", "Button", "NeutralLightest", driven=True, align="left")
     o.add("button", 114, lambda ctx, go: mono(go, A.BUTTON,
           orb_tint() + f"  m_TargetGraphic: {ref(ctx.c('Drawer/Orb/Field', 'img'))}\n" + A.calls([])))
     o.add("audio", 114, A.menu_audio(11))
@@ -153,7 +159,10 @@ def orb_node(parent):
     return o
 
 
-WINDOW_TINT = 0.6   # the same wash as author_menu_profile.RECORD_TINT
+# The window's blue wash over its black was 0.6 (the pilot record's), then 0.45 (2026-10-31: "decrease the tone of the
+# blue a little bit on the bg"), and is gone since Rev 172 A (Docs/MENU_REDESIGN_B.md section 267; Shombith, 2026-12-08:
+# "with the blue bg it does not match the theme of other UIs in the game"): the drawer is the Arcade window's own plate,
+# SurfaceBlack under the sea lines, with no SurfaceDark wash. The record keeps its 0.6.
 
 
 def window_node(parent):
@@ -165,32 +174,50 @@ def window_node(parent):
     # opaque"): solid SurfaceBlack with a SurfaceDark wash, so it reads navy, not black. It was glass at 0.9 (2026-10-16 /
     # 10-17). The lattice draws over both.
     fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack"), K.kit_sprite("kit_sliver14_fill"), True, raycast=True))
-    tint = w.child(N("Drawer/Window/Tint", "Tint", STRETCH))
-    tint.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark", WINDOW_TINT), K.kit_sprite("kit_sliver14_fill"), True))
     # Rev 6: the living lattice behind the panel and a Space (people) rim round it. Rev 7: the two-layer window lattice
     # (with its element energy) rather than the faint panel one - the party panel no longer covers it with a slab.
-    w.children.append(M.window_sea_node("Drawer/Window/Lattice", name="Sea"))
+    # Rev 172 A, second pass (Shombith, 2026-12-08, over the first build: "Pretty sure this is the old friend UI"): no sea
+    # behind the drawer either - its wash (Sea_Window.mat's WashTop, a navy at 0.75) and wave lines were the blue the
+    # board took away. The board draws the drawer flat: the ground, its hairline and the sliver.
     bord = w.child(N("Drawer/Window/Border", "Border", STRETCH))
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite("kit_sliver14_line1"), True))
     glyph = w.child(N("Drawer/Window/TitleGlyph", "TitleGlyph", TL(20, 16, 24, 24)))
-    glyph.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 1.0), H.element_glyph("Space"), preserve=True))
+    # The people glyph, never an element's (Shombith, 2026-10-26: "you used elemental icon for friends you should never
+    # do that"): element glyphs mean elements only.
+    glyph.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("NeutralLightest"), K.chrome_sprite("chrome_people"), preserve=True))
     label(w.child(N("Drawer/Window/Title", "Title", TL(52, 18, 200, 22))), "Friends", "Label", "NeutralLightest")
-    # Minimise (a bar): slides the window back to the handle.
-    HM.icon_button(w, "Drawer/Window/Minimise", "Minimise", None, TR(16 + BTN + 6, 14, BTN, BTN))
-    # Maximise / restore: one button, two glyphs the drawer swaps (a screen to grow, a chevron to shrink).
-    mx = HM.icon_button(w, "Drawer/Window/Maximise", "Maximise", "chrome_display", TR(16, 14, BTN, BTN))
-    next(c for c in mx.children if c.key == "Drawer/Window/Maximise/Glyph").add("cg", 225, H.canvas_group(True))
-    rs = mx.child(N("Drawer/Window/Maximise/Restore", "Restore", R(size=(14, 14))))
-    rs.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight"), K.chrome_sprite("chrome_arrow_down"), preserve=True)) \
-        .add("cg", 225, H.canvas_group(False))
+    # Minimise (a bar): slides the window back to the handle. No maximise (Shombith, 2026-10-26).
+    # The panel starts below the title row; the minimise (drawn after it, so it keeps the clicks) is a 48 hit area round
+    # a 36 square plate: too small and plateless before, hard to hit on a phone (2026-11-09).
     w.children.append(K.Instance("Drawer/Window/PartyPanel", "PartyPanel", PARTY_GUID, "PartyPanel",
-                                 R((0, 0), (1, 1), (0, -28), (-40, -76)), ()))
+                                 R((0, 0), (1, 1), (0, -48), (-40, -96)), ()))
+    HM.icon_button(w, "Drawer/Window/Minimise", "Minimise", None, TR(8, 6, MIN_HIT, MIN_HIT), plate=MIN_PLATE)
     return w
 
 
 # Rev 7 (section 47.3): an online pilot's profile card, popped beside the drawer's window level with the avatar the
 # pointer rests on (the approved "Friend profile" board).
-CARD_W, CARD_H = 400, 292
+CARD_W, CARD_H = 400, 372
+# The card's actions (2026-10-31, Shombith: the card's one button read as garble, and JOIN was missing): JOIN and INVITE on
+# one row, REPORT and BLOCK on the row under it, each in its own slot. Report and Block were runtime copies of INVITE, and
+# a copy keeps the original's place, so three words drew over each other in one button. Choosing a report reason swaps
+# the four for the three reasons in the same slots (FriendProfilePopup.reasonGroups).
+# Rev 172 A (section 267): the card leads with the row's verb, full width (PRIMARY), the other choice under it
+# (SECONDARY), and REPORT / BLOCK small at the foot. FriendProfilePopup.rowVerbFirst puts Join or Invite in the primary
+# slot by the pilot's state; the reasons take the same three places when Report is pressed.
+ACT_FULL = CARD_W - 40
+PRIMARY = ((20, 98), (ACT_FULL, 44))                 # (anchored position from the card's bottom-left, size)
+SECONDARY = ((20, 54), (ACT_FULL, 36))
+FOOT_W, FOOT_H = 120, 28
+FOOT_REPORT = ((CARD_W - 20 - 2 * FOOT_W - 8, 16), (FOOT_W, FOOT_H))
+FOOT_BLOCK = ((CARD_W - 20 - FOOT_W, 16), (FOOT_W, FOOT_H))
+FOOT_FULL = ((20, 16), (ACT_FULL, FOOT_H))
+# (key, place, variant, caption): the words on REPORT, BLOCK and the reasons are replaced from
+# Resources/PlayerReportConfig when the card starts; these captions are what the editor shows before that.
+CARD_ACTIONS = (("Join", PRIMARY, "Cta", "JOIN"), ("Invite", SECONDARY, "Default", "INVITE"),
+                ("Report", FOOT_REPORT, "Default", "REPORT"), ("Block", FOOT_BLOCK, "Cancel", "BLOCK"),
+                ("Reason0", PRIMARY, "Default", "CHEATING"), ("Reason1", SECONDARY, "Default", "OFFENSIVE NAME"),
+                ("Reason2", FOOT_FULL, "Default", "TROLLING"))
 CARD_AVATAR = 84
 PK = "Drawer/Profile/Card"
 
@@ -234,8 +261,8 @@ def profile_node(parent):
     AR.label_e(game.child(N(f"{PK}/Game/Value", "Value", TR(20, 4, 240, 28))), "", "Body", "TextLight",
                driven=True, align="right")
     # JOIN in Time (where you go next), INVITE in Space (people), as the board; the popup swaps JOIN for SPECTATE.
-    for key, x, variant, caption in (("Join", 20, "Cta", "JOIN"), ("Invite", 196, "Default", "INVITE")):
-        slot = card.child(N(f"{PK}/{key}Slot", f"{key}Slot", R((0, 0), None, (x, 20), (164, 36), (0, 0))))
+    for key, (pos, size), variant, caption in CARD_ACTIONS:
+        slot = card.child(N(f"{PK}/{key}Slot", f"{key}Slot", R((0, 0), None, pos, size, (0, 0))))
         slot.add("cg", 225, H.canvas_group(False))
         slot.children.append(P.kit_button(f"{PK}/{key}", f"{key}Button", variant, caption, STRETCH, opaque=False, small=True))
     pr.add("popup", 114, lambda ctx, go: mono(go, S["popup"],
@@ -251,9 +278,18 @@ def profile_node(parent):
            f"  inviteButton: {ref(ctx.iref(f'{PK}/Invite', 'root#button'))}\n"
            f"  inviteLabel: {ref(ctx.iref(f'{PK}/Invite', 'Label#kt'))}\n  inviteGroup: {ref(ctx.c(f'{PK}/InviteSlot', 'cg'))}\n"
            f"  closeButton: {ref(ctx.c(f'{PK}/Close', 'button'))}\n"
-           "  onlineWord: Online\n  inLobbyWord: In a lobby\n  inYourPartyWord: In your party\n"
+           f"  reportButton: {ref(ctx.iref(f'{PK}/Report', 'root#button'))}\n"
+           f"  reportLabel: {ref(ctx.iref(f'{PK}/Report', 'Label#kt'))}\n  reportGroup: {ref(ctx.c(f'{PK}/ReportSlot', 'cg'))}\n"
+           f"  blockButton: {ref(ctx.iref(f'{PK}/Block', 'root#button'))}\n"
+           f"  blockLabel: {ref(ctx.iref(f'{PK}/Block', 'Label#kt'))}\n  blockGroup: {ref(ctx.c(f'{PK}/BlockSlot', 'cg'))}\n"
+           + "  reasonGroups:\n" + "".join(f"  - {ref(ctx.c(f'{PK}/Reason{i}Slot', 'cg'))}\n" for i in range(3))
+           + "  onlineWord: Online\n  inLobbyWord: In a lobby\n  inYourPartyWord: In your party\n"
            "  partyFullWord: Party full\n  inMatchWord: In a match\n  countTemplate: '{count} / {max}'\n"
            "  joinWord: Join\n  spectateWord: Spectate\n  inviteWord: Invite\n  invitedWord: Invited\n"
+           "  rowVerbFirst: 1\n"
+           f"  primaryPosition: {{x: {PRIMARY[0][0]}, y: {PRIMARY[0][1]}}}\n  primarySize: {{x: {PRIMARY[1][0]}, y: {PRIMARY[1][1]}}}\n"
+           f"  secondaryPosition: {{x: {SECONDARY[0][0]}, y: {SECONDARY[0][1]}}}\n"
+           f"  secondarySize: {{x: {SECONDARY[1][0]}, y: {SECONDARY[1][1]}}}\n"
            "  showDelay: 0.3\n  hideDelay: 0.25\n  gap: 16\n"))
     return pr
 
@@ -273,11 +309,8 @@ def host_node():
              f"  handleGroup: {ref(ctx.c('Drawer/Orb', 'cg'))}\n  handleButton: {ref(ctx.c('Drawer/Orb', 'button'))}\n"
              f"  windowGroup: {ref(ctx.c('Drawer/Window', 'cg'))}\n  window: {ref(ctx.rt('Drawer/Window'))}\n"
              f"  minimiseButton: {ref(ctx.c('Drawer/Window/Minimise', 'button'))}\n"
-             f"  maximiseButton: {ref(ctx.c('Drawer/Window/Maximise', 'button'))}\n"
-             f"  restoreGlyph: {ref(ctx.c('Drawer/Window/Maximise/Restore', 'cg'))}\n"
-             f"  maximiseGlyph: {ref(ctx.c('Drawer/Window/Maximise/Glyph', 'cg'))}\n"
              "  screenSwitcher: {fileID: 0}\n"
-             f"  normalWidth: {NORMAL_W}\n  maximisedWidth: {MAXIMISED_W}\n  dockTop: {DOCK_TOP}\n  dockBottom: {DOCK_BOTTOM}\n"
+             f"  normalWidth: {NORMAL_W}\n  dockTop: {DOCK_TOP}\n  dockBottom: {DOCK_BOTTOM}\n"
              f"  openInset: {INSET}\n  moveSeconds: 0.22\n"))
     return host
 
@@ -327,7 +360,17 @@ def transform(text_):
     # retired for the orb) is removed rather than left orphaned under the Drawer.
     host_rt = str(p.ctx.rt("Host"))
     if p.sc.has(host_rt):
-        for fid in subtree_docs(p.sc, host_rt):
+        gone = subtree_docs(p.sc, host_rt)
+        # A RectTransform an older version parented under the drawer but its parent no longer lists (a retired focus
+        # ring under the retired maximise button) is not reached through m_Children: sweep by m_Father as well.
+        while True:
+            strays = {f for f in p.sc.order if f not in gone and p.sc.cls[f] == 224
+                      and (m := re.search(r"m_Father: \{fileID: (-?\d+)\}", p.sc.docs[f])) and m.group(1) in gone}
+            if not strays:
+                break
+            for r in strays:
+                gone |= subtree_docs(p.sc, r)
+        for fid in gone:
             p.sc.remove(fid)
     host = host_node()
     rt = p.emit(host, SAFE_AREA_RT, MODAL_WINDOWS_RT)
@@ -360,7 +403,7 @@ def validate(files):
         "the drawer must draw right after ModalWindows and the hub nav (over every window)"
     dr = sc.docs[str(ctx.c("Host", "drawer"))]
     for f, want in (("handleButton", ctx.c("Drawer/Orb", "button")), ("window", ctx.rt("Drawer/Window")),
-                    ("minimiseButton", ctx.c("Drawer/Window/Minimise", "button")), ("maximiseButton", ctx.c("Drawer/Window/Maximise", "button")),
+                    ("minimiseButton", ctx.c("Drawer/Window/Minimise", "button")),
                     ("windowGroup", ctx.c("Drawer/Window", "cg")), ("handleGroup", ctx.c("Drawer/Orb", "cg"))):
         assert f"  {f}: {{fileID: {want}}}" in dr, f"FriendsDrawer.{f} is not wired"
     validate_orb(sc, ctx)
@@ -372,6 +415,7 @@ def validate(files):
     ch = sc.docs[crystal_handler(sc)]
     assert f"  - {{fileID: {ctx.c('Host', 'cg')}}}" in ch, "the drawer does not fade with the menu in freestyle"
     validate_profile(sc, ctx)
+    validate_plate(sc, ctx)
     validate_dock(sc, ctx, files.get("__hub__") or hub_windows())
     for fid in sc.order:
         for m in re.finditer(r"\{fileID: (-?\d+)\}", sc.docs[fid]):
@@ -395,7 +439,7 @@ def validate_dock(sc, ctx, hub):
                  f"m_SizeDelta: {K.v2(NORMAL_W, -(DOCK_TOP + DOCK_BOTTOM))}"):
         assert want in win, f"the drawer window does not take the whole left side ({want} missing)"
     dr = sc.docs[str(ctx.c("Host", "drawer"))]
-    for f, v in (("normalWidth", NORMAL_W), ("maximisedWidth", MAXIMISED_W), ("dockTop", DOCK_TOP), ("dockBottom", DOCK_BOTTOM)):
+    for f, v in (("normalWidth", NORMAL_W), ("dockTop", DOCK_TOP), ("dockBottom", DOCK_BOTTOM)):
         assert f"  {f}: {v}\n" in dr, f"FriendsDrawer.{f} is not {v}"
     for path, text_ in hub.items():
         dock = re.search(r"^--- !u!114 &-?\d+\nMonoBehaviour:\n((?:(?!--- ).*\n)*?  m_Script: \{fileID: 11500000, guid: %s, type: 3\}\n(?:(?!--- ).*\n)*)" % DOCK, text_, re.M)
@@ -406,7 +450,16 @@ def validate_dock(sc, ctx, hub):
             rt = re.search(r"^--- !u!224 &%s\n(?:(?!--- ).*\n)*?  m_GameObject: \{fileID: (-?\d+)\}" % fid, text_, re.M)
             go = rt and re.search(r"^--- !u!1 &%s\n(?:(?!--- ).*\n)*?  m_Name: (\w+)" % rt.group(1), text_, re.M)
             names.add(go.group(1) if go else None)
-        assert names == {"Header", "Body"}, f"{path}: the dock must push the Header and the Body, pushes {names}"
+        # The Voyage window's dock also pushes its VoyagePages (the Mission window's own generator owns that wiring).
+        assert names == {"Header", "Body"} or names == {"Header", "Body", "VoyagePages"}, \
+            f"{path}: the dock must push the Header and the Body, pushes {names}"
+
+
+def validate_plate(sc, ctx):
+    """Rev 172 A: the drawer's window has no SurfaceDark wash over its black (the blue that did not match)."""
+    kids = re.findall(r"\{fileID: (-?\d+)\}", re.search(r"^  m_Children:\n((?:  - .*\n)*)",
+                                                         sc.docs[str(ctx.rt("Drawer/Window"))], re.M).group(1))
+    assert str(ctx.rt("Drawer/Window/Tint")) not in kids, "the drawer's blue wash (Window/Tint) is back"
 
 
 def validate_profile(sc, ctx):
@@ -421,13 +474,31 @@ def validate_profile(sc, ctx):
     assert f"  edge: {{fileID: {ctx.rt('Drawer/Window')}}}\n" in pop, "the card does not sit beside the drawer's window"
     assert f"  friendsData: {{fileID: 11400000, guid: {AR.FRIENDS_DATA}, type: 2}}\n" in pop, "the card cannot tell a friend"
     for f in ("group", "card", "avatar", "ring", "nameText", "friendTag", "stateLabel", "stateValue", "gameRow", "gameValue",
-              "joinButton", "joinLabel", "joinGroup", "inviteButton", "inviteLabel", "inviteGroup", "closeButton"):
+              "joinButton", "joinLabel", "joinGroup", "inviteButton", "inviteLabel", "inviteGroup", "closeButton",
+              "reportButton", "reportLabel", "reportGroup", "blockButton", "blockLabel", "blockGroup"):
         m = re.search(rf"^  {f}: \{{fileID: (-?\d+)\}}", pop, re.M)
         assert m and m.group(1) != "0", f"FriendProfilePopup.{f} is not wired"
     for f in ("onlineWord", "inLobbyWord", "inYourPartyWord", "partyFullWord", "inMatchWord", "joinWord", "spectateWord",
               "inviteWord", "invitedWord"):
         assert re.search(rf"^  {f}: \S", pop, re.M), f"FriendProfilePopup.{f} is blank (the card would show nothing there)"
     assert "  countTemplate: '{count} / {max}'\n" in pop, "the party size template lost a token"
+    reasons = re.findall(r"^  - \{fileID: (-?\d+)\}", pop.split("  reasonGroups:\n")[1], re.M)[:3] if "  reasonGroups:\n" in pop else []
+    assert reasons == [str(ctx.c(f"{PK}/Reason{i}Slot", "cg")) for i in range(3)], \
+        "the three report reasons are not authored slots (copies of INVITE land on INVITE)"
+    # The actions shown together never share a place (2026-10-31: REPORT, BLOCK and INVITE drew as one button).
+    def box(key):
+        rt = sc.docs[str(ctx.rt(f"{PK}/{key}Slot"))]
+        return _vec(rt, "m_AnchoredPosition") + _vec(rt, "m_SizeDelta")
+    for together in (("Join", "Invite", "Report", "Block"), ("Reason0", "Reason1", "Reason2")):
+        boxes = [box(k) for k in together]
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                (ax, ay, aw, ah), (bx, by, bw, bh) = boxes[i], boxes[j]
+                assert ax + aw <= bx or bx + bw <= ax or ay + ah <= by or by + bh <= ay, \
+                    f"the card's {together[i]} and {together[j]} overlap: they would draw as one button"
+    # Rev 172 A: the card leads with the row's verb; the popup's two places are the generator's.
+    assert "  rowVerbFirst: 1\n" in pop, "the card does not lead with the row's verb (Rev 172 A)"
+    assert f"  primarySize: {{x: {PRIMARY[1][0]}, y: {PRIMARY[1][1]}}}\n" in pop, "the card's primary place is not the generator's"
     card = sc.docs[str(ctx.c(f"{PK}/Fill", "img"))]
     assert "  m_RaycastTarget: 1\n" in card, "the card does not take the pointer (it would close as you reach for JOIN)"
 
@@ -444,6 +515,12 @@ def validate_orb(sc, ctx):
     angles, and the window wears the Space rim over the lattice. Rev 3's Handle is gone."""
     names = [sc.field(sc.go_of(r), "m_Name") for r in subtree_rts(sc, str(ctx.rt("Host")))]
     assert "Handle" not in names, "rev 3's Handle is still under the drawer (the orb replaced it)"
+    assert "Maximise" not in names, "the friends window has a maximise button again (Shombith, 2026-10-26: remove it)"
+    title = sc.docs[str(ctx.c("Drawer/Window/TitleGlyph", "img"))]
+    assert f"guid: {K.chrome_sprite('chrome_people')}" in title, "the friends title glyph is not the people glyph"
+    for element in ("Charge", "Mass", "Space", "Time"):
+        assert f"guid: {H.element_glyph(element)}" not in title, \
+            f"the friends title wears the {element} glyph (an element glyph means an element, never people)"
     orb_rt = sc.docs[str(ctx.rt("Drawer/Orb"))]
     assert _vec(orb_rt, "m_AnchoredPosition") == (AR.ORB_X, AR.ORB_Y) and _vec(orb_rt, "m_SizeDelta") == (ORB, ORB), \
         f"the orb moved off author_menu_arcade.ORB_* (the windows' gutter gate measures against those)"
@@ -468,7 +545,9 @@ def validate_orb(sc, ctx):
     border = sc.docs[str(ctx.c("Drawer/Window/Border", "img"))]
     assert not any(f"guid: {g}" in border for g in M.RETIRED_RIM_GUIDS), \
         "the drawer window is lit with an element rim again (Docs/UI_COLOR_RULES.md)"
-    assert f"guid: {M.SEA_WINDOW_MAT}" in sc.docs[str(ctx.c("Drawer/Window/Lattice", "img"))], "the drawer window has no sea behind it"
+    window = sc.docs[str(ctx.rt("Drawer/Window"))]
+    assert f"fileID: {ctx.rt('Drawer/Window/Lattice')}}}" not in window, \
+        "the drawer has the sea behind it again (its navy wash and waves are the blue Rev 172 A took away)"
 
 
 def subtree_rts(sc, rt):
@@ -508,6 +587,10 @@ def self_test(files):
         ("the window's element rim back", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.c("Drawer/Window/Border", "img"), "  m_Material: {fileID: 0}\n",
             f"  m_Material: {{fileID: 2100000, guid: {M.rim_material('Space')}, type: 2}}\n"))),
+        ("an element glyph on the friends title", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.c("Drawer/Window/TitleGlyph", "img"), K.chrome_sprite("chrome_people"), H.element_glyph("Space")))),
+        ("a maximise button back on the friends window", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.go("Drawer/Window/Minimise"), "  m_Name: Minimise\n", "  m_Name: Maximise\n"))),
         ("rev 3's handle left behind", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.go("Drawer/Orb"), "  m_Name: PresenceOrb\n", "  m_Name: Handle\n"))),
         ("the drawer ungated offline", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
@@ -519,6 +602,17 @@ def self_test(files):
             f"  - {{fileID: {ctx.rt('Drawer/Profile')}}}\n  - {{fileID: {ctx.rt('Drawer/Window')}}}\n"))),
         ("the profile card's JOIN word blanked", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.c("Drawer/Profile", "popup"), "  joinWord: Join\n", "  joinWord: \n"))),
+        ("REPORT on INVITE's place again (one unreadable button)", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.rt(f"{PK}/ReportSlot"), f"m_AnchoredPosition: {K.v2(*FOOT_REPORT[0])}",
+            f"m_AnchoredPosition: {K.v2(*SECONDARY[0])}"))),
+        ("the blue wash back on the drawer", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.rt("Drawer/Window"), "  m_Children:\n", f"  m_Children:\n  - {{fileID: {ctx.rt('Drawer/Window/Tint')}}}\n"))),
+        ("the sea back behind the drawer", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.rt("Drawer/Window"), "  m_Children:\n", f"  m_Children:\n  - {{fileID: {ctx.rt('Drawer/Window/Lattice')}}}\n"))),
+        ("the card back to its authored Join and Invite places", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.c("Drawer/Profile", "popup"), "  rowVerbFirst: 1\n", "  rowVerbFirst: 0\n"))),
+        ("the report reasons back to copies of INVITE", lambda f: f.__setitem__(SCENE, re.sub(
+            r"  reasonGroups:\n(  - \{fileID: -?\d+\}\n)+", "  reasonGroups: []\n", f[SCENE], count=1))),
         ("the profile card's friend list unwired", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.c("Drawer/Profile", "popup"), f"guid: {AR.FRIENDS_DATA}", "guid: " + "0" * 32))),
     ]

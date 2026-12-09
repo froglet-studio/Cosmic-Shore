@@ -31,6 +31,7 @@ re-emitted and validated on every run, --check included.
 
 import argparse
 import hashlib
+import math
 import importlib.util
 import os
 import re
@@ -60,10 +61,12 @@ S = dict(
     kt=K.kit_script("KitText"), cover=K.kit_script("KitCoverImage"),
     record=C.script("ProfileRecordWindow"), studio=C.script("AudioStudioPanel"), picker=C.script("FavouritePilotPicker"),
     nowplaying=C.script("NowPlayingCard"), cbp=C.script("ControllerButtonPress"),
+    tab=K.kit_script("KitTextTab"), colours=C.script("ProfileColorSetsPanel"),
 )
 # Rev 10 (section 56): the pilot record window's data.
 VESSEL_LIST = "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"   # the Hangar's roster (HangarScreen.ShipList)
-CAPTAIN_LIST = "Assets/_SO_Assets/Captains/Elemental/ElementalCaptains.asset"
+# The painted pilots' close-ups: the favourite pilot's portrait and the picker's tiles (the crew, 2026-11-29).
+PILOT_SCENES = "Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset"
 SOUNDTRACK_ASSET = "Assets/_SO_Assets/Audio/Soundtrack.asset"
 SOUNDTRACK_GUID = "6a1c3e5b7d9f4b2a8c0e1f3a5b7c9d10"
 # The nine tracks in event:/Music/Music today (the FMOD project's Music event, a random multi-sound).
@@ -97,6 +100,8 @@ VESSEL_PITCH, VESSEL_ROW_H = 33, 30         # Rev 13: eight rows in the 326-tall
 STUDIO_PITCH, STUDIO_ROW_H = 46, 40         # Rev 13: nine track rows in the 664-tall Audio Studio column
 FAV_STATS = (("Games", "Games"), ("Drift", "Best drift"), ("Boost", "Best boost"), ("Prisms", "Prisms broken"))
 PAD_B, PAD_LB, PAD_RB = 5, 10, 11            # UnityEngine.InputSystem.LowLevel.GamepadButton
+REPLAYS_MODAL = 19                           # ScreenSwitcher.ModalWindows.REPLAYS - My Replays (author_menu_replays.py)
+OPEN_MODAL = C.script("OpenModalButton")
 SLIDER = "67db9e8f0e2ae9c40bc1e2b64352a6b4"
 PACKAGE = C.PACKAGE | {SLIDER}
 C.STUB_KIND.update({"track": (114, S["track"]), "slider": (114, SLIDER), "screen": (114, S["screen"])})
@@ -327,13 +332,24 @@ def build_view():
 
     # The record first in hierarchy: Refocus lands on the first live Selectable (the favourite pilot's CHANGE).
     build_record(root)
+    # Rev 51 A (section 123): the Colour sets page, a layer over the record that the header's two tabs switch to.
+    build_colour_sets(root)
 
     head = root.child(N("Header", "Header", TL(40, 96, 900, 64)))
     head.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", distance=10))
     label(head.child(N("Header/Eyebrow", "Eyebrow", TL(0, 4, 300, 18))), "Profile", "Label", "NeutralLightest")
     label(head.child(N("Header/Title", "Title", TL(0, 24, 600, 40))), "Your pilot", "H2", "TextLight")
+    build_tabs(root)
     w, h = K.button_size("BACK", small=True)
     root.children.append(pad_button("Back", "BackButton", "Default", "BACK", TR(40, 108, w, h), PAD_B, "Record"))
+    # My Replays (Yash, 2026-10-26: "inside profiles should have my replay area where I can choose the last 10
+    # games"): left of BACK, opening ModalWindows.REPLAYS through OpenModalButton - the window names the player's
+    # last games and plays one inside its arena (Docs/REPLAYS.md section 6).
+    rw, rh = K.button_size("MY REPLAYS", small=True)
+    root.children.append(Inst("Replays", "KitButtonSmall", "ReplaysButton", TR(40 + w + 12, 108, rw, rh),
+                              K.button_mods("KitButtonSmall", "Default", False, "MY REPLAYS", small=True),
+                              added=[("open", 114, lambda ctx, go: mono(go, OPEN_MODAL,
+                                      f"  target: {REPLAYS_MODAL}\n  screenSwitcher: {{fileID: 0}}\n"))]))
 
     card = root.child(N("Pilot", "Pilot", R((0, 1), (1, 1), (0, -PILOT_Y), (-80, PILOT_H), (0.5, 1))))
     card.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise"))
@@ -373,6 +389,409 @@ def build_view():
         else:
             label(card.child(N(f"Pilot/{key}Value", f"{key}Value", TL(x + 18, 80, 200, 40))), val, "H1", "TextLight")
     return root
+
+
+# --------------------------------------------------------------------------------------------
+# Rev 51 A (Shombith picked it, 2026-11-05; section 123): Record | Colour sets
+# --------------------------------------------------------------------------------------------
+# The two word tabs sit in the header row beside "Your pilot", with LB / RB, so the approved record keeps every position.
+# Colour sets is Rev 54 A, the Showroom (Shombith picked it, 2026-11-05; section 126): a window onto the real menu cell.
+# While it shows, the Profile's veil, the pilot card and the record step aside (ProfileColorSetsPanel) and the cell wears
+# the set being browsed. Over it: the set's name, line and four pigments, a rail of set tiles with < >, and APPLY. The
+# words a set shows come from the catalog (Tools/Build/author_colour_set_catalog.py); every other word is authored here.
+
+# Rev 112 D, "the real cell" (Shombith picked it, 2026-11-14; section 187) replaced the Showroom's two three-tile rails:
+# the catalog keeps growing, so stepping through it a tile at a time does not scale. The world is still the real menu
+# cell behind the Profile. Docked on the right, ONE scrolling list of every set (ColorSetRowView cloned from a template
+# row per catalog entry), in three groups - Yours from the start, Color Blind supported (Free), Premium - with All /
+# Color Blind supported (Free) / Premium filters. On the left over the cell: the set's kind, name, line, pigments and
+# APPLY / UNLOCK; along the foot, four tiles of what the set repaints. Shombith on the board: "bring the sea lines in the
+# card backgrounds and don't name it Free but Color Blind supported (Free)" - every card carries Sea_Panel.mat.
+
+COLOUR_CATALOG = "Assets/_SO_Assets/Color Palettes/ColorSetCatalog.asset"
+DOMAIN_NAMES = ("Jade", "Ruby", "Gold", "Blue")
+COLOUR_WORDS = (("wearingTemplate", "Wearing {name}"), ("unlockTemplate", "UNLOCK {price}"), ("countTemplate", "'{count}'"))
+NAME_SIZE = 80   # the board's hero name; past the type scale's Display (48) on purpose (sections 126, 187)
+TAB_X, TAB_Y = 360, 112
+# Page-local geometry: the page starts under the 84-unit nav, so screen y = page y + 84 (the board's numbers - 84).
+LIST_X, LIST_Y, LIST_W, LIST_H = 1360, 92, 520, 872
+ROW_W, ROW_H = LIST_W - 24, 84
+TILES_X, TILES_Y, TILES_W, TILES_H, TILE_GAP = 40, 774, 1300, 190, 16
+WORDS_R = 1330                     # the words' right edge (APPLY sits against it)
+KINDS = (("Starter", "Yours from the start", "NeutralLightest", None),
+         ("ColorBlind", "Color Blind supported (Free)", "TextLight", "chrome_eye"),
+         ("Premium", "Premium", "Purchase", "chrome_crystal"))
+FILTERS = (("All", "All"), ("ColorBlind", "Color Blind supported (Free)"), ("Premium", "Premium"))
+TILE_SEA_ALPHA = 0.35                            # the tiles' sea lines sit back so the prisms and hulls read (section 190)
+# The 3D pictures (ColorSetPreviewStage; Shombith, 2026-11-29: "put actual vessel ark and prisms including danger and
+# other stuff important so the user can see exactly what changes not 2D icons"): the world behind the page and the
+# Prisms, Vessels and Ark tiles are rendered from the game's own prisms, hulls and Ark in the domain materials the
+# preview repaints. The stage's numbers are its script defaults; these are the assets it draws.
+STAGE_SCRIPT = C.script("ColorSetPreviewStage")
+VESSEL_PREFABS = "Assets/_SO_Assets/Vessel Prefab Container.asset"
+ARK_MODEL = "Assets/_SO_Assets/Toys/ArkRoundModel.asset"
+PRISM_MESH = "Assets/_Models/Testing/Prism.asset"   # the trail prisms' mesh (Prism Interactive, Squirrel Prism, ...)
+# One hull per domain (Jade, Ruby, Gold, Blue), as the icons were: VesselClassType Squirrel, Sparrow, Dolphin, Manta.
+STAGE_FLEET = (6, 11, 2, 1)
+STAGE_ARK_DOMAIN = 3                                # Domains.Blue: the world's three lanes are Ruby, Gold and Jade
+# The three rendered tiles, in order (the Menus tile is the fourth): (node key, title, the word on what it shows).
+TILE_PICTURES = (("Prisms", "Prisms", "shields and danger"), ("Vessels", "Vessels and trails", "every team"),
+                 ("Ark", "The Ark", "its prism hull"))
+# The world behind the page (section 189): the board's world (r112_colour_sets_catalog.world, the same seed), in the UI.
+WORLD_W, WORLD_H = 1920, 996
+WORLD_CENTRES = {"jade": (.2, .44), "ruby": (.8, .36), "gold": (.52, .26), "blue": (.44, .72)}
+DOMAIN_KEYS = ("jade", "ruby", "gold", "blue")
+SCROLL_INTO = K.kit_script("KitScrollIntoView")
+ROW_SCRIPT = C.script("ColorSetRowView")
+
+
+def build_tabs(root):
+    tabs = root.child(N("Tabs", "Tabs", TL(TAB_X, TAB_Y, 640, 44)))
+    tabs.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", distance=10))
+    # LB / RB step between the tabs (ProfileColorSetsPanel reads the shoulders); the keycaps say so, as on the board.
+    kw, kh = K.label_width("LB", "Label") + 24, K.line_height("Label") + 8
+    tabs.children.append(Inst("TabsLB", "KitKeycap", "KeycapLB", TL(0, (44 - kh) // 2, kw, kh), [("Label#tmp", "m_text", "LB", None)]))
+    x = kw + 24
+    for key, caption, selected in (("RecordTab", "Record", True), ("ColourSetsTab", "Colour sets", False)):
+        w = K.label_width(caption.upper(), "Button")
+        text_tab(tabs, f"Tabs/{key}", key, caption.upper(), "Button", TL(x, 0, w, 44), selected)
+        x += w + 36
+    tabs.children.append(Inst("TabsRB", "KitKeycap", "KeycapRB", TL(x - 12, (44 - kh) // 2, kw, kh), [("Label#tmp", "m_text", "RB", None)]))
+
+
+def text_tab(parent, k, name, caption, role, r, selected=False):
+    """A KitTextTab: the word centred in its row (level with any keycaps), an underline at the row's foot, a focus ring."""
+    n = parent.child(N(k, name, r))
+    A.ring_node(n, f"{k}/FocusRing", 10)
+    hit = n.child(N(f"{k}/Hit", "Hit", STRETCH))
+    hit.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True))
+    lab = n.child(N(f"{k}/Label", "Label", R((0, 0.5), (1, 0.5), (0, 0), (0, K.line_height(role)), (0.5, 0.5))))
+    lab.add("cr", 222, K.canvas_renderer()).add("tmp", 114, K.tmp(caption, role, tok("NeutralLightest"))) \
+        .add("kt", 114, K.kit_text(role, "NeutralLightest", driven=True))
+    und = n.child(N(f"{k}/Underline", "Underline", R((0, 0), (1, 0), (0, 0), (0, 2), (0.5, 0))))
+    und.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("ControlActive", 0.0)))
+    n.add("tab", 114, lambda ctx, go: mono(go, S["tab"],
+          A.selectable() + f"  m_TargetGraphic: {ref(ctx.c(f'{k}/Hit', 'img'))}\n" + A.calls([])
+          + f"  theme: {K.ref(11400000, K.THEME, 2)}\n  focusRing: {ref(ctx.c(f'{k}/FocusRing', 'img'))}\n"
+          f"  isSelected: {1 if selected else 0}\n"
+          f"  label: {ref(ctx.c(f'{k}/Label', 'tmp'))}\n  underline: {ref(ctx.c(f'{k}/Underline', 'img'))}\n"))
+    n.add("audio", 114, A.menu_audio(11))
+    return n
+
+
+def centred(r):
+    """The same rect with its pivot at its centre: a RectTransform turns about its pivot, and TL's pivot is the top-left
+    corner, so a rotated TL node swings off its place (section 190: the trails and hulls sat off their lines)."""
+    if tuple(r["pivot"]) == (0.5, 0.5):
+        return r
+    (px, py), (w, h) = r["pivot"], r["size"]
+    x, y = r["pos"]
+    return dict(r, pos=(round(x + (0.5 - px) * w, 2), round(y + (0.5 - py) * h, 2)), pivot=(0.5, 0.5))
+
+
+def tint_node(parent, key, name, r, sprite, sliced=False, preserve=True, rot=0):
+    """A white Image ProfileColorSetsPanel / ColorSetRowView paints from the set (no KitThemedGraphic: the set, not the
+    UI theme, owns its colour, and a themed graphic would paint it back - the Voyages lesson in /frogma section 5)."""
+    n = parent.child(N(key, name, centred(r) if rot else r))
+    n.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 1.0), sprite, sliced, False, preserve))
+    if rot:
+        n.rot = rot
+    return n
+
+
+def prism_nodes(parent, key, r, rot=0):
+    """A prism glyph: face, lit facet and rim, stacked (author_colour_set_glyphs.py), all painted at run time."""
+    n = parent.child(N(key, key.split("/")[-1], centred(r) if rot else r))
+    if rot:
+        n.rot = rot
+    for part in ("Face", "Lit", "Rim"):
+        tint_node(n, f"{key}/{part}", part, STRETCH, K.kit_sprite(f"kit_prism_{part.lower()}"))
+    return n
+
+
+def card_sea(parent, key, inset=4, alpha=1.0):
+    """The menu's sea lines inside a card, under its content (Sea_Panel.mat, as the arcade cards' bodies carry). Its
+    vertex alpha fades it (the material carries the colours)."""
+    sea = parent.child(N(key, "Sea", R((0, 0), (1, 1), (0, 0), (-2 * inset, -2 * inset))))
+    body = M.lattice_image(M.SEA_PANEL_MAT)
+    if alpha < 1.0:
+        def faded(ctx, go, body=body):
+            out = body(ctx, go)
+            assert "  m_Color: {r: 1, g: 1, b: 1, a: 1}\n" in out, "Sea_Panel image colour moved; update card_sea"
+            return out.replace("  m_Color: {r: 1, g: 1, b: 1, a: 1}\n", f"  m_Color: {{r: 1, g: 1, b: 1, a: {alpha}}}\n")
+        body = faded
+    sea.add("cr", 222, K.canvas_renderer()).add("img", 114, body)
+    return sea
+
+
+def big_name(node, size=NAME_SIZE):
+    """The hero name: Display's face at the board's size (no KitText, which would set the role's size back)."""
+    base = text("", "Display", tok("TextLight"))
+
+    def body(ctx, go):
+        out = base(ctx, go)
+        assert "  m_fontSize: 48\n" in out and "  m_fontSizeBase: 48\n" in out, "Display's size moved; update big_name"
+        return out.replace("  m_fontSize: 48\n", f"  m_fontSize: {size}\n").replace("  m_fontSizeBase: 48\n", f"  m_fontSizeBase: {size}\n")
+    node.add("cr", 222, K.canvas_renderer()).add("tmp", 114, body)
+    return node
+
+
+def tick_node(parent, key, r):
+    t = parent.child(N(key, "Tick", r, active=False))
+    t.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Cta"), K.chrome_sprite("chrome_confirm"), preserve=True)) \
+        .add("th", 114, H.themed("Cta"))
+    return t
+
+
+def build_colour_sets(root):
+    k0 = "ColourSets"
+    pg = root.child(N(k0, "ColourSets", R((0, 0), (1, 1), (0, -42), (0, -84))))
+    pg.add("cg", 225, canvas_group(False))
+    build_world(pg)
+    build_shown(pg)
+    build_tiles(pg)
+    build_list(pg)
+    pg.add("colours", 114, lambda ctx, go: mono(go, S["colours"], colour_sets_body(ctx)))
+
+
+def build_world(pg):
+    """The preview behind the page (Shombith on the build: "Where is the whole background preview image?"): the sea,
+    each domain's glow (ProfileColorSetsPanel.PaintWorld), and over them the stage's render of the world - the Ark, three
+    vessels laying prism trails, prisms of every kind in depth - in the real materials the preview repaints (a RawImage
+    that starts switched off; ColorSetPreviewStage switches it on with its first frame). The sea is 80 % opaque, so the
+    real cell, which wears the set too, still moves behind it."""
+    k = "ColourSets/World"
+    wd = pg.child(N(k, "World", STRETCH))
+    sea = wd.child(N(f"{k}/Sea", "Sea", STRETCH))
+    sea.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack", 0.8))).add("th", 114, H.themed("SurfaceBlack", 0.8))
+    for d, dom in enumerate(DOMAIN_KEYS):
+        cx, cy = WORLD_CENTRES[dom]
+        tint_node(wd, f"{k}/Wash{d}", f"Wash{DOMAIN_NAMES[d]}", TL(round(cx * WORLD_W - 620), round(cy * WORLD_H - 380), 1240, 760),
+                  K.kit_sprite("kit_ring_glow"), preserve=False)
+    render_node(wd, f"{k}/Render", "Render", STRETCH)
+    # The words' backing: the world darkens toward the foot, where the name, the pigments and the tiles sit.
+    fade = wd.child(N(f"{k}/Fade", "Fade", TL(0, 360, WORLD_W, 260)))
+    fade.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((0.0, 0.004, 0.04, 0.9), K.kit_sprite("kit_fade_v"), False))
+    band = wd.child(N(f"{k}/Band", "Band", TL(0, 620, WORLD_W, WORLD_H - 620)))
+    band.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((0.0, 0.004, 0.04, 0.9)))
+
+
+def build_shown(pg):
+    """The set shown, over the cell: a fade into a backing band (the real cell is busy: section 126.1), the wearing
+    line, the kind, the name, the line, the four pigments, and APPLY / UNLOCK / Equipped against the right edge."""
+    k = "ColourSets/Shown"
+    label(pg.child(N(f"{k}/Wearing", "Wearing", TL(40, 456, 300, 18))), "", "Label", "TextLight")
+    label(pg.child(N(f"{k}/Private", "Private", TL(340, 454, 600, 20))), "Only you see your colour set", "BodySmall", "NeutralLightest")
+    for kk, words, token, icon in KINDS:
+        n = pg.child(N(f"{k}/Kind{kk}", f"Kind{kk}", TL(40, 488, 700, 20), active=False))
+        x = 0
+        if icon == "chrome_eye":
+            ic = n.child(N(f"{k}/Kind{kk}/Icon", "Icon", TL(0, 2, 21, 16)))
+            ic.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok(token), K.chrome_sprite(icon), preserve=True)) \
+                .add("th", 114, H.themed(token))
+            x = 30
+        label(n.child(N(f"{k}/Kind{kk}/Word", "Word", TL(x, 1, 660, 18))), words, "Label", token)
+    big_name(pg.child(N(f"{k}/Name", "Name", TL(40, 512, 1000, 96))))
+    label(pg.child(N(f"{k}/Line", "Line", TL(40, 610, 1000, 28))), "", "Body", "TextLight")
+    for d, dom in enumerate(DOMAIN_NAMES):
+        x, y = 40 + d * 300, 652
+        tint_node(pg, f"{k}/Pair{d}/Rim", f"Rim{d}", TL(x, y, 18, 18), None, preserve=False)
+        tint_node(pg, f"{k}/Pair{d}/Face", f"Face{d}", TL(x + 18, y, 18, 18), None, preserve=False)
+        label(pg.child(N(f"{k}/Pair{d}/Words", f"Words{d}", TL(x + 46, y - 2, 240, 22))), "", "BodySmall", "TextLight")
+    aw, ah = K.button_size("APPLY")
+    pg.children.append(kit_button("ApplyColourSet", "ApplyButton", "Cta", "APPLY", TL(WORDS_R - aw, 540, aw, ah)))
+    uw, uh = K.button_size("UNLOCK 1,500")
+    pg.children.append(kit_button("UnlockColourSet", "UnlockButton", "Purchase", "UNLOCK", TL(WORDS_R - uw, 540, uw, uh)))
+    eq = pg.child(N(f"{k}/Equipped", "Equipped", TL(WORDS_R - 220, 552, 220, 30), active=False))
+    tick_node(eq, f"{k}/Equipped/Tick", TL(120, 6, 18, 18)).active = True
+    label(eq.child(N(f"{k}/Equipped/Word", "Word", TL(146, 4, 74, 22))), "Equipped", "Label", "TextLight")
+    short = pg.child(N(f"{k}/Short", "Short", TL(WORDS_R - 400, 540 + uh + 10, 400, 20), active=False))
+    label(short, "Not enough crystals", "BodySmall", "Danger", align="right")
+
+
+def tile_frame(parent, key, name, r, title, sub):
+    """One of the four tiles: a card over the sea lines with its title and a word on what it shows."""
+    t = parent.child(N(key, name, r))
+    frame(t, f"{key}/Frame", 10, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.94)
+    card_sea(t, f"{key}/Sea", alpha=TILE_SEA_ALPHA)
+    label(t.child(N(f"{key}/Title", "Title", TL(16, 14, 200, 18))), title, "Label", "TextLight")
+    label(t.child(N(f"{key}/Sub", "Sub", TR(16, 13, 150, 18))), sub, "BodySmall", "NeutralLightest", align="right")
+    return t
+
+
+def render_node(parent, key, name, r):
+    """A picture ColorSetPreviewStage renders into: a RawImage switched off until its first frame (no texture draws
+    white)."""
+    n = parent.child(N(key, name, r))
+    n.add("cr", 222, K.canvas_renderer()).add("raw", 114, C.raw_image(enabled=False))
+    return n
+
+
+def build_tiles(pg):
+    """What the set repaints: the game's own prisms in every kind (plain, shielded, super-shielded, danger), its vessels
+    laying prism trails and the Ark with its prism hull, each rendered in 3D by ColorSetPreviewStage (the component on
+    this node) in the real domain materials; and menus in the set's UI theme (ColorSetUITheme)."""
+    k = "ColourSets/Tiles"
+    tiles = pg.child(N(k, "Tiles", TL(TILES_X, TILES_Y, TILES_W, TILES_H)))
+    tw = (TILES_W - 3 * TILE_GAP) // 4
+    x = lambda i: i * (tw + TILE_GAP)
+    view = TL(6, 36, tw - 12, TILES_H - 42)
+    for i, (key, title, sub) in enumerate(TILE_PICTURES):
+        t = tile_frame(tiles, f"{k}/{key}", key, TL(x(i), 0, tw, TILES_H), title, sub)
+        render_node(t, f"{k}/{key}/View", "View", view)
+    # Menus: a panel in the set's UI theme with a picked card, a plain card, a call to action and a purchase.
+    m = tile_frame(tiles, f"{k}/Menus", "Menus", TL(x(3), 0, tw, TILES_H), "Menus", "panels, picks, buttons")
+    mw = tw - 48
+    tint_node(m, f"{k}/Menus/Panel", "Panel", TL(24, 46, mw, 124), K.kit_sprite("kit_sliver10_fill"), sliced=True, preserve=False)
+    tint_node(m, f"{k}/Menus/Selection", "Selection", TL(38, 60, mw // 2 - 20, 40), K.kit_sprite("kit_sliver10_line2"), sliced=True, preserve=False)
+    tint_node(m, f"{k}/Menus/Line", "Line", TL(38 + mw // 2 - 8, 60, mw // 2 - 20, 40), K.kit_sprite("kit_sliver10_line1"), sliced=True, preserve=False)
+    tint_node(m, f"{k}/Menus/Cta", "Cta", TL(38, 116, mw // 2 - 20, 38), K.kit_sprite("kit_sliver10_fill"), sliced=True, preserve=False)
+    tint_node(m, f"{k}/Menus/Purchase", "Purchase", TL(38 + mw // 2 - 8, 116, mw // 2 - 20, 38), K.kit_sprite("kit_sliver10_fill"), sliced=True, preserve=False)
+    tiles.add("stage", 114, lambda ctx, go: mono(go, STAGE_SCRIPT, stage_body(ctx)))
+
+
+def stage_body(ctx):
+    k = "ColourSets/Tiles"
+    prism = K.meta_guid(PRISM_MESH)
+    return (f"  worldView: {ref(ctx.c('ColourSets/World/Render', 'raw'))}\n"
+            + "".join(f"  {field}: {ref(ctx.c(f'{k}/{key}/View', 'raw'))}\n"
+                      for field, (key, *_r) in zip(("prismsView", "vesselsView", "arkView"), TILE_PICTURES))
+            + f"  prefabs: {asset_ref(VESSEL_PREFABS)}\n"
+            + "  fleet:\n" + "".join(f"  - {v}\n" for v in STAGE_FLEET)
+            + f"  arkModel: {asset_ref(ARK_MODEL)}\n  arkDomain: {STAGE_ARK_DOMAIN}\n"
+            f"  prismMesh: {{fileID: 4300000, guid: {prism}, type: 2}}\n"
+            "  prismSize: {x: 2.1, y: 0.8, z: 4.7}\n  trailPrismSize: {x: 3, y: 0.45, z: 1.1}\n  trailLength: 5\n"
+            "  fieldPrisms: 40\n  fieldSeed: 112\n  turnDegreesPerSecond: 12\n  rockDegrees: 22\n"
+            "  renderRate: 20\n  worldResolution: 1280\n  tileResolution: 512\n")
+
+
+def build_list(pg):
+    """The docked list: the filters, then a scroll view whose content holds the three headings and the template row."""
+    k = "ColourSets/List"
+    lst = pg.child(N(k, "List", TL(LIST_X, LIST_Y, LIST_W, LIST_H)))
+    frame(lst, f"{k}/Frame", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.94)
+    x = 18
+    for key, caption in FILTERS:
+        w = K.label_width(caption.upper(), "Label")
+        text_tab(lst, f"{k}/Filter{key}", f"Filter{key}", caption.upper(), "Label", TL(x, 18, w, 36), selected=key == "All")
+        label(lst.child(N(f"{k}/Filter{key}Count", f"Filter{key}Count", TL(x + w + 6, 27, 24, 18))), "0", "Label", "NeutralLightest")
+        x += w + 6 + 18 + 16
+    div = lst.child(N(f"{k}/Divider", "Divider", TL(0, 62, LIST_W, 1)))
+    div.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+    sv = lst.child(N(f"{k}/Scroll", "Scroll", TL(0, 63, LIST_W, LIST_H - 70)))
+    sv.add("scroll", 114, A.scroll_rect(f"{k}/Scroll/Viewport/Content", f"{k}/Scroll/Viewport", 30))
+    vp = sv.child(N(f"{k}/Scroll/Viewport", "Viewport", STRETCH))
+    vp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True)).add("mask", 114, A.rect_mask())
+    content = vp.child(N(f"{k}/Scroll/Viewport/Content", "Content", R((0, 1), (1, 1), (0, 0), (0, 0), (0.5, 1))))
+    content.add("vlg", 114, K.hv_layout(True, (12, 12, 8, 20), 6, 0, (1, 1), (1, 0))).add("csf", 114, K.fitter(0, 2))
+    ck = f"{k}/Scroll/Viewport/Content"
+    for kk, words, token, icon in KINDS:
+        h = content.child(N(f"{ck}/Heading{kk}", f"Heading{kk}", R((0, 1), None, (0, 0), (ROW_W, 40), (0, 1))))
+        h.add("le", 114, le(ph=40))
+        x = 4
+        if icon:
+            ic = h.child(N(f"{ck}/Heading{kk}/Icon", "Icon", TL(x, 15, 20 if icon == "chrome_eye" else 16, 15)))
+            ic.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok(token), K.chrome_sprite(icon), preserve=True)) \
+                .add("th", 114, H.themed(token))
+            x += 28
+        w = K.label_width(words.upper(), "Label")
+        label(h.child(N(f"{ck}/Heading{kk}/Word", "Word", TL(x, 13, w + 4, 18))), words, "Label", token)
+        label(h.child(N(f"{ck}/Heading{kk}/Count", "Count", TL(x + w + 14, 13, 40, 18))), "0", "Label", "NeutralLightest")
+    build_row(content, f"{ck}/Row")
+
+
+def build_row(content, k):
+    """The template row, inactive: ProfileColorSetsPanel clones it once per set. A KitTile card over the sea lines."""
+    row = content.child(N(k, "RowTemplate", R((0, 1), None, (0, 0), (ROW_W, ROW_H), (0, 1)), active=False))
+    row.add("le", 114, le(ph=ROW_H))
+    tile_nodes(row, k, 10)
+    card_sea(row, f"{k}/Sea", 5)
+    th = row.child(N(f"{k}/Thumb", "Thumb", TL(12, 10, 112, 64)))
+    th.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack", 0.85))).add("th", 114, H.themed("SurfaceBlack", 0.85))
+    for d in range(4):
+        prism_nodes(th, f"{k}/Thumb/P{d}", TL(8 + d * 25, 6 + (d % 2) * 3, 23, 50), rot=(-8 if d % 2 else 8))
+    label(row.child(N(f"{k}/Name", "Name", TL(140, 14, 250, 28))), "", "H3", "TextLight")
+    tick_node(row, f"{k}/Tick", TL(396, 20, 18, 18))
+    for d in range(4):
+        tint_node(row, f"{k}/SwatchRim{d}", f"SwatchRim{d}", TL(140 + d * 30, 52, 11, 11), None, preserve=False)
+        tint_node(row, f"{k}/SwatchFace{d}", f"SwatchFace{d}", TL(151 + d * 30, 52, 11, 11), None, preserve=False)
+    eye = row.child(N(f"{k}/ColorBlind", "ColorBlind", TL(ROW_W - 40, 34, 22, 16), active=False))
+    eye.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight"), K.chrome_sprite("chrome_eye"), preserve=True)) \
+        .add("th", 114, H.themed("TextLight"))
+    label(row.child(N(f"{k}/Owned", "Owned", TR(16, 33, 100, 18), active=False)), "Owned", "Label", "Purchase", align="right")
+    price = row.child(N(f"{k}/Price", "Price", TR(16, 30, 110, 24), active=False))
+    pic = price.child(N(f"{k}/Price/Icon", "Icon", TL(0, 5, 15, 14)))
+    pic.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("Purchase"), K.chrome_sprite("chrome_crystal"), preserve=True)) \
+        .add("th", 114, H.themed("Purchase"))
+    label(price.child(N(f"{k}/Price/Amount", "Amount", TL(22, 0, 88, 24))), "0", "Data", "Purchase", align="right")
+    row.add("tile", 114, A.tile_body(c(f"{k}/FocusRing", "img"), c(f"{k}/Frame/Fill", "img"), c(f"{k}/Frame/Border", "img"), 10))
+    row.add("audio", 114, A.menu_audio(11))
+    row.add("scroll", 114, lambda ctx, go: mono(go, SCROLL_INTO, "  target: {fileID: 0}\n  margin: 12\n"))
+    row.add("row", 114, lambda ctx, go: mono(go, ROW_SCRIPT, row_body(ctx, k)))
+
+
+def row_body(ctx, k):
+    seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
+    parts = lambda part: [ctx.c(f"{k}/Thumb/P{d}/{part}", "img") for d in range(4)]
+    return (f"  tile: {ref(ctx.c(k, 'tile'))}\n  nameText: {ref(ctx.c(f'{k}/Name', 'tmp'))}\n"
+            f"  equippedMark: {ref(ctx.go(f'{k}/Tick'))}\n"
+            + seq("prismFaces", parts("Face")) + seq("prismRims", parts("Rim")) + seq("prismLits", parts("Lit"))
+            + seq("swatchRims", [ctx.c(f"{k}/SwatchRim{d}", "img") for d in range(4)])
+            + seq("swatchFaces", [ctx.c(f"{k}/SwatchFace{d}", "img") for d in range(4)])
+            + f"  colorBlindMark: {ref(ctx.go(f'{k}/ColorBlind'))}\n  ownedMark: {ref(ctx.go(f'{k}/Owned'))}\n"
+            f"  priceMark: {ref(ctx.go(f'{k}/Price'))}\n  priceText: {ref(ctx.c(f'{k}/Price/Amount', 'tmp'))}\n"
+            "  priceTemplate: '{price}'\n")
+
+
+def world_body(ctx):
+    k = "ColourSets/World"
+    seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
+    return (f"  previewStage: {ref(ctx.c('ColourSets/Tiles', 'stage'))}\n"
+            + seq("worldWashes", [ctx.c(f"{k}/Wash{d}", "img") for d in range(4)])
+            + "  washAlpha: 0.18\n")
+
+
+def colour_sets_body(ctx):
+    k0, k, kt, kl = "ColourSets", "ColourSets/Shown", "ColourSets/Tiles", "ColourSets/List"
+    ck = f"{kl}/Scroll/Viewport/Content"
+    seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
+    words = "".join(f"  {name}: {v}\n" for name, v in COLOUR_WORDS)
+    return (f"  recordTab: {ref(ctx.c('Tabs/RecordTab', 'tab'))}\n"
+            f"  colourSetsTab: {ref(ctx.c('Tabs/ColourSetsTab', 'tab'))}\n"
+            f"  record: {ref(ctx.c('Record', 'record'))}\n"
+            f"  group: {ref(ctx.c(k0, 'cg'))}\n"
+            f"  pilotCard: {ref(ctx.c('Pilot', 'cg'))}\n"
+            + f"  veil: {ref(ctx.c('Veil', 'img'))}\n  veilWhileShowing: 0.55\n"
+            + seq("hideWhileShowing", [ctx.c("VeilSea", "img")])
+            + f"  catalog: {asset_ref(COLOUR_CATALOG)}\n"
+            f"  theme: {K.ref(11400000, K.THEME, 2)}\n"
+            f"  scroll: {ref(ctx.c(f'{kl}/Scroll', 'scroll'))}\n"
+            f"  content: {ref(ctx.rt(ck))}\n"
+            f"  rowTemplate: {ref(ctx.c(f'{ck}/Row', 'row'))}\n"
+            + seq("headings", [ctx.go(f"{ck}/Heading{kk}") for kk, *_ in KINDS])
+            + seq("headingCounts", [ctx.c(f"{ck}/Heading{kk}/Count", "tmp") for kk, *_ in KINDS])
+            + f"  allFilter: {ref(ctx.c(f'{kl}/FilterAll', 'tab'))}\n"
+            f"  colorBlindFilter: {ref(ctx.c(f'{kl}/FilterColorBlind', 'tab'))}\n"
+            f"  premiumFilter: {ref(ctx.c(f'{kl}/FilterPremium', 'tab'))}\n"
+            + seq("filterCounts", [ctx.c(f"{kl}/Filter{key}Count", "tmp") for key, _ in FILTERS])
+            + f"  nameText: {ref(ctx.c(f'{k}/Name', 'tmp'))}\n"
+            f"  lineText: {ref(ctx.c(f'{k}/Line', 'tmp'))}\n"
+            f"  wearingText: {ref(ctx.c(f'{k}/Wearing', 'tmp'))}\n"
+            + seq("kindLabels", [ctx.go(f"{k}/Kind{kk}") for kk, *_ in KINDS])
+            + seq("pairRims", [ctx.c(f"{k}/Pair{d}/Rim", "img") for d in range(4)])
+            + seq("pairFaces", [ctx.c(f"{k}/Pair{d}/Face", "img") for d in range(4)])
+            + seq("pairTexts", [ctx.c(f"{k}/Pair{d}/Words", "tmp") for d in range(4)])
+            + f"  applyButton: {ref(ctx.iref('ApplyColourSet', 'root#button'))}\n"
+            f"  unlockButton: {ref(ctx.iref('UnlockColourSet', 'root#button'))}\n"
+            f"  unlockCaption: {ref(ctx.iref('UnlockColourSet', 'Label#tmp'))}\n"
+            f"  equippedMark: {ref(ctx.go(f'{k}/Equipped'))}\n"
+            f"  shortMark: {ref(ctx.go(f'{k}/Short'))}\n"
+            + world_body(ctx)
+            + f"  menuPanel: {ref(ctx.c(f'{kt}/Menus/Panel', 'img'))}\n"
+            f"  menuLine: {ref(ctx.c(f'{kt}/Menus/Line', 'img'))}\n"
+            f"  menuSelection: {ref(ctx.c(f'{kt}/Menus/Selection', 'img'))}\n"
+            f"  menuCta: {ref(ctx.c(f'{kt}/Menus/Cta', 'img'))}\n"
+            f"  menuPurchase: {ref(ctx.c(f'{kt}/Menus/Purchase', 'img'))}\n" + words)
 
 
 # --------------------------------------------------------------------------------------------
@@ -462,7 +881,7 @@ def build_record(root):
         art_node(row, f"{k}/Icon", "Icon", R((0, 0.5), None, (16, 0), (28, 28)), None, preserve=True)
         label(row.child(N(f"{k}/Name", "Name", R((0, 0.5), None, (52, 0), (200, 26), (0, 0.5)))), "", "Body", "TextLight")
         track = row.child(N(f"{k}/Track", "Track", R((0, 0.5), (1, 0.5), (110, 0), (-420, 6))))
-        track.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+        track.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, C.H.themed("SurfaceDark"))
         fill = track.child(N(f"{k}/Track/Fill", "Fill", R((0, 0), (0.5, 1), (0, 0), (0, 0), (0, 0.5))))
         fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("ControlActive")))
         label(row.child(N(f"{k}/Time", "Time", R((1, 0.5), None, (0, 0), (160, 26), (1, 0.5)))), "", "Data", "TextLight", align="right")
@@ -480,7 +899,7 @@ def build_studio(rec, x, y):
     label(st.child(N(f"{k0}/Title", "Title", TL(24, 52, 750, 40))), "", "H2", "TextLight")
     label(st.child(N(f"{k0}/Artist", "Artist", TL(24, 94, 750, 20))), "", "BodySmall", "NeutralLightest")
     tr = st.child(N(f"{k0}/Progress", "Progress", TL(24, 126, 752, 3)))
-    tr.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+    tr.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, C.H.themed("SurfaceDark"))
     pf = tr.child(N(f"{k0}/Progress/Fill", "Fill", R((0, 0), (0, 1), (0, 0), (0, 0), (0, 0.5))))
     pf.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("ControlActive"))).add("th", 114, H.themed("ControlActive"))
     row = st.child(N(f"{k0}/Transport", "Transport", TL(24, 146, 752, 40)))
@@ -569,7 +988,7 @@ def record_body(ctx):
     return (f"  group: {ref(ctx.c('Record', 'cg'))}\n"
             "  closeButton: {fileID: 0}\n"
             f"  picker: {ref(ctx.c('Record/Picker', 'picker'))}\n"
-            f"  vessels: {asset_ref(VESSEL_LIST)}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+            f"  vessels: {asset_ref(VESSEL_LIST)}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  vesselBarTint: {K.TOKEN_INDEX['ControlActive']}\n"
             "  nameText: {fileID: 0}\n  flightTimeText: {fileID: 0}\n  gamesText: {fileID: 0}\n  sessionsText: {fileID: 0}\n"
             f"  sinceText: {ref(ctx.c('Pilot/SinceValue', 'tmp'))}\n"
@@ -615,9 +1034,9 @@ def picker_body(ctx):
         f"    nameText: {ref(ctx.c(f'{k0}/Tile{i}/Name', 'tmp'))}\n"
         f"    lineText: {ref(ctx.c(f'{k0}/Tile{i}/Line', 'tmp'))}\n"
         f"    favouriteMark: {ref(ctx.go(f'{k0}/Tile{i}/Favourite'))}\n" for i in range(PILOT_TILES))
-    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  record: {ref(ctx.c('Record', 'record'))}\n"
-            f"  vesselText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
+            f"  pageText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
             f"  previousButton: {ref(ctx.iref('PickerPrev', 'root#button'))}\n"
             f"  nextButton: {ref(ctx.iref('PickerNext', 'root#button'))}\n"
             "  tiles:\n" + tiles
@@ -645,7 +1064,7 @@ def build_now_playing():
     label(pn.child(N("Panel/Title", "Title", TL(90, 36, 330, 28))), "", "H3", "TextLight")
     label(pn.child(N("Panel/Artist", "Artist", TL(90, 66, 330, 18))), "", "BodySmall", "NeutralLightest")
     tr = pn.child(N("Panel/Progress", "Progress", TL(18, 92, 404, 2)))
-    tr.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, H.themed("SurfaceDark"))
+    tr.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, C.H.themed("SurfaceDark"))
     pf = tr.child(N("Panel/Progress/Fill", "Fill", R((0, 0), (0, 1), (0, 0), (0, 0), (0, 0.5))))
     pf.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("ControlActive"))).add("th", 114, H.themed("ControlActive"))
     ctl = pn.child(N("Panel/Controls", "Controls", TL(18, 104, 404, 36)))
@@ -922,18 +1341,16 @@ def scene_transform(text):
     doc = insert_field_before(doc, "episodePanel", "  refusalHost: {fileID: 0}")
     sc.replace(IDS["episodes"], doc)
 
-    # Rev 10: the now-playing card, last in the safe area (over every screen).
+    # The now-playing card (Rev 10) is off the menu (Shombith, 2026-10-26: "Remove this man ASAP"): its instance leaves
+    # Menu_Main's safe area. The prefab and NowPlayingCard stay for whoever brings a music surface back; the Audio Studio
+    # on the Profile still plays and picks the soundtrack.
     card = CardMount()
     for fid in list(sc.order):
         if fid in card.ids():
             sc.remove(fid)
     safe_rt = sc.rect_of(SAFE_AREA_GO)
-    anchor = safe_rt
-    for d in card.docs(safe_rt):
-        sc.insert_after(anchor, T.doc_fid(d), d)
-        anchor = T.doc_fid(d)
     kids = re.findall(r"\{fileID: (-?\d+)\}", (re.search(r"^  m_Children:\n((?:  - .*\n)*)", sc.docs[safe_rt], re.M) or [None, ""])[1] or "")
-    kids = [k for k in kids if k != card.stub] + [card.stub]
+    kids = [k for k in kids if k != card.stub]
     sc.replace(safe_rt, T.set_block(sc.docs[safe_rt], "m_Children", K.refs_list("m_Children", kids)))
 
     doc = sc.docs[IDS["old_modal"]]
@@ -1034,6 +1451,9 @@ def validate(files):
             continue
         A.check_file(path, text, guids, minted)
         check_sources(path, text, files)
+    _, opener = A.doc_of(files[prefab_path("ProfileView")], K.FileIds("ProfileView")("Replays#open"))
+    assert opener and OPEN_MODAL in opener and f"  target: {REPLAYS_MODAL}\n" in opener, \
+        "ProfileView: MY REPLAYS must open ModalWindows.REPLAYS (19) through OpenModalButton"
     card = files[prefab_path("QuestCard")]
     _, body = A.doc_of(card, K.FileIds("QuestCard")("root#card"))
     assert body and S["card"] in body, "QuestCard: the root carries no KitQuestCard"
@@ -1069,6 +1489,58 @@ def validate(files):
     for gone in ("m_Name: Episodes\n", "m_Name: Quests\n", "m_Name: Expand\n"):
         assert gone not in view, f"ProfileView still has {gone.split(': ')[1].strip()} (Rev 13)"
     validate_rev10(files, sc)
+    validate_colour_sets(files)
+
+
+def validate_colour_sets(files):
+    """Rev 112 D (section 187): the Colour sets page is wired whole, its list grows from one inactive template row, every
+    card (the template row and the four tiles) carries the sea lines, and no heading or filter says a bare "Free". The
+    world and three tiles are 3D renders (2026-11-29): the stage is wired to the game's own prism mesh, hull table and
+    Ark, and each picture starts switched off."""
+    view = files[prefab_path("ProfileView")]
+    V = K.FileIds("ProfileView")
+    _, body = A.doc_of(view, V("ColourSets#colours"))
+    assert body and S["colours"] in body, "ProfileView: no ProfileColorSetsPanel on the Colour sets page"
+    for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", body, re.M):
+        raise AssertionError(f"ProfileColorSetsPanel.{m.group(1)} is not wired")
+    for name, n in (("headings", 3), ("headingCounts", 3), ("filterCounts", 3), ("kindLabels", 3), ("pairRims", 4),
+                    ("worldWashes", 4)):
+        m = re.search(rf"^  {name}:\n((?:  - .*\n)*)", body, re.M)
+        got = re.findall(r"\{fileID: (-?\d+)\}", m.group(1)) if m else []
+        assert len(got) == n and "0" not in got, f"ProfileColorSetsPanel.{name} needs {n} references (has {len(got)})"
+    row_key = "ColourSets/List/Scroll/Viewport/Content/Row"
+    _, row = A.doc_of(view, V(f"{row_key}#row"))
+    assert row and ROW_SCRIPT in row, "the template row carries no ColorSetRowView"
+    for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", row, re.M):
+        raise AssertionError(f"ColorSetRowView.{m.group(1)} is not wired")
+    m = re.search(r"m_Name: RowTemplate\n(?:.*\n)*?  m_IsActive: (\d)", view)
+    assert m and m.group(1) == "0", "the template row ships active (the panel clones it; the template itself stays hidden)"
+    for key in [f"{row_key}/Sea", "ColourSets/Tiles/Menus/Sea"] + [f"ColourSets/Tiles/{t}/Sea" for t, *_ in TILE_PICTURES]:
+        _, sea = A.doc_of(view, V(f"{key}#img"))
+        assert sea and M.SEA_PANEL_MAT in sea, f"{key}: the card has no sea lines (Sea_Panel.mat; Shombith on Rev 112 D)"
+    # A RectTransform turns about its pivot: every turned node (prisms, hulls) pivots at its centre (section 190).
+    for doc in re.split(r"^--- ", view, flags=re.M):
+        if not doc.startswith("!u!224 "):
+            continue
+        rz = re.search(r"m_LocalRotation: \{x: 0, y: 0, z: ([-\d.e]+), w:", doc)
+        if rz and abs(float(rz.group(1))) > 1e-6:
+            assert "  m_Pivot: {x: 0.5, y: 0.5}\n" in doc, \
+                f"a turned node pivots off its centre and swings off its place ({doc.split(chr(10), 1)[0]})"
+    # The 3D pictures: the stage wired whole, to the game's own prism mesh, hull table and Ark, and every picture a
+    # RawImage that starts switched off (a RawImage with no texture draws a white box until the first frame).
+    _, stage = A.doc_of(view, V("ColourSets/Tiles#stage"))
+    assert stage and STAGE_SCRIPT in stage, "ProfileView: no ColorSetPreviewStage on the colour tiles"
+    for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", stage, re.M):
+        raise AssertionError(f"ColorSetPreviewStage.{m.group(1)} is not wired")
+    for what, path in (("prism mesh", PRISM_MESH), ("hull table", VESSEL_PREFABS), ("Ark model", ARK_MODEL)):
+        assert f"guid: {K.meta_guid(path)}" in stage, f"ColorSetPreviewStage does not draw the game's own {what} ({path})"
+    for key in ["ColourSets/World/Render"] + [f"ColourSets/Tiles/{t}/View" for t, *_ in TILE_PICTURES]:
+        _, raw = A.doc_of(view, V(f"{key}#raw"))
+        assert raw and C.RAW_IMAGE in raw and "  m_Enabled: 0\n" in raw, f"{key}: the picture must be a RawImage that starts switched off"
+    _, panel = A.doc_of(view, V("ColourSets#colours"))
+    assert re.search(r"^  previewStage: \{fileID: -?[1-9]", panel, re.M), "ProfileColorSetsPanel.previewStage is not wired"
+    for words in re.findall(r"^  m_text: (.*)$", view, re.M):
+        assert words.strip().strip("'").upper() != "FREE", "a heading or filter says a bare FREE (Rev 112 D: Color Blind supported (Free))"
 
 
 def validate_rev10(files, sc):
@@ -1093,18 +1565,18 @@ def validate_rev10(files, sc):
     assert studio.count("    tile: {fileID: ") == len(TRACKS), f"the Audio Studio needs {len(TRACKS)} track rows"
     _, rec = A.doc_of(view, V("Record#record"))
     assert rec.count("    fill: {fileID: ") == VESSEL_ROWS, f"the pilot record needs {VESSEL_ROWS} vessel rows"
-    for path in (VESSEL_LIST, CAPTAIN_LIST):
+    for path in (VESSEL_LIST, PILOT_SCENES):
         assert f"guid: {K.meta_guid(path)}" in rec, f"ProfileRecordWindow does not read {path}"
     # Rev 13: the record is the profile's body; ProfileScreen opens it when the screen comes on.
     mount = ViewMount()
     screen = sc.docs[IDS["screen"]]
     assert f"  recordWindow: {{fileID: {mount.stub_fid('Record#record')}}}" in screen, "ProfileScreen.recordWindow is not the record window"
-    # The card, last in the safe area.
+    # The now-playing card is off the menu (2026-10-26): no instance of it in Menu_Main, nothing in the safe area naming it.
     card = CardMount()
     safe = sc.docs[sc.rect_of(SAFE_AREA_GO)]
     kids = re.findall(r"\{fileID: (-?\d+)\}", re.search(r"^  m_Children:\n((?:  - .*\n)*)", safe, re.M).group(1))
-    assert kids and kids[-1] == card.stub, "the now-playing card is not last in Menu_Main's safe area"
-    assert f"m_SourcePrefab: {{fileID: 100100000, guid: {asset_guid('NowPlayingCard')}" in sc.docs[card.inst], "the card is not a NowPlayingCard"
+    assert card.stub not in kids and not sc.has(card.inst), "the now-playing card is back in Menu_Main"
+    assert f"guid: {asset_guid('NowPlayingCard')}" not in "".join(sc.docs.values()), "Menu_Main still instances the NowPlayingCard prefab"
     cardp = files[prefab_path("NowPlayingCard")]
     _, cb = A.doc_of(cardp, K.FileIds("NowPlayingCard")("root#card"))
     assert cb and S["nowplaying"] in cb and not re.search(r"^  (?!m_)\w+: \{fileID: 0\}", cb, re.M), "NowPlayingCard is not wired"
@@ -1166,6 +1638,8 @@ def self_test(files):
         ("the pilot record ships shown", lambda f: f.__setitem__(prefab_path("ProfileView"), _show(f[prefab_path("ProfileView")], "Record#cg"))),
         ("the Audio Studio's skip unwired", lambda f: f.__setitem__(prefab_path("ProfileView"),
             re.sub(r"(  skipButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")]))),
+        ("MY REPLAYS opening the wrong window", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            f[prefab_path("ProfileView")].replace(f"  target: {REPLAYS_MODAL}\n", "  target: 18\n", 1))),
         ("the profile without its sea lines", lambda f: f.__setitem__(prefab_path("ProfileView"),
             f[prefab_path("ProfileView")].replace(M.SEA_WINDOW_MAT, "0" * 32))),
         ("the Episodes card back on the Profile", lambda f: f.__setitem__(prefab_path("ProfileView"),
@@ -1174,10 +1648,28 @@ def self_test(files):
         ("a track without its sound name", lambda f: f.__setitem__(SOUNDTRACK_ASSET, f[SOUNDTRACK_ASSET].replace("    soundName: SKY FIRE\n", "", 1))),
         ("a sound name that is not in the FMOD event", lambda f: f.__setitem__(SOUNDTRACK_ASSET, f[SOUNDTRACK_ASSET].replace("soundName: SEVERITY", "soundName: SEVERITY 2", 1))),
         ("two tracks sharing an id", lambda f: f.__setitem__(SOUNDTRACK_ASSET, f[SOUNDTRACK_ASSET].replace("id: sky-fire", "id: space-gliding"))),
+        ("the now-playing card mounted in Menu_Main again", lambda f: f.__setitem__(SCENE, f[SCENE].replace(
+            "  m_SourcePrefab: {fileID: 100100000, guid: ", f"  m_SourcePrefab: {{fileID: 100100000, guid: {asset_guid('NowPlayingCard')}, type: 3}}\n  m_X: {{fileID: 100100000, guid: ", 1))),
         ("the card rests on Home again", lambda f: f.__setitem__(prefab_path("NowPlayingCard"),
             f[prefab_path("NowPlayingCard")].replace("  restingOn:\n  - 2\n", "  restingOn:\n  - 5\n"))),
         ("a caption that breaks the YAML", lambda f: f.__setitem__(prefab_path("ProfileView"),
             f[prefab_path("ProfileView")].replace("      value: SHUFFLE\n", "      value: SHUFFLE: ON\n", 1))),
+        ("the colour list's template row unwired", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(  priceText: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")], count=1))),
+        ("a colour tile without its sea lines", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            f[prefab_path("ProfileView")].replace(M.SEA_PANEL_MAT, M.SEA_WINDOW_MAT, 1))),
+        ("the preview stage drawing no prisms", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(  prismMesh: )\{[^}]*\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")], count=1))),
+        ("a heading back to a bare Free", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            f[prefab_path("ProfileView")].replace("  m_text: Color Blind supported (Free)\n", "  m_text: Free\n", 1))),
+        ("a 3D picture that ships switched on (a white box)", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(m_Enabled: )0(\n(?:  .*\n)*?  m_Script: \{fileID: 11500000, guid: " + C.RAW_IMAGE + ")",
+                   r"\g<1>1\2", f[prefab_path("ProfileView")], count=1))),
+        ("a turned prism pivoting at its corner", lambda f: f.__setitem__(prefab_path("ProfileView"), re.sub(
+            r"(m_LocalRotation: \{x: 0, y: 0, z: -?0\.[1-9][\d.e-]*, w: [\d.e-]+\}\n(?:  .*\n)*?  m_Pivot: )\{x: 0\.5, y: 0\.5\}",
+            r"\1{x: 0, y: 1}", f[prefab_path("ProfileView")], count=1))),
+        ("the template row shipped active", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(m_Name: RowTemplate\n(?:.*\n)*?  m_IsActive: )0", r"\g<1>1", f[prefab_path("ProfileView")], count=1))),
         ("a dangling profile reference", lambda f: f.__setitem__(SCENE, f[SCENE].replace("  profileIconImage: {fileID: 0}",
                                                                                           "  profileIconImage: {fileID: 5397632936483963836}", 1))),
     ]

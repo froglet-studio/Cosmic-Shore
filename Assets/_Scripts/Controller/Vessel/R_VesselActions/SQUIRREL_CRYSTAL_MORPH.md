@@ -243,5 +243,10 @@ Inspection: set `duration` to 9 (20×) on the asset; every other timing is a fra
   merged after this branch) are a plain child of the crystal, not a model slot, and have no `_Opacity` — so they
   leave on the pickup frame
   instead of fading with the other overlays. Row in `Docs/PALETTE.md` §7.
+- **An unmanaged crystal carries id 0, and so does every free elemental crystal** (only a crystal manager
+  assigns `CellItem.Id`). `CrystalMorphRunner.ResolveCrystal` therefore resolves an id-0 pickup by the collect
+  pose (the id-0 crystal within 10 u of it), never by the id alone: the first id-0 crystal alive was once a
+  Time or Charge crystal, whose mesh failed the panel census (Bug Ledger E-3420bf669f, E-99440b4029,
+  2026-12-05). If the collected crystal is already gone on a peer, the pickup retires with no animation.
 - **Other hulls** can take the slot one at a time: a new `VesselOmniCrystalRetirementSO` subclass
   plus a `CrystalMorphRunner` subclass that supplies the target.

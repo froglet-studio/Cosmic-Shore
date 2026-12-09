@@ -16,9 +16,11 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Pulsefire Cannons
-    AbilityDescription: Full-auto cannons. Space extends their range dramatically
-      - short at rest, unchanged at full overcharge. At level 5 shots pierce through
-      prisms - both bullets and turret-stance prism rounds.
+    AbilityDescription: Full-auto cannons. Their range is fixed (about 258 u from
+      a cold gun; heat widens the cone and shortens it) - Space does not reach the
+      guns. Space widens the Sparrow's skimmer instead (20 at rest, 40 at level 10).
+      At level 5 shots pierce through prisms - both bullets and turret-stance prism
+      rounds.
     Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -31,7 +33,8 @@ MonoBehaviour:
     AbilityLabel: Afterburner
     AbilityDescription: Hold to boost indefinitely - there is no heat and no meter.
       Boosting at full stick deflection performs one strafing roll per press (base,
-      no unlock). Time raises the boost speed; at level 5 boosting also makes you
+      no unlock). Time raises the boost speed and snaps the roll (half the time at
+      level 10); at level 5 boosting also makes you
       immune to elemental debuffs.
     Input: 7
     UnlockLevel: 5
@@ -75,3 +78,4 @@ MonoBehaviour:
       prisms - and the warhead no longer kills your own domain's wildlife or
       debuffs your own pilots, since both halves of the detonation read one
       friendly-fire decision.
+  omniAbilityLabel: wards its elements for 8 seconds

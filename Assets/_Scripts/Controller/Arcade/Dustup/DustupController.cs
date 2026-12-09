@@ -13,9 +13,10 @@ namespace CosmicShore.Gameplay
     /// Dustup - the Butterfly's CHARGE game, and a duel between the two slowest-turning hulls on
     /// any card. The Butterfly carries no gun. Its one weapon is the Scale Dust - a capsule that
     /// hangs BELOW the hull while it is in Dust mode (right trigger) - and CHARGE is the dust's
-    /// BITE (<c>VesselElementalDebuffBySkimmerEffectSO.biteScale</c>, 0.5x at rest to 2x at level
-    /// 10, doubled again at Charge 5 "Monarch"). So a rival is hit by flying OVER them: every
-    /// opposing pilot the dust passes through takes the all-element bite and pays one DUSTING.
+    /// SHRED RATE (<c>VesselElementalDebuffBySkimmerEffectSO.shredInterval</c>: one petal of one random
+    /// element every 1 s at rest down to 0.1 s at level 10; Charge 5 is the wormhole's toll since
+    /// 2026-10-29). So a rival is hit by flying OVER them: while an opposing pilot stays in the dust it
+    /// shreds them, and every 3.2 petals shredded pays one DUSTING.
     /// First DOMAIN to the point target wins. Fought in Dog Fight's Boneyard - a wreck-field of
     /// cover and canyons, which is exactly what a duel between two hulls that cannot turn needs:
     /// somewhere to lose a pursuer and somewhere to wait above.
@@ -36,10 +37,14 @@ namespace CosmicShore.Gameplay
     /// cref="DustupSettingsSO.aiDustHover"/>), because a hull flown AT a rival meets them with
     /// its body and misses with its dust.</para>
     ///
+    /// <para><b>The petal bank is the mode's own</b> (DustupController.Bank.cs): elemental crystals through the
+    /// Boneyard that grow back. The dust takes only petals a rival holds, so the bank is what there is to take;
+    /// a hunter with no rival worth dusting banks a crystal instead.</para>
+    ///
     /// BUTTERFLY-ONLY is enforced entirely by the arcade card's Vessels list - no mode-local
     /// vessel check.
     /// </summary>
-    public class DustupController : MultiplayerDomainGamesController
+    public partial class DustupController : MultiplayerDomainGamesController
     {
         [Header("Config")]
         [Tooltip("Drag DustupSettings.asset - feedback and AI. The point target lives in " +
@@ -91,6 +96,7 @@ namespace CosmicShore.Gameplay
         {
             StopProgressSampler();
             DisarmHunters();
+            ClearBank();
             base.OnNetworkDespawn();
         }
 
@@ -111,6 +117,10 @@ namespace CosmicShore.Gameplay
 
         protected override void OnCountdownTimerEnded()
         {
+            // Peer-local BEFORE the server gate (Tapestry's shape): the petal bank is local and comes from a
+            // seed, so every machine lays it.
+            LayBank();
+
             if (!IsServer) return;
 
             ZeroCounters();
@@ -246,6 +256,12 @@ namespace CosmicShore.Gameplay
                         rival = FindNearestOpponent(captured, selfPos);
                     }
 
+                    // Nobody worth dusting (no rival, or the nearest holds no petals): bank a crystal, which is
+                    // also what puts petals on this hull for a rival to come after.
+                    if ((rival == null || PetalsHeld(rival) == 0)
+                        && TryNearestBankCrystal(selfPos, settings.aiCrystalReach, out var crystal))
+                        return crystal;
+
                     var rivalTf = rival?.Vessel?.Transform;
                     if (rivalTf == null) return centre;
 
@@ -286,6 +302,8 @@ namespace CosmicShore.Gameplay
 
                 float score = (candidate.Vessel.Transform.position - from).sqrMagnitude;
                 if (!candidate.IsInitializedAsAI) score /= humanFocusSqr;
+                // A rival with nothing to take is hunted only when it is much the nearest.
+                if (PetalsHeld(candidate) == 0) score *= settings.aiEmptyRivalPenalty * settings.aiEmptyRivalPenalty;
                 if (score >= bestScore) continue;
                 bestScore = score;
                 best = candidate;
@@ -328,6 +346,7 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopProgressSampler();
+            LogMatchSummary(winningDomain, finishTime);
             DisarmHunters();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }
@@ -411,6 +430,7 @@ namespace CosmicShore.Gameplay
 
             StopProgressSampler();
             DisarmHunters();
+            ClearBank();
             VesselCombatHitLatch.Clear();
 
             foreach (var s in gameData.RoundStatsList)

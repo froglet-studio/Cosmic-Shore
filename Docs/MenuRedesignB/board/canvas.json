@@ -1,0 +1,5501 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T21:47:11Z"
+  },
+  "title": "Frogma v2",
+  "launch": {
+    "view": "canvas",
+    "page": "friends"
+  },
+  "pages": [
+    {
+      "id": "style-guide",
+      "name": "Style Guide"
+    },
+    {
+      "id": "menu-redesign",
+      "name": "Menu Redesign"
+    },
+    {
+      "id": "menu-redesign-c",
+      "name": "Menu Redesign A"
+    },
+    {
+      "id": "phone",
+      "name": "Portrait"
+    },
+    {
+      "id": "ark",
+      "name": "Ark"
+    },
+    {
+      "id": "voyages",
+      "name": "Voyages"
+    },
+    {
+      "id": "loading-screens",
+      "name": "Loading Screens"
+    },
+    {
+      "id": "quests",
+      "name": "Quests"
+    },
+    {
+      "id": "voyages-playtest",
+      "name": "Voyages playtest"
+    },
+    {
+      "id": "what-s-new",
+      "name": "What's New"
+    },
+    {
+      "id": "game-cards",
+      "name": "Game Cards"
+    },
+    {
+      "id": "toy-box",
+      "name": "Toy Box"
+    },
+    {
+      "id": "tester-what-s-new",
+      "name": "Tester What's New"
+    },
+    {
+      "id": "ark-pilots",
+      "name": "Ark Pilots"
+    },
+    {
+      "id": "lobby-and-ai-seats",
+      "name": "Lobby and AI Seats"
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards"
+    },
+    {
+      "id": "crew-seats",
+      "name": "Crew Seats"
+    },
+    {
+      "id": "scoreboards",
+      "name": "Scoreboards"
+    },
+    {
+      "id": "friends",
+      "name": "Friends"
+    }
+  ],
+  "boards": {
+    "SGButtons.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 5 - Buttons and their states",
+      "w": 1920,
+      "x": 0,
+      "y": 2920
+    },
+    "SGChart.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 1b - The colour chart: the wheel, the forbidden band, the shades to choose from",
+      "w": 1920,
+      "x": 4200,
+      "y": 400
+    },
+    "SGChecklist.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 9 - The UI checklist and the five screens to fix",
+      "w": 1920,
+      "x": 2100,
+      "y": 4180
+    },
+    "SGColour.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 1 - Colour: the six families (Garrett's colour chart)",
+      "w": 1920,
+      "x": 2100,
+      "y": 400
+    },
+    "SGDoDont.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 8 - Do and don't, from our own screens",
+      "w": 1920,
+      "x": 0,
+      "y": 4180
+    },
+    "SGMotion.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 7 - Motion",
+      "w": 1920,
+      "x": 4200,
+      "y": 2920
+    },
+    "SGReadMe.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide - start here: one look for everything Froglet makes",
+      "w": 1920,
+      "x": 0,
+      "y": 400
+    },
+    "SGShape.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 4 - Shape, space, layers and the safe area",
+      "w": 1920,
+      "x": 4200,
+      "y": 1660
+    },
+    "SGThemes.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 2 - Themes: Deep Sea and Shore, domains as one accent",
+      "w": 1920,
+      "x": 0,
+      "y": 1660
+    },
+    "SGType.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 3 - Type and numbers",
+      "w": 1920,
+      "x": 2100,
+      "y": 1660
+    },
+    "SGWindows.dc.html": {
+      "h": 1080,
+      "page": "style-guide",
+      "title": "Style Guide 6 - Cards, windows and toasts",
+      "w": 1920,
+      "x": 2100,
+      "y": 2920
+    },
+    "Arcade.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 3 · Arcade · interactive (party: accept, invite, kick, leave; games: star, pick)",
+      "w": 1920,
+      "x": 9180,
+      "y": 90750
+    },
+    "ArcadeNoFriends.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 3 · Arcade · solo, no friends online",
+      "w": 1920,
+      "x": 9180,
+      "y": 93230
+    },
+    "ArcadeNotes.dc.html": {
+      "h": 1240,
+      "page": "menu-redesign",
+      "title": "Item 3 · Arcade · what changes",
+      "w": 1100,
+      "x": 11260,
+      "y": 90750
+    },
+    "ArcadePicks.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 3 · Arcade · favourites, party picks, locked look (illustration)",
+      "w": 1920,
+      "x": 9180,
+      "y": 94470
+    },
+    "ArcadeSolo.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 3 · Arcade · solo, friends online, gamepad focus on a card",
+      "w": 1920,
+      "x": 9180,
+      "y": 91990
+    },
+    "ArenaWindow.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Arena · gamepad focus on Broadside",
+      "w": 1920,
+      "x": 7800,
+      "y": 113570
+    },
+    "Ark.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 7 · Ark · interactive, revision 2 (recipe panel, Convert runs the sequence)",
+      "w": 1920,
+      "x": 3900,
+      "y": 111090
+    },
+    "ArkConverting.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 7 · Ark · converting (Mass merging)",
+      "w": 1920,
+      "x": 3900,
+      "y": 112330
+    },
+    "ArkDone.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 7 · Ark · converted",
+      "w": 1920,
+      "x": 3900,
+      "y": 113570
+    },
+    "ArkNotes.dc.html": {
+      "h": 1000,
+      "page": "menu-redesign",
+      "title": "Item 7 · Ark · what changes",
+      "w": 1100,
+      "x": 5980,
+      "y": 111090
+    },
+    "ClosedSurfaces.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 10 · Closed surfaces as a player meets them",
+      "w": 1920,
+      "x": 15600,
+      "y": 111090
+    },
+    "Configure.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · interactive, revision 2 (fuller tree, motion: intensity, domain, + AI, fly the preview, Start)",
+      "w": 1920,
+      "x": 13080,
+      "y": 90750
+    },
+    "ConfigureArena.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · Arena card, picking a hull (Manta taken)",
+      "w": 1920,
+      "x": 13080,
+      "y": 91990
+    },
+    "ConfigureGuest.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · party guest after Ready",
+      "w": 1920,
+      "x": 13080,
+      "y": 96950
+    },
+    "ConfigureLocked.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · Joust, Add AI armed, locked intensity pressed",
+      "w": 1920,
+      "x": 13080,
+      "y": 98190
+    },
+    "ConfigureMaelstrom.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · Maelstrom: pool and format",
+      "w": 1920,
+      "x": 13080,
+      "y": 93230
+    },
+    "ConfigureNotes.dc.html": {
+      "h": 2300,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · what changes",
+      "w": 1100,
+      "x": 25580,
+      "y": 107450
+    },
+    "ConfigureWeekly.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · weekly challenge",
+      "w": 1920,
+      "x": 13080,
+      "y": 94470
+    },
+    "ConfigureWeeklySpent.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Configure · weekly challenge, already played today",
+      "w": 1920,
+      "x": 13080,
+      "y": 95710
+    },
+    "Credits.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 9 · Credits",
+      "w": 1920,
+      "x": 11700,
+      "y": 116050
+    },
+    "Hangar.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · interactive (pick a vessel, unlock, confirm / cancel)",
+      "w": 1920,
+      "x": 5280,
+      "y": 90750
+    },
+    "HangarLocked.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · locked Manta, gamepad focus on its tile",
+      "w": 1920,
+      "x": 5280,
+      "y": 91990
+    },
+    "HangarNoArt.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · vessel with no preview art or abilities (Scarab)",
+      "w": 1920,
+      "x": 5280,
+      "y": 95710
+    },
+    "HangarNotes.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · what changes",
+      "w": 1100,
+      "x": 7360,
+      "y": 90750
+    },
+    "HangarShort.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · spend crystals (not enough)",
+      "w": 1920,
+      "x": 5280,
+      "y": 94470
+    },
+    "HangarSpend.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 2 · Hangar · spend crystals (enough)",
+      "w": 1920,
+      "x": 5280,
+      "y": 93230
+    },
+    "Home.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 6 · Home · interactive, revision 2 (Up next cards, hub icons, lamp asks to go offline)",
+      "w": 1920,
+      "x": 0,
+      "y": 111090
+    },
+    "HomeFocus.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 6 · Home · gamepad focus on Arena",
+      "w": 1920,
+      "x": 0,
+      "y": 113570
+    },
+    "HomeInvite.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 6 · Home · party invite arriving",
+      "w": 1920,
+      "x": 0,
+      "y": 112330
+    },
+    "HomeNotes.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 6 · Home · what changes",
+      "w": 1100,
+      "x": 2080,
+      "y": 111090
+    },
+    "HomeOffline.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 6 · Home · offline, asking to go online",
+      "w": 1920,
+      "x": 0,
+      "y": 114810
+    },
+    "HudButterfly.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Butterfly HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 17200,
+      "y": 83970
+    },
+    "HudCardStates.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Ability card states at 2x",
+      "w": 1920,
+      "x": 8640,
+      "y": 81490
+    },
+    "HudConnecting.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Connecting, building the arena",
+      "w": 1920,
+      "x": 4000,
+      "y": 81490
+    },
+    "HudDolphin.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Dolphin HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 17200,
+      "y": 81490
+    },
+    "HudEndReveal.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Match end reveal",
+      "w": 1920,
+      "x": 19840,
+      "y": 81490
+    },
+    "HudManta.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Manta HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 17200,
+      "y": 82730
+    },
+    "HudMatch.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 12 - Match HUD - interactive (press the feed for a toast, a score to punch it)",
+      "w": 1920,
+      "x": 6640,
+      "y": 81490
+    },
+    "HudNotes.dc.html": {
+      "h": 1700,
+      "page": "menu-redesign",
+      "title": "Item 12 - In-game HUD - what changes",
+      "w": 1100,
+      "x": 10640,
+      "y": 81490
+    },
+    "HudPause.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Pause",
+      "w": 1920,
+      "x": 2000,
+      "y": 81490
+    },
+    "HudReady.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 12 - Ready and countdown - interactive",
+      "w": 1920,
+      "x": 0,
+      "y": 81490
+    },
+    "HudRhino.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Rhino HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 13200,
+      "y": 83970
+    },
+    "HudScarab.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Scarab HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 13200,
+      "y": 82730
+    },
+    "HudScoreboard.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 12 - Scoreboard - interactive (vote to play again)",
+      "w": 1920,
+      "x": 21840,
+      "y": 81490
+    },
+    "HudSerpent.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Serpent HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 15200,
+      "y": 83970
+    },
+    "HudSparrow.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Sparrow HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 15200,
+      "y": 81490
+    },
+    "HudSpectator.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Spectating",
+      "w": 1920,
+      "x": 23840,
+      "y": 81490
+    },
+    "HudSquirrel.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Squirrel HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 13200,
+      "y": 81490
+    },
+    "HudUrchin.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 12 - Urchin HUD (its own icons, style-B chrome; 1.5x annotation)",
+      "w": 1920,
+      "x": 15200,
+      "y": 82730
+    },
+    "LeaderboardEmpty.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 4 · Weekly leaderboard · no times yet",
+      "w": 1920,
+      "x": 2840,
+      "y": 189490
+    },
+    "MaelstromHub.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Maelstrom - Hub between rounds",
+      "w": 1920,
+      "x": 19840,
+      "y": 82970
+    },
+    "MaelstromNotes.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Maelstrom - Notes",
+      "w": 1920,
+      "x": 12840,
+      "y": 124610
+    },
+    "MaelstromStats.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Maelstrom - Stats (tournament decided)",
+      "w": 1920,
+      "x": 21940,
+      "y": 82970
+    },
+    "MaelstromSummary.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Maelstrom - Summary",
+      "w": 1920,
+      "x": 24040,
+      "y": 82970
+    },
+    "Main.dc.html": {
+      "h": 220,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 1 · Top nav · interactive (click tabs, LT / RT)",
+      "w": 1920,
+      "x": 2640,
+      "y": 90750
+    },
+    "MenuKit.dc.html": {
+      "h": 2140,
+      "page": "menu-redesign",
+      "title": "Item 0 · Component kit (approved; reference copy)",
+      "w": 1920,
+      "x": 0,
+      "y": 90750
+    },
+    "MissionWindow.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Missions (hub entry still Unavailable)",
+      "w": 1920,
+      "x": 7800,
+      "y": 114810
+    },
+    "ModesNotes.dc.html": {
+      "h": 1560,
+      "page": "menu-redesign",
+      "title": "Item 8 · Arena, Toy Box, Mission, Toy configure · what changes",
+      "w": 1100,
+      "x": 9880,
+      "y": 111090
+    },
+    "Profile.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile · interactive, revision 2 (record, quest goals, claim ceremony, Episodes refuses)",
+      "w": 1920,
+      "x": 29540,
+      "y": 90750
+    },
+    "ProfileFresh.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile · new pilot, first quest in progress",
+      "w": 1920,
+      "x": 29540,
+      "y": 91990
+    },
+    "ProfileModal.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile window · interactive, revision 2 (preview column, pick an avatar, type a name)",
+      "w": 1920,
+      "x": 29540,
+      "y": 93230
+    },
+    "ProfileName.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile window · display name, valid",
+      "w": 1920,
+      "x": 29540,
+      "y": 94470
+    },
+    "ProfileNameError.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile window · display name, invalid",
+      "w": 1920,
+      "x": 29540,
+      "y": 95710
+    },
+    "ProfileNameTaken.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile window · display name taken",
+      "w": 1920,
+      "x": 29540,
+      "y": 96950
+    },
+    "ProfileNotes.dc.html": {
+      "h": 1300,
+      "page": "menu-redesign",
+      "title": "Item 5 · Profile · what changes",
+      "w": 1100,
+      "x": 7560,
+      "y": 171550
+    },
+    "PurchaseConfirm.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 10 · Purchase confirmation (blind, unreachable today)",
+      "w": 1920,
+      "x": 15600,
+      "y": 112330
+    },
+    "Settings.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 9 · Settings · interactive, revision 2 (descriptions, tabs, toggles, dropdowns cycle)",
+      "w": 1920,
+      "x": 11700,
+      "y": 111090
+    },
+    "SettingsDisplay.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 9 · Settings · Display",
+      "w": 1920,
+      "x": 11700,
+      "y": 112330
+    },
+    "SettingsOther.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 9 · Settings · Other",
+      "w": 1920,
+      "x": 11700,
+      "y": 114810
+    },
+    "SettingsPerformance.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 9 · Settings · Performance after a hand change (Custom, restart notice)",
+      "w": 1920,
+      "x": 11700,
+      "y": 113570
+    },
+    "StartAgeGate.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Privacy: age gate",
+      "w": 1920,
+      "x": 4200,
+      "y": 58490
+    },
+    "StartConsent.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Privacy: consent",
+      "w": 1920,
+      "x": 6300,
+      "y": 58490
+    },
+    "StartLoading.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Boot world loading (built)",
+      "w": 1920,
+      "x": 0,
+      "y": 59790
+    },
+    "StartName.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Pilot name",
+      "w": 1920,
+      "x": 0,
+      "y": 58490
+    },
+    "StartNameTaken.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Pilot name taken",
+      "w": 1920,
+      "x": 2100,
+      "y": 58490
+    },
+    "StartNotes.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Notes",
+      "w": 1920,
+      "x": 2100,
+      "y": 59790
+    },
+    "StartRetry.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Connection lost (retry)",
+      "w": 1920,
+      "x": 2100,
+      "y": 57190
+    },
+    "StartSignIn.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Sign in",
+      "w": 1920,
+      "x": 4200,
+      "y": 57190
+    },
+    "StartSignInFailed.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Sign-in failed / offline",
+      "w": 1920,
+      "x": 6300,
+      "y": 57190
+    },
+    "StartSplash.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Start - Bootstrap splash",
+      "w": 1920,
+      "x": 0,
+      "y": 57190
+    },
+    "SystemNotes.dc.html": {
+      "h": 1700,
+      "page": "menu-redesign",
+      "title": "Items 9, 10, 11 · what changes",
+      "w": 1100,
+      "x": 13780,
+      "y": 111090
+    },
+    "Toasts.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 11 · Menu toasts · interactive, revision 2 (raise any message; lifetime drains)",
+      "w": 1920,
+      "x": 15600,
+      "y": 113570
+    },
+    "TopNavHover.dc.html": {
+      "h": 84,
+      "page": "menu-redesign",
+      "title": "Item 1 · Top nav · HANGAR active, pointer over ARK",
+      "w": 1920,
+      "x": 2640,
+      "y": 91090
+    },
+    "TopNavLocked.dc.html": {
+      "h": 220,
+      "page": "menu-redesign",
+      "title": "Item 1 · Top nav · PORT pressed: locked, refused",
+      "w": 1920,
+      "x": 2640,
+      "y": 91294
+    },
+    "ToyBox.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy Box · interactive, revision 2 (live activity clock, shuffle rolls, toys)",
+      "w": 1920,
+      "x": 7800,
+      "y": 111090
+    },
+    "ToyBoxClaimed.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy Box · activity claimed, last shuffle, Wander unavailable",
+      "w": 1920,
+      "x": 7800,
+      "y": 112330
+    },
+    "ToyConfigure.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy configure · interactive, revision 2 (Vessel Changer)",
+      "w": 1920,
+      "x": 7800,
+      "y": 116050
+    },
+    "ToyConfigureDomain.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy configure · Domain Changer (tap applies, no commit)",
+      "w": 1920,
+      "x": 7800,
+      "y": 119770
+    },
+    "ToyConfigurePaint.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy configure · Connect the Dots, paused painting picked",
+      "w": 1920,
+      "x": 7800,
+      "y": 117290
+    },
+    "ToyConfigureSpawn.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign",
+      "title": "Item 8 · Toy configure · Spawn Matrix, inside Fauna / Shark",
+      "w": 1920,
+      "x": 7800,
+      "y": 118530
+    },
+    "WeeklyLeaderboard.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "menu-redesign",
+      "title": "Item 4 · Weekly leaderboard · interactive, revision 2 (podium, live countdown, tabs)",
+      "w": 1920,
+      "x": 22820,
+      "y": 86150
+    },
+    "R51Applied.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 51 Applied - Applied: back in the Profile, every prism, vessel and trail in the new set, the cell behind it repainte",
+      "w": 1920,
+      "x": 0,
+      "y": 400
+    },
+    "R51Loading.dc.html": {
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 51 Loading - Changing colour set: the cell-change loading screen, repainting the HyperSea",
+      "w": 1920,
+      "x": 2100,
+      "y": 400
+    },
+    "R112D.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 112 D - The real cell: the world is the whole screen; a docked list on the right with Free / Premium filters, what it repaints along the foot - interactive",
+      "is_interactive": true
+    },
+    "R112Notes.dc.html": {
+      "x": 2100,
+      "y": 2760,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 112 - notes: what was asked, the four, Free vs Premium, how it maps to the built Showroom, decisions"
+    },
+    "R127D.dc.html": {
+      "x": 0,
+      "y": 5120,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 127 D - Ripple: a ring that sends a wave out to the halo's edge - interactive",
+      "is_interactive": true
+    },
+    "R127Notes.dc.html": {
+      "x": 2100,
+      "y": 5120,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 127 - notes: the shared geometry, what each option changes in Unity, the pick"
+    },
+    "R63B.dc.html": {
+      "h": 1080,
+      "page": "phone",
+      "title": "Rev 63 B - Re-flow, band on top: the same PC pieces laid out on a tall 1080-wide canvas (recommended)",
+      "w": 1920,
+      "x": 0,
+      "y": 400
+    },
+    "R63Notes.dc.html": {
+      "h": 900,
+      "page": "phone",
+      "title": "Rev 63 - notes: what each costs to build and how big the words are",
+      "w": 1920,
+      "x": 2100,
+      "y": 400
+    },
+    "R72Menu.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "phone",
+      "title": "Rev 72 Menu - The menu turn: the UI goes out on the switch, two frames held, fades back in (0.28 s); plays on a loop - i",
+      "w": 1920,
+      "x": 0,
+      "y": 2760
+    },
+    "R72Goby.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "phone",
+      "title": "Rev 72 Goby - The Goby turns into the Pistol: upright takes the Pistol's view, landscape the Goby; plays on a loop - int",
+      "w": 1920,
+      "x": 2100,
+      "y": 2760
+    },
+    "R72Other.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "phone",
+      "title": "Rev 72 Other - Every other vessel: the phone turns, the game does not - interactive",
+      "w": 1920,
+      "x": 4200,
+      "y": 2760
+    },
+    "R72Notes.dc.html": {
+      "h": 900,
+      "page": "phone",
+      "title": "Rev 72 - notes: the timings, the rules, what only the editor can show",
+      "w": 1920,
+      "x": 0,
+      "y": 4020
+    },
+    "R76A.dc.html": {
+      "x": 0,
+      "y": 6200,
+      "w": 1920,
+      "h": 1080,
+      "page": "phone",
+      "title": "Rev 76 A - Fade through (built) - interactive",
+      "is_interactive": true
+    },
+    "R78Glide.dc.html": {
+      "x": 0,
+      "y": 8560,
+      "w": 1920,
+      "h": 1080,
+      "page": "phone",
+      "title": "Rev 78 Glide - Turn, then glide: the pieces turn with the phone, then glide into place - interactive",
+      "is_interactive": true
+    },
+    "R78Notes.dc.html": {
+      "x": 2100,
+      "y": 8560,
+      "w": 1920,
+      "h": 900,
+      "page": "phone",
+      "title": "Rev 78 - notes: Follow vs Glide, and what only a device shows"
+    },
+    "R67Ark.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "ark",
+      "title": "Rev 67 Ark - The Ark screen - Converter, Squads, Artifacts, Decor (live) - interactive",
+      "w": 1920,
+      "x": 0,
+      "y": 400
+    },
+    "R99C.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 99 C - The hangar bench: the PDA on a workbench, the hangar running out to the cell - interactive",
+      "is_interactive": true
+    },
+    "R99Notes.dc.html": {
+      "x": 2100,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 99 - notes: what was asked, what Garrett's tab has, what changes, the recommendation"
+    },
+    "R104B.dc.html": {
+      "x": 0,
+      "y": 5120,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 104 B - Holo dais: a projection rises from the pier's edge like the bridge tables in the pilot scenes, the four round the omni - interactive",
+      "is_interactive": true
+    },
+    "R105B.dc.html": {
+      "x": 0,
+      "y": 7480,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 105 B - The lens: a hologram of what it does, its tracks round the rim (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R105Notes.dc.html": {
+      "x": 2100,
+      "y": 7480,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 105 - notes: no cards, three levels, real artifacts, the recommendation"
+    },
+    "R109B.dc.html": {
+      "x": 0,
+      "y": 9840,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 109 B - The nautilus: a chambered shell whose pearl throws the crew up as light - interactive",
+      "is_interactive": true
+    },
+    "R109Notes.dc.html": {
+      "x": 2100,
+      "y": 9840,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 109 - notes: what was asked, the three devices, the recommendation, what the build changes"
+    },
+    "R110B.dc.html": {
+      "x": 0,
+      "y": 12200,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 110 B - The holo table with every setting: the seat, its four lists, an open seat, the squads, the light, Make, Join - interactive",
+      "is_interactive": true
+    },
+    "R110Notes.dc.html": {
+      "x": 2100,
+      "y": 12200,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 110 - the vessels in the hangar: real models over an empty-pad video, checked"
+    },
+    "R134Intro.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Intro - The intro card: the voyage's name"
+    },
+    "R134Crossing.dc.html": {
+      "x": 2100,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Crossing - Through a membrane: the cell named"
+    },
+    "R134Event.dc.html": {
+      "x": 4200,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Event - An event lights next door"
+    },
+    "R134Vote.dc.html": {
+      "x": 0,
+      "y": 1660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Vote - The vote: the pilot who saw it asks"
+    },
+    "R134VoteTie.dc.html": {
+      "x": 2100,
+      "y": 1660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 VoteTie - A tie: the host's vote wins"
+    },
+    "R134VoteSolo.dc.html": {
+      "x": 4200,
+      "y": 1660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 VoteSolo - Solo: your call"
+    },
+    "R134Detour.dc.html": {
+      "x": 0,
+      "y": 2920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Detour - The detour: one cell over"
+    },
+    "R134Rival.dc.html": {
+      "x": 2100,
+      "y": 2920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Rival - A rival crew arrives, racing"
+    },
+    "R134Hostile.dc.html": {
+      "x": 4200,
+      "y": 2920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Hostile - A rival attacks the Ark"
+    },
+    "R134Joins.dc.html": {
+      "x": 0,
+      "y": 4180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Joins - A friend joins at the next cell"
+    },
+    "R134Pause.dc.html": {
+      "x": 2100,
+      "y": 4180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Pause - Pause: the chart on your lane"
+    },
+    "R134Dock.dc.html": {
+      "x": 4200,
+      "y": 4180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Dock - Docking: the hold banks"
+    },
+    "R134Awards.dc.html": {
+      "x": 0,
+      "y": 5440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Awards - The end board: one award per seat"
+    },
+    "R134Lost.dc.html": {
+      "x": 2100,
+      "y": 5440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 Lost - The Ark lost"
+    },
+    "R134WorldEvents.dc.html": {
+      "x": 4200,
+      "y": 5440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 WorldEvents - The world: the five events next door"
+    },
+    "R134WorldSea.dc.html": {
+      "x": 0,
+      "y": 6700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 134 WorldSea - The world: zones, cells, danger"
+    },
+    "R134Notes.dc.html": {
+      "x": 2100,
+      "y": 6700,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 134 - notes: the picked mix on every screen"
+    },
+    "R137Chart.dc.html": {
+      "x": 0,
+      "y": 9060,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 Chart - Pause: a rival Ark and a runaway crew"
+    },
+    "R137ArkMeet.dc.html": {
+      "x": 2100,
+      "y": 9060,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 ArkMeet - A rival Ark arrives"
+    },
+    "R137ArkOpen.dc.html": {
+      "x": 4200,
+      "y": 9060,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 ArkOpen - Escorts silenced, her hull open"
+    },
+    "R137ArkBreak.dc.html": {
+      "x": 0,
+      "y": 10320,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 ArkBreak - Her hold bursts"
+    },
+    "R137Runaway.dc.html": {
+      "x": 2100,
+      "y": 10320,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 Runaway - A runaway crew raids"
+    },
+    "R137Rout.dc.html": {
+      "x": 4200,
+      "y": 10320,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 Rout - They break and run"
+    },
+    "R137Fall.dc.html": {
+      "x": 0,
+      "y": 11580,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 137 Fall - The end board: who you beat"
+    },
+    "R137Notes.dc.html": {
+      "x": 2100,
+      "y": 11580,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 137 - notes: rivals"
+    },
+    "R138Flow.dc.html": {
+      "x": 0,
+      "y": 13940,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Flow - Flow: every screen, every press"
+    },
+    "R138Board.dc.html": {
+      "x": 2100,
+      "y": 13940,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Board - The quay, five jobs"
+    },
+    "R138Full.dc.html": {
+      "x": 4200,
+      "y": 13940,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Full - HyperSea full screen"
+    },
+    "R138Seats.dc.html": {
+      "x": 0,
+      "y": 15200,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Seats - Your Ark"
+    },
+    "R138Vessels.dc.html": {
+      "x": 2100,
+      "y": 15200,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Vessels - Vessels E with hangar previews"
+    },
+    "R138Pilots.dc.html": {
+      "x": 4200,
+      "y": 15200,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Pilots - Pilots"
+    },
+    "R138Party.dc.html": {
+      "x": 0,
+      "y": 16460,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 138 Party - Party"
+    },
+    "R138Notes.dc.html": {
+      "x": 2100,
+      "y": 16460,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 138 - notes: the final shell"
+    },
+    "R146A.dc.html": {
+      "x": 0,
+      "y": 18820,
+      "w": 1920,
+      "h": 3240,
+      "page": "voyages",
+      "title": "Rev 146 A - Seat asks: three archetypes with a reason each, each seat shows the ask it fills (recommended)"
+    },
+    "R91F.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "loading-screens",
+      "title": "Rev 91 F - The tour: Squad, Ark, Pilots, Vessels and Toy Box in turn while the bar fills (recommended)"
+    },
+    "R91Compare.dc.html": {
+      "x": 2100,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "loading-screens",
+      "title": "Rev 91 - The progress bar on its own: live, and held at each step, a slow patch and done"
+    },
+    "R91Notes.dc.html": {
+      "x": 4200,
+      "y": 400,
+      "w": 1920,
+      "h": 900,
+      "page": "loading-screens",
+      "title": "Rev 91 - notes: what is shared, what each option shows, the bar's rules, what differs from the build"
+    },
+    "R94C.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "loading-screens",
+      "title": "Rev 94 C - The crew before the domains, in the game's own art: the new captain busts, silver hulls, Omni crystals, a real cell, fauna and flora; the colour set changing"
+    },
+    "R94Notes.dc.html": {
+      "x": 2100,
+      "y": 2760,
+      "w": 1920,
+      "h": 900,
+      "page": "loading-screens",
+      "title": "Rev 94 - notes: what is now the game's own art, the far background, what was kept"
+    },
+    "R107D.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "quests",
+      "title": "Rev 107 D - Route on top: the course across, the quest, its reward and Claim side by side below (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R107Notes.dc.html": {
+      "x": 2100,
+      "y": 400,
+      "w": 1920,
+      "h": 900,
+      "page": "quests",
+      "title": "Rev 107 - notes: the two mixes, the proposed reward per quest, what changed from Rev 101"
+    },
+    "R115A.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 2200,
+      "page": "voyages-playtest",
+      "title": "Rev 115 A - Ark A: Hangar line-up; the picker slides in from the right (recommended)"
+    },
+    "R120Intro.dc.html": {
+      "x": 0,
+      "y": 3880,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Intro - The intro: course title and objective, no HUD"
+    },
+    "R120SetOff.dc.html": {
+      "x": 2100,
+      "y": 3880,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 SetOff - Setting off: the plate lights, the goal toast"
+    },
+    "R120Raid.dc.html": {
+      "x": 4200,
+      "y": 3880,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Raid - Raiding a hostile cell: the plate over the Ark, the chip"
+    },
+    "R120Pickup.dc.html": {
+      "x": 0,
+      "y": 5140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Pickup - A crystal picked up: +1 toast, the plate's to-bank line"
+    },
+    "R120Banked.dc.html": {
+      "x": 2100,
+      "y": 5140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Banked - Banked at the Ark: the plate counts up, the split in the toast"
+    },
+    "R120Attack.dc.html": {
+      "x": 4200,
+      "y": 5140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Attack - The Ark under attack: the plate turns red"
+    },
+    "R120Leak.dc.html": {
+      "x": 0,
+      "y": 6400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Leak - The hold leaking: hull under 30%"
+    },
+    "R120Sail.dc.html": {
+      "x": 2100,
+      "y": 6400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Sail - The raid countdown on the plate"
+    },
+    "R120Kaiju.dc.html": {
+      "x": 4200,
+      "y": 6400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Kaiju - Between cells: a kaiju in open water"
+    },
+    "R120Stray.dc.html": {
+      "x": 0,
+      "y": 7660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Stray - Too far from the Ark: the plate small and far, the chip outlined"
+    },
+    "R120Goal.dc.html": {
+      "x": 2100,
+      "y": 7660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Goal - Goal met: the plate turns lime"
+    },
+    "R120Pause.dc.html": {
+      "x": 4200,
+      "y": 7660,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Pause - Pause, goal met: Complete and set sail"
+    },
+    "R120Home.dc.html": {
+      "x": 0,
+      "y": 8920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Home - Sailing home: what is aboard"
+    },
+    "R120Escort.dc.html": {
+      "x": 2100,
+      "y": 8920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Escort - Escort the Ark: the hull is the score"
+    },
+    "R120Score.dc.html": {
+      "x": 4200,
+      "y": 8920,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Score - The end board: Finish here, Sail home, Venture further"
+    },
+    "R120Lost.dc.html": {
+      "x": 0,
+      "y": 10180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 120 Lost - The Ark lost"
+    },
+    "R120Notes.dc.html": {
+      "x": 2100,
+      "y": 10180,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 120 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R121C.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "what-s-new",
+      "title": "Rev 121 C - Changelog: the updates listed on the left, the picked one on the right - interactive",
+      "is_interactive": true
+    },
+    "R121Settings.dc.html": {
+      "x": 2100,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "what-s-new",
+      "title": "Rev 121 Settings - Settings: the What's new row under Other opens the same window - interactive",
+      "is_interactive": true
+    },
+    "R121Notes.dc.html": {
+      "x": 4200,
+      "y": 400,
+      "w": 1920,
+      "h": 900,
+      "page": "what-s-new",
+      "title": "Rev 121 - notes: what each option does, where it opens from, what the build needs"
+    },
+    "R128E.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "game-cards",
+      "title": "Rev 128 E - Poster: the picture full bleed under a big title; the card slides open on hover - interactive",
+      "is_interactive": true
+    },
+    "R128Notes.dc.html": {
+      "x": 2100,
+      "y": 400,
+      "w": 1920,
+      "h": 900,
+      "page": "game-cards",
+      "title": "Rev 128 - notes: what each one moves, what it costs in Unity, the recommendation"
+    },
+    "R129Row.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "game-cards",
+      "title": "Rev 129 Row - Row: the Arcade with Skim Race inside the cell, and every state - interactive",
+      "is_interactive": true
+    },
+    "R129Notes.dc.html": {
+      "x": 2100,
+      "y": 2760,
+      "w": 1920,
+      "h": 900,
+      "page": "game-cards",
+      "title": "Rev 129 - notes: why the pictures miss the cell, the touch-ups, what a pick changes"
+    },
+    "R144G.dc.html": {
+      "x": 0,
+      "y": 400,
+      "w": 1920,
+      "h": 1080,
+      "page": "toy-box",
+      "title": "Rev 144 G - the same 2D glyphs baked with depth: extruded, bevelled, tilting on hover - interactive",
+      "is_interactive": true
+    },
+    "R145H.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1920,
+      "h": 1080,
+      "page": "toy-box",
+      "title": "Rev 145 H - Shelf tiles in Configure; Today as a banner - interactive",
+      "is_interactive": true
+    },
+    "R147Compare.dc.html": {
+      "x": 0,
+      "y": 7460,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 - the three game pickers side by side, and how many games each choice deals at I1-I4"
+    },
+    "R147A.dc.html": {
+      "x": 2100,
+      "y": 7460,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 A - Games row above Intensity, the dealt set shown with Deal again (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R147B.dc.html": {
+      "x": 4200,
+      "y": 7460,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 B - Category tabs on the game pool, the dealt games lit in the full list - interactive",
+      "is_interactive": true
+    },
+    "R147C.dc.html": {
+      "x": 0,
+      "y": 8720,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 C - One Games selector turned with LB / RB, curated squad as a test switch - interactive",
+      "is_interactive": true
+    },
+    "R147Notes.dc.html": {
+      "x": 0,
+      "y": 9980,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 147 - notes: what was asked, the reading, the counts, and what Garrett decides"
+    },
+    "R148Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "tester-what-s-new",
+      "title": "Rev 148 - the greeting when Unity opens, and one entry drawn by each option: new, marked, removed"
+    },
+    "R148A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "tester-what-s-new",
+      "title": "Rev 148 A - Feed: one column by day, everything on the card (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R148B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "tester-what-s-new",
+      "title": "Rev 148 B - Inbox: the list on the left, the change in full on the right - interactive",
+      "is_interactive": true
+    },
+    "R148C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "tester-what-s-new",
+      "title": "Rev 148 C - By place: grouped by where in the game it changes - interactive",
+      "is_interactive": true
+    },
+    "R148Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "tester-what-s-new",
+      "title": "Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local"
+    },
+    "R149Vessels.dc.html": {
+      "x": 0,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Vessels - Vessels: every vessel a card, the focused one in full"
+    },
+    "R149Pilots.dc.html": {
+      "x": 2100,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Pilots - Pilots: every pilot a card with their mood for this job"
+    },
+    "R149Archetypes.dc.html": {
+      "x": 4200,
+      "y": 23520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 149 Archetypes - Archetypes: the nine by role, primary vessels on each card"
+    },
+    "R149Notes.dc.html": {
+      "x": 0,
+      "y": 24780,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 149 - notes: B with primary, secondary and tertiary"
+    },
+    "R150Compare.dc.html": {
+      "x": 0,
+      "y": 27140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 150 - the swap on all four voyage types: Salvage keep, Escort Tiger Moth for Squirrel, Bounty against the Grin, Hold keep"
+    },
+    "R150A.dc.html": {
+      "x": 2100,
+      "y": 27140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 150 A - On the seat: the crew's swap sits on the seat it changes, Swap or Keep (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R150B.dc.html": {
+      "x": 4200,
+      "y": 27140,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 150 B - The pilot says it: the seat's pilot speaks the swap in one line under the seats - interactive",
+      "is_interactive": true
+    },
+    "R150C.dc.html": {
+      "x": 0,
+      "y": 28400,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 150 C - Fit meter: the line-up's fit over the seats, the swap shown as a ghost card beside the seat - interactive",
+      "is_interactive": true
+    },
+    "R150Notes.dc.html": {
+      "x": 0,
+      "y": 29660,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 150 - notes: the asks, the fits, what the swap changes"
+    },
+    "R151D.dc.html": {
+      "x": 0,
+      "y": 32020,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 151 D - C's fit meter and ghost card, each seat's pilot speaks inside the seat (Shombith's mix) - interactive",
+      "is_interactive": true
+    },
+    "R152A.dc.html": {
+      "x": 0,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 A - Into the cells: the map zooms from the HyperSea down to the cells the route crosses (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R152B.dc.html": {
+      "x": 2100,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 B - Stop by stop: the pilot walks you along the route, the map flying to each stop - interactive",
+      "is_interactive": true
+    },
+    "R152C.dc.html": {
+      "x": 4200,
+      "y": 34560,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 152 C - Chart and close-up: the route on the neighbourhood chart beside the destination's own cell - interactive",
+      "is_interactive": true
+    },
+    "R152Notes.dc.html": {
+      "x": 0,
+      "y": 35820,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 152 - notes: what each shows and what it changes in the build"
+    },
+    "R153Compare.dc.html": {
+      "x": 0,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 - the pilot's line in each: where it sits, who speaks, how long the camera holds"
+    },
+    "R153A.dc.html": {
+      "x": 2100,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 A - Stern Watch: one held shot at the tube mouth, the squad bursts out past it, each pilot calls in (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R153B.dc.html": {
+      "x": 4200,
+      "y": 12720,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 B - Already Flying: no cutscene camera, the brief is a radio talk while you fly in formation - interactive",
+      "is_interactive": true
+    },
+    "R153C.dc.html": {
+      "x": 0,
+      "y": 13980,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 C - Roll Call: three freeze-frames outside the Ark, each pilot's portrait and line, then the title - interactive",
+      "is_interactive": true
+    },
+    "R153D.dc.html": {
+      "x": 2100,
+      "y": 13980,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 153 D - Comms Deck: one slow wide orbit of the Ark, the briefing as a crew conversation beside it - interactive",
+      "is_interactive": true
+    },
+    "R153Notes.dc.html": {
+      "x": 0,
+      "y": 15240,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 153 - notes: why today's intro lags, and what each option changes"
+    },
+    "R154Compare.dc.html": {
+      "x": 0,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 - one restless pilot as each option draws them"
+    },
+    "R154A.dc.html": {
+      "x": 2100,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 A - Roster and file: every pilot a card, lowest morale first; the file on the right (recommended)"
+    },
+    "R154B.dc.html": {
+      "x": 4200,
+      "y": 14740,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 B - The muster: the crew in a line; the picked pilot slides open"
+    },
+    "R154C.dc.html": {
+      "x": 0,
+      "y": 16000,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 C - The mood deck: four columns by how they feel; requests always in view"
+    },
+    "R154D.dc.html": {
+      "x": 2100,
+      "y": 16000,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 154 D - Bunks and the log: a berth plan beside the ship's log"
+    },
+    "R154Notes.dc.html": {
+      "x": 0,
+      "y": 17260,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 154 - notes: what was asked, the defaults assumed, the recommendation"
+    },
+    "R155Tab.dc.html": {
+      "x": 0,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Tab - Pilots tab: kept as built, one new button, Crew morale"
+    },
+    "R155Crew.dc.html": {
+      "x": 2100,
+      "y": 19620,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 155 Crew - Crew morale: what the button opens (Rev 154 A)"
+    },
+    "R155Notes.dc.html": {
+      "x": 0,
+      "y": 20880,
+      "w": 1920,
+      "h": 700,
+      "page": "ark",
+      "title": "Rev 155 - notes: the Pilots tab kept, Crew morale behind a button"
+    },
+    "R156Compare.dc.html": {
+      "x": 0,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 - the squad tabs and a squad row, idle, active and pressed, three ways"
+    },
+    "R156A.dc.html": {
+      "x": 2100,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive",
+      "is_interactive": true
+    },
+    "R156B.dc.html": {
+      "x": 4200,
+      "y": 23040,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 B - Domain fill: the active tab filled in its own squad's domain colour - interactive",
+      "is_interactive": true
+    },
+    "R156C.dc.html": {
+      "x": 0,
+      "y": 24300,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark",
+      "title": "Rev 156 C - Solid cyan: the active tab solid cyan with dark words, like a picked tab (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R156Notes.dc.html": {
+      "x": 0,
+      "y": 25560,
+      "w": 1920,
+      "h": 900,
+      "page": "ark",
+      "title": "Rev 156 - notes: what changes, and what stays"
+    },
+    "R157Compare.dc.html": {
+      "x": 0,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C"
+    },
+    "R157A.dc.html": {
+      "x": 2100,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)"
+    },
+    "R157B.dc.html": {
+      "x": 4200,
+      "y": 17600,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it"
+    },
+    "R157C.dc.html": {
+      "x": 0,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge"
+    },
+    "R157AStart.dc.html": {
+      "x": 2100,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AStart - A at the start: three Arks on the line, held, Ready"
+    },
+    "R157AGo.dc.html": {
+      "x": 4200,
+      "y": 18860,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGo - A at GO: the Arks launch, the first hoop lit"
+    },
+    "R157AGullfold.dc.html": {
+      "x": 0,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her"
+    },
+    "R157AHookwater.dc.html": {
+      "x": 2100,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen"
+    },
+    "R157AHit.dc.html": {
+      "x": 4200,
+      "y": 20120,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 AHit - A under attack: your hull low, a rival out"
+    },
+    "R157ABank.dc.html": {
+      "x": 0,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 ABank - A at Gullbone: the bank window"
+    },
+    "R157APause.dc.html": {
+      "x": 2100,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 APause - A paused: the race map with every Ark"
+    },
+    "R157WorldStart.dc.html": {
+      "x": 4200,
+      "y": 21380,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldStart - The start: the Arks spread wide, each lane its own"
+    },
+    "R157WorldHoops.dc.html": {
+      "x": 0,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone"
+    },
+    "R157WorldSpeed.dc.html": {
+      "x": 2100,
+      "y": 22640,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop"
+    },
+    "R157Notes.dc.html": {
+      "x": 0,
+      "y": 23900,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 157 - notes: what each option changes and what is fixed in the world"
+    },
+    "R158Chooser.dc.html": {
+      "x": 0,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Chooser - Sign-in window: the new Sign in with Username row above or"
+    },
+    "R158Window.dc.html": {
+      "x": 2100,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Window - Username window over the chooser: sign in or create"
+    },
+    "R158Wrong.dc.html": {
+      "x": 4200,
+      "y": 12340,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Wrong - Username window: the password did not match"
+    },
+    "R158Account.dc.html": {
+      "x": 0,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Account - Settings > Account: the new Username row"
+    },
+    "R158Save.dc.html": {
+      "x": 2100,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 Save - Save this pilot to a username, over the Account tab"
+    },
+    "R158SignOut.dc.html": {
+      "x": 4200,
+      "y": 13600,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 SignOut - Guest sign-out confirm: the game closes"
+    },
+    "R158Notes.dc.html": {
+      "x": 0,
+      "y": 14860,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 158 - notes: what is new against the current UI, and what the build does"
+    },
+    "R159Before.dc.html": {
+      "x": 0,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 Before - Before: the scoreboard as built, with the reward strip and +N crystals"
+    },
+    "R159After.dc.html": {
+      "x": 2100,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 After - After: the same match with no currency (recommended)"
+    },
+    "R159Versus.dc.html": {
+      "x": 4200,
+      "y": 17220,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 159 Versus - After, a two-team match: the versus layout with no +N"
+    },
+    "R160Chooser.dc.html": {
+      "x": 0,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Chooser - Username on top and focused, the providers locked"
+    },
+    "R160Create.dc.html": {
+      "x": 2100,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Create - The create-account screen"
+    },
+    "R160Taken.dc.html": {
+      "x": 4200,
+      "y": 19760,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Taken - Create account: the username is taken"
+    },
+    "R160Account.dc.html": {
+      "x": 0,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Account - Settings > Account in the game's Settings window, LINK in Lime"
+    },
+    "R160Save.dc.html": {
+      "x": 2100,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Save - Save this guest pilot to a username"
+    },
+    "R160Delete.dc.html": {
+      "x": 4200,
+      "y": 21020,
+      "w": 1920,
+      "h": 1080,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 Delete - Delete account, for a guest too"
+    },
+    "R160Notes.dc.html": {
+      "x": 0,
+      "y": 22280,
+      "w": 1920,
+      "h": 900,
+      "page": "menu-redesign-c",
+      "title": "Rev 160 - notes: what changed from Rev 158 and what is built"
+    },
+    "R161Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 - Today: the Pilots tab as built (the pilot's scene, facts on the left, crew cards at the foot)"
+    },
+    "R161A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 A - Scene and filmstrip: the built screen tidied, one dossier column, the crew a strip of faces with morale ticks"
+    },
+    "R161B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 B - Crew wall: every pilot a tall card, the picked pilot's file on the right"
+    },
+    "R161C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 C - Line-up: the crew stand in a row, the picked one steps forward to the middle"
+    },
+    "R161D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 D - Bunks: the Ark's crew quarters from above, each bunk a pilot, the picked one's file beside it"
+    },
+    "R161E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 E - By squad: pilots under the squad and seat they fly in, the bench below"
+    },
+    "R161F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 161 F - Pilot card: the picked pilot as one big card, the crew a list down the left, drive, temper and last voyages on the right"
+    },
+    "R161Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "ark-pilots",
+      "title": "Rev 161 - notes: what each option changes, the sample data, the recommendation"
+    },
+    "R162Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - the AI seat set-up of all six, side by side"
+    },
+    "R162A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 A - Pedestals: the lineup kept, an AI card opens under the seat you press (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R162B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 B - Versus: two team columns facing across the game's poster, an AI row slides open - interactive",
+      "is_interactive": true
+    },
+    "R162C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 C - Hangar line: the vessels stand in a row, press the vessel, an AI tray rises - interactive",
+      "is_interactive": true
+    },
+    "R162D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 D - Roster: application-like rows, the AI seat's details in a side panel - interactive",
+      "is_interactive": true
+    },
+    "R162E.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive",
+      "is_interactive": true
+    },
+    "R162F.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive",
+      "is_interactive": true
+    },
+    "R162Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 162 - notes: the reading, the recommendation and what it changes in the build"
+    },
+    "R163AArcade.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArcade - A Arcade: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163AArena.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 AArena - A Arena: Domain tiles: the seat card, the domain as colour tiles with each team's count (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R163BArcade.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArcade - B Arcade: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163BArena.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 BArena - B Arena: Domain bays: the pilots stand in their domains; press a bay to move the seat, + adds an AI there - interactive",
+      "is_interactive": true
+    },
+    "R163CArcade.dc.html": {
+      "x": 2100,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArcade - C Arcade: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163CArena.dc.html": {
+      "x": 4200,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 CArena - C Arena: Press the light: the pool a pilot stands in is their domain; it fans out under the seat - interactive",
+      "is_interactive": true
+    },
+    "R163DArcade.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArcade - D Arcade: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163DArena.dc.html": {
+      "x": 2100,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 DArena - D Arena: Formation: a map of the start with each domain's base; press a base to send the seat there - interactive",
+      "is_interactive": true
+    },
+    "R163EArcade.dc.html": {
+      "x": 4200,
+      "y": 8660,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArcade - E Arcade: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163EArena.dc.html": {
+      "x": 0,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 EArena - E Arena: Rows by domain: the seats listed under each domain, colour chips on every row - interactive",
+      "is_interactive": true
+    },
+    "R163FArcade.dc.html": {
+      "x": 2100,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArcade - F Arcade: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163FArena.dc.html": {
+      "x": 4200,
+      "y": 9920,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 FArena - F Arena: Teams in one press: set-ups above the lineup, then the domain tiles for one seat - interactive",
+      "is_interactive": true
+    },
+    "R163Notes.dc.html": {
+      "x": 0,
+      "y": 11180,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 163 - notes: what was asked, the six, what it changes"
+    },
+    "R164AArcade.dc.html": {
+      "x": 0,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArcade - A Arcade: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164AArena.dc.html": {
+      "x": 2100,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 AArena - A Arena: Segmented: each choice is one soft bar, the picked part lit (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R164BArcade.dc.html": {
+      "x": 4200,
+      "y": 13540,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArcade - B Arcade: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164BArena.dc.html": {
+      "x": 0,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 BArena - B Arena: Underline: no boxes at all, the picked word underlined like the top nav - interactive",
+      "is_interactive": true
+    },
+    "R164CArcade.dc.html": {
+      "x": 2100,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArcade - C Arcade: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164CArena.dc.html": {
+      "x": 4200,
+      "y": 14800,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 CArena - C Arena: Pills: fully rounded capsules - interactive",
+      "is_interactive": true
+    },
+    "R164DArcade.dc.html": {
+      "x": 0,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArcade - D Arcade: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164DArena.dc.html": {
+      "x": 2100,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 DArena - D Arena: Soft chips: a small cut corner, filled, no outline - interactive",
+      "is_interactive": true
+    },
+    "R164EArcade.dc.html": {
+      "x": 4200,
+      "y": 16060,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArcade - E Arcade: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164EArena.dc.html": {
+      "x": 0,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 EArena - E Arena: Team cards: each set-up is a small card that shows its teams as coloured dots - interactive",
+      "is_interactive": true
+    },
+    "R164FArcade.dc.html": {
+      "x": 2100,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArcade - F Arcade: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164FArena.dc.html": {
+      "x": 4200,
+      "y": 17320,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 FArena - F Arena: Split bar: the domain is one bar split by team size, press a part to move the seat - interactive",
+      "is_interactive": true
+    },
+    "R164Notes.dc.html": {
+      "x": 0,
+      "y": 18580,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 164 - notes: what was asked, what changed, the style guide"
+    },
+    "R165A.dc.html": {
+      "x": 0,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game"
+    },
+    "R165B.dc.html": {
+      "x": 2100,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 B - Menu, the dealt wall: the dealt games as posters with vessel and element"
+    },
+    "R165C.dc.html": {
+      "x": 4200,
+      "y": 20940,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 C - Menu, how it plays: the rules in three steps over the dealt set"
+    },
+    "R165D.dc.html": {
+      "x": 0,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 D - Hub, briefing card: description, vessel and element under the live preview"
+    },
+    "R165E.dc.html": {
+      "x": 2100,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 E - Hub, big preview: the arena large, a briefing column beside it (recommended)"
+    },
+    "R165F.dc.html": {
+      "x": 4200,
+      "y": 22200,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 F - Hub, ticket: a slim strip along the bottom, the world behind"
+    },
+    "R165Notes.dc.html": {
+      "x": 0,
+      "y": 23460,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 165 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R166B.dc.html": {
+      "x": 0,
+      "y": 25820,
+      "w": 1920,
+      "h": 1080,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 B - Maelstrom menu B with the pilot lineup, domains and AI difficulty; no test set"
+    },
+    "R166Notes.dc.html": {
+      "x": 0,
+      "y": 27080,
+      "w": 1920,
+      "h": 900,
+      "page": "lobby-and-ai-seats",
+      "title": "Rev 166 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R167A.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 167 A - Tumult list: Tumult pilots beside Crew morale opens your Tumult pilots over the facts, each with Add to crew - interactive",
+      "is_interactive": true
+    },
+    "R168A.dc.html": {
+      "x": 0,
+      "y": 8680,
+      "w": 1920,
+      "h": 1080,
+      "page": "ark-pilots",
+      "title": "Rev 168 A - Line-up and Tumult list: every portrait fills its card, a Jade glow round each, a Tumult pilot tagged, the list with faces - interactive",
+      "is_interactive": true
+    },
+    "R169Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 - one Epic reward in each option, and the four headers"
+    },
+    "R169A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R169B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive",
+      "is_interactive": true
+    },
+    "R169C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive",
+      "is_interactive": true
+    },
+    "R169D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 169 D - Band: a toast that waits, then a band across the screen - interactive",
+      "is_interactive": true
+    },
+    "R169Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 169 - notes: what each option does, how rarity reads, when it opens"
+    },
+    "R170Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 - the four crew pickers side by side, one shared state"
+    },
+    "R170A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 A - Crew row on the card (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R170B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 B - On the hull - interactive",
+      "is_interactive": true
+    },
+    "R170C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 C - Crew rows - interactive",
+      "is_interactive": true
+    },
+    "R170D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 D - Join a crew - interactive",
+      "is_interactive": true
+    },
+    "R170Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "crew-seats",
+      "title": "Rev 170 - notes: what was asked, the four, the game-side work"
+    },
+    "R171AArcade.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 A Arcade - Podium stage: the top three on plinths, hulls turning above them, pilots beside (recommended)"
+    },
+    "R171AArena.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 A Arena - Podium stage: each team on its own three steps, best finisher in the middle (recommended)"
+    },
+    "R171BArcade.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 B Arcade - Spotlight: the winner as the hero, every pilot as a ladder card with a turning hull"
+    },
+    "R171BArena.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 B Arena - Spotlight: the winning team's photo with their hulls in formation, every place beside it"
+    },
+    "R171CArcade.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 C Arcade - Trail lanes: each pilot's hull parked along its own trail, the farthest the fastest"
+    },
+    "R171CArena.dc.html": {
+      "x": 4200,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 C Arena - Trail lanes: six trails in the team's colour, place by place"
+    },
+    "R171DArcade.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 D Arcade - Pilot cards: one tall card per pilot, the winner forward; press a card to turn it over - interactive",
+      "is_interactive": true
+    },
+    "R171DArena.dc.html": {
+      "x": 2100,
+      "y": 2520,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 171 D Arena - Pilot cards: two fans of three, the team's best finisher forward - interactive",
+      "is_interactive": true
+    },
+    "R171Notes.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1920,
+      "h": 900,
+      "page": "scoreboards",
+      "title": "Rev 171 - notes: what each option shows, what it keeps from the built ladder, the recommendation"
+    },
+    "R172Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "friends",
+      "title": "Rev 172 - the seat label against the bond, today and fixed; the one verb each row shows, for every state you and they can be in"
+    },
+    "R172A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "friends",
+      "title": "Rev 172 A - Halo crown: the host in the halo at the top of the drawer, the party hangs under it, names under each seat (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R172B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "friends",
+      "title": "Rev 172 B - Halo trunk: one tree for everyone, the party on solid branches and online pilots on dashed ones, the profile slides open under its row - interactive",
+      "is_interactive": true
+    },
+    "R172C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "friends",
+      "title": "Rev 172 C - Orbit: a wider window, the party on the halo's ring and online pilots on an outer orbit, the profile in a fixed side panel - interactive",
+      "is_interactive": true
+    },
+    "R172D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "friends",
+      "title": "Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive",
+      "is_interactive": true
+    },
+    "R172Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "friends",
+      "title": "Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code"
+    }
+  },
+  "order": [
+    "HudSpectator.dc.html",
+    "HudScoreboard.dc.html",
+    "HudEndReveal.dc.html",
+    "HudConnecting.dc.html",
+    "HudPause.dc.html",
+    "HudReady.dc.html",
+    "HudButterfly.dc.html",
+    "HudSerpent.dc.html",
+    "HudRhino.dc.html",
+    "HudManta.dc.html",
+    "HudUrchin.dc.html",
+    "HudScarab.dc.html",
+    "HudDolphin.dc.html",
+    "HudSparrow.dc.html",
+    "HudSquirrel.dc.html",
+    "HudNotes.dc.html",
+    "HudCardStates.dc.html",
+    "HudMatch.dc.html",
+    "HomeOffline.dc.html",
+    "HomeFocus.dc.html",
+    "HomeInvite.dc.html",
+    "HomeNotes.dc.html",
+    "Home.dc.html",
+    "Toasts.dc.html",
+    "PurchaseConfirm.dc.html",
+    "ClosedSurfaces.dc.html",
+    "Credits.dc.html",
+    "SettingsOther.dc.html",
+    "SettingsPerformance.dc.html",
+    "SettingsDisplay.dc.html",
+    "SystemNotes.dc.html",
+    "Settings.dc.html",
+    "ToyConfigureDomain.dc.html",
+    "ToyConfigureSpawn.dc.html",
+    "ToyConfigurePaint.dc.html",
+    "ToyConfigure.dc.html",
+    "MissionWindow.dc.html",
+    "ArenaWindow.dc.html",
+    "ToyBoxClaimed.dc.html",
+    "ModesNotes.dc.html",
+    "ToyBox.dc.html",
+    "ArkDone.dc.html",
+    "ArkConverting.dc.html",
+    "ArkNotes.dc.html",
+    "Ark.dc.html",
+    "ProfileNameTaken.dc.html",
+    "ProfileNameError.dc.html",
+    "ProfileName.dc.html",
+    "ProfileModal.dc.html",
+    "ProfileFresh.dc.html",
+    "ProfileNotes.dc.html",
+    "Profile.dc.html",
+    "LeaderboardEmpty.dc.html",
+    "WeeklyLeaderboard.dc.html",
+    "ConfigureLocked.dc.html",
+    "ConfigureGuest.dc.html",
+    "ConfigureWeeklySpent.dc.html",
+    "ConfigureWeekly.dc.html",
+    "ConfigureMaelstrom.dc.html",
+    "ConfigureArena.dc.html",
+    "ConfigureNotes.dc.html",
+    "Configure.dc.html",
+    "Arcade.dc.html",
+    "ArcadeNotes.dc.html",
+    "ArcadeSolo.dc.html",
+    "ArcadeNoFriends.dc.html",
+    "ArcadePicks.dc.html",
+    "Hangar.dc.html",
+    "HangarNotes.dc.html",
+    "HangarLocked.dc.html",
+    "HangarSpend.dc.html",
+    "HangarShort.dc.html",
+    "HangarNoArt.dc.html",
+    "Main.dc.html",
+    "TopNavHover.dc.html",
+    "TopNavLocked.dc.html",
+    "MenuKit.dc.html",
+    "StartSplash.dc.html",
+    "StartRetry.dc.html",
+    "StartSignIn.dc.html",
+    "StartSignInFailed.dc.html",
+    "StartName.dc.html",
+    "StartNameTaken.dc.html",
+    "StartAgeGate.dc.html",
+    "StartConsent.dc.html",
+    "StartLoading.dc.html",
+    "StartNotes.dc.html",
+    "MaelstromHub.dc.html",
+    "MaelstromStats.dc.html",
+    "MaelstromSummary.dc.html",
+    "MaelstromNotes.dc.html",
+    "SGReadMe.dc.html",
+    "SGColour.dc.html",
+    "SGThemes.dc.html",
+    "SGType.dc.html",
+    "SGShape.dc.html",
+    "SGButtons.dc.html",
+    "SGWindows.dc.html",
+    "SGMotion.dc.html",
+    "SGDoDont.dc.html",
+    "SGChecklist.dc.html",
+    "SGChart.dc.html",
+    "R51Loading.dc.html",
+    "R51Applied.dc.html",
+    "R63B.dc.html",
+    "R63Notes.dc.html",
+    "R67Ark.dc.html",
+    "R72Menu.dc.html",
+    "R72Goby.dc.html",
+    "R72Other.dc.html",
+    "R72Notes.dc.html",
+    "R76A.dc.html",
+    "R78Glide.dc.html",
+    "R78Notes.dc.html",
+    "R91Compare.dc.html",
+    "R91F.dc.html",
+    "R91Notes.dc.html",
+    "R94C.dc.html",
+    "R94Notes.dc.html",
+    "R99C.dc.html",
+    "R99Notes.dc.html",
+    "R104B.dc.html",
+    "R105B.dc.html",
+    "R105Notes.dc.html",
+    "R107D.dc.html",
+    "R107Notes.dc.html",
+    "R109B.dc.html",
+    "R109Notes.dc.html",
+    "R110B.dc.html",
+    "R110Notes.dc.html",
+    "R112D.dc.html",
+    "R112Notes.dc.html",
+    "R115A.dc.html",
+    "R120Intro.dc.html",
+    "R120SetOff.dc.html",
+    "R120Raid.dc.html",
+    "R120Pickup.dc.html",
+    "R120Banked.dc.html",
+    "R120Attack.dc.html",
+    "R120Leak.dc.html",
+    "R120Sail.dc.html",
+    "R120Kaiju.dc.html",
+    "R120Stray.dc.html",
+    "R120Goal.dc.html",
+    "R120Pause.dc.html",
+    "R120Home.dc.html",
+    "R120Escort.dc.html",
+    "R120Score.dc.html",
+    "R120Lost.dc.html",
+    "R120Notes.dc.html",
+    "R121C.dc.html",
+    "R121Settings.dc.html",
+    "R121Notes.dc.html",
+    "R127D.dc.html",
+    "R127Notes.dc.html",
+    "R128E.dc.html",
+    "R128Notes.dc.html",
+    "R129Row.dc.html",
+    "R129Notes.dc.html",
+    "R134Intro.dc.html",
+    "R134Crossing.dc.html",
+    "R134Event.dc.html",
+    "R134Vote.dc.html",
+    "R134VoteTie.dc.html",
+    "R134VoteSolo.dc.html",
+    "R134Detour.dc.html",
+    "R134Rival.dc.html",
+    "R134Hostile.dc.html",
+    "R134Joins.dc.html",
+    "R134Pause.dc.html",
+    "R134Dock.dc.html",
+    "R134Awards.dc.html",
+    "R134Lost.dc.html",
+    "R134WorldEvents.dc.html",
+    "R134WorldSea.dc.html",
+    "R134Notes.dc.html",
+    "R137Chart.dc.html",
+    "R137ArkMeet.dc.html",
+    "R137ArkOpen.dc.html",
+    "R137ArkBreak.dc.html",
+    "R137Runaway.dc.html",
+    "R137Rout.dc.html",
+    "R137Fall.dc.html",
+    "R137Notes.dc.html",
+    "R138Flow.dc.html",
+    "R138Board.dc.html",
+    "R138Full.dc.html",
+    "R138Seats.dc.html",
+    "R138Vessels.dc.html",
+    "R138Pilots.dc.html",
+    "R138Party.dc.html",
+    "R138Notes.dc.html",
+    "R144G.dc.html",
+    "R145H.dc.html",
+    "R146A.dc.html",
+    "R147Compare.dc.html",
+    "R147A.dc.html",
+    "R147B.dc.html",
+    "R147C.dc.html",
+    "R147Notes.dc.html",
+    "R148Compare.dc.html",
+    "R148A.dc.html",
+    "R148B.dc.html",
+    "R148C.dc.html",
+    "R148Notes.dc.html",
+    "R149Vessels.dc.html",
+    "R149Pilots.dc.html",
+    "R149Archetypes.dc.html",
+    "R149Notes.dc.html",
+    "R150Compare.dc.html",
+    "R150A.dc.html",
+    "R150B.dc.html",
+    "R150C.dc.html",
+    "R150Notes.dc.html",
+    "R151D.dc.html",
+    "R152A.dc.html",
+    "R152B.dc.html",
+    "R152C.dc.html",
+    "R152Notes.dc.html",
+    "R153Compare.dc.html",
+    "R153A.dc.html",
+    "R153B.dc.html",
+    "R153C.dc.html",
+    "R153D.dc.html",
+    "R153Notes.dc.html",
+    "R154Compare.dc.html",
+    "R154A.dc.html",
+    "R154B.dc.html",
+    "R154C.dc.html",
+    "R154D.dc.html",
+    "R154Notes.dc.html",
+    "R155Tab.dc.html",
+    "R155Crew.dc.html",
+    "R155Notes.dc.html",
+    "R156Compare.dc.html",
+    "R156A.dc.html",
+    "R156B.dc.html",
+    "R156C.dc.html",
+    "R156Notes.dc.html",
+    "R157Compare.dc.html",
+    "R157A.dc.html",
+    "R157B.dc.html",
+    "R157C.dc.html",
+    "R157AStart.dc.html",
+    "R157AGo.dc.html",
+    "R157AGullfold.dc.html",
+    "R157AHookwater.dc.html",
+    "R157AHit.dc.html",
+    "R157ABank.dc.html",
+    "R157APause.dc.html",
+    "R157WorldStart.dc.html",
+    "R157WorldHoops.dc.html",
+    "R157WorldSpeed.dc.html",
+    "R157Notes.dc.html",
+    "R158Chooser.dc.html",
+    "R158Window.dc.html",
+    "R158Wrong.dc.html",
+    "R158Account.dc.html",
+    "R158Save.dc.html",
+    "R158SignOut.dc.html",
+    "R158Notes.dc.html",
+    "R159Before.dc.html",
+    "R159After.dc.html",
+    "R159Versus.dc.html",
+    "R160Chooser.dc.html",
+    "R160Create.dc.html",
+    "R160Taken.dc.html",
+    "R160Account.dc.html",
+    "R160Save.dc.html",
+    "R160Delete.dc.html",
+    "R160Notes.dc.html",
+    "R161Compare.dc.html",
+    "R161A.dc.html",
+    "R161B.dc.html",
+    "R161C.dc.html",
+    "R161D.dc.html",
+    "R161E.dc.html",
+    "R161F.dc.html",
+    "R161Notes.dc.html",
+    "R162Compare.dc.html",
+    "R162A.dc.html",
+    "R162B.dc.html",
+    "R162C.dc.html",
+    "R162D.dc.html",
+    "R162E.dc.html",
+    "R162F.dc.html",
+    "R162Notes.dc.html",
+    "R163AArcade.dc.html",
+    "R163AArena.dc.html",
+    "R163BArcade.dc.html",
+    "R163BArena.dc.html",
+    "R163CArcade.dc.html",
+    "R163CArena.dc.html",
+    "R163DArcade.dc.html",
+    "R163DArena.dc.html",
+    "R163EArcade.dc.html",
+    "R163EArena.dc.html",
+    "R163FArcade.dc.html",
+    "R163FArena.dc.html",
+    "R163Notes.dc.html",
+    "R164AArcade.dc.html",
+    "R164AArena.dc.html",
+    "R164BArcade.dc.html",
+    "R164BArena.dc.html",
+    "R164CArcade.dc.html",
+    "R164CArena.dc.html",
+    "R164DArcade.dc.html",
+    "R164DArena.dc.html",
+    "R164EArcade.dc.html",
+    "R164EArena.dc.html",
+    "R164FArcade.dc.html",
+    "R164FArena.dc.html",
+    "R164Notes.dc.html",
+    "R165A.dc.html",
+    "R165B.dc.html",
+    "R165C.dc.html",
+    "R165D.dc.html",
+    "R165E.dc.html",
+    "R165F.dc.html",
+    "R165Notes.dc.html",
+    "R166B.dc.html",
+    "R166Notes.dc.html",
+    "R167A.dc.html",
+    "R168A.dc.html",
+    "R169Compare.dc.html",
+    "R169A.dc.html",
+    "R169B.dc.html",
+    "R169C.dc.html",
+    "R169D.dc.html",
+    "R169Notes.dc.html",
+    "R170Compare.dc.html",
+    "R170A.dc.html",
+    "R170B.dc.html",
+    "R170C.dc.html",
+    "R170D.dc.html",
+    "R170Notes.dc.html",
+    "R171AArcade.dc.html",
+    "R171AArena.dc.html",
+    "R171BArcade.dc.html",
+    "R171BArena.dc.html",
+    "R171CArcade.dc.html",
+    "R171CArena.dc.html",
+    "R171DArcade.dc.html",
+    "R171DArena.dc.html",
+    "R171Notes.dc.html",
+    "R172Compare.dc.html",
+    "R172A.dc.html",
+    "R172B.dc.html",
+    "R172C.dc.html",
+    "R172D.dc.html",
+    "R172Notes.dc.html"
+  ],
+  "notes": {
+    "sec-style-guide": {
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 6474,
+      "kind": "rect",
+      "page": "style-guide",
+      "w": 6440,
+      "x": -160,
+      "y": -805
+    },
+    "style-guide": {
+      "kind": "title1",
+      "maxW": 6120,
+      "page": "style-guide",
+      "text": "Frogma style guide - the rules every screen, board, deck and page follows",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "f2u-sgbuttons": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "style-guide",
+      "text": "Play / Ready built in Unity: KitButton Commit, Maelstrom READY + PLAY AGAIN - in PR #1919 (2026-11-12, /frogma-to-unity)",
+      "w": 240,
+      "x": 0,
+      "y": 4040
+    },
+    "hud_end": {
+      "kind": "title1",
+      "maxW": 5840,
+      "page": "menu-redesign",
+      "text": "Item 12 - End of match, spectating",
+      "w": 240,
+      "x": 19840,
+      "y": 81190
+    },
+    "hud_flow": {
+      "kind": "title1",
+      "maxW": 5840,
+      "page": "menu-redesign",
+      "text": "Item 12 - Ready, pause, connecting",
+      "w": 240,
+      "x": 0,
+      "y": 81190
+    },
+    "hud_match": {
+      "kind": "title1",
+      "maxW": 5840,
+      "page": "menu-redesign",
+      "text": "Item 12 - Match HUD",
+      "w": 240,
+      "x": 6640,
+      "y": 81190
+    },
+    "hud_vessels": {
+      "kind": "title1",
+      "maxW": 5840,
+      "page": "menu-redesign",
+      "text": "Item 12 - Every vessel's HUD",
+      "w": 240,
+      "x": 13200,
+      "y": 81190
+    },
+    "ingame": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "menu-redesign",
+      "size": 120,
+      "text": "In-game HUD",
+      "w": 240,
+      "x": 0,
+      "y": 80270
+    },
+    "item0": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 0 · Component kit",
+      "w": 240,
+      "x": 0,
+      "y": 90450
+    },
+    "item1": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 1 · Top nav",
+      "w": 240,
+      "x": 2640,
+      "y": 90450
+    },
+    "item10": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Items 10 + 11 · Closed surfaces, toasts",
+      "w": 240,
+      "x": 15600,
+      "y": 110790
+    },
+    "item2": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 2 · Hangar",
+      "w": 240,
+      "x": 5280,
+      "y": 90450
+    },
+    "item3": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 3 · Arcade + party panel",
+      "w": 240,
+      "x": 9180,
+      "y": 90450
+    },
+    "item4": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 4 · Game configure + weekly leaderboard",
+      "w": 240,
+      "x": 13080,
+      "y": 90450
+    },
+    "item5": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 5 · Profile + profile window",
+      "w": 240,
+      "x": 29540,
+      "y": 90450
+    },
+    "item6": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 6 · Home",
+      "w": 240,
+      "x": 0,
+      "y": 110790
+    },
+    "item7": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 7 · Ark (Elemental Converter)",
+      "w": 240,
+      "x": 3900,
+      "y": 110790
+    },
+    "item8": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 8 · Arena, Toy Box, Mission, Toy configure",
+      "w": 240,
+      "x": 7800,
+      "y": 110790
+    },
+    "item9": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "menu-redesign",
+      "text": "Item 9 · Settings + Credits",
+      "w": 240,
+      "x": 11700,
+      "y": 110790
+    },
+    "menu": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "menu-redesign",
+      "size": 120,
+      "text": "Menu",
+      "w": 240,
+      "x": 0,
+      "y": 89530
+    },
+    "sec-hud_end": {
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-radius": "40px 0px 0px 40px",
+        "border-style": "solid",
+        "border-width": "3px 0px 3px 3px"
+      },
+      "h": 7600,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 4270,
+      "x": 19680,
+      "y": 81030
+    },
+    "sec-hud_end-2": {
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-radius": "0px 40px 40px 0px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 0px"
+      },
+      "h": 7600,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 4270,
+      "x": 23950,
+      "y": 81030
+    },
+    "sec-hud_flow": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 1700,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 6240,
+      "x": -160,
+      "y": 81030
+    },
+    "sec-hud_match": {
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 2320,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 6160,
+      "x": 6480,
+      "y": 81030
+    },
+    "sec-hud_vessels": {
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 4180,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 6240,
+      "x": 13040,
+      "y": 81030
+    },
+    "sec-item0": {
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 2760,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 2240,
+      "x": -160,
+      "y": 90290
+    },
+    "sec-item1": {
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 1384,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 2240,
+      "x": 2480,
+      "y": 90290
+    },
+    "sec-item10": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 4180,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 2240,
+      "x": 15440,
+      "y": 110630
+    },
+    "sec-item2": {
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 6660,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 5120,
+      "y": 90290
+    },
+    "sec-item3": {
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 5420,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 9020,
+      "y": 90290
+    },
+    "sec-item4": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "40px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "3px 0px 0px 3px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 12920,
+      "y": 90290
+    },
+    "sec-item4-2": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "3px 0px 0px 0px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 18274,
+      "y": 90290
+    },
+    "sec-item4-3": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 40px 0px 0px",
+        "border-style": "solid",
+        "border-width": "3px 3px 0px 0px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5352,
+      "x": 23628,
+      "y": 90290
+    },
+    "sec-item4-4": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "0px 0px 0px 3px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 12920,
+      "y": 96837
+    },
+    "sec-item4-5": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "0px 0px 0px 0px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 18274,
+      "y": 96837
+    },
+    "sec-item4-6": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "0px 3px 0px 0px"
+      },
+      "h": 6547,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5352,
+      "x": 23628,
+      "y": 96837
+    },
+    "sec-item4-7": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 40px",
+        "border-style": "solid",
+        "border-width": "0px 0px 3px 3px"
+      },
+      "h": 6546,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 12920,
+      "y": 103384
+    },
+    "sec-item4-8": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 0px 0px",
+        "border-style": "solid",
+        "border-width": "0px 0px 3px 0px"
+      },
+      "h": 6546,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5354,
+      "x": 18274,
+      "y": 103384
+    },
+    "sec-item4-9": {
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-radius": "0px 0px 40px 0px",
+        "border-style": "solid",
+        "border-width": "0px 3px 3px 0px"
+      },
+      "h": 6546,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 5352,
+      "x": 23628,
+      "y": 103384
+    },
+    "sec-item5": {
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 7900,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 29380,
+      "y": 90290
+    },
+    "sec-item6": {
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 5420,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": -160,
+      "y": 110630
+    },
+    "sec-item7": {
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-radius": "40px 40px 40px 40px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 3px"
+      },
+      "h": 4180,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 3740,
+      "y": 110630
+    },
+    "sec-item8": {
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-radius": "40px 40px 0px 0px",
+        "border-style": "solid",
+        "border-width": "3px 3px 0px 3px"
+      },
+      "h": 5190,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 7640,
+      "y": 110630
+    },
+    "sec-item8-2": {
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-radius": "0px 0px 40px 40px",
+        "border-style": "solid",
+        "border-width": "0px 3px 3px 3px"
+      },
+      "h": 5190,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 7640,
+      "y": 115820
+    },
+    "sec-item9": {
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-radius": "40px 40px 0px 0px",
+        "border-style": "solid",
+        "border-width": "3px 3px 0px 3px"
+      },
+      "h": 7610,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 11540,
+      "y": 110630
+    },
+    "sec-item9-2": {
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-radius": "0px 0px 40px 40px",
+        "border-style": "solid",
+        "border-width": "0px 3px 3px 3px"
+      },
+      "h": 7610,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 3500,
+      "x": 11540,
+      "y": 118240
+    },
+    "sec-start": {
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-radius": "40px 0px 0px 40px",
+        "border-style": "solid",
+        "border-width": "3px 0px 3px 3px"
+      },
+      "h": 4400,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 4270,
+      "x": -160,
+      "y": 56630
+    },
+    "sec-start-2": {
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-radius": "0px 40px 40px 0px",
+        "border-style": "solid",
+        "border-width": "3px 3px 3px 0px"
+      },
+      "h": 4400,
+      "kind": "rect",
+      "page": "menu-redesign",
+      "w": 4270,
+      "x": 4110,
+      "y": 56630
+    },
+    "start": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "menu-redesign",
+      "size": 120,
+      "text": "Start flow",
+      "w": 240,
+      "x": 0,
+      "y": 56790
+    },
+    "rev51": {
+      "kind": "title1",
+      "maxW": 6120,
+      "page": "menu-redesign-c",
+      "text": "Rev 51 - Colour sets in the Profile: pick Photic, Nocturne or Dart Frog, and the repaint between them",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "rev112": {
+      "kind": "title1",
+      "text": "Rev 112 - Colour sets for a growing catalog: a world preview, one scrolling list, Free and Premium apart, no empty middle",
+      "x": 0,
+      "y": 2360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "rev127": {
+      "kind": "title1",
+      "text": "Rev 127 - Avatar borders that sit on the domain halo: six animated rings",
+      "x": 0,
+      "y": 4720,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "rev63": {
+      "kind": "title1",
+      "maxW": 6120,
+      "page": "phone",
+      "text": "Rev 63 - Portrait menus: the same PC UI with the phone held upright (menus only; matches stay landscape)",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "rev72": {
+      "kind": "title1",
+      "maxW": 6120,
+      "page": "phone",
+      "text": "Rev 72 - The turn, drawn: the menu fades through a turn, the Goby turns into the Pistol, every other vessel stays landscape (a storyboard, not the build)",
+      "w": 240,
+      "x": 0,
+      "y": 2360
+    },
+    "rev76": {
+      "kind": "title1",
+      "text": "Rev 76 - The turn: five transitions, each on the menu and on the Goby turning into the Pistol",
+      "x": 0,
+      "y": 5800,
+      "w": 240,
+      "maxW": 6120,
+      "page": "phone"
+    },
+    "rev78": {
+      "kind": "title1",
+      "text": "Rev 78 - The UI moves with the phone: every piece travels to its upright place as the phone turns",
+      "x": 0,
+      "y": 8160,
+      "w": 240,
+      "maxW": 6120,
+      "page": "phone"
+    },
+    "rev67": {
+      "kind": "title1",
+      "maxW": 6120,
+      "page": "ark",
+      "text": "Rev 67 - The Ark screen inside the Ark: every tab its own room, animated, in every colour set (Rev 61 C's style)",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "rev99": {
+      "kind": "title1",
+      "text": "Rev 99 - The Pilots tab as a crew PDA lying in the Ark: each pilot's file and story read on it",
+      "x": 0,
+      "y": 2360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "rev104": {
+      "kind": "title1",
+      "text": "Rev 104 - Elemental Converter without the cards: the player's real crystal balances, inside the Ark",
+      "x": 0,
+      "y": 4720,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "rev105": {
+      "kind": "title1",
+      "text": "Rev 105 - The Artifacts tab without cards: three levels (the hoard, one artifact, feeding it), the words on the room",
+      "x": 0,
+      "y": 7080,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "rev109": {
+      "kind": "title1",
+      "text": "Rev 109 - The crew PDA itself, redesigned: three devices from the Ark for the hangar bench",
+      "x": 0,
+      "y": 9440,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "rev110": {
+      "kind": "title1",
+      "text": "Rev 110 - The Squads tab, option B with every setting; the vessels in the hangar as real models",
+      "x": 0,
+      "y": 11800,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "rev134": {
+      "kind": "title1",
+      "text": "Rev 134 - The picked Milestone 2 Voyages UI on every screen and state (Board B, Seats A+B, Pause A, Vote B, Awards A), and how the world reads",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "rev137": {
+      "kind": "title1",
+      "text": "Rev 137 - Voyages: rival Arks and runaway crews, and how you beat them",
+      "x": 0,
+      "y": 8660,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "rev138": {
+      "kind": "title1",
+      "text": "Rev 138 - Voyages: the final app shell, every screen and what you press",
+      "x": 0,
+      "y": 13540,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "rev146": {
+      "kind": "title1",
+      "text": "Rev 146 - Voyages: roles and archetypes on the quay, Your Ark and Vessels, three ways",
+      "x": 0,
+      "y": 18420,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "rev91": {
+      "kind": "title1",
+      "text": "Rev 91 - Loading screens: a smooth moving sea, one honest progress bar, and a part of the game on show",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "loading-screens"
+    },
+    "rev94": {
+      "kind": "title1",
+      "text": "Rev 94 - The boot splash: the crew before the domains (C, liked)",
+      "x": 0,
+      "y": 2360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "loading-screens"
+    },
+    "rev107": {
+      "kind": "title1",
+      "text": "Rev 107 - Quests: B and C mixed, a colour set as each quest's reward, no episode",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "quests"
+    },
+    "rev115": {
+      "kind": "title1",
+      "text": "Rev 115 - Your Ark and the seat picker, five ways: hangar line-up, your seat first, pilot cards, formation, garage list",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "rev120": {
+      "kind": "title1",
+      "text": "Rev 120 - B On the Ark on every in-game voyage screen",
+      "x": 0,
+      "y": 3480,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "rev121": {
+      "kind": "title1",
+      "text": "Rev 121 - What's new: the pop-up after an update and from Settings, four ways, featuring Voyages",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "what-s-new"
+    },
+    "rev128": {
+      "kind": "title1",
+      "text": "Rev 128 - Game cards, six ways: Skim Race's arcade card beside the card we ship - look, motion and hover, light on performance",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "game-cards"
+    },
+    "rev129": {
+      "kind": "title1",
+      "text": "Rev 129 - The Poster card in our font; Skim Race's picture made to look like the cell",
+      "x": 0,
+      "y": 2360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "game-cards"
+    },
+    "rev144": {
+      "kind": "title1",
+      "text": "Rev 144 - The Toy Box mix with Garrett's 2D toy glyphs: flat, and with depth",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 6120,
+      "page": "toy-box"
+    },
+    "rev145": {
+      "kind": "title1",
+      "text": "Rev 144 G, picked: the variation panel and Today's activity, three ways",
+      "x": 0,
+      "y": 2360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "toy-box"
+    },
+    "sec-rev51": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "sec-rev112": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "sec-rev127": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4560,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "sec-rev63": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "phone"
+    },
+    "sec-rev72": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 2880,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "phone"
+    },
+    "sec-rev76": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5640,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "phone"
+    },
+    "sec-rev78": {
+      "kind": "rect",
+      "x": -160,
+      "y": 8000,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "phone"
+    },
+    "sec-rev67": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev99": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev104": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4560,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev105": {
+      "kind": "rect",
+      "x": -160,
+      "y": 6920,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev109": {
+      "kind": "rect",
+      "x": -160,
+      "y": 9280,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev110": {
+      "kind": "rect",
+      "x": -160,
+      "y": 11640,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "sec-rev134": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 4050,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 0px 3px",
+        "border-radius": "40px 40px 0px 0px"
+      },
+      "page": "voyages"
+    },
+    "sec-rev134-2": {
+      "kind": "rect",
+      "x": -160,
+      "y": 3890,
+      "w": 6440,
+      "h": 4050,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "0px 3px 3px 3px",
+        "border-radius": "0px 0px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "sec-rev137": {
+      "kind": "rect",
+      "x": -160,
+      "y": 8500,
+      "w": 6440,
+      "h": 4320,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "sec-rev138": {
+      "kind": "rect",
+      "x": -160,
+      "y": 13380,
+      "w": 6440,
+      "h": 4320,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "sec-rev146": {
+      "kind": "rect",
+      "x": -160,
+      "y": 18260,
+      "w": 6440,
+      "h": 3960,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "sec-rev91": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "loading-screens"
+    },
+    "sec-rev94": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "loading-screens"
+    },
+    "sec-rev107": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "quests"
+    },
+    "sec-rev115": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 2920,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "sec-rev120": {
+      "kind": "rect",
+      "x": -160,
+      "y": 3320,
+      "w": 6440,
+      "h": 4050,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 0px 3px",
+        "border-radius": "40px 40px 0px 0px"
+      },
+      "page": "voyages-playtest"
+    },
+    "sec-rev120-2": {
+      "kind": "rect",
+      "x": -160,
+      "y": 7370,
+      "w": 6440,
+      "h": 4050,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "0px 3px 3px 3px",
+        "border-radius": "0px 0px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "sec-rev121": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "what-s-new"
+    },
+    "sec-rev128": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "game-cards"
+    },
+    "sec-rev129": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "game-cards"
+    },
+    "sec-rev144": {
+      "kind": "rect",
+      "x": -160,
+      "y": -160,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "toy-box"
+    },
+    "sec-rev145": {
+      "kind": "rect",
+      "x": -160,
+      "y": 2200,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "toy-box"
+    },
+    "sec-rev147": {
+      "kind": "rect",
+      "x": -160,
+      "y": 6900,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev147": {
+      "kind": "title1",
+      "text": "Rev 147 - Maelstrom: pick which games it deals - Time, Mass-Space, Charge, all, or the curated squad",
+      "x": 0,
+      "y": 7060,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "rev148": {
+      "kind": "title1",
+      "text": "Rev 148 - Tester What's New: an editor window that greets a tester with what landed on bleeding-edge, three ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "tester-what-s-new"
+    },
+    "sec-rev148": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "tester-what-s-new"
+    },
+    "f2u-r148a": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "tester-what-s-new",
+      "text": "Built in Unity - FrogletTools > QA > What's New, PR #2437 (2026-11-29)",
+      "w": 240,
+      "x": 2100,
+      "y": 1120
+    },
+    "rev149": {
+      "kind": "title1",
+      "text": "Rev 149 - Voyages: after the three-seat line-up, B's Vessels, Pilots and Archetypes with primary, secondary and tertiary",
+      "x": 0,
+      "y": 23120,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev149": {
+      "kind": "rect",
+      "x": -160,
+      "y": 22960,
+      "w": 6440,
+      "h": 2880,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev150": {
+      "kind": "title1",
+      "text": "Rev 150 - Voyages: the crew recommends a swap on Your Ark, per voyage type, for the vanilla six",
+      "x": 0,
+      "y": 26740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev150": {
+      "kind": "rect",
+      "x": -160,
+      "y": 26580,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev151": {
+      "kind": "title1",
+      "text": "Rev 151 - Voyages: the swap, C and B mixed - the fit meter and ghost card, each seat's pilot speaking inside the seat",
+      "x": 0,
+      "y": 31620,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev151": {
+      "kind": "rect",
+      "x": -160,
+      "y": 31460,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev152": {
+      "kind": "title1",
+      "text": "Rev 152 - Voyages: The Voyage briefing - the real place you sail through, three ways",
+      "x": 0,
+      "y": 34160,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev152": {
+      "kind": "rect",
+      "x": -160,
+      "y": 34000,
+      "w": 6440,
+      "h": 2880,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev153": {
+      "kind": "title1",
+      "text": "Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak",
+      "x": 0,
+      "y": 12320,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev153": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12160,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "rev154": {
+      "kind": "title1",
+      "text": "Rev 154 - The Ark's Pilots tab with crew morale, four ways",
+      "x": 0,
+      "y": 14340,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev154": {
+      "kind": "rect",
+      "x": -160,
+      "y": 14180,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "rev155": {
+      "kind": "title1",
+      "text": "Rev 155 - The Ark's Pilots tab kept, Crew morale behind a button",
+      "x": 0,
+      "y": 19220,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev155": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19060,
+      "w": 6440,
+      "h": 2680,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "rev156": {
+      "kind": "title1",
+      "text": "Rev 156 - Squads: press a squad's tab to make it the one that sails, the active tab lit",
+      "x": 0,
+      "y": 22640,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark"
+    },
+    "sec-rev156": {
+      "kind": "rect",
+      "x": -160,
+      "y": 22480,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark"
+    },
+    "rev157": {
+      "kind": "title1",
+      "text": "Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed",
+      "x": 0,
+      "y": 17200,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev157": {
+      "kind": "rect",
+      "x": -160,
+      "y": 17040,
+      "w": 6440,
+      "h": 7920,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "rev158": {
+      "kind": "title1",
+      "text": "Rev 158 - Temporary username sign-in, drawn over the current sign-in window and Account tab",
+      "x": 0,
+      "y": 11940,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev158": {
+      "kind": "rect",
+      "x": -160,
+      "y": 11780,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev159": {
+      "kind": "title1",
+      "text": "Rev 159 - The end-of-match scoreboard with no currency: the reward strip and the +N crystals removed",
+      "x": 0,
+      "y": 16820,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev159": {
+      "kind": "rect",
+      "x": -160,
+      "y": 16660,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(150, 156, 190, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(150, 156, 190, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev160": {
+      "kind": "title1",
+      "text": "Rev 160 - Username sign-in, round two: Username on top, creating an account, and the game's own Settings > Account",
+      "x": 0,
+      "y": 19360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "menu-redesign-c"
+    },
+    "sec-rev160": {
+      "kind": "rect",
+      "x": -160,
+      "y": 19200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "menu-redesign-c"
+    },
+    "rev161": {
+      "kind": "title1",
+      "text": "Rev 161 - The Ark's Pilots screen reworked, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev161": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
+    },
+    "rev162": {
+      "kind": "title1",
+      "text": "Rev 162 - Lobby and AI seats: who flies, and how you fill a seat with an AI, six ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev162": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "rev163": {
+      "kind": "title1",
+      "text": "Rev 163 - Lobby on A: seat and domain selection six ways, each for an arcade and an arena card",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev163": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r161c": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "ark-pilots",
+      "text": "Built in Unity - the Pilots tab as the line-up, PR #2526, merged into bleeding-edge (2026-12-02); not run in the editor yet",
+      "w": 240,
+      "x": 0,
+      "y": 2380
+    },
+    "rev164": {
+      "kind": "title1",
+      "text": "Rev 164 - Lobby: F kept, no pilot picker or Remove button, Gold on every card, the choices drawn softer six ways",
+      "x": 0,
+      "y": 13140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev164": {
+      "kind": "rect",
+      "x": -160,
+      "y": 12980,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r164earcade": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arcade window (without the Pilots row), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 17180
+    },
+    "f2u-r164carena": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Arena window (without the Pilots row and the team set-ups), PR #2530 (2026-12-02)",
+      "w": 240,
+      "x": 4200,
+      "y": 15920
+    },
+    "rev165": {
+      "kind": "title1",
+      "text": "Rev 165 - Maelstrom: a menu window with something to watch, and a hub that briefs the next game (no timer)",
+      "x": 0,
+      "y": 20540,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "sec-rev165": {
+      "kind": "rect",
+      "x": -160,
+      "y": 20380,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "lobby-and-ai-seats"
+    },
+    "rev166": {
+      "kind": "title1",
+      "text": "Rev 166 - Maelstrom menu B picked: with the pilot lineup, domains and AI difficulty, no test set",
+      "x": 0,
+      "y": 25420,
+      "w": 240,
+      "maxW": 6120,
+      "page": "lobby-and-ai-seats"
+    },
+    "f2u-r166b": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the Maelstrom window, PR #2535 (2026-12-02); not yet run in the editor",
+      "w": 240,
+      "x": 0,
+      "y": 26940
+    },
+    "f2u-r165d": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "lobby-and-ai-seats",
+      "text": "Built in Unity - the hub briefing, PR #2535 (2026-12-02); not yet run in the editor",
+      "w": 240,
+      "x": 0,
+      "y": 23320
+    },
+    "rev167": {
+      "kind": "title1",
+      "text": "Rev 167 - Pilots: a Tumult pilots button and the list it opens, to add your Tumult pilots by hand",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev167": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
+    },
+    "rev168": {
+      "kind": "title1",
+      "text": "Rev 168 - Pilots: full portraits in Jade glowing frames, and your Tumult pilots marked in the line-up and the list",
+      "x": 0,
+      "y": 8280,
+      "w": 240,
+      "maxW": 6120,
+      "page": "ark-pilots"
+    },
+    "sec-rev168": {
+      "kind": "rect",
+      "x": -160,
+      "y": 8120,
+      "w": 6440,
+      "h": 1800,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "ark-pilots"
+    },
+    "rev169": {
+      "kind": "title1",
+      "text": "Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev169": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
+    },
+    "rev170": {
+      "kind": "title1",
+      "text": "Rev 170 - Crew seats: four of you in one Orca, picked in the lobby, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "crew-seats"
+    },
+    "sec-rev170": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4320,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "crew-seats"
+    },
+    "rev171": {
+      "kind": "title1",
+      "text": "Rev 171 - Scoreboards: the end of a game as a showcase, vessels and pilots on stage, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "scoreboards"
+    },
+    "sec-rev171": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "scoreboards"
+    },
+    "rev172": {
+      "kind": "title1",
+      "text": "Rev 172 - Friends: the halo and the tree kept, names clear of the lines, the game's own window, right Join and Invite, a new profile card",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "friends"
+    },
+    "sec-rev172": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "friends"
+    },
+    "f2u-r172a": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "friends",
+      "text": "Built in Unity - the crown, the right verb per row, the new profile card; PR #2648 (2026-12-08), not run in Unity yet",
+      "w": 240,
+      "x": 2100,
+      "y": 1120
+    },
+    "f2u-r170b": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "crew-seats",
+      "text": "Built in Unity - crew stage on the Arcade seat card, lobby seat picks carried into the match (Orca), PR #2650 (2026-12-08)",
+      "w": 240,
+      "x": 4200,
+      "y": 1120
+    }
+  },
+  "noteOrder": [
+    "sec-rev147",
+    "sec-start",
+    "sec-start-2",
+    "sec-hud_flow",
+    "sec-hud_match",
+    "sec-hud_vessels",
+    "sec-hud_end",
+    "sec-hud_end-2",
+    "sec-item0",
+    "sec-item1",
+    "sec-item2",
+    "sec-item3",
+    "sec-item4",
+    "sec-item4-2",
+    "sec-item4-3",
+    "sec-item4-4",
+    "sec-item4-5",
+    "sec-item4-6",
+    "sec-item4-7",
+    "sec-item4-8",
+    "sec-item4-9",
+    "sec-item5",
+    "sec-item6",
+    "sec-item7",
+    "sec-item8",
+    "sec-item8-2",
+    "sec-item9",
+    "sec-item9-2",
+    "sec-item10",
+    "sec-style-guide",
+    "sec-rev51",
+    "sec-rev112",
+    "sec-rev127",
+    "sec-rev63",
+    "sec-rev72",
+    "sec-rev76",
+    "sec-rev78",
+    "sec-rev67",
+    "sec-rev99",
+    "sec-rev104",
+    "sec-rev105",
+    "sec-rev109",
+    "sec-rev110",
+    "sec-rev134",
+    "sec-rev134-2",
+    "sec-rev137",
+    "sec-rev138",
+    "sec-rev146",
+    "sec-rev91",
+    "sec-rev94",
+    "sec-rev107",
+    "sec-rev115",
+    "sec-rev120",
+    "sec-rev120-2",
+    "sec-rev121",
+    "sec-rev128",
+    "sec-rev129",
+    "sec-rev144",
+    "sec-rev145",
+    "sec-rev148",
+    "sec-rev149",
+    "sec-rev150",
+    "sec-rev151",
+    "sec-rev152",
+    "sec-rev153",
+    "sec-rev154",
+    "sec-rev155",
+    "sec-rev156",
+    "sec-rev157",
+    "sec-rev158",
+    "sec-rev159",
+    "sec-rev160",
+    "sec-rev161",
+    "sec-rev162",
+    "sec-rev163",
+    "sec-rev164",
+    "sec-rev165",
+    "sec-rev167",
+    "sec-rev168",
+    "sec-rev169",
+    "sec-rev170",
+    "sec-rev171",
+    "sec-rev172",
+    "hud_end",
+    "hud_flow",
+    "hud_match",
+    "hud_vessels",
+    "item0",
+    "item1",
+    "item10",
+    "item2",
+    "item3",
+    "item4",
+    "item5",
+    "item6",
+    "item7",
+    "item8",
+    "item9",
+    "start",
+    "ingame",
+    "menu",
+    "style-guide",
+    "rev51",
+    "rev63",
+    "rev67",
+    "rev72",
+    "rev76",
+    "rev78",
+    "f2u-sgbuttons",
+    "rev91",
+    "rev94",
+    "rev99",
+    "rev104",
+    "rev105",
+    "rev107",
+    "rev109",
+    "rev110",
+    "rev112",
+    "rev115",
+    "rev120",
+    "rev121",
+    "rev127",
+    "rev128",
+    "rev129",
+    "rev134",
+    "rev137",
+    "rev138",
+    "rev144",
+    "rev145",
+    "rev146",
+    "rev147",
+    "rev148",
+    "f2u-r148a",
+    "rev149",
+    "rev150",
+    "rev151",
+    "rev152",
+    "rev153",
+    "rev154",
+    "rev155",
+    "rev156",
+    "rev157",
+    "rev158",
+    "rev159",
+    "rev160",
+    "rev161",
+    "rev162",
+    "rev163",
+    "f2u-r161c",
+    "rev164",
+    "f2u-r164earcade",
+    "f2u-r164carena",
+    "rev165",
+    "rev166",
+    "f2u-r166b",
+    "f2u-r165d",
+    "rev167",
+    "rev168",
+    "rev169",
+    "rev170",
+    "rev171",
+    "rev172",
+    "f2u-r172a"
+  ],
+  "attachments": {},
+  "designSystems": []
+}

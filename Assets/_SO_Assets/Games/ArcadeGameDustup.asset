@@ -15,23 +15,24 @@ MonoBehaviour:
   Mode: 59
   IsMultiplayer: 1
   DisplayName: Dustup
-  Description: Butterflies only, loose in the Boneyard, and not a gun between them. Flip to
-    Dust mode and your scale dust hangs below you - fly OVER a rival and every element they
-    have takes the bite. Charge makes it bite harder. One pass is one dusting; first team to
-    the target wins.
+  Description: Tiger Moths only, loose in the Boneyard, and not a gun between them. Flip to
+    Dust mode and your scale dust hangs below you - fly OVER a rival and it steals the petals
+    they hold, faster with Charge. Crystals are petals, so the pilot who banks them is the one
+    worth dusting. First team to the target wins.
+  ShortDescription: Dust rivals from above. No guns.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 3165c40ef6c74d48a330c77df0320be7, type: 3}
   GolfScoring: 1
   SceneName: MinigameDustup
   Vessels:
-  - {fileID: 11400000, guid: fe4abf38579d7f84baf16a532ed4a015, type: 2}
+  - {fileID: 11400000, guid: d46d96ae184a444faf9a09a2b793a07d, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
   MaxIntensity: 4
   ViewUserAction: 0
   PlayUserAction: 0
-  ComebackRatePerScoreDeficit: 0.6
+  ComebackRatePerScoreDeficit: 1.5

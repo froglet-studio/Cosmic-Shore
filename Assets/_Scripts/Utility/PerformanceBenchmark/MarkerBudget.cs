@@ -110,6 +110,16 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             "BlackHole.Lens",
             "Wormhole.Tick",
             "Wormhole.SelectAndRender",
+
+            // Slingshot (the Stoat's Time game, 2026-12-04): the box pass's main-thread stages inside BoxContacts, the
+            // Stoat's swing reticle (the local pilot's, every frame a hole is up), the Orrery's moving prisms (I4) and Fulmen.
+            "PrismBoxPass.Movers",
+            "PrismBoxPass.Boxes",
+            "StoatSwingReticle.Tick",
+            "StoatSwingReticle.Upload",
+            "Switchback.BlastRun.TickMovers",
+            "Fulmen.Tick",
+            "Fulmen.Burn",
         };
 
         /// <summary>The <c>diag</c> argument prefix that adds markers: <c>m=Name1,Name2</c>.</summary>

@@ -110,6 +110,22 @@ public class VesselTransformer : MonoBehaviour
     [Tooltip("VECTOR MODEL ONLY. Whether the throttle keeps acting during a drift (see the " +
              "enum's own docs).")]
     [SerializeField] DriftThrottlePolicy driftThrottlePolicy = DriftThrottlePolicy.Live;
+
+    [Header("Inertia (vector model only)")]
+    [Tooltip("VECTOR MODEL ONLY. Grip OUTSIDE a drift, per second, at cruise: how fast momentum swings back onto the " +
+             "nose in ordinary flight. 0 (default) = momentum snaps onto the nose (you fly where you point), the " +
+             "fleet's behaviour and the no-drift identity. Above 0 the hull OVERSTEERS: the nose turns a little " +
+             "sharper than the travel does and the path catches up, a slip of about turn rate / grip degrees in a " +
+             "steady turn. The Rhino, 2026-11-19 (Garrett: \"over steering as the rhino turns a little sharper than " +
+             "it changes direction\").")]
+    [SerializeField, Min(0f)] float inertialGripAtCruise = 0f;
+
+    [Tooltip("VECTOR MODEL ONLY. The same grip at Inertial Grip Speed and above; between them it is lerped by speed, " +
+             "so a lower value here makes a fast hull slide wider. Ignored while Inertial Grip At Cruise is 0.")]
+    [SerializeField, Min(0f)] float inertialGripAtSpeed = 0f;
+
+    [Tooltip("VECTOR MODEL ONLY. The speed, u/s, at which the grip reaches Inertial Grip At Speed.")]
+    [SerializeField, Min(1f)] float inertialGripSpeed = 1000f;
     #endregion
 
     /// <summary>
@@ -210,9 +226,10 @@ public class VesselTransformer : MonoBehaviour
         ///
         /// One writer at a time, same contract as <see cref="BankIntoTurnSuppressed"/>: the
         /// setter is responsible for handing it back at 1, and <see cref="ResetTransformer"/>
-        /// clears it so an interrupted ability cannot strand a slowed turn. Its one writer today
-        /// is the Rhino's sword binding in super-shielded mass
-        /// (<c>ShieldSkimmerScaleDriver</c>, RHINO_ENERGY_SWORD.md § "Binding").
+        /// clears it so an interrupted ability cannot strand a slowed turn. Its writers today, one
+        /// per hull: the Rhino's sword binding in super-shielded mass (<c>ShieldSkimmerScaleDriver</c>,
+        /// RHINO_ENERGY_SWORD.md § "Binding"), the Tiger Moth's drop hold (<c>TigerMothDropExecutor</c>)
+        /// and the Stoat's steering at speed (<c>StoatPathfinderExecutor</c>, with its flight clock).
         /// </summary>
         public float ExternalTurnRateMultiplier { get; set; } = 1f;
 
@@ -320,7 +337,8 @@ public class VesselTransformer : MonoBehaviour
         public static float RotationFollowRate => LERP_AMOUNT;
 
         /// <summary>This hull's nose follow rate per second, as <see cref="NoseFollowFraction"/>
-        /// applies it: <see cref="RotationFollowRate"/> for an AI, autopilot or remote hull; for this
+        /// applies it: <see cref="RotationFollowRate"/> for an AI, autopilot or remote hull (or the AI skill's own
+        /// <see cref="AINoseFollowPerSecond"/> when a mode sets one); for this
         /// machine's human pilot, their device's rate (<see cref="PilotNoseFollowPerSecond"/>: the pad
         /// 1.5, touch 9), or <see cref="float.PositiveInfinity"/> (the nose IS the command) on a device
         /// with no lag. For a predictor of this hull's path (the Stoat's foresight).</summary>
@@ -328,7 +346,9 @@ public class VesselTransformer : MonoBehaviour
         {
             get
             {
-                if (!IsLocalHumanPilot) return LERP_AMOUNT;
+                if (!IsLocalHumanPilot)
+                    return AINoseFollowPerSecond < 0f ? LERP_AMOUNT
+                         : AINoseFollowPerSecond > 0f ? AINoseFollowPerSecond : float.PositiveInfinity;
                 float rate = PilotNoseFollowPerSecond;
                 return rate > 0f ? rate : float.PositiveInfinity;
             }
@@ -413,8 +433,10 @@ public class VesselTransformer : MonoBehaviour
         public bool HoldsSpeedWhileDrifting => holdSpeedWhileDrifting;
 
         // ----------------------------- Update Loop -----------------------------
+        static readonly Unity.Profiling.ProfilerMarker s_pmUpdate = new("Vessel.Transformer.Update");
         protected virtual void Update()
         {
+            using var __pm = s_pmUpdate.Auto();
             if (!isActive || VesselStatus == null || VesselStatus.IsStationary)
                 return;
 
@@ -623,11 +645,24 @@ public class VesselTransformer : MonoBehaviour
         protected float NoseFollowFraction(Quaternion target, float dt)
         {
             float fleet = LERP_AMOUNT * dt;
-            if (!IsLocalHumanPilot) return fleet;
+            if (!IsLocalHumanPilot)
+            {
+                // An AI pilot's skill may set its own rate (AINoseFollowPerSecond); unset, the fleet lag.
+                if (AINoseFollowPerSecond < 0f) return fleet;
+                if (AINoseFollowPerSecond > 0f) return Mathf.Min(1f, AINoseFollowPerSecond * dt);
+                return NoLagFraction(target, dt, fleet);
+            }
 
             float pilotRate = PilotNoseFollowPerSecond;
             if (pilotRate > 0f) return 1f - Mathf.Exp(-pilotRate * dt);
 
+            return NoLagFraction(target, dt, fleet);
+        }
+
+        /// <summary>No lag: the nose IS the command, except that a leftover gap is closed no faster than
+        /// <see cref="NoseCatchUpTurnRateMultiple"/> times the hull's combined max turn rate, so it never snaps.</summary>
+        float NoLagFraction(Quaternion target, float dt, float fleet)
+        {
             float t = 1f;
             float gap = Quaternion.Angle(transform.rotation, target);
             if (gap > 1e-3f)
@@ -635,6 +670,14 @@ public class VesselTransformer : MonoBehaviour
 
             return Mathf.Max(t, fleet);
         }
+
+        /// <summary>
+        /// An AI pilot's nose follow rate per second, set by a mode's AI skill (Switchback's difficulty ladder,
+        /// <c>SwitchbackController.aiNoseFollowByIntensity</c>): below 0, the fleet lag (<c>LERP_AMOUNT</c>, every mode that
+        /// sets nothing); 0, no lag, as a human on a keyboard; above 0, that rate. Ignored while this machine's human flies
+        /// the hull. Server-side state: an AI hull's flight runs where its AI runs, and peers see the replicated pose.
+        /// </summary>
+        public float AINoseFollowPerSecond { get; set; } = -1f;
 
         /// <summary>
         /// The local human pilot's nose follow rate per second for the device they fly with, or 0 for
@@ -690,6 +733,10 @@ public class VesselTransformer : MonoBehaviour
         /// </summary>
         public int TeleportCount { get; private set; }
 
+        /// <summary>A <see cref="SetPose"/> that moves the hull less than this (squared, 1 cm) is a re-seed of its
+        /// rotation and momentum, not a jump, and leaves <see cref="TeleportCount"/> alone.</summary>
+        const float ZeroLengthPoseSqr = 1e-4f;
+
         /// <summary>
         /// Say that this vessel jumped. For a discontinuity that does NOT go through
         /// <see cref="SetPose"/> — <c>VesselController.Teleport</c> writes the transform directly
@@ -700,7 +747,11 @@ public class VesselTransformer : MonoBehaviour
         public void SetPose(Pose pose)
         {
             Vector3 from = transform.position;
-            TeleportCount++;
+            // A pose write that does not MOVE the hull jumps nowhere, so it is not a teleport: the Honeyguide lands every
+            // ride (slip, jet, reel) with a zero-length SetPose to seed its heading and momentum, and counting it made every
+            // race watcher drop that frame's flown step - a ride that crossed a ring's plane in its last frame threaded
+            // nothing (Garrett's Slip Line race, 2026-11-13: the rival's ring 10 went uncounted and it circled for 65 s).
+            if ((pose.position - from).sqrMagnitude > ZeroLengthPoseSqr) TeleportCount++;
             transform.SetPositionAndRotation(pose.position, pose.rotation);
 
             // Everything that FOLLOWS the vessel - its ribbons and the camera on it - is carried
@@ -725,6 +776,20 @@ public class VesselTransformer : MonoBehaviour
         /// eases from here toward the current throttle target as normal.
         /// </summary>
         public void SetInitialSpeed(float initialSpeed) => speed = initialSpeed;
+
+        /// <summary>
+        /// Turn the hull to <paramref name="rotation"/> NOW: the nose and the command both, so the follow step has no
+        /// gap left to close. Not a teleport (<see cref="TeleportCount"/> does not move, nothing is carried): an
+        /// ability that turns the hull continuously on its own clock calls it every frame. Its one caller is the Tiger
+        /// Moth's landing, which pitches the hull into its drop line (<c>TigerMothDropExecutor</c>,
+        /// <c>R_VesselActions/TIGER_MOTH.md</c>). Momentum follows the new facing, as <see cref="SetPose"/>'s does.
+        /// </summary>
+        public void SetRotationImmediate(Quaternion rotation)
+        {
+            transform.rotation = rotation;
+            accumulatedRotation = rotation;
+            if (_vectorSeeded) SetCourseVelocity(rotation * Vector3.forward);
+        }
 
         /// <summary>
         /// Take over a hull that is ALREADY IN FLIGHT from wherever it is right now.
@@ -1225,6 +1290,10 @@ public class VesselTransformer : MonoBehaviour
         /// magnitude, so this is also the post-grip magnitude).</param>
         protected virtual float ShapeSpeed(float speedNow, float speedBeforeThrust, float dt)
         {
+            // Inertia (outside a drift): momentum off the nose plus thrust along it could add up past the target, a
+            // speed gain from merely turning. Bound the GAIN to the target (never brake below the entry speed).
+            if (DriftBlend01() <= 0f && HasInertialGrip)
+                return Mathf.Min(speedNow, Mathf.Max(speedBeforeThrust, ComputeThrottleTarget()));
             if (DriftBlend01() <= 0f) return speedNow;
             float ceiling = Mathf.Max(speedBeforeThrust, ComputeThrottleTarget() * driftOvershootCeiling);
             return Mathf.Min(speedNow, ceiling);
@@ -1266,9 +1335,88 @@ public class VesselTransformer : MonoBehaviour
         protected virtual float NoseConvergence(float dt)
         {
             float driftAmount = DriftBlend01();
+            float rest = InertialConvergence(dt);
             return driftAmount > 0f
-                ? Mathf.Clamp01(Mathf.Lerp(1f, GripFraction(dt), driftAmount))
-                : 1f;
+                ? Mathf.Clamp01(Mathf.Lerp(rest, GripFraction(dt), driftAmount))
+                : rest;
+        }
+
+        /// <summary>The frame rate the drift-course blend was tuned at: one frame at this rate keeps exactly the analog
+        /// drift amount, as the per-frame blend always did.</summary>
+        public const float DriftCourseReferenceFps = 60f;
+
+        // The analog drift amount the drift-course blend saw last frame (0 outside a drift): the start of this frame's ramp.
+        float _lastDriftCourseAmount;
+
+        /// <summary>The share of the drifted course a frame of <paramref name="dt"/> seconds keeps while the analog drift
+        /// amount moves from <paramref name="previousAmount"/> to <paramref name="driftAmount"/> (0..1). The blend
+        /// compounds every frame, so it is run as the 60 fps frames this frame stands for: <c>k = ceil(dt × 60 - 0.05)</c>
+        /// (a frame within 5% of 1/60 s is one step) sub-steps whose amounts are interpolated along the frame's ramp, each kept to the power <c>dt × 60 / k</c>.
+        /// A 60 fps frame keeps exactly <paramref name="driftAmount"/>, as the per-frame blend always did. Pure, for the
+        /// tests.</summary>
+        public static float DriftCourseShare(float previousAmount, float driftAmount, float dt)
+        {
+            float a = Mathf.Clamp01(driftAmount);
+            if (dt <= 0f) return a;
+            float frames = dt * DriftCourseReferenceFps;
+            int k = Mathf.Max(1, Mathf.CeilToInt(frames - 0.05f));
+            float exponent = frames / k;
+            float from = Mathf.Clamp01(previousAmount);
+            float share = 1f;
+            for (int i = 1; i <= k; i++)
+            {
+                float ai = Mathf.Lerp(from, a, (float)i / k);
+                if (ai <= 0f) return 0f;
+                if (ai < 1f) share *= Mathf.Pow(ai, exponent);
+            }
+            return share;
+        }
+
+        /// <summary>True when this hull flies with inertia outside a drift (<see cref="inertialGripAtCruise"/> above 0 on
+        /// the vector model): the nose leads and the travel follows.</summary>
+        public bool HasInertialGrip => vectorFlightModel && inertialGripAtCruise > 0f;
+
+        /// <summary>The fraction of the nose-ward angle closed this frame OUTSIDE a drift: 1 (snap, the fleet default)
+        /// unless <see cref="inertialGripAtCruise"/> is authored, then <c>1 - e^(-grip dt)</c> with the grip lerped from
+        /// cruise to <see cref="inertialGripSpeed"/>.</summary>
+        float InertialConvergence(float dt)
+        {
+            if (!HasInertialGrip) return 1f;
+            float grip = Mathf.Lerp(inertialGripAtCruise, inertialGripAtSpeed, Mathf.Clamp01(speed / inertialGripSpeed));
+            return InertialGripMath.Convergence(grip, dt);
+        }
+
+        /// <summary>
+        /// Degrees between where the hull points and where it travels (0 when momentum sits on the nose). The
+        /// inertia's oversteer and every drift both show here. VECTOR MODEL: read from the momentum vector; scalar: from
+        /// Course.
+        /// </summary>
+        public float SlipDegrees
+        {
+            get
+            {
+                Vector3 travel = vectorFlightModel ? _velocity : VesselStatus != null ? VesselStatus.Course : transform.forward;
+                return travel.sqrMagnitude > 1e-6f ? Vector3.Angle(transform.forward, travel) : 0f;
+            }
+        }
+
+        /// <summary>
+        /// Add <paramref name="amount"/> u/s to the hull's speed along its travel, never past <paramref name="ceiling"/>
+        /// (and never lowering a speed already above it). The speed then decays toward the throttle target at whatever
+        /// tracking rate is live, so a kick on a high-inertia hull lasts. The Rhino's Slingshot (Time level 5).
+        /// </summary>
+        public void KickSpeed(float amount, float ceiling)
+        {
+            if (amount <= 0f) return;
+            float next = Mathf.Max(speed, Mathf.Min(speed + amount, ceiling));
+            if (next <= speed) return;
+            if (vectorFlightModel)
+            {
+                Vector3 dir = _velocity.sqrMagnitude > 1e-6f ? _velocity.normalized : transform.forward;
+                _velocity = dir * next;
+                _lastPublishedSpeed = next;
+            }
+            speed = next;
         }
 
         /// <summary>Fraction of the remaining nose-ward angle that grip closes this frame.
@@ -1448,12 +1596,17 @@ public class VesselTransformer : MonoBehaviour
                     : VesselStatus.Course;
 
                 // Blend: at driftAmount 0, Course = forward (no drift feel);
-                // at driftAmount 1, Course = fully drifted
-                VesselStatus.Course = Vector3.Slerp(transform.forward, driftedCourse, driftAmount);
+                // at driftAmount 1, Course = fully drifted. The blend compounds every frame, so it runs as the 60 fps
+                // frames it was tuned at (DriftCourseShare): a per-frame share pulled the course onto the nose
+                // twice as hard at 60 fps as at 30 during the 83 ms trigger ramp, so an AI commit drift kept its
+                // locked course 2-5x longer on a 30 fps device (the Dolphin read 2x the Brood Rush field there).
+                VesselStatus.Course = Vector3.Slerp(transform.forward, driftedCourse, DriftCourseShare(_lastDriftCourseAmount, driftAmount, Time.deltaTime));
+                _lastDriftCourseAmount = driftAmount;
             }
             else
             {
                 VesselStatus.Course = transform.forward;
+                _lastDriftCourseAmount = 0f;
             }
 
             // A REVERSING vessel publishes a POSITIVE Speed and a REVERSED Course — never a

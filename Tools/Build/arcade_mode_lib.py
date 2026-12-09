@@ -86,13 +86,19 @@ VESSELS = {
     "Serpent":  "8a288448ab55edc46ac841a5f2e53d83",
     "Sparrow":  "7b7053dd065edb54baa3b831b90f4985",
     "Scarab":   "b136d82d275e0f8ea1feef29f0d416a4",
-    "Butterfly": "fe4abf38579d7f84baf16a532ed4a015",
+    # The Tiger Moth replaced the Butterfly on 2026-10-29 (R_VesselActions/TIGER_MOTH.md): the Butterfly's four modes fly it.
+    "TigerMoth": "d46d96ae184a444faf9a09a2b793a07d",
     "Grizzly":  "312ea06c4539cdc46b027615a590c94b",
     "Stoat":    "cc163188820f4e7a985561bc609da2e0",
     "Thresher": "8e4f2a9c1b3d4e6f7a8b9c0d1e2f3a4b",
     # The Wrasse joined with Wrasse Run (2026-10-20): the Sparrow hull with the Kite Navigator seat
     # (KITE_NAVIGATOR.md); its AIPilot races the hull, and a ring is collected by the local kite.
     "Wrasse":   "db96e34a6c3b4cb1b498f0529f765db1",
+    # The Meerkat joined with Burrow Run (2026-10-27): the wormhole vessel (R_VesselActions/MEERKAT.md, author_meerkat_assets.py).
+    "Meerkat":  "8d3f1a2b4c5e4d6f9a7b8c9d0e1f2a3b",
+    # The Swordfish split off the Rhino with the sword on 2026-11-07 (R_VesselActions/SWORDFISH.md): Cleave and
+    # Astro League fly it; the Rhino keeps the plough and Headlong.
+    "Swordfish": "a7e14c2b9d3f4a6c8b5e0d1f2c3a4b96",
 }
 
 # VesselClassType enum ids (Assets/_Scripts/Data/Enums/VesselClassType.cs) - a card's
@@ -100,7 +106,8 @@ VESSELS = {
 VESSEL_CLASS_ID = {
     "Manta": 1, "Dolphin": 2, "Rhino": 3, "Urchin": 4, "Grizzly": 5, "Squirrel": 6,
     "Serpent": 7, "Termite": 8, "Falcon": 9, "Shrike": 10, "Sparrow": 11, "Scarab": 12,
-    "Butterfly": 13, "Thresher": 14, "Stoat": 15, "Wrasse": 19,
+    "Thresher": 14, "Stoat": 15, "BrittleStar": 16, "Angler": 17, "Goby": 18, "Wrasse": 19, "Orca": 20,
+    "Jacks": 22, "Honeyguide": 23, "Meerkat": 28, "TigerMoth": 29, "Swordfish": 30,
 }
 
 # ── Arcade card art shared by the pure-aggression party games (Rampage, Dog Fight, Bends) ──
@@ -302,9 +309,12 @@ def wrap_yaml_scalar(text: str, width: int = 88, indent: str = "    ") -> str:
 
 def toast(situation: int, template: str, tint_domain: int = 0, domain_names: int = 1,
           every_n: int = 1, idle: int = 0, idle_seconds: int = 60, alpha=1) -> str:
-    """One GameToastDefinition entry (the field set GameToastConfigSO serializes today)."""
+    """One GameToastDefinition entry (the field set GameToastConfigSO serializes today). The template is a
+    single-quoted YAML scalar, so an apostrophe is doubled: unescaped, "a hood's cup" ended the scalar and the whole
+    toast config stopped parsing (2026-11-09, Hood; the /arcadegame trap Waystation hit first)."""
+    quoted = template.replace("'", "''")
     return (f"  - situation: {situation}\n"
-            f"    messageTemplate: '{template}'\n"
+            f"    messageTemplate: '{quoted}'\n"
             f"    tintWithDomainColor: {tint_domain}\n"
             f"    useDomainColoredNames: {domain_names}\n"
             f"    alpha: {num(alpha)}\n"
@@ -327,6 +337,36 @@ def swap_guid(text: str, old: str, new: str, label: str, expected: int = 1) -> s
 def replace_block(text: str, old: str, new: str, label: str) -> str:
     assert text.count(old) == 1, f"{label}: block not found exactly once in the donor"
     return text.replace(old, new, 1)
+
+
+def own_scene_hashes(rel: str, content: str, scene_guid: str) -> str:
+    """A scene cloned from a donor carries the donor's `GlobalObjectIdHash` on its in-scene
+    NetworkObjects. Two peers then disagree on the value (an editor plays the committed one, a
+    peer that validated the scene has the scene's own) and the client fails to spawn the scene's
+    Game and Cell objects. Stamp the value the Editor's first save writes, so a generated scene
+    is right before anyone opens it and matches a scene `check_network_prefab_hashes.py --fix`
+    or the Editor already corrected. Objects that come from a nested prefab are left alone."""
+    import check_network_prefab_hashes as nph
+
+    def fix(m):
+        body = m.group(3)
+        if m.group(2) or "m_PrefabInstance: {fileID: 0}" not in body or not nph.HASH_RE.search(body):
+            return m.group(0)
+        want = nph.expected_scene_hash(scene_guid, m.group(1))
+        body = nph.HASH_RE.sub(lambda h: h.group(0).replace(h.group(1), str(want)), body, count=1)
+        return f"--- !u!114 &{m.group(1)}\n{body}"
+
+    return nph.BLOCK_RE.sub(fix, content) if rel.endswith(".unity") and "GlobalObjectIdHash" in content else content
+
+
+def scene_guid_of(rel: str, files: "dict[str, str]"):
+    """The guid of a queued scene: from its queued .meta, else the .meta on disk."""
+    meta = files.get(rel + ".meta")
+    if meta is None and os.path.exists(os.path.join(ROOT, rel + ".meta")):
+        with open(os.path.join(ROOT, rel + ".meta"), encoding="utf-8") as fh:
+            meta = fh.read()
+    m = re.search(r"^guid: ([0-9a-f]{32})", meta or "", re.M)
+    return m.group(1) if m else None
 
 
 class Generator:
@@ -483,6 +523,10 @@ class Generator:
         """Run the shared validation, then --check or write. `errors` is the mode's own list of
         failures (may be empty); `referenced` the guids it read from the repo; `minted` the guids
         it invented. Exits non-zero on any failure."""
+        for rel in [r for r in self.files if r.endswith(".unity")]:
+            sg = scene_guid_of(rel, self.files)
+            if sg:
+                self.files[rel] = own_scene_hashes(rel, self.files[rel], sg)
         errors = list(errors) + check_cards(self.files)
         if len(set(minted)) != len(minted):
             errors.append("minted GUID collision within this script")
@@ -531,7 +575,7 @@ class Generator:
             full = os.path.join(ROOT, rel)
             os.makedirs(os.path.dirname(full), exist_ok=True)
             with open(full, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(content)
+                fh.write(shared_fills(rel, content))
         for rel in self.stale:
             full = os.path.join(ROOT, rel)
             if os.path.exists(full):
@@ -546,6 +590,53 @@ def _meta_lines(text: str) -> "list[str]":
     return [ln.rstrip() for ln in text.splitlines()]
 
 
+def shared_fills(rel: str, content: str) -> str:
+    """What other tables own inside a generator's output, filled in before it is written or diffed: the listed
+    placeholder sounds (placeholder_sounds) and an arcade card's short line (card_short_line)."""
+    return card_short_line(rel, placeholder_sounds(rel, content))
+
+
+def card_short_line(rel: str, content: str) -> str:
+    """An arcade card with its `ShortDescription` from Tools/Build/card_short_lines.json (author_card_short_lines.py,
+    Shombith 2026-11-23: the Poster card's reveal shows a short line, not the long Description). Without it a mode
+    generator re-emits its card without the line and wipes it; with it, write and --check agree with the tree."""
+    if not re.match(rf"{re.escape(CARDS_DIR)}/ArcadeGame[^/]*\.asset$", rel.replace(os.sep, "/")):
+        return content
+    try:
+        import author_card_short_lines as acs
+    except ImportError:
+        return content
+    line = acs.line_for(os.path.splitext(os.path.basename(rel))[0])
+    return content if line is None else acs.with_line(content, line)
+
+
+def placeholder_sounds(rel: str, content: str) -> str:
+    """`content` with every FMOD slot the placeholder ledger lists holding what the tree holds (a recycled
+    placeholder, or its real event once promoted): Docs/AudioSystem/sound_placeholders.json, Garrett 2026-11-16.
+    Without it a generator re-emits those slots empty and wipes the sounds; with it, write and --check agree with
+    the tree. Unlisted files come back unchanged."""
+    try:
+        import sound_placeholders
+    except ImportError:
+        return content
+    return sound_placeholders.fill_text(rel, content, root=ROOT)
+
+
+def event_yaml(rel: str, field: str, indent: str = "    ") -> str:
+    """The `Guid:` / `Data1..4` / `Path:` lines of an FMOD slot a generator authors, holding what the placeholder
+    ledger says the slot holds (empty when the ledger does not list it). Use it wherever a generator spells an
+    EventReference out as text, instead of a literal empty block: the literal makes re-running the generator
+    duplicate or empty the slot."""
+    try:
+        import sound_placeholders
+        items = [it for it in sound_placeholders._lock(ROOT).get(rel.replace(os.sep, "/"), []) if it["field"] == field]
+    except ImportError:
+        items = []
+    data, path = (items[0]["data"], items[0]["path"]) if items else ([0, 0, 0, 0], "")
+    return (f"{indent}Guid:\n" + "".join(f"{indent}  Data{k + 1}: {data[k]}\n" for k in range(4))
+            + f"{indent}Path: {path}\n")
+
+
 def drift(files: "dict[str, str]", stale=()) -> "list[str]":
     """Every queued file that differs from disk, as "<rel> (<where>)" - the `--check` half of a
     generator, shared so the standalone generators diff the same way Generator.finish does.
@@ -556,6 +647,7 @@ def drift(files: "dict[str, str]", stale=()) -> "list[str]":
     makes a gate red for nothing. Every other file is compared byte for byte."""
     changed = []
     for rel, content in files.items():
+        content = shared_fills(rel, content)
         full = os.path.join(ROOT, rel)
         if not os.path.exists(full):
             changed.append(f"{rel} (missing on disk)")
@@ -614,6 +706,23 @@ def _self_test() -> int:
         if not cond:
             fails.append(what)
 
+    # A cloned scene is stamped with its own network ids, and a nested-prefab object is left alone.
+    import check_network_prefab_hashes as nph
+    sg = "0123456789abcdef0123456789abcdef"
+    donor = ("--- !u!114 &77\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 0}\n  GlobalObjectIdHash: 832162383\n"
+             "--- !u!114 &78\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 5}\n  GlobalObjectIdHash: 9\n")
+    stamped = own_scene_hashes("x.unity", donor, sg)
+    expect(f"GlobalObjectIdHash: {nph.expected_scene_hash(sg, '77')}\n" in stamped and "832162383" not in stamped,
+           "own_scene_hashes: a cloned scene's NetworkObject gets the scene's own hash, not the donor's")
+    expect("GlobalObjectIdHash: 9\n" in stamped, "own_scene_hashes: a nested-prefab NetworkObject is left alone")
+    expect(own_scene_hashes("x.unity", stamped, sg) == stamped, "own_scene_hashes: a second pass changes nothing")
+
+    # A toast template with an apostrophe still parses as YAML (the single-quoted scalar doubles it).
+    import yaml
+    entry = yaml.safe_load("toasts:\n" + toast(157, "Sit in a hood's cup"))
+    expect(entry["toasts"][0]["messageTemplate"] == "Sit in a hood's cup",
+           "toast() doubles an apostrophe, so the template round-trips through YAML")
+
     rel = f"{CARDS_DIR}/ArcadeGameBreakwater.asset"
     with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
         card = fh.read()
@@ -657,7 +766,10 @@ def _self_test() -> int:
     with open(os.path.join(ROOT, "Assets/_Scripts/Controller/Arcade/Redline/RedlineController.cs"),
               encoding="utf-8") as fh:
         redline = fh.read()
-    expect(cs_field_default(redline, "laps") == "3",
+    with open(os.path.join(ROOT, "Assets/_Scripts/Controller/Arcade/Redline/RedlineCourseSource.cs"),
+              encoding="utf-8") as fh:
+        _const = re.search(r"const int DefaultLaps = (\d+);", fh.read())
+    expect(_const is not None and cs_field_default(redline, "laps") == _const.group(1),
            "cs_field_default follows `laps = RedlineCourseSource.DefaultLaps` to its const")
     expect(cs_field_default("int laps = NoSuchClassEver.DefaultLaps;", "laps") is None,
            "cs_field_default: a constant of a class that does not exist is not a default")

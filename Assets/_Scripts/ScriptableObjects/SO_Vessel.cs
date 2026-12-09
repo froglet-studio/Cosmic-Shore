@@ -31,6 +31,27 @@ public class SO_Vessel : ScriptableObject
              "the seat count. Empty shows the name alone. Unused when SeatCount is 1.")]
     [SerializeField] public string SeatLabelTemplate = "{name} \u00b7 {seats} seat";
 
+    /// <summary>One seat as the lobby's crew stage draws it (Docs/MENU_REDESIGN_B.md Rev 170 B): its name, the
+    /// element it plays, and where it sits on <see cref="SquadImage"/>.</summary>
+    [System.Serializable]
+    public struct CrewSeatCard
+    {
+        [Tooltip("The seat's name as players read it (Helm, Sniper, ...).")]
+        public string Name;
+        [Tooltip("The element the seat plays, as players read it (Time, Space, ...). Empty shows nothing.")]
+        public string ElementLabel;
+        [Tooltip("Where the seat sits on the vessel's SquadImage, as a fraction of the picture: x from the left, y from the " +
+                 "TOP. The stage puts the face of whoever sits there on this point.")]
+        public Vector2 Anchor;
+    }
+
+    [Tooltip("The seats a lobby lets several people pick, helm first, in the crew's seat order (the Orca: Helm, Sniper, " +
+             "Fast gun, Bomb). Empty: the vessel is picked as one seat (the lobby draws no crew stage).")]
+    [SerializeField] public CrewSeatCard[] CrewSeats = { };
+
+    /// <summary>True when the lobby may seat several people in this vessel.</summary>
+    public bool HasCrewSeats => CrewSeats is { Length: >= 2 };
+
     /// <summary>
     /// What a card calls this vessel: a crew vessel's two subvessel names joined by <see cref="CrewNameTemplate"/>
     /// ("Wrasse and Grouper"), else <see cref="Name"/>; a vessel with more than one seat then adds its seats through
@@ -73,6 +94,12 @@ public class SO_Vessel : ScriptableObject
     [FormerlySerializedAs("TrainingGames")]
     [SerializeField] public List<SO_ArcadeGame> Games;
     [SerializeField] public List<SO_TrainingGame> TrainingGames;
+
+    [Header("Pilots & Artifacts")]
+    [Tooltip("What this hull can do, named so pilots and artifacts can say what they need " +
+             "(Docs/PILOTS_AND_ARTIFACTS.md §4). A squad slot only offers the pilots and artifacts " +
+             "whose required keywords this list contains.")]
+    [SerializeField] List<VesselKeyword> keywords = new();
 
     [Header("Gameplay Parameters")]
     [SerializeField] public GameplayParameter gameplayParameter1 = new GameplayParameter("Casual", "Challenging", .5f);
@@ -127,6 +154,12 @@ public class SO_Vessel : ScriptableObject
     /// mutates isLocked at runtime and the editor writes that mutation back into the asset.
     /// </summary>
     public bool OwnedFromStart => ownedFromStart;
+
+    /// <summary>
+    /// The <see cref="VesselKeyword"/>s this hull satisfies; see
+    /// <see cref="CosmicShore.ScriptableObjects.PilotArtifactCatalogSO"/>.
+    /// </summary>
+    public IReadOnlyList<VesselKeyword> Keywords => keywords;
 
     /// <summary>
     /// Unlocks this vessel at runtime. In builds the change is lost on restart (by design until UGS sync).

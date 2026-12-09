@@ -2,7 +2,7 @@ using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
-using Obvious.Soap;
+using CosmicShore.Soap;
 using Reflex.Attributes;
 using UnityEngine;
 
@@ -37,6 +37,12 @@ namespace CosmicShore.UI
         [Header("Shared Config")]
         [SerializeField] private ScriptableVariable<float> boostBaseMultiplier;
         [SerializeField] private ScriptableVariable<float> boostMaxMultiplier;
+
+        [Header("Joust speed (Charge card)")]
+        [Tooltip("SquirrelJoustSpeed.asset: the least speed a joust needs, on Charge - the SAME asset the vessel joust " +
+                 "(VesselOvertakeBySkimmerEffect) and the lifeform joust (SquirrelVesselWitherLifeformByCrystalEffect) " +
+                 "ask, so the tick on the Charge card is the gate itself. Empty hides the gauge's mark.")]
+        [SerializeField] private JoustSpeedConfigSO joustSpeed;
 
         [Inject] private GameDataSO gameData;
 
@@ -146,30 +152,29 @@ namespace CosmicShore.UI
                 view.SetTubeCooldownReady(1f - _tubeExecutor.CooldownRemaining01);
 
             PushStealReadout();
+            PushJoustSpeed();
             PushPalette();
-            if (_drifting) view.SetDriftSide(DriftSide());
+            if (_drifting) view.SetDriftAngle(DriftAngleDegrees());
         }
 
-        // Below this the nose has not left the course far enough for a side to mean anything
-        // (the frame a drift engages, the two are still parallel).
-        const float DriftSideDeadband = 0.05f;
-
         /// <summary>
-        /// Which way the nose has swung off the course, in the SHIP's own frame: -1 left, +1 right,
-        /// 0 not yet diverged. A drift IS nose-vs-course divergence, so the side falls straight out
-        /// of it - when the nose has swung LEFT of the course, the course lies to the ship's right.
-        /// Read in the ship's frame rather than projected onto world up, which only meant anything
-        /// while the ship was level.
+        /// The drift, as the card draws it: the signed angle in degrees between the vessel's forward and its
+        /// course, in the SHIP's own frame - positive when the nose has swung LEFT of the course (the course
+        /// lies to the ship's right). A drift IS nose-vs-course divergence, so the angle falls straight out of
+        /// it; the view turns the hull part by exactly this (Garrett 2026-10-25) or, on a HUD without the parts,
+        /// leans the icon to the side it names. Read in the ship's frame rather than projected onto world up,
+        /// which only meant anything while the ship was level. 0 when there is no course yet.
         /// </summary>
-        private int DriftSide()
+        private float DriftAngleDegrees()
         {
-            if (!_shipTransform || _vesselStatus == null) return 0;
+            if (!_shipTransform || _vesselStatus == null) return 0f;
             var course = _vesselStatus.Course;
-            if (course.sqrMagnitude < 1e-6f) return 0;
+            if (course.sqrMagnitude < 1e-6f) return 0f;
 
-            float lateral = Vector3.Dot(course.normalized, _shipTransform.right);
-            if (Mathf.Abs(lateral) < DriftSideDeadband) return 0;
-            return lateral > 0f ? -1 : 1;
+            var c = course.normalized;
+            float ahead = Vector3.Dot(c, _shipTransform.forward);
+            float lateral = Vector3.Dot(c, _shipTransform.right);
+            return Mathf.Atan2(lateral, ahead) * Mathf.Rad2Deg;
         }
 
         /// <summary>
@@ -180,6 +185,25 @@ namespace CosmicShore.UI
         /// <c>ThemeManagerData</c>, while the domain tints are additionally waiting on a domain to
         /// resolve. Neither latch closes until the palette actually answered, which is the whole of
         /// the fix - see <see cref="_domainPainted"/>.</para>
+        ///
+        /// Why the palette is POLLED rather than pushed once.
+        ///
+        /// <para>A domain is not decided by the time a vessel spawns: <c>Player.NetDomain</c> is
+        /// server-write and initialises to Jade, the owner's own pick arrives later through
+        /// <c>RequestSetDomain_ServerRpc</c>, and the match's active set can move a human again at
+        /// spawn (<c>NormalizeUnassignedHumans</c>). CLAUDE.md states the rule outright - <i>do not
+        /// snapshot domain at component-creation time</i> - and this controller was snapshotting it
+        /// twice, so the omni card and the steal count both held whatever was true one frame after
+        /// <c>Initialize</c>.</para>
+        ///
+        /// <para>Polled off the live <c>Player.Domain</c> mirror rather than subscribed to
+        /// <c>NetDomain.OnValueChanged</c> for two reasons: this controller already runs an Update
+        /// for the tube cooldown and the steal readout, so the poll is free; and a subscription has
+        /// to be torn down against a <c>Player</c> reference that a vessel swap replaces underneath
+        /// it, which is the asymmetric-binding failure the vessel contract has paid for three times.
+        /// The read is gated on <c>Player</c> being present because <c>IVesselStatus.Domain</c>
+        /// logs an ERROR when it is not - a per-frame poll through that getter would turn one
+        /// missing reference into console spam.</para>
         /// </summary>
         private void PushPalette()
         {
@@ -196,6 +220,7 @@ namespace CosmicShore.UI
 
             Color shielded = ResolveShieldedColor(live);
             view.SetOmniAbilityTint(shielded);
+            view.SetShieldedTint(shielded);          // the drift trail's octahedrons wear it
             view.SetPlayerDomainColor(ResolveDomainColor(live));
 
             _paintedDomain = live;
@@ -229,27 +254,6 @@ namespace CosmicShore.UI
             domain != Domains.Blue && resolved.a > 0f;
 
         /// <summary>
-        /// Why the palette is POLLED rather than pushed once.
-        ///
-        /// <para>A domain is not decided by the time a vessel spawns: <c>Player.NetDomain</c> is
-        /// server-write and initialises to Jade, the owner's own pick arrives later through
-        /// <c>RequestSetDomain_ServerRpc</c>, and the match's active set can move a human again at
-        /// spawn (<c>NormalizeUnassignedHumans</c>). CLAUDE.md states the rule outright - <i>do not
-        /// snapshot domain at component-creation time</i> - and this controller was snapshotting it
-        /// twice, so the omni card and the steal count both held whatever was true one frame after
-        /// <c>Initialize</c>.</para>
-        ///
-        /// <para>Polled off the live <c>Player.Domain</c> mirror rather than subscribed to
-        /// <c>NetDomain.OnValueChanged</c> for two reasons: this controller already runs an Update
-        /// for the tube cooldown and the steal readout, so the poll is free; and a subscription has
-        /// to be torn down against a <c>Player</c> reference that a vessel swap replaces underneath
-        /// it, which is the asymmetric-binding failure the vessel contract has paid for three times.
-        /// The read is gated on <c>Player</c> being present because <c>IVesselStatus.Domain</c>
-        /// logs an ERROR when it is not - a per-frame poll through that getter would turn one
-        /// missing reference into console spam.</para>
-        /// </summary>
-
-        /// <summary>
         /// The SPACE card: how far the steal reaches right now, and how much has been taken.
         ///
         /// <para>Both are POLLED rather than pushed, and for different reasons. The reach is a
@@ -259,6 +263,25 @@ namespace CosmicShore.UI
         /// steal learns about its own steal by reading it back. A per-frame read of two fields is
         /// the cheap half of this controller's Update; the view repaints only on a change.</para>
         /// </summary>
+        private void PushJoustSpeed()
+        {
+            if (_vesselStatus == null) return;
+            var transformer = _vesselStatus.VesselTransformer;
+            float top = JoustGaugeTopSpeed(transformer ? transformer.CruiseSpeed : 0f,
+                                           transformer ? transformer.MaxBoost : 1f);
+            if (top <= 0f) return;
+            float minimum = joustSpeed ? joustSpeed.MinimumSpeedFor(_vesselStatus) : 0f;
+            view.SetJoustSpeed(_vesselStatus.Speed / top, minimum / top);
+        }
+
+        /// <summary>
+        /// The speed the Charge card's gauge is full at: the hull's own fastest, its cruise times its skim-boost ceiling
+        /// (the Squirrel: 60 x 5 = 300 u/s), read off its transformer so the gauge never holds a copy of a flight number.
+        /// 0 while the transformer has not set its cruise yet.
+        /// </summary>
+        public static float JoustGaugeTopSpeed(float cruiseSpeed, float maxBoost) =>
+            Mathf.Max(0f, cruiseSpeed) * Mathf.Max(1f, maxBoost);
+
         private void PushStealReadout()
         {
             var skimmer = _vesselStatus?.NearFieldSkimmer;

@@ -228,7 +228,7 @@ namespace CosmicShore.Core
         async UniTask SubmitToBoardAsync(
             string id, double seconds, AddPlayerScoreOptions options, CancellationToken ct)
         {
-            if (ServerScoreGate.Enabled)
+            if (ServerScoreGate.IsActive)
             {
                 await SubmitThroughServerAsync(id, seconds, ct);
                 return;
@@ -250,23 +250,6 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
-        /// Metadata is the ONLY field a score carries besides its number, and it carries two
-        /// things: which PERIOD the run was for, and the player's avatar.
-        ///
-        /// <para><b>The period is mandatory and the avatar is not</b>, which is a change from when
-        /// the avatar was the whole payload. An avatar is decoration — a row without one draws the
-        /// template's art and reads as normal. The period is what makes the row legible at all: an
-        /// unstamped entry cannot be told apart from last week's, so
-        /// <see cref="WeeklyChallengeRanking.IsForPeriod"/> treats it as not this week's and a read
-        /// will hide it. So this must never return null while a period is known — the old
-        /// early-out on "no avatar" would have submitted a score the game then refuses to
-        /// display.</para>
-        ///
-        /// <para>The avatar is still omitted rather than sent as <c>{"a":-1}</c>: an absent field
-        /// and a field saying "nothing" read the same on the way back, and the shorter one does not
-        /// have to be parsed.</para>
-        /// </summary>
-        /// <summary>
         /// The server-checked path (fair play, Threat Board T2): the <c>weekly-score</c> Cloud Code script refuses
         /// impossible times and is the only writer once players are denied leaderboard writes. It stamps the same
         /// period and avatar metadata this class reads back.
@@ -285,6 +268,23 @@ namespace CosmicShore.Core
                     $"[WeeklyChallengeLeaderboard] Server refused {WeeklyChallengeRanking.FormatSeconds(seconds)} for '{id}': {verdict.reason}.");
         }
 
+        /// <summary>
+        /// Metadata is the ONLY field a score carries besides its number, and it carries two
+        /// things: which PERIOD the run was for, and the player's avatar.
+        ///
+        /// <para><b>The period is mandatory and the avatar is not</b>, which is a change from when
+        /// the avatar was the whole payload. An avatar is decoration — a row without one draws the
+        /// template's art and reads as normal. The period is what makes the row legible at all: an
+        /// unstamped entry cannot be told apart from last week's, so
+        /// <see cref="WeeklyChallengeRanking.IsForPeriod"/> treats it as not this week's and a read
+        /// will hide it. So this must never return null while a period is known — the old
+        /// early-out on "no avatar" would have submitted a score the game then refuses to
+        /// display.</para>
+        ///
+        /// <para>The avatar is still omitted rather than sent as <c>{"a":-1}</c>: an absent field
+        /// and a field saying "nothing" read the same on the way back, and the shorter one does not
+        /// have to be parsed.</para>
+        /// </summary>
         AddPlayerScoreOptions BuildSubmitOptions()
         {
             string period = CurrentPeriodKey;
@@ -361,6 +361,8 @@ namespace CosmicShore.Core
             }
 
             if (dropped > 0) WarnIfBoardNotResetting(id, dropped, period);
+
+            await SpliceShadowRowAsync(id, scope, limit, localId, period, rows, ct);
 
             return rows;
         }
@@ -494,6 +496,37 @@ namespace CosmicShore.Core
             }
 
             return dropped;
+        }
+
+        /// <summary>
+        /// Fair play, phase B: an account the server put in the Undertow has its times on the twin board
+        /// (<c>&lt;id&gt;</c> + <see cref="FairPlayTrust.BoardSuffix"/>), not on this one, so its own row is read from
+        /// there and spliced into the page (<see cref="WeeklyChallengeRanking.SpliceOwnRow"/>). Nothing happens for
+        /// anyone else, or while the trust gate is off. A missing twin row (no time this week) leaves the page as it is.
+        /// </summary>
+        async UniTask SpliceShadowRowAsync(string id, LeaderboardScope scope, int limit, string localId, string period,
+            List<WeeklyChallengeRanking> rows, CancellationToken ct)
+        {
+            string suffix = FairPlayTrust.BoardSuffix;
+            if (string.IsNullOrEmpty(suffix) || string.IsNullOrEmpty(localId)) return;
+            try
+            {
+                var entry = await LeaderboardsService.Instance
+                    .GetPlayerScoreAsync(id + suffix, new GetPlayerScoreOptions { IncludeMetadata = true })
+                    .AsMainThread();
+                ct.ThrowIfCancellationRequested();
+                if (entry == null) return;
+                var own = ToRanking(entry, localId);
+                if (!WeeklyChallengeRanking.IsForPeriod(own.PeriodKey, period)) return;
+                WeeklyChallengeRanking.SpliceOwnRow(rows, own, limit);
+                if (scope == LeaderboardScope.Friends) WeeklyChallengeRanking.Renumber(rows);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                // No time on the twin board yet reads as an error from UGS; the page simply has no own row.
+                CSDebug.LogVerbose(CSLogChannel.WeeklyChallenge, $"[WeeklyChallengeLeaderboard] No own row on '{id + suffix}': {ex.Message}");
+            }
         }
 
         static WeeklyChallengeRanking ToRanking(UgsLeaderboardEntry entry, string localId) =>

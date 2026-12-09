@@ -23,6 +23,41 @@ namespace CosmicShore.Gameplay
         protected virtual int InitDelayMs => 1000;
         private bool _isResetting;
 
+        [Header("Element ladder (I3 team crystals)")]
+        [Tooltip("Crystals of the game's element each team gets from I3 up (the standard element ladder, " +
+                 "ElementLadderCrystals; Garrett 2026-11-16). Each is taken only by its team and regrows. 0 turns the " +
+                 "rung off for this mode.")]
+        [SerializeField, Min(0)] int ladderCrystalsPerTeam = 4;
+
+        [Tooltip("Seconds after a team's ladder crystal is taken before it grows back in the same place.")]
+        [SerializeField, Min(0.5f)] float ladderCrystalRegrowSeconds = 12f;
+
+        /// <summary>The I3 rung's crystals per team (<see cref="ElementLadderCrystals"/>).</summary>
+        public int LadderCrystalsPerTeam => ladderCrystalsPerTeam;
+
+        /// <summary>The I3 rung's regrow delay (<see cref="ElementLadderCrystals"/>).</summary>
+        public float LadderCrystalRegrowSeconds => ladderCrystalRegrowSeconds;
+
+        /// <summary>
+        /// True for a mode that lays its own team crystals at I3 (Harvest, Shatterplane), so the platform's
+        /// <see cref="ElementLadderCrystals"/> stands down.
+        /// </summary>
+        public virtual bool LaysOwnLadderCrystals => false;
+
+        /// <summary>
+        /// Where the I3 rung puts <paramref name="team"/>'s <paramref name="count"/> crystals, drawn from
+        /// <paramref name="rng"/> (the same stream on every peer). Default: scattered through the cell between the
+        /// nucleus and the membrane. A mode with a better answer (a race: beside its rings) overrides it.
+        /// </summary>
+        public virtual void CollectLadderCrystalPoints(Domains team, int count, System.Random rng, List<Vector3> into)
+        {
+            var cell = FindAnyObjectByType<Cell>();
+            if (!cell) return;
+            float outer = cell.MembraneRadius * 0.8f;
+            float inner = Mathf.Min(outer * 0.5f, cell.NucleusWorldRadius * 1.5f);
+            ElementLadderCrystals.ScatterInShell(cell.transform.position, inner, outer, count, rng, into);
+        }
+
         /// <summary>
         /// When true, Play Again performs a full network scene reload instead of an in-place reset.
         /// Override to true in game modes where the environment doesn't fully reset in-place
@@ -37,7 +72,7 @@ namespace CosmicShore.Gameplay
             RearmGameStartStatsReset();   // fresh scene = fresh game
 
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
-            if (CosmicShore.Core.MatchReportGate.Enabled) MatchReporter.Attach(gameObject, gameData);
+            if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);
 
             LoadInsights.Mark($"Game controller spawned ({GetType().Name}, IsServer={IsServer})");
 
@@ -53,6 +88,12 @@ namespace CosmicShore.Gameplay
                     NetworkManager.Singleton.OnClientDisconnectCallback += HandleClientDisconnectedForReadyGate;
 
                 StampMatchEnvelope();
+
+                // The course variant, drawn ONCE per match before the broadcast below carries it (a Cell that
+                // chooses its config by it waits for this; see CellTypeChoiceOptions.CourseVariantWise). A mode
+                // may already have drawn it on the way here (Regatta's start line asks for the circuit during
+                // the spawn chain), so an existing draw stands.
+                if (gameData.CourseVariant < 0) gameData.CourseVariant = DrawCourseVariant();
 
                 // The server IS the authority, so its config is synced by definition. Set before
                 // the broadcast: Cell.AssignConfig gates its (sticky) IntensityWise choice on this
@@ -79,7 +120,8 @@ namespace CosmicShore.Gameplay
                     gameData.PartyId,
                     gameData.InviteTriggered,
                     gameData.IsArenaMatch,
-                    startClasses, startIntensities, startLevels
+                    startClasses, startIntensities, startLevels,
+                    gameData.CourseVariant
                 );
             }
 
@@ -169,6 +211,12 @@ namespace CosmicShore.Gameplay
         /// </summary>
         async UniTaskVoid InitializeAfterDelay()
         {
+            // The arena build is ANNOUNCED from here until InitializeGame has started it: the connecting
+            // panel can come up inside the InitDelayMs wait, and without this bracket its arena-ready gate
+            // sees nothing pending and can release on an empty arena. Its 4 s minimum used to hide that
+            // window; the bracket lets the minimum shrink (Docs/MENU_REDESIGN_B.md section 99.3).
+            PrismTrailBuilder.BeginArenaBuild();
+            bool buildAnnounced = true;
             try
             {
                 // On replay scene reload, fade in once the player vessel is ready.
@@ -207,6 +255,8 @@ namespace CosmicShore.Gameplay
                 {
                     gameData.InitializeGame();
                 }
+                buildAnnounced = false;
+                PrismTrailBuilder.EndArenaBuild();
 
                 // The replay fade-in, if OnClientReady already arrived during the wait.
                 _replayGameInitialized = true;
@@ -216,18 +266,23 @@ namespace CosmicShore.Gameplay
                     RevealAfterReplayReload();
                 }
 
+                // Transition ApplicationStateMachine: LoadingGame → InGame, on EVERY peer.
+                // Without this, the loading screen overlay persists because no
+                // scene-placed MultiplayerSetup fires InvokeSessionStarted(). The app state is
+                // local to each machine, so a client needs its own raise: when only the server
+                // raised it, every guest sat in LoadingGame for the whole match and logged
+                // "Invalid transition: LoadingGame → GameOver" at each game's end (Yash's guest,
+                // every match of the 2026-12-02 test with Caleb). The raise's one other listener,
+                // SubscribeToSessionEvents, is subscribed on the server only.
+                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7] [MultiplayerMiniGameBase] InvokeSessionStarted (AppState → InGame), IsServer={IsServer}");
+                gameData.InvokeSessionStarted();
+
                 if (!IsServer)
                 {
-                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping session start + round setup");
+                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping round setup");
                     return;
                 }
-
-                // Transition ApplicationStateMachine: LoadingGame → InGame.
-                // Without this, the loading screen overlay persists because no
-                // scene-placed MultiplayerSetup fires InvokeSessionStarted().
-                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: InvokeSessionStarted (AppState → InGame)");
-                gameData.InvokeSessionStarted();
 
                 CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: SetupNewRound()");
                 SetupNewRound();
@@ -236,6 +291,11 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] InitializeAfterDelay CANCELLED");
                 // Task was cancelled, ignore
+            }
+            finally
+            {
+                // A wait cancelled (or a throw) before InitializeGame must not wedge the next gate.
+                if (buildAnnounced) PrismTrailBuilder.EndArenaBuild();
             }
         }
         
@@ -296,6 +356,11 @@ namespace CosmicShore.Gameplay
             // OnValueChanged when the value actually changes, so it cannot fix a client that
             // drifted on its own.
             ZeroStatsForGameStartOnce();
+
+            // The standard element ladder's I3 rung: each team's own crystals of the game's element, laid locally and
+            // identically on every peer (ElementLadderCrystals; nothing below I3, on an arena card or in a mode that
+            // lays its own).
+            ElementLadderCrystals.EnsureOn(this, gameData).Lay();
 
             gameData.SetPlayersActive();
             gameData.StartTurn();
@@ -397,6 +462,10 @@ namespace CosmicShore.Gameplay
         [ClientRpc]
         void SyncGameEnd_ClientRpc()
         {
+            // The match is over: nothing to rejoin (section 103). A Maelstrom is not over - the next round follows -
+            // so a guest keeps the TOURNAMENT on file instead, and a crash or a Leave between rounds can come back.
+            if (gameData.IsMaelstromMode && !IsServer) MatchRejoin.Remember(gameData.PartyId, GameModes.Maelstrom);
+            else MatchRejoin.Forget();
             if (!ShowEndGameSequence) return;
 
             gameData.SortRoundStats(UseGolfRules);
@@ -493,6 +562,32 @@ namespace CosmicShore.Gameplay
             int humans = SpectatorSession.CountHumanClients(NetworkManager.Singleton);
             AnnounceRematchVote_ClientRpc(playerName, domain, RematchVoteCount, humans);
         }
+
+        /// <summary>
+        /// A guest's NEXT on a Maelstrom scoreboard (Shombith, 2026-12-08). The party moves on the host's Continue,
+        /// so like a rematch press this is a vote: the same per-Player flag, counted on the host's button. It never
+        /// raises the rematch toast - nobody asked for this game again. The flag is cleared when this controller
+        /// despawns, which the next round's load does.
+        /// </summary>
+        [ServerRpc(RequireOwnership = false)]
+        internal void RequestNextRound_ServerRpc(ServerRpcParams rpcParams = default)
+        {
+            if (!IsServer) return;
+
+            var voter = FindVoter(rpcParams.Receive.SenderClientId);
+            if (voter == null)
+            {
+                CSDebug.LogWarning($"[MultiplayerController] Next vote from client {rpcParams.Receive.SenderClientId} has no Player - ignored.");
+                return;
+            }
+            if (voter.HasVotedRematch) return;
+            voter.SetRematchVoteServer(true);
+
+            AnnounceVoteTally_ClientRpc(RematchVoteCount, SpectatorSession.CountHumanClients(NetworkManager.Singleton));
+        }
+
+        [ClientRpc]
+        void AnnounceVoteTally_ClientRpc(int votes, int humans) => OnRematchVotesChanged?.Invoke(votes, humans);
 
         /// <summary>
         /// The Player behind a connection. Resolved through the connection's own
@@ -598,6 +693,9 @@ namespace CosmicShore.Gameplay
 
             var nm = NetworkManager.Singleton;
             if (nm == null || !nm.IsListening) return;
+
+            // A running turn has no gate to pass: it opened before the countdown and closes at the next turn.
+            if (gameData.IsTurnRunning) return;
 
             // Departed clients are pruned rather than trusted: the set is keyed on client id and a
             // stale entry would let the gate pass on behalf of somebody who is gone.
@@ -713,8 +811,15 @@ namespace CosmicShore.Gameplay
                 // Fade to black on all clients before scene reload
                 PrepareForSceneReload_ClientRpc();
 
-                // Wait for fade to complete
-                await UniTask.Delay(500, DelayType.UnscaledDeltaTime);
+                // Wait for fade to complete. Bound to this controller: destroyed inside the wait
+                // (a quit, a host loss), the reload never happens, so the replay flag is put back
+                // rather than left set for the next session to read.
+                if (await UniTask.Delay(500, DelayType.UnscaledDeltaTime, cancellationToken: this.GetCancellationTokenOnDestroy())
+                                 .SuppressCancellationThrow())
+                {
+                    gameData.IsReplayReload = false;
+                    return;
+                }
 
                 foreach (var player in gameData.Players)
                 {
@@ -735,11 +840,19 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
+                // A vessel a guest owns is taken back first and goes once the guest's writes to it have
+                // landed, so none of them reaches a host that no longer has it (B53, SceneExitDespawn).
+                var vesselObjects = new List<NetworkObject>(gameData.Vessels.Count);
                 for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
                 {
-                    var vessel = gameData.Vessels[i];
-                    if (vessel is VesselController vc && vc.IsSpawned)
-                        vc.NetworkObject.Despawn(true);
+                    if (gameData.Vessels[i] is VesselController vc && vc.IsSpawned)
+                        vesselObjects.Add(vc.NetworkObject);
+                }
+                await SceneExitDespawn.DespawnAsync(vesselObjects, this.GetCancellationTokenOnDestroy());
+                if (!this)
+                {
+                    gameData.IsReplayReload = false;
+                    return;
                 }
                 gameData.Vessels.Clear();
 
@@ -804,7 +917,12 @@ namespace CosmicShore.Gameplay
             // The host is excluded because it DRIVES the load - it cannot be waiting on itself, and
             // bouncing it would tear down the party it is trying to move.
             if (!IsServer)
+            {
                 _sceneLoader?.ArmClientMenuReturnWatchdog("Return to menu (host-driven)");
+                // Behind the veil now: take this machine's copy of the world down in slices while the host
+                // does the same and holds the load for it (SceneLoader.DrainSceneForExitAsync).
+                _sceneLoader?.BeginSceneExitDrain();
+            }
         }
 
         // Play Again (scene reload): OnClientReady can arrive before InitializeGame has run, and
@@ -876,11 +994,19 @@ namespace CosmicShore.Gameplay
 
         async UniTaskVoid ResetServerRoundAfterDelay()
         {
-            await UniTask.Delay(100); 
+            if (await UniTask.Delay(100, cancellationToken: this.GetCancellationTokenOnDestroy()).SuppressCancellationThrow()) return;
             SetupNewRound();
         }
 
         protected virtual void OnResetForReplayCustom() { }
+
+        /// <summary>
+        /// The course-pool entry this match lays, drawn once on the server before the game config is broadcast,
+        /// or -1 for a mode whose course is not a pool (the default). Regatta deals from its
+        /// <c>RegattaCoursePoolSO</c>; the value reaches every client in <c>SyncGameConfigToClients_ClientRpc</c> as
+        /// <c>GameDataSO.CourseVariant</c>.
+        /// </summary>
+        protected virtual int DrawCourseVariant() => -1;
 
         // ---------------- Game Config Sync ----------------
 
@@ -921,6 +1047,7 @@ namespace CosmicShore.Gameplay
                 gameData.InviteTriggered,
                 gameData.IsArenaMatch,
                 startClasses, startIntensities, startLevels,
+                gameData.CourseVariant,
                 target
             );
         }
@@ -959,6 +1086,7 @@ namespace CosmicShore.Gameplay
             string matchId, string partyId, bool inviteTriggered,
             bool isArenaMatch,
             int[] startClasses, int[] startIntensities, float[] startLevels,
+            int courseVariant,
             ClientRpcParams rpcParams = default)
         {
             if (IsServer) return;
@@ -968,6 +1096,10 @@ namespace CosmicShore.Gameplay
             gameData.MatchId = matchId;
             gameData.PartyId = partyId;
             gameData.InviteTriggered = inviteTriggered;
+
+            // A guest remembers the match it is in, so a drop or a restart can offer to rejoin it (section 103).
+            if (isMultiplayer && !SpectatorSession.IsLocalSpectator)
+                MatchRejoin.Remember(partyId, (GameModes)gameMode);
 
             gameData.SceneName = sceneName;
             gameData.GameMode = (GameModes)gameMode;
@@ -980,6 +1112,10 @@ namespace CosmicShore.Gameplay
             gameData.IsMaelstromMode = isMaelstrom;
             gameData.ComebackRatePerScoreDeficit = comebackRate;
             gameData.IsArenaMatch = isArenaMatch;   // arena seating: unique hulls + pilot swap
+
+            // The course-pool entry the host drew (-1: this mode has no pool). Before GameConfigSynced below,
+            // because a CourseVariantWise Cell makes its sticky config choice the moment that flag is true.
+            gameData.CourseVariant = courseVariant;
 
             // The card's per-hull starting element levels (SO_ArcadeGame.StartingElements). A
             // client never runs SyncFromArcadeGame, and element levels are simulated on the

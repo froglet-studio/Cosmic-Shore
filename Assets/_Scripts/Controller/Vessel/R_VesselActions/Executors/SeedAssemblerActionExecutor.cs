@@ -1,7 +1,7 @@
 using System;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
-using Obvious.Soap;
+using CosmicShore.Soap;
 using UnityEngine;
 using UnityEngine.Serialization;
 namespace CosmicShore.Gameplay
@@ -30,6 +30,9 @@ namespace CosmicShore.Gameplay
         // (SERPENT_SEED_WALL.md, "The stance's wall"). Kept apart from _activeAssembler because
         // the cloak can seed (and end) its own wall while the stance is held.
         SerpentWallAssembler _heldWall;
+
+        // The fuel pellets a wall refills as it eats this vessel's trail; resolved on first seed.
+        ConsumeBoostActionExecutor _fuelPellets;
 
         public event Action<Prism> OnSeedStarted;
         public event Action<Prism> OnBondingBegan;
@@ -93,6 +96,8 @@ namespace CosmicShore.Gameplay
             {
                 var shape = SnapshotWallShape(so, status);
                 shape.HeldByStance = heldByStance;
+                shape.Fuel = FuelPellets();
+                shape.Cloak = Cloak();
                 // Release any earlier hold BEFORE configuring: the stance can stop on the same
                 // live seed again, and Configure re-holds it.
                 if (heldByStance) ReleaseHeldWall();
@@ -191,14 +196,35 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>This vessel's fuel pellets (its sibling executor), or null on a hull without them.</summary>
+        ConsumeBoostActionExecutor FuelPellets()
+        {
+            if (_fuelPellets) return _fuelPellets;
+            var registry = GetComponentInParent<ActionExecutorRegistry>();
+            _fuelPellets = registry ? registry.Get<ConsumeBoostActionExecutor>() : null;
+            return _fuelPellets;
+        }
+
+        CloakSeedWallActionExecutor _cloak;
+
+        /// <summary>This vessel's cloak (its sibling executor), or null on a hull without one.</summary>
+        CloakSeedWallActionExecutor Cloak()
+        {
+            if (_cloak) return _cloak;
+            var registry = GetComponentInParent<ActionExecutorRegistry>();
+            _cloak = registry ? registry.Get<CloakSeedWallActionExecutor>() : null;
+            return _cloak;
+        }
+
         /// <summary>
         /// The wall's shape, fixed at placement from THIS vessel's elemental state (MASS is the
         /// Serpent's wall element: R_VesselActions/SERPENT_SEED_WALL.md). Read here, on the
-        /// per-vessel executor, because the SO is shared by every Serpent.
+        /// per-vessel executor, because the SO is shared by every Serpent. The REPLICATED Mass level, because
+        /// every peer builds its own copy of the wall and only the owner knows its local level.
         /// </summary>
         static SerpentWallAssembler.Snapshot SnapshotWallShape(SeedWallActionSO so, IVesselStatus status)
         {
-            float mass = ElementalScaling.Multiplier(
+            float mass = ElementalScaling.ReplicatedMultiplier(
                 status, Element.Mass,
                 atFull: so.MassSizeMultiplierAtFull,
                 minMul: so.MinMassSizeMultiplier);
