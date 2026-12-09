@@ -345,6 +345,22 @@ namespace CosmicShore.Gameplay
             roundStats.VolumeCreated += prismStats.Volume;
             roundStats.VolumeRemaining += prismStats.Volume;
             if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            else return;
+            MirrorBooks(roundStats.Name);
+        }
+
+        /// <summary>
+        /// The books moved for these pilots: copy their lines into their replicated round stats
+        /// (<see cref="IRoundStats.BooksTotal"/>), so a game scored on the books (<see cref="ScoringMetric.VolumeBooks"/>)
+        /// reads the same number on every peer. Server only, like every booking.
+        /// </summary>
+        void MirrorBooks(string pilot, string other = null)
+        {
+            var books = gameData.VolumeLedger;
+            if (!string.IsNullOrEmpty(pilot) && gameData.TryGetRoundStats(pilot, out var a))
+                a.BooksTotal = books.Get(pilot).Total;
+            if (!string.IsNullOrEmpty(other) && other != pilot && gameData.TryGetRoundStats(other, out var b))
+                b.BooksTotal = books.Get(other).Total;
         }
 
         /// <summary>Does this event move the volume books? Only inside the mode's zone, when it set one (VolumeLedger.Counts).</summary>
@@ -397,10 +413,13 @@ namespace CosmicShore.Gameplay
             // The books (VolumeLedger): the victim loses the prism and its shell; an attacker on another team gains it
             // as VD. A pilot's own prisms are on every peer, so this server-side path sees every one of them.
             if (InBooks(prismStats))
+            {
                 gameData.VolumeLedger.BookLoss(victimPlayerStats.Name, victimPlayerStats.Domain,
-                hasAttacker ? attackerPlayerStats.Name : null,
-                hasAttacker ? attackerPlayerStats.Domain : Domains.Blue,
-                prismStats.Volume + prismStats.ShieldVolume, prismStats.WasSuperShielded);
+                    hasAttacker ? attackerPlayerStats.Name : null,
+                    hasAttacker ? attackerPlayerStats.Domain : Domains.Blue,
+                    prismStats.Volume + prismStats.ShieldVolume, prismStats.WasSuperShielded);
+                MirrorBooks(victimPlayerStats.Name, hasAttacker ? attackerPlayerStats.Name : null);
+            }
         }
 
         /// <summary>
@@ -512,6 +531,8 @@ namespace CosmicShore.Gameplay
             roundStats.VolumeRestored += prismStats.Volume;
             roundStats.VolumeRemaining += prismStats.Volume;
             if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            else return;
+            MirrorBooks(roundStats.Name);
         }
 
         public void PrismVolumeModified(PrismStats prismStats)
@@ -538,10 +559,16 @@ namespace CosmicShore.Gameplay
             if (prismStats.ShieldVolume < 0f && !string.IsNullOrEmpty(prismStats.AttackerName)
                 && gameData.TryGetRoundStats(prismStats.AttackerName, out IRoundStats breaker)
                 && breaker.Domain != roundStats.Domain)
+            {
                 gameData.VolumeLedger.BookLoss(roundStats.Name, roundStats.Domain, breaker.Name, breaker.Domain,
                     -prismStats.ShieldVolume, prismStats.WasSuperShielded);
+                MirrorBooks(roundStats.Name, breaker.Name);
+            }
             else
+            {
                 gameData.VolumeLedger.AddShieldDelta(roundStats.Name, prismStats.ShieldVolume);
+                MirrorBooks(roundStats.Name);
+            }
         }
 
         /// <summary>
@@ -608,8 +635,11 @@ namespace CosmicShore.Gameplay
 
             // The volume books read the server's own field for every thief (BookSteal).
             if (InBooks(prismStats))
+            {
                 BookSteal(gameData.VolumeLedger, stealingPlayerStats, hasVictim ? victimPlayerStats : null,
                     prismStats.Volume + prismStats.ShieldVolume);
+                MirrorBooks(stealingPlayerStats.Name, hasVictim ? victimPlayerStats.Name : null);
+            }
 
             // The server must not double-credit a steal a REMOTE player made and then reported
             // for themselves. Same rule as environment kills: each machine accounts only for
