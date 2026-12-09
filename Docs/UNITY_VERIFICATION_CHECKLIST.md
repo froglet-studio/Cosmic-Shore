@@ -30475,6 +30475,45 @@ the editor (0 errors), and the pure `StoatAimTests` / `StoatSlingTests` / `OneTh
   throttle now, so compare a lap of the Stoat's Time game with one before this change.
 - [ ] Two machines: the guest sees the host's hole where the host's reticle was, and the host the guest's.
 
+## Stoat: the hole feeds you, one Mass level per 10 rival prisms (2026-12-04, claude/stoat-mass-chain)
+
+Yash chose a direct grant, Mass, 10 per level, after the preview (https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot).
+Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s references (0 errors);
+`StoatSlingTests` outside Unity: the two feed tests pass (the 12 that need the engine's native calls not run there);
+`check_elemental_economy.py`, `author_stoat_assets.py --check`. Not run: anything in the editor, multiplayer included.
+- [ ] EditMode `StoatSlingTests` and the BlackHole suites: all pass.
+- [ ] Toybox or Slingshot, Stoat at Mass 0: lay a swing hole in a crowd of rival trails. The Mass flower gains a petal for every 10 prisms it swallows (about 3 for a good crowd); a hole in open space gains none, and the count carries to the next hole.
+- [ ] Lay holes in your OWN trail only: no Mass is gained.
+- [ ] Mass 10 holes reach further and fill the flower faster; the flower stops at 10.
+- [ ] Two machines (host and client), the client's Stoat feeds: its Mass petals rise once on its own HUD and the same on the host's view of it (no double grant).
+- [ ] A silenced Stoat (just hit) gains nothing from what its hole swallows during the silence.
+- [ ] Slingshot with AI Stoats: their Mass rises as their holes eat, and nothing in the console.
+
+## Stoat Mass: the stone a fed hole leaves (2026-12-10, `Docs/Stoat/MASS_PLAN.md`)
+
+Not run in the editor. What ran is in the PR body.
+
+- [ ] EditMode `StoatSlingTests`: the feed and stone tests pass.
+- [ ] Slingshot I2 (or the Toybox with a rival trail), Stoat: place a hole in a crowd of rival prisms. The Mass flower
+  gains a petal for every 10 prisms swallowed, and the Mass card's gauge fills toward the next petal between them.
+- [ ] A hole placed in your OWN trail feeds nothing and leaves nothing.
+- [ ] When a hole that swallowed 3 prisms or more fades, one shielded prism of your colour is left exactly where the
+  hole was. A hole that swallowed 0 to 2 leaves nothing.
+- [ ] Mass 0 then Mass 10 (the Vessel Changer's element levels): the stone at Mass 10 is plainly larger (x6.5 a trail
+  prism against x1.5).
+- [ ] The Ripple thrown by the same collapse does not break the stone. A rival flying into the stone is blocked as by
+  any shielded prism.
+- [ ] Swapping vessel or ending the round while a hole is up leaves no stone.
+- [ ] Two machines: both see a stone of the same size in the same place.
+- [ ] An AI Stoat's holes feed it and leave stones too; it does not fly into its own stones more than into any
+  shielded prism.
+- [ ] Mass 5, Neutron Star (`Docs/Stoat/MASS_L5_PLAN.md`): at Mass 5 and at Mass 10 a hole that swallowed 3 or more
+  leaves a STELLATED (super-shielded) stone, of two sizes. Shoot it: it wobbles and stays. Place a second hole beside
+  it: it does not move. A rival Stoat's hole beside it: it does not move.
+- [ ] Mass falls to 4: the next stone is plainly shielded again, and the super stones already laid stay super.
+- [ ] At Mass 5 the trail laid after a swing is NOT shielded any more (Armoured Wake is retired).
+- [ ] The Hangar's Stoat ability row: the Mass upgrade reads "Neutron Star" with its description.
+
 
 ## 🔴 Stoat Neck Latch and Big Game (2026-12-10, branch claude/stoat-latch-build)
 

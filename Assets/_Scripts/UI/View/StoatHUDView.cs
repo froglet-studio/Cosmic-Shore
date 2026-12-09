@@ -72,7 +72,7 @@ namespace CosmicShore.UI
         [SerializeField] Image launchKickIcon;
         [Tooltip("Mass card: its wake (domain; faint at rest).")]
         [SerializeField] Image launchWakeIcon;
-        [Tooltip("Mass card, Armoured Wake (Mass 5): the wake rimmed (white).")]
+        [Tooltip("Mass card, Mass 5 (Neutron Star since 2026-12-10; drawn for Armoured Wake): the wake rimmed (white).")]
         [SerializeField] Image launchShieldIcon;
         [Tooltip("Space card: the Stoat (domain).")]
         [SerializeField] Image orbitStoatIcon;

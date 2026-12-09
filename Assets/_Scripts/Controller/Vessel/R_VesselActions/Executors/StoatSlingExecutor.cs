@@ -88,7 +88,6 @@ namespace CosmicShore.Gameplay
         float _momentumClock = 1f;       // the flight clock the last fling threw the hull at
         float _momentumAge = float.PositiveInfinity;   // seconds the last fling's momentum has faded (Time 5 holds it in a chained swing)
         bool _chained;                   // Time 5: this pass got the last throw's speed back
-        float _launchShieldUntil = float.NegativeInfinity;   // Mass 5: the fling's trail is shielded until
 
         /// <summary>One placed black hole.</summary>
         struct SwingHoleState
@@ -103,11 +102,37 @@ namespace CosmicShore.Gameplay
             public float Squeeze;       // the turn it asks once the trigger is not held (placedSqueeze, or a touch lift's)
             public int CapturedAtLay;   // the hole's CapturedCount when it was laid (Space-5 Accretion counts from it)
             public float Accretion;     // Space-5 Accretion: its ripple's reach bonus, 0..accretionMax
+            public int RivalSeen;       // the feed: the hole's feed count already paid toward a level
+            public int Swallowed;       // the feed: every prism it fed on since it was placed (its stone's gate)
             public Quaternion Laid;     // the hull's rotation at the press (the reticle's lattice frame)
             public bool Lone;           // placed alone: a turn hole, which a second hole across the nose makes the pair
             public bool Pair;           // one of two placed on opposite sides of the nose: the straight warp
             public StoatSlingMath.SwingPull Pull;   // its part in the swing (the simulating machine)
         }
+
+        /// <summary>A hole that has collapsed but still swallows through its fade: the feed keeps counting it, and when the
+        /// fade ends it leaves its stone (<see cref="LayStone"/>).</summary>
+        struct FadingHole
+        {
+            public BlackHole Hole;
+            public int Seen;            // its feed count already paid toward a level
+            public int Swallowed;       // every prism it fed on since it was placed (the stone's gate)
+            public Vector3 Pos;
+            public Quaternion Rot;
+            public float Until;         // when its fade ends
+        }
+
+        /// <summary>A stone with a set life (<see cref="StoatSlingConfigSO.StoneLifetime"/> above 0).</summary>
+        struct TimedStone
+        {
+            public Prism Prism;
+            public float DieAt;
+        }
+
+        // The feed: prisms swallowed toward the next level (carried from hole to hole), and the holes still fading.
+        int _feedBanked;
+        readonly List<FadingHole> _fading = new(4);
+        readonly List<TimedStone> _timedStones = new(4);
 
         // The swing: up to two placed holes; each one in reach turns the hull toward itself.
         readonly SwingHoleState[] _swing = new SwingHoleState[2];
@@ -366,6 +391,8 @@ namespace CosmicShore.Gameplay
             if (hole == null) return;
             hole.OwnerVessel = OwnerTransform();
             _lastLayAt = Time.time;
+            // The feed counts what the hole swallows of everyone but its owner (BlackHole.RivalCapturedCount).
+            hole.OwnerDomain = _status.Domain;
 
             _swing[i] = new SwingHoleState
             {
@@ -380,6 +407,7 @@ namespace CosmicShore.Gameplay
                 Lone = !pair && !stroke,
                 Pair = pair,
                 Pull = new StoatSlingMath.SwingPull { Stroke = stroke },
+                RivalSeen = FeedCount(hole),
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.
             if (_status.IsTranslationRestricted && _stance) _stance.EndStance();
@@ -588,21 +616,115 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>One hole collapses (every peer, its own copy): the black hole goes and ITS Charge ripple is thrown
-        /// from it, with its own Accretion - two holes, two ripples. A hull that came within its reach lays its trail shielded
-        /// for the kick's length (Mass 5).</summary>
+        /// from it, with its own Accretion - two holes, two ripples. When its fade ends it leaves its stone
+        /// (<see cref="LayStone"/>; super-shielded at Mass 5).</summary>
         void EndSwing(int i, bool flung)
         {
             if (!_swing[i].Up) return;
             var ended = _swing[i];
             _swing[i] = default;
+            // It goes on swallowing through its fade: the feed keeps counting it until it is gone, then it leaves its stone.
+            _fading.Add(new FadingHole
+            {
+                Hole = ended.Hole,
+                Seen = ended.RivalSeen,
+                Swallowed = ended.Swallowed,
+                Pos = ended.Pos,
+                Rot = ended.Laid,
+                Until = Time.time + HoleFadeSeconds,
+            });
             _swinging = _swinging && _swing[1 - i].Up && _swing[1 - i].Pull.Pulling;
-            if (ended.Hole && !ended.Hole.IsDespawning) ended.Hole.BeginDespawn(0.25f);
+            if (ended.Hole && !ended.Hole.IsDespawning) ended.Hole.BeginDespawn(HoleFadeSeconds);
             if (ended.Hole && ended.Hole.PrismCapture == BlackHole.PrismCaptureRule.Steal) ended.Hole.PrismCapture = BlackHole.PrismCaptureRule.Default;
-            if (flung || ended.WasNear) _launchShieldUntil = Time.time + config.SlingBoostSeconds;
             ResolveSiblings();
             if (_ripple) _ripple.Detonate(ended.Pos, config.RippleSeparation, ended.Accretion);
             CSDebug.LogVerbose(CSLogChannel.BlackHole,
                 $"[Stoat] swing hole {i} collapsed ({(flung ? "flung" : ended.WasNear ? "passed close" : "untouched")})");
+        }
+
+        /// <summary>A collapsed hole's fade: it still swallows for this long, then it is gone and its stone is laid.</summary>
+        const float HoleFadeSeconds = 0.25f;
+
+        /// <summary>
+        /// The feed (Yash, 2026-12-04; confirmed 2026-12-10): every <see cref="StoatSlingConfigSO.PrismsPerFeedLevel"/>
+        /// prisms the placed holes swallow of everyone but their owner (<see cref="BlackHole.RivalCapturedCount"/>: rival and
+        /// neutral prisms, so a hole in your own trail pays nothing) is one whole petal of
+        /// <see cref="StoatSlingConfigSO.FeedElement"/> (Mass), granted to the base like a collected crystal. The count
+        /// carries from hole to hole. Every peer counts its own copy, but only the machine that simulates the hull grants
+        /// (its levels travel to the others from there), and a silenced Stoat takes nothing (SILENCE.md §3). A hole whose
+        /// fade has ended leaves its stone here, on every peer.
+        /// </summary>
+        void StepFeed()
+        {
+            int fresh = 0;
+            for (int i = 0; i < 2; i++)
+                if (_swing[i].Up && _swing[i].Hole) fresh += TakeFresh(_swing[i].Hole, ref _swing[i].RivalSeen, ref _swing[i].Swallowed);
+            for (int k = _fading.Count - 1; k >= 0; k--)
+            {
+                var fading = _fading[k];
+                if (fading.Hole) fresh += TakeFresh(fading.Hole, ref fading.Seen, ref fading.Swallowed);
+                if (Time.time < fading.Until)
+                {
+                    _fading[k] = fading;
+                    continue;
+                }
+                _fading.RemoveAt(k);
+                LayStone(fading);
+            }
+            StepTimedStones();
+            int perLevel = config.PrismsPerFeedLevel;
+            if (fresh <= 0 || perLevel <= 0) return;
+            if (!MantaStingActionExecutor.IsSimAuthority(_status) || VesselSilence.IsSilenced(_status)) return;
+            int levels = StoatSlingMath.FeedLevels(ref _feedBanked, fresh, perLevel);
+            var resources = _status.ResourceSystem;
+            if (levels <= 0 || !resources) return;
+            resources.GrantPetals(config.FeedElement, levels);
+            CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] fed: +{levels} {config.FeedElement} ({_feedBanked}/{perLevel} toward the next)");
+        }
+
+        /// <summary>What a hole has swallowed that FEEDS: everyone's prisms but its owner's, or every prism
+        /// (<see cref="StoatSlingConfigSO.FeedOwnDomain"/>).</summary>
+        int FeedCount(BlackHole hole) => config.FeedOwnDomain ? hole.CapturedCount : hole.RivalCapturedCount;
+
+        int TakeFresh(BlackHole hole, ref int seen, ref int swallowed)
+        {
+            int now = FeedCount(hole), fresh = Mathf.Max(0, now - seen);
+            seen = now;
+            swallowed += fresh;
+            return fresh;
+        }
+
+        /// <summary>The feed toward the next petal, 0..1 (the HUD's Mass gauge); 0 with the feed off.</summary>
+        public float FeedProgress01 => config != null && config.PrismsPerFeedLevel > 0
+            ? Mathf.Clamp01(_feedBanked / (float)config.PrismsPerFeedLevel) : 0f;
+
+        /// <summary>
+        /// The stone (Yash, 2026-12-10, <c>Docs/Stoat/MASS_PLAN.md</c>): a hole that fed on at least
+        /// <see cref="StoatSlingConfigSO.StoneMinSwallowed"/> prisms leaves ONE shielded prism of its owner's domain where it
+        /// was, sized by the Stoat's Mass petals now (the replicated count, so every peer lays the same stone). Every peer
+        /// lays its own copy from its own copy of the hole, as it lays the hole.
+        /// </summary>
+        void LayStone(in FadingHole fading)
+        {
+            if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;
+            float scale = StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,
+                config.StoneScaleMin, config.StoneScaleMax);
+            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));
+            if (!stone) return;
+            if (config.StoneLifetime > 0f) _timedStones.Add(new TimedStone { Prism = stone, DieAt = Time.time + config.StoneLifetime });
+            CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] stone laid x{scale:F1} after {fading.Swallowed} prisms");
+        }
+
+        // A stone with a set life goes when it is over (stoneLifetime 0, the shipped value, keeps none here).
+        void StepTimedStones()
+        {
+            for (int k = _timedStones.Count - 1; k >= 0; k--)
+            {
+                var timed = _timedStones[k];
+                if (timed.Prism && Time.time < timed.DieAt) continue;
+                _timedStones.RemoveAt(k);
+                if (timed.Prism) timed.Prism.Damage(Vector3.zero, _status.Domain, _status.PlayerName, devastate: true);
+            }
         }
 
         /// <summary>Both holes go with no ripple and no fling (a vessel swap, a despawn, a fresh Initialize).</summary>
@@ -610,9 +732,11 @@ namespace CosmicShore.Gameplay
         {
             for (int i = 0; i < 2; i++)
             {
-                if (_swing[i].Hole && !_swing[i].Hole.IsDespawning) _swing[i].Hole.BeginDespawn(0.25f);
+                if (_swing[i].Hole && !_swing[i].Hole.IsDespawning) _swing[i].Hole.BeginDespawn(HoleFadeSeconds);
                 _swing[i] = default;
             }
+            // A hole dropped this way leaves no stone, and neither does one still fading.
+            _fading.Clear();
             _swinging = false;
             _chained = false;
             _pairPush = 0f;
@@ -634,12 +758,11 @@ namespace CosmicShore.Gameplay
             bool autopilot = _status.AutoPilotEnabled;
             Track(input != null ? input.RightTriggerAnalog : 0f, analog, autopilot);
             StepAim(input, autopilot);
-            var prisms = _status.VesselPrismController;
-            if (prisms) prisms.ForceShielded = Time.time < _launchShieldUntil && config.ShieldsLaunchTrail(_status);
             // The last throw's momentum fades - except through a chained swing (Time 5), which keeps it until it throws.
             if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
             StepAccretion();
+            StepFeed();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
             StepTurnTail(Time.deltaTime);
             TickReticle();
@@ -859,11 +982,9 @@ namespace CosmicShore.Gameplay
             _hold = default;
             _boundInput = null;
             if (_status != null) _status.AimsWithRightStick = false;
-            _launchShieldUntil = float.NegativeInfinity;
             _momentumAge = float.PositiveInfinity;
             _chained = false;
-            var prisms = _status?.VesselPrismController;
-            if (prisms) prisms.ForceShielded = false;
+            _feedBanked = 0;
         }
 
         void OnDestroy()

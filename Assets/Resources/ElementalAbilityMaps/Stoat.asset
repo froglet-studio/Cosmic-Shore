@@ -73,18 +73,22 @@ MonoBehaviour:
       hunts the same prey (StoatLatchConfigSO.bigGameOnChargeUpgrade).'
   - Element: 2
     AbilityLabel: Heavy Hole
-    AbilityDescription: 'Passive. Mass is the weight of your swing''s black hole: it pulls prisms
-      harder and from further out, and swallows more of them - x1 at rest -> x3 at
-      level 10, read when you lay it (StoatSlingConfigSO.holePull). It never pulls a
-      vessel and never changes your swing. Mass also powers a second push as the swing
-      lets you go (x1 -> x2.5, StoatSlingConfigSO.launchPower), which ships off
-      (swingKickShare 0).'
+    AbilityDescription: 'Passive. Mass is the weight of your black hole: it pulls prisms harder and from
+      further out, and swallows more of them - x1 at rest -> x3 at level 10, read when you place it
+      (StoatSlingConfigSO.holePull). It never pulls a vessel and never changes your swing. The hole
+      feeds you: every 10 rival or neutral prisms it swallows is one Mass petal (your own trail pays
+      nothing), so a hole placed in a crowd makes the next one heavier. When a hole that swallowed 3
+      prisms or more dies it leaves a STONE: one shielded prism of your colour where the hole was,
+      bigger the more Mass you have - x1.5 a trail prism at Mass 0 -> x6.5 at Mass 10
+      (StoatSlingConfigSO.stoneScaleAtZero, stoneScalePerPetal). Docs/Stoat/MASS_PLAN.md.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Armoured Wake
-    UpgradeDescription: 'The prisms you lay while a launch''s kick lasts (1.5 s) arrive SHIELDED. Gated on
-      IsUpgradeActive(Mass), replicated: every peer runs the replicated release, so every peer
-      lays the same tier (StoatSlingConfigSO.massUpgradeShieldsLaunchTrail).'
+    UpgradeLabel: Neutron Star
+    UpgradeDescription: 'The stone a dead hole leaves is SUPER-shielded: nothing shoots it down, no black hole
+      moves or swallows it, and no one steals it. At Mass 5 it is at least x4 a trail prism. A stone keeps
+      the shield it was laid with, so stones already laid stay super if your Mass falls. Gated on
+      IsUpgradeActive(Mass), replicated, so every peer lays the same tier
+      (StoatSlingConfigSO.massUpgradeSuperStone). Docs/Stoat/MASS_L5_PLAN.md.'
   omniAbilityLabel: Fulmen
