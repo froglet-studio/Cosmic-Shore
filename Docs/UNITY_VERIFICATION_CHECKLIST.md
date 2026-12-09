@@ -1025,6 +1025,17 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+## 🔴 Title scoreboard: every pilot's title card on the arcade and arena scoreboard (2026-12-09, Shombith, branch `claude/project-thread-wu5f87`, NOT COMPILED IN UNITY, NOT PLAYED)
+
+Spec `Docs/UI/specs/r186-title-scoreboard.md`; reference compile clean on the changed files only. In the editor:
+1. Play a Skim Race with 3 AI. At the end, four title cards show in finishing order (the winner's bigger), each flipping
+   in one after another; the ladder, the stats row are hidden; Main menu (Y) and Play again (A) sit lower (top 974).
+2. Your card shows "You", your reason line and your count ("First time" / "12th time: Rare"); AI cards show the AI tag
+   and no count.
+3. Play again: the cards clear, the buttons return to 784, the next end screen draws again.
+4. Play a 3v3 arena match (Brood Rush): six cards fit the row; the versus layout is hidden.
+5. A mode without titles (Voyage, Toybox freestyle): the ladder shows as before, buttons at 784.
+6. Phone (390x844 class): nine cards draw the small card; nothing overlaps the buttons.
 ## 🔴 B58: a bounced member stops advertising the dead party at once (2026-12-07, Yash, branch `claude/b58-bounce-publish-6cd7bf`, NOT COMPILED IN UNITY, NOT PLAYED)
 
 **What landed.** When the host drops (or our party session is gone server-side), the bounce publishes a party of one
