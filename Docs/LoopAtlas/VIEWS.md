@@ -178,14 +178,18 @@ HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its
 
 ### 5.3 Seeing the asset itself
 
-A model's card has a 3D viewer (drag to turn, wheel or pinch to zoom, double-click or Reset, Wireframe, Pause
-turning), and its circle shows a still. A material's card shows a preview (a lit sphere from the colours and texture
+Detail rises as you zoom in (Garrett, 2026-12-09: "once a single model is opened it should no longer be a low poly
+representation"). A model's circle shows a still; its card opens a WebGL viewer that shows the thinned mesh at once,
+then loads every triangle. The viewer draws the model with its materials (as imported, from the FBX's material remap,
+or as each prefab that shows it gives them) and any slot can try any material; Clay and Wireframe modes, drag to turn,
+wheel or pinch to zoom, double-click or Reset. A material's card shows a preview (a lit sphere from the colours and texture
 its own shader declares; a particle or additive material shows its texture as a sprite) and the texture beside it.
 Both come from `python3 Tools/Build/asset_previews.py build` (about a minute, writes the gitignored
 `previews-out/`): run it before `froglet_atlas build --html`, which bundles them beside the page as `previews.json`
 and `meshes.json` (the map artifact holds at most 512 files), each fetched the first time a preview or a viewer needs it. The preview is not the shader: fresnel, scrolling and dissolve show only in
-Unity. Models are read in their own file space (node transforms not applied); big meshes are thinned to ~6,000
-triangles for the viewer, and the card gives the real count.
+Unity. Models are read as a scene (`Tools/Build/fbx_scene.py`, node transforms applied); the full meshes ride in
+`full/<n>.json` bundles and the material catalogue in `modelmats.json`, both fetched only when a viewer opens. A
+browser without WebGL gets the thinned mesh. Textures ignore tiling and offset.
 
 ## 6. A view
 
