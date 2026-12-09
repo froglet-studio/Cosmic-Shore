@@ -45,4 +45,6 @@ Re-train one species: `pip install jax optax imageio scipy`, then
 - **Thin structures fail at 16^3.** haircap_moss and star_moss stalks are one voxel wide; beard_lichen scores high
   only because its strands vanish at this grid size and the twig alone is matched.
 - **Colour drift.** Several grown species shift toward purple; 400 iterations is too few to learn colour well.
-- Not seen in Unity; nothing under `Assets/` is touched.
+- **In Unity (2026-12-09) as growth-rule ports, not as these networks:** `Tools/Build/author_alpine_flora_assets.py`
+  turns each shape into a `PhyllotacticFlora` species with four element configs; they grow in the Untested Lifeforms
+  cell. Preview: `Tools/Build/alpine_flora_preview.py`.
