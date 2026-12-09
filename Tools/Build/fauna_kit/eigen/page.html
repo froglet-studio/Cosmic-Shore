@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eigenfauna</title>
-<meta name="claude:search" content="An interactive 3D explorer of eigenfauna: the principal body plans of a game's glowing wire sea creatures, found by PCA over their skeletons. Dial in new creatures, rebuild the shark, the brittlestar and seventy-nine others from a few numbers, and browse twenty-four new lawful creatures grown from the eigenfauna. Deep-sea night palette with glowing cyan wire bodies.">
+<meta name="claude:search" content="An interactive 3D explorer of eigenfauna: eigen body plans plus eigen-trunks and eigen-limbs that rebuild a game's shark and brittlestar surface for surface from a few dozen numbers, beside the real in-game meshes. Breed creatures, turn the dials, browse lawful newborns. Deep-sea night palette with glowing solid bodies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE a research plate from the deep: calm, exact, a little awed
-   IDEA a specimen tank in the HyperSea, with the eigenfauna as its dials
-   PICTURE the live creature in 3D, glowing wire round a crystal, swaying, turning slowly
-   COLOUR one night palette in both themes: abyss #060b14, wire cyan #5fe3ff, plus teal and violet for rings, coral for danger
+   IDEA a specimen tank in the HyperSea: the real creature and its eigen rebuild in one glass
+   PICTURE the live body in 3D, solid and lit, swimming, with the in-game mesh as a ghost round it
+   COLOUR one night palette in both themes: abyss #060b14, cyan #5fe3ff, teal and violet for rings, coral for the real mesh
    TYPE Literata display + Literata text
-   LAYOUT laptop: tank left two thirds, dials right; then the eight eigenfauna, the newborns, the numbers, what next. Phone: stacked */
-:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--te:#3ff0b4;--vi:#b48cff;--co:#ff6b7d;--neg:#ff6b7d;--pos:#5fe3ff}
+   LAYOUT laptop: tank left two thirds, controls right; then the numbers, the newborns, how it works. Phone: stacked */
+:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--te:#3ff0b4;--vi:#b48cff;--co:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
@@ -24,13 +24,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif
 h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
 h3{font-size:17px;margin:0 0 4px;font-weight:600}
-p,.lede{max-width:70ch}
+p,.lede{max-width:72ch}
 .lede{font-size:17px;margin:0}
-.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
-.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#10213a 0%,#060b14 70%);touch-action:none;cursor:grab}
+.top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#10213a 0%,#060b14 72%);touch-action:none;cursor:grab}
 .tank canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none}
+.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none;max-width:70%}
 .tag b{color:var(--ink);font-size:20px;display:block}
+.key{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none;text-align:right}
+.key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 12px;vertical-align:-1px}
 .panel{background:var(--deep);border:1px solid var(--line);padding:16px}
 .grp{margin:0 0 14px}.grp:last-child{margin:0}
 .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:0 0 4px}
@@ -38,185 +40,261 @@ p,.lede{max-width:70ch}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.btn,select{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:default}
 select{width:100%}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 input[type=range]{width:100%;height:30px;accent-color:var(--cy);margin:0}
-.dial{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.dial{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
 .dial output{text-align:right;font-variant-numeric:tabular-nums}
+.dhead{font-size:13px;color:var(--muted);margin:10px 0 2px;text-transform:uppercase;letter-spacing:.06em}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .read{font-size:15px;margin:8px 0 0}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
-.card{border:1px solid var(--line);background:var(--deep);padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.big{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);background:var(--deep);padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .card:hover{border-color:var(--muted)}
-.card canvas{width:100%;aspect-ratio:3/2;display:block}
+.card canvas{width:100%;aspect-ratio:1/1;display:block;background:#08101d}
 .card small{color:var(--muted);font-size:13px;display:block}
 .born{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
-.born .card canvas{aspect-ratio:1/1}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
+tr.hi td{color:var(--cy)}
 .small{font-size:14px;color:var(--muted)}
 .dirs article{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
 hr{border:0;border-top:1px solid var(--line);margin:0}
-@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.born{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.born{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Eigenfauna: the HyperSea's creatures from a few numbers</h1>
-<p class="lede">Every creature in Cosmic Shore's fauna kit, the shipped shark and brittlestar and seventy-nine grown ones, read as a skeleton: a trunk behind the crystal and rings of limbs round it. PCA over those skeletons gives the eigenfauna. With its symmetry, eight of them rebuild any creature's limbs to within 6.5% of its size, twelve to 4.2%, and every point between them is a new body the kit's own laws can judge.</p>
+<h1>Eigenfauna, surface and all</h1>
+<p class="lede" id="lede">The shark and the brittlestar as the game draws them, rebuilt from eigenfauna: an eigen body plan places the trunk and every ring of limbs, then eigen-trunks and eigen-limbs lay the surface along each bone, lattice, fins and arm segments included.</p>
 <div class="top">
-  <div><div class="tank" id="tank"><div class="tag" id="tag"></div></div><p class="small" id="cap" style="margin:8px 0 0">Drag to turn it. Glowing wire: the creature. Faint lines: the original it was rebuilt from.</p></div>
+  <div><div class="tank" id="tank"><div class="tag" id="tag"></div><div class="key" id="key"></div></div>
+  <p class="small" style="margin:8px 0 0">Drag to turn it. Solid: the eigen rebuild. Coral wire: the in-game mesh it was fitted to.</p></div>
   <div class="panel">
     <div class="grp"><div class="lab">Show</div><div class="seg" id="mode"></div></div>
-    <div class="grp" id="gFauna"><div class="lab"><label for="pick">Creature from the kit</label></div><select id="pick"></select>
-      <div class="lab" style="margin-top:10px"><label for="kK">Eigenfauna kept</label><output id="kKo"></output></div><input type="range" id="kK" min="0" max="20" value="12"></div>
+    <div class="grp" id="gPick"><div class="lab"><label for="pick">Creature</label></div><select id="pick"></select></div>
+    <div class="grp" id="gK"><div class="lab"><label for="kK">Eigen numbers per part</label><output id="kKo"></output></div><input type="range" id="kK" min="0" max="24" value="12"></div>
+    <div class="grp" id="gReal"><div class="lab">Draw</div><div class="seg" id="real"></div></div>
+    <div class="grp" id="gBreed">
+      <div class="lab"><label for="pa">First parent</label></div><select id="pa"></select>
+      <div class="lab" style="margin-top:8px"><label for="pb">Second parent</label></div><select id="pb"></select>
+      <div class="lab" style="margin-top:8px"><label for="bt">Blend</label><output id="bto"></output></div><input type="range" id="bt" min="0" max="100" value="50">
+      <div class="row" style="margin-top:8px"><button class="btn" id="mut">Nudge it</button><button class="btn" id="unmut">Clear the nudge</button></div>
+    </div>
     <div class="grp" id="gDials"></div>
-    <div class="grp"><div class="lab">Repeats round its axis</div><div class="seg" id="sym"></div></div>
-    <div class="grp row"><button class="btn" id="rnd">Draw a new one</button><button class="btn" id="zero">The average creature</button></div>
-    <p class="read" id="rd"></p>
+    <div id="readout"><div class="big" id="rdBig"></div><p class="read" id="rd"></p></div>
   </div>
 </div>
 </div></header>
 <hr>
-<section class="band"><div class="wrap">
-<h2>The eight eigenfauna</h2>
-<p class="lede">Each is a direction of change around the average creature, seen from the side with the crystal on the right and the body trailing left. Coral is two standard deviations one way, cyan the other. PCA only gives the shapes; the names are ours, and loose after the fourth. Click one to swing it in the tank.</p>
-<div class="modes" id="modes"></div>
-</div></section>
-<hr>
-<section class="band"><div class="wrap">
-<h2>Twenty-four newborns</h2>
-<p class="lede">Drawn at random from the eigenfauna, decoded to specs and kept only if they pass every celestial law, stay under the 5,072-vertex mesh bar and stand at least 0.41 in outline from every grown creature and every newborn before them, the bar the kit sets for a new species. <span id="bornStat"></span> Click one to put it in the tank.</p>
-<div class="born" id="born"></div>
-</div></section>
-<hr>
 <section class="band"><div class="wrap two">
 <div>
-<h2>How well a few numbers rebuild</h2>
-<table id="tab"></table>
-<p class="small">Limb points of all 81 creatures, root mean square, as a share of each creature's size. The vector has 84 numbers: size, trunk length, lead and girth, then four ring slots of present, copies, six (radius, z) points, swirl, phase, girths, membrane and branching.</p>
+<h2>How many numbers it takes</h2>
+<p class="lede">Mean distance between the rebuilt surface and the in-game mesh, both ways, as a share of the creature's length. K numbers for the body plan, K for the trunk and K for each ring's limb.</p>
+<table id="tab" style="margin-top:14px"></table>
+<p class="small" id="tabNote"></p>
 </div>
 <div class="dirs">
-<h2>What this is and is not</h2>
-<p>Skeletons give correspondence that outlines could not: slot one is a creature's biggest ring of limbs whatever the creature. The shipped bodies were turned so their axis of most repetition runs along the travel axis, as the laws ask; the brittlestar's five arms now face forward round the crystal. Clawfish, quadfish, tadpole and worm are meshes with no measured limbs, so they are not in yet.</p>
-<article><h3>Next</h3><p>Ride the newborns in the Fauna Possession Lab; give each its four element forms; let a person name the ones that are creatures. Then breed instead of draw: pick two you like and walk the line between their codes.</p></article>
-<article><h3>Honest limits</h3><p>Outlines were checked against grown creatures, not vessels: the hull models were not loaded here. Ring slots are sorted by size, so two rings of nearly equal size can swap between creatures and blur a mode.</p></article>
+<h2>How it is built</h2>
+<p><b>Skeleton first.</b> A body plan holds the body's size, how far the trunk runs, and four rings of limbs. A ring is one limb path (eight points in 3D, turned so its farthest point lies on one side), how many copies sit round the travel axis or whether they are a mirrored pair, and the angle of the first copy. The shark's pectoral fins are a mirrored pair; the brittlestar's arms are five turned copies.</p>
+<p><b>Then the surface, laid along each bone.</b> The trunk carries a field in a box round the travel axis, 72 by 36 by 36 samples. Each limb carries a field in a box that follows its own centreline and turns with it, 40 by 20 by 20. A field holds the distance to the real mesh; the surface is where it crosses a level, set so each part keeps the bulk it had. Because a limb's field rides its bone, a fin means the same thing on any body and in any pose.</p>
+<p><b>Then PCA, three times.</b> Over every creature's plan, over every trunk field, and over every ring of every creature (250 limbs) for the eigen-limbs. The shipped shark and brittlestar count as eight grown creatures each, so the first eigenfauna span the fauna in the game rather than the 79 grown bodies alone.</p>
+<article><h3>Honest limits</h3><p id="limits"></p></article>
 </div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>Twenty-four newborns, bred</h2>
+<p class="lede">Two parents from one family (each other's nearest body plans) with their codes blended and nudged: plan, trunk and every limb. Each newborn's plan decodes to a spec that passes every celestial law, stays under the 5,072-vertex bar and stands at least 0.41 in outline from every grown creature and every newborn before it. It is drawn here on its lawful bones with its eigen surface. <span id="bornStat"></span></p>
+<div class="born" id="born"></div>
 </div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /*DATA*/
 {
-const D = EF, $ = (id) => document.getElementById(id), KEYS = D.keys, PTS = 6, SL = 4, NSL = (KEYS.length - 4) / SL;
-const NAMES = ['Swept back or flung out', 'Third ring trailing or gone', 'Wide and short or long', 'Second ring leads or trails', 'First ring forward or back', 'Narrow or splayed second ring', 'Mode 7', 'Mode 8'];
-const KD = 8;
-const COL = { core: 0x5fe3ff, r0: 0x3ff0b4, r1: 0x5fe3ff, r2: 0xb48cff, r3: 0x8fb6ff, web: 0x3ff0b4, danger: 0xff6b7d, health: 0xe6eef7 };
+const D = EF, $ = (id) => document.getElementById(id);
+const G = D.grid, GT = G.GT, GL = G.GL, M = G.M, ISO = G.iso, SL = D.slots, PTS = D.pts, DIM = D.dim, SK = D.slot_keys, NSL = SK.length;
+const KMAX = D.trunk.sd.length;
+const clip = (x, a, b) => Math.max(a, Math.min(b, x));
+const bytes = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 
-/* ---------- decode a body-plan vector to a skeleton (the geometry of eigenfauna.py decode_spec, without prisms) */
-function vecOf(w) { const x = D.mean.slice(); for (let k = 0; k < w.length; k++) if (w[k]) for (let i = 0; i < x.length; i++) x[i] += D.scale[i] * w[k] * D.modes[k][i]; return x; }
-const clip = (v, a, b) => Math.max(a, Math.min(b, v));
-const polar = (r, a, z) => [r * Math.cos(a), r * Math.sin(a), z];
-function skeleton(x, Nf) {
-  const L = clip(Math.exp(x[0]), 18, 90), trunk = clip(x[1], 0.3, 1) * L, cg = clip(x[3], 0.6, 1.8), limbs = [], webs = [];
-  const slots = [];
+/* ---------- the eigen parts, unpacked */
+function unpack(P, n) {
+  const m8 = bytes(P.mean), mean = new Float32Array(n); for (let i = 0; i < n; i++) mean[i] = m8[i] * G.clamp / 255;
+  return { mean, modes: new Int8Array(bytes(P.modes).buffer), scale: P.scale, sd: P.sd, var: P.var, n };
+}
+const NT = GT[0] * GT[1] * GT[2], NL = GL[0] * GL[1] * GL[2];
+const TR = unpack(D.trunk, NT), LB = unpack(D.limb, NL);
+function field(P, code, K) {
+  const F = P.mean.slice(), n = P.n;
+  for (let k = 0; k < Math.min(K, code.length, P.sd.length); k++) { const c = code[k] * P.scale; if (!c) continue; const o = k * n, m = P.modes; for (let i = 0; i < n; i++) F[i] += c * m[o + i]; }
+  return F;
+}
+function planY(code, K) {
+  const P = D.plan, y = P.mean.slice();
+  for (let k = 0; k < Math.min(K, code.length); k++) { const c = code[k]; if (!c) continue; const m = P.modes[k]; for (let i = 0; i < y.length; i++) y[i] += c * m[i]; }
+  return y.map((v, i) => v * P.scale[i]);
+}
+
+/* ---------- geometry: the same arithmetic as surface.py */
+const rotz = (P, a) => { const c = Math.cos(a), s = Math.sin(a); return P.map(([x, y, z]) => [c * x - s * y, s * x + c * y, z]); };
+const mirx = (P) => P.map(([x, y, z]) => [-x, y, z]);
+function resample(P, n) {
+  const s = [0]; for (let i = 1; i < P.length; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2]));
+  const out = [], L = s[s.length - 1];
+  for (let j = 0; j < n; j++) {
+    const t = L * j / (n - 1); let i = 0; while (i < P.length - 2 && s[i + 1] < t) i++;
+    const f = s[i + 1] > s[i] ? clip((t - s[i]) / (s[i + 1] - s[i]), 0, 1) : 0;
+    out.push([0, 1, 2].map((c) => P[i][c] + f * (P[i + 1][c] - P[i][c])));
+  }
+  return out;
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const nrm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1e-9; return [a[0] / l, a[1] / l, a[2] / l]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function centreline(P) {
+  let Q = resample(P, M);
+  for (let r = 0; r < 2; r++) { const O = Q.map((q) => q.slice()); for (let i = 1; i < M - 1; i++) for (let c = 0; c < 3; c++) Q[i][c] = (O[i - 1][c] + 2 * O[i][c] + O[i + 1][c]) / 4; }
+  const s = [0]; for (let i = 1; i < M; i++) s.push(s[i - 1] + Math.hypot(...sub(Q[i], Q[i - 1])));
+  const Ls = Math.max(s[M - 1], 1e-9); for (let i = 0; i < M; i++) s[i] /= Ls;
+  const T = Q.map((_, i) => nrm(i === 0 ? sub(Q[1], Q[0]) : i === M - 1 ? sub(Q[M - 1], Q[M - 2]) : sub(Q[i + 1], Q[i - 1])));
+  const d = nrm(sub(Q[M - 1], Q[0]));
+  let ref = [0, 0, 1];
+  if (Math.abs(d[2]) >= 0.85) { const m = Q[M >> 1], r = Math.hypot(m[0], m[1]); ref = r > 1e-6 ? [m[0] / r, m[1] / r, 0] : [1, 0, 0]; }
+  const N = T.map((t) => { let n = sub(ref, t.map((v) => v * dot(t, ref))); if (Math.hypot(...n) < 1e-4) { const alt = Math.abs(ref[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; n = sub(alt, t.map((v) => v * dot(t, alt))); } return nrm(n); });
+  const B = T.map((t, i) => cross(t, N[i]));
+  return { Q, s, N, B };
+}
+function fromLocal(sp, a, b, F, sign) {
+  const { Q, s, N, B } = F; let i = 0;
+  if (sp >= s[M - 1]) i = M - 2; else { while (i < M - 2 && s[i + 1] <= sp) i++; }
+  const f = (sp - s[i]) / Math.max(s[i + 1] - s[i], 1e-9), fc = clip(f, 0, 1);
+  const n = nrm([0, 1, 2].map((c) => N[i][c] * (1 - fc) + N[i + 1][c] * fc)), bb = nrm([0, 1, 2].map((c) => B[i][c] * (1 - fc) + B[i + 1][c] * fc));
+  return [0, 1, 2].map((c) => Q[i][c] + f * (Q[i + 1][c] - Q[i][c]) + a * n[c] + sign * b * bb[c]);
+}
+
+/* ---------- naive surface nets, in sample coordinates */
+const CORN = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+const EDGES = []; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) if (Math.abs(CORN[a][0] - CORN[b][0]) + Math.abs(CORN[a][1] - CORN[b][1]) + Math.abs(CORN[a][2] - CORN[b][2]) === 1) EDGES.push([a, b]);
+function isoFor(F, occ) {
+  if (!occ) return G.iso;
+  const S = Float32Array.from(F).sort(), q = Math.min(occ, 0.5) * (S.length - 1), i = Math.floor(q), f = q - i;
+  return clip(S[i] + f * ((S[i + 1] ?? S[i]) - S[i]), 0.15, 2.0);
+}
+function surfaceNet(F, sh, iso) {
+  const ISO = iso;
+  const [n0, n1, n2] = sh, at = (i, j, k) => F[(i * n1 + j) * n2 + k];
+  const vid = new Int32Array((n0 - 1) * (n1 - 1) * (n2 - 1)).fill(-1), V = [], cv = new Float32Array(8);
+  for (let i = 0; i < n0 - 1; i++) for (let j = 0; j < n1 - 1; j++) for (let k = 0; k < n2 - 1; k++) {
+    let m = 0; for (let c = 0; c < 8; c++) { cv[c] = at(i + CORN[c][0], j + CORN[c][1], k + CORN[c][2]); if (cv[c] < ISO) m |= 1 << c; }
+    if (m === 0 || m === 255) continue;
+    let x = 0, y = 0, z = 0, cnt = 0;
+    for (const [a, b] of EDGES) {
+      const fa = cv[a], fb = cv[b]; if ((fa < ISO) === (fb < ISO)) continue;
+      const t = (ISO - fa) / (fb - fa); x += CORN[a][0] + t * (CORN[b][0] - CORN[a][0]); y += CORN[a][1] + t * (CORN[b][1] - CORN[a][1]); z += CORN[a][2] + t * (CORN[b][2] - CORN[a][2]); cnt++;
+    }
+    vid[(i * (n1 - 1) + j) * (n2 - 1) + k] = V.length / 3; V.push(i + x / cnt, j + y / cnt, k + z / cnt);
+  }
+  const I = [], cell = (i, j, k) => vid[(i * (n1 - 1) + j) * (n2 - 1) + k];
+  const sh3 = [n0, n1, n2];
+  for (let ax = 0; ax < 3; ax++) {
+    const u = (ax + 1) % 3, w = (ax + 2) % 3;
+    for (let i = 0; i < n0; i++) for (let j = 0; j < n1; j++) for (let k = 0; k < n2; k++) {
+      const g = [i, j, k]; if (g[ax] >= sh3[ax] - 1 || g[u] < 1 || g[w] < 1 || g[u] > sh3[u] - 2 || g[w] > sh3[w] - 2) continue;
+      const h = g.slice(); h[ax]++;
+      const a0 = at(i, j, k) < ISO, a1 = at(h[0], h[1], h[2]) < ISO; if (a0 === a1) continue;
+      const c = (du, dw) => { const q = g.slice(); q[u] -= du; q[w] -= dw; return cell(q[0], q[1], q[2]); };
+      const q = [c(1, 1), c(0, 1), c(0, 0), c(1, 0)]; if (q.some((x) => x < 0)) continue;
+      if (a0) I.push(q[0], q[1], q[2], q[0], q[2], q[3]); else I.push(q[2], q[1], q[0], q[3], q[2], q[0]);
+    }
+  }
+  return { V, I };
+}
+
+/* ---------- a body: bones + fields -> world meshes */
+function slotOf(x, s) { const o = 4 + s * NSL, d = {}; SK.forEach((k, i) => (d[k] = x[o + i])); d.canon = []; for (let i = 0; i < PTS; i++) d.canon.push([d['x' + i], d['y' + i], d['z' + i]]); return d; }
+function planBones(y) {
+  const x = y.slice(0, DIM), e = y.slice(DIM), L = Math.exp(x[0]), slots = [];
   for (let s = 0; s < SL; s++) {
-    const o = 4 + s * NSL, d = {}; KEYS.slice(o, o + NSL).forEach((k, i) => (d[k.split('.')[1]] = x[o + i]));
-    d.prof = []; for (let i = 0; i < PTS; i++) d.prof.push([d['r' + i], d['z' + i]]);
-    if (d.present > 0.5 && d.count > 1.2) slots.push({ s, ...d });
+    const d = slotOf(x, s); if (d.present < 0.5 || d.count < 1.2) continue;
+    const n = Math.max(2, Math.round(d.count)), mir = d.mirror > 0.5 && n === 2, th = Math.atan2(d.ps, d.pc) / n, canon = d.canon.map((q) => q.map((v) => v * L));
+    const copies = mir ? (() => { const a = rotz(canon, th); return [{ P: a, sign: 1 }, { P: mirx(a), sign: -1 }]; })() : Array.from({ length: n }, (_, k) => ({ P: rotz(canon, th + 2 * Math.PI * k / n), sign: 1 }));
+    slots.push({ s, n, mir, copies, box: [e[4 + 2 * s], e[5 + 2 * s]] });
   }
-  if (!slots.length) return { limbs, webs, L, sym: 0 };
-  const N = clip(Nf || Math.round(slots[0].count), 2, 6), coreEnd = -0.62 * trunk, floorZ = -trunk + 3;
-  limbs.push({ n: 'Core', p: [[0, 0, -1.6], [0, 0, coreEnd * 0.35], [0, 0, coreEnd * 0.7], [0, 0, coreEnd]], g: [cg, cg * 0.35], c: COL.core });
-  const rings = [];
-  slots.forEach((d, si) => {
-    const n = clip(N * Math.max(1, Math.round(d.count / N)), N, 12), prof = d.prof.map(([r, z]) => { r = clip(r * L, 0, 0.9 * L); z = clip(Math.min(z * L, -1.6 - 0.12 * r), floorZ, 0); return [r, z]; });
-    const par = d.branch > 0.5 ? rings.find((r) => r.n === n) : null, g0 = clip(d.g_root, 0.15, 1.2), g1 = clip(d.g_tip, 0.05, g0 / 2.5);
-    const ph = (90 + clip(d.phase, 0, 1) * 360 / n) * Math.PI / 180, sw = clip(d.swirl, 0, Math.PI), names = [], col = COL['r' + si];
-    for (let k = 0; k < n; k++) {
-      const a = ph + 2 * Math.PI * k / n, p = prof.map(([r, z], i) => polar(r, a + sw * i / (PTS - 1), z));
-      if (par) { const q = par.limbs[k].p, t = 0.75 * (q.length - 1), i0 = Math.floor(t), f = t - i0, b = q[Math.min(q.length - 1, i0 + 1)]; p[0] = q[i0].map((v, j) => v + f * (b[j] - v)); }
-      else p[0] = polar(Math.min(1, prof[0][0]), a, clip(p[0][2], coreEnd, -1.6));
-      const lb = { n: 'R' + si + '_' + k, p, g: [g0, g1], c: col }; limbs.push(lb); names.push(lb);
-      if (d.membrane > 0.5 && !par) {
-        const e = [p[0]]; for (let i = 1; i < PTS; i++) e.push(polar(prof[i][0] * (1 - 0.25 * i / (PTS - 1)), a + sw * i / (PTS - 1) + 0.18 * (2 * Math.PI / n) * i / (PTS - 1), Math.max(floorZ, prof[i][1] - 0.12 * L * i / (PTS - 1))));
-        const eb = { n: lb.n + 'e', p: e, g: [g0 * 0.6, g1], c: col }; limbs.push(eb); webs.push([lb, eb]);
-      }
-    }
-    rings.push({ n, limbs: names });
-  });
-  limbs.push({ n: 'Tail', p: [[0, 0, coreEnd], [0, 0, (coreEnd - trunk) / 2], [0, 0, -trunk]], g: [0.3, 0.08], c: COL.core });
-  return { limbs, webs, L, sym: N, prisms: [{ at: [0, 0, -trunk - 3], size: [0.5, 0.5, 6], axis: [0, 0, 1], kind: 'danger' }] };
+  return { L, tbox: e.slice(0, 4), slots };
 }
-function fromData(b) { // a creature as exported (original corpus limbs or a lawful newborn)
-  const byN = {}, limbs = b.limbs.map((l) => (byN[l.n] = { n: l.n, p: l.p, g: Array.isArray(l.g) ? l.g : [l.g, l.g * 0.4], c: COL.r0 }));
-  limbs.forEach((l) => { if (l.p.every((q) => Math.hypot(q[0], q[1]) < 0.5)) l.c = COL.core; });
-  return { limbs, webs: (b.webs || []).map(([a, c]) => [byN[a], byN[c]]).filter((w) => w[0] && w[1]), prisms: b.prisms || [], sym: b.sym };
+const PART_COL = [new THREE.Color(0x5fe3ff), new THREE.Color(0x3ff0b4), new THREE.Color(0xb48cff), new THREE.Color(0x8fb6ff), new THREE.Color(0x7ff0e0)];
+function buildBody(bones, tcode, lcodes, K, tocc, locc) {
+  const L = bones.L, pos = [], idx = [], col = [];
+  const add = (V, I, map, c) => { const o = pos.length / 3; for (let i = 0; i < V.length; i += 3) { const p = map(V[i], V[i + 1], V[i + 2]); pos.push(p[0], p[1], p[2]); col.push(c.r, c.g, c.b); } for (const t of I) idx.push(o + t); };
+  if (tcode) {
+    const TF = field(TR, tcode, K), [zf, zb, rx, ry] = bones.tbox.map((v) => v * L), net = surfaceNet(TF, GT, isoFor(TF, tocc));
+    add(net.V, net.I, (i, j, k) => [-rx + 2 * rx * j / (GT[1] - 1), -ry + 2 * ry * k / (GT[2] - 1), zf - (zf - zb) * i / (GT[0] - 1)], PART_COL[0]);
+  }
+  bones.slots.forEach((sl) => {
+    const code = lcodes[sl.s]; if (!code) return;
+    const LF = field(LB, code, K), net = surfaceNet(LF, GL, isoFor(LF, locc && locc[sl.s])), ra = Math.max(sl.box[0], 1e-3) * L, rb = Math.max(sl.box[1], 1e-3) * L;
+    const loc = []; for (let i = 0; i < net.V.length; i += 3) loc.push([G.S0 + (G.S1 - G.S0) * net.V[i] / (GL[0] - 1), -ra + 2 * ra * net.V[i + 1] / (GL[1] - 1), -rb + 2 * rb * net.V[i + 2] / (GL[2] - 1)]);
+    sl.copies.forEach((cp) => { const F = centreline(cp.P); let n = 0; add(net.V, net.I, () => { const q = loc[n++]; return fromLocal(q[0], q[1], q[2], F, cp.sign); }, PART_COL[1 + (sl.s % 4)]); });
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere();
+  return g;
+}
+const REAL = {};
+function realGeom(name) {
+  if (REAL[name] !== undefined) return REAL[name];
+  const r = D.real[name]; if (!r) return (REAL[name] = null);
+  const v16 = new Int16Array(bytes(r.v).buffer), t16 = new Uint16Array(bytes(r.t).buffer), pos = new Float32Array(v16.length);
+  for (let i = 0; i < v16.length; i++) pos[i] = v16[i] / 100;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(Array.from(t16)); g.computeVertexNormals(); g.computeBoundingSphere();
+  return (REAL[name] = g);
 }
 
-/* ---------- three.js tank */
+/* ---------- the tank */
 const tank = $('tank'), R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); tank.appendChild(R.domElement);
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 4 / 3, 1, 2000), root = new THREE.Group(), ghost = new THREE.Group();
-scene.add(root); scene.add(ghost); scene.fog = new THREE.FogExp2(0x060b14, 0.004);
-const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.78), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.9 }));
-const glow = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 12), new THREE.MeshBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }));
-let view = { yaw: -0.9, pitch: 0.35, dist: 120, drag: null, spin: true, swingK: -1, swingT: 0 };
-function curvePts(p, n) { const c = new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q))); return { c, pts: c.getSpacedPoints(n) }; }
-const SEG = 28, SIDES = 6;
-let live = [];
-function tube(l) {
-  const { c, pts } = curvePts(l.p, SEG), fr = c.computeFrenetFrames(SEG, false), pos = new Float32Array((SEG + 1) * SIDES * 3), base = [], idx = [];
-  for (let i = 0; i <= SEG; i++) {
-    const u = i / SEG, r = 0.45 * (l.g[0] + (l.g[1] - l.g[0]) * u);
-    for (let j = 0; j < SIDES; j++) {
-      const a = 2 * Math.PI * j / SIDES, n = fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a)));
-      const v = pts[i].clone().add(n.multiplyScalar(r)); base.push(v.x, v.y, v.z, u);
-      if (i < SEG) { const A = i * SIDES + j, B = i * SIDES + (j + 1) % SIDES; idx.push(A, B, A + SIDES, B, B + SIDES, A + SIDES); }
-    }
+R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); tank.appendChild(R.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 4 / 3, 0.5, 2000);
+scene.add(new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(30, 50, 40); scene.add(key);
+const rim = new THREE.DirectionalLight(0xb48cff, 0.7); rim.position.set(-40, -10, -50); scene.add(rim);
+const U = { t: { value: 0 }, amp: { value: 0 }, len: { value: 40 } };
+function sway(mat) {
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, { uT: U.t, uAmp: U.amp, uLen: U.len });
+    sh.vertexShader = 'uniform float uT; uniform float uAmp; uniform float uLen;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n float back = clamp(-position.z / uLen + 0.15, 0.0, 1.4); float out_ = length(position.xy) / uLen;\n transformed.x += uAmp * uLen * (back * back * sin(uT * 2.1 - position.z / uLen * 5.0) + 0.5 * out_ * out_ * sin(uT * 1.7 + out_ * 4.0));');
+  };
+  return mat;
+}
+const solid = sway(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.12, side: THREE.DoubleSide, emissive: 0x0a2a3a, emissiveIntensity: 0.6 }));
+const realSolid = sway(new THREE.MeshStandardMaterial({ color: 0xffb3a6, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide, emissive: 0x2a0d0a }));
+const realWire = sway(new THREE.MeshBasicMaterial({ color: 0xff8a7a, wireframe: true, transparent: true, opacity: 0.28, depthWrite: false }));
+const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.4), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x5fe3ff, emissiveIntensity: 0.9, roughness: 0.2 }));
+const root = new THREE.Group(); scene.add(root);
+const view = { yaw: 0.9, pitch: 0.35, dist: 120, cz: -15, drag: null, spin: true };
+let meshes = [];
+function show(geom, real, realMode) {
+  meshes.forEach((m) => root.remove(m)); meshes.forEach((m) => { if (m.userData.own) m.geometry.dispose(); }); meshes = [];
+  const put = (g, mat, own) => { const m = new THREE.Mesh(g, mat); m.userData.own = own; root.add(m); meshes.push(m); };
+  if (geom && realMode !== 'real') put(geom, solid, true);
+  if (real && realMode === 'real') put(real, realSolid, false);
+  if (real && realMode === 'both') put(real, realWire, false);
+  root.add(crystal);
+  const gs = (geom && realMode !== 'real') ? geom : real; let ext = 12, cz = -12;
+  if (gs) { const bs = gs.boundingSphere; ext = Math.max(10, bs.radius); cz = bs.center.z; }
+  view.dist = ext * 3.3; view.cz = cz; U.len.value = Math.max(15, ext);
+  if (gs && subject !== lastSubject) {           // a body flat across the travel axis (a star) is met face on
+    lastSubject = subject; gs.computeBoundingBox(); const b = gs.boundingBox, zs = b.max.z - b.min.z, xy = Math.max(b.max.x - b.min.x, b.max.y - b.min.y);
+    if (zs < 0.5 * xy) { view.yaw = 0.45; view.pitch = 0.3; } else { view.yaw = 0.9; view.pitch = 0.35; }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: l.c, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
-  const lg = new THREE.BufferGeometry().setFromPoints(pts), line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending }));
-  const r0 = Math.hypot(l.p[0][0], l.p[0][1]), dir = r0 > 0.5 ? [l.p[l.p.length - 1][0], l.p[l.p.length - 1][1]] : [1, 0], dl = Math.hypot(...dir) || 1;
-  return { mesh: m, line, base, pts: pts.map((v) => [v.x, v.y, v.z]), dir: [dir[0] / dl, dir[1] / dl], ph: Math.random() * 6, amp: r0 > 0.5 ? 1.6 : 0.8 };
 }
-function web(a, b) {
-  const A = curvePts(a.p, SEG).pts, B = curvePts(b.p, SEG).pts, pos = [], idx = [];
-  for (let i = 0; i <= SEG; i++) { pos.push(A[i].x, A[i].y, A[i].z, B[i].x, B[i].y, B[i].z); if (i < SEG) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-  return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: COL.web, transparent: true, opacity: 0.13, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-}
-function prism(p) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]), new THREE.MeshBasicMaterial({ color: p.kind === 'danger' ? COL.danger : COL.health, wireframe: true, transparent: true, opacity: 0.9 }));
-  m.position.set(...p.at); const ax = new THREE.Vector3(...p.axis).normalize(); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax); return m;
-}
-function clear(g) { while (g.children.length) { const c = g.children.pop(); c.geometry && c.geometry.dispose(); c.material && c.material.dispose(); } }
-function show(body, orig) {
-  clear(root); clear(ghost); live = [];
-  root.add(crystal); root.add(glow);
-  body.limbs.forEach((l) => { const t = tube(l); live.push(t); root.add(t.mesh); root.add(t.line); });
-  body.webs.forEach(([a, b]) => root.add(web(a, b)));
-  (body.prisms || []).forEach((p) => root.add(prism(p)));
-  if (orig) orig.limbs.forEach((l) => { const g = new THREE.BufferGeometry().setFromPoints(curvePts(l.p, 20).pts); ghost.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x93a3b8, transparent: true, opacity: 0.45 }))); });
-  let ext = 10; body.limbs.concat(orig ? orig.limbs : []).forEach((l) => l.p.forEach((q) => (ext = Math.max(ext, Math.hypot(q[0], q[1]), -q[2] * 0.7))));
-  view.dist = ext * 2.4; view.cz = -ext * 0.45;
-}
-function frame(t) {
-  for (const L of live) {
-    const pos = L.mesh.geometry.attributes.position.array, b = L.base;
-    for (let i = 0, j = 0; i < b.length; i += 4, j += 3) {
-      const u = b[i + 3], s = L.amp * Math.pow(u, 1.3) * Math.sin(t * 1.6 + u * 4.4 + L.ph);
-      pos[j] = b[i] + L.dir[0] * s; pos[j + 1] = b[i + 1] + L.dir[1] * s; pos[j + 2] = b[i + 2];
-    }
-    L.mesh.geometry.attributes.position.needsUpdate = true;
-    const lp = L.line.geometry.attributes.position.array;
-    for (let i = 0; i < L.pts.length; i++) { const u = i / (L.pts.length - 1), s = L.amp * Math.pow(u, 1.3) * Math.sin(t * 1.6 + u * 4.4 + L.ph); lp[i * 3] = L.pts[i][0] + L.dir[0] * s; lp[i * 3 + 1] = L.pts[i][1] + L.dir[1] * s; }
-    L.line.geometry.attributes.position.needsUpdate = true;
-  }
-  crystal.rotation.y = t * 0.7; crystal.rotation.x = t * 0.3;
-}
+let subject = '', lastSubject = null;
 function resize() { const r = tank.getBoundingClientRect(); R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(tank);
 tank.addEventListener('pointerdown', (e) => { view.drag = [e.clientX, e.clientY, view.yaw, view.pitch]; view.spin = false; tank.setPointerCapture(e.pointerId); });
@@ -224,67 +302,121 @@ tank.addEventListener('pointermove', (e) => { if (!view.drag) return; view.yaw =
 tank.addEventListener('pointerup', () => (view.drag = null));
 
 /* ---------- state and controls */
-const st = { N: 0, mode: 'fauna', pick: D.corpus.findIndex((c) => c.name === 'Shark'), K: 12, w: new Array(KD).fill(0), born: 0 };
-const MODES = { fauna: 'Rebuild a creature', dials: 'Dial one in', born: 'A newborn' };
+const C = D.corpus, idxOf = (n) => C.findIndex((c) => c.name === n);
+const st = { mode: 'rebuild', pick: idxOf('Shark'), K: 12, real: 'both', pa: idxOf('Shark'), pb: idxOf('Brittlestar'), t: 0.5, nudge: null, born: 0,
+  dial: { plan: new Array(6).fill(0), trunk: new Array(4).fill(0), limb: new Array(4).fill(0) } };
+const MODES = { rebuild: 'Rebuild', breed: 'Breed two', dials: 'Turn the dials', born: 'A newborn' };
 $('mode').innerHTML = Object.entries(MODES).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
 $('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mode = b.dataset.k; render(); } });
-const order = D.corpus.map((c, i) => i).sort((a, b) => (D.corpus[b].shipped - D.corpus[a].shipped) || D.corpus[a].name.localeCompare(D.corpus[b].name));
-$('pick').innerHTML = order.map((i) => '<option value="' + i + '">' + D.corpus[i].name + (D.corpus[i].shipped ? ' (shipped)' : '') + '</option>').join('');
+const order = C.map((c, i) => i).sort((a, b) => (C[b].shipped - C[a].shipped) || C[a].name.localeCompare(C[b].name));
+const opts = order.map((i) => '<option value="' + i + '">' + C[i].name + (C[i].shipped ? ' (in the game)' : '') + '</option>').join('');
+['pick', 'pa', 'pb'].forEach((id) => { $(id).innerHTML = opts; });
 $('pick').addEventListener('change', (e) => { st.pick = +e.target.value; render(); });
+$('pa').addEventListener('change', (e) => { st.pa = +e.target.value; render(); });
+$('pb').addEventListener('change', (e) => { st.pb = +e.target.value; render(); });
 $('kK').addEventListener('input', (e) => { st.K = +e.target.value; render(); });
-$('gDials').innerHTML = '<div class="lab">Eigenfauna dials</div>' + NAMES.map((n, k) => '<div class="dial"><label for="d' + k + '">' + (k + 1) + '. ' + n.split(' or ')[0] + '</label><input type="range" id="d' + k + '" min="-250" max="250" value="0"><output id="o' + k + '"></output></div>').join('');
-for (let k = 0; k < KD; k++) $('d' + k).addEventListener('input', (e) => { st.w[k] = +e.target.value / 100 * D.sd[k]; st.mode = 'dials'; render(); });
-$('sym').innerHTML = ['auto', 2, 3, 4, 5, 6].map((n) => '<button type="button" data-k="' + n + '">' + (n === 'auto' ? 'From the dials' : n) + '</button>').join('');
-$('sym').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.N = b.dataset.k === 'auto' ? 0 : +b.dataset.k; st.mode = 'dials'; render(); });
+$('bt').addEventListener('input', (e) => { st.t = +e.target.value / 100; render(); });
+const REALS = { rebuild: 'Rebuild', both: 'Both', real: 'In-game mesh' };
+$('real').innerHTML = Object.entries(REALS).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
+$('real').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.disabled) { st.real = b.dataset.k; render(); } });
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-$('rnd').addEventListener('click', () => { st.w = st.w.map((_, k) => gauss() * D.sd[k]); st.mode = 'dials'; render(); });
-$('zero').addEventListener('click', () => { st.w = new Array(KD).fill(0); st.mode = 'dials'; render(); });
-function nearest(x) { let b = 0, bd = 1e9; D.corpus.forEach((c, i) => { let d = 0; for (let k = 0; k < KD; k++) d += ((c.code[k] - x[k]) / D.sd[k]) ** 2; if (d < bd) { bd = d; b = i; } }); return D.corpus[b].name; }
+$('mut').addEventListener('click', () => { st.nudge = Array.from({ length: 8 }, () => gauss() * 0.35); render(); });
+$('unmut').addEventListener('click', () => { st.nudge = null; render(); });
+const DG = [['plan', 'Body plan', 6, D.plan.var], ['trunk', 'Trunk', 4, TR.var], ['limb', 'Every limb', 4, LB.var]];
+$('gDials').innerHTML = '<div class="lab">Start from the creature above, then push its eigen numbers</div>' + DG.map(([g, label, n, v]) => '<div class="dhead">' + label + '</div>' + Array.from({ length: n }, (_, k) => '<div class="dial"><label for="d' + g + k + '">' + label.split(' ')[0] + ' ' + (k + 1) + ' <small class="small">' + (v[k] * 100).toFixed(0) + '%</small></label><input type="range" id="d' + g + k + '" min="-250" max="250" value="0"><output id="o' + g + k + '"></output></div>').join('')).join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="dzero">Back to the creature</button></div>';
+DG.forEach(([g, , n]) => { for (let k = 0; k < n; k++) $('d' + g + k).addEventListener('input', (e) => { st.dial[g][k] = +e.target.value / 100; render(); }); });
+$('dzero').addEventListener('click', () => { DG.forEach(([g, , n]) => (st.dial[g] = new Array(n).fill(0))); render(); });
+
+const mix = (a, b, t) => (a && b ? a.map((v, i) => (1 - t) * v + t * b[i]) : a || b);
+function bodyOf() {
+  if (st.mode === 'born') {
+    const b = D.born[st.born];
+    const bones = { L: b.L, tbox: b.tbox, slots: b.bones.map((r) => ({ s: r.slot, copies: r.copies.map((P) => ({ P, sign: 1 })), box: b.boxes[r.slot] })) };
+    return { bones, tcode: b.trunk, lcodes: b.limbs, tocc: b.tocc, locc: b.locc, K: KMAX, name: b.name, real: null };
+  }
+  if (st.mode === 'breed') {
+    const A = C[st.pa], B = C[st.pb], t = st.t, pc = mix(A.plan, B.plan, t).slice();
+    if (st.nudge) st.nudge.forEach((z, k) => (pc[k] += z * D.plan.sd[k]));
+    const lc = [], lo = [];
+    for (let s = 0; s < SL; s++) {
+      lc.push(mix(A.limbs[s], B.limbs[s], t) || A.limbs[0] || B.limbs[0]);
+      lo.push(A.limbs[s] && B.limbs[s] ? (1 - t) * A.locc[s] + t * B.locc[s] : A.locc[s] || B.locc[s] || A.locc[0] || B.locc[0]);
+    }
+    return { bones: planBones(planY(pc, pc.length)), tcode: mix(A.trunk, B.trunk, t), lcodes: lc, tocc: (1 - t) * A.tocc + t * B.tocc, locc: lo, K: KMAX, name: A.name + ' × ' + B.name, real: null };
+  }
+  const c = C[st.pick];
+  if (st.mode === 'dials') {
+    const pc = c.plan.slice(), tc = c.trunk.slice(), lc = c.limbs.map((l) => (l ? l.slice() : l));
+    st.dial.plan.forEach((z, k) => (pc[k] += z * D.plan.sd[k]));
+    st.dial.trunk.forEach((z, k) => (tc[k] += z * TR.sd[k]));
+    lc.forEach((l) => l && st.dial.limb.forEach((z, k) => (l[k] += z * LB.sd[k])));
+    return { bones: planBones(planY(pc, pc.length)), tcode: tc, lcodes: lc, tocc: c.tocc, locc: c.locc, K: KMAX, name: c.name + ', dialled', real: null };
+  }
+  return { bones: planBones(planY(c.plan, st.K)), tcode: c.trunk, lcodes: c.limbs, tocc: c.tocc, locc: c.locc, K: st.K, name: c.name, real: realGeom(c.name) };
+}
+let pending = 0;
 function render() {
   document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === st.mode));
-  $('gFauna').style.display = st.mode === 'fauna' ? '' : 'none';
-  document.querySelectorAll('#sym button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === 'auto' ? !st.N : +b.dataset.k === st.N)));
-  $('pick').value = st.pick; $('kK').value = st.K; $('kKo').textContent = st.K + ' of 20';
-  if (st.mode === 'fauna') st.w = D.corpus[st.pick].code.slice(0, KD);
-  for (let k = 0; k < KD; k++) { const z = st.w[k] / D.sd[k]; $('d' + k).value = Math.round(z * 100); $('o' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
-  let body, orig = null, name, note;
-  if (st.mode === 'fauna') {
-    const c = D.corpus[st.pick]; orig = fromData(c); body = skeleton(vecOf(c.code.slice(0, st.K)), c.n0);
-    name = c.name; note = 'Rebuilt from its symmetry and ' + st.K + ' eigenfauna numbers, over its true limbs. ' + (c.shipped ? 'Shipped body, turned so its axis of repetition is the travel axis.' : 'Grown body, symmetry ' + c.sym + '.');
+  $('gPick').style.display = st.mode === 'rebuild' || st.mode === 'dials' ? '' : 'none';
+  $('gK').style.display = st.mode === 'rebuild' ? '' : 'none';
+  $('gBreed').style.display = st.mode === 'breed' ? '' : 'none';
+  $('gDials').style.display = st.mode === 'dials' ? '' : 'none';
+  $('pick').value = st.pick; $('pa').value = st.pa; $('pb').value = st.pb; $('kK').value = st.K; $('bt').value = Math.round(st.t * 100);
+  $('kKo').textContent = st.K + ' of ' + KMAX; $('bto').textContent = Math.round((1 - st.t) * 100) + ' : ' + Math.round(st.t * 100);
+  DG.forEach(([g, , n]) => { for (let k = 0; k < n; k++) { const z = st.dial[g][k]; $('d' + g + k).value = Math.round(z * 100); $('o' + g + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); } });
+  const B = bodyOf(), hasReal = !!B.real;
+  $('gReal').style.display = st.mode === 'rebuild' ? '' : 'none';
+  document.querySelectorAll('#real button').forEach((b) => { b.disabled = !hasReal && b.dataset.k !== 'rebuild'; b.setAttribute('aria-pressed', String((hasReal ? st.real : 'rebuild') === b.dataset.k)); });
+  const my = ++pending;
+  requestAnimationFrame(() => {
+    if (my !== pending) return;
+    const g = buildBody(B.bones, B.tcode, B.lcodes, B.K, B.tocc, B.locc); subject = st.mode + ':' + B.name;
+    show(g, B.real, hasReal ? st.real : 'rebuild');
+  });
+  $('tag').innerHTML = '<b></b><span></span>'; $('tag').querySelector('b').textContent = B.name;
+  const rings = B.bones.slots.filter((s) => B.lcodes[s.s]).length;
+  $('tag').querySelector('span').textContent = B.bones.slots.filter((s) => B.lcodes[s.s]).map((s) => (s.mir ? 'a mirrored pair of limbs' : s.copies.length + ' limbs round the axis')).join(', ');
+  $('key').innerHTML = hasReal && st.real === 'both' ? '<i style="background:#5fe3ff"></i>eigen rebuild<i style="background:#ff8a7a"></i>in-game mesh' : '';
+  let big = '', note = '';
+  if (st.mode === 'rebuild') {
+    const c = C[st.pick], e = D.err.ship[c.name], nums = st.K * (2 + rings);
+    big = nums + ' numbers';
+    note = st.K + ' for the plan, ' + st.K + ' for the trunk and ' + st.K + ' for each of its ' + rings + ' limb ring' + (rings === 1 ? '' : 's') + (st.K === 0 ? ' (at 0 it is the average creature)' : '') + '. ';
+    if (e) note += 'Surface error ' + (e[st.K] == null ? 'not measured' : e[st.K].toFixed(1) + '% of its length') + '; the first eigenfauna page’s stick limbs were ' + D.err.stick[c.name].toFixed(1) + '% off.';
+    else note += 'A grown body: its mesh is braids of spindles, so the rebuild is their envelope.';
+  } else if (st.mode === 'breed') {
+    big = 'Blend ' + Math.round(st.t * 100) + '%'; note = 'Plan, trunk and limb codes walked between the two parents' + (st.nudge ? ', then nudged along the first eight plan eigenfauna' : '') + '. Not judged by the laws here; the newborns below were.';
   } else if (st.mode === 'dials') {
-    body = skeleton(vecOf(st.w), st.N); name = 'Dialled'; note = 'Symmetry ' + body.sym + ', ' + body.limbs.length + ' limbs. Nearest creature in the kit: ' + nearest(st.w) + '. Not yet judged by the laws: the newborns are.';
+    big = 'Dialled'; note = 'Each dial moves one eigen direction, in standard deviations of the corpus. The percentage is the share of the variety it holds.';
   } else {
-    const b = D.born[st.born]; body = fromData(b); name = b.name;
-    note = 'Lawful: passes every celestial law, ' + b.verts.toLocaleString() + ' mesh vertices, outline ' + b.dist.toFixed(2) + ' from its nearest body (' + b.near + '). Its skeleton is closest to the ' + b.plan + '.';
-    st.w = b.code.slice(0, KD);
-    for (let k = 0; k < KD; k++) { const z = st.w[k] / D.sd[k]; $('d' + k).value = Math.round(z * 100); $('o' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
+    const b = D.born[st.born]; big = b.name; note = 'Bred from the ' + b.parents[0] + ' and the ' + b.parents[1] + ' (' + Math.round(b.t * 100) + '% of the way), nudged. Lawful: every celestial law, ' + b.verts.toLocaleString() + ' mesh vertices, outline ' + b.dist.toFixed(2) + ' from the ' + b.near + '. Symmetry ' + b.sym + '.';
   }
-  view.swingK = -1;
-  show(body, orig);
-  $('tag').innerHTML = '<b></b><span></span>'; $('tag').querySelector('b').textContent = name; $('tag').querySelector('span').textContent = body.sym ? 'repeats ' + body.sym + ' times round its axis' : '';
-  $('rd').textContent = note;
+  $('rdBig').textContent = big; $('rd').textContent = note;
 }
 
-/* ---------- mode cards and newborn cards (side view: z across, radius up) */
-function side(cv, bodies, cols, scale) {
-  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
-  const g = cv.getContext('2d'); g.fillStyle = '#0b1424'; g.fillRect(0, 0, cv.width, cv.height);
-  let ext = 10; bodies.forEach((b) => b.limbs.forEach((l) => l.p.forEach((q) => (ext = Math.max(ext, Math.abs(q[0]), -q[2] * 0.55)))));
-  const s = Math.min(cv.width / (2.1 * ext), cv.height / (2.3 * ext)) * (scale || 1), ox = cv.width * 0.72, oy = cv.height / 2;
-  bodies.forEach((b, bi) => {
-    g.strokeStyle = cols[bi]; g.globalAlpha = 0.9;
-    b.limbs.forEach((l) => { const pts = curvePts(l.p, 16).pts; g.lineWidth = Math.max(1, l.g[0] * 1.6) * dpr; g.beginPath(); pts.forEach((v, i) => (i ? g.lineTo(ox + v.z * s, oy - v.x * s) : g.moveTo(ox + v.z * s, oy - v.x * s))); g.stroke(); });
-  });
-  g.globalAlpha = 1; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ox, oy, 2.5 * dpr, 0, 7); g.fill();
-}
-$('modes').innerHTML = NAMES.map((n, k) => '<button type="button" class="card" data-k="' + k + '"><canvas id="mc' + k + '"></canvas><h3>' + (k + 1) + '. ' + n + '</h3><small>' + (D.var[k] * 100).toFixed(1) + '% of the variety</small></button>').join('');
-$('modes').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'dials'; st.w = new Array(KD).fill(0); view.swingK = +b.dataset.k; view.swingT = 0; render(); view.swingK = +b.dataset.k; tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-function drawModes() { for (let k = 0; k < KD; k++) { const w = (s) => { const a = new Array(KD).fill(0); a[k] = s * D.sd[k]; return skeleton(vecOf(a)); }; side($('mc' + k), [w(-2), w(2)], ['#ff6b7d', '#5fe3ff']); } }
-$('born').innerHTML = D.born.map((b, i) => '<button type="button" class="card" data-i="' + i + '"><canvas id="bc' + i + '"></canvas><h3>' + b.name + '</h3><small>' + b.sym + '-fold, nearest ' + b.near + ' at ' + b.dist.toFixed(2) + '</small></button>').join('');
+/* ---------- table, newborns, limits */
+const E = D.err, ships = Object.keys(E.ship), rowsK = [0, 2, 4, 6, 8, 12, 16, 20, 24];
+$('tab').innerHTML = '<tr><th>K per part</th>' + ships.map((n) => '<th>' + n + '</th>').join('') + '<th>All 81, median</th></tr>' +
+  rowsK.map((k) => '<tr' + (k === 12 ? ' class="hi"' : '') + '><td>' + k + '</td>' + ships.map((n) => '<td>' + (E.ship[n][k] == null ? '–' : E.ship[n][k].toFixed(1) + '%') + '</td>').join('') + '<td>' + (E.median[k] != null ? E.median[k].toFixed(1) + '%' : '') + '</td></tr>').join('') +
+  '<tr><td>Every sample kept</td>' + ships.map((n) => '<td>' + E.full[n].toFixed(1) + '%</td>').join('') + '<td></td></tr>' +
+  '<tr><td>First page: stick limbs</td>' + ships.map((n) => '<td>' + E.stick[n].toFixed(1) + '%</td>').join('') + '<td></td></tr>';
+$('tabNote').textContent = '"Every sample kept" is the floor this representation can reach: the fields themselves, not their eigen codes. The shipped creatures weigh ' + E.shipped_weight + ' times a grown one in the fit; grown creatures sit near the median.';
+$('limits').textContent = 'The in-game shark and brittlestar are in the fit, so rebuilding them is recall, not prediction: a shark held out would come back as its nearest neighbours. Surfaces are distance fields at a fixed resolution, so the thinnest struts of the shark’s lattice come back a little thicker than they are. The copies of a ring share one limb field, so the shark’s two jaws (one ring) are read in the trunk. Newborn surfaces are drawn here; the game would build their specs as grown spindles until a mesh is baked from the fields. Clawfish, quadfish, tadpole and worm are meshes with no measured bones, so they are not in yet.';
+$('bornStat').textContent = 'It took ' + D.born_tries + ' pairings: ' + Object.entries(D.why_not).map(([k, v]) => v + ' turned away by the ' + (k === 'outline' ? 'outline bar' : k === 'mesh' ? 'mesh bar' : k)).join(', ') + '.';
+$('born').innerHTML = D.born.map((b, i) => '<button type="button" class="card" data-i="' + i + '"><canvas id="bc' + i + '" width="240" height="240"></canvas><h3>' + b.name + '</h3><small>' + b.parents[0] + ' × ' + b.parents[1] + '</small></button>').join('');
 $('born').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'born'; st.born = +b.dataset.i; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-function drawBorn() { D.born.forEach((b, i) => side($('bc' + i), [fromData(b)], ['#5fe3ff'], 1.15)); }
-$('bornStat').textContent = 'It took ' + D.born_tries + ' draws: ' + Object.entries(D.why_not).map(([k, v]) => v + ' turned away by the ' + (k === 'outline' ? 'outline bar' : k === 'mesh' ? 'mesh bar' : k)).join(', ') + '.';
-$('tab').innerHTML = '<tr><th>Eigenfauna kept</th><th>Limb points off</th><th>Variety held</th></tr>' + EF_ERR.map(([k, e]) => '<tr><td>' + k + '</td><td>' + e + '%</td><td>' + (k ? (D.var.slice(0, k).reduce((a, b) => a + b, 0) * 100).toFixed(0) + '%' : '0%') + '</td></tr>').join('');
+let thumbR = null;
+function thumbs(i) {
+  if (i >= D.born.length) { thumbR && thumbR.dispose(); return; }
+  if (!thumbR) { thumbR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); thumbR.setSize(240, 240, false); }
+  const b = D.born[i], bones = { L: b.L, tbox: b.tbox, slots: b.bones.map((r) => ({ s: r.slot, copies: r.copies.map((P) => ({ P, sign: 1 })), box: b.boxes[r.slot] })) };
+  const g = buildBody(bones, b.trunk, b.limbs, KMAX, b.tocc, b.locc), sc = new THREE.Scene(), m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.1, side: THREE.DoubleSide, emissive: 0x0a2a3a }));
+  sc.add(m, new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.8)); const l = new THREE.DirectionalLight(0xffffff, 0.9); l.position.set(30, 50, 40); sc.add(l);
+  const bs = g.boundingSphere, c = new THREE.PerspectiveCamera(34, 1, 0.5, 2000), d = bs.radius * 3.1;
+  c.position.set(bs.center.x + d * 0.62, bs.center.y + d * 0.42, bs.center.z + d * 0.66); c.lookAt(bs.center);
+  thumbR.render(sc, c); const cv = $('bc' + i).getContext('2d'); cv.fillStyle = '#08101d'; cv.fillRect(0, 0, 240, 240); cv.drawImage(thumbR.domElement, 0, 0);
+  g.dispose(); setTimeout(() => thumbs(i + 1), 30);
+}
 
 /* ---------- loop */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -292,18 +424,19 @@ let t0 = performance.now(), vis = true;
 new IntersectionObserver((es) => es.forEach((e) => (vis = e.isIntersecting))).observe(tank);
 function tick(now) {
   const t = (now - t0) / 1000;
-  if (view.swingK >= 0) { view.swingT += 0.016; const a = new Array(KD).fill(0); a[view.swingK] = 2.2 * D.sd[view.swingK] * Math.sin(view.swingT * 1.8); if (Math.floor(view.swingT * 20) !== Math.floor((view.swingT - 0.016) * 20)) show(skeleton(vecOf(a)), null); if (view.swingT > 7) view.swingK = -1; }
   if (vis) {
-    if (view.spin && !reduce.matches) view.yaw += 0.003;
-    const cz = view.cz || 0; cam.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist, cz + Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+    if (view.spin && !reduce.matches) view.yaw += 0.0025;
+    const cz = view.cz; cam.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist, cz + Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
     cam.lookAt(0, 0, cz);
-    frame(reduce.matches ? 0 : t); R.render(scene, cam);
+    U.t.value = t; U.amp.value = reduce.matches ? 0 : 0.035;
+    crystal.rotation.y = t * 0.7; crystal.rotation.x = t * 0.3;
+    R.render(scene, cam);
   }
   requestAnimationFrame(tick);
 }
-render(); drawModes(); drawBorn();
-new ResizeObserver(() => { drawModes(); drawBorn(); }).observe($('modes'));
+render();
 requestAnimationFrame(tick);
+setTimeout(() => thumbs(0), 400);
 }
 </script>
 </body>

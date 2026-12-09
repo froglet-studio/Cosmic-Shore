@@ -3,16 +3,20 @@
 
     python3 Tools/Build/fauna_kit/eigen/eigenfauna.py fit            # every spec -> a body-plan vector; PCA; report
     python3 Tools/Build/fauna_kit/eigen/eigenfauna.py spawn 24 [seed] # 24 new creatures from the eigenfauna, each checked
-    python3 Tools/Build/fauna_kit/eigen/eigenfauna.py export <json>  # what the eigenfauna page draws
+    python3 Tools/Build/fauna_kit/eigen/eigenfauna.py export <json>  # plan-only data (the page draws surface.py export)
 
 Skeleton first, as eigenfaces are pixels first: a creature is read as its limbs, not its outline, so a part means
 the same thing in every body. The vector has a trunk (how far the body runs behind the crystal, how thick) and four
 RING slots. A ring is one limb and the copies of it round the travel axis (the celestial law L6), or a mirrored pair
 on a shipped creature; slots are filled largest ring first. Each slot holds: present, how many copies, the limb's
-path as six (radius, z) points along its length (shares of the body's length), its swirl round the axis, its phase,
+path as eight 3D points along its length (shares of the body's length), turned so its farthest point lies on +x
+(so the copies share it), whether the copies are a mirrored pair, the phase of the first copy,
 its girth at root and tip, whether a membrane is woven on it, and whether it grows from another ring. PCA of those
 vectors over every grown and shipped spec gives the eigenfauna; any point in that space decodes to a spec, which the
 kit's own laws (celestial.check) then judge, so a new creature is only kept if it is lawful.
+
+The surface (what the game draws round those bones) is surface.py: eigen-trunks and eigen-limbs laid along each bone,
+and `surface.py export` writes what the page draws (eigenfauna.json; `node build.js` inlines it into index.html).
 """
 import glob
 import importlib.util
@@ -33,13 +37,13 @@ import celestial as C  # noqa: E402
 import organic  # noqa: E402
 import _kit as K  # noqa: E402
 
-SLOTS, PTS = 4, 6
-SLOT_KEYS = ["present", "count", *[f"{c}{i}" for i in range(PTS) for c in "rz"], "swirl", "phase", "g_root", "g_tip", "membrane", "branch"]
+SLOTS, PTS = 4, 8
+SLOT_KEYS = ["present", "count", "mirror", *[f"{c}{i}" for i in range(PTS) for c in "xyz"], "pc", "ps", "g_root", "g_tip", "membrane", "branch"]
 GLOBAL_KEYS = ["log_len", "trunk", "lead", "core_g"]
 KEYS = GLOBAL_KEYS + [f"s{s}.{k}" for s in range(SLOTS) for k in SLOT_KEYS]
 DIM = len(KEYS)
 # how much one unit of each key matters, against a point moving one body length (1.0)
-_W = {"log_len": 0.25, "trunk": 1.0, "lead": 1.0, "core_g": 0.04, "present": 0.3, "count": 0.06, "swirl": 0.06, "phase": 0.04,
+_W = {"log_len": 3.0, "trunk": 1.0, "lead": 1.0, "core_g": 0.04, "present": 0.3, "count": 0.3, "mirror": 0.3, "pc": 0.25, "ps": 0.25,
       "g_root": 0.05, "g_tip": 0.05, "membrane": 0.12, "branch": 0.12}
 WEIGHT = np.array([_W.get(k.split(".")[-1], 1.0) for k in KEYS])
 
@@ -96,8 +100,28 @@ def orient(limbs):
             else:
                 groups.append(p)
         return len(groups)
-    best = min(AXES, key=lambda a: (rings([[AXES[a](q) for q in x] for x in limbs]), a != "z"))
+    best = orient_axis(limbs, rings)
     return [[AXES[best](q) for q in x] for x in limbs]
+
+
+def orient_axis(limbs, rings=None):
+    """Which of AXES orient() turns a shipped body by (its meshes must be turned the same way)."""
+    if rings is None:
+        return orient_axis(limbs, lambda ls: _ring_count(ls))
+    return min(AXES, key=lambda a: (rings([[AXES[a](q) for q in x] for x in limbs]), a != "z"))
+
+
+def _ring_count(ls):
+    prof = [np.stack([np.hypot(R[:, 0], R[:, 1]), R[:, 2]], 1) for R in (resample(x) for x in ls)]
+    L = max(1.0, max(abs(c) for x in ls for q in x for c in q))
+    groups = []
+    for p in prof:
+        for g in groups:
+            if np.abs(g - p).max() < 0.08 * L:
+                break
+        else:
+            groups.append(p)
+    return len(groups)
 
 
 def resample(pts, n=PTS):
@@ -112,11 +136,43 @@ def resample(pts, n=PTS):
     return np.stack([np.interp(t, s, P[:, c]) for c in range(3)], 1)
 
 
-def encode(spec, shipped):
-    """A spec -> (vector, notes). Coordinates are shares of the body's length L, so size is one number (log_len)."""
+def rotz(P, a):
+    c, s = math.cos(a), math.sin(a)
+    return np.stack([c * P[:, 0] - s * P[:, 1], s * P[:, 0] + c * P[:, 1], P[:, 2]], 1)
+
+
+def mirx(P):
+    return P * np.array([-1.0, 1.0, 1.0])
+
+
+def ref_angle(P):
+    """The angle round the travel axis of a limb's farthest point: the copies of a ring are told apart by it."""
+    r = np.hypot(P[:, 0], P[:, 1])
+    i = int(np.argmax(r))
+    return math.atan2(P[i, 1], P[i, 0])
+
+
+def place(canon, n, mirror, theta0):
+    """A ring's copies in the creature's space: the canonical limb turned round the axis to theta0 and on by a step
+    per copy, or a mirrored pair (theta0 is then the angle of the copy on +x)."""
+    if mirror and n == 2:
+        a = rotz(canon, theta0)
+        return [a, mirx(a)]
+    step = 2 * math.pi / n
+    return [rotz(canon, theta0 + k * step) for k in range(n)]
+
+
+def theta0_of(d, n):
+    """The first copy's angle from a slot's (pc, ps) = (cos n.theta0, sin n.theta0)."""
+    return math.atan2(d["ps"], d["pc"]) / n
+
+
+def rings_of(spec, shipped):
+    """(L, lead, trunk, core_g, axial limbs, rings). A ring: its copies (in placement order), canonical path, phase,
+    mirror flag, girth, design, parent, membrane flag. Coordinates are shares of the body's length L."""
     limbs = limbs_of(spec, shipped)
     if not limbs:
-        return None, {"why": "no limbs measured (a skinned mesh only)"}
+        return None
     allp = np.array([q for L in limbs for q in L[2]], float)
     L = max(-allp[:, 2].min(), np.hypot(allp[:, 0], allp[:, 1]).max(), 1.0)   # the body's size: its reach back or out
     lead = max(allp[:, 2].max(), 0.0) / L
@@ -124,41 +180,65 @@ def encode(spec, shipped):
     for name, par, pts, g, des in limbs:
         R = resample(pts) / L
         r = np.hypot(R[:, 0], R[:, 1])
-        (axial if r.max() < 0.06 else off).append((name, par, R, g, des))
-    v = np.zeros(DIM)
-    trunk = -min([a[2][:, 2].min() for a in axial] + [0.0])
-    core_g = next((a[3][0] for a in axial if a[3]), 1.3)
-    v[:4] = [math.log(L), trunk, lead, core_g]
-    # group off-axis limbs into rings: copies share their (radius, z) path
+        (axial if r.max() < 0.06 else off).append({"name": name, "par": par, "R": R, "g": g, "des": des})
+    trunk = -min([a["R"][:, 2].min() for a in axial] + [0.0])
+    core_g = next((a["g"][0] for a in axial if a["g"]), 1.3)
     rings = []
-    for name, par, R, g, des in off:
+    for lb in off:                      # copies share their (radius, z) path
+        R = lb["R"]
         prof = np.stack([np.hypot(R[:, 0], R[:, 1]), R[:, 2]], 1)
-        far = np.hypot(R[:, 0], R[:, 1]) > 0.04          # the angle of a point on the axis means nothing
-        th = np.unwrap(np.arctan2(R[far, 1], R[far, 0])) if far.sum() >= 2 else np.zeros(2)
         for ring in rings:
             if np.abs(ring["prof"] - prof).max() < (0.1 if shipped else 0.02):
-                ring["names"].append(name)
-                ring["th0"].append(th[0])
+                ring["copies"].append(lb)
                 break
         else:
-            rings.append({"prof": prof, "names": [name], "th0": [th[0]], "swirl": abs(th[-1] - th[0]), "g": g or [0.6, 0.2],
-                          "par": par, "des": des})
-    names_axial = {a[0] for a in axial}
+            rings.append({"prof": prof, "copies": [lb], "g": lb["g"] or [0.6, 0.2], "par": lb["par"], "des": lb["des"]})
     membraned = {n for m in spec.get("membranes", []) for n in (m["a"], m["b"])}
-    ring_of = {n: i for i, ring in enumerate(rings) for n in ring["names"]}
+    names_axial = {a["name"] for a in axial}
+    ring_of = {c["name"]: i for i, ring in enumerate(rings) for c in ring["copies"]}
     for ring in rings:
-        arc = np.linalg.norm(np.diff(np.column_stack([ring["prof"], np.zeros(PTS)]), axis=0), axis=1).sum()
-        ring["size"] = len(ring["names"]) * (arc + 0.02)
+        cs, n = ring["copies"], len(ring["copies"])
+        ring["mirror"] = 0.0
+        if n == 2:
+            A, B = cs[0]["R"], cs[1]["R"]
+            if np.abs(mirx(A) - B).max() < 0.7 * np.abs(rotz(A, math.pi) - B).max():
+                ring["mirror"] = 1.0
+        if ring["mirror"]:
+            if cs[0]["R"][:, 0].mean() < cs[1]["R"][:, 0].mean():
+                cs.reverse()
+            th = ref_angle(cs[0]["R"])
+            ring["theta0"] = th
+            ring["canon"] = 0.5 * (rotz(cs[0]["R"], -th) + rotz(mirx(cs[1]["R"]), -th))
+        else:
+            step = 2 * math.pi / n
+            ths = [ref_angle(c["R"]) for c in cs]
+            ph0 = min(t % step for t in ths)
+            order = np.argsort([(t - ph0) % (2 * math.pi) for t in ths])
+            ring["copies"] = [cs[i] for i in order]
+            ring["theta0"] = ph0
+            ring["canon"] = np.mean([rotz(cs[i]["R"], -ths[i]) for i in order], 0)
+        arc = np.linalg.norm(np.diff(ring["canon"], axis=0), axis=1).sum()
+        ring["size"] = n * (arc + 0.02)
+        ring["membrane"] = 1.0 if any(c["name"] in membraned for c in ring["copies"]) else 0.0
+        ring["branch"] = 1.0 if (ring["par"] is not None and ring["par"] not in names_axial and ring["par"] in ring_of) else 0.0
     rings.sort(key=lambda r: -r["size"])
-    for s, ring in enumerate(rings[:SLOTS]):
-        n = len(ring["names"])
-        step = 2 * math.pi / n
-        phase = (min(t % step for t in ring["th0"]) / step) if n > 1 else 0.0
-        branch = 1.0 if (ring["par"] is not None and ring["par"] not in names_axial and ring["par"] in ring_of) else 0.0
-        vals = [1.0, n, *ring["prof"].reshape(-1), ring["swirl"], phase, ring["g"][0], ring["g"][1],
-                1.0 if any(nm in membraned for nm in ring["names"]) else 0.0, branch]
+    return {"L": L, "lead": lead, "trunk": trunk, "core_g": core_g, "axial": axial, "rings": rings}
+
+
+def encode(spec, shipped):
+    """A spec -> (vector, notes). Coordinates are shares of the body's length L, so size is one number (log_len)."""
+    b = rings_of(spec, shipped)
+    if b is None:
+        return None, {"why": "no limbs measured (a skinned mesh only)"}
+    v = np.zeros(DIM)
+    v[:4] = [math.log(b["L"]), b["trunk"], b["lead"], b["core_g"]]
+    for s, ring in enumerate(b["rings"][:SLOTS]):
+        n = len(ring["copies"])
+        vals = [1.0, n, ring["mirror"], *ring["canon"].reshape(-1), math.cos(n * ring["theta0"]),
+                math.sin(n * ring["theta0"]), ring["g"][0], ring["g"][1],
+                ring["membrane"], ring["branch"]]
         v[4 + s * len(SLOT_KEYS): 4 + (s + 1) * len(SLOT_KEYS)] = vals
-    return v, {"length": L, "rings": len(rings), "dropped": max(0, len(rings) - SLOTS)}
+    return v, {"length": b["L"], "rings": len(b["rings"]), "dropped": max(0, len(b["rings"]) - SLOTS)}
 
 
 # ---------------------------------------------------------------- PCA
@@ -186,7 +266,10 @@ class Eigen:
 def _slot(v, s):
     o = 4 + s * len(SLOT_KEYS)
     d = dict(zip(SLOT_KEYS, v[o: o + len(SLOT_KEYS)]))
-    d["prof"] = np.array([[d[f"r{i}"], d[f"z{i}"]] for i in range(PTS)])
+    d["slot"] = s
+    d["canon"] = np.array([[d[f"x{i}"], d[f"y{i}"], d[f"z{i}"]] for i in range(PTS)])
+    d["prof"] = np.stack([np.hypot(d["canon"][:, 0], d["canon"][:, 1]), d["canon"][:, 2]], 1)
+    d["ang"] = np.arctan2(d["canon"][:, 1], d["canon"][:, 0])
     return d
 
 
@@ -218,14 +301,13 @@ def decode_spec(v, name="Eigen", premise=None):
         g0 = float(np.clip(d["g_root"], 0.15, 1.2))
         g1 = float(np.clip(d["g_tip"], 0.05, g0 / 2.5))
         design = "rib" if d["membrane"] > 0.5 else ("whip" if g0 < 0.3 else "spar")
-        phase = 90.0 + float(np.clip(d["phase"], 0, 1)) * 360.0 / n
-        swirl = float(np.clip(d["swirl"], 0, math.pi))
+        phase = math.degrees(theta0_of(d, n))
+        ang = d["ang"] if d["prof"][:, 0].max() > 0.04 else np.zeros(PTS)
         names = []
         for k, a in enumerate(K.angles(n, phase=phase)):
             pts = []
             for i in range(PTS):
-                ang = a + swirl * i / (PTS - 1)
-                pts.append(K.polar(float(prof[i, 0]), ang, float(prof[i, 1])))
+                pts.append(K.polar(float(prof[i, 0]), a + float(ang[i]), float(prof[i, 1])))
             if parent_ring:
                 par = parent_ring["names"][k]
                 root = K.along(next(x for x in spindles if x["name"] == par), 0.75)[0]
@@ -248,8 +330,7 @@ def decode_spec(v, name="Eigen", premise=None):
                 arm = next(x for x in spindles if x["name"] == names[k])
                 pts = [arm["path"][0]]
                 for i in range(1, PTS):
-                    ang = a + swirl * i / (PTS - 1) + 0.18 * (2 * math.pi / n) * i / (PTS - 1)
-                    pts.append(K.polar(float(prof[i, 0]) * (1 - 0.25 * i / (PTS - 1)), ang, max(floor_z, float(prof[i, 1]) - 0.12 * L * i / (PTS - 1))))
+                    pts.append(K.polar(float(prof[i, 0]) * (1 - 0.25 * i / (PTS - 1)), a + float(ang[i]) + 0.18 * (2 * math.pi / n) * i / (PTS - 1), max(floor_z, float(prof[i, 1]) - 0.12 * L * i / (PTS - 1))))
                 nm = f"R{s}Edge{k}"
                 spindles.append(K.grown(nm, arm["parent"], pts, girth=(g0 * 0.6, g1), design="rib",
                                         sway={"dir": "radial", "amp": 2.0 + 2.0 * s, "waves": 0.7}))
@@ -359,7 +440,7 @@ def fit():
 
 def errors(E, X):
     """[(K, rms of limb points off, % of the body's size)]: how well K eigenfauna rebuild the corpus."""
-    geo = np.array([i for i, k in enumerate(KEYS) if k.split(".")[-1][0] in "rz" and k.split(".")[-1][1:].isdigit()])
+    geo = np.array([i for i, k in enumerate(KEYS) if k.split(".")[-1][0] in "xyz" and k.split(".")[-1][1:].isdigit()])
     return [(k, round(100 * float(np.mean([math.sqrt(np.mean((E.decode(E.code(x, k)) - x)[geo] ** 2)) for x in X])), 1))
             for k in (0, 3, 5, 8, 12, 20)]
 
@@ -372,7 +453,7 @@ def report():
     for k in range(6):
         top = np.argsort(-np.abs(E.modes[k]))[:5]
         print(f"  mode {k + 1}:", ", ".join(f"{KEYS[i]} {E.modes[k][i]:+.2f}" for i in top))
-    geo = np.array([KEYS.index(k) for k in KEYS if k.split(".")[-1][0] in "rz" and k.split(".")[-1][1:].isdigit()])
+    geo = np.array([KEYS.index(k) for k in KEYS if k.split(".")[-1][0] in "xyz" and k.split(".")[-1][1:].isdigit()])
     for K_ in (0, 3, 5, 8, 12, 20):
         err = [math.sqrt(np.mean((E.decode(E.code(x, K_)) - x)[geo] ** 2)) for x in X]
         print(f"  K={K_:2d}: limb points off by {100 * np.mean(err):.1f}% of the body's length (rms)")
@@ -418,7 +499,7 @@ def export(path):
     for m, x in zip(meta, X):
         shipped, spec = m["shipped"], m["spec"]
         limbs = limbs_of(spec, shipped)
-        corpus.append({"name": m["name"], "shipped": shipped, "sym": spec.get("symmetry", 0), "n0": int(round(x[5])),
+        corpus.append({"name": m["name"], "shipped": shipped, "sym": spec.get("symmetry", 0), "n0": int(round(x[5])), "mir": [int(round(x[6 + s * len(SLOT_KEYS)])) for s in range(SLOTS)],
                        "limbs": [{"p": [[round(c, 2) for c in q] for q in L[2]], "g": L[3] or [0.7, 0.25], "n": L[0]} for L in limbs],
                        "webs": [[m_["a"], m_["b"]] for m_ in spec.get("membranes", [])],
                        "code": [round(float(c), 4) for c in E.code(x)]})
