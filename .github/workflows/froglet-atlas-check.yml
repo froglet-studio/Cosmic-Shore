@@ -17,6 +17,8 @@ on:
       - "Tools/Build/asset_previews.py"
       - "Tools/Build/fbx_scene.py"
       - "Tools/Build/lore.py"
+      - "Tools/Build/fetch_ci.py"
+      - "Docs/QA/**"
       - "Docs/Lore/**"
       - ".github/workflows/froglet-atlas-check.yml"
   push:

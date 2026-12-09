@@ -38,6 +38,7 @@ REVERSE = {
     "questions": "questionOf", "questionOf": "questions", "home": "homeOf", "homeOf": "home",
     "branchOf": "branches", "branches": "branchOf", "tests": "testedBy", "testedBy": "tests",
     "sparkedFrom": "sparked", "sparked": "sparkedFrom",
+    "covers": "coveredBy", "coveredBy": "covers", "verdicts": "verdictOf", "verdictOf": "verdicts",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

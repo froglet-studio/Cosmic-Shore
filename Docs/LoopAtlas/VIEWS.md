@@ -67,6 +67,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
 | `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
 | `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
+| `qa:` `playtest:` `build:` `test:` `ci:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests` | tests view |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
@@ -223,6 +224,20 @@ loops' proposed changes and Proposed-only loops in `model.json`, and items. Grad
 `results` = the docs that write it up. A tested thing's card shows them under "Tested by" in every view; a card
 that sparked ideas shows "Ideas sparked here".
 
+### 5.6 Tests and the test queue
+
+**Test** on any card queues a test of that thing (a unit test, a playtest, a verification pass, a still or a clip):
+a `requests` row (step `idea`, area `qa`, `on` = the card), applied by the steward like any idea; Copy prompt starts
+it now. The Tests view draws the queue in `form: track` (a spiral from the centre, next up first): those requests,
+then the QA backlog (`Docs/QA/QA_BACKLOG.md`) block by block, each item's halo its status (grey never tested,
+yellow partial, red failed, violet blocked) and its last result from `Docs/QA/RESULTS`. Playtests sit on the build
+they ran on, each verdict linked to the item it settled. Every `*Tests.cs` under an Editor folder is a suite linked
+(`covers`) to the code whose types it names, grouped by game system; a suite that failed in the last QA run
+(`Docs/QA/DEV_TASKS.md`) is red, fixed-awaiting-retest yellow. The lens `test-coverage` is keyed by `f:`, so it
+colours every loop, vessel and folder by the suites covering its code: what is untested shows by colour. CI's last
+run per workflow on bleeding-edge comes from a committed snapshot (`python3 Tools/Build/fetch_ci.py`, gh api; the
+steward refreshes it) and is the halo on each `wf:` node in the Tools view and each `ci:` node here.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -310,4 +325,5 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
+| Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs | `tests.py` + `views-in/ci/` (`fetch_ci.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

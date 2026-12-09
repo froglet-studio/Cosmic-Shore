@@ -26,6 +26,23 @@ def doc_of(path):
     return d.strip()
 
 
+CI_STATUS = {"pass": "#5bd38a", "fail": "#e8452c", "running": "#f7c948", "skipped": "#9aa7b8", "cancelled": "#9aa7b8"}
+CI_WORD = {"pass": "passed", "fail": "failed", "running": "running", "skipped": "skipped", "cancelled": "cancelled",
+           "none": "no run on the branch"}
+
+
+def ci_facts(run: dict | None) -> list:
+    """The last run on bleeding-edge, from the committed snapshot (Tools/Build/fetch_ci.py)."""
+    if not run:
+        return []
+    out = [["Last run on bleeding-edge", CI_WORD.get(run.get("state"), run.get("state", ""))
+            + (f", {run['at'][:16].replace('T', ' ')} UTC" if run.get("at") else "")
+            + (f" at {run['sha']}" if run.get("sha") else "")]]
+    if run.get("url"):
+        out.append(["Run", run["url"]])
+    return out
+
+
 def build(ctx):
     v = fa.View("tools", "Tools", "tools", order=100, root_name="How we build",
                 blurb="Every Claude skill, build tool, CI workflow and artifact, and what each one touches.",
@@ -34,7 +51,9 @@ def build(ctx):
                                                                                          "color": "#f39a4f"},
                        "group": {"label": "Group"}},
                 rels={"uses": "Uses", "usedBy": "Used by", "docs": "Docs", "code": "Files"},
-                src=[".claude/skills/", "Tools/Build/", ".github/workflows/", "Docs/Artifacts/artifacts.json"],
+                status=CI_STATUS,
+                src=[".claude/skills/", "Tools/Build/", ".github/workflows/", "Docs/Artifacts/artifacts.json",
+                     "Docs/LoopAtlas/views-in/ci/runs.json"],
                 color="#a978f2")
     tool_ids = {}
     v.add("tools/build", "group", "Build tools", "tools", d="Python under Tools/Build/: generators, gates, readers.")
@@ -76,6 +95,7 @@ def build(ctx):
               tg=[p.parent.name])
         link_text(sid, text)
     v.add("tools/ci", "group", "CI workflows", "tools", d=".github/workflows/: what runs on every push and night.")
+    runs = {w["file"]: w for w in (ctx.json("Docs/LoopAtlas/views-in/ci/runs.json", {}) or {}).get("workflows", [])}
     for p in sorted(ctx.repo.joinpath(".github/workflows").glob("*.y*ml")):
         text = p.read_text(errors="replace")
         name = re.search(r"^name:\s*(.+)$", text, re.M)
@@ -83,8 +103,9 @@ def build(ctx):
         cron = re.findall(r"cron:\s*['\"]([^'\"]+)", text)
         wid = f"wf:{p.name}"
         v.add(wid, "wf", (name.group(1).strip().strip("'\"") if name else p.stem), "tools/ci", path=ctx.rel(p),
-              f=[["Runs on", ", ".join(dict.fromkeys(on)) or "—"], ["Schedule", ", ".join(cron) or "—"]],
-              m={"lines": text.count("\n")})
+              f=[["Runs on", ", ".join(dict.fromkeys(on)) or "—"], ["Schedule", ", ".join(cron) or "—"]]
+              + ci_facts(runs.get(p.name)), m={"lines": text.count("\n")},
+              st=(runs.get(p.name) or {}).get("state") if (runs.get(p.name) or {}).get("state") in CI_STATUS else None)
         link_text(wid, text)
     v.add("tools/artifacts", "group", "Artifacts", "tools", d="claude.ai pages the team works in.")
     seen = {}

@@ -18,7 +18,7 @@ actions:  # the card's action bar, in this order
   - {id: edit, label: Edit, does: "Open the workbench that edits this kind of thing (shown when one matches)."}
   - {id: propose, label: Propose, does: "Suggest a change to this thing; it lands on the Proposed layer."}
   - {id: spark, label: Spark, does: "Grow an idea from this thing: what is missing, a different take, an experiment. It shows as a branch in the Ideas view."}
-  - {id: test, label: Test, does: "Copy a prompt that has a Claude session check this thing (tests, gates, a clip)."}
+  - {id: test, label: Test, does: "Queue a test of this thing (a unit test, a playtest, a verification pass, a clip), or copy the prompt to start one now."}
   - {id: ask, label: Ask, does: "Copy a prompt that asks a Claude session about this thing, with its id and path."}
   - {id: measure, label: Measure, does: "Colour the map by one of this thing's measures."}
 
@@ -120,6 +120,25 @@ workbenches:
       who works there (`python3 Tools/Build/who_works_where.py query <paths>`). If it is an experiment, look for a sim,
       compute job or lab that already tests this (the atlas Ideas view > Experiments) before writing a new one. Say
       what you would build, how we would measure it, and what it would change on the map.
+  - id: test
+    name: Queue a test
+    action: test  # opened by the action bar's Test button
+    for: {ids: '.'}
+    does: "Ask for a test of this thing. It joins the Test queue (the Tests view); Copy prompt starts it in a Claude session now."
+    area: qa
+    fields:
+      - {id: kind, label: "What kind of test", choices: [A unit test (edit mode), A playtest in the editor, A verification pass, A still or a clip of it moving]}
+      - {id: check, label: "What should it prove"}
+      - {id: pass, label: "How we know it passed", long: true}
+    title: "Test {name}: {check}"
+    note: "{kind} for {name} ({id}): {check}. Passes when: {pass}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, {kind} for {name} ({id}{path}): prove {check}. It passes when: {pass}.
+      Find what already tests it first (the atlas Tests view, Assets/_Scripts/Tests/Editor/, the Tools/Build checks
+      that read it). A unit test goes under Assets/_Scripts/Tests/Editor/ and is compiled with
+      `bash Tools/Build/unity_refcompile/run.sh`; a playtest or a verification pass becomes a QA item through
+      /qa-backlog, with steps and pass/fail criteria for a tester; a still or a clip follows
+      Docs/claude/VIDEOS_AND_PREVIEWS.md. Say plainly which checks really ran and what only the Unity editor can judge.
   - id: asset-request
     name: Asset request
     for: {ids: '.'}

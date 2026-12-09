@@ -429,7 +429,7 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; }
+  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; }
   p.kids = out; return out;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
@@ -965,6 +965,29 @@ function layoutTree(out) {
   }
   return false;
 }
+// track: a queue or a sequence, in its order along a spiral that starts at the centre (next up) and winds outward.
+function layoutTrack(p, out) {
+  const n = out.length; if (n < 2 || n > 400) return false;
+  const LIM = 0.84, cy = 0.06;
+  for (let r = 0.22; r > 0.006; r *= 0.92) {
+    const pts = []; let th = 0;
+    const gap = 2.35 * r / (2 * Math.PI), r0 = n < 6 ? 0 : 1.1 * r;
+    for (let i = 0; i < n; i++) { const rad = r0 + gap * th; pts.push([rad * Math.cos(th - Math.PI / 2), cy + rad * Math.sin(th - Math.PI / 2)]); th += (2.25 * r) / Math.max(rad, 1.2 * r); }
+    if (pts.every(([x, y]) => Math.hypot(x, y) + r <= LIM && y - r > -0.72)) {
+      out.forEach((k, i) => { k.x = pts[i][0]; k.y = pts[i][1]; k.r = r * 0.95; });
+      p.trackPts = pts; return true;
+    }
+  }
+  return false;
+}
+function drawTrack(p, X, Y, R) {
+  const pts = p.trackPts; if (!pts || pts.length < 2) return;
+  g.save(); g.strokeStyle = 'rgba(232, 69, 44, 0.35)'; g.lineWidth = Math.min(4, Math.max(1, R * 0.006)); g.setLineDash([R * 0.01 + 2, R * 0.01 + 2]);
+  g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X + x * R, Y + y * R) : g.moveTo(X + x * R, Y + y * R)); g.stroke();
+  g.setLineDash([]); g.fillStyle = 'rgba(232, 69, 44, 0.8)'; g.font = '600 ' + Math.max(9, Math.min(13, R / 30)) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center';
+  if (R > 120) g.fillText('next', X + pts[0][0] * R, Y + (pts[0][1] - (p.kids[0] ? p.kids[0].r : 0.05) - 0.02) * R);
+  g.restore();
+}
 function drawTree(p, X, Y, R) {
   g.save(); g.strokeStyle = 'rgba(91, 211, 138, 0.55)'; g.lineCap = 'round';
   g.lineWidth = Math.min(7, Math.max(1.5, R * 0.018)); g.beginPath(); g.moveTo(X, Y + R * 0.9); g.lineTo(X, Y + R * (TREE_BASE - 0.18)); g.stroke();
@@ -1074,6 +1097,7 @@ function drawPlace(p, X, Y, R, depth) {
   }
   if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
+  if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
@@ -1417,7 +1441,8 @@ function wireActs(el, p, r) {
     if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
     if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
     if (a === 'spark') { const w = wbFor(p, r).find(x => x.action === 'spark'); if (w) { const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null; WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item})}; renderPanel(); } }
-    if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
+    if (a === 'test' && wbFor(p, r).find(x => x.action === 'test')) { WB.open = {p, w: Object.assign({}, wbFor(p, r).find(x => x.action === 'test'))}; renderPanel(); }
+    else if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
     if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
   });
