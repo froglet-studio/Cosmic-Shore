@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 188 Rewards - Rewards: welcome, training, first win, on a roll, title rewards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.h1{font-family:'Aldrich',sans-serif;font-size:36px;color:#E6E9FF;margin:0}
+.p{font-family:'Aldrich',sans-serif;font-size:17px;line-height:1.5;color:#C3C8EE;margin:0}
+.abs{position:absolute}
+.shot{position:absolute;border:1px solid #1E2560;background:#00010A;object-fit:contain;display:block}
+.cap{position:absolute;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD}
+.list{margin:0;padding-left:22px}
+.list li{font-family:'Aldrich',sans-serif;font-size:16px;line-height:1.5;color:#C3C8EE;margin-bottom:6px}
+.pr{color:#00D4FF;text-decoration:none;border-bottom:1px solid #00D4FF55}
+.rule{position:absolute;left:64px;right:64px;height:1px;background:#1E2560}
+.tile{position:absolute;width:560px;height:330px;border:1px solid #1E2560;background:#000318}
+.tile img{position:absolute;left:0;top:0;width:560px;height:250px;object-fit:cover;object-position:left top;display:block}
+.tile .t{position:absolute;left:16px;top:262px;font-family:'Aldrich',sans-serif;font-size:19px;color:#E6E9FF}
+.tile .s{position:absolute;left:16px;top:294px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;color:#747BAD}
+table.k{border-collapse:collapse;width:100%}
+table.k td,table.k th{font-family:'Aldrich',sans-serif;font-size:16px;color:#C3C8EE;text-align:left;padding:10px 14px;border-bottom:1px solid #1E2560;vertical-align:top}
+table.k th{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<span class="lab abs" style="left:64px;top:44px">Rev 188 · built · app shell</span>
+<h1 class="h1 abs" style="left:64px;top:68px">Rewards: every reward through the reward cards</h1>
+<p class="p abs" style="left:64px;top:122px"><a class="pr" href="https://github.com/froglet-studio/Cosmic-Shore/pull/2700" target="_blank" rel="noopener">PR #2700</a> &#183; branch claude/project-thread-1mhnys &#183; not merged &#183; not run in Unity · stacked on #2649</p>
+<div class="abs" style="left:64px;top:180px;width:1100px"><span class="lab">The six rewards, each with its own header</span><table class="k" style="margin-top:12px"><tr><th>Kicker</th><th>Header</th><th>When</th><th>Pays</th></tr><tr><td>Welcome reward</td><td>Welcome to Cosmic Shore</td><td>First time in the menu; on a new account, when the guided path ends</td><td>Once ever</td></tr><tr><td>FTUE reward</td><td>Training complete</td><td>The training quest finishes</td><td>Once ever</td></tr><tr><td>Milestone</td><td>First win</td><td>Your first arcade or arena win</td><td>Once ever</td></tr><tr><td>Session reward</td><td>On a roll</td><td>The 5th arcade or arena match in one session</td><td>Once a session</td></tr><tr><td>Title reward</td><td>New ladder step</td><td>A lifetime title reaches its next rarity</td><td>Once per step</td></tr><tr><td>Ten in a row</td><td>Unbroken</td><td>The same title ten matches running (5 omni crystals, paid by the server)</td><td>Once per title</td></tr></table></div>
+<div class="abs" style="left:1230px;top:180px;width:626px"><span class="lab">What you will see</span><ul class="list" style="margin-top:10px"><li>The reward cards you approved in Rev 173 (C Cards), unchanged: the same frame, reveals by rarity, stacked, granted on Continue.</li><li>Each generic reward opens in its own popup with its own header; nothing is merged under it.</li><li>Every card is a placeholder (omni crystals, a pilot, an artifact, a title) until you name the real rewards.</li></ul></div>
+<div class="abs" style="left:64px;top:690px;width:1100px"><span class="lab">How to see it</span><ul class="list" style="margin-top:10px"><li>No proof image: the look is the Rev 173 cards. In Play Mode: FrogletTools &gt; Interface &gt; Preview Generic Rewards opens each one.</li><li>It ships switched off (Live off in GenericRewards.asset), so nothing is earned until you turn it on.</li><li>The ledger is on the device for now; moving it to the backend goes through you.</li></ul></div>
+<div class="abs" style="left:1230px;top:690px;width:626px"><span class="lab">What differs from the board</span><ul class="list" style="margin-top:10px"><li>Welcome can&#x27;t open right after the boot poster on a new account: the guided path holds popups, so it opens when training ends.</li><li>The two title rewards are wired once #2655 and #2700 are both in.</li></ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

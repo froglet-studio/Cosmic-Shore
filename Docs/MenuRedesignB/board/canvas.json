@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "friends"
+    "page": "profile-cards"
   },
   "pages": [
     {
@@ -85,6 +85,22 @@
     {
       "id": "friends",
       "name": "Friends"
+    },
+    {
+      "id": "profile-cards",
+      "name": "Profile Cards"
+    },
+    {
+      "id": "match-intro",
+      "name": "Match Intro"
+    },
+    {
+      "id": "profile",
+      "name": "Profile"
+    },
+    {
+      "id": "home-profile-card",
+      "name": "Home Profile Card"
     }
   ],
   "boards": {
@@ -2997,6 +3013,799 @@
       "h": 900,
       "page": "friends",
       "title": "Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code"
+    },
+    "R173Omni.dc.html": {
+      "x": 0,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Omni - Omni crystals: four cards, each with its own reveal (after a game) - interactive",
+      "is_interactive": true
+    },
+    "R173Pilot.dc.html": {
+      "x": 2100,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Pilot - Pilots: four cards, each with its own reveal (after sign-in) - interactive",
+      "is_interactive": true
+    },
+    "R173Artifact.dc.html": {
+      "x": 4200,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 173 Artifact - Artifacts: four cards, each with its own reveal (after a quest) - interactive",
+      "is_interactive": true
+    },
+    "R173Notes.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 173 Notes - notes: the rarity ladder, the four reveals, what is a placeholder"
+    },
+    "R173Sheet.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 2160,
+      "page": "rewards",
+      "title": "Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities"
+    },
+    "R175A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 A - Dressing room: the card large on the left, five slots on the right, your titles below (recommended)"
+    },
+    "R175B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 B - Theme rail: the card in the middle, every theme on a rail below it, titles in a column"
+    },
+    "R175C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 C - Locker: every title as a plate grouped by family, locked ones say how to earn them, the card pinned right"
+    },
+    "R175D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 175 D - Front and back: the card as others see it and its back with your record, edited from a drawer"
+    },
+    "R175Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 175 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R176A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 A - Line-up: six banner cards stand side by side, team by team (recommended)"
+    },
+    "R176B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 B - Face-off: Jade on the left, Ruby on the right, the cards angled in to the middle"
+    },
+    "R176C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 C - One by one: each pilot's card takes the stage in turn, the rest wait on a rail"
+    },
+    "R176D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "match-intro",
+      "title": "Rev 176 D - Hangar row: the hulls on a floor, each pilot's nameplate under their hull, titles above"
+    },
+    "R176Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "match-intro",
+      "title": "Rev 176 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R177A.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 A - Podium with titles: Rev 171 A's stage, a title plate under every pilot (recommended)"
+    },
+    "R177B.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 B - Title reveal: every card turns over to show its title, the score beneath"
+    },
+    "R177C.dc.html": {
+      "x": 4200,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 C - Ranked rows: the MVP featured, a title plate on every row"
+    },
+    "R177D.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 1080,
+      "page": "scoreboards",
+      "title": "Rev 177 D - Awards: the titles called one by one like awards, the scores in a strip below"
+    },
+    "R177Notes.dc.html": {
+      "x": 0,
+      "y": 8660,
+      "w": 1920,
+      "h": 900,
+      "page": "scoreboards",
+      "title": "Rev 177 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R178A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 A - Banner: the card on the left, the record on the right, your last ten titles as a strip (recommended)"
+    },
+    "R178B.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 B - Trophy wall: the titles you have earned are the page"
+    },
+    "R178C.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 C - Dossier: the card and a column per vessel"
+    },
+    "R178D.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 D - Centre stage: the card in the middle, your numbers around it"
+    },
+    "R178Seen.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile",
+      "title": "Rev 178 Seen - Seen by others: each option's card in the Friends drawer and in your faction's list"
+    },
+    "R178Notes.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1920,
+      "h": 900,
+      "page": "profile",
+      "title": "Rev 178 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R179A.dc.html": {
+      "x": 0,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 A - Ten pips: the streak fills on the scoreboard, then the reward cards (recommended)"
+    },
+    "R179B.dc.html": {
+      "x": 2100,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 B - The plate ascends: the title's own plate turns Legendary, then the cards"
+    },
+    "R179C.dc.html": {
+      "x": 4200,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 C - Streak header: the reward cards with a streak header, the frame every reward uses"
+    },
+    "R179D.dc.html": {
+      "x": 0,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "rewards",
+      "title": "Rev 179 D - On the profile: the streak shown on your card, paid when you next open it"
+    },
+    "R179Notes.dc.html": {
+      "x": 0,
+      "y": 12280,
+      "w": 1920,
+      "h": 900,
+      "page": "rewards",
+      "title": "Rev 179 - notes: what each option changes, what is shared, what differs from the build"
+    },
+    "R180Compare.dc.html": {
+      "x": 0,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 - the choice itself, four ways, Strip her picked"
+    },
+    "R180A.dc.html": {
+      "x": 2100,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 A - The fork in the briefing: the built Voyage page, two buttons under the lore, crew and mood follow the pick (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R180B.dc.html": {
+      "x": 4200,
+      "y": 38180,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 B - Two offers: Karenth's contract and Jorin's whisper side by side - interactive",
+      "is_interactive": true
+    },
+    "R180C.dc.html": {
+      "x": 0,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 C - Ask the crew: a balance of pay against heart, eight pilots answer - interactive",
+      "is_interactive": true
+    },
+    "R180D.dc.html": {
+      "x": 2100,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 D - The wreck decides: LB and RB on either side of the wreck - interactive",
+      "is_interactive": true
+    },
+    "R180HudAMend.dc.html": {
+      "x": 4200,
+      "y": 39440,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudAMend - HUD A, Mend her: the wreck's hold keeps the tally in the world"
+    },
+    "R180HudAStrip.dc.html": {
+      "x": 0,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudAStrip - HUD A, Strip her: her prism count over her, the Lamp marked"
+    },
+    "R180HudBMend.dc.html": {
+      "x": 2100,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudBMend - HUD B, Mend her: one strip on top"
+    },
+    "R180HudBStrip.dc.html": {
+      "x": 4200,
+      "y": 40700,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 HudBStrip - HUD B, Strip her: one strip on top"
+    },
+    "R180Dock.dc.html": {
+      "x": 0,
+      "y": 41960,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages",
+      "title": "Rev 180 Dock - The dock, both ways: pay, the artifact or standing, every pilot's morale - interactive",
+      "is_interactive": true
+    },
+    "R180Notes.dc.html": {
+      "x": 0,
+      "y": 43220,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages",
+      "title": "Rev 180 - notes: what each option shows, the numbers proposed, what stays open"
+    },
+    "R181Compare.dc.html": {
+      "x": 0,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 - the lobby, the race HUD and the end board of A, B and C side by side"
+    },
+    "R181ALobby.dc.html": {
+      "x": 2100,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 ALobby - Docks lobby: three Arks side by side, each with its three hulls and every seat; press a seat to sit in it (recommended) - interactive",
+      "is_interactive": true
+    },
+    "R181AHud.dc.html": {
+      "x": 4200,
+      "y": 26260,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 AHud - Crew on the standings: the built race HUD, each Ark's row carrying its crew's faces, names over rival people in the world (recommended)"
+    },
+    "R181AEnd.dc.html": {
+      "x": 0,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 AEnd - Podium: the three Arks on steps, each crew under its Ark with what it banked (recommended)"
+    },
+    "R181BLobby.dc.html": {
+      "x": 2100,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BLobby - Race room table: one row a squad, the room's code, who may join and the host's Start beside it"
+    },
+    "R181BHud.dc.html": {
+      "x": 4200,
+      "y": 27520,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BHud - Squad card: the built race HUD plus your squad's card, every seat and what it carries"
+    },
+    "R181BEnd.dc.html": {
+      "x": 0,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 BEnd - Ledger: three columns, every seat's banked crystals, plates broken and hits taken, three awards"
+    },
+    "R181CLobby.dc.html": {
+      "x": 2100,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CLobby - Start line: the three Arks moored at Tollmoor, each hull a berth under her; board an Ark to join"
+    },
+    "R181CHud.dc.html": {
+      "x": 4200,
+      "y": 28780,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CHud - Rival calls: the built race HUD plus a feed of what rival people do to you, and brackets on them"
+    },
+    "R181CEnd.dc.html": {
+      "x": 0,
+      "y": 30040,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 CEnd - Finish line: the Arks in Gullbone's order with their gaps, each crew's line-up, race again together"
+    },
+    "R181Net.dc.html": {
+      "x": 2100,
+      "y": 30040,
+      "w": 1920,
+      "h": 1080,
+      "page": "voyages-playtest",
+      "title": "Rev 181 Net - How it goes online: one race room, the host's authority, the messages, the steps"
+    },
+    "R181Notes.dc.html": {
+      "x": 0,
+      "y": 31300,
+      "w": 1920,
+      "h": 900,
+      "page": "voyages-playtest",
+      "title": "Rev 181 - notes: what was asked, the three, the rules held, the recommendation"
+    },
+    "R182Compare.dc.html": {
+      "x": 0,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 - the four cards side by side, big and small"
+    },
+    "R182A.dc.html": {
+      "x": 2100,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 A - Standard: a tall Apex-style banner, the pilot on a horizon, the title in its own type, three trackers (recommended)"
+    },
+    "R182B.dc.html": {
+      "x": 4200,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 B - Cover: the title in giant type behind the pilot, like a magazine cover"
+    },
+    "R182C.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 C - ID plate: a landscape card, pilot window on the left, the title large on the right"
+    },
+    "R182D.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 D - Vessel first: the favourite hull fills the card, the pilot in a medallion"
+    },
+    "R182Notes.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 182 - notes: what each card keeps, sizes, what to confirm"
+    },
+    "R183Compare.dc.html": {
+      "x": 0,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 - Epic and Legendary borders side by side"
+    },
+    "R183A.dc.html": {
+      "x": 2100,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 A - Living edge: the effect runs the whole way round (recommended)"
+    },
+    "R183B.dc.html": {
+      "x": 4200,
+      "y": 9760,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 B - Corners: the effect gathers at the corners"
+    },
+    "R183C.dc.html": {
+      "x": 0,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 C - Aura: mist and snow, heat and rising flame, over the card"
+    },
+    "R183D.dc.html": {
+      "x": 2100,
+      "y": 11020,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks"
+    },
+    "R183Notes.dc.html": {
+      "x": 0,
+      "y": 12280,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 183 - notes: the effects, the colours, what to pick"
+    },
+    "R184Compare.dc.html": {
+      "x": 0,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 - one card in four colour sets"
+    },
+    "R184A.dc.html": {
+      "x": 2100,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 A - Nocturne: the default set (recommended)"
+    },
+    "R184B.dc.html": {
+      "x": 4200,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 B - Neon Noir"
+    },
+    "R184C.dc.html": {
+      "x": 0,
+      "y": 15900,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 C - Ukiyo-e"
+    },
+    "R184D.dc.html": {
+      "x": 2100,
+      "y": 15900,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 D - Nacre"
+    },
+    "R184Notes.dc.html": {
+      "x": 0,
+      "y": 17160,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 184 - notes: the colour set rule on the card"
+    },
+    "R185Compare.dc.html": {
+      "x": 0,
+      "y": 19520,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 185 - Common and Rare before and after, three ways"
+    },
+    "R185A.dc.html": {
+      "x": 2100,
+      "y": 19520,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 185 A - Lantern: light from the top, vignette, grain (recommended)"
+    },
+    "R185B.dc.html": {
+      "x": 4200,
+      "y": 19520,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 185 B - Depth: caustic light moving through the face"
+    },
+    "R185C.dc.html": {
+      "x": 0,
+      "y": 20780,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 185 C - Etched: a pattern per tier"
+    },
+    "R185Notes.dc.html": {
+      "x": 0,
+      "y": 22040,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 185 - notes: Common and Rare, and the ground under every tier"
+    },
+    "R186Custom.dc.html": {
+      "x": 0,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Custom - 1 Profile, Customize: the card, its slots and your titles"
+    },
+    "R186Intro.dc.html": {
+      "x": 2100,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Intro - 2 Match intro: every pilot's card, Regatta 3 v 3"
+    },
+    "R186Score.dc.html": {
+      "x": 4200,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Score - 3 Scoreboard: each pilot's card turns to their match title"
+    },
+    "R186Profile.dc.html": {
+      "x": 0,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Profile - 4a Your profile: the card, your record, streak and ladders"
+    },
+    "R186Seen.dc.html": {
+      "x": 2100,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Seen - 4b Seen by others: Friends and your faction"
+    },
+    "R186Rewards.dc.html": {
+      "x": 4200,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Rewards - 5a Rewards: the welcome reward in the app shell"
+    },
+    "R186RewardTypes.dc.html": {
+      "x": 0,
+      "y": 26920,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 RewardTypes - 5b The generic rewards and when they open"
+    },
+    "R186Notes.dc.html": {
+      "x": 0,
+      "y": 28180,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 186 - notes: the five screens with the finished card"
+    },
+    "R187Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 - Today's chip, A at the four rarities, C at rest and unfolded, and notes"
+    },
+    "R187A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)"
+    },
+    "R187B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 B - Mini card: the whole card, small and upright, in the corner"
+    },
+    "R187C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 C - Ribbon: today's chip kept, the card's title band under it, tap unfolds the card"
+    },
+    "R187D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 D - Showcase: the card large, turned a little in 3D like a card on a stand"
+    },
+    "R188Compare.dc.html": {
+      "x": 0,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 - Overview: all seven builds, their PRs and the merge order"
+    },
+    "R188Custom.dc.html": {
+      "x": 2100,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Custom - Customize: the Profile tab where you set the card"
+    },
+    "R188Intro.dc.html": {
+      "x": 4200,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Intro - Match intro: the line-up before Ready"
+    },
+    "R188Score.dc.html": {
+      "x": 0,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Score - Scoreboard: every pilot leaves with a title"
+    },
+    "R188Seen.dc.html": {
+      "x": 2100,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Seen - Friends and faction: the card others see"
+    },
+    "R188Profile.dc.html": {
+      "x": 4200,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Profile - Profile Record tab: your card and record"
+    },
+    "R188Home.dc.html": {
+      "x": 0,
+      "y": 33060,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Home - Home chip: your title on the main menu"
+    },
+    "R188Rewards.dc.html": {
+      "x": 2100,
+      "y": 33060,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Rewards - Rewards: welcome, training, first win, on a roll, title rewards"
     }
   },
   "order": [
@@ -3350,7 +4159,105 @@
     "R172B.dc.html",
     "R172C.dc.html",
     "R172D.dc.html",
-    "R172Notes.dc.html"
+    "R172Notes.dc.html",
+    "R173Omni.dc.html",
+    "R173Pilot.dc.html",
+    "R173Artifact.dc.html",
+    "R173Notes.dc.html",
+    "R173Sheet.dc.html",
+    "R175A.dc.html",
+    "R175B.dc.html",
+    "R175C.dc.html",
+    "R175D.dc.html",
+    "R175Notes.dc.html",
+    "R176A.dc.html",
+    "R176B.dc.html",
+    "R176C.dc.html",
+    "R176D.dc.html",
+    "R176Notes.dc.html",
+    "R177A.dc.html",
+    "R177B.dc.html",
+    "R177C.dc.html",
+    "R177D.dc.html",
+    "R177Notes.dc.html",
+    "R178A.dc.html",
+    "R178B.dc.html",
+    "R178C.dc.html",
+    "R178D.dc.html",
+    "R178Seen.dc.html",
+    "R178Notes.dc.html",
+    "R179A.dc.html",
+    "R179B.dc.html",
+    "R179C.dc.html",
+    "R179D.dc.html",
+    "R179Notes.dc.html",
+    "R180Compare.dc.html",
+    "R180A.dc.html",
+    "R180B.dc.html",
+    "R180C.dc.html",
+    "R180D.dc.html",
+    "R180HudAMend.dc.html",
+    "R180HudAStrip.dc.html",
+    "R180HudBMend.dc.html",
+    "R180HudBStrip.dc.html",
+    "R180Dock.dc.html",
+    "R180Notes.dc.html",
+    "R181Compare.dc.html",
+    "R181ALobby.dc.html",
+    "R181AHud.dc.html",
+    "R181AEnd.dc.html",
+    "R181BLobby.dc.html",
+    "R181BHud.dc.html",
+    "R181BEnd.dc.html",
+    "R181CLobby.dc.html",
+    "R181CHud.dc.html",
+    "R181CEnd.dc.html",
+    "R181Net.dc.html",
+    "R181Notes.dc.html",
+    "R182Compare.dc.html",
+    "R182A.dc.html",
+    "R182B.dc.html",
+    "R182C.dc.html",
+    "R182D.dc.html",
+    "R182Notes.dc.html",
+    "R183Compare.dc.html",
+    "R183A.dc.html",
+    "R183B.dc.html",
+    "R183C.dc.html",
+    "R183D.dc.html",
+    "R183Notes.dc.html",
+    "R184Compare.dc.html",
+    "R184A.dc.html",
+    "R184B.dc.html",
+    "R184C.dc.html",
+    "R184D.dc.html",
+    "R184Notes.dc.html",
+    "R185Compare.dc.html",
+    "R185A.dc.html",
+    "R185B.dc.html",
+    "R185C.dc.html",
+    "R185Notes.dc.html",
+    "R186Custom.dc.html",
+    "R186Intro.dc.html",
+    "R186Score.dc.html",
+    "R186Profile.dc.html",
+    "R186Seen.dc.html",
+    "R186Rewards.dc.html",
+    "R186RewardTypes.dc.html",
+    "R186Notes.dc.html",
+    "R187Compare.dc.html",
+    "R187A.dc.html",
+    "R187B.dc.html",
+    "R187C.dc.html",
+    "R187D.dc.html",
+    "R188Compare.dc.html",
+    "R188Custom.dc.html",
+    "R188Intro.dc.html",
+    "R188Score.dc.html",
+    "R188Seen.dc.html",
+    "R188Profile.dc.html",
+    "R188Home.dc.html",
+    "R188Rewards.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -5312,6 +6219,30 @@
       },
       "page": "friends"
     },
+    "rev173": {
+      "kind": "title1",
+      "text": "Rev 173 - Reward cards, C picked: omni crystals, pilots and artifacts at Common, Rare, Epic and Legendary, each with its own reveal",
+      "x": 0,
+      "y": 4480,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev173": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4320,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
+    },
     "f2u-r172a": {
       "kind": "title1",
       "maxW": 1920,
@@ -5321,6 +6252,15 @@
       "x": 2100,
       "y": 1120
     },
+    "f2u-r173sheet": {
+      "kind": "title1",
+      "maxW": 1920,
+      "page": "rewards",
+      "text": "Built in Unity - reward cards popup, PR #2649 (2026-12-08)",
+      "w": 240,
+      "x": 2100,
+      "y": 8340
+    },
     "f2u-r170b": {
       "kind": "title1",
       "maxW": 1920,
@@ -5329,6 +6269,342 @@
       "w": 240,
       "x": 4200,
       "y": 1120
+    },
+    "rev175": {
+      "kind": "title1",
+      "text": "Rev 175 - Profile card themes and a new Customize tab under Profile, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev175": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev176": {
+      "kind": "title1",
+      "text": "Rev 176 - The pre-game card intro: every pilot's card with their favourite vessel and titles before the match, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "match-intro"
+    },
+    "sec-rev176": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "match-intro"
+    },
+    "rev177": {
+      "kind": "title1",
+      "text": "Rev 177 - Scoreboards with match titles: every pilot leaves with a title, four ways",
+      "x": 0,
+      "y": 5740,
+      "w": 240,
+      "maxW": 6120,
+      "page": "scoreboards"
+    },
+    "sec-rev177": {
+      "kind": "rect",
+      "x": -160,
+      "y": 5580,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "scoreboards"
+    },
+    "rev178": {
+      "kind": "title1",
+      "text": "Rev 178 - Your profile and how others see you: the card, your titles and record, in Friends and your faction, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile"
+    },
+    "sec-rev178": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile"
+    },
+    "rev179": {
+      "kind": "title1",
+      "text": "Rev 179 - The legendary reward: the same title ten matches in a row pays 5 omni crystals, four ways",
+      "x": 0,
+      "y": 9360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "rewards"
+    },
+    "sec-rev179": {
+      "kind": "rect",
+      "x": -160,
+      "y": 9200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "rewards"
+    },
+    "rev180": {
+      "kind": "title1",
+      "text": "Rev 180 - The Lamplighter at Lastlight: one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock",
+      "x": 0,
+      "y": 37780,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages"
+    },
+    "sec-rev180": {
+      "kind": "rect",
+      "x": -160,
+      "y": 37620,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(255, 77, 77, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 77, 77, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages"
+    },
+    "rev181": {
+      "kind": "title1",
+      "text": "Rev 181 - The Gullbone Cup for three squads: joining a squad, the race and the end board, three ways, and how it goes online",
+      "x": 0,
+      "y": 25860,
+      "w": 240,
+      "maxW": 6120,
+      "page": "voyages-playtest"
+    },
+    "sec-rev181": {
+      "kind": "rect",
+      "x": -160,
+      "y": 25700,
+      "w": 6440,
+      "h": 6660,
+      "css": {
+        "background": "rgba(166, 0, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(166, 0, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "voyages-playtest"
+    },
+    "rev182": {
+      "kind": "title1",
+      "text": "Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens",
+      "x": 0,
+      "y": 4480,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev182": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4320,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev183": {
+      "kind": "title1",
+      "text": "Rev 183 - Rarity borders with effects: cold to fire, four ways",
+      "x": 0,
+      "y": 9360,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev183": {
+      "kind": "rect",
+      "x": -160,
+      "y": 9200,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(46, 204, 113, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(46, 204, 113, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev184": {
+      "kind": "title1",
+      "text": "Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band",
+      "x": 0,
+      "y": 14240,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev184": {
+      "kind": "rect",
+      "x": -160,
+      "y": 14080,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev185": {
+      "kind": "title1",
+      "text": "Rev 185 - Better Common and Rare, and an upgraded ground under every tier",
+      "x": 0,
+      "y": 19120,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev185": {
+      "kind": "rect",
+      "x": -160,
+      "y": 18960,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 92, 168, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 92, 168, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev186": {
+      "kind": "title1",
+      "text": "Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)",
+      "x": 0,
+      "y": 24000,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev186": {
+      "kind": "rect",
+      "x": -160,
+      "y": 23840,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
+    },
+    "rev187": {
+      "kind": "title1",
+      "text": "Rev 187 - The Home pilot chip shows your title card, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "home-profile-card"
+    },
+    "sec-rev187": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 3060,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "home-profile-card"
+    },
+    "rev188": {
+      "kind": "title1",
+      "text": "Rev 188 - Built: the title screens beside their boards, for approval or edits",
+      "x": 0,
+      "y": 30140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev188": {
+      "kind": "rect",
+      "x": -160,
+      "y": 29980,
+      "w": 6440,
+      "h": 4320,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -5415,6 +6691,21 @@
     "sec-rev170",
     "sec-rev171",
     "sec-rev172",
+    "sec-rev173",
+    "sec-rev175",
+    "sec-rev176",
+    "sec-rev177",
+    "sec-rev178",
+    "sec-rev179",
+    "sec-rev180",
+    "sec-rev181",
+    "sec-rev182",
+    "sec-rev183",
+    "sec-rev184",
+    "sec-rev185",
+    "sec-rev186",
+    "sec-rev187",
+    "sec-rev188",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -5494,7 +6785,24 @@
     "rev170",
     "rev171",
     "rev172",
-    "f2u-r172a"
+    "rev173",
+    "f2u-r172a",
+    "f2u-r173sheet",
+    "f2u-r170b",
+    "rev175",
+    "rev176",
+    "rev177",
+    "rev178",
+    "rev179",
+    "rev180",
+    "rev181",
+    "rev182",
+    "rev183",
+    "rev184",
+    "rev185",
+    "rev186",
+    "rev187",
+    "rev188"
   ],
   "attachments": {},
   "designSystems": []

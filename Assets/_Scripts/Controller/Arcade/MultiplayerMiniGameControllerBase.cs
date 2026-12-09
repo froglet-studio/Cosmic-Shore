@@ -74,6 +74,10 @@ namespace CosmicShore.Gameplay
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
             if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);
 
+            // Match titles (Docs/Titles/TITLE_CODEX.md): every peer picks each pilot's title at the end and raises
+            // MatchTitles.Decided; the server call inside is behind TitleReportGate.
+            MatchTitleReporter.Attach(gameObject, gameData);
+
             LoadInsights.Mark($"Game controller spawned ({GetType().Name}, IsServer={IsServer})");
 
             if (IsServer)

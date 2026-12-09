@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 188 Compare - Overview: all seven builds, their PRs and the merge order</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.h1{font-family:'Aldrich',sans-serif;font-size:36px;color:#E6E9FF;margin:0}
+.p{font-family:'Aldrich',sans-serif;font-size:17px;line-height:1.5;color:#C3C8EE;margin:0}
+.abs{position:absolute}
+.shot{position:absolute;border:1px solid #1E2560;background:#00010A;object-fit:contain;display:block}
+.cap{position:absolute;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD}
+.list{margin:0;padding-left:22px}
+.list li{font-family:'Aldrich',sans-serif;font-size:16px;line-height:1.5;color:#C3C8EE;margin-bottom:6px}
+.pr{color:#00D4FF;text-decoration:none;border-bottom:1px solid #00D4FF55}
+.rule{position:absolute;left:64px;right:64px;height:1px;background:#1E2560}
+.tile{position:absolute;width:560px;height:330px;border:1px solid #1E2560;background:#000318}
+.tile img{position:absolute;left:0;top:0;width:560px;height:250px;object-fit:cover;object-position:left top;display:block}
+.tile .t{position:absolute;left:16px;top:262px;font-family:'Aldrich',sans-serif;font-size:19px;color:#E6E9FF}
+.tile .s{position:absolute;left:16px;top:294px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;color:#747BAD}
+table.k{border-collapse:collapse;width:100%}
+table.k td,table.k th{font-family:'Aldrich',sans-serif;font-size:16px;color:#C3C8EE;text-align:left;padding:10px 14px;border-bottom:1px solid #1E2560;vertical-align:top}
+table.k th{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<span class="lab abs" style="left:64px;top:44px">Rev 188 · built · for your approval or edits</span>
+<h1 class="h1 abs" style="left:64px;top:68px">The title screens as built, each beside its board</h1>
+<p class="p abs" style="left:64px;top:122px;width:1790px">Each board below sets the build beside the board you approved. Leave a comment on a board for an edit, or say which screens are approved. None is a Unity render yet: every image is drawn offline from the build's own numbers.</p>
+<div class="tile" style="left:64px;top:200px"><img src="/_blob/da6bb1e58c83256619851c4fd02158d6" alt="Customize"><span class="t">Customize</span><span class="s">PR #2699 · after #2655</span></div>
+<div class="tile" style="left:680px;top:200px"><img src="/_blob/fb36a3b2866758f5303251e728b761c7" alt="Match intro"><span class="t">Match intro</span><span class="s">PR #2701 · after #2655</span></div>
+<div class="tile" style="left:1296px;top:200px"><img src="/_blob/2553a451171af1c75049c3554625186e" alt="Scoreboard"><span class="t">Scoreboard</span><span class="s">PR #2704 · after #2655</span></div>
+<div class="tile" style="left:64px;top:560px"><img src="/_blob/4399d46dd717dcb4cec6cba44b504d55" alt="Friends and faction"><span class="t">Friends and faction</span><span class="s">PR #2705 · after #2655, #2699</span></div>
+<div class="tile" style="left:680px;top:560px"><img src="/_blob/cd6fc4a574161b3dd8eb79c1b9f0ab1a" alt="Profile Record tab"><span class="t">Profile Record tab</span><span class="s">PR #2705 · after #2655, #2699</span></div>
+<div class="tile" style="left:1296px;top:560px"><img src="/_blob/cc873465927c518f4fadd771d0a8b8ae" alt="Home chip"><span class="t">Home chip</span><span class="s">PR #2703 · after #2655</span></div>
+<div class="abs" style="left:64px;top:930px;width:900px"><span class="lab">Also built</span><ul class="list" style="margin-top:10px"><li>Rewards: welcome, training, first win, on a roll and the two title rewards (PR #2700, after #2649).</li><li>The foundation all of them use: titles, the card and the backend script, not deployed (PR #2655).</li></ul></div>
+<div class="abs" style="left:1000px;top:930px;width:856px"><span class="lab">Merge order, once you approve</span><ul class="list" style="margin-top:10px"><li>#2655 first, then #2699, #2701, #2703, #2704; #2705 after #2699; #2649 then #2700.</li></ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

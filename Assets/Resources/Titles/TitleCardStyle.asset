@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39e24544bd774d55b5a52fdb7236d6fc, type: 3}
+  m_Name: TitleCardStyle
+  m_EditorClassIdentifier: 
+  cardMaterial: {fileID: 2100000, guid: 8b2bb492914942d3b5ebad9df7f993de, type: 2}
+  fallbackColorSet: {fileID: 11400000, guid: 116ff08ebc0c4e6db955bab003a86ce4, type: 2}
+  fallbackTheme: {fileID: 11400000, guid: 0aef6398681c4ec98118cc9b9740060a, type: 2}
+  nameFont: {fileID: 11400000, guid: 6ab8eca0e6e2b7c4a8a495d9afae2053, type: 2}
+  labelFont: {fileID: 11400000, guid: 9f6e2fcf98f99f3ed5ff96934bb43d6d, type: 2}
+  familyTypes:
+  - Family: 0
+    Style: 17
+    CharacterSpacing: 2
+  - Family: 1
+    Style: 2
+    CharacterSpacing: 0
+  - Family: 2
+    Style: 17
+    CharacterSpacing: 4
+  - Family: 3
+    Style: 16
+    CharacterSpacing: 6
+  - Family: 4
+    Style: 16
+    CharacterSpacing: 14
+  - Family: 5
+    Style: 0
+    CharacterSpacing: 0
+  vessels: {fileID: 11400000, guid: 49c7c10ad2901c74589c28317a4eb17b, type: 2}
+  avatars: {fileID: 11400000, guid: 3e6cb5b838253c7468480627fd86af5f, type: 2}
+  smallWidth: 170
+  haloMargin: 0.06
+  motion: 1
+  domainWords:
+  - Domain: 1
+    Name: "Jade"
+  - Domain: 2
+    Name: "Ruby"
+  - Domain: 3
+    Name: "Blue"
+  - Domain: 4
+    Name: "Gold"
+  youWord: "You"
+  aiWord: "AI"
+  rarityLine: "{rarity} · {kind}"
+  matchKind: "Match"
+  ladderKind: "Lifetime"
