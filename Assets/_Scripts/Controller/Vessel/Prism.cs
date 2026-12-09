@@ -959,6 +959,8 @@ namespace CosmicShore.Gameplay
             PaintedPrey.Forget(this);  // nor a prior life's paint (every creature preferred it)
 
             PlayerName = playerName;
+            BooksOwner = playerName;
+            _shieldBreaker = null;
             // The start of THIS life (it was stamped once, in Awake: the self-trail grace and every per-life ledger
             // read a reused prism's first life). PrismPoolReuseTests.
             if (prismProperties != null) prismProperties.TimeCreated = Time.time;
@@ -1048,6 +1050,7 @@ namespace CosmicShore.Gameplay
             _sealed = false;    // (nor a Soliton Tunnel)
             CachedVolume = 0f;  // stale from the previous life; reseeded at CreateBlock
             BookedShieldVolume = 0f; // the shell volume the books hold for this prism (VolumeLedger)
+            _bookedShellSuper = false;
             IsSmallest = false;
             IsLargest = false;
 
@@ -1440,6 +1443,8 @@ namespace CosmicShore.Gameplay
                 {
                     OwnName = PlayerName,
                     Volume = createdVolume,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
             }
 
@@ -1596,28 +1601,6 @@ namespace CosmicShore.Gameplay
         /// </summary>
         internal float CachedVolume { get; private set; }
 
-        /// <summary>
-        /// The shield shell volume the volume books hold for this prism (<see cref="VolumeLedger.ShieldExtra"/>):
-        /// booked as CREATED when a shield goes up and DESTROYED when it comes off, re-booked when the prism grows,
-        /// and carried away by a steal or a destruction (<see cref="PrismStats.ShieldVolume"/>).
-        /// </summary>
-        public float BookedShieldVolume { get; private set; }
-
-        /// <summary>
-        /// Brings <see cref="BookedShieldVolume"/> up to this prism's shield state and box, and reports the change
-        /// on the volume-modified channel so the owner's books move by it. Called on every shield transition
-        /// (<see cref="PrismStateManager"/>) and when a growth settles (<see cref="PrismScaleAnimator"/>).
-        /// </summary>
-        internal void BookShieldVolume()
-        {
-            if (destroyed || prismProperties == null) return;
-            float extra = VolumeLedger.ShieldExtra(Mathf.Max(prismProperties.volume, 0f),
-                prismProperties.IsShielded, prismProperties.IsSuperShielded);
-            float delta = extra - BookedShieldVolume;
-            if (Mathf.Abs(delta) < 1e-5f) return;
-            BookedShieldVolume = extra;
-            if (scaleAnimator) scaleAnimator.RaiseShieldVolumeDelta(delta);
-        }
 
         /// <summary>
         /// Recompute <see cref="CachedVolume"/> from the live transform. Mirrors
@@ -1778,16 +1761,19 @@ namespace CosmicShore.Gameplay
             {
                 _onTrailBlockDestroyedEventChannel.Raise(new PrismStats
                 {
-                    OwnName = PlayerName,
+                    OwnName = BooksOwner ?? PlayerName,
                     Volume = prismProperties.volume,
                     AttackerName = attackerPlayerName,
                     OwnDomain = Domain,
                     DestroyedByGunfire = _destroyedByGunfire,
                     ShieldVolume = BookedShieldVolume,
                     WasSuperShielded = prismProperties.IsSuperShielded,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
             }
             BookedShieldVolume = 0f; // destroyed with the prism; a Restore books its shell again
+            _bookedShellSuper = false;
 
             _lastDestructionScale = destructionScale;
 
@@ -1938,7 +1924,7 @@ namespace CosmicShore.Gameplay
             // off looks exactly like mass coming apart, because it is the same effect
             // (Docs/PRISM_ANIMATION.md §4.8.1).
             if (prismProperties.IsShielded && !devastate)
-                DeactivateShields(impactVector, debrisSpeedLimit);
+                BreakShieldsBy(playerName, impactVector, debrisSpeedLimit);
             else
             {
                 _destroyedByCreature = byCreature;
@@ -2254,6 +2240,7 @@ namespace CosmicShore.Gameplay
                 playerName = DEFAULT_PLAYER_NAME;
 
             PlayerName = playerName;
+            BooksOwner = playerName;
             ownerID    = playerName;
 
             prismProperties.position = transform.position;
@@ -2271,6 +2258,8 @@ namespace CosmicShore.Gameplay
             {
                 OwnName = PlayerName,
                 Volume     = prismProperties.volume,
+                Position = transform.position,
+                HasPosition = true,
             });
         }
 
@@ -2281,9 +2270,11 @@ namespace CosmicShore.Gameplay
             {
                 _onTrailBlockRestoredEventChannel.Raise(new PrismStats
                 {
-                    OwnName = PlayerName,
+                    OwnName = BooksOwner ?? PlayerName,
                     Volume = prismProperties.volume,
                     AttackerName = prismProperties.prism.PlayerName,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
 
                 // Re-enter the spatial index: batch AOE damage, growth occupancy,
