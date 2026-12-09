@@ -11858,7 +11858,7 @@ B Neon Noir, C Ukiyo-e, D Nacre. The card would follow the set the player wears.
 **Feedback (Shombith, 2026-12-09):** "I like A for the epic and legendary make the common and rare better too not just a
 green background I guess, the colored backgrounds for all can have a updgrade".
 
-### 268.10 Rev 185, tab Profile Cards: better Common and Rare, an upgraded ground under every tier (2026-12-09, awaiting a pick)
+### 268.10 Rev 185, tab Profile Cards: better Common and Rare, an upgraded ground under every tier (2026-12-09; B Depth picked)
 
 Generator `rounds/r185_grounds.py`. Epic and Legendary are Rev 184 A. Common and Rare leave Nocturne's Blue face
 (Spruce, the green) for the Blue family's own voice (colour set rule 6, family): Common is a steel grey-navy and Rare a
@@ -11868,3 +11868,20 @@ deep cold blue. Every face gains a ground: the rim's light from the top and a vi
 - **C Etched:** a pattern per tier: hex plate, frost flowers, ice facets, ember scales.
 
 The five screens move to Rev 186 (`rounds/r186_title_screens.py`, drafted, not published).
+
+**Picked (Shombith, 2026-12-09): "B lets go"** (Depth).
+
+### 268.11 Rev 186, tab Profile Cards: the five title screens with the finished card (2026-12-09, awaiting approval)
+
+Generator `rounds/r186_title_screens.py` (the card is `r182_cards.card_a`, with `r185_grounds.use("B")`). One board per
+screen, built on the layouts recommended on Rev 175-179:
+- **Custom:** Profile > Customize. The card, then slots for banner, badges, theme, pilot and vessel, and the new
+  **Trackers** slot (card A's three numbers). Your titles are sorted by rarity, with rarity chips.
+- **Intro:** Regatta 3 v 3. Six cards rise Jade then Ruby. An AI pilot gets an AI tag and no trackers.
+- **Score:** Skim Race. Each card flips to that pilot's match title, with this match's numbers as trackers and the
+  reason and the count under it.
+- **Profile / Seen:** your card beside your record, streak, ladders and a count by rarity. In the Friends drawer, an
+  opened row shows the full card with Join and Profile. The faction roster is a grid of cards.
+- **Rewards / RewardTypes:** the welcome reward in the app shell (reward cards, Rev 173 C). The generic rewards, each
+  with its trigger: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New
+  ladder step, Unbroken. What each one gives is a placeholder until Shombith names it.

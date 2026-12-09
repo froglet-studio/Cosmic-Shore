@@ -3634,6 +3634,70 @@
       "h": 900,
       "page": "profile-cards",
       "title": "Rev 185 - notes: Common and Rare, and the ground under every tier"
+    },
+    "R186Custom.dc.html": {
+      "x": 0,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Custom - 1 Profile, Customize: the card, its slots and your titles"
+    },
+    "R186Intro.dc.html": {
+      "x": 2100,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Intro - 2 Match intro: every pilot's card, Regatta 3 v 3"
+    },
+    "R186Score.dc.html": {
+      "x": 4200,
+      "y": 24400,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Score - 3 Scoreboard: each pilot's card turns to their match title"
+    },
+    "R186Profile.dc.html": {
+      "x": 0,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Profile - 4a Your profile: the card, your record, streak and ladders"
+    },
+    "R186Seen.dc.html": {
+      "x": 2100,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Seen - 4b Seen by others: Friends and your faction"
+    },
+    "R186Rewards.dc.html": {
+      "x": 4200,
+      "y": 25660,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 Rewards - 5a Rewards: the welcome reward in the app shell"
+    },
+    "R186RewardTypes.dc.html": {
+      "x": 0,
+      "y": 26920,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 186 RewardTypes - 5b The generic rewards and when they open"
+    },
+    "R186Notes.dc.html": {
+      "x": 0,
+      "y": 28180,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 186 - notes: the five screens with the finished card"
     }
   },
   "order": [
@@ -4064,7 +4128,15 @@
     "R185A.dc.html",
     "R185B.dc.html",
     "R185C.dc.html",
-    "R185Notes.dc.html"
+    "R185Notes.dc.html",
+    "R186Custom.dc.html",
+    "R186Intro.dc.html",
+    "R186Score.dc.html",
+    "R186Profile.dc.html",
+    "R186Seen.dc.html",
+    "R186Rewards.dc.html",
+    "R186RewardTypes.dc.html",
+    "R186Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -6340,6 +6412,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "profile-cards"
+    },
+    "rev186": {
+      "kind": "title1",
+      "text": "Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)",
+      "x": 0,
+      "y": 24000,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev186": {
+      "kind": "rect",
+      "x": -160,
+      "y": 23840,
+      "w": 6440,
+      "h": 5400,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -6438,6 +6534,7 @@
     "sec-rev183",
     "sec-rev184",
     "sec-rev185",
+    "sec-rev186",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6531,7 +6628,8 @@
     "rev182",
     "rev183",
     "rev184",
-    "rev185"
+    "rev185",
+    "rev186"
   ],
   "attachments": {},
   "designSystems": []

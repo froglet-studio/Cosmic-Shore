@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796838122-ca92` of **Frogma v2**: Rev 51 to Rev 185, 428 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev 51 to Rev 186, 436 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -665,6 +665,17 @@ Copied on 2026-12-09 from canvas version `1796838122-ca92` of **Frogma v2**: Rev
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)
+
+- [`R186Custom.dc.html`](R186Custom.dc.html) - Rev 186 Custom - 1 Profile, Customize: the card, its slots and your titles
+- [`R186Intro.dc.html`](R186Intro.dc.html) - Rev 186 Intro - 2 Match intro: every pilot's card, Regatta 3 v 3
+- [`R186Score.dc.html`](R186Score.dc.html) - Rev 186 Score - 3 Scoreboard: each pilot's card turns to their match title
+- [`R186Profile.dc.html`](R186Profile.dc.html) - Rev 186 Profile - 4a Your profile: the card, your record, streak and ladders
+- [`R186Seen.dc.html`](R186Seen.dc.html) - Rev 186 Seen - 4b Seen by others: Friends and your faction
+- [`R186Rewards.dc.html`](R186Rewards.dc.html) - Rev 186 Rewards - 5a Rewards: the welcome reward in the app shell
+- [`R186RewardTypes.dc.html`](R186RewardTypes.dc.html) - Rev 186 RewardTypes - 5b The generic rewards and when they open
+- [`R186Notes.dc.html`](R186Notes.dc.html) - Rev 186 - notes: the five screens with the finished card
 
 #### Rev 185 - Better Common and Rare, and an upgraded ground under every tier
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Rev 186 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09), with the rarity border
-picked on Rev 183 (BORDER=A..D in the environment).
+"""Rev 186 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09), with the finished rarity card
+(Rev 184 A for the rarity as a colour set, Rev 185 B Depth for the ground; Shombith, 2026-12-09: "B lets go").
 
 He asked (2026-12-09): "Confirm me the card design first and then start creating the new screens with the card
 1. Profile card customisation screen 2. Match intro screen 3. SCoreboards 4. Profile how it is shown in friends or
@@ -25,9 +25,10 @@ import r182_cards as C  # noqa: E402
 from r174_titles import (ART, AVA, CAST, DOM, FAM, FRAME, HULL, OMNI, RAR, SKIM, TEAMS, T, at, badge, esc, heading,  # noqa: E402
                          icon, lab, nav, notes_board, ORD, pips, profile_head, rgba, sea, tstyle, txt, write)
 
-import r183_borders as BD  # noqa: E402  (the rarity border he picks on Rev 183)
+import r183_borders as BD  # noqa: E402
+import r185_grounds as G  # noqa: E402  (the finished card: Rev 184 A Nocturne rarity, Rev 185 B Depth ground)
 
-C.BORDER = BD.WAYS[os.environ.get("BORDER", "A")]
+G.use(os.environ.get("GROUND", "B"))
 write = BD.write_fx  # noqa: F811  (the border effects' keyframes ride in each board's style)
 card = C.card_a
 R = 186
@@ -201,6 +202,7 @@ def reward_card(w, h, rar, kind, name, sub):
         art = (f'<div class="abs" style="left:{(w - s) // 2}px;top:{int(h * .16)}px;width:{s}px;height:{s}px;display:flex;align-items:center;justify-content:center">'
                f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#B9C9FA" stroke-width="1.2"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polygon points="12,7 16.5,9.5 16.5,14.5 12,17 7.5,14.5 7.5,9.5"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/></svg></div>')
     back, front = C.BORDER(w, h, rar, "#B9C9FA") if C.BORDER else ("", "")
+    back = ""  # a reward has no family: the band and the rarity only, no theme halo
     ring = f'<div class="abs sl" style="inset:-8px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.6)"></div>' if (rar == 3 and not C.BORDER) else ""
     edge = ["#434C89", "#758FFB", "#96ACFC", "#E6E9FF"][rar]
     inner = f'<div class="abs sl" style="inset:6px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.55)"></div>' if rar >= 2 else ""
@@ -251,20 +253,20 @@ def b_reward_types():
                           f'<div class="sm" style="margin-top:6px">{when}</div></div>'
                           f'<div class="abs row" style="left:26px;bottom:26px;gap:16px">{mini}</div></div>'))
     b.append(txt(72, 1040, "Which rewards each one gives, and how many, waits on you: every card here is a placeholder.", 15, "#8D95C8", 1300))
-    write(f"R{R}RewardTypes.dc.html", f"Rev {R} - 5b The generic rewards and when they open", "".join(b), 1920, 1100)
+    write(f"R{R}RewardTypes.dc.html", f"Rev {R} - 5b The generic rewards and when they open", "".join(b))
 
 
 def b_notes():
     notes_board(f"R{R}Notes.dc.html", f"Rev {R} - notes: the five screens with card A, and what waits on you", [
         ("Asked", ["“Confirm me the card design first and then start creating the new screens with the card 1. Profile card customisation screen 2. Match intro screen 3. SCoreboards 4. Profile how it is shown in friends or factions tab 5. Rewards.”",
-                   "He picked A Standard on Rev 182 (2026-12-09). One board per screen, built on the layout recommended for each on Rev 175-179."]),
+                   "The card: A Standard (Rev 182), its rarity as a colour set in Nocturne with the effect inside and the family theme as a halo outside (Rev 184 A), on the Depth ground (Rev 185 B, \u201cB lets go\u201d). One board per screen, built on the layout recommended for each on Rev 175-179."]),
         ("What changed", ["Customize: a Trackers slot (card A's three numbers) and the title list sorted by rarity, with rarity chips.",
                           "Match intro: six A cards, Jade then Ruby. An AI pilot gets an AI tag and no trackers.",
                           "Scoreboard: each pilot's card flips to the match title with this match's numbers as trackers; the line under it says what earned it and how often.",
                           "Profile: your card beside your record, streak, ladders and a count by rarity. Friends and faction show the same card; a Friends row carries the banner title in its type."]),
         ("Rewards", ["Generic rewards: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New ladder step, Unbroken. Every one opens through the reward cards in the app shell, queued and shown over the current screen.",
                      "What each gives is a placeholder until you name it (your rule from Rev 169)."]),
-        ("Next", ["Pick or change any screen. The build goes through /frogma-to-unity: the card first (one prefab used everywhere), then the screens. TITLE_DATA and the server reward triggers go through you first."]),
+        ("Next", ["Approve or change any screen. The build goes through /frogma-to-unity: the card first (one prefab used everywhere), then the screens. TITLE_DATA and the server reward triggers go through you first."]),
     ])
 
 
