@@ -348,6 +348,25 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
      warp alone on a straight leg could now be a rest hole (no 15 degree wobble); that changes its times, so it waits
      for a measured before and after.
    - **Number:** `aimBendFullTilt` 0.5 in `StoatSlingConfigSO` (1 = the whole turn only at full tilt).
+10. **The reticle moves smoothly** (Yash, 2026-12-10: its movement was "very jaggery"). What caused it, from the code
+    (it was not captured in the editor):
+    - **The main cause: the least-side push of decision 7.** Inside a third of the stick's range (`aimMinSide` 20 of
+      `aimSideMax` 60) the hole could not follow the thumb: it sat on a 20 u ring round the nose line and only its
+      direction changed. A thumb crossing the centre, or the stick bouncing through centre as it was let go, threw the
+      hole up to 40 u across the nose in one frame. Decision 9 removes the push, so the hole's place is continuous in
+      the stick everywhere (a test sweeps the disc and the dead zone's edge for jumps).
+    - **A second cause: the frame the reticle was built in.** It is one world-space mesh built from the hull's pose and
+      the stick. The executor, the input reader and the hull's transformer all ran in `Update` with no set order, so
+      the reticle could be drawn a frame behind the hull it hangs 100 u in front of, and a frame behind the thumb; any
+      turn then shows as a shake that changes with the frame time. The aim and the reticle are now worked out in
+      `LateUpdate`, after the stick is read and the hull has moved.
+    - **Checked and not the cause:** the gamepad's right stick is read raw every frame (no fixed-step input); the aim
+      already has a dead zone (`aimDeadZone` 0.15, its edge rescaled to the centre) and an ease (`aimEaseSeconds`
+      0.08 s, the same at any frame rate), so no new smoothing number was added. The forecast's fixed step moves the
+      exit arrow by about 0.2 degrees and 1 u at cruise as the hull advances (measured with a port of the forecast):
+      small, left as it is. The ghost's lattice is rebuilt each frame it moves, which costs time but places it exactly.
+    - If it still shakes in play, the next suspects are the camera's own motion (the aim plane's side axes are the
+      camera's) and the forecast's step at warp speed; `aimEaseSeconds` is the smoothing knob.
 
 ---
 

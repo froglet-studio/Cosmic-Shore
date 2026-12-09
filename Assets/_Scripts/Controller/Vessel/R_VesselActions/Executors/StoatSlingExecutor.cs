@@ -759,7 +759,6 @@ namespace CosmicShore.Gameplay
             bool analog = input != null && input.ActiveInputDevice == InputDeviceType.Gamepad;
             bool autopilot = _status.AutoPilotEnabled;
             Track(input != null ? input.RightTriggerAnalog : 0f, analog, autopilot);
-            StepAim(input, autopilot);
             // The last throw's momentum fades - except through a chained swing (Time 5), which keeps it until it throws.
             if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;
 
@@ -767,10 +766,23 @@ namespace CosmicShore.Gameplay
             StepFeed();
             if (AnyHoleUp) StepSwing(Time.deltaTime);
             StepTurnTail(Time.deltaTime);
-            TickReticle();
 
             ResolveSiblings();
             if (autopilot && MantaStingActionExecutor.IsSimAuthority(_status) && (!_mode || _mode.UsesOrbit)) AutopilotSwing();
+        }
+
+        /// <summary>
+        /// The aim and the reticle, once everything has moved this frame (Yash, 2026-12-10: the reticle was "very
+        /// jaggery"). The reticle is one world-space mesh built from the hull's pose and the stick; this script, the input
+        /// reader and the hull's transformer all run in Update in no set order, so built there it could be drawn a frame
+        /// behind the hull it hangs in front of (and a frame behind the thumb): 100 u ahead, any turn showed as a shake.
+        /// LateUpdate reads this frame's stick, this frame's hull and this frame's swing.
+        /// </summary>
+        void LateUpdate()
+        {
+            if (config == null || _status == null) return;
+            StepAim(_status.InputStatus, _status.AutoPilotEnabled);
+            TickReticle();
         }
 
         /// <summary>

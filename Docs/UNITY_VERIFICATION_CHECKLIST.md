@@ -265,7 +265,7 @@ A pilot who joined a party saw only themselves and the host for 17-20 s. Both jo
 trigger's whole turn from `aimBendFullTilt` 0.5 of the stick's range out (`Docs/Stoat/CONTROLS_PLAN.md` section 14,
 decision 9). **What ran:** Unity 6000.3.17f1's own csc on `CosmicShore.Data`, `Assembly-CSharp` and
 `Assembly-CSharp-Editor` from the worktree (0 errors), and `StoatAimTests` / `StoatSlingTests` /
-`StoatSwingReticleCacheTests` / `StoatRippleTests` outside Unity: 87 pass, 0 fail, 20 need the editor (they call
+`StoatSwingReticleCacheTests` / `StoatRippleTests` outside Unity: 88 pass, 0 fail, 20 need the editor (they call
 `Quaternion.AngleAxis` or `ScriptableObject.CreateInstance`), among them the new
 `Tilted_ThePathBendsTowardTheTiltedSide_InProportionToTheTilt`, whose numbers were checked with a Python port of the
 forecast instead. **Not run:** an in-editor compile, the Test Runner, any flight.
@@ -278,6 +278,7 @@ forecast instead. **Not run:** an in-editor compile, the Test Runner, any flight
 - [ ] The pair still works: tilt left, RT, tilt right, RT, fly between. A rest hole plus a tilted hole is NOT a pair.
 - [ ] RT again at rest while a hole swings you: a straight hole appears ahead; coming level with it throws you on your heading then. Say if this feels wrong.
 - [ ] Touch: a tap of the RT disc with no drag places the straight hole; a drag bends.
+- [ ] Smoothness (Yash: the reticle was "very jaggery"): sweep the right stick slowly and fast through the centre, in circles, and let it snap back: the hole glides, with no jump across the nose. Steer hard with the left stick while holding a tilt: the reticle stays steady in front of the hull, no shake. (Fixed from the code: the old least-side jump is gone and the reticle is built in LateUpdate. Not seen in the editor. If it still shakes, say whether it is while the hull turns, at high speed, or with the stick still.)
 - [ ] Slingshot and Regatta with AI Stoats: they swing round their holes and let go facing their target, as before.
 
 ### 🔴 Stoat: swimming strokes (Hand-over and Both pull) and the smooth, eased swing (`claude/stoat-swim-strokes`, 2026-12-04, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN

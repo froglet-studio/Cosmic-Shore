@@ -230,6 +230,41 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheReticle_MovesSmoothly_NoJumpAcrossTheNose_AndIsBuiltAfterTheHullHasMoved()
+        {
+            // Yash, 2026-12-10: the reticle was "very jaggery". Cause 1: the least-side push. Inside a third of the stick's
+            // range the hole could only sit on a 20 u ring round the nose line, so a thumb crossing the centre (or the stick
+            // bouncing as it was let go) threw the hole 40 u across the nose in one frame. Now the hole's place is
+            // continuous in the stick: a small move of the thumb is a small move of the hole, everywhere on the disc.
+            const float step = 0.01f;
+            for (float x = -1f; x <= 1f; x += step)
+            {
+                var here = Offset(new Vector2(x, 0.003f));
+                var next = Offset(new Vector2(x + step, -0.003f));
+                Assert.LessOrEqual(Vector3.Distance(here, next), SideMax * (step + 0.006f) + 1e-3f, $"a jump at stick x {x}");
+            }
+            // ...and through the dead zone's edge, from the raw stick: no jump as the thumb leaves or comes back to rest.
+            for (float x = 0f; x <= 0.4f; x += 0.002f)
+            {
+                var here = Offset(StoatSlingMath.AimTarget(new Vector2(x, 0f), 0.15f));
+                var next = Offset(StoatSlingMath.AimTarget(new Vector2(x + 0.002f, 0f), 0.15f));
+                Assert.LessOrEqual(Vector3.Distance(here, next), 0.2f, $"a jump at raw stick {x}");
+            }
+            // Cause 2: built in Update, in no set order with the input reader and the hull's transformer, the world-space
+            // reticle could be a frame behind the hull. It is built in LateUpdate.
+            string exec = Read(Exec);
+            int late = exec.IndexOf("void LateUpdate()", System.StringComparison.Ordinal);
+            Assert.Greater(late, 0, "the executor has a LateUpdate");
+            int update = exec.IndexOf("void Update()", System.StringComparison.Ordinal);
+            string updateBody = exec.Substring(update, late - update);
+            StringAssert.DoesNotContain("StepAim(", updateBody, "the aim is read after the frame's input, not in Update");
+            StringAssert.DoesNotContain("TickReticle();", updateBody, "the reticle is built after the hull has moved, not in Update");
+            string lateBody = exec.Substring(late, 400);
+            StringAssert.Contains("StepAim(_status.InputStatus, _status.AutoPilotEnabled);", lateBody);
+            StringAssert.Contains("TickReticle();", lateBody);
+        }
+
+        [Test]
         public void ARestHole_IsOnNoSide_SoItNeverMakesThePair()
         {
             var rest = Offset(Vector2.zero);
