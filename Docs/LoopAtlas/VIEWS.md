@@ -64,6 +64,8 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
+| `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
+| `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
@@ -97,6 +99,10 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
+| `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`, or `previews/<slug>.png` from `Tools/Build/asset_previews.py`; the build copies it): drawn in the node and on the card |
+| `mesh` | string | a model's 3D mesh beside the page (`meshes/<slug>.json`: `{b: [lo, hi], v: [x, y, z quantised 0..1023, ...], t: [i, j, k, ...]}`, at most ~6,000 triangles): the card shows it in a viewer you turn, zoom and see as wireframe |
+| `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
+| `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit` |
 
 ## 4. Relations
 
@@ -134,6 +140,53 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 - **Time**: records with `t` can be filtered to a date window (the time slider) and laid out on a time axis.
 - **Find**: one box over every loaded view's names, tags and ids.
 
+### 5.1 The visual key (shape, fill, halo, edges, form)
+
+Every view is drawn in one grammar, and the page's key is generated from the view's `kinds`, `status` and `rels`:
+
+- **Shape = kind.** A kind's `shape` in `kinds` wins; otherwise its name picks one: `circle` a thing, `hex` an asset
+  (prefab, material, model, shader, scene), `page` (folded corner) writing, lore or a doc, `diamond` a decision or rule,
+  `spark` an idea or proposal, `test` (square with a check) a test, `tool` (rounded square) a tool, skill or
+  workbench, `pill` a person, `risk` (red triangle) a risk, `question` (hollow, dashed, "?") an open question or hole.
+- **Fill = layer** (`ly`): solid is Current, tinted with a firm rim is Planned, dashed outline with no fill is Proposed.
+- **Halo = status** (`st`), coloured by the view's `status` table.
+- **Risks** in a record's `risks` relation are pinned to its rim as a red triangle with a count; they take no slot.
+- **Edges** are drawn only between siblings you can see: `feeds` cyan with an arrow, `combos`/`flies` a gradient of
+  the two element colours, `uses`/`refs` thin grey dotted, `decides` gold, `measures` jade dotted, `riskTo` red,
+  `train`/`cross` cyan/violet. An edge touching a Proposed record is dashed. Links that leave the circle end in a rim
+  stub with a count.
+- **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
+  places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
+  places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
+  as edges from verb to verb in the element colours; selecting the combo lights its chain.
+
+### 5.2 Workbenches and the card's action bar
+
+Every card has an action bar (Read, Edit, Propose, Test, Ask, Measure) and the workbenches that match it, both from
+`model/workbenches.yaml` (written to `views/workbenches.json` by the build, checked by `froglet_atlas check`). A
+workbench either opens a page (the vessel and game workbenches in `vessels.html`) or is a form on the card that writes
+one `requests` row with step `idea` and an `items.yaml` area, which the daily steward turns into a Proposed item. Each
+form also copies a prompt, so the work can start in a Claude session at once. The form's proposals are listed on the card it was sent from (`on`) and are staged like a vessel rework: sent,
+Proposed on the atlas once the steward applied it, then Planned and Enacted by an editor (decisions rows on the item
+id; anyone can ask). Enact copies the prompt, which names the skills for that kind of asset from the file's `skills`
+table (/asset-surgery for any Unity file, /ability-icon for icons, /vessel-model for models, ...). Add a workbench by
+adding an entry.
+
+The vessel workbench shows the icon the HUD and the Hangar show for each element (`Tools/Build/hud_icons.py` reads the
+HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its own, and lists every disagreement
+(a different name, no Codex entry, a LOCKED slot, a borrowed or non-icon sprite, placeholder art).
+
+### 5.3 Seeing the asset itself
+
+A model's card has a 3D viewer (drag to turn, wheel or pinch to zoom, double-click or Reset, Wireframe, Pause
+turning), and its circle shows a still. A material's card shows a preview (a lit sphere from the colours and texture
+its own shader declares; a particle or additive material shows its texture as a sprite) and the texture beside it.
+Both come from `python3 Tools/Build/asset_previews.py build` (about a minute, writes the gitignored
+`previews-out/`): run it before `froglet_atlas build --html`, which bundles them beside the page as `previews.json`
+and `meshes.json` (the map artifact holds at most 512 files), each fetched the first time a preview or a viewer needs it. The preview is not the shader: fresnel, scrolling and dissolve show only in
+Unity. Models are read in their own file space (node transforms not applied); big meshes are thinned to ~6,000
+triangles for the viewer, and the card gives the real count.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -146,7 +199,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
   "blurb": "Every vessel: its four elements, abilities, games, pilots and genes.",
   "root": "fleet",
   "order": 30,
-  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6"}, "ability": {"label": "Ability"}},
+  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6", "form": "orbit"}, "ability": {"label": "Ability", "shape": "circle"}},
   "status": {"built": "#5bd38a", "part": "#f7c948", "dark": "#e8452c"},
   "rels": {"code": "Code", "games": "Games"},
   "lens": "lines",
@@ -217,5 +270,6 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

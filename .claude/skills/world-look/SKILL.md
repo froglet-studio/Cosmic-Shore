@@ -46,10 +46,13 @@ systems, trails, lines, meshes on unlit or particle shaders, and the munitions b
 through its sub-graphs and custom HLSL), `additive-sheet`, `billboard-particles`, `screen-ring`, `thin-mesh`,
 `no-normals`. 72 signals on 25 effects are the baseline: owed work, not a gate failure; a new one is stopped.
 
-What does not exist yet (the next kit step, in the icon kit's shape): `effect.py`, an effect as a SPEC (geometry,
-material slots, motion curve, size relative to its owner); the builders for the common shapes (shard burst, a ring
-as a volume, lance, trail, veil) writing meshes, materials and prefabs with stable guids through the
-`/asset-surgery` techniques; `verify.py` with the lit, depth, scale, phone-budget and comfort gates. Until the look
+Built in round R1 (2026-12-09): `effect.py <spec>` (an effect as a SPEC under `look_kit/specs/`, the `shard_burst`
+builder, meshes written as native Unity assets with stable guids; `--write`, `--check`, `--layout`), `verify.py <spec>`
+(the flatness gate in the facing two-tone: depth, facet contrast, size relative to the owner, phone budget, life
+within the payoff, no pop, no element colour, one look; `--all`, `--self-test` with 12 negative controls),
+`sheet.py` (an offline still sheet) and `clip.py` (an offline side-by-side MP4, today | the redraw). A round's
+writer takes a spec into the game (`wire_crystal_capture.py`: configs, prefabs rebuilt in place keeping their ids,
+pools). Still to build: the ring-as-volume, lance, trail and veil builders (R2 is the first trail). Until the look
 sheet (`/unity-look`) runs, the sheet is Blender Cycles for geometry and motion (the vessel sheets' way) and an
 Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
 
@@ -82,5 +85,6 @@ Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
 - An effect reaches a prefab through the asset tools (`/asset-surgery`), never a hand edit; the perf gates
   (`Docs/claude/SHADERS_AND_PERFORMANCE.md`) and `audit.py --check` run before the commit.
 - The checklist entry names the sheet; the PR body shows it; the editor look is a hand test in the checklist.
-- Round status: `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md` section 8 (R0 built 2026-11-07; R1 the Orca's missile and
-  bomb, R2 crystal capture, R3 the black hole's ring, R4 a trail: proposed, Garrett's order).
+- Round status: `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md` section 8 (R0 built 2026-11-07; R1 the crystal capture
+  built 2026-12-09; R2 the Swordfish's blades, R3 the Orca's missile and Grizzly bomb: Garrett's order).
+- In a mature area, bring a side-by-side video (`clip.py`) before wiring: it is what the owner answers (LESSONS R1.3).
