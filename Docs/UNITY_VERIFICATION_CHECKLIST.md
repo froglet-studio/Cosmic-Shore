@@ -4095,7 +4095,7 @@ clip-audit and card-art harnesses. Affects: Garrett's Serpent (the prefab's skim
 1. FrogletTools > Vessels > Audits > Audit Vessel Skimmers: the Serpent reads `FarFieldSkimmer: 'VacuumSkimmer' OK`.
 2. Freestyle, Serpent, fly through elemental crystals: each is taken and its element bar rises. Fly into an omni
    crystal: it is taken (the crystal blast plays).
-3. Lay a cloak wall, then take any crystal: the wall re-shields (the beams from the crystal to its seed) - the kit's
+3. Lay a cloak wall, then take any crystal (an OMNI crystal since 2026-12-09: elemental ones no longer shield): the wall re-shields (the beams from the crystal to its seed) - the kit's
    own chain, which the skimmer now hands on to the hull.
 4. Watch for a crystal taken from too far away (the sphere is 25 u) or a camera nudge near prisms the Serpent did not
    have before (a skimmer's skim feel); report either.
@@ -30303,6 +30303,24 @@ in untouched code).
 - [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
 - [ ] A change made there (e.g. volume) holds after the next round loads.
 - [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+
+## Serpent seed wall: constant batches, skimmer wake, slow crystal ripple, queued Lockdown (2026-12-08, cece/youthful-albattani-x0m2t2)
+
+Garrett, 2026-12-08: "the serpent's wall is breaking the performance." The wall now grows through constant batches of
+its edge (`SerpentWallEdgePool`), the Serpent's skimmer wakes it where it skims, the crystal ripple is budgeted and
+slower, and Lockdown decides closure once per landing and seals from a queue (SERPENT_SEED_WALL.md, "Cost"). Not run
+in Unity. Verified outside it only: `unity_refcompile` player shows no error in any changed file (it fails on this
+container's missing UGS packages in untouched code); `Tools/Build/serpent_wall_harness/run.sh` runs the shipped
+`SerpentWallEdgePoolTests` and `SerpentWallStealPlannerTests` headless (18 pass). Not run: the other EditMode tests,
+anything in the editor, a Profiler capture, any two-machine session.
+- [ ] Serpent Time or Brood Rush: grow a big wall over several minutes (Mass 10). Profiler: `SerpentWall.Sweep`, `SerpentWall.CheckLostBricks`, `SerpentWall.LayPanels`, `SerpentWall.ShieldRipple` stay flat as the wall grows; no frame over budget from the wall.
+- [ ] The wall still eats along a trail: stop beside a few passes of trail, the wall creeps along them at about the old pace. Fly a trail past a far stretch of the edge: the wall reaches for it at once (the skimmer wakes it). Have a second player fly past the edge: still eaten, perhaps a moment later than before (the round-robin).
+- [ ] The Serpent's skims feel as before: no new camera nudge or rumble when it skims prisms.
+- [ ] Shoot a brick out of a big wall: its site refills within a few seconds.
+- [ ] Mass 5 on a big wall: the danger panels fill in over a few seconds, none in one frame, each the old size and tilt. A shot-out panel comes back. Panels are never pulled into the wall as bricks.
+- [ ] Collect an omni crystal after the Mass upgrade on a big wall: beam to each seed, then the shield ripples out ring by ring in visible slow motion, no frame spike. A second crystal right after restarts the ripple and does not replay the shield sound on bricks already shielded.
+- [ ] Two machines: both copies of a wall grow and shield the same way (timing may differ by a frame or two, as before).
+- [ ] (2026-12-09) Collect an elemental crystal (Mass, Charge, Space or Time) with a wall standing: the element levels up, and NO beam or shield ripple reaches the wall. An omni crystal still beams and shields.
 
 ## Time games start pointed through the first switch and toward the second (2026-12-09, claude/time-start-grid)
 
