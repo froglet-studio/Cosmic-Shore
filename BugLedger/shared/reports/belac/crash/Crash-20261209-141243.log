@@ -1,0 +1,48 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-09 14:12:43 (next editor launch after the abnormal exit)
+session:        20261209-183748741  (pid 61508, Unity 6000.3.17f1)
+started:        2026-12-09T18:37:48.741Z UTC
+last heartbeat: 2026-12-09T22:09:31.091Z UTC
+last state:     PlayMode
+main thread:    unresponsive for ~28s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\belac\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261209-183748741.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261209-183748741
+started: 2026-12-09T18:37:48.741Z UTC
+unity:   6000.3.17f1
+pid:     61508
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[10:44:13.602] ---- domain reload begins (script compilation / play-mode transition) ----
+[10:44:20.068] ---- domain reload complete — session re-adopted ----
+[10:45:00.780] ---- domain reload begins (script compilation / play-mode transition) ----
+[10:45:06.732] ---- domain reload complete — session re-adopted ----
+[10:49:25.109] ---- entering play mode ----
+[10:49:28.129] ---- play mode running ----
+[11:04:49.983] ---- leaving play mode ----
+[11:04:52.040] ---- edit mode restored ----
+[11:05:15.974] ---- entering play mode ----
+[11:05:17.336] ---- play mode running ----
+[11:14:00.061] ---- leaving play mode ----
+[11:14:02.006] ---- edit mode restored ----
+[11:15:14.981] ---- entering play mode ----
+[11:15:16.509] ---- play mode running ----
+[11:17:45.004] ---- leaving play mode ----
+[11:17:46.714] ---- edit mode restored ----
+[11:25:16.104] ---- entering play mode ----
+[11:25:17.572] ---- play mode running ----
+[11:37:49.222] ---- leaving play mode ----
+[11:37:51.488] ---- edit mode restored ----
+[14:01:23.298] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\belac\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261209-183748741.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[14:01:24.110] ---- domain reload begins (script compilation / play-mode transition) ----
+[14:01:53.506] ---- domain reload complete — session re-adopted ----
+[14:05:47.821] ---- entering play mode ----
+[14:05:50.849] ---- play mode running ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Dedicated client disconnected
+
