@@ -415,9 +415,39 @@
       "record {name} 900",
       "menu"
      ]
+    },
+    {
+     "director": "closer orbit on the default sea",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 8",
+      "autopilot on",
+      "sec 10",
+      "orbit fleet 85 28 6",
+      "slowmo 2",
+      "record {name} 900",
+      "menu"
+     ]
+    },
+    {
+     "director": "stage the crowd: muster the fleet in formation, wide three-quarters on the leader, trails behind",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 6",
+      "muster 0,0,0 0,0,1 25 hero",
+      "squadron ai0 25",
+      "sec 4",
+      "tq ai0 70 30 20",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
     }
    ],
-   "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame."
+   "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame.",
+   "learned_from": "E009 (2026-12-09): a wide orbit of an autopilot fleet shows trail confetti, not vessels; v2 at 85 u also failed on Gbox; a staged formation is next"
   },
   {
    "id": "s_center_subject",
@@ -557,6 +587,42 @@
     }
    ],
    "hypothesis": "Consequence on screen is what makes destruction shareable."
+  },
+  {
+   "id": "s_shoot_on_latest",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.6,
+   "targets": [
+    "j_premium",
+    "j_depth_light",
+    "j_volume"
+   ],
+   "variants": [
+    {
+     "director": "film on a worktree of the latest bleeding-edge (with the merged backdrop, hull-light and hit work), not the 2026-11-13 story worktree"
+    }
+   ],
+   "learned_from": "E008/E010 (2026-12-09): takes from the Nov 13 story worktree show pale glassy hulls on the Voronoi membrane wallpaper in every frame",
+   "hypothesis": "The game's newer look work only reaches the footage if the shoot runs on it."
+  },
+  {
+   "id": "c_music_full_song",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.6,
+   "targets": [
+    "duration_slot"
+   ],
+   "variants": [
+    {
+     "music_source": "Assets/_Audio/Music/Full Quality MP3/SKY FIRE.mp3"
+    }
+   ],
+   "learned_from": "E010 (2026-12-09): the reel's own 45 s audio bed caps every cut at 45 s, so new footage was cut off",
+   "hypothesis": "Cutting to the full song lifts the 45 s cap so the cut can reach the 60-90 s Steam slot."
   }
  ]
 }

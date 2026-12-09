@@ -20,6 +20,7 @@ levers.json:
   deband, grain    deband the picture, then dither with this much grain
   slowmo_shots     "high_motion": the top third of shots by motion play at 1/factor speed (interpolated)
   loudnorm         {I, TP, LRA}: two-pass loudness normalisation of the final mix
+  music_source     a song file (repo-relative) to cut to instead of the baseline's own audio
 
 Writes DIR/cut.mp4 and DIR/shots.json (the cut list measure.py reads with --shots, so measurement and judging see
 the cuts this tool made). The music bed is the baseline's own audio from 0; re-timed cuts are snapped to its beat grid.
@@ -84,9 +85,30 @@ def quality(shot, med_motion):
     return q * ((j + 1) / 4 if j is not None else 1)
 
 
+def music_of(recipe):
+    """The music bed: the baseline's own audio, or a song file the recipe names (path relative to the repo root),
+    with its beat phase fitted from the song's onsets."""
+    cut = recipe.get("cut", {})
+    music = dict(recipe["music"])
+    src = cut.get("music_source")
+    if src:
+        path = src if os.path.isabs(src) else os.path.join(HERE, "..", "..", "..", src)
+        samples, rate = measure.decode_audio(path)
+        ons = measure.onsets(samples, rate)
+        beat = 60.0 / music["bpm"]
+        best, err = 0.0, 1e9
+        for i in range(200):
+            p = beat * i / 200
+            e = sum(min((o - p) % beat, beat - (o - p) % beat) for o in ons)
+            if e < err:
+                best, err = p, e
+        music.update(source=path, phase_s=round(best, 3), duration_s=len(samples) / rate)
+    return music
+
+
 def plan(pool, recipe):
     cut = recipe.get("cut", {})
-    music = recipe["music"]
+    music = music_of(recipe)
     bar = 240.0 / music["bpm"]                       # four beats
     game = [s for s in pool["shots"] if s.get("kind") != "card" and s.get("use", True)]
     cards = [s for s in pool["shots"] if s.get("kind") == "card"]
@@ -208,7 +230,7 @@ def render(pool, recipe, out_dir):
         af.append(f"volume=enable='between(t,{h0:.3f},{card_t:.3f})':volume=0.03")
     af.append(f"afade=t=out:st={max(0, t - 1.2):.3f}:d=1.2")
     ln = cut.get("loudnorm")
-    music_src = recipe["music"]["source"]
+    music_src = music_of(recipe)["source"]
     if ln:
         probe = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
                                 "-vn", "-af", ",".join(af + [f"loudnorm=I={ln['I']}:TP={ln['TP']}:LRA={ln['LRA']}:print_format=json"]),

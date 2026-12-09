@@ -10,6 +10,7 @@
     python3 Tools/Build/footage_loop/loop.py decide ROOT EXP                   # keep it or revert it, from evidence
     python3 Tools/Build/footage_loop/loop.py add-footage ROOT CLIP [--exp EXP] # a re-shoot joins the shot pool
     python3 Tools/Build/footage_loop/loop.py void ROOT EXP --why "..."         # a broken run is no evidence
+    python3 Tools/Build/footage_loop/loop.py reject ROOT EXP --why "..."       # footage failed on inspection
     python3 Tools/Build/footage_loop/loop.py status ROOT                       # write ROOT/board.md
     python3 Tools/Build/footage_loop/loop.py --self-test
 
@@ -337,6 +338,9 @@ def sync_judged(root):
     ids = [s["pool_id"] for s in sj["shots"]] if sj else [f"000-s{s['index']:02d}" for s in
                                                           jload(os.path.join(d, "measure.json"))["shots"]]
     pool = jload(os.path.join(root, "pool.json"))
+    rejected = {e["id"] for e in ledger(root) if e.get("verdict") in ("rejected", "void")}
+    for s in pool["shots"]:
+        s["use"] = s.get("from_exp") not in rejected       # footage from a rejected re-shoot stays out of later cuts
     by = {s["id"]: s for s in pool["shots"]}
     for k, els in j.get("elements", {}).items():
         if int(k) < len(ids) and ids[int(k)] in by:
@@ -560,6 +564,18 @@ def cmd_decide(root, exp):
     return e
 
 
+def cmd_reject(root, exp, why):
+    """A shoot or look experiment whose footage failed on inspection (the contact sheets show it cannot work) is
+    rejected without a render: it is evidence against that variant."""
+    st, lg = state(root), ledger(root)
+    e = next(x for x in lg if x["id"] == exp)
+    e.update(verdict="rejected", why=why, decided=now())
+    st["history"].append({"iteration": e.get("iteration", "-"), "at": now(), "note": f"{exp} {e['lever']} -> rejected on inspection"})
+    save_state(root, st)
+    save_ledger(root, lg)
+    print(f"{exp} rejected")
+
+
 def cmd_void(root, exp, why):
     """A broken experiment (a render bug, the wrong footage) is voided: it is no evidence for or against its lever."""
     st, lg = state(root), ledger(root)
@@ -700,7 +716,7 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", nargs="?", choices=["init", "next", "score", "detect", "propose", "try", "decide",
-                                               "add-footage", "recut", "status", "void"])
+                                               "add-footage", "recut", "status", "void", "reject"])
     ap.add_argument("root", nargs="?")
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--video")
@@ -739,6 +755,8 @@ def main():
         cmd_add_footage(a.root, a.arg, a.exp)
     elif a.cmd == "recut":
         cmd_recut(a.root, a.exp or a.arg)
+    elif a.cmd == "reject":
+        cmd_reject(a.root, a.arg, a.why)
     elif a.cmd == "void":
         cmd_void(a.root, a.arg, a.why)
     elif a.cmd == "status":
