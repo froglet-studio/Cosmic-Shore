@@ -29201,8 +29201,8 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 
 ## The Goby's dart press is never lost (2026-11-30, claude/project-thread-i4cy2y)
 
-Not compiled or run here: this cloud session has no .NET SDK (the proxy refuses the installer), so neither
-`Tools/Build/unity_refcompile` nor `GobyDartPressTests` ran. `GobyDartPress` (new, pure), `GobyPistolDuo` (human Goby
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`, 2026-12-09 on the merged tree): player and
+editor configs clean; the edit-mode tests (`GobyDartPressTests`) are not compiled there and did not run. `GobyDartPress` (new, pure), `GobyPistolDuo` (human Goby
 only), `PERCH_RUN.md` 4.4 and 8.9. Asked for from Shombith's fun card (Perch Run I1, weakest Verb).
 - [ ] Compile; run `GobyDartPressTests` and `GobyPistolTests` (EditMode).
 - [ ] Perch Run I1: tap the dart while the last dart is still in flight; the Goby darts the moment it is ready, at the tapped (short) length.
