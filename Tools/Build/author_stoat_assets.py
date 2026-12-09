@@ -1678,9 +1678,18 @@ def check(files: "dict[str, str]") -> "list[str]":
             errors.append(f"{rel_map}: Mass must be the Heavy Hole (the swing hole's weight, 2026-12-04)")
         if "    UpgradeLabel: Foresight\n" in mp:
             errors.append(f"{rel_map}: Time 5 is still Foresight (deleted with the old pathfinder, 2026-11-21)")
-        for label in ("Accretion", "Armoured Wake", "Chain"):
+        for label in ("Accretion", "Neutron Star", "Chain"):
             if f"    UpgradeLabel: {label}\n" not in mp:
                 errors.append(f"{rel_map}: the level-5 '{label}' is not declared")
+    # Mass: the hole eats, the stone stays, and Mass 5 super-shields it (Docs/Stoat/MASS_PLAN.md, MASS_L5_PLAN.md).
+    sling_cfg = files.get(os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT), "")
+    for row in ("prismsPerFeedLevel: 10", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
+                "stoneScaleAtZero: 1.5", "stoneScalePerPetal: 0.5", "stoneScaleMin: 1", "stoneScaleMax: 8", "stoneLifetime: 0",
+                "massUpgradeSuperStone: 1"):
+        if sling_cfg and f"  {row}\n" not in sling_cfg:
+            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10)")
+    if "massUpgradeShieldsLaunchTrail" in sling_cfg:
+        errors.append("StoatSlingConfig.asset: the retired Armoured Wake row (massUpgradeShieldsLaunchTrail) is back")
     seeded = seeded_assets()
     for path, want_text in dipole_files().items():
         rel = os.path.relpath(path, ROOT)
@@ -1787,10 +1796,14 @@ def self_test() -> int:
           f[os.path.relpath(CLASS_LISTS[0], ROOT)].replace(class_list_entry(), "")))
     fires("Squirrel model back", lambda f: f.__setitem__(rel, f[rel] + "--- !u!1001 &8410834229753696920\nPrefabInstance:\n"))
     fires("Squirrel camera back", lambda f: f.__setitem__(rel, f[rel].replace(CAMERA_SETTINGS, SQUIRREL_CAMERA, 1)))
-    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n",
+    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n",
                                                                                    f"    - {{fileID: 11400000, guid: {DIPOLE_LEFT}, type: 2}}\n"
-                                                                                   f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", 1)))
+                                                                                   f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n", 1)))
     fires("the retired dipole executor back", lambda f: f.__setitem__(rel, f[rel] + f"--- !u!114 &{RETIRED_DIPOLE_EXECUTOR_ID}\n"))
+    sling_rel = os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT)
+    fires("Mass 5 super stone switched off", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace(
+        "  massUpgradeSuperStone: 1\n", "  massUpgradeSuperStone: 0\n", 1)))
+    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.5\n", "", 1)))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
     fires("ripple executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))

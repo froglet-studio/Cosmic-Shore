@@ -175,17 +175,13 @@ namespace CosmicShore.ScriptableObjects
                  "the simulating machine.")]
         [SerializeField] ElementalFloat launchPower = ElementalFloat.Multiplier(1f, 2.5f, Element.Mass, 0.5f);
 
-        [Tooltip("MASS level 5, Armoured Wake: the prisms laid for slingBoostSeconds after a swing arrive SHIELDED. Gated on the " +
-                 "replicated unlock bit; every peer runs it from the replicated release.")]
-        [SerializeField] bool massUpgradeShieldsLaunchTrail = true;
-
         [Tooltip("The push at the lightest squeeze, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMin = 0.25f;
 
         [Tooltip("The push at the deepest squeeze of the hold, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMax = 0.9f;
 
-        [Tooltip("Seconds the push takes to fade - and how long Armoured Wake shields the trail after a swing.")]
+        [Tooltip("Seconds the push takes to fade.")]
         [SerializeField, Range(0.1f, 5f)] float slingBoostSeconds = 1.5f;
 
         [Tooltip("The hard cap: a push never takes the hull past this × its speed at the fling.")]
@@ -199,6 +195,35 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 0.2f)] float accretionPerPrism = 0.04f;
         [Tooltip("Accretion's ceiling on the ripple's reach bonus (0.4 = +40%).")]
         [SerializeField, Range(0f, 1f)] float accretionMax = 0.4f;
+
+        [Header("Mass - the hole eats, the stone stays (Yash, 2026-12-10; Docs/Stoat/MASS_PLAN.md)")]
+        [Tooltip("Every this many prisms the placed holes swallow, the Stoat gains one whole petal of feedElement, straight " +
+                 "into its flower - no crystal. The count carries from hole to hole. 0 = off. Granted only on the machine " +
+                 "that simulates the hull; levels travel to the other peers from there.")]
+        [SerializeField, Range(0, 100)] int prismsPerFeedLevel = 10;
+        [Tooltip("The element the feed pays. Mass: a fed hole makes the next hole heavier (holePull).")]
+        [SerializeField] Element feedElement = Element.Mass;
+        [Tooltip("Off (Yash, 2026-12-10): only rival and neutral prisms feed; a hole in your own trail pays nothing. " +
+                 "On: every prism a hole swallows counts.")]
+        [SerializeField] bool feedOwnDomain;
+        [Tooltip("A placed hole that fed leaves ONE shielded prism of your domain where it was, when its fade ends.")]
+        [SerializeField] bool stoneEnabled = true;
+        [Tooltip("A hole that fed on fewer prisms than this leaves nothing, so empty swings leave no litter.")]
+        [SerializeField, Range(0, 50)] int stoneMinSwallowed = 3;
+        [Tooltip("The stone's size at Mass 0, x the hull's trail prism (VesselPrismController.TrailBaseScale).")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1.5f;
+        [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
+        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.5f;
+        [Tooltip("The smallest stone, x the trail prism.")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 1f;
+        [Tooltip("The largest stone, x the trail prism.")]
+        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 8f;
+        [Tooltip("Seconds a stone lives. 0 (Yash, 2026-12-10): it lives as a trail prism does.")]
+        [SerializeField, Min(0f)] float stoneLifetime;
+        [Tooltip("MASS level 5, Neutron Star (Yash, 2026-12-10; Docs/Stoat/MASS_L5_PLAN.md): the stone is laid SUPER-shielded " +
+                 "instead of shielded - nothing shoots it down, no hole moves it, no one steals it. Gated on the replicated " +
+                 "unlock bit, so every peer lays the same tier. A stone keeps the tier it was laid with.")]
+        [SerializeField] bool massUpgradeSuperStone = true;
 
         [Header("Time 5 - Chain (Yash, 2026-12-04)")]
         [Tooltip("TIME level 5, Chain: a swing that starts while the last throw's speed is still fading (momentumSeconds) gets " +
@@ -328,6 +353,37 @@ namespace CosmicShore.ScriptableObjects
         public float WarpKickCapCruise => Mathf.Clamp(warpKickCapCruise, 1f, 6f);
         public float AccretionPerPrism => Mathf.Clamp(accretionPerPrism, 0f, 0.2f);
         public float AccretionMax => Mathf.Clamp01(accretionMax);
+        public int PrismsPerFeedLevel => Mathf.Max(0, prismsPerFeedLevel);
+        public Element FeedElement => feedElement;
+        public bool FeedOwnDomain => feedOwnDomain;
+        public bool StoneEnabled => stoneEnabled;
+        public int StoneMinSwallowed => Mathf.Max(0, stoneMinSwallowed);
+        public float StoneScaleAtZero => stoneScaleAtZero;
+        public float StoneScalePerPetal => stoneScalePerPetal;
+        public float StoneScaleMin => stoneScaleMin;
+        public float StoneScaleMax => stoneScaleMax;
+        public float StoneLifetime => Mathf.Max(0f, stoneLifetime);
+
+        /// <summary>The Stoat's Mass petals now, as every peer reads them (the replicated count): the stone's size.</summary>
+        public int MassPetals(IVesselStatus status)
+        {
+            var abilities = status?.ElementalAbilityHandler;
+            if (abilities != null) return abilities.ReplicatedLevel(Element.Mass);
+            var resources = status?.ResourceSystem;
+            return resources ? resources.GetLevel(Element.Mass) : 0;
+        }
+
+        /// <summary>The stone's shield, the one place the tier is chosen: shielded, or SUPER-shielded at Mass 5 (Neutron
+        /// Star, the replicated unlock bit).</summary>
+        public SeedWallActionSO.ShieldMode StoneShield(IVesselStatus status)
+        {
+            var abilities = status?.ElementalAbilityHandler;
+            return StoneShield(massUpgradeSuperStone, abilities && abilities.IsUpgradeActive(Element.Mass));
+        }
+
+        /// <summary>The tier rule alone: super only with the switch on AND the Mass upgrade active.</summary>
+        public static SeedWallActionSO.ShieldMode StoneShield(bool superStoneOn, bool massUpgradeActive) =>
+            superStoneOn && massUpgradeActive ? SeedWallActionSO.ShieldMode.SuperShield : SeedWallActionSO.ShieldMode.Shield;
         public float CatchWarpShare => Mathf.Clamp(catchWarpShare, 0f, 1.5f);
         public bool CatchWarpFromPress => catchWarpFromPress;
         public float PressWarpShare => Mathf.Clamp01(pressWarpShare);
@@ -360,14 +416,6 @@ namespace CosmicShore.ScriptableObjects
             HoldGain = SwingHoldGain,
             Rule = SwimRule,
         };
-
-        /// <summary>Whether a swing's trail is laid shielded right now (Mass 5, the replicated unlock bit).</summary>
-        public bool ShieldsLaunchTrail(IVesselStatus status)
-        {
-            if (!massUpgradeShieldsLaunchTrail) return false;
-            var abilities = status?.ElementalAbilityHandler;
-            return abilities && abilities.IsUpgradeActive(Element.Mass);
-        }
 
         /// <summary>Whether a swing chains right now (Time 5, the replicated unlock bit).</summary>
         public bool ChainsSwings(IVesselStatus status)

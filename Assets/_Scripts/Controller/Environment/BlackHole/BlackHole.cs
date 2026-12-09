@@ -208,6 +208,19 @@ namespace CosmicShore.Gameplay
         public int CapturedCount { get; internal set; }
 
         /// <summary>
+        /// The laying vessel's domain: a captured prism of this domain is the owner's own and is not counted in
+        /// <see cref="RivalCapturedCount"/>. Left unset (0, no domain), every capture is a rival's.
+        /// </summary>
+        public Domains OwnerDomain { get; set; }
+
+        /// <summary>
+        /// The part of <see cref="CapturedCount"/> whose prism was NOT in <see cref="OwnerDomain"/> as it fell in (read
+        /// before a steal recolours it), so a hole laid in its owner's own trail counts nothing here. The Stoat's feed
+        /// reads it (<c>R_VesselActions/STOAT_DIPOLE.md</c> §1b).
+        /// </summary>
+        public int RivalCapturedCount { get; internal set; }
+
+        /// <summary>
         /// Radius of the wormhole mouth seated at this hole's centre (world units; 0 = none). The
         /// lens treats it as solid: a bent ray that lands on it falls back to the sky, so the mouth
         /// is seen only where it is — in place of the shadow — and never smeared into the rings.

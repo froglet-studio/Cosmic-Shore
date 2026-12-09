@@ -19,7 +19,7 @@ hold; §1b is still the swing's section number.
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
 | **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
-| **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
+| **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 
 ## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming and the smooth feel 2026-12-04; the placed hole 2026-12-10)
 
@@ -241,7 +241,28 @@ part stays hidden since Foresight was deleted.
   further out and swallows more, which Accretion counts. No vessel feels it: an owned non-smooth hole is skipped by
   `BlackHoleVesselPull`, and the swing's turn (ω = v / d) has no GM in it. The preview measured, on sample fields, about
   2.8× the prisms pulled and 2× the prisms swallowed at ×3; frame time in Slingshot I4 is in §8 D23.
-- **Charge 5 — Siphon**, §1c. **Mass 5 — Armoured Wake**, §1b "The end".
+- **The stone** (Yash, 2026-12-10, `Docs/Stoat/MASS_PLAN.md`; preview https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD).
+  When a hole's 0.25 s fade ends, if it fed on `stoneMinSwallowed` 3 prisms or more it leaves ONE prism of the Stoat's
+  domain where it was (`StoatStone.Lay`: the hull's prism spawn channel, `AdmitTargetScale`), shielded, its size
+  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.5 × Mass petals, 1, 8)`
+  (`StoatSlingMath.StoneScale`; the Stoat's own REPLICATED Mass petals at that moment, so every peer lays the same
+  size): ×1.5 at Mass 0, ×6.5 at Mass 10. A hole that fed on fewer leaves nothing; a vessel swap or a reset
+  (`DropHoles`) leaves nothing. Every peer lays its own copy from its own copy of the hole; the count gate is each
+  peer's own, so near the threshold two peers can disagree by a stone (open, see `MASS_L5_PLAN.md` §3.1). At base Mass
+  your next hole can swallow your own shielded stone (it feeds nothing). **Mass 5, Neutron Star:** the stone is
+  super-shielded (`StoneShield`): no shot, no hole and no thief moves it, and a stone keeps the tier it was laid
+  with. `stoneLifetime` 0 = it lives as a trail prism does. The Mass card's gauge shows the feed toward the next petal
+  (`StoatSlingExecutor.FeedProgress01`).
+- **The feed** (Yash, 2026-12-04, preview https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot). Every 10 RIVAL prisms the
+  swing holes swallow is one whole Mass level, straight into the flower (`prismsPerFeedLevel` 10, `feedElement` Mass,
+  `StoatSlingMath.FeedLevels`; the count carries from hole to hole and through a hole's 0.25 s fade). A hole counts only
+  prisms not of its `OwnerDomain` as they fall in (`BlackHole.RivalCapturedCount`, read before a steal recolours them),
+  so laying holes in your own trail farms nothing. Every peer counts its own copy; only the machine that simulates the
+  hull grants (`GrantPetals`; its levels travel from there), and a silenced Stoat takes nothing. With Mass it is a loop:
+  a fed hole makes the next one heavier. On the preview's fields a hole in a crowd swallowed about 34 rival prisms at
+  Mass 0 (69 at Mass 10), a hole at a random spot about 7 (15). It is a new way into the element economy
+  (`Docs/ELEMENTAL_ECONOMY.md` §2.1).
+- **Charge 5 — Siphon**, §1c. **Mass 5 — Neutron Star** (2026-12-10): the stone is super-shielded, §1b "The stone". Armoured Wake (the trail shielded after a swing, 2026-11-02) is retired.
 - **The omni crystal is FULMEN** (Yash, 2026-10-29; kept 2026-11-20): one bolt from the cell's centre burns every prism on
   its path (`Controller/Environment/Fulmen/README.md`). Overclock (`StoatOverclockByCrystalEffectSO`) is parked: in no
   container, its script and asset kept for the generators' guid.
@@ -285,7 +306,7 @@ descriptions say the swing):
 | **Space** | LT / RT | the swing's reach ×1 → ×1.4 (`StoatSlingConfigSO.orbitReach`) | **Accretion** — `StoatSlingExecutor.StepAccretion`, `IsUpgradeActive(Space)` |
 | **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
 | **Charge** | passive | the ripple's reach ×1 → ×2 | **Siphon** — `StoatRippleConfigSO.Siphons`, `IsUpgradeActive(Charge)` |
-| **Mass** | passive | the swing hole's pull on prisms ×1 → ×3 (`StoatSlingConfigSO.holePull`); the second push ×1 → ×2.5 (`launchPower`), shipped off | **Armoured Wake** — `StoatSlingConfigSO.ShieldsLaunchTrail`, `IsUpgradeActive(Mass)` |
+| **Mass** | passive | the swing hole's pull on prisms ×1 → ×3 (`StoatSlingConfigSO.holePull`); the second push ×1 → ×2.5 (`launchPower`), shipped off | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 
 ## 6. What was deleted on 2026-11-21, and where its record is
 

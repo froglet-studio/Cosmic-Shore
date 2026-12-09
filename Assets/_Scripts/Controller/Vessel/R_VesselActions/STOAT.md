@@ -177,6 +177,10 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `swingAhead` / `swingSide` | 120 / 60 u | where the PAIR's holes are laid (the only holes laid there since 2026-12-05; 20 % closer on 2026-12-05, Yash: "spawning way far"; 150 / 75 before, side 35 u before 2026-12-04) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
+| `prismsPerFeedLevel`, `feedElement`, `feedOwnDomain` | 10, Mass, off | THE FEED (2026-12-04, confirmed 2026-12-10): every 10 rival or neutral prisms the placed holes swallow is one whole Mass petal (`BlackHole.RivalCapturedCount`, granted on the simulating machine; `STOAT_DIPOLE.md` §1b). Your own trail feeds nothing. 0 is off |
+| `stoneEnabled`, `stoneMinSwallowed` | on, 3 | THE STONE (2026-12-10, `Docs/Stoat/MASS_PLAN.md`): a hole that fed on 3 prisms or more leaves ONE shielded prism of your domain where it was, when its 0.25 s fade ends (`StoatStone.Lay`). Fewer leaves nothing |
+| `stoneScaleAtZero`, `stoneScalePerPetal`, `stoneScaleMin` / `stoneScaleMax` | 1.5, 0.5, 1 / 8 | the stone's size x the trail prism, linear in your Mass petals when the hole dies: x1.5 at Mass 0, x6.5 at Mass 10 (`StoatSlingMath.StoneScale`, the replicated count, so every peer lays the same stone) |
+| `stoneLifetime` | 0 | 0 = the stone lives as a trail prism does |
 | `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
@@ -396,7 +400,7 @@ and for Time 5's Foresight coming back); `studio_to_unity.py --check` (Stoat: 25
 label Catch Orbit; reach ×1 → ×1.4; L5 Accretion — stolen prisms +4% ripple reach each, to +40%), Time = the warp (map
 label Timed Slingshot; L5 Chain since 2026-12-04: a linked swing keeps the last throw's speed, never more than one swing
 gives), Charge = Ripple (L5 Siphon), Mass = Heavy Hole (the swing hole's pull on prisms ×1 → ×3, 2026-12-04; it still
-powers the second push ×1 → ×2.5, shipped off; L5 Armoured Wake), omni = Fulmen. Yash chose both from the 2026-12-01
+powers the second push ×1 → ×2.5, shipped off; since 2026-12-10 the hole feeds Mass and leaves a stone, and L5 is Neutron Star, the super-shielded stone, which replaced Armoured Wake), omni = Fulmen. Yash chose both from the 2026-12-01
 audit (`Docs/Reports/STOAT_STATUS_2026-12-01.md` §3 item 4) after the preview
 https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD. The decisions' wording is in `Docs/ElementalAbilitySystem/FLEET_MAPS.md` ▸ Stoat.
 
