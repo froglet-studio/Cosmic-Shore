@@ -362,6 +362,9 @@ namespace CosmicShore.Engine
             _bounds = new Bounds(Vector3.zero, Vector3.zero);
         }
 
+        /// <summary>Unity's Clear(keepVertexLayout): the layout is a GPU-side hint here, so both forms drop every buffer.</summary>
+        public void Clear(bool keepVertexLayout) => Clear();
+
         /// <summary>GPU dynamic-buffer hint — a no-op in the headless engine.</summary>
         public void MarkDynamic() { }
 
